@@ -32,7 +32,7 @@
     "prior_tokens": 200000
   },
   "explore": {
-    "_help": "Safe exploration, invariant I-10. Cheaper arms are eligible only with a verifying check, risk in safe_risks and tier <= max_tier. At most max_rate of eligible tasks in the window explore, and wasted spend (failed explorations) stays under max_waste of window spend. exploit_margin and exploit_n decide when a cheaper arm counts as exploitation rather than exploration (10th-percentile pass rate within the margin of the baseline mean, with enough family evidence). The margin is 0.10, the owner tolerance of round2/03 section 2.6, not the 0.05 of section 2.4: with n_cap 40 the 10th percentile sits about 0.06 below the mean, so 0.05 made exploitation a coin flip even for an equally good arm (measured in tests/test_mlearn.py).",
+    "_help": "Safe exploration, invariant I-10. Cheaper arms are eligible only with a verifying check, risk in safe_risks and tier <= max_tier. At most max_rate of eligible tasks in the window explore, and wasted spend (failed explorations) stays under max_waste of window spend. exploit_margin and exploit_n decide when a cheaper arm counts as exploitation rather than exploration (10th-percentile pass rate within the margin of the baseline mean, with enough family evidence). The margin is 0.10, the owner tolerance of round2/03 section 2.6, not the 0.05 of section 2.4: with n_cap 40 the 10th percentile sits about 0.06 below the mean, so 0.05 made exploitation a coin flip even for an equally good arm (measured in tests/test_mlearn.py). Cold start: until min_arms arms have min_outcomes each, an eligible task may try an arm at most cold_max_steps (model ranks plus effort ranks) below its default, on a prior borrowed from the default's own pass rate, kept for at most a cold_rate share of draws so a delay before consolidation cannot raise the rate; the logged propensity includes that gate. Safety (always): risks in high_risks run on the first of high_risk_models when the role default is cheaper, and roles in never_low_roles or classes containing a never_low_class_words word never get low effort.",
     "safe_risks": ["trivial", "standard"],
     "max_tier": 2,
     "max_rate": 0.25,
@@ -40,7 +40,14 @@
     "window": 50,
     "exploit_margin": 0.1,
     "exploit_n": 5.0,
-    "z10": 1.2816
+    "z10": 1.2816,
+    "cold_start": true,
+    "cold_max_steps": 1,
+    "cold_rate": 0.25,
+    "high_risks": ["high", "one-way-door"],
+    "high_risk_models": ["opus", "fable"],
+    "never_low_roles": ["reviewer", "redteam"],
+    "never_low_class_words": ["security", "review", "audit"]
   },
   "calibration": {
     "_help": "Estimate calibration (round2/08 section 4): log ratio actual/estimate, EW mean with half-life in tasks, pooled toward the family with K pseudo-tasks; quantiles from the last state.ratio_cap ratios; acts at min_n. Before that, p50 is the estimate and p80 is prior_p80_factor times it. drift_cap is the n a class keeps after a drift alarm.",

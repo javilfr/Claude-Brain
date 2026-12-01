@@ -99,6 +99,7 @@ class Suggest(unittest.TestCase):
 
     def test_defaults_without_enough_outcomes(self):
         c_ = ml_cfg()
+        c_["explore"]["cold_start"] = False  # the cold start is tested in tests/test_mlearn.py
         state = mlearn.fold(mlearn.empty_state(), outcomes("sonnet", 9) + outcomes("opus", 3), c_)
         got = route.suggest("software.feature", "lead", "software", "standard", 1, True, state, c_, seed=1)
         self.assertEqual((got["model"], got["effort"], got["explored"]), ("opus", "medium", False))
@@ -200,3 +201,32 @@ class Assign(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RouteItemCommand(unittest.TestCase):
+    """BR1 item 4: `brain route --item` sizes a bounded builder item, names the
+    draw and prints the outcome line the lead records on acceptance."""
+
+    def run_route(self, *extra):
+        import argparse, io
+        from contextlib import redirect_stdout
+        ns = argparse.Namespace(request="Fix the camera jitter in rooms", seed=1, risk="standard", check=True,
+                                json=True, project="none", item=True, role=None, cls=None)
+        for k, v in extra:
+            setattr(ns, k, v)
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertEqual(route.cmd_route(ns), 0)
+        return json.loads(buf.getvalue())
+
+    def test_item_is_size_two_at_most_on_the_lead_role(self):
+        got = self.run_route()
+        self.assertLessEqual(got["tier"], 2)
+        self.assertEqual(got["role"], "lead")
+        self.assertIn("propensity", got)
+        got = self.run_route(("request", "Is this fine?"))
+        self.assertNotEqual(got["task_class"], "answer")
+        self.assertEqual(got["tier"], 1)
+        got = self.run_route(("role", "reviewer"), ("cls", "software.security-review"))
+        self.assertNotEqual(got["effort"], "low")
+        self.assertEqual(got["task_class"], "software.security-review")

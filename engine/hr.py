@@ -914,7 +914,9 @@ def cmd_hire(args) -> int:
     print(f"hire {con['id']}: template {tpl}{also}")
     if con.get("closest"):
         print(f"templates closest by wording: {', '.join(con['closest'])} — only if one fits the kind of work, hire again with --template <id> (brain hr rack --id <id> shows it)")
-    print(f"agent: {con['base_agent']} · model {con['model']} · effort {con['effort']}" + (" · a trial of a cheaper setting" if con["explored"] else "") + f" · {c.clip(con['model_basis'], 80)}")
+    print(f"agent: {con['base_agent']} · model {con['model']} · effort {con['effort']}"
+          + (f" · a trial of a cheaper setting (p={con['propensity']}; a red check re-runs on the default)" if con["explored"] else "")
+          + f" · {c.clip(con['model_basis'], 80)}")
     print(f"wage: {con['wage_tokens']:,} output-equivalent tokens (about ${con['wage_cost']:.2f} at list price) · {con['wage_basis']}")
     if con.get("time_target"):
         print(f"timebox: aim for {con['time_target']} min, stop at {con['time_stop']} min · {con['time_basis']}")

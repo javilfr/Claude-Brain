@@ -150,19 +150,58 @@ def _unit_price(arm: tuple[str, str] | str, cfg: dict) -> float:
     return _blended(model, cfg) * float(cfg["bandit"]["effort_cost"].get(effort, 1.0))
 
 
-def safe_arms(cfg: dict, role: str, risk: str | None, tier: int | None, has_check: bool) -> list[tuple[str, str]]:
+MODEL_ORDER = ("haiku", "sonnet", "opus", "fable")
+EFFORT_ORDER = ("low", "medium", "high", "xhigh", "max")
+
+
+def _never_low(cfg: dict, role: str, task_class: str | None) -> bool:
+    """Reviews and security work never run at low effort (method/models.md:
+    Opus at low scored 34 points lower than medium on a defect search)."""
+    ex = cfg["explore"]
+    cls = str(task_class or "").lower()
+    return role in ex.get("never_low_roles", ()) or any(w in cls for w in ex.get("never_low_class_words", ()))
+
+
+def risk_baseline(cfg: dict, role: str, risk: str | None, task_class: str | None = None) -> tuple[str, str]:
+    """The role default, lifted where a safety rule demands: high-risk and
+    one-way-door work runs on Opus or better at the role's effort, and a
+    review or security task never at low effort."""
+    model, effort = baseline(cfg, role)
+    ex = cfg["explore"]
+    floor = ex.get("high_risk_models", ())
+    if risk in ex.get("high_risks", ("high", "one-way-door")) and floor and model not in floor:
+        model = floor[0]
+    if effort == "low" and _never_low(cfg, role, task_class):
+        effort = "medium"
+    return model, effort
+
+
+def steps(a: tuple[str, str] | str, b: tuple[str, str] | str) -> int:
+    """How far apart two arms are: model ranks plus effort ranks."""
+    (ma, ea), (mb, eb) = (_split(a) if isinstance(a, str) else a), (_split(b) if isinstance(b, str) else b)
+    rank = lambda order, x: order.index(x) if x in order else len(order)
+    return abs(rank(MODEL_ORDER, ma) - rank(MODEL_ORDER, mb)) + abs(rank(EFFORT_ORDER, ea) - rank(EFFORT_ORDER, eb))
+
+
+def safe_arms(cfg: dict, role: str, risk: str | None, tier: int | None, has_check: bool,
+              task_class: str | None = None) -> list[tuple[str, str]]:
     """Invariant I-10: cheaper arms are allowed only when the task has a
     verifying check, its risk is trivial or standard, and its tier is at most
-    2; otherwise the baseline alone. More expensive arms are never explored:
-    escalation on a failed check already covers them."""
-    base = baseline(cfg, role)
+    2; otherwise the baseline alone (one-way doors and high risk therefore
+    never explore). More expensive arms are never explored: escalation on a
+    failed check already covers them. A review or security task never gets a
+    low-effort arm."""
+    base = risk_baseline(cfg, role, risk, task_class)
     ex = cfg["explore"]
     if not has_check or risk not in ex["safe_risks"] or not isinstance(tier, int) or tier > ex["max_tier"]:
         return [base]
     limit = _unit_price(base, cfg)
+    no_low = _never_low(cfg, role, task_class)
     cheaper = []
     for model, effort in cfg["bandit"]["arms"]:
         arm = (_alias(model, cfg), effort)
+        if no_low and effort == "low":
+            continue
         if arm != base and arm not in cheaper and _unit_price(arm, cfg) < limit:
             cheaper.append(arm)
     return [base] + cheaper
@@ -206,13 +245,16 @@ def _arm_cells(b: dict, arm: str) -> list[list]:
     return cells
 
 
-def posterior(state: dict, cfg: dict, arm: str, task_class: str, family: str) -> tuple[float, float, float]:
+def posterior(state: dict, cfg: dict, arm: str, task_class: str, family: str,
+              prior_g: float | None = None) -> tuple[float, float, float]:
     """(alpha, beta, family effective n) of the class posterior: global ->
     family -> class shrinkage with capped pseudo-counts K_G, K_F (round2/03 2.2).
-    A new class therefore starts from its family, a new family from global."""
+    A new class therefore starts from its family, a new family from global.
+    ``prior_g`` replaces the uniform global mean of an arm never observed
+    (the cold start borrows the baseline's pass rate)."""
     b, bc = state["bandit"], cfg["bandit"]
     sg, ng = b["g"].get(arm, [0.0, 0.0])
-    pg = (sg + 1.0) / (ng + 2.0)
+    pg = prior_g if prior_g is not None and ng == 0 else (sg + 1.0) / (ng + 2.0)
     sf, nf = b["f"].get(family, {}).get(arm, [0.0, 0.0])
     pf = (sf + bc["K_G"] * pg) / (nf + bc["K_G"])
     sc, nc = b["c"].get(task_class, {}).get(arm, [0.0, 0.0])
@@ -258,6 +300,24 @@ def _exploit_ok(state, cfg, arm, base, task_class, family) -> bool:
     return nf >= ex["exploit_n"] and _beta_q(a, b_, ex["z10"]) >= ba / (ba + bb) - ex["exploit_margin"]
 
 
+def _thompson(keys, post, cost, exploit, cap_ok, base_key, rng, draws, near_best, gate=None):
+    """(first pick, share of draws agreeing with it). A pick that is not
+    exploitable falls back to the baseline when the cap is reached or, with a
+    ``gate`` probability, unless a uniform draw falls under it."""
+    counts: dict[str, int] = {}
+    first = None
+    for _ in range(draws):
+        ds = [(rng.betavariate(max(post[k][0], 1e-3), max(post[k][1], 1e-3)), k) for k in keys]
+        top = max(d for d, _ in ds)
+        near = [(cost[k] / max(d, 1e-6), k) for d, k in ds if d >= top - near_best]
+        pick = min(near)[1]
+        if not exploit[pick] and (not cap_ok or (gate is not None and rng.random() >= gate)):
+            pick = base_key
+        counts[pick] = counts.get(pick, 0) + 1
+        first = first or pick
+    return first, counts[first] / draws
+
+
 def suggest_arm(state: dict, cfg: dict, task_class: str, family: str, role: str, risk: str | None,
                 tier: int | None, has_check: bool, rng: random.Random) -> dict:
     """{model, effort, explored, propensity, basis} for one task.
@@ -271,8 +331,8 @@ def suggest_arm(state: dict, cfg: dict, task_class: str, family: str, role: str,
     for offline IPS). Acts only when min_arms safe arms each have min_outcomes
     pooled outcomes; otherwise the baseline, and the basis says so."""
     state = _ensure(state or {})
-    base = baseline(cfg, role)
-    arms = safe_arms(cfg, role, risk, tier, has_check)
+    base = risk_baseline(cfg, role, risk, task_class)
+    arms = safe_arms(cfg, role, risk, tier, has_check, task_class)
 
     def answer(arm: tuple[str, str], explored: bool, prop: float, basis: str) -> dict:
         return {"model": arm[0], "effort": arm[1], "explored": explored, "propensity": round(prop, 4), "basis": basis}
@@ -281,32 +341,49 @@ def suggest_arm(state: dict, cfg: dict, task_class: str, family: str, role: str,
         n = state["bandit"]["raw_g"].get(f"{base[0]}/{base[1]}", [0.0, 0.0])[1]
         return answer(base, False, 1.0, f"role default only ({_why_baseline(cfg, risk, tier, has_check)}; "
                                          f"{n:g} outcomes recorded on it)")
-    bc = cfg["bandit"]
+    bc, ex = cfg["bandit"], cfg["explore"]
     keys = [f"{m}/{e}" for m, e in arms]
     base_key = keys[0]
     raw = state["bandit"]["raw_g"]
     pooled = sum(raw.get(k, [0.0, 0.0])[1] for k in keys)
     ready = [k for k in keys if raw.get(k, [0.0, 0.0])[1] >= bc["min_outcomes"]]
+    cap_ok = _budget_ok(state, cfg)
     if len(ready) < bc["min_arms"]:
-        return answer(base, False, 1.0,
-                      f"role default: {len(ready)} of {len(keys)} safe arms have {bc['min_outcomes']}+ outcomes "
-                      f"({pooled:g} pooled); learning needs {bc['min_arms']}")
+        waiting = (f"{len(ready)} of {len(keys)} safe arms have {bc['min_outcomes']}+ outcomes "
+                   f"({pooled:g} pooled); learning needs {bc['min_arms']}")
+        # Cold start: with no data on any cheaper arm the rule above would
+        # keep the default for ever. So a draw may try an arm one step below
+        # the default (cold_max_steps), on a prior borrowed from the
+        # default's own pass rate, and only for a cold_rate share of eligible
+        # items, so a lag before the next consolidation cannot raise it.
+        near = [k for k in keys[1:] if steps(k, base_key) <= ex.get("cold_max_steps", 1)]
+        if not ex.get("cold_start") or not near:
+            return answer(base, False, 1.0, "role default: " + waiting)
+        if not cap_ok:
+            return answer(base, False, 1.0, "role default: " + waiting + "; exploration paused (cap reached)")
+        sb, nb = state["bandit"]["g"].get(base_key, [0.0, 0.0])
+        prior = (sb + 1.0) / (nb + 2.0)
+        cold = [base_key] + near
+        post = {k: posterior(state, cfg, k, task_class, family, prior_g=prior)[:2] for k in cold}
+        # An arm never run has no cost of its own: scale the default's by list
+        # price, so a cheaper arm looks as much cheaper as its price says.
+        seen = state["bandit"]["cost"]
+        cost = {k: expected_cost(state, cfg, k, task_class, family) for k in cold}
+        for k in near:
+            if not any(k in t for t in (seen["g"], seen["f"].get(family, {}), seen["c"].get(task_class, {}))):
+                cost[k] = cost[base_key] * _unit_price(k, cfg) / _unit_price(base_key, cfg)
+        exploit = {k: k == base_key for k in cold}
+        first, prop = _thompson(cold, post, cost, exploit, True, base_key, rng, bc["propensity_draws"], bc["near_best"],
+                                gate=ex.get("cold_rate", ex["max_rate"]))
+        explored = first != base_key
+        basis = "cold start: " + waiting
+        basis += (f"; trying {first}, one step below the default (a failed check escalates to {base_key})" if explored
+                  else f"; drew the default ({len(near)} cheaper arm(s) one step down in the draw)")
+        return answer(_split(first), explored, prop, basis)
     post = {k: posterior(state, cfg, k, task_class, family)[:2] for k in keys}
     cost = {k: expected_cost(state, cfg, k, task_class, family) for k in keys}
     exploit = {k: k == base_key or _exploit_ok(state, cfg, k, base_key, task_class, family) for k in keys}
-    cap_ok = _budget_ok(state, cfg)
-    counts: dict[str, int] = {}
-    first = None
-    for _ in range(bc["propensity_draws"]):
-        draws = [(rng.betavariate(max(post[k][0], 1e-3), max(post[k][1], 1e-3)), k) for k in keys]
-        top = max(d for d, _ in draws)
-        near = [(cost[k] / max(d, 1e-6), k) for d, k in draws if d >= top - bc["near_best"]]
-        pick = min(near)[1]
-        if not exploit[pick] and not cap_ok:
-            pick = base_key
-        counts[pick] = counts.get(pick, 0) + 1
-        first = first or pick
-    prop = counts[first] / bc["propensity_draws"]
+    first, prop = _thompson(keys, post, cost, exploit, cap_ok, base_key, rng, bc["propensity_draws"], bc["near_best"])
     explored = not exploit[first]
     basis = f"Thompson on {pooled:g} outcomes over {len(ready)} arms"
     if explored:
@@ -768,12 +845,16 @@ def _fold_outcome(st: dict, cfg: dict, rid: str, r: dict) -> None:
         keep = bc["cost_decay"]
         for table in (b["cost"]["g"], b["cost"]["f"].setdefault(fam, {}), b["cost"]["c"].setdefault(cls, {})):
             table[arm] = cost if arm not in table else keep * table[arm] + (1.0 - keep) * cost
-    if cost is not None:
+    if cost is not None or arm:
+        # Every outcome with an arm counts toward the exploration rate, even
+        # when its cost is unknown (lead-recorded items often have none);
+        # spend and waste add only what is known.
         eligible = bool(r.get("has_check")) and r.get("risk") in ex["safe_risks"] and isinstance(r.get("tier"), int) \
             and r["tier"] <= ex["max_tier"]
         explored = bool(r.get("explored"))
-        st["window"] = (st["window"] + [[int(eligible), int(explored), cost,
-                                         cost if explored and r.get("passed") is not True else 0.0]])[-ex["window"]:]
+        spent = cost or 0.0
+        st["window"] = (st["window"] + [[int(eligible), int(explored), spent,
+                                         spent if explored and r.get("passed") is not True else 0.0]])[-ex["window"]:]
     # Estimates and drift are about the whole task (lead plus helpers); the
     # arm's cost above is the lead's own usage only.
     task_tokens = _num(r.get("tokens_all")) or tokens

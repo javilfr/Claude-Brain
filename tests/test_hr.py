@@ -550,7 +550,8 @@ class ReviewFindings(Base):
                                 keywords=["map", "repo", "unfamiliar", "entry", "structure"], when="An unfamiliar repo must be mapped before a change.")]
         c.write_jsonl(self.b / "hr" / "rack" / "all.jsonl", rack)
         con = hr.hire("Map this unfamiliar repo structure and entry points", brain_root=self.b, project=self.project(), check="true")
-        self.assertEqual((con["template"], con["base_agent"], con["model"]), ("repo-map", "reviewer", "sonnet"))
+        # The template's high risk counts, and high-risk work runs on Opus (BR1 item 4's safety rule).
+        self.assertEqual((con["template"], con["base_agent"], con["model"]), ("repo-map", "reviewer", "opus"))
         self.assertEqual(con["risk"], "high")
         self.assertTrue(any("role 'wizard'" in e for e in hr.validate_template(tpl("z", role="wizard"), self.schema)))
 

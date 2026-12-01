@@ -471,7 +471,15 @@ def cmd_route(args) -> int:
     proj = c.resolve_project(args.project)
     manifest = c.load_manifest(proj) if proj and c.is_managed(proj) else {}
     res = classify(args.request, manifest)
-    role = lead_role(res)
+    if args.cls:
+        res["task_class"] = args.cls
+    if args.item:
+        # One bounded item of a larger plan, run by its own builder session:
+        # never more than size 2, and the session runs as a lead of its own.
+        res["tier"] = min(max(res["tier"], 1), 2)
+        if res["task_class"] == "answer" and not args.cls:
+            res["task_class"] = DEFAULT_CLASS.get(res["family"], "software.feature")
+    role = args.role or ("lead" if args.item else lead_role(res))
     sug = suggest(res["task_class"], role, res["family"], args.risk, res["tier"], args.check, seed=args.seed)
     res.update(role=role, **sug)
     if args.json:
@@ -480,6 +488,10 @@ def cmd_route(args) -> int:
     kind = f"exploration, p={sug['propensity']}" if sug["explored"] else "not an exploration"
     print(f"size {TIER_NAMES[res['tier']]} | {res['family']} | {res['task_class']} | {role}: {sug['model']} {sug['effort']}")
     print(f"why: {res['reason']}; model basis: {sug['basis']}; {kind}")
+    if args.item:
+        print(f"when it is accepted: brain learn outcome --class {res['task_class']} --model {sug['model']} "
+              f"--effort {sug['effort']}" + (f" --explored --propensity {sug['propensity']}" if sug["explored"] else "")
+              + " --session <id> --item <name> --check --returned N")
     return 0
 
 
@@ -487,9 +499,12 @@ def register(sub) -> None:
     p = sub.add_parser("route", help="size a request and suggest the lead model and effort")
     p.add_argument("request")
     p.add_argument("--seed", type=int, help="seed for the Thompson draw (reproducible)")
-    p.add_argument("--risk", choices=("trivial", "standard", "high"), default="standard",
+    p.add_argument("--risk", choices=("trivial", "standard", "high", "one-way-door"), default="standard",
                    help="high (release, security, migration, data deletion) never tries a cheaper model")
     p.add_argument("--check", action="store_true", help="the task has a verifying check (needed to try a cheaper model)")
+    p.add_argument("--item", action="store_true", help="one bounded item for a builder session: size at most 2, role lead")
+    p.add_argument("--role", help="role whose default is the baseline (lead, builder, reviewer, ...)")
+    p.add_argument("--class", dest="cls", help="task class, when the request's words do not say it (e.g. software.bugfix)")
     p.add_argument("--json", action="store_true")
     c.add_project_arg(p)
     p.set_defaults(func=cmd_route)

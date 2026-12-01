@@ -18,6 +18,7 @@ Process overhead targets (design goals until the ledger measures them): zero pro
 - Sizes 0 and 1 skip the plan and the digest. Review depth follows risk (brain-verify), not size.
 - Moving up a size mid-task is allowed and logged with a reason; so is moving down.
 - `BRAIN route "<request>"` gives a scripted first guess at size, family, and the lead's model and effort, from rules and logged outcomes. You make the final call; the script exists so the guess is consistent and measurable. Helper tiers come from the agent files.
+- Per bounded builder item: `BRAIN route "<item>" --item --check [--class C]` gives the model and effort by the router's draw (one step below the default at most, about 1 item in 4 or fewer, never for high-risk, one-way-door, review or security work); start the builder on it, and on acceptance run the printed `BRAIN learn outcome ...` line, which keeps `--explored --propensity` for the off-policy check.
 - Size 3 runs items in parallel only when they are independent, bulky and checkable, and only once the plan is written.
 - Helper cap: four at once by default. Twenty parallel agents once hit the rate limit and produced nothing; ten exhausted a usage window twice. Go above four only when the owner asks and the work is truly independent.
 

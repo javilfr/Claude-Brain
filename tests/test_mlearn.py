@@ -218,6 +218,7 @@ class Bandit(unittest.TestCase):
 
     def test_I16_fewer_than_8_outcomes_on_two_arms_returns_default(self):
         c_ = two_arm_cfg()
+        c_["explore"]["cold_start"] = False  # the gate itself; the cold start is tested in ColdStart
         st, _ = seeded_state(c_, p_cheap=1.0, p_base=0.2, n=7)
         for seed in range(30):
             s = m.suggest_arm(st, c_, CLS, FAM, "lead", "standard", 1, True, random.Random(seed))
@@ -651,3 +652,71 @@ class TestHelpers:
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ColdStart(unittest.TestCase):
+    """BR1 item 4: before any cheaper arm has data, exploration starts one
+    step below the default, at a bounded rate, with an honest propensity, and
+    never where the safety rules forbid it."""
+
+    def setUp(self):
+        self.c_ = cfg()  # the real arms: haiku/low .. fable/high
+        rec = Rec("base")
+        self.st = m.fold(m.empty_state(), [rec.outcome("opus", True) for _ in range(40)], self.c_)
+
+    def picks(self, n=400, **kw):
+        args = dict(task_class=CLS, family=FAM, role="lead", risk="standard", tier=2, has_check=True)
+        args.update(kw)
+        r = random.Random(7)
+        return [m.suggest_arm(self.st, self.c_, args["task_class"], args["family"], args["role"], args["risk"],
+                              args["tier"], args["has_check"], r) for _ in range(n)]
+
+    def test_tries_only_one_step_down_at_a_bounded_rate(self):
+        got = self.picks()
+        arms = {f"{s['model']}/{s['effort']}" for s in got}
+        self.assertLessEqual(arms, {"opus/medium", "opus/low", "sonnet/medium"})
+        share = sum(s["explored"] for s in got) / len(got)
+        self.assertGreater(share, 0.05)
+        self.assertLessEqual(share, self.c_["explore"]["cold_rate"] + 0.05)
+        ex = next(s for s in got if s["explored"])
+        self.assertIn("cold start", ex["basis"])
+        self.assertTrue(0 < ex["propensity"] <= self.c_["explore"]["cold_rate"] + 0.05)
+
+    def test_propensity_matches_the_choice_frequency(self):
+        probs = m.arm_probabilities(self.st, self.c_, CLS, FAM, "lead", "standard", 2, True, random.Random(3), draws=600)
+        got = self.picks(n=1)[0]
+        self.assertAlmostEqual(got["propensity"], probs[f"{got['model']}/{got['effort']}"], delta=0.1)
+
+    def test_safety_rules_hold_in_the_cold_start(self):
+        for s in self.picks(n=200, risk="one-way-door") + self.picks(n=200, risk="high"):
+            self.assertEqual((s["model"], s["explored"]), ("opus", False))
+        for s in self.picks(n=200, has_check=False) + self.picks(n=200, tier=3):
+            self.assertFalse(s["explored"])
+        for s in self.picks(n=300, task_class="software.security-audit") + self.picks(n=300, role="reviewer"):
+            self.assertNotEqual(s["effort"], "low")
+
+    def test_high_risk_runs_on_opus_even_for_a_cheaper_role(self):
+        self.assertEqual(m.risk_baseline(self.c_, "builder", "high"), ("opus", "medium"))
+        self.assertEqual(m.risk_baseline(self.c_, "builder", "standard"), ("sonnet", "medium"))
+        self.assertEqual(m.risk_baseline(self.c_, "scout", "standard", "code.review"), ("haiku", "medium"))
+
+    def test_the_rate_cap_counts_outcomes_without_a_cost(self):
+        rec = Rec("x")
+        rows = [rec.outcome("opus", True, tokens=None, tier=2) for _ in range(10)]
+        rows += [rec.outcome("sonnet", True, tokens=None, tier=2, explored=True) for _ in range(6)]
+        st = m.fold(m.empty_state(), rows, self.c_)
+        self.assertEqual(len(st["window"]), 16)
+        self.assertFalse(m._budget_ok(st, self.c_))  # 6 of 16 explored: over 25 %
+        s = m.suggest_arm(st, self.c_, CLS, FAM, "lead", "standard", 2, True, random.Random(0))
+        self.assertFalse(s["explored"])
+        self.assertIn("cap reached", s["basis"])
+
+    def test_off_policy_check_reads_the_logged_propensity(self):
+        rec = Rec("y")
+        rows = [rec.outcome("opus", True) for _ in range(20)]
+        rows += [rec.outcome("sonnet", True, explored=True, propensity=0.2) for _ in range(5)]
+        st = m.fold(m.empty_state(), rows, self.c_)
+        self.assertIn(0.2, {r[5] for r in st["log"]})
+        off = m.offline_check(st, self.c_)
+        self.assertEqual(off["n"], 25)
+        self.assertIsNotNone(off["value"])
