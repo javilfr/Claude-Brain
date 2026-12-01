@@ -476,6 +476,43 @@ class GateTests(Base):
         self.assertFalse(ok)
         self.assertIn("work has changed", " ".join(why))
 
+    def test_declared_environment_failures_are_named_not_hidden(self):
+        g = {"id": "full", "env_failures": [{"test": "test_sfx_licenses", "reason": "proxy refuses Xeno-canto"}]}
+        out = "shard 1: FAIL test_sfx_licenses.gd test_self_test\nTESTS 3700 passed, 1 failed (in 2 shards)\n"
+        j = gate.judge_env(out, 1, g)
+        self.assertTrue(j["env_only"])
+        self.assertEqual(j["env"], [{"test": "test_sfx_licenses", "reason": "proxy refuses Xeno-canto"}])
+        # another failing test, a count that does not match, a timeout, no count: never excused
+        self.assertFalse(gate.judge_env(out.replace("1 failed", "2 failed"), 1, g)["env_only"])
+        self.assertFalse(gate.judge_env(out + "shard 2: FAIL test_detail.gd test_x\nTESTS 1 passed, 2 failed\n", 1, g)["env_only"])
+        self.assertFalse(gate.judge_env(out, 124, g)["env_only"])
+        self.assertFalse(gate.judge_env("shard 1: FAIL test_sfx_licenses.gd t\nshard 2: no TESTS line\n", 1, g)["env_only"])
+        self.assertFalse(gate.judge_env(out, 1, {"id": "full"})["env_only"])
+        # a name is matched whole, not as any prefix
+        self.assertFalse(gate.judge_env(out.replace("test_sfx_licenses.gd", "test_sfx_licenses_more.gd"), 1, g)["env_only"])
+        self.assertEqual(gate.env_declared({"id": "x", "env_failures": [{"test": "a"}]})[0], [])
+        self.assertIn("reason", gate.env_declared({"id": "x", "env_failures": [{"test": "a"}]})[1])
+
+    def test_env_only_run_is_recorded_and_still_blocks_release(self):
+        p = self.project()
+        m = c.load_manifest(p)
+        m["gates"] = [{"id": "full", "kind": "command", "timeout": 60,
+                       "command": "echo 'FAIL test_net.gd test_fetch'; echo 'TESTS 5 passed, 1 failed'; exit 1",
+                       "env_failures": [{"test": "test_net", "reason": "host refused by the proxy"}]}]
+        c.write_json(p / ".brain" / "project.json", m)
+        commit_all(p)
+        worst, results = gate.run_gates(p)
+        self.assertEqual(worst, 1)
+        rec = c.read_jsonl(gate.gates_path(p))[-1]
+        self.assertEqual((rec["exit"], rec["env_only"]), (1, True))
+        self.assertEqual(rec["env_failures"][0]["reason"], "host refused by the proxy")
+        ok, why = gate.green_at_head(p)
+        self.assertFalse(ok)
+        self.assertIn("declared environment failures", why[0])
+        from engine import ledger
+        rows = ledger._gate_rows(p, rec["session"])
+        self.assertEqual(rows[-1]["exit_code"], 0)  # the work's own pass, for learning
+
     def test_release_pushes_fast_forward_only_and_never_forces(self):
         p = self.project()
         remote = self.setup_remote(p)

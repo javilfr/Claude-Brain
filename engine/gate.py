@@ -139,6 +139,57 @@ def diff_detectors(project: Path, base: str | None = None) -> list[str]:
     return out
 
 
+# A gate may declare tests that fail only in this environment (a host the
+# proxy refuses, a device the container lacks): ``env_failures`` is a list of
+# {"test", "reason"}. A red run whose every failing test is declared is
+# recorded as ``env_only`` with the names and reasons, never hidden: the exit
+# code stays as it was, so release still needs a real exit 0 (I-12), while
+# the learning statistics count the run as the work's own pass.
+FAIL_LINE = r"^(?:shard \d+: )?FAIL (.+?)\s*$"
+FAILED_COUNT = r"TESTS \d+ passed, (\d+) failed"
+
+
+def env_declared(g: dict) -> tuple[list[dict], str]:
+    """The gate's declared environment-only failures, or an error line when
+    the declaration is malformed (each needs a test name and a reason)."""
+    raw = g.get("env_failures")
+    if raw is None:
+        return [], ""
+    if not isinstance(raw, list):
+        return [], f"gate {g.get('id')}: env_failures must be a list of {{test, reason}}"
+    out = []
+    for e in raw:
+        if not isinstance(e, dict) or not str(e.get("test") or "").strip() or not str(e.get("reason") or "").strip():
+            return [], f"gate {g.get('id')}: every env_failures entry needs a test name and a reason"
+        out.append({"test": str(e["test"]).strip(), "reason": str(e["reason"]).strip()})
+    return out, ""
+
+
+def judge_env(output: str, code: int | None, g: dict) -> dict:
+    """{failed, env, env_only} for one gate run. ``env_only`` needs a red exit
+    that is not a timeout, at least one parsed failing test, every failing
+    test declared (prefix match on the name after FAIL), and the run's own
+    failed count equal to the failing lines parsed, so a crash or a stopped
+    shard (no count, or more failures than lines) is never excused."""
+    declared, _err = env_declared(g)
+    try:
+        line_re = re.compile(str(g.get("fail_line") or FAIL_LINE), re.M)
+        count_re = re.compile(str(g.get("failed_count") or FAILED_COUNT))
+    except re.error:
+        return {"failed": [], "env": [], "env_only": False}
+    failed = [m.group(1).strip() for m in line_re.finditer(output or "")]
+    env = []
+    for f in failed:
+        hit = next((d for d in declared if f == d["test"] or f.startswith(d["test"] + " ") or f.startswith(d["test"] + ".")), None)
+        if hit and hit not in env:
+            env.append(hit)
+    counts = count_re.findall(output or "")
+    total = int(counts[-1]) if counts else None
+    covered = all(any(f == d["test"] or f.startswith(d["test"] + " ") or f.startswith(d["test"] + ".") for d in declared) for f in failed)
+    env_only = bool(declared) and code not in (0, None, 124) and bool(failed) and covered and total == len(failed)
+    return {"failed": failed[:50], "env": env if env_only else [], "env_only": env_only}
+
+
 def run_gates(project: Path, only: str | None = None) -> tuple[int, list[dict]]:
     m = c.load_manifest(project)
     results = []
@@ -155,7 +206,9 @@ def run_gates(project: Path, only: str | None = None) -> tuple[int, list[dict]]:
             rec["exit"] = None
             rec["note"] = "no command set in .brain/project.json yet"
         else:
-            r = run_filtered(g["command"], project, project)
+            limit = g.get("timeout") if isinstance(g.get("timeout"), (int, float)) and not isinstance(g.get("timeout"), bool) \
+                and g.get("timeout") > 0 else None
+            r = run_filtered(g["command"], project, project, timeout=limit)
             log = Path(r["log"])
             try:  # relative, so the record means the same on another machine
                 log_ref = str(log.relative_to(Path(project)))
@@ -163,6 +216,12 @@ def run_gates(project: Path, only: str | None = None) -> tuple[int, list[dict]]:
                 log_ref = log.name
             rec.update({"command": g["command"], "exit": r["exit"], "seconds": r["seconds"], "log": log_ref})
             rec["_digest"] = r
+            if r["exit"] != 0 and g.get("env_failures") is not None:
+                j = judge_env(c.read_text(log), r["exit"], g)
+                rec["failed_tests"] = j["failed"]
+                if j["env_only"]:
+                    rec["env_only"] = True
+                    rec["env_failures"] = j["env"]
             worst = worst or r["exit"]
         results.append(rec)
         c.append_jsonl(gates_path(project), {k: v for k, v in rec.items() if not k.startswith("_")})
@@ -187,6 +246,10 @@ def green_at_head(project: Path) -> tuple[bool, list[str]]:
         rec = latest.get(g["id"])
         if not rec:
             why.append(f"gate {g['id']} has never run")
+        elif rec.get("exit") != 0 and rec.get("env_only"):
+            names = ", ".join(f"{e['test']} ({e['reason']})" for e in rec.get("env_failures") or [])
+            why.append(f"gate {g['id']} failed only on declared environment failures: {names}; "
+                       "release needs a real exit 0, so run it where those pass")
         elif rec.get("exit") != 0:
             why.append(f"gate {g['id']} last exited {rec.get('exit')}")
         elif not same_work(project, rec.get("commit", ""), head):
@@ -289,6 +352,10 @@ def cmd_gate(args) -> int:
         else:
             print(f"gate {rec['gate']}: ", end="")
             print_digest(rec["command"], rec["_digest"])
+            if rec.get("env_only"):
+                print("  only declared environment failures: " +
+                      "; ".join(f"{e['test']} ({e['reason']})" for e in rec["env_failures"]) +
+                      " (counted as the work's pass for learning; release still needs exit 0)")
     for d in diff_detectors(project):
         print("check this before calling it done:", d)
     if any(r.get("dirty") for r in results if r["exit"] == 0):

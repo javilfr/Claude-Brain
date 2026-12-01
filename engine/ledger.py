@@ -234,6 +234,10 @@ def _gate_rows(project: Path, sid: str) -> list[dict]:
         code = next((r[k] for k in ("exit_code", "exit", "code") if isinstance(r.get(k), int)), None)
         if code is None:
             continue
+        if code != 0 and r.get("env_only") is True:
+            # Red only on tests the gate declares environment-only (gate.judge_env):
+            # the work itself passed, and the record keeps the names and reasons.
+            code = 0
         out.append({"gate": str(r.get("gate") or r.get("id") or "gate"), "exit_code": code, "at": str(r.get("at", "")),
                     "commit": str(r.get("commit") or "")})
     return out
