@@ -105,3 +105,14 @@ One section per applied delta, written by `brain learn apply`.
 - 1 ledger row(s) recorded
 - 3 record(s) folded into the learning statistics
 - 2 inbox file(s) consolidated
+
+## 2026-12-01 d-20261201-065522e4b2
+
+- 1 ledger row(s) recorded
+- 80 record(s) folded into the learning statistics
+- 14 inbox file(s) consolidated
+
+## 2026-12-01 d-20261201-5cb2e31e85
+
+- 3 record(s) folded into the learning statistics
+- 1 inbox file(s) consolidated

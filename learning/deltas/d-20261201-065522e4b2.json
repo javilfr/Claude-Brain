@@ -1,0 +1,2404 @@
+{
+  "at": "2026-12-01T06:01:43Z",
+  "id": "d-20261201-065522e4b2",
+  "ops": [
+    {
+      "op": "ML_FOLD",
+      "records": [
+        {
+          "at": "2026-11-29T12:42:50Z",
+          "effort": "medium",
+          "est_minutes": 45.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "2b7fa787c177c162",
+          "item": "e02166bc3684",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQRUuxzMCKZPsRJyARb",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T12:57:05Z",
+          "effort": "medium",
+          "est_minutes": 45.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "5fd8fdb62a8b468e",
+          "item": "747b93797b87",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQRUuxzMCKZPsRJyARb",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T13:30:06Z",
+          "effort": "medium",
+          "est_minutes": 45.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "cd5dcf323554be1f",
+          "item": "366479fbcec4",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQRUuxzMCKZPsRJyARb",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T14:19:40Z",
+          "effort": "medium",
+          "est_minutes": 45.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "b68083ee48870634",
+          "item": "fe1d03c05cc2",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQRUuxzMCKZPsRJyARb",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T14:48:07Z",
+          "effort": "medium",
+          "est_minutes": 90.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "00152cf615ad35d1",
+          "item": "c34c6e433adc",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQRUuxzMCKZPsRJyARb",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T14:58:47Z",
+          "effort": "medium",
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "601a3a277eaaedc3",
+          "item": "5de033012485",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQRUuxzMCKZPsRJyARb",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T15:11:06Z",
+          "effort": "medium",
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "a1b5e365fd028988",
+          "item": "a7807c395676",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQRUuxzMCKZPsRJyARb",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T16:35:22Z",
+          "effort": "medium",
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "fbc84eed87eff0ba",
+          "item": "8724b061c7e7",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQRUuxzMCKZPsRJyARb",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T17:06:25Z",
+          "effort": "medium",
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "beddf1b6b007af41",
+          "item": "a1a54b85d324",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQRUuxzMCKZPsRJyARb",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.perf",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T02:16:29Z",
+          "effort": "medium",
+          "est_minutes": 180.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "020fe4b0c95caee5",
+          "item": "1d1ae2e92d42",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQS4RMGfWu3xQ1xx4Gk",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T02:36:38Z",
+          "effort": "medium",
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "37e3ce37dd2a33cb",
+          "item": "a99c3d9db907",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQS4RMGfWu3xQ1xx4Gk",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T02:54:44Z",
+          "effort": "medium",
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "3dc875328f8fb0db",
+          "item": "80db5ecfa43f",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQS4RMGfWu3xQ1xx4Gk",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T03:19:28Z",
+          "effort": "medium",
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "f0446d13e188f6e1",
+          "item": "a18b1da223a0",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQS4RMGfWu3xQ1xx4Gk",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T05:55:17Z",
+          "effort": "medium",
+          "est_minutes": 120.0,
+          "evidence": [
+            "lead:accepted after 1 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": false,
+          "has_check": true,
+          "id": "c2333fb062434855",
+          "item": "9742333ef33c",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 1,
+          "risk": "standard",
+          "session": "session_0146yTQS4RMGfWu3xQ1xx4Gk",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T09:17:51Z",
+          "effort": "medium",
+          "est_minutes": 45.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "8e9bc7cc6e241c54",
+          "item": "0df2e16e21a2",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQS4RMGfWu3xQ1xx4Gk",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T09:21:10Z",
+          "effort": "medium",
+          "est_minutes": 45.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "35309002bc99732c",
+          "item": "d32ec2109a6e",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQS4RMGfWu3xQ1xx4Gk",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T09:48:42Z",
+          "effort": "medium",
+          "est_minutes": 45.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "12140c199e14ef58",
+          "item": "0aa05da20bdb",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQS4RMGfWu3xQ1xx4Gk",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T10:53:25Z",
+          "effort": "medium",
+          "est_minutes": 45.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "cf6c05da1c4278ca",
+          "item": "a42e03e62efe",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQS4RMGfWu3xQ1xx4Gk",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T13:39:10Z",
+          "effort": "medium",
+          "est_minutes": 45.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "6c7006e0f950269d",
+          "item": "66413f6d620c",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQS4RMGfWu3xQ1xx4Gk",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T15:52:19Z",
+          "effort": "medium",
+          "est_minutes": 45.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "58833fab9ddf8811",
+          "item": "c6b6111dbf60",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQS4RMGfWu3xQ1xx4Gk",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T20:35:49Z",
+          "effort": "medium",
+          "est_minutes": 45.0,
+          "evidence": [
+            "lead:accepted after 2 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": false,
+          "has_check": true,
+          "id": "bcabae3c1e961937",
+          "item": "f74e91873415",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 2,
+          "risk": "standard",
+          "session": "session_0146yTQS4RMGfWu3xQ1xx4Gk",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T02:26:49Z",
+          "effort": "high",
+          "est_minutes": 240.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "17daa772857708da",
+          "item": "1f1f6f7a5354",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQS8mnYhGK9JR2n1Eya",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "knowledge.research",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T02:37:13Z",
+          "effort": "medium",
+          "est_minutes": 120.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "dfb363873fbaec8c",
+          "item": "9442cb978fbb",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQS8mnYhGK9JR2n1Eya",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T04:43:47Z",
+          "effort": "high",
+          "est_minutes": 180.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "087a1771bce6ab98",
+          "item": "19a32ffebc8f",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQS8mnYhGK9JR2n1Eya",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T02:22:23Z",
+          "effort": "medium",
+          "est_minutes": 45.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "33d49ab9bbdccacd",
+          "item": "111383814e8a",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQSD8yJMWVX7yJhSkKZ",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T02:28:48Z",
+          "effort": "medium",
+          "est_minutes": 45.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "fc441bd89516c12c",
+          "item": "5d954a94b83e",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQSD8yJMWVX7yJhSkKZ",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T17:50:36Z",
+          "effort": "high",
+          "est_minutes": 180.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "04f343e8b6087762",
+          "item": "dbcb6fc74a76",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQSHrEjZqvVxTagXUKH",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "knowledge.research",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T18:17:23Z",
+          "effort": "medium",
+          "est_minutes": 240.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "ea1359e872aab62e",
+          "item": "27253b0fdb13",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQSHrEjZqvVxTagXUKH",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T18:51:18Z",
+          "effort": "medium",
+          "est_minutes": 240.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "0d6fd89fb32e8987",
+          "item": "b35862b4b9c6",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQSHrEjZqvVxTagXUKH",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T20:09:38Z",
+          "effort": "medium",
+          "est_minutes": 180.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "6b4da97ec14b32d0",
+          "item": "03b47ebb38d4",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQSHrEjZqvVxTagXUKH",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T20:58:29Z",
+          "effort": "medium",
+          "est_minutes": 120.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "8414d43e876b9024",
+          "item": "64065d77724d",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQSHrEjZqvVxTagXUKH",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T22:33:36Z",
+          "effort": "medium",
+          "est_minutes": 240.0,
+          "evidence": [
+            "lead:accepted after 1 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": false,
+          "has_check": true,
+          "id": "6c0651827429c118",
+          "item": "45489a2e0d5d",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 1,
+          "risk": "standard",
+          "session": "session_0146yTQSHrEjZqvVxTagXUKH",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T23:53:18Z",
+          "effort": "medium",
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "57e9510f30f65bc0",
+          "item": "d787698b1fd9",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQSHrEjZqvVxTagXUKH",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.release",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T04:54:09Z",
+          "effort": "high",
+          "est_minutes": 180.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "88608f0b05b28591",
+          "item": "ac8bec749108",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQSc8qLr3fdkv4sHRv9",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "knowledge.research",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T00:28:30Z",
+          "effort": "high",
+          "est_minutes": 180.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "24a92166e1991fd4",
+          "item": "e2f1049506eb",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQSxL1ui3NQEGEJfCUF",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "knowledge.research",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T00:55:24Z",
+          "effort": "medium",
+          "est_minutes": 240.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "f3bc73551211b48a",
+          "item": "bf9162b755d9",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQSxL1ui3NQEGEJfCUF",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T01:44:33Z",
+          "effort": "medium",
+          "est_minutes": 180.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "e4a4b377ddd7987b",
+          "item": "8fbaf8af2f4d",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQSxL1ui3NQEGEJfCUF",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T02:03:19Z",
+          "effort": "medium",
+          "est_minutes": 180.0,
+          "evidence": [
+            "lead:accepted after 1 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": false,
+          "has_check": true,
+          "id": "01b32f11cff93daf",
+          "item": "ce51f1705932",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 1,
+          "risk": "standard",
+          "session": "session_0146yTQSxL1ui3NQEGEJfCUF",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T03:05:05Z",
+          "effort": "medium",
+          "est_minutes": 180.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "577562824577f3de",
+          "item": "8b23b8690b9e",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQSxL1ui3NQEGEJfCUF",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T03:25:24Z",
+          "effort": "medium",
+          "est_minutes": 240.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "022248e86c0725c8",
+          "item": "9a70a6cb6d8f",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQSxL1ui3NQEGEJfCUF",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T05:23:11Z",
+          "effort": "medium",
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "24d6ed072813986c",
+          "item": "f28a8ff11761",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQSxL1ui3NQEGEJfCUF",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.release",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T18:53:07Z",
+          "effort": "high",
+          "est_minutes": 240.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "1bf33ae3332ba92e",
+          "item": "4745c94e9393",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQTx1wPnMmmZd5Nt94u",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.perf",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T19:14:06Z",
+          "effort": "medium",
+          "est_minutes": 120.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "04179cfa686c6208",
+          "item": "be2f08ab0b1f",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQTx1wPnMmmZd5Nt94u",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.perf",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T19:39:06Z",
+          "effort": "medium",
+          "est_minutes": 120.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "02146d18a51116d3",
+          "item": "7aaffa553564",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQTx1wPnMmmZd5Nt94u",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.perf",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T19:56:48Z",
+          "effort": "medium",
+          "est_minutes": 60.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "a56c42de71b28a70",
+          "item": "9a8462932058",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQTx1wPnMmmZd5Nt94u",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.perf",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T21:06:37Z",
+          "effort": "medium",
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "b9f40c3911685a34",
+          "item": "f2c68e48d422",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQTx1wPnMmmZd5Nt94u",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.release",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T18:50:36Z",
+          "effort": "medium",
+          "est_minutes": 120.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "569b1291c0a66bdd",
+          "item": "729e1409858a",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQU7afQK5jEyZpNLvLF",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T19:35:15Z",
+          "effort": "medium",
+          "est_minutes": 120.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "1c3537ad8fb8dec6",
+          "item": "a77d9269baf2",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQU7afQK5jEyZpNLvLF",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T20:08:27Z",
+          "effort": "medium",
+          "est_minutes": 180.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "26d3192c3147fd61",
+          "item": "cd3f7944ef29",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQU7afQK5jEyZpNLvLF",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T21:20:55Z",
+          "effort": "medium",
+          "est_minutes": 120.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "21a45b6110278b47",
+          "item": "69cdca75eaae",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQU7afQK5jEyZpNLvLF",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T02:20:34Z",
+          "effort": "medium",
+          "est_minutes": 180.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "62919bb120ebf6aa",
+          "item": "f1d310d0f803",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQU7afQK5jEyZpNLvLF",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T03:05:31Z",
+          "effort": "medium",
+          "est_minutes": 60.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "5c336048ab890bc2",
+          "item": "3d6b94ba4e6d",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQU7afQK5jEyZpNLvLF",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.bugfix",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T10:30:48Z",
+          "effort": "medium",
+          "est_minutes": 120.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "da305a9fa80bc360",
+          "item": "a7437a7ec7cb",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVAaH6bjzrwgLAe1zR",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T10:48:18Z",
+          "effort": "medium",
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "f6dd15bc356492a2",
+          "item": "5e20af2b8cca",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVAaH6bjzrwgLAe1zR",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T11:29:24Z",
+          "effort": "medium",
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "463bb22adea2e28b",
+          "item": "457666cc25f0",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVAaH6bjzrwgLAe1zR",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T11:35:35Z",
+          "effort": "medium",
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "3f0936af49dac3d0",
+          "item": "9883b0b2e48a",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVAaH6bjzrwgLAe1zR",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-29T11:48:05Z",
+          "effort": "medium",
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "35bac45a556d39ca",
+          "item": "1609547a7669",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVAaH6bjzrwgLAe1zR",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T01:51:40Z",
+          "effort": "medium",
+          "est_minutes": 180.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "efeefc3c43afe07c",
+          "item": "bc424b8c4f18",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVYb6HqsWW4r1YUMK9",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T02:07:58Z",
+          "effort": "medium",
+          "est_minutes": 120.0,
+          "evidence": [
+            "lead:accepted after 1 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": false,
+          "has_check": true,
+          "id": "979b21ad66b37cb8",
+          "item": "5398acfe3ba0",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 1,
+          "risk": "standard",
+          "session": "session_0146yTQVYb6HqsWW4r1YUMK9",
+          "source": [
+            "merge-commit",
+            "stream-progress",
+            "lead-message"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T02:53:56Z",
+          "effort": "medium",
+          "est_minutes": 240.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "16d7d38605ca7d64",
+          "item": "9a3ccad75027",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVYb6HqsWW4r1YUMK9",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T03:06:27Z",
+          "effort": "medium",
+          "est_minutes": 120.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "fcdd509a7fb939c9",
+          "item": "5877b763e67d",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVYb6HqsWW4r1YUMK9",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T03:09:59Z",
+          "effort": "medium",
+          "est_minutes": 240.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "42eed325da3c36e1",
+          "item": "5caf7185a220",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVYb6HqsWW4r1YUMK9",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T03:11:48Z",
+          "effort": "medium",
+          "est_minutes": 120.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "b07237c390398b21",
+          "item": "561bf0abaaf8",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVYb6HqsWW4r1YUMK9",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T05:36:03Z",
+          "effort": "medium",
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "9bc24159e9e42aae",
+          "item": "e80ca1ce7e84",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVYb6HqsWW4r1YUMK9",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.release",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T17:59:59Z",
+          "effort": "medium",
+          "est_minutes": 120.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "574b8547c64fc089",
+          "item": "e4f891f91d80",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVc4CsnB9GacLRHgdu",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T18:05:58Z",
+          "effort": "medium",
+          "est_minutes": 180.0,
+          "evidence": [
+            "lead:accepted after 2 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": false,
+          "has_check": true,
+          "id": "73e9c70b1124ef2a",
+          "item": "4773b8c61f20",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 2,
+          "risk": "standard",
+          "session": "session_0146yTQVc4CsnB9GacLRHgdu",
+          "source": [
+            "merge-commit",
+            "stream-progress",
+            "lead-message"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T19:27:26Z",
+          "effort": "medium",
+          "est_minutes": 180.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "a896b35d15760a84",
+          "item": "7860d3124f7c",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVc4CsnB9GacLRHgdu",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T20:22:59Z",
+          "effort": "medium",
+          "est_minutes": 180.0,
+          "evidence": [
+            "lead:accepted after 2 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": false,
+          "has_check": true,
+          "id": "62f7a7162285a84f",
+          "item": "12ef72bec102",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 2,
+          "risk": "standard",
+          "session": "session_0146yTQVc4CsnB9GacLRHgdu",
+          "source": [
+            "merge-commit",
+            "stream-progress",
+            "lead-message"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T20:52:45Z",
+          "effort": "medium",
+          "est_minutes": 120.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "576a16cf28c21fcd",
+          "item": "ea7d1b6ca601",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVc4CsnB9GacLRHgdu",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T21:52:37Z",
+          "effort": "medium",
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "cc9368da6b05ef51",
+          "item": "779b9f6cc160",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVc4CsnB9GacLRHgdu",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.release",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T22:27:41Z",
+          "effort": "medium",
+          "est_minutes": 120.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "281a3dd31eb814e0",
+          "item": "4d6b9ba45ebd",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVc4CsnB9GacLRHgdu",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "knowledge.research",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T22:49:11Z",
+          "effort": "medium",
+          "est_minutes": 240.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "0566c6ce1ff56d4a",
+          "item": "8166024c2866",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVc4CsnB9GacLRHgdu",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T23:08:50Z",
+          "effort": "medium",
+          "est_minutes": 180.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "587c239555c424bd",
+          "item": "0891d005a46f",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVc4CsnB9GacLRHgdu",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-30T23:40:31Z",
+          "effort": "medium",
+          "est_minutes": 300.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "76feadc2bae72001",
+          "item": "f649494ae125",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVc4CsnB9GacLRHgdu",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T00:24:51Z",
+          "effort": "medium",
+          "est_minutes": 300.0,
+          "evidence": [
+            "lead:accepted after 1 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": false,
+          "has_check": true,
+          "id": "6501c0f3fedbe3a6",
+          "item": "af444df2d103",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 1,
+          "risk": "standard",
+          "session": "session_0146yTQVc4CsnB9GacLRHgdu",
+          "source": [
+            "merge-commit",
+            "stream-progress",
+            "lead-message"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T01:28:01Z",
+          "effort": "medium",
+          "est_minutes": 180.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "0c7ce45ae0a0e45f",
+          "item": "98d1bbdbce27",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVc4CsnB9GacLRHgdu",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-12-01T03:50:20Z",
+          "effort": "medium",
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "1a8530a943f61542",
+          "item": "24c2dd0d5243",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_0146yTQVc4CsnB9GacLRHgdu",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.release",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-28T21:12:54Z",
+          "effort": "medium",
+          "est_minutes": 60.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": false,
+          "id": "66f3ab7c67f42a94",
+          "item": "861972a3a6b7",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_01HyrAYYmoavMvJ7DxSXpM69",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "knowledge.research",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-28T21:24:59Z",
+          "effort": "medium",
+          "est_minutes": 45.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "8c2c42392b428a76",
+          "item": "2ae19d8e84d5",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_01HyrAYYmoavMvJ7DxSXpM69",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        },
+        {
+          "at": "2026-11-28T21:54:29Z",
+          "effort": "medium",
+          "est_minutes": 45.0,
+          "evidence": [
+            "lead:accepted after 0 return(s)"
+          ],
+          "explored": false,
+          "family": "software",
+          "first_pass": true,
+          "has_check": true,
+          "id": "177b690e2817f065",
+          "item": "0a4497394222",
+          "kind": "outcome",
+          "model": "opus",
+          "passed": true,
+          "propensity": 1.0,
+          "recorded_by": "lead",
+          "rework": 0,
+          "risk": "standard",
+          "session": "session_01HyrAYYmoavMvJ7DxSXpM69",
+          "source": [
+            "merge-commit",
+            "stream-progress"
+          ],
+          "task_class": "software.feature",
+          "tier": 2,
+          "usage": "unknown"
+        }
+      ]
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-01T06:00:13Z",
+        "cache_read_share": 0.9882,
+        "classes": [
+          "software.feature"
+        ],
+        "family": "",
+        "helpers": 0,
+        "id": "74b25e4c9476bc96",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 30278334,
+            "cache_write": 361687,
+            "cost": 11.063807,
+            "in": 231,
+            "out": 105686
+          }
+        },
+        "outcome": "ok",
+        "session": "10cd5a81-f047-590e-9a8e-910be771b26c",
+        "task_class": "software.feature",
+        "tier": 2,
+        "wall_minutes": 23.1
+      }
+    },
+    {
+      "file": "learning/inbox/2026-12-01-10cd5a81-f047-590e-9a8e-910be771b26c.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-01-session_0146yTQRUuxzMCKZPsRJyARb.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-01-session_0146yTQS4RMGfWu3xQ1xx4Gk.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-01-session_0146yTQS8mnYhGK9JR2n1Eya.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-01-session_0146yTQSD8yJMWVX7yJhSkKZ.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-01-session_0146yTQSHrEjZqvVxTagXUKH.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-01-session_0146yTQSc8qLr3fdkv4sHRv9.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-01-session_0146yTQSxL1ui3NQEGEJfCUF.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-01-session_0146yTQTx1wPnMmmZd5Nt94u.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-01-session_0146yTQU7afQK5jEyZpNLvLF.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-01-session_0146yTQVAaH6bjzrwgLAe1zR.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-01-session_0146yTQVYb6HqsWW4r1YUMK9.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-01-session_0146yTQVc4CsnB9GacLRHgdu.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-01-session_01HyrAYYmoavMvJ7DxSXpM69.jsonl",
+      "op": "MARK_INBOX"
+    }
+  ]
+}
