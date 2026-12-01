@@ -267,9 +267,9 @@
       ]
     }
   },
-  "last_at": "2026-11-11T16:01:59Z",
+  "last_at": "2026-12-01T04:47:11Z",
   "log": [],
-  "n": 49,
+  "n": 52,
   "pending": {
     "77d2f8c2-f748-5229-9c86-283c6b88df44": {
       "adv": [],
@@ -281,6 +281,18 @@
     [
       "2026-11-11T00:43:34Z",
       "lsn-once-work-starts-keep-going-until-all-do-3f6477"
+    ],
+    [
+      "2026-12-01T04:47:11Z",
+      "lsn-every-running-chat-should-get-scheduled-969ff8"
+    ],
+    [
+      "2026-12-01T04:47:11Z",
+      "lsn-keep-delivering-builds-continuously-wide-a129c3"
+    ],
+    [
+      "2026-12-01T04:47:11Z",
+      "lsn-every-kind-glitch-should-get-automatic-c-fef637"
     ]
   ],
   "reviews": [],
@@ -333,7 +345,10 @@
     "206cb9815bcb3bbd",
     "b57336792ea3e62a",
     "c4b0a949df3fd90c",
-    "8b689291903b62e3"
+    "8b689291903b62e3",
+    "2e34048463da7c03",
+    "40ead8ea9280dee0",
+    "c9fdf68c23470fad"
   ],
   "sizing": {
     "counts": {},
