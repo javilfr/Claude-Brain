@@ -1278,6 +1278,12 @@ def build_digest(brain_root: Path | None = None, weeks: int = 1) -> tuple[str, s
 
     week = _iso_week(now)
     out = [f"# Learning digest {week}"]
+    ml = mlearn_module(optional=True)
+    if ml is not None and hasattr(ml, "digest_line"):
+        try:
+            out.append(ml.digest_line(ml.load(root), ml.config(root)))
+        except (ValueError, KeyError, TypeError):
+            pass  # no ml config in this brain: the digest goes without the line
     out += ["Learned:"] + (capped([f"- {l}" for l in learned], 3) or ["- nothing new"])
     out += ["Retired:"] + (capped([f"- {l}" for l in retired], 2) or ["- nothing"])
     out += ["Efficiency (tokens per recorded task, this period vs previous four weeks):"] + (capped(eff, 3) or ["- no recorded tasks"])

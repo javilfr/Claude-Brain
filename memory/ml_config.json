@@ -124,8 +124,9 @@
     "min_per_arm": 10
   },
   "report": {
-    "_help": "Owner report wording thresholds (round2/03 section 2.7): fewer than too_early effective outcomes = too early; below medium = LOW; below high = MEDIUM; else HIGH.",
-    "max_lines": 12,
+    "_help": "Owner report wording thresholds (round2/03 section 2.7): fewer than too_early effective outcomes = too early; below medium = LOW; below high = MEDIUM; else HIGH. classes is how many task classes get a line of their own (outcomes, arms tried, current choice, expected saving).",
+    "max_lines": 15,
+    "classes": 6,
     "too_early": 5,
     "medium": 15,
     "high": 30

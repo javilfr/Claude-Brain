@@ -720,3 +720,41 @@ class ColdStart(unittest.TestCase):
         off = m.offline_check(st, self.c_)
         self.assertEqual(off["n"], 25)
         self.assertIsNotNone(off["value"])
+
+
+class ClassReport(unittest.TestCase):
+    """BR1 item 6: per task class, the outcomes, the arms tried, the current
+    choice and the expected saving; and one digest line for the owner."""
+
+    def test_default_class_line(self):
+        c_ = cfg()
+        rec = Rec("r")
+        st = m.fold(m.empty_state(), [rec.outcome("opus", True) for _ in range(9)] + [rec.outcome("opus", False)], c_)
+        lines = m.report(st, c_)
+        line = next(l for l in lines if l.startswith(CLS + ":"))
+        for part in ("10 outcomes", "tried opus/medium 10", "choice opus/medium", "expected saving 0%", "trying one step cheaper"):
+            self.assertIn(part, line)
+        self.assertLessEqual(len(lines), c_["report"]["max_lines"])
+        self.assertIn("10 checked outcomes in 1 kinds of task", m.digest_line(st, c_))
+        self.assertIn("no cheaper setting proven", m.digest_line(st, c_))
+        self.assertIn("no checked outcomes yet", m.digest_line(m.empty_state(), c_))
+
+    def test_a_proven_cheaper_arm_shows_its_saving(self):
+        c_ = two_arm_cfg()
+        st, _ = seeded_state(c_, p_cheap=1.0, p_base=1.0, n=30)
+        ch = m.class_choice(st, c_, CLS)
+        self.assertEqual((ch["choice"], ch["default"]), ("sonnet/medium", "opus/medium"))
+        self.assertGreater(ch["saving"], 0.3)  # sonnet's list price is half of opus's
+        line = next(l for l in m.report(st, c_) if l.startswith(CLS + ":"))
+        self.assertIn("choice sonnet/medium", line)
+        self.assertIn("best expected saving", m.digest_line(st, c_))
+
+    def test_owner_corrections_show_on_their_class(self):
+        c_ = cfg()
+        rec = Rec("w")
+        rows = [rec.outcome("opus", True) for _ in range(3)]
+        rows.append({"kind": "correction", "id": "c1", "session": "s1", "at": "2026-01-02T00", "correction": "work",
+                     "task_class": CLS, "model": "opus", "effort": "medium", "evidence": ["owner:turn@x#0123456789ab"]})
+        st = m.fold(m.empty_state(), rows, c_)
+        self.assertIn("owner corrected 1", next(l for l in m.report(st, c_) if l.startswith(CLS + ":")))
+        self.assertIn("the owner corrected 1", m.digest_line(st, c_))

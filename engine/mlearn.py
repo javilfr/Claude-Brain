@@ -51,7 +51,7 @@ SKELETON = {
     "calib": {"c": {}, "f": {}, "g": {}},
     "drift": {}, "alarms": [], "promotions": [],
     "credit": {}, "baseline": {}, "pending": {}, "corrections": 0,
-    "gates": {}, "reviews": [], "owner": {"cls": {}, "arm": {}},
+    "gates": {}, "reviews": [], "owner": {"cls": {}, "arm": {}}, "classes": {},
     "sizing": {"counts": {}, "tot": {}, "vocab": {}, "strong": 0,
                "shadow": {"n": 0, "hint_right": 0, "rule_right": 0}},
 }
@@ -818,6 +818,7 @@ def _num(v) -> float | None:
 def _fold_outcome(st: dict, cfg: dict, rid: str, r: dict) -> None:
     bc, ex = cfg["bandit"], cfg["explore"]
     cls, fam = str(r.get("task_class") or "unknown"), str(r.get("family") or "unknown")
+    st["classes"][cls] = fam  # the family a class's report line pools toward
     at = str(r.get("at", ""))
     arm = _arm(r["model"], r["effort"], cfg) if r.get("model") and r.get("effort") else None
     tokens = _num(r.get("tokens"))
@@ -970,8 +971,43 @@ def _label(n: float, cfg: dict, ess: float) -> str:
     return "HIGH"
 
 
+def class_choice(state: dict, cfg: dict, task_class: str, role: str = "lead") -> dict:
+    """What the router would pick for an eligible item of this class with no
+    exploration, and the expected saving against the role default.
+
+    {choice, default, saving, basis}: the choice is the cheapest expected
+    cost per success among the default and the cheaper arms that are already
+    exploitable (enough data, 10th-percentile pass rate within the margin);
+    saving = 1 - (cost/pass) of the choice over that of the default."""
+    st = _ensure(state or {})
+    fam = st["classes"].get(task_class) or next((f for f, t in sorted(st["bandit"]["f"].items())
+                                                 if any(a in t for a in st["bandit"]["raw_c"].get(task_class, {}))), "unknown")
+    arms = safe_arms(cfg, role, "standard", cfg["explore"]["max_tier"], True, task_class)
+    keys = [f"{m}/{e}" for m, e in arms]
+    base = keys[0]
+    raw = st["bandit"]["raw_g"]
+    ready = [k for k in keys if raw.get(k, [0.0, 0.0])[1] >= cfg["bandit"]["min_outcomes"]]
+
+    def per_success(k: str) -> float:
+        a, b, _ = posterior(st, cfg, k, task_class, fam)
+        return expected_cost(st, cfg, k, task_class, fam) / max(a / (a + b), 1e-6)
+
+    if len(ready) < cfg["bandit"]["min_arms"]:
+        trial = (f"; trying one step cheaper on up to {cfg['explore'].get('cold_rate', cfg['explore']['max_rate']):.0%} of items"
+                 if cfg["explore"].get("cold_start") and len(keys) > 1 else "")
+        return {"choice": base, "default": base, "saving": 0.0,
+                "basis": f"default until {cfg['bandit']['min_arms']} arms have {cfg['bandit']['min_outcomes']}+ outcomes{trial}"}
+    usable = [base] + [k for k in keys[1:] if k in ready and _exploit_ok(st, cfg, k, base, task_class, fam)]
+    choice = min(usable, key=lambda k: (per_success(k), k != base))
+    saving = 1.0 - per_success(choice) / per_success(base) if choice != base else 0.0
+    return {"choice": choice, "default": base, "saving": round(saving, 4),
+            "basis": "proven cheaper" if choice != base else f"no cheaper arm proven yet ({len(ready)} arms with data)"}
+
+
 def report(state: dict, cfg: dict) -> list[str]:
-    """Owner wording, at most report.max_lines lines, with n for every claim."""
+    """Owner wording, at most report.max_lines lines, with n for every claim.
+    One line per task class (the busiest report.classes of them): outcomes,
+    the arms tried, the current choice and its expected saving."""
     st = _ensure(state or {})
     rp = cfg["report"]
     outcomes = sum(v[1] for v in st["bandit"]["raw_g"].values())
@@ -980,12 +1016,21 @@ def report(state: dict, cfg: dict) -> list[str]:
     lines = [f"Learned from {st['n']} records ({outcomes:g} checked task outcomes), latest {st['last_at'][:10] or 'undated'}."]
     off = offline_check(st, cfg)
     classes = sorted(st["bandit"]["raw_c"].items(), key=lambda kv: (-sum(v[1] for v in kv[1].values()), kv[0]))
-    for cls, arms in classes[:3]:
-        arm, (p, n) = sorted(arms.items(), key=lambda kv: (-kv[1][1], kv[0]))[0]
-        fam = next((f for f, t in sorted(st["bandit"]["f"].items()) if arm in t), "unknown")
-        a, b, _ = posterior(st, cfg, arm, cls, fam)
-        lines.append(f"{cls}: {arm} passed its checks {p:g} of {n:g} times; 90% sure it succeeds at least "
-                     f"{max(0.0, _beta_q(a, b, cfg['explore']['z10'])):.0%} of the time; confidence {_label(n, cfg, off['ess'])}.")
+    for cls, arms in classes[:rp.get("classes", 3)]:
+        n = sum(v[1] for v in arms.values())
+        firsts = sum(v[0] for v in arms.values())
+        tried = ", ".join(f"{a} {v[1]:g}" for a, v in sorted(arms.items(), key=lambda kv: (-kv[1][1], kv[0])))
+        ch = class_choice(st, cfg, cls)
+        fam = st["classes"].get(cls, "unknown")
+        top = sorted(arms.items(), key=lambda kv: (-kv[1][1], kv[0]))[0][0]
+        a, b, _ = posterior(st, cfg, top, cls, fam)
+        owner = st["owner"]["cls"].get(cls, 0)
+        lines.append(f"{cls}: {n:g} outcomes, score {firsts / n:.0%} (tried {tried}); 90% sure {top} succeeds at least "
+                     f"{max(0.0, _beta_q(a, b, cfg['explore']['z10'])):.0%}; choice {ch['choice']}, expected saving "
+                     f"{ch['saving']:.0%} ({ch['basis']}); confidence {_label(n, cfg, off['ess'])}"
+                     + (f"; owner corrected {owner}" if owner else "") + ".")
+    if len(classes) > rp.get("classes", 3):
+        lines.append(f"…and {len(classes) - rp.get('classes', 3)} more classes.")
     win = st["window"]
     if win:
         elig = sum(w[0] for w in win)
@@ -1018,7 +1063,11 @@ def report(state: dict, cfg: dict) -> list[str]:
         lines.append(f"Sizing learner (shadow, not acting): {st['sizing']['strong']} of {cfg['sizing']['min_strong']} "
                      f"strong labels; would have been right {sh['hint_right']} of {sh['n']} vs the rules {sh['rule_right']}.")
     if off["n"]:
-        verdict = "trusted" if off["trusted"] else f"not trusted yet (needs ESS {cfg['offline']['min_ess']:g})"
+        oc = cfg["offline"]
+        short = min(off["per_arm"].items(), key=lambda kv: (kv[1], kv[0])) if off["per_arm"] else ("-", 0)
+        why = (f"ESS {off['ess']:.1f} under {oc['min_ess']:g}" if off["ess"] < oc["min_ess"]
+               else f"{short[0]} has {short[1]} run(s), needs {oc['min_per_arm']}")
+        verdict = "trusted" if off["trusted"] else f"not trusted yet ({why})"
         val = "n/a" if off["value"] is None else f"{off['value']:.2f}"
         lines.append(f"Offline check: greedy policy {val} vs logged {off['logged']:.2f} mean score, "
                      f"ESS {off['ess']:.1f} of {off['n']} runs; {verdict}.")
@@ -1026,6 +1075,27 @@ def report(state: dict, cfg: dict) -> list[str]:
         more = sum(1 for a, b, m in st["reviews"] if review_stop(a, b, m, cfg=cfg)["another_round"])
         lines.append(f"Reviews: {len(st['reviews'])} paired reviews; another round was indicated in {more}.")
     return lines[:rp["max_lines"]]
+
+
+def digest_line(state: dict, cfg: dict) -> str:
+    """One line for the owner's weekly digest: what the model chooser rests
+    on, how often it tried a cheaper setting, and what that is expected to save."""
+    st = _ensure(state or {})
+    n = sum(v[1] for v in st["bandit"]["raw_g"].values())
+    if not n:
+        return "Model choice: no checked outcomes yet, so every task uses the safe default."
+    classes = st["bandit"]["raw_c"]
+    arms = sorted({a for t in classes.values() for a in t})
+    win = st["window"]
+    elig = sum(w[0] for w in win)
+    expl = sum(1 for w in win if w[0] and w[1])
+    best = max(((class_choice(st, cfg, k)["saving"], k) for k in sorted(classes)), default=(0.0, ""))
+    saving = (f"best expected saving {best[0]:.0%} in {best[1]}" if best[0] > 0
+              else "no cheaper setting proven yet, so the default stays")
+    owner = sum(st["owner"]["cls"].values())
+    return (f"Model choice: learned from {n:g} checked outcomes in {len(classes)} kinds of task on {len(arms)} settings; "
+            f"cheaper settings tried on {expl} of {elig} eligible recent tasks; {saving}"
+            + (f"; the owner corrected {owner} accepted pieces of work" if owner else "") + ".")
 
 
 # ---------------------------------------------------------------- cli
