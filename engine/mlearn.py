@@ -51,7 +51,7 @@ SKELETON = {
     "calib": {"c": {}, "f": {}, "g": {}},
     "drift": {}, "alarms": [], "promotions": [],
     "credit": {}, "baseline": {}, "pending": {}, "corrections": 0,
-    "gates": {}, "reviews": [],
+    "gates": {}, "reviews": [], "owner": {"cls": {}, "arm": {}},
     "sizing": {"counts": {}, "tot": {}, "vocab": {}, "strong": 0,
                "shadow": {"n": 0, "hint_right": 0, "rule_right": 0}},
 }
@@ -898,6 +898,14 @@ def _fold_one(st: dict, cfg: dict, rid: str, r: dict) -> None:
         # check results and owner corrections, never from a self-report (I-07).
     elif kind == "correction":
         st["corrections"] += 1
+        if r.get("correction") == "work" and r.get("task_class"):
+            # The owner corrected accepted work: counted per class and per
+            # arm so the report shows where accepted work still came back.
+            cls = str(r["task_class"])
+            st["owner"]["cls"][cls] = st["owner"]["cls"].get(cls, 0) + 1
+            if r.get("model") and r.get("effort"):
+                key = f"{cls}|{_arm(r['model'], r['effort'], cfg)}"
+                st["owner"]["arm"][key] = st["owner"]["arm"].get(key, 0) + 1
         if r.get("item"):
             cell = st["credit"].setdefault(str(r["item"]), [0.0, 0.0, 0, 0])
             cell[1] += cfg["credit"]["correction_weight"]

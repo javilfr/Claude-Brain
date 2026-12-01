@@ -160,7 +160,10 @@ def record_key(rec: dict) -> str:
         # (engine/outcomes.py) is one per item, so its hashed item joins the key.
         return str(rec.get("task_class", "")) + (f"|{rec['item']}" if rec.get("item") else "")
     if kind in ("used", "correction"):
-        return str(rec.get("item", "")) + ("|" + str((rec.get("evidence") or [""])[0]) if kind == "correction" else "")
+        key = str(rec.get("item", "")) + ("|" + str((rec.get("evidence") or [""])[0]) if kind == "correction" else "")
+        if kind == "correction" and rec.get("correction") == "work":
+            key += f"|{rec.get('task_class', '')}|{rec.get('work', '')}"
+        return key
     if kind == "note":
         return " ".join(str(rec.get("text", "")).split())
     if kind == "review":
@@ -1058,8 +1061,9 @@ def _record_problem(rec: dict) -> str:
         if not ev or not all(OWNER_EV_RE.match(str(e)) for e in ev):
             return "correction needs owner evidence verified against a typed turn (learn correction --quote)"
         sizing = isinstance(rec.get("rule_tier"), int) and isinstance(rec.get("tier"), int)
-        if not isinstance(rec.get("item"), str) and not sizing:
-            return "correction needs an item, or a rule_tier and tier for a sizing correction"
+        work = rec.get("correction") == "work" and isinstance(rec.get("task_class"), str) and bool(rec["task_class"])
+        if not isinstance(rec.get("item"), str) and not sizing and not work:
+            return "correction needs an item, a task_class (work), or a rule_tier and tier for a sizing correction"
     return ""
 
 
@@ -1469,7 +1473,7 @@ def cmd_note(args) -> int:
     return 0
 
 
-CORRECTION_KINDS = ("sizing", "fact", "quality")
+CORRECTION_KINDS = ("sizing", "fact", "quality", "work")
 
 
 def project_salt(project: Path) -> str:
@@ -1495,9 +1499,20 @@ def cmd_correction(args) -> int:
     it needs the owner's own words, verified in the transcript like a note."""
     root = Path(getattr(args, "brain_root", None) or c.BRAIN_ROOT)
     sid = c.session_id()
+    work_cls = getattr(args, "cls", None)
     if args.kind == "sizing":
         if args.from_tier is None or args.to_tier is None or args.from_tier == args.to_tier:
             print("correction refused: --kind sizing needs --from-tier and a different --to-tier")
+            return 2
+    elif args.kind == "work":
+        # The owner corrected accepted work: charged to its task class (and,
+        # when named, to the builder item and the model and effort it ran on).
+        from . import outcomes
+        if not work_cls or not outcomes.CLASS_RE.match(work_cls):
+            print("correction refused: --kind work needs --class (the task class of the corrected work)")
+            return 2
+        if getattr(args, "effort", None) and args.effort not in outcomes.EFFORTS:
+            print(f"correction refused: --effort must be one of {', '.join(outcomes.EFFORTS)}")
             return 2
     elif not args.item:
         print(f"correction refused: --kind {args.kind} needs --item (the id of the corrected item)")
@@ -1512,6 +1527,16 @@ def cmd_correction(args) -> int:
     rec = {"kind": "correction", "session": sid, "at": c.now_iso(), "correction": args.kind, "evidence": [ev]}
     if args.item:
         rec["item"] = args.item
+    if args.kind == "work":
+        from . import outcomes
+        project = _managed_project(args, root)
+        rec["task_class"] = work_cls
+        if getattr(args, "work", None):
+            rec["work"] = outcomes.item_hash(args.work, project)  # the same hash its outcome carries
+        if getattr(args, "of_session", None):
+            rec["of_session"] = str(args.of_session)
+        if getattr(args, "model", None) and getattr(args, "effort", None):
+            rec["model"], rec["effort"] = str(args.model).lower(), str(args.effort).lower()
     if args.kind == "sizing":
         rec["rule_tier"], rec["tier"] = args.from_tier, args.to_tier
         project = _managed_project(args, root)
@@ -1721,6 +1746,11 @@ def register(sub) -> None:
     k.add_argument("--from-tier", type=int, choices=(0, 1, 2, 3), help="sizing: the tier the work was given")
     k.add_argument("--to-tier", type=int, choices=(0, 1, 2, 3), help="sizing: the tier the owner says it was")
     k.add_argument("--request", help="sizing: the request text; only salted word hashes are kept, in the project")
+    k.add_argument("--class", dest="cls", help="work: the task class of the corrected work (e.g. software.bugfix)")
+    k.add_argument("--work", help="work: the builder item's name, as given to learn outcome (only its salted hash is kept)")
+    k.add_argument("--of-session", help="work: the builder session that did it")
+    k.add_argument("--model", help="work: the model it ran on (opus, sonnet, ...)")
+    k.add_argument("--effort", help="work: the effort it ran at")
     c.add_project_arg(k)
     k.set_defaults(func=cmd_correction)
 

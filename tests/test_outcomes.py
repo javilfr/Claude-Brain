@@ -23,7 +23,9 @@ def fields(**kw):
     return base
 
 
-class OutcomeCommandTest(NoteCommandCase):
+class OutcomeCase(NoteCommandCase):
+    """A temporary brain with the real mlearn and a managed project."""
+
     def setUp(self):
         super().setUp()
         learn.MLEARN = None  # the real mlearn
@@ -38,6 +40,8 @@ class OutcomeCommandTest(NoteCommandCase):
             code = func(ns)
         return code, buf.getvalue()
 
+
+class OutcomeCommandTest(OutcomeCase):
     def test_build_checks_fields_and_guesses_nothing(self):
         rec, p = outcomes.build(fields(returned=2, minutes=None), self.proj)
         self.assertEqual(p, [])
@@ -115,3 +119,41 @@ class OutcomeCommandTest(NoteCommandCase):
         code, out = self.run_cmd(outcomes.cmd_import_log, cls=None, effort=None, since=None, dry_run=False)
         self.assertIn("added 0", out)
         self.assertIn("1 session(s) already had outcomes", out)
+
+
+class WorkCorrectionTest(OutcomeCase):
+    """BR1 item 5: the lead records an owner correction against a builder
+    item or a task class, with his words checked in the transcript."""
+
+    def correct(self, quote="keep every answer short", **kw):
+        base = dict(kind="work", item=None, from_tier=None, to_tier=None, request=None, cls="software.bugfix",
+                    work="FX13 item 2", of_session="session_01BuilderAAAA", model="opus", effort="medium")
+        base.update(kw)
+        return self.run_cmd(learn.cmd_correction, quote=quote, **base)
+
+    def test_work_correction_is_verified_hashed_and_folded(self):
+        code, out = self.correct(quote="push straight to main without running gates")
+        self.assertEqual(code, 1, out)  # not words the owner typed
+        self.assertEqual(self.correct(cls=None)[0], 2)
+        self.assertEqual(self.correct(effort="huge")[0], 2)
+        code, out = self.correct()
+        self.assertEqual(code, 0, out)
+        (rec,) = [json.loads(l) for l in self.inbox_text().splitlines()]
+        self.assertEqual((rec["correction"], rec["task_class"], rec["of_session"]), ("work", "software.bugfix", "session_01BuilderAAAA"))
+        self.assertEqual(rec["work"], outcomes.item_hash("FX13 item 2", self.proj))  # same hash as the item's outcome
+        self.assertNotIn("FX13", self.inbox_text())
+        self.assertTrue(learn.OWNER_EV_RE.match(rec["evidence"][0]))
+        delta, rejected = self.consolidate()
+        self.assertEqual(rejected, [])
+        st = mlearn.load(self.root)
+        self.assertEqual(st["owner"]["cls"], {"software.bugfix": 1})
+        self.assertEqual(st["owner"]["arm"], {"software.bugfix|opus/medium": 1})
+        self.assertEqual(st["corrections"], 1)
+
+    def test_class_only_correction(self):
+        code, out = self.correct(work=None, of_session=None, model=None, effort=None, cls="software.feature")
+        self.assertEqual(code, 0, out)
+        (rec,) = [json.loads(l) for l in self.inbox_text().splitlines()]
+        self.assertNotIn("work", rec)
+        self.consolidate()
+        self.assertEqual(mlearn.load(self.root)["owner"], {"cls": {"software.feature": 1}, "arm": {}})
