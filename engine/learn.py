@@ -156,7 +156,9 @@ def record_key(rec: dict) -> str:
     one outcome per task class, one use per item, ...)."""
     kind = rec.get("kind")
     if kind == "outcome":
-        return str(rec.get("task_class", ""))
+        # One outcome per task class per session; a lead-recorded outcome
+        # (engine/outcomes.py) is one per item, so its hashed item joins the key.
+        return str(rec.get("task_class", "")) + (f"|{rec['item']}" if rec.get("item") else "")
     if kind in ("used", "correction"):
         return str(rec.get("item", "")) + ("|" + str((rec.get("evidence") or [""])[0]) if kind == "correction" else "")
     if kind == "note":
@@ -1750,6 +1752,9 @@ def register(sub) -> None:
     v = s.add_parser("verify", help="CI: replay recorded deltas on the base and compare")
     v.add_argument("--base", help="git ref (default origin/main, else HEAD)")
     v.set_defaults(func=cmd_verify)
+
+    from . import outcomes  # lead-recorded outcomes of other sessions' items, and the run-record importer
+    outcomes.add_parsers(s)
 
     s.add_parser("status", help="what the brain has learned so far").set_defaults(func=cmd_status)
     p.set_defaults(func=cmd_status)
