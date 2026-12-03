@@ -289,6 +289,49 @@ class UnclosedSessionTest(unittest.TestCase):
         ledger.capture(self.brain, "sess-1", MAIN, SUBS, self.proj)
         self.assertIsNone(self.marker())
 
+    def test_boot_notes_the_size_and_class_and_close_records_them(self):
+        # Audit 2026-12-03: 25 of 29 session records had no size and none had a class.
+        ledger.mark_open(self.proj, "sess-1")
+        ledger.note_route(self.proj, 2, "data.pipeline", "sess-1")
+        ledger.note_route(self.proj, 0, "answer", "sess-1")           # a later question does not overwrite it
+        ledger.note_route(self.proj, 3, "software.feature", "other")  # nor does another session
+        self.assertEqual(ledger.routed(self.proj, "sess-1"), (2, ["data.pipeline"]))
+        self.assertEqual(ledger.routed(self.proj, "other"), (None, []))
+        p = argparse.ArgumentParser(prog="brain")
+        ledger.register(p.add_subparsers())
+        args = p.parse_args(["close", "--session", "sess-1", "--project", str(self.proj)])
+        args.brain_root = str(self.brain)
+        with mock.patch("builtins.print"), mock.patch.object(c, "transcript_paths", return_value=(MAIN, SUBS)):
+            self.assertEqual(args.func(args), 0)
+        run = c.read_json(next((self.proj / ".brain" / "log").glob("*-sess-1.json")))
+        self.assertEqual((run["tier"], run["classes"]), (2, ["data.pipeline"]))
+        rows = [r for f in (self.brain / "learning" / "inbox").glob("*.jsonl") for r in c.read_jsonl(f)]
+        led = next(r for r in rows if r["kind"] == "ledger")
+        self.assertEqual((led["tier"], led["task_class"]), (2, "data.pipeline"))
+
+    def test_an_explicit_tier_and_class_win_over_what_boot_noted(self):
+        ledger.mark_open(self.proj, "sess-1")
+        ledger.note_route(self.proj, 2, "data.pipeline", "sess-1")
+        p = argparse.ArgumentParser(prog="brain")
+        ledger.register(p.add_subparsers())
+        args = p.parse_args(["close", "--session", "sess-1", "--project", str(self.proj), "--tier", "1", "--class", "data.chart"])
+        args.brain_root = str(self.brain)
+        with mock.patch("builtins.print"), mock.patch.object(c, "transcript_paths", return_value=(MAIN, SUBS)):
+            args.func(args)
+        run = c.read_json(next((self.proj / ".brain" / "log").glob("*-sess-1.json")))
+        self.assertEqual((run["tier"], run["classes"]), (1, ["data.chart"]))
+
+    def test_repair_keeps_what_boot_noted_for_the_unclosed_session(self):
+        tdir = self.home / ".claude" / "projects" / "slug"
+        tdir.mkdir(parents=True)
+        shutil.copy(MAIN, tdir / "sess-1.jsonl")
+        ledger.mark_open(self.proj, "sess-1")
+        ledger.note_route(self.proj, 2, "data.pipeline", "sess-1")
+        prev = ledger.mark_open(self.proj, "sess-2")
+        ledger.repair_unclosed(self.proj, prev, self.brain)
+        run = c.read_json(next((self.proj / ".brain" / "log").glob("*-sess-1.json")))
+        self.assertEqual((run["tier"], run["classes"]), (2, ["data.pipeline"]))
+
     def test_repair_from_transcript_on_disk(self):
         tdir = self.home / ".claude" / "projects" / "slug"
         tdir.mkdir(parents=True)

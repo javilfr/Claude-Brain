@@ -390,6 +390,13 @@ def cmd_checkpoint(args) -> int:
     write_status(project)
     write_checklist(project)
     print(f"checkpoint: stage {st['stage']} · item: {st['item'] or 'none'} · next: {st['next'] or '-'}")
+    try:  # a checkpoint is an item boundary: the cheapest moment to hand over a heavy chat
+        from . import fresh
+        line = fresh.context_line()
+        if line:
+            print(line)
+    except Exception:
+        pass
     if args.push:
         msg = push_bookkeeping(project)
         print(msg)

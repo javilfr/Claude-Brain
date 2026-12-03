@@ -130,6 +130,11 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
         warn = st_mod.lease_warning(st)
         if warn:
             lines.append("WARNING: " + warn)
+        try:  # is this checkout where the work is? (never blocks the start)
+            from . import fresh
+            lines += fresh.lines(proj)
+        except Exception:
+            pass
         if d.get("others"):
             lines.append("also attached: " + ", ".join(d["others"]) + " (using the most recently active)")
     elif proj:
@@ -151,6 +156,12 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
             lines.append(f"size: {names.get(r['tier'], r['tier'])} · {r.get('family') or family or '-'} · {r.get('task_class', '-')} · {c.clip(r.get('reason', ''), 90)}")
             family = family or r.get("family")
             tier = r["tier"]
+            if proj and c.is_managed(proj) and mode in ("work", "choose"):
+                try:  # so close records the size and class without being told
+                    from . import ledger
+                    ledger.note_route(proj, tier, str(r.get("task_class") or ""))
+                except Exception:
+                    pass
             from . import timebox
             box = timebox.for_size(tier, r.get("task_class", ""), r.get("family") or family or "")
             if box:

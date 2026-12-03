@@ -424,6 +424,34 @@ def mark_open(project: Path, sid: str | None = None) -> dict | None:
     return prev
 
 
+def note_route(project: Path, tier, task_class: str, sid: str | None = None) -> None:
+    """Keep what ``boot`` made of the request (size and task class) in this
+    session's open marker, so ``close`` records them even when nobody passes
+    ``--tier`` and ``--class``. On the first large project 25 of 29 session
+    records had no size and none had a class, so no session taught the
+    calibration or the model choice anything. The first request of a session
+    wins: later boots in the same session do not overwrite it."""
+    sid = sid or c.session_id()
+    path = _marker(project)
+    cur = c.read_json(path)
+    if not isinstance(cur, dict) or cur.get("session") != sid or "tier" in cur:
+        return
+    if isinstance(tier, int) and not isinstance(tier, bool):
+        cur["tier"] = tier
+        if task_class and task_class != "answer":
+            cur["classes"] = [str(task_class)]
+        c.write_json(path, cur)
+
+
+def routed(project: Path | None, sid: str | None = None, marker: dict | None = None) -> tuple[int | None, list[str]]:
+    """(tier, classes) that boot noted for this session, or (None, [])."""
+    cur = marker if marker is not None else (c.read_json(_marker(project)) if project is not None else None)
+    if not isinstance(cur, dict) or (marker is None and cur.get("session") != (sid or c.session_id())):
+        return None, []
+    tier = cur.get("tier") if isinstance(cur.get("tier"), int) and not isinstance(cur.get("tier"), bool) else None
+    return tier, [x for x in cur.get("classes") or [] if isinstance(x, str) and x]
+
+
 def clear_open(project: Path, sid: str) -> None:
     """Remove the open-session marker if it is this session's (capture ran)."""
     path = _marker(project)
@@ -449,7 +477,8 @@ def repair_unclosed(project: Path, previous_marker: dict, brain_root: Path | Non
         return ""
     main, subs = c.transcript_paths(sid)
     if main is not None and main.is_file():
-        r = capture(root, sid, main, subs, project)
+        tier, classes = routed(project, marker=previous_marker)
+        r = capture(root, sid, main, subs, project, tier=tier, classes=classes)
         if r["skipped"]:
             return f"earlier session {sid[:12]} was not closed; its ledger was already consolidated"
         return f"earlier session {sid[:12]} was not closed; recorded it from its transcript"
@@ -498,6 +527,11 @@ def cmd_close(args) -> int:
     declared = {"risk": args.risk, "model": args.model, "effort": args.effort, "est_tokens": args.est_tokens,
                 "est_minutes": args.est_minutes, "explored": None if args.explored is None else bool(args.explored),
                 "propensity": args.propensity, "has_check": None if args.has_check is None else bool(args.has_check)}
+    noted_tier, noted_classes = routed(project, sid)
+    if args.tier is None:
+        args.tier = noted_tier  # what boot made of the request, unless the lead says otherwise
+    if not args.cls:
+        args.cls = noted_classes
     box = None
     if args.tier is not None:
         # The size's timebox is the time estimate when none was declared, so
