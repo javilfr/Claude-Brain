@@ -1,6 +1,14 @@
 # Handover: the next session on the brain
 
-## Where things stand (2026-11-11)
+## Where things stand (2026-12-03)
+
+- The brain was audited against its first large project and trained on that project's records: `docs/review/2026-12-03-catnip-audit.md`, tickets CB-300 to CB-311, brain 0.12.0. Evidence is the last section of `docs/BUILD_STATUS.md`.
+- The work is on branch `claude/cool-volta-siz90z`, pushed. It reaches `main` on the owner's word (item 10 in `NEEDS_YOU.md`). The inbox is consolidated on that branch; `learn verify` matches.
+- New commands: `learn harvest`, `stream`, `needs`, `decide`, `gate --worktree/--commit/--list`, `release --commit`, `hr hire --model/--effort`. New pages: `method/streams.md`, skill `brain-streams`. Boot warns about a stale checkout; checkpoint prints the context weight past 200,000 tokens.
+- Open: CB-312 to CB-319 (owner pages on the release branch, requirements that close, a usage governor, the file channel to a chat on the owner's machine, moving the game project onto the new commands, cost across all chats, a log-name clash, labels for newer memory items), and the older CB-210 to CB-213.
+- After the game project's next stretch of work, run `brain learn harvest --project <it>` and consolidate again: its sibling chats keep producing records the brain does not see until then.
+
+## Earlier (2026-11-11)
 
 - The improvement programme CB-200 to CB-209 is done and on `main`. The owner confirmed the 01:09 UTC reverts were a mistake, so `main` was fast-forwarded to the work. Evidence is in `docs/BUILD_STATUS.md`, its last sections first.
 - The learning inbox is consolidated; `learn verify` matches.

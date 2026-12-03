@@ -340,3 +340,44 @@ Owner request: make the brain a complete expert in using Claude for a job search
 Not proven: `discover` against the live Common Crawl index (it returned 504 Gateway Time-out all session); the Action has not run on GitHub (Actions do not start on this account yet, NEEDS_YOU item 7). Four playbook notes that named file paths were refused by `learn note` by design; those lines live in the skill instead.
 
 **Gate:** 474 tests OK (453 before; 21 new). doctor, lint, hr audit, items check, eval audit, learn verify, `jobs uses --strict` exit 0.
+
+## Audit against the first large project (2026-12-03, brain 0.12.0, CB-300 to CB-311)
+
+The findings are in `docs/review/2026-12-03-catnip-audit.md`. What was built and how each part was checked, in this session:
+
+| Ticket | What | Check that ran |
+|---|---|---|
+| CB-300 | `brain learn harvest` | 5 unit tests; run on the real project: 28 session records ($2,257 at list prices), 122 settled hires and 5 gate outcomes entered the inbox; a second run added nothing |
+| CB-301 | HR: class, real model, bounded close, dry-run crash | 5 unit tests |
+| CB-302 | Run records carry size and class | 3 unit tests |
+| CB-303 | Boot says when the checkout is stale | 7 unit tests on throwaway repositories; on the real project's default checkout it printed "branch … holds a newer checkpoint (2026-12-03 03:24)" and "the last checkpoint (2026-11-27) is 5 day(s) older than the newest work commit" |
+| CB-304 | Context meter, one handover mark | 3 unit tests |
+| CB-305 | `brain stream` (built by a helper) | 13 unit tests; by hand on a throwaway project: the board named a change outside the stream's paths and one accepted commit waiting, and boot showed the streams line |
+| CB-306 | Gate on a clean copy, `release --commit` (helper) | 10 unit tests; by hand: with an unfinished file in the checkout the ordinary gate failed and the clean-copy gate passed on the same commit |
+| CB-307, CB-308 | `brain needs`, `brain decide` (helper) | 15 and 7 unit tests; read-only on the real project: 53 open items listed newest first; its hand-written decisions file (171 KB) reported and left alone |
+| CB-309 | Hand-written lessons recallable; short checklist; lesson format in the stub | 2 unit tests; on the real project a recall for "helpers stage commit shared checkout" returned its own lesson, which no recall could return before |
+| CB-310 | What counts as evidence | `brain lint`: 0 errors |
+| CB-311 | Training | below |
+
+Whole suite: 564 tests, all passing (493 before). `brain doctor`: healthy. `lint`: 0 errors. `hr audit`: rack sound. `items check`: 204 items valid. `eval audit`: 12 of 12 sound. `learn verify`: the delta replays and the learned zone matches. Always-loaded text: 2,878 tokens; `CLAUDE.md` 5,997 of 6,000 bytes.
+
+One test changed its scope, not its pass mark: the search-quality test now scores the labelled questions against the items that have labels (D-24, ticket CB-319).
+
+### Training: before and after
+
+| | Before | After |
+|---|---|---|
+| Session records in the brain's ledger | 6 | 34 |
+| Settled hires folded into learning | 47 | 166 |
+| What the brain believed about helper wages | "100% of 30 settled hires stayed within the wage; median use 0.04x" | "20% of 30 settled hires stayed within the wage; median use 2.19x" |
+| Wage for a medium task | 24,000 tokens on the project's contracts | 180,000 on a new hire (the measured median was 152,000) |
+| First-time pass rate of a plain brief | "about 99%" from 36 hires | "about 77%" from 153 hires |
+| Lessons | 182 items | 204 items: 22 new, each resting on the audit, all candidates |
+
+A candidate lesson is recorded but not yet served by search; it becomes active after it is used in later sessions and holds up. The ones that matter most do not wait for that: they are now commands, method pages or skills.
+
+Not changed by training: which model the router chooses per kind of work. The harvested hires carry the model their contract named, which was the wrong one for 146 of them, so they are marked `model_source: contract` and the router's model choice still rests on the 79 checked outcomes it had.
+
+### Not done
+
+Tickets CB-312 to CB-319 are open, with goals and acceptance commands in `docs/plan/tickets.json`. Not verified: the clean-copy gate on macOS or Windows; a patch whose apply conflicts; the stream board on a very large repository. The game project itself was not changed (CB-316 runs from its own lead chat).

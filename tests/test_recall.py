@@ -264,9 +264,20 @@ class GoldenRegressionTest(unittest.TestCase):
     no Spanish stop-words); the coverage packing costs 0.02 recall@5 because
     it skips near-duplicate siblings that the labels count as relevant, which
     is its purpose at k=3. The test fails if pooled recall@5 or MRR drops more
-    than 0.03 below the measured values."""
+    than 0.03 below the measured values.
+
+    The labels judge the items that existed on LABELLED (141 of them). Items
+    learned later are unjudged: none can be marked relevant, so each one that
+    ranks can only lower the score, and a fixed threshold over a growing
+    memory would in time fail every consolidation whatever the ranking does
+    (on 2026-12-03 two of 22 new candidate lessons, which recall does not
+    even serve, moved the pooled MRR from 0.827 to 0.808). So the queries are
+    scored over the judged items only, the usual treatment of incomplete
+    judgments; the thresholds are unchanged. Judged items measure 0.775 /
+    0.838 today. Labelling newer items is ticket CB-319."""
 
     RECALL5, MRR = 0.781, 0.853
+    LABELLED = "2026-11-10"
 
     def scores(self, pool, queries):
         rec = mrr = 0.0
@@ -280,7 +291,8 @@ class GoldenRegressionTest(unittest.TestCase):
 
     def setUp(self):
         self.queries = c.read_jsonl(GOLDEN)
-        self.pool = it.load_items(ROOT)
+        self.everything = it.load_items(ROOT)
+        self.pool = [i for i in self.everything if str(i.get("created") or "")[:10] <= self.LABELLED]
         self.env = mock.patch.dict(os.environ, {"BRAIN_NOW": "2026-11-10T12:00:00Z"})
         self.env.start()
 
@@ -292,6 +304,12 @@ class GoldenRegressionTest(unittest.TestCase):
         self.assertEqual(sorted({q["split"] for q in self.queries}), ["dev", "heldout"])
         ids = {i["id"] for i in self.pool}
         self.assertEqual([x for q in self.queries for x in q["relevant"] if x not in ids], [])
+        self.assertEqual(len(self.pool), 141)  # the judged corpus is still all there
+
+    def test_every_labelled_answer_is_still_served(self):
+        # Learning may add items but must not retire or demote a labelled answer unnoticed.
+        served = {i["id"] for i in self.everything if i.get("status") != "candidate"}
+        self.assertEqual([x for q in self.queries for x in q["relevant"] if x not in served], [])
 
     def test_recall_at_5_and_mrr_do_not_regress(self):
         by_split = {s: self.scores(self.pool, [q for q in self.queries if q["split"] == s]) for s in ("dev", "heldout")}

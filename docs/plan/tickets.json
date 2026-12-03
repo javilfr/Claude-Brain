@@ -848,6 +848,21 @@
       "est": 20,
       "accept": "python3 -m unittest tests.test_run",
       "status": "open"
+    },
+    {
+      "id": "CB-319",
+      "title": "Recall golden set: label the items learned since 2026-11-10",
+      "reason": "The 60 labelled queries judge 141 items; 63 learned since are unjudged, so the regression test scores judged items only (tests/test_recall.py). Unjudged items can still crowd out good answers in real use and nothing measures that.",
+      "goal": "Label newer items for the 60 queries (and add queries for the new topics: parallel chats, gates on a clean copy, handover mark), then score the whole served memory again; brain learn consolidate prints the change in recall@5 and MRR a delta causes.",
+      "deps": [],
+      "files": [
+        "evals/recall_golden.jsonl",
+        "tests/test_recall.py",
+        "engine/learn.py"
+      ],
+      "est": 120,
+      "accept": "python3 -m unittest tests.test_recall",
+      "status": "open"
     }
   ],
   "live_checks": [
