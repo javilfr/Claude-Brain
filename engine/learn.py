@@ -316,7 +316,7 @@ def check_note(rec: dict) -> list[str]:
     if not ev and not sourced_fact:
         errs.append("evidence is required (a gate, test, outcome or owner turn)")
     elif not all(isinstance(e, str) and EVIDENCE_RE.match(e) for e in ev):
-        errs.append("each evidence must start with gate:, test:, outcome:, owner:, run: or review:")
+        errs.append("each evidence must start with gate:, test:, outcome:, run: or review: (the owner's words are given with --quote)")
     elif any(e.startswith("owner:") and not OWNER_EV_RE.match(e) for e in ev):
         errs.append("owner evidence must be verified against a turn the owner typed (learn note --quote)")
     if rec.get("trust") == "owner-stated" and not any(isinstance(e, str) and OWNER_EV_RE.match(e) for e in ev):

@@ -5,7 +5,7 @@ description: Run a job search: target roles, find postings on every employer job
 
 # Career: a job search, end to end
 
-The outcome is offers the person wants, sooner: interviews at employers that fit, documents that pass applicant-tracking systems and read human, and a funnel that shows where to put the next hour. Evidence is in `docs/research/job-search-evidence.md`; `BRAIN recall "<topic>" --family career` gives the playbook lines.
+The outcome is offers the person wants, sooner: interviews at employers that fit, documents that pass applicant-tracking systems and read human, and a funnel that shows where to put the next hour. Evidence is in `docs/research/job-search-evidence.md`; `BRAIN recall "<topic>" --family career` returns the lessons learned so far.
 
 ## 1. The project
 

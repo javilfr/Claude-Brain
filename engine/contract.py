@@ -243,6 +243,9 @@ def validate(project: Path, brain_root: Path | None = None) -> list[str]:
     for g in m.get("gates", []) if isinstance(m.get("gates"), list) else []:
         if isinstance(g, dict) and g.get("kind") == "command" and "command" not in g:
             errs.append(f"gate {g.get('id')}: kind 'command' needs a command (may be empty until known)")
+        t = g.get("timeout") if isinstance(g, dict) else None
+        if t is not None and (isinstance(t, bool) or not isinstance(t, (int, float)) or t <= 0):
+            errs.append(f"gate {g.get('id')}: timeout must be a number of seconds above 0, not {t!r}")
     from . import req
     try:
         req.load(project)

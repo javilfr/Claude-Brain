@@ -642,6 +642,34 @@ class ReviewFindings(Base):
             self.assertIn(e, text)
         self.assertIn("Method line 4", text)
 
+    def test_a_brief_never_tells_a_helper_to_change_nothing_and_then_to_write(self):
+        """Prompt audit 2026-12-03: a reviewer was told "change nothing" and, lines later, to write its notes file."""
+        for agent in ("reviewer", "researcher", "redteam"):
+            text = hr.compose_brief(None, agent, "Check it.", "", [], [], "", "opus", "high", "/tmp/notes.md")
+            self.assertNotIn("change nothing.</scope>", text, agent)
+            self.assertIn("the only files you write are your report and the notes file", text)
+            self.assertIn("Longer notes go in /tmp/notes.md", text)
+        scout = hr.compose_brief(None, "scout", "Find it.", "", [], [], "", "haiku", "low", "/tmp/notes.md")
+        self.assertIn("Read-only: change nothing.", scout)
+        self.assertNotIn("/tmp/notes.md", scout)       # it has no tool to write with
+
+    def test_a_brief_carries_the_date_and_writers_get_the_quiet_runner(self):
+        os.environ["BRAIN_NOW"] = "2026-11-10T10:00:00Z"
+        text = hr.compose_brief(None, "researcher", "Find the price.", "", [], [], "", "sonnet", "medium", "n")
+        self.assertIn("Today is 2026-11-10.", text)
+        self.assertNotIn("bin/brain run", text)
+        built = hr.compose_brief(None, "builder", "Do it.", "", [], [], "true", "sonnet", "medium", "n")
+        self.assertIn("bin/brain run -- <command>", built)
+
+    def test_only_the_smallest_tier_gets_the_keep_going_line(self):
+        self.assertIn("Keep working until", hr.tier_block("haiku", "low", "scout"))
+        sonnet = hr.tier_block("sonnet", "medium", "builder")
+        self.assertNotIn("Keep working until", sonnet)
+        self.assertIn("run a real check", sonnet)
+        self.assertIn("stop and report", sonnet)
+        self.assertIn("not asked for", sonnet)
+        self.assertEqual(hr.tier_block("opus", "high", "builder"), "")
+
     def test_brief_length_is_a_note_then_an_error(self):
         """S5: the word limit is real: a note above 350, an error above 500."""
         ok = hr.compose_brief(self.rack[0], "builder", "Do it.", "", [], [], "true", "opus", "high", "n")

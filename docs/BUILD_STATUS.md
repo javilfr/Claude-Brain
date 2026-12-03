@@ -381,3 +381,29 @@ Not changed by training: which model the router chooses per kind of work. The ha
 ### Not done
 
 Tickets CB-312 to CB-319 are open, with goals and acceptance commands in `docs/plan/tickets.json`. Not verified: the clean-copy gate on macOS or Windows; a patch whose apply conflicts; the stream board on a very large repository. The game project itself was not changed (CB-316 runs from its own lead chat).
+
+## Every command verified end to end (2026-12-03, brain 0.13.0, CB-320)
+
+The owner asked for every function of the brain to be checked and for the latest platform facts. Three helpers each drove the real command line on throwaway projects with a remote (single-project lifecycle; parallel chats and gates; a review of the new code of 0.12.0), a fourth audited every instruction a model reads, and a researcher read the official pages.
+
+| Run | Findings | Fixed | Left |
+|---|---|---|---|
+| Single-project commands (adopt, decide, needs, requirements, plan, map, route, status, handover, release, the rack, recall) | 25 | 24 | 1: boot repairing another session's open marker charges that session's whole cost to the project (seen once, CB-322) |
+| Parallel chats, patches, gates on a clean copy | 22 | 22 | none |
+| Review of the code added in 0.12.0 | 19 | 19 | none |
+| Instruction audit (CLAUDE.md, 12 skills, 6 agents, method pages, 100 templates, the brief generator) | 16 | 12 | 4: word caps in the 100 templates' return lines (CB-321), the approval sentence and the standing release rule (the owner's to decide, CB-323), two low-confidence flags left as they are |
+
+What the fixes change in use:
+
+- **Nothing the owner wrote is lost.** A decision added to a hand-written table with other column names kept its number and lost its text; an `OVERTURNED:` line broke the table and was never shown; a hand-written `STATUS.md` was overwritten at adoption (now kept once in `.brain/archive/`); hand-written lines in `NEEDS_YOU.md` were counted as nothing (now reported).
+- **Parallel chats.** Eight chats adding to the owner's list or the decision log at the same moment kept one item; now all are kept (a file lock). A patch committed on a stream's branch was invisible to the lead; the board now finds it. Work merged by squash was shown as waiting forever. Merges between chats conflicted in the generated record files; `stream init` now writes merge rules for them. A patch that does not fit is refused before anything is changed.
+- **Gates and release.** A later red run on unfinished work blocked the release of a commit that had passed. A gate that timed out left its child processes running. An unknown release rule pushed as if it were the default. A second release of the same commit was logged twice.
+- **Helpers.** A brief told a reviewer "change nothing" and then to write its notes file; a researcher was told the date was in the brief and it was not; each helper had two different limits on the length of its return. A re-run check now corrects the earlier record wherever it waits.
+- **Spanish.** `recall` found nothing for a request in Spanish where the same request in English found three lessons; the pipeline that refuses rules from outside text did not recognise rules written in Spanish.
+
+From the research (official pages read 2026-12-03): prices are unchanged except a higher Haiku price for prompts past 100,000 tokens, now in the price table; the cache of a main chat lasts one hour only on a subscription, so a chat woken after a longer gap re-writes its whole context, and the method now says to wake a chat for an event and never on a timer (D-26); Anthropic's new Projects work beside `brain stream` unchanged (D-25).
+
+Evidence: whole suite 650 tests, all passing (564 before; 86 new, one or more per fix). `brain doctor`: healthy. `lint`: 0 errors. `hr audit`: rack sound. Always-loaded text: 2,878 tokens; `CLAUDE.md` 5,997 of 6,000 bytes, unchanged.
+
+Not verified by a run: real pushes of a release with `--commit` to a hosted remote; the clean-copy gate on macOS or Windows; branch names with spaces or quotes; a stream more than 50 commits behind; `learn apply`. These are listed in CB-324.
+

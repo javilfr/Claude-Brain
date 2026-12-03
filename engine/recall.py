@@ -57,6 +57,33 @@ STOP = frozenset(
     "a an the of to in on for and or is are be it its this that with at by from as can do does how what when which "
     "why i my me should not no we you your if so any all "
     "el la los las un una y o de del en que por para con es al lo se su".split())
+# The store is written in English and the owner dictates in Spanish. A Spanish
+# query gets the English work words added (never replaced), matched by stem
+# because Spanish inflects and the Porter stemmer does not know it. Found by
+# the verification of 2026-12-03: "arreglar un error en las pruebas" recalled
+# nothing where "fix a bug in the tests" recalled three items.
+SPANISH_MARKS = frozenset("el la los las un una del en que por para con es al lo se su mi como esta este".split())
+ES_EN = {
+    "arregl": "fix", "corrig": "fix", "correg": "fix", "error": "bug error", "fallo": "bug failure", "falla": "bug failure",
+    "prueb": "test tests", "public": "release publish deploy", "despleg": "deploy release", "desplieg": "deploy release",
+    "lanz": "release launch", "aplicacion": "app", "produccion": "production", "proyecto": "project", "nuev": "new",
+    "pagina": "page", "sitio": "site", "juego": "game", "nivel": "level", "disen": "design", "icono": "icon",
+    "nombre": "name", "investig": "research", "busc": "search find", "compar": "compare", "precio": "price",
+    "coste": "cost", "costo": "cost", "gast": "spend cost", "traduc": "translate translation", "escrib": "write",
+    "redact": "write draft", "informe": "report", "resum": "summary", "tarea": "task", "requisit": "requirement",
+    "revis": "review", "comprob": "verify check", "verific": "verify check", "termin": "finish done", "acab": "finish done",
+    "continu": "continue resume", "sigue": "continue resume", "segui": "continue resume", "empez": "start", "empiez": "start",
+    "comenz": "start", "comienz": "start", "estado": "status", "memoria": "memory", "aprend": "learn", "leccion": "lesson",
+    "clave": "key secret", "contrasen": "password secret", "rama": "branch", "fusion": "merge", "mezcl": "merge",
+    "conflicto": "conflict", "cambi": "change", "archivo": "file", "fichero": "file", "carpeta": "folder", "datos": "data",
+    "tabla": "table", "grafic": "chart", "usuario": "user", "movil": "phone mobile", "telefono": "phone", "pantalla": "screen",
+    "boton": "button", "imagen": "image", "sonido": "sound audio", "musica": "music", "rapid": "fast", "lent": "slow",
+    "barat": "cheap", "caro": "expensive cost", "modelo": "model", "ayudante": "helper agent", "paralel": "parallel",
+    "limite": "limit", "entreg": "deliver", "instal": "install", "configur": "configure setup", "ajust": "settings",
+    "copia": "backup copy", "borr": "delete", "elimin": "delete remove", "guard": "save", "trabajo": "job work",
+    "empleo": "job", "curriculum": "resume cv", "entrevista": "interview", "oferta": "offer", "carta": "letter",
+    "relevo": "handover", "paso": "step", "cuesta": "cost", "decision": "decision", "decid": "decide",
+}
 ML_CONFIG = "memory/ml_config.json"
 ML_STATE = "stats/ml.json"
 
@@ -211,7 +238,14 @@ def tokens(text: str) -> list[str]:
 def query_words(query: str) -> list[str]:
     """Distinct query words, lower-cased, stop-words removed, in query order.
     FTS5 stems these itself; the Python path stems them with ``porter``."""
-    return list(dict.fromkeys(w for w in re.findall(r"[a-z0-9]+", _fold(query or "")) if w not in STOP))
+    raw = re.findall(r"[a-z0-9]+", _fold(query or ""))
+    words = [w for w in raw if w not in STOP]
+    if SPANISH_MARKS.intersection(raw) or re.search(r"[áéíóúñ¿¡]", (query or "").lower()):
+        for w in list(words):
+            for stem, english in ES_EN.items():
+                if w.startswith(stem):
+                    words += english.split()
+    return list(dict.fromkeys(words))
 
 
 def query_terms(query: str) -> list[str]:

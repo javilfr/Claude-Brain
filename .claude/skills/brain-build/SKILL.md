@@ -17,7 +17,7 @@ It answers "do not hire" when the work is small or has no check. Otherwise it pi
 
 Add `--also "<constraint, with its reason>"` for anything only this task needs. Add `--template <id>` only when a suggested template is clearly the same kind of work (a translator for a translation, not a reviewer for a fix): in the first paired evaluation, automatically chosen templates did worse than plain briefs. `BRAIN hr rack --search "<task>"` shows candidates. A pure lookup in files that would crowd your context (no commands, no edits) goes to `--agent scout`, the cheapest tier; it answers in its reply, so make the check a command that confirms what it found.
 
-When the helper returns, `BRAIN hr settle` runs the acceptance command itself and compares real token use with the wage (`BRAIN close` also settles whatever is still open). A failed check goes back to the same helper once with the failing output, then up one step in the escalation order in `memory/models.json`. A helper that stops at once on a usage limit for its model (HTTP 429, "reached your … limit") is an infrastructure error, not a result: send the same brief again on the next model that is available, and say so in the report.
+When the helper returns, `BRAIN hr settle` runs the acceptance command itself and compares real token use with the wage (`BRAIN close` also settles whatever is still open). A failed check goes back once to the same agent, model and effort, with the failing output added to the brief (a helper starts cold each time), then up one step in the escalation order in `memory/models.json`. A helper that stops at once on a usage limit for its model (HTTP 429, "reached your … limit") is an infrastructure error, not a result: send the same brief again on the next model that is available, and say so in the report.
 
 ## Timeboxes
 
@@ -25,7 +25,7 @@ Each item has a target and a stop (`plan packet` and the hire print them; `metho
 
 ## Checks and escalation
 
-Run the acceptance command yourself when the helper returns. `BRAIN req verify` runs every open line's check and marks the passes done with their logs as evidence; for a line no command can check, `BRAIN req evidence <id> "<log path or path:line>" --done` (without `--done` the line stays open).
+`BRAIN hr settle` has already run the acceptance command and recorded its exit code: act on that result. `BRAIN req verify` runs every open line's check and marks the passes done with their logs as evidence; for a line no command can check, `BRAIN req evidence <id> "<log path or path:line>" --done` (without `--done` the line stays open).
 
 If a check fails, read why, then fix it or re-run the item one step up the escalation order; escalate on a failed check, not a hunch.
 
@@ -35,4 +35,4 @@ After each item: `BRAIN checkpoint --done <id> --item <next id> --next <id> --ne
 
 ## Tell the owner
 
-Nothing until something is visible or blocked. Then one or two lines: what is now done and where he can see it.
+Tell the owner when something becomes visible or blocked: one or two lines on what is now done and where he can see it.

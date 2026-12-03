@@ -248,6 +248,10 @@ def cmd_add(args) -> int:
               f"\"{c.clip(probe['closed_line'], 60)}\"; start that line with another word")
         return 1
     header, items = load(project)
+    twin = [it for it in items if not it["closed"] and it["title"].strip().lower() == title.lower() and not (key and it["key"] == key)]
+    if twin:
+        print(f"already open as item {twin[0]['id'] or twin[0]['title']}; nothing added (close it first, or give the new one another title)")
+        return 0
     num = max([_num(it["id"]) for it in items] + [0]) + 1
     gone = []
     if key:

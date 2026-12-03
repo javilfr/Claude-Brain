@@ -262,6 +262,41 @@ class RackAndLearnArgsTest(Case):
         self.assertIn("at least 1", out)
 
 
+class SmallRefusalsTest(Case):
+    def test_the_same_decision_is_recorded_once(self):
+        p = self.project()
+        self.assertEqual(self.brain(p, "decide", "Use tabs", "--why", "simpler")[0], 0)
+        code, out = self.brain(p, "decide", "Use tabs", "--why", "simpler")
+        self.assertIn("already recorded as D-1", out)
+        code, out = self.brain(p, "decide", "Do not use tabs in the editor", "--why", "they hide files")
+        self.assertIn("recorded D-2", out)
+
+    def test_keep_without_tidy_says_how_to_use_it(self):
+        code, out = self.brain(self.project(), "decide", "--keep", "2")
+        self.assertEqual(code, 1)
+        self.assertIn("--keep goes with --tidy", out)
+
+    def test_the_same_open_ask_is_added_once(self):
+        p = self.project()
+        self.assertEqual(self.brain(p, "needs", "add", "Connect the domain", "--why", "only you", "--how", "Open > Add")[0], 0)
+        code, out = self.brain(p, "needs", "add", "connect the domain", "--why", "only you", "--how", "Open > Add")
+        self.assertIn("already open as item 1", out)
+
+    def test_a_gate_timeout_that_is_not_a_number_fails_validation(self):
+        p = self.project()
+        m = c.load_manifest(p)
+        m["gates"] = [{"id": "checks", "kind": "command", "command": "true", "timeout": "ten"}]
+        c.write_json(p / ".brain" / "project.json", m)
+        self.assertTrue(any("timeout must be a number" in e for e in contract.validate(p)))
+
+    def test_a_dry_run_hire_does_not_point_at_a_brief_that_does_not_exist(self):
+        code, out = self.brain(None, "hr", "hire", "Build the settings screen for the phone, with its tests",
+                               "--check", "true", "--material-tokens", "40000", "--dry-run")
+        self.assertEqual(code, 0, out)
+        self.assertIn("dry run: no brief or contract was written", out)
+        self.assertNotIn("Follow the brief at (not written)", out)
+
+
 class SmallHelpersTest(Case):
     def test_the_lock_serialises_read_modify_write(self):
         import threading

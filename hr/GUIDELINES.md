@@ -53,11 +53,11 @@ The stable body (role line, method, drift, scope rule, done check, return contra
 
 ## How a brief is composed
 
-`brain hr hire` renders, in this order: `<task>` (goal), why, the working folder, the role line, `<scope>`, `<inputs>` (paths, never pasted content), the template's method lines and drift followed by every constraint the lead added (those are never dropped), up to two pitfalls, `<done_when>`, a tier block chosen by model and effort, a line about outside content for agents that read it, and `<return>`. With no acceptance command, `<done_when>` asks for named evidence instead of pointing at a command that does not exist.
+`brain hr hire` renders, in this order: `<task>` (goal), why, the working folder, today's date, the role line, `<scope>`, `<inputs>` (paths, never pasted content), the template's method lines and drift followed by every constraint the lead added (those are never dropped), up to two pitfalls, `<done_when>`, `<timebox>` (target and stop minutes), a tier block chosen by model and effort, a line about outside content for agents that read it, and `<return>`. With no acceptance command, `<done_when>` asks for named evidence instead of pointing at a command that does not exist.
 
 | Model and effort | Added | Left out |
 |---|---|---|
-| Haiku 5.5, Sonnet 5.5 at low or medium, for work that can be run | Anthropic's "run a real check before reporting done" paragraph; a keep-going-until-done line | "minimise tool calls" |
+| Haiku 5.5, Sonnet 5.5 at low or medium, for work that can be run | Anthropic's "run a real check before reporting done" paragraph (agents that change files); "stop and report" and the line against unasked extras; the keep-going line only for Haiku at low | "minimise tool calls" |
 | Sonnet 5.5 at high or above | "when checks pass, stop and report" | the verification paragraph |
 | Opus 5.5 | nothing | verification, thoroughness and delegation lines |
 | Fable 5.2 | nothing | verification, budgets, style limits |

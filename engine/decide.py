@@ -269,7 +269,7 @@ def cmd_decide(args) -> int:
         return 1
     rows = parse_rows(c.read_text(path(project)).splitlines())
     if getattr(args, "tidy", False):
-        r = tidy(project, args.keep)
+        r = tidy(project, args.keep if getattr(args, "keep", None) is not None else KEEP)
         print(f"moved {r['moved']} decision(s)" + (f" to {r['archive']}" if r["archive"] else "")
               + f"; {r['hand']} hand-written row(s) left as they are")
         return 0
@@ -292,6 +292,9 @@ def cmd_decide(args) -> int:
         return 0
     decision = " ".join((args.decision or "").split())
     why, undo = " ".join((args.why or "").split()), " ".join((args.undo or "").split())
+    if not decision and not why and getattr(args, "keep", None) is not None:
+        print("--keep goes with --tidy: `brain decide --tidy --keep <rows>`")
+        return 1
     if not decision or not why:
         print("refused: give the decision and --why")
         return 1
@@ -301,6 +304,11 @@ def cmd_decide(args) -> int:
     if c.find_secrets(" ".join((decision, why, undo, args.item or ""))):
         print("refused: the text looks like it holds a secret; never write keys or passwords into the record")
         return 1
+    same = [r for r in rows if not overturned(c.read_text(path(project)).splitlines(), r)
+            and decision.lower() in [cell.strip().lower() for cell in re.split(r"(?<!\\)\|", r["text"])]]
+    if same:
+        print(f"already recorded as D-{same[-1]['num']}; nothing added")
+        return 0
     rid = append(project, decision, why, undo, bool(args.owner), args.item or "")
     print(f"recorded {rid}" + (" (standing owner rule)" if args.owner else ""))
     return 0
@@ -317,5 +325,5 @@ def register(sub) -> None:
     p.add_argument("--list", nargs="?", type=int, const=10, default=None, metavar="N", help="the last N rows (default 10)")
     p.add_argument("--standing", action="store_true", help="only the owner's standing rules")
     p.add_argument("--tidy", action="store_true", help="move old rows to .brain/archive/ (owner rows stay)")
-    p.add_argument("--keep", type=int, default=KEEP, help="with --tidy: rows to keep (default 60)")
+    p.add_argument("--keep", type=int, default=None, help="with --tidy: rows to keep (default 60)")
     p.set_defaults(func=cmd_decide)

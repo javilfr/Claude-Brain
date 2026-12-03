@@ -325,5 +325,17 @@ class GoldenRegressionTest(unittest.TestCase):
                 self.assertAlmostEqual(a, b, places=9, msg=q["query"])
 
 
+
+class SpanishQueryTest(unittest.TestCase):
+    def test_a_spanish_query_gains_the_english_work_words(self):
+        words = r.query_words("arreglar un error en las pruebas")
+        for w in ("arreglar", "fix", "bug", "tests"):
+            self.assertIn(w, words)
+        self.assertIn("release", r.query_words("publicar la aplicación en producción"))
+
+    def test_an_english_query_is_left_as_it_is(self):
+        self.assertEqual(r.query_words("fix a bug in the public tests"), ["fix", "bug", "public", "tests"])
+
+
 if __name__ == "__main__":
     unittest.main()

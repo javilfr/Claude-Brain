@@ -770,7 +770,7 @@
     {
       "id": "CB-313",
       "title": "Requirements that close",
-      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 6",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 6 Partly done in CB-320: req add refuses an empty quote and a lone assumption, and req drop keeps the first reason.",
       "goal": "req reopen with a count of returns, a stale report (open lines nobody touched in N days), and intake that groups one long dictated message under a parent line instead of one open line per sentence.",
       "deps": [],
       "files": [
@@ -863,6 +863,83 @@
       ],
       "est": 120,
       "accept": "python3 -m unittest tests.test_recall",
+      "status": "open"
+    },
+    {
+      "id": "CB-320",
+      "title": "Verify every command end to end and fix what breaks",
+      "reason": "The owner asked for every function to be checked after the 0.12.0 changes.",
+      "goal": "Three test runs on throwaway projects, a review of the new code and an audit of the instruction surface; every confirmed defect fixed with a test.",
+      "deps": [],
+      "files": [
+        "engine/",
+        "tests/",
+        "method/streams.md",
+        ".claude/agents/",
+        ".claude/skills/"
+      ],
+      "est": 480,
+      "accept": "python3 -m unittest discover -s tests",
+      "status": "done"
+    },
+    {
+      "id": "CB-321",
+      "title": "Template return lines without word counts",
+      "reason": "All 100 templates cap the return at a number of words (120 to 500); current guidance treats numeric ceilings as a cause of choppy, incomplete returns, and reviewers are told to report everything. The agent files no longer state a second limit.",
+      "goal": "Rewrite the return_contract of each template as order, overflow file and verified versus unverified; trial with brain eval on the held-out set before adopting; update hr/GUIDELINES.md.",
+      "deps": [],
+      "files": [
+        "hr/rack/",
+        "hr/GUIDELINES.md",
+        "engine/hr.py"
+      ],
+      "est": 120,
+      "accept": "python3 bin/brain hr audit",
+      "status": "open"
+    },
+    {
+      "id": "CB-322",
+      "title": "Boot repairing another session's marker charges its whole cost here",
+      "reason": "Seen once in the verification: a boot under a second session id closed the first session's open marker by capturing its whole transcript, so a throwaway project showed $41 of work done elsewhere.",
+      "goal": "When boot repairs an unclosed session, count only the turns after that session's marker for this project, or mark the record as shared; STATUS.md never shows another project's spend.",
+      "deps": [],
+      "files": [
+        "engine/ledger.py",
+        "engine/detect.py",
+        "tests/test_ledger.py"
+      ],
+      "est": 60,
+      "accept": "python3 -m unittest tests.test_ledger",
+      "status": "open"
+    },
+    {
+      "id": "CB-323",
+      "title": "One sentence for what waits on the owner and the standing release rule",
+      "reason": "CLAUDE.md rule 2 says publishing to other people waits for his yes; rule 6 says a release runs without asking. Both are his words; the audit suggests naming the exception inside the rule so a model does not hold back a release. His to decide.",
+      "goal": "The owner picks the wording; CLAUDE.md stays within 6,000 bytes; brain-start says the same.",
+      "deps": [],
+      "files": [
+        "CLAUDE.md",
+        ".claude/skills/brain-start/SKILL.md"
+      ],
+      "est": 10,
+      "accept": "python3 bin/brain lint",
+      "status": "open"
+    },
+    {
+      "id": "CB-324",
+      "title": "Second verification pass: the paths the first did not run",
+      "reason": "The test runs listed what they could not exercise in a sandbox.",
+      "goal": "Run on a hosted remote and a second machine: release --commit with a real push, release --run-gates --worktree, the clean-copy gate on macOS, branch names with spaces or quotes, a stream more than 50 commits behind, learn apply, ledger and close totals against a real transcript.",
+      "deps": [],
+      "files": [
+        "engine/gate.py",
+        "engine/streams.py",
+        "engine/ledger.py",
+        "tests/"
+      ],
+      "est": 180,
+      "accept": "python3 -m unittest discover -s tests",
       "status": "open"
     }
   ],

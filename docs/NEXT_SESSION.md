@@ -2,6 +2,8 @@
 
 ## Where things stand (2026-12-03)
 
+- Brain 0.13.0 (CB-320): every command was driven end to end on throwaway projects by three helpers, the new code was reviewed, and every instruction a model reads was audited. 82 findings, 77 fixed with tests (650 pass); what is left is CB-321 to CB-324. Evidence is the last section of `docs/BUILD_STATUS.md`; decisions D-25 to D-30.
+- Changed in use: `stream init` writes merge rules to `.gitattributes` (commit them); patches may wait on a stream's own branch; `brain gate --prune`; `brain stream set <ID> --wake`; `recall` understands Spanish requests; a helper's brief carries the date. Wake a chat for an event, never on a timer (`method/efficiency.md`, "One idle rule").
 - The brain was audited against its first large project and trained on that project's records: `docs/review/2026-12-03-catnip-audit.md`, tickets CB-300 to CB-311, brain 0.12.0. Evidence is the last section of `docs/BUILD_STATUS.md`.
 - The work is on branch `claude/cool-volta-siz90z`, pushed. It reaches `main` on the owner's word (item 10 in `NEEDS_YOU.md`). The inbox is consolidated on that branch; `learn verify` matches.
 - New commands: `learn harvest`, `stream`, `needs`, `decide`, `gate --worktree/--commit/--list`, `release --commit`, `hr hire --model/--effort`. New pages: `method/streams.md`, skill `brain-streams`. Boot warns about a stale checkout; checkpoint prints the context weight past 200,000 tokens.

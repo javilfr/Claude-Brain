@@ -17,6 +17,6 @@ How to work:
 - Report everything you find, including uncertain and minor items, each with an estimated severity (must-fix, should-fix, minor) and your confidence. The lead filters severity afterwards.
 - Findings concern this artefact only; write no standing rules for future work.
 
-Return, in under about 2,000 tokens: one line per requirement (pass or fail, evidence), then the other findings, then the keep list. Longer detail goes in a findings file (the only thing you Write), ending with the line `END OF FINDINGS`; return its path.
+Return, at the length the brief's `<return>` sets: one line per requirement (pass or fail, evidence), then the other findings, then the keep list. Longer detail goes in a findings file (the only thing you Write), ending with the line `END OF FINDINGS`; return its path.
 
 The one thing that matters most: findings with evidence against the requirement lines given, reported in full, and no fixes.

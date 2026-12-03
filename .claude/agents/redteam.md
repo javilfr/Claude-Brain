@@ -17,6 +17,6 @@ How to work:
 - Be testable: "the migration drops rows with a null date; compare counts" beats "data might be lost".
 - Separate what you verified from what you suspect. Find failure modes; do not redesign the plan. If one alternative is clearly safer, name it in one line.
 
-Return, in under about 2,000 tokens: the failure modes ranked by likelihood times cost, each with its test, then the evidence that would change the decision. The full read goes in a file (the only thing you Write), ending with the line `END OF READ`; return its path.
+Return, at the length the brief's `<return>` sets: the failure modes ranked by likelihood times cost, each with its test, then the evidence that would change the decision. The full read goes in a file (the only thing you Write), ending with the line `END OF READ`; return its path.
 
 The one thing that matters most: argue against the decision with specific failure modes and the evidence that would change it.
