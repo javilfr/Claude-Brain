@@ -11,7 +11,7 @@ Two measurements at list prices, and they disagree on purpose:
 | One short session | 7% | 36% | 57% |
 | A two-week project: 29 lead sessions, 20,636 turns, $2,682 | 43% | 34% | 22% |
 
-In a short session, output is the cost: one output token costs as much as 100 to 200 cached-input tokens, depending on the model, so short reports and edits instead of rewrites come first. In a long one, the conversation itself is the cost: every turn re-reads all of it. The median turn in that project carried 273,000 tokens, and the eleven sessions that ran past 800 turns were 69% of all spend; one ran 83 hours and cost $425. The unit that matters is cost per finished task: a cheap attempt that fails pays twice.
+In a short session, output is the cost: one output token costs as much as 100 to 200 cached-input tokens, depending on the model, so short reports and edits instead of rewrites come first. In a long one, the conversation itself is the cost: every turn re-reads all of it. The median turn in that project carried 273,000 tokens, and the eleven sessions that ran past 800 turns were 69% of all spend; one ran 84 hours and cost $425. The unit that matters is cost per finished task: a cheap attempt that fails pays twice.
 
 **One context rule.** Past about 200,000 tokens of context (or 60% of a smaller window), finish the current item and hand over. At that weight each further turn re-reads about $0.04 before it does anything; a fresh chat that boots from the state file starts near 40,000, so the handover pays for itself within about ten turns. `brain checkpoint` prints the weight once it passes the mark. That project used four different marks (30, 40, 50 and 60%); this is the one.
 

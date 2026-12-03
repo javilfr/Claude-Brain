@@ -20,7 +20,7 @@ Three helper memos hold the detail and are kept in the project under `.brain/rev
 |---|---|
 | 29 session records, $2,682 at list prices | 6 ledger rows |
 | 151 helper contracts, 122 settled | 49 hires (30 settled) |
-| 447 lessons | 15 items |
+| 447 lessons | 31 learned lessons (of 73 memory items) |
 
 Cause: a session records into the brain only at `close`, and only when the brain is attached and writable. Builder chats were opened with the project alone. The project's own folder was the only durable copy, and nothing read it.
 
@@ -39,7 +39,7 @@ Of the 447 lessons: 396 are about the game itself and stay in the project; 46 ar
 | Output, including thinking (23.8 million tokens) | 22% |
 
 - The median turn carried 273,000 tokens of context.
-- 11 sessions ran past 800 turns and were 69% of the cost. One ran 83 hours of wall time and cost $425.
+- 11 sessions ran past 800 turns and were 69% of the cost. One ran 84 hours of wall time and cost $425.
 - `method/efficiency.md` said cached re-reads were 7% of cost. That was one short session. For long work it pointed the wrong way: it said to attack output first.
 - The project used four different handover marks (30, 40, 50 and 60% of the window) in different documents.
 - 25 of 29 session records had no size and none had a class, so nothing could be learned per kind of work.
@@ -65,7 +65,7 @@ Memo B traces 13 stages, from one chat to a programme of eight builders with a p
 What went wrong, with the count of separate incidents in memo B:
 
 - Work lost: an unanchored ignore rule hid files; helpers died with their chat; a committed symlink overwrote another checkout's data.
-- Stale tables: the registry, the board and the branch register were each wrong within two days. The lead branch was renamed four times; the chat on the owner's machine kept fetching a dead name.
+- Stale tables: the registry, the board and the branch register were each wrong within two days. The lead branch changed name six times; the chat on the owner's machine kept fetching a dead name.
 - False state: a chat started by another chat was a day behind its remote; the default branch showed a checkpoint six days older than the work.
 - Accepted commits that carried other people's unfinished files; a sweep-commit that put three helpers' work under a status message.
 - Usage ran out three times and every chat stopped mid-item.
@@ -93,8 +93,8 @@ What went wrong, with the count of separate incidents in memo B:
 
 ## 7. Green that was not
 
-- The suite passed in the cloud on one graphics stack while the owner's machine, on another, stuttered. Four builds were offered before a measurement on his machine.
-- A new checker was trusted before anyone had seen it fail.
+- A fix declared safe for the owner's machine passed every cloud test and was not: two prepared builds would have drawn a white screen there. The cloud's graphics stack allows more than his does, so no cloud run could show the fault. It cost a day, and led to a chat on his own machine.
+- Two lessons record checks that were trusted before anyone had seen them fail.
 - Gates ran in a checkout that other work was changing: reds that were nobody's, and one green that was an accident.
 - Twelve gate rows and nine releases were recorded for 21 builds: most builds went out past the brain's release path, because the gate took over an hour and the path did not fit.
 
