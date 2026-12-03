@@ -19,11 +19,11 @@ Model ids, prices, the default model and effort for each role, the escalation or
 
 On Anthropic's coding benchmark, Opus 5.5 at medium solved 93.1% of tasks at $0.22 per solved task; Opus at high 95.5% at $0.30; Fable 5.2 at high 96.3% at $1.39. So the escalation order is Opus medium, Opus high, then Fable. Fable at low (94.6%, $0.39) suits a task that is hard but well specified. Fable leading Sonnet helpers cost 19% more than Opus for about the same score: Fable earns the lead seat when planning itself is the hard part.
 
-The owner picks the session model; the brain does not switch it, because a switch discards the cache. A helper with no model set inherits the lead's, so every agent file sets model and effort; the per-call model overrides the file, which is how a reviewer runs on a different model from the author.
+The owner picks the session model; the brain does not switch it, because a switch discards the cache. A helper with no model set inherits the lead's, and on some plans Fable is billed from usage credits; a scripted or scheduled run does that without asking. So every agent file sets model and effort, and no scheduled task runs on Fable. The per-call model overrides the file, which is how a reviewer runs on a different model from the author.
 
 ## Effort
 
-Effort, not prompt text, controls depth, time and cost. Medium is the default; high helps hard coding and long agentic work; on research it bought little. Low is not safe everywhere: Opus at low scored 34 points lower than medium on a defect-search benchmark. Sonnet at low sometimes reports code done without a real check, so builders run at medium. xhigh and max only for a named hard problem. Sources disagree on whether changing effort mid-session keeps the cache (ticket CB-112 measures it), so set effort per agent rather than changing it mid-task.
+Effort, not prompt text, controls depth, time and cost. Medium is the default; high helps hard coding and long agentic work; on research it bought little. Low is not safe everywhere: Opus at low scored 34 points lower than medium on a defect-search benchmark. Sonnet at low sometimes reports code done without a real check, so builders run at medium. xhigh and max only for a named hard problem. Changing effort mid-session keeps the cache on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5 when the chat runs on a subscription or an API key (Claude Code 2.1.260 or later); on Bedrock, Google Cloud or behind a gateway it still discards it. Changing the model, turning fast mode on or off, and a skill or command that sets its own model always discard it, which is why no brain skill sets a model and agents do (a helper has its own cache). Source: `https://code.claude.com/docs/en/prompt-caching.md`, read 2026-12-03.
 
 ## Briefs to any tier
 
@@ -33,4 +33,4 @@ For Sonnet and Haiku helpers, do include the run-a-real-check instruction: both 
 
 ## Fable 5.2's narrow limits
 
-On accelerator kernel optimisation and LLM architecture it performs at about Opus 5.5's level. It declines penetration testing, exploit and binary-analysis work and most research biology; finding vulnerabilities in source code is allowed. Route the declined kinds to Opus from the start, because a safety fallback leaves the session on the fallback model and loses the cache. Opus 5.5 can fall back on such work too. Tell the owner if a fallback happens.
+On accelerator kernel optimisation and LLM architecture it performs at about Opus 5.5's level. It declines penetration testing, exploit and binary-analysis work and most research biology; finding vulnerabilities in source code is allowed. Route the declined kinds to Opus from the start, because a safety fallback leaves the session on the fallback model (Opus 5 for biology, Opus 4.8 for security work) and loses the cache. Opus 5.5 can fall back on such work too. Tell the owner if a fallback happens.

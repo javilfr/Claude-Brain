@@ -51,6 +51,22 @@ class TranscriptTest(unittest.TestCase):
         self.assertEqual((s["first"], s["last"]), ("2026-11-10T10:00:00Z", "2026-11-10T10:30:00Z"))
         self.assertEqual(s["main_model"], "claude-opus-5-5")
 
+    def test_a_model_priced_by_prompt_length_pays_more_past_its_mark(self):
+        cfg = {"models": {"claude-haiku-5-5": {"alias": "haiku", "in": 0.1, "out": 0.5, "cache_read": 0.01,
+                                               "cache_write_5m": 0.125, "cache_write_1h": 0.2,
+                                               "long_prompt": {"over": 100000, "in": 0.5, "out": 2.5,
+                                                               "cache_read": 0.05, "cache_write_5m": 0.625,
+                                                               "cache_write_1h": 1.0}}}}
+        short = {"in": 10_000, "cache_write_5m": 0, "cache_write_1h": 0, "cache_read": 90_000, "out": 1_000_000}
+        long = dict(short, cache_read=90_001)   # cached tokens count towards the prompt
+        self.assertAlmostEqual(ledger.price("haiku", short, cfg), 0.001 + 0.0009 + 0.5)
+        self.assertAlmostEqual(ledger.price("haiku", long, cfg), 0.005 + 0.00450005 + 2.5)
+
+    def test_the_price_table_in_the_brain_holds_the_long_prompt_prices(self):
+        cfg = c.read_json(ROOT / "memory" / "models.json", {})
+        lp = cfg["models"]["claude-haiku-5-5"]["long_prompt"]
+        self.assertEqual((lp["over"], lp["in"], lp["out"]), (100000, 0.5, 2.5))
+
     def test_cache_writes_without_split_price_as_five_minute(self):
         u = ledger._usage({"cache_creation_input_tokens": 1000})
         self.assertEqual((u["cache_write_5m"], u["cache_write_1h"]), (1000, 0))

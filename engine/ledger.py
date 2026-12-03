@@ -111,7 +111,16 @@ def rates_for(model: str, models_cfg: dict) -> dict:
 
 
 def price(model: str, u: dict, models_cfg: dict) -> float:
+    """The list price of one request. A model priced by prompt length (Haiku
+    5.5 past 100,000 tokens) carries ``long_prompt: {"over": n, <prices>}``;
+    the prompt is every input token of the request, cached or not, and each
+    request is priced on its own, as the price page says."""
     r = rates_for(model, models_cfg)
+    lp = r.get("long_prompt")
+    if isinstance(lp, dict) and isinstance(lp.get("over"), (int, float)):
+        prompt = u["in"] + u["cache_write_5m"] + u["cache_write_1h"] + u["cache_read"]
+        if prompt > lp["over"]:
+            r = {**r, **{k: v for k, v in lp.items() if k != "over"}}
     w5 = r.get("cache_write_5m", r.get("cache_write", 0.0))
     w1 = r.get("cache_write_1h", w5)
     cost = (u["in"] * r.get("in", 0.0) + u["cache_write_5m"] * w5 + u["cache_write_1h"] * w1
