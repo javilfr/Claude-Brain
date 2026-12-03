@@ -18,7 +18,7 @@ Review depth follows risk, not size: a one-line data migration at size 1 is high
 - **On the platform that matters.** A result from another graphics stack, operating system or device class is not evidence for behaviour that depends on it: a fix passed every test in the cloud and would still have drawn a white screen on the owner's machine, because the two graphics stacks have different limits. Say which platform a result comes from, and get platform-specific claims measured there.
 - **On a clean copy.** A check run in a checkout that holds other work passes or fails by accident. `brain gate --worktree` runs on an exact commit.
 - **Seen, not assumed.** Open every picture a helper or a build produced before calling it right; a count of files is not a look.
-- **Fixed means the owner would see it fixed.** When a requirement he raised comes back, the earlier "done" was wrong: reopen the line, find why the check missed it, and repair the check first.
+- **Fixed means the owner would see it fixed.** When a requirement he raised comes back, the earlier "done" was wrong: `BRAIN req reopen <id> --quote "<his words>"` counts the return; find why the check missed the fault and repair the check first. `BRAIN req stale` lists lines that came back and open lines nobody has closed.
 
 ## Creativity
 

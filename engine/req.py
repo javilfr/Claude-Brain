@@ -228,6 +228,77 @@ def cmd_drop(args) -> int:
     return 0
 
 
+def cmd_reopen(args) -> int:
+    """A line marked done came back: the owner saw it not working. On the
+    first large project several fixes were reported done two and three times
+    (a camera, a stutter, speed) and nothing counted the returns, so nothing
+    said "the check for this line cannot see the fault". Reopening counts
+    them and keeps what he said."""
+    project = c.need_project(args)
+    if not project:
+        return 1
+    rows = load(project)
+    r = find(rows, args.id)
+    if not r:
+        print(f"no requirement {args.id}")
+        return 1
+    if r.get("status", "open") == "open":
+        print(f"{r['id']} is already open; nothing changed")
+        return 0
+    was = r.get("status")
+    r["status"] = "open"
+    r.pop("done", None)
+    r.pop("dropped", None)
+    r["returns"] = int(r.get("returns") or 0) + 1
+    words = c.clip(" ".join((args.quote or "").split()), 240)
+    r.setdefault("evidence", []).append(c.clip(f"REOPENED {c.today()} (was {was})" + (f": {words}" if words else ""), 240))
+    save(project, rows)
+    n = r["returns"]
+    print(f"{r['id']} reopened ({n} time{'s' if n != 1 else ''} now). Its check passed while the fault was there: "
+          "repair the check first (`brain req set " + r["id"] + " --check ...`), see it fail, then fix")
+    return 0
+
+
+def stale(rows: list[dict], days: int) -> list[tuple[int, dict]]:
+    """Open lines nobody has closed for ``days`` days, oldest first."""
+    import datetime as _dt
+    today = c.now().date()
+    out = []
+    for r in rows:
+        if r.get("status", "open") != "open":
+            continue
+        try:
+            age = (today - _dt.date.fromisoformat(str(r.get("added") or "")[:10])).days
+        except ValueError:
+            continue
+        if age >= days:
+            out.append((age, r))
+    return sorted(out, key=lambda x: -x[0])
+
+
+def cmd_stale(args) -> int:
+    project = c.need_project(args)
+    if not project:
+        return 1
+    rows = load(project)
+    old = stale(rows, args.days)
+    back = [r for r in rows if r.get("returns")]
+    if not old and not back:
+        print(f"no open requirement older than {args.days} day(s), and none that came back")
+        return 0
+    if back:
+        print(f"{len(back)} line(s) came back after being marked done (most returns first):")
+        for r in sorted(back, key=lambda r: -int(r["returns"]))[: args.limit]:
+            print(f"  {r['id']} x{r['returns']} [{r.get('status', 'open')}] {c.clip(r.get('quote', ''), 80)}")
+    if old:
+        print(f"{len(old)} open line(s) older than {args.days} day(s) (oldest first). For each: do it, or drop it with the reason, or ask him if it still matters:")
+        for age, r in old[: args.limit]:
+            print(f"  {r['id']} {age}d {c.clip(r.get('quote', ''), 80)}")
+        if len(old) > args.limit:
+            print(f"  … {len(old) - args.limit} more")
+    return 0
+
+
 def cmd_list(args) -> int:
     project = c.need_project(args)
     if not project:
@@ -238,7 +309,8 @@ def cmd_list(args) -> int:
         print("ledger is empty" if not rows else "no open requirements")
         return 0
     for r in shown[: args.limit]:
-        print(f"{r['id']} [{r.get('status', 'open')}] {c.clip(r.get('quote', ''), 90)}" + (f" → {c.clip(r['passes_when'], 70)}" if r.get("passes_when") else ""))
+        back = f" (came back x{r['returns']})" if r.get("returns") else ""
+        print(f"{r['id']} [{r.get('status', 'open')}]{back} {c.clip(r.get('quote', ''), 90)}" + (f" → {c.clip(r['passes_when'], 70)}" if r.get("passes_when") else ""))
     if len(shown) > args.limit:
         print(f"… {len(shown) - args.limit} more (see .brain/REQUIREMENTS.md)")
     return 0
@@ -274,7 +346,7 @@ def cmd_check(args) -> int:
 
 
 def register(sub) -> None:
-    p = sub.add_parser("req", help="the requirements ledger: add, list, evidence, verify, drop, check")
+    p = sub.add_parser("req", help="the requirements ledger: add, list, evidence, verify, drop, reopen, stale, check")
     s = p.add_subparsers(dest="req_cmd")
     a = s.add_parser("add", help="add a line with the owner's exact words")
     c.add_project_arg(a)
@@ -306,6 +378,16 @@ def register(sub) -> None:
     a.add_argument("id")
     a.add_argument("--reason", required=True)
     a.set_defaults(func=guarded(cmd_drop))
+    a = s.add_parser("reopen", help="a line marked done came back: open it again and count the return")
+    c.add_project_arg(a)
+    a.add_argument("id")
+    a.add_argument("--quote", help="what the owner said this time")
+    a.set_defaults(func=guarded(cmd_reopen))
+    a = s.add_parser("stale", help="open lines nobody has closed for N days, and lines that came back")
+    c.add_project_arg(a)
+    a.add_argument("--days", type=int, default=7)
+    a.add_argument("--limit", type=int, default=15)
+    a.set_defaults(func=guarded(cmd_stale))
     a = s.add_parser("list")
     c.add_project_arg(a)
     a.add_argument("--open", action="store_true")
