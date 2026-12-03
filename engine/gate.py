@@ -48,6 +48,17 @@ def log_dir(project: Path | None) -> Path:
 DEFAULT_TIMEOUT = 3600  # seconds; the cap of every learned command timebox
 
 
+def child_env() -> dict:
+    """The environment a command run by the brain gets. ``BRAIN_PROJECT=none``
+    is the lead telling its own brain commands that no project is attached; a
+    command the brain runs for it (a gate, a helper's check, a test suite) is
+    not that lead, and inheriting the value made sound checks fail."""
+    env = dict(os.environ)
+    if env.get("BRAIN_PROJECT") in c.NO_PROJECT:
+        env.pop("BRAIN_PROJECT")
+    return env
+
+
 def run_filtered(command: str, cwd: Path, project: Path | None, tail: int = 6, timeout: float | None = None,
                  default: float = DEFAULT_TIMEOUT) -> dict:
     """Run a shell command; save all output; return a short digest.
@@ -60,7 +71,8 @@ def run_filtered(command: str, cwd: Path, project: Path | None, tail: int = 6, t
     timeout = box["limit"]
     start = time.time()
     try:
-        proc = subprocess.run(command, shell=True, cwd=str(cwd), capture_output=True, text=True, timeout=timeout, errors="replace")
+        proc = subprocess.run(command, shell=True, cwd=str(cwd), capture_output=True, text=True, timeout=timeout,
+                              errors="replace", env=child_env())
         code, out = proc.returncode, (proc.stdout or "") + (proc.stderr or "")
         streams = (proc.stdout or "", proc.stderr or "")
     except subprocess.TimeoutExpired as e:
@@ -74,7 +86,11 @@ def run_filtered(command: str, cwd: Path, project: Path | None, tail: int = 6, t
         timebox.observe(timebox.store_path(project), key, secs, timed_out=code != 0, label=command)
     d = log_dir(project)
     d.mkdir(parents=True, exist_ok=True)
-    log = d / f"{c.now().strftime('%Y%m%d-%H%M%S')}-{c.sha256_text(command)[:8]}.log"
+    stem = f"{c.now().strftime('%Y%m%d-%H%M%S')}-{c.sha256_text(command)[:8]}"
+    log, n = d / f"{stem}.log", 1
+    while log.exists():  # the same command twice in one second: two logs, not one overwritten
+        n += 1
+        log = d / f"{stem}-{n}.log"
     c.write_text(log, f"$ {command}\n[exit {code} in {secs:.1f}s]\n{out}")
     lines = out.splitlines()
     if code == 0:

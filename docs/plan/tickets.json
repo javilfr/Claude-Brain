@@ -843,11 +843,12 @@
       "goal": "brain run names its log by second and command hash; two runs of one command in the same second overwrite each other. Add a counter.",
       "deps": [],
       "files": [
-        "engine/common.py"
+        "engine/gate.py",
+        "tests/test_core.py"
       ],
       "est": 20,
-      "accept": "python3 -m unittest tests.test_run",
-      "status": "open"
+      "accept": "python3 -m unittest tests.test_core",
+      "status": "done"
     },
     {
       "id": "CB-319",

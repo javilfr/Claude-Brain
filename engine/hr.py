@@ -780,19 +780,25 @@ def find_helper_usage(contract: dict, sub_paths: list[Path], models_cfg: dict) -
 
 
 def settle(contract_path: Path, brain_root: Path | None = None, project: Path | None = None, sub_paths: list[Path] | None = None,
-           run_check: bool = True, check_timeout: float | None = None) -> dict:
+           run_check: bool = True, check_timeout: float | None = None, recheck: bool = False) -> dict:
     """Close one contract: real usage from the helper's transcript, the check
     run by this script (an exit code, not a claim), and a `hire` record in the
     brain's inbox that names no project.
 
     ``run_check=False`` settles on usage alone (``close`` does this once its
     time for checks is spent): the wage still learns, and the pass count does
-    not move because no exit code was seen."""
+    not move because no exit code was seen.
+
+    ``recheck=True`` runs the sealed check of a settled contract again and
+    replaces this session's record of it. A red can come from the place the
+    check ran in and not from the work (a loaded machine, a variable left in
+    the lead's shell: three sound hires were settled as failed that way), and
+    a wrong exit code must not be what the wages and pass rates learn from."""
     root = Path(brain_root or c.BRAIN_ROOT)
     contract = c.read_json(contract_path, None)
     if not isinstance(contract, dict) or not contract.get("id"):
         raise ValueError(f"{contract_path} is not a contract")
-    if contract.get("status") == "settled":
+    if contract.get("status") == "settled" and not recheck:
         return contract  # already settled: nothing is run or recorded twice
     models_cfg = c.read_json(root / "memory" / "models.json", {}) or {}
     if sub_paths is None:
@@ -848,9 +854,14 @@ def settle(contract_path: Path, brain_root: Path | None = None, project: Path | 
                "actual_minutes": contract.get("actual_minutes"),
                "eval": bool(contract.get("eval"))}
         inbox = root / "learning" / "inbox" / f"{c.today()}-{c.session_id()}.jsonl"
-        have = {r.get("id") for r in c.read_jsonl(inbox)}
-        if rec["id"] not in have:  # settling twice records once
+        rows = c.read_jsonl(inbox)
+        if rec["id"] not in {r.get("id") for r in rows}:  # settling twice records once
             c.append_jsonl(inbox, rec)
+        elif recheck:  # the same hire, with the result of the second run
+            from . import learn
+            if inbox in learn.pending_inbox(root):  # a consolidated file is history and stays as it is
+                c.write_text(inbox, "".join(json.dumps(rec if r.get("id") == rec["id"] else r, ensure_ascii=False) + "\n"
+                                            for r in rows))
     return contract
 
 
@@ -1004,6 +1015,9 @@ def cmd_settle(args) -> int:
         c.write_json(d / f"{args.contract}.json", con)
         print(f"{args.contract}: abandoned; nothing recorded")
         return 0
+    if getattr(args, "recheck", False) and not args.contract:
+        print("name the settled contract to check again")
+        return 1
     paths = [d / f"{args.contract}.json"] if args.contract else open_contracts(project, mine_only=True)
     if not paths:
         print("no open contract to settle")
@@ -1021,7 +1035,7 @@ def cmd_settle(args) -> int:
                 print(f"{p.stem}: it has a check command, so the result comes from running it, not from --passed")
             else:
                 print(f"{p.stem}: --passed ignored; a result counts only when a check command produced it (hire with --check)")
-        con = settle(p, project=project)
+        con = settle(p, project=project, recheck=bool(getattr(args, "recheck", False)))
         if con["status"] == "unmatched":
             print(f"{con['id']}: no helper transcript mentions this contract yet and no check could run; still open (settle again later, or --abandon)")
             continue
@@ -1195,6 +1209,8 @@ def register(sub) -> None:
     t.add_argument("contract", nargs="?", help="contract id (default: every open contract)")
     t.add_argument("--passed", type=int, choices=(0, 1), help="ignored: results come from the check command")
     t.add_argument("--abandon", action="store_true", help="drop a contract that will not be used; nothing is recorded")
+    t.add_argument("--recheck", action="store_true",
+                   help="run a settled contract's check again and replace its record (name the contract)")
     t.set_defaults(func=cmd_settle)
     r = s.add_parser("rack", help="list the template rack, search it, or show one template")
     r.add_argument("--search")

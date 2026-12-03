@@ -458,6 +458,23 @@ class AuditFindings(Base):
         self.assertEqual(st["settled"], 2)   # the wage learned
 
 
+    def test_a_red_from_the_place_it_ran_in_can_be_checked_again(self):
+        # Three sound hires were settled as failed because of a variable in the lead's shell.
+        p = self.project()
+        flag = p / "ready.txt"
+        con = hr.hire("Build the settings screen for the phone", brain_root=self.b, project=p,
+                      check=f"test -f {flag}", family="software")
+        path = p / ".brain" / "log" / "hr" / f"{con['id']}.json"
+        t = self.helper_transcript(con["id"], 30000)
+        self.assertIs(hr.settle(path, brain_root=self.b, project=p, sub_paths=[t])["passed"], False)
+        flag.write_text("x")
+        self.assertIs(hr.settle(path, brain_root=self.b, project=p, sub_paths=[t])["passed"], False)  # settled: not run again
+        again = hr.settle(path, brain_root=self.b, project=p, sub_paths=[t], recheck=True)
+        self.assertIs(again["passed"], True)
+        recs = [r for f in (self.b / "learning" / "inbox").glob("*.jsonl") for r in c.read_jsonl(f)]
+        self.assertEqual([(r["kind"], r["passed"], r["actual_tokens"]) for r in recs], [("hire", True, 30000)])  # replaced, not doubled
+
+
 class ReviewFindings(Base):
     """One test per defect the independent HR review reproduced."""
 

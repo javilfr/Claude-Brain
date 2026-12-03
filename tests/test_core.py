@@ -452,6 +452,22 @@ class GateTests(Base):
         quiet = gate.run_filtered("echo 'Ran 3 tests' >&2; echo OK >&2", p, p)
         self.assertEqual(quiet["shown"], ["Ran 3 tests", "OK"])
 
+    def test_a_command_run_by_the_brain_gets_a_clean_environment_and_its_own_log(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            (p / ".brain" / "log").mkdir(parents=True)
+            with mock.patch.dict(os.environ, {"BRAIN_PROJECT": "none"}):
+                a = gate.run_filtered('test -z "$BRAIN_PROJECT"', p, p)
+            with mock.patch.dict(os.environ, {"BRAIN_PROJECT": "/some/project"}):
+                kept = gate.run_filtered('test "$BRAIN_PROJECT" = /some/project', p, p)
+            self.assertEqual((a["exit"], kept["exit"]), (0, 0))
+            with mock.patch.dict(os.environ, {"BRAIN_NOW": "2026-12-03T10:00:00Z"}):
+                one = gate.run_filtered("echo first", p, p)
+                two = gate.run_filtered("echo first", p, p)
+            self.assertNotEqual(one["log"], two["log"])
+            self.assertTrue(Path(one["log"]).is_file() and Path(two["log"]).is_file())
+
     def test_release_refuses_without_a_green_gate_on_this_commit(self):
         p = self.project()
         self.setup_remote(p)
