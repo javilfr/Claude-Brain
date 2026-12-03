@@ -4,7 +4,16 @@ The evidence behind the cost rules in `CLAUDE.md` and brain-build. Read it when 
 
 ## Where the money goes
 
-Measured on a real session at list prices: cached re-reads were 91% of tokens but 7% of cost; cache writes 36% of cost; output, including thinking, 57%. One output token costs as much as about 200 cached-input tokens on Fable 5.2. So attack output first, then cache writes, then turns, then helpers. The unit that matters is cost per finished task: a cheap attempt that fails pays twice.
+Two measurements at list prices, and they disagree on purpose:
+
+| | cached re-reads | cache writes | output |
+|---|---|---|---|
+| One short session | 7% | 36% | 57% |
+| A two-week project: 29 lead sessions, 20,636 turns, $2,682 | 43% | 34% | 22% |
+
+In a short session, output is the cost: one output token costs as much as 100 to 200 cached-input tokens, depending on the model, so short reports and edits instead of rewrites come first. In a long one, the conversation itself is the cost: every turn re-reads all of it. The median turn in that project carried 273,000 tokens, and the eleven sessions that ran past 800 turns were 69% of all spend; one ran 83 hours and cost $425. The unit that matters is cost per finished task: a cheap attempt that fails pays twice.
+
+**One context rule.** Past about 200,000 tokens of context (or 60% of a smaller window), finish the current item and hand over. At that weight each further turn re-reads about $0.04 before it does anything; a fresh chat that boots from the state file starts near 40,000, so the handover pays for itself within about ten turns. `brain checkpoint` prints the weight once it passes the mark. That project used four different marks (30, 40, 50 and 60%); this is the one.
 
 - Healthy sessions read about 80% or more of input from cache; lower means something broke it. Always-loaded text that changes mid-project (a date, a status line) rewrites the cache on every request.
 - Each avoided turn saves a re-read and a wait, so independent read-only calls go out together.
@@ -36,6 +45,8 @@ Not applied, on purpose: eval graders keep their fixed timeout (a learned limit 
 ## Helpers
 
 Multi-agent work used about 15 times the tokens of a chat in Anthropic's measurements; it pays only for bulky, parallel work. Every helper starts with a cold cache.
+
+Measured on 122 settled hires of the first large project: a medium task took a median of 152,000 tokens against a wage of 24,000, a large one 327,000 against 100,000, and 93% ran over. The wages were guesses and nothing fed the results back, because the contracts stayed in the project. `brain learn harvest` now takes them in, and `hr hire` prices from what hires really used. Say the model the helper will really run on (`hr hire --model`), or the lesson is filed under the wrong one.
 
 ## Output
 

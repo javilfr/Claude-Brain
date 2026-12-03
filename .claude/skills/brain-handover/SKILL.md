@@ -5,7 +5,7 @@ description: Leave everything saved and pushed so a new chat can continue, and g
 
 # Hand over
 
-The owner changes chats often, usually because context is running out, and the most repeated complaint in his history is losing the thread when that happens. Offer a handover yourself when the session is long and quality may start to drop, rather than waiting to be asked.
+The owner changes chats often, usually because context is running out, and the most repeated complaint in his history is losing the thread when that happens. Offer a handover yourself rather than waiting to be asked: the mark is about 200,000 tokens of context (`BRAIN checkpoint` prints the weight past it), because from there every turn costs more than starting fresh (`method/efficiency.md`).
 
 ## Goal
 
@@ -23,4 +23,4 @@ Ledger lines it counts as open go in the note, never into a claim of done.
 
 ## Tell the owner
 
-Three lines at most: what is done, what the next chat will do first, and the line to paste, in a box he can copy. If anything could not be pushed, say so first.
+Three lines at most: what is done, what the next chat will do first, and the line to paste, in a box he can copy. Say which repositories the new chat must have attached (the brain and the project) and, when the work is not on the default branch, which branch: a chat opened on the wrong one reads an old state. If anything could not be pushed, say so first.

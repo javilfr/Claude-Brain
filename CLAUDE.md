@@ -41,7 +41,7 @@ Between two sizes, choose the smaller; moving up later is fine, and say why. Wor
 
 ## Where things are
 
-- `method/` — lifecycle, routing, efficiency, quality, models. Read the one you need.
+- `method/` — lifecycle, routing, efficiency, quality, models, streams. Read the one you need.
 - `playbooks/<family>.md` and `method/dod/` — practice and definitions of done for software, data, knowledge, language and operations work.
 - `memory/models.json` — which model and effort for which role. `hr/` — the rack of 100 agent templates and how they are written.
 - `docs/MASTER_PLAN.md` — the design. Read it only when changing the brain itself.
