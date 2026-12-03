@@ -6,12 +6,23 @@ earlier project pushed to ``main`` twice without a green check. ``run`` keeps
 the full output in a file and prints only what is needed; ``gate`` records
 each exit code; ``release`` refuses to push unless the gates passed on the
 exact commit being released.
+
+``gate --worktree`` runs the gates on a detached copy of one exact commit
+because a gate of an hour or more in the checkout everyone edits mixed two
+states (false reds) and froze merging for its whole length. The copy borrows
+the project's ignored build products through symlinks instead of rebuilding
+them, and never commits: a committed carry symlink once overwrote other
+checkouts' data, so the links are also listed in git's exclude file.
 """
 from __future__ import annotations
 
+import json
+import os
 import re
 import shlex
+import shutil
 import subprocess
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -190,15 +201,22 @@ def judge_env(output: str, code: int | None, g: dict) -> dict:
     return {"failed": failed[:50], "env": env if env_only else [], "env_only": env_only}
 
 
-def run_gates(project: Path, only: str | None = None) -> tuple[int, list[dict]]:
-    m = c.load_manifest(project)
+def run_gates(project: Path, only: str | None = None, workdir: Path | None = None) -> tuple[int, list[dict]]:
+    """Run and record the gates. With ``workdir`` (a clean copy of one
+    commit) the commands run there and use that commit's own gate list, while
+    rows and logs still go to the project."""
+    m = c.load_manifest(workdir) if workdir and (Path(workdir) / ".brain" / "project.json").is_file() \
+        else c.load_manifest(project)
+    cwd = Path(workdir) if workdir else project
     results = []
     worst = 0
     for g in m.get("gates", []):
         if only and g.get("id") != only:
             continue
         rec = {"gate": g.get("id"), "kind": g.get("kind"), "at": c.now_iso(), "session": c.session_id(),
-               "commit": head_commit(project), "dirty": tree_dirty(project)}
+               "commit": head_commit(cwd), "dirty": False if workdir else tree_dirty(project)}
+        if workdir:
+            rec["worktree"] = True
         if g.get("kind") != "command":
             rec["exit"] = None
             rec["note"] = "manual gate: needs a person"
@@ -208,7 +226,7 @@ def run_gates(project: Path, only: str | None = None) -> tuple[int, list[dict]]:
         else:
             limit = g.get("timeout") if isinstance(g.get("timeout"), (int, float)) and not isinstance(g.get("timeout"), bool) \
                 and g.get("timeout") > 0 else None
-            r = run_filtered(g["command"], project, project, timeout=limit)
+            r = run_filtered(g["command"], cwd, project, timeout=limit)
             log = Path(r["log"])
             try:  # relative, so the record means the same on another machine
                 log_ref = str(log.relative_to(Path(project)))
@@ -231,8 +249,16 @@ def run_gates(project: Path, only: str | None = None) -> tuple[int, list[dict]]:
 def green_at_head(project: Path) -> tuple[bool, list[str]]:
     """True when every command gate's latest record is exit 0, on the current
     commit, with a clean tree at the time. This is what 'green' means."""
-    m = c.load_manifest(project)
-    head = head_commit(project)
+    return green_at(project, None)
+
+
+def green_at(project: Path, target: str | None) -> tuple[bool, list[str]]:
+    """Green judged against ``target`` (a full commit id; HEAD when None), so
+    a commit gated on a clean copy can be released while work moves on. The
+    gate list is the one that commit defines, so what 'green' means cannot
+    drift with later edits."""
+    m = manifest_at(project, target) if target else c.load_manifest(project)
+    head = target or head_commit(project)
     latest: dict[str, dict] = {}
     for rec in c.read_jsonl(gates_path(project)):
         latest[rec.get("gate")] = rec
@@ -257,6 +283,172 @@ def green_at_head(project: Path) -> tuple[bool, list[str]]:
         elif rec.get("dirty"):
             why.append(f"gate {g['id']} ran with uncommitted changes")
     return (not why), why
+
+
+# ---------------------------------------------------------------- clean copy
+CARRY_MARK = "# brain gate: carried build products (symlinks), never commit them"
+
+
+def manifest_at(project: Path, commit: str) -> dict:
+    """The manifest as committed in ``commit``; the working one if absent."""
+    proc = subprocess.run(["git", "-C", str(project), "show", f"{commit}:.brain/project.json"],
+                          capture_output=True, text=True)
+    if proc.returncode == 0:
+        try:
+            m = json.loads(proc.stdout)
+            if isinstance(m, dict):
+                return m
+        except ValueError:
+            pass
+    return c.load_manifest(project)
+
+
+def resolve_commit(project: Path, ref: str) -> str:
+    return git(project, "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}")
+
+
+def is_ancestor(project: Path, older: str, newer: str) -> bool:
+    return subprocess.run(["git", "-C", str(project), "merge-base", "--is-ancestor", older, newer],
+                          capture_output=True).returncode == 0
+
+
+def carry_paths(m: dict, only: str | None = None) -> list[str]:
+    """``gate_carry`` for every gate plus each selected gate's own ``carry``."""
+    out: list[str] = []
+    lists = [m.get("gate_carry")] + [g.get("carry") for g in m.get("gates", []) or []
+                                     if isinstance(g, dict) and (not only or g.get("id") == only)]
+    for lst in lists:
+        for p in lst if isinstance(lst, list) else []:
+            p = str(p).strip().strip("/")
+            if p and p not in out:
+                out.append(p)
+    return out
+
+
+def link_carry(project: Path, w: Path, paths: list[str]) -> tuple[list[str], list[str]]:
+    """Symlink each carry path that the project has and the copy lacks.
+    Returns (linked, missing); a path outside the project counts as missing."""
+    linked, missing = [], []
+    root = Path(project).resolve()
+    for rel in paths:
+        if Path(rel).is_absolute() or ".." in Path(rel).parts or not os.path.lexists(root / rel):
+            missing.append(rel)
+            continue
+        dst = Path(w) / rel
+        if os.path.lexists(dst):
+            continue
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        os.symlink(root / rel, dst)
+        linked.append(rel)
+    return linked, missing
+
+
+def exclude_links(w: Path, linked: list[str]) -> None:
+    """List the carry links in git's exclude file so a later ``git add -A`` in
+    a kept copy cannot commit them. Lines are only added, never removed: two
+    gates may run at once, and the paths are ignored build products anyway."""
+    if not linked:
+        return
+    rel = git(w, "rev-parse", "--git-path", "info/exclude")
+    if not rel:
+        return
+    path = Path(rel) if Path(rel).is_absolute() else Path(w) / rel
+    have = c.read_text(path)
+    lines = set(have.splitlines())
+    new = [f"/{p}" for p in linked if f"/{p}" not in lines]
+    if not new:
+        return
+    head = "" if CARRY_MARK in lines else CARRY_MARK + "\n"
+    sep = "" if not have or have.endswith("\n") else "\n"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(sep + head + "\n".join(new) + "\n")
+
+
+def drop_worktree(project: Path, tmp: Path, w: Path, linked: list[str]) -> None:
+    """Remove the copy. The links go first, so nothing can follow them into
+    the project's own build products."""
+    for rel in linked:
+        try:
+            if (Path(w) / rel).is_symlink():
+                (Path(w) / rel).unlink()
+        except OSError:
+            pass
+    subprocess.run(["git", "-C", str(project), "worktree", "remove", "--force", str(w)], capture_output=True)
+    shutil.rmtree(tmp, ignore_errors=True)
+    subprocess.run(["git", "-C", str(project), "worktree", "prune"], capture_output=True)
+
+
+def run_on_clean_copy(project: Path, ref: str = "HEAD", only: str | None = None,
+                      keep: bool = False) -> tuple[int, list[dict], dict]:
+    """Run the gates on a detached worktree of ``ref``. Returns (worst,
+    results, info); info["error"] is set when no copy could be made. Nothing
+    is ever committed in the copy."""
+    commit = resolve_commit(project, ref)
+    if not commit:
+        return 1, [], {"error": f"no commit named {ref!r} in this repository"}
+    tmp = Path(tempfile.mkdtemp(prefix="brain-gate-"))
+    w = tmp / "w"
+    info: dict = {"commit": commit, "path": str(w), "linked": [], "missing": []}
+    try:
+        add = subprocess.run(["git", "-C", str(project), "worktree", "add", "--detach", str(w), commit],
+                             capture_output=True, text=True)
+        if add.returncode != 0:
+            info["error"] = "could not make a clean copy: " + c.clip(add.stderr.strip(), 160)
+            return 1, [], info
+        info["linked"], info["missing"] = link_carry(project, w, carry_paths(c.load_manifest(project), only))
+        exclude_links(w, info["linked"])
+        worst, results = run_gates(project, only, workdir=w)
+        return worst, results, info
+    finally:
+        if not keep or info.get("error"):
+            drop_worktree(project, tmp, w, info["linked"])
+
+
+def clean_copy_lines(info: dict, keep: bool) -> list[str]:
+    out = []
+    if info.get("missing"):
+        out.append("carry paths not found in the project (gate ran without them): " + ", ".join(info["missing"]))
+    out.append(f"ran on a clean copy of {info['commit'][:7]}; work in this checkout did not affect it")
+    if keep:
+        out.append(f"kept the copy at {info['path']} (carried links are excluded from git; commit nothing there)")
+    return out
+
+
+def age(at: str) -> str:
+    import datetime as _dt
+    try:
+        d = _dt.datetime.fromisoformat(str(at).replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        return "unknown age"
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=_dt.timezone.utc)
+    s = max(0, int((c.now() - d).total_seconds()))
+    if s < 3600:
+        return f"{s // 60} min ago"
+    if s < 86400:
+        return f"{s // 3600} h ago"
+    return f"{s // 86400} d ago"
+
+
+def list_lines(project: Path) -> list[str]:
+    m = c.load_manifest(project)
+    latest: dict[str, dict] = {}
+    for rec in c.read_jsonl(gates_path(project)):
+        latest[rec.get("gate")] = rec
+    out = []
+    for g in m.get("gates", []) or []:
+        if not isinstance(g, dict):
+            continue
+        t = g.get("timeout")
+        timeout = f"{t:g}s" if isinstance(t, (int, float)) and not isinstance(t, bool) and t > 0 else "default"
+        carry = carry_paths({"gate_carry": m.get("gate_carry"), "gates": [g]})
+        rec = latest.get(g.get("id"))
+        last = "never run" if not rec else \
+            f"exit {rec.get('exit')} on {str(rec.get('commit') or '?')[:7]}, {age(rec.get('at'))}" + \
+            (" (clean copy)" if rec.get("worktree") else "")
+        out.append(f"{g.get('id')} · {g.get('kind')} · timeout {timeout} · carry: {', '.join(carry) or 'none'} · last: {last}")
+    return out
 
 
 def check_live(url: str, expect: str = "", wait_seconds: int = 120, every: float = 20.0) -> tuple[bool, str]:
@@ -342,7 +534,19 @@ def cmd_gate(args) -> int:
     project = c.need_project(args)
     if not project:
         return 1
-    worst, results = run_gates(project, args.id)
+    if getattr(args, "list", False):
+        lines = list_lines(project)
+        print("\n".join(lines) if lines else "no gate defined in .brain/project.json")
+        return 0
+    ref, keep = getattr(args, "commit", None), bool(getattr(args, "keep", False))
+    info = None
+    if getattr(args, "worktree", False) or ref:  # another commit can only be gated on a copy
+        worst, results, info = run_on_clean_copy(project, ref or "HEAD", args.id, keep)
+        if info.get("error"):
+            print(info["error"])
+            return 1
+    else:
+        worst, results = run_gates(project, args.id)
     if not results:
         print(f"no gate {'named ' + args.id if args.id else 'defined'} in .brain/project.json")
         return 1
@@ -360,6 +564,9 @@ def cmd_gate(args) -> int:
         print("check this before calling it done:", d)
     if any(r.get("dirty") for r in results if r["exit"] == 0):
         print("note: ran with uncommitted changes; commit and run again before a release")
+    if info:
+        for line in clean_copy_lines(info, keep):
+            print(line)
     return 1 if worst else 0
 
 
@@ -381,13 +588,29 @@ def cmd_release(args) -> int:
             print("no live address is set (release.live_url in .brain/project.json)")
             return 1
         return live_report(project, rel, head_commit(project), args.live_wait)
-    if tree_dirty(project):
+    ref = getattr(args, "commit", None)
+    target = None  # None: release HEAD, as always
+    if ref:
+        # An exact commit that passed on a clean copy: the checkout's own
+        # state is irrelevant, but it must be part of this branch's history.
+        target = resolve_commit(project, ref)
+        if not target:
+            print(f"refusing: no commit named {ref!r} in this repository")
+            return 1
+        if not is_ancestor(project, target, "HEAD"):
+            print(f"refusing: {target[:7]} is not in this branch's history (it must be HEAD or an ancestor of it)")
+            return 1
+    elif tree_dirty(project):
         print("refusing: uncommitted changes. Commit, run `brain gate --all`, then release.")
         return 1
-    ok, why = green_at_head(project)
+    ok, why = green_at(project, target)
     if not ok and args.run_gates:
-        worst, _ = run_gates(project)
-        ok, why = green_at_head(project)
+        if target or getattr(args, "worktree", False):
+            worst, _, info = run_on_clean_copy(project, target or head_commit(project))
+            print(info.get("error") or clean_copy_lines(info, False)[-1])
+        else:
+            worst, _ = run_gates(project)
+        ok, why = green_at(project, target)
     if not ok:
         print("refusing to release: no recorded green gate for this commit")
         for w in why:
@@ -408,14 +631,15 @@ def cmd_release(args) -> int:
             return 1
     remote = git(project, "rev-parse", "--verify", "--quiet", f"origin/{branch}")
     if remote:
-        if subprocess.run(["git", "-C", str(project), "merge-base", "--is-ancestor", f"origin/{branch}", "HEAD"]).returncode != 0:
+        if subprocess.run(["git", "-C", str(project), "merge-base", "--is-ancestor", f"origin/{branch}", target or "HEAD"]).returncode != 0:
             print(f"refusing: origin/{branch} has commits this branch lacks. Merge origin/{branch} into this branch, run the gates again, then release. (Never force-push.)")
             return 1
-    head = head_commit(project)
+    head = target or head_commit(project)
     if not args.push:
         print(f"ready to release {head[:7]} to {branch}: gates are green on this commit and it fast-forwards. Run again with --push to push.")
         return 0
-    push = subprocess.run(["git", "-C", str(project), "push", "origin", f"HEAD:{branch}"], capture_output=True, text=True)
+    refspec = f"{target}:refs/heads/{branch}" if target else f"HEAD:{branch}"
+    push = subprocess.run(["git", "-C", str(project), "push", "origin", refspec], capture_output=True, text=True)
     if push.returncode != 0:
         print("push failed:", c.clip(push.stderr, 300))
         return 1
@@ -439,11 +663,17 @@ def register(sub) -> None:
     c.add_project_arg(p)
     p.add_argument("id", nargs="?")
     p.add_argument("--all", action="store_true", help="run every gate (the default)")
+    p.add_argument("--worktree", action="store_true", help="run on a clean copy of one commit, so work here goes on meanwhile")
+    p.add_argument("--commit", help="the commit to gate on a clean copy (default HEAD; implies --worktree)")
+    p.add_argument("--keep", action="store_true", help="keep the clean copy afterwards (nothing is committed there)")
+    p.add_argument("--list", action="store_true", help="one line per gate: kind, timeout, carry paths, last result")
     p.set_defaults(func=cmd_gate)
     p = sub.add_parser("release", help="push to the release branch only on a recorded green gate; never force")
     c.add_project_arg(p)
     p.add_argument("--push", action="store_true", help="actually push (without it: report only)")
     p.add_argument("--run-gates", action="store_true", help="run the gates first if they are not green on this commit")
+    p.add_argument("--worktree", action="store_true", help="with --run-gates: run them on a clean copy of the commit")
+    p.add_argument("--commit", help="release exactly this commit (HEAD or an ancestor) if it has a recorded green gate")
     p.add_argument("--check-live", action="store_true", help="only re-check the live address; push nothing")
     p.add_argument("--live-wait", type=float, default=None, help="seconds to wait for the live address; default: learned from earlier deployments (at most 120)")
     p.set_defaults(func=cmd_release)
