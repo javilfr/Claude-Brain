@@ -250,19 +250,11 @@ def resume_lines(project: Path) -> list[str]:
 
 # ---------------------------------------------------------------- owner files
 def open_needs(project: Path) -> list[str]:
-    """Titles of NEEDS_YOU items that have no RESOLVED line under them."""
-    text = c.read_text(Path(project) / "NEEDS_YOU.md")
-    out, title, resolved = [], None, False
-    for line in text.splitlines() + ["## end"]:
-        if line.startswith("## "):
-            if title and not resolved:
-                out.append(title)
-            title, resolved = line[3:].strip(), False
-            if title == "end":
-                title = None
-        elif "RESOLVED" in line.upper():
-            resolved = True
-    return out
+    """Headings of open NEEDS_YOU items, in file order (newest first). What
+    counts as closed (RESOLVED, ANSWERED, DONE, ...) lives in one place:
+    `needs.parse`, so STATUS.md and `brain needs` can never disagree."""
+    from . import needs
+    return needs.open_titles(c.read_text(Path(project) / "NEEDS_YOU.md"))
 
 
 def req_counts(project: Path) -> dict:
