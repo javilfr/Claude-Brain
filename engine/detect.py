@@ -133,6 +133,10 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
         try:  # is this checkout where the work is? (never blocks the start)
             from . import fresh
             lines += fresh.lines(proj)
+            from . import streams
+            line = streams.boot_line(proj)
+            if line:
+                lines.append(line)
         except Exception:
             pass
         if d.get("others"):
