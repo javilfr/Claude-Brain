@@ -941,6 +941,41 @@
       "est": 180,
       "accept": "python3 -m unittest discover -s tests",
       "status": "open"
+    },
+    {
+      "id": "CB-325",
+      "title": "Lead, builders and a coordinator as the default for large projects",
+      "reason": "Owner, 2026-12-03: the model has been working great and should be the default for projects of large scope; learn what worked and what did not.",
+      "goal": "A review of the first large project's coordinator period; a coordinator role in brain stream, a digest for the lead, a lane line, a handoff check; the default in CLAUDE.md, the method and the skills.",
+      "deps": [],
+      "files": [
+        "engine/streams.py",
+        "engine/detect.py",
+        "method/streams.md",
+        ".claude/skills/brain-streams/SKILL.md",
+        "docs/review/2026-12-03-programme-model.md",
+        "tests/test_streams.py"
+      ],
+      "est": 150,
+      "accept": "python3 -m unittest tests.test_streams",
+      "status": "done"
+    },
+    {
+      "id": "CB-326",
+      "title": "The integration lane: more than one hand without two integrators",
+      "reason": "On the first large project eight builders queued behind one lead's merge and a two-hour gate; no build reached the owner for 33 hours. The lane line now shows the queue; nothing shortens it.",
+      "goal": "Try on a live project: the coordinator pre-merges each round on a clean copy and runs the gate there, and the lead only fast-forwards the commit that passed; measure hours from accepted to merged before and after.",
+      "deps": [
+        "CB-325"
+      ],
+      "files": [
+        "engine/streams.py",
+        "engine/gate.py",
+        "method/streams.md"
+      ],
+      "est": 180,
+      "accept": "python3 -m unittest tests.test_streams tests.test_gate_worktree",
+      "status": "live"
     }
   ],
   "live_checks": [

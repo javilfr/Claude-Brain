@@ -160,6 +160,9 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
             lines.append(f"size: {names.get(r['tier'], r['tier'])} · {r.get('family') or family or '-'} · {r.get('task_class', '-')} · {c.clip(r.get('reason', ''), 90)}")
             family = family or r.get("family")
             tier = r["tier"]
+            if tier == 3:
+                lines.append("programme: after the written plan, run it as a lead chat, builder chats that each own folders and, "
+                             "from the third builder, a coordinator chat (skill brain-streams; `brain stream init`)")
             if proj and c.is_managed(proj) and mode in ("work", "choose"):
                 try:  # so close records the size and class without being told
                     from . import ledger

@@ -407,3 +407,21 @@ Evidence: whole suite 650 tests, all passing (564 before; 86 new, one or more pe
 
 Not verified by a run: real pushes of a release with `--commit` to a hosted remote; the clean-copy gate on macOS or Windows; branch names with spaces or quotes; a stream more than 50 commits behind; `learn apply`. These are listed in CB-324.
 
+## Lead, builders and a coordinator as the default for large projects (2026-12-03, brain 0.14.0, CB-325)
+
+The owner asked for the three-role model to be the default for projects of large scope, and for a review of everything done that way. The review is `docs/review/2026-12-03-programme-model.md`: ten things that worked, ten that did not, each from the game's own branches (the coordinator's 26-hour log and 143 commits, the builds offered on the release branch, the log between two accounts).
+
+| Change | Evidence |
+|---|---|
+| `brain stream add <ID> --role coordinator`: one per project, owns no path, outside the builder cap, its own rules in its brief; suggested when the third builder opens | 3 unit tests; a coordinator that changes a product file is flagged by the board |
+| `brain stream board --digest`: at most six lines for the lead, all read from git | 1 unit test |
+| A `lane:` line on the board and in `brain boot`: accepted items waiting, the oldest wait, time since the last release | 1 unit test |
+| `brain stream set <ID> --session <new>` prints a handoff check for a successor chat | 1 unit test |
+| Builder briefs: git is the status channel; times in UTC | 1 unit test |
+| `brain boot` on a size-3 request names the three roles; `CLAUDE.md`, `method/streams.md`, `method/routing.md`, skills brain-streams and brain-plan say the same | `brain lint`: 0 errors; `CLAUDE.md` 6,000 of 6,000 bytes |
+| The owner's instruction and nine lessons recorded through `brain learn note` and consolidated | `learn verify` matches |
+
+By hand on a throwaway project with three builder streams and a coordinator: the third builder printed the suggestion to open a coordinator; the board showed `3 open of 4, coordinator CO` and the lane line; the digest was two lines (one item merge-ready, one edit outside its paths); a change of session printed a handoff check with two findings. Whole suite: 657 tests, all passing.
+
+Not done: nothing here was run on a live project with three real chats; the first project that opens a coordinator under these rules is the test. What each role costs in tokens is unmeasured (CB-317). The lead as the only integrator is unchanged (CB-326).
+

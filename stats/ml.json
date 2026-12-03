@@ -728,7 +728,7 @@
       ]
     }
   },
-  "last_at": "2026-12-03T04:49:12Z",
+  "last_at": "2026-12-03T04:59:16Z",
   "log": [
     [
       "8c2c42392b428a76",
@@ -1363,7 +1363,7 @@
       1.0
     ]
   ],
-  "n": 273,
+  "n": 274,
   "owner": {
     "arm": {
       "software.bugfix|opus/medium": 2,
@@ -1846,6 +1846,10 @@
     [
       "2026-12-01T04:47:11Z",
       "lsn-every-kind-glitch-should-get-automatic-c-fef637"
+    ],
+    [
+      "2026-12-03T04:59:16Z",
+      "lsn-run-project-large-scope-lead-chat-builde-c3715a"
     ]
   ],
   "reviews": [],
@@ -2122,7 +2126,8 @@
     "01b904e18a019772",
     "99e7e110b4f149be",
     "a198f330149ed293",
-    "be85a633862ae37b"
+    "be85a633862ae37b",
+    "0f5496c04517a468"
   ],
   "sizing": {
     "counts": {},

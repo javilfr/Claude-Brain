@@ -26,7 +26,8 @@ You only read files, click in a browser, or type in the chat. If a step ever has
 | **What did you learn?** | A plain summary of what the brain learned in recent weeks, and how many real results each lesson rests on. |
 | **Go back** | Returns the project to its last release you accepted, with a new change rather than by erasing history. |
 | **Open another chat** / **Parallel chats** | Claude sets up a second chat that cannot collide with the first: its own branch, its own folders, and one line for you to paste into it. It tells you first what another chat costs. |
-| **Board** | With several chats running: what is waiting to be merged, what is stuck, and the one thing to do next. |
+| **Board** | With several chats running: what is waiting to be merged, what is stuck, how long since your last build, and the one thing to do next. |
+| **Open a coordinator chat** | On a large project with three or more builder chats: one extra chat that builds nothing and keeps the others in step. Claude suggests it when the third builder opens. |
 | **Stop after this** | Finishes the current piece of work, saves, and summarises. |
 
 The phrases work in Spanish too ("Nuevo proyecto: …", "Continúa", "Estado"). Claude replies in the language you write in.

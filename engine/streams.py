@@ -22,6 +22,7 @@ from pathlib import Path
 from . import common as c
 
 DEFAULT_CAP = 4
+COORDINATOR_FROM = 3  # builder chats from which a coordinator chat pays for itself (the lead's own board serves fewer)
 STALE_PROGRESS_HOURS = 2  # a tip this much newer than the last Progress line means progress is not being recorded
 STALE_TIP_HOURS = 24
 FAR_BEHIND = 50
@@ -35,7 +36,27 @@ RULES = (
     "Merge the integration branch {integration} before each item.",
     "Commit finished items as '{id} accepted: <item>' and only after the item's check passes on a clean checkout of that commit; anything else is 'WIP (not accepted)'.",
     "Append one line to Progress after each item and push.",
+    "The board reads your branch, so a merge, a push or an accepted item needs no message; message the lead or the coordinator only for a decision, a conflict or a change that breaks other chats.",
+    "Write times in UTC.",
 )
+# The third role of a programme (method/streams.md): a chat that builds
+# nothing and keeps the others in step. On the first large project it caught
+# every ownership break within the hour, and also spent most of its turns
+# relaying what git already showed; these rules keep the first and drop the second.
+COORD_RULES = (
+    "Work only on branch {branch}. You build nothing: change no product file; your branch holds only your notes under .brain/streams/.",
+    "Each round: run `brain stream board --fetch` and act only on what it flags: an edit outside owned paths, two chats changing one file, an unanswered request, commits without a Progress line, a chat far behind {integration}.",
+    "Read status from git. Do not ask a chat whether it merged or pushed, and do not pass on what the board already shows: each message is a paid turn in every chat it reaches.",
+    "Send the lead the output of `brain stream board --digest` once per round, and at once for a conflict or a failing check nobody owns. Decisions are the lead's; you route them and record the ruling.",
+    "When a chat is replaced, run `brain stream set <ID> --session <new>` and pass on what its handoff check prints.",
+    "After a usage pause every chat looks stale: wake them, do not chase them.",
+    "Append one line to Progress after each round and push. Write times in UTC.",
+)
+ROLES = ("builder", "coordinator")
+
+
+def role_of(s: dict) -> str:
+    return s.get("role") or "builder"
 
 
 # ---------------------------------------------------------------- registry
@@ -225,8 +246,10 @@ def accepted(subject: str, sid: str) -> bool:
 
 # ---------------------------------------------------------------- brief
 def brief_text(s: dict, integration: str) -> str:
-    rules = "\n".join(f"- {r.format(branch=s['branch'], id=s['id'], integration=integration)}" for r in RULES)
-    owns = "\n".join(f"- {o}" for o in s.get("owns", []))
+    coordinator = role_of(s) == "coordinator"
+    rules = "\n".join(f"- {r.format(branch=s['branch'], id=s['id'], integration=integration)}"
+                      for r in (COORD_RULES if coordinator else RULES))
+    owns = "\n".join(f"- {o}" for o in s.get("owns", [])) or "- nothing: you coordinate, you do not build"
     return (f"# {s['id']}: {s.get('title', '')}\n\n## Goal\n\n{s.get('title', '')}\n\n## Owns\n\n{owns}\n\n"
             f"## Rules\n\n{rules}\n\n## Items\n\n\n## Progress\n\n\n## For the lead\n\n")
 
@@ -358,7 +381,7 @@ def stream_view(project: Path, s: dict, int_ref: str, now: float, ids: list[str]
     v = {"id": sid, "branch": branch, "owns": s.get("owns", []), "found": False, "ref": "", "tip": "", "tip_age": "",
          "behind": 0, "ahead": 0, "waiting": [], "outside": [], "overlap": {}, "progress": "none", "stale": "",
          "requests": [], "patches": waiting_patches(project, int_ref, sid, ids), "changed": [],
-         "wake": s.get("wake", "")}
+         "wake": s.get("wake", ""), "role": role_of(s)}
     ref = resolve_ref(project, branch)
     if not ref:
         return v
@@ -461,8 +484,14 @@ def board(project: Path, fetch: bool = False) -> dict:
     data["fetched"] = bool(fetch)
     data["streams"] = [stream_view(project, s, int_ref, now, ids) for s in live]
     find_overlaps(data["streams"])
-    data["open"] = len(data["streams"])
+    data["open"] = sum(1 for v in data["streams"] if v["role"] != "coordinator")
+    data["coordinator"] = next((v["id"] for v in data["streams"] if v["role"] == "coordinator"), "")
     data["patches"] = waiting_patches(project, int_ref)
+    waits = [w["time"] for v in data["streams"] for w in v["waiting"]]
+    released = [parse_when(str(r.get("at", ""))) for r in c.read_jsonl(project / ".brain" / "log" / "releases.jsonl")]
+    released = [r.timestamp() for r in released if r]
+    data["lane"] = {"waiting": len(waits), "oldest": age(max(0.0, now - min(waits))) if waits else "",
+                    "last_release": age(max(0.0, now - max(released))) if released else ""}
     data["next"] = next_action(data)
     return data
 
@@ -496,13 +525,100 @@ def stream_lines(v: dict) -> list[str]:
 
 def board_lines(data: dict) -> list[str]:
     where = f"{data['tip']} {data['tip_age']} old" if data.get("integration_found", True) and data.get("tip") else "branch not found"
-    lines = [f"integration {data['integration']} ({where}); {data['open']} open of {data['cap']}"]
+    lines = [f"integration {data['integration']} ({where}); {data['open']} open of {data['cap']}"
+             + (f", coordinator {data['coordinator']}" if data.get("coordinator") else "")]
     if data.get("fetch"):
         lines.append(data["fetch"])
+    lane = lane_line(data)
+    if lane:
+        lines.append(lane)
     for v in data["streams"]:
         lines += stream_lines(v)
     lines.append(f"next: {data['next']}")
     return lines
+
+
+def lane_line(data: dict) -> str:
+    """The integration lane: what waits to merge and when the owner last got a
+    release. On the first large project eight builders and a coordinator kept
+    every chat busy for 33 hours and no build reached the owner: the one lane
+    through the lead's merge and gate was the limit, and nothing showed it."""
+    lane = data.get("lane") or {}
+    bits = []
+    if lane.get("waiting"):
+        bits.append(f"{lane['waiting']} accepted item(s) wait to merge, oldest {lane['oldest']}")
+    if lane.get("last_release"):
+        bits.append(f"last release {lane['last_release']} ago")
+    return "lane: " + "; ".join(bits) if bits else ""
+
+
+def digest_lines(data: dict) -> list[str]:
+    """What the lead needs from a round, in at most six lines: work ready to
+    merge, conflicts, what waits on the lead, which chats need a word, and the
+    lane. Everything here is read from git, so nobody has to report it."""
+    views = data["streams"]
+    lines = []
+    ready = [v for v in views if v["waiting"]]
+    if ready:
+        lines.append("merge-ready: " + ", ".join(f"{v['id']} ({len(v['waiting'])})" for v in ready)
+                     + f"; oldest waits {data['lane']['oldest']}")
+    clashes = [f"{v['id']} changed {v['outside'][0]} outside its paths" + (f" (+{len(v['outside']) - 1})" if len(v["outside"]) > 1 else "")
+               for v in views if v["outside"]]
+    seen = set()
+    for v in views:
+        for other, files in v["overlap"].items():
+            pair = tuple(sorted((v["id"], other)))
+            if pair not in seen:
+                seen.add(pair)
+                clashes.append(f"{pair[0]} and {pair[1]} both change {files[0]}")
+    if clashes:
+        lines.append("conflicts: " + "; ".join(clashes[:4]) + (f"; and {len(clashes) - 4} more" if len(clashes) > 4 else ""))
+    asks = [(v["id"], r) for v in views for r in v["requests"]]
+    waiting_lead = []
+    if asks:
+        waiting_lead.append(f"{len(asks)} request(s), first from {asks[0][0]}: {c.clip(asks[0][1], 70)}")
+    if data.get("patches"):
+        waiting_lead.append(f"{len(data['patches'])} patch(es) to apply or refuse")
+    if waiting_lead:
+        lines.append("for the lead: " + "; ".join(waiting_lead))
+    tell = []
+    for v in views:
+        if not v["found"]:
+            tell.append(f"{v['id']} push its branch")
+        elif v["stale"]:
+            tell.append(f"{v['id']} add a Progress line ({v['stale']})")
+        elif v["behind"] > FAR_BEHIND:
+            tell.append(f"{v['id']} merge {data['integration']} ({v['behind']} behind)")
+    if tell:
+        lines.append("needs a word: " + "; ".join(tell[:5]))
+    lane = data.get("lane") or {}
+    if lane.get("last_release"):
+        lines.append(f"lane: last release {lane['last_release']} ago")
+    if not (ready or clashes or waiting_lead or tell):
+        lines.insert(0, "nothing for the lead: no accepted work waits, no conflicts, no requests, no chat needs a word")
+    return lines
+
+
+def handoff_lines(v: dict, integration: str) -> list[str]:
+    """What a successor chat would lose or trip over, from the stream's branch."""
+    if not v["found"]:
+        return [f"branch {v['branch']} is not here: fetch it, or the earlier chat never pushed"]
+    out = []
+    if v["stale"].startswith("commits"):
+        out.append("there are commits since the last Progress line: the successor starts from Progress, so that work would be done twice")
+    if v["progress"] == "none":
+        out.append("the brief has no Progress line: the successor cannot tell what is done")
+    if v["outside"]:
+        out.append(f"{len(v['outside'])} change(s) outside the owned paths are on the branch (first: {v['outside'][0]})")
+    if v["requests"]:
+        out.append(f"{len(v['requests'])} request(s) to the lead are unanswered")
+    if v["patches"]:
+        out.append(f"{len(v['patches'])} patch(es) from this stream wait for the lead")
+    if v["behind"]:
+        out.append(f"the branch is {v['behind']} commit(s) behind {integration}: merge it before the first item")
+    if v["ahead"] and not v["waiting"]:
+        out.append(f"{v['ahead']} commit(s) on the branch are not accepted work: the successor decides whether to finish or drop them")
+    return out
 
 
 def write_board(project: Path, lines: list[str]) -> None:
@@ -518,7 +634,11 @@ def boot_line(project: Path) -> str:
         ensure_driver(project)
         data = board(project)
         line = f"streams: {data['open']} open of {data['cap']} on {data['integration']}"
-        extra = []
+        extra = [f"coordinator {data['coordinator']}"] if data.get("coordinator") else []
+        if not data.get("coordinator") and data["open"] >= COORDINATOR_FROM:
+            extra.append("no coordinator chat (a large project runs with one)")
+        if data.get("lane", {}).get("waiting"):
+            extra.append(f"lane: {data['lane']['waiting']} accepted item(s) wait, oldest {data['lane']['oldest']}")
         n = sum(1 for v in data["streams"] if v["waiting"])
         if n:
             extra.append(f"{n} with accepted work waiting")
@@ -640,8 +760,21 @@ def cmd_add(args) -> int:
         print(f"refused: {args.branch} is the integration branch; a stream works on its own branch and the lead merges it in")
         return 1
     live = [s for s in reg["streams"] if s.get("status", "open") == "open"]
+    role = getattr(args, "role", None) or "builder"
     if any(s["id"] == args.id for s in live):
         print(f"stream {args.id} is already open")
+        return 1
+    args.owns = list(args.owns or [])
+    if role == "coordinator":
+        if args.owns:
+            print("refused: a coordinator owns no path; it builds nothing and its notes live under .brain/streams/")
+            return 1
+        if any(role_of(s) == "coordinator" for s in live):
+            print("refused: a coordinator is already open (" + next(s["id"] for s in live if role_of(s) == "coordinator")
+                  + "); one keeps up to six builder chats in step")
+            return 1
+    elif not args.owns:
+        print("refused: a builder stream needs --owns (the folders or files only it changes)")
         return 1
     if any(s.get("branch") == args.branch for s in live):
         print(f"branch {args.branch} already belongs to open stream " + next(s["id"] for s in live if s.get("branch") == args.branch))
@@ -655,10 +788,11 @@ def cmd_add(args) -> int:
         print(f"refused: {clash}")
         return 1
     cap = reg.get("cap", DEFAULT_CAP)
-    if len(live) + 1 > cap:
-        print(f"refused: {len(live)} streams are open and the cap is {cap}; the owner raises it with brain stream cap <N>")
+    builders = [s for s in live if role_of(s) != "coordinator"]
+    if role != "coordinator" and len(builders) + 1 > cap:
+        print(f"refused: {len(builders)} streams are open and the cap is {cap}; the owner raises it with brain stream cap <N>")
         return 1
-    s = {"id": args.id, "title": args.title, "branch": args.branch, "owns": args.owns, "session": args.session or "",
+    s = {"id": args.id, "title": args.title, "branch": args.branch, "owns": args.owns, "role": role, "session": args.session or "",
          "model": args.model or "", "effort": args.effort or "", "status": "open", "opened": c.now_iso(), "closed": "",
          "wake": args.wake or ""}
     reg["streams"].append(s)
@@ -676,7 +810,15 @@ def cmd_add(args) -> int:
         c.write_text(brief, brief_text(s, reg.get("integration", "")))
     else:
         note = "kept, Owns and Rules brought up to date" if refresh_brief(project, s, reg.get("integration", "")) else "kept"
-    print(f"stream {args.id} open on {args.branch} ({len(live) + 1} of {cap}); brief {note}: .brain/streams/{args.id}.md")
+    if role == "coordinator":
+        print(f"coordinator {args.id} open on {args.branch} (beside {len(builders)} builder chat(s)); brief {note}: .brain/streams/{args.id}.md")
+        if len(builders) < COORDINATOR_FROM:
+            print(f"note: with fewer than {COORDINATOR_FROM} builder chats the lead's own `brain stream board` does this job; a coordinator pays from the third builder on")
+    else:
+        print(f"stream {args.id} open on {args.branch} ({len(builders) + 1} of {cap}); brief {note}: .brain/streams/{args.id}.md")
+        if len(builders) + 1 >= COORDINATOR_FROM and not any(role_of(x) == "coordinator" for x in live):
+            print(f"{len(builders) + 1} builder chats and no coordinator: for a large project open one "
+                  "(`brain stream add CO --role coordinator --title \"Keep the chats in step\" --branch <branch>`)")
     cost = chat_cost(getattr(args, "brain_root", None))
     if cost:
         print(cost)
@@ -702,6 +844,7 @@ def cmd_set(args) -> int:
             return 1
         s["owns"] = args.owns
     changed = ["owns"] if args.owns else []
+    new_chat = getattr(args, "session", None) is not None and args.session != s.get("session", "") and bool(s.get("session"))
     for k in ("session", "wake", "model", "effort"):
         val = getattr(args, k, None)
         if val is not None:
@@ -711,6 +854,14 @@ def cmd_set(args) -> int:
     if args.owns and refresh_brief(project, s, reg.get("integration", "")):
         changed.append("brief")
     print(f"stream {args.id}: " + (", ".join(changed) + " updated" if changed else "nothing to change"))
+    if new_chat:  # a successor took over: say what it would lose or trip over
+        live = open_streams(project)
+        int_ref = resolve_ref(project, reg.get("integration", ""), True)
+        v = stream_view(project, s, int_ref, c.now().timestamp(), [x["id"] for x in live])
+        found = handoff_lines(v, reg.get("integration", ""))
+        print("handoff check: " + ("clean: Progress is current and nothing waits" if not found else f"{len(found)} thing(s) for the new chat"))
+        for line in found:
+            print(f"  - {line}")
     return 0
 
 
@@ -768,6 +919,8 @@ def cmd_board(args) -> int:
     data = board(project, fetch=args.fetch)
     if args.json:
         print(json.dumps(data, indent=1))
+    elif getattr(args, "digest", False):
+        print("\n".join(digest_lines(data)))
     else:
         lines = board_lines(data)
         write_board(project, lines)
@@ -877,7 +1030,9 @@ def register(sub) -> None:
     a.add_argument("id")
     a.add_argument("--title", required=True)
     a.add_argument("--branch", required=True)
-    a.add_argument("--owns", action="append", required=True, help="an owned path (repeat)")
+    a.add_argument("--owns", action="append", help="an owned path (repeat); required for a builder, none for a coordinator")
+    a.add_argument("--role", choices=ROLES, default="builder",
+                   help="coordinator: a chat that builds nothing and keeps the builder chats in step (one per programme)")
     for k in ("--session", "--model", "--effort", "--wake"):
         a.add_argument(k)
     a = act("set", cmd_set, "update a stream's fields")
@@ -895,6 +1050,7 @@ def register(sub) -> None:
     a.add_argument("--check", action="store_true", help="exit 1 while work waits, ownership breaks or overlaps exist")
     a.add_argument("--fetch", action="store_true")
     a.add_argument("--json", action="store_true")
+    a.add_argument("--digest", action="store_true", help="at most six lines for the lead: merge-ready, conflicts, what waits on the lead, who needs a word")
     a = act("owner", cmd_owner, "which open stream owns a path, or the lead")
     a.add_argument("path")
     a = act("patch", cmd_patch, "list, apply or refuse a patch sent to the lead")

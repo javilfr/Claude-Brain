@@ -2,6 +2,7 @@
 
 ## Where things stand (2026-12-03)
 
+- Brain 0.14.0 (CB-325, D-31): a large project runs as a lead chat, builder chats and a coordinator chat by default. `brain stream add <ID> --role coordinator`, `brain stream board --digest`, the board's `lane:` line, and the handoff check on `brain stream set <ID> --session`. The review behind it is `docs/review/2026-12-03-programme-model.md`. Untested on a live project; CB-326 (the integration lane) needs one.
 - Brain 0.13.0 (CB-320): every command was driven end to end on throwaway projects by three helpers, the new code was reviewed, and every instruction a model reads was audited. 82 findings, 77 fixed with tests (650 pass); what is left is CB-321 to CB-324. Evidence is the last section of `docs/BUILD_STATUS.md`; decisions D-25 to D-30.
 - Changed in use: `stream init` writes merge rules to `.gitattributes` (commit them); patches may wait on a stream's own branch; `brain gate --prune`; `brain stream set <ID> --wake`; `recall` understands Spanish requests; a helper's brief carries the date. Wake a chat for an event, never on a timer (`method/efficiency.md`, "One idle rule").
 - The brain was audited against its first large project and trained on that project's records: `docs/review/2026-12-03-catnip-audit.md`, tickets CB-300 to CB-311, brain 0.12.0. Evidence is the last section of `docs/BUILD_STATUS.md`.

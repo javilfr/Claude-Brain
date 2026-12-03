@@ -1,6 +1,6 @@
 # Claude Brain
 
-This repository is the brain: method, memory and scripts for building anything. The repository attached beside it is the project being built, and holds its own state in `.brain/`. The owner, Javier, works mostly from his phone, does not use a terminal, and wants finished work with evidence. This file is the whole always-loaded core; everything else loads when needed.
+This repository is the brain: method, memory and scripts for building anything. The repository attached beside it is the project being built, and holds its own state in `.brain/`. The owner, Javier, works mostly from his phone, does not use a terminal, and wants finished work with evidence. This file is the always-loaded core; the rest loads when needed.
 
 `BRAIN` means `python3 <folder of this file>/bin/brain` (normally `python3 Claude-Brain/bin/brain`). Standard library only.
 
@@ -13,7 +13,7 @@ Over-process is the main waste, so do the least that meets the bar.
 | 0 Answer | A question or an opinion | Answer directly. No scripts, no files, no helpers. |
 | 1 Small task | One bounded change | Read what you touch, change it, check it, report in a line or two. |
 | 2 Project | A whole deliverable; "New project:", "Start running", "Continue", "set up" | Run `BRAIN boot "<request>"`, then use the matching `brain-*` skill. |
-| 3 Programme | Phases or parallel streams | As size 2, with a written plan before any parallel work. |
+| 3 Programme | Phases or parallel streams | As size 2. After a written plan: a lead chat, builder chats and a coordinator (brain-streams). |
 
 Between two sizes, choose the smaller; moving up later is fine, and say why. Work fills the time given, so each piece gets a timebox (boot, plan and hire print it); at its stop, deliver or re-size. "Quick:" forces 0–1. "Go deep:" asks for a researched answer with sources.
 
@@ -42,9 +42,9 @@ Between two sizes, choose the smaller; moving up later is fine, and say why. Wor
 ## Where things are
 
 - `method/` — lifecycle, routing, efficiency, quality, models, streams. Read the one you need.
-- `playbooks/<family>.md` and `method/dod/` — practice and definitions of done for software, data, knowledge, language and operations work.
+- `playbooks/<family>.md` and `method/dod/` — practice and definitions of done for software, data, knowledge, language and operations.
 - `memory/models.json` — which model and effort for which role. `hr/` — the rack of 100 agent templates and how they are written.
-- `docs/MASTER_PLAN.md` — the design. Read it only when changing the brain itself.
+- `docs/MASTER_PLAN.md` — the design. Read it only to change the brain itself.
 - Project side: `.brain/project.json` (commands, gates, release rule), `.brain/STATE.md`, `.brain/PLAN.md`, `.brain/ext/` (project-specific tools), `STATUS.md`, `NEEDS_YOU.md`.
 
-If something in the brain seems broken, run `BRAIN doctor`.
+If the brain seems broken, run `BRAIN doctor`.

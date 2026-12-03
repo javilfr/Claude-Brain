@@ -1,0 +1,70 @@
+{
+  "at": "2026-12-03T04:59:23Z",
+  "id": "d-20261203-bd67f217c5",
+  "ops": [
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "class": [
+          "process.parallel"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "review:sha256-5802bfda59f2",
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-always-count-accepted-items-waiting-merg-d0567d",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Always count the accepted items waiting to merge and the hours since the last release in a multi-chat project, and stop opening chats while that queue grows.",
+        "trust": "observed",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "class": [
+          "process.parallel"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "review:sha256-5802bfda59f2",
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-always-merge-accepted-work-rounds-items-e8e708",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Always merge accepted work in rounds, with items that depend on each other in the same round, so the gate runs once on a set that can pass together.",
+        "trust": "observed",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "learning/inbox/2026-12-03-65941f90-d232-55f5-b8bf-2ca17d6bf3dd-n4.jsonl",
+      "op": "MARK_INBOX"
+    }
+  ]
+}

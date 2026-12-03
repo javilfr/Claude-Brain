@@ -9,7 +9,7 @@ Size the request first, with the table in `CLAUDE.md`. Over-process was the main
 | **0 Answer** | "What does this mean?", "Which is better?" | Nothing extra | None |
 | **1 Small task** | Fix a typo, add a field, one chart, rewrite a paragraph | The files touched | None, or one for an isolated search |
 | **2 Project** | A new app, a report, a translated site | State, ledger, plan, one playbook | Up to four at once, each justified |
-| **3 Programme** | A multi-week build with phases | As size 2, per phase | Scheduled helpers, after a written plan |
+| **3 Programme** | A multi-week build with phases | As size 2, per phase | After a written plan: a lead chat, builder chats and a coordinator (`method/streams.md`) |
 
 Process overhead targets (design goals until the ledger measures them): zero process steps at size 0, under 5% of tokens at size 1, under 15% at size 2, under 25% at size 3.
 

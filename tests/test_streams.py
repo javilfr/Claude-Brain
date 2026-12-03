@@ -493,3 +493,95 @@ class PathTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProgrammeTest(StreamCase):
+    """Lead, builder chats and a coordinator: the default for a large project (owner, 2026-12-03)."""
+
+    def three_builders(self):
+        self.init()
+        outs = [self.add(sid, f"s/{sid.lower()}", [f"src/{sid.lower()}/"]) for sid in ("A", "B", "C")]
+        for sid in ("a", "b", "c"):
+            g(self.proj, "branch", f"s/{sid}", "integ")
+        return outs
+
+    def coordinator(self, **kw):
+        return self.add("CO", "s/co", [], role="coordinator", **kw)
+
+    def test_the_third_builder_suggests_a_coordinator_and_it_does_not_use_the_cap(self):
+        outs = self.three_builders()
+        self.assertNotIn("no coordinator", outs[1][1])
+        self.assertIn("3 builder chats and no coordinator", outs[2][1])
+        self.assertEqual(self.add("D", "s/d", ["src/d/"])[0], 0)     # the fourth builder: the cap is 4
+        code, out = self.coordinator()
+        self.assertEqual(code, 0, out)
+        self.assertIn("coordinator CO open", out)
+        code, out = self.add("E", "s/e", ["src/e/"])
+        self.assertEqual(code, 1)                                     # the cap counts builders only
+        self.assertIn("4 streams are open and the cap is 4", out)
+        code, out = self.add("CO2", "s/co2", [], role="coordinator")
+        self.assertEqual(code, 1)
+        self.assertIn("already open", out)
+
+    def test_a_coordinator_owns_nothing_and_a_builder_must_own_something(self):
+        self.init()
+        code, out = self.add("CO", "s/co", ["src/"], role="coordinator")
+        self.assertEqual(code, 1)
+        self.assertIn("owns no path", out)
+        code, out = self.add("A", "s/a", [])
+        self.assertEqual(code, 1)
+        self.assertIn("needs --owns", out)
+        code, out = self.coordinator()
+        self.assertEqual(code, 0)
+        self.assertIn("fewer than 3 builder chats", out)
+        brief = (self.proj / ".brain" / "streams" / "CO.md").read_text()
+        self.assertIn("You build nothing", brief)
+        self.assertIn("Read status from git", brief)
+        self.assertNotIn("Change only the paths under Owns", brief)
+
+    def test_a_coordinator_that_edits_product_files_is_flagged(self):
+        self.three_builders()
+        self.coordinator()
+        self.on_branch("s/co", {"src/a/x.txt": "1\n", ".brain/streams/CO.md": "notes\n"}, "CO: tidy")
+        code, out = self.board()
+        self.assertEqual(code, 1)
+        self.assertIn("CO changed src/a/x.txt outside its paths", out)
+        self.assertIn("coordinator CO", out.splitlines()[0])
+        self.assertIn("3 open of 4", out.splitlines()[0])
+
+    def test_the_digest_says_what_the_lead_needs_and_nothing_else(self):
+        self.three_builders()
+        code, out = self.run_cmd(st.cmd_board, check=False, fetch=False, json=False, digest=True)
+        self.assertEqual(code, 0)
+        self.assertIn("nothing for the lead", out)
+        self.on_branch("s/a", {"src/a/x.txt": "1\n"}, "A accepted: item 1", when="2026-12-01T09:00:00Z")
+        self.on_branch("s/b", {"src/b/y.txt": "1\n", "src/a/z.txt": "1\n"}, "WIP (not accepted)")
+        code, out = self.run_cmd(st.cmd_board, check=False, fetch=False, json=False, digest=True)
+        lines = out.strip().splitlines()
+        self.assertLessEqual(len(lines), 6)
+        self.assertIn("merge-ready: A (1); oldest waits 3h", out)
+        self.assertIn("conflicts: B changed src/a/z.txt outside its paths", out)
+        self.assertNotIn("nothing for the lead", out)
+
+    def test_the_board_shows_the_lane_to_the_owner(self):
+        self.three_builders()
+        self.on_branch("s/a", {"src/a/x.txt": "1\n"}, "A accepted: item 1", when="2026-12-01T06:00:00Z")
+        c.append_jsonl(self.proj / ".brain" / "log" / "releases.jsonl", {"at": "2026-11-30T03:00:00Z", "commit": "abc"})
+        code, out = self.board(check=False)
+        self.assertIn("lane: 1 accepted item(s) wait to merge, oldest 6h; last release 33h ago", out)
+
+    def test_a_new_chat_on_a_stream_gets_a_handoff_check(self):
+        self.three_builders()
+        code, out = self.run_cmd(st.cmd_set, id="A", owns=None, session="s-1", wake=None, model=None, effort=None)
+        self.assertNotIn("handoff check", out)                        # the first chat of a stream is not a handoff
+        self.on_branch("s/a", {"src/a/x.txt": "1\n"}, "WIP (not accepted)")
+        code, out = self.run_cmd(st.cmd_set, id="A", owns=None, session="s-2", wake=None, model=None, effort=None)
+        self.assertIn("handoff check: ", out)
+        self.assertIn("no Progress line", out)
+        self.assertIn("not accepted work", out)
+
+    def test_builder_briefs_say_git_is_the_status_channel(self):
+        self.three_builders()
+        brief = (self.proj / ".brain" / "streams" / "A.md").read_text()
+        self.assertIn("needs no message", brief)
+        self.assertIn("Write times in UTC", brief)

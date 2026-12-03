@@ -1,0 +1,312 @@
+{
+  "at": "2026-12-03T04:59:16Z",
+  "id": "d-20261203-07ec76978c",
+  "ops": [
+    {
+      "op": "ML_FOLD",
+      "records": [
+        {
+          "at": "2026-12-03T04:59:16Z",
+          "id": "0f5496c04517a468",
+          "item": "lsn-run-project-large-scope-lead-chat-builde-c3715a",
+          "kind": "promotion",
+          "session": ""
+        }
+      ]
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-03T04:51:51Z",
+        "cache_read_share": 0.9848,
+        "classes": [
+          "software.tooling"
+        ],
+        "family": "",
+        "helpers": 11,
+        "id": "328528eee56ee4b7",
+        "kind": "ledger",
+        "model": "fable",
+        "models": {
+          "claude-fable-5-2": {
+            "cache_read": 67367770,
+            "cache_write": 1040534,
+            "cost": 43.037186,
+            "in": 636,
+            "out": 322750
+          },
+          "claude-opus-5-5": {
+            "cache_read": 47554444,
+            "cache_write": 1594908,
+            "cost": 26.130585,
+            "in": 1034,
+            "out": 432051
+          }
+        },
+        "outcome": "partial",
+        "session": "65941f90-d232-55f5-b8bf-2ca17d6bf3dd",
+        "task_class": "software.tooling",
+        "tier": 3,
+        "wall_minutes": 83.5
+      }
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "by_model": "fable",
+        "class": [
+          "process.parallel"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "owner:turn@2026-12-03T04:52:16.667Z#8182efc3dda6",
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-run-project-large-scope-lead-chat-builde-c3715a",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Run a project of large scope as a lead chat, builder chats that each own folders, and a coordinator chat that keeps them in step; this is the default for size 3.",
+        "trust": "owner-stated",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "by_model": "fable",
+        "class": [
+          "process.parallel"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "review:sha256-5802bfda59f2",
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-read-status-git-multichat-project-do-not-f6609d",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Read status from git in a multi-chat project: do not message that a branch was merged, pushed or accepted, because the board shows it and each relay is a paid turn in two or three chats.",
+        "trust": "observed",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "by_model": "fable",
+        "class": [
+          "process.parallel"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "review:sha256-5802bfda59f2",
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-open-coordinator-chat-third-builder-chat-436f18",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Open a coordinator chat from the third builder chat on; with one or two builders run the board from the lead, because a coordinator is one more chat spending usage.",
+        "trust": "observed",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "by_model": "fable",
+        "class": [
+          "process.parallel"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "review:sha256-5802bfda59f2",
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-after-usage-pause-wake-every-chat-do-not-c36955",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "After a usage pause wake every chat and do not chase stalls, because every chat looks stale and the scheduled restarts may have fired while the limit still held.",
+        "trust": "observed",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "by_model": "fable",
+        "class": [
+          "process.parallel"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "review:sha256-5802bfda59f2",
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-check-every-handoff-successor-chat-again-58ee0c",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Check every handoff to a successor chat against the branch: commits made after the last Progress line would be done twice, so have them recorded before the new chat starts.",
+        "trust": "observed",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "by_model": "fable",
+        "class": [
+          "process.parallel"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "review:sha256-5802bfda59f2",
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-give-every-failing-check-integration-bra-169676",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Give every failing check on the integration branch one owner, the owner of the file, and close a failure measured before a later fix instead of working on it.",
+        "trust": "observed",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "by_model": "fable",
+        "class": [
+          "process.parallel"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "review:sha256-5802bfda59f2",
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-keep-lead-large-project-lean-decides-mer-d47284",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Keep the lead of a large project lean: it decides, merges, gates and releases and does not build, so that a ruling takes minutes and the builders do not wait.",
+        "trust": "observed",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "by_model": "fable",
+        "class": [
+          "process.parallel"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "review:sha256-5802bfda59f2",
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-write-every-time-briefs-logs-promised-ti-b573eb",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Write every time in briefs, logs and promised times in UTC when several chats share a project, because two clocks made a promised time an hour wrong.",
+        "trust": "observed",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "learning/inbox/2026-12-03-65941f90-d232-55f5-b8bf-2ca17d6bf3dd-n3.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "id": "lsn-run-project-large-scope-lead-chat-builde-c3715a",
+      "op": "SET_STATUS",
+      "status": "active"
+    }
+  ]
+}

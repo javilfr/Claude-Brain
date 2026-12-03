@@ -80,7 +80,7 @@ RESOLVED: 2026-11-11 — you said the revert was a mistake. The branch was merge
 ## 12. Move the game onto the new tools (say "set up streams" in the game's lead chat, after item 10)
 
 - **Why:** your list in the game has 53 open items, 15 of them requests to try old builds; its decisions file is 171 KB; the tables of chats are kept by hand. The new commands tidy all three, and nothing is deleted.
-- **How:** after item 10, in the game's lead chat (with both repositories attached) say **"set up streams and tidy NEEDS_YOU, and replace the hourly restart tasks with one wake-up when usage returns"**. The last part matters for cost: a chat woken after an hour idle pays for its whole conversation again (about $4 for a heavy chat, against 5 cents when it is still warm), and the game woke every chat every 60 to 90 minutes.
+- **How:** after item 10, in the game's lead chat (with both repositories attached) say **"set up streams with the coordinator, tidy NEEDS_YOU, and replace the hourly restart tasks with one wake-up when usage returns"**. The coordinator chat you already have is then registered as the coordinator, with the new rule that it reads the board instead of relaying messages. The last part matters for cost: a chat woken after an hour idle pays for its whole conversation again (about $4 for a heavy chat, against 5 cents when it is still warm), and the game woke every chat every 60 to 90 minutes.
 - **Meanwhile:** the game works as it does today.
 
 ## 13. Optional: try Claude Projects for parallel chats (your choice, nothing waits on it)
