@@ -396,6 +396,68 @@ class LeadVersusHelpers(Base):
         self.assertEqual(c.read_json(p / ".brain" / "log" / "hr" / f"{mine['id']}.json")["status"], "settled")
 
 
+
+class AuditFindings(Base):
+    """Audit of 2026-12-03: what the first large project showed about hiring."""
+    helper_transcript = Contracts.helper_transcript
+
+    def test_a_goal_written_as_an_outcome_is_work_never_an_answer(self):
+        p = self.project()
+        con = hr.hire("Every one of the 300 profiles has its own acts and voice lines, as data", brain_root=self.b,
+                      project=p, check="true", family="software", template_id="none")
+        self.assertEqual(con["task_class"], "software.feature")
+        given = hr.hire("Every profile has a face", brain_root=self.b, project=p, check="true",
+                        family="software", task_class="software.ui", template_id="none")
+        self.assertEqual(given["task_class"], "software.ui")
+
+    def test_a_dry_run_that_draws_a_cheaper_trial_prints_instead_of_crashing(self):
+        # The preview crashed (KeyError 'propensity') whenever the router drew an exploration, about 1 run in 15.
+        from unittest import mock
+        arm = {"model": "sonnet", "effort": "low", "explored": True, "propensity": 0.07, "basis": "trial"}
+        with mock.patch("engine.mlearn.suggest_arm", return_value=arm):
+            con = hr.hire("Build the settings screen for the phone", brain_root=self.b, project=self.project(),
+                          check="true", family="software", dry_run=True)
+        self.assertEqual((con["explored"], con["propensity"]), (True, 0.07))
+
+    def test_the_lead_can_say_what_the_helper_really_runs_on(self):
+        p = self.project()
+        con = hr.hire("Build the settings screen for the phone", brain_root=self.b, project=p, check="true",
+                      family="software", task_class="software.ui", model="opus", effort="high")
+        self.assertEqual((con["model"], con["effort"], con["explored"], con["model_basis"]), ("opus", "high", False, "set by the lead"))
+        self.assertIn("opus", Path(con["brief"]).read_text() + con["model"])
+        plain = hr.hire("Build the other settings screen for the phone", brain_root=self.b, project=p, check="true",
+                        family="software", task_class="software.ui")
+        self.assertEqual(con["wage_cost"], plain["wage_cost"] * 2)  # priced at the model that runs
+
+    def test_settle_records_the_model_the_helper_really_ran_on(self):
+        p = self.project()
+        con = hr.hire("Build the settings screen for the phone", brain_root=self.b, project=p, check="true",
+                      family="software", task_class="software.ui")
+        t = self.helper_transcript(con["id"], 30000)
+        t.write_text(t.read_text().replace("claude-sonnet-5-5", "claude-opus-5-5"))
+        done = hr.settle(p / ".brain" / "log" / "hr" / f"{con['id']}.json", brain_root=self.b, project=p, sub_paths=[t])
+        self.assertEqual((done["model"], done["model_actual"]), ("sonnet", "claude-opus-5-5"))
+        rec = c.read_jsonl(next((self.b / "learning" / "inbox").glob("*.jsonl")))[0]
+        self.assertEqual((rec["model"], rec["model_source"]), ("opus", "transcript"))
+
+    def test_close_spends_a_bounded_time_on_checks_and_still_records_usage(self):
+        p = self.project()
+        a = hr.hire("Build the settings screen for the phone", brain_root=self.b, project=p, check="true", family="software")
+        b = hr.hire("Build the profile screen for the phone", brain_root=self.b, project=p, check="true", family="software")
+        subs = [self.helper_transcript(a["id"], 30000), self.helper_transcript(b["id"], 20000)]
+        line = hr.settle_open(p, brain_root=self.b, sub_paths=subs, budget_seconds=0)
+        self.assertIn("2 of 2 contract(s) settled", line)
+        self.assertIn("2 check(s) not re-run", line)
+        recs = [r for f in (self.b / "learning" / "inbox").glob("*.jsonl") for r in c.read_jsonl(f)]
+        self.assertEqual(sorted(r["actual_tokens"] for r in recs), [20000, 30000])
+        self.assertEqual([r["passed"] for r in recs], [None, None])  # no exit code seen, so no pass is claimed
+        st = hr.hr_state({})
+        for r in recs:
+            hr.fold_hire({"hr": st}, {}, r)
+        self.assertEqual(st["t"], {})        # pass counts did not move
+        self.assertEqual(st["settled"], 2)   # the wage learned
+
+
 class ReviewFindings(Base):
     """One test per defect the independent HR review reproduced."""
 

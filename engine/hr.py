@@ -642,8 +642,14 @@ def hire(task: str, brain_root: Path | None = None, project: Path | None = None,
          inputs: list[str] | None = None, check: str = "", family: str | None = None, task_class: str | None = None,
          risk: str = "standard", tier: int = 2, size: str | None = None, base_agent: str | None = None, template_id: str | None = None,
          extra: list[str] | None = None, seed: int | None = None, workdir_hint: str | None = None, dry_run: bool = False,
-         eval_trial: bool = False) -> dict:
-    """Decide the helper for a task and write its contract and brief."""
+         eval_trial: bool = False, model: str | None = None, effort: str | None = None) -> dict:
+    """Decide the helper for a task and write its contract and brief.
+
+    ``model`` and ``effort`` are the lead's own choice when it will start the
+    helper on something other than the suggestion: the contract then holds
+    what really runs, so the wage is priced on it and the outcome is credited
+    to the right arm (on the first large project 146 of 151 contracts said
+    sonnet/medium while the helpers ran on opus or fable)."""
     root = Path(brain_root or c.BRAIN_ROOT)
     hc = cfg_of(root)
     models_cfg = c.read_json(root / "memory" / "models.json", {}) or {}
@@ -657,7 +663,15 @@ def hire(task: str, brain_root: Path | None = None, project: Path | None = None,
         try:
             from . import route
             r = route.classify(task, c.load_manifest(project) if project else None)
-            family, task_class = family or r.get("family"), task_class or r.get("task_class")
+            family = family or r.get("family")
+            if not task_class:
+                # A hire is work, never an answer. A goal written as an outcome
+                # ("Every profile has its own voice lines") has no task verb and
+                # classifies as an answer: 53 of 151 hires on the first large
+                # project were filed that way, so nothing was learned per class.
+                task_class = r.get("task_class")
+                if task_class == "answer":
+                    task_class = route.DEFAULT_CLASS.get(family or "", "software.feature")
         except Exception:
             pass
     family, task_class = family or "software", task_class or "general"
@@ -686,6 +700,9 @@ def hire(task: str, brain_root: Path | None = None, project: Path | None = None,
             arm = mlearn.suggest_arm(state, ml_cfg, task_class, family, role, risk, tier, bool(check), random.Random(seed))
         except Exception:
             pass
+    if model or effort:
+        arm = {"model": model or arm["model"], "effort": effort or arm["effort"], "explored": False, "propensity": 1.0,
+               "basis": "set by the lead"}
     size = size or (t or {}).get("size") or "M"
     pay = wage(size, arm["model"], (t or {}).get("id"), state, hc, models_cfg)
     clock = time_wage(size, (t or {}).get("id"), state, hc)
@@ -701,7 +718,8 @@ def hire(task: str, brain_root: Path | None = None, project: Path | None = None,
     lead_text = "\n".join([task, why] + list(extra or []))
     if dry_run:
         return {"id": "(dry run)", "template": (t or {}).get("id"), "base_agent": agent, "model": arm["model"], "effort": arm["effort"],
-                "explored": bool(arm.get("explored")), "wage_tokens": pay["tokens"], "wage_cost": pay["cost"], "wage_basis": pay["basis"],
+                "explored": bool(arm.get("explored")), "propensity": arm.get("propensity", 1.0),
+                "wage_tokens": pay["tokens"], "wage_cost": pay["cost"], "wage_basis": pay["basis"],
                 "time_target": clock["target"], "time_stop": clock["stop"], "time_basis": clock["basis"],
                 "brief": "(not written)", "runners_up": [x["id"] for x in chosen[1:3]], "model_basis": arm.get("basis", ""),
                 "lint": lint_brief(brief, arm["model"], lead_text), "words": _words(brief), "needs": (t or {}).get("needs", []),
@@ -761,10 +779,15 @@ def find_helper_usage(contract: dict, sub_paths: list[Path], models_cfg: dict) -
     return None
 
 
-def settle(contract_path: Path, brain_root: Path | None = None, project: Path | None = None, sub_paths: list[Path] | None = None) -> dict:
+def settle(contract_path: Path, brain_root: Path | None = None, project: Path | None = None, sub_paths: list[Path] | None = None,
+           run_check: bool = True, check_timeout: float | None = None) -> dict:
     """Close one contract: real usage from the helper's transcript, the check
     run by this script (an exit code, not a claim), and a `hire` record in the
-    brain's inbox that names no project."""
+    brain's inbox that names no project.
+
+    ``run_check=False`` settles on usage alone (``close`` does this once its
+    time for checks is spent): the wage still learns, and the pass count does
+    not move because no exit code was seen."""
     root = Path(brain_root or c.BRAIN_ROOT)
     contract = c.read_json(contract_path, None)
     if not isinstance(contract, dict) or not contract.get("id"):
@@ -784,12 +807,14 @@ def settle(contract_path: Path, brain_root: Path | None = None, project: Path | 
     contract["sealed"] = sealed
     passed = None
     where = project or (Path(contract["workdir"]) if contract.get("workdir") and Path(contract["workdir"]).is_dir() else None)
-    if contract.get("check") and where is not None:
+    if contract.get("check") and where is not None and not run_check:
+        contract["check_skipped"] = "not re-run at close"
+    elif contract.get("check") and where is not None:
         if seal and not sealed:
             contract["tampered"] = True  # the check or identity changed after hiring: do not run a command nobody approved
         else:
             from . import gate
-            r = gate.run_filtered(contract["check"], where, project)
+            r = gate.run_filtered(contract["check"], where, project, timeout=check_timeout)
             passed = r["exit"] == 0
             contract["check_exit"], contract["check_log"] = r["exit"], Path(r["log"]).name
     contract["passed"] = passed
@@ -798,16 +823,23 @@ def settle(contract_path: Path, brain_root: Path | None = None, project: Path | 
                          "overrun": round(usage["actual_tokens"] / contract["wage_tokens"], 2) if contract.get("wage_tokens") else None})
         if usage.get("minutes") is not None:
             contract["actual_minutes"] = usage["minutes"]
+        if usage.get("model"):
+            # What the helper really ran on, from its own transcript: the
+            # lead may have started it on another model than the brief names.
+            contract["model_actual"] = usage["model"]
     if not usage and passed is None:
         return dict(contract, status="unmatched")  # stays open on disk, so a later settle can still find the helper
     contract["status"] = "settled"
     contract["settled_at"] = c.now_iso()
     c.write_json(contract_path, contract)
     if contract["status"] == "settled":
+        from . import ledger
+        actual_alias = ledger._alias(contract["model_actual"], models_cfg) if contract.get("model_actual") else ""
         rec = {"kind": "hire", "session": c.session_id(), "at": contract["settled_at"],
                "id": hashlib.sha256(("hire|" + contract["id"]).encode()).hexdigest()[:16],
                "template": contract.get("template"), "group": contract.get("group"), "base_agent": contract.get("base_agent"),
-               "size": contract.get("size"), "model": contract.get("model"), "effort": contract.get("effort"),
+               "size": contract.get("size"), "model": actual_alias or contract.get("model"), "effort": contract.get("effort"),
+               "model_source": "transcript" if actual_alias else "contract",
                "task_class": contract.get("task_class"), "family": contract.get("family"), "risk": contract.get("risk"),
                "has_check": contract.get("has_check"), "explored": contract.get("explored"), "propensity": contract.get("propensity"),
                "wage_tokens": contract.get("wage_tokens"), "band_tokens": contract.get("band_tokens"),
@@ -822,17 +854,37 @@ def settle(contract_path: Path, brain_root: Path | None = None, project: Path | 
     return contract
 
 
-def settle_open(project: Path | None, brain_root: Path | None = None, sub_paths: list[Path] | None = None) -> str:
-    """Settle every open contract of this session; one summary line, or ""."""
+CLOSE_CHECK_SECONDS = 600.0  # all the time ``close`` spends re-running helpers' checks
+
+
+def settle_open(project: Path | None, brain_root: Path | None = None, sub_paths: list[Path] | None = None,
+                budget_seconds: float | None = CLOSE_CHECK_SECONDS) -> str:
+    """Settle every open contract of this session; one summary line, or "".
+
+    The acceptance checks run inside one time budget (``None``: no limit).
+    A session can end without warning, and on the first large project a
+    close that re-ran every long check took hours, so it was skipped and the
+    records were lost. Once the budget is spent the remaining contracts are
+    settled on their real usage alone."""
+    import time
     paths = open_contracts(project, mine_only=True)
     if not paths:
         return ""
-    done = [settle(p, brain_root=brain_root, project=project, sub_paths=sub_paths) for p in paths]
+    start, done, skipped = time.monotonic(), [], 0
+    for p in paths:
+        left = None if budget_seconds is None else budget_seconds - (time.monotonic() - start)
+        run = left is None or left > 1.0
+        d = settle(p, brain_root=brain_root, project=project, sub_paths=sub_paths, run_check=run,
+                   check_timeout=None if left is None else max(left, 1.0))
+        skipped += bool(d.get("check_skipped"))
+        done.append(d)
     settled = [d for d in done if d["status"] == "settled"]
     over = sum(1 for d in settled if (d.get("overrun") or 0) > 1.0)
     failed = sum(1 for d in settled if d.get("passed") is False)
     return (f"hr: {len(settled)} of {len(done)} contract(s) settled" + (f", {over} over wage" if over else "")
-            + (f", {failed} failed its check" if failed else ""))
+            + (f", {failed} failed its check" if failed else "")
+            + (f", {skipped} check(s) not re-run (the {budget_seconds:g} s close budget was spent; "
+               f"settle long checks earlier with `brain hr settle <id>`)" if skipped else ""))
 
 
 def open_contracts(project: Path | None, mine_only: bool = False) -> list[Path]:
@@ -902,7 +954,8 @@ def cmd_hire(args) -> int:
         con = hire(args.task, project=project, why=args.why or "", owns=args.owns, inputs=args.input, check=args.check or "",
                    family=args.family, task_class=args.task_class, risk=args.risk, tier=args.tier, size=args.size,
                    base_agent=args.agent, template_id=tid, extra=args.also, seed=args.seed, workdir_hint=args.workdir,
-                   dry_run=args.dry_run, eval_trial=getattr(args, "eval", False))
+                   dry_run=args.dry_run, eval_trial=getattr(args, "eval", False),
+                   model=getattr(args, "model", None), effort=getattr(args, "effort", None))
     except ValueError as e:
         print(str(e))
         return 1
@@ -1118,6 +1171,10 @@ def register(sub) -> None:
     h.add_argument("--also", action="append", help="an extra constraint with its reason (repeatable)")
     h.add_argument("--family", choices=("software", "data", "knowledge", "language", "operations", "career"))
     h.add_argument("--class", dest="task_class")
+    h.add_argument("--model", choices=("haiku", "sonnet", "opus", "fable"),
+                   help="the model you will really start the helper on, when not the suggested one")
+    h.add_argument("--effort", choices=("low", "medium", "high", "xhigh", "max"),
+                   help="the effort you will really start it at, when not the suggested one")
     h.add_argument("--risk", choices=("trivial", "standard", "high", "one-way-door"), default="standard")
     h.add_argument("--tier", type=int, choices=(1, 2, 3), default=2)
     h.add_argument("--size", choices=("S", "M", "L", "XL"))
