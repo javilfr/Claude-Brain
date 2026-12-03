@@ -237,5 +237,84 @@ class CleanCopyTest(unittest.TestCase):
         self.assertIn("no commit named", out)
 
 
+class ReviewFindingsTest(CleanCopyTest):
+    """Defects the review of 2026-12-03 reproduced in the gate and release code."""
+
+    def test_a_passed_commit_can_be_released_after_a_later_run_on_other_work(self):
+        self.set_gate("test ! -f broken")
+        good = head(self.p)
+        self.assertEqual(self.run_cmd(gate.cmd_gate, self.gate_args())[0], 0)
+        (self.p / "broken").write_text("x")
+        commit_all(self.p, "wip")
+        self.assertEqual(self.run_cmd(gate.cmd_gate, self.gate_args(worktree=False))[0], 1)  # the later work is red
+        ok, why = gate.green_at(self.p, good)
+        self.assertTrue(ok, why)
+        ok, why = gate.green_at(self.p, None)
+        self.assertFalse(ok)
+        self.assertIn("last exited 1", why[0])
+
+    def add_remote(self) -> Path:
+        remote = self.ws / "remote.git"
+        sh(self.ws, "git", "init", "-q", "--bare", "-b", "main", str(remote))
+        sh(self.p, "git", "remote", "add", "origin", str(remote))
+        return remote
+
+    def test_an_unknown_release_rule_pushes_nothing(self):
+        remote = self.add_remote()
+        self.set_gate("true")
+        m = c.load_manifest(self.p)
+        m["release"]["rule"] = "whenever"
+        c.write_json(self.p / ".brain" / "project.json", m)
+        commit_all(self.p, "rule")
+        self.assertEqual(self.run_cmd(gate.cmd_gate, self.gate_args(worktree=False))[0], 0)
+        code, out = self.run_cmd(gate.cmd_release, self.release_args())
+        self.assertEqual(code, 1, out)
+        self.assertIn("not a rule this command knows", out)
+        self.assertEqual(sh(remote, "git", "rev-parse", "--verify", "-q", "refs/heads/main").stdout.strip(), "")
+
+    def test_releasing_the_same_commit_twice_says_so_and_logs_once(self):
+        self.add_remote()
+        self.set_gate("true")
+        self.assertEqual(self.run_cmd(gate.cmd_gate, self.gate_args(worktree=False))[0], 0)
+        code, out = self.run_cmd(gate.cmd_release, self.release_args())
+        self.assertEqual(code, 0, out)
+        log = self.p / ".brain" / "log" / "releases.jsonl"
+        rows = len(c.read_jsonl(log))
+        code, out = self.run_cmd(gate.cmd_release, self.release_args())
+        self.assertEqual(code, 0, out)
+        self.assertIn("already released", out)
+        self.assertEqual(len(c.read_jsonl(log)), rows)
+
+    def test_a_gate_run_does_not_touch_the_projects_exclude_file_and_prune_cleans_a_kept_copy(self):
+        self.set_gate("true", gate_carry=["fixtures"])
+        (self.p / "fixtures").mkdir()  # not ignored and not committed: real files git must keep showing
+        (self.p / "fixtures" / "one").write_text("1")
+        exclude = self.p / ".git" / "info" / "exclude"
+        before = exclude.read_text() if exclude.exists() else ""
+        code, out = self.run_cmd(gate.cmd_gate, self.gate_args())
+        self.assertEqual(code, 0, out)
+        self.assertEqual(exclude.read_text() if exclude.exists() else "", before)
+        self.assertIn("?? fixtures/", sh(self.p, "git", "status", "--short", "fixtures").stdout)
+        self.assertIn("carried folders are shared with this checkout", out)
+        code, out = self.run_cmd(gate.cmd_gate, self.gate_args(keep=True))
+        self.assertIn("/fixtures", exclude.read_text())
+        self.assertEqual(self.worktrees(), 2)
+        code, out = self.run_cmd(gate.cmd_gate, self.gate_args(prune=True))
+        self.assertIn("removed 1 kept clean copy", out)
+        self.assertEqual(self.worktrees(), 1)
+        self.assertNotIn("/fixtures", exclude.read_text())
+        self.assertTrue((self.p / "fixtures" / "one").is_file())  # the carried folder itself is never removed
+
+    def test_a_timeout_kills_everything_the_command_started_and_names_the_right_setting(self):
+        import time
+        mark = self.ws / "still-running"
+        r = gate.run_filtered(f"(sleep 2; touch {mark}) & sleep 30", self.p, self.p, timeout=0.5,
+                              longer='raise "timeout" of gate checks in .brain/project.json to allow longer')
+        self.assertEqual(r["exit"], 124)
+        time.sleep(2.5)
+        self.assertFalse(mark.exists())  # the background child died with its group
+        self.assertIn(".brain/project.json", Path(r["log"]).read_text())
+
+
 if __name__ == "__main__":
     unittest.main()

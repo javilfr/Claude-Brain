@@ -21,6 +21,7 @@ import os
 import re
 import shlex
 import shutil
+import signal
 import subprocess
 import tempfile
 import time
@@ -59,8 +60,31 @@ def child_env() -> dict:
     return env
 
 
+def run_shell(command: str, cwd: Path, timeout: float | None) -> tuple[int, str, str, bool]:
+    """(exit, stdout, stderr, timed out). The command runs in its own process
+    group and a timeout kills the whole group: killing only the shell left a
+    timed-out test suite running beside the next gate, in a folder that had
+    been deleted under it."""
+    own_group = os.name == "posix"
+    proc = subprocess.Popen(command, shell=True, cwd=str(cwd), stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            text=True, errors="replace", env=child_env(), start_new_session=own_group)
+    try:
+        out, err = proc.communicate(timeout=timeout)
+        return proc.returncode, out or "", err or "", False
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL) if own_group else proc.kill()
+        except OSError:
+            proc.kill()
+        try:
+            out, err = proc.communicate(timeout=10)
+        except subprocess.TimeoutExpired:
+            out, err = "", ""
+        return 124, out or "", err or "", True
+
+
 def run_filtered(command: str, cwd: Path, project: Path | None, tail: int = 6, timeout: float | None = None,
-                 default: float = DEFAULT_TIMEOUT) -> dict:
+                 default: float = DEFAULT_TIMEOUT, longer: str = "pass --timeout to allow longer") -> dict:
     """Run a shell command; save all output; return a short digest.
 
     Without an explicit ``timeout`` the command gets its timebox (engine/
@@ -70,15 +94,12 @@ def run_filtered(command: str, cwd: Path, project: Path | None, tail: int = 6, t
     key, box = timebox.for_command(command, project, default, explicit=timeout)
     timeout = box["limit"]
     start = time.time()
-    try:
-        proc = subprocess.run(command, shell=True, cwd=str(cwd), capture_output=True, text=True, timeout=timeout,
-                              errors="replace", env=child_env())
-        code, out = proc.returncode, (proc.stdout or "") + (proc.stderr or "")
-        streams = (proc.stdout or "", proc.stderr or "")
-    except subprocess.TimeoutExpired as e:
-        code = 124
+    code, so, se, timed_out = run_shell(command, cwd, timeout)
+    if timed_out:
         streams = None
-        out = ((e.stdout or b"").decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")) + f"\n[timed out after {timeout:g}s ({box['basis']}); pass --timeout to allow longer]"
+        out = so + se + f"\n[timed out after {timeout:g}s ({box['basis']}); {longer}]"
+    else:
+        out, streams = so + se, (so, se)
     secs = time.time() - start
     # Only a success says how long the work takes; a quick failure would pull
     # the timebox down and kill the fixed run (a timeout is censored).
@@ -242,7 +263,8 @@ def run_gates(project: Path, only: str | None = None, workdir: Path | None = Non
         else:
             limit = g.get("timeout") if isinstance(g.get("timeout"), (int, float)) and not isinstance(g.get("timeout"), bool) \
                 and g.get("timeout") > 0 else None
-            r = run_filtered(g["command"], cwd, project, timeout=limit)
+            r = run_filtered(g["command"], cwd, project, timeout=limit,
+                             longer=f"raise \"timeout\" of gate {g['id']} in .brain/project.json to allow longer")
             log = Path(r["log"])
             try:  # relative, so the record means the same on another machine
                 log_ref = str(log.relative_to(Path(project)))
@@ -275,9 +297,17 @@ def green_at(project: Path, target: str | None) -> tuple[bool, list[str]]:
     drift with later edits."""
     m = manifest_at(project, target) if target else c.load_manifest(project)
     head = target or head_commit(project)
+    # The latest run of each gate on this commit's work decides. A later run
+    # on another commit (work that moved on, or a second copy gated at the
+    # same time) says nothing about this one; only when the gate never ran on
+    # this work does the latest run anywhere explain why.
     latest: dict[str, dict] = {}
+    here: dict[str, dict] = {}
     for rec in c.read_jsonl(gates_path(project)):
         latest[rec.get("gate")] = rec
+        if rec.get("commit") and same_work(project, rec.get("commit", ""), head):
+            here[rec.get("gate")] = rec
+    latest.update(here)
     why = []
     command_gates = [g for g in m.get("gates", []) if g.get("kind") == "command"]
     if not any((g.get("command") or "").strip() for g in command_gates):
@@ -361,8 +391,10 @@ def link_carry(project: Path, w: Path, paths: list[str]) -> tuple[list[str], lis
 
 def exclude_links(w: Path, linked: list[str]) -> None:
     """List the carry links in git's exclude file so a later ``git add -A`` in
-    a kept copy cannot commit them. Lines are only added, never removed: two
-    gates may run at once, and the paths are ignored build products anyway."""
+    a kept copy cannot commit them. Only for a kept copy, and ``gate --prune``
+    takes the lines out again: a linked worktree shares this file with the
+    project's own checkout, where the lines once hid a folder of real files
+    from ``git status`` for good."""
     if not linked:
         return
     rel = git(w, "rev-parse", "--git-path", "info/exclude")
@@ -413,7 +445,8 @@ def run_on_clean_copy(project: Path, ref: str = "HEAD", only: str | None = None,
             info["error"] = "could not make a clean copy: " + c.clip(add.stderr.strip(), 160)
             return 1, [], info
         info["linked"], info["missing"] = link_carry(project, w, carry_paths(c.load_manifest(project), only))
-        exclude_links(w, info["linked"])
+        if keep:  # git's exclude file is shared with the project's own checkout: touch it only for a copy that stays
+            exclude_links(w, info["linked"])
         worst, results = run_gates(project, only, workdir=w)
         return worst, results, info
     finally:
@@ -421,13 +454,42 @@ def run_on_clean_copy(project: Path, ref: str = "HEAD", only: str | None = None,
             drop_worktree(project, tmp, w, info["linked"])
 
 
+def prune_copies(project: Path) -> list[str]:
+    """Remove every kept clean copy of this project and the exclude lines
+    written for them. Returns the paths removed."""
+    gone = []
+    listing = git(project, "worktree", "list", "--porcelain")
+    for line in listing.splitlines():
+        if line.startswith("worktree ") and "brain-gate-" in line:
+            w = Path(line[len("worktree "):].strip())
+            linked = [str(p.relative_to(w)) for p in w.rglob("*") if p.is_symlink()] if w.is_dir() else []
+            drop_worktree(project, w.parent, w, linked)
+            gone.append(str(w))
+    subprocess.run(["git", "-C", str(project), "worktree", "prune"], capture_output=True)
+    rel = git(project, "rev-parse", "--git-path", "info/exclude")
+    path = (Path(rel) if Path(rel).is_absolute() else Path(project) / rel) if rel else None
+    if path and path.is_file():
+        lines = c.read_text(path).splitlines()
+        if CARRY_MARK in lines:
+            at = lines.index(CARRY_MARK)
+            end = at + 1
+            while end < len(lines) and lines[end].startswith("/"):
+                end += 1
+            rest = lines[:at] + lines[end:]
+            c.write_text(path, "\n".join(rest) + ("\n" if rest else ""))
+    return gone
+
+
 def clean_copy_lines(info: dict, keep: bool) -> list[str]:
     out = []
     if info.get("missing"):
         out.append("carry paths not found in the project (gate ran without them): " + ", ".join(info["missing"]))
     out.append(f"ran on a clean copy of {info['commit'][:7]}; work in this checkout did not affect it")
+    if info.get("linked"):
+        out.append("carried folders are shared with this checkout, not copied (" + ", ".join(info["linked"]) +
+                   "): a gate that writes there changes them here, so run one such gate at a time")
     if keep:
-        out.append(f"kept the copy at {info['path']} (carried links are excluded from git; commit nothing there)")
+        out.append(f"kept the copy at {info['path']} (commit nothing there; `brain gate --prune` removes kept copies)")
     return out
 
 
@@ -550,6 +612,10 @@ def cmd_gate(args) -> int:
     project = c.need_project(args)
     if not project:
         return 1
+    if getattr(args, "prune", False):
+        gone = prune_copies(project)
+        print(f"removed {len(gone)} kept clean cop{'y' if len(gone) == 1 else 'ies'}" + (": " + ", ".join(gone) if gone else ""))
+        return 0
     if getattr(args, "list", False):
         lines = list_lines(project)
         print("\n".join(lines) if lines else "no gate defined in .brain/project.json")
@@ -599,6 +665,10 @@ def cmd_release(args) -> int:
     if rule == "pr":
         print("release rule is 'pr': open a pull request when the owner asks for one; nothing pushed")
         return 0
+    if rule != "main-on-green":
+        print(f"refusing: release.rule is {rule!r} in .brain/project.json, which is not a rule this command knows "
+              "(none, pr, main-on-green); nothing pushed")
+        return 1
     if args.check_live:
         if not rel.get("live_url"):
             print("no live address is set (release.live_url in .brain/project.json)")
@@ -651,6 +721,11 @@ def cmd_release(args) -> int:
             print(f"refusing: origin/{branch} has commits this branch lacks. Merge origin/{branch} into this branch, run the gates again, then release. (Never force-push.)")
             return 1
     head = target or head_commit(project)
+    if remote and remote == head:
+        print(f"already released: {branch} on origin is at {head[:7]}; nothing pushed")
+        if rel.get("live_url") and args.push:
+            return live_report(project, rel, head, args.live_wait)
+        return 0
     if not args.push:
         print(f"ready to release {head[:7]} to {branch}: gates are green on this commit and it fast-forwards. Run again with --push to push.")
         return 0
@@ -683,6 +758,7 @@ def register(sub) -> None:
     p.add_argument("--commit", help="the commit to gate on a clean copy (default HEAD; implies --worktree)")
     p.add_argument("--keep", action="store_true", help="keep the clean copy afterwards (nothing is committed there)")
     p.add_argument("--list", action="store_true", help="one line per gate: kind, timeout, carry paths, last result")
+    p.add_argument("--prune", action="store_true", help="remove clean copies kept with --keep")
     p.set_defaults(func=cmd_gate)
     p = sub.add_parser("release", help="push to the release branch only on a recorded green gate; never force")
     c.add_project_arg(p)

@@ -57,6 +57,17 @@ def _state_updated(text: str) -> str:
     return ""
 
 
+def _fetch(project: Path, branch: str) -> None:
+    """Fetch one branch (or ``*``, all of them) into ``origin/<branch>``. The
+    refspec is spelled out: a shallow or single-branch clone, which is what a
+    cloud chat often gets, otherwise writes only FETCH_HEAD, and then neither
+    the integration branch nor a newer branch is ever seen. In a shallow clone
+    only the tips are fetched; the state file is all that is read."""
+    depth = ["--depth", "1"] if _git(project, "rev-parse", "--is-shallow-repository") == "true" else []
+    _git(project, "fetch", "--quiet", *depth, "origin", f"+refs/heads/{branch}:refs/remotes/origin/{branch}",
+         timeout=FETCH_SECONDS)
+
+
 def integration_branch(project: Path) -> str:
     """The one stable branch every chat merges from, when the project runs
     parallel chats (``.brain/streams.json``, written by ``brain stream``)."""
@@ -74,7 +85,7 @@ def lines(project: Path, fetch: bool = True) -> list[str]:
     branch = _git(project, "rev-parse", "--abbrev-ref", "HEAD")
     remote = bool(_git(project, "remote"))
     if fetch and remote and branch and branch != "HEAD":
-        _git(project, "fetch", "--quiet", "origin", branch, timeout=FETCH_SECONDS)
+        _fetch(project, branch)
     if branch and branch != "HEAD" and _git(project, "rev-parse", "--verify", "--quiet", f"origin/{branch}"):
         behind = _git(project, "rev-list", "--count", f"HEAD..origin/{branch}")
         if behind.isdigit() and int(behind) > 0:
@@ -84,7 +95,7 @@ def lines(project: Path, fetch: bool = True) -> list[str]:
     integ = integration_branch(project)
     if integ and integ != branch:
         if fetch and remote:
-            _git(project, "fetch", "--quiet", "origin", integ, timeout=FETCH_SECONDS)
+            _fetch(project, integ)
         ref = f"origin/{integ}" if _git(project, "rev-parse", "--verify", "--quiet", f"origin/{integ}") else integ
         theirs = _when(_state_updated(_git(project, "show", f"{ref}:.brain/STATE.md")))
         if theirs and (mine is None or (theirs - mine).total_seconds() > ELSEWHERE_LAG_HOURS * 3600):
@@ -94,6 +105,8 @@ def lines(project: Path, fetch: bool = True) -> list[str]:
     elif not integ:
         # No register here (a default branch that the work left behind does not
         # carry one): look at the remote branches this clone already knows.
+        if fetch and remote:
+            _fetch(project, "*")
         best, where = mine, ""
         refs = _git(project, "for-each-ref", "--sort=-committerdate", f"--count={SCAN_BRANCHES}",
                     "--format=%(refname:short)", "refs/remotes/origin")

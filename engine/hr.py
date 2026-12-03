@@ -800,6 +800,7 @@ def settle(contract_path: Path, brain_root: Path | None = None, project: Path | 
         raise ValueError(f"{contract_path} is not a contract")
     if contract.get("status") == "settled" and not recheck:
         return contract  # already settled: nothing is run or recorded twice
+    contract.pop("recheck_note", None)
     models_cfg = c.read_json(root / "memory" / "models.json", {}) or {}
     if sub_paths is None:
         _main, sub_paths = c.transcript_paths()
@@ -853,15 +854,25 @@ def settle(contract_path: Path, brain_root: Path | None = None, project: Path | 
                "band_minutes": contract.get("band_minutes"), "time_stop": contract.get("time_stop"),
                "actual_minutes": contract.get("actual_minutes"),
                "eval": bool(contract.get("eval"))}
+        from . import learn
         inbox = root / "learning" / "inbox" / f"{c.today()}-{c.session_id()}.jsonl"
-        rows = c.read_jsonl(inbox)
-        if rec["id"] not in {r.get("id") for r in rows}:  # settling twice records once
+        pending = learn.pending_inbox(root)
+        # The record of this hire may sit in an earlier day's file, or another
+        # session's: learning keeps the first record it meets for an id, so a
+        # second one elsewhere would not correct anything.
+        holders = [p for p in sorted((root / "learning" / "inbox").glob("*.jsonl"))
+                   if any(r.get("id") == rec["id"] for r in c.read_jsonl(p))]
+        if not holders:
             c.append_jsonl(inbox, rec)
-        elif recheck:  # the same hire, with the result of the second run
-            from . import learn
-            if inbox in learn.pending_inbox(root):  # a consolidated file is history and stays as it is
-                c.write_text(inbox, "".join(json.dumps(rec if r.get("id") == rec["id"] else r, ensure_ascii=False) + "\n"
-                                            for r in rows))
+        elif recheck:
+            open_ones = [p for p in holders if p in pending]
+            for p in open_ones:  # the same hire, with the result of the second run
+                c.write_text(p, "".join(json.dumps(rec if r.get("id") == rec["id"] else r, ensure_ascii=False) + "\n"
+                                        for r in c.read_jsonl(p)))
+            if not open_ones:  # a consolidated file is history and stays as it is
+                contract["recheck_note"] = ("the first result was already learned (consolidated), so this run does not "
+                                            "replace it; the contract file holds the new result")
+                c.write_json(contract_path, contract)
     return contract
 
 
@@ -1011,6 +1022,10 @@ def cmd_settle(args) -> int:
             print("name an existing contract to abandon")
             return 1
         con = c.read_json(d / f"{args.contract}.json", {}) or {}
+        if con.get("status") == "settled":
+            print(f"{args.contract}: already settled, and its result is recorded for learning; nothing changed "
+                  "(a wrong result is corrected with --recheck)")
+            return 1
         con["status"] = "abandoned"
         c.write_json(d / f"{args.contract}.json", con)
         print(f"{args.contract}: abandoned; nothing recorded")
@@ -1049,6 +1064,8 @@ def cmd_settle(args) -> int:
             if con["actual_minutes"] > con["time_stop"]:
                 flag += " · OVER TIMEBOX"
         print(f"{con['id']}: {con.get('template') or 'plain'} on {con['model']} · {use}{flag} · {res}")
+        if getattr(args, "recheck", False) and con.get("recheck_note"):
+            print("  " + con["recheck_note"])
         if con.get("passed") is False:
             worst = 1
     return worst
@@ -1064,9 +1081,13 @@ def cmd_rack(args) -> int:
         print(json.dumps({k: v for k, v in t.items() if not k.startswith("_")}, indent=2, ensure_ascii=False))
         return 0
     if args.search:
-        for x in select(args.search, rack, k=args.limit):
-            t = x["template"]
+        hits = [x["template"] for x in select(args.search, rack, k=args.limit)]
+        words = [w for w in re.split(r"[^a-z0-9]+", args.search.lower()) if len(w) > 1]
+        named = [t for t in rack if words and all(w in t["id"].lower() or w in str(t.get("name", "")).lower() for w in words)]
+        for t in (named + [h for h in hits if h not in named])[:args.limit]:
             print(f"{t['id']} [{t['base_agent']}, {t['size']}] {c.clip(t['when'], 110)}")
+        if not hits and not named:
+            print("no template fits those words; describe the task in a sentence, or list them all with `brain hr rack`")
         return 0
     groups: dict[str, list[str]] = {}
     for t in rack:

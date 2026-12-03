@@ -429,7 +429,7 @@ def packet(data: dict, ticket_id: str, max_lines: int = 25) -> list[str]:
     PlanError for an unknown id or a plan without tickets."""
     if not isinstance(data, dict) or not isinstance(data.get("tickets"), list):
         raise PlanError('input must be a JSON object with a "tickets" list')
-    tickets = {str(t.get("id")): t for t in data["tickets"] if isinstance(t, dict) and t.get("id")}
+    tickets = {str(t.get("id")): normalise_ticket(t) for t in data["tickets"] if isinstance(t, dict) and t.get("id")}
     t = tickets.get(str(ticket_id))
     if t is None:
         raise PlanError(f"no ticket {ticket_id} in the plan ({len(tickets)} tickets)")

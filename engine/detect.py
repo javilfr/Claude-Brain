@@ -127,7 +127,7 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
         if rq.get("broken"):
             lines.append("PROBLEM: .brain/requirements.jsonl has an unreadable line; run `brain req check` and repair it first")
         lines.append(f"requirements: {rq['done']}/{rq['total']} done, {rq['open']} open · needs owner: {len(needs)} · release: {rel}")
-        warn = st_mod.lease_warning(st)
+        warn = st_mod.lease_line(proj, st)
         if warn:
             lines.append("WARNING: " + warn)
         try:  # is this checkout where the work is? (never blocks the start)

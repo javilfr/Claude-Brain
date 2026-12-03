@@ -94,8 +94,11 @@ def under(path: str, owns: list[str]) -> bool:
 
 
 def is_bookkeeping(path: str) -> bool:
-    path = path.strip().strip('"')
-    return path.startswith(".brain/") or path in BOOKKEEPING_FILES
+    """Files that record the work. The manifest and the project's own tools
+    are not among them (``state.is_bookkeeping``): a stream that changes a
+    gate command changes what green means, and the board must show it."""
+    from .state import is_bookkeeping as records
+    return records(path)
 
 
 def owns_conflict(reg: dict, owns: list[str], skip_id: str = "") -> str:
@@ -120,23 +123,36 @@ def owner_of(project: Path, path: str) -> dict | None:
 
 
 # ---------------------------------------------------------------- git
-def git(project: Path, *args: str) -> tuple[int, str]:
+def git_raw(project: Path, *args: str) -> tuple[int, str, str]:
+    """(exit, stdout, stderr). Paths come back as written (``core.quotepath``
+    off): git otherwise quotes and escapes a name such as ``señal``, and a
+    quoted name never matches the paths a stream owns."""
     try:
-        r = subprocess.run(["git", "-C", str(project), *args], capture_output=True, text=True, timeout=30)
+        r = subprocess.run(["git", "-C", str(project), "-c", "core.quotepath=off", *args],
+                           capture_output=True, text=True, timeout=60)
     except (OSError, subprocess.SubprocessError) as e:
-        return 1, str(e)
-    return r.returncode, (r.stdout if r.returncode == 0 else r.stderr).rstrip()
+        return 1, "", str(e)
+    return r.returncode, r.stdout.rstrip(), r.stderr.rstrip()
 
 
-def resolve_ref(project: Path, branch: str) -> str:
+def git(project: Path, *args: str) -> tuple[int, str]:
+    code, out, err = git_raw(project, *args)
+    return code, (out if code == 0 else err)
+
+
+def resolve_ref(project: Path, branch: str, local_ahead: bool = False) -> str:
     """origin/<branch> when it exists (what other chats pushed), else the
-    local branch, else ""."""
+    local branch, else "". With ``local_ahead`` (the integration branch, which
+    the lead merges into here), the local branch wins when it already holds
+    everything pushed: a merge the lead has not pushed yet still counts, or
+    the board calls merged work unmerged until the push."""
     if not branch:
         return ""
-    for ref in (f"refs/remotes/origin/{branch}", f"refs/heads/{branch}"):
-        if git(project, "rev-parse", "--verify", "--quiet", ref)[0] == 0:
-            return ref
-    return ""
+    remote, local = f"refs/remotes/origin/{branch}", f"refs/heads/{branch}"
+    have = [r for r in (remote, local) if git(project, "rev-parse", "--verify", "--quiet", r)[0] == 0]
+    if local_ahead and len(have) == 2 and git(project, "merge-base", "--is-ancestor", remote, local)[0] == 0:
+        return local
+    return have[0] if have else ""
 
 
 def commit_info(project: Path, ref: str) -> tuple[str, int]:
@@ -148,8 +164,9 @@ def commit_info(project: Path, ref: str) -> tuple[str, int]:
 
 
 def ahead_commits(project: Path, base: str, tip: str) -> list[dict]:
-    """Commits in tip not in base, oldest first."""
-    code, out = git(project, "log", "--reverse", "--format=%h%x1f%ct%x1f%s", f"{base}..{tip}")
+    """The stream's own commits: in tip, not in base, oldest first. Merges
+    are left out; merging the integration branch is the rule, not new work."""
+    code, out = git(project, "log", "--reverse", "--no-merges", "--format=%h%x1f%ct%x1f%s", f"{base}..{tip}")
     if code:
         return []
     rows = []
@@ -158,6 +175,30 @@ def ahead_commits(project: Path, base: str, tip: str) -> list[dict]:
         if len(bits) == 3:
             rows.append({"hash": bits[0], "time": int(bits[1]), "subject": bits[2]})
     return rows
+
+
+def in_by_content(project: Path, base: str, tip: str) -> bool:
+    """True when merging ``tip`` into ``base`` would change nothing: base
+    already holds that work, though not its commits (a squash merge)."""
+    code, out, _ = git_raw(project, "merge-tree", "--write-tree", base, tip)
+    if code or not out:
+        return False  # a conflict, or a git too old to say
+    code, tree = git(project, "rev-parse", f"{base}^{{tree}}")
+    return code == 0 and out.splitlines()[0].strip() == tree
+
+
+def unmerged_commits(project: Path, base: str, tip: str) -> list[dict]:
+    """Commits of tip whose work is not in base. Ancestry alone is not
+    enough: the merge button most used from a phone squashes, and a squashed,
+    rebased or cherry-picked commit is in the branch without being an
+    ancestor. Such work once stayed "waiting" for good, and the only way to
+    close its stream was the flag that skips the check."""
+    rows = ahead_commits(project, base, tip)
+    if not rows or in_by_content(project, base, tip):
+        return []
+    code, out = git(project, "cherry", base, tip)
+    same = [l[2:].strip() for l in out.splitlines() if l.startswith("- ")] if code == 0 else []
+    return [r for r in rows if not any(full.startswith(r["hash"]) for full in same)]
 
 
 def count(project: Path, rng: str) -> int:
@@ -188,6 +229,34 @@ def brief_text(s: dict, integration: str) -> str:
     owns = "\n".join(f"- {o}" for o in s.get("owns", []))
     return (f"# {s['id']}: {s.get('title', '')}\n\n## Goal\n\n{s.get('title', '')}\n\n## Owns\n\n{owns}\n\n"
             f"## Rules\n\n{rules}\n\n## Items\n\n\n## Progress\n\n\n## For the lead\n\n")
+
+
+def refresh_brief(project: Path, s: dict, integration: str) -> bool:
+    """Rewrite the Owns and Rules sections of an existing brief from the
+    registry and leave the rest (goal, items, progress, requests) as written.
+    The chat reads its brief, so a brief that still names the old integration
+    branch or the old paths sends it to the wrong place."""
+    path = streams_dir(project) / f"{s['id']}.md"
+    old = c.read_text(path)
+    if not old.strip():
+        return False
+    fresh = sections(brief_text(s, integration))
+    out, skip = [], False
+    for line in old.splitlines():
+        if line.startswith("## "):
+            name = line[3:].strip().lower()
+            skip = name in ("owns", "rules")
+            out.append(line)
+            if skip:
+                out += [""] + [l for l in fresh.get(name, []) if l.strip()] + [""]
+            continue
+        if not skip:
+            out.append(line)
+    new = "\n".join(out).rstrip("\n") + "\n"
+    if new == old:
+        return False
+    c.write_text(path, new)
+    return True
 
 
 def sections(text: str) -> dict[str, list[str]]:
@@ -231,23 +300,65 @@ def age(seconds: float) -> str:
     return f"{int(h)}h" if h < 48 else f"{int(h // 24)}d"
 
 
-def waiting_patches(project: Path, int_ref: str, sid: str = "") -> list[str]:
-    names = set()
+def patch_owner(name: str, ids: list[str]) -> str:
+    """The stream a patch file belongs to: the longest id the name starts
+    with (`A-2-1-x.patch` is stream A-2's when both A and A-2 exist)."""
+    hits = [i for i in ids if name.startswith(f"{i}-")]
+    return max(hits, key=len) if hits else ""
+
+
+PATCHES = ".brain/streams/patches"
+
+
+def _tree_patches(project: Path, ref: str, sub: str = "") -> set[str]:
+    code, out = git(project, "ls-tree", "--name-only", f"{ref}:{PATCHES}/{sub}")
+    return {n for n in out.splitlines() if n.endswith(".patch")} if code == 0 else set()
+
+
+def patch_sources(project: Path, int_ref: str) -> dict[str, str]:
+    """{patch name: where it waits}: "" for the patches folder of this
+    checkout, else the ref that holds it. A stream delivers a patch by
+    committing it on its own branch (it must not push the integration
+    branch), so the open streams' branches are read as well as the
+    integration branch. A name already under applied/ or refused/ is done."""
     d = patches_dir(project)
-    if d.is_dir():
-        names |= {p.name for p in d.iterdir() if p.is_file() and p.name.endswith(".patch")}
-    if int_ref:
-        code, out = git(project, "ls-tree", "--name-only", f"{int_ref}:.brain/streams/patches/")
-        if code == 0:
-            names |= {n for n in out.splitlines() if n.endswith(".patch")}
-    return sorted(n for n in names if not sid or n.startswith(f"{sid}-"))
+    here = {p.name for p in d.iterdir() if p.is_file() and p.name.endswith(".patch")} if d.is_dir() else set()
+    done = set()
+    for sub in ("applied", "refused"):
+        if (d / sub).is_dir():
+            done |= {p.name for p in (d / sub).iterdir() if p.name.endswith(".patch")}
+        if int_ref:
+            done |= _tree_patches(project, int_ref, sub + "/")
+    found = {n: "" for n in here}
+    refs = [int_ref] if int_ref else []
+    try:
+        refs += [resolve_ref(project, s.get("branch", "")) for s in open_streams(project)]
+    except Exception:
+        pass
+    for ref in [r for r in refs if r]:
+        for n in _tree_patches(project, ref):
+            if ref == int_ref and n not in here and (d / n).parent.is_dir() and _deleted_here(project, n):
+                continue  # moved away in this checkout, not committed yet
+            found.setdefault(n, ref)
+    return {n: where for n, where in found.items() if n not in done or n in here}
 
 
-def stream_view(project: Path, s: dict, int_ref: str, now: float) -> dict:
+def _deleted_here(project: Path, name: str) -> bool:
+    code, out = git(project, "status", "--porcelain", "--", f"{PATCHES}/{name}")
+    return code == 0 and out[:2].strip() == "D"
+
+
+def waiting_patches(project: Path, int_ref: str, sid: str = "", ids: list[str] | None = None) -> list[str]:
+    names = set(patch_sources(project, int_ref))
+    return sorted(n for n in names if not sid or patch_owner(n, ids or [sid]) == sid)
+
+
+def stream_view(project: Path, s: dict, int_ref: str, now: float, ids: list[str] | None = None) -> dict:
     sid, branch = s["id"], s.get("branch", "")
     v = {"id": sid, "branch": branch, "owns": s.get("owns", []), "found": False, "ref": "", "tip": "", "tip_age": "",
          "behind": 0, "ahead": 0, "waiting": [], "outside": [], "overlap": {}, "progress": "none", "stale": "",
-         "requests": [], "patches": waiting_patches(project, int_ref, sid), "changed": []}
+         "requests": [], "patches": waiting_patches(project, int_ref, sid, ids), "changed": [],
+         "wake": s.get("wake", "")}
     ref = resolve_ref(project, branch)
     if not ref:
         return v
@@ -256,18 +367,21 @@ def stream_view(project: Path, s: dict, int_ref: str, now: float) -> dict:
     v["tip"], v["tip_age"] = tip, age(now - tip_time)
     if int_ref:
         v["behind"] = count(project, f"{ref}..{int_ref}")
-        ahead = ahead_commits(project, int_ref, ref)
+        ahead = unmerged_commits(project, int_ref, ref)
         v["ahead"] = len(ahead)
         v["waiting"] = [a for a in ahead if accepted(a["subject"], sid)]
         changed = changed_files(project, int_ref, ref) if ahead else []
         v["changed"] = [f for f in changed if not is_bookkeeping(f)]
         v["outside"] = [f for f in v["changed"] if not under(f, v["owns"])]
+        own_time = max((a["time"] for a in ahead), default=0)
+    else:
+        own_time = 0
     brief = read_brief(show(project, ref, f".brain/streams/{sid}.md"))
     v["requests"] = brief["requests"]
     last = parse_when(brief["progress"][-1]) if brief["progress"] else None
     if last:
         v["progress"] = age(max(0.0, now - last.timestamp()))
-        if tip_time - last.timestamp() > STALE_PROGRESS_HOURS * 3600:
+        if own_time - last.timestamp() > STALE_PROGRESS_HOURS * 3600:
             v["stale"] = "commits since the last Progress line"
     elif brief["progress"]:
         v["progress"] = "undated"
@@ -292,7 +406,9 @@ def next_action(data: dict) -> str:
         return f"the integration branch {data['integration']} was not found: create or push it, or fix it with brain stream init --force"
     for v in views:
         if not v["found"]:
-            return f"{v['id']}: branch {v['branch']} not found; push it or close the stream"
+            if not data.get("fetched"):
+                return f"{v['id']}: branch {v['branch']} is not in this checkout; run the board with --fetch before deciding anything"
+            return f"{v['id']}: branch {v['branch']} is not on the remote; its chat pushes it, or the stream is closed"
     for v in views:
         if v["outside"]:
             return f"{v['id']} changed {v['outside'][0]} outside its paths: have it sent to the lead as a patch, or move ownership"
@@ -307,6 +423,8 @@ def next_action(data: dict) -> str:
     for v in views:
         if v["requests"]:
             return f"answer {v['id']}'s request: {c.clip(v['requests'][0], 70)}"
+    if data.get("patches"):
+        return f"a patch waits for the lead: brain stream patch {data['patches'][0]} --apply, or --refuse \"<why>\""
     for v in views:
         if v["stale"]:
             return f"{v['id']} looks stale ({v['stale']}): ask its chat for a Progress line or close it"
@@ -324,13 +442,24 @@ def board(project: Path, fetch: bool = False) -> dict:
     if fetch:
         code, _ = git(project, "fetch", "--quiet", "origin")
         data["fetch"] = "" if code == 0 else "fetch from origin failed; the board shows what is already here"
-    int_ref = resolve_ref(project, data["integration"])
+    int_ref = resolve_ref(project, data["integration"], True)
     data["integration_found"] = bool(int_ref)
     data["integration_ref"] = int_ref
     now = c.now().timestamp()
     tip, t = commit_info(project, int_ref) if int_ref else ("", 0)
     data["tip"], data["tip_age"] = tip, (age(now - t) if tip else "")
-    data["streams"] = [stream_view(project, s, int_ref, now) for s in open_streams(project)]
+    live = open_streams(project)
+    ids = [s["id"] for s in live]
+    if fetch:  # a single-branch or shallow clone does not follow other branches by itself
+        for b in [data["integration"]] + [s.get("branch", "") for s in live]:
+            if b and git(project, "rev-parse", "--verify", "--quiet", f"refs/remotes/origin/{b}")[0] != 0:
+                git(project, "fetch", "--quiet", "origin", f"+refs/heads/{b}:refs/remotes/origin/{b}")
+        int_ref = resolve_ref(project, data["integration"], True)
+        data["integration_found"], data["integration_ref"] = bool(int_ref), int_ref
+        tip, t = commit_info(project, int_ref) if int_ref else ("", 0)
+        data["tip"], data["tip_age"] = tip, (age(now - t) if tip else "")
+    data["fetched"] = bool(fetch)
+    data["streams"] = [stream_view(project, s, int_ref, now, ids) for s in live]
     find_overlaps(data["streams"])
     data["open"] = len(data["streams"])
     data["patches"] = waiting_patches(project, int_ref)
@@ -345,7 +474,7 @@ def failing(data: dict) -> bool:
 
 def stream_lines(v: dict) -> list[str]:
     if not v["found"]:
-        return [f"{v['id']} {v['branch']}: branch not found"]
+        return [f"{v['id']} {v['branch']}: branch not found here"]
     head = f"{v['id']} {v['branch']}: tip {v['tip']} {v['tip_age']} old, behind {v['behind']}, ahead {v['ahead']}, progress {v['progress']}"
     if v["stale"]:
         head += f", stale ({v['stale']})"
@@ -360,6 +489,8 @@ def stream_lines(v: dict) -> list[str]:
         bits.append(f"requests {len(v['requests'])}, oldest: {c.clip(v['requests'][0], 60)}")
     if v["patches"]:
         bits.append(f"patches {len(v['patches'])}")
+    if v.get("wake"):
+        bits.append(f"wake-up {c.clip(v['wake'], 40)}")
     return [head] + (["  " + " | ".join(bits)] if bits else [])
 
 
@@ -384,6 +515,7 @@ def boot_line(project: Path) -> str:
     try:
         if not project or not registry_path(project).is_file():
             return ""
+        ensure_driver(project)
         data = board(project)
         line = f"streams: {data['open']} open of {data['cap']} on {data['integration']}"
         extra = []
@@ -402,6 +534,39 @@ def boot_line(project: Path) -> str:
         return line + ("; " + ", ".join(extra) if extra else "")
     except Exception:
         return ""
+
+
+# ---------------------------------------------------------------- merges between chats
+KEEP_MINE = (".brain/STATE.md", ".brain/CHECKLIST.md", "STATUS.md", ".brain/streams/BOARD.md")
+KEEP_BOTH = (".brain/DECISIONS.md", "NEEDS_YOU.md")
+ATTR_MARK = "# brain: each chat rewrites the first group (a merge keeps this checkout's copy); the second only grows (a merge keeps both sides)"
+
+
+def ensure_driver(project: Path) -> None:
+    """Name the merge driver the rules below use, in this clone's own git
+    settings (they are not part of a clone, so every chat sets them at boot).
+    The driver is `true`: do nothing, which leaves this checkout's copy."""
+    if git(project, "config", "--get", "merge.brain-keep.driver")[1].strip() != "true":
+        git(project, "config", "merge.brain-keep.name", "keep this checkout's copy of a file every chat regenerates")
+        git(project, "config", "merge.brain-keep.driver", "true")
+
+
+def merge_rules(project: Path) -> str:
+    """Write the merge rules for the record files into .gitattributes (once)
+    and return a line to print, or "". Two chats that each checkpoint used to
+    conflict in five files on every merge; four of those are regenerated by
+    the next checkpoint and one is a list that only grows."""
+    ensure_driver(project)
+    path = Path(project) / ".gitattributes"
+    old = c.read_text(path)
+    want = [f"{p} merge=brain-keep" for p in KEEP_MINE] + [f"{p} merge=union" for p in KEEP_BOTH]
+    have = {l.strip() for l in old.splitlines()}
+    new = [l for l in want if l not in have]
+    if not new:
+        return ""
+    head = [] if ATTR_MARK in have else [ATTR_MARK]
+    c.write_text(path, (old.rstrip("\n") + "\n\n" if old.strip() else "") + "\n".join(head + new) + "\n")
+    return "merge rules for the record files written to .gitattributes (commit it): two chats' checkpoints no longer conflict"
 
 
 # ---------------------------------------------------------------- cost
@@ -432,6 +597,7 @@ def _registry(project: Path) -> dict | None:
     return load(project)
 
 
+@c.serial(".brain/streams.json")
 def cmd_init(args) -> int:
     project = _project(args)
     if not project:
@@ -441,15 +607,25 @@ def cmd_init(args) -> int:
     if old and old != args.integration and not args.force:
         print(f"the integration branch is already {old}; every chat merges from it, so changing it needs --force")
         return 1
+    if args.cap is not None and args.cap < 1:
+        print("the cap is the number of chats that may be open at once: at least 1")
+        return 1
     reg["integration"] = args.integration
     if args.cap is not None:
         reg["cap"] = args.cap
     reg.setdefault("cap", DEFAULT_CAP)
     save(project, reg)
+    briefs = [s["id"] for s in reg["streams"] if s.get("status", "open") == "open" and refresh_brief(project, s, args.integration)]
+    rules = merge_rules(project)
     print(f"streams: integration branch {args.integration}, cap {reg['cap']}" + (f" (was {old})" if old and old != args.integration else ""))
+    if briefs:
+        print("briefs brought up to date: " + ", ".join(briefs) + " (commit and push them; each chat merges before its next item)")
+    if rules:
+        print(rules)
     return 0
 
 
+@c.serial(".brain/streams.json")
 def cmd_add(args) -> int:
     project = _project(args)
     if not project:
@@ -460,12 +636,19 @@ def cmd_add(args) -> int:
     if not ID_RE.match(args.id):
         print("a stream ID is letters, digits, '-' or '_' (at most 32)")
         return 1
+    if args.branch == reg.get("integration"):
+        print(f"refused: {args.branch} is the integration branch; a stream works on its own branch and the lead merges it in")
+        return 1
     live = [s for s in reg["streams"] if s.get("status", "open") == "open"]
     if any(s["id"] == args.id for s in live):
         print(f"stream {args.id} is already open")
         return 1
     if any(s.get("branch") == args.branch for s in live):
         print(f"branch {args.branch} already belongs to open stream " + next(s["id"] for s in live if s.get("branch") == args.branch))
+        return 1
+    empty = [o for o in args.owns or [] if not parts(o) or ".." in parts(o)]
+    if empty:
+        print("refused: --owns names a folder or file inside the project; an empty path or '.' would claim all of it")
         return 1
     clash = owns_conflict(reg, args.owns)
     if clash:
@@ -481,16 +664,26 @@ def cmd_add(args) -> int:
     reg["streams"].append(s)
     save(project, reg)
     brief = streams_dir(project) / f"{args.id}.md"
-    made = not brief.exists()
+    made, note = not brief.exists(), "written"
+    earlier = [x for x in reg["streams"] if x.get("id") == args.id and x is not s]
+    if not made and earlier:
+        # The id was used before: its brief belongs to the closed stream.
+        old_dir = streams_dir(project) / "closed"
+        old_dir.mkdir(parents=True, exist_ok=True)
+        _move(brief, old_dir)
+        made, note = True, "written (the closed stream's brief is in .brain/streams/closed/)"
     if made:
         c.write_text(brief, brief_text(s, reg.get("integration", "")))
-    print(f"stream {args.id} open on {args.branch} ({len(live) + 1} of {cap}); brief " + ("written" if made else "kept") + f": .brain/streams/{args.id}.md")
+    else:
+        note = "kept, Owns and Rules brought up to date" if refresh_brief(project, s, reg.get("integration", "")) else "kept"
+    print(f"stream {args.id} open on {args.branch} ({len(live) + 1} of {cap}); brief {note}: .brain/streams/{args.id}.md")
     cost = chat_cost(getattr(args, "brain_root", None))
     if cost:
         print(cost)
     return 0
 
 
+@c.serial(".brain/streams.json")
 def cmd_set(args) -> int:
     project = _project(args)
     if not project:
@@ -515,10 +708,13 @@ def cmd_set(args) -> int:
             s[k] = val
             changed.append(k)
     save(project, reg)
+    if args.owns and refresh_brief(project, s, reg.get("integration", "")):
+        changed.append("brief")
     print(f"stream {args.id}: " + (", ".join(changed) + " updated" if changed else "nothing to change"))
     return 0
 
 
+@c.serial(".brain/streams.json")
 def cmd_close(args) -> int:
     project = _project(args)
     if not project:
@@ -530,8 +726,8 @@ def cmd_close(args) -> int:
     if not s or s.get("status", "open") != "open":
         print(f"no open stream {args.id}")
         return 1
-    int_ref, ref = resolve_ref(project, reg.get("integration", "")), resolve_ref(project, s.get("branch", ""))
-    waiting = [a for a in ahead_commits(project, int_ref, ref) if accepted(a["subject"], s["id"])] if int_ref and ref else []
+    int_ref, ref = resolve_ref(project, reg.get("integration", ""), True), resolve_ref(project, s.get("branch", ""))
+    waiting = [a for a in unmerged_commits(project, int_ref, ref) if accepted(a["subject"], s["id"])] if int_ref and ref else []
     if waiting and not args.force:
         print(f"refused: {len(waiting)} accepted commit(s) on {s['branch']} are not in {reg.get('integration')} (merge them, or --force):")
         for w in waiting[:5]:
@@ -545,6 +741,7 @@ def cmd_close(args) -> int:
     return 0
 
 
+@c.serial(".brain/streams.json")
 def cmd_cap(args) -> int:
     project = _project(args)
     if not project:
@@ -587,16 +784,27 @@ def cmd_owner(args) -> int:
     return 0
 
 
-def _patch_file(project: Path, name: str) -> Path:
-    for cand in (Path(name), project / name, patches_dir(project) / name):
-        if cand.is_file():
-            return cand.resolve()
-    return Path(name)
+def _patch_file(project: Path, name: str) -> Path | None:
+    """The waiting patch a name means, or None. Only a `.patch` file in the
+    patches folder is one: a bare name used to match any project file first,
+    and `--refuse README.md` moved the README away."""
+    folder = patches_dir(project).resolve()
+    cand = (folder / Path(name).name) if Path(name).name == name else Path(name)
+    if not cand.is_absolute():
+        cand = Path(project) / cand
+    cand = cand.resolve()
+    if cand.suffix == ".patch" and cand.parent == folder and cand.is_file():
+        return cand
+    return None
 
 
 def _move(src: Path, dest_dir: Path) -> Path:
+    """Move without replacing: a second patch of the same name gets -2, -3."""
     dest_dir.mkdir(parents=True, exist_ok=True)
-    dest = dest_dir / src.name
+    dest, n = dest_dir / src.name, 1
+    while dest.exists():
+        n += 1
+        dest = dest_dir / f"{src.stem}-{n}{src.suffix}"
     shutil.move(str(src), str(dest))
     return dest
 
@@ -605,28 +813,46 @@ def cmd_patch(args) -> int:
     project = _project(args)
     if not project:
         return 1
+    reg = load(project) if registry_path(project).is_file() else {}
+    sources = patch_sources(project, resolve_ref(project, reg.get("integration", ""), True))
     if not args.file:
-        names = waiting_patches(project, "")
+        names = sorted(sources)
         print(f"{len(names)} patch(es) waiting" + (": " + ", ".join(names[:10]) if names else ""))
         return 0
     f = _patch_file(project, args.file)
-    if not f.is_file():
-        print(f"no patch file {args.file}")
+    name = Path(args.file).name
+    if f is None and sources.get(name):
+        # It waits on a branch (a stream commits its patch on its own branch): bring the file here.
+        code, text, _ = git_raw(project, "show", f"{sources[name]}:{PATCHES}/{name}")
+        if code == 0:
+            c.write_text(patches_dir(project) / name, text + "\n")
+            f = _patch_file(project, name)
+    if f is None:
+        print(f"no waiting patch {args.file}: a patch is a .patch file in .brain/streams/patches/ (`brain stream patch` lists them)")
         return 1
     if args.refuse is not None:
         dest = _move(f, patches_dir(project) / "refused")
+        git(project, "add", "-A", "--", PATCHES)
         note = dest.with_suffix(".txt")
-        old = c.read_text(note)
-        c.write_text(note, old + f"{c.now_iso()} refused: {args.refuse}\n")
+        c.write_text(note, f"{c.now_iso()} refused: {args.refuse}\n")
         print(f"refused: {dest.name} moved to patches/refused/ with the reason")
         return 0
     if args.apply:
-        code, out = git(project, "apply", "--3way", "--index", str(f))
+        # Try it without touching anything first: a three-way apply that hits
+        # a conflict exits 0 and leaves conflict markers in the file.
+        code, out, err = git_raw(project, "apply", "--check", "--3way", "--index", str(f))
+        said = (err + "\n" + out).strip()
+        if code or "with conflicts" in said:
+            first = next((l for l in said.splitlines() if l.strip()), "git apply failed")
+            print(f"not applied, nothing was changed, {f.name} left in place: {c.clip(first, 140)}")
+            print("the owning stream merges the integration branch and sends the patch again")
+            return 1
+        code, out, err = git_raw(project, "apply", "--3way", "--index", str(f))
         if code:
-            first = next((l for l in out.splitlines() if l.strip()), "git apply failed")
-            print(f"not applied, {f.name} left in place: {c.clip(first, 140)}")
+            print(f"not applied, {f.name} left in place: {c.clip(err or out or 'git apply failed', 140)}")
             return 1
         _move(f, patches_dir(project) / "applied")
+        git(project, "add", "-A", "--", PATCHES)
         print(f"applied {f.name} to the index; moved to patches/applied/ (commit it)")
         return 0
     print(f"{f.name}: waiting (use --apply or --refuse \"<why>\")")

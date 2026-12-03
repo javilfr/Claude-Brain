@@ -28,6 +28,8 @@ model the helper ran on, so harvested hires say ``model_source: contract``.
 from __future__ import annotations
 
 import hashlib
+import json
+import re
 from pathlib import Path
 
 from . import common as c
@@ -108,13 +110,26 @@ def general_lessons(project: Path, brain_root: Path) -> dict:
     general method (they tell what to do and name no path or project)."""
     path = Path(project) / ".brain" / "memory" / "lessons.jsonl"
     try:
-        rows, bad = c.read_jsonl_counted(path)
+        raw = path.read_text(encoding="utf-8", errors="replace").splitlines()
     except OSError:
         return {"total": 0, "unreadable": 0, "general": [], "duplicates": 0}
+    numbered, bad = [], 0  # (line number in the file, row): the lead is told to pick lines by number
+    for n, line in enumerate(raw, 1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except ValueError:
+            row = None
+        if isinstance(row, dict):
+            numbered.append((n, row))
+        else:
+            bad += 1
+    rows = [r for _, r in numbered]
     names = learn.known_project_ids(brain_root) + learn.project_words(project)
     seen: set[str] = set()
     general, dup = [], 0
-    for n, row in enumerate(rows, 1):
+    for n, row in numbered:
         text = " ".join(str(row.get("text") or row.get("lesson") or row.get("body") or "").split())
         if not text:
             continue
@@ -193,6 +208,9 @@ def cmd_harvest(args) -> int:
     project = c.resolve_project(getattr(args, "project", None), root)
     if project is None or not c.is_managed(project):
         print("harvest needs a managed project (--project <path>)")
+        return 1
+    if args.since and not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])(T[\d:.]+Z?)?", args.since):
+        print(f"--since takes a date such as 2026-11-25; {args.since!r} is not one")
         return 1
     r = harvest(project, root, args.since or "", args.dry_run)
     verb = "would add" if args.dry_run else "added"

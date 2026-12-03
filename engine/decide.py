@@ -67,7 +67,11 @@ def parse_rows(lines: list[str]) -> list[dict]:
             i += 1
             continue
         j = i + 1
-        while j < len(lines) and lines[j].strip() and _CONT.match(lines[j]) and not lines[j].lstrip().startswith(("|", "- ")):
+        # An indented line under a row is part of it, a sub-bullet included;
+        # only a line at the margin that starts a new row or table ends it.
+        while (j < len(lines) and lines[j].strip() and _CONT.match(lines[j])
+               and not lines[j].startswith(("|", "- "))
+               and not (_ROW_TABLE.match(lines[j].lstrip()) or _ROW_LIST.match(lines[j].lstrip()))):
             j += 1
         rows.append({"start": i, "end": j, "num": int(m.group(1)), "owner": bool(_OWNER.search(lines[i])),
                      "text": lines[i]})
@@ -98,7 +102,7 @@ def highest_id(project: Path) -> int:
 def one_line(row_text: str) -> str:
     t = row_text.strip()
     if t.startswith("|"):
-        t = " · ".join(x.strip() for x in t.strip("|").split("|") if x.strip())
+        t = " · ".join(x.strip().replace("\\|", "|") for x in re.split(r"(?<!\\)\|", t.strip("|")) if x.strip())
     elif t.startswith("- "):
         t = t[2:]
     return c.clip(t, LIST_CLIP)
@@ -120,14 +124,16 @@ def table_row(header: str, rid: str, decision: str, why: str, undo: str, item: s
     if item and not has_item:
         why = f"{_sentence(why)} (plan item {item})"
     cells = []
+    placed = False
     for h in cols:
         if h == "#":
             cells.append(rid)
-        elif "date" in h:
+        elif "date" in h or h == "when":
             cells.append(c.today())
-        elif "decision" in h:
+        elif any(w in h for w in ("decision", "decided", "what", "choice", "chose")) and not placed:
+            placed = True
             cells.append((OWNER_MARK + " " if owner else "") + decision)
-        elif "why" in h or "reason" in h:
+        elif any(w in h for w in ("why", "reason", "because", "rationale")):
             cells.append(why)
         elif "revers" in h or "undo" in h:
             cells.append(undo)
@@ -137,6 +143,17 @@ def table_row(header: str, rid: str, decision: str, why: str, undo: str, item: s
             cells.append(("standing rule" if owner else "decided") + (f"; undo: {undo}" if undo and not has_undo else ""))
         else:
             cells.append("")
+    if not placed:
+        # A hand-made table with its own column names: the decision still has
+        # to be in the row. It takes the first empty column, or joins the reason.
+        text = (OWNER_MARK + " " if owner else "") + decision
+        free = [k for k, (h, v) in enumerate(zip(cols, cells)) if h != "#" and not v]
+        if free:
+            cells[free[0]] = text
+        elif len(cells) > 1:
+            cells[-1] = f"{text}. {cells[-1]}" if cells[-1] else text
+        else:
+            cells.append(text)
     return "| " + " | ".join(_cell(x) for x in cells) + " |"
 
 
@@ -158,12 +175,23 @@ def append(project: Path, decision: str, why: str, undo: str = "", owner: bool =
     if heads:
         h = heads[-1]
         at = h
+        last_row = h
         for k in range(h + 1, len(lines)):
-            if lines[k].startswith("|") or (lines[k].strip() and _CONT.match(lines[k])):
+            if lines[k].startswith("|"):
+                at = last_row = k
+            elif lines[k].strip() and _CONT.match(lines[k]):
                 at = k
             else:
                 break
-        lines.insert(at + 1, table_row(lines[h], f"D-{num} ({sid})", decision, why, undo, item, owner))
+        row = table_row(lines[h], f"D-{num} ({sid})", decision, why, undo, item, owner)
+        if at > last_row:
+            # A note sits under the last row (the owner's OVERTURNED line). It
+            # stays with its decision, and the new row opens the table again
+            # below it: a row put straight after the note would not be a table.
+            sep = [lines[h + 1]] if h + 1 < len(lines) and _TABLE_SEP.match(lines[h + 1]) else []
+            lines[at + 1:at + 1] = ["", lines[h]] + sep + [row]
+        else:
+            lines.insert(at + 1, row)
     else:
         while lines and not lines[-1].strip():
             lines.pop()
@@ -206,12 +234,26 @@ def summary(project: Path) -> dict:
     return {"rows": len(rows), "standing": sum(r["owner"] for r in rows), "bytes": len(text.encode())}
 
 
+def overturned(lines: list[str], row: dict) -> str:
+    """" · OVERTURNED: <his words>" when the owner wrote that under the row."""
+    for l in lines[row["start"] + 1:row["end"]]:
+        m = re.match(r"^[\s>*]*overturned\b[:*\s]*(.*)$", l, re.IGNORECASE)
+        if m:
+            return " · OVERTURNED" + (f": {c.clip(m.group(1).strip(), 80)}" if m.group(1).strip() else "")
+    return ""
+
+
 def boot_line(project: Path) -> str:
     try:
         s = summary(project)
+        lines = c.read_text(path(project)).splitlines()
+        over = [r for r in parse_rows(lines) if overturned(lines, r)]
     except Exception:
         return ""
     parts = []
+    if over:
+        parts.append(f"the owner overturned D-{over[-1]['num']}" + (f" and {len(over) - 1} more" if len(over) > 1 else "")
+                     + ": brain decide --list")
     if s["bytes"] > BIG_BYTES:
         parts.append(f"decisions file is {s['bytes'] // 1024} KB: brain decide --tidy")
     if s["standing"]:
@@ -220,6 +262,7 @@ def boot_line(project: Path) -> str:
 
 
 # ---------------------------------------------------------------- cli
+@c.serial(".brain/DECISIONS.md")
 def cmd_decide(args) -> int:
     project = c.need_project(args)
     if not project:
@@ -238,8 +281,9 @@ def cmd_decide(args) -> int:
             print("no standing owner rules recorded")
         return 0
     if getattr(args, "list", None) is not None:
+        lines = c.read_text(path(project)).splitlines()
         for r in rows[-max(1, args.list):]:
-            print(one_line(r["text"]))
+            print(one_line(r["text"]) + overturned(lines, r))
         if not rows:
             size = len(c.read_text(path(project)).encode())
             print("no decisions recorded yet" if size < 600 else

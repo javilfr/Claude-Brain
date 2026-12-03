@@ -154,5 +154,36 @@ class DecideTest(DecideCase):
         self.assertIn("brain decide --tidy", decide.boot_line(self.proj))
 
 
+class ReviewFindingsTest(DecideCase):
+    def test_tidy_moves_indented_lines_with_their_decision(self):
+        self.file.write_text("# Decisions\n\n- **D-1** Use SQLite.\n  - detail: no server\n  more detail\n- **D-2** Ship.\n")
+        self.run_cmd(tidy=True, keep=1)
+        live = self.file.read_text()
+        arch = "".join(f.read_text() for f in (self.proj / ".brain" / "archive").glob("DECISIONS-*.md"))
+        self.assertIn("  - detail: no server", arch)
+        self.assertIn("  more detail", arch)
+        self.assertNotIn("detail", live)
+        self.assertIn("D-2", live)
+
+    def test_simultaneous_decisions_get_their_own_numbers(self):
+        import subprocess, sys, textwrap, time
+        root = Path(__file__).resolve().parents[1]
+        code = textwrap.dedent(f"""
+            import sys, time, argparse, io, contextlib
+            sys.path.insert(0, {str(root)!r})
+            from engine import decide
+            time.sleep(max(0, float(sys.argv[2]) - time.time()))
+            ns = argparse.Namespace(project={str(self.proj)!r}, decision="Choice " + sys.argv[1], why="simpler", undo=None,
+                                    owner=False, item=None, list=None, standing=False, tidy=False, keep=60)
+            with contextlib.redirect_stdout(io.StringIO()):
+                decide.cmd_decide(ns)
+        """)
+        at = str(time.time() + 1.0)
+        procs = [subprocess.Popen([sys.executable, "-c", code, str(i), at]) for i in range(6)]
+        for p in procs:
+            p.wait()
+        self.assertEqual(self.all_ids(), [1, 2, 3, 4, 5, 6])
+
+
 if __name__ == "__main__":
     unittest.main()

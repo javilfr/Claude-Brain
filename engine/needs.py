@@ -40,10 +40,24 @@ def path(project: Path) -> Path:
 def _closed_word(heading_text: str, title: str, body_lines: list[str]) -> tuple[str, str]:
     """(closing word, the line that closed it), or ("", "")."""
     for line in (heading_text, title, *body_lines):
-        m = _CLOSED.match(line)
-        if m:
-            return m.group(1).upper(), line
+        word = closing_word(line)
+        if word:
+            return word, line
     return "", ""
+
+
+def closing_word(line: str) -> str:
+    """The closing word a line starts with, or "". It counts when it is
+    written as a mark, `RESOLVED` in capitals or any case with a colon
+    (`Done: ...`), and not when it is an ordinary first word: an item titled
+    "Done screen: pick a colour" was closed the moment it was added."""
+    m = _CLOSED.match(line)
+    if not m:
+        return ""
+    rest = line[m.end():].lstrip("*")
+    if m.group(1).isupper() or rest.startswith(":") or not rest.strip():
+        return m.group(1).upper()
+    return ""
 
 
 def _meta(body_lines: list[str]) -> dict:
@@ -120,6 +134,27 @@ def find(items: list[dict], iid: str) -> dict | None:
     return next((it for it in items if it["id"].lower() == iid), None)
 
 
+def renumber(items: list[dict]) -> list[str]:
+    """Give each item its own number where two share one, and return a line
+    per change. Two chats that each add an item before they merge both take
+    the next number; the item lower in the file (the older one) keeps it."""
+    notes: list[str] = []
+    top = max([_num(it["id"]) for it in items] + [0])
+    seen: set[str] = set()
+    for it in reversed(items):
+        iid = it["id"].lower()
+        if not iid:
+            continue
+        if iid in seen:
+            top += 1
+            old = it["id"]
+            it["id"] = str(top)
+            it["heading"] = f"## {top}. {it['title']}"
+            notes.append(f"item {old} \"{c.clip(it['title'], 50)}\" is now item {top} (two items had the number {old})")
+        seen.add(it["id"].lower())
+    return notes
+
+
 def close_item(it: dict, word: str, note: str = "", line: str = "") -> None:
     line = line or f"{word}: {c.today()}" + (f" — {note.strip()}" if note and note.strip() else "")
     it["body"] = (it["body"].rstrip("\n") + "\n\n" if it["body"].strip() else "") + line
@@ -146,7 +181,7 @@ def new_item(num: int, title: str, why: str, how: str = "", meanwhile: str = "",
 
 
 # ---------------------------------------------------------------- writing
-def save(project: Path, header: str, items: list[dict]) -> int:
+def save(project: Path, header: str, items: list[dict], warn: bool = True) -> int:
     """Write the file, refresh STATUS.md, warn when it is too long; returns bytes."""
     text = render(header, items)
     c.write_text(path(project), text)
@@ -156,7 +191,7 @@ def save(project: Path, header: str, items: list[dict]) -> int:
     except Exception as e:  # a status failure must never lose the needs change
         print(f"(STATUS.md not refreshed: {c.clip(str(e), 80)})")
     size = len(text.encode())
-    if size > WARN_BYTES:
+    if warn and size > WARN_BYTES:
         print(f"NEEDS_YOU.md is {size // 1024} KB: run `brain needs tidy`")
     return size
 
@@ -187,6 +222,7 @@ def boot_line(project: Path) -> str:
 
 
 # ---------------------------------------------------------------- cli
+@c.serial("NEEDS_YOU.md")
 def cmd_add(args) -> int:
     project = c.need_project(args)
     if not project:
@@ -205,20 +241,27 @@ def cmd_add(args) -> int:
     if kind != "info" and not (args.how or "").strip():
         print("refused: --how is required (the click steps), except for --kind info")
         return 1
+    key = "-".join((args.key or "").split())  # the key is one word in the item's comment line
+    probe = new_item(0, title, args.why, args.how or "", args.meanwhile or "", kind, key, args.default or "")
+    if probe["closed"]:
+        print(f"refused: the item would read as closed ({probe['closed_word']}) because of the line "
+              f"\"{c.clip(probe['closed_line'], 60)}\"; start that line with another word")
+        return 1
     header, items = load(project)
     num = max([_num(it["id"]) for it in items] + [0]) + 1
     gone = []
-    if args.key:
+    if key:
         for it in items:
-            if not it["closed"] and it["key"] == args.key:
+            if not it["closed"] and it["key"] == key:
                 close_item(it, "SUPERSEDED", line=f"SUPERSEDED: by item {num} ({c.today()})")
                 gone.append(it["id"] or it["title"])
-    it = new_item(num, title, args.why, args.how or "", args.meanwhile or "", kind, args.key or "", args.default or "")
+    it = new_item(num, title, args.why, args.how or "", args.meanwhile or "", kind, key, args.default or "")
     save(project, header, [it] + items)
     print(f"added item {num}" + (f"; superseded item(s) {', '.join(gone)}" if gone else ""))
     return 0
 
 
+@c.serial("NEEDS_YOU.md")
 def cmd_close(args) -> int:
     project = c.need_project(args)
     if not project:
@@ -227,6 +270,12 @@ def cmd_close(args) -> int:
     it = find(items, args.id)
     if not it:
         print(f"no item {args.id} in NEEDS_YOU.md")
+        return 1
+    twins = [x for x in items if x["id"].lower() == it["id"].lower()]
+    if len(twins) > 1:
+        print(f"refused: {len(twins)} items are numbered {it['id']} (two chats each added one before merging): "
+              + "; ".join(f"\"{c.clip(x['title'], 40)}\"" for x in twins))
+        print("run `brain needs tidy` first: it gives each its own number and says which")
         return 1
     if it["closed"]:
         print(f"item {it['id']} is already closed ({it['closed_word']}); nothing changed")
@@ -242,24 +291,44 @@ def _line(it: dict) -> str:
     return f"{it['id'] or '-'} {it['kind'] or '-'} {str(age) + 'd' if age is not None else '?d'} {c.clip(it['title'], 70)}"
 
 
+def by_hand(project: Path) -> int:
+    """List lines above the first item: asks written by hand before the brain
+    kept this file. They are not items, so nothing counts or closes them."""
+    header = load(project)[0]
+    return sum(1 for line in header.splitlines() if re.match(r"\s*(?:[-*+]|\d+[.)])\s+\S", line))
+
+
+def by_hand_line(project: Path) -> str:
+    n = by_hand(project)
+    return (f"{n} line(s) at the top of NEEDS_YOU.md were written by hand and are not counted: "
+            "add each with `brain needs add`, then delete the line") if n else ""
+
+
 def cmd_list(args) -> int:
     project = c.need_project(args)
     if not project:
         return 1
     items = load(project)[1]
     shown = [it for it in items if args.all or not it["closed"]]
+    loose = by_hand_line(project)
     if not shown:
-        print("nothing waits on the owner" if not items else "no open items (use --all to see closed ones)")
+        print(loose or ("nothing waits on the owner" if not items else "no open items (use --all to see closed ones)"))
         return 0
     for it in shown:
         print(_line(it) + (f" [closed: {it['closed_word']}]" if it["closed"] else ""))
+    if loose:
+        print(loose)
     return 0
 
 
-def tidy(project: Path, keep: int = 3) -> tuple[int, int]:
+def tidy(project: Path, keep: int = 3, notes: list[str] | None = None) -> tuple[int, int]:
     """Move closed items, except the `keep` most recently closed, to the archive.
-    Returns (moved, new size in bytes). Nothing is deleted."""
+    Returns (moved, new size in bytes). Nothing is deleted. Items that share a
+    number get their own (the lines go to ``notes``)."""
     header, items = load(project)
+    changes = renumber(items)
+    if notes is not None:
+        notes += changes
     closed = [(i, it) for i, it in enumerate(items) if it["closed"]]
     # Most recent first: by the date on the closing line; the file is newest
     # first, so on a tie the item higher up was closed later.
@@ -274,16 +343,22 @@ def tidy(project: Path, keep: int = 3) -> tuple[int, int]:
         old = c.read_text(arch)
         block = f"# Archived {c.today()}\n\n" + render("", moving)
         c.write_text(arch, (old.rstrip("\n") + "\n\n" if old.strip() else "") + block)
-    size = save(project, header, staying) if (moving or staying != items) else len(render(header, items).encode())
+    size = save(project, header, staying, warn=False) if (moving or changes or staying != items) else len(render(header, items).encode())
     return len(moving), size
 
 
+@c.serial("NEEDS_YOU.md")
 def cmd_tidy(args) -> int:
     project = c.need_project(args)
     if not project:
         return 1
-    moved, size = tidy(project, args.keep_closed)
+    notes: list[str] = []
+    moved, size = tidy(project, args.keep_closed, notes)
+    for line in notes:
+        print(line)
     print(f"moved {moved} closed item(s) to {ARCHIVE.as_posix()}; NEEDS_YOU.md is now {size:,} bytes")
+    if size > WARN_BYTES:
+        print(f"it is still long because the open items are: `brain needs stale` lists the ones to close or shorten")
     return 0
 
 
@@ -319,8 +394,8 @@ def register(sub) -> None:
     a = s.add_parser("add", help="add an item at the top (newest first); --key retires the open item it replaces")
     c.add_project_arg(a)
     a.add_argument("title")
-    a.add_argument("--why", help="one line: why only he can do this")
-    a.add_argument("--how", help="click steps, ' > ' separated, or free text")
+    a.add_argument("--why", help="required. One line: why only he can do this")
+    a.add_argument("--how", help="required unless --kind info. Click steps, ' > ' separated, or free text")
     a.add_argument("--meanwhile", help="what happens until then")
     a.add_argument("--kind", choices=KINDS)
     a.add_argument("--key", help="items with the same key replace each other (e.g. build)")

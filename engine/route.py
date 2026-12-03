@@ -367,7 +367,8 @@ def classify(request: str, manifest: dict | None = None) -> dict:
             inner["tier"] = 3 if inner["tier"] == 3 else 2
             if inner["task_class"] == "answer":
                 inner["task_class"] = DEFAULT_CLASS[inner["family"]]
-            inner["reason"] = "new project; " + inner["reason"]
+            inner["reason"] = "new project: a whole deliverable, so at least size 2" + (
+                "; " + inner["reason"] if inner["tier"] == 3 else "")
         return inner
     return _content(raw, tokens, manifest)
 

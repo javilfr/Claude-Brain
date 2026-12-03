@@ -1,4 +1,5 @@
 """HR: template rack rules, selection, wage, brief, contract, settlement, learning."""
+import argparse
 import io
 import json
 import os
@@ -8,6 +9,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -271,6 +273,54 @@ class Contracts(Base):
             self.assertNotIn(private, blob)
         hr.settle(cpath, brain_root=self.b, project=p, sub_paths=[mine])
         self.assertEqual(len(c.read_jsonl(inbox[0])), 1, "settling twice records once")
+
+    def test_a_second_check_replaces_the_record_wherever_it_waits(self):
+        """Verification 2026-12-03: a re-run on a later day, or from another chat, left the first result in place."""
+        p = self.project()
+        os.environ["BRAIN_NOW"] = "2026-11-10T10:00:00Z"
+        con = hr.hire("Build the settings screen for the phone", brain_root=self.b, project=p, check="test -f ok", family="software")
+        cpath = p / ".brain" / "log" / "hr" / f"{con['id']}.json"
+        mine = self.helper_transcript(con["id"], 30000)
+        self.assertIs(hr.settle(cpath, brain_root=self.b, project=p, sub_paths=[mine])["passed"], False)
+        (p / "ok").write_text("x")
+        os.environ["BRAIN_NOW"] = "2026-11-12T10:00:00Z"
+        os.environ["BRAIN_SESSION_ID"] = "sess-later"
+        again = hr.settle(cpath, brain_root=self.b, project=p, sub_paths=[mine], recheck=True)
+        self.assertIs(again["passed"], True)
+        self.assertFalse(again.get("recheck_note"))
+        files = list((self.b / "learning" / "inbox").glob("*.jsonl"))
+        recs = [r for f in files for r in c.read_jsonl(f)]
+        self.assertEqual(len(files), 1)
+        self.assertEqual([r["passed"] for r in recs], [True])
+
+    def test_a_second_check_after_learning_says_the_first_result_stands(self):
+        from engine import learn
+        p = self.project()
+        con = hr.hire("Build the settings screen for the phone", brain_root=self.b, project=p, check="test -f ok", family="software")
+        cpath = p / ".brain" / "log" / "hr" / f"{con['id']}.json"
+        mine = self.helper_transcript(con["id"], 30000)
+        hr.settle(cpath, brain_root=self.b, project=p, sub_paths=[mine])
+        inbox = list((self.b / "learning" / "inbox").glob("*.jsonl"))[0]
+        before = inbox.read_text()
+        (p / "ok").write_text("x")
+        with mock.patch.object(learn, "pending_inbox", return_value=[]):  # the file has been consolidated
+            again = hr.settle(cpath, brain_root=self.b, project=p, sub_paths=[mine], recheck=True)
+        self.assertIs(again["passed"], True)
+        self.assertIn("already learned", again["recheck_note"])
+        self.assertEqual(inbox.read_text(), before)
+
+    def test_abandoning_a_settled_hire_changes_nothing(self):
+        p = self.project()
+        con = hr.hire("Build the settings screen for the phone", brain_root=self.b, project=p, check="true", family="software")
+        cpath = p / ".brain" / "log" / "hr" / f"{con['id']}.json"
+        hr.settle(cpath, brain_root=self.b, project=p, sub_paths=[self.helper_transcript(con["id"], 30000)])
+        ns = argparse.Namespace(project=str(p), contract=con["id"], abandon=True, recheck=False)
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = hr.cmd_settle(ns)
+        self.assertEqual(code, 1)
+        self.assertIn("already settled", buf.getvalue())
+        self.assertEqual(c.read_json(cpath)["status"], "settled")
 
     def test_a_plain_helper_with_a_command_check_gets_a_shell(self):
         # Found in CB-203: a data task with a check went to researcher, which has no Bash.

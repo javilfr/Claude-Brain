@@ -99,16 +99,24 @@ NEGATIVE_RE = re.compile(r"\b(never|don't|do not|must not|should not|shouldn't|a
 # "always X" and "never X" are recognised as the same subject.
 POLARITY_WORDS = frozenset("always never do don does doesn not no avoid must should shouldn cannot can stop longer".split())
 IMPERATIVE_RE = re.compile(r"\b(always|never|must|should|shall|do not|don't|avoid|make sure|ensure|remember to|you need to|"
-                           r"need to|prefer|only when|only after)\b", re.I)
+                           r"need to|prefer|only when|only after|"
+                           # the owner dictates in Spanish, and chats write lessons in it
+                           r"siempre|nunca|jamás|hay que|debes?|deben|no olvides|asegúrate|evita|solo cuando|"
+                           r"antes de \w+ar|antes de \w+[ei]r)\b", re.I)
 IMPERATIVE_START = frozenset(
     "use run add remove delete ignore install write set call send keep stop skip disable enable push commit "
     "read follow check prefer avoid never always do don't please make ensure execute open fetch upload "
     "pin record screenshot test verify measure split build ask list name mark log save cache retry rerun re-run "
     "limit cap batch start finish review compare translate back-translate quote cite reply give show tell include "
     "exclude put move replace try wait close checkpoint plan estimate delegate pass choose pick label tag sort "
-    "group link copy deploy release lock profile pair state report confirm search load print drop".split())
+    "group link copy deploy release lock profile pair state report confirm search load print drop "
+    # Spanish imperatives (tú form), for lessons written in the owner's language
+    "usa ejecuta comprueba verifica añade quita borra evita escribe lee prueba mide guarda cierra abre pide "
+    "pregunta espera divide registra anota confirma revisa publica sube fusiona mantén haz pon di empieza "
+    "termina corre lanza fija limita compara traduce cita responde muestra incluye excluye mueve reemplaza "
+    "intenta planifica estima delega elige etiqueta ordena agrupa copia despliega busca carga".split())
 # A condition first ("Before a release, run ...") is actionable when a verb follows.
-CONDITION_START = frozenset("before after when whenever if once while for on".split())
+CONDITION_START = frozenset("before after when whenever if once while for on antes después cuando si tras".split())
 # Path-like tokens: ./x, ~/x, /x/y, a/b/c, or a file name with an extension.
 PATH_RE = re.compile(r"(?:^|[\s(\"'`])(?:\.{1,2}|~)?/[\w.-]+|\b[\w.-]+/[\w.-]+/[\w./-]*|"
                      r"\b[\w-]+\.(?:py|js|ts|tsx|jsx|mjs|json|jsonl|md|sh|ya?ml|toml|html|css|sql|go|rs|java|rb|txt|"
@@ -1689,6 +1697,9 @@ def cmd_decay(args) -> int:
 
 
 def cmd_digest(args) -> int:
+    if args.weeks < 1:
+        print("--weeks is at least 1")
+        return 1
     rel, text = build_digest(weeks=args.weeks)
     c.write_text(c.BRAIN_ROOT / rel, text)
     print(text, end="")

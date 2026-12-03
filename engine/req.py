@@ -110,6 +110,12 @@ def cmd_add(args) -> int:
         return 1
     rows = load(project)
     quote = " ".join(args.quote.split())
+    if not quote:
+        print("refused: --quote is empty; a requirement is a sentence of the request, in the owner's words")
+        return 1
+    if args.assumption and not args.implied:
+        print("refused: --assumption goes with --implied (something the request needs but the owner did not say)")
+        return 1
     if any(r.get("quote") == quote for r in rows):
         print("already in the ledger (same words); nothing added")
         return 0
@@ -222,6 +228,12 @@ def cmd_drop(args) -> int:
     if not r:
         print(f"no requirement {args.id}")
         return 1
+    if not args.reason.strip():
+        print("refused: --reason is empty; say why the line is dropped")
+        return 1
+    if r.get("status") == "dropped":
+        print(f"{r['id']} is already dropped ({r.get('reason') or 'no reason recorded'}); nothing changed")
+        return 0
     r["status"], r["reason"] = "dropped", args.reason.strip()
     save(project, rows)
     print(f"{r['id']} dropped: {r['reason']}")

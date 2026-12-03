@@ -177,12 +177,14 @@ def survey(project: Path) -> dict:
             found["commands"]["check_full"] = "make test"
     if (p / "vercel.json").exists() or any(p.glob("*/vercel.json")):
         found["signals"].append("vercel.json (deploys from a branch; ask whether main-on-green applies)")
-    names = [f.suffix.lower() for f in p.rglob("*") if f.is_file() and ".git" not in f.parts and "node_modules" not in f.parts][:5000]
+    notes = {"claude.md", "readme.md", "status.md", "needs_you.md", "license.md", "changelog.md"}  # every repository has them
+    names = [f.suffix.lower() for f in p.rglob("*") if f.is_file() and ".git" not in f.parts and "node_modules" not in f.parts
+             and ".brain" not in f.parts and f.name.lower() not in notes][:5000]
     code = sum(n in (".py", ".ts", ".tsx", ".js", ".jsx", ".go", ".rs", ".swift", ".kt", ".java") for n in names)
     prose = sum(n in (".md", ".txt", ".docx", ".tex") for n in names)
     data = sum(n in (".csv", ".ipynb", ".parquet", ".xlsx") for n in names)
     if not found["signals"]:
-        found["family"] = "data" if data > max(code, prose) else "knowledge" if prose >= code else "software"
+        found["family"] = "data" if data > max(code, prose) else "knowledge" if prose > code else "software"
     found["counts"] = {"code": code, "prose": prose, "data": data}
     return found
 
@@ -330,7 +332,19 @@ def cmd_adopt(args) -> int:
             print(f"  {k}: {v}")
         return 0
     s, made = adopt(project, args.title, args.family)
-    print(f"adopted {project.name}: family {c.load_manifest(project).get('family')}; added {len(made)} contract file(s); existing files untouched")
+    print(f"adopted {project.name}: family {c.load_manifest(project).get('family')}; added {len(made)} contract file(s)")
+    if any("pointer block" in m for m in made):
+        print("  CLAUDE.md gained a short pointer block at the top; the rest of it and every other existing file is unchanged")
+    else:
+        print("  existing files are unchanged")
+    from . import needs as needs_mod
+    loose = needs_mod.by_hand_line(project)
+    if loose:
+        print("  " + loose)
+    from . import state as state_mod
+    note = state_mod.keep_hand_status(project)
+    if note:
+        print("  " + note)
     if s.get("old_handbook_bytes", 0) > OLD_HANDBOOK_LIMIT:
         print(f"  the existing CLAUDE.md is about {s['old_handbook_bytes'] // 4:,} tokens on every request: a 'Slim the old handbook' item was added to NEEDS_YOU.md")
     for k, v in s["commands"].items():

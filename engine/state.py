@@ -57,6 +57,9 @@ def write_state(project: Path, st: dict) -> None:
     c.write_text(state_path(project), text)
 
 
+HANDOVER_OLD = "> Superseded: work continued after this note was written (first checkpoint"
+
+
 def lease_warning(st: dict) -> str:
     """A line of warning when a different session checkpointed recently."""
     other = st.get("session", "")
@@ -73,6 +76,16 @@ def lease_warning(st: dict) -> str:
     return ""
 
 
+def lease_line(project: Path, st: dict) -> str:
+    """The lease warning for this project. Where parallel chats are registered
+    (``brain stream``), a second session is the plan, so the advice is to stay
+    on one's own branch and paths, not to stop."""
+    line = lease_warning(st)
+    if line and (Path(project) / ".brain" / "streams.json").is_file():
+        return line.split(":", 1)[0] + ": this project runs parallel chats, so work only on your own stream's branch and paths (`brain stream board`)"
+    return line
+
+
 def checkpoint(project: Path, item: str | None = None, done: str | None = None, nxt: list[str] | None = None,
                stage: str | None = None, tier: int | None = None, note: str | None = None,
                blockers: str | None = None, clear_notes: bool = False) -> dict:
@@ -87,6 +100,7 @@ def checkpoint(project: Path, item: str | None = None, done: str | None = None, 
         st["item"] = c.clip(item, 160)
     if nxt is not None:
         st["next"] = "; ".join(c.clip(n, 100).replace(";", ",") for n in nxt[:3])
+        st["next_dropped"] = [n for n in nxt[3:] if n.strip()]
     if stage:
         # The stage lives here only. The manifest is configuration (commands,
         # gates, release rule): a checkpoint must not edit it, or every
@@ -184,7 +198,10 @@ def push_bookkeeping(project: Path) -> str:
         return "checkpoint committed; not pushed: " + blocked
     pushed = subprocess.run(["git", "-C", str(project), "push", "-q", "-u", "origin", branch], capture_output=True, text=True, timeout=120)
     if pushed.returncode != 0:
-        return "checkpoint committed; PUSH FAILED: " + c.clip(pushed.stderr, 140)
+        why = c.clip(pushed.stderr, 140)
+        if "fetch first" in pushed.stderr or "non-fast-forward" in pushed.stderr or "rejected" in pushed.stderr:
+            why += f" Another chat pushed first: `git fetch origin {branch} && git merge --no-edit FETCH_HEAD`, then checkpoint again"
+        return "checkpoint committed; PUSH FAILED: " + why
     note = f"; {len(others)} other uncommitted change(s) left for their author" if others else ""
     return f"checkpoint pushed to {branch}{note}"
 
@@ -292,7 +309,7 @@ def write_status(project: Path) -> str:
     title = m.get("project", {}).get("title", project.name)
     rq, needs, run = req_counts(project), open_needs(project), last_run(project)
     cost, sessions = project_cost(project)
-    lines = [f"# Status: {title}", "", f"Updated {st.get('updated') or c.now_iso()} · stage: {st.get('stage') or m.get('stage', 'intake')}", ""]
+    lines = [f"# Status: {title}", "", f"Updated {c.now_iso()} · stage: {st.get('stage') or m.get('stage', 'intake')}", ""]
     lines += ["## Where things stand", "", f"- Working on: {st.get('item') or 'nothing yet'}", f"- Last finished: {st.get('last_done') or 'nothing yet'}"]
     if st["next_list"]:
         lines.append("- Next: " + "; ".join(st["next_list"]))
@@ -305,7 +322,9 @@ def write_status(project: Path) -> str:
     if needs:
         lines.append("\nDetails and click steps are in `NEEDS_YOU.md`.")
     lines += ["", "## Cost", ""]
-    if run.get("totals"):
+    if run.get("usage") == "unknown":
+        lines.append("- Last session: token use unknown (its record was not on this machine)")
+    elif run.get("totals"):
         t = run["totals"]
         lines.append(f"- Last session: about ${t.get('cost', 0):.2f} at list prices, {int(t.get('out', 0)):,} output tokens, {run.get('helpers', 0)} helper(s)")
     if sessions:
@@ -317,8 +336,22 @@ def write_status(project: Path) -> str:
     if recent:
         lines += ["", "## Recent", ""] + [f"- {l}" for l in recent]
     text = "\n".join(lines[:40]).rstrip() + "\n"
+    note = keep_hand_status(project)
+    if note:
+        print(note)
     c.write_text(project / "STATUS.md", text)
     return text
+
+
+def keep_hand_status(project: Path) -> str:
+    """STATUS.md is generated. One written by hand before the brain came is
+    copied aside once, so the first rewrite loses nothing."""
+    old = c.read_text(Path(project) / "STATUS.md")
+    kept = Path(project) / ".brain" / "archive" / "STATUS-by-hand.md"
+    if not old.strip() or "## Where things stand" in old or "Nothing has been built yet" in old or kept.exists():
+        return ""
+    c.write_text(kept, old)
+    return "STATUS.md is generated from now on; the one written by hand is kept at .brain/archive/STATUS-by-hand.md"
 
 
 def git(path: Path, *args: str) -> str:
@@ -330,10 +363,12 @@ def git(path: Path, *args: str) -> str:
         return ""
 
 
-def repo_cleanliness(path: Path) -> list[str]:
-    """Reasons a repository is not ready to be left: uncommitted or unpushed work."""
+def repo_cleanliness(path: Path, work: bool = True) -> list[str]:
+    """Reasons a repository is not ready to be left: uncommitted or unpushed work.
+    A project that is not a git repository is saved nowhere else; a brain that
+    is not one is an installed copy with nothing of its own to push."""
     if not (Path(path) / ".git").exists():
-        return []
+        return ["it is not a git repository, so nothing in it is saved anywhere else (git init, add a remote, push)"] if work else []
     problems = []
     dirty = [l for l in git(path, "status", "--porcelain").splitlines() if l.strip()]
     if dirty:
@@ -378,7 +413,7 @@ def handover(project: Path, brain_root: Path | None = None) -> tuple[list[str], 
     brain_msg = push_brain_records(brain_root)
     if "FAILED" in brain_msg or "not committed" in brain_msg:
         problems.append(f"brain: {brain_msg}")
-    problems += [f"brain: {p}" for p in repo_cleanliness(Path(brain_root or c.BRAIN_ROOT))]
+    problems += [f"brain: {p}" for p in repo_cleanliness(Path(brain_root or c.BRAIN_ROOT), work=False)]
     return problems, text
 
 
@@ -390,7 +425,16 @@ def cmd_checkpoint(args) -> int:
     st = checkpoint(project, args.item, args.done, args.next, args.stage, args.tier, args.note, args.blockers, args.clear_notes)
     write_status(project)
     write_checklist(project)
+    note = project / ".brain" / "HANDOVER.md"
+    old = c.read_text(note)
+    if old.strip() and not old.startswith(HANDOVER_OLD):
+        # The note describes the moment of the handover; work has gone on since.
+        c.write_text(note, f"{HANDOVER_OLD} {c.now_iso()}). The current position is in `.brain/STATE.md`; "
+                           "what follows is how things stood at the handover.\n\n" + old)
     print(f"checkpoint: stage {st['stage']} · item: {st['item'] or 'none'} · next: {st['next'] or '-'}")
+    if st.get("next_dropped"):
+        print(f"not recorded: {len(st['next_dropped'])} more --next ({'; '.join(c.clip(n, 40) for n in st['next_dropped'])}); "
+              "the state holds three, the rest belongs in .brain/PLAN.md")
     try:  # a checkpoint is an item boundary: the cheapest moment to hand over a heavy chat
         from . import fresh
         line = fresh.context_line()

@@ -46,8 +46,11 @@ _FILE_MENTION = re.compile(r"[\w./-]+\.[A-Za-z0-9]{1,5}")
 
 
 # ---------------------------------------------------------------- walking
+RECORD_FILES = {"STATUS.md", "NEEDS_YOU.md"}  # with .brain/, the brain's records about the work, not the work
+
+
 def _skip_dir(rel_dir: str, name: str) -> bool:
-    return name in SKIP_DIRS or (name in ("cache", "log") and rel_dir.replace(os.sep, "/").endswith(".brain"))
+    return name in SKIP_DIRS or name == ".brain"
 
 
 def _git_listed(root: Path) -> set[str] | None:
@@ -74,6 +77,8 @@ def walk(root: Path) -> list[tuple[str, bytes]]:
         dirnames[:] = sorted(d for d in dirnames if not _skip_dir(rel_dir, d))
         for name in sorted(filenames):
             path = Path(dirpath) / name
+            if rel_dir == "." and name in RECORD_FILES:
+                continue
             if listed is not None and path.relative_to(root).as_posix() not in listed:
                 continue
             try:

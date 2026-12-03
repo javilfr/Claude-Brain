@@ -71,6 +71,23 @@ class FreshnessTest(Base):
         self.assertIn("git merge --ff-only origin/main", out[0])
         self.assertEqual(fresh.lines(b, fetch=False)[:1], out[:1])  # already fetched: same answer offline
 
+    def test_a_shallow_single_branch_clone_still_sees_a_newer_branch(self):
+        # Verification 2026-12-03: a cloud chat's clone fetched only FETCH_HEAD, so the integration branch was never seen.
+        b = Path(self.tmp.name) / "shallow"
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "--single-branch", "--branch", "main",
+                        "file://" + str(self.remote), str(b)], check=True, env=ENV)
+        git(self.a, "checkout", "-q", "-b", "integration")
+        state(self.a, "2026-11-21T10:00:00Z")
+        git(self.a, "add", "-A")
+        git(self.a, "commit", "-q", "-m", "integration work", date="2026-11-21T10:00:00Z")
+        git(self.a, "push", "-q", "-u", "origin", "integration")
+        (b / ".brain").mkdir(exist_ok=True)
+        (b / ".brain" / "streams.json").write_text('{"integration": "integration", "streams": []}')
+        out = " ".join(fresh.lines(b))
+        self.assertIn("integration", out)
+        self.assertEqual(git(b, "rev-parse", "--verify", "-q", "refs/remotes/origin/integration"),
+                         git(self.a, "rev-parse", "integration"))
+
     def test_newer_checkpoint_on_the_integration_branch_is_said(self):
         git(self.a, "checkout", "-q", "-b", "integration")
         state(self.a, "2026-11-27T09:00:00Z")

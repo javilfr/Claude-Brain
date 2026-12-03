@@ -15,6 +15,8 @@ import math
 import os
 import re
 import tempfile
+import time
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterable, Iterator
 
@@ -74,6 +76,10 @@ def read_text(path: Path | str, default: str = "") -> str:
         return default
 
 
+_UMASK = os.umask(0)
+os.umask(_UMASK)
+
+
 def write_text(path: Path | str, text: str) -> None:
     """Atomic write: temp file in the same directory, then rename."""
     p = Path(path)
@@ -82,6 +88,10 @@ def write_text(path: Path | str, text: str) -> None:
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write(text)
+        try:  # the temp file is private (0600): give the result the mode it had, or the usual one for a new file
+            os.chmod(tmp, (p.stat().st_mode & 0o777) if p.exists() else (0o666 & ~_UMASK))
+        except OSError:
+            pass
         os.replace(tmp, p)
     except BaseException:
         try:
@@ -89,6 +99,50 @@ def write_text(path: Path | str, text: str) -> None:
         except OSError:
             pass
         raise
+
+
+@contextmanager
+def locked(path: Path | str, wait: float = 20.0):
+    """Hold one writer at a time through a read-change-write of ``path``.
+
+    ``write_text`` is atomic, but two commands that each read the file, change
+    their copy and write it back lose one of the changes: a lead and its
+    helpers share a checkout, and twelve simultaneous additions to one list
+    once left four. The lock file lives in the temp folder, keyed by the
+    file's full path, so nothing new appears in the project for git to pick
+    up. Where the platform has no ``fcntl``, or the lock cannot be had within
+    ``wait`` seconds, the command goes ahead unlocked, as before: a lost
+    update is better than a command that hangs."""
+    try:
+        import fcntl
+    except ImportError:
+        yield
+        return
+    key = hashlib.sha256(str(Path(path).resolve()).encode()).hexdigest()[:24]
+    folder = Path(tempfile.gettempdir()) / "brain-locks"
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+        f = open(folder / f"{key}.lock", "a+")
+    except OSError:
+        yield
+        return
+    try:
+        deadline = time.monotonic() + wait
+        while True:
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except OSError:
+                if time.monotonic() >= deadline:
+                    break
+                time.sleep(0.02)
+        yield
+    finally:
+        try:
+            fcntl.flock(f, fcntl.LOCK_UN)
+        except OSError:
+            pass
+        f.close()
 
 
 def read_json(path: Path | str, default: Any = None) -> Any:
@@ -328,6 +382,21 @@ def transcript_paths(sid: str | None = None, home: Path | None = None) -> tuple[
 # ---------------------------------------------------------------- cli
 def add_project_arg(p) -> None:
     p.add_argument("--project", help="project path (default: detected)")
+
+
+def serial(*names: str):
+    """Decorator for a command that reads, changes and rewrites files of the
+    project (paths relative to it): one such command at a time (``locked``)."""
+    def deco(func):
+        def run(args):
+            proj = resolve_project(getattr(args, "project", None))
+            if proj is None:
+                return func(args)
+            with locked(Path(proj) / names[0]):
+                return func(args)
+        run.__name__, run.__doc__ = func.__name__, func.__doc__
+        return run
+    return deco
 
 
 def need_project(args) -> Path | None:

@@ -280,6 +280,208 @@ class CloseAndPatchTest(StreamCase):
         self.assertIn("does not apply", (pdir / "refused/A-2-bad.txt").read_text())
 
 
+class ReviewFindingsTest(StreamCase):
+    """Defects an independent review and two end-to-end runs found on 2026-12-03; each test fails without its fix."""
+
+    def patch_cmd(self, name=None, apply=False, refuse=None):
+        return self.run_cmd(st.cmd_patch, file=name, apply=apply, refuse=refuse)
+
+    def test_squashed_and_cherry_picked_work_is_not_waiting_and_the_stream_closes(self):
+        self.init()
+        self.add("A", "claude/a", ["src/a/"])
+        self.add("B", "claude/b", ["src/b/"])
+        self.on_branch("claude/a", {"src/a/f.py": "1\n"}, "A accepted: one")
+        self.on_branch("claude/a", {"src/a/g.py": "2\n"}, "A accepted: two")
+        self.on_branch("claude/b", {"src/b/f.py": "1\n"}, "B accepted: one")
+        g(self.proj, "checkout", "-q", "integ")
+        g(self.proj, "merge", "-q", "--squash", "claude/a")
+        g(self.proj, "commit", "-qm", "squash A")
+        g(self.proj, "cherry-pick", "claude/b")
+        g(self.proj, "checkout", "-q", "main")
+        views = {v["id"]: v for v in st.board(self.proj)["streams"]}
+        self.assertEqual(views["A"]["waiting"], [])
+        self.assertEqual(views["B"]["waiting"], [])
+        self.assertEqual(self.run_cmd(st.cmd_close, id="A", force=False, superseded_by=None)[0], 0)
+        self.on_branch("claude/b", {"src/b/new.py": "3\n"}, "B accepted: two")  # new work still waits
+        self.assertEqual(len(st.board(self.proj)["streams"][0]["waiting"]), 1)
+
+    def test_a_name_with_an_accent_inside_owned_paths_is_not_outside(self):
+        self.init()
+        self.add("A", "claude/a", ["src/señal"])
+        self.on_branch("claude/a", {"src/señal/canción.txt": "x\n"}, "A accepted: first")
+        v = st.board(self.proj)["streams"][0]
+        self.assertEqual(v["outside"], [])
+        self.assertEqual(v["changed"], ["src/señal/canción.txt"])
+
+    def test_a_conflicting_patch_changes_nothing(self):
+        self.init()
+        self.write("a.txt", "one\ntwo\nthree\n")
+        self.commit("a")
+        self.write("a.txt", "one\nSTREAM\nthree\n")
+        diff = subprocess.run(["git", "-C", str(self.proj), "diff"], capture_output=True, text=True).stdout
+        self.write("a.txt", "one\nLEAD\nthree\n")
+        self.commit("lead edit")
+        self.write(".brain/streams/patches/A-1-a.patch", diff)
+        code, out = self.patch_cmd("A-1-a.patch", apply=True)
+        self.assertEqual(code, 1)
+        self.assertIn("nothing was changed", out)
+        self.assertEqual((self.proj / "a.txt").read_text(), "one\nLEAD\nthree\n")
+        status = subprocess.run(["git", "-C", str(self.proj), "status", "--porcelain", "a.txt"], capture_output=True, text=True).stdout
+        self.assertEqual(status, "")
+
+    def test_only_a_patch_file_in_the_patches_folder_can_be_moved(self):
+        self.init()
+        for name in ("README.md", str(self.proj / "README.md"), "../../README.md"):
+            code, out = self.patch_cmd(name, refuse="oops")
+            self.assertEqual(code, 1, out)
+        self.assertTrue((self.proj / "README.md").is_file())
+
+    def test_a_second_patch_of_the_same_name_does_not_replace_the_first(self):
+        self.init()
+        for text in ("FIRST\n", "SECOND\n"):
+            self.write(".brain/streams/patches/A-3-x.patch", text)
+            self.assertEqual(self.patch_cmd("A-3-x.patch", refuse="no")[0], 0)
+        d = self.proj / ".brain/streams/patches/refused"
+        self.assertEqual({(d / "A-3-x.patch").read_text(), (d / "A-3-x-2.patch").read_text()}, {"FIRST\n", "SECOND\n"})
+
+    def test_a_patch_belongs_to_the_longest_matching_stream_and_becomes_the_next_line(self):
+        self.init()
+        self.add("A", "claude/a", ["src/a/"])
+        self.add("A-2", "claude/a2", ["src/b/"])
+        self.on_branch("claude/a", {"src/a/f.py": "1\n"}, "WIP (not accepted)")
+        self.on_branch("claude/a2", {"src/b/f.py": "1\n"}, "WIP (not accepted)")
+        self.write(".brain/streams/patches/A-2-1-thing.patch", "x\n")
+        data = st.board(self.proj)
+        views = {v["id"]: v for v in data["streams"]}
+        self.assertEqual((views["A"]["patches"], views["A-2"]["patches"]), ([], ["A-2-1-thing.patch"]))
+        self.assertIn("brain stream patch A-2-1-thing.patch --apply", data["next"])
+
+    def test_a_patch_committed_on_the_streams_own_branch_reaches_the_lead_and_leaves_when_applied(self):
+        self.init()
+        self.add("P", "claude/p", ["srcp/"])
+        g(self.proj, "checkout", "-q", "-b", "tmp", "integ")
+        self.write("README.md", "x\ny\n")
+        diff = subprocess.run(["git", "-C", str(self.proj), "diff"], capture_output=True, text=True).stdout
+        g(self.proj, "checkout", "-q", "--", "README.md")
+        g(self.proj, "checkout", "-q", "main")
+        self.on_branch("claude/p", {".brain/streams/patches/P-1-readme.patch": diff}, "P sends a patch")
+        self.assertEqual(st.board(self.proj)["streams"][0]["patches"], ["P-1-readme.patch"])
+        self.assertIn("1 patch(es) waiting: P-1-readme.patch", self.patch_cmd()[1])
+        code, out = self.patch_cmd("P-1-readme.patch", apply=True)
+        self.assertEqual(code, 0, out)
+        self.assertEqual((self.proj / "README.md").read_text(), "x\ny\n")
+        self.assertIn("0 patch(es) waiting", self.patch_cmd()[1])  # the stream's branch still holds the file
+        self.assertEqual(st.board(self.proj)["streams"][0]["patches"], [])
+
+    def test_add_and_init_refuse_what_cannot_work(self):
+        self.assertEqual(self.init(cap=0)[0], 1)
+        self.init()
+        self.assertEqual(self.add("E", "integ", ["docs/"])[0], 1)          # the integration branch itself
+        self.assertEqual(self.add("Z", "claude/z", [""])[0], 1)            # would own the whole project
+        self.assertEqual(self.add("Y", "claude/y", ["."])[0], 1)
+        self.assertEqual(self.add("bad id", "claude/x", ["x/"])[0], 1)     # ids become file names
+        self.assertEqual(self.add("../up", "claude/x", ["x/"])[0], 1)
+        self.assertEqual(st.load(self.proj)["streams"], [])
+
+    def test_the_brief_follows_the_registry(self):
+        self.init()
+        self.add("A", "claude/a", ["src/a/"])
+        brief = self.proj / ".brain/streams/A.md"
+        brief.write_text(brief.read_text().replace("## Progress\n", "## Progress\n\n- 2026-12-01T10:00:00Z item one done\n"))
+        self.init(integration="trunk", force=True)
+        self.run_cmd(st.cmd_set, id="A", owns=["src/a/", "docs/"], session=None, wake=None, model=None, effort=None)
+        text = brief.read_text()
+        self.assertIn("Merge the integration branch trunk", text)
+        self.assertNotIn("integration branch integ", text)
+        self.assertIn("- docs/", text)
+        self.assertIn("item one done", text)                               # what the chat wrote stays
+        self.run_cmd(st.cmd_close, id="A", force=True, superseded_by=None)
+        code, out = self.add("A", "claude/a-new", ["src/a/"])
+        self.assertIn("Work only on branch claude/a-new.", brief.read_text())
+        self.assertNotIn("item one done", brief.read_text())
+        self.assertTrue(list((self.proj / ".brain/streams/closed").glob("A*.md")))
+
+    def test_a_stream_that_changes_the_gate_command_is_flagged(self):
+        self.init()
+        self.add("A", "claude/a", ["src/a/"])
+        self.on_branch("claude/a", {".brain/project.json": '{"contract": 1, "gates": []}'}, "WIP (not accepted) loosen gate")
+        self.assertEqual(st.board(self.proj)["streams"][0]["outside"], [".brain/project.json"])
+
+    def test_merging_the_integration_branch_does_not_make_a_stream_stale(self):
+        self.init()
+        self.add("A", "claude/a", ["src/a/"])
+        brief = "## Progress\n\n- 2026-12-01T08:00:00Z item one done\n"
+        self.on_branch("claude/a", {"src/a/f.py": "1\n", ".brain/streams/A.md": brief}, "A accepted: one", when="2026-12-01T08:00:00Z")
+        self.on_branch("integ", {"lead.txt": "x\n"}, "lead work", when="2026-12-01T11:00:00Z")
+        g(self.proj, "checkout", "-q", "claude/a")
+        g(self.proj, "merge", "-q", "--no-edit", "integ", when="2026-12-01T11:05:00Z")
+        g(self.proj, "checkout", "-q", "main")
+        self.assertEqual(st.board(self.proj)["streams"][0]["stale"], "")
+
+    def test_an_unpushed_merge_by_the_lead_counts(self):
+        self.init()
+        self.add("A", "claude/a", ["src/a/"])
+        self.on_branch("claude/a", {"src/a/f.py": "1\n"}, "A accepted: one")
+        remote = self.d / "remote.git"
+        g(self.d, "init", "-q", "--bare", str(remote))
+        g(self.proj, "remote", "add", "origin", str(remote))
+        g(self.proj, "push", "-q", "origin", "integ", "claude/a")
+        g(self.proj, "checkout", "-q", "integ")
+        g(self.proj, "merge", "-q", "--no-ff", "--no-edit", "claude/a")
+        g(self.proj, "checkout", "-q", "main")
+        self.assertEqual(st.board(self.proj)["streams"][0]["waiting"], [])
+
+    def test_fetch_finds_a_branch_a_single_branch_clone_never_followed(self):
+        self.init()
+        self.add("A", "claude/a", ["src/a/"])
+        self.commit("registry")
+        g(self.proj, "checkout", "-q", "integ")
+        g(self.proj, "merge", "-q", "--ff-only", "main")
+        g(self.proj, "checkout", "-q", "main")
+        self.on_branch("claude/a", {"src/a/f.py": "1\n"}, "A accepted: one")
+        remote = self.d / "remote.git"
+        g(self.d, "clone", "-q", "--bare", str(self.proj), str(remote))
+        clone = self.d / "clone"
+        g(self.d, "clone", "-q", "--depth", "1", "-b", "integ", f"file://{remote}", str(clone))
+        self.assertFalse(st.board(clone)["streams"][0]["found"])
+        self.assertIn("--fetch", st.board(clone)["next"])
+        self.assertTrue(st.board(clone, fetch=True)["streams"][0]["found"])
+
+    def test_two_chats_checkpoints_merge_without_conflict(self):
+        code, out = self.init()
+        self.assertIn(".gitattributes", out)
+        for rel in ("STATUS.md", ".brain/STATE.md", ".brain/DECISIONS.md", "NEEDS_YOU.md"):
+            self.write(rel, "base\n")
+        self.commit("rules and records")
+        g(self.proj, "checkout", "-q", "integ")
+        g(self.proj, "merge", "-q", "--ff-only", "main")
+        g(self.proj, "checkout", "-q", "-b", "claude/a", "integ")
+        for rel in ("STATUS.md", ".brain/STATE.md"):
+            self.write(rel, "stream A\n")
+        self.write(".brain/DECISIONS.md", "base\n- D-1 (aaaa) from A\n")
+        self.commit("A checkpoint")
+        g(self.proj, "checkout", "-q", "integ")
+        for rel in ("STATUS.md", ".brain/STATE.md"):
+            self.write(rel, "lead\n")
+        self.write(".brain/DECISIONS.md", "base\n- D-1 (bbbb) from the lead\n")
+        self.commit("lead checkpoint")
+        g(self.proj, "merge", "-q", "--no-edit", "claude/a")                # raises on a conflict
+        self.assertEqual((self.proj / "STATUS.md").read_text(), "lead\n")  # this checkout's copy
+        both = (self.proj / ".brain/DECISIONS.md").read_text()
+        self.assertIn("from A", both)
+        self.assertIn("from the lead", both)
+        g(self.proj, "checkout", "-q", "main")
+
+    def test_the_wake_up_is_shown_and_patches_on_the_integration_branch_are_listed(self):
+        self.init()
+        self.add("A", "claude/a", ["src/a/"], wake="trig_123 at 18:00")
+        self.on_branch("claude/a", {"src/a/f.py": "1\n"}, "WIP (not accepted)")
+        self.on_branch("integ", {".brain/streams/patches/A-1-x.patch": "x\n"}, "a patch arrives")
+        code, out = self.board(check=False)
+        self.assertIn("wake-up trig_123 at 18:00", out)
+        self.assertIn("patches 1", out)
+
+
 class PathTest(unittest.TestCase):
     def test_overlap_on_components(self):
         self.assertFalse(st.overlaps("src/a", "src/ab"))

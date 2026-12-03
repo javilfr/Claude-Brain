@@ -224,5 +224,73 @@ class TidyStaleTest(NeedsCase):
         self.assertIn("run `brain needs tidy`", out)
 
 
+class ReviewFindingsTest(NeedsCase):
+    """Defects the review of 2026-12-03 reproduced."""
+
+    def test_a_title_that_starts_with_a_closing_word_is_an_open_item(self):
+        code, out = self.add("Done screen: pick a colour")
+        self.assertEqual(code, 0, out)
+        it = needs.parse(self.text())[1][0]
+        self.assertFalse(it["closed"])
+        self.assertIn("Done screen", (self.proj / "STATUS.md").read_text())
+        for line, word in (("RESOLVED: 2026-12-01", "RESOLVED"), ("**Answered**: yes", "ANSWERED"), ("DONE Rotate the key", "DONE"),
+                           ("Done.", ""), ("Resolved conflicts are listed below", ""), ("Withdrawn builds", "")):
+            self.assertEqual(needs.closing_word(line), word, line)
+
+    def test_a_new_item_that_would_read_as_closed_is_refused(self):
+        code, out = self.add("DONE button colour")
+        self.assertEqual(code, 1)
+        self.assertIn("would read as closed", out)
+
+    def test_a_key_with_a_space_still_supersedes(self):
+        self.add("Try build 1", key="build ios")
+        code, out = self.add("Try build 2", key="build ios")
+        self.assertIn("superseded item(s) 1", out)
+        self.assertEqual([it["id"] for it in needs.parse(self.text())[1] if not it["closed"]], ["2"])
+
+    def test_two_items_with_one_number_are_not_closed_by_guess_and_tidy_separates_them(self):
+        self.add("Need from chat one")
+        text = self.text()
+        (self.proj / "NEEDS_YOU.md").write_text(text.replace("## 1. Need from chat one", "## 1. Need from chat two") + "\n"
+                                                + text.split("\n\n", 2)[-1])
+        self.assertEqual([it["id"] for it in needs.parse(self.text())[1]], ["1", "1"])
+        code, out = self.run_cmd(needs.cmd_close, id="1", word="DONE", note=None)
+        self.assertEqual(code, 1)
+        self.assertIn("2 items are numbered 1", out)
+        code, out = self.run_cmd(needs.cmd_tidy, keep_closed=3)
+        self.assertIn("is now item 2", out)
+        self.assertEqual(sorted(it["id"] for it in needs.parse(self.text())[1]), ["1", "2"])
+        self.assertEqual(self.run_cmd(needs.cmd_close, id="2", word="DONE", note=None)[0], 0)
+
+    def test_tidy_does_not_tell_the_owner_to_run_tidy(self):
+        for n in range(12):
+            self.add(f"Open item {n}", why="w" * 900)
+        code, out = self.run_cmd(needs.cmd_tidy, keep_closed=3)
+        self.assertNotIn("run `brain needs tidy`", out)
+        self.assertIn("still long because the open items are", out)
+
+    def test_simultaneous_adds_all_land(self):
+        import subprocess, sys, textwrap
+        root = Path(__file__).resolve().parents[1]
+        code = textwrap.dedent(f"""
+            import sys, time, argparse, io, contextlib
+            sys.path.insert(0, {str(root)!r})
+            from engine import needs
+            time.sleep(max(0, float(sys.argv[2]) - time.time()))
+            ns = argparse.Namespace(project={str(self.proj)!r}, title="Item " + sys.argv[1], why="w", how="a > b",
+                                    meanwhile=None, kind="click", key=None, default=None)
+            with contextlib.redirect_stdout(io.StringIO()):
+                needs.cmd_add(ns)
+        """)
+        import time
+        at = str(time.time() + 1.0)
+        procs = [subprocess.Popen([sys.executable, "-c", code, str(i), at]) for i in range(8)]
+        for p in procs:
+            p.wait()
+        items = needs.parse(self.text())[1]
+        self.assertEqual(len(items), 8)
+        self.assertEqual(sorted(int(it["id"]) for it in items), list(range(1, 9)))
+
+
 if __name__ == "__main__":
     unittest.main()
