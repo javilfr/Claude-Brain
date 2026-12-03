@@ -36,6 +36,7 @@ RULES = (
     "Merge the integration branch {integration} before each item.",
     "Commit finished items as '{id} accepted: <item>' and only after the item's check passes on a clean checkout of that commit; anything else is 'WIP (not accepted)'.",
     "Append one line to Progress after each item and push.",
+    "An accepted commit is your place in the merge round: a script merges it with the others' on a clean copy and runs the gates. If the round sends it back (a conflict, or a gate that fails with it), the reason is on the board: fix it and commit a new accepted item.",
     "The board reads your branch, so a merge, a push or an accepted item needs no message; message the lead or the coordinator only for a decision, a conflict or a change that breaks other chats.",
     "Write times in UTC.",
 )
@@ -44,15 +45,20 @@ RULES = (
 # every ownership break within the hour, and also spent most of its turns
 # relaying what git already showed; these rules keep the first and drop the second.
 COORD_RULES = (
-    "Work only on branch {branch}. You build nothing: change no product file; your branch holds only your notes under .brain/streams/.",
+    "Work only on branch {branch}. You build nothing: write no product change yourself; your branch holds your notes under .brain/streams/ and the merge rounds.",
     "Each round: run `brain stream board --fetch` and act only on what it flags: an edit outside owned paths, two chats changing one file, an unanswered request, commits without a Progress line, a chat far behind {integration}.",
     "Read status from git. Do not ask a chat whether it merged or pushed, and do not pass on what the board already shows: each message is a paid turn in every chat it reaches.",
+    "When accepted work waits, run `brain stream train --push`: it merges the waiting items on a clean copy, runs the gates and sends back the item that breaks them. Never resolve a conflict or fix a failing check yourself: the item goes back to the chat that owns it.",
     "Send the lead the output of `brain stream board --digest` once per round, and at once for a conflict or a failing check nobody owns. Decisions are the lead's; you route them and record the ruling.",
     "When a chat is replaced, run `brain stream set <ID> --session <new>` and pass on what its handoff check prints.",
     "After a usage pause every chat looks stale: wake them, do not chase them.",
     "Append one line to Progress after each round and push. Write times in UTC.",
 )
-ROLES = ("builder", "coordinator")
+LEAD_RULES = (
+    "This branch ({branch}) is the lead's own: decisions, briefs and state. The integration branch is {integration}; the merge round carries this branch into it.",
+)
+ROLES = ("builder", "coordinator", "lead")
+TRAIN_FILE = ".brain/streams/TRAIN.json"  # the last merge round, written by `brain stream train`; it travels with the branch
 
 
 def role_of(s: dict) -> str:
@@ -222,6 +228,30 @@ def unmerged_commits(project: Path, base: str, tip: str) -> list[dict]:
     return [r for r in rows if not any(full.startswith(r["hash"]) for full in same)]
 
 
+def own_commits(project: Path, base: str, tip: str) -> list[dict]:
+    """The commits a chat made itself on a branch that also holds merge
+    rounds: the first-parent line, merges left out. A coordinator's branch
+    carries every builder's commits once it has run a round, and those are
+    not its work."""
+    code, out = git(project, "log", "--reverse", "--first-parent", "--no-merges", "--format=%h%x1f%ct%x1f%s", f"{base}..{tip}")
+    rows = []
+    for line in out.splitlines() if code == 0 else []:
+        bits = line.split("\x1f")
+        if len(bits) == 3:
+            rows.append({"hash": bits[0], "time": int(bits[1]), "subject": bits[2]})
+    return rows
+
+
+def files_of(project: Path, commits: list[dict]) -> list[str]:
+    seen: list[str] = []
+    for r in commits:
+        code, out = git(project, "show", "--name-only", "--format=", r["hash"])
+        for f in out.splitlines() if code == 0 else []:
+            if f.strip() and f.strip() not in seen:
+                seen.append(f.strip())
+    return seen
+
+
 def count(project: Path, rng: str) -> int:
     code, out = git(project, "rev-list", "--count", rng)
     return int(out) if code == 0 and out.isdigit() else 0
@@ -246,10 +276,11 @@ def accepted(subject: str, sid: str) -> bool:
 
 # ---------------------------------------------------------------- brief
 def brief_text(s: dict, integration: str) -> str:
-    coordinator = role_of(s) == "coordinator"
+    role = role_of(s)
     rules = "\n".join(f"- {r.format(branch=s['branch'], id=s['id'], integration=integration)}"
-                      for r in (COORD_RULES if coordinator else RULES))
-    owns = "\n".join(f"- {o}" for o in s.get("owns", [])) or "- nothing: you coordinate, you do not build"
+                      for r in {"coordinator": COORD_RULES, "lead": LEAD_RULES}.get(role, RULES))
+    owns = "\n".join(f"- {o}" for o in s.get("owns", [])) or (
+        "- everything no stream owns" if role == "lead" else "- nothing: you coordinate, you do not build")
     return (f"# {s['id']}: {s.get('title', '')}\n\n## Goal\n\n{s.get('title', '')}\n\n## Owns\n\n{owns}\n\n"
             f"## Rules\n\n{rules}\n\n## Items\n\n\n## Progress\n\n\n## For the lead\n\n")
 
@@ -343,11 +374,12 @@ def patch_sources(project: Path, int_ref: str) -> dict[str, str]:
     checkout, else the ref that holds it. A stream delivers a patch by
     committing it on its own branch (it must not push the integration
     branch), so the open streams' branches are read as well as the
-    integration branch. A name already under applied/ or refused/ is done."""
+    integration branch. A name already under applied/, refused/ or approved/
+    no longer waits for the lead (an approved one waits for a merge round)."""
     d = patches_dir(project)
     here = {p.name for p in d.iterdir() if p.is_file() and p.name.endswith(".patch")} if d.is_dir() else set()
     done = set()
-    for sub in ("applied", "refused"):
+    for sub in ("applied", "refused", "approved"):
         if (d / sub).is_dir():
             done |= {p.name for p in (d / sub).iterdir() if p.name.endswith(".patch")}
         if int_ref:
@@ -366,6 +398,15 @@ def patch_sources(project: Path, int_ref: str) -> dict[str, str]:
     return {n: where for n, where in found.items() if n not in done or n in here}
 
 
+def approved_patches(project: Path, ref: str = "") -> list[str]:
+    """Patches the lead said yes to, waiting for a merge round to apply and
+    test them: from ``ref`` when given, else from this checkout."""
+    if ref:
+        return sorted(_tree_patches(project, ref, "approved/"))
+    d = patches_dir(project) / "approved"
+    return sorted(p.name for p in d.iterdir() if p.name.endswith(".patch")) if d.is_dir() else []
+
+
 def _deleted_here(project: Path, name: str) -> bool:
     code, out = git(project, "status", "--porcelain", "--", f"{PATCHES}/{name}")
     return code == 0 and out[:2].strip() == "D"
@@ -381,7 +422,7 @@ def stream_view(project: Path, s: dict, int_ref: str, now: float, ids: list[str]
     v = {"id": sid, "branch": branch, "owns": s.get("owns", []), "found": False, "ref": "", "tip": "", "tip_age": "",
          "behind": 0, "ahead": 0, "waiting": [], "outside": [], "overlap": {}, "progress": "none", "stale": "",
          "requests": [], "patches": waiting_patches(project, int_ref, sid, ids), "changed": [],
-         "wake": s.get("wake", ""), "role": role_of(s)}
+         "wake": s.get("wake", ""), "role": role_of(s), "hold": s.get("hold", ""), "round": ""}
     ref = resolve_ref(project, branch)
     if not ref:
         return v
@@ -390,12 +431,20 @@ def stream_view(project: Path, s: dict, int_ref: str, now: float, ids: list[str]
     v["tip"], v["tip_age"] = tip, age(now - tip_time)
     if int_ref:
         v["behind"] = count(project, f"{ref}..{int_ref}")
-        ahead = unmerged_commits(project, int_ref, ref)
+        if v["role"] == "builder":
+            ahead = unmerged_commits(project, int_ref, ref)
+            v["waiting"] = [a for a in ahead if accepted(a["subject"], sid)]
+            changed = changed_files(project, int_ref, ref) if ahead else []
+        else:  # a chat that merges others' work: only what it wrote itself is its own
+            ahead = own_commits(project, int_ref, ref)
+            # a file it changed and changed back is no change; a file a merged stream changed is not its own
+            changed = [f for f in files_of(project, ahead) if git(project, "diff", "--quiet", int_ref, ref, "--", f)[0] != 0]
         v["ahead"] = len(ahead)
-        v["waiting"] = [a for a in ahead if accepted(a["subject"], sid)]
-        changed = changed_files(project, int_ref, ref) if ahead else []
         v["changed"] = [f for f in changed if not is_bookkeeping(f)]
-        v["outside"] = [f for f in v["changed"] if not under(f, v["owns"])]
+        if v["role"] == "lead":  # the lead owns what no stream owns; a file a stream owns is not the lead's to change
+            v["outside"] = [f for f in v["changed"] if owner_of(project, f) is not None]
+        else:
+            v["outside"] = [f for f in v["changed"] if not under(f, v["owns"])]
         own_time = max((a["time"] for a in ahead), default=0)
     else:
         own_time = 0
@@ -413,6 +462,54 @@ def stream_view(project: Path, s: dict, int_ref: str, now: float, ids: list[str]
     return v
 
 
+def read_round(project: Path, ref: str = "") -> dict:
+    """The last merge round's record, from a ref or from this checkout; {} when none."""
+    text = show(project, ref, TRAIN_FILE) if ref else c.read_text(Path(project) / TRAIN_FILE)
+    try:
+        data = json.loads(text) if text.strip() else {}
+    except ValueError:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def latest_round(project: Path, refs: list[str]) -> dict:
+    """The newest record among this checkout and the given refs (a
+    coordinator's branch holds a round the lead has not landed yet)."""
+    found = [read_round(project)] + [dict(read_round(project, r), _ref=r) for r in refs if r]
+    found = [f for f in found if f.get("n")]
+    return max(found, key=lambda f: (str(f.get("at", "")), f.get("n", 0))) if found else {}
+
+
+def tip_commit(project: Path, ref: str) -> str:
+    code, out = git(project, "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}")
+    return out.strip() if code == 0 else ""
+
+
+def mark_round(project: Path, data: dict) -> None:
+    """Put the last round's verdict on each stream it sent back, while the
+    stream's newest accepted commit is still the one the round judged, and
+    note a green round that waits for the lead to land it."""
+    rnd = data.get("round") or {}
+    for kind in ("ejected", "held"):
+        for e in rnd.get(kind, []) or []:
+            for v in data["streams"]:
+                if v["id"] != e.get("id") or not v["waiting"]:
+                    continue
+                if tip_commit(project, v["waiting"][-1]["hash"]) == e.get("of"):
+                    v["round"] = f"round {rnd.get('n')} {'sent it back' if kind == 'ejected' else 'held it'}: {c.clip(e.get('why', ''), 90)}"
+    data["candidate"] = {}
+    int_ref = data.get("integration_ref", "")
+    if rnd.get("green") and rnd.get("commit") and int_ref:
+        if git(project, "merge-base", "--is-ancestor", rnd["commit"], int_ref)[0] != 0:
+            data["candidate"] = {"n": rnd.get("n"), "by": rnd.get("by", ""), "commit": rnd["commit"][:7],
+                                 "items": [t.get("id") for t in rnd.get("taken", [])]}
+
+
+def takeable(v: dict) -> bool:
+    """Accepted work a merge round would take as it stands."""
+    return bool(v["waiting"]) and v["role"] == "builder" and not (v["hold"] or v["outside"] or v["overlap"] or v["round"])
+
+
 def find_overlaps(views: list[dict]) -> None:
     for v in views:
         for w in views:
@@ -427,6 +524,17 @@ def next_action(data: dict) -> str:
     views = data["streams"]
     if not data.get("integration_found", True):
         return f"the integration branch {data['integration']} was not found: create or push it, or fix it with brain stream init --force"
+    cand = data.get("candidate") or {}
+    if cand:
+        return (f"land round {cand['n']} ({', '.join(cand['items']) or 'patches'}; gates green on {cand['commit']}, run by {cand['by']}): "
+                "`brain stream land --push`")
+    ready = [v for v in views if takeable(v)]
+    if ready or data.get("approved"):
+        n = sum(len(v["waiting"]) for v in ready)
+        what = f"{n} accepted item(s) from {', '.join(v['id'] for v in ready)} wait, oldest {data['lane']['oldest']}" if ready \
+            else f"{len(data['approved'])} approved patch(es) wait"
+        who = f"{data['coordinator']} runs" if data.get("coordinator") else "run"
+        return f"{who} the merge round: `brain stream train --push` ({what})"
     for v in views:
         if not v["found"]:
             if not data.get("fetched"):
@@ -439,10 +547,9 @@ def next_action(data: dict) -> str:
         if v["overlap"]:
             other, files = next(iter(v["overlap"].items()))
             return f"{v['id']} and {other} both change {files[0]}: decide one owner before either merges"
-    waiting = sorted((v for v in views if v["waiting"]), key=lambda v: v["waiting"][0]["time"])
-    if waiting:
-        v = waiting[0]
-        return f"merge {v['id']}'s accepted work into {data['integration']} ({len(v['waiting'])} commit(s), oldest {c.clip(v['waiting'][0]['subject'], 50)})"
+    for v in views:
+        if v["round"]:
+            return f"{v['id']}: {v['round']}; its chat fixes it and commits a new accepted item"
     for v in views:
         if v["requests"]:
             return f"answer {v['id']}'s request: {c.clip(v['requests'][0], 70)}"
@@ -484,14 +591,18 @@ def board(project: Path, fetch: bool = False) -> dict:
     data["fetched"] = bool(fetch)
     data["streams"] = [stream_view(project, s, int_ref, now, ids) for s in live]
     find_overlaps(data["streams"])
-    data["open"] = sum(1 for v in data["streams"] if v["role"] != "coordinator")
+    data["open"] = sum(1 for v in data["streams"] if v["role"] == "builder")
     data["coordinator"] = next((v["id"] for v in data["streams"] if v["role"] == "coordinator"), "")
     data["patches"] = waiting_patches(project, int_ref)
+    data["approved"] = sorted(set(approved_patches(project)) | set(approved_patches(project, int_ref) if int_ref else []))
+    data["round"] = latest_round(project, [v["ref"] for v in data["streams"] if v["role"] == "coordinator" and v["found"]])
+    mark_round(project, data)
     waits = [w["time"] for v in data["streams"] for w in v["waiting"]]
     released = [parse_when(str(r.get("at", ""))) for r in c.read_jsonl(project / ".brain" / "log" / "releases.jsonl")]
     released = [r.timestamp() for r in released if r]
     data["lane"] = {"waiting": len(waits), "oldest": age(max(0.0, now - min(waits))) if waits else "",
                     "last_release": age(max(0.0, now - max(released))) if released else ""}
+    data["lane"]["round"] = data["round"].get("n", 0)
     data["next"] = next_action(data)
     return data
 
@@ -514,6 +625,10 @@ def stream_lines(v: dict) -> list[str]:
         bits.append(f"overlap with {other}: " + ", ".join(files[:3]))
     if v["waiting"]:
         bits.append(f"waiting {len(v['waiting'])}: " + "; ".join(c.clip(w["subject"], 60) for w in v["waiting"][:3]))
+    if v.get("hold"):
+        bits.append(f"held by the lead: {c.clip(v['hold'], 60)}")
+    if v.get("round"):
+        bits.append(v["round"])
     if v["requests"]:
         bits.append(f"requests {len(v['requests'])}, oldest: {c.clip(v['requests'][0], 60)}")
     if v["patches"]:
@@ -547,6 +662,11 @@ def lane_line(data: dict) -> str:
     bits = []
     if lane.get("waiting"):
         bits.append(f"{lane['waiting']} accepted item(s) wait to merge, oldest {lane['oldest']}")
+    cand = data.get("candidate") or {}
+    if cand:
+        bits.append(f"round {cand['n']} is green on {cand['commit']} and waits to land")
+    if data.get("approved"):
+        bits.append(f"{len(data['approved'])} approved patch(es) wait for a round")
     if lane.get("last_release"):
         bits.append(f"last release {lane['last_release']} ago")
     return "lane: " + "; ".join(bits) if bits else ""
@@ -558,10 +678,11 @@ def digest_lines(data: dict) -> list[str]:
     lane. Everything here is read from git, so nobody has to report it."""
     views = data["streams"]
     lines = []
-    ready = [v for v in views if v["waiting"]]
+    cand = data.get("candidate") or {}
+    ready = [v for v in views if takeable(v) and v["id"] not in cand.get("items", [])]
     if ready:
-        lines.append("merge-ready: " + ", ".join(f"{v['id']} ({len(v['waiting'])})" for v in ready)
-                     + f"; oldest waits {data['lane']['oldest']}")
+        lines.append("waits for a merge round: " + ", ".join(f"{v['id']} ({len(v['waiting'])})" for v in ready)
+                     + f"; oldest waits {age(max(0.0, c.now().timestamp() - min(v['waiting'][0]['time'] for v in ready)))}")
     clashes = [f"{v['id']} changed {v['outside'][0]} outside its paths" + (f" (+{len(v['outside']) - 1})" if len(v["outside"]) > 1 else "")
                for v in views if v["outside"]]
     seen = set()
@@ -575,6 +696,8 @@ def digest_lines(data: dict) -> list[str]:
         lines.append("conflicts: " + "; ".join(clashes[:4]) + (f"; and {len(clashes) - 4} more" if len(clashes) > 4 else ""))
     asks = [(v["id"], r) for v in views for r in v["requests"]]
     waiting_lead = []
+    if cand:
+        waiting_lead.append(f"round {cand['n']} is green on {cand['commit']}: `brain stream land --push`")
     if asks:
         waiting_lead.append(f"{len(asks)} request(s), first from {asks[0][0]}: {c.clip(asks[0][1], 70)}")
     if data.get("patches"):
@@ -585,6 +708,8 @@ def digest_lines(data: dict) -> list[str]:
     for v in views:
         if not v["found"]:
             tell.append(f"{v['id']} push its branch")
+        elif v.get("round"):
+            tell.append(f"{v['id']} fix what the round sent back ({c.clip(v['round'], 70)})")
         elif v["stale"]:
             tell.append(f"{v['id']} add a Progress line ({v['stale']})")
         elif v["behind"] > FAR_BEHIND:
@@ -657,7 +782,8 @@ def boot_line(project: Path) -> str:
 
 
 # ---------------------------------------------------------------- merges between chats
-KEEP_MINE = (".brain/STATE.md", ".brain/CHECKLIST.md", "STATUS.md", ".brain/streams/BOARD.md")
+KEEP_MINE = (".brain/STATE.md", ".brain/CHECKLIST.md", "STATUS.md", ".brain/streams/BOARD.md", ".brain/streams/TRAIN.json", ".brain/log/**")
+REGISTRY_RULE = ".brain/streams.json merge=brain-registry"
 KEEP_BOTH = (".brain/DECISIONS.md", "NEEDS_YOU.md")
 ATTR_MARK = "# brain: each chat rewrites the first group (a merge keeps this checkout's copy); the second only grows (a merge keeps both sides)"
 
@@ -669,6 +795,13 @@ def ensure_driver(project: Path) -> None:
     if git(project, "config", "--get", "merge.brain-keep.driver")[1].strip() != "true":
         git(project, "config", "merge.brain-keep.name", "keep this checkout's copy of a file every chat regenerates")
         git(project, "config", "merge.brain-keep.driver", "true")
+    # The registry is one JSON file two chats may change (the lead adds a
+    # stream, the coordinator records a successor): merged line by line it
+    # conflicts, merged stream by stream and field by field it does not.
+    want = f"python3 {c.BRAIN_ROOT / 'bin' / 'brain'} stream merge-registry %O %A %B"
+    if git(project, "config", "--get", "merge.brain-registry.driver")[1].strip() != want:
+        git(project, "config", "merge.brain-registry.name", "merge the streams registry stream by stream")
+        git(project, "config", "merge.brain-registry.driver", want)
 
 
 def merge_rules(project: Path) -> str:
@@ -679,7 +812,7 @@ def merge_rules(project: Path) -> str:
     ensure_driver(project)
     path = Path(project) / ".gitattributes"
     old = c.read_text(path)
-    want = [f"{p} merge=brain-keep" for p in KEEP_MINE] + [f"{p} merge=union" for p in KEEP_BOTH]
+    want = [f"{p} merge=brain-keep" for p in KEEP_MINE] + [f"{p} merge=union" for p in KEEP_BOTH] + [REGISTRY_RULE]
     have = {l.strip() for l in old.splitlines()}
     new = [l for l in want if l not in have]
     if not new:
@@ -687,6 +820,47 @@ def merge_rules(project: Path) -> str:
     head = [] if ATTR_MARK in have else [ATTR_MARK]
     c.write_text(path, (old.rstrip("\n") + "\n\n" if old.strip() else "") + "\n".join(head + new) + "\n")
     return "merge rules for the record files written to .gitattributes (commit it): two chats' checkpoints no longer conflict"
+
+
+def merge_registry(base: dict, mine: dict, theirs: dict) -> dict:
+    """Three-way merge of the registry, stream by stream and field by field.
+    A field only one side changed takes that side's value; a field both
+    changed keeps this checkout's. A stream either side added is kept."""
+    def pick(o, a, b):
+        return b if a == o else a
+
+    out = {k: pick(base.get(k), mine.get(k), theirs.get(k)) for k in dict.fromkeys([*mine, *theirs]) if k != "streams"}
+    out = {k: v for k, v in out.items() if v is not None}
+
+    def key(s):
+        return (s.get("id"), s.get("opened"))
+
+    b = {key(s): s for s in base.get("streams", [])}
+    a = {key(s): s for s in mine.get("streams", [])}
+    t = {key(s): s for s in theirs.get("streams", [])}
+    streams = []
+    for k in dict.fromkeys([*a, *t]):
+        if k in a and k in t:
+            o = b.get(k, {})
+            streams.append({f: pick(o.get(f), a[k].get(f), t[k].get(f)) for f in dict.fromkeys([*a[k], *t[k]])})
+        elif k in b:  # one side removed it: the registry never removes, so keep what is left
+            streams.append(a.get(k) or t[k])
+        else:
+            streams.append(a.get(k) or t[k])
+    out["streams"] = streams
+    return out
+
+
+def cmd_merge_registry(args) -> int:
+    """git's merge driver for .brain/streams.json: %O %A %B; the result goes to %A."""
+    try:
+        o, a, b = (c.read_json(Path(x), {}) or {} for x in (args.base, args.mine, args.theirs))
+        merged = merge_registry(o, a, b)
+        c.write_json(Path(args.mine), merged)
+    except Exception as e:  # leave git's own conflict rather than a half-written file
+        print(f"registry merge failed: {e}")
+        return 1
+    return 0
 
 
 # ---------------------------------------------------------------- cost
@@ -756,11 +930,12 @@ def cmd_add(args) -> int:
     if not ID_RE.match(args.id):
         print("a stream ID is letters, digits, '-' or '_' (at most 32)")
         return 1
-    if args.branch == reg.get("integration"):
-        print(f"refused: {args.branch} is the integration branch; a stream works on its own branch and the lead merges it in")
-        return 1
     live = [s for s in reg["streams"] if s.get("status", "open") == "open"]
     role = getattr(args, "role", None) or "builder"
+    if args.branch == reg.get("integration") and role != "coordinator":
+        print(f"refused: {args.branch} is the integration branch; a stream works on its own branch and a merge round brings it in "
+              "(only a coordinator may work on the integration branch itself: it then runs the rounds there)")
+        return 1
     if any(s["id"] == args.id for s in live):
         print(f"stream {args.id} is already open")
         return 1
@@ -772,6 +947,14 @@ def cmd_add(args) -> int:
         if any(role_of(s) == "coordinator" for s in live):
             print("refused: a coordinator is already open (" + next(s["id"] for s in live if role_of(s) == "coordinator")
                   + "); one keeps up to six builder chats in step")
+            return 1
+    elif role == "lead":
+        if args.owns:
+            print("refused: the lead owns whatever no stream owns; it takes no --owns")
+            return 1
+        if any(role_of(s) == "lead" for s in live):
+            print("refused: a lead branch is already registered (" + next(s["id"] for s in live if role_of(s) == "lead")
+                  + "); a new lead chat takes it over with `brain stream set <ID> --branch <its branch>`")
             return 1
     elif not args.owns:
         print("refused: a builder stream needs --owns (the folders or files only it changes)")
@@ -788,8 +971,8 @@ def cmd_add(args) -> int:
         print(f"refused: {clash}")
         return 1
     cap = reg.get("cap", DEFAULT_CAP)
-    builders = [s for s in live if role_of(s) != "coordinator"]
-    if role != "coordinator" and len(builders) + 1 > cap:
+    builders = [s for s in live if role_of(s) == "builder"]
+    if role == "builder" and len(builders) + 1 > cap:
         print(f"refused: {len(builders)} streams are open and the cap is {cap}; the owner raises it with brain stream cap <N>")
         return 1
     s = {"id": args.id, "title": args.title, "branch": args.branch, "owns": args.owns, "role": role, "session": args.session or "",
@@ -810,7 +993,9 @@ def cmd_add(args) -> int:
         c.write_text(brief, brief_text(s, reg.get("integration", "")))
     else:
         note = "kept, Owns and Rules brought up to date" if refresh_brief(project, s, reg.get("integration", "")) else "kept"
-    if role == "coordinator":
+    if role == "lead":
+        print(f"lead {args.id} registered on {args.branch}: the merge round carries this branch into {reg.get('integration')}; brief {note}")
+    elif role == "coordinator":
         print(f"coordinator {args.id} open on {args.branch} (beside {len(builders)} builder chat(s)); brief {note}: .brain/streams/{args.id}.md")
         if len(builders) < COORDINATOR_FROM:
             print(f"note: with fewer than {COORDINATOR_FROM} builder chats the lead's own `brain stream board` does this job; a coordinator pays from the third builder on")
@@ -844,6 +1029,19 @@ def cmd_set(args) -> int:
             return 1
         s["owns"] = args.owns
     changed = ["owns"] if args.owns else []
+    new_branch = getattr(args, "branch", None)
+    if new_branch:
+        if role_of(s) != "lead":
+            print("refused: only the lead's branch may change (nobody merges from it); a builder's or coordinator's branch is named once")
+            return 1
+        if new_branch == reg.get("integration") or any(x.get("branch") == new_branch and x is not s for x in reg["streams"] if x.get("status", "open") == "open"):
+            print(f"refused: {new_branch} is the integration branch or another open stream's branch")
+            return 1
+        s["branch"] = new_branch
+        changed.append("branch")
+    if getattr(args, "hold", None) is not None:
+        s["hold"] = args.hold.strip()
+        changed.append("hold" if s["hold"] else "hold cleared")
     new_chat = getattr(args, "session", None) is not None and args.session != s.get("session", "") and bool(s.get("session"))
     for k in ("session", "wake", "model", "effort"):
         val = getattr(args, k, None)
@@ -851,7 +1049,7 @@ def cmd_set(args) -> int:
             s[k] = val
             changed.append(k)
     save(project, reg)
-    if args.owns and refresh_brief(project, s, reg.get("integration", "")):
+    if (args.owns or new_branch) and refresh_brief(project, s, reg.get("integration", "")):
         changed.append("brief")
     print(f"stream {args.id}: " + (", ".join(changed) + " updated" if changed else "nothing to change"))
     if new_chat:  # a successor took over: say what it would lose or trip over
@@ -990,6 +1188,11 @@ def cmd_patch(args) -> int:
         c.write_text(note, f"{c.now_iso()} refused: {args.refuse}\n")
         print(f"refused: {dest.name} moved to patches/refused/ with the reason")
         return 0
+    if getattr(args, "approve", False):
+        dest = _move(f, patches_dir(project) / "approved")
+        git(project, "add", "-A", "--", PATCHES)
+        print(f"approved: {dest.name} moved to patches/approved/ (commit and push it); the next merge round applies it on a clean copy and tests it with the rest")
+        return 0
     if args.apply:
         # Try it without touching anything first: a three-way apply that hits
         # a conflict exits 0 and leaves conflict markers in the file.
@@ -1008,7 +1211,7 @@ def cmd_patch(args) -> int:
         git(project, "add", "-A", "--", PATCHES)
         print(f"applied {f.name} to the index; moved to patches/applied/ (commit it)")
         return 0
-    print(f"{f.name}: waiting (use --apply or --refuse \"<why>\")")
+    print(f"{f.name}: waiting (use --approve for the next merge round, --apply to apply it here, or --refuse \"<why>\")")
     return 0
 
 
@@ -1030,9 +1233,10 @@ def register(sub) -> None:
     a.add_argument("id")
     a.add_argument("--title", required=True)
     a.add_argument("--branch", required=True)
-    a.add_argument("--owns", action="append", help="an owned path (repeat); required for a builder, none for a coordinator")
+    a.add_argument("--owns", action="append", help="an owned path (repeat); required for a builder, none for a coordinator or the lead")
     a.add_argument("--role", choices=ROLES, default="builder",
-                   help="coordinator: a chat that builds nothing and keeps the builder chats in step (one per programme)")
+                   help="coordinator: a chat that builds nothing, keeps the builder chats in step and runs the merge rounds (one per programme); "
+                        "lead: the lead's own branch, when the integration branch belongs to the coordinator")
     for k in ("--session", "--model", "--effort", "--wake"):
         a.add_argument(k)
     a = act("set", cmd_set, "update a stream's fields")
@@ -1040,6 +1244,8 @@ def register(sub) -> None:
     a.add_argument("--owns", action="append")
     for k in ("--session", "--model", "--effort", "--wake"):
         a.add_argument(k)
+    a.add_argument("--hold", help="keep this stream out of the merge rounds, with the reason; \"\" lifts it")
+    a.add_argument("--branch", help="the lead's new branch (role lead only): a new lead chat takes over")
     a = act("close", cmd_close, "close a stream (refused while accepted work is not merged)")
     a.add_argument("id")
     a.add_argument("--superseded-by")
@@ -1050,11 +1256,18 @@ def register(sub) -> None:
     a.add_argument("--check", action="store_true", help="exit 1 while work waits, ownership breaks or overlaps exist")
     a.add_argument("--fetch", action="store_true")
     a.add_argument("--json", action="store_true")
-    a.add_argument("--digest", action="store_true", help="at most six lines for the lead: merge-ready, conflicts, what waits on the lead, who needs a word")
+    a.add_argument("--digest", action="store_true", help="at most six lines for the lead: what waits for a merge round, conflicts, what waits on the lead, who needs a word")
     a = act("owner", cmd_owner, "which open stream owns a path, or the lead")
     a.add_argument("path")
     a = act("patch", cmd_patch, "list, apply or refuse a patch sent to the lead")
     a.add_argument("file", nargs="?")
     g = a.add_mutually_exclusive_group()
+    g.add_argument("--approve", action="store_true", help="the lead's yes: the next merge round applies and tests it")
     g.add_argument("--apply", action="store_true")
     g.add_argument("--refuse")
+    a = acts.add_parser("merge-registry")  # git's merge driver for the registry; not for people
+    for k in ("base", "mine", "theirs"):
+        a.add_argument(k)
+    a.set_defaults(func=cmd_merge_registry)
+    from . import train
+    train.register(act)

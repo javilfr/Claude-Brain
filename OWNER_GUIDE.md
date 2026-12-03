@@ -27,6 +27,7 @@ You only read files, click in a browser, or type in the chat. If a step ever has
 | **Go back** | Returns the project to its last release you accepted, with a new change rather than by erasing history. |
 | **Open another chat** / **Parallel chats** | Claude sets up a second chat that cannot collide with the first: its own branch, its own folders, and one line for you to paste into it. It tells you first what another chat costs. |
 | **Board** | With several chats running: what is waiting to be merged, what is stuck, how long since your last build, and the one thing to do next. |
+| **Run the merge round** / **Land the round** | Finished work from the builder chats is merged and tested by a script, not by hand. The failing piece goes back to its chat with the reason; the rest lands. Claude does this by itself when work waits. |
 | **Open a coordinator chat** | On a large project with three or more builder chats: one extra chat that builds nothing and keeps the others in step. Claude suggests it when the third builder opens. |
 | **Stop after this** | Finishes the current piece of work, saves, and summarises. |
 

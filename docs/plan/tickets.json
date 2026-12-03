@@ -962,19 +962,68 @@
     },
     {
       "id": "CB-326",
-      "title": "The integration lane: more than one hand without two integrators",
+      "title": "The merge lane: a script runs the round, nobody merges by hand",
       "reason": "On the first large project eight builders queued behind one lead's merge and a two-hour gate; no build reached the owner for 33 hours. The lane line now shows the queue; nothing shortens it.",
-      "goal": "Try on a live project: the coordinator pre-merges each round on a clean copy and runs the gate there, and the lead only fast-forwards the commit that passed; measure hours from accepted to merged before and after.",
+      "goal": "Built in 0.15.0 (D-32): `brain stream train`, `land`, `culprit`, holds, approved patches, lane gates, a coordinator-owned integration branch. Evidence: docs/review/2026-12-03-merge-lane.md.",
       "deps": [
         "CB-325"
       ],
       "files": [
+        "engine/train.py",
         "engine/streams.py",
         "engine/gate.py",
+        "method/streams.md",
+        "tests/test_train.py"
+      ],
+      "est": 180,
+      "accept": "python3 -m unittest tests.test_train tests.test_streams tests.test_gate_worktree",
+      "status": "done"
+    },
+    {
+      "id": "CB-327",
+      "title": "Builders land their own work on a shared integration branch",
+      "reason": "Anthropic's compiler project, Cursor and OpenAI all let each agent merge and push its own work behind a scripted gate. A cloud chat is told to push one branch only, so this needs the owner's permission in every chat, and a branch with many writers needs a retry when a push loses a race.",
+      "goal": "With the owner's word, try on a live project: a builder runs the round for its own accepted commit and pushes the integration branch itself; compare hours from accepted to landed with the coordinator's rounds.",
+      "deps": [
+        "CB-329"
+      ],
+      "files": [
+        "engine/train.py",
         "method/streams.md"
       ],
       "est": 180,
-      "accept": "python3 -m unittest tests.test_streams tests.test_gate_worktree",
+      "accept": "python3 -m unittest tests.test_train",
+      "status": "open"
+    },
+    {
+      "id": "CB-328",
+      "title": "Gate time: the long gate in shares, or rounds in parallel",
+      "reason": "A two-hour gate allows twelve runs a day in one container, and one container runs one heavy process at a time. Rounds on a short gate and the long gate before a release (lane.gates) avoid most of it; whether the long gate is then still the limit is unknown.",
+      "goal": "After CB-329 measures it: if the long gate limits releases, let `brain gate <id> --shard i/n --commit <c>` run in several chats and let a release count the shares.",
+      "deps": [
+        "CB-329"
+      ],
+      "files": [
+        "engine/gate.py",
+        "engine/train.py"
+      ],
+      "est": 240,
+      "accept": "python3 -m unittest tests.test_gate_worktree tests.test_train",
+      "status": "open"
+    },
+    {
+      "id": "CB-329",
+      "title": "Live trial of the merge round on a running programme",
+      "reason": "The round is proven on temporary repositories and by a hand run in four clones, not with real chats, a real two-hour gate and usage pauses.",
+      "goal": "On the game (or the next large project): rounds run by the coordinator, landed by the lead; record hours from accepted to landed, rounds per day, how often the short gate passes where the long one fails, and what the round sent back. Feed the numbers to `brain learn note`.",
+      "deps": [
+        "CB-326"
+      ],
+      "files": [
+        "docs/review/"
+      ],
+      "est": 120,
+      "accept": "python3 bin/brain learn verify",
       "status": "live"
     }
   ],

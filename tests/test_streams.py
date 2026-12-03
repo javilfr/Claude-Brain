@@ -157,7 +157,8 @@ class BoardTest(StreamCase):
         a, b = data["streams"]
         self.assertEqual((a["ahead"], len(a["waiting"]), a["outside"], a["overlap"]), (1, 1, [], {}))
         self.assertEqual((b["ahead"], b["waiting"]), (1, []))
-        self.assertIn("merge A's accepted work", data["next"])
+        self.assertIn("run the merge round", data["next"])
+        self.assertIn("from A wait", data["next"])
         # merge A: the board is clean
         g(self.proj, "checkout", "-q", "integ")
         g(self.proj, "merge", "-q", "--no-edit", "claude/a")
@@ -559,7 +560,7 @@ class ProgrammeTest(StreamCase):
         code, out = self.run_cmd(st.cmd_board, check=False, fetch=False, json=False, digest=True)
         lines = out.strip().splitlines()
         self.assertLessEqual(len(lines), 6)
-        self.assertIn("merge-ready: A (1); oldest waits 3h", out)
+        self.assertIn("waits for a merge round: A (1); oldest waits 3h", out)
         self.assertIn("conflicts: B changed src/a/z.txt outside its paths", out)
         self.assertNotIn("nothing for the lead", out)
 

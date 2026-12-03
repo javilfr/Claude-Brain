@@ -425,3 +425,23 @@ By hand on a throwaway project with three builder streams and a coordinator: the
 
 Not done: nothing here was run on a live project with three real chats; the first project that opens a coordinator under these rules is the test. What each role costs in tokens is unmeasured (CB-317). The lead as the only integrator is unchanged (CB-326).
 
+## The merge lane: a script runs the round (2026-12-03, brain 0.15.0, CB-326)
+
+The owner asked for every way of removing the single integrator to be researched and the best one built. Two cited memos (merge queues in industry; how teams of coding agents integrate) and a check of five central quotes against their pages are summarised in `docs/review/2026-12-03-merge-lane.md`, with the 17 ways considered and the verdict on each. Decisions D-32 and D-33.
+
+| Change | Evidence |
+|---|---|
+| `brain stream train`: merges every stream's newest accepted commit and the approved patches on a clean copy, runs the gates (first red stops), finds the item that breaks a gate by testing the merges already made, sends it back, lands the rest, records the gates | 9 tests in `tests/test_train.py` (in place) |
+| A coordinator runs the round on its own branch; `brain stream land` is the lead's one command, with the gate records, refused when the lead's branch changed product files meanwhile | 4 tests; hand run in four clones |
+| The integration branch may be the coordinator's; the lead registers its own branch (`--role lead`), its records come in without a gate, its product changes are gated, and a new lead chat takes the branch over | 2 tests |
+| `lane.gates` (short gates per round, every gate before a release), `lane.retry` (off by default; a gate that passes on a second run is recorded as flaky), `brain stream culprit <gate>` | 2 tests |
+| `brain stream set <ID> --hold`, `brain stream patch <file> --approve` | 2 tests |
+| The board, the digest and `next:` know the round: what waits for one, a green round waiting to land, what the last round sent back and why | tests above; `tests/test_streams.py` updated |
+| The registry merges stream by stream (a git merge driver), logs stay per checkout | 2 tests |
+| A coordinator's own edits are read from its own commits, so the merges it carries are not flagged as its changes | 1 test |
+
+Whole suite: 674 tests, all passing (657 before). `brain lint`: 0 errors.
+
+By hand, with a lead, two builders and a coordinator in four separate clones pushing through one remote: round 1 sent builder B's item back with its failing line and kept A's; B fixed it; round 2 ran before round 1 was landed; the lead landed both with one command; `brain release` then reported the commit ready ("gates are green on this commit and it fast-forwards"); builder B merged the integration branch cleanly. The hand run found five faults the unit tests had not (the wrong base recorded for a coordinator's round, a generated board file blocking a landing, a second round mislabelled, a green round that could not be brought in still offered to the lead, a digest that listed work already in a round); all are fixed and covered.
+
+Not done: a live project (CB-329). Builders pushing the shared branch themselves (CB-327) and the long gate in shares (CB-328) were considered and not built; the reasons are in the review.

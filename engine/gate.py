@@ -238,10 +238,16 @@ def judge_env(output: str, code: int | None, g: dict) -> dict:
     return {"failed": failed[:50], "env": env if env_only else [], "env_only": env_only}
 
 
-def run_gates(project: Path, only: str | None = None, workdir: Path | None = None) -> tuple[int, list[dict]]:
+def run_gates(project: Path, only: str | None = None, workdir: Path | None = None,
+              ids: list[str] | None = None, fail_fast: bool = False,
+              record_to: Path | None = None) -> tuple[int, list[dict]]:
     """Run and record the gates. With ``workdir`` (a clean copy of one
     commit) the commands run there and use that commit's own gate list, while
-    rows and logs still go to the project."""
+    rows and logs still go to the project. ``ids`` narrows the run to those
+    gates; ``fail_fast`` stops at the first red one (a merge round does not
+    spend two hours on the long gate after the short one already failed).
+    ``record_to`` takes the rows instead of the project's gate log: a merge
+    round keeps the checkout untouched until its result is in."""
     m = c.load_manifest(workdir) if workdir and (Path(workdir) / ".brain" / "project.json").is_file() \
         else c.load_manifest(project)
     cwd = Path(workdir) if workdir else project
@@ -250,6 +256,10 @@ def run_gates(project: Path, only: str | None = None, workdir: Path | None = Non
     for g in m.get("gates", []):
         if only and g.get("id") != only:
             continue
+        if ids is not None and g.get("id") not in ids:
+            continue
+        if fail_fast and worst:
+            break
         rec = {"gate": g.get("id"), "kind": g.get("kind"), "at": c.now_iso(), "session": c.session_id(),
                "commit": head_commit(cwd), "dirty": False if workdir else tree_dirty(project)}
         if workdir:
@@ -280,7 +290,7 @@ def run_gates(project: Path, only: str | None = None, workdir: Path | None = Non
                     rec["env_failures"] = j["env"]
             worst = worst or r["exit"]
         results.append(rec)
-        c.append_jsonl(gates_path(project), {k: v for k, v in rec.items() if not k.startswith("_")})
+        c.append_jsonl(record_to or gates_path(project), {k: v for k, v in rec.items() if not k.startswith("_")})
     return worst, results
 
 
@@ -428,7 +438,8 @@ def drop_worktree(project: Path, tmp: Path, w: Path, linked: list[str]) -> None:
 
 
 def run_on_clean_copy(project: Path, ref: str = "HEAD", only: str | None = None,
-                      keep: bool = False) -> tuple[int, list[dict], dict]:
+                      keep: bool = False, ids: list[str] | None = None,
+                      fail_fast: bool = False, record_to: Path | None = None) -> tuple[int, list[dict], dict]:
     """Run the gates on a detached worktree of ``ref``. Returns (worst,
     results, info); info["error"] is set when no copy could be made. Nothing
     is ever committed in the copy."""
@@ -447,7 +458,7 @@ def run_on_clean_copy(project: Path, ref: str = "HEAD", only: str | None = None,
         info["linked"], info["missing"] = link_carry(project, w, carry_paths(c.load_manifest(project), only))
         if keep:  # git's exclude file is shared with the project's own checkout: touch it only for a copy that stays
             exclude_links(w, info["linked"])
-        worst, results = run_gates(project, only, workdir=w)
+        worst, results = run_gates(project, only, workdir=w, ids=ids, fail_fast=fail_fast, record_to=record_to)
         return worst, results, info
     finally:
         if not keep or info.get("error"):

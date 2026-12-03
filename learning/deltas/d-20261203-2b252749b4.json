@@ -1,0 +1,306 @@
+{
+  "at": "2026-12-03T05:47:35Z",
+  "id": "d-20261203-2b252749b4",
+  "ops": [
+    {
+      "op": "ML_FOLD",
+      "records": [
+        {
+          "at": "2026-12-03T05:47:35Z",
+          "id": "f2d715a9a546a203",
+          "item": "lsn-always-research-every-way-build-best-one-700ca5",
+          "kind": "promotion",
+          "session": ""
+        }
+      ]
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "class": [
+          "software.streams"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "review:sha256-109c5198abab",
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-always-run-merge-round-brain-stream-trai-416e60",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Always run a merge round with brain stream train instead of merging builder branches by hand: wherever one chat merged for the others the queue formed there (the game: 33 hours and no build; Cursor removed its integrator role for the same reason).",
+        "trust": "observed",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "class": [
+          "software.streams"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "review:sha256-109c5198abab",
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-never-resolve-conflict-fix-failing-check-0e184c",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Never resolve a conflict or fix a failing check for another stream during a merge round: hold the item or send it back to the chat that owns it with the failing line, and land the rest.",
+        "trust": "observed",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "class": [
+          "software.streams"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "review:sha256-109c5198abab",
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-always-name-short-gates-merge-round-must-f5fe26",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Always name the short gates a merge round must pass in lane.gates when the full gate takes over an hour, and run the full gate on a clean copy before a release: a two-hour gate per round allows twelve rounds a day.",
+        "trust": "observed",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "class": [
+          "software.streams"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "review:sha256-109c5198abab",
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-always-give-integration-branch-chat-runs-830f6d",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Always give the integration branch to the chat that runs the merge rounds when a large project starts with a coordinator, and register the lead's own branch with --role lead: a new lead chat then changes nothing the builders merge from.",
+        "trust": "observed",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "class": [
+          "software.verification"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "review:sha256-051ad58f447a",
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-always-follow-unit-tests-multichat-comma-faa8d0",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Always follow unit tests of a multi-chat command with a hand run in separate clones through a real remote: the merge round's hand run found five faults that 16 passing tests in one repository had not.",
+        "trust": "observed",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "class": [
+          "software.streams"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "owner:turn@2026-12-03T05:19:14.853Z#001e0779822f",
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-always-research-every-way-build-best-one-700ca5",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Always research every way and build the best one when the owner points at an unsolved limit of the method, instead of leaving it as a ticket for a live trial.",
+        "trust": "owner-stated",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "memory/facts.jsonl",
+      "item": {
+        "class": [
+          "software.streams"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "fact-cursor-built-integrator-role-quality-con-22b2ca",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "recheck_days": 90,
+        "scope": "global",
+        "sessions": 1,
+        "source": "https://cursor.com/blog/scaling-agents",
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Cursor built an integrator role for quality control and conflict resolution across its coding agents and removed it because it created more bottlenecks than it solved (read 2026-12-03).",
+        "trust": "external",
+        "type": "fact",
+        "uses": 0,
+        "valid_from": "2026-12-03",
+        "verified_on": "2026-12-03"
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "memory/facts.jsonl",
+      "item": {
+        "class": [
+          "software.streams"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "fact-anthropic-parallelclaudes-compiler-proje-218faf",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "recheck_days": 90,
+        "scope": "global",
+        "sessions": 1,
+        "source": "https://www.anthropic.com/engineering/building-c-compiler",
+        "status": "candidate",
+        "supersedes": [],
+        "text": "In Anthropic's parallel-Claudes C compiler project each of 16 agents pulled, merged and pushed its own work with no orchestration agent, and a test pipeline with stricter enforcement was added near the end because new work kept breaking existing features (read 2026-12-03).",
+        "trust": "external",
+        "type": "fact",
+        "uses": 0,
+        "valid_from": "2026-12-03",
+        "verified_on": "2026-12-03"
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "memory/facts.jsonl",
+      "item": {
+        "class": [
+          "software.streams"
+        ],
+        "conflicts": [],
+        "created": "2026-12-03",
+        "evidence": [
+          "session:65941f90-d232-55f5-b8bf-2ca17d6bf3dd"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "fact-software-engineering-google-chapter-23-c-830cbf",
+        "importance": 2,
+        "last_used": "",
+        "projects": 0,
+        "provenance": "note:65941f90-d23",
+        "recheck_days": 90,
+        "scope": "global",
+        "sessions": 1,
+        "source": "https://abseil.io/resources/swe-book/html/ch23.html",
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Software Engineering at Google, chapter 23: a change that passes the fast presubmit tests has a 95%+ likelihood of passing the rest, so slow tests run after merge on batches and a tool finds the change that broke them (read 2026-12-03).",
+        "trust": "external",
+        "type": "fact",
+        "uses": 0,
+        "valid_from": "2026-12-03",
+        "verified_on": "2026-12-03"
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "learning/inbox/2026-12-03-65941f90-d232-55f5-b8bf-2ca17d6bf3dd-n5.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "id": "lsn-always-research-every-way-build-best-one-700ca5",
+      "op": "SET_STATUS",
+      "status": "active"
+    }
+  ]
+}
