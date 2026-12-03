@@ -1584,8 +1584,12 @@ def writer_problem(root: Path) -> str:
     and the owner cannot resolve a conflict from his phone."""
     import subprocess
     import os
-    managed = [p for p in c.sibling_dirs(root) if c.is_managed(p)]
-    if os.environ.get("BRAIN_PROJECT") or managed:
+    # BRAIN_PROJECT=none is the owner's "this chat is for the brain itself":
+    # the same word that puts ``detect`` in brain-only mode (audit 2026-12-03,
+    # a chat dedicated to the brain had a project beside it as its evidence).
+    named = os.environ.get("BRAIN_PROJECT") or ""
+    managed = [] if named in c.NO_PROJECT else [p for p in c.sibling_dirs(root) if c.is_managed(p)]
+    if (named and named not in c.NO_PROJECT) or managed:
         return ("a project is attached; working sessions only add inbox files, and consolidation runs in a "
                 "brain-only session (the weekly learning run, or \"Consolidate\" in a chat with only the brain)")
     try:
@@ -1791,6 +1795,8 @@ def register(sub) -> None:
 
     from . import outcomes  # lead-recorded outcomes of other sessions' items, and the run-record importer
     outcomes.add_parsers(s)
+    from . import harvest  # a project's own records (sessions, hires, gate runs) into the inbox
+    harvest.add_parsers(s)
 
     s.add_parser("status", help="what the brain has learned so far").set_defaults(func=cmd_status)
     p.set_defaults(func=cmd_status)

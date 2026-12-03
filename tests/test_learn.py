@@ -457,6 +457,14 @@ class SingleWriterTest(unittest.TestCase):
             (d / "proj" / ".brain").mkdir(parents=True)
             (d / "proj" / ".brain" / "project.json").write_text('{"contract": 1}')
             self.assertIn("a project is attached", learn.writer_problem(d / "brain"))
+            # A chat the owner dedicates to the brain says so with BRAIN_PROJECT=none,
+            # and the project beside it is then evidence, not an attached project.
+            import os
+            from unittest import mock
+            with mock.patch.dict(os.environ, {"BRAIN_PROJECT": "none"}):
+                self.assertIn("latest origin/main", learn.writer_problem(d / "brain"))
+            with mock.patch.dict(os.environ, {"BRAIN_PROJECT": str(d / "proj")}):
+                self.assertIn("a project is attached", learn.writer_problem(d / "brain"))
 
 
 class ApplyTest(BrainCase):
