@@ -127,6 +127,17 @@ class HygieneTests(unittest.TestCase):
         self.assertIn("open one", text)
         self.assertNotIn("finished one", text)
 
+    def test_checklist_stays_short_newest_first(self):
+        from engine import req
+        req.save(self.p, [{"id": f"R-{n:03d}", "quote": f"line {n}", "status": "open", "evidence": []}
+                          for n in range(1, 41)])
+        items = state.write_checklist(self.p)
+        text = (self.p / ".brain" / "CHECKLIST.md").read_text()
+        self.assertEqual(len(items), state.CHECKLIST_REQS + 1)
+        self.assertIn("R-040", items[0])
+        self.assertNotIn("R-001:", text)
+        self.assertIn("and 25 older open requirement(s)", text)
+
     def test_brain_records_are_pushed_and_nothing_else_in_the_brain(self):
         brain = self.ws / "Claude-Brain"
         bremote = self.ws / "brain-remote.git"

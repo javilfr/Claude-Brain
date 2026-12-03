@@ -131,13 +131,38 @@ def project_item_files(project: Path | None) -> list[Path]:
     return sorted((Path(project) / ".brain" / "memory").glob("*.jsonl"))
 
 
+def hand_written(raw: dict) -> dict | None:
+    """A project lesson as an item, whoever wrote the line. Chats without the
+    brain append to the project's lessons file by hand: on the first large
+    project 442 of 447 lines used ``lesson`` instead of ``text`` and none had
+    an id, so recall saw none of them. The words are what matter; a line
+    without any is skipped."""
+    if raw.get("text") and raw.get("id"):
+        return raw
+    text = " ".join(str(raw.get("text") or raw.get("lesson") or raw.get("body") or "").split())
+    if not text:
+        return None
+    out = {k: v for k, v in raw.items() if k not in ("lesson", "body")}
+    out["text"] = text
+    out.setdefault("id", "pl-" + c.sha256_text(text.lower())[:10])
+    out.setdefault("scope", "project")
+    if not isinstance(out.get("class"), list):
+        out["class"] = [str(out["class"])] if out.get("class") else []
+    return out
+
+
 def load_items(brain_root: Path | None = None, project: Path | None = None, include_inactive: bool = False) -> list[dict]:
     """All items with ``_file`` and ``_confidence`` added. Demoted and retired
     items are left out unless asked for."""
     out = []
     root = Path(brain_root or c.BRAIN_ROOT)
+    own = set(project_item_files(project))
     for f in brain_item_files(root) + project_item_files(project):
         for raw in c.read_jsonl(f):
+            if f in own:
+                raw = hand_written(raw)
+                if raw is None:
+                    continue
             it = normalise(raw)
             if not include_inactive and it["status"] in ("demoted", "retired"):
                 continue

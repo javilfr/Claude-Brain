@@ -54,6 +54,21 @@ class RecallTest(unittest.TestCase):
     def ids(self, query, **kw):
         return [x["id"] for x in r.recall(query, brain_root=self.root, **kw)]
 
+    def test_hand_written_project_lessons_are_found(self):
+        # Chats without the brain append lessons by hand: `lesson` instead of
+        # `text`, no id, no type. The words must still be recallable.
+        proj = Path(self.tmp.name) / "proj"
+        self.write(str(proj / ".brain" / "memory" / "lessons.jsonl"), [
+            {"at": "2026-11-20", "lesson": "Stage the shared checkout by naming paths, never with a sweep of everything."},
+            {"lesson": "   "},
+            {"note": "no words here"},
+        ])
+        self.write("memory/items.jsonl", [])
+        got = r.recall("stage the shared checkout paths", project=proj, brain_root=self.root)
+        self.assertEqual(len(got), 1)
+        self.assertTrue(got[0]["id"].startswith("pl-"))
+        self.assertIn("naming paths", got[0]["text"])
+
     def test_relevance_ordering_and_tags_count(self):
         self.write("memory/items.jsonl", [
             item("rule-release", "Release only on a green gate and check the live address afterwards.",
