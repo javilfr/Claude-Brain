@@ -4,4 +4,4 @@
 # command line, the self-test and the lint.
 MODULES = ["detect", "contract", "state", "req", "gate", "budget", "items", "recall", "route",
            "schedule", "repomap", "ledger", "learn", "guard", "mlearn", "radar", "evals", "hr", "timebox", "jobs", "lint", "doctor",
-           "streams"]
+           "streams", "needs", "decide"]

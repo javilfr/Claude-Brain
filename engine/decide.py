@@ -241,7 +241,10 @@ def cmd_decide(args) -> int:
         for r in rows[-max(1, args.list):]:
             print(one_line(r["text"]))
         if not rows:
-            print("no decisions recorded yet")
+            size = len(c.read_text(path(project)).encode())
+            print("no decisions recorded yet" if size < 600 else
+                  f"no row this command can read: the file holds {size // 1024} KB written by hand "
+                  "(left as it is; new decisions get ids from here on)")
         return 0
     decision = " ".join((args.decision or "").split())
     why, undo = " ".join((args.why or "").split()), " ".join((args.undo or "").split())
