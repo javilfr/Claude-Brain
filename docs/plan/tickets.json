@@ -573,6 +573,281 @@
       "est": 240,
       "accept": "python3 bin/brain jobs uses --min 1000 --strict && python3 -m unittest tests.test_jobs && python3 bin/brain doctor && python3 bin/brain lint",
       "status": "done"
+    },
+    {
+      "id": "CB-300",
+      "title": "learn harvest: take a project's own records into the brain",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 1",
+      "goal": "brain learn harvest reads session records, settled hires and gate runs from a project's .brain/ into the inbox, idempotently, dropping everything that names the project; consolidation works in a brain-only session beside a project folder.",
+      "deps": [],
+      "files": [
+        "engine/harvest.py",
+        "engine/learn.py",
+        "tests/test_harvest.py"
+      ],
+      "est": 90,
+      "accept": "python3 -m unittest tests.test_harvest tests.test_learn",
+      "status": "done"
+    },
+    {
+      "id": "CB-301",
+      "title": "HR: a hire is never an answer, the real model is recorded, close bounds its checks",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 3",
+      "goal": "hr hire --model/--effort; class answer maps to the family's work class; settle records the model in the transcript; close spends at most 10 minutes re-running checks; dry-run exploration no longer crashes.",
+      "deps": [],
+      "files": [
+        "engine/hr.py",
+        "tests/test_hr.py"
+      ],
+      "est": 90,
+      "accept": "python3 -m unittest tests.test_hr",
+      "status": "done"
+    },
+    {
+      "id": "CB-302",
+      "title": "Run records carry size and class",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 2",
+      "goal": "boot stores the request's size and class in the open-session marker; close and the repair of unclosed sessions record them.",
+      "deps": [],
+      "files": [
+        "engine/ledger.py",
+        "engine/detect.py",
+        "tests/test_ledger.py"
+      ],
+      "est": 45,
+      "accept": "python3 -m unittest tests.test_ledger",
+      "status": "done"
+    },
+    {
+      "id": "CB-303",
+      "title": "Boot says when the checkout is stale",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 5",
+      "goal": "boot warns when behind the remote branch, when the integration branch or the newest known branch holds a newer checkpoint, and when the checkpoint is days older than the work.",
+      "deps": [],
+      "files": [
+        "engine/fresh.py",
+        "engine/detect.py",
+        "tests/test_fresh.py"
+      ],
+      "est": 60,
+      "accept": "python3 -m unittest tests.test_fresh",
+      "status": "done"
+    },
+    {
+      "id": "CB-304",
+      "title": "Context meter and one handover mark",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 2",
+      "goal": "brain checkpoint prints the context weight past 200,000 tokens and what each further turn re-reads; method/efficiency.md holds the measured cost split and the one rule.",
+      "deps": [],
+      "files": [
+        "engine/fresh.py",
+        "engine/state.py",
+        "method/efficiency.md",
+        ".claude/skills/brain-handover/SKILL.md"
+      ],
+      "est": 45,
+      "accept": "python3 -m unittest tests.test_fresh",
+      "status": "done"
+    },
+    {
+      "id": "CB-305",
+      "title": "brain stream: parallel chats with a board derived from git",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 4",
+      "goal": "A registry of integration branch, cap and streams with owned paths; briefs with Progress; a board from git (accepted work waiting, ownership breaks, overlaps, stale streams, requests, patches); patch apply and refuse; boot line.",
+      "deps": [],
+      "files": [
+        "engine/streams.py",
+        "tests/test_streams.py",
+        "method/streams.md",
+        ".claude/skills/brain-streams/SKILL.md"
+      ],
+      "est": 120,
+      "accept": "python3 -m unittest tests.test_streams",
+      "status": "done"
+    },
+    {
+      "id": "CB-306",
+      "title": "Gate on a clean copy; release the commit that passed",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 7",
+      "goal": "brain gate --worktree [--commit] [--keep], gate --list, release --commit.",
+      "deps": [],
+      "files": [
+        "engine/gate.py",
+        "tests/test_gate_worktree.py"
+      ],
+      "est": 90,
+      "accept": "python3 -m unittest tests.test_gate_worktree",
+      "status": "done"
+    },
+    {
+      "id": "CB-307",
+      "title": "brain needs: the owner's list has a lifecycle",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 6",
+      "goal": "add at the top, a key retires the item it replaces, close with any of the words in use, tidy to an archive, stale report; open_needs reads all closing words.",
+      "deps": [],
+      "files": [
+        "engine/needs.py",
+        "engine/state.py",
+        "tests/test_needs.py"
+      ],
+      "est": 90,
+      "accept": "python3 -m unittest tests.test_needs",
+      "status": "done"
+    },
+    {
+      "id": "CB-308",
+      "title": "brain decide: decisions that cannot collide and can be tidied",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 6",
+      "goal": "ids continue across the archive and carry a session mark; owner rules are marked and listable; tidy moves old rows to an archive; hand-written rows are left alone.",
+      "deps": [],
+      "files": [
+        "engine/decide.py",
+        "tests/test_decide.py"
+      ],
+      "est": 60,
+      "accept": "python3 -m unittest tests.test_decide",
+      "status": "done"
+    },
+    {
+      "id": "CB-309",
+      "title": "Hand-written project lessons are recallable; the checklist stays short",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 1",
+      "goal": "recall reads lesson lines written without the brain's schema; the project stub gives a one-line format; CHECKLIST.md lists the 15 newest open requirements and a count.",
+      "deps": [],
+      "files": [
+        "engine/items.py",
+        "engine/state.py",
+        "contract/template/CLAUDE.stub.md",
+        "tests/test_recall.py",
+        "tests/test_hygiene.py"
+      ],
+      "est": 45,
+      "accept": "python3 -m unittest tests.test_recall tests.test_hygiene",
+      "status": "done"
+    },
+    {
+      "id": "CB-310",
+      "title": "What counts as evidence",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 7",
+      "goal": "method/quality.md: a check seen to fail first, on the platform that matters, on a clean copy, pictures opened, a returning complaint reopens the line.",
+      "deps": [],
+      "files": [
+        "method/quality.md"
+      ],
+      "est": 20,
+      "accept": "python3 bin/brain lint",
+      "status": "done"
+    },
+    {
+      "id": "CB-311",
+      "title": "Train on the first large project",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 1",
+      "goal": "Harvest its records, record its method lessons as notes with evidence, consolidate, and report before and after.",
+      "deps": [],
+      "files": [
+        "learning/",
+        "memory/items.jsonl",
+        "stats/"
+      ],
+      "est": 90,
+      "accept": "python3 bin/brain learn verify",
+      "status": "done"
+    },
+    {
+      "id": "CB-312",
+      "title": "Owner pages on the release branch",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 6",
+      "goal": "brain status --publish puts STATUS.md and NEEDS_YOU.md on the release branch at each checkpoint as a bookkeeping-only, never-forced commit, so what the owner opens on GitHub is current. Publishing to the release branch needs his standing yes once per project.",
+      "deps": [],
+      "files": [
+        "engine/state.py",
+        "tests/test_hygiene.py"
+      ],
+      "est": 90,
+      "accept": "python3 -m unittest tests.test_hygiene",
+      "status": "open"
+    },
+    {
+      "id": "CB-313",
+      "title": "Requirements that close",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 6",
+      "goal": "req reopen with a count of returns, a stale report (open lines nobody touched in N days), and intake that groups one long dictated message under a parent line instead of one open line per sentence.",
+      "deps": [],
+      "files": [
+        "engine/req.py",
+        "tests/test_req.py"
+      ],
+      "est": 120,
+      "accept": "python3 -m unittest tests.test_req",
+      "status": "open"
+    },
+    {
+      "id": "CB-314",
+      "title": "Usage governor",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 4",
+      "goal": "From the ledger: what the open chats spend per day against the plan's window, printed by stream board and boot before a limit is hit; a cap on chats tied to measured spend instead of a fixed four.",
+      "deps": [],
+      "files": [
+        "engine/streams.py",
+        "engine/ledger.py",
+        "tests/test_streams.py"
+      ],
+      "est": 120,
+      "accept": "python3 -m unittest tests.test_streams",
+      "status": "open"
+    },
+    {
+      "id": "CB-315",
+      "title": "File channel to a chat on the owner's machine",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 6",
+      "goal": "brain channel: a task file and a results file on the integration branch, with a heartbeat so a dead channel is reported at boot instead of being found days later.",
+      "deps": [],
+      "files": [
+        "engine/channel.py",
+        "tests/test_channel.py"
+      ],
+      "est": 120,
+      "accept": "python3 -m unittest tests.test_channel",
+      "status": "open"
+    },
+    {
+      "id": "CB-316",
+      "title": "Move the game project onto stream, needs and decide",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 8",
+      "goal": "Run from the project's own lead chat: stream init on its integration branch, needs tidy (15 old build items), decide --tidy, learn harvest again at the end. Not done from the audit chat, which must not touch active branches.",
+      "deps": [],
+      "files": [],
+      "est": 60,
+      "accept": "python3 bin/brain stream board --check",
+      "status": "live"
+    },
+    {
+      "id": "CB-317",
+      "title": "Cost across all chats of a project",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 2",
+      "goal": "Session records for chats that never closed through the brain: harvest reads transcripts' totals where a chat left them, and status shows the project total with what is missing.",
+      "deps": [],
+      "files": [
+        "engine/harvest.py",
+        "engine/ledger.py",
+        "tests/test_harvest.py"
+      ],
+      "est": 120,
+      "accept": "python3 -m unittest tests.test_harvest",
+      "status": "open"
+    },
+    {
+      "id": "CB-318",
+      "title": "Two run logs in one second share a file name",
+      "reason": "Audit of the first large project, docs/review/2026-12-03-catnip-audit.md section 8",
+      "goal": "brain run names its log by second and command hash; two runs of one command in the same second overwrite each other. Add a counter.",
+      "deps": [],
+      "files": [
+        "engine/common.py"
+      ],
+      "est": 20,
+      "accept": "python3 -m unittest tests.test_run",
+      "status": "open"
     }
   ],
   "live_checks": [

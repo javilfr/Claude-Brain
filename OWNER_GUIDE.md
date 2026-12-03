@@ -25,6 +25,8 @@ You only read files, click in a browser, or type in the chat. If a step ever has
 | **Hand over** | Everything saved and pushed, and one line to paste into a new chat. |
 | **What did you learn?** | A plain summary of what the brain learned in recent weeks, and how many real results each lesson rests on. |
 | **Go back** | Returns the project to its last release you accepted, with a new change rather than by erasing history. |
+| **Open another chat** / **Parallel chats** | Claude sets up a second chat that cannot collide with the first: its own branch, its own folders, and one line for you to paste into it. It tells you first what another chat costs. |
+| **Board** | With several chats running: what is waiting to be merged, what is stuck, and the one thing to do next. |
 | **Stop after this** | Finishes the current piece of work, saves, and summarises. |
 
 The phrases work in Spanish too ("Nuevo proyecto: …", "Continúa", "Estado"). Claude replies in the language you write in.
@@ -38,6 +40,12 @@ All are in your project repository on GitHub:
 - **.brain/DECISIONS.md**: one line per choice Claude made on your behalf. To reverse one, edit the line on GitHub and write **OVERTURNED** with what you want instead. The next chat applies it.
 
 In the brain repository, **learning/CHANGELOG.md** lists in plain words what the brain has learned (it appears after the first lesson is applied).
+
+## Several chats on one project
+
+You can run chats in parallel on one project. Each new chat must have **both** repositories selected, Claude-Brain and the project; a chat opened with the project alone works without the method and learns nothing. Paste the line the first chat gives you (it names the stream, for example "Stream B: read .brain/streams/B.md"). Four chats at once is the default limit; say a number to change it. Long chats are the main cost: when a chat tells you it is time to hand over, a fresh one is cheaper than continuing.
+
+When a chat starts on an old copy of the project it now says so in its first lines, with the branch where the newer work is.
 
 ## Answering questions
 

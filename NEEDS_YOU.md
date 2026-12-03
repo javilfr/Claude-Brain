@@ -64,3 +64,21 @@ RESOLVED: 2026-11-11 — you said the revert was a mistake. The branch was merge
 - **How:** github.com → **+** → **New repository** → name `job-search` → **Private** → leave everything else unticked → **Create repository**. Then reply "repo created" in the chat where the job search was built: it pushes everything there (profile, ranked list, matches, resume, research, the daily sweep). In a new chat instead, attach **javilfr/Claude-Brain** and **javilfr/job-search** and say "Set up my job search": the kit installs in one step, and the files that chat sent you can be dropped in.
 - **Meanwhile:** the brain's job-search capabilities are on `main` and work in any chat.
 
+## 10. Put the audited brain on `main` (one word in chat)
+
+- **Why:** every new chat starts from the brain's `main`. Until this work is there, the chats on your game keep the old brain: no warning when they start on an old copy, no board for parallel chats, helper costs guessed instead of measured.
+- **How:** reply **"merge the brain"** in this chat and I will do it. Or on github.com open **javilfr/Claude-Brain** → **Pull requests** → **New pull request** → base `main`, compare `claude/cool-volta-siz90z` → **Create pull request** → **Merge pull request** → **Confirm merge**.
+- **What to read first, if you want:** `docs/review/2026-12-03-catnip-audit.md` (the findings, with numbers) and the last section of `docs/BUILD_STATUS.md` (what was checked).
+- **Meanwhile:** everything is committed and pushed on the branch. Nothing on `main` and nothing on your game's branches was touched.
+
+## 11. Start new chats with both repositories (a habit, no clicks now)
+
+- **Why:** most chats on the game were opened with the game alone. They worked without the method, wrote their lessons in 25 different shapes, and nothing they did reached the brain. This was the largest single loss the audit found.
+- **How:** when you open a chat, select **Claude-Brain** and the project. When one chat gives you a line to paste into another, it now says this in the line.
+- **Meanwhile:** the brain can now collect a project's records afterwards (say **"harvest the project"** in a chat with both attached), so nothing more is lost, only delayed.
+
+## 12. Move the game onto the new tools (say "set up streams" in the game's lead chat, after item 10)
+
+- **Why:** your list in the game has 53 open items, 15 of them requests to try old builds; its decisions file is 171 KB; the tables of chats are kept by hand. The new commands tidy all three, and nothing is deleted.
+- **How:** after item 10, in the game's lead chat (with both repositories attached) say **"set up streams and tidy NEEDS_YOU"**.
+- **Meanwhile:** the game works as it does today.

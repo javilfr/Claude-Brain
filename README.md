@@ -13,7 +13,7 @@ If you are the owner, start with **[OWNER_GUIDE.md](OWNER_GUIDE.md)**: how to st
 | `.claude/skills/` | Ten skills loaded on demand: start, new, plan, build, verify, research, create, handover, learn, status |
 | `.claude/hooks/`, `.claude/settings.json`, `.claude-plugin/` | Optional hooks and a plugin manifest; hooks do not load in a two-repository cloud session, so nothing depends on them |
 | `bin/brain`, `engine/` | The command-line engine (Python standard library only) |
-| `method/` | Lifecycle, routing, efficiency, quality and model guidance, and `dod/` definitions of done, read on demand |
+| `method/` | Lifecycle, routing, efficiency, quality, model and parallel-chat (streams) guidance, and `dod/` definitions of done, read on demand |
 | `playbooks/` | Practice per family of work (`.jsonl` items, with generated `.md` views) |
 | `hr/` | The HR department's rack of 100 agent templates (`rack/*.jsonl`), their schema, and the guidelines for writing them. `brain hr hire` picks one for a task, sets the model, effort and token wage, and writes the helper's brief |
 | `contract/` | The versioned `.brain/` schema, project template and migrations |

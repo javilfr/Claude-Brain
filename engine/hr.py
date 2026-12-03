@@ -907,7 +907,8 @@ def report_lines(brain_root: Path | None = None) -> list[str]:
         h = hr_state({})
     rack = {t["id"]: t for t in load_rack(root)}
     lines = [f"rack: {len(rack)} templates · settled hires folded into learning: {h['settled']}"]
-    waiting = sum(1 for f in (root / "learning" / "inbox").glob("*.jsonl") for r in c.read_jsonl(f) if r.get("kind") == "hire")
+    from . import learn  # only hires not yet consolidated are waiting
+    waiting = sum(1 for f in learn.pending_inbox(root) for r in c.read_jsonl(f) if r.get("kind") == "hire")
     if waiting:
         lines.append(f"{waiting} settled hire(s) are recorded in the inbox and count once the next consolidation runs (say \"Consolidate\")")
     if not h["t"] and not h["settled"]:
