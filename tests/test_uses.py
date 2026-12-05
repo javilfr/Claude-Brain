@@ -58,6 +58,7 @@ class RealFile(unittest.TestCase):
     def test_finance_is_honest(self):
         fin = [r for r in self.rows if r["family"] == "finance"]
         self.assertGreaterEqual(len(fin), 45)
+        self.assertTrue(all(r["expected_route"]["family"] == "finance" for r in fin))
         # a finance kind may be "yes" only once its definition of done and checker exist and the row names them
         for r in fin:
             if r["ready"] == "yes":
@@ -72,7 +73,6 @@ class RealFile(unittest.TestCase):
         for x in log:
             self.assertTrue(x["reason"], x["id"])
             self.assertEqual(by[x["id"]]["ready"], x["new"]["ready"], x["id"])
-        self.assertTrue(all(r["expected_route"]["family"] == "finance" for r in fin))
 
     def test_cli_runs_and_reports(self):
         code, out = check.run(KINDS)
