@@ -282,7 +282,9 @@ def s_r9():
         if en:
             fail(f"{pg}: English words left: {en}")
     for pg in ("es/index.html", "es/menu.html", "es/about.html"):
-        if sum(1 for x in visible_words(pg) if x in ES_STOP) < 2:
+        # one function word is enough: a short, fully translated page can have only "y" (5 Dec,
+        # a correct translation failed at 2); untranslated text is caught by the English-word check above
+        if sum(1 for x in visible_words(pg) if x in ES_STOP) < 1:
             fail(f"{pg}: hardly any Spanish function words; is it translated?")
     for pg in EN:
         if sum(1 for x in visible_words(pg) if x in EN_STOP) < 1 and pg != "menu.html":

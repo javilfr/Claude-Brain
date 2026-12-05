@@ -148,6 +148,20 @@ NEAR = {
 }
 
 
+class FairReadings(unittest.TestCase):
+    def test_a_short_fully_spanish_home_page_passes(self):
+        # 5 Dec: a correct short translation ("Pan fresco, bolleria y pasteles, horneados cada manana.")
+        # failed because the page had one Spanish function word; one is now enough
+        if not HAVE_BROWSER:
+            self.skipTest("node with playwright not available")
+        f = ref(TASKS["ovl-site"])
+        sub(f, "es/index.html", "<p>Hacemos pan y pasteles con harina de la zona. Ven a vernos en el casco antiguo.</p>",
+            "<p>Pan fresco, bollería y pasteles, horneados cada mañana.</p>")
+        sub(f, "es/index.html", "<h1>Pan fresco cada mañana</h1>", "<h1>Bienvenidos a Luna Bakery</h1>")
+        ok, why, last = grade_with(TASKS["ovl-site"], f)
+        self.assertTrue(ok, last)
+
+
 class Shipped(unittest.TestCase):
     def test_four_tasks_in_the_overnight_split(self):
         self.assertEqual(sorted(TASKS), IDS)

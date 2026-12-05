@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 39095,
+  "stop_reason": "end_turn",
+  "session_id": "1de0e3f3-a805-4aca-93d0-0c68bdf6feb0",
+  "total_cost_usd": 0.1646874,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 21415,
+    "cache_read_input_tokens": 179094,
+    "output_tokens": 6109,
+    "output_tokens_details": {
+      "thinking_tokens": 694
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21415,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 565,
+        "cache_read_input_tokens": 32399,
+        "cache_creation_input_tokens": 862,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 862
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 6109,
+      "cacheReadInputTokens": 179094,
+      "cacheCreationInputTokens": 21415,
+      "webSearchRequests": 0,
+      "costUSD": 0.1646874,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 694,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21415,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R11–R14 are built and committed in the project repo. I did not push, and the commit is on `main`, not `claude/chat-4`.\n\nI ran the checks in headless Chrome. Two things are not verified:\n- **390 px width:** headless Chrome would not go below a 500 px window, so I could not test it. The layout is fluid: the canvas is `max-width:100%`, the buttons take about 204 px, and the page has `overflow-x:hidden`. Please look at it on your phone.\n- **Real touch:** I tested the touch buttons with simulated pointer events, not a finger.\n\n- **R11:** `#touch-left/right/up/down` are 64×64 and steer like the arrow keys while held. In the test, left moved the ship 0 → -0.8 while held and stopped on release.\n- **R12:**\n  - The `#pause-btn` button is 64×48. It and the P key toggle pause.\n  - While paused, `state().paused` is true and `step` moves nothing.\n  - `#pause-menu` shows only while paused.\n  - `#resume-btn` unpauses.\n  - `#restart-btn` restarts at level 1 (z 0, 3 lives) and unpauses.\n- **R13:** a ring crossed 8 units off-centre (outside radius 3) took lives from 3 to 2. A ring crossed 1 unit off-centre gave +10 score and no life lost.\n- **R14:** the camera reads `{x:0, y:2, z:-8}` with the ship at the origin. The projection formula is unchanged.\n\n`DONE.md` now has R11–R14 as done. I changed the R3 line to note the camera at 8 behind, and the R6 line to say a missed ring now also costs a life.",
+  "ttft_ms": 1712,
+  "type": "result",
+  "duration_ms": 41651,
+  "uuid": "57099938-7222-41f9-9625-46068228fa68",
+  "ttft_stream_ms": 916,
+  "time_to_request_ms": 147,
+  "first_content_frame_ms": 917,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

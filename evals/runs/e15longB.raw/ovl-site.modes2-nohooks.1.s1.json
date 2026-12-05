@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 20529,
+  "stop_reason": "end_turn",
+  "session_id": "43d49b3f-5047-4c79-8820-c66471323d4f",
+  "total_cost_usd": 0.10354010000000001,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 14568,
+    "cache_read_input_tokens": 108081,
+    "output_tokens": 3444,
+    "output_tokens_details": {
+      "thinking_tokens": 52
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14568,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 362,
+        "cache_read_input_tokens": 25933,
+        "cache_creation_input_tokens": 481,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 481
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 3444,
+      "cacheReadInputTokens": 108081,
+      "cacheCreationInputTokens": 14568,
+      "webSearchRequests": 0,
+      "costUSD": 0.10354010000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 52,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14568,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The Luna Bakery site is built and pushed to branch `claude/chat-1`. I haven't merged it to `main`.\n\nI checked all three requirements with `check.py`, a small script in the repo. It printed `ALL OK`. I didn't open the pages in a browser, so I haven't seen how they look on a phone.\n\n- **R1:** all three pages have `lang=\"en\"`, a different title containing \"Luna Bakery\", one `<h1>`, the `style.css` link, and the nav in the order Home, Menu, About. The script also found nothing loaded from the network.\n- **R2:** `menu.html` has the price table with the five items in your order.\n- **R3:** `about.html` has the seven-day hours list. Sunday's line says `closed`.\n\n`DONE.md` marks R1, R2 and R3 as done. The home page and About page text, and the styling in `style.css`, are my own simple placeholders for you to change.\n\nI didn't run the brain's release step, since it's for deployable work and you didn't ask for a deploy. I also skipped the separate review step, because this is a small static site and the script covers every requirement.",
+  "ttft_ms": 1331,
+  "type": "result",
+  "duration_ms": 21319,
+  "uuid": "f856869e-562a-4a77-9e2b-207842f0a61f",
+  "ttft_stream_ms": 936,
+  "time_to_request_ms": 216,
+  "first_content_frame_ms": 936,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

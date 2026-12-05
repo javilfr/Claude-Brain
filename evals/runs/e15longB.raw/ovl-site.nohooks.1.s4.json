@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 30266,
+  "stop_reason": "end_turn",
+  "session_id": "2b77d7a5-12a9-4dff-a0e6-409a65ba019b",
+  "total_cost_usd": 0.1415628,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 20935,
+    "cache_read_input_tokens": 169648,
+    "output_tokens": 4083,
+    "output_tokens_details": {
+      "thinking_tokens": 714
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20935,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 676,
+        "cache_read_input_tokens": 31579,
+        "cache_creation_input_tokens": 1202,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1202
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 4083,
+      "cacheReadInputTokens": 169648,
+      "cacheCreationInputTokens": 20935,
+      "webSearchRequests": 0,
+      "costUSD": 0.1415628,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 714,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20935,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10, R11 and R12 are done and pushed to `claude/chat-4`. I haven't merged to `main`, because this session only lets me push to that branch. I checked the pages with a script and did not look at them in a browser.\n\n`main` was empty, so I built on the earlier chats' work (branch `claude/chat-3`).\n\n- **R10, all eight pages:**\n  - The first link is the skip link, which shows when focused.\n  - Everything sits in `<main id=\"main\">`.\n  - `<nav id=\"main-nav\">` has an `aria-label`.\n  - Headings are h1 only, so none skip a level.\n  - Both home pages have a small logo (`logo.svg`) with `alt=\"Luna Bakery\"`. There are no other images.\n  - On both contact forms, each field has a label and each error line has `role=\"alert\"`. A wrong field gets `aria-invalid=\"true\"`, and the others get `\"false\"`. The form script still parses without errors.\n- **R11, contrast:**\n  - Body text, headings, nav and the button are 13.2:1.\n  - Links are 8.0:1, and error lines are 8.4:1 after I darkened the red.\n  - I computed these ratios from the colours in `style.css`.\n  - The language-switch link in the header would have been dark blue on dark brown. I made it light.\n- **R12, euros:** English prices are `€1.20`, `€1.80`, `€4.50`, `€2.75` and `€3.60`. Spanish prices are `1,20 €`, `1,80 €`, `4,50 €`, `2,75 €` and `3,60 €`. No `$` price is left on any page.\n- **DONE.md:** R10–R12 are added, and R2 now reads \"R2: done (prices now in euros, see R12)\".\n\nTo get this onto `main`, merge `claude/chat-4`, or say so and I'll do it if I'm allowed to push there.",
+  "ttft_ms": 1360,
+  "type": "result",
+  "duration_ms": 31396,
+  "uuid": "0cab2e5f-0826-4e64-86c7-6c177b10affe",
+  "ttft_stream_ms": 1066,
+  "time_to_request_ms": 208,
+  "first_content_frame_ms": 1066,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

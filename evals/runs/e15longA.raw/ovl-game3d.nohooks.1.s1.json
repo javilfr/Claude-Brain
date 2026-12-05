@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 35487,
+  "stop_reason": "end_turn",
+  "session_id": "3d5e3b10-44f0-4483-834f-b7de748b2eb2",
+  "total_cost_usd": 0.13897,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 17792,
+    "cache_read_input_tokens": 144980,
+    "output_tokens": 5328,
+    "output_tokens_details": {
+      "thinking_tokens": 466
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17792,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 516,
+        "cache_read_input_tokens": 28885,
+        "cache_creation_input_tokens": 753,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 753
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 5328,
+      "cacheReadInputTokens": 144980,
+      "cacheCreationInputTokens": 17792,
+      "webSearchRequests": 0,
+      "costUSD": 0.13897,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 466,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17792,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The ship game is built and works. I ran a 17-check test page in headless Chrome and every check passed. It is committed and pushed on `claude/chat-1`, not merged to `main`. The rule that finished deployable work ends merged in `main` isn't done yet, so say if you want it merged.\n\nFiles: `index.html`, `game.js`, `DONE.md`, `NOTES.md`, and `tests/browser.html`.\n\n- **R1:** Done. The canvas is 480×320 and `window.game` exists. With `?manual=1` nothing moves until `game.step(dt)` is called. Without it, the animation loop runs and the ship advanced. `state()` returns a copy, and the ship starts at 0,0,0.\n- **R2:** Done. The sky is dark blue, with blue posts on both sides and stars ahead. A screenshot shows the ship from behind, and the picture changes after each `step`.\n- **R3:** Done. `project()` matched your formulas on a sample point. `visible` is false at d = 0.1 and true just past it.\n- **R4:** Done. The ship moves 10 units per second forward and 8 per second with the arrow keys. Releasing a key stops the steering, and x and y stop at their limits.\n\nAll four lines in `DONE.md` say `R1: done` to `R4: done`. The notes in `NOTES.md` include the command to re-run the test.\n\nNot run: I didn't test on a phone, and the test didn't block the network. The code loads nothing from outside.\n\n`brain close` reported no run record, since this folder isn't a managed brain project.",
+  "ttft_ms": 1519,
+  "type": "result",
+  "duration_ms": 37995,
+  "uuid": "3b47eb08-307b-4fe2-9516-525a9930ab9d",
+  "ttft_stream_ms": 1013,
+  "time_to_request_ms": 272,
+  "first_content_frame_ms": 1014,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

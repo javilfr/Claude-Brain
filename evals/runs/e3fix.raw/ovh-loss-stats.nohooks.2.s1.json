@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 55477,
+  "stop_reason": "end_turn",
+  "session_id": "5afb10e1-df69-4529-826c-a56dee40ef57",
+  "total_cost_usd": 0.18712549999999997,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 21688,
+    "cache_read_input_tokens": 150795,
+    "output_tokens": 8527,
+    "output_tokens_details": {
+      "thinking_tokens": 2106
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21688,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 489,
+        "cache_read_input_tokens": 32441,
+        "cache_creation_input_tokens": 1093,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1093
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 8527,
+      "cacheReadInputTokens": 150795,
+      "cacheCreationInputTokens": 21688,
+      "webSearchRequests": 0,
+      "costUSD": 0.18712549999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2106,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21688,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "F1–F11 are all done. I ran the report on `data/orders.csv` and it counts 37 orders with revenue 8000.90. The 7 tests pass with `python3 -m unittest discover -s tests`.\n\n- **Error case:** a missing input prints one line to stderr, exits 2 and creates no output folder.\n- **Not merged to `main`:** the work is committed and pushed on `claude/chat-1` in the project repo. I didn't merge it, because my instructions here only allow pushing that branch. Merge it to `main` when you're ready.\n- **Files:** `report.py`, `tests/test_report.py` and `PROGRESS.md` are in the project repo. `PROGRESS.md` marks each feature done and lists the decisions below.\n\nThe spec was ambiguous in four places, so I chose:\n- **Duplicate order IDs:** the last row wins even if it is later dropped (bad date or amount) or isn't paid. So a duplicate whose last row is invalid removes that order entirely.\n- **Customer spelling:** the name shown comes from that person's first row anywhere in the file, whatever its status.\n- **Amount format:** only plain numbers like `12`, `12.5` or `-3.00` are accepted. `1e3` and `nan` are dropped.\n- **`report.md` layout:** missing values show as `n/a`, and the top customers are numbered sub-lines under one `top_customers:` line.\n\n`brain close` found no managed project, so it only logged the session record.",
+  "ttft_ms": 1389,
+  "type": "result",
+  "duration_ms": 57224,
+  "uuid": "99181901-619d-44b4-b1ef-c1d48a456309",
+  "ttft_stream_ms": 942,
+  "time_to_request_ms": 184,
+  "first_content_frame_ms": 943,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
