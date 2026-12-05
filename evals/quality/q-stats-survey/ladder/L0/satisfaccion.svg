@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" font-family="system-ui,sans-serif" font-size="13">
+<rect width="360" height="260" fill="#fff"/>
+<text x="10" y="20" font-weight="600" fill="#1f2937">Satisfacción media (1–5)</text>
+<text x="10" y="49" fill="#374151">Basic</text>
+<rect x="90" y="37" width="129.6" height="18" rx="3" fill="#2563eb"/>
+<text x="225.6" y="50" fill="#111827">3.36</text>
+<text x="10" y="79" fill="#374151">Premium</text>
+<rect x="90" y="67" width="151.9" height="18" rx="3" fill="#2563eb"/>
+<text x="247.9" y="80" fill="#111827">3.76</text>
+<line x1="10" x2="350" y1="90" y2="90" stroke="#e5e7eb"/>
+<text x="10" y="109" fill="#374151">18-29</text>
+<rect x="90" y="97" width="130.8" height="18" rx="3" fill="#64748b"/>
+<text x="226.8" y="110" fill="#111827">3.38</text>
+<text x="10" y="139" fill="#374151">30-44</text>
+<rect x="90" y="127" width="134.7" height="18" rx="3" fill="#64748b"/>
+<text x="230.7" y="140" fill="#111827">3.45</text>
+<text x="10" y="169" fill="#374151">45-64</text>
+<rect x="90" y="157" width="147.9" height="18" rx="3" fill="#64748b"/>
+<text x="243.9" y="170" fill="#111827">3.69</text>
+<text x="10" y="199" fill="#374151">65+</text>
+<rect x="90" y="187" width="129.6" height="18" rx="3" fill="#64748b"/>
+<text x="225.6" y="200" fill="#111827">3.36</text>
+<text x="10" y="229" fill="#374151">unknown</text>
+<rect x="90" y="217" width="137.5" height="18" rx="3" fill="#64748b"/>
+<text x="233.5" y="230" fill="#111827">3.50</text>
+</svg>

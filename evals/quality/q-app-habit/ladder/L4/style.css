@@ -1,0 +1,34 @@
+:root {
+  --bg: #f7faf9; --card: #ffffff; --text: #14201d; --muted: #4b5b57;
+  --accent: #0f766e; --accent-text: #ffffff; --line: #d5e0dd; --danger: #b42318;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text);
+  padding: env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 96px); }
+.top { padding: 20px 0 8px; }
+h1 { margin: 0; font-size: 28px; }
+.today { margin: 2px 0 0; color: var(--muted); text-transform: capitalize; }
+.add { display: flex; gap: 8px; margin: 12px 0; }
+.add input { flex: 1; min-width: 280px; min-height: 48px; padding: 0 14px; font: inherit; color: inherit; background: var(--card);
+  border: 1px solid var(--line); border-radius: 12px; }
+.add input:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button { font: inherit; cursor: pointer; touch-action: manipulation; }
+.primary { min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-text); font-weight: 600; }
+.error { color: var(--danger); margin: 0 0 8px; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.habit { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.check { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--accent); background: transparent; color: var(--accent-text); font-size: 24px; }
+.is-done .check { background: var(--accent); }
+.body { flex: 1; display: grid; gap: 2px; }
+.name { font-weight: 600; white-space: nowrap; }
+.stats { color: var(--muted); font-size: 15px; }
+.week { display: flex; gap: 4px; margin-top: 4px; }
+.week i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.week i.on { background: var(--accent); }
+.del { flex: none; width: 24px; height: 24px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font-size: 26px; }
+.empty { color: var(--muted); text-align: center; padding: 24px 0; }
+.toast { position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 16px); display: flex; align-items: center;
+  justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; background: var(--text); color: var(--bg); border-radius: 14px; }
+.toast button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: var(--bg); font-weight: 700; text-decoration: underline; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

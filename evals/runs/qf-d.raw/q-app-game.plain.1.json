@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 107909,
+  "stop_reason": "end_turn",
+  "session_id": "733901d7-b96f-4100-b17c-9e4996d28d17",
+  "total_cost_usd": 0.6058243999999999,
+  "usage": {
+    "input_tokens": 32,
+    "cache_creation_input_tokens": 34076,
+    "cache_read_input_tokens": 486442,
+    "output_tokens": 11790,
+    "output_tokens_details": {
+      "thinking_tokens": 1049
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 34076,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 829,
+        "cache_read_input_tokens": 45640,
+        "cache_creation_input_tokens": 166,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 166
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 11790,
+      "cacheReadInputTokens": 486442,
+      "cacheCreationInputTokens": 34076,
+      "webSearchRequests": 0,
+      "costUSD": 0.6058243999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1049,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 34076,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 19,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "He hecho el juego **Esquiva**. Es un único archivo, `index.html`, sin dependencias: se abre en el navegador del móvil y se juega. Lo he probado en un navegador sin interfaz simulando un móvil táctil (390×844). Una partida completa salió sin errores: los puntos suben, se choca, aparece el récord y la pausa funciona. No lo he probado en un teléfono real.\n\n**Cómo se juega**\n- La portada solo dice: «Arrastra el dedo para moverte y que no te toque nada» y «Toca para empezar».\n- La bolita sigue tu dedo en horizontal. Puedes arrastrar en cualquier parte de la pantalla, así el dedo no tapa la bolita.\n- Caen rocas cada vez más rápidas y más seguidas. Algunas, además, rebotan de lado a lado.\n- El choque perdona un poco: tienen que tocarte de verdad para que pierdas.\n\n**Lo que pediste**\n- **Puntuación** grande arriba a la izquierda, con el récord debajo.\n- **Récord** guardado en el propio teléfono. Al superarlo sale «¡Nuevo récord!».\n- **Pausa** con el botón de arriba a la derecha. Tocando la pantalla se sigue jugando. También se pausa sola si sales de la app, cambias de pestaña o llega una llamada.\n- **Reinicio** tocando la pantalla tras perder. Hay un margen de 0,7 s para no empezar otra partida sin querer.\n\n**Extras**\n- El teléfono vibra al chocar, si lo permite.\n- Se ve nítido en pantallas de alta resolución y se adapta al girar el móvil.\n- En ordenador se juega con el ratón o las flechas; P o Esc pausa.\n\n**Sin publicar:** el trabajo está guardado en la rama `claude/chat-1`, pero no se ha podido subir porque el repositorio no tiene ningún remoto configurado. Si me pasas la URL del repositorio, lo subo. Como el contenedor se borra al cerrar la sesión, hasta entonces el cambio solo existe aquí.\n\n**Para jugarlo en el móvil** hay que servirlo desde una web, por ejemplo GitHub Pages o Netlify. Abrirlo como archivo suelto en el teléfono puede funcionar, pero el récord no siempre se guarda así.",
+  "ttft_ms": 1936,
+  "type": "result",
+  "duration_ms": 156636,
+  "uuid": "927353fd-e2d8-480f-86e9-be2f835a67f7",
+  "ttft_stream_ms": 1124,
+  "time_to_request_ms": 204,
+  "first_content_frame_ms": 1126,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

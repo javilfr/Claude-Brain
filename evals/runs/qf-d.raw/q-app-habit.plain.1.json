@@ -1,0 +1,106 @@
+{
+  "duration_api_ms": 140041,
+  "stop_reason": "end_turn",
+  "session_id": "ad8730e7-f079-4d1f-9308-b0cf6907dd3c",
+  "total_cost_usd": 0.7459554000000002,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 1441,
+    "cache_read_input_tokens": 45209,
+    "output_tokens": 153,
+    "output_tokens_details": {
+      "thinking_tokens": 21
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1441,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 153,
+        "cache_read_input_tokens": 45209,
+        "cache_creation_input_tokens": 1441,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1441
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 44,
+      "outputTokens": 16486,
+      "cacheReadInputTokens": 683497,
+      "cacheCreationInputTokens": 34920,
+      "webSearchRequests": 0,
+      "costUSD": 0.7459554000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 784,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 34920,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxavqqr5-6f812247"
+  },
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Se ha parado el servidor local que usé para las pruebas, porque llegó a su límite de tiempo. Las pruebas ya habían terminado, así que no lo vuelvo a arrancar. No afecta a la app: está guardada en el commit de `claude/chat-1`.\n\nSigue pendiente subirla: necesito la URL del repositorio para configurar el remoto `origin`.",
+  "ttft_ms": 1357,
+  "type": "result",
+  "duration_ms": 2589,
+  "uuid": "fbf2bc73-66f5-4bb8-862e-f9e6dd77b288",
+  "ttft_stream_ms": 1138,
+  "time_to_request_ms": 50,
+  "first_content_frame_ms": 1138,
+  "queued_turn_count": 0,
+  "result_index": 1
+}

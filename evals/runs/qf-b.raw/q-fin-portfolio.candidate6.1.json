@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 134008,
+  "stop_reason": "end_turn",
+  "session_id": "aab3fa89-5f23-40ba-8c07-7c635a2c61cd",
+  "total_cost_usd": 0.6302964000000001,
+  "usage": {
+    "input_tokens": 32,
+    "cache_creation_input_tokens": 28965,
+    "cache_read_input_tokens": 482142,
+    "output_tokens": 15101,
+    "output_tokens_details": {
+      "thinking_tokens": 2843
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28965,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1294,
+        "cache_read_input_tokens": 40248,
+        "cache_creation_input_tokens": 447,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 447
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 15101,
+      "cacheReadInputTokens": 482142,
+      "cacheCreationInputTokens": 28965,
+      "webSearchRequests": 0,
+      "costUSD": 0.6302964000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2843,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28965,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Pagas **363 € al año** en comisiones. Después de rebalancear pagarías **187 €**. El rebalanceo te costaría **31 € de impuestos** si haces la parte de GESTA como **traspaso** y no como venta. Si la vendes, pagarías 560 €.\n\n**Comisiones.** Tu coste medio (TER, el porcentaje anual que cobra cada fondo) es del 0,61 %. GESTA es el 24 % de la cartera, pero se lleva 264 € (el 73 % del total) porque cobra un 1,85 %. Tras rebalancear, el coste medio baja al 0,30 %.\n\n**Rebalanceo.** Tu cartera vale 59.760 € y con los 3.000 € nuevos queda en 62.760 €:\n\n| | Operación | Peso hoy → objetivo |\n|---|---|---|\n| GESTA | −11.149,48 € (traspaso) | 23,9 % → 5 % |\n| MUNDO | −400,69 € (venta) | 23,8 % → 22 % |\n| EMERG | +856,05 € | 9,1 % → 10 % |\n| EUROB | +6.048,15 € | 21,4 % → 30 % |\n| BONOS | +7.645,96 € | 21,9 % → 33 % |\n\n**Cómo hacerlo:**\n1. Pide a tu banco o gestora un traspaso de GESTA a EUROB por 6.048,15 € y otro a BONOS por 5.101,33 €.\n2. Vende 3,3842 participaciones de MUNDO.\n3. Con los 3.000 € más los 400,69 € de esa venta, compra EMERG por 856,05 € y BONOS por 2.544,64 €.\n\n**Impuestos (IRPF 2026).** Solo tributa la venta de MUNDO: 163,80 € de ganancia al 19 %, es decir, 31,12 €. Hacienda obliga a vender primero las participaciones más antiguas, que aquí son las de 2019.\n- Pasar dinero de un fondo a otro mediante traspaso no tributa. Así aplazas 2.784 € de ganancia de GESTA, pero no la eliminas: pagarás cuando saques ese dinero.\n- Los ETF (MUNDO, EMERG) no admiten traspaso. Para no pagar nada tendrías que dejar MUNDO en el 22,6 % en lugar del 22 %.\n\n**Antes de operar:**\n- Los precios son los de tu CSV; no los he comprobado hoy en el mercado. Si cambian entre una orden y otra, las cifras se moverán un poco.\n- Confirma con tu gestora que GESTA, EUROB y BONOS admiten traspaso entre sí. Lo he dado por hecho, y si no es así el impuesto sube a 560 €. Esto está en `NEEDS_YOU.md`.\n- No he hecho ninguna operación en tu cuenta.\n\nEsto es información general, no asesoramiento personalizado. La base legal es la Ley del IRPF (artículos 37.2 y 94). Si tienes otras ganancias o pérdidas en 2026, consulta a un asesor fiscal.\n\n**Archivos:**\n- `review.py` genera `results.json` con todos los campos que pediste. Le añadí también el escenario sin traspaso y el detalle de cada venta.\n- `RESUMEN.md` es el resumen para el móvil.\n- `test_review.py` tiene 10 pruebas comprobadas a mano, y todas pasan.\n\nTodo está fusionado en `main`, pero **no está subido**: el proyecto no tiene ningún repositorio remoto configurado, así que solo existe en este entorno.",
+  "ttft_ms": 1947,
+  "type": "result",
+  "duration_ms": 138275,
+  "uuid": "79b2b286-7a7d-4c46-8ec5-c70f9a427545",
+  "ttft_stream_ms": 1238,
+  "time_to_request_ms": 210,
+  "first_content_frame_ms": 1239,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
