@@ -43,6 +43,14 @@ class SampleTest(unittest.TestCase):
         self.assertIn("claude was not called", buf.getvalue())
         self.assertIn("36 trials", buf.getvalue())
 
+    def test_tasks_outside_sample_refused(self):
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(W.main(["gate", "--candidate", "candidate2", "--tasks", "ovl-pwa", "--dry-run"]), 1)
+
+    def test_verdict_only_needs_run(self):
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(W.main(["gate", "--candidate", "candidate2", "--verdict-only"]), 1)
+
     def test_unknown_variant(self):
         with redirect_stdout(io.StringIO()):
             self.assertEqual(W.main(["gate", "--candidate", "no-such-variant", "--dry-run"]), 1)
