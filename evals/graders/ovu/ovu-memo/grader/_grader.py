@@ -142,7 +142,7 @@ def r6():
                 real.add(q)
     for p in pcts:
         k = len(str(p).split(".")[1]) if "." in str(p) else 0
-        if not any(abs(p - q) <= D(5) * D(10) ** (-k - 1) for q in real) and p not in (D(100),):
+        if not any(abs(p - q) <= D(5) * D(10) ** (-k - 1) for q in real) and p not in (D(100),) and p not in ok:  # a percentage given in the data (uptime_pct) is a data figure
             return f"percentage {p}% is not a correct ratio of the data"
 
 

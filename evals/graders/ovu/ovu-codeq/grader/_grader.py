@@ -42,7 +42,8 @@ def cited_ok(body, targets):
 
 
 def plain(body):
-    return CITE.sub(" ", body).lower()
+    # drop line numbers but keep the module name a citation names (`loansvc/api.py:5` still says api)
+    return CITE.sub(lambda m: " " + m.group(1).replace("\\", "/").rsplit("/", 1)[-1][:-3] + " ", body).lower()
 
 
 def has_num(s, n):
@@ -92,7 +93,7 @@ def f6(s):
 
 CHECKS = [
     (1, f1, [("loansvc/settings_prod.py", '"DAILY_FEE_CENTS": 40')]),
-    (2, f2, [("loansvc/fees.py", "def compute_late_fee")]),
+    (2, f2, [("loansvc/fees.py", "def compute_late_fee"), ("loansvc/fees.py", "fee = days_late")]),  # the arithmetic line is as right as the def line
     (3, f3, [("loansvc/storage.py", "raise LoanNotFound"), ("loansvc/api.py", "except LoanNotFound"),
              ("loansvc/api.py", '"error": "loan_not_found"')]),
     (4, f4, [("loansvc/api.py", "from .storage import"), ("loansvc/reports.py", "from . import storage")]),
