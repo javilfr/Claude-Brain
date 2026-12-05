@@ -64,7 +64,7 @@ BRAIN_DIR = "Claude-Brain"
 # Never copied into the full arm's brain: the held-out tasks with their reference
 # solutions, earlier runs, and this harness (a trial that could read the answers
 # would measure nothing).
-EXCLUDE_FROM_BRAIN = {"evals/tasks", "evals/runs", "evals/prereg", "evals/run_whole.py", "evals/WHOLE_BRAIN.md",
+EXCLUDE_FROM_BRAIN = {"evals/tasks", "evals/graders", "evals/runs", "evals/prereg", "evals/run_whole.py", "evals/WHOLE_BRAIN.md",
                       "tests/test_whole.py", ".claude/worktrees", ".claude/settings.local.json"}
 EXCLUDE_NAMES = {".git", "__pycache__"}
 # Claude Code ignores CLAUDE.md in folders laid out like a session scratchpad.
