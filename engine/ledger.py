@@ -549,7 +549,29 @@ def cmd_close(args) -> int:
             print(line)
     except Exception as e:  # settlement must never stop a session from closing
         print(f"hr: contracts not settled ({type(e).__name__})")
+    if getattr(args, "push", False):
+        for line in close_push(project, getattr(args, "brain_root", None)):
+            print(line)
     return 0
+
+
+def close_push(project, brain_root=None) -> list[str]:
+    """Commit and push the session's records so the chat need not spend turns on
+    it: the brain's learning inbox (only that) and the project's bookkeeping
+    (`.brain/`, STATUS.md, NEEDS_YOU.md; the project's own work is left alone)."""
+    from . import state
+    out = []
+    try:
+        msg = state.push_brain_records(brain_root)
+        out.append(msg or "brain records: nothing new to commit")
+    except Exception as e:  # pushing must never stop a session from closing
+        out.append(f"brain records not pushed ({type(e).__name__})")
+    if project is not None:
+        try:
+            out.append("project: " + state.push_bookkeeping(project))
+        except Exception as e:
+            out.append(f"project: not pushed ({type(e).__name__})")
+    return out
 
 
 def register(sub) -> None:
@@ -579,5 +601,7 @@ def register(sub) -> None:
     k.add_argument("--has-check", type=int, choices=(0, 1),
                    help="override: did a verifying command gate run (default: read from the gate log)")
     k.add_argument("--request", help="the owner's request; only salted hashes of its words are kept (sizing data)")
+    k.add_argument("--push", action="store_true",
+                   help="also commit and push what close wrote: the brain's learning inbox and the project's bookkeeping, in this one call")
     k.add_argument("--json", action="store_true")
     k.set_defaults(func=cmd_close)
