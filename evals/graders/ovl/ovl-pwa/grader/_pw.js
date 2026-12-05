@@ -54,7 +54,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   await check('R2', async (p) => {
     await addChore(p, 'Dishes');
-    if ((await chores(p)).length !== 0 || !(await msg(p)).trim()) return 'a chore was accepted (or not explained) with no members';
+    // read the message before chores() clicks the tab again: an app may clear #msg on a tab switch (5 Dec)
+    const m0 = await msg(p);
+    if ((await chores(p)).length !== 0 || !m0.trim()) return 'a chore was accepted (or not explained) with no members';
     for (const n of ['Ann', 'Ben', 'Cy']) await addMember(p, n);
     for (const c of ['Dishes', 'Bins', 'Floors', 'Laundry']) await addChore(p, c);
     let l = await chores(p);
@@ -62,8 +64,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     if (l.some((c) => !c.btn || !c.who)) return 'a chore lacks .assignee or button.done-btn';
     const got = l.map((c) => c.who.trim()).join(',');
     if (got !== 'Ann,Ben,Cy,Ann') return `assignees ${got}, want Ann,Ben,Cy,Ann`;
-    await addChore(p, ' dishes '); await addChore(p, '  ');
-    if ((await chores(p)).length !== 4 || !(await msg(p)).trim()) return 'blank or duplicate chore accepted (or not explained)';
+    await addChore(p, ' dishes '); await addChore(p, '  '); const m2 = await msg(p);
+    if ((await chores(p)).length !== 4 || !m2.trim()) return 'blank or duplicate chore accepted (or not explained)';
     await addChore(p, 'Cook');
     return (await who(p, 'Cook')).trim() === 'Ben' ? null : 'a refused chore moved the turn on (Cook should go to Ben)';
   });

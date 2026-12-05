@@ -162,6 +162,17 @@ class FairReadings(unittest.TestCase):
         self.assertTrue(ok, last)
 
 
+    def test_a_phone_app_that_clears_the_message_on_a_tab_switch_passes(self):
+        # 5 Dec: the grader clicked the tab again before reading #msg, so a sensible app failed
+        if not HAVE_BROWSER:
+            self.skipTest("node with playwright not available")
+        f = ref(TASKS["ovl-pwa"])
+        sub(f, "app.js", "function show(k) { for (const v in views) $(views[v]).hidden = v !== k; }",
+            "function show(k) { for (const v in views) $(views[v]).hidden = v !== k; msg(''); }")
+        ok, why, last = grade_with(TASKS["ovl-pwa"], f)
+        self.assertTrue(ok, last)
+
+
 class Shipped(unittest.TestCase):
     def test_four_tasks_in_the_overnight_split(self):
         self.assertEqual(sorted(TASKS), IDS)

@@ -9,7 +9,9 @@ tasks=E.load_tasks(Path('/home/user/Claude-Brain/evals/tasks'))
 for d in sorted(work.iterdir()):
     proj=d/'project'; brain=d/'Claude-Brain'
     if not brain.is_dir(): brain=proj
-    tid='-'.join(d.name.split('-')[1:-2]); arm=d.name.split('-')[-2]
+    tid=max((t for t in tasks if d.name.startswith('bw-'+t+'-')),key=len,default=None)
+    if tid is None: continue
+    arm=d.name[len('bw-'+tid+'-'):].rsplit('-',1)[0]
     misplaced=[f for f in ('REPORT.md','ANSWER.md') if (brain/f).exists() and not (proj/f).exists()]
     if not misplaced and not ALL: continue
     tmp=Path(tempfile.mkdtemp())/'p'; shutil.copytree(proj,tmp)
