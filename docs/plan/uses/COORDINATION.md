@@ -22,7 +22,7 @@ Integration branch: `claude/ovn-integration` (from `claude/zen-heisenberg-dcu68j
 | W16 quick cost | claude/ovn-w16-quickcost | done (0ef2ff9); merged in scratch with W14 round 5, brief edit dropped (suite pending) | 08:48 | test_variants OK | — |
 | W17 regression gate | claude/ovn-w17-gate | merged, pushed | 08:43 | gate dry run $6.45 / 7.7 min (target <$8, <25 min); test_gate 13 OK; full suite 898 OK | 7eaaa62, 71a469d |
 | W18 v2 confirmation trials | claude/ovn-w18-trials | added 08:15; data only; merge when it reports | 08:15 | — | — |
-| W19 gate on candidate4 | claude/ovn-w19-gate4 | W17's session; merge when it reports done | 08:50 | acceptance: run files parse; grader change has a regression test; test_gate + test_variants OK | — |
+| W19 gate on candidate4 | claude/ovn-w19-gate4 | done (710e8d0); merged in scratch on W14+W16 (suite pending) | 09:00 | 58 run rows parse; no grader change; test_gate+test_variants 49 OK | — |
 
 ## Log
 Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead when W1 and W4 are both merged (W10 starts then).
@@ -45,3 +45,4 @@ Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead w
 - 08:43 W17 full suite on integration: 898 tests OK (skipped=1), 1458 s. Later commit 71a469d is an inbox note only. Pushed.
 - 08:48 W14 round 5 + W16 merged in scratch: RESULTS.md (two section 10s; W14's became 11) and tests/test_variants.py (both classes kept) conflicts; W16's own-brief edit reverted to the issued brief. Targeted tests 89 OK; full suite running. New branch claude/ovn-w19-gate4 seen; not mine until the lead says.
 - 08:50 Lead: W19 (gate run files on candidate4 vs full, grader fixes) is mine once done. claude/ovn-m1 is the lead's own; not merged by the coordinator.
+- 09:00 W19 acceptance green; merged in scratch on top of W14+W16 (RESULTS.md blank-line conflict, took the lead's text). Full suite running. Verdict (W19): candidate4 lost owner-fit through a secret leak in save_request.py.
