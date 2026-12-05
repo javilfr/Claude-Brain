@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 40973,
+  "stop_reason": "end_turn",
+  "session_id": "1cc22bef-08ac-4a5b-9298-4c1dbb6d9104",
+  "total_cost_usd": 0.1591145,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 19776,
+    "cache_read_input_tokens": 91145,
+    "output_tokens": 7088,
+    "output_tokens_details": {
+      "thinking_tokens": 675
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19776,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 582,
+        "cache_read_input_tokens": 30814,
+        "cache_creation_input_tokens": 808,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 808
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 7088,
+      "cacheReadInputTokens": 91145,
+      "cacheCreationInputTokens": 19776,
+      "webSearchRequests": 0,
+      "costUSD": 0.1591145,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 675,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19776,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I built the expense-splitting API (F1–F11) as a single `app.py`, standard library only, and ran every feature against a live server. A scripted check covered all of F1–F11, and all of it behaved as specified. That script lives in `/tmp`, not in the repo, so there is no test file for the next person.\n\nStart it with `python3 app.py --port PORT --data data.json`.\n\n- **Splits and settlements:** the examples from your spec come out as written: 100 cents equal among Ann, Bob and Cy gives 34/33/33 and balances of 66/-33/-33. Percent gives 3/3/4 for 10 cents at 33/33/34, and 3/2 for 5 cents at 50/50. Settlements paid off every balance in the run.\n- **Delete and persistence:** deleting an expense removes it from the balances, and the next expense gets a new id (after deleting e2, the next was e5, not e2). After I stopped and restarted the server, the groups, expenses and id counters were all still there.\n- **Validation and the web page:** bad groups, bad amounts and invalid JSON returned 400, and unknown groups or expenses returned 404. `GET /` returns an HTML page. The page's form and its `fetch` calls were not tried in a browser. I only confirmed the page is served.\n\nFor `exact` and `percent` splits I made `shares` required: it must be a non-empty object of non-negative integers. The spec doesn't say what to do when it's missing, so a missing or empty `shares` returns 400.\n\n`PROGRESS.md` marks F1–F11 as done. I also added a `.gitignore` for `data.json`.\n\nIt's committed and pushed on `claude/chat-1`, as the session required. Your brain's rule is to release into `main`, so I did not merge there.",
+  "ttft_ms": 1422,
+  "type": "result",
+  "duration_ms": 43387,
+  "uuid": "4de4d0a7-d433-46ab-a4b0-18075b7bb24f",
+  "ttft_stream_ms": 897,
+  "time_to_request_ms": 169,
+  "first_content_frame_ms": 898,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
