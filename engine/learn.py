@@ -1259,10 +1259,11 @@ def build_consolidation(brain_root: Path | None = None, min_sessions: int = 2) -
             if op:
                 take([op], label)
         elif kind == "correction" and rec["id"] in good_ids and isinstance(rec.get("item"), str):
-            ops = [{"op": "INC_HARMFUL", "id": rec["item"], "n": 1, "session": str(rec.get("session", "")),
+            fix = [{"op": "INC_HARMFUL", "id": rec["item"], "n": 1, "session": str(rec.get("session", "")),
                     "evidence": list(rec["evidence"])}]
-            ops += _correction_rewrite(ws, rec, at)
-            take(ops, label)
+            # Not "ops": that name is the delta's own list, which take() appends to.
+            fix += _correction_rewrite(ws, rec, at)
+            take(fix, label)
         elif kind == "note":
             note_ops, err = _note_ops(ws, rec, at, pairs, models.get(str(rec.get("session", "")), ""), ids)
             if err:
