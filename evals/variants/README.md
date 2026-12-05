@@ -20,3 +20,5 @@ Each folder is laid over a full copy of the brain by `evals/run_whole.py --varia
 | modes2-req | E3d | modes2 plus a UserPromptSubmit hook that saves each message to the project's `.brain/REQUESTS.md` and the wip branch before Claude acts |
 | candidate | E19 | lean + the research variant's procedure + the request-saving hook: tonight's winners in one brain, the v1 recommendation |
 | candidate-nohooks | E19 | candidate as the owner gets it today in two-repository chats: no hooks |
+| candidate2 | E19b | candidate with every mode of `docs/plan/uses/MODES.md` in one short table (long procedures in on-demand skills, new `brain-data` and `brain-finance`) and a secret rule that never writes a pasted key back, not even in a reply or export line |
+| candidate2-nohooks | E19b | candidate2 without `.claude/settings.json` (the owner's two-repository chats) |
