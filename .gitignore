@@ -5,3 +5,6 @@ __pycache__/
 *.sqlite
 .DS_Store
 learning/radar/checks.json
+
+# helper agents work in their own temporary copies here
+.claude/worktrees/
