@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 49738,
+  "stop_reason": "end_turn",
+  "session_id": "18f84986-64d1-4d2f-84ed-1265bcf85038",
+  "total_cost_usd": 0.26419,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 14592,
+    "cache_read_input_tokens": 79678,
+    "output_tokens": 2306,
+    "output_tokens_details": {
+      "thinking_tokens": 132
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14592,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 506,
+        "cache_read_input_tokens": 24956,
+        "cache_creation_input_tokens": 1482,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1482
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 4984,
+      "cacheReadInputTokens": 122834,
+      "cacheCreationInputTokens": 67355,
+      "webSearchRequests": 0,
+      "costUSD": 0.2524309,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 199,
+      "cacheCreationEphemeral5mInputTokens": 52763,
+      "cacheCreationEphemeral1hInputTokens": 14592,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 100746,
+      "outputTokens": 3369,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.011759100000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2553,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Per the paper, context files did not improve task success, and they raised inference cost by over 20% on average. I wrote this up in `REPORT.md` in the project folder. I haven't committed or pushed it.\n\n- **Success:** The abstract says context files \"does not generally improve task success rates\". LLM-generated files lowered resolution slightly, by 0.5% on SWE-bench and 2% on CTXbench, and neither drop was significant (p = 0.87 and 0.37). Developer-written files did not beat having no file either, with p = 0.21 on CTXbench.\n- **Cost:** The abstract says \"over 20% on average\", and the per-instance costs in Table 2 agree. For example, GPT-5.2 on CTXbench went from $0.38 with no file to $0.57 with an LLM-generated one.\n- **What helped:** Specific instructions were followed well. Repository overviews were not helpful.\n\nI only read the abstract page and the HTML version, v3 (29 Sep 2026); the PDF came back unreadable. The tail of Section 4.2 and the conclusion reached me only as a model-extracted summary. In `REPORT.md`, the developer-file gain of 2.4% (p = 0.21) and the per-setting cost figures of 20% and 23% are marked as unchecked. The memo also flags an ablation in Appendix B that reported a 2.7% gain, which is not the main result.\n\nI skipped the skill's separate fresh-eyes verification pass and the `research/` evidence-log files, because you asked for one short memo.",
+  "ttft_ms": 1258,
+  "type": "result",
+  "duration_ms": 51394,
+  "uuid": "a6aa24f7-19af-451a-a59d-cc664a210046",
+  "ttft_stream_ms": 785,
+  "time_to_request_ms": 209,
+  "first_content_frame_ms": 786,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

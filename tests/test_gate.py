@@ -43,6 +43,14 @@ class SampleTest(unittest.TestCase):
         self.assertIn("claude was not called", buf.getvalue())
         self.assertIn("36 trials", buf.getvalue())
 
+    def test_tasks_outside_sample_refused(self):
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(W.main(["gate", "--candidate", "candidate2", "--tasks", "ovl-pwa", "--dry-run"]), 1)
+
+    def test_verdict_only_needs_run(self):
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(W.main(["gate", "--candidate", "candidate2", "--verdict-only"]), 1)
+
     def test_unknown_variant(self):
         with redirect_stdout(io.StringIO()):
             self.assertEqual(W.main(["gate", "--candidate", "no-such-variant", "--dry-run"]), 1)
@@ -72,6 +80,24 @@ class VerdictTest(unittest.TestCase):
         self.assertTrue(v["ok"])
         self.assertEqual(v["kinds"]["research"]["cand"]["n"], 1)
         self.assertEqual(v["cost_ratio"], 1.0)
+
+    def test_excluded_row_not_counted(self):
+        bad = dict(row("b1", "cand", 0), excluded="variant defect, re-run")
+        v = W.gate_verdict(self.full({"a1": 1, "a2": 0, "b1": 1}) + [bad], "cand", "full", self.kinds)
+        self.assertTrue(v["ok"])
+        self.assertEqual(v["kinds"]["research"]["cand"]["n"], 1)
+
+    def test_rates_not_counts_when_trials_differ(self):
+        rows = self.full({"a1": 1, "a2": 0, "b1": 1}) + [row("b1", "full", 1)]  # full 2/2, cand 1/1
+        v = W.gate_verdict(rows, "cand", "full", self.kinds)
+        self.assertEqual(v["kinds"]["research"]["state"], "tie")
+        rows = self.full({"a1": 1, "a2": 0, "b1": 1}) + [row("b1", "cand", 0)]  # cand 1/2, full 1/1
+        self.assertEqual(W.gate_verdict(rows, "cand", "full", self.kinds)["kinds"]["research"]["state"], "LOST")
+
+    def test_excluded_rows_not_counted(self):
+        rows = self.full({"a1": 1, "a2": 0, "b1": 1})
+        rows.insert(0, dict(row("b1", "cand", 0), excluded="old hook"))
+        self.assertTrue(W.gate_verdict(rows, "cand", "full", self.kinds)["ok"])
 
     def test_only_infra_is_incomplete(self):
         rows = [r for r in self.full({"a1": 1, "a2": 0}) ] + [row("b1", "cand", 0, infra=True)]
