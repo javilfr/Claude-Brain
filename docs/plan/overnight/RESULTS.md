@@ -196,3 +196,9 @@ Four chats per project, container lost between each, `--cloud`, Opus medium, 1 t
 | **Total** | 3/4 projects, 45/55 requirements, $1.60 per project | **4/4, 55/55**, $3.26 per project |
 
 Opus plain keeps more of its work than Sonnet plain (3/4 vs 3/8 projects), but it lost the statistics project's scripts in all three rounds (Sonnet twice, Opus once) and claimed two of the lost requirements done. The brain finished everything, at about twice plain's cost on Opus (×2.0; ×1.6 on Sonnet). Cost is the brain's weak point on long projects: the extra turns are orientation and checks in every chat (72 vs 46 turns on the PWA). Build item: cut per-chat orientation (boot prints the next feature and the smoke-check result, so the model need not rediscover them).
+
+## 10. Per-chat orientation cost (W14, e23, 08:00 UTC)
+
+Diagnosis and trial: `docs/plan/overnight/ORIENT_COST.md`. On Sonnet, boot's new continue block (`brain boot --restore`) cut orientation from 3.0 to 2.4 calls per continue chat, but cost and turns fell only 7% (target 25%); requirements held once the chat still reads `.brain/DECISIONS.md` (skipping it lost R6 in 3 of 6 statistics runs).
+
+**Harness note.** Until the commit that adds `NODE_PATH` and `PLAYWRIGHT_BROWSERS_PATH` to `ENV_KEEP` in `evals/run_whole.py`, every trial ran without the browser setup a real cloud chat has, so every visual chat in every arm (plain and brain alike) paid 2–5 extra calls finding playwright and chromium. Runs before that commit (e15–e25) are comparable with each other but overstate check cost; runs after it are not directly comparable with them on cost or turns.

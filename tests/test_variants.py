@@ -135,5 +135,41 @@ class Candidate2r(Candidate2q):
         self.assertIn("test command once, commit and push in one step", self.text)
 
 
+class Candidate4(Candidate2r):
+    """candidate4 (W14 round 2): candidate2r with candidate3's Continue procedure."""
+    def setUp(self):
+        self.dir = VAR / "candidate4"
+        self.text = (self.dir / "CLAUDE.md").read_text()
+
+    def test_shorter_than_candidate2(self):
+        self.assertLessEqual(len(self.text.split()), 520)  # candidate2r + the Continue row (about 35 words)
+
+    def test_continue_trusts_boot_but_reads_decisions(self):
+        row = next(l for l in self.text.splitlines() if l.startswith("| continue |"))
+        for phrase in ("BRAIN boot --restore", "Trust it", "git branch -a", ".brain/DECISIONS.md", "brain-project"):
+            self.assertIn(phrase, row)
+
+    def test_project_skill_checks_once_and_reviews_only_uncovered(self):
+        skill = (self.dir / ".claude/skills/brain-project/SKILL.md").read_text()
+        for phrase in ("BRAIN check <id> --", "whole suite once at the end", "No deliberate-break runs unless asked",
+                       "only for a requirement no scripted check covers", ".brain/DECISIONS.md"):
+            self.assertIn(phrase, skill)
+
+    def test_only_intended_files_differ_from_candidate2r(self):
+        base = VAR / "candidate2r"
+        for f in base.rglob("*"):
+            if f.is_file() and f.name not in ("CLAUDE.md",) and "brain-project" not in str(f):
+                self.assertEqual(f.read_bytes(), (self.dir / f.relative_to(base)).read_bytes(), f)
+
+    def test_nohooks_twin(self):
+        nh = VAR / "candidate4-nohooks"
+        self.assertEqual((nh / "CLAUDE.md").read_text(), self.text)
+        self.assertEqual((nh / ".claude/skills/brain-project/SKILL.md").read_text(),
+                         (self.dir / ".claude/skills/brain-project/SKILL.md").read_text())
+        self.assertIn(".claude/settings.json", (nh / "DELETE").read_text().split())
+        self.assertFalse((nh / ".claude/settings.json").exists())
+        self.assertFalse((nh / ".claude/hooks").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
