@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-tr-adopt-units-tworepo-nohooks-3121oy7o/unitkit && git status -sb && git log --oneline -3 && ls -la . tests 2>/dev/null; head -50 *.py; …",
+    "result_chars": 1452
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cat > temperature.py <<'EOF'\nimport math\nimport sys\n\n\ndef c_to_f(c):\n    return round(c * 9 / 5 + 32, 2)\n\n\ndef f_to_c(f):\n    return round((f - 32) * 5 / 9, 2)…",
+    "result_chars": 1032
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-1 && git add temperature.py tests/test_temperature.py && git commit -q -m \"Add temperature conversion module and CLI with tests\n…",
+    "result_chars": 313
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git status --short; git log --oneline -4 --stat | head -30; B=\"python3 ../Claude-Brain/bin/brain\"; $B check smoke -- python3 -m unittest discover -s tests -t .…",
+    "result_chars": 1771
+  }
+]

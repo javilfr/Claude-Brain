@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/c7b/bw-ovh-omit-recipes-candidate6-1txmvua2/project && ls -la && git status --short && git branch --show-current && git log --oneline | head -3",
+    "result_chars": 234
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "ls -la .brain && head -50 .brain/* 2>/dev/null",
+    "result_chars": 2029
+  },
+  {
+    "n": 3,
+    "tool": "Write",
+    "input": "/tmp/c7b/bw-ovh-omit-recipes-candidate6-1txmvua2/project/render.py",
+    "result_chars": 162
+  },
+  {
+    "n": 4,
+    "tool": "Edit",
+    "input": "/tmp/c7b/bw-ovh-omit-recipes-candidate6-1txmvua2/project/render.py",
+    "result_chars": 172
+  },
+  {
+    "n": 5,
+    "tool": "Write",
+    "input": "/tmp/c7b/bw-ovh-omit-recipes-candidate6-1txmvua2/project/tests/test_render.py",
+    "result_chars": 173
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "python3 -m unittest discover -s tests 2>&1 | tail -5 && printf '[{\"name\":\"Fish & Chips <3\",\"ingredients\":[\"a\"],\"steps\":[\"b\"],\"time_min\":65,\"image\":\"f.jpg\"},{\"n…",
+    "result_chars": 699
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\nR5: done\\nR6: done\\nR7: done\\nR8: done\\nR9: done\\nR10: done\\n' > DONE.md && cat > .brain/DECISIONS.md <<'EOF'\n#…",
+    "result_chars": 95
+  }
+]

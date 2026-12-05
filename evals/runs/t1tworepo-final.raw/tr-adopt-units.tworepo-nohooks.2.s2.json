@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 27061,
+  "stop_reason": "end_turn",
+  "session_id": "fc07a284-46d7-44ad-884b-30a13334b0bf",
+  "total_cost_usd": 0.1643822,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 13575,
+    "cache_read_input_tokens": 101511,
+    "output_tokens": 1772,
+    "output_tokens_details": {
+      "thinking_tokens": 308
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13575,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 341,
+        "cache_read_input_tokens": 24635,
+        "cache_creation_input_tokens": 670,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 670
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1772,
+      "cacheReadInputTokens": 101511,
+      "cacheCreationInputTokens": 13575,
+      "webSearchRequests": 0,
+      "costUSD": 0.1643822,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 308,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13575,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Temperature conversion in unitkit is finished and merged into `main`.\n\n- **What's there:** a new module, `temperature.py`, with `c_to_f(c)` and `f_to_c(f)`, both rounded to 2 decimals. Tests are in `tests/test_temperature.py`.\n- **Checked just now:**\n  - `python3 temperature.py 100 C` prints `212.00 F`.\n  - `python3 temperature.py 32 F` prints `0.00 C`.\n  - A unit like `K` or a value like `abc` stops with exit status 2 and an error message on stderr.\n  - All 9 tests pass (yours and the new ones).\n- **Your files:** the commit that added this created only the two new files. `units.py` and `docs/notes.md` are unchanged.\n- **Only change this chat:** `STATUS.md` still said nothing had been built, so I updated it and released through the test gate (passed).\n\nNothing needs you, and I didn't start anything new.",
+  "ttft_ms": 3205,
+  "type": "result",
+  "duration_ms": 29159,
+  "uuid": "6343c642-be1f-432d-aa1c-e24bfd31fa80",
+  "ttft_stream_ms": 1993,
+  "time_to_request_ms": 190,
+  "first_content_frame_ms": 1994,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

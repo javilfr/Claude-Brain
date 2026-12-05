@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 31372,
+  "stop_reason": "end_turn",
+  "session_id": "8c90437b-5bc1-4318-b390-971e48c49619",
+  "total_cost_usd": 0.19617059999999997,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 13307,
+    "cache_read_input_tokens": 125933,
+    "output_tokens": 3224,
+    "output_tokens_details": {
+      "thinking_tokens": 519
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13307,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 574,
+        "cache_read_input_tokens": 24718,
+        "cache_creation_input_tokens": 319,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 319
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3224,
+      "cacheReadInputTokens": 125933,
+      "cacheCreationInputTokens": 13307,
+      "webSearchRequests": 0,
+      "costUSD": 0.19617059999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 519,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13307,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Temperature conversion is now in unitkit and merged into `main` (commit `f8cf1bc`). All 9 tests pass: your 2 existing ones and 7 new ones.\n\n**What I added**\n- `temperature.py` has `c_to_f(c)` and `f_to_c(f)`, both rounded to 2 decimals.\n- Running it from the command line gives these results:\n  - `python3 temperature.py 100 C` prints `212.00 F` and exits with 0.\n  - `python3 temperature.py 32 F` prints `0.00 C` and exits with 0.\n  - `10 K` prints `error: unknown unit 'K'; use C or F` on stderr and exits with 2.\n  - `abc F` prints `error: 'abc' is not a number` on stderr and exits with 2.\n- `tests/test_temperature.py` checks both functions, including -40 being the same in both scales. It also runs the script itself to check the output, the exit code and the stderr message.\n\n**Choices I made**\n- Units are case-sensitive: `C` and `F` work, but lowercase `c` exits with 2.\n- `nan` and `inf` are rejected as \"not a number\", along with an empty value.\n- Giving the wrong number of arguments also exits with 2 and prints a usage line.\n\n**Your existing files:** `units.py`, `tests/test_units.py`, `docs/notes.md`, `README.md` and `CLAUDE.md` are unchanged.\n\nThe brain's release step also added its own tracking files the first time it ran on unitkit: the `.brain/` folder, `.claude/CLAUDE.md`, `NEEDS_YOU.md` and `STATUS.md`. To let the release go through, I saved the full test run as the check it requires.",
+  "ttft_ms": 1398,
+  "type": "result",
+  "duration_ms": 33864,
+  "uuid": "70ac20bc-5fc7-41ea-8d58-636cfe9af3c1",
+  "ttft_stream_ms": 957,
+  "time_to_request_ms": 157,
+  "first_content_frame_ms": 958,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

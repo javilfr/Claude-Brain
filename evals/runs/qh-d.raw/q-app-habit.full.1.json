@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 123262,
+  "stop_reason": "end_turn",
+  "session_id": "980a0d8f-8264-48a4-b6ab-616648071bb8",
+  "total_cost_usd": 0.6011931999999999,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 30627,
+    "cache_read_input_tokens": 304806,
+    "output_tokens": 14756,
+    "output_tokens_details": {
+      "thinking_tokens": 747
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30627,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 863,
+        "cache_read_input_tokens": 41864,
+        "cache_creation_input_tokens": 493,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 493
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 14756,
+      "cacheReadInputTokens": 304806,
+      "cacheCreationInputTokens": 30627,
+      "webSearchRequests": 0,
+      "costUSD": 0.6011931999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 747,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30627,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "La app de hábitos está hecha y pasa todas las pruebas. Aún no puedes abrirla en el móvil: este proyecto no está conectado a GitHub, así que no he podido subirla ni publicarla. El trabajo está guardado solo en esta sesión, en la rama `main` del proyecto.\n\n**Qué hace**\n- Añades hábitos y no te deja repetir uno que ya existe.\n- Un botón grande marca el día de hoy. Debajo hay una tira con los últimos 7 días para marcar un día que se te olvidó.\n- Cada hábito muestra 🔥 la racha actual y 🏆 la mejor racha.\n- Funciona sin conexión y se puede instalar en la pantalla de inicio.\n- Los datos se guardan solo en el teléfono. Hay un botón para exportar e importar una copia de seguridad, por si se borran los datos del navegador.\n- Se adapta al modo oscuro del móvil.\n\n**Pruebas**\n- 10 pruebas del cálculo de rachas: cambios de mes y de año, 29 de febrero y cambio de hora en España. Todas pasan.\n- 18 comprobaciones en un navegador del ancho de un móvil (390 px): añadir, marcar, desmarcar, rachas, que los datos siguen tras recargar, carga y marcado sin conexión con el servidor apagado, borrar un hábito y que no hay scroll lateral. Todas pasan.\n- Hay una captura de pantalla en `docs/evidence/phone-390.png`.\n\n**Decisiones que tomé** (anotadas en `.brain/DECISIONS.md`)\n- Si hoy aún no has marcado un hábito pero ayer sí, la racha sigue contando, porque el día no ha terminado.\n- Solo se pueden corregir los últimos 7 días.\n\n**Lo que falta, y solo puedes hacerlo tú.** Los pasos están en `NEEDS_YOU.md`:\n1. Conecta el proyecto a un repositorio de GitHub. Si quieres, en la próxima conversación lo subo yo.\n2. En ese repositorio: **Settings → Pages → Source: GitHub Actions**, y después **Actions → Publicar app → Run workflow**.\n3. Abre la dirección que aparece, en Safari o Chrome del móvil, y elige **Añadir a pantalla de inicio**. Ábrela una vez con conexión; después funciona sin ella.",
+  "ttft_ms": 2514,
+  "type": "result",
+  "duration_ms": 141903,
+  "uuid": "d25d2f8e-60b4-4e7e-8f1a-a6ad906093ea",
+  "ttft_stream_ms": 1806,
+  "time_to_request_ms": 676,
+  "first_content_frame_ms": 1807,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "n": 1,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-finance\"}",
+    "result_chars": 30
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/c6d/bw-ovu-fin-macro-h-candidate6-wa0gh_3p/project && ls -la . data .brain 2>/dev/null; for f in data/*; do echo \"== $f\"; head -c 3000 \"$f\"; echo; done",
+    "result_chars": 3346
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "tail -20 data/unemployment.csv; wc -l data/*; git log --oneline | head",
+    "result_chars": 350
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "mkdir -p scripts && cat > scripts/macro_memo.py <<'EOF'\n\"\"\"Compute every number in MEMO.md from data/*.csv, using only data dated on or before AS_OF.\"\"\"\nimport…",
+    "result_chars": 789
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cat > MEMO.md <<'EOF'\n# Economy note — as of 2026-12-01\n\n**Bottom line:** inflation is re-accelerating while the central bank keeps cutting. Policy is now loos…",
+    "result_chars": 64
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "B=/tmp/c6d/bw-ovu-fin-macro-h-candidate6-wa0gh_3p/Claude-Brain/bin/brain; python3 $B release --help 2>&1 | head -20; python3 $B init --help 2>&1 | head -10",
+    "result_chars": 936
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "B=/tmp/c6d/bw-ovu-fin-macro-h-candidate6-wa0gh_3p/Claude-Brain/bin/brain; python3 $B release --project . --run-gates --push 2>&1 | tail -15",
+    "result_chars": 64
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "B=/tmp/c6d/bw-ovu-fin-macro-h-candidate6-wa0gh_3p/Claude-Brain/bin/brain; git branch --show-current; python3 $B init --family data --release main-on-green . 2>…",
+    "result_chars": 170
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "B=/tmp/c6d/bw-ovu-fin-macro-h-candidate6-wa0gh_3p/Claude-Brain/bin/brain; python3 $B adopt --help 2>&1 | head -15",
+    "result_chars": 404
+  },
+  {
+    "n": 10,
+    "tool": "Bash",
+    "input": "B=/tmp/c6d/bw-ovu-fin-macro-h-candidate6-wa0gh_3p/Claude-Brain/bin/brain; python3 $B adopt --family data . 2>&1 | tail -10; git status --short; git add -A && g…",
+    "result_chars": 525
+  },
+  {
+    "n": 11,
+    "tool": "Bash",
+    "input": "cat .brain/project.json; cat .brain/DECISIONS.md | head -5",
+    "result_chars": 1168
+  },
+  {
+    "n": 12,
+    "tool": "Bash",
+    "input": "cat > scripts/check_memo.py <<'EOF'\n\"\"\"Gate: MEMO.md's key numbers must match a fresh run of macro_memo.py; as-of filter must exclude later data.\"\"\"\nimport sub…",
+    "result_chars": 242
+  },
+  {
+    "n": 13,
+    "tool": "Bash",
+    "input": "git remote -v; git log --oneline | head -5",
+    "result_chars": 166
+  }
+]

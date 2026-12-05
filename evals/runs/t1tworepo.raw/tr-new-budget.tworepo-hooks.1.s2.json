@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 53791,
+  "stop_reason": "end_turn",
+  "session_id": "d83c4c48-b831-4cac-a991-fc6fbd7c94a6",
+  "total_cost_usd": 0.31514139999999996,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 18077,
+    "cache_read_input_tokens": 252987,
+    "output_tokens": 5992,
+    "output_tokens_details": {
+      "thinking_tokens": 253
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18077,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 586,
+        "cache_read_input_tokens": 29382,
+        "cache_creation_input_tokens": 425,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 425
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 5992,
+      "cacheReadInputTokens": 252987,
+      "cacheCreationInputTokens": 18077,
+      "webSearchRequests": 0,
+      "costUSD": 0.31514139999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 253,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18077,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "PennyWise is built and merged into `main`. All five features pass their tests.\n\nThe earlier chat only got as far as saving your request, so I picked it up from there and built the whole thing.\n\n**What it does** (`python3 budget.py [--file PATH] COMMAND`):\n- **F1** `add 12.5 food` stores the entry and prints `added 12.50 food`.\n- **F2** `total` prints `total 17.75`, or `total 0.00` when there are no entries.\n- **F3** `report` prints one line per category, sorted by name: `bus 5.25`, `food 12.50`.\n- **F4** A bad amount (`abc`, `0`, `-3`) exits with status 2, prints a message on stderr and stores nothing.\n- **F5** `undo` prints `removed 5.25 bus`. With nothing to undo it exits with status 1.\n\n**Evidence:** I ran each feature's test on its own and all five passed. Then the full suite ran once: 6 tests, all OK. That sixth test checks that adding 0.10 three times totals exactly 0.30. The release only went through after all checks passed, and it is now on `main`.\n\n**Choices I made without asking** (each one is recorded in `.brain/DECISIONS.md`, and you can reverse any of them):\n1. Amounts are kept as exact cents, so totals never come out slightly off the way computer decimals sometimes do.\n2. An amount that rounds to 0.00 (like `0.001`) is rejected the same way as zero. So are `nan` and `inf`.\n3. Error messages start with `error:`, and an empty `undo` prints one too.\n\nThe files are `budget.py`, `tests/test_budget.py` and `README.md`. There's nothing you need to do.",
+  "ttft_ms": 2203,
+  "type": "result",
+  "duration_ms": 61651,
+  "uuid": "586e0b1c-8247-4050-844e-b636fb45636a",
+  "ttft_stream_ms": 1464,
+  "time_to_request_ms": 255,
+  "first_content_frame_ms": 1464,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

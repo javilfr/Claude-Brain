@@ -1,0 +1,32 @@
+[
+  {
+    "id": "horario",
+    "description": "Horario visible arriba, con aviso de abierto/cerrado ahora en hora de Sevilla y el día de hoy resaltado",
+    "check": "node tests/horario.test.js + tests/pagina.test.js",
+    "passes": true
+  },
+  {
+    "id": "llegar",
+    "description": "Dirección y botones a Google Maps y Apple Mapas a un toque",
+    "check": "tests/pagina.test.js",
+    "passes": true
+  },
+  {
+    "id": "llamar-encargar",
+    "description": "Llamar y WhatsApp visibles en la primera pantalla y en barra fija; sección de encargos con 48 h",
+    "check": "tests/pagina.test.js",
+    "passes": true
+  },
+  {
+    "id": "movil",
+    "description": "Una sola página a 390 px sin scroll lateral, no en blanco, fotos cargadas, sin errores JS",
+    "check": "tests/pagina.test.js",
+    "passes": true
+  },
+  {
+    "id": "contenido",
+    "description": "Todo lo del brief: qué somos, productos con precio, email, Instagram, fotos de fotos/",
+    "check": "tests/pagina.test.js",
+    "passes": true
+  }
+]

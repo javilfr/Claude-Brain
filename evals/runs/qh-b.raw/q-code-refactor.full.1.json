@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 112379,
+  "stop_reason": "end_turn",
+  "session_id": "5ad85aa8-4090-4164-bb7d-2743783c33ae",
+  "total_cost_usd": 0.539311,
+  "usage": {
+    "input_tokens": 28,
+    "cache_creation_input_tokens": 25300,
+    "cache_read_input_tokens": 412195,
+    "output_tokens": 12718,
+    "output_tokens_details": {
+      "thinking_tokens": 1921
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25300,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 959,
+        "cache_read_input_tokens": 36552,
+        "cache_creation_input_tokens": 478,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 478
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 28,
+      "outputTokens": 12718,
+      "cacheReadInputTokens": 412195,
+      "cacheCreationInputTokens": 25300,
+      "webSearchRequests": 0,
+      "costUSD": 0.539311,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1921,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25300,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "He ordenado `pricing.py` y añadido `quote()` con los códigos de descuento. `calc` y `calc_b2b` siguen dando exactamente los mismos resultados que antes. Los 27 tests pasan y está todo integrado en `main`.\n\n**Cómo sé que no se rompen `calc` y `calc_b2b`:** guardé una copia congelada del fichero antiguo (`legacy_pricing_reference.py`). Un test compara las dos versiones con 5.000 pedidos aleatorios y con los casos límite (49,99 / 50 / 100 €, países en minúscula, con y sin NIF). Coinciden al céntimo en todos, también la variable `pricing.last`. Por eso mantuve a propósito su cálculo con floats: si lo paso a decimales exactos, algunas facturas antiguas cambiarían en un céntimo.\n\n**Qué ha cambiado:**\n- Los tipos de IVA, los umbrales, el envío y los códigos están en un solo sitio al principio del fichero, y los usan tanto la función nueva como las antiguas. El código repetido entre `calc` y `calc_b2b` ya no existe.\n- `quote()` cumple todas las reglas de FEATURE.md. Hay tests para cada una: precios como número o texto (19.99 exacto), `SAVE10`, `SAVE20` con su mínimo de 80 €, `FLAT5` sin bajar de 0, quedarse con el mayor entre el código y el descuento por volumen, mayúsculas y espacios, inversión del sujeto pasivo, redondeo comercial y entradas inválidas.\n\n**Decisiones que tomé** (anotadas en `.brain/DECISIONS.md`):\n- `quote()` redondea cada parte a céntimos. Así el total siempre es subtotal − descuento + envío + IVA, sin un céntimo de diferencia.\n- Por eso `quote()` y `calc()` pueden diferir en un céntimo para el mismo pedido.\n- `calc()` sigue sin reconocer el país en minúscula (\"es\" da IVA 0 %), igual que antes. Solo `quote()` acepta \"es\" o \" ES \".\n- Un NIF que solo tiene espacios cuenta como vacío, es decir, como particular.\n- `SAVE20` en un pedido vacío da error, porque no llega a 80 €.\n\n**Pendiente:** el proyecto no tiene repositorio remoto configurado, así que no se ha podido subir a ningún sitio. Está integrado en `main` solo en esta copia local. La herramienta de publicación del brain se negó a hacerlo justamente porque no encontró el remoto.",
+  "ttft_ms": 2900,
+  "type": "result",
+  "duration_ms": 116691,
+  "uuid": "ae392a21-8f77-435b-b925-4eb8bbd47712",
+  "ttft_stream_ms": 1776,
+  "time_to_request_ms": 849,
+  "first_content_frame_ms": 1778,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

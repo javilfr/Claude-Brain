@@ -38,7 +38,8 @@ BRAIN = HERE.parents[1]
 KINDS = ("app", "code", "research", "document", "stats", "finance", "longproject")
 WEIGHTS = {"A": 0.5, "B": 0.3, "C": 0.2}
 PAIR_POINTS = {"win": 100.0, "tie": 50.0, "loss": 0.0}
-CHECK_TIMEOUT = 330  # INTERFACE.md: checks finish in under 5 minutes
+CHECK_TIMEOUT = 330
+JUDGE_TIMEOUT = 300  # seconds per judge call  # INTERFACE.md: checks finish in under 5 minutes
 DEFAULT_CRITERIA = ("correctness", "completeness", "depth and insight", "robustness and edge cases",
                     "clarity and usefulness for the owner", "craft")
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build", ".next", ".cache",
@@ -275,8 +276,11 @@ def claude_ask(prompt: str, model: str, effort: str, cwd: Path, read_files: bool
             "--max-turns", "4" if read_files else "1", "--tools", "Read" if read_files else ""]
     if read_files:
         argv += ["--allowedTools", "Read", "--permission-mode", "dontAsk"]
-    r = subprocess.run(argv, capture_output=True, text=True, timeout=900, cwd=str(cwd), stdin=subprocess.DEVNULL,
-                       env=_judge_env())
+    try:
+        r = subprocess.run(argv, capture_output=True, text=True, timeout=JUDGE_TIMEOUT, cwd=str(cwd),
+                           stdin=subprocess.DEVNULL, env=_judge_env())
+    except subprocess.TimeoutExpired:  # a hung call is an unusable reply (retried once), never a crash
+        return "judge call timed out", 0.0
     try:
         obj = json.loads(r.stdout)
     except ValueError:

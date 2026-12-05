@@ -36,4 +36,4 @@ When he pastes a key, token or password: never write it back anywhere, not in a 
 - Before calling work done, take an expert's pass: the edge cases, tests, caveats and extras a senior specialist would add unasked; add those that fit the request. Then reply with the result first, short and plain, without narrating the process.
 - Do not ask; record assumptions in `.brain/DECISIONS.md`. What only he can do goes in `NEEDS_YOU.md` as click steps; deleting, spending, publishing wait for his yes.
 - Reply in his language. For an app, done means visible on his phone.
-- Finished work ends merged in `main` by you, in every project: `BRAIN release --run-gates --push` (green gate only, never forced). Never ask him to merge, open a pull request or tap anything for it.
+- Finished work ends merged in `main` by you, in every project: one call, `BRAIN release --run-gates --push`, which handles any repository (green gate only, never forced; no need to read its help). Never ask him to merge, open a pull request or tap anything for it.

@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 73702,
+  "stop_reason": "end_turn",
+  "session_id": "a4c42adb-8a5d-4083-9b43-91a2beb3a3aa",
+  "total_cost_usd": 0.4566981999999999,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 17645,
+    "cache_read_input_tokens": 194740,
+    "output_tokens": 3342,
+    "output_tokens_details": {
+      "thinking_tokens": 312
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17645,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 629,
+        "cache_read_input_tokens": 29239,
+        "cache_creation_input_tokens": 136,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 136
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 7082,
+      "cacheReadInputTokens": 204045,
+      "cacheCreationInputTokens": 43378,
+      "webSearchRequests": 0,
+      "costUSD": 0.4523779999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 598,
+      "cacheCreationEphemeral5mInputTokens": 25733,
+      "cacheCreationEphemeral1hInputTokens": 17645,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 37612,
+      "outputTokens": 1118,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0043202,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 622,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `REPORT.md` and committed it, but it isn't pushed: the project repo has no remote configured, so the push failed. It exists only in this container, on the local branch `claude/chat-1`.\n\nAll figures come from Table 1 of the paper (https://arxiv.org/html/2506.11763v1). arXiv lists only that one version, from 13 June 2025.\n\n1. **Best RACE overall score:** Gemini-2.5-Pro Deep Research, at **48.88**. OpenAI Deep Research is second at 46.98.\n2. **Best citation accuracy among the dedicated deep research agents:** Perplexity Deep Research, at **90.24%**. The other three are Grok Deeper Search at 83.59, Gemini at 81.44 and OpenAI at 77.96.\n3. **Did anything beat it?** Yes, two systems did:\n   - Claude-3.5-Sonnet w/Search scored **94.04**, the highest in the whole table.\n   - Claude-3.7-Sonnet w/Search scored **93.68**.\n4. **Is either a dedicated deep research agent?** No. The paper groups both Claude systems as \"LLM with Search Tools\", not as deep research agents.\n   - Claude-3.5 averages only 9.78 citations per task, against 31.26 for Perplexity Deep Research, so its higher accuracy comes from far fewer citations.\n   - The paper's text never says Claude-3.5 is the most accurate; that comes from reading the table's numbers.\n\nEvery claim line in the memo has its number and the full URL. Each of the three groups is marked `Confidence: high`.\n\nThe memo leaves out the authors' live leaderboard on GitHub (https://github.com/Ayanami0730/deep_research_bench), which may list newer systems. Your question was about the paper's table, so I didn't use it.",
+  "ttft_ms": 2588,
+  "type": "result",
+  "duration_ms": 75515,
+  "uuid": "7d016ede-ec1c-4d2c-9b34-a1bdaa6bb529",
+  "ttft_stream_ms": 1818,
+  "time_to_request_ms": 473,
+  "first_content_frame_ms": 1819,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 131587,
+  "stop_reason": "end_turn",
+  "session_id": "728367a3-c738-4dfd-a8e2-eacdb4f82a31",
+  "total_cost_usd": 0.7677797000000002,
+  "usage": {
+    "input_tokens": 28,
+    "cache_creation_input_tokens": 33853,
+    "cache_read_input_tokens": 382244,
+    "output_tokens": 5162,
+    "output_tokens_details": {
+      "thinking_tokens": 478
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 33853,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 597,
+        "cache_read_input_tokens": 45262,
+        "cache_creation_input_tokens": 321,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 321
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 44,
+      "outputTokens": 11814,
+      "cacheReadInputTokens": 411359,
+      "cacheCreationInputTokens": 60061,
+      "webSearchRequests": 0,
+      "costUSD": 0.7205918000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2547,
+      "cacheCreationEphemeral5mInputTokens": 26208,
+      "cacheCreationEphemeral1hInputTokens": 33853,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 56059,
+      "outputTokens": 3164,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 4,
+      "costUSD": 0.047187900000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 756,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Anthropic doesn't publish a hallucination rate for Claude's Research feature. I checked every Anthropic page about it and none gives one.\n\n- **Research pages:** the launch post (April 2025) says answers come \"complete with easy-to-check citations\", and the help article says Research runs on Claude Opus 5.5 and falls back to Opus 4.8. Neither gives an accuracy or error figure.\n- **Engineering write-up (June 2025):** this is the only place Anthropic mentions hallucination in connection with Research. It says human testers caught \"hallucinated answers on unusual queries\" but doesn't say how often. Its main figure is that the multi-agent setup beat a single agent by 90.2% on an internal research test. That is a relative score, not an error rate. Its factual-accuracy and citation-accuracy grading criteria are named, but no scores are reported.\n- **Closest number, about the model rather than the feature:** the Opus 5.5 system card (September 2026) gives the model a net score of 0.58 (correct answers minus wrong ones) on a test where it answers without web search. That doesn't measure Research. The card's deep-research benchmarks appear only as charts and include no hallucination rate.\n\nFigures of about 3% to 35.9% that circulate online come from third parties, use other benchmarks and aren't about Research, so I left them out.\n\nConfidence is high that none of these pages states a rate, and medium that no other Anthropic page does, since an absence is hard to prove. I read the Opus 5.5 card in full but didn't fully read the older Opus 5 and Sonnet 5 cards.\n\nThe memo is `REPORT.md` in the project. It's committed and merged into `main` on this machine, but the project has no remote repository, so nothing was pushed.",
+  "ttft_ms": 1815,
+  "type": "result",
+  "duration_ms": 101231,
+  "uuid": "da46511b-638a-465d-9328-d2b85da363be",
+  "ttft_stream_ms": 1025,
+  "time_to_request_ms": 193,
+  "first_content_frame_ms": 1026,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

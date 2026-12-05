@@ -1,0 +1,7 @@
+{
+  "name": "panaderia-la-espiga",
+  "private": true,
+  "scripts": {
+    "test": "node tests/horario.test.js && node tests/movil.spec.js"
+  }
+}

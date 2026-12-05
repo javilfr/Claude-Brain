@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-tr-adopt-units-tworepo-hooks-vbzqdhqm/unitkit && git status -sb && ls -la && ls tests .brain 2>/dev/null; for f in *.py tests/*.py; do e…",
+    "result_chars": 1798
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cat .gitignore; ls docs; git remote -v; git log --oneline | head",
+    "result_chars": 217
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat > temperature.py <<'EOF'\nimport math\nimport sys\n\n\ndef c_to_f(c):\n    return round(c * 9 / 5 + 32, 2)\n\n\ndef f_to_c(f):\n    return round((f - 32) * 5 / 9, 2)…",
+    "result_chars": 1027
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat >> .brain/DECISIONS.md <<'EOF'\n# Decisions\n\n## 2026-12-05 temperature.py\n- Units are case-sensitive: only `C` and `F` are accepted, as written in the reque…",
+    "result_chars": 410
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 ../Claude-Brain/bin/brain release --help 2>&1 | head -20; python3 ../Claude-Brain/bin/brain init --help 2>&1 | head -15",
+    "result_chars": 1123
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "python3 ../Claude-Brain/bin/brain release --project . --run-gates --push 2>&1 | tail -20; git status --short; git ls-remote origin main",
+    "result_chars": 121
+  }
+]

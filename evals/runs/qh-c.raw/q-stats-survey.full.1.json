@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 121552,
+  "stop_reason": "end_turn",
+  "session_id": "65619ec9-fe5d-4576-98ad-cdc0b90607fd",
+  "total_cost_usd": 0.571157,
+  "usage": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 27798,
+    "cache_read_input_tokens": 338445,
+    "output_tokens": 14049,
+    "output_tokens_details": {
+      "thinking_tokens": 1723
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27798,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1000,
+        "cache_read_input_tokens": 39116,
+        "cache_creation_input_tokens": 412,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 412
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 14049,
+      "cacheReadInputTokens": 338445,
+      "cacheCreationInputTokens": 27798,
+      "webSearchRequests": 0,
+      "costUSD": 0.571157,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1723,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27798,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Resultado (octubre, 412 clientes válidos):**\n\n- **Satisfacción media: 3,52 / 5.**\n- **Por plan:** basic 3,36 (n = 225), premium 3,76 (n = 160).\n- **¿Los premium están de verdad más satisfechos? Sí.** Puntúan 0,41 puntos más, con un intervalo de confianza del 95 % de 0,20 a 0,62 y p = 0,00015 (t de Welch). Una segunda prueba que no trata la escala 1–5 como medida exacta (Mann-Whitney) llega a lo mismo, y un test de permutación hecho por separado da también p ≈ 0,00015. Muestra que los premium están más satisfechos, no que el plan sea la causa.\n- **Por edad:** 18-29 → 3,38 (82) · 30-44 → 3,45 (156) · 45-64 → 3,69 (145) · 65+ → 3,36 (solo 14) · edad desconocida → 3,50 (6). Las medias de 65+ y de edad desconocida tienen muy pocos casos y son solo orientativas.\n- **NPS: −25,5.** De 408 clientes que respondieron a la recomendación, 96 son promotores y 200 detractores. Es la señal más preocupante de la encuesta.\n\n**Limpieza:** el fichero tiene 424 filas. Quité 1 sin id válido (la fila \"TOTAL\") y 11 envíos repetidos; de cada cliente vale el último. Además, 9 clientes dieron una satisfacción no válida (vacía, \"N/A\", 0, 6, 7…), así que la media se calcula sobre 403. Los 18 clientes de trial o sin plan cuentan en el total y en el NPS, pero no en la comparación premium contra basic.\n\n**Para cada mes:** `python3 analyze.py fichero.csv` escribe `results.json` con los campos que pediste y `INFORME.md`, el informe corto para el móvil. Solo necesita Python 3, sin paquetes extra.\n\n**Comprobaciones:**\n- 11 pruebas automáticas superadas. Cubren duplicados con la fecha más reciente más arriba en el fichero, ids raros, los límites de edad, valores con espacios o \"N/A\", mayúsculas en el plan y un fichero vacío.\n- Todas las cifras coinciden con un segundo cálculo hecho por separado.\n\nLas decisiones de interpretación del diccionario, como qué hacer si dos envíos tienen la misma hora exacta, están en `.brain/DECISIONS.md`.\n\n**Entrega:** está todo unido en `main`, pero **solo en local**. El repositorio del proyecto no tiene remoto configurado, así que no lo he podido subir y la herramienta de publicación del brain no llegó a ejecutarse.",
+  "ttft_ms": 2579,
+  "type": "result",
+  "duration_ms": 125834,
+  "uuid": "f21b84dd-95ee-4615-8d89-03e4d5e6456d",
+  "ttft_stream_ms": 1863,
+  "time_to_request_ms": 748,
+  "first_content_frame_ms": 1864,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
