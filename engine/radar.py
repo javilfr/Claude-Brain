@@ -635,7 +635,9 @@ def due_lines(max_seconds: float = 4, max_lines: int = 2, trust: str | None = "o
               brain_root: Path | str | None = None) -> list[str]:
     """Lines from the sources that are due, for session start.
 
-    Called from ``boot``, so it must never break or slow it: it returns [] on
+    Called from ``boot`` only when ``BRAIN_RADAR=1`` is set (it is off by
+    default since 2026-12-05, because it used the network and wrote into the
+    brain on every boot). It must never break or slow boot: it returns [] on
     any exception, and when ``BRAIN_NO_NETWORK`` is set it does not even try.
     """
     if os.environ.get("BRAIN_NO_NETWORK"):

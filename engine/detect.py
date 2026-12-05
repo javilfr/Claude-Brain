@@ -157,7 +157,7 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
                 lines.append(f"timebox: aim for {box['target']:g} min, stop at {box['stop']:g} min ({box['basis']}); "
                              "at the stop, deliver what is there or re-size and say why")
             elif tier in (2, 3):
-                lines.append("timebox: each plan ticket's estimate is its target and twice it its stop (brain plan schedule)")
+                lines.append("timebox: give each plan item a target in minutes; twice it is its stop")
         except Exception:  # routing is optional at boot; never block orientation
             tier = None
         if tier != 0:
@@ -198,6 +198,11 @@ def brain_work_lines(root: Path) -> list[str]:
 RADAR_EVERY_HOURS = 24
 
 
+def radar_at_boot() -> bool:
+    """True only when BRAIN_RADAR asks for the radar at session start."""
+    return os.environ.get("BRAIN_RADAR", "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def radar_due(root: Path) -> bool:
     """True when no source has been checked in the last day."""
     # Check times live in the untracked checks file since M20; read them the
@@ -233,8 +238,13 @@ def session_start_lines(root: Path, project: Path | None) -> list[str]:
         out += [c.clip("alarm: " + a, 180) for a in mlearn.alarms(mlearn.load(root), cfg)[:2]]
     except Exception:
         pass
-    try:  # official news about the models or Claude Code, at most once a day
-        if radar_due(root):
+    # Official news about the models or Claude Code, at most once a day, and
+    # only when asked for: the radar uses the network and writes radar state
+    # and an inbox file into the brain, which dirtied the brain repository in
+    # every working session (2026-12-05 decision). `brain radar` runs it on
+    # demand; BRAIN_RADAR=1 brings it back at boot.
+    try:
+        if radar_at_boot() and radar_due(root):
             from . import radar
             out += [c.clip("news: " + l, 220) for l in radar.due_lines(max_seconds=4, max_lines=2, trust="official", brain_root=root)]
     except Exception:

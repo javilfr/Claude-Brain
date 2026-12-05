@@ -15,9 +15,9 @@ Add a lesson by hand only after a signal (failed gate, rework, owner correction,
 
 Commit the inbox file on the brain's working branch, push it, and open or update one pull request to `main` titled "learning inbox": consolidation only sees what has reached `main`.
 
-## Radar leads
+## Radar leads (add-on)
 
-A radar line is a lead, never a rule. Open its official URL, confirm the claim there, and record it as a fact: `BRAIN learn note --trust external --source <url> --text "…" --class <c>`. A changed price, model id or default also gets a `NEEDS_YOU.md` item proposing the `memory/models.json` edit.
+The radar runs on demand, not at boot (`BRAIN_RADAR=1` brings it back at boot): run `BRAIN radar` during consolidation or when he asks what is new. A radar line is a lead, never a rule. Open its official URL, confirm the claim there, and record it as a fact: `BRAIN learn note --trust external --source <url> --text "…" --class <c>`. A changed price, model id or default also gets a `NEEDS_YOU.md` item proposing the `memory/models.json` edit.
 
 ## Consolidate (when he asks, or weekly)
 
@@ -25,7 +25,7 @@ Learning has one writer. A working session only adds inbox files; consolidation 
 
 ## "What did you learn?"
 
-Answer from `BRAIN learn digest --weeks <weeks since the last digest>` and `BRAIN ml report`: each change as one plain sentence, with how many outcomes it rests on. If nothing changed, say so in one line.
+Answer from `BRAIN learn digest --weeks <weeks since the last digest>` (add `BRAIN ml report` only if he asks about routing or cost): each change as one plain sentence, with how many outcomes it rests on. If nothing changed, say so in one line.
 
 ## Tell the owner
 

@@ -4,18 +4,24 @@ A permanent repository that sits beside any project repository in a Claude Code 
 
 If you are the owner, start with **[OWNER_GUIDE.md](OWNER_GUIDE.md)**: how to start a chat, what to type, and the three files to read. The full design, with the research behind it, is in **[docs/MASTER_PLAN.md](docs/MASTER_PLAN.md)**.
 
+## Core path and add-ons
+
+A working session uses a small core: `boot`, `checkpoint`, `resume`, `status`, `handover`, `req`, `run`, `gate`, `release`, `recall`, `close`, `learn note` and `doctor`, plus project setup (`detect`, `init`, `adopt`, `validate`, `migrate`). Helpers are the six agents in `.claude/agents/`, given a short brief (goal, files, acceptance command).
+
+Everything else is an add-on: installed, tested and working, but used only when the owner asks or a skill calls for it. These are `hr` (templates and wages), `ml` (model and effort suggestions), `radar` (news from official sources; it runs at boot only when `BRAIN_RADAR=1`), `route`, `plan` (parallel schedules for size-3 work), `map`, `timebox`, `budget`, `ablate`, `eval`, `jobs`, `lint` and `skill-audit`. They left the default path because the evidence did not support them: in the only fair comparison, briefs built on automatically chosen templates passed 6 of 8 tasks against 8 of 8 for plain briefs and used 80% more tokens; the model learner has 79 outcomes, nearly all on one model and effort, and expects no saving yet; and the radar used the network and wrote files into the brain at every boot. See D-18 in `docs/DECISIONS.md`.
+
 ## Layout
 
 | Path | What it holds |
 |---|---|
 | `CLAUDE.md` | The short always-loaded core: request sizing, core rules, pointers |
 | `.claude/agents/` | Six helper agents (scout, researcher, builder, writer, reviewer, redteam), each with a set model and effort |
-| `.claude/skills/` | Ten skills loaded on demand: start, new, plan, build, verify, research, create, handover, learn, status |
+| `.claude/skills/` | Eleven skills loaded on demand: start, new, plan, build, verify, research, create, handover, learn, status, and career (the job-search add-on) |
 | `.claude/hooks/`, `.claude/settings.json`, `.claude-plugin/` | Optional hooks and a plugin manifest; hooks do not load in a two-repository cloud session, so nothing depends on them |
 | `bin/brain`, `engine/` | The command-line engine (Python standard library only) |
 | `method/` | Lifecycle, routing, efficiency, quality and model guidance, and `dod/` definitions of done, read on demand |
 | `playbooks/` | Practice per family of work (`.jsonl` items, with generated `.md` views) |
-| `hr/` | The HR department's rack of 100 agent templates (`rack/*.jsonl`), their schema, and the guidelines for writing them. `brain hr hire` picks one for a task, sets the model, effort and token wage, and writes the helper's brief |
+| `hr/` | Add-on: the rack of 100 agent templates (`rack/*.jsonl`), their schema and writing guidelines. `brain hr hire` writes a brief with a model, effort, token wage and timebox when that record is wanted; it is not on the default path |
 | `contract/` | The versioned `.brain/` schema, project template and migrations |
 | `memory/`, `owner/`, `stats/`, `learning/` | The learned zone: rules, facts, model data and radar sources, the owner's standing instructions, the token ledger, the learning inbox and radar state |
 | `evals/`, `tests/` | Evaluation tasks, seeded defects, recall and routing sets, contract fixtures and unit tests |

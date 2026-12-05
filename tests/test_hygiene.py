@@ -161,6 +161,65 @@ class HygieneTests(unittest.TestCase):
         radar.save_state(brain, {"a": {"last_checked": c.now_iso(), "seen": []}})  # the radar's own writer
         self.assertFalse(detect.radar_due(brain))
 
+    def _git_brain(self, name: str) -> Path:
+        """A small brain that is its own git repository, with radar sources."""
+        brain = self.ws / name
+        (brain / "memory").mkdir(parents=True)
+        (brain / "learning" / "inbox").mkdir(parents=True)
+        (brain / "learning" / "inbox" / ".keep").write_text("")
+        c.write_json(brain / "memory" / "models.json", {"verified_on": c.today(), "recheck_days": 90})
+        c.write_json(brain / "memory" / "radar_sources.json", {"allowlist": ["example.test"], "sources": [
+            {"id": "s", "url": "https://example.test/x.md", "kind": "relnotes_md", "trust": "official",
+             "interval_hours": 0.25, "keywords": []}]})
+        (brain / "CLAUDE.md").write_text("kernel\n")
+        for cmd in (["git", "init", "-q", "-b", "main"], ["git", "config", "user.email", "t@example.invalid"],
+                    ["git", "config", "user.name", "t"], ["git", "config", "commit.gpgsign", "false"]):
+            sh(brain, *cmd)
+        sh(brain, "git", "add", "-A")
+        sh(brain, "git", "commit", "-q", "-m", "init")
+        return brain
+
+    def test_boot_writes_nothing_to_the_brain_and_skips_the_radar_by_default(self):
+        # 2026-12-05: boot ran the radar (network) and rewrote radar state and
+        # an inbox file in the brain on every session. It is opt-in now.
+        from unittest import mock
+        from engine import detect, radar
+        brain = self._git_brain("B3")
+        os.environ.pop("BRAIN_NO_NETWORK", None)
+        os.environ.pop("BRAIN_RADAR", None)
+        # due_lines swallows every exception, so record calls instead of raising.
+        with mock.patch.object(radar, "due_lines", return_value=[]) as due, \
+                mock.patch.object(radar, "run") as run:
+            lines = detect.boot_lines("Continue building the app", brain, project=str(self.p))
+        due.assert_not_called()
+        run.assert_not_called()
+        self.assertIn("mode: work", lines[0])
+        self.assertFalse(any(l.startswith("news:") for l in lines))
+        self.assertEqual(sh(brain, "git", "status", "--porcelain", "--ignored").stdout, "")
+        self.assertFalse((brain / "learning" / "radar").exists())
+        self.assertEqual([p.name for p in (brain / "learning" / "inbox").iterdir()], [".keep"])
+
+    def test_boot_runs_the_radar_only_when_brain_radar_is_set(self):
+        from unittest import mock
+        from engine import detect, radar
+        brain = self._git_brain("B4")
+        os.environ.pop("BRAIN_NO_NETWORK", None)
+        os.environ["BRAIN_RADAR"] = "1"
+        with mock.patch.object(radar, "due_lines", return_value=["rel · a new model"]) as due:
+            lines = detect.boot_lines("Continue", brain, project=str(self.p))
+        due.assert_called_once()
+        self.assertIn("news: rel · a new model", lines)
+
+    def test_real_boot_leaves_the_brain_repository_as_it_was(self):
+        env = {k: v for k, v in os.environ.items() if k not in ("BRAIN_NO_NETWORK", "BRAIN_RADAR")}
+        env["BRAIN_PROJECT"] = str(self.p)
+        before = sh(ROOT, "git", "status", "--porcelain", "--ignored").stdout
+        r = subprocess.run([sys.executable, str(ROOT / "bin" / "brain"), "boot", "Continue building the app"],
+                           cwd=str(self.p), capture_output=True, text=True, env=env, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("mode: work", r.stdout)
+        self.assertEqual(sh(ROOT, "git", "status", "--porcelain", "--ignored").stdout, before)
+
     def test_brain_only_boot_shows_the_brains_own_open_work(self):
         from engine import detect
         brain = self.ws / "solo" / "Claude-Brain"
