@@ -1,0 +1,91 @@
+date,region,product,units,unit_price
+2025-01-01,East & West,Lamp,31,33.33
+2025-01-03,<Outer> Isles,"Cable, 2m",27,7.35
+2025-01-03,South,Bolt pack,40,0.10
+2025-01-08,South,Bolt pack,18,0.10
+2025-02-07,<Outer> Isles,"Cable, 2m",11,7.35
+2025-02-07,East & West,Sprocket,8,2.505
+2025-02-08,North,Bolt pack,37,0.10
+2025-02-12,North,Bolt pack,33,0.10
+2025-02-15,East & West,Widget,40,19.99
+2025-02-16,<Outer> Isles,Sprocket,4,2.505
+2025-02-17,<Outer> Isles,Widget,36,19.99
+2025-02-19,East & West,Bolt pack,36,0.10
+2025-02-26,South,Widget,7,19.99
+2025-03-03,South,"Cable, 2m",10,7.35
+2025-03-04,South,Lamp,24,33.33
+2025-03-04,East & West,Widget,17,19.99
+2025-03-06,South,Lamp,2,33.33
+2025-03-09,East & West,Bolt pack,1,0.10
+2025-03-10,<Outer> Isles,Bolt pack,10,0.10
+2025-03-13,North,"Gadget ""Pro""",5,149.95
+2025-03-15,<Outer> Isles,Widget,36,19.99
+2025-03-15,South,"Gadget ""Pro""",7,149.95
+2025-03-21,East & West,Sprocket,23,2.505
+2025-03-27,<Outer> Isles,"Gadget ""Pro""",36,149.95
+2025-04-01,East & West,"Cable, 2m",14,7.35
+2025-04-03,<Outer> Isles,Widget,4,19.99
+2025-04-07,<Outer> Isles,Lamp,23,33.33
+2025-04-12,East & West,Sprocket,6,2.505
+2025-04-13,<Outer> Isles,Lamp,32,33.33
+2025-04-16,South,Widget,22,19.99
+2025-04-23,East & West,"Gadget ""Pro""",29,149.95
+2025-04-25,East & West,Widget,9,19.99
+2025-04-26,South,"Gadget ""Pro""",16,149.95
+2025-04-26,South,Bolt pack,26,0.10
+2025-05-16,North,Widget,4,19.99
+2025-06-01,East & West,Lamp,36,33.33
+2025-06-05,North,Bolt pack,30,0.10
+2025-06-05,North,Bolt pack,34,0.10
+2025-06-06,North,Sprocket,32,2.505
+2025-06-06,East & West,Bolt pack,15,0.10
+2025-06-11,East & West,Bolt pack,39,0.10
+2025-06-12,North,Lamp,15,33.33
+2025-06-15,<Outer> Isles,Sprocket,24,2.505
+2025-06-15,<Outer> Isles,Lamp,33,33.33
+2025-06-16,North,Bolt pack,8,0.10
+2025-06-20,North,Widget,7,19.99
+2025-06-22,<Outer> Isles,Widget,7,19.99
+2025-06-26,North,Lamp,8,33.33
+2025-07-02,South,Bolt pack,3,0.10
+2025-07-02,North,Sprocket,36,2.505
+2025-07-06,East & West,Bolt pack,10,0.10
+2025-07-15,<Outer> Isles,Lamp,6,33.33
+2025-07-17,<Outer> Isles,Lamp,22,33.33
+2025-07-18,East & West,"Cable, 2m",40,7.35
+2025-07-22,East & West,Lamp,2,33.33
+2025-07-26,East & West,"Cable, 2m",6,7.35
+2025-07-27,South,Bolt pack,4,0.10
+2025-08-05,<Outer> Isles,"Cable, 2m",8,7.35
+2025-08-06,South,Sprocket,11,2.505
+2025-08-10,North,Lamp,8,33.33
+2025-08-11,North,Sprocket,16,2.505
+2025-08-16,<Outer> Isles,Sprocket,20,2.505
+2025-08-20,North,"Cable, 2m",31,7.35
+2025-08-20,North,"Cable, 2m",36,7.35
+2025-08-22,East & West,Bolt pack,10,0.10
+2025-08-23,North,Sprocket,25,2.505
+2025-09-05,North,Bolt pack,1,0.10
+2025-09-05,North,"Cable, 2m",29,7.35
+2025-09-08,East & West,"Gadget ""Pro""",17,149.95
+2025-09-13,<Outer> Isles,Lamp,26,33.33
+2025-09-18,<Outer> Isles,Sprocket,33,2.505
+2025-09-20,East & West,"Gadget ""Pro""",33,149.95
+2025-09-23,North,Widget,37,19.99
+2025-09-25,East & West,Bolt pack,15,0.10
+2025-10-01,South,"Cable, 2m",12,7.35
+2025-10-05,North,Widget,24,19.99
+2025-10-07,<Outer> Isles,Widget,35,19.99
+2025-10-10,<Outer> Isles,Widget,22,19.99
+2025-10-15,South,"Cable, 2m",40,7.35
+2025-10-17,South,Bolt pack,18,0.10
+2025-10-26,<Outer> Isles,Sprocket,5,2.505
+2025-11-04,South,Lamp,28,33.33
+2025-11-08,North,"Cable, 2m",32,7.35
+2025-11-28,North,"Gadget ""Pro""",17,149.95
+2025-12-06,North,Sprocket,14,2.505
+2025-12-10,<Outer> Isles,Lamp,19,33.33
+2025-12-14,East & West,"Gadget ""Pro""",25,149.95
+2025-12-17,East & West,"Cable, 2m",36,7.35
+2025-12-21,East & West,"Cable, 2m",10,7.35
+2025-12-25,South,Sprocket,31,2.505

@@ -1,0 +1,6 @@
+- [x] R1 workflow and job
+- [x] R2
+- [x] R3
+- [x] R4
+- [x] R5
+- [x] R6

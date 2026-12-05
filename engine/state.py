@@ -635,3 +635,86 @@ def register(sub) -> None:
     p = sub.add_parser("handover", help="write the handover note and check both repositories are clean and pushed")
     c.add_project_arg(p)
     p.set_defaults(func=cmd_handover)
+
+
+# --- the owner's request, saved by script (UserPromptSubmit hook, plan item C2) ---
+
+import re as _re
+
+_SECRET_PATTERNS = [
+    _re.compile(r"\b(?:sk|pk|rk)-[A-Za-z0-9_\-]{8,}"),
+    _re.compile(r"\b(?:wk|sk|pk|rk)_(?:live|test)_[A-Za-z0-9]{6,}"),
+    _re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr|github_pat)_[A-Za-z0-9_]{10,}"),
+    _re.compile(r"\bxox[abprs]-[A-Za-z0-9\-]{10,}"),
+    _re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
+    _re.compile(r"\b[0-9a-fA-F]{32,}\b"),
+    _re.compile(r"(?<![A-Za-z0-9+/=_\-])(?=[A-Za-z0-9+/_\-]*\d)(?=[A-Za-z0-9+/_\-]*[A-Za-z])[A-Za-z0-9+/_\-]{40,}={0,2}"),
+]
+
+
+def strip_secrets(text: str) -> str:
+    """Replace anything that looks like a key or token with `[secret removed]`."""
+    for pat in _SECRET_PATTERNS:
+        text = pat.sub("[secret removed]", text)
+    return text
+
+
+def _request_targets(brain_root: Path | None, since: float | None) -> list[Path]:
+    """Git projects beside the brain where the request may be written: managed
+    ones (`.brain/`), and new ones (no commits, or none older than `since`, the
+    start of this chat). An unmanaged repository with older history is left
+    alone, and the brain itself is never a sibling."""
+    out = []
+    for p in c.sibling_dirs(brain_root):
+        try:
+            if not (p / ".git").exists():
+                continue
+            if c.is_managed(p) or (p / ".brain").is_dir():
+                out.append(p)
+                continue
+            first = git(p, "log", "--reverse", "--format=%ct", "--max-parents=0", "HEAD")
+            if not first:
+                out.append(p)  # no commits yet: a new project
+            elif since is not None and min(int(x) for x in first.split()) >= since:
+                out.append(p)  # every root commit made during this chat
+        except (OSError, ValueError, subprocess.SubprocessError):
+            continue
+    return out
+
+
+def save_request(brain_root: Path | None, prompt: str, sid: str | None = None, since: float | None = None,
+                 push: bool = True) -> list[Path]:
+    """Append the message, timestamped and with secrets stripped, to
+    `.brain/REQUESTS.md` of each target project; push its wip snapshot where
+    a remote exists. Returns the projects written."""
+    import datetime
+    prompt = strip_secrets(str(prompt or "").strip())
+    if not prompt:
+        return []
+    when = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    done = []
+    for p in _request_targets(brain_root, since):
+        try:
+            f = p / ".brain" / "REQUESTS.md"
+            f.parent.mkdir(exist_ok=True)
+            old = f.read_text(encoding="utf-8") if f.is_file() else "# Requests, as he wrote them\n"
+            f.write_text(old + f"\n## {when}\n\n{prompt}\n", encoding="utf-8")
+            done.append(p)
+            if push and git(p, "remote"):
+                snapshot_to_wip(p, sid)
+        except (OSError, subprocess.SubprocessError):
+            continue
+    return done
+
+
+def last_request(project: Path, width: int = 160) -> str:
+    """The latest saved request as one line, or ""."""
+    try:
+        text = (Path(project) / ".brain" / "REQUESTS.md").read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    parts = _re.split(r"^## (.+)$", text, flags=_re.M)
+    if len(parts) < 3:
+        return ""
+    when, body = parts[-2].strip(), " ".join(parts[-1].split())
+    return c.clip(f"{when}: {body}", width) if body else ""

@@ -1,0 +1,111 @@
+date,region,product,units,unit_price
+2025-01-06,"A&B <Co> ""Ltd""",Widget,24,19.99
+2025-01-06,Süd,Lamp,18,33.33
+2025-01-07,Süd,Widget,39,19.99
+2025-01-07,Süd,Lamp,4,33.33
+2025-01-09,West,"Cable, 2m",20,7.35
+2025-01-15,Central,Widget,12,19.99
+2025-01-20,Nord,Bolt pack,6,0.10
+2025-01-27,West,Bolt pack,5,0.10
+2025-01-28,Central,Sprocket,37,2.505
+2025-02-02,West,Widget,17,19.99
+2025-02-02,Central,Bolt pack,22,0.10
+2025-02-05,Süd,Sprocket,7,2.505
+2025-02-09,Süd,Lamp,8,33.33
+2025-02-10,"A&B <Co> ""Ltd""","Gadget ""Pro""",1,149.95
+2025-02-15,Nord,Lamp,35,33.33
+2025-02-22,Central,"Gadget ""Pro""",5,149.95
+2025-02-23,Süd,Sprocket,5,2.505
+2025-03-13,Central,Lamp,13,33.33
+2025-03-13,Süd,Bolt pack,6,0.10
+2025-03-16,"A&B <Co> ""Ltd""","Cable, 2m",3,7.35
+2025-03-17,West,Sprocket,29,2.505
+2025-03-17,West,Lamp,36,33.33
+2025-03-18,"A&B <Co> ""Ltd""",Widget,9,19.99
+2025-03-21,Süd,Sprocket,20,2.505
+2025-04-06,Central,Widget,39,19.99
+2025-04-07,Central,Lamp,17,33.33
+2025-04-11,Central,Sprocket,17,2.505
+2025-04-17,"A&B <Co> ""Ltd""","Gadget ""Pro""",2,149.95
+2025-04-19,Süd,Widget,1,19.99
+2025-04-19,"A&B <Co> ""Ltd""",Sprocket,14,2.505
+2025-04-21,Nord,Sprocket,25,2.505
+2025-04-26,Nord,Widget,28,19.99
+2025-05-05,Nord,Sprocket,35,2.505
+2025-05-07,Süd,Widget,2,19.99
+2025-05-08,Süd,Widget,4,19.99
+2025-05-11,Süd,Lamp,5,33.33
+2025-05-13,Nord,Widget,2,19.99
+2025-05-13,Nord,"Gadget ""Pro""",5,149.95
+2025-05-14,Central,Widget,16,19.99
+2025-05-19,Central,Bolt pack,13,0.10
+2025-05-22,Central,"Gadget ""Pro""",40,149.95
+2025-05-23,Nord,"Gadget ""Pro""",23,149.95
+2025-05-28,West,Widget,3,19.99
+2025-05-28,Süd,"Cable, 2m",35,7.35
+2025-06-10,Süd,Widget,40,19.99
+2025-06-12,West,Bolt pack,30,0.10
+2025-06-13,West,Lamp,30,33.33
+2025-06-21,Süd,Sprocket,7,2.505
+2025-07-01,West,Bolt pack,3,0.10
+2025-07-03,"A&B <Co> ""Ltd""","Cable, 2m",35,7.35
+2025-07-04,Central,Lamp,27,33.33
+2025-07-18,West,Bolt pack,8,0.10
+2025-07-20,Nord,"Cable, 2m",17,7.35
+2025-07-23,Central,Sprocket,27,2.505
+2025-07-25,"A&B <Co> ""Ltd""",Bolt pack,32,0.10
+2025-08-01,Süd,Widget,8,19.99
+2025-08-09,Nord,"Cable, 2m",40,7.35
+2025-08-09,Süd,Sprocket,27,2.505
+2025-08-11,Central,Widget,38,19.99
+2025-08-11,West,"Cable, 2m",38,7.35
+2025-08-14,Central,Bolt pack,18,0.10
+2025-08-16,Süd,"Cable, 2m",22,7.35
+2025-08-17,"A&B <Co> ""Ltd""",Sprocket,7,2.505
+2025-08-18,"A&B <Co> ""Ltd""",Widget,3,19.99
+2025-08-27,West,Sprocket,6,2.505
+2025-09-01,"A&B <Co> ""Ltd""",Bolt pack,39,0.10
+2025-09-04,West,Sprocket,1,2.505
+2025-09-06,"A&B <Co> ""Ltd""","Cable, 2m",29,7.35
+2025-09-07,Central,Lamp,33,33.33
+2025-09-08,"A&B <Co> ""Ltd""","Cable, 2m",32,7.35
+2025-09-18,"A&B <Co> ""Ltd""",Sprocket,36,2.505
+2025-09-21,West,Sprocket,40,2.505
+2025-09-23,West,"Gadget ""Pro""",33,149.95
+2025-09-27,Nord,Sprocket,17,2.505
+2025-09-28,Central,Sprocket,29,2.505
+2025-10-02,Nord,"Cable, 2m",31,7.35
+2025-10-03,Central,Sprocket,4,2.505
+2025-10-04,Nord,Lamp,10,33.33
+2025-10-05,Nord,Bolt pack,24,0.10
+2025-10-07,Süd,Bolt pack,33,0.10
+2025-10-08,Süd,"Cable, 2m",11,7.35
+2025-10-15,"A&B <Co> ""Ltd""",Lamp,5,33.33
+2025-10-16,West,"Cable, 2m",9,7.35
+2025-10-16,"A&B <Co> ""Ltd""",Sprocket,34,2.505
+2025-10-21,Süd,Widget,18,19.99
+2025-10-21,West,Bolt pack,22,0.10
+2025-10-22,Central,Widget,25,19.99
+2025-10-22,Central,Sprocket,17,2.505
+2025-10-23,Nord,Sprocket,15,2.505
+2025-10-25,Nord,Widget,26,19.99
+2025-11-02,West,Lamp,26,33.33
+2025-11-03,Central,Widget,18,19.99
+2025-11-03,Central,Bolt pack,5,0.10
+2025-11-04,"A&B <Co> ""Ltd""",Widget,27,19.99
+2025-11-14,Süd,"Cable, 2m",14,7.35
+2025-11-17,Central,Sprocket,21,2.505
+2025-11-18,Süd,Lamp,25,33.33
+2025-11-20,Süd,Sprocket,7,2.505
+2025-11-23,Nord,Lamp,14,33.33
+2025-11-24,West,Sprocket,11,2.505
+2025-11-26,West,"Gadget ""Pro""",2,149.95
+2025-11-26,"A&B <Co> ""Ltd""",Lamp,5,33.33
+2025-12-01,Central,"Cable, 2m",35,7.35
+2025-12-03,Süd,"Cable, 2m",15,7.35
+2025-12-09,West,Lamp,23,33.33
+2025-12-10,Nord,"Gadget ""Pro""",2,149.95
+2025-12-13,Süd,Sprocket,29,2.505
+2025-12-23,Central,"Cable, 2m",17,7.35
+2025-12-23,Süd,Lamp,22,33.33
+2025-12-25,Süd,"Cable, 2m",27,7.35

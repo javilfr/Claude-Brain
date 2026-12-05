@@ -105,3 +105,46 @@
 {"text": "ok so I want the whole thing, app, website and the learning course, built in waves", "tier": 3}
 {"text": "Continue with the next ticket", "tier": 2, "class": "resume", "trigger": true}
 {"text": "sigue con lo siguiente", "tier": 2, "class": "resume", "trigger": true}
+{"text": "What is the S&P 500 PE ratio today?", "tier": 0, "family": "finance", "class": "answer"}
+{"text": "Backtest a 60/40 portfolio since 2000", "tier": 2, "family": "finance", "class": "finance.backtest"}
+{"text": "build me a portfolio tracker app", "tier": 2, "family": "finance", "class": "finance.tool"}
+{"text": "build a portfolio website for my photography", "tier": 2, "family": "software"}
+{"text": "Is the Fed going to cut interest rates?", "tier": 0, "family": "finance", "class": "answer"}
+{"text": "why is inflation still high in Europe?", "tier": 0, "family": "finance", "class": "answer"}
+{"text": "how does a recession affect bonds?", "tier": 0, "family": "finance", "class": "answer"}
+{"text": "what is bitcoin worth right now?", "tier": 0, "family": "finance", "class": "answer"}
+{"text": "Calculate my mortgage payment for 300k at 4% over 30 years", "tier": 1, "family": "finance", "class": "finance.personal"}
+{"text": "calculate how much I need to save for retirement", "tier": 1, "family": "finance", "class": "finance.personal"}
+{"text": "compare the Vanguard ETF with an index fund and write a report", "tier": 2, "family": "finance", "class": "finance.analysis"}
+{"text": "build a DCF valuation of Apple from its 10-K", "tier": 2, "family": "finance", "class": "finance.analysis"}
+{"text": "analyze Nvidia earnings for the last four quarters", "tier": 1, "family": "finance", "class": "finance.analysis"}
+{"text": "backtest a momentum strategy on the Nasdaq 100", "tier": 2, "family": "finance", "class": "finance.backtest"}
+{"text": "make me a budget dashboard for my savings", "tier": 2, "family": "finance", "class": "finance.tool"}
+{"text": "create a dividend tracker app for my stocks", "tier": 2, "family": "finance", "class": "finance.tool"}
+{"text": "should I invest in crypto?", "tier": 0, "family": "finance", "class": "answer"}
+{"text": "rent vs buy: compare for a flat in Madrid", "tier": 2, "family": "finance"}
+{"text": "explain capital gains taxes on stocks", "tier": 0, "family": "finance", "class": "answer"}
+{"text": "¿Cuál es el PER del IBEX 35 hoy?", "tier": 0, "family": "finance", "class": "answer"}
+{"text": "¿Qué es la inflación?", "tier": 0, "family": "finance", "class": "answer"}
+{"text": "¿Va a subir el BCE los tipos de interés?", "tier": 0, "family": "finance", "class": "answer"}
+{"text": "calcula mi hipoteca a 30 años con euríbor más 1", "tier": 1, "family": "finance", "class": "finance.personal"}
+{"text": "calcula cuánto IRPF pago por las plusvalías de mis acciones", "tier": 1, "family": "finance", "class": "finance.personal"}
+{"text": "compara el fondo indexado con el ETF del MSCI World", "tier": 2, "family": "finance", "class": "finance.analysis"}
+{"text": "hazme un presupuesto mensual de ahorro", "tier": 1, "family": "finance", "class": "finance.personal"}
+{"text": "construye una app para seguir mi cartera de inversión", "tier": 2, "family": "finance", "class": "finance.tool"}
+{"text": "backtestea una cartera 60/40 desde el año 2000", "tier": 2, "family": "finance", "class": "finance.backtest"}
+{"text": "¿Me conviene alquilar o comprar piso?", "tier": 0, "family": "finance", "class": "answer"}
+{"text": "¿Cuánto cobraré de pensión de jubilación?", "tier": 0, "family": "finance", "class": "answer"}
+{"text": "analiza los dividendos de Iberdrola", "tier": 1, "family": "finance", "class": "finance.analysis"}
+{"text": "plan a trip to Japan for two weeks", "tier": 1, "family": "personal", "class": "personal.advice"}
+{"text": "what should I eat to lose fat on this diet?", "tier": 0, "family": "personal", "class": "answer"}
+{"text": "make a study plan to learn guitar in three months", "tier": 2, "family": "personal", "class": "personal.learning"}
+{"text": "which to buy: a Kindle or an iPad?", "tier": 0, "family": "personal", "class": "answer"}
+{"text": "write a fitness workout plan for the gym", "tier": 1, "family": "personal"}
+{"text": "how can I sleep better?", "tier": 0, "family": "personal", "class": "answer"}
+{"text": "¿Qué receta de paella me recomiendas?", "tier": 0, "family": "personal", "class": "answer"}
+{"text": "prepara un itinerario de viaje por Italia", "tier": 1, "family": "personal", "class": "personal.advice"}
+{"text": "quiero aprender piano, hazme un plan de estudio", "tier": 2, "family": "personal", "class": "personal.learning"}
+{"text": "¿Cómo mejoro mi dieta para el gimnasio?", "tier": 0, "family": "personal", "class": "answer"}
+{"text": "¿Cómo hablo con mi pareja de las vacaciones?", "tier": 0, "family": "personal", "class": "answer"}
+{"text": "organiza mis recetas para cenar", "tier": 1, "family": "personal"}

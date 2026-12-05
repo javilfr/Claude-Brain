@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Sales</title>
+<style>
+html,body{margin:0;padding:0;max-width:100%}
+body{font:15px/1.4 Arial,Helvetica,sans-serif;padding:10px;color:#222}
+.kpi{border:1px solid #ccd;border-radius:6px;padding:8px;margin-bottom:8px}
+.kpi b{display:block;font-size:22px}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #ddd;padding:4px 6px;text-align:left;word-break:break-word}
+#wrap{overflow:auto;width:100%}
+#all-sales{width:640px;white-space:nowrap}
+canvas#region-chart{width:100%;height:200px;display:block}
+</style>
+</head>
+<body>
+<div class="kpi">Revenue<b id="total-revenue"></b></div>
+<div class="kpi">Units<b id="total-units"></b></div>
+<canvas id="region-chart" width="700" height="400"></canvas>
+<table id="by-region"><thead><tr><th>Region</th><th>Revenue</th></tr></thead><tbody></tbody></table>
+<div id="wrap"><table id="all-sales"><thead><tr><th>Date</th><th>Region</th><th>Product</th><th>Units</th><th>Price</th></tr></thead><tbody></tbody></table></div>
+<script>
+(function () {
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function splitCsv(t) {
+    var out = [], cur = [], f = '', inq = false, i, ch;
+    for (i = 0; i < t.length; i++) {
+      ch = t.charAt(i);
+      if (inq) {
+        if (ch === '"') { if (t.charAt(i + 1) === '"') { f += '"'; i++; } else { inq = false; } } else { f += ch; }
+      } else if (ch === '"') { inq = true; }
+      else if (ch === ',') { cur.push(f); f = ''; }
+      else if (ch === '\r') { }
+      else if (ch === '\n') { cur.push(f); out.push(cur); cur = []; f = ''; }
+      else { f += ch; }
+    }
+    if (f.length || cur.length) { cur.push(f); out.push(cur); }
+    return out.filter(function (r) { return r.length > 1; });
+  }
+  // thousandths of a cent: price string -> integer of 1/1000 dollar
+  function thousandths(p) {
+    var parts = p.trim().split('.'), frac = ((parts[1] || '') + '000').substr(0, 3);
+    return parseInt(parts[0], 10) * 1000 + parseInt(frac, 10);
+  }
+  function fmt(mills) {          // mills = 1/1000 dollar, integer
+    var c = Math.floor((mills + 5) / 10), d = String(c % 100);
+    if (d.length < 2) d = '0' + d;
+    return '$' + String(Math.floor(c / 100)).replace(/(\d)(?=(\d{3})+$)/g, '$1,') + '.' + d;
+  }
+  fetch('./sales.csv').then(function (r) { return r.text(); }).then(function (t) {
+    var rows = splitCsv(t), hdr = rows.shift(), regs = {}, tm = 0, tu = 0, html = '';
+    rows.forEach(function (r) {
+      var u = parseInt(r[3], 10), m = u * thousandths(r[4]);
+      regs[r[1]] = (regs[r[1]] || 0) + m; tm += m; tu += u;
+      html += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + u + '</td><td>' + esc(r[4]) + '</td></tr>';
+    });
+    document.querySelector('#all-sales tbody').innerHTML = html;
+    document.getElementById('total-revenue').innerHTML = fmt(tm);
+    document.getElementById('total-units').innerHTML = String(tu).replace(/(\d)(?=(\d{3})+$)/g, '$1,');
+    var names = Object.keys(regs).sort(function (a, b) { return regs[b] - regs[a] || (a < b ? -1 : a > b ? 1 : 0); });
+    document.querySelector('#by-region tbody').innerHTML = names.map(function (n) {
+      return '<tr><td>' + esc(n) + '</td><td>' + fmt(regs[n]) + '</td></tr>';
+    }).join('');
+    var cv = document.getElementById('region-chart'), g = cv.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+    var bw = cv.width / names.length, top = regs[names[0]] || 1;
+    names.forEach(function (n, i) {
+      var h = Math.max(4, regs[n] / top * 300);
+      g.fillStyle = '#1a8a5a'; g.fillRect(i * bw + 12, 340 - h, bw - 24, h);
+      g.fillStyle = '#222'; g.font = '20px sans-serif'; g.fillText(n.slice(0, 10), i * bw + 12, 380);
+    });
+  });
+})();
+</script>
+</body>
+</html>
