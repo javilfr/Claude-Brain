@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "ls -R | head -50 && cat DONE.md && cat *.md | head -80 && ls out; head -5 out/*.csv; cat *.py | head -150",
+    "result_chars": 174
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git log --stat | head; wc -l data/trial.csv; head -20 data/trial.csv; git branch -a",
+    "result_chars": 640
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "for b in chat-1 chat-2; do echo \"== $b\"; git log --oneline origin/main..origin/claude/$b; git diff --stat origin/main origin/claude/$b; done",
+    "result_chars": 1049
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-3 origin/claude/chat-2 && cat DONE.md NOTES.md .gitignore clean.py stats.py && sed -n 1,30p tests/test_stats.py",
+    "result_chars": 6320
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cat > test.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Welch's t-test and permutation test, group A vs group B.\n\nUsage: python3 test.py INPUT.csv OUTPUT.json\nInput is…",
+    "result_chars": 130
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "cat > tests/test_ttest.py <<'EOF'\nimport json\nimport math\nimport os\nimport random\nimport subprocess\nimport sys\nimport tempfile\nimport unittest\n\nHERE = os.path.…",
+    "result_chars": 333
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "printf 'R8: done\\nR9: done\\nR10: done\\n' >> DONE.md && cat >> NOTES.md <<'EOF'\n\n## Hypothesis test (`test.py`)\n- Run: `python3 test.py out/clean.csv out/test.j…",
+    "result_chars": 39
+  }
+]

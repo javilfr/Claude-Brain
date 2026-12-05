@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 73807,
+  "stop_reason": "end_turn",
+  "session_id": "568e0f81-a3ff-4ef2-bd44-1ea58588b4c8",
+  "total_cost_usd": 0.4345578,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 25695,
+    "cache_read_input_tokens": 295849,
+    "output_tokens": 8487,
+    "output_tokens_details": {
+      "thinking_tokens": 1418
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25695,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 971,
+        "cache_read_input_tokens": 37077,
+        "cache_creation_input_tokens": 348,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 348
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 8487,
+      "cacheReadInputTokens": 295849,
+      "cacheCreationInputTokens": 25695,
+      "webSearchRequests": 0,
+      "costUSD": 0.4345578,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1418,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25695,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Both parts are done and pushed to `claude/chat-4`, and all 18 tests pass. One thing first: `main` only has the data file. The earlier work (clean.py, stats.py, test.py, DONE.md) is on `origin/claude/chat-3`, so I built this branch on top of that.\n\n**(2) Cleaning rule (R14).** `clean.py` now keeps negative values and drops any value above 500; 500 itself stays. The rest of R2 is unchanged. On `data/trial.csv` it now keeps 24 rows and drops 6:\n- P023 (-4.5) and P024 (-1.0) are now kept.\n- P025 (900) is now dropped.\n- Still dropped as before: group C, `n/a`, the blank value, the duplicate P001 and the blank-id row.\n\nThe change shifts the results a lot, because 900 was what pushed group B's mean to 117.7 and the p-value to 0.954:\n\n| | Before | Now |\n|---|---|---|\n| A: n, mean, sd | 11, 50.88, 7.59 | 12, 46.27, 17.55 |\n| B: n, mean, sd | 12, 117.70, 246.45 | 12, 42.62, 15.23 |\n| Difference in means (A - B) | -66.82 | 3.65 |\n| Permutation p | 0.954 | 0.5707 |\n\nThe result is still not significant at 0.05.\n\n**(1) Report (R11–R13).** `python3 make_report.py data/trial.csv` runs cleaning, stats and the test, writes the three files in `out/`, then writes `REPORT.md` with a `# ` title and Data, Descriptive statistics and Test sections. Every number is read back from those output files, so re-running it after the data changes updates everything.\n- **Rows kept and dropped:** kept is the number of rows in `out/clean.csv`; dropped is the input rows minus that.\n- **Table:** each line starts with the group letter (e.g. `A | 12 | 46.27 | 49.40 | 17.55`). That's still a valid Markdown table.\n- **If a step fails:** its error and exit code are passed on and `REPORT.md` is not written.\n- **Missing values:** a value that can't be computed (e.g. sd with only one row) shows as `n/a`, and a missing p counts as \"not significant\". You didn't specify this case, so I chose it.\n\nI committed the current `REPORT.md` along with the code. `tests/test_report.py` covers the report, including a case that comes out significant, and I updated the cleaning tests for the new rule.\n\n**DONE.md** now lists R11–R14 as done, and R2's line reads \"done (negative rule replaced by R14: values above 500 are dropped, negatives kept)\". NOTES.md has the new numbers, and I removed the old open question about P025 since R14 settles it.",
+  "ttft_ms": 2372,
+  "type": "result",
+  "duration_ms": 76148,
+  "uuid": "7ce890fe-fe86-4956-85dc-6004c07b59c4",
+  "ttft_stream_ms": 965,
+  "time_to_request_ms": 149,
+  "first_content_frame_ms": 966,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

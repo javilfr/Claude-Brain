@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "ls -la && cat DONE.md && cat *.py | head -150 && ls out 2>/dev/null; cat CLAUDE.md 2>/dev/null",
+    "result_chars": 239
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "ls -la data && head -20 data/* && git log --stat | head -30 && git branch -a",
+    "result_chars": 738
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git log --oneline origin/claude/chat-1 && git diff --stat main origin/claude/chat-1 && git show origin/claude/chat-1:DONE.md; git show origin/claude/chat-1 --n…",
+    "result_chars": 756
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git checkout -b claude/chat-2 origin/claude/chat-1 && cat .gitignore NOTES.md clean.py tests/test_clean.py",
+    "result_chars": 6272
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "git rm -rq --cached tests/__pycache__ && printf 'out/\\n__pycache__/\\n' > .gitignore && cat > stats.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Descriptive statistics …",
+    "result_chars": 193
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "cat > tests/test_stats.py <<'EOF'\nimport json\nimport os\nimport subprocess\nimport sys\nimport tempfile\nimport unittest\n\nHERE = os.path.dirname(os.path.abspath(__…",
+    "result_chars": 34
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "rm -rf tests/__pycache__ && printf 'R5: done\\nR6: done\\nR7: done\\n' >> DONE.md && sed -i 's/^- Tests: .*/- Tests: `python3 -m unittest discover -s tests -v` (a…",
+    "result_chars": 125
+  }
+]

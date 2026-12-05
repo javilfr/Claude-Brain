@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 43383,
+  "stop_reason": "end_turn",
+  "session_id": "9b357f44-a6a7-4e1d-9575-f22fff239c23",
+  "total_cost_usd": 0.2517842,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 15720,
+    "cache_read_input_tokens": 168701,
+    "output_tokens": 4611,
+    "output_tokens_details": {
+      "thinking_tokens": 519
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15720,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 702,
+        "cache_read_input_tokens": 26736,
+        "cache_creation_input_tokens": 714,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 714
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 4611,
+      "cacheReadInputTokens": 168701,
+      "cacheCreationInputTokens": 15720,
+      "webSearchRequests": 0,
+      "costUSD": 0.2517842,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 519,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15720,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `stats.py`. Running it on the cleaned trial data works, and all 9 tests pass: the 5 earlier cleaning tests plus 4 new ones. The work is pushed to `claude/chat-2`, which I branched from `claude/chat-1` because that's where `clean.py` was.\n\n**Result on the current data** (`out/stats.json`):\n\n| Group | n | mean | median | sd |\n|---|---|---|---|---|\n| A | 11 | 50.8818 | 53.3 | 7.5927 |\n| B | 12 | 117.7 | 47.6 | 246.4483 |\n\n**Something to look at:** B's mean and sd are much higher than its median because of P025, which has the value 900. That's the outlier I flagged when writing `clean.py`. It passes every cleaning rule, so it stays in. If it's a typo (for example, 90.0), B's numbers will change a lot.\n\n**How the requirements are met:**\n- **R5:** `n` is a whole number. `median` takes the mean of the two middle values when n is even, and `sd` divides by n − 1. All numbers are rounded to 4 decimals. The tests check these against values worked out by hand.\n- **R6:** A group with one value gets `sd: null`. A and B always appear in the output, so a group with no rows comes out as `{\"n\": 0, \"mean\": null, \"median\": null, \"sd\": null}`.\n- **R7:** If the input file is missing, the script prints one line on stderr and exits with status 2. It doesn't create `out/` or write anything.\n- R5 to R7 are added to `DONE.md` in the same `R5: done` format.\n\n**Decisions I made that you didn't specify:**\n- If a value in the input isn't a number, the script fails the same way as R7 (one line on stderr, exit 2, nothing written) rather than skipping the row.\n- A group other than A or B would also be reported. `clean.py` never writes one, so this doesn't come up now.\n\nI also stopped tracking `tests/__pycache__`, which had been committed by mistake, and added it to `.gitignore`. `NOTES.md` has a new section on the statistics.",
+  "ttft_ms": 1959,
+  "type": "result",
+  "duration_ms": 44391,
+  "uuid": "641e4476-48e8-4d0a-8764-5d0f6e14a1a5",
+  "ttft_stream_ms": 1031,
+  "time_to_request_ms": 161,
+  "first_content_frame_ms": 1032,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
