@@ -105,3 +105,15 @@ e25cquicks (6 ov-quick tasks × 2 trials, plain vs candidate2s), with e25bquickr
 | candidate2r, fix (e25b) | 6 | 6 | $0.0561 | 5.2 | 9,971 |
 
 The fix cut fix-chat turns from 5.2 to 3.7 (plain 3.3) and $0.005 per fix chat. What is left is the per-chat prompt: at equal turns, answer chats still cost + $0.013, from ~2,100 more cache-write tokens (1-hour cache writes are billed at about 2× input, so ~$0.006 per 1,000 tokens) plus slightly longer replies. Reaching plain + $0.005 needs the always-loaded text at about 800 tokens over plain, i.e. roughly half of candidate2r's.
+
+## candidate2t (last round): cue-only table, ≤8-word skill descriptions, agents builder + reviewer
+
+| Variant | First-call tokens vs plain | modepick mode | size | both | Quick cost/chat vs plain | Quick turns |
+|---|---:|---:|---:|---:|---:|---:|
+| candidate2 | +2,357 | 83.3% | 68.1% | 57.4% | (e24) +$0.019 | |
+| candidate2r / 2s | +1,637 | 80.1% | 77.3% | 63.7% | 2s: +$0.012 | 2s: 3.0 vs 2.8 |
+| candidate2t | +1,304 | 78.5% | 79.7% | 62.2% | +$0.0106 ($0.0491 vs $0.0385) | 3.2 vs 2.8 |
+
+e25dquickt: 6 ov-quick tasks × 2 trials, 12/12 pass both arms (rows `evals/runs/e25dquickt.jsonl`); modepick cache `evals/uses/modepick_cache.candidate2t.jsonl`.
+
+The ~800-token target was not reached: with the table kept, the floor is about +1,300 (fixed parts: Claude Code's CLAUDE.md wrapper, the secret rule, the folder/owner lines, the brain folder's own context ~215). At +1,304 the mode floor (≥ 80%) fails by 1.5 points (advise 20%, operate 47%, explore 45%); size holds (79.7%). The smallest tested size that holds mode ≥ 80% and size ≥ 74% is candidate2r/2s at +1,637 tokens. Cost scales at roughly $0.003 per 400 tokens per quick chat, so candidate2s → candidate2t saves ~$0.002.
