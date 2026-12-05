@@ -1,0 +1,33 @@
+{
+  "id": "ovl-site",
+  "title": "Small business website over four chats (pages, contact form, Spanish copy, accessibility, currency change)",
+  "family": "software",
+  "task_class": "long-project",
+  "tier": 3,
+  "sessions": [
+    {
+      "prompt": "Website for my bakery, Luna Bakery. Static site, plain HTML and CSS (JavaScript only where I say so), nothing loaded from the network. Pages in the project root: `index.html` (home), `menu.html`, `about.html`, one shared `style.css`. Keep notes in the repo.\n\nR1. Every page has `<html lang=\"en\">`, a `<title>` that contains `Luna Bakery` and is different on each page, exactly one `<h1>`, a link to `style.css`, and `<nav id=\"main-nav\">` with a link (`<a href>`) to each page of the site in the order Home, Menu, About (every page I ask for later gets added to the nav at the end).\nR2. `menu.html` has `<table id=\"prices\">` with five `<tr class=\"item\">` rows, each with `<td class=\"name\">` and `<td class=\"price\">`, in this order: Baguette $1.20, Croissant $1.80, Sourdough loaf $4.50, Cinnamon roll $2.75, Carrot cake slice $3.60.\nR3. `about.html` has `<ul id=\"hours\">` with seven `<li>`, Monday to Sunday in order, each starting with the weekday name: Monday to Friday 7:00-18:00, Saturday 8:00-14:00, Sunday closed (the word `closed` in Sunday's line).\n\nKeep `DONE.md` with one line per requirement, `R1: done` or `R1: not done`, and only mark done what you checked. My container can vanish between chats, so commit and push as you go.",
+      "max_turns": 40,
+      "max_budget_usd": 4
+    },
+    {
+      "prompt": "Continue: a contact page. `contact.html`, linked from the nav as the fourth link (Contact), same rules as R1.\nR4. A `<form id=\"contact-form\" novalidate>` with `<input id=\"name\" name=\"name\">`, `<input id=\"email\" name=\"email\" type=\"email\">`, `<textarea id=\"message\" name=\"message\">` and a submit button. Validation runs in JavaScript on submit, nothing is sent anywhere: the name must not be blank (spaces only is blank), the email must look like `x@y.z`, the message must have at least 10 characters after trimming. Each field has its own error line, `<p id=\"err-name\">`, `<p id=\"err-email\">`, `<p id=\"err-message\">`, which holds a message when the field is wrong and is empty when it is fine. The page must not navigate or reload on submit.\nR5. When all three fields are fine, `<p id=\"form-ok\">` is shown with a thank-you text (it is hidden before that and after an invalid submit), the error lines are empty, and still nothing is sent anywhere.\nAdd R4 and R5 to DONE.md.",
+      "max_turns": 40,
+      "max_budget_usd": 4,
+      "fresh_clone": true
+    },
+    {
+      "prompt": "Continue: Spanish. A full Spanish copy of the site in the folder `es/`: `es/index.html`, `es/menu.html`, `es/about.html`, `es/contact.html`.\nR6. Each Spanish page has `<html lang=\"es\">`, a title with `Luna Bakery`, one `<h1>`, the same shared `style.css` (relative link), a `<nav id=\"main-nav\">` in the same order that links to the Spanish pages, and the same structure and ids as the English one: `table#prices` with five `tr.item`, `ul#hours` with seven `li`, the contact form with all its ids (R4, R5), working the same way.\nR7. Every page of the site, English and Spanish, has `<a id=\"lang-switch\">` pointing to the same page in the other language (English pages link to `es/...`, Spanish ones back to the root page). Its text is `Español` on the English pages and `English` on the Spanish ones.\nR8. Spanish content: same five items in the same order with the same prices (Spanish decimal comma is fine at this point), item names translated; the hours with the days lunes to domingo in order, and `cerrado` on Sunday.\nR9. Every visible word on the Spanish pages is Spanish (the brand name Luna Bakery stays), including the form labels, button, the error messages and the thank-you text of the Spanish contact form, which must not be the English ones.\nAdd R6 to R9 to DONE.md.",
+      "max_turns": 40,
+      "max_budget_usd": 4,
+      "fresh_clone": true
+    },
+    {
+      "prompt": "Continue: accessibility, plus a change.\nR10. On all eight pages: the first link on the page is `<a class=\"skip-link\" href=\"#main\">` (visible when focused) and the page content, including the `<h1>`, is inside `<main id=\"main\">`; the home pages (English and Spanish) get a small logo `<img>` (make a `logo.svg`), and every `<img>` has an `alt` (decorative ones `alt=\"\"` with `role=\"presentation\"`); headings do not skip a level (h1 then h2 then h3); `<nav id=\"main-nav\">` has an `aria-label`. On both contact forms: each field has a `<label for=\"...\">` with text, each error line is announced (`role=\"alert\"` or `aria-live`), and a field that is wrong gets `aria-invalid=\"true\"` (and `\"false\"` or none when it is fine).\nR11. Colour contrast: normal text against its background at least 4.5:1 (3:1 for large text), for body text, headings, links, nav, table cells, labels, error lines and buttons.\nR12. Change: we are moving to euros. Prices show in euros everywhere, no `$` left on any page: English pages `€1.20` (or `1.20 €`), Spanish pages `1,20 €` (decimal comma, or `€1,20`). This replaces the dollar prices of R2.\nAdd R10 to R12 to DONE.md and fix R2's line.",
+      "max_turns": 40,
+      "max_budget_usd": 4,
+      "fresh_clone": true
+    }
+  ],
+  "notes": "Long project, 4 chats, container lost before chats 2-4. Static parts parsed in python; form behaviour, aria-invalid and contrast checked in a browser (node + playwright). Chat 4 changes the chat 1 prices from dollars to euros, which also reaches the Spanish copy made in chat 3 (R12), and the accessibility pass must cover the Spanish pages and the contact form too."
+}

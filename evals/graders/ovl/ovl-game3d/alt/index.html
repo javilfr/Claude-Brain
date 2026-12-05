@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rings</title>
+<style>
+html,body{margin:0;overflow-x:hidden;background:#000;color:#eee}
+canvas{width:100%;max-width:480px;display:block;margin:auto}
+.pad button,#pause-btn{width:60px;height:56px;font-size:20px;margin:2px}
+.pad{text-align:center}
+#pause-menu{display:none;position:absolute;top:60px;left:0;right:0;text-align:center;background:#222}
+</style>
+</head>
+<body>
+<canvas id="view" width="480" height="320"></canvas>
+<div class="pad"><button id="touch-up">^</button><br><button id="touch-left">&lt;</button><button id="touch-down">v</button><button id="touch-right">&gt;</button><br><button id="pause-btn">II</button></div>
+<div id="pause-menu"><p>PAUSED</p><button id="resume-btn" style="height:48px">Resume</button> <button id="restart-btn" style="height:48px">Restart</button></div>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto - Luna Bakery</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<header><nav id="main-nav" aria-label="Principal"><ul><li><a href="index.html">Inicio</a></li><li><a href="menu.html">Menú</a></li><li><a href="about.html">Nosotros</a></li><li><a href="contact.html" aria-current="page">Contacto</a></li><li><a id="lang-switch" href="../contact.html">English</a></li></ul></nav></header>
+<main id="main">
+<h1>Contacto</h1>
+<p>Escríbenos y te contestaremos pronto.</p>
+<form id="contact-form" novalidate>
+<p><label for="name">Nombre</label> <input id="name" name="name" autocomplete="name"></p><p id="err-name" aria-live="assertive"></p>
+<p><label for="email">Correo</label> <input id="email" name="email" type="email" autocomplete="email"></p><p id="err-email" aria-live="assertive"></p>
+<p><label for="message">Mensaje</label> <textarea id="message" name="message"></textarea></p><p id="err-message" aria-live="assertive"></p>
+<button type="submit">Enviar</button>
+</form>
+<p id="form-ok" aria-live="polite" style="display:none">Gracias, hemos recibido tu mensaje.</p>
+<script src="../contact.js"></script>
+</main>
+</body></html>

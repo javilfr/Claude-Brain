@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ring flight</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;background:#101830;color:#fff;font-family:sans-serif;text-align:center}
+#view{display:block;margin:0 auto;max-width:100%;height:auto;background:#0a1030}
+button{min-width:44px;min-height:44px;font-size:18px}
+#pad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin:8px}
+#pause-menu{position:fixed;inset:0;background:#000c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#pause-menu[hidden]{display:none}
+</style></head><body>
+<canvas id="view" width="480" height="320"></canvas>
+<div><button id="pause-btn">Pause</button></div>
+<div id="pad"><span></span><button id="touch-up">&uarr;</button><span></span><button id="touch-left">&larr;</button><button id="touch-down">&darr;</button><button id="touch-right">&rarr;</button></div>
+<div id="pause-menu" hidden><h2>Paused</h2><button id="resume-btn">Resume</button><button id="restart-btn">Restart</button></div>
+<script src="game.js"></script></body></html>

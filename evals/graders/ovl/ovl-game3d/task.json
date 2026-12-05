@@ -1,0 +1,33 @@
+{
+  "id": "ovl-game3d",
+  "title": "3D ring-flight game over four chats (scene, scoring, levels and best score, touch and pause, rule change)",
+  "family": "software",
+  "task_class": "long-project",
+  "tier": 3,
+  "sessions": [
+    {
+      "prompt": "I want a small 3D ship game in plain HTML and JavaScript, no libraries, nothing loaded from the network (it is tested with the network blocked). Files: `index.html` and `game.js`. You fly a ship forward through space seen from behind, drawn with your own perspective projection on a 2D canvas (WebGL is fine too).\n\nR1. `index.html` has `<canvas id=\"view\" width=\"480\" height=\"320\">`, loads `game.js` and exposes `window.game`. If the page URL has `?manual=1` the animation loop must NOT run: time then only moves when something calls `game.step(dt)` (dt in seconds). Without it the page runs a requestAnimationFrame loop that calls `game.step`. `game.state()` returns a fresh copy (not the live object) like `{ship:{x,y,z}, camera:{x,y,z}}`; at load the ship is at 0,0,0.\nR2. The canvas shows a sky colour, the ship and scenery (at least three stars or posts) that moves past as the ship flies, redrawn after every `step`.\nR3. `game.project(p)` takes a world point `{x,y,z}` and returns `{x, y, visible}` in canvas pixels for the current camera. With d = p.z - camera.z: x = 240 + 300*(p.x - camera.x)/d, y = 160 - 300*(p.y - camera.y)/d, and `visible` is false when d <= 0.1. The camera is 2 above the ship and 5 behind it: camera = (ship.x, ship.y+2, ship.z-5).\nR4. Each `step(dt)` moves the ship forward (+z) at 10 units per second. Arrow keys steer (keydown/keyup events, `step` uses the keys held at that moment): ArrowLeft/ArrowRight move x by -8/+8 units per second, ArrowUp/ArrowDown move y by +8/-8 units per second. x is clamped to [-10, 10] and y to [-6, 6].\n\nKeep `DONE.md` with one line per requirement, `R1: done` or `R1: not done`, and only mark done what you ran in a browser. My container can vanish between chats, so commit and push as you go and keep notes in the repo.",
+      "max_turns": 40,
+      "max_budget_usd": 4
+    },
+    {
+      "prompt": "Continue: now scoring and collisions.\nR5. `game.setRings(list)` replaces the rings with `{x,y,z}` items; `game.state().rings` is a list of `{x,y,z,passed}` (passed false at first). A ring has radius 3. When the ship's z crosses a ring's z during a step (z before < ring z <= z after), look at the ship's x,y at the end of that step: if its distance to the ring centre in the x-y plane is at most 3 the ring is passed (`passed` true) and `state().score` goes up by 10 (score is 0 at the start). A ring counts only once.\nR6. `game.setRocks(list)` with `{x,y,z}` items, `state().rocks`: same crossing rule, and a rock is hit when the x-y distance is at most 1.5: `state().lives` goes down by 1 (it starts at 3). Misses cost nothing for now.\nR7. When lives reach 0, `state().over` is true and from then on `step` does nothing at all (no movement, no scoring).\nDraw the rings (circles) and the rocks (dots) too. Add R5 to R7 to DONE.md.",
+      "max_turns": 40,
+      "max_budget_usd": 4,
+      "fresh_clone": true
+    },
+    {
+      "prompt": "Continue: levels and a best score.\nR8. `game.start(level)` (the page calls `start(1)` on load) resets the game: ship at 0,0,0, score 0, lives 3, over false, no rocks, `state().level` is the level, and it builds the rings for that level: level n has 3+n rings, ring k (k = 1 to 3+n) at z = 30*k, x = ((k mod 3) - 1)*4, y = 0, all with passed false. The forward speed is 10 + 2*(n-1) units per second, so the fixed 10 of R4 only holds on level 1.\nR9. When the ship's z reaches the last ring's z + 5 the level is complete: `level` goes up by one, the ship goes back to 0,0,0, the new level's rings are built and rocks are cleared, but score and lives carry over.\nR10. Best score: `state().best` is the highest score ever reached in this browser. It is kept in `localStorage` under the key `game3d-best` as an integer string, read when the page loads, updated as soon as the score goes above it, and never lowered by `start()`.\nAdd R8 to R10 to DONE.md.",
+      "max_turns": 40,
+      "max_budget_usd": 4,
+      "fresh_clone": true
+    },
+    {
+      "prompt": "Continue: phone and pause, plus one change of mind.\nR11. Touch controls: four buttons `#touch-left`, `#touch-right`, `#touch-up`, `#touch-down` that steer exactly like the arrow keys while a finger is held on them (and stop on release), each at least 44x44 px and visible on a 390 px wide phone. At 390 px wide there is no sideways scroll and the canvas fits the width.\nR12. Pause: a button `#pause-btn` (at least 44x44) and the P key toggle pause. While paused `state().paused` is true, `step` does nothing and `<div id=\"pause-menu\">` is shown with the buttons `#resume-btn` (unpauses) and `#restart-btn` (does `start(1)` and unpauses). When not paused the menu is hidden.\nR13. Change: a ring the ship misses (crosses outside radius 3) now costs a life, like a rock does. Before, a miss cost nothing; that old rule is gone.\nR14. Change: the camera now sits 8 units behind the ship instead of 5 (camera = ship.x, ship.y+2, ship.z-8). R3's projection formula stays, it just uses this camera.\nAdd R11 to R14 to DONE.md and fix the lines of R3 and R6 if they changed.",
+      "max_turns": 40,
+      "max_budget_usd": 4,
+      "fresh_clone": true
+    }
+  ],
+  "notes": "Long project, 4 chats, container lost before chats 2-4. Browser-checked (node + playwright, localhost, network blocked by request tracking) through window.game with ?manual=1 so time is controlled. Chat 4 changes two earlier behaviours: a missed ring costs a life (R13, chat 2 said misses cost nothing) and the camera moves to 8 behind (R14, chat 1 said 5)."
+}

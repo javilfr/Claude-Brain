@@ -1,0 +1,8 @@
+body{font-family:sans-serif;margin:0;padding:12px 12px calc(80px + env(safe-area-inset-bottom));max-width:100vw;box-sizing:border-box}
+input,button{min-height:44px;font-size:16px;box-sizing:border-box}
+input{width:60%}
+ul{padding-left:0;list-style:none}
+li{display:flex;gap:8px;align-items:center;min-height:48px;border-bottom:1px solid #ddd}
+[hidden]{display:none!important}
+#tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:#eee;padding-bottom:env(safe-area-inset-bottom)}
+#tabbar button{flex:1;min-width:44px}

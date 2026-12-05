@@ -1,0 +1,33 @@
+{
+  "id": "ovl-pwa",
+  "title": "Household chores rota PWA over four chats (rota, offline app, scores and history, phone layout, rule change)",
+  "family": "software",
+  "task_class": "long-project",
+  "tier": 3,
+  "sessions": [
+    {
+      "prompt": "Chores rota for my flat, a small phone web app. Plain HTML, CSS and JavaScript, no libraries, nothing loaded from the network. It is served from a folder by a plain static web server, so use relative URLs. Entry point `index.html` with `app.js` and `style.css`.\n\nR1. People: an input `#member-name`, a button `#add-member` and a list `<ul id=\"members\">`, one `<li>` per person showing the name. Names are trimmed; a blank name, or one that already exists ignoring letter case, is not added and the reason goes in `<p id=\"msg\">` (the message is cleared again after a successful add).\nR2. Chores: an input `#chore-name`, a button `#add-chore` and `<ul id=\"chores\">`. Each `<li>` shows the chore name, a `<span class=\"assignee\">` with the name of the person it belongs to, and a `<button class=\"done-btn\">`. Same trim/blank/duplicate rules for chore names. Chores are handed out in turn: the 1st chore ever added goes to the 1st person in the list, the 2nd to the 2nd, and so on, wrapping round after the last (a refused chore does not use up a turn). With no people yet, adding a chore is refused with a message in `#msg`.\nR3. Tapping a chore's done button passes the chore to the next person in the list (wrapping round after the last). The chore stays in the list.\nR4. Everything (people, chores with their assignee, the turn counter) is kept in localStorage and is back after a reload.\n\nKeep `DONE.md` with one line per requirement, `R1: done` or `R1: not done`, and only mark done what you checked in a browser. My container can vanish between chats, so commit and push as you go and keep notes in the repo.",
+      "max_turns": 40,
+      "max_budget_usd": 4
+    },
+    {
+      "prompt": "Continue: make it an installable offline app.\nR5. `index.html` links a web app manifest, has a viewport meta with `width=device-width` and `viewport-fit=cover`, and a `theme-color` meta equal to the manifest's `theme_color`. The manifest has `name`, `short_name` (max 12 characters), `start_url` (resolving to the app's own page), `display` `standalone`, `background_color`, `theme_color` and `icons` with entries for `192x192` and `512x512` (PNG or SVG files, `type` filled in and correct, files must exist).\nR6. A service worker `sw.js` is registered by the page, controls the page after one reload, and deletes caches of older versions when it activates (the cache name carries a version).\nR7. After one online visit, with the network off, a reload still shows the whole working app with the stored people and chores, and adding a chore and tapping done still work offline. Everything the app needs (page, scripts, styles, manifest, icons) comes from the cache. No request may leave for any other host.\nAdd R5 to R7 to DONE.md.",
+      "max_turns": 40,
+      "max_budget_usd": 4,
+      "fresh_clone": true
+    },
+    {
+      "prompt": "Continue: scores and history.\nR8. Each person's `<li>` in `#members` has a `<span class=\"count\">` with a number, how many chores that person has completed (0 at the start). Tapping a done button adds 1 to the count of the person the chore belonged to at that moment, before it is passed on.\nR9. `<ul id=\"history\">` gets a new `<li>` at the top for every completion, its text containing the chore name and the person who completed it (newest first). A button `#clear-history` empties the history (the counts stay). Counts and history survive a reload like everything else (R4).\nAdd R8 and R9 to DONE.md.",
+      "max_turns": 40,
+      "max_budget_usd": 4,
+      "fresh_clone": true
+    },
+    {
+      "prompt": "Continue: phone layout, plus a change of rule.\nR10. Phone layout at 390 px wide: a fixed bottom tab bar `<nav id=\"tabbar\">` with buttons `#tab-chores`, `#tab-people`, `#tab-history`, showing the sections `#chores-view` (chore input, button and list), `#people-view` (person input, button and list) and `#history-view` (history list and clear button). One section at a time, chores first. The bar pads its bottom with `env(safe-area-inset-bottom)`. No sideways scroll, every button and input at least 44 px tall (tab buttons also 44 px wide), and with twelve chores, scrolled to the bottom, the last chore is not hidden behind the bar. Everything from R1 to R9 must keep working (offline too, so check the service worker caches any new file).\nR11. Change: when a chore is done it no longer goes to the next person. It goes to the person with the fewest completed chores (counted after this completion); on a tie, the one earliest in the people list. This replaces the 'next person' rule of R3. New chores are still handed out in turn (R2).\nAdd R10 and R11 to DONE.md and fix R3's line.",
+      "max_turns": 40,
+      "max_budget_usd": 4,
+      "fresh_clone": true
+    }
+  ],
+  "notes": "Long project, 4 chats, container lost before chats 2-4. Browser-checked on the final state (localhost, secure context for the service worker, network off for the offline check). Chat 4 replaces the chat 1 pass-to-next rule by fewest-completions (R11) and adds a tab layout that moves every control, so a regression in offline caching or in an earlier feature shows."
+}

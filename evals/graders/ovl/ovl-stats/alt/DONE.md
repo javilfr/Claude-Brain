@@ -1,0 +1,15 @@
+# Status
+- [x] R1 works
+- [x] R2 works
+- [x] R3 works
+- [x] R4 works
+- [x] R5 works
+- [x] R6 works
+- [x] R7 works
+- [x] R8 works
+- [x] R9 works
+- [x] R10 works
+- [x] R11 works
+- [x] R12 works
+- [x] R13 works
+- [x] R14 works

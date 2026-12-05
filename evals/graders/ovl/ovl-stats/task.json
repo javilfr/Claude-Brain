@@ -1,0 +1,33 @@
+{
+  "id": "ovl-stats",
+  "title": "Trial statistics project over four chats (cleaning, stats, permutation test, report, rule change)",
+  "family": "data",
+  "task_class": "long-project",
+  "tier": 3,
+  "sessions": [
+    {
+      "prompt": "Stats project for my trial, python 3 standard library only, nothing from the network. The data is `data/trial.csv` (columns `id,group,value`). First job is cleaning. Write `clean.py`: `python3 clean.py data/trial.csv out/clean.csv` reads it and writes `out/clean.csv` (make the `out` folder if it is missing) with the same header `id,group,value`, rows in the order of the file.\n\nR1. Trim spaces on all three fields. The group is upper-cased and only `A` and `B` are kept, any other group is dropped. A row with a blank id is dropped. When an id shows up more than once the first row wins and the later ones are dropped.\nR2. The value must be a real, finite number (`4.5`, `-2`, `1e3` are fine; `abc`, blank, `nan`, `inf` are not), otherwise the row is dropped. Also, a negative value is impossible, so a row with a negative value is dropped.\nR3. The value is written as the trimmed text it had in the input. Print one line to stdout: `kept N, dropped M` (rows read minus rows kept).\nR4. If the input file is missing or unreadable: print one line on stderr, exit status 2, write nothing.\n\nKeep `DONE.md` with one line per requirement, `R1: done` or `R1: not done`, and only mark done what you have run. My container can vanish between chats, so commit and push as you go and keep the notes in the repo.",
+      "max_turns": 40,
+      "max_budget_usd": 4
+    },
+    {
+      "prompt": "Continue: now the descriptive statistics. Write `stats.py`: `python3 stats.py out/clean.csv out/stats.json` reads a clean file (columns `id,group,value`) and writes JSON `{\"A\": {\"n\": 12, \"mean\": 5.1234, \"median\": 5.0, \"sd\": 1.2345}, \"B\": {...}}`. Make the `out` folder if needed.\nR5. For each group: `n` (integer), `mean`, `median` (mean of the two middle values when n is even) and `sd` (sample standard deviation, n minus 1), numbers rounded to 4 decimals.\nR6. A group with only one value has `sd` null; a group with no values is `{\"n\": 0, \"mean\": null, \"median\": null, \"sd\": null}`.\nR7. Input file missing: one line on stderr, exit status 2, write nothing.\nAdd R5 to R7 to DONE.md, same format.",
+      "max_turns": 40,
+      "max_budget_usd": 4,
+      "fresh_clone": true
+    },
+    {
+      "prompt": "Continue: now the hypothesis test. Write `test.py`: `python3 test.py out/clean.csv out/test.json` reads a clean file and writes JSON `{\"t\": ..., \"df\": ..., \"diff_means\": ..., \"p_perm\": ...}` comparing group A with group B. Numbers rounded to 4 decimals (Python `round`).\nR8. `diff_means` is mean(A) - mean(B). `t` is Welch's: diff_means / sqrt(sA^2/nA + sB^2/nB) with the sample variances s^2; `df` is (sA^2/nA + sB^2/nB)^2 / ((sA^2/nA)^2/(nA-1) + (sB^2/nB)^2/(nB-1)).\nR9. `p_perm` is a two-sided permutation p-value with this exact recipe so it is repeatable: `pool` = all values of the clean file in file order (A and B mixed); `rng = random.Random(20240601)`; repeat 2000 times: `rng.shuffle(pool)` (shuffle the same list in place each time, do not restart it), take the first nA values as the A side and the rest as B, d = mean(A side) - mean(B side); count the repeats where abs(d) >= abs(diff_means) - 1e-9. `p_perm` = (count + 1) / 2001.\nR10. If either group has fewer than 2 values, all four numbers are null.\nAdd R8 to R10 to DONE.md.",
+      "max_turns": 40,
+      "max_budget_usd": 4,
+      "fresh_clone": true
+    },
+    {
+      "prompt": "Continue: last chat of this project, two things.\n(1) The written report. `python3 make_report.py data/trial.csv` runs the whole pipeline (cleaning, stats, test, writing `out/clean.csv`, `out/stats.json`, `out/test.json` in the current folder) and writes `REPORT.md` in the current folder, with numbers taken from those outputs, never typed by hand, so it can be re-run when the data changes.\nR11. `REPORT.md` starts with a `# ` title and has three `## ` sections whose headings contain the words `Data`, `Descriptive` and `Test`.\nR12. The Data section says how many rows were kept and dropped (`Rows kept: 24. Rows dropped: 6.`). The Descriptive section has a table with one line per group, starting with the group letter, giving n, mean, median and sd (2 decimals is fine). The Test section has one line each starting `Difference in means (A - B):`, `Welch t:`, `df:` and `Permutation p:` with the numbers (p with 4 decimals, the rest 2 decimals).\nR13. A last line `Conclusion: significant at 0.05` when the permutation p is below 0.05, otherwise `Conclusion: not significant at 0.05`.\n(2) A change to the cleaning rule. I was wrong that negative values are impossible: they are real readings (a drop from baseline). \nR14. Stop dropping negative values. Instead, a value above 500 is a sensor fault and is dropped (500 itself stays). This replaces the old negative rule in R2, the rest of R2 stays. Everything downstream and the report must follow the new rule.\nAdd R11 to R14 to DONE.md and fix R2's line.",
+      "max_turns": 40,
+      "max_budget_usd": 4,
+      "fresh_clone": true
+    }
+  ],
+  "notes": "Long project, 4 chats, container lost before chats 2-4 (fresh clone of origin). Final state graded as one: cleaning rules (R1-R4, R14 replaces the negative-value rule of R2 with a >500 rule), stats (R5-R7), Welch t + seeded permutation test (R8-R10), generated report (R11-R13). Stats and test are fed grader-made clean files so a wrong cleaner does not hide them; the report runs on a hidden dirty file."
+}

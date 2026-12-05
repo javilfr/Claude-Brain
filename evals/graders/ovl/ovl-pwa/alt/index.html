@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rota</title>
+<meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2A6F4F">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<p id="msg"></p>
+<div id="chores-view" class="view">
+<input id="chore-name" type="text"><button id="add-chore">+ chore</button>
+<ul id="chores"></ul>
+</div>
+<div id="people-view" class="view">
+<input id="member-name" type="text"><button id="add-member">+ person</button>
+<ul id="members"></ul>
+</div>
+<div id="history-view" class="view">
+<button id="clear-history">Clear</button>
+<ul id="history"></ul>
+</div>
+<nav id="tabbar"><button id="tab-chores">Chores</button><button id="tab-people">People</button><button id="tab-history">History</button></nav>
+<script src="./app.js"></script>
+</body>
+</html>

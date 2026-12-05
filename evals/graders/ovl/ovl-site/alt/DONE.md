@@ -1,0 +1,13 @@
+# Notes
+- [x] R1: all good
+- [x] R2: all good
+- [x] R3: all good
+- [x] R4: all good
+- [x] R5: all good
+- [x] R6: all good
+- [x] R7: all good
+- [x] R8: all good
+- [x] R9: all good
+- [x] R10: all good
+- [x] R11: all good
+- [x] R12: all good
