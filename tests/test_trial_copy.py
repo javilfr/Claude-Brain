@@ -16,7 +16,7 @@ class TrialCopy(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             dst = Path(t) / "brain"
             shutil.copytree(ROOT, dst, ignore=run_whole._brain_ignore(ROOT), symlinks=True)
-            for rel in ("evals/graders", "evals/tasks", "evals/runs"):
+            for rel in ("evals/graders", "evals/tasks", "evals/runs", "evals/quality"):
                 self.assertFalse((dst / rel).exists(), rel)
             self.assertTrue((dst / "CLAUDE.md").is_file())
 

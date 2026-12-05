@@ -13,8 +13,9 @@ grades the project folder with the task's own grader (engine/evals.py) and
 appends one row to evals/runs/<run>.jsonl in the format `brain eval record`
 writes, plus cost and diagnostics. Standard library only.
 
-  python3 evals/run_whole.py run <run> [--tasks a,b] [--trials 1] [--model sonnet] [--effort medium] [--dry-run]
-  python3 evals/run_whole.py report <run> [--prereg whole-brain-v1]
+  python3 evals/run_whole.py run <run> [--tasks a,b] [--trials 1] [--model opus] [--effort medium] [--dry-run]
+  python3 evals/run_whole.py run <run> --score quality --tasks q-a,q-b [--arms plain,full] [--judge-n 3]
+  python3 evals/run_whole.py report <run> [--prereg whole-brain-v1] [--quality]
   python3 evals/run_whole.py check-layout [--model sonnet]
   python3 evals/run_whole.py list
   python3 evals/run_whole.py gate --candidate <variant> [--baseline full] [--jobs 3] [--dry-run]
@@ -65,6 +66,7 @@ BRAIN_DIR = "Claude-Brain"
 # solutions, earlier runs, and this harness (a trial that could read the answers
 # would measure nothing).
 EXCLUDE_FROM_BRAIN = {"evals/tasks", "evals/graders", "evals/runs", "evals/prereg", "evals/run_whole.py", "evals/WHOLE_BRAIN.md",
+                      "evals/quality",
                       "tests/test_whole.py", ".claude/worktrees", ".claude/settings.local.json"}
 EXCLUDE_NAMES = {".git", "__pycache__"}
 # Claude Code ignores CLAUDE.md in folders laid out like a session scratchpad.
@@ -80,7 +82,8 @@ ENV_KEEP = {"PATH", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "LC_ALL", "TERM"
             # spent 2-5 calls per visual chat finding playwright and chromium (W14, ORIENT_COST.md).
             "NODE_PATH", "PLAYWRIGHT_BROWSERS_PATH"}
 CAP_SUBTYPES = {"error_max_turns", "error_max_budget_usd"}
-DEFAULTS = {"model": "sonnet", "effort": "medium", "max_turns": 80, "timeout_min": 30.0,
+# The owner's own setup (docs/plan/quality/PLAN.md): Opus at medium effort.
+DEFAULTS = {"model": "opus", "effort": "medium", "max_turns": 80, "timeout_min": 30.0,
             "permission_mode": "bypassPermissions", "claude": "claude", "max_budget_usd": None}
 
 
@@ -191,7 +194,9 @@ def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, 
     trial = Path(tempfile.mkdtemp(prefix=f"bw-{task['id']}-{arm}-", dir=work_dir))
     project = trial / PROJECT_DIR
     project.mkdir()
-    for f in task["setup"]:
+    if task.get("setup_dir"):  # a quality task's setup/ folder, copied as it is (binaries too)
+        shutil.copytree(task["setup_dir"], project, dirs_exist_ok=True, symlinks=True)
+    for f in task.get("setup") or []:
         c.write_text(project / f["path"], f["content"])
     if arm == "core":
         own = project / "CLAUDE.md"
@@ -439,11 +444,14 @@ def session_cfg(cfg: dict, session: dict) -> dict:
 
 def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_dir: Path,
               brain_root: Path = BRAIN, runner=subprocess_runner, git: bool = True, keep: bool = False,
-              raw_dir: Path | None = None) -> dict:
+              raw_dir: Path | None = None, score: dict | None = None) -> dict:
+    """One trial. With `score` (a quality task, see quality_tasks) the output is
+    scored with A and B, and copied to score["outputs"] for the pairwise judge."""
     sessions = task_sessions(task)
     t = build_trial(task, arm, work_dir, brain_root, git=git)
     try:
         detail, why_infra, seconds = [], None, 0.0
+        first_call = time.time()
         for i, sess in enumerate(sessions, 1):
             scfg = session_cfg(cfg, sess)
             loss = None
@@ -478,6 +486,7 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
                     c.write_json(Path(raw_dir) / f"{task['id']}.{arm}.{trial}{suffix}.tools.json", tools)
             if why_infra:
                 break
+        last_end = time.time()
 
         def total(key):
             vals = [d[key] for d in detail if d[key] is not None]
@@ -490,8 +499,13 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
         nums = {"tokens": total("tokens"), "tokens_detail": td, "cost_usd": round(cost, 4) if cost is not None else None,
                 "turns": total("turns"), "minutes": round(sum(d["minutes"] or 0 for d in detail), 2),
                 "models": sorted({m for d in detail for m in d["models"]})}
+        qparts = None
         if why_infra:
             passed, why, last = False, why_infra, ""
+        elif task.get("quality"):
+            qparts = score_output(task, t["project"], score or {})
+            a = qparts.get("score_a")
+            passed, why, last = a == 100, qparts.get("why") or "", ""
         else:
             passed, why, last = E.grade_detail(task, t["project"])
         row = {"task": task["id"], "arm": arm, "trial": trial, "passed": int(bool(passed)),
@@ -499,7 +513,18 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
                "at": c.now_iso(), "run": run_name, "model": cfg["model"], "effort": cfg["effort"],
                "max_turns": cfg["max_turns"], "cost_usd": nums["cost_usd"], "turns": nums["turns"],
                "subtype": detail[-1]["subtype"], "models_used": nums["models"],
-               "tokens_detail": nums["tokens_detail"], "why": c.clip(why or last or "", 200)}
+               "tokens_detail": nums["tokens_detail"], "why": c.clip(why or last or "", 200),
+               "wall_s": wall_seconds(t["project"], first_call, last_end, git)}
+        if task.get("quality"):
+            row["kind"] = task.get("kind")
+            row.update({"score_a": None, "score_b": None, "b_criteria": None, "checks": None, "judge_cost_usd": None,
+                        "pairwise": {}, "pair_points": None, "quality": None})
+            if qparts:
+                row.update({k: v for k, v in qparts.items() if k != "why"})
+            if score and score.get("outputs") and not why_infra:
+                dest = Path(score["outputs"]) / f"{task['id']}.{arm}.{trial}"
+                save_output(t["project"], dest)
+                row["output"] = dest.name
         if cfg.get("cloud"):
             row["cloud"] = True
         if arm in TWOREPO_ARMS:
@@ -535,6 +560,168 @@ def hook_markers(t: dict) -> dict:
             "inbox_files": len(new_inbox)}
 
 
+# ---------------------------------------------------------------- quality score
+def _quality_module():
+    """evals/quality/score.py, loaded by path (it is not a package)."""
+    import importlib.util
+    mod = sys.modules.get("quality_score")
+    if mod is None:
+        spec = importlib.util.spec_from_file_location("quality_score", Path(__file__).resolve().parent / "quality" / "score.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["quality_score"] = mod
+        spec.loader.exec_module(mod)
+    return mod
+
+
+def quality_tasks(root: Path = BRAIN, ids: list[str] | None = None) -> list[dict]:
+    """Quality tasks (evals/quality/<id>/task.json, INTERFACE.md) in run_whole's
+    task shape. A task with chats > 1 gets one later session per extra chat,
+    each told only "Continue." (as the owner opens a new chat)."""
+    Q = _quality_module()
+    allq = Q.load_tasks(Path(root) / "evals" / "quality")
+    if ids:
+        unknown = [i for i in ids if i not in allq]
+        if unknown:
+            raise WholeError(f"not quality tasks: {', '.join(unknown)}")
+        picked = [allq[i] for i in ids]
+    else:
+        picked = [allq[i] for i in sorted(allq)]
+    out = []
+    for q in picked:
+        chats = int(q.get("chats") or 1)
+        setup = q.get("setup")
+        setup_dir = (q["dir"] / setup) if setup else (q["dir"] / "setup")
+        t = {"id": q["id"], "kind": q["kind"], "prompt": q["prompt"], "title": q["prompt"][:70], "family": q["kind"],
+             "quality": True, "dir": q["dir"], "rubric": q.get("rubric", "rubric.md"),
+             "setup_dir": setup_dir if setup_dir.is_dir() else None, "setup": []}
+        if chats > 1:
+            t["sessions"] = [{"prompt": q["prompt"]}] + [{"prompt": q.get("continue_prompt") or "Continue."}
+                                                        for _ in range(chats - 1)]
+        out.append(t)
+    return out
+
+
+def score_output(task: dict, project: Path, score: dict) -> dict:
+    """A (hidden checks) and B (rubric judge) of one trial's project folder."""
+    Q = _quality_module()
+    a = Q.A(task, project)
+    out = {"score_a": a["score"], "checks": [{k: ch[k] for k in ("id", "weight", "score")} for ch in a["checks"]],
+           "why": a["error"] or f"A {a['score']}"}
+    if score.get("judge_n", 3) > 0:
+        b = Q.B(task, project, judge=score.get("judge_model", "opus"), effort=score.get("judge_effort", "high"),
+                n=score.get("judge_n", 3), ask=score.get("ask"))
+        out.update({"score_b": b["mean"], "b_criteria": b["criteria"], "b_reasons": b["reasons"],
+                    "judge_cost_usd": b["cost_usd"]})
+    return out
+
+
+def wall_seconds(project: Path, first_call: float, last_end: float, git: bool = True) -> float:
+    """First call to the last commit in the project (any branch); the end of the
+    last call when nothing was committed during the trial."""
+    end = last_end
+    if git:
+        try:
+            r = subprocess.run(["git", "-C", str(project), "log", "--all", "--format=%ct"], capture_output=True,
+                               text=True, timeout=60)
+            stamps = [int(x) for x in r.stdout.split() if x.isdigit()]
+            if stamps and max(stamps) >= int(first_call):
+                end = max(stamps)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    return round(max(0.0, end - first_call), 1)
+
+
+def save_output(project: Path, dest: Path) -> None:
+    """Keep a trial's output for the pairwise judge (no .git, no installed packages)."""
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.copytree(project, dest, symlinks=True,
+                    ignore=shutil.ignore_patterns(".git", "node_modules", "__pycache__", ".venv", "venv"))
+
+
+def pair_rows(rows: list[dict], ref: str) -> list[tuple[dict, dict]]:
+    """(reference row, other row) of the same task and trial number, both scored."""
+    ok = [r for r in rows if r.get("output") and not r.get("infra_error") and not r.get("excluded")]
+    by = {(r["task"], r["arm"], r["trial"]): r for r in ok}
+    out = []
+    for r in ok:
+        if r["arm"] == ref:
+            continue
+        mate = by.get((r["task"], ref, r["trial"]))
+        if mate:
+            out.append((mate, r))
+    return out
+
+
+def refresh_quality(row: dict) -> None:
+    Q = _quality_module()
+    pts = list((row.get("pairwise") or {}).values())
+    row["pair_points"] = round(statistics.fmean(pts), 2) if pts else None
+    row["quality"] = Q.quality(row.get("score_a"), row.get("score_b"), row["pair_points"])
+
+
+def score_pairs(rows: list[dict], outputs: Path, tasks: dict[str, dict], score: dict, ref: str,
+                log=print) -> list[dict]:
+    """C per matched pair (reference arm vs each other arm), both orders; fills
+    each row's pairwise points and quality. Pairs already judged are skipped,
+    so a restarted run only judges what is missing. Returns the verdicts made."""
+    Q = _quality_module()
+    made = []
+    for a, b in pair_rows(rows, ref):
+        if b["arm"] in (a.get("pairwise") or {}) and a["arm"] in (b.get("pairwise") or {}):
+            continue
+        v = Q.C(tasks[a["task"]], Path(outputs) / a["output"], Path(outputs) / b["output"],
+                judge=score.get("judge_model", "opus"), effort=score.get("judge_effort", "high"), ask=score.get("ask"))
+        a.setdefault("pairwise", {})[b["arm"]] = v["points_a"]
+        b.setdefault("pairwise", {})[a["arm"]] = v["points_b"]
+        a["judge_cost_usd"] = round((a.get("judge_cost_usd") or 0) + v["cost_usd"] / 2, 4)
+        b["judge_cost_usd"] = round((b.get("judge_cost_usd") or 0) + v["cost_usd"] / 2, 4)
+        winner = {"A": a["arm"], "B": b["arm"]}.get(v["winner"], "tie")
+        made.append({"task": a["task"], "trial": a["trial"], "a": a["arm"], "b": b["arm"], "winner": winner,
+                     "order1": v["order1"], "order2": v["order2"], "reasons": v["reasons"], "cost_usd": v["cost_usd"]})
+        log(f"pair {a['task']} #{a['trial']} {a['arm']} vs {b['arm']}: {winner} (orders {v['order1']}, {v['order2']})")
+    for r in rows:
+        if "pairwise" in r:
+            refresh_quality(r)
+    return made
+
+
+def quality_table(rows: list[dict]) -> list[str]:
+    """Per kind and arm: mean quality with its 90% bootstrap interval, the parts,
+    the pairwise win rate over decided pairs, median wall time and mean cost."""
+    Q = _quality_module()
+    rows = [r for r in rows if "score_a" in r and not r.get("infra_error") and not r.get("excluded")]
+    if not rows:
+        return ["no quality rows in this run (run it with --score quality)"]
+    lines = [f"{'kind':12} {'arm':14} {'n':>2} {'quality':>7} {'90% interval':>15} {'A':>6} {'B':>5} "
+             f"{'pair win':>9} {'wall min':>8} {'cost $':>7}"]
+
+    def mean(xs):
+        xs = [x for x in xs if x is not None]
+        return statistics.fmean(xs) if xs else None
+
+    def f(x, w, d=1):
+        return f"{x:>{w}.{d}f}" if x is not None else f"{'n/a':>{w}}"
+    for kind in sorted({r.get("kind") or "?" for r in rows}):
+        for arm in sorted({r["arm"] for r in rows if (r.get("kind") or "?") == kind},
+                          key=lambda a: ARMS.index(a) if a in ARMS else 9):
+            rs = [r for r in rows if (r.get("kind") or "?") == kind and r["arm"] == arm]
+            qs = [r.get("quality") for r in rs if r.get("quality") is not None]
+            ci = Q.bootstrap_ci(qs)
+            pts = [p for r in rs for p in (r.get("pairwise") or {}).values()]
+            decided = [p for p in pts if p != 50.0]
+            win = f"{100 * sum(p == 100.0 for p in decided) / len(decided):>8.0f}%" if decided else f"{'n/a':>9}"
+            walls = [r["wall_s"] / 60 for r in rs if r.get("wall_s") is not None]
+            cost = mean([(r.get("cost_usd") or 0) for r in rs])
+            interval = f"[{ci[0]:.1f}, {ci[1]:.1f}]" if ci else "n/a"
+            lines.append(f"{kind:12} {arm:14} {len(rs):>2} {f(mean(qs), 7)} {interval:>15} "
+                         f"{f(mean([r.get('score_a') for r in rs]), 6)} {f(mean([r.get('score_b') for r in rs]), 5, 2)} "
+                         f"{win} {f(statistics.median(walls) if walls else None, 8)} {f(cost, 7, 2)}")
+    judge = sum(r.get("judge_cost_usd") or 0 for r in rows)
+    lines.append(f"judge cost ${judge:.2f} (not in the arms' cost); quality = 0.5 A + 0.3 x 10 B + 0.2 pairwise")
+    return lines
+
+
 def run_path(name: str, root: Path = BRAIN) -> Path:
     return E._resolve(name, Path(root), "evals/runs", ".jsonl")
 
@@ -568,8 +755,9 @@ def cmd_run(args) -> int:
         if not name or not Path(folder).is_dir():
             raise WholeError(f"--variant needs name=folder with an existing folder: {spec}")
         VARIANTS[name] = Path(folder).resolve()
-    tasks = whole_tasks(root, [s.strip() for s in args.tasks.split(",") if s.strip()] if args.tasks else None,
-                        getattr(args, "split", None))
+    ids = [s.strip() for s in args.tasks.split(",") if s.strip()] if args.tasks else None
+    quality = getattr(args, "score", None) == "quality"
+    tasks = quality_tasks(root, ids) if quality else whole_tasks(root, ids, getattr(args, "split", None))
     arms = [a.strip() for a in (args.arms or (",".join(TWOREPO_ARMS) if args.layout == "tworepo" else ",".join(ARMS))).split(",") if a.strip()]
     if args.layout == "tworepo" and any(a not in TWOREPO_ARMS for a in arms):
         raise WholeError(f"--layout tworepo runs the arms {', '.join(TWOREPO_ARMS)}")
@@ -592,17 +780,32 @@ def cmd_run(args) -> int:
         raise WholeError(f"Claude Code CLI not found: {cfg['claude']}")
     out = run_path(args.run, root)
     raw = out.with_suffix(".raw") if args.save_raw else None
+    score = None
+    if quality:
+        score = {"outputs": out.with_suffix(".outputs"), "judge_model": args.judge_model,
+                 "judge_effort": args.judge_effort, "judge_n": args.judge_n}
     print(f"run {args.run}: {len(plan)} trial(s), model {cfg['model']}, effort {cfg['effort']}, "
-          f"max turns {cfg['max_turns']}, timeout {cfg['timeout_min']:g} min -> {out}")
+          f"max turns {cfg['max_turns']}, timeout {cfg['timeout_min']:g} min -> {out}"
+          + (f" · quality judged by {args.judge_model} {args.judge_effort} x{args.judge_n}" if quality else ""))
     for trial, tid, arm in plan:
         rows = load_rows(out)
         n = next_trial(rows, tid, arm)
         row = run_trial(by_id[tid], arm, n, cfg, args.run, work, root, git=not args.no_git, keep=args.keep,
-                        raw_dir=raw)
+                        raw_dir=raw, score=score)
         c.append_jsonl(out, row)
         state = "INFRA ERROR" if row["infra_error"] else ("pass" if row["passed"] else "fail")
+        extra = f" · A {row.get('score_a')} · B {row.get('score_b')}" if quality else ""
         print(f"{tid} · {arm} · trial {n}: {state} · tokens {row['tokens']} · ${row['cost_usd']} · "
-              f"{row['minutes']} min · {row['turns']} turns · {c.clip(row['why'], 90)}")
+              f"{row['minutes']} min · wall {row['wall_s']} s · {row['turns']} turns{extra} · {c.clip(row['why'], 90)}")
+    if quality and len(arms) > 1:
+        rows = load_rows(out)
+        ref = "plain" if "plain" in arms else arms[0]
+        made = score_pairs(rows, score["outputs"], by_id, score, ref)
+        c.write_jsonl(out, rows)
+        for v in made:
+            c.append_jsonl(out.with_suffix(".pairs.jsonl"), v)
+        for line in quality_table(rows):
+            print(line)
     if getattr(args, "do_import", False):
         return import_and_consolidate(out, root)
     return 0
@@ -627,6 +830,10 @@ def arm_summary(rows: list[dict]) -> list[str]:
 def cmd_report(args) -> int:
     root = Path(args.root)
     rows = E.load_run(run_path(args.run, root))
+    if getattr(args, "quality", False):
+        for line in quality_table(rows):
+            print(line)
+        return 0
     for line in arm_summary(rows):
         print(line)
     pre = E.load_prereg(E._resolve(args.prereg, root, "evals/prereg", ".json")) if args.prereg else None
@@ -885,7 +1092,7 @@ def main(argv: list[str] | None = None) -> int:
     s.set_defaults(func=cmd_list)
     s = sub.add_parser("run", help="run trials and append rows to evals/runs/<run>.jsonl")
     s.add_argument("run")
-    s.add_argument("--tasks", help="comma-separated task ids (default: all eight)")
+    s.add_argument("--tasks", help="comma-separated task ids (default: all of the split, or all quality tasks)")
     s.add_argument("--arms", default=None, help=f"default {','.join(ARMS)}; with --layout tworepo {','.join(TWOREPO_ARMS)}")
     s.add_argument("--layout", choices=("default", "tworepo"), default="default",
                    help="tworepo: the two-repository cloud chat (no repository hooks; user-level hooks on or off per arm)")
@@ -904,11 +1111,18 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--save-raw", action="store_true", help="also save each CLI result JSON beside the run file")
     s.add_argument("--import", dest="do_import", action="store_true",
                    help="after the run, import its rows (brain learn import-trials) and consolidate")
+    s.add_argument("--score", choices=("pass", "quality"), default="pass",
+                   help="quality: tasks from evals/quality; A and B per trial, C per matched pair after the run")
+    s.add_argument("--judge-model", dest="judge_model", default="opus", help="quality judge model (default opus)")
+    s.add_argument("--judge-effort", dest="judge_effort", default="high", help="quality judge effort (default high)")
+    s.add_argument("--judge-n", dest="judge_n", type=int, default=3, help="rubric judge runs per output (default 3)")
     claude_opts(s)
     s.set_defaults(func=cmd_run)
     s = sub.add_parser("report", help="per-arm summary and the paired verdicts")
     s.add_argument("run")
     s.add_argument("--prereg", help="pre-registration id, e.g. whole-brain-v1")
+    s.add_argument("--quality", action="store_true",
+                   help="quality table per kind and arm: mean, 90%% interval, pairwise win rate, wall time, cost")
     s.set_defaults(func=cmd_report)
     s = sub.add_parser("gate", help="regression gate: a fixed ~18-task sample, candidate vs baseline; exit 0 only if no kind lost")
     s.add_argument("--candidate", required=True, help="variant under evals/variants/ (or an arm)")
