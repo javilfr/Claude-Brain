@@ -1,0 +1,22 @@
+---
+name: brain-project
+description: Build or continue a project: features with checks, checkpoints.
+---
+
+# Long-project memory (Build and Continue)
+
+A chat can end at any moment and the next one sees only files. In the project's `.brain/`:
+
+- `features.json`: every requirement of the request as `{"id", "description", "check", "passes"}`, all false at first. Set `passes` true only right after its check ran and passed in this chat; never reword a feature to make it pass.
+- `PROGRESS.md`: one dated line per finished step; at the end of each chat, where things stand and what is next.
+- `DEAD_ENDS.md`: what failed and why.
+
+On Continue, `BRAIN boot --restore` has already merged the earlier work and named the next failing feature, the last check and the kept check scripts: do not re-derive them; read `.brain/DECISIONS.md` (earlier choices bind this chat) and the files the feature touches, in one call.
+
+Per feature: implement, run its check once with `BRAIN check <id> -- <command>` (records the result and sets `passes`), commit, `BRAIN checkpoint --push` (it also saves unfinished work to a side branch). Deployable work ends merged in `main` with `BRAIN release --run-gates --push`, which pushes only on a green gate and never forces. Never skip or disable a test to get green. Before the last message: update `PROGRESS.md`, then `BRAIN close --push` (it commits and pushes its records).
+
+**Visual work** (game, web page, phone screen): done needs a short Playwright script (installed: `require('playwright')`, `chromium.launch()`) that loads the page at 390 px wide, checks it is not blank and has no sideways scroll, and drives the main interaction and sees the state change. Keep it as a gate.
+
+**Checks run once.** The whole suite once at the end (`BRAIN check smoke -- <command>`), not after every step, and not at the start when boot says it passed on this code. No deliberate-break runs unless asked. Put a step's writes, check and commit in one call where they fit.
+
+**Fresh review** only for a requirement no scripted check covers (wording, layout taste, a document): give the reviewer agent that requirement and the changed files; ask whether it is met. Scripted checks that map one to one to requirements are the review.

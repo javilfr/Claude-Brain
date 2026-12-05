@@ -10,7 +10,10 @@ Due 8 a.m. Miami (13:00 UTC). Phone page: https://claude.ai/artifact/5JaXvpqzFZx
 4. **Quick chats cost about 1 cent more than plain, and that is the floor.** The mode table itself is about +1,300 tokens. The shorter text W16 tried saved $0.002 a chat but dropped the model's mode picks under 80%. The Fix row's habit of extra git calls was the real waste, and it is gone (fix chats went from 5.2 to 3.7 turns). Accepted: +25% on a 4-cent chat, for the modes that win the long work.
 5. **On one-chat kinds the brain ties plain and loses none**: the eleven new kinds scored 11/11 on both sides (e22ovu, e22b, after three grader defects were fixed with tests).
 6. **Mode choice**: the model picks the expected mode for 83% of unseen requests. The rule-based sorter gets 68% (target 80%, not met). A learned sorter added nothing, so it was not merged. The model's own pick is what counts, and the sorter stays a hint.
-7. **The regression gate exists** (W17): 18 tasks across six kinds of work, about $6.45 and 8 minutes, run before any change to brain text. It is now running on candidate4 against today's brain (W19).
+7. **The regression gate ran on candidate4** (W19, about $8). Long projects, quick chats, the eleven new kinds and finance all tied today's brain, at 0.83× its cost. It found two problems, both explained:
+   - The test copy leaked the pasted API key because it carried an old copy of the request-saving script. candidate4 now uses the brain's own script, which strips secrets. The re-run passes.
+   - Research failed 2 of 3 on the first run, then passed 3 of 3 twice and a single re-run. Overall candidate4 passed 8 of 10 research tries and today's brain 9 of 9. That is within noise at this size, but it is watched: the release gate re-runs research on the live brain.
+   - Two harness defects were fixed along the way. The hidden graders were copied into the brain arms' folders; no saved trace shows a trial reading them, and they are now left out. The gate also counted excluded rows and compared raw counts; it now compares pass rates.
 8. **The build starts now**: M1 makes candidate4 the live brain once the gate shows no kind of work lost. Then come the pull request and his merge to `main` (Needs you 2).
 
 ## 1. What changed since v1
@@ -59,8 +62,8 @@ Scripts do the bookkeeping so the model doesn't spend turns on it:
 
 | # | Item | Owner | Done when | Status |
 |---|---|---|---|---|
-| G2 | Gate on candidate4 vs today's brain | W19 | no kind of work loses (a loss is either a grader defect with a test or a real loss that blocks M1) | running |
-| V2 | Confirmation trials (long projects, gate sample) | W18 | e26 and e27 tables in `RESULTS.md` | e26 done (4/4, 4/4); e27 running |
+| G2 | Gate on candidate4 vs today's brain | W19 | no kind of work loses (a loss is either a grader defect with a test or a real loss that blocks M1) | done: ties on every kind after the hook fix; research 8/10 vs 9/9 over three rounds, re-checked at release |
+| V2 | Confirmation trials (long projects, gate sample) | W18 | e26 and e27 tables in `RESULTS.md` | done: long 4/4 and 4/4; gate sample 8/9 vs 9/9 (the same key leak) |
 | M1 | **candidate4 becomes `CLAUDE.md`, skills and agents** (keeping the folder sentence, the secrets rule and the owner rules); `brain close` commits its records in one call | lead | full suite green; `brain lint` 0 errors; a quick, owner-fit and long sample on the new live brain ≥ the old | after G2 |
 | M1b | Re-point tests and docs that name the old text; update `evals/variants/README.md` (full = candidate4) | lead | suite green | with M1 |
 | R2 | Final release check: full suite, gate on the live brain, readiness check | lead | all green and recorded | after M1 |

@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 33593,
+  "stop_reason": "end_turn",
+  "session_id": "fdc8adf0-2876-4c4d-943d-acfd31bbacc7",
+  "total_cost_usd": 0.1906863,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 15204,
+    "cache_read_input_tokens": 104714,
+    "output_tokens": 1774,
+    "output_tokens_details": {
+      "thinking_tokens": 172
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15204,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 413,
+        "cache_read_input_tokens": 26067,
+        "cache_creation_input_tokens": 983,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 983
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 4081,
+      "cacheReadInputTokens": 125178,
+      "cacheCreationInputTokens": 41032,
+      "webSearchRequests": 0,
+      "costUSD": 0.1787498,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 275,
+      "cacheCreationEphemeral5mInputTokens": 25828,
+      "cacheCreationEphemeral1hInputTokens": 15204,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14280,
+      "outputTokens": 1017,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.011936500000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 442,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Anthropic has not published a hallucination rate for the Research feature. I read three Anthropic pages, and none of them states one.\n\n- **Launch post** (https://claude.com/blog/research): it says answers come with citations you can check. It gives no accuracy figure.\n- **Help Center page** (https://support.claude.com/en/articles/11088861-using-research-on-claude-ai): it has no accuracy or error figure.\n- **Engineering post** (https://www.anthropic.com/engineering/multi-agent-research-system): it says testers found \"hallucinated answers on unusual queries\". It gives no rate. Its main figure is that the multi-agent setup beat single-agent Claude Opus 4 by 90.2% on an internal research eval, which is not an accuracy rate.\n\nI did not search Anthropic's model cards or other research publications, so a rate could exist there. Third-party figures for Claude exist (about 3% in one roundup, 35.9% in another). They are not Anthropic's and not about Research, and I did not verify them, so I left them out of the memo.\n\nI wrote `REPORT.md` in the project folder and committed it on `claude/chat-1`. The push failed with an access-rights error, so the file is not on the remote yet. I did not retry the push.",
+  "ttft_ms": 1241,
+  "type": "result",
+  "duration_ms": 35372,
+  "uuid": "76a42760-b033-4462-870c-e3d5872c9ae2",
+  "ttft_stream_ms": 765,
+  "time_to_request_ms": 265,
+  "first_content_frame_ms": 766,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Costly fresh-context call: use for high-risk work (release, data change, public or legal content) or a requirement no runnable check covers. Reports findings with evidence; does not fix.
+description: Fresh review of high-risk work; reports, does not fix.
 tools: Read, Grep, Glob, Bash, Write
 model: opus
 effort: high

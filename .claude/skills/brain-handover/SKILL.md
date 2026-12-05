@@ -1,6 +1,6 @@
 ---
 name: brain-handover
-description: Leave everything saved and pushed so a new chat can continue, and give the one line to paste. Use for "Hand over", "New chat", "Get ready to continue in a new chat", "context is running low", "Stop after this", or in Spanish "Pasa a un chat nuevo", "Prepara el relevo".
+description: Save and hand over to a new chat.
 ---
 
 # Hand over
@@ -16,7 +16,7 @@ If the current item is close to finished, finish it; otherwise stop starting new
 Order matters here:
 
 1. `BRAIN checkpoint --item <current id> --note "<what is half finished and where it lives>" --push`.
-2. `BRAIN close`. Commit the learning inbox file it wrote in the brain repository and push the brain's working branch (brain-learn says where it goes next).
+2. `BRAIN close --push`: it commits and pushes the records it wrote, in the brain and the project (brain-learn says where they go next).
 3. `BRAIN handover`. It writes `.brain/HANDOVER.md` and `STATUS.md`, commits and pushes the project's bookkeeping files itself, then checks both repositories and prints the line to paste. Fix what it reports and run it again; a repeat run passes once both are clean.
 
 Ledger lines it counts as open go in the note, never into a claim of done.

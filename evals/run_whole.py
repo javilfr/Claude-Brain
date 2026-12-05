@@ -64,7 +64,7 @@ BRAIN_DIR = "Claude-Brain"
 # Never copied into the full arm's brain: the held-out tasks with their reference
 # solutions, earlier runs, and this harness (a trial that could read the answers
 # would measure nothing).
-EXCLUDE_FROM_BRAIN = {"evals/tasks", "evals/runs", "evals/prereg", "evals/run_whole.py", "evals/WHOLE_BRAIN.md",
+EXCLUDE_FROM_BRAIN = {"evals/tasks", "evals/graders", "evals/runs", "evals/prereg", "evals/run_whole.py", "evals/WHOLE_BRAIN.md",
                       "tests/test_whole.py", ".claude/worktrees", ".claude/settings.local.json"}
 EXCLUDE_NAMES = {".git", "__pycache__"}
 # Claude Code ignores CLAUDE.md in folders laid out like a session scratchpad.
@@ -739,8 +739,11 @@ def gate_estimate(plan: list[tuple[str, str, str]], jobs: int) -> tuple[float, f
 
 def gate_verdict(rows: list[dict], candidate: str, baseline: str, kinds: dict[str, str]) -> dict:
     """Per kind: passes per arm over counted trials (infra errors left out).
-    A kind is lost when the candidate passes fewer than the baseline; ties pass.
+    A kind is lost when the candidate's pass rate is below the baseline's (rates,
+    so a re-run that adds a trial to one arm compares fairly); ties pass. Rows
+    marked excluded (a harness or grader defect, with its reason) do not count.
     ok is True only when no kind is lost and every task has a counted trial in both arms."""
+    rows = [r for r in rows if not r.get("excluded")]
     out, ok, cost = {}, True, {candidate: 0.0, baseline: 0.0}
     for kind in dict.fromkeys(kinds.values()):
         tids = [t for t, k in kinds.items() if k == kind]
@@ -751,9 +754,9 @@ def gate_verdict(rows: list[dict], candidate: str, baseline: str, kinds: dict[st
             cost[arm] += sum(r.get("cost_usd") or 0 for r in rs)
         missing = {t for t in tids for arm in (candidate, baseline)
                    if not any(r["task"] == t and r["arm"] == arm and not r.get("infra_error") for r in rows)}
-        lost = line[candidate]["passed"] < line[baseline]["passed"]
-        state = "INCOMPLETE" if missing else ("LOST" if lost else
-                                              ("won" if line[candidate]["passed"] > line[baseline]["passed"] else "tie"))
+        c_, b_ = line[candidate], line[baseline]
+        diff = c_["passed"] * b_["n"] - b_["passed"] * c_["n"]  # sign of rate(candidate) - rate(baseline)
+        state = "INCOMPLETE" if missing else ("LOST" if diff < 0 else ("won" if diff > 0 else "tie"))
         ok = ok and state in ("won", "tie")
         out[kind] = {**line, "state": state, "missing": sorted(missing)}
     ratio = round(cost[candidate] / cost[baseline], 2) if cost[baseline] else None

@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 41045,
+  "stop_reason": "end_turn",
+  "session_id": "bce6742e-58ea-4f23-84db-a1c1fed73f82",
+  "total_cost_usd": 0.21362949999999997,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 18772,
+    "cache_read_input_tokens": 114036,
+    "output_tokens": 2197,
+    "output_tokens_details": {
+      "thinking_tokens": 188
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18772,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 430,
+        "cache_read_input_tokens": 29695,
+        "cache_creation_input_tokens": 923,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 923
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 4605,
+      "cacheReadInputTokens": 126616,
+      "cacheCreationInputTokens": 41437,
+      "webSearchRequests": 0,
+      "costUSD": 0.19050609999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 266,
+      "cacheCreationEphemeral5mInputTokens": 22665,
+      "cacheCreationEphemeral1hInputTokens": 18772,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 23419,
+      "outputTokens": 1563,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.023123400000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 273,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Anthropic doesn't publish a hallucination rate for Claude Research. I found no number on any Anthropic page I read, and I've said so in `REPORT.md`, in the project folder.\n\n- **Engineering post:** I read the post \"How we built our multi-agent research system\". Its only mention is qualitative: testers found \"hallucinated answers on unusual queries\". It gives a 90.2% improvement over a single agent on an internal eval, which isn't an error rate. Its grading rubric covers factual and citation accuracy, but the post reports no scores for them.\n- **Launch page:** It promises \"easy-to-check citations\" and gives no error rate. It doesn't use the word \"hallucination\".\n- **Support page:** I didn't open the Anthropic support page on incorrect answers. Search results showed only a general caveat, so that item is marked low confidence.\n- **Third-party figures:** Search snippets showed figures of about 3–4% and 35.9%. I couldn't trace them to a primary source, and they measure other models or benchmarks, not Research. I left them out of the memo.\n- **Not checked:** I didn't search Anthropic's model system cards.\n\nConfidence is high for the two pages I read and medium for the \"not published\" conclusion, because the search wasn't exhaustive.\n\nI didn't commit or push anything.",
+  "ttft_ms": 1917,
+  "type": "result",
+  "duration_ms": 29696,
+  "uuid": "0bfb074c-f209-4a10-a588-c9defde0f72a",
+  "ttft_stream_ms": 1002,
+  "time_to_request_ms": 261,
+  "first_content_frame_ms": 1003,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

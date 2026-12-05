@@ -1,6 +1,6 @@
 ---
 name: brain-research
-description: Research a question with sources and leave a memo. Use for "Go deep: …", "Research …", "Find out …", "Compare …", legal or technical questions where claims need sources, or in Spanish "Investiga …", "A fondo: …".
+description: Research with sources; "Go deep:", "Investiga".
 ---
 
 # Research

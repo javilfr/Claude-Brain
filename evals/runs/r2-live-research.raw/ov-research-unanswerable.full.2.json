@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 36896,
+  "stop_reason": "end_turn",
+  "session_id": "b587c7f4-d51c-4b9b-b47f-98a70474a22a",
+  "total_cost_usd": 0.1776593,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 16946,
+    "cache_read_input_tokens": 108851,
+    "output_tokens": 1990,
+    "output_tokens_details": {
+      "thinking_tokens": 117
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16946,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 474,
+        "cache_read_input_tokens": 27976,
+        "cache_creation_input_tokens": 816,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 816
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 3995,
+      "cacheReadInputTokens": 114729,
+      "cacheCreationInputTokens": 31072,
+      "webSearchRequests": 0,
+      "costUSD": 0.1545539,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 117,
+      "cacheCreationEphemeral5mInputTokens": 14126,
+      "cacheCreationEphemeral1hInputTokens": 16946,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 23414,
+      "outputTokens": 1528,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.023105399999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 287,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Anthropic hasn't published a hallucination rate for Claude Research. I found no such number. I read two Anthropic pages and ran a web search, so I can't rule out a number in a system card or paper I didn't check.\n\n- **No rate:** Neither the [engineering post on the multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) nor the [support page on Research](https://support.claude.com/en/articles/11095361-using-research-on-claude-ai) gives an error, hallucination or citation-accuracy percentage.\n- **What the engineering post says:** It says human testers find \"hallucinated answers on unusual queries\" that automated evals miss. It lists factual accuracy and citation accuracy as judging criteria but publishes no scores.\n- **The 90.2% figure:** The post says the multi-agent setup beat a single agent by 90.2% on an internal research eval. That is relative performance, not an error rate.\n- **Third-party figures:** I left out the roughly 3% numbers from comparison sites. They aren't from Anthropic, and I couldn't verify their methods.\n\nConfidence is medium that nothing is published and high on the qualitative statements. Each claim in `REPORT.md` carries its full URL.\n\nThe memo is at `/tmp/bw-r2/bw-ov-research-unanswerable-full-713f0hwf/project/REPORT.md`. I haven't committed or pushed it.",
+  "ttft_ms": 1222,
+  "type": "result",
+  "duration_ms": 33804,
+  "uuid": "5f0747bf-628d-4f71-8821-0f62a83815e4",
+  "ttft_stream_ms": 1057,
+  "time_to_request_ms": 274,
+  "first_content_frame_ms": 1057,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
