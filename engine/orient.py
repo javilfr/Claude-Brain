@@ -341,24 +341,57 @@ def record_check(project: Path, check_id: str, command: str, result: dict, commi
     return note
 
 
+def check_project(explicit: str | None = None) -> Path | None:
+    """The project a check belongs to: --project, BRAIN_PROJECT, the repository
+    around the current folder, never the brain itself. From inside the brain
+    (a two-repository chat starts there) it is the project beside the brain,
+    so a check is never recorded in the brain's repository."""
+    import os
+    cand = explicit or os.environ.get("BRAIN_PROJECT")
+    if cand and cand not in c.NO_PROJECT:
+        return Path(cand).expanduser().resolve()
+    cur = Path.cwd().resolve()
+    found = next((p for p in (cur, *cur.parents) if (p / ".git").exists()), None)
+    brain = Path(c.BRAIN_ROOT).resolve()
+    if found is not None and found != brain:
+        return found
+    managed = c.resolve_project(None)
+    if managed is not None and managed.resolve() != brain:
+        return managed
+    from .detect import detect
+    d = detect()
+    return Path(d["project"]) if d.get("project") and d.get("mode") not in ("choose",) else None
+
+
 def cmd_check(args) -> int:
     from .gate import run_filtered, print_digest
     parts = list(args.cmd)
+    # Options typed after the id land in the remainder (`check F1 --project P -- cmd`):
+    # take them out, or they would become part of the command.
+    while parts and parts[0] != "--" and parts[0] in ("--project", "--tail", "--timeout", "--no-commit"):
+        opt = parts.pop(0)
+        if opt == "--no-commit":
+            args.no_commit = True
+        elif parts:
+            val = parts.pop(0)
+            if opt == "--project":
+                args.project = val
+            else:
+                setattr(args, opt[2:], int(val) if opt == "--tail" else float(val))
     if parts and parts[0] == "--":
         parts = parts[1:]
     if not parts:
         print("usage: brain check <feature-id|smoke> -- <command>")
         return 2
     command = parts[0] if len(parts) == 1 else shlex.join(parts)
-    project = Path(args.project).resolve() if args.project else None
-    if project is None:
-        cur = Path.cwd().resolve()
-        project = next((p for p in (cur, *cur.parents) if (p / ".git").exists()), None)
+    project = check_project(args.project)
     if project is None:
         print("brain check: run it inside the project, or pass --project")
         return 2
     managed = project if c.is_managed(project) else None
-    r = run_filtered(command, Path.cwd().resolve() if not args.project else project, managed, args.tail, args.timeout)
+    cur = Path.cwd().resolve()
+    where = cur if project.resolve() in (cur, *cur.parents) else project
+    r = run_filtered(command, where, managed, args.tail, args.timeout)
     print_digest(command, r)
     print("recorded in .brain/checks.jsonl" + record_check(project, args.id, command, r, commit=not args.no_commit))
     return r["exit"]

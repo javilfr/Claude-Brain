@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 112219,
+  "stop_reason": "end_turn",
+  "session_id": "ef2c0318-5590-45c3-868c-fc9fbbf7b5aa",
+  "total_cost_usd": 0.5215943999999999,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 26630,
+    "cache_read_input_tokens": 248412,
+    "output_tokens": 12940,
+    "output_tokens_details": {
+      "thinking_tokens": 2540
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26630,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 902,
+        "cache_read_input_tokens": 38172,
+        "cache_creation_input_tokens": 188,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 188
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 12940,
+      "cacheReadInputTokens": 248412,
+      "cacheCreationInputTokens": 26630,
+      "webSearchRequests": 0,
+      "costUSD": 0.5215943999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2540,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26630,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Dodger now has collisions, scoring, game over, restart, pause, a saved best score and the `window.game` test hook. I wrote a script, `tests/browser.test.js`, that runs the page in headless Chrome; all 64 of its checks pass, covering V1–V9. `DONE.md` marks all nine as done.\n\nWhat the browser checks covered:\n- **V1:** a block overlapping the player by 1px ends the game. Blocks that only touch the player's edge don't. A very fast block can't skip past the player between frames. After game over, blocks and the player stay put even with arrow keys held.\n- **V2:** blocks that fall off the bottom add to `Score: N`. Nothing scores after game over.\n- **V3:** `#message` shows `Game over` and `#restart` appears only then.\n- **V4:** the R key (lower and upper case), the button and `game.restart()` all start a fresh game: score 0, no blocks, player centred at x=220, message empty, button hidden. I checked this over several restarts in a row.\n- **V5:** the player stops at x=0 and x=440. A and D work like the arrows.\n- **V6:** `state()` has exactly the requested shape and returns a copy, so changing it doesn't change the game. `addObstacle`, `setSpawning` and `restart` work, and spawning is on by default.\n- **V7:** after game over the canvas keeps being redrawn, and pixel checks find the white player and a red block. I also looked at a screenshot to confirm.\n- **V8:** while paused nothing moves, scores or collides, and the message reads `Paused`. P does nothing after game over. R and `restart()` both end a pause.\n- **V9:** the best score is saved under `dodger-best` and still shows after a reload. A lower score doesn't overwrite it, and a corrupted saved value shows as `Best: 0`.\n- The page makes no network requests and logs no errors.\n\nThings I added or decided that you didn't ask for (all recorded in `.brain/DECISIONS.md`):\n- R restarts at any time, not only after game over.\n- A restart keeps whatever `setSpawning` setting was in force.\n- Only a game that ends in game over counts for Best; restarting mid-game doesn't.\n- On a touch screen, holding the left or right half of the board moves the player.\n- \"Game over\" and \"Paused\" are also drawn on the canvas.\n\nThe work is merged into `main` locally. It hasn't been pushed because this project folder has no remote, so it isn't online and you can't open it on your phone yet. To rerun the checks, use `npm test`; it needs Playwright, which this machine has installed globally.",
+  "ttft_ms": 1957,
+  "type": "result",
+  "duration_ms": 131430,
+  "uuid": "1d316487-a45f-422b-beb0-f845641ae38f",
+  "ttft_stream_ms": 1192,
+  "time_to_request_ms": 198,
+  "first_content_frame_ms": 1193,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

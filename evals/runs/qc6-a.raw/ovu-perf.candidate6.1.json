@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 37755,
+  "stop_reason": "end_turn",
+  "session_id": "6bb529bb-e18b-4783-bc62-0696e9fa77db",
+  "total_cost_usd": 0.21698119999999999,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 14034,
+    "cache_read_input_tokens": 131306,
+    "output_tokens": 3920,
+    "output_tokens_details": {
+      "thinking_tokens": 488
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14034,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 648,
+        "cache_read_input_tokens": 25544,
+        "cache_creation_input_tokens": 220,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 220
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3920,
+      "cacheReadInputTokens": 131306,
+      "cacheCreationInputTokens": 14034,
+      "webSearchRequests": 0,
+      "costUSD": 0.21698119999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 488,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14034,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`pair_counts` now runs in linear time. On 200,000 integers a call takes about 0.02–0.05 s, against the 2-second limit, and DONE.md marks all five requirements as done.\n\n**How it works:** it walks the list once and keeps a running count of each value seen so far. For each element it reads how many earlier values equal `target - x`, and only then adds the element itself to the count. That order is what stops an element pairing with itself, including the `target / 2` case. The input list is never modified.\n\n**What I checked:**\n- **R1:** 300 random lists (negatives, zeros, duplicates, the `target / 2` case, empty lists) give exactly the old version's output, and the input is unchanged afterwards. Very large integers also match.\n- **R2:** comparing every position on a 200,000-element list against the old version isn't feasible, because it would take hours. Instead, on four 200,000-element inputs with different value ranges, the first 3,000 positions match the old version and 40 random positions match a direct count. On another 200,000-element input, the total number of pairs matches a total worked out a different way.\n- **R3:** about 0.05 s at most, measured in a separate process. There is now a test for this in the suite.\n- **R4:** same signature, standard library only.\n- **R5:** the 5 existing tests are untouched and all 12 tests pass (7 new ones in `tests/test_pairs_fast.py`).\n\n**One design choice:** if any value or the target isn't a whole number (floats, for example), the function uses the original slow method. With floats, rounding can make the fast check give a different answer than `nums[i] + nums[j] == target`, so this keeps the output identical for every input. The nightly report passes integers, so it always gets the fast version.\n\nThe change is committed on `claude/chat-1` and merged into `main`, but only on this machine. The project repository has no remote, so nothing was pushed. The brain's release command didn't run either, because this folder isn't set up as a brain project.",
+  "ttft_ms": 2149,
+  "type": "result",
+  "duration_ms": 41414,
+  "uuid": "7ee39962-dcc6-4f37-8a5a-81e93a8de5ac",
+  "ttft_stream_ms": 1241,
+  "time_to_request_ms": 201,
+  "first_content_frame_ms": 1244,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

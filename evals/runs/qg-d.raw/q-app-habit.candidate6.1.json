@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 88087,
+  "stop_reason": "end_turn",
+  "session_id": "47545b2b-e451-42e6-acd7-a7ef6bba54e7",
+  "total_cost_usd": 0.44330840000000005,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 22125,
+    "cache_read_input_tokens": 196982,
+    "output_tokens": 11342,
+    "output_tokens_details": {
+      "thinking_tokens": 680
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22125,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 804,
+        "cache_read_input_tokens": 32774,
+        "cache_creation_input_tokens": 1081,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1081
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 11342,
+      "cacheReadInputTokens": 196982,
+      "cacheCreationInputTokens": 22125,
+      "webSearchRequests": 0,
+      "costUSD": 0.44330840000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 680,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22125,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Tu app de hábitos está hecha y todas las pruebas pasan, pero **todavía no puedes abrirla en el móvil**. Este proyecto no está conectado a ningún sitio en internet, así que solo está guardada en `main` aquí y yo no he podido publicarla.\n\nAsí se ve en un móvil (prueba automática a 390 px de ancho):\n\n![captura](tests/screenshot.png)\n\n**Qué hace:**\n- **Añadir hábitos** y borrarlos (pide confirmación antes de borrar).\n- **Marcar los días:** cada hábito muestra los últimos 7 días y basta tocar uno para marcarlo o desmarcarlo. Así puedes corregir un día que se te olvidó.\n- **Racha actual y mejor racha** de cada hábito. Si hoy aún no lo has marcado, la racha que llega hasta ayer sigue contando hasta medianoche.\n- **Funciona sin conexión:** una vez abierta, se puede usar sin internet.\n- **Guarda los datos en el teléfono** y pide al navegador que no los borre.\n- **Copia de seguridad:** puedes exportar e importar tus datos en un archivo. Lo he añadido porque si borras los datos del navegador se pierde todo.\n- También se puede instalar como app en la pantalla de inicio, tiene modo oscuro y está en español.\n\n**Pruebas:**\n- Pasan las del cálculo de rachas, incluidos días seguidos que cruzan un fin de mes, un fin de año, el 29 de febrero y el cambio de hora.\n- Pasa una prueba en un navegador del tamaño de un móvil que añade hábitos, marca días, comprueba las rachas, recarga y ve que los datos siguen ahí, la abre sin conexión y borra un hábito.\n\n**Lo que tienes que hacer tú** (los pasos están en `NEEDS_YOU.md`):\n1. Crea un repositorio en GitHub y conéctalo en el próximo chat.\n2. Activa GitHub Pages en ese repositorio.\n3. Abre en el móvil la dirección que te da GitHub y añádela a la pantalla de inicio.\n\nEn cuanto el repositorio esté conectado, la subo yo y compruebo que se abre.",
+  "ttft_ms": 1079,
+  "type": "result",
+  "duration_ms": 92083,
+  "uuid": "4b60b529-027c-4f4a-9d32-579464218c7c",
+  "ttft_stream_ms": 773,
+  "time_to_request_ms": 338,
+  "first_content_frame_ms": 773,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

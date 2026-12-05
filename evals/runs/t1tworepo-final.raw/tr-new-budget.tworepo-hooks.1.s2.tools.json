@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-tr-new-budget-tworepo-hooks-j9e3p9qr/pennywise && python3 /tmp/brain-whole/bw-tr-new-budget-tworepo-hooks-j9e3p9qr/Claude-Brain/bin/brai…",
+    "result_chars": 1476
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git diff HEAD origin/brain/wip/b-4aa6-9078-5df86817fdde --stat; ls -a",
+    "result_chars": 201
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git branch -a; git log --stat --oneline origin/brain/wip/b-4aa6-9078-5df86817fdde | head -40; ls -la .brain; cat .brain/* 2>/dev/null | head -80",
+    "result_chars": 1272
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git show --stat 9897151 | head; git log --oneline origin/brain/wip/2-4bb7-a333-3843808413ce | head; git checkout origin/brain/wip/b-4aa6-9078-5df86817fdde -- .…",
+    "result_chars": 3724
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cat .brain/DECISIONS.md .brain/PLAN.md .brain/STATE.md .brain/PROGRESS.md NEEDS_YOU.md STATUS.md; python3 -m unittest -v test_budget 2>&1 | tail -5",
+    "result_chars": 1661
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "d=$(mktemp -d) && f=$d/b.json && python3 budget.py --file $f add 12.5 food && python3 budget.py --file $f add 5.25 bus && python3 budget.py --file $f total && …",
+    "result_chars": 319
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "git fetch -q origin && git log --oneline -1 origin/main && git ls-tree --name-only origin/main",
+    "result_chars": 159
+  }
+]

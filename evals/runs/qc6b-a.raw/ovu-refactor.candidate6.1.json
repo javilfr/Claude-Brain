@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 92605,
+  "stop_reason": "end_turn",
+  "session_id": "b65a4158-9bba-4407-9cdd-e87c3fed2791",
+  "total_cost_usd": 0.4261106,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 22961,
+    "cache_read_input_tokens": 191833,
+    "output_tokens": 10200,
+    "output_tokens_details": {
+      "thinking_tokens": 3992
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22961,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 806,
+        "cache_read_input_tokens": 34588,
+        "cache_creation_input_tokens": 103,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 103
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 10200,
+      "cacheReadInputTokens": 191833,
+      "cacheCreationInputTokens": 22961,
+      "webSearchRequests": 0,
+      "costUSD": 0.4261106,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3992,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22961,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've refactored `pricing.py` and checked that it behaves exactly as before. All six requirements pass and `DONE.md` marks each one done. The work is committed on branch `claude/chat-1` but not pushed, because the project repository has no remote set up.\n\n**How I checked it:** I compared the new code against the original from git, side by side:\n- **Mixed orders:** 300,000 random orders, mostly invalid. These covered `qty` of `True`, `False`, decimals and text, empty or non-list items, customers that aren't dicts, list or dict countries and categories, unknown coupons and shipping methods, and very large numbers. `price_order` and `receipt` gave identical results, or raised the same exception type with the same message. The order passed in was never changed, and nothing in the module changed after pricing.\n- **Valid orders:** another 200,000, all of which priced successfully and matched exactly.\n- **Structure:** a code scan confirmed the function names and parameters, the `Line` fields, no function over 20 lines, no `global`, and no module-level lists, dicts, sets or comprehensions.\n- **Tests:** `tests/test_pricing.py` is unchanged and passes (7 tests).\n\n**What changed:**\n- **Structure:** `price_order` is now built from the helpers you listed (`Line`, `parse_line`, `tier_discount`, `coupon_discount`, `allocate`, `tax_rate`, `shipping_cents`, `format_cents`). Three small private helpers handle line parsing, discounts and tax. `receipt` uses `format_cents` instead of repeating the formatting six times.\n- **State removed:** the call counter and the tax-rate cache are gone. The `TAX` and `REDUCED` dicts are now tuples of pairs that the functions turn into dicts when called. Code that imported `TAX` or `REDUCED` from the module will now get an error.\n- **Odd category or country values:** the old cache made a list or dict category or country raise `TypeError: unhashable type`. `tax_rate` now raises that same error on purpose, so the behaviour stays identical.\n- **Coupon cap:** the old rule that caps the coupon at the subtotal after the member discount is still in `price_order`, not in `coupon_discount`. That way `coupon_discount` returns exactly the amounts you described.\n\nThe test scripts I used are in `/tmp/chk`, outside the repository.",
+  "ttft_ms": 2012,
+  "type": "result",
+  "duration_ms": 116265,
+  "uuid": "f2a94ab3-16cb-41f3-af85-adf536f1657d",
+  "ttft_stream_ms": 1114,
+  "time_to_request_ms": 216,
+  "first_content_frame_ms": 1115,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

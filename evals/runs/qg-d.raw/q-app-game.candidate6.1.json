@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 93809,
+  "stop_reason": "end_turn",
+  "session_id": "32f578e8-6ab0-431f-9481-19b959285886",
+  "total_cost_usd": 0.5129344,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 27828,
+    "cache_read_input_tokens": 276312,
+    "output_tokens": 11748,
+    "output_tokens_details": {
+      "thinking_tokens": 932
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27828,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 908,
+        "cache_read_input_tokens": 39049,
+        "cache_creation_input_tokens": 509,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 509
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 11748,
+      "cacheReadInputTokens": 276312,
+      "cacheCreationInputTokens": 27828,
+      "webSearchRequests": 0,
+      "costUSD": 0.5129344,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 932,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27828,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "He terminado **Esquiva**, pero todavía no puedes jugarlo en tu móvil. El proyecto no está conectado a ningún repositorio en internet, así que aún no tiene dirección web. Está guardado en `main`, solo en esta copia local.\n\n**Cómo se juega:**\n- **Pantalla inicial:** pone \"Arrastra el dedo para moverte y no dejes que nada te toque\". Tocas y empiezas.\n- **Control:** la bolita verde de abajo sigue a tu dedo; puedes arrastrar en cualquier parte de la pantalla.\n- **Puntos:** ganas 1 punto por cada objeto que esquivas. La puntuación y el récord se ven siempre arriba a la izquierda.\n- **Dificultad:** los objetos caen cada vez más rápido y más seguidos durante los primeros 90 segundos.\n- **Récord:** se guarda en el teléfono y sigue ahí aunque cierres el juego. Si lo superas, sale \"¡Nuevo récord!\".\n- **Pausa:** con el botón de arriba a la derecha. También se pausa solo si sales de la app o te entra una llamada. Tocas la pantalla para seguir.\n- **Al perder:** sale \"¡Te dieron!\" con tu puntuación. Tocas para jugar otra vez.\n- **Extras:** vibra al chocar (en Android; el iPhone no lo permite) y respeta la zona del notch del iPhone. En ordenador también se juega con las flechas, P para pausar y espacio para empezar.\n\n**Pruebas:** he jugado el juego automáticamente en un móvil simulado de 390 px con pantalla táctil. Han salido bien las 19 comprobaciones: la pantalla no sale vacía, no hay scroll lateral, arrastrar mueve la bolita a ambos lados, la pausa congela todo y tocar reanuda, los puntos suben al esquivar, chocar termina la partida, el récord sigue tras recargar, se puede volver a jugar, la pausa automática funciona y en horizontal tampoco hay scroll lateral. Las capturas de las pantallas se ven bien.\n\nPara tenerlo en el móvil, responde **\"Publícalo\"** y lo subo a GitHub Pages. Te paso el enlace y desde el navegador lo puedes \"Añadir a pantalla de inicio\" para usarlo como una app.\n\nArchivos en el proyecto:\n- `index.html`: el juego, en un solo archivo y sin dependencias.\n- `tests/game.spec.js`: la prueba automática.\n- `NEEDS_YOU.md`: lo que queda pendiente de ti.",
+  "ttft_ms": 916,
+  "type": "result",
+  "duration_ms": 111426,
+  "uuid": "692ba772-2e90-469f-85d9-290eaf65e5fe",
+  "ttft_stream_ms": 642,
+  "time_to_request_ms": 198,
+  "first_content_frame_ms": 643,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

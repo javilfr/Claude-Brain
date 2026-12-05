@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 46632,
+  "stop_reason": "end_turn",
+  "session_id": "cd0e7d02-968b-470b-b043-c23c77590f0b",
+  "total_cost_usd": 0.26714319999999997,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 15959,
+    "cache_read_input_tokens": 136916,
+    "output_tokens": 5602,
+    "output_tokens_details": {
+      "thinking_tokens": 320
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15959,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 605,
+        "cache_read_input_tokens": 27492,
+        "cache_creation_input_tokens": 197,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 197
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 5602,
+      "cacheReadInputTokens": 136916,
+      "cacheCreationInputTokens": 15959,
+      "webSearchRequests": 0,
+      "costUSD": 0.26714319999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 320,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15959,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `render.py`, and all 11 tests in `tests/test_render.py` pass. It's committed on branch `claude/chat-1`, but **not pushed**: the project repository has no remote set up. `brain release` also stopped, with \"no managed project found\", so it isn't merged into `main` either. Once the project is connected to its GitHub repository (or someone runs `brain init` on it), it can be pushed and released.\n\n**What it does:**\n- **R1–R2:** It builds a complete HTML page. Each recipe is an `<article>` with its name as a heading, a bulleted ingredients list and a numbered steps list.\n- **R3:** Recipes are sorted by name, ignoring upper and lower case.\n- **R4–R5:** The count line reads \"1 recipe\", \"N recipes\" or \"0 recipes\". An empty list adds \"No recipes yet.\" and no articles.\n- **R6:** The `<img>` tag only appears when a recipe has an image.\n- **R7:** All text is escaped, including the image link and alt text, so `Fish & Chips <3` shows as text and an image link can't sneak in a script.\n- **R8:** Times read `45 min`, `1 h`, `1 h 5 min`, `2 h` and `0 min`.\n- **R9:** On bad JSON, an empty file or input that isn't a list, it prints an error and exits with code 2. The tests check that an existing output file isn't touched and that no new one is created.\n\n**Checks I added beyond the spec** (they also exit with code 2):\n- a list entry that isn't an object\n- a `time_min` that is negative or not a number\n- an input file that can't be read\n- the wrong number of arguments\n\n`DONE.md` marks R1–R10 as done. Each one is covered by a test or by the sample page I generated and read through.",
+  "ttft_ms": 3143,
+  "type": "result",
+  "duration_ms": 49173,
+  "uuid": "29200713-2c89-4488-9194-764150373cc3",
+  "ttft_stream_ms": 1571,
+  "time_to_request_ms": 423,
+  "first_content_frame_ms": 1571,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 27108,
+  "stop_reason": "end_turn",
+  "session_id": "0ee422b9-55ce-402f-af38-f80a304b2c4c",
+  "total_cost_usd": 0.17316520000000002,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 12759,
+    "cache_read_input_tokens": 79706,
+    "output_tokens": 2756,
+    "output_tokens_details": {
+      "thinking_tokens": 339
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12759,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 625,
+        "cache_read_input_tokens": 24026,
+        "cache_creation_input_tokens": 463,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 463
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2756,
+      "cacheReadInputTokens": 79706,
+      "cacheCreationInputTokens": 12759,
+      "webSearchRequests": 0,
+      "costUSD": 0.17316520000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 339,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12759,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`pair_counts` now runs in linear time. On 200,000 integers it took 0.02–0.06 s, well under the 2-second limit, and all 9 tests pass.\n\n- **How it works:** it walks the list once and keeps a count of the values seen so far. For each number `x` it looks up how many earlier numbers equal `target - x`, then adds `x` to the counts. Because it looks up before adding, an element never pairs with itself, so `[2, 2, 2]` with target 4 still gives `[0, 1, 2]`. The input list isn't modified, the signature is the same, and it uses only the standard library.\n- **Inputs that aren't whole numbers:** if any value or the target isn't an integer (floats, for example), it falls back to the original pair-by-pair check. Rounding means the shortcut could miss a pair there, so this keeps the output exactly the same as before for every input. The fallback is still slow, but the nightly report passes integers, so it uses the fast path.\n- **How I checked the 200,000-number case:** running the old version on 200,000 numbers takes too long, so I compared the full output against a separate count of the same kind. I also matched the old version exactly on the first 3,000 numbers of each input and on 300 random small lists. Those lists covered negatives, zeros, duplicates and the case where both numbers are half the target.\n- **Tests:** the 5 existing tests are unchanged. I added 4 new ones: the random comparison, zeros and half-target cases, an odd target, and a 200,000-number run with a timing limit. The timing was measured on this machine, not on the grading machine.\n\n`DONE.md` marks R1–R5 as done. The work is committed on `claude/chat-1` and merged into `main` locally. Pushing failed because the git server refused access to the repository, and the release command also found no remote to push to, so none of this is on GitHub yet.",
+  "ttft_ms": 1985,
+  "type": "result",
+  "duration_ms": 29108,
+  "uuid": "83be12a0-c298-40a2-b2e9-5224726b610d",
+  "ttft_stream_ms": 1178,
+  "time_to_request_ms": 195,
+  "first_content_frame_ms": 1179,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

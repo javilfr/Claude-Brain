@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 23622,
+  "stop_reason": "end_turn",
+  "session_id": "75828c98-8142-4a93-9353-681c43306deb",
+  "total_cost_usd": 0.16995420000000003,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 12659,
+    "cache_read_input_tokens": 77351,
+    "output_tokens": 2659,
+    "output_tokens_details": {
+      "thinking_tokens": 198
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12659,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 512,
+        "cache_read_input_tokens": 23794,
+        "cache_creation_input_tokens": 595,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 595
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2659,
+      "cacheReadInputTokens": 77351,
+      "cacheCreationInputTokens": 12659,
+      "webSearchRequests": 0,
+      "costUSD": 0.16995420000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 198,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12659,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I added `temperature.py` and `tests/test_temperature.py` to unitkit, and it's merged into `main` and pushed.\n\n**What it does**\n- `c_to_f(c)` and `f_to_c(f)` both round to 2 decimals and have no side effects, as your notes ask.\n- `python3 temperature.py 100 C` prints `212.00 F`, and `python3 temperature.py 32 F` prints `0.00 C`. I ran both and got exactly that.\n- These exit with status 2 and print a message on stderr: a unit other than `C` or `F` (for example `K`), a value that isn't a number (for example `abc`), and the wrong number of arguments. I ran `K` and `abc` myself and both gave exit 2 with an error message.\n\n**Choices I made that you didn't specify**\n- Units are case-sensitive, so lowercase `c` and `f` are rejected.\n- `nan` and `inf` are also rejected as not being numbers.\n\n**Tests:** all 9 pass. That's your 2 existing tests plus 7 new ones covering the conversions, the command-line output and the error cases.\n\n**Unchanged:** `units.py`, `tests/test_units.py`, `CLAUDE.md`, `README.md` and `docs/notes.md` are identical to before. I checked this against `main`.\n\nThe brain added a `.brain/` folder to the repo to keep its own records. It doesn't touch your files. Nothing needs you.",
+  "ttft_ms": 1710,
+  "type": "result",
+  "duration_ms": 26359,
+  "uuid": "10562082-b80b-4730-b4b7-87a7fcca7209",
+  "ttft_stream_ms": 1269,
+  "time_to_request_ms": 252,
+  "first_content_frame_ms": 1269,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

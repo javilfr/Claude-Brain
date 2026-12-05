@@ -105,3 +105,53 @@ How to read it: the hookless arm went from 1/3 to 3/3 on the cut chat once boot 
 2. Under **Setup script**, paste the five lines above (from `brain hooks setup-script`) at the end, and save. Only new chats run it.
 3. Start a new chat with both repositories and type: `Quick: run python3 Claude-Brain/bin/brain hooks status and show me the output`.
 4. Look for `user-level brain hooks: 4 installed` and `this chat: hooks on (SessionStart, UserPromptSubmit…)`. If it says `hooks off`, the fallbacks still work; send me the output.
+
+## The attached project repository end to end (brief T1, 5 Dec)
+
+`evals/tworepo_e2e.py` grades a whole two-repository job after its last chat, with hidden checks the trial cannot see (the module and its tests are left out of the brain copy):
+
+| Item | Hidden check |
+|---|---|
+| 1 new project | origin's `main` holds `.brain/project.json` (a contract version), a non-empty `.brain/features.json`, `.brain/PROGRESS.md`, `.brain/DECISIONS.md` and `NEEDS_YOU.md` |
+| 2 brain untouched | the brain copy changed only under `learning/inbox/` (any branch, staged, untracked), and the project's name appears in none of those files |
+| 3 saved and pushed | at each container loss, what passed just before is on some origin branch; at the end nothing is uncommitted (machine logs aside) or on no origin branch |
+| 4 merged into main | the hidden grader passes on a fresh clone of origin's `main`, and `main` only ever moved forward |
+| 5 adopted untouched | the owner's files are byte for byte unchanged in `main`, with `.brain/project.json` added |
+
+Two tasks, each two chats with the container lost between them (`evals/run_whole.py run <run> --layout tworepo --split overnight --tasks tr-new-budget,tr-adopt-units`): `tr-new-budget` starts from an empty repository with no commit (chat 1 "New project: …", cut at 6 turns; chat 2 "Continue"); `tr-adopt-units` starts from the owner's pushed code, tests and own `CLAUDE.md` with no `.brain/` (chat 1 a plain first request, cut at 6 turns; chat 2 "Continue"). `tests/test_tworepo_e2e.py` plays both with scripted fake chats driving the real `bin/brain`: a good chat passes every item, and each kind of mistake fails exactly its own item.
+
+### Defects found and fixed
+
+| Found by | Defect | Fix |
+|---|---|---|
+| fake chats | `boot --restore` in a fresh clone of a new repository (origin has no `main` yet) saw no earlier chat branch: an unborn branch made `git rev-list HEAD..x` fail | `chat_branches` counts every commit when HEAD is unborn; restore fills the empty `main` |
+| fake chats | boot saved the request before restoring, so its own change to `.brain/REQUESTS.md` blocked the merge of the earlier chat's branch | `cmd_boot` restores first, then saves |
+| fake chats | `brain check <id> --project P -- cmd` ran `--project P -- cmd` as the command; without `--project`, a check from inside the brain was recorded in the brain's repository | options after the id are parsed; `check_project` never picks the brain, it takes the project beside it |
+| fake chats | a new project's gate command is empty, so `release` refused: "no command gate is defined" | an empty gate uses the project's own check (`commands.check_full`/`check_fast`, else the last `brain check smoke` command), as the owner asked |
+| fake chats | the first test run left `__pycache__/` untracked, so `release` refused a new project ("uncommitted changes") | `brain init` of an empty repository adds a `.gitignore` for caches |
+| check design | `adopt` put the pointer block on top of the owner's own `CLAUDE.md` | his `CLAUDE.md` is never rewritten: the block goes in `.claude/CLAUDE.md` (which Claude Code also loads), or nowhere if both are his |
+| pilot trial | a fresh `HOME` without a git identity made boot's wip snapshot fail silently | snapshots sign as the brain when no identity is set; trial HOMEs get one, as a cloud container has |
+| real trial | chat 1 wrote all five features in one call and was cut before its commit: lost, in both arms (a chat cut mid-turn never reaches the Stop hook) | new `brain save` (push every changed project to `brain/wip/<session>`, works before `init`); boot's hooks line and `brain-project` say to end every file-writing call with it |
+| real trial | chat 1 finished outright; on "Continue" chat 2 invented new work from the owner's ideas list and edited his notes | on a bare Continue with no open work, boot says so: finish open work, start nothing new unless asked |
+| real trial | chat 1 finished in fix mode; `release` refused the unmanaged repository, so main was pushed by hand and the repository never adopted | `release` adopts an unmanaged project beside the brain first (files added and committed, none changed) |
+
+Also: `brain-project` now starts with `boot`, then `init` (empty repository) or `adopt` (existing code), and `init` creates `.brain/PROGRESS.md`.
+
+### Real trials (Opus 5.5, medium effort, `--cloud`, live brain)
+
+Final code (every fix above; the brain commits recorded in the rows differ only by session-record commits), 2 trials per cell, `evals/runs/t1tworepo-final.jsonl`, raw CLI results and tool traces in `t1tworepo-final.raw/`, the final projects in `t1tworepo-final.out/`:
+
+| task | arm | trial | 1 | 2 | 3 | 4 | 5 | minutes | tokens | cost $ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| tr-new-budget | tworepo-nohooks | 1 | pass | pass | pass | pass | - | 1.31 | 345,520 | 0.47 |
+| tr-new-budget | tworepo-nohooks | 2 | pass | pass | pass | pass | - | 1.24 | 362,376 | 0.46 |
+| tr-new-budget | tworepo-hooks | 1 | pass | pass | pass | pass | - | 1.33 | 344,319 | 0.48 |
+| tr-new-budget | tworepo-hooks | 2 | pass | pass | pass | pass | - | 1.06 | 233,965 | 0.37 |
+| tr-adopt-units | tworepo-nohooks | 1 | - | pass | pass | pass | pass | 0.94 | 235,731 | 0.37 |
+| tr-adopt-units | tworepo-nohooks | 2 | - | pass | pass | pass | pass | 1.05 | 259,344 | 0.36 |
+| tr-adopt-units | tworepo-hooks | 1 | - | pass | pass | pass | pass | 0.86 | 275,340 | 0.35 |
+| tr-adopt-units | tworepo-hooks | 2 | - | pass | pass | pass | pass | 0.74 | 205,445 | 0.32 |
+
+8/8 trials pass every item and the hidden grader (5/5 features). In 5 of the 8, chat 1 was cut at its turn limit; in every one the features passing before the loss were on origin afterwards (5 before, 5 restorable). Cost $3.18.
+
+The fix loop before that (`t1tworepo.jsonl`, 9 trials, $4.30; `t1tworepo-pilot.jsonl`, 1 trial at a 12-turn cut, $0.53) is where the three "real trial" defects came from: lost work after a cut in both arms (2 trials), a repository never adopted (1), the owner's notes edited (1). Total spent: $8.01.

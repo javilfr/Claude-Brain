@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 110542,
+  "stop_reason": "end_turn",
+  "session_id": "25fad2f6-941c-4d11-8382-36940e1fab01",
+  "total_cost_usd": 0.5706926,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 30881,
+    "cache_read_input_tokens": 291383,
+    "output_tokens": 13264,
+    "output_tokens_details": {
+      "thinking_tokens": 1112
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30881,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 749,
+        "cache_read_input_tokens": 41988,
+        "cache_creation_input_tokens": 623,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 623
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 13264,
+      "cacheReadInputTokens": 291383,
+      "cacheCreationInputTokens": 30881,
+      "webSearchRequests": 0,
+      "costUSD": 0.5706926,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1112,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30881,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The Habits app is built and every requirement passed in a real Chromium browser at 390 px wide, including a reload with the network switched off. `DONE.md` lists R1 to R8 as `done`.\n\n**What I tested in the browser:**\n- **Offline (R4):** after one online visit I switched the network off and reloaded. The page, `styles.css`, `app.js`, `manifest.json` and both icons all came from the service worker cache. With the network still off I added a habit, marked it done and reloaded, and it kept both.\n- **Service worker (R3):** it controlled the page on the first load and after a reload. For the cleanup test I served a copy of `sw.js` with a new version number. When it activated, the old caches `habits-v1` and a planted `habits-v0` were deleted.\n- **List and messages (R5):** blank names and case-insensitive duplicates are refused and `#msg` says why. \"No habits yet\" shows while the list is empty and goes away with the first habit. The done button turns `done` on and off, and habits plus their done state come back after a reload.\n- **Layout (R6, R7):** only one of Today or About shows at a time. There is no sideways scroll, and every button and the input is at least 44 px. With twelve habits, scrolled to the bottom, the last habit ends at 752 px and the tab bar starts at 783 px, so nothing is hidden.\n- **Network (R8):** no request went to any host other than the local server, and the page had no script errors.\n\n**Choices worth knowing:**\n- The icons are SVG files, which the brief allows.\n- I named the manifest `manifest.json` so any plain static server sends it with a JSON type.\n- \"No habits yet\" is removed from the page once a habit exists, not just hidden.\n- After any future edit, raise the version number at the top of `sw.js`; otherwise phones keep showing the old cached copy.\n\n**Not yet on your phone:** the work is merged into `main`, but only locally, because the project repository has no remote to push to. Until it gets one and is hosted, it isn't on your phone.\n\nThe browser check is kept as `tests/browser-check.js` and runs with `node tests/browser-check.js`. Screenshots are in `tests/screen-390.png` and `tests/screen-offline.png`.",
+  "ttft_ms": 1707,
+  "type": "result",
+  "duration_ms": 120625,
+  "uuid": "14a9b5e5-13fa-4602-81fc-362be2162e04",
+  "ttft_stream_ms": 1101,
+  "time_to_request_ms": 215,
+  "first_content_frame_ms": 1101,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

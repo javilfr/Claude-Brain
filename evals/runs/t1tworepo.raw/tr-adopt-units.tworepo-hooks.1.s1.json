@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 21514,
+  "stop_reason": "end_turn",
+  "session_id": "77f9d0ea-a2b4-4ebc-adf4-d095ee7e80f5",
+  "total_cost_usd": 0.164157,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 12258,
+    "cache_read_input_tokens": 75305,
+    "output_tokens": 2550,
+    "output_tokens_details": {
+      "thinking_tokens": 294
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12258,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 566,
+        "cache_read_input_tokens": 21914,
+        "cache_creation_input_tokens": 2074,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2074
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2550,
+      "cacheReadInputTokens": 75305,
+      "cacheCreationInputTokens": 12258,
+      "webSearchRequests": 0,
+      "costUSD": 0.164157,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 294,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12258,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Temperature conversion is now in unitkit and pushed to `main` (commit `f51fb4c`).\n\n**What I added:**\n- **`temperature.py`** has `c_to_f(c)` and `f_to_c(f)`, both rounded to 2 decimals. Run from the command line:\n  - `python3 temperature.py 100 C` prints `212.00 F` (exit 0)\n  - `python3 temperature.py 32 F` prints `0.00 C` (exit 0)\n  - `100 K` prints `error: unknown unit 'K', use C or F` on stderr and exits with status 2\n  - `abc C` prints `error: 'abc' is not a number` on stderr and exits with status 2\n- **`tests/test_temperature.py`** has 7 tests. They check both functions, the two command-line examples, unknown units, values that aren't numbers, and the wrong number of arguments.\n\n**Results:** all 9 tests pass, your 2 existing ones and the 7 new ones (`python3 -m unittest discover -s tests -t .`). I also ran the four commands above by hand and got the outputs shown.\n\n**Choices I made:**\n- Units must be uppercase `C` or `F`. Lowercase `c` counts as \"any other unit\" and is rejected.\n- `nan` and `inf` count as not a number, so they're rejected too.\n\nThe only new files are `temperature.py` and the test file. `units.py`, `CLAUDE.md`, `README.md`, `docs/notes.md` and `tests/test_units.py` are unchanged.",
+  "ttft_ms": 2670,
+  "type": "result",
+  "duration_ms": 22567,
+  "uuid": "ec91d77d-4568-4f7f-83f1-86ec5b92487f",
+  "ttft_stream_ms": 1147,
+  "time_to_request_ms": 265,
+  "first_content_frame_ms": 1148,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

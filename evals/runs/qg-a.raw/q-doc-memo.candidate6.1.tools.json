@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/ga/bw-q-doc-memo-candidate6-9lxlu_zv/project && ls -la && cat notas-reunion.md && ls .brain 2>/dev/null",
+    "result_chars": 1568
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/ga/bw-q-doc-memo-candidate6-9lxlu_zv/project && git log --oneline | head -3; git remote -v; python3 -c \"\nl=4.5*22; print('ahorro Laura/sem',l,'año',l*5…",
+    "result_chars": 177
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "mkdir -p .brain && cat > memo-gestoria.md <<'EOF'\n# Memo: ¿gestoría sí o no, y cuál?\n\n**Para:** Javier · **Fecha:** 5/12/2026 · **Decidir antes del:** 15/01/20…",
+    "result_chars": 58
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git add -A && git commit -qm \"Memo: decisión sobre gestoría\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && python3 /tmp/ga/bw-q-doc-memo-candidat…",
+    "result_chars": 92
+  }
+]

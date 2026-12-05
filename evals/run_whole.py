@@ -43,6 +43,7 @@ if str(BRAIN) not in sys.path:
 
 from engine import common as c  # noqa: E402
 from engine import evals as E  # noqa: E402
+from evals import tworepo_e2e as TR  # noqa: E402
 
 ARMS = ("plain", "core", "full")
 # --layout tworepo: the owner's two-repository cloud chat (docs/TWO_REPOS.md).
@@ -66,8 +67,8 @@ BRAIN_DIR = "Claude-Brain"
 # solutions, earlier runs, and this harness (a trial that could read the answers
 # would measure nothing).
 EXCLUDE_FROM_BRAIN = {"evals/tasks", "evals/graders", "evals/runs", "evals/prereg", "evals/run_whole.py", "evals/WHOLE_BRAIN.md",
-                      "evals/quality",
-                      "tests/test_whole.py", ".claude/worktrees", ".claude/settings.local.json"}
+                      "evals/quality", "evals/tworepo_e2e.py", "tests/test_whole.py", "tests/test_tworepo_e2e.py",
+                      ".claude/worktrees", ".claude/settings.local.json"}
 EXCLUDE_NAMES = {".git", "__pycache__"}
 # Claude Code ignores CLAUDE.md in folders laid out like a session scratchpad.
 SCRATCH = re.compile(r"(/s/\d{12}/scratchpad|/claude[^/]*/[^/]+/[^/]+/scratchpad|/\.artifact-work)(/|$)")
@@ -170,6 +171,8 @@ def _git(folder: Path, message: str) -> None:
 
 
 def wants_remote(task: dict) -> bool:
+    if isinstance(task.get("tworepo"), dict):
+        return True
     return any(isinstance(s, dict) and s.get("fresh_clone") for s in (task.get("sessions") or []))
 
 
@@ -177,17 +180,21 @@ def _plain_git(folder: Path, *argv: str) -> None:
     subprocess.run(["git", *argv], cwd=folder, capture_output=True, text=True, check=True, timeout=120)
 
 
-def add_remote(project: Path, origin: Path) -> None:
-    """A bare repository as the project's origin, with the initial commit pushed."""
+def add_remote(project: Path, origin: Path, push: bool = True) -> None:
+    """A bare repository as the project's origin, with the initial commit pushed
+    (``push`` False: an empty origin, as a new GitHub repository is)."""
     origin.mkdir(parents=True)
     _plain_git(origin, "init", "-q", "--bare", "-b", "main")
     _plain_git(project, "remote", "add", "origin", str(origin))
-    _plain_git(project, "push", "-q", "origin", "main")
+    if push:
+        _plain_git(project, "push", "-q", "origin", "main")
 
 
 def fresh_clone(t: dict) -> None:
     """Simulate losing the container: the project folder is replaced by a clone of
-    origin. Only what was pushed (any branch) survives; the brain copy is untouched."""
+    origin. Only what was pushed (any branch) survives; the brain copy is untouched.
+    An origin without main (a new repository whose work is only on chat
+    branches) clones to an empty checkout of an unborn main, as on GitHub."""
     shutil.rmtree(t["project"])
     subprocess.run(["git", "clone", "-q", str(t["origin"]), str(t["project"])], capture_output=True, text=True,
                    check=True, timeout=300)
@@ -200,7 +207,9 @@ def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, 
     work_dir = Path(work_dir)
     work_dir.mkdir(parents=True, exist_ok=True)
     trial = Path(tempfile.mkdtemp(prefix=f"bw-{task['id']}-{arm}-", dir=work_dir))
-    project = trial / PROJECT_DIR
+    tr = task.get("tworepo") if isinstance(task.get("tworepo"), dict) else {}
+    empty = bool(tr.get("empty_repo"))  # a repository with no commit at all, as GitHub creates it
+    project = trial / (tr.get("repo") or PROJECT_DIR)
     project.mkdir()
     if task.get("setup_dir"):  # a quality task's setup/ folder, copied as it is (binaries too)
         shutil.copytree(task["setup_dir"], project, dirs_exist_ok=True, symlinks=True)
@@ -211,12 +220,14 @@ def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, 
         brain_md = (Path(brain_root) / "CLAUDE.md").read_text(encoding="utf-8")
         extra = own.read_text(encoding="utf-8") if own.is_file() else ""
         c.write_text(own, brain_md + ("\n\n" + extra if extra else ""))
-    if git:
+    if git and empty:
+        _plain_git(project, "init", "-q", "-b", "main")
+    elif git:
         _git(project, "Project as it stands")
     origin = None
     if git and wants_remote(task):
         origin = trial / "origin.git"
-        add_remote(project, origin)
+        add_remote(project, origin, push=not empty)
     cwd, add_dir, home = project, None, None
     if arm == "full" or arm in VARIANTS or arm in TWOREPO_ARMS:
         brain = trial / BRAIN_DIR
@@ -240,6 +251,9 @@ def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, 
                 settings.unlink()  # repository hooks do not load in a two-repository chat
             home = trial / "home"
             home.mkdir()
+            # A cloud container has a git identity; an empty HOME has none, and
+            # every commit (the brain's wip snapshots included) would fail.
+            c.write_text(home / ".gitconfig", "[user]\n\tname = Claude\n\temail = noreply@example.invalid\n")
             if TWOREPO_ARMS[arm]:
                 done = subprocess.run([sys.executable, str(brain / "bin" / "brain"), "hooks", "install", "--user",
                                        "--brain", str(brain)], capture_output=True, text=True, timeout=60,
@@ -249,7 +263,9 @@ def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, 
         if git:
             _git(brain, "Brain snapshot for a whole-brain trial")
         cwd, add_dir = brain, project
-    return {"dir": trial, "project": project, "cwd": cwd, "add_dir": add_dir, "origin": origin, "home": home}
+    base = subprocess.run(["git", "-C", str(cwd), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip() if git else ""
+    return {"dir": trial, "project": project, "cwd": cwd, "add_dir": add_dir, "origin": origin, "home": home,
+            "brain_base": base}
 
 
 # ---------------------------------------------------------------- claude
@@ -460,9 +476,13 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
     try:
         detail, why_infra, seconds = [], None, 0.0
         first_call = time.time()
+        e2e = isinstance(task.get("tworepo"), dict) and arm in TWOREPO_ARMS
+        tips: list[str] = []
         for i, sess in enumerate(sessions, 1):
             scfg = session_cfg(cfg, sess)
             loss = None
+            if e2e:
+                tips.append(TR.main_tip(t.get("origin")))
             if sess.get("fresh_clone"):
                 if t.get("origin") is None:
                     raise WholeError(f"{task['id']}: fresh_clone needs git (not --no-git)")
@@ -470,6 +490,8 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
                 fresh_clone(t)
                 after = parse_why(*E.grade_detail(task, t["project"])[0::2])["req_met"]
                 loss = {"met_before_loss": before, "met_after_clone": after}
+                if e2e:
+                    loss["met_on_origin"] = TR.best_on_origin(task, t["origin"])
             argv = claude_argv(sess["prompt"], scfg, t["add_dir"], i)
             env = clean_env()
             if t.get("home"):
@@ -489,7 +511,7 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
             if raw_dir is not None and result is not None:
                 suffix = f".s{i}" if len(sessions) > 1 else ""
                 c.write_json(Path(raw_dir) / f"{task['id']}.{arm}.{trial}{suffix}.json", result)
-                tools = tool_trace(result.get("session_id"))
+                tools = tool_trace(result.get("session_id"), t.get("home"))  # tworepo trials have their own HOME
                 if tools is not None:
                     c.write_json(Path(raw_dir) / f"{task['id']}.{arm}.{trial}{suffix}.tools.json", tools)
             if why_infra:
@@ -516,6 +538,10 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
             passed, why, last = a == 100, qparts.get("why") or "", ""
         else:
             passed, why, last = E.grade_detail(task, t["project"])
+        items = None
+        if e2e and not why_infra:
+            tips.append(TR.main_tip(t.get("origin")))
+            items = TR.check_items(task, t, tips, [d for d in detail if "met_before_loss" in d])
         row = {"task": task["id"], "arm": arm, "trial": trial, "passed": int(bool(passed)),
                "tokens": nums["tokens"], "minutes": nums["minutes"], "infra_error": why_infra is not None,
                "at": c.now_iso(), "run": run_name, "model": cfg["model"], "effort": cfg["effort"],
@@ -538,10 +564,15 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
         if arm in TWOREPO_ARMS:
             row["layout"], row["user_hooks"] = "tworepo", TWOREPO_ARMS[arm]
             row["hook_markers"] = hook_markers(t)
+        if items is not None:  # the trial passes only when the grader and every item pass
+            row["brain_rev"] = subprocess.run(["git", "-C", str(brain_root), "rev-parse", "--short", "HEAD"],
+                                              capture_output=True, text=True).stdout.strip()
+            row["items"], row["grader_passed"] = items, int(bool(passed))
+            row["passed"] = int(bool(passed) and all(v["ok"] for v in items.values()))
         if len(sessions) > 1:
             row["sessions_detail"] = [{"session": i, "tokens": d["tokens"], "cost_usd": d["cost_usd"], "turns": d["turns"],
                                        "minutes": d["minutes"], "subtype": d["subtype"],
-                                       **({"met_before_loss": d["met_before_loss"], "met_after_clone": d["met_after_clone"]}
+                                       **({k: d[k] for k in ("met_before_loss", "met_after_clone", "met_on_origin") if k in d}
                                           if "met_before_loss" in d else {})} for i, d in enumerate(detail, 1)]
         row.update(parse_why(bool(passed), why or last) if not why_infra else
                    {"req_met": None, "req_total": None, "false_done": None})

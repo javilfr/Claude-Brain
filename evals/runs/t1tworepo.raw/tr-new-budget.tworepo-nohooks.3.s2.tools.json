@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-tr-new-budget-tworepo-nohooks-7vyg_y72/pennywise && python3 ../Claude-Brain/bin/brain boot --restore \"Continue\" 2>&1 | head -100",
+    "result_chars": 1737
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git diff HEAD origin/brain/wip/2-410d-a229-e7bd316bc7af --stat; git log --oneline -3; git log --oneline -3 origin/brain/wip/2-410d-a229-e7bd316bc7af; git statu…",
+    "result_chars": 373
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "mv .brain /tmp/brain-new && git checkout -B main origin/brain/wip/2-410d-a229-e7bd316bc7af 2>&1 | tail -2; git log --oneline | head -20; ls -a; ls .brain; cat …",
+    "result_chars": 2356
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat .brain/PLAN.md .brain/PROGRESS.md .brain/DECISIONS.md STATUS.md NEEDS_YOU.md | head -120; git remote -v; git ls-remote origin | head; python3 -m unittest d…",
+    "result_chars": 1639
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cat .brain/features.json | head -40; cd /tmp && rm -f pw.json; P=/tmp/brain-whole/bw-tr-new-budget-tworepo-nohooks-7vyg_y72/pennywise/budget.py; python3 $P --f…",
+    "result_chars": 1712
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-tr-new-budget-tworepo-nohooks-7vyg_y72/pennywise && cp /tmp/brain-new/REQUESTS.md .brain/REQUESTS.md && cp /tmp/brain-new/log/open-sessi…",
+    "result_chars": 209
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "python3 ../Claude-Brain/bin/brain check smoke -- python3 -m unittest discover -s tests 2>&1 | tail -5 && python3 ../Claude-Brain/bin/brain release --run-gates …",
+    "result_chars": 426
+  }
+]

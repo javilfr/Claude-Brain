@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-project\", \"args\": \"build: chores rota web app in project repo\"}",
+    "result_chars": 30
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/lovl-pwa/bw-ovl-pwa-candidate6-z8og6lwt/project && ls -la && ls .brain 2>/dev/null; cat .brain/project.json .brain/DECISIONS.md 2>/dev/null | head -40;…",
+    "result_chars": 348
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat .brain/REQUESTS.md; git log --oneline main..origin/brain/wip/c-4d23-a90e-99293a4645ef; git diff --stat main origin/brain/wip/c-4d23-a90e-99293a4645ef",
+    "result_chars": 1800
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-1 && cat > index.html <<'EOF'\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"…",
+    "result_chars": 31
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "mkdir -p tests && cat > tests/browser-check.js <<'EOF'\n// Browser check for R1-R4. Usage: node tests/browser-check.js  (serves the folder itself)\nconst { chrom…",
+    "result_chars": 55
+  },
+  {
+    "n": 6,
+    "tool": "Read",
+    "input": "/tmp/lovl-pwa/bw-ovl-pwa-candidate6-z8og6lwt/project/tests/screenshot-390.png",
+    "result_chars": 68796
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\n' > DONE.md && cat > .brain/DECISIONS.md <<'EOF'\n# Decisions\n- 2026-12-05: Turn counter = number of chores acce…",
+    "result_chars": 92
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "git fetch -q && git log --oneline -1 origin/main && git ls-tree --name-only origin/main",
+    "result_chars": 106
+  }
+]

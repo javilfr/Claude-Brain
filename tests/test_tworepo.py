@@ -220,7 +220,8 @@ class BootFallbacks(Base):
     def test_hooks_off_line_and_request_saved_by_boot(self):
         proj, r = self.project(self.holder, managed=True, remote=True, old=True)
         lines = detect.boot_fallbacks("New project: a todo app", self.brain, "sess-boot-1")
-        self.assertEqual(lines[0], detect.HOOKS_OFF)
+        self.assertTrue(lines[0].startswith(detect.HOOKS_OFF), lines[0])
+        self.assertIn("bin/brain save`", lines[0])
         self.assertIn("hooks: off (two-repository chat?)", lines[0])
         text = (proj / ".brain" / "REQUESTS.md").read_text()
         self.assertRegex(text, r"## \d{4}-\d\d-\d\d \d\d:\d\d UTC · via boot\n\nNew project: a todo app\n")
@@ -262,7 +263,8 @@ class BootFallbacks(Base):
         hookstate.mark_active("sess-boot-2", "SessionStart")
         hookstate.mark_active("sess-boot-2", "UserPromptSubmit")
         lines = detect.boot_fallbacks("Add dark mode", self.brain, "sess-boot-2")
-        self.assertEqual(lines[0], "hooks: on (SessionStart, UserPromptSubmit)")
+        self.assertTrue(lines[0].startswith("hooks: on (SessionStart, UserPromptSubmit). "), lines[0])
+        self.assertIn("bin/brain save`", lines[0])  # a cut mid-turn never reaches the Stop hook
         self.assertFalse((proj / ".brain" / "REQUESTS.md").exists())
 
     def test_secrets_are_stripped_and_an_old_unmanaged_repo_is_left_alone(self):
