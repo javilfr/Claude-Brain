@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 75208,
+  "stop_reason": "end_turn",
+  "session_id": "f328d3dc-a3dc-4aa3-89d1-af774d5ce71c",
+  "total_cost_usd": 0.3807226,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 19992,
+    "cache_read_input_tokens": 227473,
+    "output_tokens": 8761,
+    "output_tokens_details": {
+      "thinking_tokens": 1150
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19992,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 705,
+        "cache_read_input_tokens": 31543,
+        "cache_creation_input_tokens": 179,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 179
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 8761,
+      "cacheReadInputTokens": 227473,
+      "cacheCreationInputTokens": 19992,
+      "webSearchRequests": 0,
+      "costUSD": 0.3807226,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1150,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19992,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All nine requirements (V1–V9) are working, and a script that drives headless Chromium checks every one of them. The last run passed all checks. The work is committed on `claude/chat-1`, but **the push failed: the repository has no `origin` remote**, so the commit exists only in this container. If you add a remote, or tell me where to push, I'll push it before the session ends.\n\n**What changed**\n- **`index.html`**: added `<p id=\"best\">`, `<p id=\"message\">` and `<button id=\"restart\" hidden>`.\n- **`game.js`**: collisions, scoring, game over and restart, pause, the best score saved in `localStorage` under `dodger-best`, the player kept inside the canvas, A/D keys, and the `window.game` hook in exactly the shape you gave. Random spawning is on by default and the canvas is drawn every frame. There are still no libraries and nothing loaded from the network.\n- **`test/browser-test.js`**: the test script, using Playwright. Run it with `NODE_PATH=$(npm root -g) node test/browser-test.js`.\n- **`DONE.md`**: all nine lines say `done`.\n\n**What the test checks**\n- Each requirement through `window.game` plus real key presses and button clicks.\n- `Best` still shows after a page reload.\n- After game over, canvas pixels show the background, the player and the blocks.\n- No page errors and no network requests.\n\nI also took a screenshot of the game-over screen and looked at it.\n\n**Choices you may want to change**\n- **Edge contact:** a collision needs a real overlap. A block resting exactly on the player's edge does not end the game; any overlap, even half a pixel, does.\n- **Scoring:** a block scores once it is entirely below the canvas.\n- **Drawing order:** blocks are drawn on top of the player, so the block that caused the hit is visible on the game-over screen. The player is wider than a block, so part of it always shows.\n- **Small extras:**\n  - Arrow keys no longer scroll the page.\n  - Held keys are released when the window loses focus.\n  - Holding P down doesn't flicker the pause on and off.",
+  "ttft_ms": 2315,
+  "type": "result",
+  "duration_ms": 112223,
+  "uuid": "1800910d-b960-412c-b224-4569feb0b716",
+  "ttft_stream_ms": 1299,
+  "time_to_request_ms": 201,
+  "first_content_frame_ms": 1300,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
