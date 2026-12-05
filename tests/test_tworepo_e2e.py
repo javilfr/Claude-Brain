@@ -468,3 +468,26 @@ class SaveCommand(TwoRepoBase):
         self.assertIn("app.py", sh(origin, "git", "ls-tree", "--name-only", refs[0]).stdout)
         again = subprocess.run([sys.executable, str(brain / "bin" / "brain"), "save"], cwd=brain, capture_output=True, text=True)
         self.assertEqual(again.returncode, 0)
+
+
+class ContinueWithNothingOpen(TwoRepoBase):
+    def lines(self, request, p):
+        from engine import detect
+        return "\n".join(detect.boot_lines(request, brain_root=p.parent / "Claude-Brain", project=str(p)))
+
+    def test_continue_says_when_no_open_work_is_found(self):
+        holder = self.base / "c"
+        holder.mkdir()
+        self.brain_copy(holder)
+        p, _ = self.project(holder)
+        self.assertIn("open work: no feature list", self.lines("Continue", p))
+        self.assertNotIn("open work:", self.lines("Add a volume module", p))
+        (p / ".brain").mkdir()
+        (p / ".brain" / "features.json").write_text(json.dumps([{"id": "F1", "passes": True}]))
+        self.assertIn("open work: none, every feature passes", self.lines("sigue", p))
+        (p / ".brain" / "features.json").write_text(json.dumps([{"id": "F1", "passes": False, "description": "x"}]))
+        sh(p, "git", "add", "-A")
+        sh(p, "git", "commit", "-qm", "f")
+        out = self.lines("Continue", p)
+        self.assertIn("next failing", out)
+        self.assertNotIn("open work:", out)

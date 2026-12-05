@@ -197,6 +197,8 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
             lines += [c.clip(h, 400) for h in restore_hints(root, skip=oriented)]
         except Exception:
             pass
+    if request and proj is not None:  # before routing and recall, so the byte budget never cuts it
+        lines += open_work_lines(request, lines, proj)
     if request:
         try:
             from . import route
@@ -230,6 +232,34 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
             break
         out.append(l)
     return out
+
+
+OPEN_MARKS = ("next failing", "bring in", "restored:", "NOT restored", "not restored", "from an earlier chat", "unsaved work", "Unsaved work")
+
+
+def is_continue(request: str) -> bool:
+    """A bare continue trigger ("Continue", "sigue", "keep going")."""
+    try:
+        from . import route
+        r = route.classify(request, None)
+        return r.get("task_class") == "resume" and len(request.split()) <= 4
+    except Exception:
+        return False
+
+
+def open_work_lines(request: str, lines: list[str], proj: Path) -> list[str]:
+    """On a bare Continue with no open work in sight, say so. A chat that
+    found the last request already done invented new work from the owner's
+    ideas list and edited his notes (T1 trial, 5 Dec): Continue means finish
+    open work, not start new work."""
+    if not is_continue(request) or any(m in l for l in lines for m in OPEN_MARKS):
+        return []
+    feats = (proj / ".brain" / "features.json").is_file()
+    if feats:
+        return ["open work: none, every feature passes and nothing earlier is unsaved. Say where things stand and "
+                "release if main lacks it; start nothing new unless he asks."]
+    return ["open work: no feature list. Check the last request against the code: if it is met, say so (release "
+            "if main lacks it) and start nothing new unless he asks; otherwise finish it."]
 
 
 def brain_work_lines(root: Path) -> list[str]:
