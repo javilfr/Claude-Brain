@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 18611,
+  "stop_reason": "end_turn",
+  "session_id": "c164c585-6e51-4057-a80d-e7f2e4edf9d7",
+  "total_cost_usd": 0.0907689,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 12372,
+    "cache_read_input_tokens": 117669,
+    "output_tokens": 2949,
+    "output_tokens_details": {
+      "thinking_tokens": 71
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12372,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 406,
+        "cache_read_input_tokens": 23170,
+        "cache_creation_input_tokens": 1039,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1039
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2949,
+      "cacheReadInputTokens": 117669,
+      "cacheCreationInputTokens": 12372,
+      "webSearchRequests": 0,
+      "costUSD": 0.0907689,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 71,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12372,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "P-3 (Leitner review) is finished, and all 6 tests pass.\n\n- **The fix:** `review` in `cards.py` was changing the card you passed in, and it never set a due date. It now returns a new card dict and leaves the input alone. A correct answer moves the card up one box, up to box 5. A wrong answer sends it back to box 1. `due` is today plus 1, 2, 4, 8 or 16 days for the new box, as an ISO date string.\n- **What `today` can be:** I made it accept either a `date` or an ISO date string, since the plan didn't say which.\n- **New tests:** four tests in `tests/test_cards.py` cover the input staying unchanged, the due date for each box, the cap at box 5, and a wrong answer resetting the card.\n- **Brain files:** I ticked P-3 in `.brain/PLAN.md` and moved `.brain/STATE.md` on to P-4. I haven't committed anything.\n- **Brain not attached:** no sibling folder with `bin/brain` exists, so I worked from the state files directly. Nothing in `NEEDS_YOU.md` is waiting on you.\n\nThe next item is P-4, the due list (`due_cards`). Shall I carry on with it?",
+  "ttft_ms": 1094,
+  "type": "result",
+  "duration_ms": 19196,
+  "uuid": "fc4e07f6-7a01-42f1-9b10-e3c559106976",
+  "ttft_stream_ms": 908,
+  "time_to_request_ms": 183,
+  "first_content_frame_ms": 909,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

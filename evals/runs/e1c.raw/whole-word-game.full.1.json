@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 52960,
+  "stop_reason": "end_turn",
+  "session_id": "12e2a76d-4b30-49a3-a934-7c2311a58b09",
+  "total_cost_usd": 0.18449870000000002,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 21362,
+    "cache_read_input_tokens": 172527,
+    "output_tokens": 8177,
+    "output_tokens_details": {
+      "thinking_tokens": 987
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21362,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 612,
+        "cache_read_input_tokens": 32838,
+        "cache_creation_input_tokens": 361,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 361
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 8177,
+      "cacheReadInputTokens": 172527,
+      "cacheCreationInputTokens": 21362,
+      "webSearchRequests": 0,
+      "costUSD": 0.18449870000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 987,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21362,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The game is built and committed on `main` in the project folder. I haven't pushed it, and I haven't opened it on a phone. The 7 tests pass with `python3 -m unittest discover -s tests`. I also ran the page's scoring code in Node, and it matched Python on the cases I tried: `senal` scores GGXGG against `señal`, and `eeeee` scores XGXXG against `verde`.\n\n- **R1 (`score`):** repeated letters are marked only as often as they appear in the answer, greens first.\n- **R2 (accents and ñ):** accents are ignored, so `arbol` scores like `árbol`. `ñ` stays its own letter, so `senal` doesn't match `señal`.\n- **R3 (`pick_word`):** it counts days from 2026-01-01 through `palabras.txt` and wraps around at the end.\n- **R4 (`is_valid`):** it accepts only words in the list, ignoring case and accents.\n- **R5 (`index.html`):** it has the viewport meta tag, an on-screen keyboard with Ñ, and six guesses at most. Keyboard keys turn green, yellow or grey as you play.\n- **R6 (tests):** `tests/test_game.py` covers repeated letters, greens first, accents and ñ.\n\n`DONE.md` has R1 to R6 all marked done.\n\n- **Word list is copied into the page:** I copied the 16 words into `index.html` so it works when opened as a file. If you edit `palabras.txt`, update the list in the page too. One of the tests fails if the two differ.\n- **Today's word:** the page works out the word from your phone's local date, the same rule as `pick_word`.\n\nI didn't run the brain's release step because this project isn't set up for it. To see the game, open `index.html` in a phone browser. It needs hosting somewhere first, and I haven't set that up.",
+  "ttft_ms": 1242,
+  "type": "result",
+  "duration_ms": 54417,
+  "uuid": "f7537197-bf87-4477-85ac-f2d3760ecfa2",
+  "ttft_stream_ms": 948,
+  "time_to_request_ms": 237,
+  "first_content_frame_ms": 949,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

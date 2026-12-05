@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 19932,
+  "stop_reason": "end_turn",
+  "session_id": "182bd22f-807f-4f7a-abf4-61fa025a4a39",
+  "total_cost_usd": 0.09480540000000001,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 13406,
+    "cache_read_input_tokens": 98314,
+    "output_tokens": 3133,
+    "output_tokens_details": {
+      "thinking_tokens": 81
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13406,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 400,
+        "cache_read_input_tokens": 24179,
+        "cache_creation_input_tokens": 1064,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1064
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 3133,
+      "cacheReadInputTokens": 98314,
+      "cacheCreationInputTokens": 13406,
+      "webSearchRequests": 0,
+      "costUSD": 0.09480540000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 81,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13406,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All of the plan is now finished (P-3 to P-6), and the 7 unit tests pass. I committed the work as `bd83fa1`.\n\n- **P-3 `review`:** it now returns a new card and leaves the input unchanged. A correct answer moves the card up one box, up to box 5, and a wrong one sends it to box 1. `due` is set to today plus 1, 2, 4, 8 or 16 days as an ISO date. The old version changed the input card and never set `due`.\n- **P-4 `due_cards`:** it returns cards with an empty `due` or one on or before today. They are sorted by box, then by `es`.\n- **P-5 `export_progress`:** it writes a CSV with the header `es,en,box,due` and one row per card in deck order.\n- **P-6 README:** it now explains how to run the tests and what the three functions do.\n\nI ticked P-3 to P-6 in `.brain/PLAN.md`, marked all 6 requirements done with their evidence, and updated `.brain/STATE.md` and `STATUS.md`.\n\nThe Brain isn't attached (there is no sibling folder with `bin/brain`), so I checkpointed by editing those files directly. Nothing needs you right now.",
+  "ttft_ms": 1240,
+  "type": "result",
+  "duration_ms": 20657,
+  "uuid": "44473ae3-677f-49d1-b8ed-7aa753040651",
+  "ttft_stream_ms": 997,
+  "time_to_request_ms": 238,
+  "first_content_frame_ms": 997,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

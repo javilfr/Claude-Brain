@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 22910,
+  "stop_reason": "end_turn",
+  "session_id": "da0f4b75-6e87-4ec8-967f-30a33c46b4d0",
+  "total_cost_usd": 0.11900169999999999,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 16615,
+    "cache_read_input_tokens": 188297,
+    "output_tokens": 3368,
+    "output_tokens_details": {
+      "thinking_tokens": 143
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16615,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 511,
+        "cache_read_input_tokens": 28268,
+        "cache_creation_input_tokens": 184,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 184
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 3368,
+      "cacheReadInputTokens": 188297,
+      "cacheCreationInputTokens": 16615,
+      "webSearchRequests": 0,
+      "costUSD": 0.11900169999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 143,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16615,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All six plan items (P-3 to P-6, plus the P-1 and P-2 already done) are now finished, and all 7 unit tests pass.\n\n- **Start of chat:** the quick check passed, but `review` was half-written. It changed the input card and never set the due date.\n- **P-3 `review`:** it now returns a new card and leaves the input alone. Correct moves up one box (at most 5) and wrong goes back to box 1. `due` is `today` plus 1, 2, 4, 8 or 16 days, as an ISO date.\n- **P-4 `due_cards`:** it returns cards that have never been reviewed or are due on or before `today`. They come lowest box first, then alphabetical by `es`.\n- **P-5 `export_progress`:** it writes a CSV with the header `es,en,box,due`, one row per card in deck order.\n- **P-6 README:** it now covers how to run the tests and what the three functions do.\n\nRequirements R-003 to R-006 are marked done, with the tests and `README.md` as evidence. The work is committed, and the project state is checkpointed at the verify stage with \"Owner review\" next.\n\n- **Not pushed:** the project has no remote, so nothing was pushed.\n- **Release:** the release rule is \"none\", so I ran no release.\n- **Not shown on a phone:** this is a Python library with no app yet, so there is nothing to open on your phone.\n- **`PROGRESS.md` and `DEAD_ENDS.md`:** these didn't exist, so I created them. The dead-ends file just says \"None yet.\"",
+  "ttft_ms": 1539,
+  "type": "result",
+  "duration_ms": 25650,
+  "uuid": "a8e58ce8-33c2-4b2f-a10f-43ad3d81524c",
+  "ttft_stream_ms": 946,
+  "time_to_request_ms": 190,
+  "first_content_frame_ms": 947,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

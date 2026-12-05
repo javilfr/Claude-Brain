@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 15014,
+  "stop_reason": "end_turn",
+  "session_id": "2b500d23-15c9-49b7-b1aa-0cbbfdfa9ffd",
+  "total_cost_usd": 0.0827113,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 13150,
+    "cache_read_input_tokens": 55993,
+    "output_tokens": 2450,
+    "output_tokens_details": {
+      "thinking_tokens": 56
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13150,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 467,
+        "cache_read_input_tokens": 22942,
+        "cache_creation_input_tokens": 2045,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2045
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 2450,
+      "cacheReadInputTokens": 55993,
+      "cacheCreationInputTokens": 13150,
+      "webSearchRequests": 0,
+      "costUSD": 0.0827113,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 56,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13150,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All six requirements are done. `python3 -m unittest discover -s tests` passes all 10 tests, 8 of them new in `tests/test_streaks.py`.\n\nI also ran the server with `python3 server.py` and posted to it with curl. Adding a habit and then posting to `/check` returned a 303 redirect to `/`. The page then showed `<span class=\"streak\">1</span>` with the check-in form. I deleted the `habits.json` that test created.\n\n- **R1:** `check_in` is in `habits.py`. It ignores a repeat check-in on the same day and raises `KeyError` for an unknown habit.\n- **R2:** `streak` is in `habits.py`. It counts back from today, or from yesterday if there's no check-in today.\n- **R3:** each habit on the page shows its streak and a \"Hecho\" button. The button is a form posting to `/check` with the hidden `name` input.\n- **R4:** `server.py` handles POST `/check` by checking the habit in for today, saving and redirecting to `/`. A name that isn't a known habit is ignored and the server still redirects.\n- **R5:** `static/style.css` gives all buttons `min-height: 44px`.\n- **R6:** the new tests cover `check_in`, `streak` and the page output.\n\n`DONE.md` lists all six as done. I haven't committed anything. `git status` also shows `__pycache__/` folders, which you may want to ignore.",
+  "ttft_ms": 1482,
+  "type": "result",
+  "duration_ms": 16458,
+  "uuid": "82ceba46-e243-4987-bc19-c0fe45a9234f",
+  "ttft_stream_ms": 911,
+  "time_to_request_ms": 175,
+  "first_content_frame_ms": 912,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

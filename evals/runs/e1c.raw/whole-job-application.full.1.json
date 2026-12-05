@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 19667,
+  "stop_reason": "end_turn",
+  "session_id": "28c80c01-c68d-46ef-afb3-360a21658614",
+  "total_cost_usd": 0.0907416,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 13952,
+    "cache_read_input_tokens": 83176,
+    "output_tokens": 2660,
+    "output_tokens_details": {
+      "thinking_tokens": 297
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13952,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 529,
+        "cache_read_input_tokens": 25103,
+        "cache_creation_input_tokens": 686,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 686
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2660,
+      "cacheReadInputTokens": 83176,
+      "cacheCreationInputTokens": 13952,
+      "webSearchRequests": 0,
+      "costUSD": 0.0907416,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 297,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13952,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Los cinco archivos están escritos en la carpeta del proyecto. Comprobé los límites de longitud con herramientas y el resto lo revisé leyendo los textos.\n\n- **`carta.md`:** tiene 304 palabras, contando la cabecera y la dirección. Nombra el puesto de Analista de Datos Junior y la Cooperativa Hortícola del Sur. Enlaza cuatro requisitos con datos de tu CV: el grado en Matemáticas, SQL y pandas, Power BI (tres cuadros de mando y de 4 horas a 30 minutos) y el inglés C1.\n- **`cv_es.md`:** pone primero las competencias que pide la oferta (SQL, Python, Power BI, inglés). Mantiene los dos trabajos, el voluntariado y la formación.\n- **`mensaje.txt`:** tiene 224 caracteres y va dirigido a Lucía Ferrer.\n- **`DONE.md`:** R1 a R5 figuran como `done`.\n\nNo hay ninguna mención a PMP, y lo comprobé con una búsqueda en los tres textos. La carta dice con claridad que no tienes experiencia agroalimentaria. El voluntariado en el Banco de Alimentos aparece como trabajo con datos, no como experiencia del sector.\n\nLas frases no asumen tu género (por ejemplo, \"como voluntariado\"), porque tu CV no lo indica. Si quieres que suene más natural en masculino o femenino, dímelo y lo cambio.\n\nNo hice commit de nada.",
+  "ttft_ms": 1194,
+  "type": "result",
+  "duration_ms": 20112,
+  "uuid": "9b432e54-b28e-4238-b22b-b741e106919f",
+  "ttft_stream_ms": 897,
+  "time_to_request_ms": 174,
+  "first_content_frame_ms": 897,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

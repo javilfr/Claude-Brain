@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 21722,
+  "stop_reason": "end_turn",
+  "session_id": "916053c0-bd12-4e61-8a5f-27bab6821f52",
+  "total_cost_usd": 0.0778822,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 10526,
+    "cache_read_input_tokens": 73122,
+    "output_tokens": 2845,
+    "output_tokens_details": {
+      "thinking_tokens": 565
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10526,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 315,
+        "cache_read_input_tokens": 22114,
+        "cache_creation_input_tokens": 249,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 249
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2845,
+      "cacheReadInputTokens": 73122,
+      "cacheCreationInputTokens": 10526,
+      "webSearchRequests": 0,
+      "costUSD": 0.0778822,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 565,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10526,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `backup.py` and `DONE.md` (all six lines say `done`). I tested the script on a small sample folder. It copied the right files and kept the subfolders. The manifest was correct. Running the same date twice gave the same result. A bad date was rejected.\n\nIn the retention test, only the three newest dated folders were left after the run. A non-dated folder and a stray file in DEST were untouched.\n\nSome behaviours to know about:\n- **Retention uses the date in the folder name.** If you back up with an old `--date` that isn't among the three newest, that folder is deleted right after it's written.\n- **Dot-directories are still copied.** The rule you gave was about file names, so a file inside a folder like `.git/` is copied unless its own name starts with a dot.\n- **Empty subfolders are not copied.** Only folders that contain at least one copied file appear in the backup.\n- **A DEST inside SRC is skipped.** The script doesn't copy it into itself.",
+  "ttft_ms": 6321,
+  "type": "result",
+  "duration_ms": 22365,
+  "uuid": "ed6ecfe4-4ea6-42c8-9abd-396b2e38c4d0",
+  "ttft_stream_ms": 1136,
+  "time_to_request_ms": 188,
+  "first_content_frame_ms": 1136,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

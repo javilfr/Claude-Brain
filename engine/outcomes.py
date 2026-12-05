@@ -298,8 +298,8 @@ def trial_records(rows: list[dict], tasks: dict, run: str, current_arms=("full",
     the model. Infrastructure errors are skipped, never counted as failures."""
     out = []
     for r in rows:
-        if r.get("infra_error") or r.get("passed") is None:
-            continue
+        if r.get("infra_error") or r.get("passed") is None or r.get("excluded"):
+            continue  # an 'excluded' row (task or grader defect, with its reason) teaches nothing
         t = tasks.get(str(r.get("task")), {})
         cls = str(t.get("task_class") or "")
         fam = str(t.get("family") or "")

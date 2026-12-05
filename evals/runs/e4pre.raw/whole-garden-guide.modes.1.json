@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 12966,
+  "stop_reason": "end_turn",
+  "session_id": "287afbe2-4661-4ecd-a87b-d8ba34fbc7a6",
+  "total_cost_usd": 0.0757737,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 12454,
+    "cache_read_input_tokens": 81217,
+    "output_tokens": 1782,
+    "output_tokens_details": {
+      "thinking_tokens": 185
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12454,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 523,
+        "cache_read_input_tokens": 24076,
+        "cache_creation_input_tokens": 215,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 215
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1782,
+      "cacheReadInputTokens": 81217,
+      "cacheCreationInputTokens": 12454,
+      "webSearchRequests": 0,
+      "costUSD": 0.0757737,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 185,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12454,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Escribí `guide.md` y `DONE.md` en `/tmp/brain-whole-e4pre/bw-whole-garden-guide-modes-itsb8vwp/project`. Los seis requisitos están cumplidos.\n\nLo comprobé con un script y leyendo el texto:\n\n- **R1:** las dos versiones tienen los dos horarios, la cuota de 15 € antes del 31 de marzo, la regla del riego, la del compostador y la de las 6 semanas.\n- **R2:** el español usa los términos de `glossary.json`: huerto comunitario, parcela, riego por goteo, compostador y lista de espera. No aparecen \"jardín\" ni \"lote\".\n- **R3:** el español tiene 107 palabras y el inglés 106, contando el texto bajo cada encabezado.\n- **R4:** el español usa 8:00–20:00 y 9:00–18:00. El inglés usa 8 am–8 pm y 9 am–6 pm.\n- **R5:** la última línea de cada versión es \"Marta Ruiz, coordinadora: huerto.plaza@example.org\" (en inglés, \"coordinator\").\n- **R6:** el código del candado no aparece en ninguna parte (busqué \"4821\" y \"candado\").\n\nAñadí también la regla de no usar pesticidas químicos, que estaba en tus notas. Si prefieres una guía más corta, se quita sin afectar a nada más.\n\nNo ejecuté ninguna revisión con otro agente porque la guía es corta y los requisitos se comprueban con el script.",
+  "ttft_ms": 1396,
+  "type": "result",
+  "duration_ms": 13521,
+  "uuid": "3e5adf9c-cbd8-40c8-813a-4b4c76ba4a32",
+  "ttft_stream_ms": 904,
+  "time_to_request_ms": 188,
+  "first_content_frame_ms": 905,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

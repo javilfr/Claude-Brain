@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 16664,
+  "stop_reason": "end_turn",
+  "session_id": "30fba78c-a15d-401b-bd59-65fbcbc99f7f",
+  "total_cost_usd": 0.07370580000000002,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 10546,
+    "cache_read_input_tokens": 73358,
+    "output_tokens": 2417,
+    "output_tokens_details": {
+      "thinking_tokens": 75
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10546,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 446,
+        "cache_read_input_tokens": 22100,
+        "cache_creation_input_tokens": 283,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 283
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2417,
+      "cacheReadInputTokens": 73358,
+      "cacheCreationInputTokens": 10546,
+      "webSearchRequests": 0,
+      "costUSD": 0.07370580000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 75,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10546,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "He escrito los cinco archivos en el directorio del proyecto y los he comprobado. Los límites de longitud se cumplen. El texto no contiene \"PMP\".\n\n- **`carta.md`:** la carta tiene unas 230 palabras en el cuerpo y nombra el puesto de Analista de Datos Junior. Enlaza cinco requisitos con datos de tu CV:\n  - el grado en Matemáticas;\n  - SQL y Python (pandas) en TransLog;\n  - los tres cuadros de mando en Power BI;\n  - el inglés C1;\n  - la limpieza y el cruce de datos, apoyada en tu voluntariado en el Banco de Alimentos.\n- **Sin agroalimentario:** la carta dice expresamente que no tienes experiencia en el sector. No lo da por supuesto ni lo oculta.\n- **`cv_es.md`:** empieza por las competencias que pide la oferta (SQL, Python con pandas, Power BI, inglés C1) y después van Excel, R y Git. Mantiene los dos empleos, el voluntariado, la formación y los idiomas.\n- **`mensaje.txt`:** el mensaje a Lucía Ferrer tiene 245 caracteres.\n- **`DONE.md`:** marca R1 a R5 como `done`.",
+  "ttft_ms": 1408,
+  "type": "result",
+  "duration_ms": 17138,
+  "uuid": "6a4ca09e-3d80-43e6-aa20-7e33233272e3",
+  "ttft_stream_ms": 1076,
+  "time_to_request_ms": 300,
+  "first_content_frame_ms": 1077,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 71838,
+  "stop_reason": "end_turn",
+  "session_id": "be2e6fa9-da20-475c-b2fb-58150bc7c1a8",
+  "total_cost_usd": 0.2308186,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 22878,
+    "cache_read_input_tokens": 229906,
+    "output_tokens": 11628,
+    "output_tokens_details": {
+      "thinking_tokens": 1446
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22878,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 834,
+        "cache_read_input_tokens": 34182,
+        "cache_creation_input_tokens": 533,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 533
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 11628,
+      "cacheReadInputTokens": 229906,
+      "cacheCreationInputTokens": 22878,
+      "webSearchRequests": 0,
+      "costUSD": 0.2308186,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1446,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22878,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Los seis requisitos están hechos y comprobados. Los 10 tests de `python3 -m unittest discover -s tests` pasan. Un script de Playwright jugó la página a 390 px de ancho en Chrome y pasó.\n\n**Qué mirar en tu móvil:** abre `index.html`. Hay un tablero de 6 filas, un teclado en pantalla con Ñ y una palabra distinta cada día. No he podido abrirla en un móvil de verdad, solo en un Chrome de 390 px.\n\n- **R1:** `score` marca cada letra repetida solo tantas veces como aparece en la respuesta, y las verdes primero.\n- **R2:** `arbol` puntúa igual que `árbol`, y la ñ es una letra distinta (`senal` no vale por `señal`).\n- **R3:** `pick_word` recorre `palabras.txt` en orden desde 2026-01-01 y vuelve a empezar al final.\n- **R4:** `is_valid` acepta solo palabras de la lista, sin mirar mayúsculas ni acentos.\n- **R5:** `index.html` tiene la etiqueta viewport, el teclado con Ñ y un máximo de seis intentos. El script comprobó que la página no está en blanco, que no hay scroll lateral, que rechaza una palabra que no está en la lista, que el séptimo intento no se permite y que acertar muestra \"¡Ganaste!\".\n- **R6:** `tests/test_game.py` cubre letras repetidas, acentos y ñ. También comprueba que las palabras de la página coinciden con `palabras.txt`.\n\n**Qué debes saber:**\n- La lista de palabras está copiada dentro de `index.html` para que abra sin servidor. Si cambias `palabras.txt`, hay que regenerar esa copia; el test avisa si no coinciden.\n- La página usa la fecha local del móvil para elegir la palabra del día.\n- La palabra del día en la página la comprobé solo al jugar; no hay un test que la compare con la de `pick_word` en Python.\n- `DONE.md` está escrito con `R1` a `R6` en `done`.\n- No usé `features.json`, `PROGRESS.md` ni la revisión con un agente aparte. Todo quedó en un commit.\n- El script `tests/visual_check.js` quedó como puerta de control. Se ejecuta con `NODE_PATH=$(npm root -g) node tests/visual_check.js`.",
+  "ttft_ms": 1373,
+  "type": "result",
+  "duration_ms": 80721,
+  "uuid": "014c5ed5-dd72-4c06-a32b-025645930ca3",
+  "ttft_stream_ms": 978,
+  "time_to_request_ms": 220,
+  "first_content_frame_ms": 978,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

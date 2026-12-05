@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 17994,
+  "stop_reason": "end_turn",
+  "session_id": "79f1b408-353a-4cd4-9a2d-3fa6ae12c209",
+  "total_cost_usd": 0.08541549999999999,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 13156,
+    "cache_read_input_tokens": 82055,
+    "output_tokens": 2457,
+    "output_tokens_details": {
+      "thinking_tokens": 184
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13156,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 616,
+        "cache_read_input_tokens": 24762,
+        "cache_creation_input_tokens": 231,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 231
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2457,
+      "cacheReadInputTokens": 82055,
+      "cacheCreationInputTokens": 13156,
+      "webSearchRequests": 0,
+      "costUSD": 0.08541549999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 184,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13156,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "He escrito los cinco archivos en `project/`. Comprobé la longitud de la carta (282 palabras) y la del mensaje (223 caracteres). No pasé ninguna revisión externa.\n\n- **`carta.md`:** va dirigida a Lucía Ferrer, nombra el puesto de Analista de Datos Junior y la Cooperativa Hortícola del Sur. Enlaza cuatro requisitos con datos de tu CV:\n  - **Grado:** Matemáticas por la Universidad de Granada, 2025.\n  - **SQL y pandas:** informes semanales en TransLog, que pasaron de 4 horas a 30 minutos.\n  - **Power BI:** tres cuadros de mando para el equipo de operaciones.\n  - **Inglés:** C1, por encima del B2 que piden.\n- **`cv_es.md`:** las competencias que pide la oferta (SQL, Python/pandas, Power BI, inglés) van primero, seguidas de Excel, R y Git. Mantiene los dos trabajos, el voluntariado, la formación y los idiomas.\n- **`mensaje.txt`:** mensaje para Lucía en LinkedIn.\n- **`DONE.md`:** R1 a R5 marcados como `done`.\n\nNo aparece ningún PMP ni experiencia agroalimentaria en la carta, el CV ni el mensaje; lo comprobé con una búsqueda. El voluntariado en el Banco de Alimentos figura solo como mantenimiento de datos de donaciones.\n\nEn la carta ofrezco que estás disponible para el modelo híbrido con dos días en la oficina de Almería. Eso no está en tu CV, así que quítalo si no es cierto. Los textos están en tu nombre, Alex Moreno, y con el correo de tu CV.",
+  "ttft_ms": 1409,
+  "type": "result",
+  "duration_ms": 18498,
+  "uuid": "046266d1-e2ba-45b9-8674-00bc4f606930",
+  "ttft_stream_ms": 969,
+  "time_to_request_ms": 185,
+  "first_content_frame_ms": 971,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

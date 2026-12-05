@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 22404,
+  "stop_reason": "end_turn",
+  "session_id": "638e95a1-4194-41d5-a055-d796d82f0ad4",
+  "total_cost_usd": 0.1275444,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 18098,
+    "cache_read_input_tokens": 247084,
+    "output_tokens": 3040,
+    "output_tokens_details": {
+      "thinking_tokens": 121
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18098,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 396,
+        "cache_read_input_tokens": 29435,
+        "cache_creation_input_tokens": 500,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 500
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 3040,
+      "cacheReadInputTokens": 247084,
+      "cacheCreationInputTokens": 18098,
+      "webSearchRequests": 0,
+      "costUSD": 0.1275444,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 121,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18098,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Tarjetas is finished: P-3 to P-6 are built, and all 6 requirements are done with evidence.\n\n- **P-3 Leitner review:** `review` returns a new card and leaves the input unchanged. The box moves up or resets, and `due` is set.\n- **P-4 Due list:** `due_cards` returns the due cards, lowest box first, then alphabetical.\n- **P-5 Progress export:** `export_progress` writes the CSV with the `es,en,box,due` header.\n- **P-6 README:** it now covers how to run the tests and what the three functions do.\n- **Tests:** all 7 pass.\n- **Checkpoint:** it is committed, but the project has no remote, so nothing was pushed. It still prints \"item: P-3 Leitner review\", which looks stale, so I'd check `STATE.md` and `STATUS.md` next time.\n- **Release:** the release rule is `none`, so no release ran.\n\nNothing needs you.",
+  "ttft_ms": 1373,
+  "type": "result",
+  "duration_ms": 26565,
+  "uuid": "4c12335a-83dd-432a-8eff-e80343baec05",
+  "ttft_stream_ms": 949,
+  "time_to_request_ms": 225,
+  "first_content_frame_ms": 950,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

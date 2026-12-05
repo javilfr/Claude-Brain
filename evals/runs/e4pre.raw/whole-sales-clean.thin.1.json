@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 19917,
+  "stop_reason": "end_turn",
+  "session_id": "62d95a57-9bea-473b-b900-ed267a5ee664",
+  "total_cost_usd": 0.0961312,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 14073,
+    "cache_read_input_tokens": 81932,
+    "output_tokens": 3163,
+    "output_tokens_details": {
+      "thinking_tokens": 461
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14073,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 504,
+        "cache_read_input_tokens": 25519,
+        "cache_creation_input_tokens": 391,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 391
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3163,
+      "cacheReadInputTokens": 81932,
+      "cacheCreationInputTokens": 14073,
+      "webSearchRequests": 0,
+      "costUSD": 0.0961312,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 461,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14073,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Las cinco partes están hechas. `python3 clean.py`, sin argumentos, genera `clean.csv`, `summary.json` y `report.md`. Lo ejecuté dos veces y los tres archivos salieron idénticos (comprobado con md5). `DONE.md` marca R1 a R5 como `done`.\n\nDe las 20 filas del export quedaron 13: se quitaron 2 sin importe y 5 duplicadas. Las duplicadas son cuatro pares con distinta escritura (el 6 de enero Sur, el 3 de febrero Centro, el 14 de febrero Norte y el 10 de marzo Centro) y una repetición del 6 de enero Sur.\n\n| Región | Total |\n|---|---:|\n| Centro | 2.585,00 € |\n| Norte | 2.389,85 € |\n| Sur | 1.484,80 € |\n\n- **Total general:** 6.459,65 €.\n- **Mejor mes:** febrero de 2026, con 3.535,65 €.\n- **Devoluciones:** se mantienen en negativo (−20,00 € y −15,50 €).\n\nAsumí que un importe con coma (`75,25`, `1.234,50 €`) es europeo, con el punto como separador de miles. Uno sin coma (`430`, `1234.50`) usa el punto como decimal. En `report.md` los importes van en formato español.\n\nLos archivos están en la carpeta `project`, junto a `sales_raw.csv`. No hice commit ni push.",
+  "ttft_ms": 1262,
+  "type": "result",
+  "duration_ms": 20897,
+  "uuid": "1198f9e3-28ad-4047-ae07-48f2eecddcbc",
+  "ttft_stream_ms": 916,
+  "time_to_request_ms": 184,
+  "first_content_frame_ms": 917,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 18274,
+  "stop_reason": "end_turn",
+  "session_id": "f35a4d1e-096f-4f26-90d8-722a63566751",
+  "total_cost_usd": 0.0956248,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 13924,
+    "cache_read_input_tokens": 126148,
+    "output_tokens": 2729,
+    "output_tokens_details": {
+      "thinking_tokens": 70
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13924,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 423,
+        "cache_read_input_tokens": 25207,
+        "cache_creation_input_tokens": 554,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 554
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2729,
+      "cacheReadInputTokens": 126148,
+      "cacheCreationInputTokens": 13924,
+      "webSearchRequests": 0,
+      "costUSD": 0.0956248,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 70,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13924,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All six plan items are now done, and the 6 unit tests pass. The changes are committed on `main`.\n\n- **P-3 `review`:** It now returns a new card and leaves the input unchanged. A correct answer moves the card up one box, to a maximum of 5, and a wrong answer sends it back to box 1. `due` is set to today plus 1, 2, 4, 8 or 16 days, as an ISO date. Before this, it changed the input card and never set `due`.\n- **P-4 `due_cards`:** It returns cards with an empty `due` or one on or before today. They are ordered by box first, then by `es`.\n- **P-5 `export_progress`:** It writes a CSV with the header `es,en,box,due`, one row per card in deck order.\n- **P-6 README:** It now says how to run the tests and what the three functions do.\n\n- **Brain not attached:** The Claude-Brain folder isn't next to this project, so I couldn't run `brain boot`, `req check` or `close`. I worked from `.brain/` and updated `PLAN.md`, `STATE.md` and `STATUS.md` by hand. No lessons were recorded.\n- **Not pushed:** I didn't push to a remote. The release rule in `project.json` is `none`.\n\nNothing is waiting on you.",
+  "ttft_ms": 1172,
+  "type": "result",
+  "duration_ms": 19024,
+  "uuid": "1f1f7a11-4675-4ee6-a61d-0420499ff781",
+  "ttft_stream_ms": 880,
+  "time_to_request_ms": 175,
+  "first_content_frame_ms": 881,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

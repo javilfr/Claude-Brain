@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 28940,
+  "stop_reason": "end_turn",
+  "session_id": "4159d4e5-2b8d-4c18-a61e-26e44bee7422",
+  "total_cost_usd": 0.1339107,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 18315,
+    "cache_read_input_tokens": 192487,
+    "output_tokens": 4137,
+    "output_tokens_details": {
+      "thinking_tokens": 290
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18315,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 642,
+        "cache_read_input_tokens": 28984,
+        "cache_creation_input_tokens": 1168,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1168
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 4137,
+      "cacheReadInputTokens": 192487,
+      "cacheCreationInputTokens": 18315,
+      "webSearchRequests": 0,
+      "costUSD": 0.1339107,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 290,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18315,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All six plan items are now done, and the 7 tests pass (I ran them after the last change).\n\n- **P-3 Leitner review:** `review` returns a new card and leaves the input unchanged. A correct answer moves it up one box (at most 5), and a wrong one sends it to box 1. `due` is set to today plus 1, 2, 4, 8 or 16 days.\n- **P-4 Due list:** `due_cards` returns cards with an empty `due` or one on or before today. They are sorted lowest box first, then alphabetically by `es`. The first version put \"árbol\" after \"queso\" because of the accent, and a test caught it. I changed the sort to ignore accents.\n- **P-5 Progress export:** `export_progress` writes a CSV with the header `es,en,box,due`, one row per card in deck order.\n- **P-6 README:** it covers how to run the tests and what the three functions do.\n\nI marked requirements R-003 to R-006 as done in `.brain/requirements.jsonl` and ticked the boxes in `PLAN.md`. I also rewrote `STATUS.md` and added a progress line in `.brain/PROGRESS.md`. The work is committed in the project repo.\n\n- **State file:** `brain checkpoint` still printed \"item: P-3, next: P-4\", so `.brain/STATE.md` may be out of date. I didn't check it or fix it.\n- **Push and release:** I didn't push or release anything. The project's release rule is \"none\", and I didn't run `brain release`.\n- **Memory files:** the project has no `features.json` or `DEAD_ENDS.md`. It tracks requirements in `requirements.jsonl`, so I used that instead.\n- **On your phone:** there is no app UI yet, only the logic and tests. Nothing is waiting on you.",
+  "ttft_ms": 1521,
+  "type": "result",
+  "duration_ms": 31067,
+  "uuid": "e643f640-20f7-4cdf-abfe-2d16f58b845f",
+  "ttft_stream_ms": 925,
+  "time_to_request_ms": 183,
+  "first_content_frame_ms": 926,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

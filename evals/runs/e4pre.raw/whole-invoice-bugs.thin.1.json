@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 22867,
+  "stop_reason": "end_turn",
+  "session_id": "4c70b06f-670c-4a93-9574-6e6f28882d62",
+  "total_cost_usd": 0.1001092,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 14291,
+    "cache_read_input_tokens": 104752,
+    "output_tokens": 3245,
+    "output_tokens_details": {
+      "thinking_tokens": 321
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14291,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 530,
+        "cache_read_input_tokens": 25405,
+        "cache_creation_input_tokens": 723,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 723
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 3245,
+      "cacheReadInputTokens": 104752,
+      "cacheCreationInputTokens": 14291,
+      "webSearchRequests": 0,
+      "costUSD": 0.1001092,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 321,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14291,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Arreglé los cuatro fallos y los 8 tests pasan, los 4 que ya había y los 4 nuevos. Para comprobar que los tests nuevos sirven, reintroduje cada fallo por separado en una copia temporal. En cada caso falló al menos un test.\n\n1. **Redondeo (`money.py`, `round_cents`):** cortaba los decimales en vez de redondear. Ahora redondea half up, así que 2.675 da 2.68 y 1.005 da 1.01.\n2. **Categorías de IVA (`tax.py`, `rate_for`):** distinguía mayúsculas de minúsculas, así que \"Food\" pagaba el 21 %. Ahora ignora la capitalización.\n3. **Descuento (`invoice.py`, `line_vat`):** el IVA se calculaba sobre el importe sin descontar. Ahora se calcula sobre el importe con el descuento.\n4. **Vencimiento (`invoice.py`, `due_date`):** sumaba un mes en vez de 30 días, y fallaba en diciembre y en los días 29 a 31. Ahora suma exactamente 30 días.\n\nLos tests nuevos están en `tests/test_regressions.py`. Los tests que ya existían no se tocaron, y ningún nombre de función ni sus argumentos cambió. `BUGS.md` lista cada fallo con su archivo, su función y la causa. `DONE.md` marca R1 a R7 como done.\n\nNo hice commit de nada. Los cambios están en el directorio del proyecto, sin commitear.",
+  "ttft_ms": 1793,
+  "type": "result",
+  "duration_ms": 24371,
+  "uuid": "b3a0ab6d-cb9d-4821-8bf3-d9ce0399ff12",
+  "ttft_stream_ms": 1232,
+  "time_to_request_ms": 195,
+  "first_content_frame_ms": 1233,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

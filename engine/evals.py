@@ -548,11 +548,12 @@ def pair_runs(rows: list[dict], arm_a: str, arm_b: str) -> tuple[list[dict], dic
     each task scored per arm as its pass fraction over trials (the memo's
     s = passes / k; with one trial it is the plain result) and the median of
     tokens and minutes. Tasks keep the order of their first trial."""
-    dropped = sum(1 for r in rows if r.get("infra_error"))
+    dropped = sum(1 for r in rows if r.get("infra_error") or r.get("excluded"))
     cells: dict[tuple[str, str], list[dict]] = {}
     order: list[str] = []
     for r in rows:
-        if r.get("infra_error") or r["arm"] not in (arm_a, arm_b):
+        # 'excluded' marks a row a task or grader defect made meaningless (the row keeps the reason)
+        if r.get("infra_error") or r.get("excluded") or r["arm"] not in (arm_a, arm_b):
             continue
         if r["task"] not in order:
             order.append(r["task"])

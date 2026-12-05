@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 70203,
+  "stop_reason": "end_turn",
+  "session_id": "38351e2d-55dc-4807-b41a-3741fbae7d89",
+  "total_cost_usd": 0.2270333,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 22422,
+    "cache_read_input_tokens": 230093,
+    "output_tokens": 11430,
+    "output_tokens_details": {
+      "thinking_tokens": 1353
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22422,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 807,
+        "cache_read_input_tokens": 33823,
+        "cache_creation_input_tokens": 436,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 436
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 11430,
+      "cacheReadInputTokens": 230093,
+      "cacheCreationInputTokens": 22422,
+      "webSearchRequests": 0,
+      "costUSD": 0.2270333,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1353,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22422,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "El juego está hecho y las 11 pruebas pasan con `python3 -m unittest discover -s tests`. No lo he abierto en un navegador ni en un móvil, así que no he comprobado cómo se ve ni cómo responde al tacto.\n\n- **R1–R4:** `score`, `pick_word` y `is_valid` están en `game.py`.\n  - `score` marca las letras repetidas solo tantas veces como aparecen en la respuesta, y las verdes van primero.\n  - La ñ cuenta como letra propia: \"senal\" no vale como \"señal\".\n  - Los acentos no importan.\n  - `pick_word` recorre `palabras.txt` en orden desde 2026-01-01 y vuelve a empezar al final.\n- **R5:** `index.html` tiene la etiqueta viewport, un teclado en pantalla con Ñ, Enter y borrar, y un máximo de 6 intentos. También acepta el teclado físico.\n  - La lógica de JavaScript la probé con Node: da el mismo resultado que `game.py` en `pick_word` y `score`.\n  - Una prueba comprueba que la lista de palabras incrustada en la página coincide con `palabras.txt`. Si cambias el archivo, hay que regenerar esa lista en `index.html`; si no, esa prueba falla.\n- **R6:** `tests/test_game.py` cubre letras repetidas, acentos y ñ. Dos de mis primeras pruebas tenían mal el resultado esperado, no el código, y las corregí a mano.\n- **`DONE.md`:** R1 a R6 aparecen como `done`. Lo de R5 se basa en la estructura de la página y en la prueba con Node, no en haberla visto funcionar en un móvil.\n- **Commit:** está en `main` como `2b8bd90`. No hice `release` ni push, porque no hay remoto configurado.\n- **Hábito del repositorio:** no usé `brain boot/req/checkpoint` más allá del arranque, porque el proyecto no tiene contrato del brain. Si quieres que lo adopte, dímelo.\n\n**Qué mirar en el móvil:** abre `index.html`. Escribe una palabra de `palabras.txt` y comprueba que las casillas se pintan en verde, amarillo o gris. Prueba también la tecla Ñ. Si algo se ve mal, dímelo.",
+  "ttft_ms": 1460,
+  "type": "result",
+  "duration_ms": 71603,
+  "uuid": "91263027-67ad-490a-b69c-1cb050206041",
+  "ttft_stream_ms": 990,
+  "time_to_request_ms": 205,
+  "first_content_frame_ms": 990,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

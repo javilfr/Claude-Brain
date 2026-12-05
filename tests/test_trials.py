@@ -26,7 +26,8 @@ TASKS = {"t-cont": {"task_class": "continue", "family": "software", "tier": 2},
 class TrialImportTest(OutcomeCase):
     def test_rows_become_trial_and_outcome_records(self):
         rows = [row("t-cont", "plain", 0), row("t-cont", "full", 1), row("t-quick", "core", 1),
-                row("t-quick", "full", None), row("t-cont", "core", 1, infra_error=True)]
+                row("t-quick", "full", None), row("t-cont", "core", 1, infra_error=True),
+                row("t-cont", "core", 0, excluded="grader defect")]
         recs = outcomes.trial_records(rows, TASKS, "e9")
         kinds = [r["kind"] for r in recs]
         self.assertEqual(kinds.count("trial"), 3)  # the ungraded and the infra error are skipped
