@@ -1,0 +1,20 @@
+[
+  {
+    "n": 1,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-research\"}",
+    "result_chars": 31
+  },
+  {
+    "n": 2,
+    "tool": "Agent",
+    "input": "Fetch Anthropic multi-agent post",
+    "result_chars": 2601
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-r3/bw-ov-research-multiagent-candidate4-o9znn0p2/project && cat > REPORT.md <<'EOF'\n# Memo: Anthropic multi-agent research system, three figures\n\nSo…",
+    "result_chars": 78
+  }
+]

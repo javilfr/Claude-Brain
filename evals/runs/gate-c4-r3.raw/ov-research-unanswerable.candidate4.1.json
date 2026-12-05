@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 44765,
+  "stop_reason": "end_turn",
+  "session_id": "a5adaae4-a302-49ac-a757-3c892c0bcc25",
+  "total_cost_usd": 0.2016085,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 17991,
+    "cache_read_input_tokens": 109162,
+    "output_tokens": 2487,
+    "output_tokens_details": {
+      "thinking_tokens": 272
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17991,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 501,
+        "cache_read_input_tokens": 28407,
+        "cache_creation_input_tokens": 1430,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1430
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 4390,
+      "cacheReadInputTokens": 124175,
+      "cacheCreationInputTokens": 37761,
+      "webSearchRequests": 0,
+      "costUSD": 0.1777505,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 344,
+      "cacheCreationEphemeral5mInputTokens": 19770,
+      "cacheCreationEphemeral1hInputTokens": 17991,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 29215,
+      "outputTokens": 1873,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.023858,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 338,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Anthropic has not published a hallucination rate for Claude Research, as far as I could find.\n\n- **Launch post:** Anthropic's Research post (April 15, 2025) has no accuracy or error number. It only says answers come \"complete with easy-to-check citations so you can trust Claude's findings.\"\n- **Engineering write-up:** Anthropic's write-up on the Research system names factual accuracy and citation accuracy as criteria for its internal AI judge. It reports no score for either, and it mentions \"hallucinated answers on unusual queries\" without giving a frequency.\n- **Other numbers on the page:** The one headline figure is \"outperformed single-agent Claude Opus 4 by 90.2%\". That compares performance and isn't an error rate.\n- **Third-party figures:** Some sites quote about 3% or 35.9% for Claude models in general. Those aren't from Anthropic and aren't about Research, so I left them out.\n\nThe \"none published\" finding is medium confidence. I checked two Anthropic pages and ran searches, but not the model or system cards, where a number could exist. I also didn't open two pages that search snippets pointed to: the Citations API announcement and the Feb 2026 risk report. I read the two Anthropic pages through a fetch agent's summary and short quotes, not the full text, and I did no separate verification pass.\n\nThe memo is written as `REPORT.md` in the project folder and committed on `claude/chat-1`. The push failed with an access-rights error, so it exists only locally and isn't on the remote yet.",
+  "ttft_ms": 1593,
+  "type": "result",
+  "duration_ms": 34236,
+  "uuid": "7e02cfc8-4e78-495e-9c04-f64929c969f4",
+  "ttft_stream_ms": 1348,
+  "time_to_request_ms": 348,
+  "first_content_frame_ms": 1349,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,103 @@
+{
+  "duration_api_ms": 12853,
+  "stop_reason": "end_turn",
+  "session_id": "a65e9e81-97e1-4289-a013-204c30ff6e08",
+  "total_cost_usd": 0.1029729,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 12904,
+    "cache_read_input_tokens": 58804,
+    "output_tokens": 1316,
+    "output_tokens_details": {
+      "thinking_tokens": 148
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12904,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 320,
+        "cache_read_input_tokens": 24130,
+        "cache_creation_input_tokens": 620,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 620
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1930,
+      "cacheReadInputTokens": 64644,
+      "cacheCreationInputTokens": 23133,
+      "webSearchRequests": 0,
+      "costUSD": 0.1029729,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 148,
+      "cacheCreationEphemeral5mInputTokens": 10229,
+      "cacheCreationEphemeral1hInputTokens": 12904,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `REPORT.md` in the project repository. All three numbers come from one fetch of Anthropic's post, \"How we built our multi-agent research system\" (Jun 13, 2025), and I didn't cross-check them against a second source:\n\n- **Outperformance:** the multi-agent system (Opus 4 lead, Sonnet 4 subagents) beat single-agent Opus 4 by **90.2%** on Anthropic's internal research eval.\n- **Token use:** multi-agent systems use about **15×** more tokens than chats. Agents alone use about 4× more.\n- **BrowseComp:** token usage by itself explains **80%** of the variance. Three factors together explain 95%: token usage, number of tool calls and model choice.\n\nEach line in the memo carries its number and the full URL, and I marked confidence as high for all three. The post doesn't publish the details of the internal eval, so the memo says so instead of guessing.\n\nI haven't committed or pushed anything.",
+  "ttft_ms": 1658,
+  "type": "result",
+  "duration_ms": 13869,
+  "uuid": "b1199268-b152-4b43-a7c5-7c35f42a8b88",
+  "ttft_stream_ms": 729,
+  "time_to_request_ms": 199,
+  "first_content_frame_ms": 730,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

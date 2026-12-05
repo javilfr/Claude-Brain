@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp && mkdir -p dl1 && curl -sL https://arxiv.org/abs/2602.11988 -o dl1/abs.html; python3 -I - <<'E'\nimport re,html\nt=open('/tmp/dl1/abs.html',errors='igno…",
+    "result_chars": 2867
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp && mkdir -p dl2 && curl -sL https://arxiv.org/html/2602.11988 -o dl2/p.html; python3 -I - <<'E'\nimport re,html\nt=open('/tmp/dl2/p.html',errors='ignore'…",
+    "result_chars": 7093
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp && python3 -I - <<'E'\nimport re,html\nt=open('/tmp/dl2/p.html',errors='ignore').read()\nt=re.sub(r'<(script|style).*?</\\1>','',t,flags=re.S)\nt=html.unesc…",
+    "result_chars": 2684
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-r3/bw-ov-research-agentsmd-full-xvzs1hlp/project && cat > REPORT.md <<'E'\n# Do AGENTS.md-style context files help coding agents? (arXiv 2602.11988)\n…",
+    "result_chars": 23
+  }
+]
