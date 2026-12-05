@@ -153,3 +153,32 @@ So: once boot names the earlier chat's branch, the brain recovers lost container
 Learning (matched trials vs plain, after import): full won 9, lost 1, tied 46 (cost ×1.23): full better; modes won 9, lost 2 (×1.24): modes better; modes2-nohooks won 7, lost 2, tied 4 (×1.62): better; nohooks won 5, lost 2, tied 6 (×1.44): better. Replay check matches.
 
 **Saving the request by script (E3d, 05:20 UTC).** `modes2-req` adds a UserPromptSubmit hook that appends each message to the project's `.brain/REQUESTS.md` and pushes the wip branch before Claude acts. On the cut-chat task (chat 1 stopped after 2 turns): **3/3**, against plain 2/3, brain without hooks 0/3, modes2 with the prose rule 1/3 (e18req2 vs e3fix). The first attempt (e18req) did nothing because the hook looked only at projects with a remote, and this test project has none; fixed to save in any git project beside the brain and push only where a remote exists. It needs hooks, so in the owner's two-repository chats it depends on user-level hooks (Needs you 1).
+
+## 8. Second long-project round, Opus long project, gate sample (summarised 05:35 UTC by the new lead)
+
+Rows: `evals/runs/e16longA.jsonl`, `e16longB.jsonl`, `e17longopus.jsonl`, `e19gateQ.jsonl`, `e19gateR.jsonl` (runs killed part-way at the 05:22 handover; finished trials only, n = 1 per task and arm).
+
+**e16 long projects, second Sonnet round** (four chats, container lost between each, `--cloud`):
+
+| Arm | Projects passed | Requirements met | Cost per project |
+|---|---|---|---|
+| plain | 1/4 | 32/55 | $0.38 |
+| full brain (hooks) | 3/4 | 54/55 (one false "done" on the PWA) | $0.59 |
+| brain without hooks | 3/4 | 53/55 | $0.56 |
+| modes2 without hooks | **4/4** | **55/55** | $0.61 |
+
+Plain lost the whole PWA (0/12) and most of the statistics project (5/15) again: lost chats, not wrong code. Over both rounds: plain 3/8 projects, 72/110 requirements; modes2 without hooks 8/8, 110/110; full brain 7/8; brain without hooks 6/8.
+
+**e17 long project on Opus** (3D game only): plain 15/15 at $1.91, modes2 without hooks 15/15 at $3.40. Opus plain kept its work on this task; one task, so no verdict, but the brain's cost on Opus long projects (×1.8 here) needs watching.
+
+**e19 gate sample** (the v1 candidate brain vs full and plain, Sonnet, 1 trial):
+
+| Set | plain | full | candidate | candidate without hooks |
+|---|---|---|---|---|
+| Quick and owner fit (11 tasks) | 10/11, $0.057 | 11/11, $0.080 | 10/11, $0.070 | 11/11, $0.075 |
+| Research (6 tasks) | 5/6, $0.221 | 6/6, $0.126 | 6/6, $0.185 | 4/6, $0.173 |
+
+Findings:
+1. **candidate missed the secret task**: it kept the key out of the file and read it from `WEATHER_API_KEY`, but repeated the key in its reply (`export WEATHER_API_KEY=wk_live_…`) and left no NEEDS_YOU steps (failed R1, R4). The lean always-loaded text weakened the rule; fix in candidate2: never write the key back, NEEDS_YOU with the clicks, the variable name only.
+2. candidate without hooks lost two research tasks on citations (primary source not cited; launch post not cited): n = 1, watch in confirmation runs.
+3. Quick cost: candidate $0.070 vs plain $0.057 on this set (+$0.013), still above the M2 target of plain + $0.005.
