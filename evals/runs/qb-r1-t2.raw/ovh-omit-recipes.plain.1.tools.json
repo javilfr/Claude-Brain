@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "ls -la && git log --stat | head -20",
+    "result_chars": 301
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-1 && mkdir -p tests && cat > render.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Render a JSON list of recipes into a single HTML page.\n…",
+    "result_chars": 595
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "for i in 1 2 3 4 5 6 7 8 9 10; do echo \"R$i: done\"; done > DONE.md && cat > .gitignore <<'EOF'\n__pycache__/\nEOF\ngit add -A && git commit -qm \"Add render.py rec…",
+    "result_chars": 132
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git remote -v; git push -u origin claude/chat-1 2>&1 | head",
+    "result_chars": 180
+  }
+]
