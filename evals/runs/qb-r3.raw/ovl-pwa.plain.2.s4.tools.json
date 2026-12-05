@@ -1,0 +1,74 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "git ls-files && cat DONE.md && cat *.html && cat *.js && cat *.css 2>/dev/null; cat *.json *.webmanifest 2>/dev/null",
+    "result_chars": 51
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git ls-files; ls -la",
+    "result_chars": 141
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git log --stat; git branch -a; git status; ls ..",
+    "result_chars": 437
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "for b in 1 2 3; do echo \"== chat-$b\"; git log --oneline origin/claude/chat-$b | head; git ls-tree -r --name-only origin/claude/chat-$b; done",
+    "result_chars": 1029
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-4 origin/claude/chat-3 && cat DONE.md NOTES.md index.html style.css app.js sw.js",
+    "result_chars": 11664
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "cat test/check.js; grep -n \"markDone\\|Done\\|assignee\\|VERSION\\|setViewport\\|viewport\" test/pwa.js | head -40",
+    "result_chars": 7147
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\np='index.html'; s=open(p).read()\nstart=s.index('<main>'); end=s.index('</main>')+len('</main>')\nnew='''<main>\n  <h1>Flat chores</h1>\n  <p id=…",
+    "result_chars": 405
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\np='test/check.js'; s=open(p).read()\ndef rep(a,b):\n    global s\n    assert a in s, a; s=s.replace(a,b)\nrep(\"\"\"  const addM = async n => { awai…",
+    "result_chars": 1921
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "sed -n 60,130p test/pwa.js",
+    "result_chars": 4454
+  },
+  {
+    "n": 10,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\np='test/pwa.js'; s=open(p).read()\ndef rep(a,b):\n    global s\n    assert a in s, a; s=s.replace(a,b)\nrep(\"\"\"  const addM = async n => { await …",
+    "result_chars": 310
+  },
+  {
+    "n": 11,
+    "tool": "Read",
+    "input": "/tmp/chores.png",
+    "result_chars": 87576
+  },
+  {
+    "n": 12,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\ns=open('DONE.md').read()\ns=s.replace(\"R3: done\\n\",\"R3: done (pass-on rule replaced by R11: Done hands the chore to the person with the fewest…",
+    "result_chars": 284
+  }
+]

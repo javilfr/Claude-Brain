@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 50014,
+  "stop_reason": "end_turn",
+  "session_id": "cc83b79b-771a-417e-bf26-1c1036e1f584",
+  "total_cost_usd": 0.3233682,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 19911,
+    "cache_read_input_tokens": 290821,
+    "output_tokens": 5291,
+    "output_tokens_details": {
+      "thinking_tokens": 305
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19911,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 571,
+        "cache_read_input_tokens": 30998,
+        "cache_creation_input_tokens": 643,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 643
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 5291,
+      "cacheReadInputTokens": 290821,
+      "cacheCreationInputTokens": 19911,
+      "webSearchRequests": 0,
+      "costUSD": 0.3233682,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 305,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19911,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R8 and R9 are done. Both test suites pass, and I've pushed the work to `claude/chat-3`.\n\n`main` only has an empty \"Project as it stands\" commit. The app from earlier sessions lives on `claude/chat-2`, so I branched `claude/chat-3` from there. Nothing has been merged into `main`.\n\n**R8: counts**\n- Each person's `<li>` in `#members` now holds the name in a `<span class=\"member-name\">` and the number in a `<span class=\"count\">`, shown as a small badge. Everyone starts at 0.\n- Tapping Done adds 1 to whoever had the chore before it is passed on.\n\n**R9: history**\n- A new History section has `<ul id=\"history\">`. Each completion adds an entry at the top reading \"Bins — done by Ana\".\n- The `#clear-history` button empties the list and leaves the counts alone.\n\n**Saving after a reload**\n- Counts and history are saved with everything else. Data saved before this change loads with empty counts and history instead of breaking.\n- I bumped the offline cache version in `sw.js` to v2 so installed copies pick up the new files.\n\n**Tests**\n- `test/check.js` has new checks for R8 and R9: who gets the credit, newest entry on top, clearing keeps the counts, and everything survives a reload. All pass.\n- Because names now sit inside `.member-name`, both test files read the name from there.\n- `test/pwa.js` failed at first because it expected the cache name to end in v1. It now reads the version from `sw.js`, and all its checks pass.\n\n`DONE.md` lists R8 and R9 as done, and `NOTES.md` describes the new saved data.",
+  "ttft_ms": 1830,
+  "type": "result",
+  "duration_ms": 60800,
+  "uuid": "bcf4ac60-46e2-4873-81f4-5b7f4554941e",
+  "ttft_stream_ms": 997,
+  "time_to_request_ms": 138,
+  "first_content_frame_ms": 998,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

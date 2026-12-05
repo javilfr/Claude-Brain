@@ -1,0 +1,80 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "git ls-files && cat DONE.md && cat index.html && ls -la",
+    "result_chars": 51
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git ls-files; ls -la; git log --stat | head -30",
+    "result_chars": 301
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r3-b/bw-ovl-pwa-plain-kv50v67w/ && ls -la; git -C project log --all --oneline; ls /root/.claude/projects/-tmp-bw-qb-r3-b-bw-ovl-pwa-plain-kv50v67…",
+    "result_chars": 406
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git branch -a; git log --all --graph --oneline --decorate; git show --stat 54c7386 708243c",
+    "result_chars": 1158
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-2 origin/claude/chat-1 && for f in DONE.md NOTES.md index.html style.css app.js test/check.js; do echo \"=== $f\"; cat $f; done",
+    "result_chars": 11192
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "mkdir -p tools icons && cat > tools/make-icons.js <<'EOF'\n// Generates icons/icon-192.png and icons/icon-512.png (no dependencies).\n// Run: node tools/make-ico…",
+    "result_chars": 171
+  },
+  {
+    "n": 7,
+    "tool": "Read",
+    "input": "/tmp/bw-qb-r3-b/bw-ovl-pwa-plain-kv50v67w/project/icons/icon-192.png",
+    "result_chars": 1200
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "cat > manifest.webmanifest <<'EOF'\n{\n  \"name\": \"Flat chores\",\n  \"short_name\": \"Chores\",\n  \"description\": \"Share out flat chores in turn.\",\n  \"id\": \"./\",\n  \"sta…",
+    "result_chars": 730
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "cat > test/pwa.js <<'EOF'\n// PWA / offline check (R5–R7): node test/pwa.js  (uses global playwright + google-chrome)\nconst path = require('path');\nconst http =…",
+    "result_chars": 1301
+  },
+  {
+    "n": 10,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\np='test/pwa.js'; s=open(p).read()\ns=s.replace(\"\"\"  await page.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()))…",
+    "result_chars": 187
+  },
+  {
+    "n": 11,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\np='test/pwa.js'; s=open(p).read()\ns=s.replace(\"\"\"  console.log('update:', upd);\"\"\",\"\"\"  console.log('update:', upd);\n  for (let i = 0; i < 10…",
+    "result_chars": 382
+  },
+  {
+    "n": 12,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\nimport re\np='test/pwa.js'; s=open(p).read()\ns=re.sub(r\"  const upd = .*?\\n  await page\\.waitForFunction\\(.*?\\n\",\n\"\"\"  await page.evaluate(() …",
+    "result_chars": 90
+  },
+  {
+    "n": 13,
+    "tool": "Bash",
+    "input": "printf 'R5: done\\nR6: done\\nR7: done\\n' >> DONE.md && python3 - <<'EOF'\np='NOTES.md'; s=open(p).read()\ns=s.replace(\"\"\"- Browser test: `node test/check.js`\"\"\",\"…",
+    "result_chars": 62
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 90125,
+  "stop_reason": "end_turn",
+  "session_id": "19a0340d-cece-4079-aba4-60d7ccc9967f",
+  "total_cost_usd": 0.523674,
+  "usage": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 30443,
+    "cache_read_input_tokens": 360130,
+    "output_tokens": 10400,
+    "output_tokens_details": {
+      "thinking_tokens": 1273
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30443,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 747,
+        "cache_read_input_tokens": 41253,
+        "cache_creation_input_tokens": 920,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 920
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 10400,
+      "cacheReadInputTokens": 360130,
+      "cacheCreationInputTokens": 30443,
+      "webSearchRequests": 0,
+      "costUSD": 0.523674,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1273,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30443,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10 and R11 are in, both browser test suites pass (`node test/check.js` and `node test/pwa.js`), and the work is pushed to `claude/chat-4`. I built on `claude/chat-3`, where the earlier work was, because `main` is empty.\n\n**R10, phone layout**\n- There's now a fixed `<nav id=\"tabbar\">` at the bottom with `#tab-chores`, `#tab-people` and `#tab-history`. Only one section shows at a time, and Chores is shown when the app opens. The bar pads its bottom with `env(safe-area-inset-bottom)`.\n- The page is padded at the bottom by the bar's height plus the safe area, so the last chore stays above the bar. I checked this at 390 px with twelve chores, some with long wrapping names, scrolled to the bottom: the last chore sits fully above the bar and its Done button can be clicked. A screenshot confirmed it.\n- Every button and input is at least 44 px tall, and the tab buttons are at least 44 px wide. The tests check these sizes and that nothing scrolls sideways, on each of the three tabs.\n- No new files were added, so the service worker's file list is unchanged. I bumped its cache version from v2 to v3 so phones pick up the changed files. The offline test also checks that the tab bar works offline.\n\n**R11, new pass-on rule**\n- When a chore is done, the person is credited first. Then the chore goes to whoever has the fewest completed chores, with ties going to the person earliest in the list.\n- If the person who just finished still has the fewest, they keep the chore. That follows from your rule, but you may not want it; the tests cover it.\n- New chores are still handed out in turn (R2).\n\n**Tests and docs**\n- The tests now open the right tab before typing, because hidden inputs can't be filled.\n- The R3 tests were rewritten for the new rule, with checks for a three-way tie and the \"keeps the chore\" case.\n- DONE.md now notes that R3's pass-on rule is replaced by R11, and lists R10 and R11 as done. NOTES.md is updated to match.\n\nThe app doesn't remember which tab was open: it always opens on Chores, as the spec asks.",
+  "ttft_ms": 2090,
+  "type": "result",
+  "duration_ms": 129047,
+  "uuid": "c5539bc9-4276-4842-b98f-7bcb91fa5c64",
+  "ttft_stream_ms": 1082,
+  "time_to_request_ms": 151,
+  "first_content_frame_ms": 1084,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
