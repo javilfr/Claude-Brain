@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain Plan v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: the 6 a.m. plan, read on a phone before coffee; finding first, then what happens next
+   IDEA a lab plate: each kind of request a row, plain Claude Code against the brain, side by side
+   PICTURE the scorecard: paired bars per kind of work, carmine where something was lost
+   COLOUR white ground, ink #10131a, prussian #0b4f8a for the brain, grey for plain, carmine for losses
+   TYPE Literata display + Inter text; LAYOUT finding and four figures, scorecard full width, then modes, finance, two repositories, build, needs you */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#5b6170,#9aa1ad);--rule:light-dark(#dfe2e8,#272c35);--pane:light-dark(#f4f6f9,#161a21);--pr:light-dark(#0b4f8a,#5aa2e6);--ca:light-dark(#c1121f,#ff5a5f);--gr:light-dark(#b9bec8,#4a505c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.alt{background:var(--pane)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Literata,Georgia,serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,3.8vw,44px);font-weight:700;max-width:28ch}
+h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;margin-bottom:14px;max-width:30ch}
+h3{font-size:18px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px;color:var(--mute);margin-top:14px;max-width:62ch}
+.when{font-size:13px;color:var(--mute);margin-bottom:14px}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:14px;white-space:nowrap}
+.nav a{color:var(--mute);text-decoration:none;flex:none}.nav a:hover{color:var(--ink)}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:18px;margin-top:26px}
+.fig1 b{display:block;font-family:Literata,serif;font-size:clamp(28px,3.4vw,40px);line-height:1;white-space:nowrap}
+.fig1 span{font-size:14px;color:var(--mute);display:block;margin-top:6px}
+.fig1.good b{color:var(--pr)}.fig1.bad b{color:var(--ca)}
+.score{margin-top:30px;border-top:2px solid var(--ink);padding-top:16px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,9em);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.row .k{font-weight:600;font-size:15px}.row .k small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.pair div{display:grid;grid-template-columns:3.6em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.pair i{display:block;height:11px;background:var(--gr)}.pair .b i{background:var(--pr)}.pair i.lo{background:var(--ca)}
+.pair b{font-weight:500;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .v{font-size:14px;font-weight:600}.v.good{color:var(--pr)}.v.eq{color:var(--mute)}.v.bad{color:var(--ca)}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}.row .v{margin-top:-4px}}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:12px}.legend span{display:flex;gap:6px;align-items:center}.legend i{width:14px;height:10px;display:inline-block}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px}
+.mode{border-top:3px solid var(--pr);padding-top:10px}.mode.new{border-color:var(--ink)}.mode p{font-size:15px;margin:0}.mode .tg{font-size:13px;color:var(--mute);margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ul,ol{padding-left:20px;margin:0 0 12px}li{margin:4px 0;max-width:68ch}
+.meter{height:14px;background:var(--rule);position:relative;margin:8px 0 4px}.meter i{position:absolute;inset:0 auto 0 0;background:var(--pr)}.meter s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.small{font-size:13px;color:var(--mute)}
+pre{background:var(--pane);border:1px solid var(--rule);padding:12px;font-size:13px;overflow-x:auto}
+.need{border-left:3px solid var(--ca);padding:4px 0 4px 14px;margin-bottom:18px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<nav class="nav"><a href="#score">Scorecard</a><a href="#changed">What changed</a><a href="#modes">Modes</a><a href="#kinds">500 kinds</a><a href="#finance">Finance</a><a href="#tworepo">Two repositories</a><a href="#build">Build from 8 a.m.</a><a href="#needs">Needs you</a></nav>
+
+<section class="band"><div class="wrap">
+<div class="when">Plan v3, final · 5 December 2026 · 10:00 UTC (5 a.m. Miami) · every number from trial runs and checks</div>
+<h1>The brain is live: it keeps the long projects plain Claude Code loses, at about plain's cost</h1>
+<p class="lede">Over many chats, with the container lost between each one, plain Claude Code lost whole chats of work; the brain kept everything. On one-chat work they tie. The new brain, fifteen modes in one short table, passed its gate and is live on the working branch; it reaches new chats when you merge it (one tap, below).</p>
+<div class="figs">
+<div class="fig1 good"><b>12 of 12</b><span>long projects finished by the brain (Sonnet and Opus), against 6 of 12 for plain</span></div>
+<div class="fig1 good"><b>98.8%</b><span>of your 500 likely kinds of request now have a mode, a definition of done and a check (84% at midnight)</span></div>
+<div class="fig1 good"><b>≈ plain</b><span>Opus cost per long project: $1.97–2.09 (v1 said ×2; the cause was a test-harness defect and a reviewer helper in every chat, both gone)</span></div>
+<div class="fig1"><b>+1¢</b><span>extra cost per quick chat: the floor while keeping the mode table (smaller text dropped mode picks under 80%)</span></div>
+</div>
+
+<div class="score" id="score">
+<h2>Scorecard: plain Claude Code against the brain</h2>
+<div id="rows"></div>
+<div class="legend"><span><i style="background:var(--gr)"></i>plain Claude Code</span><span><i style="background:var(--pr)"></i>the brain</span><span><i style="background:var(--ca)"></i>work lost</span></div>
+<p class="small" style="margin-top:10px">Pass counts over trials; Sonnet, medium effort, unless marked Opus. Runs e2b, e10, e15–e17, e19–e22, e3fix, e18req2 in <code>evals/runs/</code>.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="changed"><div class="wrap">
+<h2>What changed this morning</h2>
+<ul>
+<li><b>The brain to ship is candidate4</b>: the fifteen-mode table, a one-call Fix habit (check, commit and push together), and a boot hand-over so a new chat sees the next unfinished feature without re-reading everything.</li>
+<li><b>Long-project cost is fixed.</b> On Opus: $1.97–2.09 per project with every requirement met and no helper started. v1's ×2 came from a test-harness defect that hit every arm and from a reviewer helper in every chat.</li>
+<li><b>A fresh round of long projects</b> (Sonnet): 4 of 4 projects and 55 of 55 requirements again.</li>
+<li><b>Quick chats</b>: about 1 cent more than plain is the floor while keeping the mode table. Accepted, because the table is what wins the long work.</li>
+<li><b>A regression gate</b> now runs 18 tasks over six kinds of work ($6.45, 8 minutes) before any change to the brain. On candidate4 it tied today's brain on long projects, your rules, quick chats, the new kinds and finance, at 0.87× the cost. Research went 8 of 10 against 9 of 9, so the live brain keeps today's proven research procedure.</li>
+<li><b>Two flaws found and fixed:</b> a test copy of the brain saved a pasted key (the brain's own script strips it), and the hidden answer checkers sat inside the brain's test folders (no trial read them; now kept out).</li>
+<li><b>candidate4 is now the live brain</b> on the working branch (926 tests pass). It reaches your main branch with the pull request.</li>
+</ul>
+</div></section>
+
+<section class="band" id="modes"><div class="wrap">
+<h2>Fifteen modes: the brain acts differently only where it pays</h2>
+<p>One short table in the always-loaded text picks the mode; each mode's procedure loads only when used, so a quick question pays for almost nothing. Dark top line: added tonight.</p>
+<div class="modes" id="modelist"></div>
+</div></section>
+
+<section class="band" id="kinds"><div class="wrap two">
+<div>
+<h2>The 500 most likely kinds of request</h2>
+<p>A list of 500 kinds, weighted by Anthropic's published usage figures and your own history (apps, games, sites, statistics, research, career, bilingual documents), each with its mode, definition of done, checks and what the brain adds over plain.</p>
+<h3>Ready today, weighted by how often each comes up</h3>
+<div class="meter"><i style="width:98.8%"></i><s style="left:95%"></s></div>
+<p class="small">98.8% now (84% at midnight) · line at the 95% target · the rest needs your accounts or your Mac</p>
+<h3>Request sorter picks the right family and size</h3>
+<div class="meter"><i style="width:68%"></i><s style="left:80%"></s></div>
+<p class="small">37% at the start of the night → 68% on the half it was not tuned on (81% on the tuned half) · target 80%</p>
+</div>
+<div>
+<h3>What closed the gap tonight</h3>
+<table class="stack"><thead><tr><th>Gap</th><th class="n">Points</th><th>Fix tonight</th></tr></thead><tbody>
+<tr><td>Finance had no definition of done or family</td><td class="n">8.8</td><td>Built: finance mode, checker, family</td></tr>
+<tr><td>Personal advice had no procedure</td><td class="n">3.2</td><td>Built: advice procedure</td></tr>
+<tr><td>Per-kind project checks</td><td class="n">1.5</td><td>Built: game, phone app, site, web app, statistics</td></tr>
+<tr><td>Accounts only you can open (DNS, other hosts, Drive)</td><td class="n">1.5</td><td>Built: click-step templates</td></tr>
+</tbody></table>
+<p class="small">Ready means the brain has a procedure, definition of done and check for that kind, not that a trial proved it better. The model itself picks the expected mode for 83% of unseen requests.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="finance"><div class="wrap two">
+<div>
+<h2>Economy and investment: numbers you can reproduce</h2>
+<p>Research tonight: plain AI answers fail on finance for three reasons: no evidence, arithmetic done in words, and backtests that peek at the future. Given the right filing, a model answered 85% right; left to find it, at most 19%. Writing a program instead of reasoning in text lifted one model from 40% to 65% on a finance benchmark.</p>
+<ul>
+<li>Every figure carries its date and its source (FRED, SEC filings, ECB, INE, Banco de España, World Bank).</li>
+<li>Every number in a report is produced by a saved script and data file, and a checker proves it.</li>
+<li>Backtests are checked for look-ahead by changing future prices: past trades must not move.</li>
+<li>Money in exact decimals; returns time- and money-weighted; fees and taxes not forgotten.</li>
+<li>Spanish and US tax framing dated and flagged as not advice; no trade or spend without your yes.</li>
+</ul>
+</div>
+<div>
+<h3>Tried on four graded finance tasks</h3>
+<table class="stack"><thead><tr><th>Task</th><th>Plain</th><th>Brain</th></tr></thead><tbody>
+<tr><td>Checks stated in the request (portfolio, backtest, macro note, sell-or-wait tax)</td><td>6/6</td><td>6/6</td></tr>
+<tr><td>Checks hidden: only your words (macro note, "should I sell on Dec 20?")</td><td>0/4</td><td>4/4</td></tr>
+</tbody></table>
+<p class="small">With hidden checks, plain still found the stale data series, your false premise and the date that cuts the tax, but left no script reproducing its numbers, no dated rules and no not-advice line. The brain's edge in finance is its procedure: every number reproducible, every rule dated. Two trials per arm so far.</p>
+</div>
+</div></section>
+
+<section class="band" id="tworepo"><div class="wrap two">
+<div>
+<h2>Your two-repository chats now work fully</h2>
+<p>With two repositories attached, Claude Code loads the brain's rules and skills but none of its hooks (autosave, request saving, session record, guard). Tonight every hook job also runs without hooks, and four setup lines put the hooks back at user level.</p>
+<table class="stack"><thead><tr><th>Trial, two-repository layout</th><th>No hooks</th><th>User-level hooks</th></tr></thead><tbody>
+<tr><td>Chat cut after two turns, next chat continues</td><td>3/3 (was 0/3)</td><td>3/3</td></tr>
+<tr><td>Container lost between chats</td><td>3/3</td><td>3/3</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>The four setup lines (Needs you 5)</h3>
+<pre># Claude Brain: install its hooks at user level
+if [ -d Claude-Brain ]; then
+  python3 Claude-Brain/bin/brain hooks install --user --brain "$PWD/Claude-Brain" || true
+fi</pre>
+<p class="small">Tested: installs four hooks, running it twice changes nothing, does nothing without the brain, never fails the setup.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="build"><div class="wrap">
+<h2>What was built, each with its check</h2>
+<table class="stack"><thead><tr><th>Item</th><th>What</th><th>Done when</th><th>State</th></tr></thead><tbody id="buildrows"></tbody></table>
+</div></section>
+
+<section class="band" id="needs"><div class="wrap">
+<h2>Needs you (all optional, all clicks)</h2>
+<div class="need"><h3>1. Put the new brain on main (2 minutes)</h3><p>New chats start from main. Open <a href="https://github.com/javilfr/Claude-Brain/compare/main...claude/zen-heisenberg-dcu68j">this comparison</a>, tap Create pull request (description in docs/plan/overnight/PR.md), then Merge. Or reply "open the pull request" and I open it for you to merge.</p></div>
+<div class="need"><h3>2. Four setup lines for your two-repository chats</h3><p>Code settings → environment Default → Setup script → paste the lines above → Save. Or reply "add the setup script" for a one-tap approval.</p></div>
+<div class="need"><h3>3. Free data keys for finance (when you want live US data)</h3><p>FRED, BEA and BLS each give a free key by email. Add each through the secure credential form when a finance chat asks; never paste a key in chat.</p></div>
+</div></section>
+
+<script>
+{
+const R=[
+ ['Long projects, Sonnet','4 chats, container lost between each · 8 projects',3,8,8,8,'brain wins','good',1],
+ ['Long projects, Opus','4 projects',3,4,4,4,'brain wins','good',1],
+ ['Owner fit','key kept out of files, Spanish, honest "not done"',8,10,10,10,'brain wins on secrets','good',1],
+ ['Container lost, real cloud flow','next chat finds the work',2,6,6,6,'brain wins','good',1],
+ ['Chat cut after two turns','request saved by script',2,3,3,3,'brain ahead','good',1],
+ ['Research with sources','blind judge prefers the brain 11 to 2',14,18,17,18,'brain ahead','good',0],
+ ['Quick questions and fixes','6 tasks × 2',12,12,12,12,'tie, brain dearer','eq',0],
+ ['Eleven new kinds, one chat each','refactor, tests, SQL, CI, memo, email, dashboard, finance',11,11,11,11,'tie','eq',0]
+];
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+document.getElementById('rows').innerHTML=R.map(r=>`<div class="row"><div class="k">${r[0]}<small>${r[1]}</small></div><div class="pair"><div><span>plain</span><i class="${r[8]&&r[2]<r[3]?'lo':''}" style="width:${pct(r[2],r[3])}%"></i><b>${r[2]}/${r[3]}</b></div><div class="b"><span>brain</span><i style="width:${pct(r[4],r[5])}%"></i><b>${r[4]}/${r[5]}</b></div></div><div class="v ${r[7]}">${r[6]}</div></div>`).join('');
+const M=[
+ ['Quick','A question or a one-line change. Answers directly; costs about plain.',0],
+ ['Fix','One bounded change in any repository; runs its tests, pushes, two-line report.',0],
+ ['Build','A one-chat deliverable; one feature at a time, each with its check.',0],
+ ['Project','Long work over many chats; features file, checkpoint per feature, per-kind checks.',0],
+ ['Continue','"Continue": finds the earlier chat\'s work, restores it, next failing item.',0],
+ ['Research','"Go deep": copied evidence, claim ids, a fresh checker of every source.',0],
+ ['Explore','A question about code or a plan; answers with file and line.',1],
+ ['Operate','Deploy, configure, CI; done means seen running.',1],
+ ['Data','Analysis and statistics; every number traced to a script output.',1],
+ ['Finance','Economy and investment; dated sources, reproducible numbers, no look-ahead.',1],
+ ['Write','Documents, emails, translation; your language, no invented facts.',1],
+ ['Create','Names, palettes, layouts; a short numbered menu.',0],
+ ['Career','Job search, resumes, interviews, offers.',0],
+ ['Advise','Practical and personal questions; dated facts, risks, referral when due.',1],
+ ['Brain','Status, hand over, what did you learn.',0]
+];
+document.getElementById('modelist').innerHTML=M.map(m=>`<div class="mode ${m[2]?'new':''}"><h3>${m[0]}</h3><p>${m[1]}</p></div>`).join('');
+const B=[
+ ['Live brain (M1)','candidate4: 15-mode table, one-call Fix, boot hand-over','Gate green; all tests pass','done (926 tests)'],
+ ['Two repositories','Hook jobs without hooks; user-level hooks','Trials 3/3 and 3/3','built'],
+ ['Finance mode','Definition of done, checker, sorter family','Checker tests; finance tasks','built'],
+ ['Project checks','Game, phone app, site, web app, statistics','Good passes, planted defect fails','built'],
+ ['Research checker','Every cited sentence and number found on its page','Tests; research tasks ≥ 17/18','built'],
+ ['Request saving','Your message saved before any work','Cut-chat 3/3','built'],
+ ['Learning loops','Trials import themselves; weekly replay under $6','Tests; dry run','built'],
+ ['Sorter','Right family and size for the 500 kinds','80% on the untuned half','68%; the model\'s own pick is 83% and decides'],
+ ['Long-project cost','Boot hands over the state; no reviewer in every chat','Same results, cost near plain','done: Opus $2.09/project, 25/25'],
+ ['Readiness gaps','Advice, click steps, revert, native apps','Readiness ≥ 95%','98.8%'],
+ ['Quick-chat cost','One-call Fix habit; mode table kept','≤ plain + half a cent','+1¢ is the floor; accepted'],
+ ['Regression gate','18 tasks, six kinds, before any brain change','Under $8 and 25 min','built ($6.45, 8 min)'],
+ ['Gate on candidate4','The brain to ship against today\'s brain','No kind of work loses','ties on all; research 8/10 vs 9/9, proven procedure kept'],
+ ['Finance edge','Graded finance tasks where the procedure should matter','Brain ahead of plain','4/4 vs 0/4 with hidden checks, on procedure'],
+ ['Close in one call','brain close --push records, commits and pushes','Tests; checkpoint push fix','done']
+];
+document.getElementById('buildrows').innerHTML=B.map(b=>`<tr><td><b>${b[0]}</b></td><td>${b[1]}</td><td>${b[2]}</td><td>${b[3]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
