@@ -491,3 +491,31 @@ class ContinueWithNothingOpen(TwoRepoBase):
         out = self.lines("Continue", p)
         self.assertIn("next failing", out)
         self.assertNotIn("open work:", out)
+
+
+class ReleaseAdopts(TwoRepoBase):
+    def test_release_adopts_an_unmanaged_repository_and_merges_it_into_main(self):
+        holder = self.base / "ra"
+        holder.mkdir()
+        brain = self.brain_copy(holder)
+        shutil.copytree(ROOT / "contract", brain / "contract")
+        sh(brain, "git", "init", "-q", "-b", "main")
+        p, origin = self.project(holder, remote=True)
+        (p / "CLAUDE.md").write_text("# mine\n")
+        (p / "tests").mkdir()
+        (p / "tests" / "__init__.py").write_text("")
+        (p / "tests" / "test_a.py").write_text("import unittest\nclass T(unittest.TestCase):\n    def test_a(self):\n        pass\n")
+        (p / ".gitignore").write_text("__pycache__/\n")
+        (p / "requirements.txt").write_text("")
+        sh(p, "git", "add", "-A")
+        sh(p, "git", "commit", "-qm", "owner work")
+        sh(p, "git", "checkout", "-q", "-b", "claude/chat-1")
+        before = {f: f.read_bytes() for f in p.rglob("*") if f.is_file() and ".git" not in f.parts}
+        r = subprocess.run([sys.executable, str(brain / "bin" / "brain"), "release", "--run-gates", "--push"], cwd=brain,
+                           capture_output=True, text=True, env={k: v for k, v in os.environ.items() if k != "BRAIN_PROJECT"})
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("adopted project first", r.stdout)
+        self.assertIn("released", r.stdout)
+        for f, data in before.items():
+            self.assertEqual(f.read_bytes(), data, f)
+        self.assertIn(".brain/project.json", sh(origin, "git", "ls-tree", "-r", "--name-only", "main").stdout)

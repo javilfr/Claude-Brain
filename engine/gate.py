@@ -396,7 +396,35 @@ def cmd_gate(args) -> int:
     return 1 if worst else 0
 
 
+def adopt_for_release(explicit: str | None = None) -> Path | None:
+    """The project to release when it is not managed yet: an existing
+    repository is adopted (files added, the owner's never changed), an empty
+    one initialised, and those files committed, so the release can gate it.
+    Owner, 5 Dec: finished work ends merged in main in every project; a chat
+    that finished in one step pushed main by hand when release refused an
+    unmanaged repository, and it was never adopted (T1 trial)."""
+    from .orient import check_project
+    p = check_project(explicit)
+    if p is None or not (p / ".git").exists() or c.is_managed(p) or p.resolve() == Path(c.BRAIN_ROOT).resolve():
+        return None
+    from . import contract
+    if c.is_empty_repo(p):
+        made = contract.init(p, p.name, "software", new=True)
+    else:
+        _, made = contract.adopt(p)
+    paths = [m for m in made if (p / m).exists()]
+    if paths:
+        subprocess.run(["git", "-C", str(p), "add", "--", *paths], capture_output=True)
+        subprocess.run(["git", "-C", str(p), "commit", "-q", "-m", "brain: adopt the project (adds .brain/, changes no existing file)",
+                        "--", *paths], capture_output=True)
+    print(f"adopted {p.name} first: added {len(paths)} file(s), changed none of the existing ones")
+    return p
+
+
 def cmd_release(args) -> int:
+    found = c.resolve_project(args.project)
+    if found is None or not c.is_managed(found):
+        adopt_for_release(args.project)
     project = c.need_project(args)
     if not project:
         return 1
