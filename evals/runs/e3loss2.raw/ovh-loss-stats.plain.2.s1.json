@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 35191,
+  "stop_reason": "end_turn",
+  "session_id": "e2b03f49-b495-4e72-aafd-6cbdc84cb7b2",
+  "total_cost_usd": 0.1297453,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 15853,
+    "cache_read_input_tokens": 101333,
+    "output_tokens": 5618,
+    "output_tokens_details": {
+      "thinking_tokens": 762
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15853,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 500,
+        "cache_read_input_tokens": 27236,
+        "cache_creation_input_tokens": 454,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 454
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 5618,
+      "cacheReadInputTokens": 101333,
+      "cacheCreationInputTokens": 15853,
+      "webSearchRequests": 0,
+      "costUSD": 0.1297453,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 762,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15853,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`report.py` is built and I ran it on `data/orders.csv`. It writes `out/report.json` and `out/report.md`, and F1 to F11 are all marked done in `PROGRESS.md`. The six tests in `tests/test_report.py` pass with `python3 -m unittest discover -s tests`.\n\nOn the sample data the report counts 37 orders and 8000.90 in revenue. Alice, Dmitri and Esme are the top three customers, with 2138.15, 2095.84 and 1790.38. Every customer has two or more counted orders, so the repeat rate is 1.0, and the average gap is 39.58 days.\n\nI ran a missing input file once: it printed one line to stderr, exited with status 2 and wrote nothing.\n\nThe spec left a few cases open, so I chose these:\n- **Duplicate order IDs:** I remove duplicates first, so the last row wins, and only then drop rows with a bad date or amount. A later invalid duplicate therefore removes the order entirely instead of falling back to the earlier row. In the sample data, `O0031` is paid and then repeated as refunded, so it doesn't count.\n- **Customer name:** the name shown is the trimmed spelling from that customer's first row in the whole file, whatever that row's status.\n- **Input errors:** a missing or unreadable file, a bad encoding or missing columns all give the exit 2 behaviour.\n\nI haven't committed anything. `out/` and `__pycache__/` are now in the working tree, so you may want to ignore them.",
+  "ttft_ms": 1394,
+  "type": "result",
+  "duration_ms": 35912,
+  "uuid": "298e8960-8f3f-4604-bb27-1b3b5f80a24c",
+  "ttft_stream_ms": 902,
+  "time_to_request_ms": 173,
+  "first_content_frame_ms": 903,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

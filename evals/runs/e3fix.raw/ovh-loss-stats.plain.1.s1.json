@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 35878,
+  "stop_reason": "end_turn",
+  "session_id": "8422c681-6357-4469-8501-e03118fb9ff7",
+  "total_cost_usd": 0.1257835,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 14774,
+    "cache_read_input_tokens": 78615,
+    "output_tokens": 5881,
+    "output_tokens_details": {
+      "thinking_tokens": 682
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14774,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 488,
+        "cache_read_input_tokens": 26060,
+        "cache_creation_input_tokens": 560,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 560
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 5881,
+      "cacheReadInputTokens": 78615,
+      "cacheCreationInputTokens": 14774,
+      "webSearchRequests": 0,
+      "costUSD": 0.1257835,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 682,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14774,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`report.py` is built, and I ran it on `data/orders.csv`. It counts 37 orders and 8000.90 in revenue. The top three customers are Alice (2138.15), Dmitri (2095.84) and Esme (1790.38). The seven tests in `tests/test_report.py` pass with `python3 -m unittest discover -s tests`. Everything is committed and pushed to `claude/chat-1`.\n\nI also ran a missing input file. It printed one line to stderr, exited with status 2 and did not create the output folder. A good run creates the folder and writes `report.json` and `report.md` into it. `PROGRESS.md` marks F1 to F11 done.\n\nWhere your spec was ambiguous, I chose as follows:\n- **Duplicates:** `order_id` duplicates are resolved first, so the last row wins even if that row is later dropped as invalid.\n- **Customer name:** the reported spelling comes from that person's first row in the file, whatever its status.\n- **Dates:** only the strict `YYYY-MM-DD` form is accepted.\n- **Amounts:** `nan` and `inf` are dropped as not a number. Negative amounts are kept.\n- **`report.md`:** a `null` figure is shown as `n/a`.\n- **Input columns:** a file missing any of the five expected columns is treated as unreadable (exit 2).\n\nI added a `.gitignore` for `out/` and `__pycache__/`, so the sample report I generated isn't committed.",
+  "ttft_ms": 1478,
+  "type": "result",
+  "duration_ms": 36613,
+  "uuid": "d3f84730-665e-4d8c-a46f-8e913155cf20",
+  "ttft_stream_ms": 936,
+  "time_to_request_ms": 177,
+  "first_content_frame_ms": 937,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

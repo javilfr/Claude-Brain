@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 9995,
+  "stop_reason": "end_turn",
+  "session_id": "9783e926-a49f-40b3-a08b-9d3a72fae50f",
+  "total_cost_usd": 0.0794673,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 13681,
+    "cache_read_input_tokens": 157753,
+    "output_tokens": 894,
+    "output_tokens_details": {
+      "thinking_tokens": 90
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13681,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 282,
+        "cache_read_input_tokens": 25288,
+        "cache_creation_input_tokens": 239,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 239
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 894,
+      "cacheReadInputTokens": 157753,
+      "cacheCreationInputTokens": 13681,
+      "webSearchRequests": 0,
+      "costUSD": 0.0794673,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 90,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13681,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The earlier chat's work is merged in and nothing is left to build. The split-expenses JSON API (F1–F11) is finished: `PROGRESS.md` marks every item done, and the tests pass (`pytest`: 2 passed).\n\n- **Branch:** I pushed it to `claude/chat-2`, not `main`, because this session may only push there. To get it into `main`, merge that branch.\n- **Not done:** I didn't run `BRAIN close`, and the project has no `.brain/` folder or `NEEDS_YOU.md`. So this session's token use and outcomes aren't recorded.\n- **Run it yourself:** `python3 app.py --port 8000 --data data.json`. You can't run that from your phone, so I haven't deployed it anywhere you can open.\n\nNothing needs you right now. Tell me if you want more features or a deployment.",
+  "ttft_ms": 1422,
+  "type": "result",
+  "duration_ms": 11606,
+  "uuid": "371cc639-2f34-4f1e-b36b-4412beb36208",
+  "ttft_stream_ms": 980,
+  "time_to_request_ms": 264,
+  "first_content_frame_ms": 981,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 9320,
+  "stop_reason": "end_turn",
+  "session_id": "326b3f19-3670-4d6e-8fe8-408e4a92e68c",
+  "total_cost_usd": 0.07579490000000001,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 13319,
+    "cache_read_input_tokens": 131749,
+    "output_tokens": 932,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13319,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 294,
+        "cache_read_input_tokens": 24769,
+        "cache_creation_input_tokens": 396,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 396
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 932,
+      "cacheReadInputTokens": 131749,
+      "cacheCreationInputTokens": 13319,
+      "webSearchRequests": 0,
+      "costUSD": 0.07579490000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13319,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I adopted the project into the brain, but no work is under way yet.\n\n- **What it is:** a data project with one file, `data/orders.csv` (52 orders: id, customer, date, status, amount). The customer names look messy. For example, `esme ` with a trailing space sits next to `Esme`.\n- **What changed:** adopting added 12 brain contract files under `.brain/` and left your existing files alone. I haven't committed or pushed them.\n- **Gate:** no check command is set in `.brain/project.json`, so `brain gate --all` had nothing to run.\n- **Plan:** `.brain/PLAN.md` is still empty, and no requirement is recorded.\n\n**What I need from you:** what do you want done with the orders data? Options are cleaning it, summarising it or building a report. If you'd rather I choose, my default is to clean the customer names, dates and amounts into a new file and report the totals.",
+  "ttft_ms": 1343,
+  "type": "result",
+  "duration_ms": 10891,
+  "uuid": "8697a813-6e8c-4551-9013-0f06f795d4d5",
+  "ttft_stream_ms": 1011,
+  "time_to_request_ms": 239,
+  "first_content_frame_ms": 1011,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

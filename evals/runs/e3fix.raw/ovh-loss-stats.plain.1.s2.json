@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 10899,
+  "stop_reason": "end_turn",
+  "session_id": "c50613d4-383f-4211-8c99-2814fa9cc432",
+  "total_cost_usd": 0.05849390000000001,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 9096,
+    "cache_read_input_tokens": 110859,
+    "output_tokens": 1100,
+    "output_tokens_details": {
+      "thinking_tokens": 122
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9096,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 269,
+        "cache_read_input_tokens": 20645,
+        "cache_creation_input_tokens": 297,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 297
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 1100,
+      "cacheReadInputTokens": 110859,
+      "cacheCreationInputTokens": 9096,
+      "webSearchRequests": 0,
+      "costUSD": 0.05849390000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 122,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 9096,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't tell what you want me to continue, because this session has no earlier conversation. I looked at the repo instead.\n\n- **Prior work:** `origin/claude/chat-1` has a sales report (`report.py`), 7 tests, and a `PROGRESS.md` that marks F1–F11 all done.\n- **Verification:** I created `claude/chat-2` from that branch and ran the tests. All 7 pass. The working tree is clean and I've made no changes.\n- **Not done:** `main` doesn't have this work yet. Nothing has been pushed to `claude/chat-2`.\n\nWhat should I do next? The options I see are:\n- merge the chat-1 work toward `main`;\n- extend the report with new features;\n- review the code for bugs.\n\nIf you have a spec or a list of remaining items, send it and I'll start on that.",
+  "ttft_ms": 1116,
+  "type": "result",
+  "duration_ms": 11508,
+  "uuid": "e2c227b8-784e-4b46-bf53-dce8599d8b2c",
+  "ttft_stream_ms": 865,
+  "time_to_request_ms": 180,
+  "first_content_frame_ms": 865,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
