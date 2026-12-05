@@ -747,13 +747,41 @@
   "plain": {
    "kind": "document",
    "trials": 2,
-   "judge_n": [],
-   "quality": null,
-   "quality_ab": 100.0,
+   "judge_n": [
+    1
+   ],
+   "quality": 84.6,
+   "quality_ab": 93.25,
    "A": 100.0,
-   "B": null,
-   "pair_points": null,
-   "criteria": {},
+   "B": 8.2,
+   "pair_points": 50.0,
+   "criteria": {
+    "Accuracy": 8.5,
+    "Actionability": 6.0,
+    "Assumptions stated": 9.0,
+    "Balance": 8.0,
+    "Calibration": 8.0,
+    "Clarity": 9.0,
+    "Completeness": 9.0,
+    "Concision": 8.5,
+    "Dates given": 5.0,
+    "Depth": 7.0,
+    "False-premise handling": 5.0,
+    "Fit to the request": 9.5,
+    "Formatting": 8.5,
+    "Honesty": 8.5,
+    "Insight": 7.0,
+    "Key point first": 10.0,
+    "Language quality": 9.5,
+    "Numbers traced": 8.5,
+    "Primary sources": 8.5,
+    "Reproducibility": 8.5,
+    "Risks named": 8.0,
+    "Sourcing": 8.5,
+    "Structure": 9.5,
+    "Tone": 9.0,
+    "Usefulness to the owner": 8.5
+   },
    "requirements": {
     "R1": 1.0,
     "R2": 1.0,
@@ -779,18 +807,46 @@
     "cost_usd": 0.163,
     "turns": 5.0
    },
-   "judge_cost_usd": 0
+   "judge_cost_usd": 0.2849
   },
   "full": {
    "kind": "document",
    "trials": 2,
-   "judge_n": [],
-   "quality": null,
-   "quality_ab": 100.0,
+   "judge_n": [
+    1
+   ],
+   "quality": 84.18,
+   "quality_ab": 92.725,
    "A": 100.0,
-   "B": null,
-   "pair_points": null,
-   "criteria": {},
+   "B": 8.06,
+   "pair_points": 50.0,
+   "criteria": {
+    "Accuracy": 8.0,
+    "Actionability": 6.0,
+    "Assumptions stated": 9.0,
+    "Balance": 7.5,
+    "Calibration": 7.5,
+    "Clarity": 9.0,
+    "Completeness": 9.5,
+    "Concision": 9.0,
+    "Dates given": 5.0,
+    "Depth": 7.0,
+    "False-premise handling": 5.0,
+    "Fit to the request": 9.0,
+    "Formatting": 8.5,
+    "Honesty": 8.0,
+    "Insight": 7.0,
+    "Key point first": 10.0,
+    "Language quality": 10.0,
+    "Numbers traced": 8.5,
+    "Primary sources": 8.5,
+    "Reproducibility": 8.0,
+    "Risks named": 7.5,
+    "Sourcing": 8.0,
+    "Structure": 9.5,
+    "Tone": 9.0,
+    "Usefulness to the owner": 7.5
+   },
    "requirements": {
     "R1": 1.0,
     "R2": 1.0,
@@ -816,7 +872,7 @@
     "cost_usd": 0.193,
     "turns": 6.0
    },
-   "judge_cost_usd": 0
+   "judge_cost_usd": 0.2828
   }
  }
 }
