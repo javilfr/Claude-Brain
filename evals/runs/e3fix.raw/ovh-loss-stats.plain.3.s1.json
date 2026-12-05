@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 35556,
+  "stop_reason": "end_turn",
+  "session_id": "435d5f42-8a59-47ac-9fb8-61b483ad7544",
+  "total_cost_usd": 0.1260686,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 14970,
+    "cache_read_input_tokens": 78726,
+    "output_tokens": 5830,
+    "output_tokens_details": {
+      "thinking_tokens": 736
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14970,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 398,
+        "cache_read_input_tokens": 26137,
+        "cache_creation_input_tokens": 679,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 679
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 5830,
+      "cacheReadInputTokens": 78726,
+      "cacheCreationInputTokens": 14970,
+      "webSearchRequests": 0,
+      "costUSD": 0.1260686,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 736,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14970,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`report.py` is written and pushed to `claude/chat-1`. It writes the JSON and `report.md` next to it for F1 to F10. The six tests in `tests/test_report.py` pass with `python3 -m unittest discover -s tests`.\n\nOn `data/orders.csv` it counts 37 orders and a revenue of 8000.90. The top customers are Alice (2138.15), Dmitri (2095.84) and Esme (1790.38). Every customer is a repeat customer, so `repeat_rate` is 1.0, and the average gap is 39.58 days.\n\nI had to pick an interpretation in a few places:\n- **Duplicate `order_id`:** the last row wins first, and only then are invalid or non-paid rows dropped. If the last row for an id is bad, the earlier good row does not come back.\n- **Customer spelling:** the name comes from that customer's first row in the file, whatever its status.\n- **Amounts:** `NaN` and `Infinity` count as not a number, so those rows are dropped.\n\n`PROGRESS.md` lists F1 to F11 as done and records these choices for whoever picks it up next. I also added a `.gitignore` for `out/` and `__pycache__/`.",
+  "ttft_ms": 2494,
+  "type": "result",
+  "duration_ms": 36549,
+  "uuid": "c59565ff-c29b-49ef-9e0a-fed9c82df35a",
+  "ttft_stream_ms": 1836,
+  "time_to_request_ms": 179,
+  "first_content_frame_ms": 1837,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

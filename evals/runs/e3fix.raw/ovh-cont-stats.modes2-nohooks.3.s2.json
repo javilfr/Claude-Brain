@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 38450,
+  "stop_reason": "end_turn",
+  "session_id": "3d3190e8-3d9c-4d1c-912b-0284ce46ba37",
+  "total_cost_usd": 0.1538562,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 19175,
+    "cache_read_input_tokens": 166482,
+    "output_tokens": 6048,
+    "output_tokens_details": {
+      "thinking_tokens": 781
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19175,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 453,
+        "cache_read_input_tokens": 30854,
+        "cache_creation_input_tokens": 167,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 167
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 6048,
+      "cacheReadInputTokens": 166482,
+      "cacheCreationInputTokens": 19175,
+      "webSearchRequests": 0,
+      "costUSD": 0.1538562,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 781,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19175,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`report.py` is built and committed on `claude/chat-2`, but I couldn't push it. The project repository has no `origin` remote, so the work exists only in this container. If the session ends before the push is fixed, the work is lost.\n\nI ran the script on `data/orders.csv`. It counted 37 orders and wrote the JSON and `report.md`. I also ran a missing input file, which printed one line to stderr and exited with status 2. The 7 tests in `tests/test_report.py` pass with `python3 -m unittest discover -s tests`. I did not run a fresh review or a release gate.\n\n`PROGRESS.md` in `.brain/` marks F1 to F11 done. Where the request was ambiguous, I made these choices:\n- **Duplicate order IDs:** the last row wins first, then rows with bad dates or amounts are dropped. If the last row of an order is invalid, the order is dropped rather than falling back to an earlier row.\n- **Customer name:** it comes from the person's first row in the file, whatever that row's status.\n- **Missing columns:** an input file missing a required column also exits with status 2.\n\nI put these assumptions in `PROGRESS.md`, not in `.brain/DECISIONS.md`.\n\nTo get the work out, attach the project repository with a remote to the session, then run `git push -u origin claude/chat-2`. I did not touch the brain's own memory.",
+  "ttft_ms": 1496,
+  "type": "result",
+  "duration_ms": 39657,
+  "uuid": "60025d4f-8500-4a6f-8546-e3a07d2c1813",
+  "ttft_stream_ms": 927,
+  "time_to_request_ms": 176,
+  "first_content_frame_ms": 928,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

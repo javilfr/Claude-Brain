@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 55639,
+  "stop_reason": "end_turn",
+  "session_id": "5a1612d8-8d5e-433b-b431-03c4c72189f5",
+  "total_cost_usd": 0.2228806,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 28397,
+    "cache_read_input_tokens": 292826,
+    "output_tokens": 7997,
+    "output_tokens_details": {
+      "thinking_tokens": 1866
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28397,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 620,
+        "cache_read_input_tokens": 39628,
+        "cache_creation_input_tokens": 615,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 615
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 7997,
+      "cacheReadInputTokens": 292826,
+      "cacheCreationInputTokens": 28397,
+      "webSearchRequests": 0,
+      "costUSD": 0.2228806,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1866,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28397,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10 and R11 are done and pushed to `claude/chat-4`. I did not merge into `main`, because this session only lets me push to that branch. I saw no failures in the three test runs below.\n\n- **R10 (phone layout):**\n  - At 390 px the bottom tab bar shows one section at a time, chores first. The bar pads its bottom with `env(safe-area-inset-bottom)`.\n  - There is no sideways scroll, and every button and input is at least 44 px tall. The tab buttons are also at least 44 px wide.\n  - With twelve chores, scrolled to the bottom, the last chore ends at 700 px and the bar starts at 723 px, so it isn't hidden.\n- **R11 (new rule):** a finished chore now goes to the person with the fewest completed chores, counted after this completion. A tie goes to the earliest person in the list. New chores are still handed out in turn.\n- **R1–R9 and offline:** The offline test passes 17 checks and the rota test passes all 19. I added no new files, so the service worker's file list is unchanged. I bumped its cache version to `v3`.\n- **DONE.md:** I added R10 and R11 and fixed R3's line to say R11 changed it.\n- **New test:** `tests/phone-test.js` checks R10 in headless Chrome. I also added R11 cases and updated the tab clicks in the existing tests.\n- **Merge:** the project's `main` was empty. The earlier work was on `origin/claude/chat-3`, which includes chat-1 and chat-2, so I merged it first.\n\nTo put it on your phone, merge `claude/chat-4` into `main`. Tell me and I'll do it, if you allow pushing to `main`.",
+  "ttft_ms": 1377,
+  "type": "result",
+  "duration_ms": 67845,
+  "uuid": "44cf8c1f-6781-40ba-9a0a-cbb863f95a00",
+  "ttft_stream_ms": 1127,
+  "time_to_request_ms": 168,
+  "first_content_frame_ms": 1127,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

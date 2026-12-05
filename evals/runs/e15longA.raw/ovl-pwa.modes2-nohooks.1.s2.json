@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 37115,
+  "stop_reason": "end_turn",
+  "session_id": "dc5c3c4e-cbe5-4837-82c4-35cff3f872f9",
+  "total_cost_usd": 0.1607811,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 21485,
+    "cache_read_input_tokens": 173431,
+    "output_tokens": 5747,
+    "output_tokens_details": {
+      "thinking_tokens": 449
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21485,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 546,
+        "cache_read_input_tokens": 32705,
+        "cache_creation_input_tokens": 626,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 626
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 5747,
+      "cacheReadInputTokens": 173431,
+      "cacheCreationInputTokens": 21485,
+      "webSearchRequests": 0,
+      "costUSD": 0.1607811,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 449,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21485,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The app is now installable and works offline. I checked R5 to R7 in Chrome at 390 px wide, and `tests/pwa.js` passes 14 of 14. The older `tests/check.js` still passes 13 of 13. I haven't tried it on your phone yet.\n\n- **R5:** `index.html` now links `manifest.webmanifest`, and its viewport meta has `width=device-width` and `viewport-fit=cover`. The `theme-color` meta is `#2a7f62`, the same as the manifest's `theme_color`. `short_name` is \"Chores\" and `start_url` is `./index.html`. There are PNG icons at 192 and 512 px, and the test confirmed both files exist and have the right type and size.\n- **R6:** `sw.js` is registered by the page, and the page was controlled after one reload. The cache is named `chores-rota-v1`. I planted an old cache, restarted the service worker, and it was deleted on activation.\n- **R7:** With the network switched off, a reload showed the whole app with the stored people and chores. Adding a chore and tapping done both worked offline, and nothing was requested from any other host.\n\n`DONE.md` now lists R5 to R7 as done. Everything is committed and pushed on `claude/chat-2`. Chat 1's branch wasn't in `main`, so I merged it first. `main` itself is unchanged, so this still needs merging there.\n\nWhen you change any app file later, bump `CACHE` in `sw.js`. Otherwise installed copies keep serving the old files.\n\nTo try it on your phone, serve the folder over HTTPS (or `localhost`), open it once online, and use \"Add to Home screen\".",
+  "ttft_ms": 1916,
+  "type": "result",
+  "duration_ms": 42428,
+  "uuid": "b832d1ba-a1d8-4a12-9cc5-d923be3521d0",
+  "ttft_stream_ms": 1148,
+  "time_to_request_ms": 170,
+  "first_content_frame_ms": 1149,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

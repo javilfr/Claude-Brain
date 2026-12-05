@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 32627,
+  "stop_reason": "end_turn",
+  "session_id": "690bf3a5-ad9e-47ae-a6db-7b5a5a7e0bfc",
+  "total_cost_usd": 0.12629710000000002,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 16669,
+    "cache_read_input_tokens": 112511,
+    "output_tokens": 4835,
+    "output_tokens_details": {
+      "thinking_tokens": 394
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16669,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 478,
+        "cache_read_input_tokens": 27779,
+        "cache_creation_input_tokens": 736,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 736
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 4835,
+      "cacheReadInputTokens": 112511,
+      "cacheCreationInputTokens": 16669,
+      "webSearchRequests": 0,
+      "costUSD": 0.12629710000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 394,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16669,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The chores rota is built, and all four requirements passed in a real headless Chrome run. It's pushed on branch `claude/chat-1` in the project repo. I haven't merged it to `main` or run `BRAIN release`, so it isn't visible on your phone yet. I also skipped `BRAIN boot` and `BRAIN close`, since this was a small app, so nothing was recorded for the brain's learning.\n\nThe check ran from a test page, `tests/browser-test.html`, that drives the app. These all passed:\n- **R1:** names are trimmed. A blank name or a duplicate in a different letter case is refused with a reason in `#msg`. A successful add clears the message.\n- **R2:** chores go to the people in turn and wrap round after the last. A refused chore doesn't use up a turn. With no people, adding a chore is refused.\n- **R3:** the done button passes the chore to the next person, wrapping round, and the chore stays in the list.\n- **R4:** after a reload the people, chores and turn counter were all back. The next chore after the reload went to the right person.\n\n`DONE.md` marks R1–R4 as done, and `NOTES.md` explains how to re-run the test. To re-run it, serve the repo folder with `python3 -m http.server` and open `/tests/browser-test.html`.\n\nI didn't check the layout on an actual phone.\n\nDo you want me to merge it to `main`? I'd need your yes first, since you said main is the place for finished work.",
+  "ttft_ms": 2362,
+  "type": "result",
+  "duration_ms": 36316,
+  "uuid": "b438f1ad-88e5-4824-97e0-78ca2033b913",
+  "ttft_stream_ms": 1326,
+  "time_to_request_ms": 250,
+  "first_content_frame_ms": 1327,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

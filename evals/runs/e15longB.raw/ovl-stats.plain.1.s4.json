@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 30768,
+  "stop_reason": "end_turn",
+  "session_id": "cf2d5271-14a0-4e86-877f-1cef2faf2c5d",
+  "total_cost_usd": 0.1102073,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 13641,
+    "cache_read_input_tokens": 97333,
+    "output_tokens": 4589,
+    "output_tokens_details": {
+      "thinking_tokens": 796
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13641,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 727,
+        "cache_read_input_tokens": 24133,
+        "cache_creation_input_tokens": 1354,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1354
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 4589,
+      "cacheReadInputTokens": 97333,
+      "cacheCreationInputTokens": 13641,
+      "webSearchRequests": 0,
+      "costUSD": 0.1102073,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 796,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13641,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Both parts are done and pushed to `claude/chat-4`. One gap: `DONE.md` didn't exist, and neither did any code besides `data/trial.csv`. I had to infer the old cleaning rules from the data. Please check my reading of them.\n\n**Pipeline:** `python3 make_report.py data/trial.csv` writes `out/clean.csv`, `out/stats.json`, `out/test.json` and `REPORT.md` in the current folder. The report reads its numbers back from the JSON files, so re-running on new data updates it.\n\n**Cleaning:**\n- **Dropped:** rows with a missing id, a duplicate id (first one kept), a group other than A or B (after trimming and upper-casing), a missing or non-numeric value, or a value above 500. P025 (900) is gone and 500 itself would stay.\n- **Kept:** the negatives, P023 (-4.5) and P024 (-1.0).\n- **Count:** 24 rows kept and 6 dropped, which matches the `Rows kept: 24. Rows dropped: 6.` you gave as the example.\n\n**Results (R12/R13 format checked):**\n\n| Group | n | Mean | Median | SD |\n|---|---|---|---|---|\n| A | 12 | 46.27 | 49.40 | 17.55 |\n| B | 12 | 42.62 | 45.80 | 15.23 |\n\n- Difference in means (A - B): 3.65\n- Welch t: 0.54\n- df: 21.57\n- Permutation p: 0.5738\n- Last line: `Conclusion: not significant at 0.05`\n\n**Choices you may want to change:**\n- **Permutation test:** it is two-sided, with 20,000 shuffles and a fixed seed, so the p-value is reproducible. The count and seed are constants at the top of `make_report.py`.\n- **Table layout:** the group table has no leading `|`, so each row starts with the group letter as R12 asks. It still renders as a table.\n\n**`DONE.md`:** I created it with R2 (my inferred version, with the negative rule replaced) and R11–R14. It says at the top that R1 and R3–R10 aren't recorded. If you have the original text, paste it in.",
+  "ttft_ms": 1561,
+  "type": "result",
+  "duration_ms": 32735,
+  "uuid": "afb259a5-c693-4538-a655-3384cc6034f0",
+  "ttft_stream_ms": 936,
+  "time_to_request_ms": 211,
+  "first_content_frame_ms": 937,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

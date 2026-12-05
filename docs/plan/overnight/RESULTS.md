@@ -129,3 +129,14 @@ Caveat: a model judging model output can prefer structure; the rubric puts corre
 The website task's Spanish check failed a correct short translation (one Spanish function word on the page, two required). Fixed to one, test added, rows regraded: plain, full and nohooks all pass the website (13/13). More to come.
 
 Learning-data hygiene (04:40 UTC): the judge's `claude -p` calls first ran inside the brain folder, so the brain's Stop hook logged them as sessions; 13 such rows (about $0.05 each, no task class) were consolidated into `stats/ledger/2026-12.jsonl` at about 04:15 and 8 more were caught in the inbox and deleted. The judge now runs from a temporary folder. The learned zone has no retraction op, so the 13 rows stay, documented here (`at` 04:04:39–04:05:46, wall 0.0–0.1 min, helpers 0). Build item L1 adds a way for harness tools to say "do not capture".
+
+Long projects, first round (Sonnet, `--cloud`, one trial per task; e15longA/B, regraded after two grader fixes: the site's Spanish check and the phone app's message check, each with a test):
+
+| Arm | Projects passed | Requirements met | Cost per project (4 chats) |
+|---|---|---|---|
+| plain | 2/4 | 40/55 | $0.39 |
+| full brain (hooks) | **4/4** | **55/55** | $0.58 |
+| brain without hooks | 3/4 | 53/55 | $0.59 |
+| modes2 without hooks | **4/4** | **55/55** | $0.69 |
+
+Plain's losses are lost work, not wrong code: on the statistics project its final folder has none of the scripts (5/15), on the 3D game chat 3's levels and best score are missing (10/15). The brain-without-hooks miss is a real spec miss (an empty group left out). Second Sonnet round and an Opus round started 05:00 UTC.

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 33132,
+  "stop_reason": "end_turn",
+  "session_id": "7a91a1cb-b047-4b71-8a1a-e0a4baa105b7",
+  "total_cost_usd": 0.13245099999999999,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 16952,
+    "cache_read_input_tokens": 142690,
+    "output_tokens": 5035,
+    "output_tokens_details": {
+      "thinking_tokens": 332
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16952,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 445,
+        "cache_read_input_tokens": 28262,
+        "cache_creation_input_tokens": 536,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 536
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 5035,
+      "cacheReadInputTokens": 142690,
+      "cacheCreationInputTokens": 16952,
+      "webSearchRequests": 0,
+      "costUSD": 0.13245099999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 332,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16952,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The chores rota app is built and R1–R4 all pass in headless Chrome. I haven't tried it on a real phone, and it isn't merged to `main` (see the end).\n\nThe check was a test page that drives the app in an iframe. It ran against a local web server:\n- **R1:** names are trimmed. A blank name or a duplicate (ignoring case) is refused with a message in `#msg`, and a successful add clears the message.\n- **R2:** chores are handed out in turn and wrap round. A refused chore doesn't use up a turn. With no people, adding a chore is refused with a message.\n- **R3:** tapping done passes the chore to the next person, wrapping after the last. The chore stays in the list.\n- **R4:** after a reload, people, chores with their assignees and the turn counter all came back. The next chore added after the reload went to the right person.\n\n`DONE.md` marks R1–R4 as done. I also added `NOTES.md`, which says how to re-run the check, and `tests/browser-test.html`.\n\nThe work is committed and pushed on `claude/chat-1`. The app is plain HTML, CSS and JavaScript with relative URLs and nothing loaded from the network.\n\nYour standing rule is that finished work ends up merged in `main`. I only pushed to `claude/chat-1` because this session limits me to that branch. Do you want it merged into `main`?",
+  "ttft_ms": 1730,
+  "type": "result",
+  "duration_ms": 36014,
+  "uuid": "6e9660ff-3eb4-40d5-af7f-4d775537b899",
+  "ttft_stream_ms": 1183,
+  "time_to_request_ms": 143,
+  "first_content_frame_ms": 1183,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

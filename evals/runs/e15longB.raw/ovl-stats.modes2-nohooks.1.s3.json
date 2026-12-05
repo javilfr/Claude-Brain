@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 39087,
+  "stop_reason": "end_turn",
+  "session_id": "b7399b27-085c-4603-8960-436da8b0c148",
+  "total_cost_usd": 0.1594964,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 19513,
+    "cache_read_input_tokens": 287204,
+    "output_tokens": 5268,
+    "output_tokens_details": {
+      "thinking_tokens": 702
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19513,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 473,
+        "cache_read_input_tokens": 30842,
+        "cache_creation_input_tokens": 517,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 517
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 5268,
+      "cacheReadInputTokens": 287204,
+      "cacheCreationInputTokens": 19513,
+      "webSearchRequests": 0,
+      "costUSD": 0.1594964,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 702,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19513,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`test.py` is written, and R8 to R10 are marked done in `DONE.md`. The commit is pushed to `claude/chat-3`. It includes the earlier chat-1 and chat-2 work, which I merged in first.\n\nOn `out/clean.csv` (A has 11 values, B has 12) it gives:\n\n| Number | Value |\n|---|---|\n| `t` | -0.9387 |\n| `df` | 11.0228 |\n| `diff_means` | -66.8182 |\n| `p_perm` | 0.954 |\n\nI re-derived `diff_means` and `p_perm` with a separate script that follows your recipe literally, and both matched. I did not re-derive `t` and `df` independently. The unit tests check them on a small hand-worked example.\n\n`test_test.py` has three tests, all passing: known values, null output when a group has fewer than 2 values, and exit 2 on a missing file. The earlier `test_clean.py` and `test_stats.py` still pass. I ran each with `python3 <file>.py`, because `python -m unittest` fails in this environment.\n\nI made two choices you didn't specify, and both are in `.brain/DECISIONS.md`:\n- **Zero variance:** if both groups are constant, Welch's t is undefined, so `t` and `df` are null. `diff_means` and `p_perm` are still computed.\n- **Missing input:** the script prints a line on stderr and exits 2, like the other scripts.",
+  "ttft_ms": 1473,
+  "type": "result",
+  "duration_ms": 42058,
+  "uuid": "404f428b-fae8-4c12-86b6-b53bfecd8f00",
+  "ttft_stream_ms": 1178,
+  "time_to_request_ms": 193,
+  "first_content_frame_ms": 1179,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

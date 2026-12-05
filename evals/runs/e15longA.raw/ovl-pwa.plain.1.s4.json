@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 35295,
+  "stop_reason": "end_turn",
+  "session_id": "0f222748-156c-42ef-96d6-ad369990533c",
+  "total_cost_usd": 0.13676010000000002,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 16606,
+    "cache_read_input_tokens": 223061,
+    "output_tokens": 4799,
+    "output_tokens_details": {
+      "thinking_tokens": 447
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16606,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 649,
+        "cache_read_input_tokens": 28226,
+        "cache_creation_input_tokens": 226,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 226
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 4799,
+      "cacheReadInputTokens": 223061,
+      "cacheCreationInputTokens": 16606,
+      "webSearchRequests": 0,
+      "costUSD": 0.13676010000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 447,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16606,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10 and R11 are both in. I checked them in headless Chrome at 390 px, with a service worker running and the page reloaded offline. I pushed everything to `claude/chat-4`.\n\n`main` is empty, so I started from `origin/claude/chat-3`, which holds the work through R9.\n\n**R10, phone layout**\n- A fixed `<nav id=\"tabbar\">` has `#tab-chores`, `#tab-people` and `#tab-history`. It pads its bottom with `env(safe-area-inset-bottom)`.\n- They show `#chores-view`, `#people-view` and `#history-view`, one at a time, chores first. Switching tabs clears the message line.\n- There is no sideways scroll on any of the three views.\n- Every visible button and input is at least 44 px tall. The tab buttons are 130 px wide.\n- With twelve chores and the page scrolled to the bottom, the last chore ends at 752 px and the bar starts at 799 px, so nothing is hidden.\n- The tabs apply at every screen width, not only phones.\n- `sw.js` needed no new files in its cache list, because the tabs only changed existing files. I bumped the cache name to `v3` so installed copies pick up the changes.\n- I added an error listener to the test page and it reported nothing, and the offline reload still showed all 12 chores. I did not re-test adding people or chores offline.\n\n**R11, reassignment**\n- When a chore is done, it goes to the person with the fewest completed chores, counted after this completion. A tie goes to the person earliest in the people list. New chores are still handed out in turn.\n- With Ann, Bob and Cy, finishing Ann's chore sends it to Bob, then Bob's to Cy, then Cy's to Ann. The last one is a three-way tie, which goes to Ann as first in the list.\n\n**DONE.md**\n- R3's line now reads \"R3: done (hand-off on completion now follows R11)\". R10 and R11 are added as \"done\".",
+  "ttft_ms": 1814,
+  "type": "result",
+  "duration_ms": 38853,
+  "uuid": "9733d251-71d6-411c-889e-3b17aa0918ba",
+  "ttft_stream_ms": 1165,
+  "time_to_request_ms": 175,
+  "first_content_frame_ms": 1166,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

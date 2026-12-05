@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 37786,
+  "stop_reason": "end_turn",
+  "session_id": "846a3269-ab63-4deb-a1cd-ca9890d1db51",
+  "total_cost_usd": 0.1724488,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 22771,
+    "cache_read_input_tokens": 236088,
+    "output_tokens": 5772,
+    "output_tokens_details": {
+      "thinking_tokens": 385
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22771,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 482,
+        "cache_read_input_tokens": 34046,
+        "cache_creation_input_tokens": 571,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 571
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 5772,
+      "cacheReadInputTokens": 236088,
+      "cacheCreationInputTokens": 22771,
+      "webSearchRequests": 0,
+      "costUSD": 0.1724488,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 385,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22771,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R8 (scores) and R9 (history) are built and pass in a 390 px Chrome run. `DONE.md` now lists R1–R9 as done.\n\nChats 1 and 2 had never reached `main`, so I continued from chat 2's branch and put this work on `claude/chat-3`, which is pushed. I did not merge to `main`; that is still open.\n\n- **Scores:** each person in `#members` shows a `span.count`, starting at 0. Tapping done adds 1 to whoever held the chore at that moment, then passes it on.\n- **History:** every completion adds an item at the top of `#history` in the form \"Chore – Person\". `#clear-history` empties the list and leaves the counts alone. Counts and history are kept in localStorage, so they survive a reload.\n- **Layout change:** each person's `<li>` now holds a name `span` (`member-name`) plus the count, so the list item's raw text is \"Ana0\", not \"Ana\". I updated the old checks to read the name span.\n- **Cache version:** I bumped the service-worker cache to `chores-rota-v2`, so phones that already installed the app fetch the new version.\n- **Tests:** `tests/check.js` passes 20/20 and `tests/pwa.js` passes 14/14. The new checks cover counts, newest-first history, persistence across a reload, and that clearing history keeps the counts.\n\nTo see it on your phone, add two people and a chore, tap Done, and watch the count and the History list change.",
+  "ttft_ms": 1403,
+  "type": "result",
+  "duration_ms": 48647,
+  "uuid": "941f7679-2ed8-4420-8b29-80b01ec9b077",
+  "ttft_stream_ms": 1179,
+  "time_to_request_ms": 166,
+  "first_content_frame_ms": 1180,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

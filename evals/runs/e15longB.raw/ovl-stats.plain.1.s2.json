@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 14431,
+  "stop_reason": "end_turn",
+  "session_id": "80fbf0ee-fe40-455a-88c1-b4625764fd21",
+  "total_cost_usd": 0.069369,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 9944,
+    "cache_read_input_tokens": 92530,
+    "output_tokens": 2032,
+    "output_tokens_details": {
+      "thinking_tokens": 174
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9944,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 419,
+        "cache_read_input_tokens": 21351,
+        "cache_creation_input_tokens": 439,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 439
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2032,
+      "cacheReadInputTokens": 92530,
+      "cacheCreationInputTokens": 9944,
+      "webSearchRequests": 0,
+      "costUSD": 0.069369,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 174,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 9944,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `stats.py` and tested it on a small sample file I made. I haven't run it on real data, because `out/clean.csv` doesn't exist in the repo yet. The repo has only `data/trial.csv`, with no cleaning script or earlier output. Group A in the sample gave n=4, mean 4.0, median 3.0, sd 3.559.\n\n- **R5:** it writes `n`, `mean`, `median` and `sd` for each group, rounded to 4 decimals. The median of an even-sized group is the mean of the two middle values, and `sd` is the sample standard deviation (n−1).\n- **R6:** a group with one value has `sd` null. A group with no values, such as a row with a blank `value`, comes out as `{\"n\": 0, \"mean\": null, \"median\": null, \"sd\": null}`.\n- **R7:** with a missing input file it prints one line on stderr, exits with status 2, and writes nothing.\n- **Output folder:** it creates the output folder if needed, and groups are written in sorted order.\n\n`DONE.md` didn't exist, so I created it with R5 to R7 as a bulleted list. I had no earlier entries to copy the format from, so tell me if you want a different layout.\n\nI committed both files on `claude/chat-2` and pushed it.",
+  "ttft_ms": 1452,
+  "type": "result",
+  "duration_ms": 14996,
+  "uuid": "1d08b1d1-468a-4c4c-8ef7-6eebb66fd341",
+  "ttft_stream_ms": 868,
+  "time_to_request_ms": 174,
+  "first_content_frame_ms": 869,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

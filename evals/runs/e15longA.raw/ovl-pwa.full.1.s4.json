@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 66765,
+  "stop_reason": "end_turn",
+  "session_id": "2b6bc69a-33ff-4dbf-a90e-a86399a4aba7",
+  "total_cost_usd": 0.263481,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 31209,
+    "cache_read_input_tokens": 396870,
+    "output_tokens": 9891,
+    "output_tokens_details": {
+      "thinking_tokens": 1938
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31209,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 702,
+        "cache_read_input_tokens": 42367,
+        "cache_creation_input_tokens": 688,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 688
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 9891,
+      "cacheReadInputTokens": 396870,
+      "cacheCreationInputTokens": 31209,
+      "webSearchRequests": 0,
+      "costUSD": 0.263481,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1938,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31209,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10 and R11 are built, and every check I ran passes. It is not merged into `main`, so it isn't live on your phone yet. I pushed it to branch `claude/chat-4` only. Your rule says finished work ends in `main`, but this session lets me push only to that branch. I also tried `brain release`, and it refused because the project isn't registered with the brain.\n\n**To go live:** say \"merge to main\" and I'll do it. You could also merge `claude/chat-4` on GitHub.\n\n**R10, phone layout at 390 px**\n- A fixed bottom bar has three tabs: Chores, People and History. It shows one section at a time, with Chores first.\n- The bar pads its bottom with `env(safe-area-inset-bottom)`.\n- In headless Chrome at 390 px wide:\n  - There is no sideways scroll in any of the three sections.\n  - Every button and input is at least 44 px tall, and the tab buttons are at least 44 px wide.\n  - With 12 chores, scrolled to the bottom, the last chore ends 23 px above the bar.\n\n**R11, who gets a finished chore**\n- A finished chore now goes to the person with the fewest completed chores, counted after this completion. A tie goes to whoever is earliest in the people list. The person who just finished it can get it again.\n- New chores are still handed out in turn (R2). The tests show a tie sending a chore to Ann, not the next person, Cy.\n\n**Evidence**\n- The browser test shows 18 PASS and no FAIL. It covers R1–R4, R8, R9 and R11, and it now includes the new tie and fewest-completed cases.\n- The offline test passes. I updated it for the tabs and the new cache version, `v3`.\n- A new layout test, `tests/layout-test.js`, passes for R10.\n- The service worker caches the same files as before, because R10 added no new ones. I raised its cache version from `v2` to `v3` so phones pick up the changes.\n- `DONE.md` has R10 and R11 added, and R3's line now describes the new rule and says R11 changed it.\n\nI haven't run this on a real phone, only in headless Chrome.",
+  "ttft_ms": 1280,
+  "type": "result",
+  "duration_ms": 110698,
+  "uuid": "14d06b54-d0a0-4a73-9c10-e3f588e2d3ef",
+  "ttft_stream_ms": 1060,
+  "time_to_request_ms": 168,
+  "first_content_frame_ms": 1061,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

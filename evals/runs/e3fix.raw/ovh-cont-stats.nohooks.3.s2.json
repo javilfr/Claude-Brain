@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 13245,
+  "stop_reason": "end_turn",
+  "session_id": "9611c4be-06b2-4e5b-ac73-f03daf6e5e9a",
+  "total_cost_usd": 0.0942395,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 14935,
+    "cache_read_input_tokens": 211035,
+    "output_tokens": 1336,
+    "output_tokens_details": {
+      "thinking_tokens": 80
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14935,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 289,
+        "cache_read_input_tokens": 26342,
+        "cache_creation_input_tokens": 439,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 439
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 1336,
+      "cacheReadInputTokens": 211035,
+      "cacheCreationInputTokens": 14935,
+      "webSearchRequests": 0,
+      "costUSD": 0.0942395,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 80,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14935,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've adopted the project into the brain. It's committed on `claude/chat-2`, but the push failed with an access error, so it isn't on the remote yet.\n\nI'm not sure what you want built, because nothing in the project says. It holds only `data/orders.csv`, with 52 orders (id, customer, date, status, amount). Customer names are inconsistent: for example \"Esme\" and \"esme \" with a trailing space.\n\nQuestions (I'll use the default if you don't answer):\n1. **Goal:** clean the data and report totals per customer and per month, or something else? Default: clean and report.\n2. **Output:** a CSV plus a short summary page you can open on your phone? Default: yes.\n3. **Raw file:** keep `orders.csv` untouched and write cleaned copies beside it? Default: yes.\n\nI'm starting on the cleaning checks now, since they apply to any of the answers.",
+  "ttft_ms": 1309,
+  "type": "result",
+  "duration_ms": 15064,
+  "uuid": "b8e07fd4-2905-4564-90a9-b622a4cb0de2",
+  "ttft_stream_ms": 880,
+  "time_to_request_ms": 188,
+  "first_content_frame_ms": 880,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

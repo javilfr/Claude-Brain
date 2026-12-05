@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 40499,
+  "stop_reason": "end_turn",
+  "session_id": "cdb33009-c432-4d44-8419-084ecc018a36",
+  "total_cost_usd": 0.1660788,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 21657,
+    "cache_read_input_tokens": 199988,
+    "output_tokens": 5942,
+    "output_tokens_details": {
+      "thinking_tokens": 225
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21657,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 514,
+        "cache_read_input_tokens": 32508,
+        "cache_creation_input_tokens": 995,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 995
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 5942,
+      "cacheReadInputTokens": 199988,
+      "cacheCreationInputTokens": 21657,
+      "webSearchRequests": 0,
+      "costUSD": 0.1660788,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 225,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21657,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The app is now installable and works offline, and R5, R6 and R7 are in `DONE.md`. It is pushed to `claude/chat-2` but not merged into `main`, so nothing is live yet. I haven't looked at it on a phone.\n\nMy automated test (headless Chrome) passes all 17 checks. It loads the app online once, switches the network off, then reloads and checks the result:\n- **R5:** the manifest, viewport and theme-colour tags, and the 192 and 512 icons (real PNG files of the right size) all check out.\n- **R6:** `sw.js` controls the page after one reload. When I bumped its version, it deleted the older cache.\n- **R7:** offline, the reload still shows the saved people and chores, with styling. Adding a chore and tapping Done both work. The server saw no requests during that time, and none went to another host.\n\nI did not re-run the earlier R1–R4 browser test after changing `index.html`.\n\n- **Version bump:** when you change any app file later, raise `VERSION` in `sw.js`. Otherwise phones that already installed the app keep the old files.\n- **Icon:** it's a plain white tick on blue that I drew myself. I can offer a few other designs if you want.\n- **Merge to `main`:** you asked for finished work to end up in `main`, but this session was told to push only to `claude/chat-2`. Say the word and I'll merge it. Opening it on your phone also needs the app hosted at a URL, which I haven't set up.\n\nThe test is `tests/offline-test.js`. `NOTES.md` has the command to run it.",
+  "ttft_ms": 1702,
+  "type": "result",
+  "duration_ms": 46935,
+  "uuid": "6f259849-127c-4e8c-92ef-78f5c36197c4",
+  "ttft_stream_ms": 1521,
+  "time_to_request_ms": 271,
+  "first_content_frame_ms": 1522,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

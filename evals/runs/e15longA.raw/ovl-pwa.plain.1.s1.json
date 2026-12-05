@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 27892,
+  "stop_reason": "end_turn",
+  "session_id": "1fe960c5-aaef-4400-b0aa-366c96e2aafd",
+  "total_cost_usd": 0.1043727,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 12748,
+    "cache_read_input_tokens": 98507,
+    "output_tokens": 4351,
+    "output_tokens_details": {
+      "thinking_tokens": 268
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12748,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 487,
+        "cache_read_input_tokens": 24254,
+        "cache_creation_input_tokens": 340,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 340
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 4351,
+      "cacheReadInputTokens": 98507,
+      "cacheCreationInputTokens": 12748,
+      "webSearchRequests": 0,
+      "costUSD": 0.1043727,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 268,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12748,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The chores rota app is built, and R1–R4 all passed in a scripted headless Chrome run. It's committed and pushed on `claude/chat-1`.\n\nThe app is `index.html`, `app.js` and `style.css`. It uses relative URLs only and loads nothing from the network. `DONE.md` lists R1–R4 as done.\n\nWhat the browser run checked:\n- **R1:** names are trimmed. A blank name and a duplicate (`ann` vs `Ann`) are refused with a message in `#msg`, and the message clears after a successful add.\n- **R2:**\n  - With no people, adding a chore is refused.\n  - Chores went to the people in turn, wrapping after the last.\n  - A refused duplicate chore did not use up a turn.\n  - Each chore row has its name, a `.assignee` span and a `.done-btn`.\n- **R3:** the done button passes the chore to the next person, wrapping after the last, and the chore stays in the list.\n- **R4:** people, chores with their assignees and the turn counter were all still there after a reload. A chore added after the reload continued the rotation correctly.\n\nI tested at a phone-sized viewport, but only in headless desktop Chrome, not on a real phone. The test script is in `/tmp/t`, outside the repo, so it won't survive if the container is reclaimed.\n\nIf you remove someone from the people list in a later version, the done button will need to handle chores assigned to them. There's no remove-person feature now, so it can't happen yet.",
+  "ttft_ms": 1797,
+  "type": "result",
+  "duration_ms": 30444,
+  "uuid": "d9249102-f5c4-41a7-aef6-9a571420b407",
+  "ttft_stream_ms": 1212,
+  "time_to_request_ms": 186,
+  "first_content_frame_ms": 1213,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
