@@ -1117,7 +1117,7 @@ def register(sub) -> None:
     h.add_argument("--input", action="append", help="a file to read first (repeatable)")
     h.add_argument("--check", help="the acceptance command")
     h.add_argument("--also", action="append", help="an extra constraint with its reason (repeatable)")
-    h.add_argument("--family", choices=("software", "data", "knowledge", "language", "operations", "career"))
+    h.add_argument("--family", choices=("software", "data", "knowledge", "language", "operations", "career", "finance", "personal"))
     h.add_argument("--class", dest="task_class")
     h.add_argument("--risk", choices=("trivial", "standard", "high", "one-way-door"), default="standard")
     h.add_argument("--tier", type=int, choices=(1, 2, 3), default=2)
