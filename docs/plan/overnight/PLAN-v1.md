@@ -29,10 +29,11 @@ Sonnet, medium effort, unless marked. Pass counts over trials; cost is the mean 
 | Owner fit on Opus (5 × 2) | 8/10, $0.204 | – | 10/10, $0.301 | same leak on Opus | e10opus |
 | Same brain twice (A/A noise) | – | 12/12 and 8/8 | – | noise near zero; cost within 1% | e0q, e0w |
 
-| Container lost, real cloud flow: each chat pushes to its own branch (2 tasks) | 1/3 before, 2/5 overall | after the boot fix 4/4 (with hooks) | after the fix 4/4 (no hooks: nohooks, modes2-nohooks) | **brain wins once boot names the earlier branch** | e3cloud, e3nohooks, e3fix |
+| Container lost, real cloud flow: each chat pushes to its own branch (2 tasks × 3) | 2/6 | after the boot fix 4/4 (with hooks), 6/6 without hooks | 6/6 without hooks (modes2) | **brain wins once boot names the earlier branch, with no hook needed** | e3cloud, e3fix |
+| Chat 1 cut after its first 2 turns (1 task × 3) | 2/3 | 0/3 | 1/3 | **plain ahead**: the brain orients before writing; needs a script (C2) | e3fix |
 | Research on Opus (6 tasks) | 6/6, $0.293 | – | research 6/6 $0.289; modes 5/6 $0.600 | tie on Opus; the procedure costs the same as plain | e12resopus |
 | Quick-chat cost floor (3 × 2) | $0.037 | – | lean 6/6 $0.045; floor (no rules) $0.038 but 2/6 | the extra cost is the always-loaded text plus skill and helper lists, nothing else | e14cost, e13quick |
-| Long projects: four chats, container lost between each (3D game, phone app, website, statistics) | running | running | running | due by v2 | e15longA/B |
+| **Long projects: four chats, container lost between each** (3D game, phone app, website, statistics; 1 trial each) | 2/4 projects, 40/55 requirements, $0.39 | **4/4, 55/55**, $0.58 (without hooks 3/4, 53/55) | **4/4, 55/55**, $0.69 (modes2, no hooks) | **brain wins**: plain lost whole chats of work | e15longA/B; second round and Opus running |
 
 ## 2. What works, what does not
 

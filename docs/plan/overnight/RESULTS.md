@@ -140,3 +140,14 @@ Long projects, first round (Sonnet, `--cloud`, one trial per task; e15longA/B, r
 | modes2 without hooks | **4/4** | **55/55** | $0.69 |
 
 Plain's losses are lost work, not wrong code: on the statistics project its final folder has none of the scripts (5/15), on the 3D game chat 3's levels and best score are missing (10/15). The brain-without-hooks miss is a real spec miss (an empty group left out). Second Sonnet round and an Opus round started 05:00 UTC.
+
+**e3fix finished (05:05 UTC)**, `--cloud`, no hooks (the owner's two-repository setup), boot fix in place, 3 trials:
+
+| Task | plain | brain without hooks | modes2 without hooks |
+|---|---|---|---|
+| Container lost between chats (2 tasks) | 2/6 | **6/6** | **6/6** |
+| Chat 1 cut after 2 turns, same container | **2/3** | 0/3 | 1/3 |
+
+So: once boot names the earlier chat's branch, the brain recovers lost containers every time without any hook; plain recovers only when it happens to look. The brain still loses a chat cut in its first two turns (it orients before writing); that needs a script, not a rule (plan item C2).
+
+Learning (matched trials vs plain, after import): full won 9, lost 1, tied 46 (cost ×1.23): full better; modes won 9, lost 2 (×1.24): modes better; modes2-nohooks won 7, lost 2, tied 4 (×1.62): better; nohooks won 5, lost 2, tied 6 (×1.44): better. Replay check matches.

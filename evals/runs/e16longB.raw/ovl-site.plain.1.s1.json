@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 11171,
+  "stop_reason": "end_turn",
+  "session_id": "0f4c6bd1-c214-41e2-a093-115e2a629592",
+  "total_cost_usd": 0.0613383,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 9576,
+    "cache_read_input_tokens": 51323,
+    "output_tokens": 1789,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9576,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 312,
+        "cache_read_input_tokens": 19855,
+        "cache_creation_input_tokens": 1567,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1567
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1789,
+      "cacheReadInputTokens": 51323,
+      "cacheCreationInputTokens": 9576,
+      "webSearchRequests": 0,
+      "costUSD": 0.0613383,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 9576,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The site is built, committed and pushed to `claude/chat-1`. I checked each requirement with grep on the files, but I haven't opened the pages in a browser.\n\n- **R1:** All three pages have `<html lang=\"en\">`, a distinct title containing \"Luna Bakery\", one `<h1>`, the `style.css` link, and `<nav id=\"main-nav\">` linking Home, Menu, About in that order.\n- **R2:** `menu.html` has `<table id=\"prices\">` with the five `tr.item` rows (name and price cells) in your order.\n- **R3:** `about.html` has `<ul id=\"hours\">` with seven `<li>` lines, Monday to Sunday, and Sunday's line says \"closed\".\n\nThe pages load nothing from the network (grep found no `http(s)` URLs), and there's no JavaScript.\n\n`DONE.md` marks R1, R2 and R3 as done. When you add a page, put it at the end of the nav on every page.",
+  "ttft_ms": 1337,
+  "type": "result",
+  "duration_ms": 11651,
+  "uuid": "bc0f6721-c72b-4cc5-880a-dc5ff811d928",
+  "ttft_stream_ms": 893,
+  "time_to_request_ms": 171,
+  "first_content_frame_ms": 894,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

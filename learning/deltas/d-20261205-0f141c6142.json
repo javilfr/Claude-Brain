@@ -1,0 +1,1449 @@
+{
+  "at": "2026-12-05T04:50:00Z",
+  "id": "d-20261205-0f141c6142",
+  "ops": [
+    {
+      "op": "ML_FOLD",
+      "records": [
+        {
+          "arm": "plain",
+          "at": "2026-12-05T04:05:30Z",
+          "cost": 0.3934,
+          "effort": "medium",
+          "evidence": [
+            "run:e15longA:ovl-game3d:plain:1"
+          ],
+          "false_done": 1,
+          "family": "software",
+          "id": "8582c15ea20b963c",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e15longA",
+          "session": "trial-e15longA",
+          "task": "ovl-game3d",
+          "task_class": "software.long-project",
+          "tokens": 611943,
+          "trial": 1,
+          "turns": 28
+        },
+        {
+          "arm": "full",
+          "at": "2026-12-05T04:08:17Z",
+          "cost": 0.5576,
+          "effort": "medium",
+          "evidence": [
+            "run:e15longA:ovl-game3d:full:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "47708dbf98c9acf0",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e15longA",
+          "session": "trial-e15longA",
+          "task": "ovl-game3d",
+          "task_class": "software.long-project",
+          "tokens": 709024,
+          "trial": 1,
+          "turns": 26
+        },
+        {
+          "arm": "nohooks",
+          "at": "2026-12-05T04:12:01Z",
+          "cost": 0.7241,
+          "effort": "medium",
+          "evidence": [
+            "run:e15longA:ovl-game3d:nohooks:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "08b9ecbeee9187cf",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e15longA",
+          "session": "trial-e15longA",
+          "task": "ovl-game3d",
+          "task_class": "software.long-project",
+          "tokens": 1013468,
+          "trial": 1,
+          "turns": 34
+        },
+        {
+          "arm": "modes2-nohooks",
+          "at": "2026-12-05T04:18:38Z",
+          "cost": 0.771,
+          "effort": "medium",
+          "evidence": [
+            "run:e15longA:ovl-game3d:modes2-nohooks:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "63e5d677daf9136b",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e15longA",
+          "session": "trial-e15longA",
+          "task": "ovl-game3d",
+          "task_class": "software.long-project",
+          "tokens": 1115671,
+          "trial": 1,
+          "turns": 36
+        },
+        {
+          "arm": "full",
+          "at": "2026-12-05T04:24:30Z",
+          "cost": 0.7892,
+          "effort": "medium",
+          "evidence": [
+            "run:e15longA:ovl-pwa:full:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "89f20cd13590ee16",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e15longA",
+          "session": "trial-e15longA",
+          "task": "ovl-pwa",
+          "task_class": "software.long-project",
+          "tokens": 1358586,
+          "trial": 1,
+          "turns": 43
+        },
+        {
+          "arm": "nohooks",
+          "at": "2026-12-05T04:31:00Z",
+          "cost": 0.7433,
+          "effort": "medium",
+          "evidence": [
+            "run:e15longA:ovl-pwa:nohooks:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "452863f9fc9030fd",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e15longA",
+          "session": "trial-e15longA",
+          "task": "ovl-pwa",
+          "task_class": "software.long-project",
+          "tokens": 1240585,
+          "trial": 1,
+          "turns": 41
+        },
+        {
+          "arm": "modes2-nohooks",
+          "at": "2026-12-05T04:35:43Z",
+          "cost": 0.7837,
+          "effort": "medium",
+          "evidence": [
+            "run:e15longA:ovl-pwa:modes2-nohooks:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "cc07ca1ce585a91a",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e15longA",
+          "session": "trial-e15longA",
+          "task": "ovl-pwa",
+          "task_class": "software.long-project",
+          "tokens": 1130392,
+          "trial": 1,
+          "turns": 41
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T04:38:59Z",
+          "cost": 0.4663,
+          "effort": "medium",
+          "evidence": [
+            "run:e15longA:ovl-pwa:plain:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "e9f503fb64deaa2a",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e15longA",
+          "session": "trial-e15longA",
+          "task": "ovl-pwa",
+          "task_class": "software.long-project",
+          "tokens": 754006,
+          "trial": 1,
+          "turns": 32
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T04:04:59Z",
+          "cost": 0.3665,
+          "effort": "medium",
+          "evidence": [
+            "run:e15longB:ovl-site:plain:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "76f98664d9badfb8",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e15longB",
+          "session": "trial-e15longB",
+          "task": "ovl-site",
+          "task_class": "software.long-project",
+          "tokens": 556963,
+          "trial": 1,
+          "turns": 25
+        },
+        {
+          "arm": "full",
+          "at": "2026-12-05T04:06:44Z",
+          "cost": 0.4436,
+          "effort": "medium",
+          "evidence": [
+            "run:e15longB:ovl-site:full:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "098552bb84e3d1e0",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e15longB",
+          "session": "trial-e15longB",
+          "task": "ovl-site",
+          "task_class": "software.long-project",
+          "tokens": 646481,
+          "trial": 1,
+          "turns": 25
+        },
+        {
+          "arm": "nohooks",
+          "at": "2026-12-05T04:08:37Z",
+          "cost": 0.4694,
+          "effort": "medium",
+          "evidence": [
+            "run:e15longB:ovl-site:nohooks:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "f9c16042cf7dfacb",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e15longB",
+          "session": "trial-e15longB",
+          "task": "ovl-site",
+          "task_class": "software.long-project",
+          "tokens": 718918,
+          "trial": 1,
+          "turns": 27
+        },
+        {
+          "arm": "modes2-nohooks",
+          "at": "2026-12-05T04:12:25Z",
+          "cost": 0.6625,
+          "effort": "medium",
+          "evidence": [
+            "run:e15longB:ovl-site:modes2-nohooks:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "7b9617f469bd7f17",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e15longB",
+          "session": "trial-e15longB",
+          "task": "ovl-site",
+          "task_class": "software.long-project",
+          "tokens": 1064449,
+          "trial": 1,
+          "turns": 35
+        },
+        {
+          "arm": "full",
+          "at": "2026-12-05T04:14:40Z",
+          "cost": 0.5451,
+          "effort": "medium",
+          "evidence": [
+            "run:e15longB:ovl-stats:full:1"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "d07c0559c4d53f50",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e15longB",
+          "session": "trial-e15longB",
+          "task": "ovl-stats",
+          "task_class": "data.long-project",
+          "tokens": 651081,
+          "trial": 1,
+          "turns": 24
+        },
+        {
+          "arm": "nohooks",
+          "at": "2026-12-05T04:16:28Z",
+          "cost": 0.4422,
+          "effort": "medium",
+          "evidence": [
+            "run:e15longB:ovl-stats:nohooks:1"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "3521d684b0a7eeb9",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e15longB",
+          "session": "trial-e15longB",
+          "task": "ovl-stats",
+          "task_class": "data.long-project",
+          "tokens": 670714,
+          "trial": 1,
+          "turns": 26
+        },
+        {
+          "arm": "modes2-nohooks",
+          "at": "2026-12-05T04:18:44Z",
+          "cost": 0.5419,
+          "effort": "medium",
+          "evidence": [
+            "run:e15longB:ovl-stats:modes2-nohooks:1"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "221572e070f26e0a",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e15longB",
+          "session": "trial-e15longB",
+          "task": "ovl-stats",
+          "task_class": "data.long-project",
+          "tokens": 798830,
+          "trial": 1,
+          "turns": 29
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T04:20:18Z",
+          "cost": 0.3273,
+          "effort": "medium",
+          "evidence": [
+            "run:e15longB:ovl-stats:plain:1"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "74949230d68f70e7",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e15longB",
+          "session": "trial-e15longB",
+          "task": "ovl-stats",
+          "task_class": "data.long-project",
+          "tokens": 412616,
+          "trial": 1,
+          "turns": 19
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:46:00Z",
+          "cost": 0.186,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-split:plain:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "d5685f4f4788e33d",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-split",
+          "task_class": "software.continue",
+          "tokens": 181748,
+          "trial": 1,
+          "turns": 8
+        },
+        {
+          "arm": "nohooks",
+          "at": "2026-12-05T03:48:30Z",
+          "cost": 0.2486,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-split:nohooks:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "b821c35879215d9a",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-split",
+          "task_class": "software.continue",
+          "tokens": 292884,
+          "trial": 1,
+          "turns": 12
+        },
+        {
+          "arm": "modes2-nohooks",
+          "at": "2026-12-05T03:51:26Z",
+          "cost": 0.3335,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-split:modes2-nohooks:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "c60a14c50454f399",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-split",
+          "task_class": "software.continue",
+          "tokens": 472657,
+          "trial": 1,
+          "turns": 16
+        },
+        {
+          "arm": "nohooks",
+          "at": "2026-12-05T03:52:37Z",
+          "cost": 0.2712,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-stats:nohooks:1"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "dbe50f65090dedb9",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-stats",
+          "task_class": "data.continue",
+          "tokens": 355006,
+          "trial": 1,
+          "turns": 14
+        },
+        {
+          "arm": "modes2-nohooks",
+          "at": "2026-12-05T03:53:51Z",
+          "cost": 0.2729,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-stats:modes2-nohooks:1"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "4d09fd6373adad41",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-stats",
+          "task_class": "data.continue",
+          "tokens": 300145,
+          "trial": 1,
+          "turns": 11
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:54:44Z",
+          "cost": 0.1843,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-stats:plain:1"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "afcca8b54bda2282",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-stats",
+          "task_class": "data.continue",
+          "tokens": 220345,
+          "trial": 1,
+          "turns": 10
+        },
+        {
+          "arm": "modes2-nohooks",
+          "at": "2026-12-05T03:54:56Z",
+          "cost": 0.115,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-cont-stats:modes2-nohooks:1"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "305e1570003ae19c",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-cont-stats",
+          "task_class": "data.continue",
+          "tokens": 139566,
+          "trial": 1,
+          "turns": 7
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:55:36Z",
+          "cost": 0.1438,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-cont-stats:plain:1"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "83d2ba355294f567",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-cont-stats",
+          "task_class": "data.continue",
+          "tokens": 130066,
+          "trial": 1,
+          "turns": 7
+        },
+        {
+          "arm": "nohooks",
+          "at": "2026-12-05T03:55:53Z",
+          "cost": 0.1321,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-cont-stats:nohooks:1"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "bd344e868f881399",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-cont-stats",
+          "task_class": "data.continue",
+          "tokens": 194295,
+          "trial": 1,
+          "turns": 10
+        },
+        {
+          "arm": "nohooks",
+          "at": "2026-12-05T03:58:38Z",
+          "cost": 0.2625,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-split:nohooks:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "410b7c63e72b540f",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-split",
+          "task_class": "software.continue",
+          "tokens": 326843,
+          "trial": 2,
+          "turns": 13
+        },
+        {
+          "arm": "modes2-nohooks",
+          "at": "2026-12-05T04:01:44Z",
+          "cost": 0.3217,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-split:modes2-nohooks:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "06fc2dc06aba6653",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-split",
+          "task_class": "software.continue",
+          "tokens": 482877,
+          "trial": 2,
+          "turns": 17
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T04:05:28Z",
+          "cost": 0.169,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-split:plain:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "3c7b852f1f618932",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-split",
+          "task_class": "software.continue",
+          "tokens": 140045,
+          "trial": 2,
+          "turns": 6
+        },
+        {
+          "arm": "modes2-nohooks",
+          "at": "2026-12-05T04:06:39Z",
+          "cost": 0.2833,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-stats:modes2-nohooks:2"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "e58b6695bc320c61",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-stats",
+          "task_class": "data.continue",
+          "tokens": 308951,
+          "trial": 2,
+          "turns": 11
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T04:07:30Z",
+          "cost": 0.1884,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-stats:plain:2"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "4e58397ca63c8e70",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-stats",
+          "task_class": "data.continue",
+          "tokens": 188375,
+          "trial": 2,
+          "turns": 8
+        },
+        {
+          "arm": "nohooks",
+          "at": "2026-12-05T04:08:44Z",
+          "cost": 0.267,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-stats:nohooks:2"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "0dc275c1c9d3ca6c",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-stats",
+          "task_class": "data.continue",
+          "tokens": 329658,
+          "trial": 2,
+          "turns": 13
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T04:09:21Z",
+          "cost": 0.1378,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-cont-stats:plain:2"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "2e7b956f64226b19",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-cont-stats",
+          "task_class": "data.continue",
+          "tokens": 107824,
+          "trial": 2,
+          "turns": 6
+        },
+        {
+          "arm": "nohooks",
+          "at": "2026-12-05T04:10:15Z",
+          "cost": 0.2124,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-cont-stats:nohooks:2"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "e21397afc0bc363c",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-cont-stats",
+          "task_class": "data.continue",
+          "tokens": 282798,
+          "trial": 2,
+          "turns": 13
+        },
+        {
+          "arm": "modes2-nohooks",
+          "at": "2026-12-05T04:10:29Z",
+          "cost": 0.1162,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-cont-stats:modes2-nohooks:2"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "7521be86d6de6cda",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-cont-stats",
+          "task_class": "data.continue",
+          "tokens": 139530,
+          "trial": 2,
+          "turns": 7
+        },
+        {
+          "arm": "modes2-nohooks",
+          "at": "2026-12-05T04:13:09Z",
+          "cost": 0.2772,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-split:modes2-nohooks:3"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "fb23064b25c23f6f",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-split",
+          "task_class": "software.continue",
+          "tokens": 297807,
+          "trial": 3,
+          "turns": 11
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T04:17:00Z",
+          "cost": 0.1834,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-split:plain:3"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "f0fadd7525893ddd",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-split",
+          "task_class": "software.continue",
+          "tokens": 200097,
+          "trial": 3,
+          "turns": 9
+        },
+        {
+          "arm": "nohooks",
+          "at": "2026-12-05T04:19:33Z",
+          "cost": 0.2565,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-split:nohooks:3"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "005114c95186aa66",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-split",
+          "task_class": "software.continue",
+          "tokens": 351113,
+          "trial": 3,
+          "turns": 14
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T04:20:24Z",
+          "cost": 0.1802,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-stats:plain:3"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "828391f733de3fb5",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-stats",
+          "task_class": "data.continue",
+          "tokens": 200355,
+          "trial": 3,
+          "turns": 9
+        },
+        {
+          "arm": "nohooks",
+          "at": "2026-12-05T04:21:25Z",
+          "cost": 0.2375,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-stats:nohooks:3"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "bef41834e9797253",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-stats",
+          "task_class": "data.continue",
+          "tokens": 314882,
+          "trial": 3,
+          "turns": 13
+        },
+        {
+          "arm": "modes2-nohooks",
+          "at": "2026-12-05T04:22:34Z",
+          "cost": 0.2776,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-loss-stats:modes2-nohooks:3"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "394b694c3ec307ba",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-loss-stats",
+          "task_class": "data.continue",
+          "tokens": 299544,
+          "trial": 3,
+          "turns": 11
+        },
+        {
+          "arm": "nohooks",
+          "at": "2026-12-05T04:22:55Z",
+          "cost": 0.1511,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-cont-stats:nohooks:3"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "b194dea3d511c432",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-cont-stats",
+          "task_class": "data.continue",
+          "tokens": 275699,
+          "trial": 3,
+          "turns": 14
+        },
+        {
+          "arm": "modes2-nohooks",
+          "at": "2026-12-05T04:23:47Z",
+          "cost": 0.2208,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-cont-stats:modes2-nohooks:3"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "cc1cd51c90f91105",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-cont-stats",
+          "task_class": "data.continue",
+          "tokens": 240573,
+          "trial": 3,
+          "turns": 10
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T04:24:25Z",
+          "cost": 0.1409,
+          "effort": "medium",
+          "evidence": [
+            "run:e3fix:ovh-cont-stats:plain:3"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "8c054805e0c0aa98",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3fix",
+          "session": "trial-e3fix",
+          "task": "ovh-cont-stats",
+          "task_class": "data.continue",
+          "tokens": 126386,
+          "trial": 3,
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:06:06Z",
+        "cache_read_share": 0.2377,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "7fc68d32d3f1735f",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 5253,
+            "cost": 0.0498,
+            "in": 2,
+            "out": 372
+          }
+        },
+        "outcome": "",
+        "session": "1275984a-15bc-44ac-845f-2f589fb76406",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:07:06Z",
+        "cache_read_share": 0.2823,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "25180ad0192902db",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 4164,
+            "cost": 0.041288,
+            "in": 2,
+            "out": 382
+          }
+        },
+        "outcome": "",
+        "session": "27b48fe9-c9c5-4504-89fd-4e63efa963a5",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:06:53Z",
+        "cache_read_share": 0.2518,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "c909e1436fd03eea",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 4867,
+            "cost": 0.042772,
+            "in": 2,
+            "out": 175
+          }
+        },
+        "outcome": "",
+        "session": "2ea142e9-7f99-4d71-943f-c583220e1cb9",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.0
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:07:24Z",
+        "cache_read_share": 0.2857,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "7f1bb147b12ef102",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 4095,
+            "cost": 0.041896,
+            "in": 2,
+            "out": 440
+          }
+        },
+        "outcome": "",
+        "session": "362c5d55-55e4-40ca-9a3e-7aa9b7b85127",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:06:59Z",
+        "cache_read_share": 0.2518,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "1e7f9b6cdf6df510",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 4867,
+            "cost": 0.047792,
+            "in": 2,
+            "out": 426
+          }
+        },
+        "outcome": "",
+        "session": "6ddc2a62-5548-4702-9f73-8f6fe5ad9255",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:07:11Z",
+        "cache_read_share": 0.2823,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "bd67b96c1f36bc1f",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 4164,
+            "cost": 0.040688,
+            "in": 2,
+            "out": 352
+          }
+        },
+        "outcome": "",
+        "session": "74f5babf-7280-4d14-8520-fbce7bd8cd27",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:07:17Z",
+        "cache_read_share": 0.2857,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "9a267e059e8ee64f",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 4095,
+            "cost": 0.041376,
+            "in": 2,
+            "out": 414
+          }
+        },
+        "outcome": "",
+        "session": "893b36be-98b7-4791-9bf8-3cacc3776019",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:06:38Z",
+        "cache_read_share": 0.2413,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "08d7675b319726b4",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 5152,
+            "cost": 0.049032,
+            "in": 2,
+            "out": 374
+          }
+        },
+        "outcome": "",
+        "session": "98fb389d-6121-465a-b45a-570a33725da1",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:06:14Z",
+        "cache_read_share": 0.2365,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "41bf558b76c57bf7",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 5289,
+            "cost": 0.054868,
+            "in": 2,
+            "out": 611
+          }
+        },
+        "outcome": "",
+        "session": "b7837ea2-e3c6-4471-9565-3a9319165a56",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:06:49Z",
+        "cache_read_share": 0.2439,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "25fa831b1f7d9ce0",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 5080,
+            "cost": 0.047516,
+            "in": 2,
+            "out": 327
+          }
+        },
+        "outcome": "",
+        "session": "bfaaa102-a936-4520-ba15-fe28c65c5fdc",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:06:44Z",
+        "cache_read_share": 0.2439,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "3765014a685b2aee",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 5080,
+            "cost": 0.050636,
+            "in": 2,
+            "out": 483
+          }
+        },
+        "outcome": "",
+        "session": "dd6f2f2c-582f-4b33-845d-29f976627575",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:06:01Z",
+        "cache_read_share": 0.2377,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "556bca240e7d58d6",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 5253,
+            "cost": 0.05374,
+            "in": 2,
+            "out": 569
+          }
+        },
+        "outcome": "",
+        "session": "de3a5d36-d4c4-4204-93c1-0f838c3c99ff",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:06:32Z",
+        "cache_read_share": 0.2413,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "43a7fda3f455e662",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 5152,
+            "cost": 0.054912,
+            "in": 2,
+            "out": 668
+          }
+        },
+        "outcome": "",
+        "session": "eab37e73-9ff7-4695-acb4-80511ac29179",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:05:53Z",
+        "cache_read_share": 0.2441,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "199dfb9844df3dd8",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 5074,
+            "cost": 0.050348,
+            "in": 2,
+            "out": 471
+          }
+        },
+        "outcome": "",
+        "session": "f356b6ff-b4dd-4309-a573-06364c56abc7",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:06:22Z",
+        "cache_read_share": 0.2365,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "f7e762f6fea4a6fd",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 5289,
+            "cost": 0.056088,
+            "in": 2,
+            "out": 672
+          }
+        },
+        "outcome": "",
+        "session": "f7d31a30-58ec-433e-bcd9-9992fbecae33",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "learning/inbox/2026-12-05-1275984a-15bc-44ac-845f-2f589fb76406.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-27b48fe9-c9c5-4504-89fd-4e63efa963a5.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-2ea142e9-7f99-4d71-943f-c583220e1cb9.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-362c5d55-55e4-40ca-9a3e-7aa9b7b85127.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-6ddc2a62-5548-4702-9f73-8f6fe5ad9255.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-74f5babf-7280-4d14-8520-fbce7bd8cd27.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-893b36be-98b7-4791-9bf8-3cacc3776019.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-98fb389d-6121-465a-b45a-570a33725da1.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-b7837ea2-e3c6-4471-9565-3a9319165a56.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-bfaaa102-a936-4520-ba15-fe28c65c5fdc.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-dd6f2f2c-582f-4b33-845d-29f976627575.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-de3a5d36-d4c4-4204-93c1-0f838c3c99ff.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-eab37e73-9ff7-4695-acb4-80511ac29179.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-f356b6ff-b4dd-4309-a573-06364c56abc7.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-f7d31a30-58ec-433e-bcd9-9992fbecae33.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-trial-e15longA.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-trial-e15longB.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-trial-e3fix.jsonl",
+      "op": "MARK_INBOX"
+    }
+  ]
+}
