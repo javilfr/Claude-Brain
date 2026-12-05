@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 24532,
+  "stop_reason": "end_turn",
+  "session_id": "8ee96018-ffde-491f-9fe6-13c32a9e7658",
+  "total_cost_usd": 0.17263979999999998,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 13103,
+    "cache_read_input_tokens": 80319,
+    "output_tokens": 2586,
+    "output_tokens_details": {
+      "thinking_tokens": 253
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13103,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 544,
+        "cache_read_input_tokens": 24405,
+        "cache_creation_input_tokens": 428,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 428
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2586,
+      "cacheReadInputTokens": 80319,
+      "cacheCreationInputTokens": 13103,
+      "webSearchRequests": 0,
+      "costUSD": 0.17263979999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 253,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13103,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`pair_counts` now runs in linear time. On 200,000 integers a call takes about 0.025 seconds here, against the 2-second limit, and all 8 tests pass (`python3 -m unittest discover -s tests`).\n\n**How it works:** it keeps a count of each value seen so far. For position j, the answer is how many earlier elements equal `target - nums[j]`. It looks up that count before adding `nums[j]` itself, so an element never pairs with itself. The input list is never modified, and it uses only the standard library with the same signature.\n\n**Checks:**\n- **Same results as the old version:** on 500 random small lists (with duplicates, negatives, zeros and the half-target case), the new version gave the same answers as a slow reference written the same way as the original. Your four existing tests are unchanged.\n- **200,000-integer input:** I tried three different 200,000-integer inputs.\n  - Each full output matched an independent count.\n  - The first 3,000 positions matched the original function exactly. Each answer depends only on the elements before it, so this checks the same rule. I didn't run the original on all 200,000, because at quadratic speed it would take far too long.\n  - Each call took about 0.025 seconds.\n- **Speed test:** the new test file `tests/test_pairs_fast.py` includes a test that times a 200,000-element call in a separate process and fails if it takes 2 seconds or more.\n\n`DONE.md` lists R1 through R5 as done. Everything is committed (`d3d78cd`) on `main`, but this project folder has no remote, so the commit is only local and hasn't been pushed anywhere.",
+  "ttft_ms": 2135,
+  "type": "result",
+  "duration_ms": 26821,
+  "uuid": "d2c81502-b025-43bb-be1d-aa21010e9878",
+  "ttft_stream_ms": 1242,
+  "time_to_request_ms": 216,
+  "first_content_frame_ms": 1243,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
