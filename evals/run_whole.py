@@ -351,6 +351,48 @@ def task_sessions(task: dict) -> list[dict]:
     return raw
 
 
+def _short(value, n: int = 160) -> str:
+    text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+    return text if len(text) <= n else text[: n - 1] + "\u2026"
+
+
+def tool_trace(session_id: str | None, home: Path | None = None) -> list[dict] | None:
+    """The tool calls of one finished session, read from the CLI's own transcript
+    (~/.claude/projects/<folder>/<session_id>.jsonl): one {n, tool, input, result_chars}
+    per call, inputs clipped, so a run can show where its turns went. None when the
+    transcript is not found."""
+    if not session_id:
+        return None
+    base = Path(os.environ.get("CLAUDE_CONFIG_DIR") or (Path(home or Path.home()) / ".claude")) / "projects"
+    hits = sorted(base.glob(f"*/{session_id}.jsonl")) if base.is_dir() else []
+    if not hits:
+        return None
+    calls, by_id = [], {}
+    for line in hits[0].read_text(encoding="utf-8", errors="replace").splitlines():
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        content = (ev.get("message") or {}).get("content")
+        if not isinstance(content, list):
+            continue
+        for part in content:
+            if not isinstance(part, dict):
+                continue
+            if part.get("type") == "tool_use":
+                if part.get("id") in by_id:  # the transcript repeats a message as it streams
+                    continue
+                inp = part.get("input") or {}
+                key = inp.get("command") or inp.get("file_path") or inp.get("pattern") or inp.get("description") or inp
+                item = {"n": len(calls) + 1, "tool": part.get("name"), "input": _short(key)}
+                calls.append(item)
+                by_id[part.get("id")] = item
+            elif part.get("type") == "tool_result" and part.get("tool_use_id") in by_id:
+                body = part.get("content")
+                by_id[part["tool_use_id"]]["result_chars"] = len(body if isinstance(body, str) else json.dumps(body))
+    return calls
+
+
 def session_cfg(cfg: dict, session: dict) -> dict:
     out = dict(cfg)
     for k in ("max_turns", "max_budget_usd"):
@@ -392,6 +434,9 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
             if raw_dir is not None and result is not None:
                 suffix = f".s{i}" if len(sessions) > 1 else ""
                 c.write_json(Path(raw_dir) / f"{task['id']}.{arm}.{trial}{suffix}.json", result)
+                tools = tool_trace(result.get("session_id"))
+                if tools is not None:
+                    c.write_json(Path(raw_dir) / f"{task['id']}.{arm}.{trial}{suffix}.tools.json", tools)
             if why_infra:
                 break
 

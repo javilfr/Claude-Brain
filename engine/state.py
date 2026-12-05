@@ -279,13 +279,15 @@ def autosave(brain_root: Path | None = None, sid: str | None = None) -> list[str
     return notes
 
 
-def restore_hints(brain_root: Path | None = None) -> list[str]:
+def restore_hints(brain_root: Path | None = None, skip: set[str] | None = None) -> list[str]:
     """Lines for the start of a chat: saved work in a project beside the
     brain that its checked-out branch does not have, with the commands to
-    look at it and restore it."""
+    look at it and restore it. Projects in ``skip`` (resolved paths) already
+    got boot's continue block, which names their chat branches."""
     out = []
     for p in _work_repos(brain_root):
-        for b in chat_branches(p):
+        named = str(p.resolve()) in (skip or set())
+        for b in ([] if named else chat_branches(p)):
             ref = b.split(" ")[0]
             out.append(f"Work from an earlier chat is in {p.name} on branch {b}. "
                        f"See it with `git -C {p} log --oneline HEAD..{ref}`; bring it in with "
