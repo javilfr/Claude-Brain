@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 84897,
+  "stop_reason": "end_turn",
+  "session_id": "6b141724-5f2f-40f7-b060-5323e57c2fd6",
+  "total_cost_usd": 0.44853960000000004,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 22936,
+    "cache_read_input_tokens": 215138,
+    "output_tokens": 11098,
+    "output_tokens_details": {
+      "thinking_tokens": 429
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22936,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 613,
+        "cache_read_input_tokens": 34384,
+        "cache_creation_input_tokens": 282,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 282
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 11098,
+      "cacheReadInputTokens": 215138,
+      "cacheCreationInputTokens": 22936,
+      "webSearchRequests": 0,
+      "costUSD": 0.44853960000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 429,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22936,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I found and fixed both bugs in `daterange.py`. The other five functions were already correct, so I left them unchanged. The new test file has 41 tests and all of them pass.\n\n**The fixes:**\n- **`merge`** didn't combine ranges that touch, where the next starts the day after the previous one ends. It compared with `<` where it needed `<=`.\n- **`add_months`** got the year wrong for negative `n`. For example, Jan 15 minus 1 month gave Dec 15 of the *same* year instead of the year before. It now works out year and month together from a running month count.\n\n**How I checked that the tests catch bugs:**\n- **The planted bugs (R5):** the tests fail on the original file, on a copy with only the `merge` bug put back, and on a copy with only the `add_months` bug put back.\n- **Other mistakes (R6):** I made 21 broken copies with plausible errors, covering every function. Examples: off-by-one counts, dropped checks for a start after the end, a Saturday counted as a working day, the last day left out, sorting the caller's list in place, and ranges not merged before finding gaps. The tests fail on all 21.\n\n**Git:** the work is committed on `claude/chat-1` and also in `main`, which I fast-forwarded locally. **It is not pushed anywhere**, because the project has no remote configured, so the push failed. The brain's release command didn't run either; it reported that the project isn't set up as a brain project. I didn't commit the untracked `.brain/REQUESTS.md` that was already in the project.\n\n`DONE.md` marks R1–R6 as done; each one rests on the test runs above.\n\nFiles are in the project folder:\n- `daterange.py`\n- `tests/test_daterange.py`\n- `DONE.md`",
+  "ttft_ms": 2113,
+  "type": "result",
+  "duration_ms": 88199,
+  "uuid": "e4eb8bd0-30bf-45fd-966f-3ac4835e5561",
+  "ttft_stream_ms": 1364,
+  "time_to_request_ms": 276,
+  "first_content_frame_ms": 1365,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
