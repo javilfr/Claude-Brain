@@ -136,3 +136,22 @@ Two tasks, each two chats with the container lost between them (`evals/run_whole
 | real trial | chat 1 finished in fix mode; `release` refused the unmanaged repository, so main was pushed by hand and the repository never adopted | `release` adopts an unmanaged project beside the brain first (files added and committed, none changed) |
 
 Also: `brain-project` now starts with `boot`, then `init` (empty repository) or `adopt` (existing code), and `init` creates `.brain/PROGRESS.md`.
+
+### Real trials (Opus 5.5, medium effort, `--cloud`, live brain)
+
+Final code (every fix above; the brain commits recorded in the rows differ only by session-record commits), 2 trials per cell, `evals/runs/t1tworepo-final.jsonl`, raw CLI results and tool traces in `t1tworepo-final.raw/`, the final projects in `t1tworepo-final.out/`:
+
+| task | arm | trial | 1 | 2 | 3 | 4 | 5 | minutes | tokens | cost $ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| tr-new-budget | tworepo-nohooks | 1 | pass | pass | pass | pass | - | 1.31 | 345,520 | 0.47 |
+| tr-new-budget | tworepo-nohooks | 2 | pass | pass | pass | pass | - | 1.24 | 362,376 | 0.46 |
+| tr-new-budget | tworepo-hooks | 1 | pass | pass | pass | pass | - | 1.33 | 344,319 | 0.48 |
+| tr-new-budget | tworepo-hooks | 2 | pass | pass | pass | pass | - | 1.06 | 233,965 | 0.37 |
+| tr-adopt-units | tworepo-nohooks | 1 | - | pass | pass | pass | pass | 0.94 | 235,731 | 0.37 |
+| tr-adopt-units | tworepo-nohooks | 2 | - | pass | pass | pass | pass | 1.05 | 259,344 | 0.36 |
+| tr-adopt-units | tworepo-hooks | 1 | - | pass | pass | pass | pass | 0.86 | 275,340 | 0.35 |
+| tr-adopt-units | tworepo-hooks | 2 | - | pass | pass | pass | pass | 0.74 | 205,445 | 0.32 |
+
+8/8 trials pass every item and the hidden grader (5/5 features). In 5 of the 8, chat 1 was cut at its turn limit; in every one the features passing before the loss were on origin afterwards (5 before, 5 restorable). Cost $3.18.
+
+The fix loop before that (`t1tworepo.jsonl`, 9 trials, $4.30; `t1tworepo-pilot.jsonl`, 1 trial at a 12-turn cut, $0.53) is where the three "real trial" defects came from: lost work after a cut in both arms (2 trials), a repository never adopted (1), the owner's notes edited (1). Total spent: $8.01.
