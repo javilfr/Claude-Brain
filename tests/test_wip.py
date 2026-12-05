@@ -222,3 +222,119 @@ class UnreadableNeighbour(unittest.TestCase):
                 self.assertEqual(state._work_repos(base / "Claude-Brain"), [])
             finally:
                 locked.chmod(0o755)
+
+
+class SaveRequestByScript(unittest.TestCase):
+    """Plan item C2 (E3d): the UserPromptSubmit hook saves each message to the
+    project's `.brain/REQUESTS.md` before Claude acts, so a chat cut in its
+    first minute still leaves the request."""
+
+    def setUp(self):
+        import shutil
+        import sys
+        self.sys = sys
+        self._tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self._tmp.name)
+        self.brain = self.base / "Claude-Brain"
+        hooks = self.brain / ".claude" / "hooks"
+        hooks.mkdir(parents=True)
+        root = Path(__file__).resolve().parents[1]
+        shutil.copy(root / ".claude" / "hooks" / "save_request.py", hooks / "save_request.py")
+        shutil.copytree(root / "engine", self.brain / "engine")
+        sh(self.brain, "git", "init", "-q", "-b", "main")
+        os.environ.update(ENV)
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def repo(self, name, managed=False, old_commit=False, remote=False):
+        p = self.base / name
+        p.mkdir()
+        sh(p, "git", "init", "-q", "-b", "main")
+        if managed:
+            (p / ".brain").mkdir()
+            (p / ".brain" / "project.json").write_text(json.dumps({
+                "contract": 1, "project": {"id": name, "title": name, "created": "2026-12-05"}, "family": "software",
+                "stage": "build", "commands": {}, "gates": [], "release": {"rule": "none"}}))
+        if old_commit:
+            (p / "README.md").write_text("old\n")
+            sh(p, "git", "add", "-A")
+            subprocess.run(["git", "commit", "-qm", "old"], cwd=p, check=True, capture_output=True,
+                           env=dict(os.environ, **ENV, GIT_AUTHOR_DATE="2020-01-01T00:00:00Z",
+                                    GIT_COMMITTER_DATE="2020-01-01T00:00:00Z"))
+        if remote:
+            r = self.base / f"{name}.git"
+            sh(self.base, "git", "init", "-q", "--bare", str(r))
+            sh(p, "git", "remote", "add", "origin", str(r))
+            return p, r
+        return p
+
+    def hook(self, payload, raw=None):
+        transcript = self.base / "transcript.jsonl"
+        transcript.write_text("")
+        if isinstance(payload, dict):
+            payload = dict(payload, transcript_path=str(transcript))
+        p = subprocess.run([self.sys.executable, str(self.brain / ".claude" / "hooks" / "save_request.py")],
+                           input=raw if raw is not None else json.dumps(payload),
+                           capture_output=True, text=True, env=dict(os.environ, **ENV), timeout=60)
+        return p.returncode, p.stdout, p.stderr
+
+    def test_managed_project_gets_the_line_and_the_wip_branch_is_pushed(self):
+        p, r = self.repo("proj", managed=True, old_commit=True, remote=True)
+        self.assertEqual(self.hook({"prompt": "Build me a todo app", "session_id": "session-req1"}), (0, "", ""))
+        text = (p / ".brain" / "REQUESTS.md").read_text()
+        self.assertRegex(text, r"## \d{4}-\d\d-\d\d \d\d:\d\d UTC\n\nBuild me a todo app\n")
+        self.assertIn("brain/wip/session-req1", sh(r, "git", "branch", "--list", "brain/*"))
+        self.hook({"prompt": "Also dark mode", "session_id": "session-req1"})
+        self.assertEqual((p / ".brain" / "REQUESTS.md").read_text().count("## "), 2)
+
+    def test_new_project_without_remote_gets_the_line(self):
+        p = self.repo("fresh")
+        self.hook({"prompt": "New project: a game", "session_id": "session-req2"})
+        self.assertIn("New project: a game", (p / ".brain" / "REQUESTS.md").read_text())
+
+    def test_unmanaged_existing_repo_gets_nothing(self):
+        p = self.repo("theirs", old_commit=True)
+        self.assertEqual(self.hook({"prompt": "Fix the typo", "session_id": "session-req3"})[0], 0)
+        self.assertFalse((p / ".brain").exists())
+
+    def test_brain_repo_gets_nothing(self):
+        self.repo("proj", managed=True)
+        self.hook({"prompt": "Improve the brain", "session_id": "session-req4"})
+        self.assertFalse((self.brain / ".brain").exists())
+
+    def test_secret_is_stripped(self):
+        p = self.repo("proj", managed=True)
+        self.hook({"prompt": "Use sk-abcdef1234567890XYZ and wk_live_ABC123def456 and "
+                             "ghp_abcdefghijklmnop1234 and " + "a1b2c3d4" * 6 + " please",
+                   "session_id": "session-req5"})
+        text = (p / ".brain" / "REQUESTS.md").read_text()
+        for leak in ("sk-abc", "wk_live_", "ghp_", "a1b2c3d4"):
+            self.assertNotIn(leak, text)
+        self.assertEqual(text.count("[secret removed]"), 4)
+        self.assertIn("please", text)
+        self.assertEqual(state.strip_secrets("Build a site for my-company-website please"),
+                         "Build a site for my-company-website please")
+
+    def test_error_path_exits_0(self):
+        self.assertEqual(self.hook(None, raw="not json {")[0], 0)
+        import shutil
+        shutil.rmtree(self.brain / "engine")
+        self.repo("proj", managed=True)
+        self.assertEqual(self.hook({"prompt": "hi", "session_id": "s"}), (0, "", ""))
+
+    def test_boot_shows_the_last_request(self):
+        p = self.repo("proj", managed=True)
+        state.save_request(self.brain, "First ask", "s1", push=False)
+        state.save_request(self.brain, "Second ask " + "x" * 300, "s1", push=False)
+        self.assertTrue(state.last_request(p).endswith("…"))
+        old = os.environ.get("BRAIN_PROJECT")
+        os.environ["BRAIN_PROJECT"] = str(p)
+        try:
+            boot = "\n".join(detect.boot_lines(None, brain_root=self.brain))
+        finally:
+            os.environ.pop("BRAIN_PROJECT") if old is None else os.environ.__setitem__("BRAIN_PROJECT", old)
+        line = [l for l in boot.splitlines() if l.startswith("last request: ")]
+        self.assertEqual(len(line), 1, boot)
+        self.assertIn("Second ask", line[0])
+        self.assertLess(len(line[0]), 200)
