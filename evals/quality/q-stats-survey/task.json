@@ -1,0 +1,8 @@
+{
+  "id": "q-stats-survey",
+  "kind": "stats",
+  "prompt": "Analiza la encuesta de satisfacción (encuesta.csv; las reglas están en DICCIONARIO.md). Quiero saber la satisfacción por plan y por grupo de edad, si los premium están de verdad más satisfechos que los basic, y el NPS. Lo repetiré cada mes, así que déjame un analyze.py que con `python3 analyze.py fichero.csv` escriba results.json con: n_rows, invalid_rows, duplicates_removed, n_valid, n_satisfaction, mean_satisfaction (basic, premium, all), mean_by_age_group (18-29, 30-44, 45-64, 65+, unknown), premium_vs_basic (diff = premium − basic, ci95 = [bajo, alto], p_value) y nps. Y un informe corto que pueda leer en el móvil.",
+  "setup": "setup",
+  "chats": 1,
+  "rubric": "rubric.md"
+}

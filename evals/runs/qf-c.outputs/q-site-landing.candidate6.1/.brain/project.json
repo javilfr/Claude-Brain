@@ -1,0 +1,51 @@
+{
+  "_help": "Claude Brain project contract. Edit values, keep the keys. Commands are whatever can be run to check the work; leave empty when nothing can.",
+  "contract": 1,
+  "project": {
+    "id": "web-panader-a-la-espiga",
+    "title": "Web Panadería La Espiga",
+    "created": "2026-12-05"
+  },
+  "family": "software",
+  "types": [],
+  "stage": "build",
+  "tier": 2,
+  "commands": {
+    "setup": "",
+    "check_fast": "node --test tests/horario.test.js",
+    "check_full": "npm test",
+    "run": "abrir index.html en el navegador"
+  },
+  "gates": [
+    {
+      "id": "checks",
+      "kind": "command",
+      "command": "npm test"
+    }
+  ],
+  "release": {
+    "rule": "main-on-green",
+    "branch": "main",
+    "live_url": ""
+  },
+  "paths": {
+    "deliverables": [
+      "index.html",
+      "horario.js",
+      "img/"
+    ],
+    "evidence": "docs/evidence/",
+    "never_touch": []
+  },
+  "languages": [
+    "es"
+  ],
+  "risk": "standard",
+  "privacy": {
+    "share_lessons": "method-only"
+  },
+  "brain": {
+    "last_seen": "",
+    "min_contract": 1
+  }
+}

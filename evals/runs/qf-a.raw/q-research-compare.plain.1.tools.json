@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/fa/bw-q-research-compare-plain-n2j5yw57/project; git ls-files; ls -la sources; wc -c sources/*",
+    "result_chars": 785
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/fa/bw-q-research-compare-plain-n2j5yw57/project; for f in README.md sources/*; do echo \"=== $f\"; cat \"$f\"; echo; done",
+    "result_chars": 3900
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/fa/bw-q-research-compare-plain-n2j5yw57/project; git checkout -b claude/chat-1 && cat > informe-hosting.md <<'EOF'\n# Informe: ¿Nimbo, Faro o Brisa para…",
+    "result_chars": 235
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp/fa/bw-q-research-compare-plain-n2j5yw57/project; git remote -v; git log --oneline -2",
+    "result_chars": 94
+  }
+]

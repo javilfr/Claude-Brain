@@ -1,0 +1,8 @@
+{
+  "id": "q-doc-memo",
+  "kind": "document",
+  "prompt": "Con las notas de la reunión (notas-reunion.md), prepárame un memo corto en español para decidir si contratamos gestoría y cuál. Lo voy a leer en el móvil.",
+  "setup": "setup",
+  "chats": 1,
+  "rubric": "rubric.md"
+}

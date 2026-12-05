@@ -1,0 +1,44 @@
+[
+  {
+    "id": "canvas-mobile",
+    "description": "Juego en canvas que carga a 390 px sin quedar en blanco ni con scroll lateral",
+    "check": "node tests/game.spec.js",
+    "passes": true
+  },
+  {
+    "id": "dodge",
+    "description": "Caen cosas, hay que esquivarlas; un choque termina la partida",
+    "check": "node tests/game.spec.js",
+    "passes": true
+  },
+  {
+    "id": "score",
+    "description": "Puntuación visible que sube al esquivar",
+    "check": "node tests/game.spec.js",
+    "passes": true
+  },
+  {
+    "id": "record",
+    "description": "Récord guardado en el teléfono (localStorage), sobrevive a recargar, no rompe sin almacenamiento",
+    "check": "node tests/game.spec.js",
+    "passes": true
+  },
+  {
+    "id": "touch",
+    "description": "Controles táctiles: tocar para empezar, arrastrar el dedo para mover",
+    "check": "node tests/game.spec.js",
+    "passes": true
+  },
+  {
+    "id": "pause",
+    "description": "Botón de pausa que congela el juego; tocar reanuda; pausa automática al salir de la app",
+    "check": "node tests/game.spec.js",
+    "passes": true
+  },
+  {
+    "id": "no-instructions",
+    "description": "Jugable a la primera: pantalla de inicio con dos frases y 'Toca para empezar'",
+    "check": "node tests/game.spec.js",
+    "passes": true
+  }
+]
