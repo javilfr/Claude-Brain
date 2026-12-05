@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 6293,
+  "stop_reason": "end_turn",
+  "session_id": "5b1618d7-0627-43bd-a25e-9fafec659509",
+  "total_cost_usd": 0.0472302,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 8958,
+    "cache_read_input_tokens": 50462,
+    "output_tokens": 634,
+    "output_tokens_details": {
+      "thinking_tokens": 38
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8958,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 327,
+        "cache_read_input_tokens": 19488,
+        "cache_creation_input_tokens": 1316,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1316
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 634,
+      "cacheReadInputTokens": 50462,
+      "cacheCreationInputTokens": 8958,
+      "webSearchRequests": 0,
+      "costUSD": 0.0472302,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 38,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 8958,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't have a previous task to continue. The repo has one commit, \"Project as it stands\", and it holds only `data/orders.csv`. That file has about 50 order rows with the columns `order_id, customer, date, status, amount`. The data is messy in a few ways:\n\n- **Customer names:** the casing and trailing whitespace vary (`esme `, `Bob`).\n- **Status values:** these vary too (`paid`, `PAID`, `Paid `, `refunded`, `cancelled`).\n- **Amounts:** some are missing or `n/a`.\n- **Dates:** at least one is invalid (`2025-02-30`).\n\nThe directory name suggests a loss or statistics analysis, but that's only a guess. What should I do with this data? Some options:\n\n1. Clean it and write a normalized CSV.\n2. Compute stats, such as revenue per customer, refund and cancellation rates, and monthly totals.\n3. Something else.\n\nI haven't changed anything, and I'll wait for your answer.",
+  "ttft_ms": 1088,
+  "type": "result",
+  "duration_ms": 6601,
+  "uuid": "1dc71b87-3105-4c02-8e67-aee9f03917a4",
+  "ttft_stream_ms": 881,
+  "time_to_request_ms": 181,
+  "first_content_frame_ms": 881,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

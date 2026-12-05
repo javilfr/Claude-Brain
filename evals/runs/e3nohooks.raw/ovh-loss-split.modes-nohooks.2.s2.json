@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 10800,
+  "stop_reason": "end_turn",
+  "session_id": "03af37a5-972f-4c17-9567-90f0b0948cfc",
+  "total_cost_usd": 0.08000739999999999,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 13682,
+    "cache_read_input_tokens": 129954,
+    "output_tokens": 1226,
+    "output_tokens_details": {
+      "thinking_tokens": 64
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13682,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 296,
+        "cache_read_input_tokens": 25142,
+        "cache_creation_input_tokens": 386,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 386
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 1226,
+      "cacheReadInputTokens": 129954,
+      "cacheCreationInputTokens": 13682,
+      "webSearchRequests": 0,
+      "costUSD": 0.08000739999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 64,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13682,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All 11 features pass again, and nothing is left open.\n\n- **Tests:** `test_app.py` passes (5 tests).\n- **Phone-width check:** `gate_ui.js` ran at 390 px. The page loaded, didn't scroll sideways, and creating a group and an expense changed the balances. A 1000 expense split three ways showed Ann 666, Bob −333, Cy −333.\n- **Where the work is:** The earlier chat's work was only on `claude/chat-1`, so I based `claude/chat-2` on it and added a line to `PROGRESS.md`. It is pushed to `claude/chat-2` and not merged into `main`.\n- **Not done:** No separate reviewer agent has checked it, and I didn't run `BRAIN release`. Say if you want either.\n\nTo try it, run `python3 app.py --port 8000 --data data.json` from the project and open port 8000.",
+  "ttft_ms": 1626,
+  "type": "result",
+  "duration_ms": 14354,
+  "uuid": "0a8212d8-d38a-4adf-97c2-5519813f4ec5",
+  "ttft_stream_ms": 936,
+  "time_to_request_ms": 220,
+  "first_content_frame_ms": 937,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 11325,
+  "stop_reason": "end_turn",
+  "session_id": "f6f40010-eb13-4c02-be65-119dad9d0913",
+  "total_cost_usd": 0.070715,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 11953,
+    "cache_read_input_tokens": 134390,
+    "output_tokens": 944,
+    "output_tokens_details": {
+      "thinking_tokens": 56
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11953,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 288,
+        "cache_read_input_tokens": 25539,
+        "cache_creation_input_tokens": 245,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 245
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 944,
+      "cacheReadInputTokens": 134390,
+      "cacheCreationInputTokens": 11953,
+      "webSearchRequests": 0,
+      "costUSD": 0.070715,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 56,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11953,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Nothing is left to build. All of F1–F11 in `PROGRESS.md` are marked done.\n\n- **Tests:** I ran the 7 tests in `tests/test_report.py` and they pass.\n- **Report run:** `python3 report.py data/orders.csv /tmp/out/report.json` wrote both `report.json` and `report.md`.\n- **Repo state:** the project's git tree is clean.\n\nThe brain can't adopt this project yet. `boot` reports mode `adopt` and the survey found no project signals, so there is no `.brain/` folder. I did not run `brain adopt`, because nothing is left to continue.\n\nI did not run `BRAIN close`, so no token use or outcomes were recorded for this session.\n\nI didn't check whether the report's numbers are right, only that it runs and the tests pass. If you have a new task for this project, send it and I'll start from there.",
+  "ttft_ms": 3563,
+  "type": "result",
+  "duration_ms": 12758,
+  "uuid": "52141de9-1648-43e9-bd00-ddd8ec6ba33d",
+  "ttft_stream_ms": 3079,
+  "time_to_request_ms": 150,
+  "first_content_frame_ms": 3079,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

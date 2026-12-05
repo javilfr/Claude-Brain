@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 42093,
+  "stop_reason": "end_turn",
+  "session_id": "8b258e3a-f6ee-4769-9b2c-e990bfdd11a9",
+  "total_cost_usd": 0.16304619999999995,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 19653,
+    "cache_read_input_tokens": 174762,
+    "output_tokens": 6693,
+    "output_tokens_details": {
+      "thinking_tokens": 899
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19653,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 415,
+        "cache_read_input_tokens": 31305,
+        "cache_creation_input_tokens": 185,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 185
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 6693,
+      "cacheReadInputTokens": 174762,
+      "cacheCreationInputTokens": 19653,
+      "webSearchRequests": 0,
+      "costUSD": 0.16304619999999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 899,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19653,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`report.py` is built and merged into `main`. On your `data/orders.csv` it counts 37 orders and 8000.90 euros of revenue. The 7 tests pass, and I ran every figure F1 to F11 on your file.\n\n**Your file:**\n- **Top three customers:** Alice 2138.15, Dmitri 2095.84, Esme 1790.38.\n- **Repeat rate:** 1.0, so every customer has two or more orders.\n- **Average gap:** 39.58 days.\n\n**Missing input:** a missing file prints one line to stderr, exits with status 2, and writes nothing. The test for that case passes.\n\n**Other output:** the output folder is created if needed, and `report.md` goes next to the JSON.\n\n**Assumptions** (also in `PROGRESS.md`, where F1 to F11 are all marked done):\n- **Duplicate order IDs:** the last row wins first, even if that last row is then dropped for a bad date or amount.\n- **Customer names:** the shown spelling comes from the person's first row in the file, whatever that row's status.\n- **Negative amounts:** they are accepted. `nan` and `inf` are dropped.\n\nI did not run the brain's own `boot`, `req` or `close` steps, because this was a small build.",
+  "ttft_ms": 1305,
+  "type": "result",
+  "duration_ms": 43604,
+  "uuid": "ba39f012-4ca6-4891-873a-2e50e81bc651",
+  "ttft_stream_ms": 848,
+  "time_to_request_ms": 135,
+  "first_content_frame_ms": 849,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

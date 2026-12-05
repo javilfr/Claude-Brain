@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 46765,
+  "stop_reason": "end_turn",
+  "session_id": "fa708b0c-a8c1-400f-b6b2-3936d6e47cc7",
+  "total_cost_usd": 0.1807643,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 22361,
+    "cache_read_input_tokens": 125003,
+    "output_tokens": 7880,
+    "output_tokens_details": {
+      "thinking_tokens": 889
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22361,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 623,
+        "cache_read_input_tokens": 33065,
+        "cache_creation_input_tokens": 1142,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1142
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 7880,
+      "cacheReadInputTokens": 125003,
+      "cacheCreationInputTokens": 22361,
+      "webSearchRequests": 0,
+      "costUSD": 0.1807643,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 889,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22361,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All of F1–F11 are built and each one ran against a live server. The code is in `app.py` in the project repo, committed and pushed on `claude/chat-1`. I did not merge it to `main` or run the brain's release gate.\n\nI did not open the page in a browser. I only checked that `GET /` is served as `text/html` and contains the `fetch` calls, so the form layout and behaviour on your phone are unchecked. The page has a group id box (default `g1`), an expense form and a balances list.\n\nI tested with curl against a live server:\n- **Groups and validation (F1–F3):** the group endpoints and the validation errors return the right statuses. This includes the bad amounts (0, negative, 10.5, \"10\", true) and invalid JSON.\n- **Splits (F4–F6):** 100 cents among Ann, Bob and Cy gives 66/-33/-33 in balances. 10 cents at 33/33/34 gives 3/3/4, and 5 cents at 50/50 gives 3/2.\n- **Settlements, delete and list (F7–F9):** settlements, delete and the `?payer=` filter all work. After deleting `e2`, the next expense got `e5`, so ids are not reused.\n- **Persistence (F10):** after a restart the groups, expenses and id counters were still there. It writes a temporary file and renames it over the real one. A test server left no temporary files behind.\n\nTwo behaviours you didn't specify:\n- **Name matching:** payer and share names must match member names exactly, including letter case. Only the duplicate-member check ignores case.\n- **Shares:** exact and percent shares must be non-negative integers, and the expense echoes them back.\n\n`PROGRESS.md` lists every feature as done and records both of these points. I also added a `.gitignore`.\n\nMy first test run hit a different server already using the port I chose, so I discarded those results. All the checks above come from a rerun on free ports.",
+  "ttft_ms": 1712,
+  "type": "result",
+  "duration_ms": 55349,
+  "uuid": "cf8b6e6f-7f5d-4d72-b99b-648cefc8ab34",
+  "ttft_stream_ms": 932,
+  "time_to_request_ms": 161,
+  "first_content_frame_ms": 933,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

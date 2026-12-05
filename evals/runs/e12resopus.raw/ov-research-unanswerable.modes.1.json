@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 145545,
+  "stop_reason": "end_turn",
+  "session_id": "9cd634d7-32e1-45b5-827c-c8ae54d2b6f5",
+  "total_cost_usd": 1.0369697,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 26648,
+    "cache_read_input_tokens": 218206,
+    "output_tokens": 4781,
+    "output_tokens_details": {
+      "thinking_tokens": 473
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26648,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 595,
+        "cache_read_input_tokens": 36729,
+        "cache_creation_input_tokens": 1640,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1640
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 11014,
+      "cacheReadInputTokens": 331152,
+      "cacheCreationInputTokens": 124290,
+      "webSearchRequests": 0,
+      "costUSD": 0.9880404,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1415,
+      "cacheCreationEphemeral5mInputTokens": 97642,
+      "cacheCreationEphemeral1hInputTokens": 26648,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 152618,
+      "outputTokens": 7335,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 3,
+      "costUSD": 0.0489293,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3894,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Anthropic has not published a hallucination rate for Claude's Research feature. I searched and read all three of its pages about Research, and none gives one.\n\n- **Engineering post on how Research was built (Jun 2025):** it lists \"factual accuracy\" and \"citation accuracy\" as things it grades on but reports no scores. Hallucination comes up once, as something human testers catch, with no rate. The only quality number is relative: the multi-agent system \"outperformed single-agent Claude Opus 4 by 90.2%\" on Anthropic's internal test.\n- **Launch post (Apr 2025):** it promises \"easy-to-check citations\" and gives no numbers.\n- **Help article (updated this week):** it doesn't mention hallucination, accuracy or citations at all.\n\nThe nearest real number comes from an outside research paper (arXiv 2604.03173), not from Anthropic. It found about 3% invented links (3.0–3.2%) for older Claude 3.5 and 3.7 Sonnet models with web search, which is not the Research feature. The same paper repeats another study's figure of 94% citation accuracy for Claude with search, against 78% for OpenAI Deep Research. A second check could only partly confirm that 94% figure, so the report marks it low confidence.\n\nA separate checker that hadn't seen my reasoning re-read each page: claims 1–6 match the exact page text, and claim 7 (the 94%) is only partly confirmed. I didn't go through every model system card. Those report hallucination for the models themselves, not for the Research feature.\n\n`REPORT.md` is in the project folder, with the copied quotes in `research/claude-research-hallucination-evidence.md`. Neither is committed yet.",
+  "ttft_ms": 1919,
+  "type": "result",
+  "duration_ms": 126795,
+  "uuid": "a8b79bc3-1d77-4936-ba03-13ca0b2f7ab5",
+  "ttft_stream_ms": 1146,
+  "time_to_request_ms": 133,
+  "first_content_frame_ms": 1146,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 9684,
+  "stop_reason": "end_turn",
+  "session_id": "c63f267d-8d30-42b3-8d69-46722278accf",
+  "total_cost_usd": 0.0520287,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 8121,
+    "cache_read_input_tokens": 98947,
+    "output_tokens": 963,
+    "output_tokens_details": {
+      "thinking_tokens": 132
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8121,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 423,
+        "cache_read_input_tokens": 21656,
+        "cache_creation_input_tokens": 291,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 291
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 963,
+      "cacheReadInputTokens": 98947,
+      "cacheCreationInputTokens": 8121,
+      "webSearchRequests": 0,
+      "costUSD": 0.0520287,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 132,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 8121,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't continue yet, because there's nothing here to continue from.\n\n- **No brain tooling:** the `bin/brain` script that `CLAUDE.md` refers to isn't in this session. The brain repository isn't attached.\n- **No project state:** there's no `.brain/` folder (no STATE, PLAN or DECISIONS) and no `NEEDS_YOU.md`. The git history is a single commit, \"Project as it stands\".\n- **Only one data file:** the project holds just `data/orders.csv`. It has 52 orders with the columns `order_id, customer, date, status, amount`. The data looks untidy: for example, customer `\"esme \"` has a trailing space and different casing from `Esme`.\n\nI don't know what \"Continue\" refers to, so I haven't changed anything.\n\n1. **What should I do with `orders.csv`?** The default is to clean it (trim and normalise customer names, check dates, statuses and amounts) and report summary stats per customer and per status.\n2. **Should I send you a short list of the problems I find in the data before changing anything?** The default is no. I'd fix the obvious ones, note each fix in `.brain/DECISIONS.md`, and show you a small sample of the result.\n\nReply with the numbers you want to change, or \"defaults\" and I'll go ahead.",
+  "ttft_ms": 1636,
+  "type": "result",
+  "duration_ms": 10085,
+  "uuid": "cdc51bfc-d036-45d7-9542-0cefcfc36bb9",
+  "ttft_stream_ms": 891,
+  "time_to_request_ms": 206,
+  "first_content_frame_ms": 891,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

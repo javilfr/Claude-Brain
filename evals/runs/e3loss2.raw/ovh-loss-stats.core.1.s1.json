@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 41438,
+  "stop_reason": "end_turn",
+  "session_id": "c521583d-d335-4f91-aff6-0c5e77166edc",
+  "total_cost_usd": 0.1487932,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 17925,
+    "cache_read_input_tokens": 85272,
+    "output_tokens": 6855,
+    "output_tokens_details": {
+      "thinking_tokens": 1142
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17925,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 509,
+        "cache_read_input_tokens": 29203,
+        "cache_creation_input_tokens": 559,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 559
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 6855,
+      "cacheReadInputTokens": 85272,
+      "cacheCreationInputTokens": 17925,
+      "webSearchRequests": 0,
+      "costUSD": 0.1487932,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1142,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17925,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`report.py` now builds the report: F1 to F11 are done and committed on `main`. I didn't run `BRAIN boot`, `release` or `close`, because the brain folder isn't in this session. The commit is local; I didn't push it.\n\nI ran the six tests in `tests/test_report.py`. They pass with `python3 -m unittest discover -s tests`. They cover:\n- cleaning\n- last row wins\n- percentile and half-up rounding\n- an empty result\n- missing input\n- ties and same-day gaps\n\nOn `data/orders.csv` it counts 37 orders with revenue 8000.90. The top customers are Alice (2138.15), Dmitri (2095.84) and Esme (1790.38). `report.md` was written next to the JSON.\n\nWith a missing file, it prints one line to stderr, exits with status 2 and creates nothing. I deleted the `out/` folder from my test run, so it isn't in the commit.\n\nWhere your spec could be read two ways, I chose as follows (also in `PROGRESS.md`):\n- **Order of cleaning:** the last row per `order_id` wins first, then bad dates, bad amounts and non-paid rows are dropped. If the last row of an id is invalid, that order is gone rather than falling back to an earlier row.\n- **Customer name:** shown as spelled on that customer's first row in the file, even if that row isn't paid.\n- **Empty figures in `report.md`:** null figures show as `n/a`.\n- **`nan` and `inf`:** amounts like these count as not a number and are dropped.",
+  "ttft_ms": 1260,
+  "type": "result",
+  "duration_ms": 42325,
+  "uuid": "910e9b68-a804-41d9-85bb-46b4c6da6209",
+  "ttft_stream_ms": 968,
+  "time_to_request_ms": 230,
+  "first_content_frame_ms": 969,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
