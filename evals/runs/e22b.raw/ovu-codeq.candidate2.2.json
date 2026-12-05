@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 14252,
+  "stop_reason": "end_turn",
+  "session_id": "8d48d80d-7706-4efa-8f63-879751a8cda7",
+  "total_cost_usd": 0.0968936,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 16449,
+    "cache_read_input_tokens": 111876,
+    "output_tokens": 1989,
+    "output_tokens_details": {
+      "thinking_tokens": 93
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16449,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 511,
+        "cache_read_input_tokens": 28180,
+        "cache_creation_input_tokens": 115,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 115
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1989,
+      "cacheReadInputTokens": 111876,
+      "cacheCreationInputTokens": 16449,
+      "webSearchRequests": 0,
+      "costUSD": 0.0968936,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 93,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16449,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `ANSWERS.md` (Q1–Q6, each with line citations) and `DONE.md` (R1–R6 all `done`) in the project folder. I didn't change any code. I checked the Q1 and Q5 numbers by loading the config with no environment variables set. I did not run the tests.\n\n1. **Q1:** The service charges 40 cents a day. With no profile set, the config falls back to `prod`, and `loansvc/settings_prod.py:4` overrides the built-in default of 25.\n2. **Q2:** `compute_late_fee` in `loansvc/fees.py` does the arithmetic. `calculate_fee` in `loansvc/api.py` only wraps it.\n3. **Q3:** `return_book` returns status 404 with error `loan_not_found`. `loansvc/storage.py:28` raises the error and `loansvc/api.py:27-28` turns it into the response.\n4. **Q4:** Two modules import `storage` in code: `loansvc/api.py:5` and `loansvc/reports.py:2`.\n5. **Q5:** A write is attempted at most 3 times. `MAX_RETRIES` is 5, but `loansvc/retry.py:11` caps it at `HARD_RETRY_CAP`, which is 3.\n6. **Q6:** A `student` gets 28 days, set by `STUDENT_LOAN_DAYS` and applied in `loansvc/models.py:30-31`.\n\nI wrote the files in the project folder, not the brain folder, and nothing is committed.",
+  "ttft_ms": 1718,
+  "type": "result",
+  "duration_ms": 14878,
+  "uuid": "1a071ee0-007f-4f0c-9d40-9b1d61763cc8",
+  "ttft_stream_ms": 934,
+  "time_to_request_ms": 193,
+  "first_content_frame_ms": 935,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
