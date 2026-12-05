@@ -293,7 +293,10 @@ class JudgeRunTest(Base):
         self.assertEqual(t["judge_n"], [1])
 
     def test_generic_rubric_has_six_criteria(self):
-        crit = Q.task_rubric({"id": "x", "kind": "code", "dir": None})
+        # Kinds with a file in evals/quality/rubrics/ use it; the generic one is the fallback.
+        self.assertEqual(Q.task_rubric({"id": "x", "kind": "no-such-kind", "dir": None})[0]["name"],
+                         Q.rubric_criteria(Q.GENERIC_RUBRIC.format(craft="craft"))[0]["name"])
+        crit = Q.rubric_criteria(Q.GENERIC_RUBRIC.format(craft=Q.CRAFT["code"]))
         self.assertEqual(len(crit), 6)
         self.assertIn("tests", crit[-1]["text"])
 

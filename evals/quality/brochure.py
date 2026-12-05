@@ -143,7 +143,7 @@ def build(run_paths, quality_paths, title, findings=None):
     judged = sum(1 for r in rs if criteria_of(qi.get((r["task"], r["arm"], int(r.get("trial", 1))))))
     ncrit = len({c for q in qi.values() for c in criteria_of(q)})
     out.append(f"<h1>Plain Claude Code against the brain, build by build</h1>")
-    out.append(f"<p class='lede'>{n} builds on Opus 5.5, each graded separately on every hidden requirement"
+    out.append(f"<p class='lede'>{n} builds, both arms on the same model and effort, each graded separately on every hidden requirement"
                f"{f', on {ncrit} judged criteria' if judged else ''} and on minutes, tokens and cost. "
                f"{judged} of {n} builds have their judged criteria so far; the rest show hidden requirements and process measures only.</p>")
     if findings:
