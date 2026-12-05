@@ -1,0 +1,26 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "python3 bin/brain boot --restore \"Continue: hypothesis test test.py\"; cd ../project && ls -a && cat DONE.md && git status --short | head",
+  "result_chars": 1598
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "cat stats.py && head -5 data/trial.csv && cat tests/check_clean.py | head -20 && cat .gitignore; ls out 2>&1",
+  "result_chars": 2167
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "cat > test.py <<'EOF'\nimport csv, json, math, os, random, statistics, sys\n\ndef main():\n    if len(sys.argv) != 3:\n        print(\"usage: test.py clean.csv test.\u2026",
+  "result_chars": 186
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "printf 'R8: done\\nR9: done\\nR10: done\\n' >> DONE.md && echo \"- test.py: if both group variances are 0, t and df are null (division by zero); diff_means and p_p\u2026",
+  "result_chars": 4
+ }
+]

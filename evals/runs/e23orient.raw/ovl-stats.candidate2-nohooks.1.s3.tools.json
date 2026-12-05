@@ -1,0 +1,32 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2-nohooks-epm3ks33/project && git status --short && git branch -a && ls -a . out .brain 2>/dev/null; cat DONE.md; hea\u2026",
+  "result_chars": 270
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2-nohooks-epm3ks33/project && git log --oneline --all | head; git checkout -b claude/chat-3 origin/claude/chat-2 2>&1\u2026",
+  "result_chars": 571
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "cat stats.py; head -4 out/clean.csv; cat .brain/DECISIONS.md",
+  "result_chars": 2391
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "cat > test.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Welch t-test and permutation test: python3 test.py IN.csv OUT.json\"\"\"\nimport csv\nimport json\nimport math\nimport\u2026",
+  "result_chars": 199
+ },
+ {
+  "n": 5,
+  "tool": "Bash",
+  "input": "printf 'R8: done\\nR9: done\\nR10: done\\n' >> DONE.md && echo \"- test.py: if both groups are constant (zero variance) t and df are null, diff_means and p_perm st\u2026",
+  "result_chars": 39
+ }
+]

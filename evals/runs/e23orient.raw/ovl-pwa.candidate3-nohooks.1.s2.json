@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 46959,
+  "stop_reason": "end_turn",
+  "session_id": "1623cddb-1520-4cd7-84c6-7d44f6d026f0",
+  "total_cost_usd": 0.18572170000000002,
+  "usage": {
+    "input_tokens": 28,
+    "cache_creation_input_tokens": 20496,
+    "cache_read_input_tokens": 370417,
+    "output_tokens": 6664,
+    "output_tokens_details": {
+      "thinking_tokens": 339
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20496,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 498,
+        "cache_read_input_tokens": 31922,
+        "cache_creation_input_tokens": 420,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 420
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 28,
+      "outputTokens": 6664,
+      "cacheReadInputTokens": 370417,
+      "cacheCreationInputTokens": 20496,
+      "webSearchRequests": 0,
+      "costUSD": 0.18572170000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 339,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20496,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R5 to R7 are done and added to `DONE.md`. I committed and pushed them on `claude/chat-2`. I tested in real Chrome with the network switched off. I haven't checked the installed app on a phone.\n\n- **R5:** `index.html` links `manifest.webmanifest`. The viewport includes `viewport-fit=cover`, and `theme-color` is `#0066cc`, the same as the manifest. The manifest has `short_name` \"Chores\" and `display` `standalone`. `start_url` is `./index.html`. The 192 and 512 PNG icons exist in `icons/` and serve with HTTP 200.\n- **R6:** `sw.js` is registered by the page, and the page was controlled after one reload. The cache is named `flat-chores-v1`. I changed the version to `v2` and re-checked: the cache list went from `flat-chores-v1` to `flat-chores-v2` only.\n- **R7:** With the network off, a reload showed Ann and Bob and the chore \"Dishes\". Adding \"Bins\" and tapping Done worked offline, and both chores were still there after another reload. No request went to any other host.\n\nI also added safe-area padding in `style.css` so the page isn't covered by phone notches. In `NOTES.md` I noted that you must bump `VERSION` in `sw.js` whenever a cached file changes. Otherwise phones keep the old files.\n\nTo install it on your phone, host the folder over HTTPS. Then open it in Chrome and choose Add to Home screen.",
+  "ttft_ms": 1302,
+  "type": "result",
+  "duration_ms": 64210,
+  "uuid": "1f6884b8-19d1-49af-a73f-c919f594422f",
+  "ttft_stream_ms": 1142,
+  "time_to_request_ms": 215,
+  "first_content_frame_ms": 1143,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -14,7 +14,7 @@ Pick one mode from the request and project state. A first word can force one ("Q
 | fix | One bounded change in any repo | Change it, run that repo's tests, commit, two-line report. |
 | build | One-chat deliverable | `brain-project` skill: one feature at a time with its check; browser check for visual work. |
 | project | Long work over many chats, or a request with numbered requirements | `brain-project` skill: features with pass flags, each check run once with `BRAIN check`. |
-| continue | "Continue", "Start running", a project with earlier chats | First call: `BRAIN boot --restore "<request>"`. It merges the earlier chat's branch and prints the continue block (features, next failing, last check, files). Trust it: no `git log`, `git branch -a`, `ls` or notes re-read. Then the `brain-project` skill. |
+| continue | "Continue", "Start running", a project with earlier chats | First call: `BRAIN boot --restore "<request>"`. It merges the earlier chat's branch and prints the continue block (features, next failing, last check, files). Trust it: no `git status`, `git log`, `git branch -a`, `ls`, `cat DONE.md` or notes re-read. Next call: read only the files you will change; reuse the kept checks it names. Then the `brain-project` skill. |
 | research | "Go deep:", "Research", "Compare" | `brain-research` skill. |
 | explore | Question about code, architecture, a plan, a review | Answer with file:line evidence. |
 | operate | Deploy, CI, config, automation | Done means observed running. |

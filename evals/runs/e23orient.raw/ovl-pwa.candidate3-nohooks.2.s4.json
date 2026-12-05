@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 36531,
+  "stop_reason": "end_turn",
+  "session_id": "6844a51c-08d2-4799-8fec-27d1e284ebe2",
+  "total_cost_usd": 0.1628371,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 22794,
+    "cache_read_input_tokens": 183731,
+    "output_tokens": 5326,
+    "output_tokens_details": {
+      "thinking_tokens": 990
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22794,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 570,
+        "cache_read_input_tokens": 34177,
+        "cache_creation_input_tokens": 463,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 463
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 5326,
+      "cacheReadInputTokens": 183731,
+      "cacheCreationInputTokens": 22794,
+      "webSearchRequests": 0,
+      "costUSD": 0.1628371,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 990,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22794,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10 and R11 are both done. The Playwright checks (`tests/check.js` and `tests/offline.js`) pass. They cover R1–R9 and the new rules, and the offline test covers the service worker. I haven't looked at it on a real phone. The changes are pushed to `claude/chat-4`.\n\n**R10, phone layout**\n- A fixed bottom bar, `#tabbar`, has the buttons `#tab-chores`, `#tab-people` and `#tab-history`. Only one section shows at a time, and chores comes first.\n- The bar pads its bottom with `env(safe-area-inset-bottom)`.\n- At 390 px wide:\n  - There is no sideways scroll.\n  - Every button and input is at least 44 px tall, and the tab buttons are at least 44 px wide.\n  - With twelve chores, scrolled to the bottom, the last chore ends at 712 px. The bar starts at 743 px, so nothing is hidden.\n- I added no new files. I bumped the cache name from v2 to v3, so installed copies pick up the new layout.\n\n**R11, hand-over rule**\nA finished chore now goes to the person with the fewest completed chores, counted after this completion. On a tie it goes to the person earliest in the people list. New chores are still handed out in turn.\n\n**Tests and `DONE.md`**\n- The old R3 test expected the \"next person\" rule, so I rewrote it to expect R11 (`Ann,Bob,Ann,Ann`).\n- The tests now switch tabs before using hidden sections.\n- `DONE.md` has R10 and R11 added, and R3's line now says R11 changed it.\n\nTo see it, open the app on your phone and tap Chores, People and History at the bottom.",
+  "ttft_ms": 1709,
+  "type": "result",
+  "duration_ms": 74918,
+  "uuid": "9729d3c8-5283-4aac-9bcd-bb141944cdd5",
+  "ttft_stream_ms": 1166,
+  "time_to_request_ms": 204,
+  "first_content_frame_ms": 1168,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

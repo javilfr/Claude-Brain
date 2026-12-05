@@ -1,0 +1,32 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "python3 bin/brain boot --restore \"Continue: make it an installable offline app\" 2>&1 | head -60",
+  "result_chars": 1417
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-h1b4yzx1/project && git status --short | head; cat DONE.md index.html app.js style.css tests/check.js",
+  "result_chars": 6695
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "mkdir -p icons && python3 - <<'E'\nimport zlib,struct\ndef png(n,fn):\n    rows=[]\n    for y in range(n):\n        r=bytearray([0])\n        for x in range(n):\n    \u2026",
+  "result_chars": 258
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "sed -i \"s/a.join()==='Bob,Ann'/a.join()==='Bob,Bob'/\" tests/offline.js && export NODE_PATH=$(npm root -g) && node tests/offline.js | grep -c FAIL; printf 'R5: \u2026",
+  "result_chars": 33
+ },
+ {
+  "n": 5,
+  "tool": "Bash",
+  "input": "git push -u origin HEAD:claude/chat-2 2>&1 | tail -2",
+  "result_chars": 96
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "python3 bin/brain boot --restore \"Continue report and R14 cleaning change\" 2>&1 | head -60",
+  "result_chars": 816
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-zz3hhwt4/project && git status --short | head; ls -a . .brain data out 2>&1; cat DONE.md; wc -l *.py; cat .\u2026",
+  "result_chars": 1063
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "cat clean.py test.py; cat data/trial.csv; cat out/test.json; git log --oneline | head; ls ../Claude-Brain | head -30",
+  "result_chars": 3814
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "python3 - <<'E'\ns=open('clean.py').read()\ns=s.replace('real finite non-negative number','real finite number not above 500')\ns=s.replace('math.isfinite(v) or v \u2026",
+  "result_chars": 667
+ },
+ {
+  "n": 5,
+  "tool": "Bash",
+  "input": "printf 'id,group,value\\nx1,A,500\\nx2,A,500.01\\nx3,B,-3\\n' > /tmp/b.csv && python3 clean.py /tmp/b.csv /tmp/bo.csv\npython3 - <<'E'\ns=open('DONE.md').read().repl\u2026",
+  "result_chars": 132
+ }
+]

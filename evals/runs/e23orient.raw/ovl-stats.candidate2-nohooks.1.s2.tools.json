@@ -1,0 +1,32 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2-nohooks-epm3ks33/project && git status --short | head; git branch -a; ls -la; cat DONE.md; ls .brain out 2>&1 | hea\u2026",
+  "result_chars": 982
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "git log --oneline HEAD..origin/claude/chat-1 && git checkout -b claude/chat-2 && git merge origin/claude/chat-1 2>&1 | tail -5; ls -la; cat DONE.md; ls data ou\u2026",
+  "result_chars": 762
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "cat .brain/DECISIONS.md; cat clean.py; cut -d, -f2 out/clean.csv | sort | uniq -c",
+  "result_chars": 2664
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "cat > stats.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Descriptive statistics per group: python3 stats.py IN.csv OUT.json\"\"\"\nimport csv\nimport json\nimport os\nimport \u2026",
+  "result_chars": 644
+ },
+ {
+  "n": 5,
+  "tool": "Bash",
+  "input": "sort -t, -k3 -n out/clean.csv | tail -2\nprintf 'R5: done\\nR6: done\\nR7: done\\n' >> DONE.md\necho '- stats.py always reports groups A and B (empty one gets the R\u2026",
+  "result_chars": 147
+ }
+]
