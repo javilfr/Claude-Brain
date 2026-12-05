@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hábitos">
+<title>Hábitos</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Mis hábitos</h1>
+  <p id="today" class="muted"></p>
+</header>
+<main>
+  <form id="add">
+    <input id="name" maxlength="60" placeholder="Nuevo hábito (p. ej. Leer 20 min)" autocomplete="off" aria-label="Nombre del hábito">
+    <button type="submit">Añadir</button>
+  </form>
+  <p id="empty" class="muted" hidden>Aún no tienes hábitos. Añade el primero arriba.</p>
+  <ul id="list"></ul>
+  <details id="backup">
+    <summary>Copia de seguridad</summary>
+    <p class="muted">Los datos se guardan solo en este teléfono. Exporta una copia de vez en cuando.</p>
+    <div class="row">
+      <button type="button" id="export">Exportar</button>
+      <label class="btn">Importar<input type="file" id="import" accept="application/json,.json" hidden></label>
+    </div>
+  </details>
+</main>
+<template id="tpl">
+  <li class="habit">
+    <div class="top">
+      <span class="hname"></span>
+      <button type="button" class="del" aria-label="Borrar hábito">✕</button>
+    </div>
+    <div class="days"></div>
+    <div class="stats">
+      <span>🔥 Racha actual: <b class="cur">0</b></span>
+      <span>🏆 Mejor racha: <b class="best">0</b></span>
+    </div>
+  </li>
+</template>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

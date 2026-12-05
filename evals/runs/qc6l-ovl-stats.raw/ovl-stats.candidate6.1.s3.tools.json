@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/lovl-stats/bw-ovl-stats-candidate6-szgmquo5/project && python3 ../Claude-Brain/bin/brain boot --restore \"Continue: hypothesis test test.py R8-R10\" 2>&1…",
+    "result_chars": 1591
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git status --short; git diff HEAD origin/brain/wip/0-4bf9-84ee-4c12c04f6ea5 --stat; cat .brain/DECISIONS.md 2>/dev/null | tail -20; cat DONE.md; cat stats.py; …",
+    "result_chars": 6864
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "ls -a .brain; cat .brain/*.json 2>/dev/null | head -30; cat .gitignore; grep -rn \"unittest\\|pytest\" .brain/*.md 2>/dev/null | head",
+    "result_chars": 51
+  },
+  {
+    "n": 4,
+    "tool": "Write",
+    "input": "/tmp/lovl-stats/bw-ovl-stats-candidate6-szgmquo5/project/test.py",
+    "result_chars": 160
+  },
+  {
+    "n": 5,
+    "tool": "Write",
+    "input": "/tmp/lovl-stats/bw-ovl-stats-candidate6-szgmquo5/project/tests/test_hypothesis.py",
+    "result_chars": 177
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "python3 -m unittest discover -s tests -v 2>&1 | tail -8 && python3 clean.py data/trial.csv out/clean.csv && python3 test.py out/clean.csv out/test.json && cat …",
+    "result_chars": 480
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "sed -i 's/  # -3.6596/  # -5\\/sqrt(2)/; s/out\\[\"t\"\\], -3.6596)/out[\"t\"], -3.5355)/' tests/test_hypothesis.py && python3 -m unittest discover -s tests 2>&1 | ta…",
+    "result_chars": 168
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "git add -A && git commit -qm \"Add test.py: Welch t-test and permutation test (R8-R10)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && python3 ../C…",
+    "result_chars": 92
+  }
+]

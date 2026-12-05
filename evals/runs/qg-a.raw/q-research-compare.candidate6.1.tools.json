@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-research\", \"args\": \"Compara Nimbo, Faro y Brisa para alojar la web de mi negocio; páginas en sources/. 50.000 visitas/mes, páginas ~1,2 MB, fo…",
+    "result_chars": 31
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/ga/bw-q-research-compare-candidate6-g84mep9j/project && git status -sb | head -3; find . -path ./.git -prune -o -type f -print | head -50; cat /tmp/ga/…",
+    "result_chars": 888
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "for f in README.md sources/*; do echo \"=== $f\"; cat -n \"$f\"; done; ls .brain research 2>&1",
+    "result_chars": 4534
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "python3 -c \"\ngb=50000*1.2/1000;print('GB',gb)\nfor p in [1,1.5,2,3]: print(p, gb*p)\nprint('brisa downtime h', (1-0.9993)*8760)\nprint('brisa plus monthly via ann…",
+    "result_chars": 221
+  },
+  {
+    "n": 5,
+    "tool": "Write",
+    "input": "/tmp/ga/bw-q-research-compare-candidate6-g84mep9j/project/research/hosting-web-negocio.md",
+    "result_chars": 185
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "git add research && git commit -qm \"Informe: comparativa de hosting Nimbo, Faro y Brisa\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && python3 /t…",
+    "result_chars": 92
+  }
+]

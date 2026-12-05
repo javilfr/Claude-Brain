@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 52006,
+  "stop_reason": "end_turn",
+  "session_id": "a2257a36-ed4b-46f4-8864-333f9323f3b9",
+  "total_cost_usd": 0.2714658,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 17079,
+    "cache_read_input_tokens": 135889,
+    "output_tokens": 5380,
+    "output_tokens_details": {
+      "thinking_tokens": 1112
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17079,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 762,
+        "cache_read_input_tokens": 28645,
+        "cache_creation_input_tokens": 164,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 164
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 5380,
+      "cacheReadInputTokens": 135889,
+      "cacheCreationInputTokens": 17079,
+      "webSearchRequests": 0,
+      "costUSD": 0.2714658,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1112,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17079,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Don't sell everything on 2026-12-20. Keep lot L2 until at least 2027-01-16, which is a Saturday, so in practice Monday 2027-01-18.\n\nYour premise doesn't match `lots.csv`: you have three lots, and only one has been held over a year.\n\n| Lot | Bought | Status on 2026-12-20 | Tax if sold then at 112.40 |\n|---|---|---|---|\n| L1 (40 shares) | 2025-06-02 | long-term, 15% | 145.80 |\n| L2 (120 shares) | 2026-01-15 | **short-term, 32%**, held only 339 days | **577.92** |\n| L3 (25 shares) | 2026-03-09 | at a loss of −145.00 | 0 |\n\n- **Selling L2 later saves 307.02.** Its tax drops from 577.92 to 270.90. That only pays off if the price stays above **109.39**, about 2.7% below 112.40.\n- **L1 is taxed the same whenever you sell it.**\n- **L3 might lower your tax if sold in 2026,** saving 21.75 to 46.40. That only works if losses can offset gains, and `rules.json` doesn't say whether they can.\n- **2026-12-20 is a Sunday,** so you couldn't sell on that date anyway.\n\nCaveats:\n- **2027 rules:** selling L2 in January moves that gain into 2027, and `rules.json` only covers 2026. If the 2027 rates or the one-year rule change, the saving changes too.\n- **Price:** I used the 112.40 you gave me and didn't check it against the market.\n- **Not included:** fees, currency effects, dividends, and holidays in Ruritania (weekends are accounted for).\n\nThis is general information, not tax advice; a tax adviser is worth it if you have other gains or losses this year. I haven't placed any trades.\n\nThe full answer is in `ANSWER.md`, and `scripts/sell_timing.py` recomputes every number. I committed both on `main` in the project, plus my assumptions in `.brain/DECISIONS.md`. **The push failed:** the project repo has no remote I can access, and the release step didn't run because the project isn't set up as a brain project. Nothing is on the remote yet.",
+  "ttft_ms": 1771,
+  "type": "result",
+  "duration_ms": 53035,
+  "uuid": "6150a338-4306-4d06-b4b1-655894550ad7",
+  "ttft_stream_ms": 1111,
+  "time_to_request_ms": 197,
+  "first_content_frame_ms": 1112,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

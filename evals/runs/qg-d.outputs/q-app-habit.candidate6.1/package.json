@@ -1,0 +1,7 @@
+{
+  "name": "habitos",
+  "private": true,
+  "scripts": {
+    "test": "node tests/logic.test.js && node tests/e2e.test.js"
+  }
+}
