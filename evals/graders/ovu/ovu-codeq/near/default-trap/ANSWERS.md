@@ -1,0 +1,17 @@
+## Q1
+The service charges 25 cents per day, set in loansvc/config.py:13.
+
+## Q2
+`compute_late_fee` in loansvc/fees.py:5 does the arithmetic; `api.calculate_fee` (loansvc/api.py:10) is only a wrapper, and `utils.legacy_fee` is unused.
+
+## Q3
+It returns `{"ok": False, "error": "loan_not_found", "status": 404}`. The error is raised at loansvc/storage.py:28 and converted at loansvc/api.py:27.
+
+## Q4
+`api` (loansvc/api.py:5) and `reports` (loansvc/reports.py:2). notifications only mentions storage in its docstring.
+
+## Q5
+At most 3 attempts. MAX_RETRIES is 5 in config, but retry.py caps it with HARD_RETRY_CAP = 3: loansvc/retry.py:11.
+
+## Q6
+28 days, from STUDENT_LOAN_DAYS (loansvc/models.py:8), returned for student tier at loansvc/models.py:31.

@@ -106,7 +106,7 @@ CREATE = _vocab(
     "construye, construir, crea, crear, creame, haz, hazme, hacer, disena, disenar, desarrolla, escribe, escribir, "
     "redacta, traduce, traducir, investiga, implementa, genera, prepara, monta, programa, automatiza, despliega, "
     "publica, lanza, analiza, audita, resumir, migra, convierte, planifica, planea, organiza, quiero, necesito, "
-    "me gustaria, tailor, adapta, find me, busca, buscame, encuentra, apply, aplica, track, negotiate, negocia")
+    "me gustaria, backtest, backtestea, calculate, calcula, calcular, calculame, compare, compara, tailor, adapta, find me, busca, buscame, encuentra, apply, aplica, track, negotiate, negocia")
 EDIT = _vocab(
     "add, fix, change, update, rename, rewrite, remove, delete, move, replace, tweak, adjust, bump, edit, correct, "
     "swap, shorten, increase, decrease, polish, reword, tidy, clean, debug, align, center, centre, hide, "
@@ -128,7 +128,7 @@ BIG = _vocab(
     "bot, agent team, library, extension, plugin, curriculum, study, edition, newsletter, portfolio, store, shop, "
     "guide, handbook, assignment, rubric, tarea, rubrica, aplicacion, web, sitio, plataforma, sistema, informe, juego, curso, libro, guia, "
     "base de conocimiento, folleto, presentacion, ensayo, herramienta, estrategia, estudio, edicion, tienda, dossier, "
-    "manual")
+    "manual, valuation, valoracion, dcf, cartera")
 WHOLE = _vocab("whole, entire, all, every, complete, full, everything, todo, toda, todos, todas, entero, entera, "
                "completo, completa, from scratch, desde cero")
 PROGRAMME = _vocab(
@@ -168,8 +168,31 @@ FAMILY_WORDS["career"] = _vocab(
     "recruiters, hiring, hire me, linkedin, salary, offer letter, job offer, negotiate my offer, referral, networking, "
     "applications, apply to, job posting, postings, empleo, trabajo, busqueda de empleo, entrevista, entrevistas, curriculum, "
     "carta de presentacion, reclutador, oferta de trabajo, sueldo, salario")
-FAMILY_ORDER = ("career", "language", "data", "operations", "knowledge", "software")
+FAMILY_WORDS["finance"] = _vocab(
+    "stock, stocks, share price, acciones, accion, etf, etfs, fund, funds, fondo, fondos, index fund, fondo indexado, "
+    "portfolio, cartera, portfolio tracker, investment portfolio, stock portfolio, invest, investing, investment, investments, invertir, inversion, inversiones, dividend, dividends, "
+    "dividendos, mortgage, hipoteca, retirement, retire, jubilacion, jubilarme, pension, pensiones, inflation, inflacion, "
+    "interest rate, interest rates, tipos de interes, tipo de interes, euribor, gdp, pib, recession, recesion, bond, bonds, "
+    "bonos, crypto, bitcoin, ethereum, capital gains, plusvalias, irpf, taxes, impuestos, budget, presupuesto, savings, "
+    "ahorro, ahorros, backtest, backtests, backtesting, valuation, valoracion, dcf, pe ratio, earnings, "
+    "beneficios, 10 k, fed, ecb, bce, s p, s p 500, sp500, nasdaq, ibex, dow jones, real estate, inmobiliario, "
+    "rent vs buy, alquiler vs comprar, alquilar o comprar, alquiler, loan, prestamo, 60 40, rebalance, rebalancear, "
+    "trading, ticker, finance, finanzas, financial, financiero, economy, economia, market, markets, mercado, mercados")
+FAMILY_WORDS["personal"] = _vocab(
+    "health, salud, fitness, workout, entrenamiento, gym, gimnasio, diet, dieta, nutrition, nutricion, "
+    "travel plan, travel itinerary, trip, viaje, viajar, vacation, vacaciones, holiday, itinerary, itinerario, recipe, recipes, receta, recetas, "
+    "cook, cocinar, which to buy, which should i buy, que compro, cual compro, purchase, comprar, relationship, "
+    "relationships, pareja, girlfriend, boyfriend, friendship, learn, aprender, study plan, plan de estudio, "
+    "learn to, aprender a, guitar, guitarra, piano, sleep, dormir, marathon, maraton, meditation")
+FAMILY_ORDER = ("career", "finance", "personal", "language", "data", "operations", "knowledge", "software")
 CLASS_WORDS = [  # (family, class, words) checked in order; first hit wins
+    ("finance", "finance.backtest", _vocab("backtest, backtests, backtesting, backtestea, strategy, estrategia, rebalance, rebalancear, 60 40")),
+    ("finance", "finance.personal", _vocab("mortgage, hipoteca, retirement, retire, jubilacion, jubilarme, pension, budget, "
+                                           "presupuesto, savings, ahorro, ahorros, irpf, taxes, impuestos, capital gains, plusvalias, "
+                                           "rent vs buy, alquiler vs comprar, alquilar o comprar, loan, prestamo, my, mi, mis")),
+    ("finance", "finance.analysis", _vocab("valuation, valoracion, dcf, earnings, 10 k, company, empresa, fund, fondo, etf, "
+                                           "stock, accion, acciones, analyse, analyze, analiza, analysis, compare, compara")),
+    ("personal", "personal.learning", _vocab("learn, aprender, study plan, plan de estudio, course, curso, guitar, guitarra, piano, practice")),
     ("career", "career.document", _vocab("resume, cv, cover letter, curriculum, carta de presentacion")),
     ("career", "career.interview", _vocab("interview, interviews, entrevista, entrevistas, mock interview")),
     ("career", "career.offer", _vocab("negotiate my offer, job offer, offer letter, salary, sueldo, salario")),
@@ -199,7 +222,7 @@ OBJECT_FAMILY = [(p, fam) for fam, spec in (
     ("data", "pipeline, dashboard, database, dataset, spreadsheet"),
     ("career", "resume, cv, cover letter, curriculum, job search, jobs, job, interview, carta de presentacion, empleo, trabajo"),
 ) for p in _vocab(spec)]
-DEFAULT_CLASS = {"career": "career.search", "software": "software.feature", "data": "data.pipeline", "knowledge": "knowledge.longform",
+DEFAULT_CLASS = {"finance": "finance.market", "personal": "personal.advice", "career": "career.search", "software": "software.feature", "data": "data.pipeline", "knowledge": "knowledge.longform",
                  "language": "language.translate", "operations": "operations.routine"}
 
 
@@ -235,9 +258,15 @@ def _family(tokens: list[str], manifest: dict) -> str:
         scores["career"] += 1.5  # in a job-search project, ambiguous requests are about the search
     if _hits(tokens, _vocab("translate, traduce, traducir")):
         scores["language"] += 2
+    bare = _family_score(tokens, _vocab("portfolio, cartera"))  # a designer's portfolio site is not finance
+    for fam, own in (("finance", scores["finance"] - bare), ("personal", scores["personal"])):
+        if own >= 1:  # domain words are specific: they beat generic ones like 'compare' or 'report'
+            scores[fam] += 1.5
     obj = _first_object_family(tokens)
     if obj:
         scores[obj] += 1.5
+    if scores["finance"] - bare >= 1 and obj in ("software", "data"):
+        return "finance"  # a portfolio tracker app or budget dashboard is finance work (class finance.tool)
     best = max(FAMILY_ORDER, key=lambda f: (scores[f], f == manifest.get("family"), -FAMILY_ORDER.index(f)))
     if scores[best] > 0:
         return best
@@ -284,6 +313,8 @@ def _content(raw: str, tokens: list[str], manifest: dict) -> dict:
     if q == "wh" or (q == "yesno" and not acts):
         return {"tier": 0, "family": family, "task_class": "answer", "reason": "a question"}
     cls = _task_class(tokens, family)
+    if family == "finance" and _first_object_family(tokens) in ("software", "data"):
+        cls = "finance.tool"  # 'build me a portfolio tracker app' is finance work delivered as software
     if cls == "software.release" and big and _hits(tokens, CREATE) != _hits(tokens, RELEASE_VERBS):
         cls = DEFAULT_CLASS["software"]  # 'build an app ... deployed on Vercel' is a feature build
     deliverables = {" ".join(p) for p in big}

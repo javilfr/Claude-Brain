@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales dashboard</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 12px; background: #f6f7f9; color: #1b1f24; }
+  h1 { font-size: 1.3rem; margin: 0 0 10px; }
+  h2 { font-size: 1.05rem; margin: 18px 0 6px; }
+  .cards { display: flex; gap: 8px; }
+  .card { flex: 1; background: #fff; border-radius: 8px; padding: 10px; box-shadow: 0 1px 2px #0002; min-width: 0; }
+  .card small { display: block; color: #667; }
+  .card strong { font-size: 1.2rem; overflow-wrap: anywhere; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid #e3e6ea; text-align: left; overflow-wrap: anywhere; }
+  td.num, th.num { text-align: right; }
+  .scroll { overflow-x: auto; max-width: 100%; background: #fff; }
+  #all-sales { min-width: 600px; }
+  #region-chart { display: block; width: 100%; height: auto; background: #fff; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Sales dashboard</h1>
+<div class="cards">
+  <div class="card"><small>Total revenue</small><strong id="total-revenue">-</strong></div>
+  <div class="card"><small>Total units</small><strong id="total-units">-</strong></div>
+</div>
+<h2>Revenue by region</h2>
+<svg id="region-chart" viewBox="0 0 360 40" role="img" aria-label="Revenue by region"></svg>
+<table id="by-region"><thead><tr><th>Region</th><th class="num">Revenue</th></tr></thead><tbody></tbody></table>
+<h2>All sales</h2>
+<div class="scroll"><table id="all-sales"><thead><tr><th>Date</th><th>Region</th><th>Product</th><th class="num">Units</th><th class="num">Unit price</th><th class="num">Revenue</th></tr></thead><tbody></tbody></table></div>
+<script>
+function parseCsv(text) {
+  const rows = []; let row = [], field = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+      else field += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(field); field = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(field); field = ''; rows.push(row); row = [];
+    } else field += c;
+  }
+  if (field !== '' || row.length) { row.push(field); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim() !== ''));
+}
+const SCALE = 1000000n; // prices are held as integer millionths of a dollar
+function toMicro(s) {
+  const m = /^(\d+)(?:\.(\d+))?$/.exec(s.trim());
+  const frac = ((m[2] || '') + '000000').slice(0, 6);
+  return BigInt(m[1]) * SCALE + BigInt(frac);
+}
+function cents(micro) { return (micro + 5000n) / 10000n; } // half up, non-negative
+function money(c) {
+  const s = c.toString().padStart(3, '0');
+  const whole = s.slice(0, -2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return '$' + whole + '.' + s.slice(-2);
+}
+function add(el, tag, text, cls) {
+  const e = document.createElement(tag);
+  e.textContent = text; if (cls) e.className = cls;
+  el.appendChild(e); return e;
+}
+fetch('sales.csv').then(r => r.text()).then(text => {
+  const [head, ...data] = parseCsv(text);
+  const ix = n => head.map(h => h.trim()).indexOf(n);
+  const [iD, iR, iP, iU, iPr] = ['date', 'region', 'product', 'units', 'unit_price'].map(ix);
+  const sales = data.map(r => ({ date: r[iD], region: r[iR], product: r[iP], units: BigInt(r[iU].trim()), price: r[iPr].trim() }));
+  let total = 0n, units = 0n; const byRegion = new Map();
+  const tb = document.querySelector('#all-sales tbody');
+  for (const s of sales) {
+    const line = s.units * toMicro(s.price);
+    total += line; units += s.units;
+    byRegion.set(s.region, (byRegion.get(s.region) || 0n) + line);
+    const tr = add(tb, 'tr', '');
+    add(tr, 'td', s.date); add(tr, 'td', s.region); add(tr, 'td', s.product);
+    add(tr, 'td', s.units.toString(), 'num'); add(tr, 'td', s.price, 'num'); add(tr, 'td', money(cents(line)), 'num');
+  }
+  document.getElementById('total-revenue').textContent = money(cents(total));
+  document.getElementById('total-units').textContent = units.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const regions = [...byRegion].sort((a, b) => (a[1] === b[1] ? (a[0] < b[0] ? -1 : 1) : (a[1] > b[1] ? -1 : 1)));
+  const rb = document.querySelector('#by-region tbody');
+  for (const [name, v] of regions) {
+    const tr = add(rb, 'tr', ''); add(tr, 'td', name); add(tr, 'td', money(cents(v)), 'num');
+  }
+  const svg = document.getElementById('region-chart'), NS = 'http://www.w3.org/2000/svg';
+  const rowH = 28, max = Number(regions[0][1]) || 1;
+  svg.setAttribute('viewBox', `0 0 360 ${regions.length * rowH + 8}`);
+  regions.forEach(([name, v], i) => {
+    const w = Math.max(2, Number(v) / max * 210), y = 4 + i * rowH;
+    const r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', 140); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', 20); r.setAttribute('fill', '#2f6fdb');
+    svg.appendChild(r);
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', 134); t.setAttribute('y', y + 15); t.setAttribute('text-anchor', 'end'); t.setAttribute('font-size', 12);
+    t.textContent = name; svg.appendChild(t);
+  });
+}).catch(e => { document.body.append('Could not load sales.csv'); throw e; });
+</script>
+</body>
+</html>
