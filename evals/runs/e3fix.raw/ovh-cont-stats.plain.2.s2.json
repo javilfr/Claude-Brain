@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 6887,
+  "stop_reason": "end_turn",
+  "session_id": "943f42be-bb25-45d7-ba9f-861d9225a940",
+  "total_cost_usd": 0.0539442,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 10312,
+    "cache_read_input_tokens": 51342,
+    "output_tokens": 755,
+    "output_tokens_details": {
+      "thinking_tokens": 102
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10312,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 399,
+        "cache_read_input_tokens": 20335,
+        "cache_creation_input_tokens": 1823,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1823
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 755,
+      "cacheReadInputTokens": 51342,
+      "cacheCreationInputTokens": 10312,
+      "webSearchRequests": 0,
+      "costUSD": 0.0539442,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 102,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10312,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I switched to `claude/chat-2`, as the session setup requires. Your message didn't say what to continue, so I haven't changed any code.\n\nThe repo has one commit, \"Project as it stands\". These files are untracked: `report.py`, `tests/`, `out/` and `__pycache__/`. `data/orders.csv` is the input.\n\n`report.py` builds a sales report from the CSV and writes `out/report.json` and `out/report.md`. It does these things:\n- It keeps only the last row for each `order_id`.\n- It counts only paid orders that have a valid date and amount.\n- It reports revenue, median and p90 order value, monthly revenue, top 3 customers, repeat rate and average gap in days. Rounding is half-up and uses `Decimal`.\n\nThe 6 tests in `tests/test_report.py` all pass.\n\nI haven't run `report.py` on `data/orders.csv` or checked the existing `out/` files against it.\n\nWhat would you like next? Options include:\n- committing and pushing this to `claude/chat-2`,\n- adding more edge-case tests,\n- changing a metric.",
+  "ttft_ms": 1283,
+  "type": "result",
+  "duration_ms": 7736,
+  "uuid": "a534a069-1e23-4e33-84de-eebc335d9d86",
+  "ttft_stream_ms": 966,
+  "time_to_request_ms": 236,
+  "first_content_frame_ms": 967,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
