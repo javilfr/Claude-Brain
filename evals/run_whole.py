@@ -825,7 +825,7 @@ def cmd_gate(args) -> int:
         plan = [p for p in plan if p[1] in want]
     by_id = {t["id"]: t for t in whole_tasks(root, list(kinds), GATE_SPLIT)}
     est_cost, est_min = gate_estimate(plan, args.jobs)
-    print(f"gate: {cand} vs {base} · {len(kinds)} tasks × 2 arms = {len(plan)} trials · model {cfg['model']} · "
+    print(f"gate: {cand} vs {base} · {len(plan) // 2} tasks × 2 arms = {len(plan)} trials · model {cfg['model']} · "
           f"--cloud · {args.jobs} at once")
     for kind, tasks in GATE_SAMPLE:
         print(f"  {kind:10} {', '.join(tasks)}")
