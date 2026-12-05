@@ -108,3 +108,18 @@ python3 evals/run_whole.py run e23orient --split overnight --tasks ovl-pwa,ovl-s
 python3 evals/orient_cost.py evals/runs/e23orient.raw
 python3 -m unittest tests.test_orient tests.test_variants
 ```
+
+## 7. Opus round (e26, after the harness fix, 1 trial each)
+
+Asked by the lead: `candidate4` = W16's `candidate2r` (mode table with sizes, short skills and agents) plus candidate3's Continue procedure, the suite once at the end, a reviewer only for a requirement no scripted check covers, no deliberate-break runs. Opus medium, `--cloud`, no hooks, first runs with `NODE_PATH` and `PLAYWRIGHT_BROWSERS_PATH` kept. Rows: `evals/runs/e26orientopus.jsonl`. Spend: $8.12.
+
+| Arm | PWA | Website | Cost per project | Turns per project | Helpers | Requirements |
+|---|---|---|---|---|---|---|
+| candidate2 without hooks | $1.96, 53 turns | $1.98, 51 turns | $1.97 | 52.0 | 0 | 25/25 |
+| candidate4 without hooks | $2.00, 49 turns | $2.17, 57 turns | $2.09 | 53.0 | 0 | 25/25 |
+
+For reference (before the harness fix, so not directly comparable): e20 modes2 without hooks $3.19 and $3.58 with a reviewer in every chat; plain $1.72 and $1.86.
+
+Reading: no gain from candidate4 on Opus (+6% cost, n = 1). Neither arm spawned a reviewer, so candidate2's lean table had already removed e20's main Opus extra, and with the browser setup kept both arms sit close to e20's plain cost. Two leaks in candidate4's traces:
+1. Website chat 2: `boot --restore` refused because the chat had first written an untracked `.brain/` file; the model then merged by hand (3 extra calls). Fixed: restore now goes ahead over untracked files (git refuses, untouched, a merge that would overwrite one) and still refuses over changed tracked files. Test `test_restore_goes_ahead_over_new_untracked_files`.
+2. Opus follows the skill's "`BRAIN close` before the last message" (`brain --help`, `brain close`, commit its records: 2–3 calls per chat). That is the brain's own bookkeeping; a Stop hook does it where hooks load, so in no-hook chats it is worth either dropping from the skill or making `close` commit its own records in one call.
