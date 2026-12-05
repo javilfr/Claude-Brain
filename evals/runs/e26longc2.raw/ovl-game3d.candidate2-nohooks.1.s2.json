@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 34311,
+  "stop_reason": "end_turn",
+  "session_id": "adbe0e83-7fa0-4523-b76d-619ac6a408e5",
+  "total_cost_usd": 0.15663610000000003,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 20674,
+    "cache_read_input_tokens": 196581,
+    "output_tokens": 5425,
+    "output_tokens_details": {
+      "thinking_tokens": 399
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20674,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 491,
+        "cache_read_input_tokens": 32250,
+        "cache_creation_input_tokens": 270,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 270
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 5425,
+      "cacheReadInputTokens": 196581,
+      "cacheCreationInputTokens": 20674,
+      "webSearchRequests": 0,
+      "costUSD": 0.15663610000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 399,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20674,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R5–R7 are in, and all 28 checks in `node tests/check.js` pass. That includes the 16 from before and 12 new ones for scoring, collisions and game over.\n\n- **R5:** `setRings` replaces the rings, and `state().rings` lists `{x,y,z,passed}`. A ring is passed when the ship crosses its z with an x-y distance of at most 3, which adds 10 to the score. Exactly 3 passes and 3.1 misses. A ring counts only once.\n- **R6:** `setRocks` replaces the rocks. A rock hit (distance at most 1.5) costs 1 life, starting from 3. Misses cost nothing.\n- **R7:** At 0 lives `state().over` is true, and `step` returns immediately, with no movement and no scoring.\n- **Drawing:** Rings are yellow circles that scale with distance. Rocks are grey dots. I looked at a screenshot, and both draw correctly.\n- **Files:** The changes are in `game.js` and `tests/check.js`. I added R5–R7 to `DONE.md`, `.brain/features.json` and `.brain/PROGRESS.md`.\n- **Push:** The earlier work was on `claude/chat-1`, so I continued from it. The commit is pushed to `claude/chat-2`.\n\nTo see it by eye, open `index.html`. There is no way yet to place rings or rocks from the page itself; they only come in through `game.setRings` and `game.setRocks`.",
+  "ttft_ms": 1861,
+  "type": "result",
+  "duration_ms": 39113,
+  "uuid": "63b5767e-0513-4dda-ac7e-56909f36cad8",
+  "ttft_stream_ms": 1089,
+  "time_to_request_ms": 195,
+  "first_content_frame_ms": 1090,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
