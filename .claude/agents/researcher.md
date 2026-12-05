@@ -1,6 +1,6 @@
 ---
 name: researcher
-description: Starts cold and reads many pages: use only when the answer must be cited (library or service behaviour, prices, laws, comparisons). Writes a memo; returns a summary and its path.
+description: Cited answers from many pages; writes a memo.
 tools: Read, Grep, Glob, WebSearch, WebFetch, Write
 model: sonnet
 effort: medium

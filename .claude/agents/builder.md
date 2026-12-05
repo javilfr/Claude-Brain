@@ -1,6 +1,6 @@
 ---
 name: builder
-description: Starts cold (a fresh context each call): use for one bounded item with an acceptance command and named files. Returns the change and the check's actual result.
+description: One bounded item with named files and an acceptance command.
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: sonnet
 effort: medium

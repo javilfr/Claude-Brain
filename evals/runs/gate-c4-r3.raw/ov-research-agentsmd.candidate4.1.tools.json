@@ -1,0 +1,20 @@
+[
+  {
+    "n": 1,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-research\"}",
+    "result_chars": 31
+  },
+  {
+    "n": 2,
+    "tool": "Agent",
+    "input": "Read arXiv 2602.11988",
+    "result_chars": 7611
+  },
+  {
+    "n": 3,
+    "tool": "Write",
+    "input": "/tmp/bw-r3/bw-ov-research-agentsmd-candidate4-f5y2l5zz/project/REPORT.md",
+    "result_chars": 168
+  }
+]
