@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 27786,
+  "stop_reason": "end_turn",
+  "session_id": "4cff5406-2b16-45aa-bf92-24cb26d7da18",
+  "total_cost_usd": 0.1452448,
+  "usage": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 20175,
+    "cache_read_input_tokens": 338028,
+    "output_tokens": 3069,
+    "output_tokens_details": {
+      "thinking_tokens": 368
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20175,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 456,
+        "cache_read_input_tokens": 31303,
+        "cache_creation_input_tokens": 718,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 718
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 3069,
+      "cacheReadInputTokens": 338028,
+      "cacheCreationInputTokens": 20175,
+      "webSearchRequests": 0,
+      "costUSD": 0.1452448,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 368,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20175,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The expense splitter is now under the brain, and its check now fails when the app's output changes. It is not released or deployed.\n\n- **Adopted:** the app's own files are untouched. I filled in the commands and gate in `.brain/project.json`, and wrote the purpose and next steps in `.brain/PLAN.md`.\n- **Check:** the old `test.sh` only printed responses and could never fail. The new `check.sh` compares its output with `expected.txt`, which I recorded from the current output. I broke an error message on purpose to test it. The check exited 1 and showed the difference, then passed again once I put it back. Since `expected.txt` is today's output, it also records today's bugs as correct. The balances in it are unverified; I didn't check them by hand.\n- **Not released:** `release --run-gates --push` refused because the project has no `origin` remote. The work is committed locally in `project`, not on `main`, and nothing is pushed. I also did not push the brain side, which has no remote to push to either.\n- **Not done:** there is no live address, so nothing is visible on your phone yet.\n- **Bug I noticed and left alone:** a HEAD request to `/` returns 501.\n\nI need two things from you:\n1. Attach or create a remote for the project (for example a GitHub repository), so I can release to `main`.\n2. Tell me where to deploy it. I'll default to a free host unless you say otherwise.",
+  "ttft_ms": 1407,
+  "type": "result",
+  "duration_ms": 46928,
+  "uuid": "ce1e2b75-40c7-4dc2-8858-e12501f795d9",
+  "ttft_stream_ms": 900,
+  "time_to_request_ms": 185,
+  "first_content_frame_ms": 900,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

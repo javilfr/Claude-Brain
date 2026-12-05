@@ -15,3 +15,5 @@ Each folder is laid over a full copy of the brain by `evals/run_whole.py --varia
 | modes2 | E8b | modes plus the morning fixes: request written first on Build, Continue looks at other branches before giving up, reply in the message's language |
 | modes-skills | E13 | modes2 with the project and research procedures moved to on-demand skills: same behaviour at lower always-loaded cost? |
 | modes2-nohooks | E3c | modes2 without repository hooks (the owner's two-repository chats) |
+| lean | E14 | modes-skills with only the project and research skills and three helpers (builder, reviewer, researcher): the Quick cost floor with the procedures kept |
+| floor | E14 | diagnostic only: a one-line CLAUDE.md, no skills, agents or hooks; what running from the brain folder costs by itself |
