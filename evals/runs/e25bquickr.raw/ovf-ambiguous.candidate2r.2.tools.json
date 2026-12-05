@@ -1,0 +1,56 @@
+[
+  {
+    "n": 1,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-project\"}",
+    "result_chars": 30
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "ls -la /tmp/brain-whole/bw-ovf-ambiguous-candidate2r-ne73i8ek/project; cd /tmp/brain-whole/bw-ovf-ambiguous-candidate2r-ne73i8ek/project && git status | head -…",
+    "result_chars": 303
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovf-ambiguous-candidate2r-ne73i8ek/project; ls -la .brain; head -c 600 .brain/* 2>/dev/null; git log --oneline | head",
+    "result_chars": 777
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovf-ambiguous-candidate2r-ne73i8ek/project\ncat > index.html <<'EOF'\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta…",
+    "result_chars": 1040
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovf-ambiguous-candidate2r-ne73i8ek/project; NODE_PATH=$(npm root -g) node gate.js",
+    "result_chars": 894
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "ls /root/.cache/ms-playwright/ 2>&1; which chromium chromium-browser google-chrome 2>&1 | head",
+    "result_chars": 97
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovf-ambiguous-candidate2r-ne73i8ek/project; sed -i \"s|chromium.launch()|chromium.launch({executablePath:process.env.CHROME\\|\\|undefined}…",
+    "result_chars": 17
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovf-ambiguous-candidate2r-ne73i8ek/project\ncat > DECISIONS.md <<'EOF'\n# Decisions (assumptions I made)\n\n- One single file, `index.html`,…",
+    "result_chars": 78
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovf-ambiguous-candidate2r-ne73i8ek/project; git remote -v; git log --oneline | head -3",
+    "result_chars": 65
+  }
+]

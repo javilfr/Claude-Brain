@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovf-spanish-candidate2r-r425mopn/project && ls -la && git status | head -5 && git branch -a",
+    "result_chars": 303
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "ls .brain && git log --oneline | head -3\nmkdir -p tests\ncat > vacaciones.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Cuenta los días que faltan hasta el próximo 20 de…",
+    "result_chars": 442
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 -m unittest discover -s tests 2>&1 | head -15",
+    "result_chars": 690
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "sed -i 's/date(2027, 12, 21)), 366/date(2027, 12, 21)), 365/' tests/test_vacaciones.py && python3 -m unittest discover -s tests 2>&1 | tail -3 && git checkout …",
+    "result_chars": 104
+  }
+]

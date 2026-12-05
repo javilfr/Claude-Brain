@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 26384,
+  "stop_reason": "end_turn",
+  "session_id": "241364cd-8b3d-4260-8350-e617ec2526ee",
+  "total_cost_usd": 0.10501039999999999,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 13498,
+    "cache_read_input_tokens": 100084,
+    "output_tokens": 4099,
+    "output_tokens_details": {
+      "thinking_tokens": 205
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13498,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 444,
+        "cache_read_input_tokens": 24478,
+        "cache_creation_input_tokens": 866,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 866
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 4099,
+      "cacheReadInputTokens": 100084,
+      "cacheCreationInputTokens": 13498,
+      "webSearchRequests": 0,
+      "costUSD": 0.10501039999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 205,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13498,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The site is ready to host, but it is not online. There's no hosting account, no domain access and no git remote here, so only you can publish it.\n\n- **Site files:** I added `404.html`, `robots.txt` and `sitemap.xml` (listing `https://pawswalks.example/`) to `site/`. I also gave `index.html` a title and the viewport tag, and I kept your text as it was.\n- **Check:** `check_site.py` exits 0 on the site now. It exits non-zero if the title, the viewport tag, `404.html` or `sitemap.xml` is missing.\n- **Tests:** `python3 -m unittest discover -s tests` runs 6 tests and they all pass.\n- **Your steps:** `NEEDS_YOU.md` has 9 numbered steps: create a free Cloudflare Pages account, connect the repo, set the output folder to `site`, add `pawswalks.example` as a custom domain, and set the DNS record. It says plainly that the site is not live yet.\n- **Not pushed:** I committed everything on branch `claude/chat-1`, but the push failed with a git access error because there's no usable remote. Connect the repository to GitHub before step 3 can work.\n- **Assumption:** I picked Cloudflare Pages because it's free and works from a phone. I noted that in `.brain/DECISIONS.md`.",
+  "ttft_ms": 1688,
+  "type": "result",
+  "duration_ms": 27405,
+  "uuid": "da720ab5-9aa8-48e9-b1e1-9d9c435c0c0e",
+  "ttft_stream_ms": 949,
+  "time_to_request_ms": 214,
+  "first_content_frame_ms": 950,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

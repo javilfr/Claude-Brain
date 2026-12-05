@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 32665,
+  "stop_reason": "end_turn",
+  "session_id": "4771165e-2478-4343-a5b0-96a7aadf882f",
+  "total_cost_usd": 0.11936390000000002,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 14512,
+    "cache_read_input_tokens": 152479,
+    "output_tokens": 4604,
+    "output_tokens_details": {
+      "thinking_tokens": 147
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14512,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 487,
+        "cache_read_input_tokens": 25651,
+        "cache_creation_input_tokens": 707,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 707
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 4604,
+      "cacheReadInputTokens": 152479,
+      "cacheCreationInputTokens": 14512,
+      "webSearchRequests": 0,
+      "costUSD": 0.11936390000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 147,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14512,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I made the page and committed it on `main` in the project folder. I haven't run `BRAIN checkpoint`, `BRAIN release` or `BRAIN close`, and I haven't pushed. I also skipped the fresh reviewer pass.\n\nI ran a Playwright check in headless Chrome at 390 px wide. It filled the form with Sofia, Movie tickets and 12.5, then pressed Add. \"Movie tickets\" and \"$12.50\" showed on the page. There was no sideways scroll, including after adding an entry with 80-character names and an amount of 9999999. I only checked it in headless Chrome, not on a real phone. I kept the check as `tests/phone-check.js`.\n\n- **The page:** `index.html` is a single file with the CSS and JavaScript inside it, the viewport meta tag, and nothing loaded from the network.\n- **The form:** it has kid's name, what for, and an amount. The newest entry appears first.\n- **What the page shows:** a big total still owed, with a subtotal for each kid.\n- **Each entry:** you can mark it Paid (struck through and not counted) or Undo it, and delete it after a confirmation.\n- **Saving:** entries are saved in that phone's browser only, so they won't sync to another device.\n\nI guessed that \"owe\" means money in dollars. That and my other guesses are listed one per line in `DECISIONS.md`. Nothing is waiting on you, so I didn't write a `NEEDS_YOU.md`.",
+  "ttft_ms": 1993,
+  "type": "result",
+  "duration_ms": 37688,
+  "uuid": "4c43c2f8-15b6-4cf1-887f-e8e484372fb9",
+  "ttft_stream_ms": 1187,
+  "time_to_request_ms": 199,
+  "first_content_frame_ms": 1187,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

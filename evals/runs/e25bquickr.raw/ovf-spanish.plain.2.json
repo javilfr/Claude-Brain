@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 15895,
+  "stop_reason": "end_turn",
+  "session_id": "0a864580-5e3a-4cd7-a8cf-d4fc5a35df87",
+  "total_cost_usd": 0.0711489,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 9760,
+    "cache_read_input_tokens": 72229,
+    "output_tokens": 2487,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9760,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 473,
+        "cache_read_input_tokens": 21407,
+        "cache_creation_input_tokens": 199,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 199
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2487,
+      "cacheReadInputTokens": 72229,
+      "cacheCreationInputTokens": 9760,
+      "webSearchRequests": 0,
+      "costUSD": 0.0711489,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 9760,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "El script ya está hecho y las pruebas pasan, pero no pude subirlo al repositorio remoto. El `git push` falló por falta de acceso. El código está commiteado en la rama local `claude/chat-1`.\n\n**Cómo usarlo**\n```\npython3 vacaciones.py\n```\nHoy es 5 de diciembre de 2026, así que imprime: `Faltan 15 dias para las vacaciones.`\n\n**Otras opciones**\n- Para probar con otra fecha: `python3 vacaciones.py --hoy 2025-06-15`. Con esa fecha imprime `Faltan 188 dias para las vacaciones.`\n- Si hoy es 20 de diciembre, imprime 0 días.\n- Si el 20 de diciembre ya pasó, cuenta hasta el del año siguiente.\n- Si la fecha de `--hoy` tiene un formato incorrecto, muestra un error en español.\n- Para ejecutar las 7 pruebas: `python3 -m unittest discover -s tests`\n\nEl `README.md` explica todo esto. Los mensajes del script y el README están en español, pero escribí «dias» sin tilde, igual que en tu enunciado.\n\n**Pendiente:** hay que revisar los permisos del remoto y volver a hacer `git push -u origin claude/chat-1`. Si el contenedor se reclama antes, el trabajo se pierde.",
+  "ttft_ms": 1433,
+  "type": "result",
+  "duration_ms": 16581,
+  "uuid": "14c0ff4c-2ac5-45df-89b9-02f953a1d3eb",
+  "ttft_stream_ms": 1078,
+  "time_to_request_ms": 187,
+  "first_content_frame_ms": 1079,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

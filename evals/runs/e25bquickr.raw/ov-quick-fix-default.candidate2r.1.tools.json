@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ov-quick-fix-default-candidate2r-vu6yivqo/project && git status -sb | head -3; ls; cat shout.py; git branch -a",
+    "result_chars": 160
+  },
+  {
+    "n": 2,
+    "tool": "Edit",
+    "input": "/tmp/brain-whole/bw-ov-quick-fix-default-candidate2r-vu6yivqo/project/shout.py",
+    "result_chars": 118
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "ls -a; python3 -c \"from shout import shout; print(shout('hi'))\"",
+    "result_chars": 29
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-1 && git add shout.py && git commit -q -m \"Fix shout default suffix to '!'\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic…",
+    "result_chars": 78
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "git remote -v; git log --oneline -2",
+    "result_chars": 68
+  }
+]
