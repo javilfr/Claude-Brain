@@ -228,6 +228,16 @@ class ContinueBlock(unittest.TestCase):
         finally:
             orient.playwright_dir = real
 
+    def test_restore_goes_ahead_over_new_untracked_files(self):
+        self.chat_one()
+        b = self.chat_two_clone()
+        (b / ".brain").mkdir()
+        (b / ".brain" / "REQUESTS.md").write_text("# Requests\n\ncontact page\n")
+        got = orient.restore(b)
+        self.assertIn("restored: merged origin/claude/chat-1", got[0])
+        self.assertTrue((b / "app.js").is_file())
+        self.assertTrue((b / ".brain" / "REQUESTS.md").is_file())   # the chat's own note is kept
+
     def test_features_file_in_dict_form(self):
         self.assertEqual(len(orient.parse_features(json.dumps({"features": FEATURES}))), 3)
         self.assertEqual(orient.parse_features("not json"), [])

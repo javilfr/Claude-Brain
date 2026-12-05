@@ -1,0 +1,109 @@
+{
+  "duration_api_ms": 102937,
+  "stop_reason": "end_turn",
+  "session_id": "b743dfa6-29c2-4c66-9803-fa7ecd88f0a9",
+  "total_cost_usd": 0.5598612000000001,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 29685,
+    "cache_read_input_tokens": 360626,
+    "output_tokens": 12508,
+    "output_tokens_details": {
+      "thinking_tokens": 1221
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29685,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 685,
+        "cache_read_input_tokens": 40328,
+        "cache_creation_input_tokens": 1087,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1087
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 12508,
+      "cacheReadInputTokens": 360626,
+      "cacheCreationInputTokens": 29685,
+      "webSearchRequests": 0,
+      "costUSD": 0.5598612000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1221,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29685,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01VykPLmFTYqFKyF6of83NTn",
+      "tool_input": {
+        "command": "cat > tests/pwa.js <<'EOF'\n// PWA check (R5-R7): PW=/opt/node22/lib/node_modules/playwright node tests/pwa.js\nconst { chromium } = require(process.env.PW || 'playwright');\nconst { spawn } = require('child_process');\nconst fs = require('fs'), path = require('path');\nconst root = path.join(__dirname, '..');\nconst BASE = 'http://localhost:8766/';\nlet fails = 0;\nconst ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };\n(async () => {\n  const srv = spawn('python3', ['-m', 'http.server', '8766'], { cwd: root, stdio: 'ignore' });\n  await new Promise(r => setTimeout(r, 800));\n  // R5 static checks\n  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');\n  const man = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));\n  const vp = (html.match(/<meta name=\"viewport\" content=\"([^\"]+)\"/) || [])[1] || '';\n  ok(/width=device-width/.test(vp) && /viewport-fit=cover/.test(vp), 'R5 viewport: ' + vp);\n  const tc = (html.match(/<meta name=\"theme-color\" content=\"([^\"]+)\"/) || [])[1];\n  ok(tc && tc === man.theme_color, 'R5 theme-color meta = manifest theme_color: ' + tc);\n  ok(/<link rel=\"manifest\" href=\"manifest.webmanifest\">/.test(html), 'R5 manifest linked');\n  ok(man.name && man.short_name && man.short_name.length <= 12, 'R5 name/short_name: ' + man.short_name);\n  ok(new URL(man.start_url, BASE + 'manifest.webmanifest').href === BASE + 'index.html', 'R5 start_url -> ' + new URL(man.start_url, BASE));\n  ok(man.display === 'standalone' && man.background_color && man.theme_color, 'R5 display/colors');\n  for (const s of ['192x192', '512x512']) {\n    const ic = man.icons.find(i => i.sizes === s);\n    const f = ic && path.join(root, ic.src);\n    const buf = f && fs.existsSync(f) && fs.readFileSync(f);\n    const n = +s.split('x')[0];\n    ok(ic && ic.type === 'image/png' && buf && buf.readUInt32BE(16) === n && buf.readUInt32BE(20) === n, 'R5 icon ' + s + ' exists, PNG, real size');\n  }\n  const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });\n  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });\n  const page = await ctx.newPage();\n  const errs = [], reqs = [];\n  page.on('pageerror', e => errs.push(e.message));\n  ctx.on('request', r => reqs.push(r.url()));\n  const texts = sel => page.$$eval(sel, els => els.map(e => e.textContent.trim()));\n  const add = async (kind, v) => { await page.fill(`#${kind}-name`, v); await page.click(`#add-${kind}`); };\n  const manResp = await page.goto(BASE + 'manifest.webmanifest');\n  ok(manResp.ok(), 'R5 manifest served');\n  // Online visit + data\n  await page.goto(BASE + 'index.html');\n  await add('member', 'Ana'); await add('member', 'Ben');\n  await add('chore', 'Dishes'); await add('chore', 'Bins');\n  await page.evaluate(() => navigator.serviceWorker.ready);\n  ok(await page.evaluate(() => navigator.serviceWorker.controller === null), 'R6 (first load not yet controlled, as expected)');\n  await page.reload();\n  ok(await page.evaluate(() => !!navigator.serviceWorker.controller && navigator.serviceWorker.controller.scriptURL.endsWith('/sw.js')), 'R6 sw.js controls page after one reload');\n  // R6 old caches deleted on activate: plant an old-version cache, bump version in a served copy, re-activate\n  const keys = await page.evaluate(() => caches.keys());\n  ok(keys.length === 1 && /v\\d+/.test(keys[0]), 'R6 one versioned cache: ' + keys);\n  // R7 offline\n  await ctx.setOffline(true);\n  srv.kill(); // server gone too: nothing can come from the network\n  const before = reqs.length;\n  const offReqs = [];\n  ctx.on('requestfinished', async r => { const resp = await r.response(); offReqs.push([r.url(), resp && resp.fromServiceWorker()]); });\n  await page.reload();\n  await page.waitForTimeout(500);\n  ok(JSON.stringify(await texts('#members li')) === '[\"Ana\",\"Ben\"]', 'R7 offline: people shown');\n  ok(JSON.stringify(await texts('#chores li .assignee')) === '[\"Ana\",\"Ben\"]', 'R7 offline: chores shown');\n  ok(await page.evaluate(() => getComputedStyle(document.querySelector('button')).backgroundColor) === 'rgb(47, 111, 237)', 'R7 offline: styles applied');\n  await add('chore', 'Floor');\n  ok(JSON.stringify(await texts('#chores li .assignee')) === '[\"Ana\",\"Ben\",\"Ana\"]', 'R7 offline: chore added');\n  await (await page.$$('#chores li .done-btn'))[0].click();\n  ok(JSON.stringify(await texts('#chores li .assignee')) === '[\"Ben\",\"Ben\",\"Ana\"]', 'R7 offline: done passes on');\n  const manOff = await page.evaluate(() => fetch('manifest.webmanifest').then(r => r.json()).then(j => j.name).catch(e => 'ERR ' + e));\n  const icOff = await page.evaluate(() => Promise.all(['icons/icon-192.png', 'icons/icon-512.png'].map(u => fetch(u).then(r => r.ok)))).catch(() => false);\n  ok(manOff === 'Chores rota' && icOff && icOff.every(Boolean), 'R7 offline: manifest + icons from cache');\n  ok(offReqs.length > 0 && offReqs.every(([, sw]) => sw), 'R7 offline: every request answered by the service worker (' + offReqs.length + ')');\n  await page.screenshot({ path: path.join(root, 'tests', 'offline.png'), fullPage: true });\n  ok(errs.length === 0, 'no JS errors ' + errs.join(';'));\n  ok(reqs.every(u => u.startsWith(BASE)), 'R7 no request to any other host (' + reqs.length + ' requests)');\n  await browser.close();\n  console.log(fails ? fails + ' FAILED' : 'ALL PASS');\n  process.exit(fails ? 1 : 0);\n})().catch(e => { console.error(e); process.exit(1); });\nEOF\nexport PW=/opt/node22/lib/node_modules/playwright; node tests/pwa.js; node tests/check.js | tail -3"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The chores app now installs on your phone and works with no internet. R5, R6 and R7 are in `DONE.md` as done. The only thing left is putting it online, which is your step.\n\n**What a headless Chrome test at phone size showed** (`tests/pwa.js`, 22 of 22 passed):\n- **R5:** `index.html` links the manifest. The viewport line has `width=device-width` and `viewport-fit=cover`, and the theme colour (#2f6fed) matches the manifest's. The manifest's short name is \"Chores\" (6 characters), it opens `index.html` full screen, and the 192 and 512 icons exist as real PNG files at the right sizes.\n- **R6:** `sw.js` controls the page after one reload. When I raised the version number in `sw.js`, the new version deleted the old caches and left only its own.\n- **R7:** After one online visit I turned the network off and also stopped the server, then reloaded. People, chores and styles all showed. Adding a chore worked, and tapping Done passed it to the next person. The service worker answered every request, including the manifest and icons, and nothing went to any other address.\n- The earlier R1–R4 test still passes 20 of 20. `tests/offline.png` is a screenshot of the app with no network.\n\n**Waiting on you:** you can't install it yet because service workers only work over HTTPS, so the app needs a host. Putting it on GitHub Pages publishes it, so I left that for you. The click steps are in `NEEDS_YOU.md`.\n\n**What to look at on your phone:** open the app's address once with internet, then use Share > \"Add to Home Screen\" on iPhone or \"Install app\" on Android. Turn on airplane mode and open it from the home screen: your people and chores should still be there, and Add and Done should still work. The icon is a white tick on blue.\n\nIf you change the app later, the version number in `sw.js` has to go up too, or phones keep showing the old copy. I noted this in `.brain/DECISIONS.md`.\n\nEverything is on branch `claude/chat-2`.",
+  "ttft_ms": 1454,
+  "type": "result",
+  "duration_ms": 121821,
+  "uuid": "09aa135e-1ab2-4ca5-8434-85c0ba1e9ff0",
+  "ttft_stream_ms": 1253,
+  "time_to_request_ms": 274,
+  "first_content_frame_ms": 1254,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

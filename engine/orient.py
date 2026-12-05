@@ -146,7 +146,12 @@ def restore(project: Path, branches: list[str] | None = None, fetch: bool = True
     _, merges = source_ref(project, branches)
     if not merges:
         return []
-    if git(project, "status", "--porcelain"):
+    # New untracked files (a request note the chat wrote first, e26) do not
+    # block: git itself refuses, before touching anything, a merge that would
+    # overwrite one. Changed tracked files do, since aborting a conflicted
+    # merge over them could lose them.
+    changed = [l for l in git(project, "status", "--porcelain").splitlines() if l.strip() and not l.startswith("??")]
+    if changed:
         return [f"not restored: uncommitted changes in {project.name}; commit them, then merge {', '.join(merges)}"]
     out = []
     for m in merges:

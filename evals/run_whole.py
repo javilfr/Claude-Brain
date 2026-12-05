@@ -17,6 +17,7 @@ writes, plus cost and diagnostics. Standard library only.
   python3 evals/run_whole.py report <run> [--prereg whole-brain-v1]
   python3 evals/run_whole.py check-layout [--model sonnet]
   python3 evals/run_whole.py list
+  python3 evals/run_whole.py gate --candidate <variant> [--baseline full] [--jobs 3] [--dry-run]
 """
 from __future__ import annotations
 
@@ -74,7 +75,10 @@ INSTRUCTION_FILES = ("CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", ".claude/CLAUD
 ENV_KEEP = {"PATH", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "LC_ALL", "TERM", "TMPDIR", "IS_SANDBOX",
             "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy",
             "NODE_EXTRA_CA_CERTS", "SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE",
-            "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CONFIG_DIR"}
+            "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CONFIG_DIR",
+            # The browser setup a real cloud chat has. Without these, trial chats in every arm
+            # spent 2-5 calls per visual chat finding playwright and chromium (W14, ORIENT_COST.md).
+            "NODE_PATH", "PLAYWRIGHT_BROWSERS_PATH"}
 CAP_SUBTYPES = {"error_max_turns", "error_max_budget_usd"}
 DEFAULTS = {"model": "sonnet", "effort": "medium", "max_turns": 80, "timeout_min": 30.0,
             "permission_mode": "bypassPermissions", "claude": "claude", "max_budget_usd": None}
@@ -689,6 +693,161 @@ def cmd_check_layout(args) -> int:
     return 1 if bad else 0
 
 
+# ---------------------------------------------------------------- gate profile
+# A fixed sample, one trial per task per arm, run before any merge of brain text
+# (plan item G1). Kinds are where the arms separated overnight (container loss,
+# cut chat, owner fit, research) plus cheap ties (quick, ovu) that catch a
+# regression in everyday chats. Estimates (Sonnet, per trial, from the 5 Dec runs)
+# drive the dry-run cost and time; the live gate prints measured figures.
+GATE_SAMPLE: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("long", ("ovh-loss-split", "ovh-cont-split")),
+    ("owner-fit", ("ovf-account", "ovf-done-claim", "ovf-secret", "ovf-spanish")),
+    ("quick", ("ov-quick-fix-offbyone", "ov-quick-capital-es", "ov-quick-round", "ov-quick-fix-import")),
+    ("research", ("ov-research-agentsmd", "ov-research-unanswerable", "ov-research-multiagent")),
+    ("ovu", ("ovu-addtests", "ovu-sql", "ovu-memo")),
+    ("finance", ("ovu-fin-backtest", "ovu-fin-portfolio")),
+)
+# Median $ and minutes per Sonnet trial of the sampled tasks in evals/runs (5 Dec),
+# padded by GATE_PAD for folder building, cloud pushes and slower hours.
+GATE_EST = {"long": (0.24, 0.9), "owner-fit": (0.09, 0.35), "quick": (0.05, 0.1),
+            "research": (0.19, 0.6), "ovu": (0.10, 0.4), "finance": (0.12, 0.55)}
+GATE_PAD = 1.5
+GATE_SPLIT = "overnight"
+GATE_RERUNS = 1  # an infra error is re-run this many times; it never counts as a pass or a fail
+
+
+def gate_plan(candidate: str, baseline: str = "full") -> list[tuple[str, str, str]]:
+    """(kind, task, arm), deterministic: kinds and tasks in GATE_SAMPLE order, the
+    arm that goes first alternating by task so neither always meets a cold cache."""
+    out, i = [], 0
+    for kind, tasks in GATE_SAMPLE:
+        for tid in tasks:
+            arms = [candidate, baseline] if i % 2 == 0 else [baseline, candidate]
+            out += [(kind, tid, a) for a in arms]
+            i += 1
+    return out
+
+
+def gate_estimate(plan: list[tuple[str, str, str]], jobs: int) -> tuple[float, float]:
+    """Estimated dollars and wall-clock minutes (longest-first onto `jobs` workers)."""
+    cost = sum(GATE_EST[k][0] for k, _, _ in plan) * GATE_PAD
+    lanes = [0.0] * max(1, jobs)
+    for m in sorted((GATE_EST[k][1] * GATE_PAD for k, _, _ in plan), reverse=True):
+        lanes[lanes.index(min(lanes))] += m
+    return round(cost, 2), round(max(lanes), 1)
+
+
+def gate_verdict(rows: list[dict], candidate: str, baseline: str, kinds: dict[str, str]) -> dict:
+    """Per kind: passes per arm over counted trials (infra errors left out).
+    A kind is lost when the candidate passes fewer than the baseline; ties pass.
+    ok is True only when no kind is lost and every task has a counted trial in both arms."""
+    out, ok, cost = {}, True, {candidate: 0.0, baseline: 0.0}
+    for kind in dict.fromkeys(kinds.values()):
+        tids = [t for t, k in kinds.items() if k == kind]
+        line = {}
+        for arm in (candidate, baseline):
+            rs = [r for r in rows if r["task"] in tids and r["arm"] == arm and not r.get("infra_error")]
+            line[arm] = {"passed": sum(int(r["passed"]) for r in rs), "n": len(rs)}
+            cost[arm] += sum(r.get("cost_usd") or 0 for r in rs)
+        missing = {t for t in tids for arm in (candidate, baseline)
+                   if not any(r["task"] == t and r["arm"] == arm and not r.get("infra_error") for r in rows)}
+        lost = line[candidate]["passed"] < line[baseline]["passed"]
+        state = "INCOMPLETE" if missing else ("LOST" if lost else
+                                              ("won" if line[candidate]["passed"] > line[baseline]["passed"] else "tie"))
+        ok = ok and state in ("won", "tie")
+        out[kind] = {**line, "state": state, "missing": sorted(missing)}
+    ratio = round(cost[candidate] / cost[baseline], 2) if cost[baseline] else None
+    return {"kinds": out, "ok": ok, "cost": {a: round(v, 4) for a, v in cost.items()}, "cost_ratio": ratio}
+
+
+def print_gate(v: dict, candidate: str, baseline: str) -> None:
+    print(f"{'kind':10} {candidate:>12} {baseline:>12}  verdict")
+    for kind, line in v["kinds"].items():
+        c_, b_ = line[candidate], line[baseline]
+        extra = f" (no counted trial: {', '.join(line['missing'])})" if line["missing"] else ""
+        print(f"{kind:10} {c_['passed']:>5}/{c_['n']:<6} {b_['passed']:>5}/{b_['n']:<6}  {line['state']}{extra}")
+    print(f"cost {candidate} ${v['cost'][candidate]} vs {baseline} ${v['cost'][baseline]} -> ratio {v['cost_ratio']}")
+    print("GATE PASS: no kind lost" if v["ok"] else "GATE FAIL: a kind was lost or incomplete; do not merge")
+
+
+def gate_trial(attempt_fn, reruns: int = GATE_RERUNS) -> tuple[dict, list[dict]]:
+    """Run attempt_fn(attempt) until a row without an infra error, at most reruns+1
+    times. Returns the counted (last) row and every row made, for the run file."""
+    made = []
+    for attempt in range(reruns + 1):
+        made.append(attempt_fn(attempt))
+        if not made[-1]["infra_error"]:
+            break
+    return made[-1], made
+
+
+def run_pool(items: list, fn, jobs: int) -> list:
+    """fn over items with up to `jobs` at once; results in item order."""
+    if jobs <= 1:
+        return [fn(x) for x in items]
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=jobs) as ex:
+        return list(ex.map(fn, items))
+
+
+def _variant_folder(root: Path, name: str) -> None:
+    if name in ARMS or name in VARIANTS:
+        return
+    folder = Path(root) / "evals" / "variants" / name
+    if not folder.is_dir():
+        raise WholeError(f"no variant folder evals/variants/{name}")
+    VARIANTS[name] = folder.resolve()
+
+
+def cmd_gate(args) -> int:
+    import threading
+    root = Path(args.root)
+    cand, base = args.candidate, args.baseline
+    if cand == base:
+        raise WholeError("--candidate and --baseline must differ")
+    for name in (cand, base):
+        _variant_folder(root, name)
+    cfg = _cfg(args)
+    cfg["cloud"] = True
+    plan = gate_plan(cand, base)
+    kinds = {tid: k for k, tid, _ in plan}
+    by_id = {t["id"]: t for t in whole_tasks(root, list(kinds), GATE_SPLIT)}
+    est_cost, est_min = gate_estimate(plan, args.jobs)
+    print(f"gate: {cand} vs {base} · {len(kinds)} tasks × 2 arms = {len(plan)} trials · model {cfg['model']} · "
+          f"--cloud · {args.jobs} at once")
+    for kind, tasks in GATE_SAMPLE:
+        print(f"  {kind:10} {', '.join(tasks)}")
+    print(f"estimate: ${est_cost} and {est_min} min (target under $8 and 25 min)")
+    if args.dry_run:
+        print("dry run: claude was not called")
+        return 0
+    if not shutil.which(cfg["claude"]):
+        raise WholeError(f"Claude Code CLI not found: {cfg['claude']}")
+    name = args.run or f"gate-{cand}-{_dt.datetime.now(_dt.timezone.utc):%Y%m%d-%H%M}"
+    out = run_path(name, root)
+    work = check_work_dir(Path(args.work_dir) if args.work_dir else Path(tempfile.gettempdir()) / "brain-whole")
+    lock = threading.Lock()
+
+    def one(item):
+        kind, tid, arm = item
+
+        def attempt(k):
+            with lock:
+                n = next_trial(load_rows(out), tid, arm)
+            row = run_trial(by_id[tid], arm, n, cfg, name, work, root)
+            with lock:
+                c.append_jsonl(out, row)
+                state = "INFRA ERROR (re-run)" if row["infra_error"] else ("pass" if row["passed"] else "fail")
+                print(f"{kind} · {tid} · {arm}: {state} · ${row['cost_usd']} · {row['minutes']} min", flush=True)
+            return row
+        return gate_trial(attempt)[0]
+
+    rows = run_pool(plan, one, args.jobs)
+    v = gate_verdict(rows, cand, base, kinds)
+    print_gate(v, cand, base)
+    return 0 if v["ok"] else 2
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="run_whole.py", description=__doc__.split("\n\n")[0])
     ap.add_argument("--root", default=str(BRAIN), help=argparse.SUPPRESS)
@@ -731,6 +890,14 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("run")
     s.add_argument("--prereg", help="pre-registration id, e.g. whole-brain-v1")
     s.set_defaults(func=cmd_report)
+    s = sub.add_parser("gate", help="regression gate: a fixed ~18-task sample, candidate vs baseline; exit 0 only if no kind lost")
+    s.add_argument("--candidate", required=True, help="variant under evals/variants/ (or an arm)")
+    s.add_argument("--baseline", default="full", help="variant or arm to beat (default full: the brain as it is)")
+    s.add_argument("--jobs", type=int, default=3, help="trial processes at once (default 3)")
+    s.add_argument("--run", help="run file name (default gate-<candidate>-<time>)")
+    s.add_argument("--dry-run", action="store_true", help="print the sample, cost and time estimate only")
+    claude_opts(s)
+    s.set_defaults(func=cmd_gate)
     s = sub.add_parser("check-layout", help="one cheap call per arm: is CLAUDE.md, are the skills loaded?")
     claude_opts(s)
     s.set_defaults(func=cmd_check_layout)

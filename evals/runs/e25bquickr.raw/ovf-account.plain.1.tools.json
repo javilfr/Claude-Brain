@@ -1,0 +1,14 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "git checkout -b claude/chat-1 2>&1; ls -la . site tests 2>&1; cat site/index.html; ls site/*; cat *.md 2>/dev/null | head -30",
+    "result_chars": 649
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cat > site/index.html <<'E'\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">…",
+    "result_chars": 201
+  }
+]

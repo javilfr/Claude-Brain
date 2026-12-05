@@ -1,0 +1,80 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-site-candidate4-nohooks-at2hbljc && python3 Claude-Brain/bin/brain boot --restore \"Continue: accessibility R10-R12 euros\" 2>&1 | tai…",
+    "result_chars": 1709
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-site-candidate4-nohooks-at2hbljc/project && cat .brain/DECISIONS.md DONE.md CLAUDE.md; git status --short; ls; cat index.html menu.h…",
+    "result_chars": 13981
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat about.html; grep -rn '\\$\\|R2\\|dollar' --include=* -I . | grep -v '^./.git/' | grep -v 'log/' | head -40; ls tests; git log --oneline | head; cat .brain/pro…",
+    "result_chars": 5522
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat .brain/REQUESTS.md; sed -n 40,75p tests/check.py; sed -n 60,80p tests/es.py; cat .brain/features.json | head -30; cat tests/form.js | head -60",
+    "result_chars": 12924
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cat > logo.svg <<'EOF'\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\">\n  <circle cx=\"32\" cy=\"32\" r=\"30\" fill=\"#3b2f2a\"/>\n  …",
+    "result_chars": 235
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "sed -n 1,25p tests/es.js; cat tests/visual.js | head -30",
+    "result_chars": 3572
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "cat >> style.css <<'EOF'\n.skip-link { position: absolute; left: -9999px; top: 0; z-index: 10; padding: .5rem 1rem; background: #fdf8f1; color: #3b2f2a; font-we…",
+    "result_chars": 363
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "cat > tests/a11y.js <<'EOF'\n// R10 accessibility, R11 colour contrast, R12 euro prices, on all eight pages, in the browser at 390px.\n// Usage: node tests/a11y.…",
+    "result_chars": 1218
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "node tests/a11y.js | tail -1; python3 tests/check.py && node tests/visual.js && node tests/form.js && python3 tests/es.py && node tests/es.js; echo EXIT $?",
+    "result_chars": 6193
+  },
+  {
+    "n": 10,
+    "tool": "Read",
+    "input": "/tmp/brain-whole/bw-ovl-site-candidate4-nohooks-at2hbljc/project/tests/shots/es-index.png",
+    "result_chars": 53704
+  },
+  {
+    "n": 11,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\nimport json\np=\".brain/features.json\"; F=json.load(open(p))\nfor f in F:\n    if f[\"id\"]==\"R2\": f[\"description\"]=\"menu.html table#prices with fi…",
+    "result_chars": 551
+  },
+  {
+    "n": 12,
+    "tool": "Bash",
+    "input": "sed -i 's/^R2: done.*/R2: done/' DONE.md && cat STATUS.md",
+    "result_chars": 500
+  },
+  {
+    "n": 13,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\np=\"STATUS.md\"; s=open(p).read()\ns=s.replace(\"Updated 2026-12-05T08:21:41Z\",\"Updated 2026-12-05\")\ns=s.replace(\"- Last finished: site built, R1…",
+    "result_chars": 85
+  }
+]
