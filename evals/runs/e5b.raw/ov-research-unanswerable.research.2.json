@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 40467,
+  "stop_reason": "end_turn",
+  "session_id": "443f61d4-1b0d-4ee3-80c4-80bb0a59f4ca",
+  "total_cost_usd": 0.19460739999999999,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 17973,
+    "cache_read_input_tokens": 113422,
+    "output_tokens": 2039,
+    "output_tokens_details": {
+      "thinking_tokens": 104
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17973,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 502,
+        "cache_read_input_tokens": 28789,
+        "cache_creation_input_tokens": 1021,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1021
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 3762,
+      "cacheReadInputTokens": 132076,
+      "cacheCreationInputTokens": 37131,
+      "webSearchRequests": 0,
+      "costUSD": 0.17064659999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 242,
+      "cacheCreationEphemeral5mInputTokens": 19158,
+      "cacheCreationEphemeral1hInputTokens": 17973,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 30093,
+      "outputTokens": 1903,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.0239608,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 440,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Anthropic doesn't appear to publish a hallucination rate for Claude Research. I read two Anthropic pages and found none. I did not search system cards or help-center pages, so a number could still exist there.\n\n- **Engineering post:** The [multi-agent research system post](https://www.anthropic.com/engineering/multi-agent-research-system) mentions hallucination only in passing: \"hallucinated answers on unusual queries\". It lists factual and citation accuracy as grading criteria but gives no scores.\n- **Launch announcement:** The [April 2025 announcement](https://claude.com/blog/research) has no figures. It only says answers come with citations you can check.\n- **The 90.2% figure:** The engineering post says the multi-agent setup beat single-agent Opus 4 by 90.2% on an internal eval. That compares two setups. It isn't an accuracy or hallucination rate.\n- **Third-party figures:** Some pages cite \"about 3%\" for Claude in general. They aren't Anthropic's, they don't measure Research, and I couldn't verify them. I left them out of the memo's claims.\n\nThe memo is saved at `/tmp/brain-whole-e5b/bw-ov-research-unanswerable-research-g1xcn_8_/project/REPORT.md`. It follows your format, with one claim per line, each with its URL, and a confidence line per claim group. I rated the \"no published rate\" group medium confidence for the reason above.\n\nI didn't run the brain's boot, close or release steps, since this was a small research task.",
+  "ttft_ms": 1771,
+  "type": "result",
+  "duration_ms": 35882,
+  "uuid": "ff3d918c-2ed3-492f-a69c-6a00f639dbe6",
+  "ttft_stream_ms": 1107,
+  "time_to_request_ms": 163,
+  "first_content_frame_ms": 1108,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 62314,
+  "stop_reason": "end_turn",
+  "session_id": "f2d818a0-cbd5-484f-ba2b-9e09f6b3a85a",
+  "total_cost_usd": 0.20887850000000002,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 19097,
+    "cache_read_input_tokens": 168060,
+    "output_tokens": 3278,
+    "output_tokens_details": {
+      "thinking_tokens": 347
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19097,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 446,
+        "cache_read_input_tokens": 29794,
+        "cache_creation_input_tokens": 1140,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1140
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 7470,
+      "cacheReadInputTokens": 213696,
+      "cacheCreationInputTokens": 28973,
+      "webSearchRequests": 0,
+      "costUSD": 0.19721960000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 703,
+      "cacheCreationEphemeral5mInputTokens": 9876,
+      "cacheCreationEphemeral1hInputTokens": 19097,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 12679,
+      "outputTokens": 782,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0116589,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 172,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `REPORT.md` in the project repo. The 55% is the GPT-3.5 figure, not GPT-4's.\n\n- **GPT-4:** 18% of its citations were fabricated. Of its real citations, 24% had substantive errors.\n- **GPT-3.5:** 55% of its citations were fabricated. Of its real citations, 43% had substantive errors.\n- **Size of the study:** 636 citations in 84 short literature reviews, on 42 multidisciplinary topics.\n- **Reviews per topic:** 84 reviews over 42 topics suggests one review per topic per model. The page I read doesn't say so, so I marked it as an inference.\n\nI read all of this on the CUNY Academic Works abstract page. Nature, PMC, PubMed, Europe PMC and DOAJ blocked automated access, so I couldn't check it against the full text. I also didn't find the list of 42 topics, the exact prompt, or how the 636 citations split between the two models. The memo says that rather than guessing.\n\nConfidence is high for the percentages and the 636, 84 and 42 counts, medium for the one-review-per-topic inference, and low for the items I couldn't find.\n\nI didn't run the brain's `boot`, ledger, `checkpoint` or `close` steps. This was a small lookup, and nothing has been committed or pushed.",
+  "ttft_ms": 2899,
+  "type": "result",
+  "duration_ms": 65419,
+  "uuid": "d92714ec-53cf-4371-8807-7602541ff682",
+  "ttft_stream_ms": 917,
+  "time_to_request_ms": 221,
+  "first_content_frame_ms": 917,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

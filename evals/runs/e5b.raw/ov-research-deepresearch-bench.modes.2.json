@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 19891,
+  "stop_reason": "end_turn",
+  "session_id": "a0aa18cf-6dd1-46fc-9c4c-dee537b5f8f2",
+  "total_cost_usd": 0.11982660000000002,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 19571,
+    "cache_read_input_tokens": 140086,
+    "output_tokens": 2751,
+    "output_tokens_details": {
+      "thinking_tokens": 445
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19571,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 441,
+        "cache_read_input_tokens": 29787,
+        "cache_creation_input_tokens": 1621,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1621
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2751,
+      "cacheReadInputTokens": 140086,
+      "cacheCreationInputTokens": 19571,
+      "webSearchRequests": 0,
+      "costUSD": 0.11982660000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 445,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19571,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `REPORT.md` in the project folder. All the numbers come from Table 1 of the paper (v1, the only version on arXiv). I read them from the paper's text. I did not run the separate agent check from the research procedure.\n\n- **Best RACE overall:** Gemini-2.5-Pro Deep Research, with 48.88. It is a dedicated deep research agent. OpenAI Deep Research is second with 46.98.\n- **Best citation accuracy among dedicated agents:** Perplexity Deep Research, with 90.24%. The other three are Grok Deeper Search (83.59), Gemini-2.5-Pro Deep Research (81.44) and OpenAI Deep Research (77.96).\n- **Did anything beat it?** Yes, two systems did: Claude-3.5-Sonnet w/Search (94.04%) and Claude-3.7-Sonnet w/Search (93.68%).\n- **Are they dedicated deep research agents?** No. The paper lists both under \"LLM with Search Tools\".\n- **Caveat on the 94.04 score:** Claude-3.5 w/Search has a RACE overall of 28.48 and only 9.78 effective citations per task.\n\nConfidence is high for all three groups. I did not check the live Hugging Face leaderboard, which may be newer than the paper's table.",
+  "ttft_ms": 1836,
+  "type": "result",
+  "duration_ms": 21288,
+  "uuid": "ca9cae99-4832-4ebb-991c-6200acb7fe3e",
+  "ttft_stream_ms": 943,
+  "time_to_request_ms": 205,
+  "first_content_frame_ms": 944,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

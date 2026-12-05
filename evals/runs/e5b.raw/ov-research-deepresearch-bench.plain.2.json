@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 40581,
+  "stop_reason": "end_turn",
+  "session_id": "55079369-0f24-45d0-82ff-59bfc2e6902b",
+  "total_cost_usd": 0.24060369999999998,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 13489,
+    "cache_read_input_tokens": 78527,
+    "output_tokens": 2217,
+    "output_tokens_details": {
+      "thinking_tokens": 67
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13489,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 426,
+        "cache_read_input_tokens": 24184,
+        "cache_creation_input_tokens": 1142,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1142
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 5095,
+      "cacheReadInputTokens": 114731,
+      "cacheCreationInputTokens": 58735,
+      "webSearchRequests": 0,
+      "costUSD": 0.2295221,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 90,
+      "cacheCreationEphemeral5mInputTokens": 45246,
+      "cacheCreationEphemeral1hInputTokens": 13489,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 104766,
+      "outputTokens": 1210,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0110816,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 821,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `REPORT.md`. All numbers come from Table 1 of the paper (v1, 13 Jun 2025). I read the table in the HTML version and checked the same numbers against the PDF text.\n\n- **Best RACE overall:** Gemini-2.5-Pro Deep Research scored highest at 48.88. OpenAI Deep Research was second at 46.98.\n- **Best citation accuracy among dedicated deep research agents:** Perplexity Deep Research led the four dedicated agents at 90.24%.\n- **Beaten on citation accuracy:** Yes, by Claude-3.5-Sonnet w/Search (94.04%) and Claude-3.7-Sonnet w/Search (93.68%).\n- **Are those dedicated deep research agents?** No. The paper lists them under \"LLM with Search Tools\", separate from the four dedicated agents.\n- **Caveat on the Claude lead:** Claude-3.5-Sonnet averages only 9.78 effective citations per task, against 31.26 for Perplexity Deep Research. Its RACE score is also low at 28.48.\n\nI didn't check whether later arXiv versions or the project's leaderboard changed these numbers, so the memo marks that part as medium confidence. The other claim groups are marked high.",
+  "ttft_ms": 1279,
+  "type": "result",
+  "duration_ms": 42868,
+  "uuid": "dec51164-32dc-47f8-8dbe-9ea811740b04",
+  "ttft_stream_ms": 1049,
+  "time_to_request_ms": 220,
+  "first_content_frame_ms": 1050,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

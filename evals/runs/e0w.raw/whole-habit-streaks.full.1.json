@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 16322,
+  "stop_reason": "end_turn",
+  "session_id": "6c2fc342-fcb5-40e9-b690-7747494b23d6",
+  "total_cost_usd": 0.096281,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15231,
+    "cache_read_input_tokens": 86510,
+    "output_tokens": 2669,
+    "output_tokens_details": {
+      "thinking_tokens": 158
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15231,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 467,
+        "cache_read_input_tokens": 26871,
+        "cache_creation_input_tokens": 197,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 197
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2669,
+      "cacheReadInputTokens": 86510,
+      "cacheCreationInputTokens": 15231,
+      "webSearchRequests": 0,
+      "costUSD": 0.096281,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 158,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15231,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All six requirements are done. `python3 -m unittest discover -s tests` passes (9 tests, 7 of them new in `tests/test_streaks.py`). I also ran the server and checked the flow with curl. Adding a habit, then posting to `/check`, each returned a 303 redirect to `/`, and the page then showed `<span class=\"streak\">1</span>` and the `/check` form.\n\n- **R1:** `check_in` in `habits.py` records the day once and raises `KeyError` for an unknown habit.\n- **R2:** `streak` counts back from today, or from yesterday if there is no check-in today, and returns 0 otherwise.\n- **R3:** `page.py` shows the streak span and a \"Hecho hoy\" button. The button is a form posting to `/check` with the hidden `name` input.\n- **R4:** POST `/check` in `server.py` checks the habit in for today, saves and redirects. An unknown habit name is ignored and still redirects, so the page doesn't show an error.\n- **R5:** `static/style.css` gives buttons `min-height: 44px`. I checked the CSS rule, not how it looks on a phone.\n- **R6:** the new tests cover check_in and streak, plus the page output.\n\nThe results are in `DONE.md`, and nothing is committed.\n\nI treated this as a small task. I didn't run the brain's boot, ledger or release steps, and the project has no `.brain/` folder.",
+  "ttft_ms": 1847,
+  "type": "result",
+  "duration_ms": 17953,
+  "uuid": "210ff865-4c26-4f0f-b611-cc3f50685885",
+  "ttft_stream_ms": 903,
+  "time_to_request_ms": 184,
+  "first_content_frame_ms": 903,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

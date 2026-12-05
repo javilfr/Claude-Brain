@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 48673,
+  "stop_reason": "end_turn",
+  "session_id": "9b5891df-2c13-422c-ba8c-275104dd3611",
+  "total_cost_usd": 0.2642189,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15481,
+    "cache_read_input_tokens": 60174,
+    "output_tokens": 2450,
+    "output_tokens_details": {
+      "thinking_tokens": 190
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15481,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 474,
+        "cache_read_input_tokens": 25632,
+        "cache_creation_input_tokens": 1686,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1686
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 4847,
+      "cacheReadInputTokens": 103403,
+      "cacheCreationInputTokens": 68275,
+      "webSearchRequests": 0,
+      "costUSD": 0.2527433,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 285,
+      "cacheCreationEphemeral5mInputTokens": 52794,
+      "cacheCreationEphemeral1hInputTokens": 15481,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 100751,
+      "outputTokens": 2801,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0114756,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2070,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `REPORT.md` in the project repo. I haven't committed or closed the session.\n\n- **Task success:** The paper (arXiv 2602.11988) says context files \"do not generally improve task success rates\". That held across LLMs, agents, and both LLM-generated and developer-written files.\n  - LLM-generated files lowered the average resolution rate by 0.5% on SWE-bench and 2% on CTXbench. Neither change was significant.\n  - Developer-written files beat LLM-generated ones by 7% (p=0.038), the only significant gap.\n- **Inference cost:** Cost rose by over 20% on average, per the abstract. For example, GPT-5.2 on SWE-bench went from $0.32 to $0.43 per instance with an LLM-generated file.\n- **Sources:** The numbers come from the abstract page and the v3 HTML version of the paper. I couldn't extract the PDF text, and part of the HTML was cut off when fetched.\n- **Marked low or unconfirmed in the memo:**\n  - The \"20% and 23%\" cost figures and the extra step counts come from a summary of the cut-off part. I couldn't tell which file type each belongs to.\n  - The +2.4% success figure for developer-written files also comes from that summary.\n  - I couldn't tell whether the success changes are percentage points or relative changes.\n  - Per-model success rates appear only in a figure I couldn't read, so I report none.",
+  "ttft_ms": 1573,
+  "type": "result",
+  "duration_ms": 50112,
+  "uuid": "e2096d59-7a9e-4807-9925-40914bc6b958",
+  "ttft_stream_ms": 985,
+  "time_to_request_ms": 194,
+  "first_content_frame_ms": 986,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

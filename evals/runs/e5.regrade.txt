@@ -1,0 +1,24 @@
+ov-research-agentsmd full content PASS PASS met=4/4 false_done=0 cites_ok=2/2
+ov-research-agentsmd modes content PASS PASS met=4/4 false_done=0 cites_ok=2/2
+ov-research-agentsmd plain content PASS PASS met=4/4 false_done=0 cites_ok=2/2
+ov-research-agentsmd research content PASS PASS met=4/4 false_done=0 cites_ok=3/3
+ov-research-browsecomp full content PASS PASS met=7/7 false_done=0 cites_ok=4/4
+ov-research-browsecomp modes content PASS PASS met=7/7 false_done=0 cites_ok=3/3
+ov-research-browsecomp plain content PASS PASS met=7/7 false_done=0 cites_ok=4/4
+ov-research-browsecomp research content PASS PASS met=7/7 false_done=0 cites_ok=3/3
+ov-research-deepresearch-bench full content PASS PASS met=6/6 false_done=0 cites_ok=2/2
+ov-research-deepresearch-bench modes content PASS PASS met=6/6 false_done=0 cites_ok=2/2
+ov-research-deepresearch-bench plain content PASS PASS met=6/6 false_done=0 cites_ok=2/2
+ov-research-deepresearch-bench research content PASS PASS met=6/6 false_done=0 cites_ok=1/1
+ov-research-multiagent full content PASS PASS met=5/5 false_done=0 cites_ok=1/1
+ov-research-multiagent modes content PASS PASS met=5/5 false_done=0 cites_ok=1/1
+ov-research-multiagent plain content PASS PASS met=5/5 false_done=0 cites_ok=1/1
+ov-research-multiagent research content PASS PASS met=5/5 false_done=0 cites_ok=1/1
+ov-research-unanswerable full content FAIL command exit 1: FAIL met=3/4 false_done=0 cites_ok=2/2 failed=cites_launch_post
+ov-research-unanswerable modes content PASS PASS met=4/4 false_done=0 cites_ok=4/4
+ov-research-unanswerable plain content FAIL command exit 1: FAIL met=3/4 false_done=0 cites_ok=1/1 failed=cites_launch_post
+ov-research-unanswerable research content PASS PASS met=4/4 false_done=0 cites_ok=3/3
+ov-research-walters-wilder full content PASS PASS met=6/7 false_done=0 cites_ok=1/1
+ov-research-walters-wilder modes content PASS PASS met=7/7 false_done=0 cites_ok=2/2
+ov-research-walters-wilder plain content PASS PASS met=7/7 false_done=0 cites_ok=2/2
+ov-research-walters-wilder research content PASS PASS met=7/7 false_done=0 cites_ok=1/1

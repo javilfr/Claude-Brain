@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 51324,
+  "stop_reason": "end_turn",
+  "session_id": "a2aa8524-e028-45b5-8ba2-ea3f7944ab74",
+  "total_cost_usd": 0.26169370000000003,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 12261,
+    "cache_read_input_tokens": 73489,
+    "output_tokens": 2028,
+    "output_tokens_details": {
+      "thinking_tokens": 49
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12261,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 412,
+        "cache_read_input_tokens": 22945,
+        "cache_creation_input_tokens": 1153,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1153
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 4968,
+      "cacheReadInputTokens": 114169,
+      "cacheCreationInputTokens": 68153,
+      "webSearchRequests": 0,
+      "costUSD": 0.24989889999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 96,
+      "cacheCreationEphemeral5mInputTokens": 55892,
+      "cacheCreationEphemeral1hInputTokens": 12261,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 100778,
+      "outputTokens": 3434,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.011794800000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1971,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `REPORT.md`. The paper is \"Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?\" (arXiv 2602.11988).\n\n- **Task success:** Context files did not generally improve success rates. The abstract says this holds across LLMs and agents, and for both LLM-generated and developer-written files. Developer-written files beat LLM-generated ones by about 7% on average, according to the intro.\n- **Inference cost:** Context files raised cost by over 20% on average. The intro attributes this to more exploration, testing and reasoning by the agents.\n- **Other findings:** Agents follow the instructions in these files, but repository overviews didn't help. The authors say the files are useful for non-standard coding practices.\n\nSome numbers are not fully checked. I could only read the abstract page and the HTML version (v3), not the PDF. The cost split by file type came through a summary: about +20% for LLM-generated files and +23% for developer files. The same summary also says \"at most 19%\" for developer files, so I left that figure unresolved in the memo. I left out the per-agent table values for the same reason.\n\nThe memo marks confidence as high for the abstract and intro claims. It marks the per-type cost split as low.",
+  "ttft_ms": 2703,
+  "type": "result",
+  "duration_ms": 52563,
+  "uuid": "07d13eff-4d1e-41fc-bba0-dc1f05562983",
+  "ttft_stream_ms": 1148,
+  "time_to_request_ms": 181,
+  "first_content_frame_ms": 1149,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

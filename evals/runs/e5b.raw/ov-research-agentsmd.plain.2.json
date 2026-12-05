@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 62279,
+  "stop_reason": "end_turn",
+  "session_id": "c4b23f39-f03a-430d-8bc9-3e55e9b42e96",
+  "total_cost_usd": 0.2676465,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 12486,
+    "cache_read_input_tokens": 73582,
+    "output_tokens": 2190,
+    "output_tokens_details": {
+      "thinking_tokens": 51
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12486,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 471,
+        "cache_read_input_tokens": 23047,
+        "cache_creation_input_tokens": 1276,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1276
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 6012,
+      "cacheReadInputTokens": 116652,
+      "cacheCreationInputTokens": 65968,
+      "webSearchRequests": 0,
+      "costUSD": 0.25546220000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 855,
+      "cacheCreationEphemeral5mInputTokens": 53482,
+      "cacheCreationEphemeral1hInputTokens": 12486,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 100778,
+      "outputTokens": 4213,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0121843,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2738,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `REPORT.md`. According to the paper, context files did not improve task success, and they raised inference cost by over 20%. The paper is arXiv 2602.11988, \"Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?\"\n\n- **Task success:** The abstract says context files \"do not generally improve task success rates,\" for both LLM-generated and developer-written files. LLM-generated files changed the average resolution rate by -0.5% on SWE-bench and -2% on the paper's new CTXbench. Neither change, and none of the comparisons against no file, was statistically significant. Developer-written files beat LLM-generated ones by about 7% (p=0.038).\n- **Inference cost:** The abstract says cost rises \"by over 20% on average.\" For example, Sonnet-4.5 on SWE-bench went from $1.30 to $1.51 per instance, and GPT-5.2 from $0.32 to $0.43.\n- **Confidence:** High for the main findings, from the abstract and the cost table. Medium for the exact success-rate and p-value figures, because part of the paper's HTML was cut off when it was read.\n- **Not verified:** I couldn't read the PDF as text. I also did not get the per-agent success rates or any input/output token totals, so the memo leaves them out and says so.\n\nI read v3 (29 Sep 2026), so v1 numbers may differ.",
+  "ttft_ms": 2605,
+  "type": "result",
+  "duration_ms": 63522,
+  "uuid": "9cba426d-0a69-4506-bf89-e02c66223da7",
+  "ttft_stream_ms": 1184,
+  "time_to_request_ms": 178,
+  "first_content_frame_ms": 1185,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

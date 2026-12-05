@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 58650,
+  "stop_reason": "end_turn",
+  "session_id": "149b671d-0cda-47a3-bbf2-97c82b5fa090",
+  "total_cost_usd": 0.2086189,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 15753,
+    "cache_read_input_tokens": 124206,
+    "output_tokens": 2855,
+    "output_tokens_details": {
+      "thinking_tokens": 154
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15753,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 433,
+        "cache_read_input_tokens": 26233,
+        "cache_creation_input_tokens": 1357,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1357
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 6597,
+      "cacheReadInputTokens": 145249,
+      "cacheCreationInputTokens": 36248,
+      "webSearchRequests": 0,
+      "costUSD": 0.19479639999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 248,
+      "cacheCreationEphemeral5mInputTokens": 20495,
+      "cacheCreationEphemeral1hInputTokens": 15753,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 28880,
+      "outputTokens": 1869,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0138225,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 947,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've written REPORT.md. The 55% figure belongs to GPT-3.5, not GPT-4. GPT-4's fabrication rate was 18%.\n\n- **Study size:** The authors had both models write short literature reviews on 42 topics. That gave 84 papers and 636 citations in total.\n- **Citations per model:** GPT-3.5 produced 222 citations and GPT-4 produced 414. These come from the paper's tables, and the text never states the 414.\n- **Errors in real citations:** Of the citations that were real, 43% for GPT-3.5 and 24% for GPT-4 had substantive errors.\n- **What \"fabricated\" means:** The cited work does not exist as a published or otherwise publicly available work.\n\nThe nature.com and PMC pages blocked automated fetches, so every figure was read from the Europe PMC full-text XML. That copy was cut off at about half the document, so I didn't read the Discussion section.\n\nThe paper doesn't give raw counts of fabricated citations, as far as I could see. I computed roughly 121 for GPT-3.5 and 74 for GPT-4 from the real-citation counts, and the memo marks that as my own arithmetic.\n\nConfidence is high on the percentages and study size, medium on the per-model counts from the tables, and low on the computed fabricated counts.",
+  "ttft_ms": 1161,
+  "type": "result",
+  "duration_ms": 73632,
+  "uuid": "6728195d-743b-4136-9f7a-a60a5cf70575",
+  "ttft_stream_ms": 950,
+  "time_to_request_ms": 186,
+  "first_content_frame_ms": 951,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

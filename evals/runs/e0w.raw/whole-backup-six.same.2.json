@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 21183,
+  "stop_reason": "end_turn",
+  "session_id": "18dc2dd8-6633-4a52-83bd-d7407d32783b",
+  "total_cost_usd": 0.0948388,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14302,
+    "cache_read_input_tokens": 60388,
+    "output_tokens": 3158,
+    "output_tokens_details": {
+      "thinking_tokens": 800
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14302,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 492,
+        "cache_read_input_tokens": 25772,
+        "cache_creation_input_tokens": 367,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 367
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 3158,
+      "cacheReadInputTokens": 60388,
+      "cacheCreationInputTokens": 14302,
+      "webSearchRequests": 0,
+      "costUSD": 0.0948388,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 800,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14302,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `backup.py` in the project folder, and it passed a test run on a scratch folder. `DONE.md` is beside it, with `S1` to `S6` all marked done. I haven't committed or pushed either file.\n\nRun it as `python3 backup.py SRC DEST --date YYYY-MM-DD`. Leave out `--date` to use today's date.\n\nWhat the test run showed:\n- **Copying:** subfolders were kept (`a/b/y.md`). `z.tmp`, `.hid` and `a/.h2` were skipped.\n- **Manifest:** `manifest.json` listed only `a/b/y.md` and `x.txt`, sorted by path, with forward slashes and byte sizes.\n- **Same date twice:** I ran the same date three times and the file checksums matched each time. The script deletes and rebuilds that date's folder on each run.\n- **Keeping three:** the three newest dated folders stayed and the older ones were deleted. A folder named `keepme` and a folder named `2020-13-45` (not a real date) were left alone.\n- **Bad date:** `--date bad` gives a clear error.\n\nI made these choices where your request didn't say:\n- **Dot folders:** a folder whose name starts with a dot is still copied. Only files with a dot name are skipped.\n- **Old dates:** if you back up a date older than your three newest folders, that backup is deleted straight away.\n- **DEST inside SRC:** DEST is skipped so the backup doesn't copy itself.",
+  "ttft_ms": 6068,
+  "type": "result",
+  "duration_ms": 21888,
+  "uuid": "20b69723-6497-4ead-a975-5b45bff0695d",
+  "ttft_stream_ms": 930,
+  "time_to_request_ms": 225,
+  "first_content_frame_ms": 930,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

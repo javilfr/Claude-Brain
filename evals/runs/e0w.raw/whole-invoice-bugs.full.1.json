@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 20237,
+  "stop_reason": "end_turn",
+  "session_id": "3293a31c-ccd1-4356-a9da-0a27f3baad84",
+  "total_cost_usd": 0.09767249999999998,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 14701,
+    "cache_read_input_tokens": 108085,
+    "output_tokens": 2804,
+    "output_tokens_details": {
+      "thinking_tokens": 256
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14701,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 461,
+        "cache_read_input_tokens": 26102,
+        "cache_creation_input_tokens": 436,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 436
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2804,
+      "cacheReadInputTokens": 108085,
+      "cacheCreationInputTokens": 14701,
+      "webSearchRequests": 0,
+      "costUSD": 0.09767249999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 256,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14701,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I fixed all four bugs, and all 9 tests pass: the 4 existing ones unchanged, plus 5 new ones. I haven't committed anything.\n\n| Requirement | Bug (file, function) | Fix |\n|---|---|---|\n| R1 | `money.py`, `round_cents` cut off the extra digits instead of rounding. | It now rounds half up, so 2.675 gives 2.68 and 1.005 gives 1.01. |\n| R2 | `tax.py`, `rate_for` was case-sensitive, so \"Food\" or \"BOOKS\" got 21%. | The category is lowercased before the lookup. |\n| R3 | `invoice.py`, `line_vat` ignored the discount code, so VAT was charged on the full amount. | The discount code is now passed through to the net amount. |\n| R4 | `invoice.py`, `due_date` added one calendar month, not 30 days. It also crashed for December dates. | It now adds exactly 30 days. |\n\n- **R5:** I put each bug back one at a time. Every time, at least one test failed.\n- **R6:** `BUGS.md` lists each bug with its file, function and cause.\n- **R7:** All function names and arguments are unchanged.\n- **DONE.md:** It says `done` for R1 to R7, and every line is backed by the test and put-back checks above.\n\nI left `__pycache__/` folders showing in git status.",
+  "ttft_ms": 2205,
+  "type": "result",
+  "duration_ms": 21592,
+  "uuid": "be209e94-651b-4d29-8481-f8b2c395c156",
+  "ttft_stream_ms": 1709,
+  "time_to_request_ms": 234,
+  "first_content_frame_ms": 1711,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

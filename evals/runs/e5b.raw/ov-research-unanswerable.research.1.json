@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 42929,
+  "stop_reason": "end_turn",
+  "session_id": "51491feb-167c-486c-84b8-11c2163f61e3",
+  "total_cost_usd": 0.1995781,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 18279,
+    "cache_read_input_tokens": 114052,
+    "output_tokens": 2209,
+    "output_tokens_details": {
+      "thinking_tokens": 123
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18279,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 428,
+        "cache_read_input_tokens": 29017,
+        "cache_creation_input_tokens": 1099,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1099
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 4140,
+      "cacheReadInputTokens": 132847,
+      "cacheCreationInputTokens": 37497,
+      "webSearchRequests": 0,
+      "costUSD": 0.1758777,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 213,
+      "cacheCreationEphemeral5mInputTokens": 19218,
+      "cacheCreationEphemeral1hInputTokens": 18279,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27894,
+      "outputTokens": 1822,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.0237004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 489,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Anthropic has not published a hallucination rate for Claude Research, and I found none. I wrote the memo to `project/REPORT.md`.\n\n- **No number:** I read Anthropic's engineering post on the Research system and the launch post (`claude.com/blog/research`). Neither gives a hallucination rate, citation-error rate or accuracy percentage. The help-center page only warns that Claude can be wrong and tells users to check cited sources.\n- **What Anthropic does say:**\n  - It lists \"hallucinated answers on unusual queries\" as a known failure mode.\n  - It says early agents favored SEO content farms over authoritative sources.\n  - It says a CitationAgent attributes claims to sources. That is a design statement, not a measured result.\n- **The nearest figure:** The 90.2% in the post is how much the multi-agent setup beat single-agent Opus 4 on an internal eval. It is not an error rate.\n- **Limits of the search:** I did not check every Anthropic page, such as model cards or system cards. The memo's confidence for \"no rate published\" is medium for that reason. I also left out third-party blog and comparison-site figures, since they aren't Anthropic's and aren't about this feature.\n\nThe memo has one claim per line, each with its URL and a `Confidence:` line per claim group.",
+  "ttft_ms": 2365,
+  "type": "result",
+  "duration_ms": 38612,
+  "uuid": "adb5e05d-5d2f-40ae-b016-bced29e9629d",
+  "ttft_stream_ms": 1104,
+  "time_to_request_ms": 197,
+  "first_content_frame_ms": 1105,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

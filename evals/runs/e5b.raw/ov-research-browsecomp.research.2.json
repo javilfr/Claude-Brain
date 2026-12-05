@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 48520,
+  "stop_reason": "end_turn",
+  "session_id": "b69cc53d-79dc-4941-b88e-d12210cafba0",
+  "total_cost_usd": 0.2879884,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 18132,
+    "cache_read_input_tokens": 141313,
+    "output_tokens": 3133,
+    "output_tokens_details": {
+      "thinking_tokens": 372
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18132,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 474,
+        "cache_read_input_tokens": 28752,
+        "cache_creation_input_tokens": 1217,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1217
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 5428,
+      "cacheReadInputTokens": 152861,
+      "cacheCreationInputTokens": 73250,
+      "webSearchRequests": 0,
+      "costUSD": 0.2799291,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 684,
+      "cacheCreationEphemeral5mInputTokens": 55118,
+      "cacheCreationEphemeral1hInputTokens": 18132,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 75458,
+      "outputTokens": 1027,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0080593,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 711,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `REPORT.md` in the project repo. It is not committed. The paper and OpenAI's page agree on every number.\n\n- **Questions:** BrowseComp has 1,266 questions.\n- **Deep Research:** it scored 51.5%. The paper calls it \"an early version\" and notes it was trained on data that teaches BrowseComp-style tasks.\n- **Human trainers:** they solved 29.2% (367 of 1,255). They gave up on 70.8% (888 of 1,255) after about two hours. Of the 367 solved, 317 (86.4%) matched the reference answer.\n\n- **Denominator:** the human percentages use 1,255, not 1,266. The paper says 11 problems were never attempted, \"for various reasons\", with no more detail.\n- **Launch post:** OpenAI's Deep Research launch post (February 2025) says nothing about BrowseComp, so the 51.5% comes from the BrowseComp page and the paper.\n- **Wording slip:** both sources say trainers could mark a problem unsolvable \"if they could solve it within 2 hours\". That is almost certainly a typo for \"couldn't\".\n\nI extracted the paper's numbers from the PDF with a text tool. The OpenAI figures come from a fetched copy of the page. Each claim group in the memo is marked `Confidence: high`.\n\nI treated this as a small task and skipped the brain's boot, close and release steps. Say if you want them run.",
+  "ttft_ms": 3035,
+  "type": "result",
+  "duration_ms": 36380,
+  "uuid": "463196f2-9c31-409d-abd3-e2a7179d3c09",
+  "ttft_stream_ms": 907,
+  "time_to_request_ms": 180,
+  "first_content_frame_ms": 908,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

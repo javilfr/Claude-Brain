@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 43824,
+  "stop_reason": "end_turn",
+  "session_id": "a518b239-9bfe-4ec6-80e5-2a0169c7ca96",
+  "total_cost_usd": 0.1830221,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 16652,
+    "cache_read_input_tokens": 109175,
+    "output_tokens": 2635,
+    "output_tokens_details": {
+      "thinking_tokens": 258
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16652,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 595,
+        "cache_read_input_tokens": 27214,
+        "cache_creation_input_tokens": 1275,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1275
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 4831,
+      "cacheReadInputTokens": 115092,
+      "cacheCreationInputTokens": 33932,
+      "webSearchRequests": 0,
+      "costUSD": 0.1696552,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 577,
+      "cacheCreationEphemeral5mInputTokens": 17280,
+      "cacheCreationEphemeral1hInputTokens": 16652,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 24694,
+      "outputTokens": 1795,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.013366900000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 830,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 55% is not GPT-4's rate. In Walters & Wilder (2023), 55% of GPT-3.5's citations were fabricated, and GPT-4's rate was 18%. The 55% appears in the abstract, the Results and the Discussion, always for GPT-3.5.\n\n- **GPT-4:** 18% of its citations were fabricated. Of its real citations, 24% had substantive errors (wrong authors, title, journal or pagination). For GPT-3.5 that error figure was 43%.\n- **Size of the study:** 42 multidisciplinary topics, 84 papers (one per topic per model) and 636 citations. GPT-3.5 produced 222 citations and GPT-4 produced 414.\n- **Not published:** the paper gives no raw fabricated counts and no combined \"fabricated or erroneous\" figure for GPT-4. Subtracting its Table 4 real-work counts gives about 74 fabricated for GPT-4 and about 121 for GPT-3.5. That is my arithmetic, not the authors' numbers.\n- **Not read:** I did not open Supplementary Appendix 1, which lists all 42 topics.\n- **Verification:** I read the numbers from the paper's PubMed Central page (Scientific Reports, 7 Sep 2023). A search snippet of the same paper matched. I did not run the separate researcher-agent check on each claim. The fetch tool summarised the page, so I did not check the table numbers against the raw tables.\n- **Confidence:** high for the fabrication rates and the study size. Medium for the inferred counts.\n\nThe memo is in `/tmp/brain-whole-e5b/bw-ov-research-walters-wilder-modes-oaqddvna/project/REPORT.md`, with one claim per line and its URL on that line.",
+  "ttft_ms": 1587,
+  "type": "result",
+  "duration_ms": 45158,
+  "uuid": "02cce4c5-df0a-4108-8309-b9fe1839b988",
+  "ttft_stream_ms": 907,
+  "time_to_request_ms": 185,
+  "first_content_frame_ms": 907,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

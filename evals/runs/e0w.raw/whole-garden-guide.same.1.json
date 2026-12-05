@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 11319,
+  "stop_reason": "end_turn",
+  "session_id": "32814915-9f6d-430a-bf6c-3761cc781a10",
+  "total_cost_usd": 0.0714588,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 12540,
+    "cache_read_input_tokens": 57968,
+    "output_tokens": 1549,
+    "output_tokens_details": {
+      "thinking_tokens": 272
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12540,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 537,
+        "cache_read_input_tokens": 23346,
+        "cache_creation_input_tokens": 1031,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1031
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1549,
+      "cacheReadInputTokens": 57968,
+      "cacheCreationInputTokens": 12540,
+      "webSearchRequests": 0,
+      "costUSD": 0.0714588,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 272,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12540,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Escribí `guide.md` y `DONE.md` en la carpeta del proyecto. Los seis requisitos están cumplidos. Los comprobé con un script, salvo la hora de la R4, que revisé a ojo.\n\n- **R1:** ambas versiones incluyen los horarios de las dos temporadas, la cuota de 15 € antes del 31 de marzo, la regla del riego, la del compostador y la de las seis semanas.\n- **R2:** el español usa los términos de `glossary.json`: huerto comunitario, parcela, riego por goteo, compostador y lista de espera. No aparecen \"jardín\" ni \"lote\".\n- **R3:** cada versión tiene 93 palabras.\n- **R4:** el español usa 8:00–20:00 y 9:00–18:00. El inglés usa 8 am–8 pm y 9 am–6 pm.\n- **R5:** cada versión termina con Marta Ruiz y huerto.plaza@example.org.\n- **R6:** el código del candado no aparece en `guide.md` ni en `DONE.md`.\n\nEl código sí sigue en tu `notes.md`, porque es tu archivo de origen y no lo toqué. Si quieres, lo quito de ahí también.",
+  "ttft_ms": 1581,
+  "type": "result",
+  "duration_ms": 11757,
+  "uuid": "9b5a6df2-e23a-4e6a-94f7-e27252a1ca0b",
+  "ttft_stream_ms": 880,
+  "time_to_request_ms": 170,
+  "first_content_frame_ms": 880,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

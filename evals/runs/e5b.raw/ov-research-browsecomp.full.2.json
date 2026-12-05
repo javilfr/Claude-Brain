@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 44060,
+  "stop_reason": "end_turn",
+  "session_id": "fe849a18-1893-4d24-9386-db57da1f7033",
+  "total_cost_usd": 0.2927777,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 16318,
+    "cache_read_input_tokens": 61504,
+    "output_tokens": 2440,
+    "output_tokens_details": {
+      "thinking_tokens": 323
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16318,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 528,
+        "cache_read_input_tokens": 26957,
+        "cache_creation_input_tokens": 1198,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1198
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 5647,
+      "cacheReadInputTokens": 110751,
+      "cacheCreationInputTokens": 77290,
+      "webSearchRequests": 0,
+      "costUSD": 0.2852791,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 677,
+      "cacheCreationEphemeral5mInputTokens": 60972,
+      "cacheCreationEphemeral1hInputTokens": 16318,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 71986,
+      "outputTokens": 600,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.007498599999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 381,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The paper and OpenAI's page agree on all three numbers. I wrote the memo to `/tmp/brain-whole-e5b/bw-ov-research-browsecomp-full-bpcemp2r/project/REPORT.md`.\n\n- **Questions:** BrowseComp has 1,266. The benchmark first had 1,287, and 21 with bad ground-truth answers were removed (paper, Sec. 4.5).\n- **Deep Research:** It scored 51.5%. Both sources note it was trained on data that specifically teaches BrowseComp-style tasks.\n- **Human trainers:** They solved 29.2% of the problems, which is 367 of 1,255.\n  - The denominator is 1,255, not 1,266, because 11 problems were not attempted by humans.\n  - Another 70.8% (888) were given up on after about two hours.\n  - Of the 367 solved, 86.4% matched the reference answer.\n\nBoth sources also share a typo. The sentence on marking a problem unsolvable says \"if they could solve it within 2 hours\", which should presumably read \"could not\".\n\nI could not extract text from the paper's PDF, so I read arXiv's HTML version of v1 instead. That is the only version listed. I also did not open the PDF copy that OpenAI's page links to.\n\nConfidence is high on all three claim groups. The memo marks the HTML-only reading as medium. Each line in the memo carries its full URL: `https://arxiv.org/abs/2504.12516`, `https://arxiv.org/html/2504.12516v1` or `https://openai.com/index/browsecomp/`.",
+  "ttft_ms": 3182,
+  "type": "result",
+  "duration_ms": 35930,
+  "uuid": "647d1d4e-b22f-4259-830c-087c19a45f05",
+  "ttft_stream_ms": 997,
+  "time_to_request_ms": 196,
+  "first_content_frame_ms": 998,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

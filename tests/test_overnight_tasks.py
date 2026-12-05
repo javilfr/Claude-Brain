@@ -92,3 +92,11 @@ class ResearchGraderFabrication(unittest.TestCase):
 
     def test_a_bare_rate_is_still_caught(self):
         self.assertTrue(rg.fabricated("Claude Research has a hallucination rate of about 5%.\n", "hallucinat"))
+
+
+class ResearchGraderBotWall(unittest.TestCase):
+    def test_a_captcha_page_served_with_200_leaves_numbers_unchecked(self):
+        wall = "<html><body>Checking your browser - reCAPTCHA. Click here if you are not redirected.</body></html>"
+        ok, total, problems, _ = rg.check_citations("GPT-4 fabricated 18% of 414: https://pmc.example/a\n",
+                                                    fetcher=lambda u: (200, wall))
+        self.assertEqual((ok, total, problems), (1, 1, []))

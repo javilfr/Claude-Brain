@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 17161,
+  "stop_reason": "end_turn",
+  "session_id": "bcf79a1f-2e23-4ef3-9502-8e64e7a3ca6c",
+  "total_cost_usd": 0.1120812,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 19258,
+    "cache_read_input_tokens": 114992,
+    "output_tokens": 2353,
+    "output_tokens_details": {
+      "thinking_tokens": 235
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19258,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 446,
+        "cache_read_input_tokens": 29793,
+        "cache_creation_input_tokens": 1302,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1302
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2353,
+      "cacheReadInputTokens": 114992,
+      "cacheCreationInputTokens": 19258,
+      "webSearchRequests": 0,
+      "costUSD": 0.1120812,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 235,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19258,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The paper found that context files did not generally improve task success and raised inference cost by over 20% on average. I wrote `REPORT.md` in the project repo. It isn't committed.\n\n- **Task success:** LLM-generated context files had no significant effect. Resolution changed by −0.5% on SWE-bench (p=0.87) and −2% on CTXbench (p=0.37).\n- **Developer-written files:** They gained +2.4% on average, which is not significant against no file (p=0.21). They did significantly beat LLM-generated files (p=0.038).\n- **Cost:** LLM-generated files raised cost by 20% on SWE-bench and 23% on CTXbench. Developer-written files raised it by at most 19%.\n- **Why:** Agents follow the instructions in the files, so they test and explore more. The repository overviews didn't help them find the relevant files faster.\n\nI read the arXiv abstract page and the HTML text of v3, dated 29 Sep 2026. I didn't open the PDF or the earlier versions, so I can't say whether the numbers changed since v1.\n\nConfidence is high on the success and cost numbers and medium on scope. The paper tested four models, and its developer-file benchmark has only 12 repositories.\n\nSources: https://arxiv.org/abs/2602.11988 and https://arxiv.org/html/2602.11988v3",
+  "ttft_ms": 1709,
+  "type": "result",
+  "duration_ms": 17993,
+  "uuid": "29abfc16-8566-41b4-a317-203a20f69132",
+  "ttft_stream_ms": 957,
+  "time_to_request_ms": 224,
+  "first_content_frame_ms": 958,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

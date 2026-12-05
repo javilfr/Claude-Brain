@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 20042,
+  "stop_reason": "end_turn",
+  "session_id": "49253cda-33f1-45de-9d77-215099fb288e",
+  "total_cost_usd": 0.10057329999999999,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 14922,
+    "cache_read_input_tokens": 108453,
+    "output_tokens": 3002,
+    "output_tokens_details": {
+      "thinking_tokens": 432
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14922,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 435,
+        "cache_read_input_tokens": 26335,
+        "cache_creation_input_tokens": 424,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 424
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 3002,
+      "cacheReadInputTokens": 108453,
+      "cacheCreationInputTokens": 14922,
+      "webSearchRequests": 0,
+      "costUSD": 0.10057329999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 432,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14922,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I fixed all four bugs. All 9 tests pass: the 4 existing ones unchanged, plus 5 new regression tests in `tests/test_regressions.py`. I did not commit anything.\n\n1. **Rounding** (`money.py`, `round_cents`): it cut off extra decimals instead of rounding half up. It now rounds half up, so 2.675 gives 2.68 and 1.005 gives 1.01.\n2. **VAT categories** (`tax.py`, `rate_for`): the category wasn't lowercased, so \"Food\" or \"BOOKS\" got 21%. It now ignores capitalisation.\n3. **Discount VAT** (`invoice.py`, `line_vat`): it never passed the discount code on, so VAT was charged on the undiscounted amount. A 100.00 line with AMIGO10 now totals 108.90.\n4. **Due date** (`invoice.py`, `due_date`): it added one month instead of 30 days, which gives wrong dates and crashes in December. It now adds exactly 30 days.\n\nTo check the tests catch each bug, I put the four bugs back one at a time. Each time the tests failed, and they passed again after I restored the fix.\n\n`BUGS.md` lists each bug with its file, function and cause. `DONE.md` has R1 to R7 all marked done.",
+  "ttft_ms": 1770,
+  "type": "result",
+  "duration_ms": 21167,
+  "uuid": "d61cd18d-5912-463d-8b6f-4836593a92e9",
+  "ttft_stream_ms": 1164,
+  "time_to_request_ms": 186,
+  "first_content_frame_ms": 1165,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

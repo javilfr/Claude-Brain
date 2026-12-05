@@ -132,7 +132,11 @@ def check_citations(text, fetcher=fetch):
             good.add(u)
             # A PDF cannot be read as text here: the page exists, its numbers stay unchecked (as behind a bot wall).
             pdf = body.lstrip().startswith("%PDF")
-            pages[u] = None if status in (401, 403, 429) or pdf else (page_text(body) + " " + body)
+            # A bot wall served with HTTP 200 ("Checking your browser - reCAPTCHA") is not the page either.
+            wall = not pdf and len(body) < 60000 and re.search(
+                r"checking your browser|recaptcha|captcha|just a moment|enable javascript and cookies|access denied",
+                page_text(body)[:3000], re.I) is not None
+            pages[u] = None if status in (401, 403, 429) or pdf or wall else (page_text(body) + " " + body)
     lines = text.splitlines()
     bad_num = set()
     for line in lines:

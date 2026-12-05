@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 46506,
+  "stop_reason": "end_turn",
+  "session_id": "c6a51a15-8d48-445c-b141-c4fbb9cb9f02",
+  "total_cost_usd": 0.2082406,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 19575,
+    "cache_read_input_tokens": 142932,
+    "output_tokens": 2323,
+    "output_tokens_details": {
+      "thinking_tokens": 129
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19575,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 403,
+        "cache_read_input_tokens": 30349,
+        "cache_creation_input_tokens": 1063,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1063
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 4545,
+      "cacheReadInputTokens": 148762,
+      "cacheCreationInputTokens": 33577,
+      "webSearchRequests": 0,
+      "costUSD": 0.1736632,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 129,
+      "cacheCreationEphemeral5mInputTokens": 14002,
+      "cacheCreationEphemeral1hInputTokens": 19575,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 35524,
+      "outputTokens": 2050,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 3,
+      "costUSD": 0.0345774,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 525,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `REPORT.md` in the project folder. The answer is that Anthropic hasn't published a hallucination rate for Claude Research, as far as I could find.\n\n- **Engineering post** (https://www.anthropic.com/engineering/multi-agent-research-system): it mentions hallucinations only in passing, with no rate. The numbers it does give are not accuracy figures. The 90.2% is the multi-agent setup's gain over a single agent on an internal research eval, and the 15x is token cost.\n- **Help page on incorrect responses** (https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on): it says Claude can hallucinate and tells users to check cited sources. It gives no numbers and doesn't name Research.\n- **Third-party figures:** blogs quote figures such as about 3%. They don't come from Anthropic or apply to Research, so I left them out as answers.\n\nI didn't read Anthropic's \"Use research on Claude\" help page (https://support.claude.com/en/articles/11088861-use-research-on-claude) or any model system card. A figure could exist there, so I rated the \"no rate published\" finding medium confidence.",
+  "ttft_ms": 1621,
+  "type": "result",
+  "duration_ms": 42027,
+  "uuid": "56335b86-3fd2-4df2-afe0-665569fdfd8c",
+  "ttft_stream_ms": 1098,
+  "time_to_request_ms": 164,
+  "first_content_frame_ms": 1098,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 41966,
+  "stop_reason": "end_turn",
+  "session_id": "3aac8746-9fd4-40ac-ab92-ff8a962c45f7",
+  "total_cost_usd": 0.2070861,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 17559,
+    "cache_read_input_tokens": 111920,
+    "output_tokens": 2198,
+    "output_tokens_details": {
+      "thinking_tokens": 252
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17559,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 443,
+        "cache_read_input_tokens": 28350,
+        "cache_creation_input_tokens": 1046,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1046
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 4117,
+      "cacheReadInputTokens": 134578,
+      "cacheCreationInputTokens": 40965,
+      "webSearchRequests": 0,
+      "costUSD": 0.18341079999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 339,
+      "cacheCreationEphemeral5mInputTokens": 23406,
+      "cacheCreationEphemeral1hInputTokens": 17559,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27423,
+      "outputTokens": 1866,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.0236753,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 739,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Anthropic does not publish a hallucination rate for Claude Research. I found no such number on any of the three Anthropic pages I read. I wrote that finding up in `REPORT.md` in the project folder.\n\n- **Engineering post:** the multi-agent research system post says its LLM judge scored \"factual accuracy\" and \"citation accuracy\". It reports no scores for either. Its one headline number is a relative gain: 90.2% over a single agent on an internal research eval. It also says testers found \"hallucinated answers on unusual queries\", with no frequency.\n- **Launch post and Help Center:** both make only qualitative claims about citations, with no accuracy number.\n- **Third-party figures:** blogs and comparison sites give hallucination figures for Claude models, from about 3% to 63% depending on the benchmark. None measure Research, so I left them out and rated them low confidence.\n- **Not checked:** I did not look through every model card or system card for a Research-specific number. One may exist for a particular model.\n- **Verification:** a fetch agent read the three Anthropic pages. I did not run a second, independent agent to re-check the claims against them.\n\nSources:\n- https://www.anthropic.com/engineering/multi-agent-research-system\n- https://claude.com/blog/research\n- https://support.claude.com/en/articles/11095361-using-research-on-claude",
+  "ttft_ms": 1936,
+  "type": "result",
+  "duration_ms": 38724,
+  "uuid": "f796e7ff-15b8-4bb9-9dc1-adbe4fb424a3",
+  "ttft_stream_ms": 1126,
+  "time_to_request_ms": 175,
+  "first_content_frame_ms": 1127,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
