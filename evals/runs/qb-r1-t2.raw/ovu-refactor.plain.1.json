@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 109046,
+  "stop_reason": "end_turn",
+  "session_id": "d0e8bb4d-80f2-46f8-b3a3-b1d45c298029",
+  "total_cost_usd": 0.4572781999999999,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 22650,
+    "cache_read_input_tokens": 213771,
+    "output_tokens": 11663,
+    "output_tokens_details": {
+      "thinking_tokens": 6073
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22650,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 728,
+        "cache_read_input_tokens": 34192,
+        "cache_creation_input_tokens": 188,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 188
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 11663,
+      "cacheReadInputTokens": 213771,
+      "cacheCreationInputTokens": 22650,
+      "webSearchRequests": 0,
+      "costUSD": 0.4572781999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6073,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22650,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've refactored `pricing.py`. Behaviour matches the old version on everything I tested, the existing tests pass, and the work is committed on `claude/chat-1`. It isn't pushed: this repo has no `origin` remote, so `git push` failed. Tell me where to push, or add the remote, and I'll push it.\n\n**What changed**\n- **Helpers:** all nine functions and the `Line` dataclass now exist with the exact names and parameters you listed. `price_order` and `receipt` are now short functions that call them, plus one private helper each for tax (`_order_tax`) and table lookups (`_lookup`).\n- **No module state:** the `_CACHE` and `_CALLS` variables and the `global` statement are gone. The tax and tier tables are now tuples of pairs, and the other constants are plain numbers.\n- **One deliberate oddity:** `tax_rate` starts with `hash((country, category))`. The old code used that pair as a cache key, so an unhashable country or category (a list, say) raised `TypeError`. That line keeps the same error and message. There's a comment saying so.\n\n**How I checked it**\n- **Comparison run:** I ran the original and new `price_order` and `receipt` side by side on 200,000 generated orders. They included valid ones and many broken ones: bad `qty`/price values including `True`, missing fields, non-dict items and customers, unhashable values, unknown coupons and shipping methods, and very large numbers that cause overflow. Results matched exactly, and so did exception types and messages. About 26,000 orders priced successfully; the rest raised errors.\n- **No side effects:** in the same run, I confirmed no order was modified and the module's namespace didn't change.\n- **Static checks:** the longest function is 20 lines, there are no `global` statements, and no module-level lists, dicts or sets. I also checked the function signatures, the dataclass fields and the sample helper values from R2 (for example, `format_cents(1234)` gives `\"12.34\"`).\n- **Tests:** `tests/test_pricing.py` is unchanged and passes (7 tests).\n\n`DONE.md` marks R1 to R6 as done, based on the checks above.",
+  "ttft_ms": 2203,
+  "type": "result",
+  "duration_ms": 124263,
+  "uuid": "03c549ff-5f3a-4c93-bc3a-f283016bd980",
+  "ttft_stream_ms": 1275,
+  "time_to_request_ms": 221,
+  "first_content_frame_ms": 1278,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
