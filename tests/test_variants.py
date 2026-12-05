@@ -52,5 +52,28 @@ class Candidate2(unittest.TestCase):
         self.assertFalse((nh / ".claude/settings.json").exists())
 
 
+class Candidate3(unittest.TestCase):
+    """candidate3 (W14): candidate2 with the continue mode trusting boot's block."""
+
+    def test_differs_from_candidate2_only_where_intended(self):
+        c2, c3 = VAR / "candidate2", VAR / "candidate3"
+        for f in c2.rglob("*"):
+            if f.is_file() and f.name not in ("CLAUDE.md", "SKILL.md"):
+                self.assertEqual(f.read_bytes(), (c3 / f.relative_to(c2)).read_bytes(), f)
+        text = (c3 / "CLAUDE.md").read_text()
+        self.assertIn("BRAIN boot --restore", text)
+        self.assertIn("Trust it", text)
+        self.assertLessEqual(len(text.split()), 580)  # candidate2 + the continue row (about 45 words)
+        skill = (c3 / ".claude/skills/brain-project/SKILL.md").read_text()
+        self.assertIn("BRAIN check <id> --", skill)
+
+    def test_nohooks_twin(self):
+        nh = VAR / "candidate3-nohooks"
+        self.assertEqual((nh / "CLAUDE.md").read_text(), (VAR / "candidate3" / "CLAUDE.md").read_text())
+        self.assertIn(".claude/settings.json", (nh / "DELETE").read_text().split())
+        self.assertFalse((nh / ".claude/settings.json").exists())
+        self.assertFalse((nh / ".claude/hooks").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
