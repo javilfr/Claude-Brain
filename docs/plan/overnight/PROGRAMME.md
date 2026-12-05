@@ -1,0 +1,58 @@
+# Overnight programme, 5 December 2026
+
+The owner asked at 00:57 UTC for the most comprehensive test of the brain ever run on something like it: test every part, research everywhere, experiment and compare, change things as we test, design modes so the brain beats plain Claude Code in every situation (above all long projects and research), and deliver a plan in three versions, with the base of the improvements built from 8 a.m.
+
+## Clock (decision D-19)
+
+No time zone was given. Following the owner's own standing lesson ("plan for the earliest plausible reading and record the assumption"), the milestones are set to Spain's time (UTC+1), the earliest plausible reading. If he is in US Eastern time, the same versions arrive early, and the work keeps going with updated versions at his local 6, 8 and 10 a.m.
+
+| Milestone | UTC | Spain | US Eastern | What is delivered |
+|---|---|---|---|---|
+| v1 | 05:00 | 06:00 | 00:00 | What works and what does not, with evidence; first modes design; the plan |
+| v2 | 07:00 | 08:00 | 02:00 | Plan refined by confirmation runs; **building the base starts automatically** |
+| v3 | 09:00 | 10:00 | 04:00 | Final polished plan; base under construction |
+| v3.1 to v3.3 | 11:00, 13:00, 15:00 | | 06:00, 08:00, 10:00 | Updates from continued testing and building, for a US morning |
+
+Each version is a file in this folder (`PLAN-v1.md`, `PLAN-v2.md`, `PLAN-v3.md`) and the same content as a page the owner can read on his phone.
+
+## What the request asks for (requirements ledger)
+
+| # | Requirement | Done when |
+|---|---|---|
+| R1 | Test every single part of the brain | Every command, skill, agent, hook, memory and learning path, contract and doc has a test result in `RESULTS.md` |
+| R2 | Research comprehensively: Anthropic, forums, the internet, Hugging Face | Memos in `docs/research/round5/` with sources, each ending in testable hypotheses |
+| R3 | Test what was researched | Each top hypothesis has an experiment with a recorded verdict |
+| R4 | Be experimental: try different things and compare | Paired experiments with variants, pre-registered, in `EXPERIMENTS.md` |
+| R5 | Tests must be great, so we know what works | Graders audited (pass reference, fail null), noise measured with A/A, n reported, verdict rules fixed in advance |
+| R6 | Change things as we test | Improvements that win are kept on the branch, with the evidence |
+| R7 | Know what works and what does not by 6 a.m. | v1 has a works / does not work / unproven table |
+| R8 | Modes: act differently by request; not always helpers | Modes design in the plan, with the evidence for each mode |
+| R9 | Better than plain Claude Code, always: quick chats, other repos, long projects (3D game, web app, phone app, website, statistics, research) | Each situation has a task in the test suite and a measured result against plain |
+| R10 | Amazing at research | A research mode tested against plain on cited-research tasks |
+| R11 | Plan v1 by 6, v2 by 8, polished final by 10 | Files and page published at the milestones |
+| R12 | Start building the base at 8 a.m. even if he is asleep | Base work committed on the branch from v2 onward |
+| R13 | Use everything we have as a base | The plan builds on the existing engine; nothing deleted without evidence |
+
+## How the night runs
+
+| Phase | UTC | Work | Owner of the work |
+|---|---|---|---|
+| 0 Setup | 01:00–01:30 | This file, decisions, checkpoints, briefs | lead |
+| 1 Research | 01:15–03:15 | Three cited memos: Anthropic and Claude Code; community frameworks and forums; papers and Hugging Face | three researcher helpers |
+| 2 Unit audit | 01:15–03:30 | Every command run on fixtures; coverage; mutation testing (does the suite catch seeded bugs?); output size and time per command; fault injection (missing, corrupt, concurrent state) | lead |
+| 3 Behaviour tests | 02:00–04:30 | Headless Claude Code trials (`claude -p`), arms plain / core / full on a task suite covering every situation in R9, including a two-session continuation | whole-brain test helper's runner, lead |
+| 4 Experiments | 03:00–06:30 | Variants from research hypotheses, compared against the current brain and plain | lead and up to two builders |
+| 5 Plan v1 | 04:30–05:00 | Results, modes design, roadmap | lead |
+| 6 Confirm and refine | 05:00–07:00 | Re-run close calls with more trials; test the modes prototype | lead |
+| 7 Build the base | 07:00 onward | Modes router and the winning changes, behind tests | lead and builders |
+| 8 Polish | 07:00–09:00 | v3 final plan | lead |
+
+## Rules that keep the results honest
+
+1. Pre-register each experiment (hypothesis, metric, tasks, arms, decision rule) in `EXPERIMENTS.md` before its first trial.
+2. Same model and effort in every arm of a comparison. Screening runs may use a cheaper model; a verdict that goes in the plan is confirmed on the owner's model (Opus) where the budget allows, and the plan says which model each verdict rests on.
+3. A/A noise run before reading any A/B difference. Report n every time; fewer than 8 paired tasks is never "proven".
+4. Graders are deterministic where possible; any judged grade (research quality) uses a fixed rubric, blinded arm labels and a check of every cited source that the grader can reach.
+5. Infrastructure failures are re-run, not counted.
+6. Cost is tracked per trial. Budget for live trials: about $250 at list price by v1, re-planned at v1. At most four helpers or trial processes at once, because running out of the usage window would stop the whole night.
+7. Nothing is deleted from the brain; losing changes are reverted, not erased.
