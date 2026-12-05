@@ -80,10 +80,12 @@ def quality_index(qrows):
 def score_of(r, q):
     """0-100 quality for one trial: the hidden-check share, the judged criteria
     and the pairwise result, each when measured."""
+    if isinstance((q or {}).get("quality"), (int, float)):
+        return float(q["quality"])
     parts = []
     if r.get("req_total"):
         parts.append((0.5, 100.0 * r["req_met"] / r["req_total"]))
-    crit = (q or {}).get("criteria") or {}
+    crit = criteria_of(q)
     vals = [v.get("score") if isinstance(v, dict) else v for v in crit.values()]
     vals = [v for v in vals if isinstance(v, (int, float))]
     if vals:
@@ -95,6 +97,16 @@ def score_of(r, q):
         return None
     w = sum(p[0] for p in parts)
     return sum(p[0] * p[1] for p in parts) / w
+
+
+def criteria_of(q):
+    """{criterion: {"score", "reason"}} from a score.py row (b_criteria and
+    b_reasons) or from the plain {"criteria": ...} form."""
+    q = q or {}
+    if isinstance(q.get("b_criteria"), dict):
+        why = q.get("b_reasons") or {}
+        return {k: {"score": v, "reason": why.get(k, "")} for k, v in q["b_criteria"].items()}
+    return q.get("criteria") or {}
 
 
 def esc(s):
@@ -128,7 +140,7 @@ def build(run_paths, quality_paths, title):
     out.append("<section class='band'><div class='wrap'>")
     out.append(f"<div class='when'>{esc(title)}</div>")
     n = len(rs)
-    judged = sum(1 for r in rs if (r["task"], r["arm"], int(r.get("trial", 1))) in qi)
+    judged = sum(1 for r in rs if criteria_of(qi.get((r["task"], r["arm"], int(r.get("trial", 1))))))
     out.append(f"<h1>Plain Claude Code against the brain, build by build</h1>")
     out.append(f"<p class='lede'>{n} builds on Opus 5.5, each graded separately on every hidden requirement"
                f"{', on about 25 judged criteria' if judged else ''} and on minutes, tokens and cost. "
@@ -170,7 +182,7 @@ def build(run_paths, quality_paths, title):
         for a in ARMS:
             for r in by_task[t][a]:
                 q = qi.get((t, a, int(r.get("trial", 1))))
-                for name, v in ((q or {}).get("criteria") or {}).items():
+                for name, v in criteria_of(q).items():
                     sc = v.get("score") if isinstance(v, dict) else v
                     crits[name].setdefault(a, []).append(sc)
                     if isinstance(v, dict) and v.get("reason"):
@@ -186,10 +198,15 @@ def build(run_paths, quality_paths, title):
                            f"<td class='n {cls}'>{fmt(d, 1) if d is None else ('+' if d > 0 else '') + format(d, '.1f')}</td>"
                            f"<td class='small'>{esc(reasons.get((name, 'full'), ''))}</td></tr>")
             out.append("</tbody></table>")
-        pw = [qi.get((t, "full", int(r.get("trial", 1))), {}).get("pairwise") for r in by_task[t]["full"]]
-        pw = [x for x in pw if x]
+        pw = []
+        for r in sorted(by_task[t]["full"], key=lambda x: x.get("trial", 1)):
+            q = qi.get((t, "full", int(r.get("trial", 1)))) or {}
+            p = q.get("pair_points")
+            if isinstance(p, (int, float)):
+                pw.append(f"trial {r.get('trial', 1)}: " + ("brain preferred in both orders" if p >= 100 else
+                          "plain preferred in both orders" if p <= 0 else "no consistent preference"))
         if pw:
-            out.append(f"<p class='small'>Blind side-by-side (both orders): {esc(', '.join(map(str, pw)))}.</p>")
+            out.append(f"<p class='small'><b>Blind side-by-side</b> (shown in both orders, a win needs both): {esc('; '.join(pw))}.</p>")
         out.append("</div></section>")
     out.append("<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>")
     out.append("</body></html>")
