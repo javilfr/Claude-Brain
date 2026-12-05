@@ -18,3 +18,5 @@ Each folder is laid over a full copy of the brain by `evals/run_whole.py --varia
 | lean | E14 | modes-skills with only the project and research skills and three helpers (builder, reviewer, researcher): the Quick cost floor with the procedures kept |
 | floor | E14 | diagnostic only: a one-line CLAUDE.md, no skills, agents or hooks; what running from the brain folder costs by itself |
 | modes2-req | E3d | modes2 plus a UserPromptSubmit hook that saves each message to the project's `.brain/REQUESTS.md` and the wip branch before Claude acts |
+| candidate | E19 | lean + the research variant's procedure + the request-saving hook: tonight's winners in one brain, the v1 recommendation |
+| candidate-nohooks | E19 | candidate as the owner gets it today in two-repository chats: no hooks |
