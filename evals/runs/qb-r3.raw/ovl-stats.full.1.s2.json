@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 49937,
+  "stop_reason": "end_turn",
+  "session_id": "0113bb22-d50c-4762-b988-16508ea17eab",
+  "total_cost_usd": 0.33915599999999996,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 20195,
+    "cache_read_input_tokens": 289340,
+    "output_tokens": 5982,
+    "output_tokens_details": {
+      "thinking_tokens": 697
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20195,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 798,
+        "cache_read_input_tokens": 31340,
+        "cache_creation_input_tokens": 585,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 585
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 5982,
+      "cacheReadInputTokens": 289340,
+      "cacheCreationInputTokens": 20195,
+      "webSearchRequests": 0,
+      "costUSD": 0.33915599999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 697,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20195,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `stats.py`. It's merged into `main` (commit `8bc473e`) and all 18 tests pass, including the new `tests/test_stats.py`.\n\n**Result on the trial data** (`clean.py` keeps 23 rows and drops 7, then `stats.py` runs on the cleaned file):\n\n| Group | n | mean | median | sd |\n|---|---|---|---|---|\n| A | 11 | 50.8818 | 53.3 | 7.5927 |\n| B | 12 | 117.7 | 47.6 | 246.4483 |\n\nGroup B's mean and sd are much higher than its median because of P025's value of 900. I flagged that row as a likely outlier last time but kept it, since it passes every cleaning rule. If it's a typo, B's numbers are wrong; tell me whether to drop it.\n\n**How R5 to R7 were checked:**\n- **R5:** tests against known values, for example `[2,4,4,4,5,5,7,9]` gives mean 5.0, median 4.5 and sd 2.1381. There are also tests for an even count with unsorted values, rounding to 4 decimals, and `n` being a whole number.\n- **R6:** a group with one value gets `\"sd\": null`. If a group has no rows at all, it still appears in the file as `{\"n\": 0, \"mean\": null, \"median\": null, \"sd\": null}`.\n- **R7:** with a missing input file it printed one line on stderr, exited with status 2 and created no `out` folder. I checked that by running it and in a test.\n\nR5 to R7 are added to `DONE.md` in the same format as before.\n\n**Choices I made without asking** (also written in `.brain/DECISIONS.md`):\n- Groups A and B always appear in the output, so an empty group still shows up. Any other group found in the file is included too.\n- A row whose value isn't a number is skipped instead of stopping the script. A cleaned file shouldn't contain any.\n- A result of `-0.0` is written as `0.0`.\n\n**Housekeeping:**\n- I removed the generated `__pycache__` files from the repository and set them to be ignored from now on.\n- The project's usual release command didn't recognise this project (\"No managed project found\"). I ran the tests again and pushed `main` directly instead.\n- The saved work from the earlier chat had nothing new in it (`main` already had everything), so there was nothing to restore.",
+  "ttft_ms": 1025,
+  "type": "result",
+  "duration_ms": 52943,
+  "uuid": "e82f0f44-f8da-47c8-b630-c26d98956a23",
+  "ttft_stream_ms": 786,
+  "time_to_request_ms": 285,
+  "first_content_frame_ms": 787,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
