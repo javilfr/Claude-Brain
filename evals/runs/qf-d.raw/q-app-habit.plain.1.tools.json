@@ -1,0 +1,140 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "git ls-files && cat $(git ls-files | head -20) | head -200",
+    "result_chars": 31
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git checkout -b claude/chat-1 && python3 -c \"import PIL; print('pil')\"; which node chromium google-chrome npx 2>/dev/null",
+    "result_chars": 120
+  },
+  {
+    "n": 3,
+    "tool": "Write",
+    "input": "/tmp/fd/bw-q-app-habit-plain-cyc16tc4/project/index.html",
+    "result_chars": 152
+  },
+  {
+    "n": 4,
+    "tool": "Write",
+    "input": "/tmp/fd/bw-q-app-habit-plain-cyc16tc4/project/style.css",
+    "result_chars": 151
+  },
+  {
+    "n": 5,
+    "tool": "Write",
+    "input": "/tmp/fd/bw-q-app-habit-plain-cyc16tc4/project/streaks.js",
+    "result_chars": 152
+  },
+  {
+    "n": 6,
+    "tool": "Write",
+    "input": "/tmp/fd/bw-q-app-habit-plain-cyc16tc4/project/app.js",
+    "result_chars": 148
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "sed -i 's|  <script src=\"app.js\"></script>|  <script src=\"streaks.js\"></script>\\n  <script src=\"app.js\"></script>|' index.html && grep -n script index.html\nmkd…",
+    "result_chars": 301
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\np='sw.js'; s=open(p).read()\nstart=s.index('// Primero caché')\ns=s[:start]+'''// Responde desde la caché al instante (funciona sin conexión) y…",
+    "result_chars": 1112
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "TZ=Europe/Madrid node --test tests/*.test.js 2>&1 | tail -9",
+    "result_chars": 102
+  },
+  {
+    "n": 10,
+    "tool": "Bash",
+    "input": "(python3 -m http.server 8765 >/dev/null 2>&1 &) ; mkdir -p /tmp/e2e && cd /tmp/e2e && npm init -y >/dev/null && npm i puppeteer-core >/dev/null 2>&1; cat > t.j…",
+    "result_chars": 373
+  },
+  {
+    "n": 11,
+    "tool": "Bash",
+    "input": "python3 -m http.server 8765",
+    "result_chars": 291
+  },
+  {
+    "n": 12,
+    "tool": "Bash",
+    "input": "mkdir -p /tmp/e2e && cd /tmp/e2e && npm init -y >/dev/null && npm i puppeteer-core 2>&1 | tail -2",
+    "result_chars": 92
+  },
+  {
+    "n": 13,
+    "tool": "Write",
+    "input": "/tmp/e2e/t.js",
+    "result_chars": 109
+  },
+  {
+    "n": 14,
+    "tool": "Bash",
+    "input": "cd /tmp/e2e && node t.js",
+    "result_chars": 1053
+  },
+  {
+    "n": 15,
+    "tool": "Bash",
+    "input": "cd /tmp/e2e && python3 - <<'EOF'\ns=open('t.js').read()\ns=s.replace(\"\"\"  const days = await pg.$$('.habit:nth-child(1) .day');\n  for (const i of [2, 3, 4, 5, 6]…",
+    "result_chars": 328
+  },
+  {
+    "n": 16,
+    "tool": "Read",
+    "input": "/tmp/e2e/list.png",
+    "result_chars": 155120
+  },
+  {
+    "n": 17,
+    "tool": "Read",
+    "input": "/tmp/e2e/dialog.png",
+    "result_chars": 128624
+  },
+  {
+    "n": 18,
+    "tool": "Bash",
+    "input": "sed -i 's/.subtitle { margin: 2px 0 0; color: var(--muted); text-transform: capitalize; }/.subtitle { margin: 2px 0 0; color: var(--muted); }\\n.subtitle::first…",
+    "result_chars": 259
+  },
+  {
+    "n": 19,
+    "tool": "Read",
+    "input": "/tmp/e2e/list.png",
+    "result_chars": 151876
+  },
+  {
+    "n": 20,
+    "tool": "Bash",
+    "input": "sed -i 's/^  gap: 14px;\\n  margin-top: 4px;//' style.css && python3 - <<'EOF'\np='style.css'; s=open(p).read()\ns=s.replace(\".stats {\\n  display: flex;\\n  gap: 1…",
+    "result_chars": 454
+  },
+  {
+    "n": 21,
+    "tool": "Read",
+    "input": "/tmp/e2e/list.png",
+    "result_chars": 154420
+  },
+  {
+    "n": 22,
+    "tool": "Bash",
+    "input": "git add -A && git status --short && git commit -qm \"App web de hábitos para móvil (PWA sin conexión)\n\nAñadir/editar/eliminar hábitos, marcar hoy y los últimos …",
+    "result_chars": 284
+  },
+  {
+    "n": 23,
+    "tool": "Bash",
+    "input": "git remote -v; git push -u origin claude/chat-1 2>&1",
+    "result_chars": 194
+  }
+]

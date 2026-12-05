@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 153755,
+  "stop_reason": "end_turn",
+  "session_id": "67a1c4e0-dd21-4a9b-b62c-be0dc57d4019",
+  "total_cost_usd": 0.7387074,
+  "usage": {
+    "input_tokens": 34,
+    "cache_creation_input_tokens": 34284,
+    "cache_read_input_tokens": 492497,
+    "output_tokens": 18290,
+    "output_tokens_details": {
+      "thinking_tokens": 1285
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 34284,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 958,
+        "cache_read_input_tokens": 44185,
+        "cache_creation_input_tokens": 1829,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1829
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 18290,
+      "cacheReadInputTokens": 492497,
+      "cacheCreationInputTokens": 34284,
+      "webSearchRequests": 0,
+      "costUSD": 0.7387074,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1285,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 34284,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "La app de hábitos está terminada y las pruebas pasan, pero **todavía no puedes abrirla en el móvil**: el proyecto no está conectado a ningún repositorio de GitHub, así que no la he podido publicar ni subir. Está guardada en la rama `main` del proyecto.\n\n**Qué hace:**\n- **Añadir hábitos.** No acepta nombres vacíos ni repetidos (da igual mayúsculas o minúsculas). También puedes renombrarlos y borrarlos; borrar pide confirmación.\n- **Marcar cada día:** un círculo grande para hoy y una fila con los últimos 7 días, por si se te olvidó marcar alguno.\n- **Racha actual y mejor racha** de cada hábito, más un resumen del tipo «Hoy: 1 de 3 hechos». Si hoy aún no has marcado un hábito, la racha no se rompe hasta que acaba el día.\n- **Sin conexión:** después de abrirla una vez con internet, funciona en modo avión.\n- **Datos solo en tu teléfono**, sin cuentas ni servidor. Como se perderían si borras los datos del navegador, he añadido «Guardar copia» y «Restaurar copia».\n- Se puede instalar en la pantalla de inicio como una app y tiene modo oscuro automático.\n\n**Pruebas que pasaron:**\n- 15 pruebas del cálculo de rachas: días saltados, cambio de mes y de año, 29 de febrero y cambio de horario de verano.\n- Una prueba de la app a 390 px de ancho, como un teléfono:\n  - añade hábitos y marca y desmarca días;\n  - comprueba que las rachas cambian;\n  - recarga y los datos siguen ahí;\n  - corta la red y apaga el servidor, y la app sigue abriéndose y guardando;\n  - no hay scroll lateral ni errores.\n\nLas capturas de pantalla están en `docs/evidence/phone-390.png` (con datos) y `phone-offline.png` (sin conexión).\n\n**Lo que necesito de ti** (también está en `NEEDS_YOU.md`):\n1. En GitHub, crea un repositorio **público** llamado `habitos`. Tus hábitos no se suben ahí; se quedan en el teléfono.\n2. Abre un chat nuevo con ese repositorio añadido y escribe: «Continue: publica la app de hábitos en este repo».\n\nYa he dejado preparada la publicación automática en GitHub Pages: al subir el código se vuelven a pasar las pruebas y la app queda en `https://<tu-usuario>.github.io/habitos/`. Ábrela una vez con conexión y añádela a la pantalla de inicio.",
+  "ttft_ms": 1507,
+  "type": "result",
+  "duration_ms": 173344,
+  "uuid": "b0b116f3-971a-4444-853c-d57f06890c4f",
+  "ttft_stream_ms": 1036,
+  "time_to_request_ms": 212,
+  "first_content_frame_ms": 1037,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,7 +1,0 @@
-B ovu-refactor full #1: 6.667 ($0.09)
-B ovu-refactor plain #1: 5.667 ($0.08)
-C ovu-refactor #1 plain vs full: tie (orders 1, 1; $0.20)
-kind        arm     n quality   90% interval   A+B     A    B   win wall min    tokens cost $
-code        plain   1    77.0   [77.0, 77.0]  83.8 100.0  5.7     -      1.5    173116   0.36
-code        full    1    80.0   [80.0, 80.0]  87.5 100.0  6.7     -      2.1    256178   0.45
-judge cost $0.36 · quality = 0.5 A + 0.3 x 10 B + 0.2 pairwise (needs a pair); A+B = the same without the pair, rescaled; win = share of decided pairs
