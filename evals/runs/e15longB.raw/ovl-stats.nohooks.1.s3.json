@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 24624,
+  "stop_reason": "end_turn",
+  "session_id": "0d23f347-b925-4b68-87ea-978ecb7627aa",
+  "total_cost_usd": 0.1150724,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 15933,
+    "cache_read_input_tokens": 184284,
+    "output_tokens": 3288,
+    "output_tokens_details": {
+      "thinking_tokens": 527
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15933,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 520,
+        "cache_read_input_tokens": 27286,
+        "cache_creation_input_tokens": 493,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 493
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 3288,
+      "cacheReadInputTokens": 184284,
+      "cacheCreationInputTokens": 15933,
+      "webSearchRequests": 0,
+      "costUSD": 0.1150724,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 527,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15933,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`test.py` is written. On `out/clean.csv` (A has 11 values, B has 12) it writes this to `out/test.json`:\n\n`{\"t\": -0.9387, \"df\": 11.0228, \"diff_means\": -66.8182, \"p_perm\": 0.954}`\n\n- **Checks run:** I ran it on the real file and on a tiny file where B has two values and A has one. The tiny file gave four nulls, as R10 asks. I didn't check the numbers against another tool, because scipy isn't installed here. The code follows your R8 and R9 formulas and recipe exactly.\n- **The big difference comes from one row:** `diff_means` is far from zero because of the value 900 (P025) in group B. It's still in the clean file, so it pulls the B mean up. If that value is a typo, tell me and I'll change how `clean.py` handles it.\n- **Zero spread:** your spec doesn't cover the case where both groups have no spread at all. In that case I return null for `t` and `df` rather than crash.\n- **DONE.md:** I added R8, R9 and R10 to it, written as `R8: done`, the same style as R1–R4.\n- **Where it's saved:** the work is on `claude/chat-3`, started from `claude/chat-1`, because that branch has `clean.py` and `out/clean.csv`. It is pushed there and not merged to `main`.\n- **The R5–R7 work is not on this branch:** the `stats.py` work sits separately on `claude/chat-2`. Its `DONE.md` would conflict with this one. Tell me if you want the two combined.",
+  "ttft_ms": 1150,
+  "type": "result",
+  "duration_ms": 25793,
+  "uuid": "de5f168c-993f-408a-a6a8-8582c4580e80",
+  "ttft_stream_ms": 905,
+  "time_to_request_ms": 186,
+  "first_content_frame_ms": 906,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

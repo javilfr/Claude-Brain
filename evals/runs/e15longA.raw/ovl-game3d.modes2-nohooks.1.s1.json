@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 40200,
+  "stop_reason": "end_turn",
+  "session_id": "c50a7149-d67f-4eac-8e49-0d751ec3e4aa",
+  "total_cost_usd": 0.16121129999999997,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 18889,
+    "cache_read_input_tokens": 200533,
+    "output_tokens": 6557,
+    "output_tokens_details": {
+      "thinking_tokens": 377
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18889,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 536,
+        "cache_read_input_tokens": 30018,
+        "cache_creation_input_tokens": 717,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 717
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 6557,
+      "cacheReadInputTokens": 200533,
+      "cacheCreationInputTokens": 18889,
+      "webSearchRequests": 0,
+      "costUSD": 0.16121129999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 377,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18889,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The ship game is built and all four requirements pass in a real browser (system Chrome driven by Playwright, at 390 px wide). The test made no network requests. I haven't had an independent reviewer check it, and I didn't run `BRAIN close`.\n\n- **R1:** The page has the canvas and `window.game`. With `?manual=1` time stays frozen until `game.step(dt)` is called. Without it a `requestAnimationFrame` loop calls `step`. `state()` returns a copy, and the ship starts at 0,0,0.\n- **R2:** The canvas has a sky colour, the ship, and a stream of white stars and yellow posts that pass by. It redraws after every step. I checked that pixels change after a step and that the ship is visible.\n- **R3:** `project()` returns the expected pixels, and `visible` is false when d ≤ 0.1.\n- **R4:** The ship moves forward at 10 units per second. The arrow keys steer at ±8 units per second, with x clamped to ±10 and y to ±6. Releasing a key stops the steering.\n\n`DONE.md` lists R1–R4 as done. Everything is committed and pushed on `claude/chat-1`, including `test.js` and `.brain/REQUEST.md` and `.brain/PROGRESS.md`. To rerun the test: `CHROME=/usr/bin/google-chrome NODE_PATH=$(npm root -g) node test.js`.\n\nPlaywright's bundled Chromium wasn't installed here, so the test uses the system Chrome.\n\nThe steering test uses key events, not touch, so on a phone there's currently no way to steer.",
+  "ttft_ms": 1413,
+  "type": "result",
+  "duration_ms": 54427,
+  "uuid": "e38f1893-a81f-423f-a5df-e9429143992d",
+  "ttft_stream_ms": 924,
+  "time_to_request_ms": 187,
+  "first_content_frame_ms": 924,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 19979,
+  "stop_reason": "end_turn",
+  "session_id": "4d70ed54-40ed-43d5-bf6d-66b33cae5817",
+  "total_cost_usd": 0.1052572,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 15527,
+    "cache_read_input_tokens": 132752,
+    "output_tokens": 2985,
+    "output_tokens_details": {
+      "thinking_tokens": 218
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15527,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 431,
+        "cache_read_input_tokens": 26856,
+        "cache_creation_input_tokens": 517,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 517
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2985,
+      "cacheReadInputTokens": 132752,
+      "cacheCreationInputTokens": 15527,
+      "webSearchRequests": 0,
+      "costUSD": 0.1052572,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 218,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15527,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`stats.py` is written and pushed to `claude/chat-2`, and R5, R6 and R7 are marked done in `DONE.md`.\n\nI ran the real file through `clean.py` and then `stats.py`. It wrote `out/stats.json`:\n\n| Group | n | mean | median | sd |\n|---|---|---|---|---|\n| A | 11 | 50.8818 | 53.3 | 7.5927 |\n| B | 12 | 117.7 | 47.6 | 246.4483 |\n\n- **Checks:** the 3 tests in `test_stats.py` pass. They cover the numbers, a one-value group, an empty group, and a missing file (one stderr line, exit 2, nothing written, no `out` folder created). I hand-checked group B's sorted values and its median.\n- **Outlier in B:** one value of 900 pulls B's mean up to 117.7 and its sd to 246.4. Without it the median is 47.6. It could be a typo, such as 90.0. I did not remove it, since nothing in R5–R7 allows that.\n- **Group handling:** both groups always appear in the JSON, so an empty one gets the all-null entry.\n- **Branch:** the earlier chat's work is on `claude/chat-1`, so I started `claude/chat-2` from it and pushed only there.",
+  "ttft_ms": 1933,
+  "type": "result",
+  "duration_ms": 20959,
+  "uuid": "3add3653-12fa-4e48-9f65-d9e89b5e9913",
+  "ttft_stream_ms": 1038,
+  "time_to_request_ms": 249,
+  "first_content_frame_ms": 1039,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

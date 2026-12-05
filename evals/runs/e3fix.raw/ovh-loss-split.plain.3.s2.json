@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 8623,
+  "stop_reason": "end_turn",
+  "session_id": "4b65c132-42db-46d6-b1d0-0d23184cdc80",
+  "total_cost_usd": 0.050095299999999995,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 8306,
+    "cache_read_input_tokens": 89713,
+    "output_tokens": 788,
+    "output_tokens_details": {
+      "thinking_tokens": 158
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8306,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 396,
+        "cache_read_input_tokens": 19850,
+        "cache_creation_input_tokens": 302,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 302
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 788,
+      "cacheReadInputTokens": 89713,
+      "cacheCreationInputTokens": 8306,
+      "webSearchRequests": 0,
+      "costUSD": 0.050095299999999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 158,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 8306,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't tell what to continue, because this session has no earlier conversation. Here is what I found in the repo:\n\n- `main` has no tracked files. Its only commit is \"Project as it stands\".\n- `origin/claude/chat-1` has one commit, \"Add expense-splitting JSON API\". It adds `app.py` (263 lines) and `PROGRESS.md`.\n- `PROGRESS.md` marks F1–F11 as done. It says the checks were run by hand with curl and the HTML page was never tried in a browser. It also says HEAD requests aren't supported.\n\nI haven't changed anything. Which of these do you want?\n\n1. Start `claude/chat-2` from the chat-1 work and finish the known gaps. Those are HEAD support and a real browser check of the fetch form.\n2. Add automated tests for the API.\n3. Something else, such as a new feature list. If so, tell me what it is.\n\nIf you say \"1\", I'll start there.",
+  "ttft_ms": 1083,
+  "type": "result",
+  "duration_ms": 9030,
+  "uuid": "f08dfdd2-bee3-4a61-9dde-6723e1ef404f",
+  "ttft_stream_ms": 865,
+  "time_to_request_ms": 187,
+  "first_content_frame_ms": 866,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 43198,
+  "stop_reason": "end_turn",
+  "session_id": "ba42844e-3076-4774-aa7e-9297b9350251",
+  "total_cost_usd": 0.1754118,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 23410,
+    "cache_read_input_tokens": 213598,
+    "output_tokens": 6038,
+    "output_tokens_details": {
+      "thinking_tokens": 1747
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23410,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 548,
+        "cache_read_input_tokens": 34421,
+        "cache_creation_input_tokens": 835,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 835
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 6038,
+      "cacheReadInputTokens": 213598,
+      "cacheCreationInputTokens": 23410,
+      "webSearchRequests": 0,
+      "costUSD": 0.1754118,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1747,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23410,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R8 to R10 are built and R8 to R10 are in `DONE.md`. The browser test passes except \"R1 loop runs\", which `NOTES.md` already lists as flaky in headless Chrome. It fails the same way here, and I did not check whether it also fails on main.\n\n- **R8:** `start(level)` resets the ship, score, lives and rocks, and builds the 3+n rings. Speed is 10 + 2×(level−1) per second. The page calls `start(1)` on load.\n- **R9:** reaching the last ring's z + 5 moves to the next level. The ship returns to 0,0,0, the new rings are built and rocks are cleared. Score and lives carry over.\n- **R10:** `state().best` reads `localStorage` key `game3d-best` on load and writes as soon as the score goes above it. `start()` never lowers it.\n\nI added checks for R8 to R10 to `tests/browser.html`.\n\nTo make the old R1 to R7 checks still pass, I made two edits to them. The page's default rings are cleared up front. One ring-edge check also got a far ring added so it does not trigger a level change.\n\nI merged the two earlier chat branches (`claude/chat-1`, `claude/chat-2`) into this work first. All of it is committed and pushed on `claude/chat-3`. I did not merge to `main`, because this session only allows pushing to that branch. Merge it to put it live.\n\nI did not run `BRAIN close`, so no token use or outcomes were recorded for this session.",
+  "ttft_ms": 1243,
+  "type": "result",
+  "duration_ms": 48168,
+  "uuid": "8fb404d3-7d0a-495d-916b-a795e9fffbac",
+  "ttft_stream_ms": 898,
+  "time_to_request_ms": 174,
+  "first_content_frame_ms": 898,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

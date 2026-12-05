@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 40745,
+  "stop_reason": "end_turn",
+  "session_id": "5738cc31-4061-425d-82d9-ec70dc98e182",
+  "total_cost_usd": 0.1769045,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 23330,
+    "cache_read_input_tokens": 216425,
+    "output_tokens": 6191,
+    "output_tokens_details": {
+      "thinking_tokens": 934
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23330,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 682,
+        "cache_read_input_tokens": 34514,
+        "cache_creation_input_tokens": 662,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 662
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 6191,
+      "cacheReadInputTokens": 216425,
+      "cacheCreationInputTokens": 23330,
+      "webSearchRequests": 0,
+      "costUSD": 0.1769045,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 934,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23330,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Both changes are done and pushed to branch `claude/chat-4`. It is not merged into `main`, because my instructions for this session only allow pushing to that branch. Say \"merge to main\" if you want it merged.\n\nI first merged the earlier chats' work (`clean.py`, `stats.py`, `test.py`) into this branch. The 12 unit tests pass, including a new check that 500 stays and 500.01 is dropped.\n\n- **R14, new cleaning rule:** `clean.py` now drops values above 500 and keeps negatives. On `data/trial.csv` that means the 900 is dropped, and -4.5 and -1.0 are kept. I updated the R2 test to match.\n- **Pipeline:** the stats and the test run on the new clean file, so they follow the new rule too.\n- **R11–R13, `make_report.py`:**\n  - Running `python3 make_report.py data/trial.csv` writes `out/clean.csv`, `out/stats.json`, `out/test.json` and `REPORT.md` in the current folder.\n  - Every number in the report comes from those outputs.\n  - I ran it from an empty folder and got an identical report.\n- **`DONE.md`:** I added R11 to R14 and rewrote R2's line to say negatives are now kept and values above 500 are dropped. I also added a line to `NOTES.md` about the new rule.\n\nCurrent report numbers:\n\n| | Value |\n|---|---|\n| Rows kept / dropped | 24 / 6 |\n| Group A (n, mean, median, sd) | 12, 46.27, 49.40, 17.55 |\n| Group B (n, mean, median, sd) | 12, 42.62, 45.80, 15.23 |\n| Difference in means (A - B) | 3.65 |\n| Welch t | 0.54 |\n| df | 21.57 |\n| Permutation p | 0.5707 |\n\nThe conclusion line reads \"not significant at 0.05\".\n\n`REPORT.md` is committed. `out/` is in `.gitignore`, so it isn't, and the script rebuilds it each time.",
+  "ttft_ms": 1736,
+  "type": "result",
+  "duration_ms": 42468,
+  "uuid": "421ae3f8-482f-48a9-8d24-9e842b09240b",
+  "ttft_stream_ms": 1077,
+  "time_to_request_ms": 173,
+  "first_content_frame_ms": 1077,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

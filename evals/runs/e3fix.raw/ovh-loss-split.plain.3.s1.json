@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 36936,
+  "stop_reason": "end_turn",
+  "session_id": "baf89f83-7f26-4050-97ab-6089577cd3f1",
+  "total_cost_usd": 0.13325,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15406,
+    "cache_read_input_tokens": 79500,
+    "output_tokens": 6366,
+    "output_tokens_details": {
+      "thinking_tokens": 601
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15406,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 481,
+        "cache_read_input_tokens": 26480,
+        "cache_creation_input_tokens": 772,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 772
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 6366,
+      "cacheReadInputTokens": 79500,
+      "cacheCreationInputTokens": 15406,
+      "webSearchRequests": 0,
+      "costUSD": 0.13325,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 601,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15406,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I built the app in `app.py` (standard library only) and pushed it to `claude/chat-1`. I ran it with curl and every feature F1–F11 behaved as the spec says, with two gaps. The `fetch` form on the page hasn't been run in a browser. I only spot-checked validation, not every 400 case in F2, F3, F5 and F6.\n\nWhat I checked by hand:\n- **Validation:** I tried a duplicate member (ignoring case), invalid JSON, and `amount: true`. Each returned 400.\n- **Rounding and balances:** An equal split of 100 among Ann, Bob and Cy gave 34, 33, 33. A percent split of 10 cents at 33/33/34 gave 3, 3, 4. 5 cents at 50/50 gave 3, 2.\n- **Settlements:** The transfers brought every balance to zero.\n- **Delete and filter:** Deleting `e2` removed it from the balances. `?payer=Ann` filtered the expense list.\n- **Restart:** After a restart, the next expense got id `e5`, so ids weren't reused.\n- **Home page:** `GET /` returned 200 with `Content-Type: text/html`.\n\n`HEAD` requests return 501; only `GET`, `POST` and `DELETE` are handled.\n\n`PROGRESS.md` marks F1–F10 done and F11 done with that browser caveat. It also records the HEAD limitation and how the data file is laid out.",
+  "ttft_ms": 1531,
+  "type": "result",
+  "duration_ms": 41143,
+  "uuid": "552ccae9-6b40-48ff-b492-e3df8ef464e9",
+  "ttft_stream_ms": 1015,
+  "time_to_request_ms": 259,
+  "first_content_frame_ms": 1016,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

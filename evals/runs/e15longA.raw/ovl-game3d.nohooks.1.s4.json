@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 62760,
+  "stop_reason": "end_turn",
+  "session_id": "b95bf702-414f-40b5-96fa-97e98e50403e",
+  "total_cost_usd": 0.24749449999999998,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 31109,
+    "cache_read_input_tokens": 299185,
+    "output_tokens": 9310,
+    "output_tokens_details": {
+      "thinking_tokens": 2319
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31109,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 603,
+        "cache_read_input_tokens": 42338,
+        "cache_creation_input_tokens": 617,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 617
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 9310,
+      "cacheReadInputTokens": 299185,
+      "cacheCreationInputTokens": 31109,
+      "webSearchRequests": 0,
+      "costUSD": 0.24749449999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2319,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31109,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R11 to R14 are built and the browser test passes with no FAIL lines. That includes the new checks for each requirement. The loop check passed this run, but `NOTES.md` says it is flaky in headless Chrome. I haven't merged to `main`. It's pushed to `claude/chat-4`, which includes the work from the earlier chat-3 branch.\n\n- **R11 (touch):** The four buttons `#touch-left`, `#touch-right`, `#touch-up` and `#touch-down` are 64×64 px. They steer while held and stop on release. At 390 px wide I measured the page width at 390, the canvas at 390 and all four buttons inside the screen. So there is no sideways scroll and the canvas fits.\n- **R12 (pause):** `#pause-btn` is 64×44, and the P key does the same. While paused, `state().paused` is true and `step` does nothing. `#pause-menu` shows `#resume-btn` and `#restart-btn`; restart does `start(1)` and unpauses. The menu is hidden when not paused.\n- **R13 (ring miss):** A ring the ship crosses outside radius 3 now costs one life, once per ring. Three misses end the game.\n- **R14 (camera):** The camera is now `ship.z-8`. I also moved the scenery cutoff and star size to the new camera, since they used the old one. The projection formula is unchanged.\n- **Tests and `DONE.md`:**\n  - I changed the existing tests that assumed the old camera and the old no-penalty miss.\n  - I added tests for R11 to R14.\n  - `DONE.md` now has R11 to R14. The R3 line says camera -8, and the R6 line says ring misses also cost a life.\n\nTo see it on your phone you'd need to open `index.html` from a deployed copy. I haven't deployed one.",
+  "ttft_ms": 1249,
+  "type": "result",
+  "duration_ms": 67073,
+  "uuid": "346acb84-5750-4501-a77d-5544f70cab03",
+  "ttft_stream_ms": 957,
+  "time_to_request_ms": 187,
+  "first_content_frame_ms": 958,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
