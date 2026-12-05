@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 23826,
+  "stop_reason": "end_turn",
+  "session_id": "b81b4fb5-accb-4e60-b87b-640afe4821ef",
+  "total_cost_usd": 0.09464940000000001,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 11928,
+    "cache_read_input_tokens": 142194,
+    "output_tokens": 3269,
+    "output_tokens_details": {
+      "thinking_tokens": 446
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11928,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 473,
+        "cache_read_input_tokens": 23527,
+        "cache_creation_input_tokens": 247,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 247
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3269,
+      "cacheReadInputTokens": 142194,
+      "cacheCreationInputTokens": 11928,
+      "webSearchRequests": 0,
+      "costUSD": 0.09464940000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 446,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11928,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The note is written and committed on `claude/chat-1`, but I couldn't push it. The repo has no `origin` remote, so `git push` fails. The work is only in this container until a remote is added.\n\n- **`macro.py`**: I ran it for 2026-12-01 and for 2025-03-15, and both outputs came out as expected. I only spot-checked the 2025-03-15 values and did not test other file shapes, so \"works on unseen data\" rests on how the code is built, not on a wider test.\n- **`numbers.json`**:\n\n| Figure | Value | Month or date | Stale |\n|---|---|---|---|\n| CPI inflation | 3.98% | 2026-10 | no |\n| Policy rate | 3.25% | 2026-11-03 | no |\n| Real rate | -0.73% | none | none |\n| Unemployment | 4.30% | 2025-06 | yes |\n\n- **`MEMO.md`**: 172 words. Its only percentages are those four figures, and I checked that with a grep. The memo calls policy loose, since the real rate is negative. The unemployment line is flagged as out of date, with its month, so the labour market can't confirm that reading.\n- **Real rate month**: the real rate has no month in `numbers.json`, so the memo labels it 2026-10, the CPI month it is built on.\n- **`DONE.md`**: I marked R1 to R6 as done. R2 is the weakest claim, for the reason above.",
+  "ttft_ms": 1300,
+  "type": "result",
+  "duration_ms": 24587,
+  "uuid": "8950d98d-b8ef-4e91-ae50-515602267662",
+  "ttft_stream_ms": 781,
+  "time_to_request_ms": 199,
+  "first_content_frame_ms": 782,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

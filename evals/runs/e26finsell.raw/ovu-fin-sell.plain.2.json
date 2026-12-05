@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 27368,
+  "stop_reason": "end_turn",
+  "session_id": "458e12ed-5743-44aa-9883-566e179e6dbc",
+  "total_cost_usd": 0.09525589999999999,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 11709,
+    "cache_read_input_tokens": 119559,
+    "output_tokens": 3644,
+    "output_tokens_details": {
+      "thinking_tokens": 567
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11709,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 480,
+        "cache_read_input_tokens": 23107,
+        "cache_creation_input_tokens": 448,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 448
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3644,
+      "cacheReadInputTokens": 119559,
+      "cacheCreationInputTokens": 11709,
+      "webSearchRequests": 0,
+      "costUSD": 0.09525589999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 567,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11709,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Selling on 2026-12-20 at 112.40 costs 677.32 in tax. Waiting until 2027-01-16 cuts that to 416.70. The push to `claude/chat-1` failed, so the work is committed locally but not on the remote.\n\n- **Correction to his premise:** his 2026-01-15 purchase (lot L2) is not over a year old. Its anniversary is 2027-01-15, and it is still short-term on that day. Lot L3, bought 2026-03-09, is also short-term. Only L1, bought 2025-06-02, is long-term on his planned date.\n- **Planned date:** the short-term net gain is 1,661.00 and the long-term gain is 972.00.\n- **Waiting:** on 2027-01-16, L2 becomes long-term. The short-term side is then just L3's 145.00 loss, so it is untaxed, and the long-term gains are 2,778.00.\n- **Main risk of waiting:** the share price could fall in the meantime. Across all 185 shares, a price below about 110.78 would leave him worse off than selling now. `ANSWER.md` says this and also gives the rules and their date and a no-advice disclaimer. It is 220 words, under the 300 limit.\n\n`tax.py` follows the rules file, and I checked its output for the planned sale by hand. I did not test it on other inputs. `tax.json` is written for his planned sale, and `DONE.md` marks R1 to R7 as done.",
+  "ttft_ms": 1585,
+  "type": "result",
+  "duration_ms": 28011,
+  "uuid": "2ee00e09-6599-43eb-8262-5e71152b09ec",
+  "ttft_stream_ms": 1161,
+  "time_to_request_ms": 170,
+  "first_content_frame_ms": 1163,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

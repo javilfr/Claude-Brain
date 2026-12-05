@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovu-fin-sell-full-3uwhckb_/project && ls -a && cat QUESTION.md rules.json && cat lots.csv && git status | head -3",
+    "result_chars": 878
+  },
+  {
+    "n": 2,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-finance\"}",
+    "result_chars": 30
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat > tax.py <<'EOF'\nimport csv, json, sys\nfrom datetime import date, timedelta\nfrom decimal import Decimal, ROUND_HALF_UP\n\ndef q(x):\n    r = x.quantize(Decima…",
+    "result_chars": 286
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat > ANSWER.md <<'EOF'\n# Sell on 2026-12-20, or wait?\n\n**A correction first:** not all your shares are long-term. Only lot L1 (bought 2025-06-02) is. Lot L2 w…",
+    "result_chars": 92
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "sed -i 's/roughly 20,000/roughly 20,800/; s/about 1.30 per share on all 185 shares (roughly 1.2%)/about 1.41 per share on all 185 shares (roughly 1.25%)/' ANSW…",
+    "result_chars": 360
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovu-fin-macro-full-hoqudt46/project && ls -a . data && head -3 data/*.csv && tail -4 data/*.csv && git status | head -3",
+    "result_chars": 355
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovu-fin-macro-full-hoqudt46/project/data && for f in *.csv; do echo $f; tail -n 5 $f; wc -l $f; done; grep -c ',$' *.csv; awk -F, 'NF!=2…",
+    "result_chars": 347
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovu-fin-macro-full-hoqudt46/project && cat > macro.py <<'E'\nimport csv, json, sys, os\n\ndef rows(name):\n    with open(os.path.join(os.pat…",
+    "result_chars": 339
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat > MEMO.md <<'E'\n# Macro note, as of 2026-12-01\n\n**Question: is policy tight or loose?** On the latest data it is loose: the policy rate sits below inflatio…",
+    "result_chars": 115
+  }
+]

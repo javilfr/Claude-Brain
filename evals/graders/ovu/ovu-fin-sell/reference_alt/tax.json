@@ -1,0 +1,24 @@
+{
+  "sale_date": "2026-12-20",
+  "price": 112.4,
+  "lots": [
+    {
+      "lot": "L1",
+      "term": "long",
+      "gain": 972.0
+    },
+    {
+      "lot": "L2",
+      "term": "short",
+      "gain": 1806.0
+    },
+    {
+      "lot": "L3",
+      "term": "short",
+      "gain": -145.0
+    }
+  ],
+  "short_term_gain": 1661.0,
+  "long_term_gain": 972.0,
+  "tax": 677.32
+}
