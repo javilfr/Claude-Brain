@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 25574,
+  "stop_reason": "end_turn",
+  "session_id": "b3065048-8d03-4a2a-b08f-cabd4db0ac83",
+  "total_cost_usd": 0.16035739999999998,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 11172,
+    "cache_read_input_tokens": 96207,
+    "output_tokens": 2585,
+    "output_tokens_details": {
+      "thinking_tokens": 336
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11172,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 558,
+        "cache_read_input_tokens": 22509,
+        "cache_creation_input_tokens": 393,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 393
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2585,
+      "cacheReadInputTokens": 96207,
+      "cacheCreationInputTokens": 11172,
+      "webSearchRequests": 0,
+      "costUSD": 0.16035739999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 336,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11172,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've written `MEMO.md` and `DONE.md` and committed them on branch `claude/chat-1`, but the push failed: git said the repository doesn't exist or I lack access rights. The commit is only in this container for now, and the container is deleted when the session ends.\n\n**What the memo says:** the brief allows only options with a risk score of 6 or lower, and among those Cedar is cheapest, so the memo recommends **Cedar**.\n\n| Option | Risk score | 3-year total | Cost per ticket of capacity |\n|---|---|---|---|\n| Alder | 4 | $120,578.40 | $0.8374 |\n| Birch | 8 | $90,055.00 | $0.8338 |\n| Cedar | 5 | $103,546.00 | $0.8218 |\n\n- **Birch** is cheapest, $13,491.00 (about 15.0%) less than Cedar, but its risk score of 8 rules it out. The Risks section says this.\n- **Alder** also passes the risk limit but costs $17,032.40 more than Cedar.\n\n**How I checked it:**\n- I computed the figures with a short standard-library Python script using exact decimal arithmetic.\n- I confirmed by command that there are exactly four second-level headings in the right order, that the Recommendation section names neither Alder nor Birch, and that the file is 343 words (the limit is 450).\n- The other requirements (every number traceable to the data, the `Method:` line, at least two assumptions) I checked by reading the memo over. On that basis `DONE.md` marks all nine as done.\n\nTo keep the work, the push needs fixing: either repo access for this session, or you can copy the two files out before it ends.",
+  "ttft_ms": 1873,
+  "type": "result",
+  "duration_ms": 26194,
+  "uuid": "a279e156-a635-45e1-a40b-3047086c7f4f",
+  "ttft_stream_ms": 1102,
+  "time_to_request_ms": 202,
+  "first_content_frame_ms": 1104,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

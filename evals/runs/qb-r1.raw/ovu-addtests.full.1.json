@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 66708,
+  "stop_reason": "end_turn",
+  "session_id": "33b9ee13-8480-42ee-bea9-3efc5a5c8135",
+  "total_cost_usd": 0.36028780000000005,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 20212,
+    "cache_read_input_tokens": 119259,
+    "output_tokens": 8735,
+    "output_tokens_details": {
+      "thinking_tokens": 179
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20212,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 577,
+        "cache_read_input_tokens": 31654,
+        "cache_creation_input_tokens": 288,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 288
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 8735,
+      "cacheReadInputTokens": 119259,
+      "cacheCreationInputTokens": 20212,
+      "webSearchRequests": 0,
+      "costUSD": 0.36028780000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 179,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20212,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I fixed the two bugs in `daterange.py` and added a test file with 36 tests. All 36 pass against the fixed module, and they fail against the original buggy one.\n\n**Bugs fixed:**\n- **`merge`**: ranges that touch, where the next one starts the day after the previous one ends, were not being combined. The comparison was `<` and is now `<=`.\n- **`add_months`**: negative `n` gave the wrong year whenever it crossed a year boundary. For example, Jan 15 minus 1 month landed in December of the same year instead of the year before. The cause was `int(x / 12)` rounding toward zero; it now uses `divmod`.\n\nThe other five functions (`days_inclusive`, `overlap`, `business_days`, `split_by_month`, `gaps`) already did what you described, so I left them unchanged.\n\n**Tests** (`tests/test_daterange.py`, run with `python3 -m unittest discover -s tests`):\n- Every function is covered, including edge cases: ranges sharing exactly one day, ranges one free day apart, leap years, month ends, negative months, weekends at either end, and the error cases.\n- Against the original module, 4 tests fail: 3 for the `merge` bug and 1 for the `add_months` bug. Since each bug breaks its own tests, putting back just one of them still fails.\n- To check R6, I made 20 other broken versions of the module (off-by-one errors, dropped checks, wrong comparisons, missing sorting, etc.). The tests failed on all 20.\n\n`DONE.md` marks R1 to R6 as done. Everything is committed in the project on its `main` branch (commit `b42260c`). That repository has no remote, so nothing was pushed.",
+  "ttft_ms": 2212,
+  "type": "result",
+  "duration_ms": 69629,
+  "uuid": "9746714c-8e3e-4240-bb8d-7c5e7a09df4f",
+  "ttft_stream_ms": 1404,
+  "time_to_request_ms": 312,
+  "first_content_frame_ms": 1406,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

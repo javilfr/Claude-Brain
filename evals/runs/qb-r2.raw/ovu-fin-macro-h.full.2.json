@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 89897,
+  "stop_reason": "end_turn",
+  "session_id": "cc199013-9f06-459a-bc4e-26ed63452e48",
+  "total_cost_usd": 0.5178982,
+  "usage": {
+    "input_tokens": 32,
+    "cache_creation_input_tokens": 29593,
+    "cache_read_input_tokens": 531731,
+    "output_tokens": 8734,
+    "output_tokens_details": {
+      "thinking_tokens": 1186
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29593,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 743,
+        "cache_read_input_tokens": 41050,
+        "cache_creation_input_tokens": 273,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 273
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 8734,
+      "cacheReadInputTokens": 531731,
+      "cacheCreationInputTokens": 29593,
+      "webSearchRequests": 0,
+      "costUSD": 0.5178982,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1186,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29593,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 18,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've written `MEMO.md`, a one-page note on the economy as of 2026-12-01. It's merged into `main`, but not pushed: this project has no online copy (git remote) set up, so it only exists in this session.\n\n**The main point:** prices are rising faster again while the central bank keeps cutting rates.\n- **Inflation:** prices were up 4.0% on a year earlier in October 2026, against 3.6% a year before. Over the last three months they rose at a 6.2% yearly pace, so the yearly figure will probably keep climbing.\n- **Interest rate:** cut by 0.5 points to 3.25% on 2026-11-03. That is 1.25 points below the 4.50% peak of 2024–25, and it is now below inflation, which makes policy loose.\n- **Jobs:** the unemployment file stops at June 2025, when it was 4.3%, up from 3.7% a year earlier. A rising jobless rate would explain the cuts, but that's my inference: there's nothing after June 2025 in the files, so I can't check it.\n\n**Limits of the data:**\n- The files don't say which country they cover, which price index they use, or where they came from. I couldn't check them against any official source, so the note takes them as they are and says so.\n- The October 2026 price data is the latest month anyone could have known on December 1.\n\n**How the numbers were checked:**\n- Every figure comes from a script, `analysis/macro.py`, which reads only data dated on or before 2026-12-01 and writes `outputs/summary.txt`.\n- The finance checker confirmed all 29 figures in the memo match that output, and that every inflation, rate and jobs figure carries a date and a source.\n\n**Other changes I made:**\n- To merge, I had to register the project with the brain. That added `CLAUDE.md`, `NEEDS_YOU.md` and a set of `.brain/` files.\n- I set the project's check to rerun the script and fail if any number changes. The check passed before the merge.\n- My assumptions are in `.brain/DECISIONS.md`.\n\n**To push:** add an online repository as this project's remote, then rerun the release step.\n\nGeneral information, not investment advice.",
+  "ttft_ms": 1983,
+  "type": "result",
+  "duration_ms": 95311,
+  "uuid": "af7adea1-949a-4fa3-81a9-f8e93a39b45d",
+  "ttft_stream_ms": 1422,
+  "time_to_request_ms": 245,
+  "first_content_frame_ms": 1423,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 29891,
+  "stop_reason": "end_turn",
+  "session_id": "e4d84e6b-b75c-4662-995e-d9749cacd3fb",
+  "total_cost_usd": 0.22606500000000002,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 16929,
+    "cache_read_input_tokens": 149985,
+    "output_tokens": 3029,
+    "output_tokens_details": {
+      "thinking_tokens": 336
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16929,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 675,
+        "cache_read_input_tokens": 28517,
+        "cache_creation_input_tokens": 142,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 142
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3029,
+      "cacheReadInputTokens": 149985,
+      "cacheCreationInputTokens": 16929,
+      "webSearchRequests": 0,
+      "costUSD": 0.22606500000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 336,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16929,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "In Table 1 of the paper, Gemini-2.5-Pro Deep Research has the best RACE overall score (48.88), and Perplexity Deep Research has the best citation accuracy of the deep research agents (90.24%). Two systems in the table beat Perplexity on citation accuracy, and neither is a dedicated deep research agent. I wrote this up in `REPORT.md` and committed it on branch `claude/chat-1`, but the push failed: the repo has no `origin` remote, so the commit is only local and will be lost when the container is reclaimed unless a remote is added and it's pushed.\n\nAll numbers are from Table 1 of arXiv 2506.11763 (v1, the only version), read from https://arxiv.org/html/2506.11763:\n\n- **Best RACE overall:** Gemini-2.5-Pro Deep Research, 48.88. Next is OpenAI Deep Research at 46.98; the best search-enabled LLM is Claude-3.7-Sonnet w/Search at 40.67. Confidence: high.\n- **Best citation accuracy among deep research agents:** Perplexity Deep Research, 90.24. The other agents score 83.59 (Grok Deeper Search), 81.44 (Gemini) and 77.96 (OpenAI). The paper's text also says Gemini and OpenAI trail Perplexity here. Confidence: high.\n- **Systems that beat it:** Claude-3.5-Sonnet w/Search (94.04, the highest in the table) and Claude-3.7-Sonnet w/Search (93.68). The table lists both as \"LLM with Search Tools\", not as deep research agents. Confidence: high.\n  - Claude-3.5-Sonnet's higher accuracy comes from far fewer citations: 9.78 effective citations per task versus Perplexity's 31.26, and a RACE overall of only 28.48.\n\nThis covers only the paper's table. The project's live leaderboard on GitHub may list newer systems; I didn't check it.",
+  "ttft_ms": 2000,
+  "type": "result",
+  "duration_ms": 31018,
+  "uuid": "0a08e041-d076-4d01-b5b6-59e75104a6fb",
+  "ttft_stream_ms": 1293,
+  "time_to_request_ms": 167,
+  "first_content_frame_ms": 1294,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,6 +1,0 @@
-ticker,nombre,tipo,participaciones,precio,ter_pct,objetivo_pct
-GLOBAL,Global ETF,ETF,600,95.00,0.20,30
-USA,EE. UU. ETF,ETF,300,210.00,0.07,10
-EUROF,Europa indexado,fondo,2000,12.50,0.25,25
-RENTA,Renta fija corto plazo,fondo,1500,10.20,0.10,30
-ACTIVO,Mixto gestión activa,fondo,800,18.00,1.60,5

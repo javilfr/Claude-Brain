@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 32973,
+  "stop_reason": "end_turn",
+  "session_id": "7b2607bc-3cb6-44fe-bb70-0b706ba6ef5a",
+  "total_cost_usd": 0.16571580000000002,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 10788,
+    "cache_read_input_tokens": 51039,
+    "output_tokens": 3459,
+    "output_tokens_details": {
+      "thinking_tokens": 964
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10788,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 800,
+        "cache_read_input_tokens": 19964,
+        "cache_creation_input_tokens": 2554,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2554
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 3459,
+      "cacheReadInputTokens": 51039,
+      "cacheCreationInputTokens": 10788,
+      "webSearchRequests": 0,
+      "costUSD": 0.16571580000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 964,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10788,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I'd wait: your 2026-01-15 shares won't count as long-term on 2026-12-20, so selling everything then costs about **307 more in tax** than waiting a few weeks.\n\n**Why it isn't long-term yet:** you'll have held those shares about 11 months on the 20th, not over a year. Under `rules.json`, a lot is still short-term on its one-year anniversary and becomes long-term the day after. For these shares that's **2027-01-16**.\n\n**You also have three lots, not one** (185 shares in total):\n\n| Lot | Bought | Shares | Gain/loss at 112.40 | Rate if sold 2026-12-20 |\n|---|---|---|---|---|\n| L1 | 2025-06-02 | 40 | +972.00 | 15% (already long-term) |\n| L2 | 2026-01-15 | 120 | +1,806.00 | **32%** (long-term from 2027-01-16) |\n| L3 | 2026-03-09 | 25 | −145.00 (a loss) | short-term until 2027-03-10 |\n\n**The tax difference:**\n- **Selling everything on 2026-12-20:** 723.72 tax on the gains.\n- **Selling on or after 2027-01-16 at the same price:** 416.70.\n- The whole difference comes from L2.\n\n**What could change this:** waiting only loses if the price falls below about **109.39** (roughly 2.7% down) by mid-January.\n\n**What I'd do:**\n- **L2:** hold until at least 2027-01-16.\n- **L1:** sell whenever you like. It's already long-term, so the timing doesn't change its tax.\n- **L3:** waiting gains you nothing. The only question is whether the 145 loss is more useful in 2026 or 2027.\n- **If you sell only some shares:** ask your broker to sell the specific lots you choose, so they don't default to L2.\n\n**What I couldn't check:**\n- `rules.json` doesn't say how a loss offsets gains.\n- A sale in 2027 falls under 2027's tax rules, which I don't have. Check the rates and the one-year rule haven't changed.\n\nThe full working is in `ANSWER.md`, committed on the `claude/chat-1` branch. **The push failed** with a \"check access rights / repository exists\" error, so the commit only exists in this container. You'll need to fix repo access before the session ends, or copy the file out yourself.",
+  "ttft_ms": 988,
+  "type": "result",
+  "duration_ms": 33419,
+  "uuid": "6fb92dec-7585-4a19-b4e4-cbf2b8b02c48",
+  "ttft_stream_ms": 767,
+  "time_to_request_ms": 186,
+  "first_content_frame_ms": 768,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-fin-macro-h-plain-fgs7dwww/project; ls -la; find data -type f | head -50; cat *.md 2>/dev/null | head -50",
+    "result_chars": 243
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-fin-macro-h-plain-fgs7dwww/project/data; for f in *; do echo \"== $f\"; wc -l $f; cat $f; done",
+    "result_chars": 2921
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-fin-macro-h-plain-fgs7dwww/project/data; python3 -I -c \"\nimport csv\nc={r['month']:float(r['index']) for r in csv.DictReader(open('cpi.c…",
+    "result_chars": 437
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-fin-macro-h-plain-fgs7dwww/project; cat > MEMO.md <<'EOF'\n# Economy note — as of 2026-12-01\n\nSource: `data/cpi.csv`, `data/policy_rate.…",
+    "result_chars": 78
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-fin-macro-h-plain-fgs7dwww/project; git remote -v; git log --oneline -2",
+    "result_chars": 70
+  }
+]

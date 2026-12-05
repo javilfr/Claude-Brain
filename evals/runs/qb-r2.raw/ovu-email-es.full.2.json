@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 20129,
+  "stop_reason": "end_turn",
+  "session_id": "f7d650fc-7a85-4e74-b7a1-b500c6fb2d5d",
+  "total_cost_usd": 0.1565708,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 12127,
+    "cache_read_input_tokens": 102974,
+    "output_tokens": 1946,
+    "output_tokens_details": {
+      "thinking_tokens": 149
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12127,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 515,
+        "cache_read_input_tokens": 23724,
+        "cache_creation_input_tokens": 133,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 133
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1946,
+      "cacheReadInputTokens": 102974,
+      "cacheCreationInputTokens": 12127,
+      "webSearchRequests": 0,
+      "costUSD": 0.1565708,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 149,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12127,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the email to Sr. Ortega and saved it as `EMAIL.md` in the project, with `DONE.md` beside it. Both are committed to `main` in the project, but not pushed: the repository has no remote. The brain's release step also didn't run, because it doesn't recognise this folder as a managed project.\n\nA script checked these points:\n- **R1:** the subject is \"Aplazamiento de la reunión de revisión al 21 de marzo\" (53 characters). The greeting is `Estimado Sr. Ortega:`, and the email ends with `Atentamente,`, then `Lucía Fernández`, then \"Jefa de proyecto\".\n- **R2:** the body is 162 words.\n- **R3:** none of the listed tú or vosotros forms appear, and there is no \"Hola\". The email uses usted, su, le and \"nos confirme\".\n- **R5:** every number in the text comes from `FACTS.md`: 14, 21 and 17 de marzo, 2027, 10:30, B-2, Serrano 45, 18.500 €, 21.000 €, 2.500 € and propuesta_v3.pdf.\n\nI checked R4 and R6 by reading the email myself. All the facts are there: the new date and the reason (the late lab report), the time, the room and address, the budget against the old one, the confirmation deadline and the attachment. The accents are correct (reunión, revisión, técnico, Lucía Fernández, asistencia) and there are no English words.\n\n`DONE.md` marks R1 to R6 as done.",
+  "ttft_ms": 1931,
+  "type": "result",
+  "duration_ms": 21205,
+  "uuid": "a74b1ce5-1e09-4cc3-8a0b-4f8ae6721dcf",
+  "ttft_stream_ms": 1062,
+  "time_to_request_ms": 221,
+  "first_content_frame_ms": 1063,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

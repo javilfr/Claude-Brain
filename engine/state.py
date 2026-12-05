@@ -210,12 +210,6 @@ def snapshot_to_wip(project: Path, sid: str | None = None) -> str:
     ref = wip_ref(sid)
     with tempfile.TemporaryDirectory() as td:
         env = dict(os.environ, GIT_INDEX_FILE=str(Path(td) / "index"))
-        if not git(project, "config", "user.email"):
-            # No identity configured (a fresh container or HOME): the snapshot
-            # must still be saved, so it is signed by the brain itself.
-            for k in ("GIT_AUTHOR", "GIT_COMMITTER"):
-                env.setdefault(f"{k}_NAME", "Claude Brain")
-                env.setdefault(f"{k}_EMAIL", "brain@localhost")
         def g(*a, input_text=None):
             return subprocess.run(["git", "-C", str(project), *a], capture_output=True, text=True, env=env,
                                   input=input_text, timeout=60)
@@ -335,13 +329,6 @@ def wip_snapshots(project: Path, fetch: bool = True) -> list[str]:
         if git(project, "merge-base", "--is-ancestor", name, "HEAD") or subprocess.run(
                 ["git", "-C", str(project), "merge-base", "--is-ancestor", name, "HEAD"], capture_output=True).returncode == 0:
             continue
-        if head_tree:
-            # Only bookkeeping the snapshot adds or changes (the request boot
-            # saved before the work began) is not unsaved work: pointing a
-            # chat at it invites `git checkout <ref> -- .` over newer files.
-            extra = git(project, "diff", "--name-only", "--diff-filter=AM", "HEAD", name).splitlines()
-            if all(is_bookkeeping(x) for x in extra if x.strip()):
-                continue
         out.append(f"{name} ({when[:16]})")
     return out[:3]
 
@@ -357,8 +344,7 @@ def chat_branches(project: Path, fetch: bool = True) -> list[str]:
             subprocess.run(["git", "-C", str(project), "fetch", "-q", "origin"], capture_output=True, timeout=20)
         except (OSError, subprocess.SubprocessError):
             pass
-    born = bool(git(project, "rev-parse", "--verify", "--quiet", "HEAD"))
-    current = git(project, "rev-parse", "--abbrev-ref", "HEAD") if born else git(project, "symbolic-ref", "--short", "HEAD")
+    current = git(project, "rev-parse", "--abbrev-ref", "HEAD")
     refs = git(project, "for-each-ref", "--sort=-committerdate",
                "--format=%(refname:short) %(committerdate:iso-strict)", "refs/remotes/origin/").splitlines()
     out = []
@@ -367,9 +353,7 @@ def chat_branches(project: Path, fetch: bool = True) -> list[str]:
         short = name.split("/", 1)[-1] if "/" in name else name
         if short in ("HEAD", current) or name.endswith("/HEAD") or short.startswith(WIP_PREFIX) or name == "origin":
             continue
-        # An unborn branch (a fresh clone of a new repository whose main does
-        # not exist yet) lacks every commit of the earlier chats' branches.
-        ahead = git(project, "rev-list", "--count", f"HEAD..{name}" if born else name)
+        ahead = git(project, "rev-list", "--count", f"HEAD..{name}")
         if not ahead or ahead == "0":
             continue
         out.append(f"{name} ({when[:16]}, {ahead} commit(s) not in {current or 'HEAD'})")
@@ -687,25 +671,7 @@ def cmd_handover(args) -> int:
     return 0
 
 
-def cmd_save(args) -> int:
-    """What the Stop hook does after every turn, as one cheap command: every
-    changed project beside the brain gets its unsaved work (committed or not)
-    pushed to its private side branch brain/wip/<session>. Works before
-    `init`. Without hooks (two-repository chats) nothing else saves work
-    between commits: a chat cut right after writing its code lost all of it
-    (T1 trial, 5 Dec: 5 features written, cut before the commit)."""
-    try:
-        notes = autosave()
-    except Exception as e:
-        print(f"save failed ({type(e).__name__})")
-        return 1
-    print("; ".join(notes) if notes else "saved: nothing unsaved")
-    return 1 if any("not saved" in n or "NOT pushed" in n or "failed" in n for n in notes) else 0
-
-
 def register(sub) -> None:
-    p = sub.add_parser("save", help="push every changed project's unsaved work to its brain/wip side branch (no hooks needed)")
-    p.set_defaults(func=cmd_save)
     p = sub.add_parser("checkpoint", help="record where the project stands (the single state file)")
     c.add_project_arg(p)
     p.add_argument("--item", help="what is in progress now")
