@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 104432,
+  "stop_reason": "end_turn",
+  "session_id": "8d0049fa-c14c-4d19-9633-b2c40bc224c1",
+  "total_cost_usd": 0.6080042,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 21016,
+    "cache_read_input_tokens": 202928,
+    "output_tokens": 4761,
+    "output_tokens_details": {
+      "thinking_tokens": 249
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21016,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 679,
+        "cache_read_input_tokens": 32372,
+        "cache_creation_input_tokens": 374,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 374
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 9213,
+      "cacheReadInputTokens": 234544,
+      "cacheCreationInputTokens": 61589,
+      "webSearchRequests": 0,
+      "costUSD": 0.6022578000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1160,
+      "cacheCreationEphemeral5mInputTokens": 40573,
+      "cacheCreationEphemeral1hInputTokens": 21016,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 37619,
+      "outputTokens": 3969,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0057464000000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2597,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No. In arXiv 2602.11988, adding AGENTS.md-style context files did not improve coding agents' task success overall, and it raised inference cost by more than 20% on average.\n\n- **Files written by an LLM:** success went down slightly, by 0.5 points on SWE-bench Lite and 2 points on the authors' new benchmark. Neither drop is statistically significant.\n- **Files written by developers:** success went up by 2.4 points on average, also not significant. They did beat the LLM-written files by a significant margin.\n- **Cost:** LLM-written files made runs 20% to 23% more expensive and added about 2.5 to 3.9 extra steps per task. Developer files cost up to 19% more. In both cases the agents did more exploring, testing and reasoning.\n- **Authors' advice:** don't use LLM-generated context files for now. Human-written ones should only hold what the README doesn't already say, such as non-standard conventions. When the authors removed all other documentation from the repo, the LLM-written files did help, by 2.7 points.\n\nI fetched the arXiv pages for the latest version (v3, 29 Sep 2026) and checked each number against the paper's own text. The paper contradicts itself in two places, and the memo flags both:\n- The introduction says developer files beat LLM files by 7%, but the paper's own table gives about 4.2 points.\n- The abstract says costs rose by over 20%, while the results section says developer files cost at most 19% more.\n\nTwo limits: all tasks are in Python, and the agents tested were Claude Code (Sonnet 4.5), Codex (GPT-5.2 and GPT-5.1 mini) and Qwen Code. The paper has no results for other languages or newer models, and the memo says so plainly.\n\nThe memo is `REPORT.md` in the project. It has one claim per line, each with its number and a direct link to the arXiv page that states it, and a confidence line per group. It's merged into `main`, but only on this machine: the project has no remote, so nothing was pushed online.",
+  "ttft_ms": 4289,
+  "type": "result",
+  "duration_ms": 106471,
+  "uuid": "5eb5d6b6-716e-4889-aff5-f3113a2815bf",
+  "ttft_stream_ms": 3639,
+  "time_to_request_ms": 226,
+  "first_content_frame_ms": 3639,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

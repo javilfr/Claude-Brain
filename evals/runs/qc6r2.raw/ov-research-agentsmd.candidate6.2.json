@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 117417,
+  "stop_reason": "end_turn",
+  "session_id": "6db23275-7b77-4394-ae28-9efddf02a6ab",
+  "total_cost_usd": 0.6711752,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 20646,
+    "cache_read_input_tokens": 202176,
+    "output_tokens": 4902,
+    "output_tokens_details": {
+      "thinking_tokens": 375
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20646,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 736,
+        "cache_read_input_tokens": 32000,
+        "cache_creation_input_tokens": 376,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 376
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 10764,
+      "cacheReadInputTokens": 276803,
+      "cacheCreationInputTokens": 66588,
+      "webSearchRequests": 0,
+      "costUSD": 0.6656226,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1966,
+      "cacheCreationEphemeral5mInputTokens": 45942,
+      "cacheCreationEphemeral1hInputTokens": 20646,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 37661,
+      "outputTokens": 3573,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0055526,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2216,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not really. The paper says repository context files didn't reliably improve coding agents' task success, and they made runs cost more than 20% more.\n\n**Task success**\n- **Model-written files** (made by the agent's init command) lowered average success by 0.5 points on SWE-bench Lite and 2 points on the paper's new 138-task benchmark, CTXbench. Neither change is statistically significant (p = 0.87 and 0.37), and success fell in 5 of the 8 agent and benchmark combinations.\n- **Hand-written files** from the repos' own developers raised success by 2.4 points on average. That is not significant either (p = 0.21), and Claude Code did worse with them.\n- **Hand-written vs. model-written:** this is the only significant result (p = 0.038). Hand-written files did better.\n\n**Cost**\n- Model-written files added steps in every setting. Average cost went up 20% on SWE-bench Lite and 23% on CTXbench, and both increases are significant.\n- Hand-written files added up to 19% cost, according to the paper.\n\n**Why, per the authors:** agents do follow the files' instructions, so they do extra work. The repository overviews in these files didn't help agents find the right code any faster.\n\n**What's not published or wasn't checked:**\n- The paper gives no total token counts. It only reports reasoning-token increases for the two GPT models: up to 22% with model-written files, up to 20% with hand-written ones.\n- I read the current version (v3, 29 September 2026). The first version's abstract was more negative, saying the files \"tend to reduce\" success, but I didn't check its detailed numbers.\n\n**Inconsistencies in the paper:**\n- The introduction says hand-written files beat model-written ones by 7%, but its own table works out to about 4.2 points.\n- The \"at most 19%\" extra cost for hand-written files looks like an average: for GPT-5.2 on CTXbench it is about 42%.\n\nThe report has one claim per line, each with its number and the arXiv URL (abstract or full text), plus a confidence line per group. I checked the key quotes against the arXiv pages myself. The report is committed to `main` in the project, but only locally: the project has no remote, so nothing was pushed.\n\nFile: `project/REPORT.md`",
+  "ttft_ms": 1871,
+  "type": "result",
+  "duration_ms": 119828,
+  "uuid": "f1bcf91f-5301-4d8e-8c1e-160cc36ec340",
+  "ttft_stream_ms": 1099,
+  "time_to_request_ms": 235,
+  "first_content_frame_ms": 1100,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

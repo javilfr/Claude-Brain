@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-research\", \"args\": \"Per arXiv 2602.11988, did AGENTS.md-style context files improve coding agents' task success, and effect on inference cost?…",
+    "result_chars": 31
+  },
+  {
+    "n": 2,
+    "tool": "Agent",
+    "input": "Read arXiv 2602.11988 abstract",
+    "result_chars": 9447
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "mkdir -p /tmp/dl_arx && cd /tmp/dl_arx && curl -sL https://arxiv.org/abs/2602.11988 -o abs.html && curl -sL https://arxiv.org/html/2602.11988 -o full.html; ls …",
+    "result_chars": 4482
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "python3 -I -c \"\nimport re,html\nt=open('/tmp/dl_arx/full.html',encoding='utf-8',errors='ignore').read()\nt=html.unescape(re.sub(r'<[^>]+>',' ',t)); t=re.sub(r'\\s…",
+    "result_chars": 1799
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 -I -c \"\nimport re,html\nt=open('/tmp/dl_arx/full.html',encoding='utf-8',errors='ignore').read()\nt=html.unescape(re.sub(r'<[^>]+>',' ',t)); t=re.sub(r'\\s…",
+    "result_chars": 416
+  },
+  {
+    "n": 6,
+    "tool": "Write",
+    "input": "/tmp/rc2/bw-ov-research-agentsmd-candidate6-ji6yzst0/project/REPORT.md",
+    "result_chars": 166
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "git add REPORT.md && git commit -qm \"Add REPORT.md: AGENTS.md context files study (arXiv 2602.11988)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" …",
+    "result_chars": 92
+  }
+]

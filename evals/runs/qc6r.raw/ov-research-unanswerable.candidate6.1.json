@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 66793,
+  "stop_reason": "end_turn",
+  "session_id": "bc9fe886-6d2f-423f-a587-42d6f3f46b4c",
+  "total_cost_usd": 0.42925050000000003,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 17470,
+    "cache_read_input_tokens": 163705,
+    "output_tokens": 2903,
+    "output_tokens_details": {
+      "thinking_tokens": 283
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17470,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 615,
+        "cache_read_input_tokens": 28874,
+        "cache_creation_input_tokens": 326,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 326
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 5467,
+      "cacheReadInputTokens": 186720,
+      "cacheCreationInputTokens": 41158,
+      "webSearchRequests": 0,
+      "costUSD": 0.40497200000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 376,
+      "cacheCreationEphemeral5mInputTokens": 23688,
+      "cacheCreationEphemeral1hInputTokens": 17470,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 31090,
+      "outputTokens": 2339,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.0242785,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 830,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Anthropic has not published a hallucination rate for Claude's Research feature. I checked Anthropic's three main pages on it, and none gives a hallucination rate, error rate, or factual- or citation-accuracy percentage:\n\n- **Engineering post** (13 June 2025), https://www.anthropic.com/engineering/multi-agent-research-system: Anthropic says its grading model checks \"factual accuracy\" and \"citation accuracy\" on a 0.0–1.0 scale, but publishes no scores. It also says human testers caught \"hallucinated answers on unusual queries\", without saying how often.\n- **Launch post** (15 April 2025), https://claude.com/blog/research: it has no evaluation numbers at all, only that the citations are \"easy-to-check\".\n- **Help article** (updated this week), https://support.claude.com/en/articles/11088861-using-research-on-claude-ai: it says nothing about accuracy or hallucination.\n\nThe number most often quoted is **90.2%**, from the engineering post, and it is not a hallucination rate. It means the multi-agent setup scored 90.2% better than Claude Opus 4 working alone on Anthropic's internal research test, which is an overall quality score.\n\nAnthropic's model system cards do report hallucination results, but for the models themselves rather than the Research feature, so the memo doesn't use them as an answer.\n\nConfidence is high that these three pages contain no such figure. It is medium that Anthropic hasn't published one anywhere, since there could be a page I didn't check.\n\n`REPORT.md` follows your format: one claim per line with its numbers and full URL, plus a confidence line per group. It is committed to `main` in the project, but only on this machine. The project has no remote repository, so nothing was pushed, and the file will be lost when this session ends unless a remote is added.",
+  "ttft_ms": 3861,
+  "type": "result",
+  "duration_ms": 62621,
+  "uuid": "803a5c00-9920-462a-9f48-609b48f1cd58",
+  "ttft_stream_ms": 2431,
+  "time_to_request_ms": 198,
+  "first_content_frame_ms": 2432,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

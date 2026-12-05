@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-research\"}",
+    "result_chars": 31
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/re2/bw-q-research-compare-candidate6-xl0y7dce/project && ls -la && ls -la sources .brain 2>/dev/null; git log --oneline | head -3",
+    "result_chars": 720
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat README.md; for f in sources/*; do echo \"=== $f\"; cat \"$f\"; echo; done; cat ../Claude-Brain/method/dod/research-memo.md",
+    "result_chars": 4596
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "grep -n . sources/*.md | grep -v '^\\S*:[0-9]*:$'; python3 ../Claude-Brain/bin/brain recall \"hosting web estática comparación\" --family research 2>&1 | head -20",
+    "result_chars": 5382
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "mkdir -p research .brain && cat > research/hosting-calc.py <<'EOF'\n\"\"\"Recalcula las cifras de research/hosting-web-negocio.md (GB decimales, 1 GB = 1000 MB).\"\"…",
+    "result_chars": 780
+  },
+  {
+    "n": 6,
+    "tool": "Write",
+    "input": "/tmp/re2/bw-q-research-compare-candidate6-xl0y7dce/project/research/hosting-web-negocio.md",
+    "result_chars": 186
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "cat > .brain/DECISIONS.md <<'EOF'\n# Decisiones\n\n- 2026-12-05 · Hosting: tráfico estimado como 50.000 visitas × 1 página × 1,2 MB = 60 GB/mes (GB decimales); pe…",
+    "result_chars": 92
+  }
+]

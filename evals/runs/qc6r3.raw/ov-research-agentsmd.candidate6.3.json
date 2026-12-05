@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 97399,
+  "stop_reason": "end_turn",
+  "session_id": "2aa39448-096c-4ccb-8c8b-e64a8dc51c45",
+  "total_cost_usd": 0.5622034,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 19125,
+    "cache_read_input_tokens": 168205,
+    "output_tokens": 3808,
+    "output_tokens_details": {
+      "thinking_tokens": 134
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19125,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 627,
+        "cache_read_input_tokens": 30584,
+        "cache_creation_input_tokens": 271,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 271
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 8003,
+      "cacheReadInputTokens": 199943,
+      "cacheCreationInputTokens": 59803,
+      "webSearchRequests": 0,
+      "costUSD": 0.5565266,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1168,
+      "cacheCreationEphemeral5mInputTokens": 40678,
+      "cacheCreationEphemeral1hInputTokens": 19125,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 37673,
+      "outputTokens": 3819,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0056768,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2359,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No. According to arXiv 2602.11988, repository context files did not generally make coding agents more successful at tasks, and they raised inference cost by more than 20% on average. I checked the main numbers directly against the paper's abstract page and full text (version 3).\n\n- **Files written by an LLM:** success went down slightly, by 0.5 on SWE-bench Lite and by 2 on the paper's new benchmark, CTXbench. Neither drop is statistically significant (p=87% and 37%). Results were worse in 5 of the 8 agent and benchmark combinations.\n- **Files written by the repository's developers:** success went up by 2.4 on average, which is also not significant (p=21%). They did significantly better than the LLM-written files.\n- **Cost:** LLM-written files added 2.45 steps per task on SWE-bench and 3.92 on CTXbench, and raised cost by 20% and 23% (both significant). Developer-written files added 3.34 steps and \"at most 19%\" cost.\n- **What the authors recommend:** leave out LLM-generated context files for now. Human-written ones should only contain what the codebase and README don't already say.\n\nTwo points to keep in mind:\n- **\"%\" in the paper:** the paper writes the success changes as \"%\", but they look like percentage points. That reading is my interpretation, and the memo labels it as such.\n- **Unchecked details:** two figures came from a helper agent's reading and I did not re-check them myself: reasoning tokens up 22% for GPT-5.2, and GPT-5.2's cost up about 42% with developer-written files. Appendices C–E were only read in summary, so the memo claims nothing from them.\n\nREPORT.md has one claim per line, each with its numbers and the full arXiv URL, and a confidence line for each group. It is committed to `main` in the project, but the project has no remote repository, so nothing was pushed online.",
+  "ttft_ms": 1833,
+  "type": "result",
+  "duration_ms": 99555,
+  "uuid": "aacf3109-eaa7-4a78-bad0-9e3876f773d6",
+  "ttft_stream_ms": 1366,
+  "time_to_request_ms": 244,
+  "first_content_frame_ms": 1366,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

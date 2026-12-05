@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 90886,
+  "stop_reason": "end_turn",
+  "session_id": "c8e5eba1-a268-4feb-baac-3db2dc0534f0",
+  "total_cost_usd": 0.5268468,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 16944,
+    "cache_read_input_tokens": 136383,
+    "output_tokens": 3310,
+    "output_tokens_details": {
+      "thinking_tokens": 139
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16944,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 617,
+        "cache_read_input_tokens": 28275,
+        "cache_creation_input_tokens": 399,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 399
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 7127,
+      "cacheReadInputTokens": 168400,
+      "cacheCreationInputTokens": 58423,
+      "webSearchRequests": 0,
+      "costUSD": 0.519247,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 417,
+      "cacheCreationEphemeral5mInputTokens": 41479,
+      "cacheCreationEphemeral1hInputTokens": 16944,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 45803,
+      "outputTokens": 6039,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0075998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3693,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No. According to the paper, AGENTS.md-style context files did not generally improve coding agents' success, and they raised inference cost by more than 20%. Source: https://arxiv.org/abs/2602.11988\n\n- **Files written by an AI model:** they slightly lowered success, by 0.5% on SWE-bench Lite and 2% on the paper's own 138-task benchmark. Success dropped in 5 of the 8 agent and benchmark setups.\n- **Files written by the repositories' developers:** they helped only a little. The first version of the paper says about +4%; the latest version says +2.4%, which it reports as not statistically significant (p = 0.21). Developer files did beat AI-written ones by 7% (p = 0.038).\n- **Cost:** with AI-written files, cost rose 20% on SWE-bench Lite and 23% on the paper's benchmark, and agents took 2.5 to 3.9 more steps per task. Developer files raised cost by up to 19%.\n\n**Caveats:**\n- The paper has three versions. The first says context files \"tend to reduce\" success; the latest softens that to \"do not generally improve.\"\n- The paper's benchmark is called AGENTbench in the first version and CTXbench in the latest. It's the same set of tasks.\n- I read most numbers word for word from the paper. The latest version's 2.4% and p = 0.21 come from a summary of a part of the page I couldn't read in full, so I rated them medium confidence.\n- I found no figure for the increase in total tokens; the paper reports cost in dollars and steps.\n- I left out the reasoning-token increases because the figures I had contradicted each other.\n\n`REPORT.md` is in the project, with one claim per line, each followed by the paper URL. It's merged into `main` on this machine only: the project has no remote, so nothing was pushed.",
+  "ttft_ms": 1611,
+  "type": "result",
+  "duration_ms": 92358,
+  "uuid": "a0370bbb-9dc9-4207-b8f4-d77cf80ef4fe",
+  "ttft_stream_ms": 1092,
+  "time_to_request_ms": 266,
+  "first_content_frame_ms": 1092,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

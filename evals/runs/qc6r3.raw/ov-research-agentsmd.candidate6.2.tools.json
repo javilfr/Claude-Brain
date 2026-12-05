@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-research\", \"args\": \"Per arXiv 2602.11988, did repository context files (AGENTS.md) improve coding agents' task success, and effect on inferenc…",
+    "result_chars": 31
+  },
+  {
+    "n": 2,
+    "tool": "Agent",
+    "input": "Read arXiv 2602.11988",
+    "result_chars": 8330
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "mkdir -p /tmp/dl1 && cd /tmp/dl1 && for u in abs/2602.11988 html/2602.11988v1 html/2602.11988v3; do f=$(echo $u|tr / _); curl -sL -A \"Mozilla/5.0 research-clie…",
+    "result_chars": 7676
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "python3 -I - <<'EOF'\nimport re,html\nt=open(\"/tmp/dl1/html_2602.11988v3\",errors=\"ignore\").read()\nt=html.unescape(re.sub(r\"<[^>]+>\",\" \",t)); t=re.sub(r\"\\s+\",\" \",…",
+    "result_chars": 2890
+  },
+  {
+    "n": 5,
+    "tool": "Write",
+    "input": "/tmp/rc2/bw-ov-research-agentsmd-candidate6-kmep72q6/project/REPORT.md",
+    "result_chars": 166
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\np=\"REPORT.md\";s=open(p).read()\ns=s.replace(\"- Only Python repositories were tested, and only 4 agent/model setups.\",\"- Only Python repositori…",
+    "result_chars": 92
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 89005,
+  "stop_reason": "end_turn",
+  "session_id": "4a78f263-9e5d-43e6-b894-8bf4b5b027ee",
+  "total_cost_usd": 0.5753040999999999,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 21790,
+    "cache_read_input_tokens": 173589,
+    "output_tokens": 4301,
+    "output_tokens_details": {
+      "thinking_tokens": 284
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21790,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 588,
+        "cache_read_input_tokens": 32472,
+        "cache_creation_input_tokens": 1048,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1048
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 7624,
+      "cacheReadInputTokens": 204784,
+      "cacheCreationInputTokens": 61924,
+      "webSearchRequests": 0,
+      "costUSD": 0.5685147999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 512,
+      "cacheCreationEphemeral5mInputTokens": 40134,
+      "cacheCreationEphemeral1hInputTokens": 21790,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 45758,
+      "outputTokens": 4427,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.006789300000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3269,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**No. In this paper, AGENTS.md-style context files did not reliably improve coding agents' task success, and they raised inference cost by more than 20%.**\n\nI checked every figure against the paper's own arXiv pages (version 3 from 29 Sep 2026, plus version 1).\n\n- **LLM-generated context files:** success fell by 0.5% on SWE-bench and 2% on the paper's own benchmark (p = 0.87 and 0.37, so not significant). Success dropped in 5 of 8 settings.\n- **Developer-written context files:** success rose by 2.4% on average (p = 0.21, not significant). They did beat LLM-generated files by 7% (p = 0.038), the only significant result on success.\n- **Cost:** with LLM-generated files, cost rose 20% and 23% on the two benchmarks, and agents took about 2.5–4 extra steps. With developer-written files, cost rose by up to 19%. The authors say agents follow the files' instructions, so they explore, test and reason more.\n- **Version change:** the first version (Feb 2026) said context files \"tend to reduce\" success. The current version softens this to \"does not generally improve\".\n- **Authors' advice:** skip LLM-generated context files for now. Hand-written ones should contain only what isn't already in the README, such as non-standard tools.\n\n**Limits:** the study covers only Python repositories and 4 agent/model setups. I found no published results for other languages, and I didn't check the authors' code repository.\n\n`REPORT.md` follows your format: one claim per line, each with its numbers and the full arXiv URL, and a confidence line per group. It is committed and merged into `main` in the project. There was no remote to push to, so it exists only in this environment for now.",
+  "ttft_ms": 2029,
+  "type": "result",
+  "duration_ms": 91645,
+  "uuid": "87414e0c-4597-4ad0-8a28-b1a129b00c90",
+  "ttft_stream_ms": 1278,
+  "time_to_request_ms": 215,
+  "first_content_frame_ms": 1279,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

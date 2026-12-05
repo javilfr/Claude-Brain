@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-research\", \"args\": \"Per arXiv 2602.11988, did repository context files (AGENTS.md style) improve coding agents' task success, and effect on in…",
+    "result_chars": 31
+  },
+  {
+    "n": 2,
+    "tool": "Agent",
+    "input": "Read arXiv 2602.11988",
+    "result_chars": 8470
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "mkdir -p /tmp/dl_ax && cd /tmp/dl_ax && curl -sL https://arxiv.org/abs/2602.11988 -o abs.html && curl -sL https://arxiv.org/html/2602.11988 -o full.html; pytho…",
+    "result_chars": 3273
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "python3 -I -c \"\nimport re,html\nt=re.sub(r'\\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',open('/tmp/dl_ax/full.html',errors='ignore').read())))\nfor k in ['resolu…",
+    "result_chars": 2576
+  },
+  {
+    "n": 5,
+    "tool": "Write",
+    "input": "/tmp/rc2/bw-ov-research-agentsmd-candidate6-6qb_fect/project/REPORT.md",
+    "result_chars": 166
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "git add REPORT.md && git commit -qm \"Add REPORT.md: arXiv 2602.11988 AGENTS.md findings\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && python3 /t…",
+    "result_chars": 92
+  }
+]

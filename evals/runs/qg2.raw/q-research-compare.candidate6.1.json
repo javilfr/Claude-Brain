@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 65396,
+  "stop_reason": "end_turn",
+  "session_id": "1276000f-b106-424a-93b5-71723e0219ef",
+  "total_cost_usd": 0.34714020000000007,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 21848,
+    "cache_read_input_tokens": 171901,
+    "output_tokens": 6896,
+    "output_tokens_details": {
+      "thinking_tokens": 1182
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21848,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 961,
+        "cache_read_input_tokens": 33105,
+        "cache_creation_input_tokens": 473,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 473
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 6896,
+      "cacheReadInputTokens": 171901,
+      "cacheCreationInputTokens": 21848,
+      "webSearchRequests": 0,
+      "costUSD": 0.34714020000000007,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1182,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21848,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Mi recomendación es **Brisa Plus pagando el año (50 €/año)**. Es el único plan barato que cumple todo lo que pides.\n\n**Por qué:**\n1. **Es el más barato de los que sirven.** Cuesta 50 €/año. Nimbo Pro cuesta 144 € y Faro Business 348 € (es el único plan de Faro con servidores en la UE).\n2. **Te sobra capacidad.** Tus visitas suponen unos 60 GB al mes y el plan incluye 300 GB, o sea, cinco veces más. Incluye 1.000 envíos de formulario y tú usas unos 150. Si algún mes te pasaras, pagarías 0,10 € por GB extra; la web no se apaga.\n3. **Servidores en la UE y RGPD cubierto.** Los datos están en Ámsterdam e incluye el contrato de encargo del tratamiento (DPA). Te hace falta porque el formulario recoge datos de tus clientes.\n\n**Lo que no te conviene, aunque parezca gratis:**\n- **Brisa Gratis:** sus condiciones prohíben las webs de negocio y pueden suspenderlas sin aviso.\n- **Nimbo Hobby:** no tiene formulario, y si pasas de 100 GB la web queda parada hasta el mes siguiente.\n- **Faro:** sus planes baratos están en EE. UU. La reseña de 2023 que guardaste dice que su plan gratis da 100 GB y formularios ilimitados, pero está desactualizada: hoy son 50 GB y 100 envíos.\n\n**El punto débil de Brisa** es la disponibilidad: 99,93 % en el último año, con una caída de 3 horas en junio, y no garantiza un mínimo por escrito. Si tu web vende directamente, Nimbo Pro (144 €/año, con 99,99 % garantizado) es la alternativa.\n\n**Antes de contratar, comprueba esto:**\n- **Precio actual de Brisa.** Solo he podido usar tus copias del 1 de diciembre porque las páginas en vivo no se podían abrir desde aquí, así que mira que siga en 50 €/año.\n- **IVA.** Ninguna de las tres páginas dice si sus precios lo incluyen.\n- **Dominio.** El registro del dominio se paga aparte en los tres.\n\nEl informe tiene una fuente para cada dato. Está en `research/hosting-web-negocio.md`, con un script que repite los cálculos (`research/hosting-calc.py`). Los supuestos están en `.brain/DECISIONS.md`. Todo está unido a `main`, pero solo en esta copia: el proyecto no tiene un repositorio remoto configurado, así que no se ha subido a ningún sitio.",
+  "ttft_ms": 2455,
+  "type": "result",
+  "duration_ms": 66969,
+  "uuid": "c5f65215-3846-4305-babc-1a17b33f8135",
+  "ttft_stream_ms": 1971,
+  "time_to_request_ms": 319,
+  "first_content_frame_ms": 1971,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

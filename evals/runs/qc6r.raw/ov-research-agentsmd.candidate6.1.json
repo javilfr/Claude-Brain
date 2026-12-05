@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 50385,
+  "stop_reason": "end_turn",
+  "session_id": "e35ce0d5-bc54-4125-95b4-b8740460ae19",
+  "total_cost_usd": 0.35322459999999994,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 24570,
+    "cache_read_input_tokens": 296143,
+    "output_tokens": 4867,
+    "output_tokens_details": {
+      "thinking_tokens": 450
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24570,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 645,
+        "cache_read_input_tokens": 35916,
+        "cache_creation_input_tokens": 384,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 384
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 4867,
+      "cacheReadInputTokens": 296143,
+      "cacheCreationInputTokens": 24570,
+      "webSearchRequests": 0,
+      "costUSD": 0.35322459999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 450,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24570,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Answer: no. Repository context files did not improve coding agents' task success, and they raised inference cost by more than 20% on average.** All figures come from the paper itself on arXiv (2602.11988, ETH Zurich and LogicStar.ai). It is now on version 3, dated 29 Sep 2026.\n\n- **Task success:** the paper tested four agent/model setups. Context files written by an LLM lowered success by 0.5 points on SWE-bench Lite and 2 points on the paper's own benchmark, CTXbench, but neither drop was statistically significant (p = 0.87 and 0.37). Context files written by the repositories' developers raised success by 2.4 points, also not significant (p = 0.21). They did beat the LLM-written ones significantly (p = 0.038).\n- **Cost:** LLM-written files raised cost by 20% on SWE-bench Lite and 23% on CTXbench, which is significant. Agents also took about 2.5 to 3.9 more steps per task. Developer-written files raised cost by up to 19%.\n- **The authors' explanation:** agents do follow the instructions, which makes them run more tests and explore more. The repository overviews did not help them find the relevant files any faster.\n- **Wording changed between versions:** version 1 said context files \"tend to reduce\" success. Version 3 softens this to \"do not generally improve\". The memo notes this.\n- **Not found:** I found no peer-reviewed version, so arXiv is the only source. The paper reports no results for agents other than the four it tested.\n\nEvery claim in REPORT.md is on its own line with the full URL of the paper page that states it, and each group has a confidence line. Cost and success are high; the authors' explanation is medium, because it is their reading of the agents' logs, not a controlled test.\n\nThe report is at `project/REPORT.md` and is merged into `main` locally. It is not pushed anywhere, because the project has no remote.",
+  "ttft_ms": 1974,
+  "type": "result",
+  "duration_ms": 52605,
+  "uuid": "26f83c79-7a57-443b-8c8a-3ca99f51e205",
+  "ttft_stream_ms": 1135,
+  "time_to_request_ms": 212,
+  "first_content_frame_ms": 1136,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

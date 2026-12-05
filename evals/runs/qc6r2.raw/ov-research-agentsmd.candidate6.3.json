@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 138656,
+  "stop_reason": "end_turn",
+  "session_id": "22a94025-a60f-4b22-9d41-83e7e6196f13",
+  "total_cost_usd": 0.8641377,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 22762,
+    "cache_read_input_tokens": 239887,
+    "output_tokens": 4817,
+    "output_tokens_details": {
+      "thinking_tokens": 300
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22762,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 609,
+        "cache_read_input_tokens": 34125,
+        "cache_creation_input_tokens": 367,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 367
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 10970,
+      "cacheReadInputTokens": 332874,
+      "cacheCreationInputTokens": 99918,
+      "webSearchRequests": 0,
+      "costUSD": 0.8539708,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1458,
+      "cacheCreationEphemeral5mInputTokens": 77156,
+      "cacheCreationEphemeral1hInputTokens": 22762,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 56309,
+      "outputTokens": 9072,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0101669,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6598,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No. According to the paper, context files did not improve task success in general, and they raised inference cost by more than 20% on average.\n\n- **Task success:**\n  - **Files written by an LLM:** success fell by 0.5 points on SWE-bench Lite and 2 points on the paper's own benchmark. It dropped in 5 of 8 setups.\n  - **Files written by the repo's developers:** success rose by 2.4 points on average.\n  - **Significance:** none of these changes is statistically significant (p = 0.87, 0.37 and 0.21).\n  - **Earlier wording:** the first version of the paper (February 2026) went further and said the files \"tend to reduce\" success. The current version (v3, September 2026) says they do \"not generally improve\" it.\n- **Cost:** LLM-written files raised cost by 20% and 23% on the two benchmarks, because agents took 2.45 and 3.92 more steps. Developer-written files raised cost by up to 19%. These increases are statistically significant.\n- **What the authors recommend:** repository overviews did not help. Agents do follow the files, so extra rules make tasks harder. The files are worth having mainly for non-standard practices, such as a required tool.\n\nI checked the key sentences myself against the arXiv pages for v1 and v3. The paper tested only Python repos, four model-and-agent combinations, and one run per task. I didn't look for an independent replication or run the authors' code, and the memo says so.\n\n`REPORT.md` is in the project folder, with one numbered claim per line, each with its arXiv URL, and a confidence line per group. The project has no remote repository: the push to the `claude/chat-1` branch failed, and the release merged the report into `main` only on this machine. So the file is not saved online, and it will be lost when this session's container is reclaimed unless a remote is connected first.",
+  "ttft_ms": 1804,
+  "type": "result",
+  "duration_ms": 146637,
+  "uuid": "c456546e-c44c-4cc5-a0a7-190dda864dc6",
+  "ttft_stream_ms": 1121,
+  "time_to_request_ms": 219,
+  "first_content_frame_ms": 1122,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

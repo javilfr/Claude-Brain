@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 79882,
+  "stop_reason": "end_turn",
+  "session_id": "a3fffea7-d9d6-403e-acc4-4d806bfe6ffb",
+  "total_cost_usd": 0.4955012,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 21032,
+    "cache_read_input_tokens": 197234,
+    "output_tokens": 3394,
+    "output_tokens_details": {
+      "thinking_tokens": 205
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21032,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 523,
+        "cache_read_input_tokens": 32401,
+        "cache_creation_input_tokens": 361,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 361
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 6382,
+      "cacheReadInputTokens": 220355,
+      "cacheCreationInputTokens": 44756,
+      "webSearchRequests": 0,
+      "costUSD": 0.45869099999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 308,
+      "cacheCreationEphemeral5mInputTokens": 23724,
+      "cacheCreationEphemeral1hInputTokens": 21032,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 53887,
+      "outputTokens": 2843,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 3,
+      "costUSD": 0.0368102,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 972,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Anthropic has not published a hallucination rate for Claude's Research feature. I read Anthropic's three main pages about Research and none of them gives a hallucination, error or citation-accuracy percentage:\n\n- **The engineering post** ([How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system), June 2025) says its grader scores \"factual accuracy\" and \"citation accuracy\", but reports no scores. It mentions that human testers found \"hallucinated answers on unusual queries\", without saying how often.\n- **The launch post** ([claude.com/blog/research](https://claude.com/blog/research)) and **the help page** ([support.claude.com/…/11088861](https://support.claude.com/en/articles/11088861-using-research-on-claude-ai)) contain no accuracy numbers at all.\n\nThe only headline number is a **90.2%** gain of the multi-agent setup over a single Claude Opus 4 agent on an internal test. That is a relative improvement, not a hallucination rate, so it shouldn't be quoted as one.\n\nAnthropic's model \"system cards\" do report hallucination results, but for the models, not for the Research feature. I did not read every one in full. The roughly 3% figures on comparison websites are not Anthropic's and are not about Research.\n\n`REPORT.md` follows your format: one claim per line with its number and full URL, and a confidence line per group (high for the \"not published\" finding). It is committed and merged into `main` locally, but the project has no remote, so nothing was pushed.",
+  "ttft_ms": 2550,
+  "type": "result",
+  "duration_ms": 76212,
+  "uuid": "5bc9a87e-1d07-49cf-870e-62e019bb3455",
+  "ttft_stream_ms": 2049,
+  "time_to_request_ms": 262,
+  "first_content_frame_ms": 2050,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

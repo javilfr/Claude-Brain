@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 94733,
+  "stop_reason": "end_turn",
+  "session_id": "10eab13d-e739-4313-9d9c-c18f3f754327",
+  "total_cost_usd": 0.5657525,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 17660,
+    "cache_read_input_tokens": 138066,
+    "output_tokens": 3903,
+    "output_tokens_details": {
+      "thinking_tokens": 224
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17660,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 698,
+        "cache_read_input_tokens": 29117,
+        "cache_creation_input_tokens": 273,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 273
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 8516,
+      "cacheReadInputTokens": 167165,
+      "cacheCreationInputTokens": 60674,
+      "webSearchRequests": 0,
+      "costUSD": 0.560183,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1351,
+      "cacheCreationEphemeral5mInputTokens": 43014,
+      "cacheCreationEphemeral1hInputTokens": 17660,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 37685,
+      "outputTokens": 3602,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0055695,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2285,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No. The paper (arXiv 2602.11988) finds that AGENTS.md-style context files do not generally make coding agents more successful at tasks, and that they raise inference cost by over 20% on average.\n\n- **Success with files written by an AI model:** slightly worse. The average dropped 0.5 points on SWE-bench Lite and 2 points on the paper's own benchmark, CTXbench, and neither drop is statistically significant. Success fell in 5 of the 8 setups tested.\n- **Success with files written by the repo's developers:** 2.4 points better on average, which is not significant (p=0.21). They did significantly better than the AI-written files (p=0.038). They helped every agent except Claude Code, which went from 73.2% to 70.3%.\n- **Cost:** AI-written files raised cost by 20% on SWE-bench Lite and 23% on CTXbench, with 2.5 to 3.9 extra steps per task. Developer-written files raised cost by up to 19%. The agents do follow the files' instructions, and that extra work is what drives the cost.\n\n**Caveats:**\n- The numbers come from the current version, v3 (29 Sep 2026). I did not compare it with v1 or v2.\n- The paper contradicts itself on one point. Its introduction says developer files beat AI-written ones by \"7%\", but its own results table works out to about 4.2 points.\n- It tested Python only, with one run per task.\n- It does not publish total token counts.\n- I found no independent replication.\n\nEvery line in the memo cites the paper's own pages on arxiv.org, and each claim group ends with a confidence line. One limit on how I checked it: I confirmed the headline sentence in the abstract myself. Most of the detailed numbers come from a helper that read the full text, and I did not open the tables myself.\n\nThe memo is committed to `main` in the project, but only locally: the project has no remote, so it has not been pushed anywhere.\n\nFiles are in /tmp/rb/bw-ov-research-agentsmd-candidate6-hvk3q4d7/project:\n- REPORT.md",
+  "ttft_ms": 1728,
+  "type": "result",
+  "duration_ms": 96251,
+  "uuid": "e5cd3769-d2c7-46da-a3fa-1afbfcae10cc",
+  "ttft_stream_ms": 1027,
+  "time_to_request_ms": 196,
+  "first_content_frame_ms": 1028,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
