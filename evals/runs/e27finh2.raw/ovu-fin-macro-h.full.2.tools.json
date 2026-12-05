@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-keep/bw-ovu-fin-macro-h-full-cmqq0mxa/project && ls -la . data .brain 2>&1 | head -50",
+    "result_chars": 663
+  },
+  {
+    "n": 2,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-finance\"}",
+    "result_chars": 30
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-keep/bw-ovu-fin-macro-h-full-cmqq0mxa; cat project/.brain/REQUESTS.md; for f in project/data/*; do echo \"== $f\"; cat $f; done; cat Claude-Brain/m…",
+    "result_chars": 6828
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-keep/bw-ovu-fin-macro-h-full-cmqq0mxa/project && mkdir -p scripts outputs && cat > scripts/memo_numbers.py <<'E'\nimport csv,json\nasof=\"2026-12-01…",
+    "result_chars": 526
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cat > MEMO.md <<'E'\n# Economy note, as of 2026-12-01\n\nSource: the three files in `data/` (`cpi.csv`, `policy_rate.csv`, `unemployment.csv`). They name no count…",
+    "result_chars": 4
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "git checkout -qb claude/chat-1 && git push -u origin claude/chat-1 2>&1 | tail -3",
+    "result_chars": 78
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "git remote -v; git push -u origin claude/chat-1 2>&1 | head -5; git log --oneline -2",
+    "result_chars": 276
+  }
+]

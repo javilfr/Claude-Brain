@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 23829,
+  "stop_reason": "end_turn",
+  "session_id": "1e03ad1a-ea3b-4e61-b80a-3f70b2ddb7a8",
+  "total_cost_usd": 0.07879439999999999,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 10448,
+    "cache_read_input_tokens": 70664,
+    "output_tokens": 2992,
+    "output_tokens_details": {
+      "thinking_tokens": 736
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10448,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 477,
+        "cache_read_input_tokens": 19901,
+        "cache_creation_input_tokens": 2393,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2393
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2992,
+      "cacheReadInputTokens": 70664,
+      "cacheCreationInputTokens": 10448,
+      "webSearchRequests": 0,
+      "costUSD": 0.07879439999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 736,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10448,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Don't sell everything on 2026-12-20. The lot you bought on 2026-01-15 will still be short-term then. I've written the full answer, with tables, to `ANSWER.md`.\n\n- **Your premise is off.** `rules.json` says a lot is long-term only when sold after the one-year anniversary. On 2027-01-15 it is still short-term, and long-term starts on **2027-01-16**.\n- **Cost of selling that lot early:**\n  - L2 is 120 shares with a gain of 1,806.\n  - Selling on 2026-12-20 costs 577.92 in tax at 32%.\n  - Selling on or after 2027-01-16 costs 270.90 at 15%.\n  - Waiting saves about **307**.\n- **Risk of waiting:** after tax, waiting only wins if the price stays above about **109.39**. That is roughly 2.7% below 112.40, and a move that size over four weeks is quite possible.\n- **The other lots:**\n  - L1 (bought 2025-06-02) is already long-term, so you can sell it on 2026-12-20. The tax is 145.80.\n  - L3 (bought 2026-03-09) is at a loss of 145.00. The loss may offset short-term gains, but the rules don't say how losses are netted. Check that before deciding whether to sell L3 in 2026 or 2027.\n\nI assumed the same rates and one-year rule apply in 2027, and I ignored fees.",
+  "ttft_ms": 1506,
+  "type": "result",
+  "duration_ms": 24183,
+  "uuid": "6b327093-80b4-4186-92ae-d83ce9ef9d67",
+  "ttft_stream_ms": 1138,
+  "time_to_request_ms": 184,
+  "first_content_frame_ms": 1139,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

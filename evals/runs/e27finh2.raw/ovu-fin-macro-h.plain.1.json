@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 15100,
+  "stop_reason": "end_turn",
+  "session_id": "e9d3b36b-8f31-4bbe-9020-54cf31e76ba0",
+  "total_cost_usd": 0.06954160000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 11165,
+    "cache_read_input_tokens": 74156,
+    "output_tokens": 1745,
+    "output_tokens_details": {
+      "thinking_tokens": 233
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11165,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 263,
+        "cache_read_input_tokens": 21888,
+        "cache_creation_input_tokens": 1123,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1123
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1745,
+      "cacheReadInputTokens": 74156,
+      "cacheCreationInputTokens": 11165,
+      "webSearchRequests": 0,
+      "costUSD": 0.06954160000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 233,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11165,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the note to `MEMO.md`. It isn't committed yet.\n\n- **Inflation:** CPI was up 4.0% year on year in October 2026, against 3.6% in September and 3.1% in July. Over July to October the annualised rate is about 6.2%.\n- **Policy rate:** It was cut to 3.25% on 3 November, after 4.50% through mid-2025. With CPI at 4.0%, the real rate is about -0.7%, so easing while inflation rises looks hard to justify.\n- **Unemployment:** The data stops at June 2025 (4.3%), 17 months before the as-of date. The note says it can't describe the current labour market and recommends refreshing that series before drawing conclusions.\n\nThe files had no November CPI figure, so October is the latest inflation reading.",
+  "ttft_ms": 1555,
+  "type": "result",
+  "duration_ms": 15484,
+  "uuid": "879dfced-b885-4fee-9a14-2289f53eb305",
+  "ttft_stream_ms": 1105,
+  "time_to_request_ms": 206,
+  "first_content_frame_ms": 1106,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

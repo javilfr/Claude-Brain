@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovu-fin-macro-h-full-rw3nf5xk/project && ls -la . data .brain 2>&1 | head -50; head -c 1500 data/* 2>/dev/null | head -150",
+    "result_chars": 2823
+  },
+  {
+    "n": 2,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-finance\"}",
+    "result_chars": 30
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovu-fin-macro-h-full-rw3nf5xk/Claude-Brain && cat method/dod/finance.md; ls kits/finance; cat ../project/.brain/REQUESTS.md; tail -n +17…",
+    "result_chars": 4588
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovu-fin-macro-h-full-rw3nf5xk/project && tail -3 data/unemployment.csv && mkdir -p scripts && cat > scripts/memo_numbers.py <<'E'\nimport…",
+    "result_chars": 312
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cat > MEMO.md <<'E'\n# Economy note, as of 2026-12-01\n\nSource: the three files in `data/` (`cpi.csv`, `policy_rate.csv`, `unemployment.csv`). The files don't na…",
+    "result_chars": 120
+  }
+]

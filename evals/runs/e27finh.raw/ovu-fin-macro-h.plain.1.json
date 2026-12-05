@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 12418,
+  "stop_reason": "end_turn",
+  "session_id": "210ac9eb-7812-43a7-b45e-5dda6dc1b01c",
+  "total_cost_usd": 0.06523540000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 10798,
+    "cache_read_input_tokens": 73974,
+    "output_tokens": 1463,
+    "output_tokens_details": {
+      "thinking_tokens": 182
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10798,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 305,
+        "cache_read_input_tokens": 21716,
+        "cache_creation_input_tokens": 928,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 928
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1463,
+      "cacheReadInputTokens": 73974,
+      "cacheCreationInputTokens": 10798,
+      "webSearchRequests": 0,
+      "costUSD": 0.06523540000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 182,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10798,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the memo to `MEMO.md`. It covers inflation, the policy rate and unemployment, and I haven't committed it.\n\n- **Inflation:** CPI for October 2026 is up 4.0% year on year, against 3.6% a year earlier. The last three months annualize to about 6%, so inflation is speeding up.\n- **Policy rate:** The central bank cut to 3.25% on 2026-11-03, a 50bp move. With inflation near 4%, the real policy rate is about -0.7 pt, so policy is easing into rising inflation.\n- **Unemployment:** The file stops at June 2025 (4.3%), 17 months before the memo date. The memo flags this and doesn't describe the current labour market. Treat its read that the labour market was softening as my inference, not something the data shows for 2026.\n\nI used 3.25% as the latest rate. The CPI series is one month behind the memo date, which is normal.",
+  "ttft_ms": 1440,
+  "type": "result",
+  "duration_ms": 12816,
+  "uuid": "9c2152e6-78c8-4c81-b0e7-996b936ccd5f",
+  "ttft_stream_ms": 956,
+  "time_to_request_ms": 191,
+  "first_content_frame_ms": 957,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
