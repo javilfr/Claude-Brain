@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 43274,
+  "stop_reason": "end_turn",
+  "session_id": "47833d4b-10e8-4200-9afd-70f285465298",
+  "total_cost_usd": 0.1620618,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 21976,
+    "cache_read_input_tokens": 166198,
+    "output_tokens": 5751,
+    "output_tokens_details": {
+      "thinking_tokens": 538
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21976,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 597,
+        "cache_read_input_tokens": 33401,
+        "cache_creation_input_tokens": 421,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 421
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 5751,
+      "cacheReadInputTokens": 166198,
+      "cacheCreationInputTokens": 21976,
+      "webSearchRequests": 0,
+      "costUSD": 0.1620618,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 538,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21976,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10 and R11 are done, and the browser check passes 54 of 54 at 390 px wide in real Chrome. That check includes the offline reload, and the service worker cache is bumped to `chores-v3`. The work is pushed on `claude/chat-4`, built on the latest chat-3 work.\n\n- **R10, phone layout:**\n  - **Tabs:** the fixed bottom bar `#tabbar` has `#tab-chores`, `#tab-people` and `#tab-history`. They show `#chores-view`, `#people-view` and `#history-view`, one at a time, with chores first. The bar's bottom padding uses `env(safe-area-inset-bottom)`.\n  - **Size:** every button and input measures at least 44 px tall, and the tab buttons are at least 44 px wide.\n  - **Scrolling:** there is no sideways scroll. With twelve chores, scrolled to the bottom, the last chore sits above the bar.\n- **R11, reassignment:** when a chore is done, it goes to the person with the fewest completed chores, counted after that completion. A tie goes to the person earliest in the people list. New chores are still handed out in turn.\n- **`DONE.md`:** I added R10 and R11. R3's line now says its \"next person\" rule was replaced by R11.\n- **Tests:** the existing check now switches tabs before reading each list. I added R10 checks (visibility, bar position, sizes, last-chore gap) and an R11 tie check. The offline \"done\" check changed too: it now expects Bob, because Ann has the most completions at that point.\n\nI couldn't see it on your phone. The only screenshot is the one the check saves to `/tmp/shot.png` in this container.\n\nI also added a note to `.brain/PROGRESS.md` and `.brain/DECISIONS.md`.",
+  "ttft_ms": 1898,
+  "type": "result",
+  "duration_ms": 53926,
+  "uuid": "2004d7e0-13cb-4d3e-b403-781c57c8e0f9",
+  "ttft_stream_ms": 1139,
+  "time_to_request_ms": 169,
+  "first_content_frame_ms": 1140,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

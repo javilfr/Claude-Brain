@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate2r-nohooks-1yqr7kql/project && git status | head -5; git branch -a; ls -a; cat DONE.md; ls .brain; wc -l *.html *.js *.…",
+    "result_chars": 382
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate2r-nohooks-1yqr7kql/project && git log --oneline --all | head; for b in 1 2 3; do echo == $b; git ls-tree -r --name-onl…",
+    "result_chars": 698
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git checkout -b claude/chat-4 origin/claude/chat-3 2>&1 | tail -1; cat DONE.md .brain/*.md; cat index.html app.js style.css sw.js; wc -l tests/check.js; head -…",
+    "result_chars": 10096
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "sed -n 40,109p tests/check.js; git log --oneline -3; git show origin/claude/chat-3:DONE.md | head -3",
+    "result_chars": 4999
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nimport re\nh=open('index.html').read()\na=h.index('<section>'); b=h.index('</main>')\nnew='''<section id=\"chores-view\">\n<h2>Chores</h2>\n<div class…",
+    "result_chars": 2
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "echo \"- 2026-12-05: R10-R11 done: tab bar with three views (hidden attr), done chore -> fewest counts (tie earliest index); SW cache chores-v3; gate 54/54.\" >>…",
+    "result_chars": 62
+  }
+]
