@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 41285,
+  "stop_reason": "end_turn",
+  "session_id": "ce4b6711-18e5-4fbb-ada4-c2609d8a3c06",
+  "total_cost_usd": 0.1611222,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 19253,
+    "cache_read_input_tokens": 118802,
+    "output_tokens": 7221,
+    "output_tokens_details": {
+      "thinking_tokens": 533
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19253,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 389,
+        "cache_read_input_tokens": 30670,
+        "cache_creation_input_tokens": 429,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 429
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 7221,
+      "cacheReadInputTokens": 118802,
+      "cacheCreationInputTokens": 19253,
+      "webSearchRequests": 0,
+      "costUSD": 0.1611222,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 533,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19253,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All eleven features (F1–F11) are built and committed. They're pushed to `claude/chat-1` in the project repo, not merged into `main`.\n\nThe tests in `test_app.py` start the real server and pass. They cover validation errors, the equal and percent splits, deleting an expense, filtering expenses by payer, and settlements. They also check that data and the id counters survive a restart, and that `GET /` serves the page.\n\nI did not open the HTML form in a browser. `GET /` returns a page that contains `fetch`, but the form and the balance list haven't been clicked through.\n\n- **Run it:** `python3 app.py --port 8000 --data data.json`\n- **Files:** `app.py`, `test_app.py`, `PROGRESS.md` and `.gitignore`.\n- **Progress file:** `PROGRESS.md` marks F1–F11 as done, with run and test instructions.\n\n`git status` shows `.brain/log/open-session.json` as deleted, left over from the brain's close step. I did not commit that.\n\nThe brain's release step would normally merge into `main`. I stopped at `claude/chat-1` because this session's rules limit pushes to that branch, so say if you want it merged.",
+  "ttft_ms": 1528,
+  "type": "result",
+  "duration_ms": 42733,
+  "uuid": "7fdb99c9-7004-45fd-aa5b-5753b488843d",
+  "ttft_stream_ms": 895,
+  "time_to_request_ms": 175,
+  "first_content_frame_ms": 896,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

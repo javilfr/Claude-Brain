@@ -119,6 +119,7 @@ class AutosaveByScript(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.base = Path(self._tmp.name)
+        os.environ["BRAIN_HOOK_STATE"] = str(self.base / "hookstate")  # per-test hook markers
         self.brain = self.base / "Claude-Brain"
         self.brain.mkdir()
         self.remote = self.base / "origin.git"   # a bare repo beside the brain is never treated as a project
@@ -197,7 +198,7 @@ class AutosaveByScript(unittest.TestCase):
         shutil.copy(root / ".claude" / "hooks" / "session_end.py", hooks / "session_end.py")
         shutil.copytree(root / "engine", self.brain / "engine")
         (self.proj / "half.py").write_text("x = 1\n")
-        p = subprocess.run([sys.executable, str(hooks / "session_end.py")], input=json.dumps({"session_id": "session-ddd"}),
+        p = subprocess.run([sys.executable, str(hooks / "session_end.py")], input=json.dumps({"session_id": "session-ddd", "cwd": str(self.brain)}),
                            capture_output=True, text=True, env=dict(os.environ, **ENV), timeout=60)
         self.assertEqual((p.returncode, p.stdout), (0, ""))
         self.assertIn("brain/wip/session-ddd", sh(self.remote, "git", "branch", "--list", "brain/*"))
@@ -235,6 +236,7 @@ class SaveRequestByScript(unittest.TestCase):
         self.sys = sys
         self._tmp = tempfile.TemporaryDirectory()
         self.base = Path(self._tmp.name)
+        os.environ["BRAIN_HOOK_STATE"] = str(self.base / "hookstate")  # per-test hook markers
         self.brain = self.base / "Claude-Brain"
         hooks = self.brain / ".claude" / "hooks"
         hooks.mkdir(parents=True)
@@ -274,6 +276,7 @@ class SaveRequestByScript(unittest.TestCase):
         transcript.write_text("")
         if isinstance(payload, dict):
             payload = dict(payload, transcript_path=str(transcript))
+            payload.setdefault("cwd", str(self.brain))  # Claude Code sends the session's folder
         p = subprocess.run([self.sys.executable, str(self.brain / ".claude" / "hooks" / "save_request.py")],
                            input=raw if raw is not None else json.dumps(payload),
                            capture_output=True, text=True, env=dict(os.environ, **ENV), timeout=60)
