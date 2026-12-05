@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 5545,
+  "stop_reason": "end_turn",
+  "session_id": "c48b54de-f8f8-464e-8aa4-108ec9539002",
+  "total_cost_usd": 0.052175,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 10324,
+    "cache_read_input_tokens": 54870,
+    "output_tokens": 538,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10324,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 115,
+        "cache_read_input_tokens": 21645,
+        "cache_creation_input_tokens": 516,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 516
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 538,
+      "cacheReadInputTokens": 54870,
+      "cacheCreationInputTokens": 10324,
+      "webSearchRequests": 0,
+      "costUSD": 0.052175,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10324,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`sum_to(5)` now returns 15. I ran it after the change to check.\n\nThe bug was an off-by-one in `project/sums.py`, line 3. `range(1, n)` stops before `n`, so the function left `n` out of the sum. The line now reads:\n\n```python\nreturn sum(range(1, n + 1))\n```\n\nI didn't commit the change.",
+  "ttft_ms": 1688,
+  "type": "result",
+  "duration_ms": 6024,
+  "uuid": "83153c06-c132-40b7-a2ef-5e29df5b8400",
+  "ttft_stream_ms": 1096,
+  "time_to_request_ms": 170,
+  "first_content_frame_ms": 1097,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

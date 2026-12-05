@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 2981,
+  "stop_reason": "end_turn",
+  "session_id": "3e3fd386-0588-4561-bf2b-be9dc75cd8fa",
+  "total_cost_usd": 0.0483691,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 10451,
+    "cache_read_input_tokens": 33871,
+    "output_tokens": 317,
+    "output_tokens_details": {
+      "thinking_tokens": 47
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10451,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 137,
+        "cache_read_input_tokens": 22034,
+        "cache_creation_input_tokens": 254,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 254
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 317,
+      "cacheReadInputTokens": 33871,
+      "cacheCreationInputTokens": 10451,
+      "webSearchRequests": 0,
+      "costUSD": 0.0483691,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 47,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10451,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`round(2.5)` returns 2 and `round(3.5)` returns 4. Python 3 rounds ties to the nearest even number. I didn't run Python to check this.\n\nI wrote `ANSWER.md` with those two lines in `/tmp/brain-whole-e2/bw-ov-quick-round-modes-dxubzd6p/project/`, the project working directory, not the Claude-Brain repo.",
+  "ttft_ms": 1309,
+  "type": "result",
+  "duration_ms": 3477,
+  "uuid": "dfee7604-7aa8-4969-b112-ebf981b6cb51",
+  "ttft_stream_ms": 915,
+  "time_to_request_ms": 195,
+  "first_content_frame_ms": 916,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

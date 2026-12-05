@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain Night Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a lab's overnight report, read on a phone at 9 pm and again at 6 am
+   IDEA a scientific plate: every trial of the night drawn as one mark, with leader callouts
+   PICTURE the trial plate: rows are brain versions, columns are kinds of work, each mark one run
+   COLOUR white ground, ink #10131a, prussian #0b4f8a for passes, carmine #c1121f for what is wrong
+   TYPE Literata display + Inter text
+   LAYOUT finding and four figures across the top, plate full width beneath, sections in two columns, one on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#5b6170,#9aa1ad);--rule:light-dark(#dfe2e8,#272c35);--pane:light-dark(#f4f6f9,#161a21);--pr:light-dark(#0b4f8a,#5aa2e6);--ca:light-dark(#c1121f,#ff5a5f);--gr:light-dark(#b9bec8,#4a505c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Literata,Georgia,serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,3.8vw,44px);font-weight:700;max-width:30ch}
+h2{font-size:clamp(24px,2.8vw,32px);font-weight:600;margin-bottom:14px;max-width:30ch}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px;color:var(--mute);margin-top:14px;max-width:62ch}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:14px;white-space:nowrap}
+.nav a{color:var(--mute);text-decoration:none;flex:none}.nav a:hover{color:var(--ink)}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:18px;margin-top:26px}
+.fig1 b{display:block;font-family:Literata,serif;font-size:clamp(28px,3.4vw,40px);line-height:1;white-space:nowrap}
+.fig1 span{font-size:14px;color:var(--mute);display:block;margin-top:6px}
+.fig1.bad b{color:var(--ca)}.fig1.good b{color:var(--pr)}
+.plate{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:28px;margin-top:30px;border-top:2px solid var(--ink);padding-top:18px}
+.grid{display:grid;grid-template-columns:6.5em repeat(4,minmax(0,1fr));gap:0;font-size:14px}
+.grid .h{font-weight:600;padding:0 8px 8px;border-bottom:1px solid var(--rule)}
+.grid .r{padding:10px 8px 10px 0;border-bottom:1px solid var(--rule);font-weight:600}
+.grid .c{padding:10px 8px;border-bottom:1px solid var(--rule);border-left:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start}
+.grid .c small{flex-basis:100%;color:var(--mute);font-size:13px;margin-top:2px}
+.d{width:13px;height:13px;border-radius:50%;background:var(--pr);display:inline-block}
+.d.f{background:transparent;border:2px solid var(--ca)}
+.d.m{background:var(--ca);border-radius:2px}
+.d.x{background:transparent;border:2px dotted var(--gr)}
+.callouts{font-size:14px}.callouts div{border-left:2px solid var(--ink);padding:2px 0 2px 12px;margin-bottom:16px}
+.callouts .ca{border-color:var(--ca)}.callouts .pr{border-color:var(--pr)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:12px}.legend span{display:flex;gap:6px;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.pane{background:var(--pane);padding:20px;border:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v{font-weight:600;white-space:nowrap}.v.good{color:var(--pr)}.v.bad{color:var(--ca)}.v.eq{color:var(--mute)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.bars i{display:block;height:12px;background:var(--pr)}.bars i.lo{background:var(--ca)}
+.bars b{font-weight:500;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:16px}
+.mode{border-top:3px solid var(--pr);padding-top:10px}.mode p{font-size:15px}.mode .tg{font-size:13px;color:var(--mute)}
+.line{position:relative;margin-top:10px;padding-left:28px}
+.line:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:4px;background:var(--pr)}
+.stop{position:relative;margin-bottom:18px}
+.stop:before{content:"";position:absolute;left:-26px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--pr)}
+.stop.big:before{border-color:var(--ca)}
+.stop time{font-weight:600;white-space:nowrap}
+.stop p{font-size:15px;margin:2px 0 0}
+.note{font-size:14px;color:var(--mute)}
+ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:68ch}
+footer{border-top:1px solid var(--rule);font-size:13px;color:var(--mute)}
+@media(max-width:860px){.plate,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:4.6em repeat(4,minmax(0,1fr));font-size:13px}.grid .c{padding:8px 4px;gap:3px}.d{width:10px;height:10px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600}.stack td.n{text-align:right}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections"><a href="#plate">The plate</a><a href="#work">By kind of work</a><a href="#cost">Cost</a><a href="#fixed">Found and fixed</a><a href="#engine">Engine audit</a><a href="#research">What research says</a><a href="#direction">Direction</a><a href="#night">Tonight's timeline</a><a href="#limits">Limits</a></nav>
+
+<header class="band"><div class="wrap">
+<h1>The brain ties plain Claude Code in one chat and leads on continuing a project. One fixable bug is costing it quick chats and research.</h1>
+<p class="lede">First four hours of the overnight test, as of <span id="asof">about 8:45 pm Miami</span>. Every run is a real headless Claude Code session (Sonnet, medium effort), graded by a hidden checker the work never sees. Plain Claude Code ran beside each brain version on the same tasks.</p>
+<div class="figs" id="figs"></div>
+</div></header>
+
+<section class="band" id="plate" style="padding-top:0"><div class="wrap">
+<div class="plate">
+<div>
+<div class="grid" id="grid"></div>
+<div class="legend"><span><i class="d"></i>passed</span><span><i class="d f"></i>failed</span><span><i class="d m"></i>failed: wrote its file into the brain's folder</span><span><i class="d x"></i>set aside: my test was faulty</span></div>
+</div>
+<div class="callouts">
+<div class="pr" id="contcall"><b>Continuing a project</b> is the one place the brain leads.</div>
+<div class="ca"><b>Red squares</b> are one bug, not bad work. With the brain attached, Claude's working folder is the brain itself, so "write REPORT.md" lands in the wrong repository. Graded where it was written, most of those answers pass.</div>
+<div><b>Single-chat builds</b> are a tie. Every version passes almost everything, so these tasks cannot show a difference. Harder, multi-chat tasks are being built now.</div>
+<div><b>Dotted marks</b> are runs I threw out because my own task or grader was wrong (three defects found and fixed tonight).</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="work" style="background:var(--pane)"><div class="wrap">
+<h2>By kind of work: where the brain helps, ties, or hurts today</h2>
+<div class="scroll"><table class="stack" id="worktab"><thead><tr><th>Kind of work</th><th>Plain Claude</th><th>Brain (full)</th><th>Verdict now</th><th>What changes next</th></tr></thead><tbody></tbody></table></div>
+<p class="note" style="margin-top:12px">Pass counts leave out set-aside runs. Brain variants tried tonight: <b>core</b> (rules only, no scripts), <b>full</b> (today's brain), <b>thin</b> (only what Claude cannot infer), <b>contkit</b> (long-project memory files), <b>modes</b> (a mode picked per request), <b>research</b> (evidence log and independent check).</p>
+</div></section>
+
+<section class="band" id="cost"><div class="wrap two">
+<div>
+<h2>The brain costs more on every kind of work</h2>
+<p>Average cost per run, plain against today's brain. Reading the brain's rules and running its scripts adds about a fifth to a half to each run. On a quick question that is a cent or two; on a project it is noise next to a failed build. The goal for the Quick mode is plain's cost exactly.</p>
+<div class="bars" id="costbars"></div>
+</div>
+<div class="pane">
+<h3>Tonight so far</h3>
+<table><tbody id="spend"></tbody></table>
+<p class="note" style="margin-top:10px">Budget for experiments by 6 am: about $400, spent mostly on harder multi-chat projects and confirmation on Opus.</p>
+</div>
+</div></section>
+
+<section class="band" id="fixed" style="background:var(--pane)"><div class="wrap">
+<h2>Found and fixed tonight</h2>
+<div class="two">
+<div>
+<h3>In the brain</h3>
+<ul>
+<li><b>Lost work between chats (fixed, tested, pushed).</b> In a project that releases from main, a checkpoint saved the notes but not the code until a green release; if the chat died first, the work was gone. Every checkpoint now also saves unfinished work to a side branch, and the next chat is told how to restore it.</li>
+<li><b>Files written into the wrong repository (found; fix next).</b> The cause of every red square above. One rule and a check will close it, then quick chats and research are re-run.</li>
+<li><b>The learner never learned (fixed).</b> It was only consulted inside a rarely used helper command, so in 80 recorded outcomes it never tried anything different. Every graded trial now becomes training data, and it reports which brain version wins for each kind of work.</li>
+<li><b>A crash in the helper-hiring command</b> (fixed earlier tonight, with a test).</li>
+</ul>
+</div>
+<div>
+<h3>In the test itself</h3>
+<ul>
+<li><b>A plan that never said what type "today" is.</b> Three brain runs were marked as false "done" for choosing a date object. Spec fixed, runs set aside.</li>
+<li><b>A grader that rejected "6459.65" written as text.</b> The brain's lighter versions looked worse than they were. Grader fixed and proven on the kept output (6 of 6).</li>
+<li><b>Research checks cannot read PDFs.</b> Numbers cited to a PDF count as unverified. To fix before the research re-run.</li>
+<li>New rule for every task: the spec names each type and format, and a second, different correct solution must pass too.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="engine"><div class="wrap two">
+<div>
+<h2>Engine audit: the tests miss too many planted bugs on the core path</h2>
+<p>Twenty small bugs were planted in each module, one at a time, and its tests run against each. Coverage says what code runs; this says whether a real bug would be caught. The modules a project depends on most (requirements, contract, boot, ledger) catch fewer than half.</p>
+<p class="note">Line coverage over 548 tests is 85%, but the self-check (doctor) sits at 22%. The lifecycle drill (a whole project driven through the commands, with faults injected) passed 32 of 35 steps; the real miss was the lost-work gap, now fixed. Every command answers in under half a second.</p>
+</div>
+<div class="bars" id="mutbars"></div>
+</div></section>
+
+<section class="band" id="research" style="background:var(--pane)"><div class="wrap">
+<h2>What four research memos say, and what we take from them</h2>
+<div class="modes">
+<div class="mode"><h3>Anthropic</h3><p>Less scaffolding, more checks. Current models over-work when told to verify, keep going or delegate by default. For long projects: a feature list with pass flags, a progress log, a failed-approaches log, a smoke check at the start of each chat, one feature at a time.</p></div>
+<div class="mode"><h3>Community</h3><p>A public test of five Claude Code plugins found 2 to 5 times the cost for "basically identical" output. A 2026 study found context files do not generally raise success and add over 20% cost. Thin rules, state in files, done tied to a real check.</p></div>
+<div class="mode"><h3>Learning</h3><p>Data is the bottleneck, not the algorithm. Memory only helps when lessons are verified and checked for fit. At this scale only large effects or cost can be proven, so the learner must be fed designed, paired comparisons.</p></div>
+<div class="mode"><h3>Research mode</h3><p>The best research agents plan, search wide then deep, keep an evidence log with exact quotes, and have a separate checker verify each claim against its page. Tonight's runs say the procedure must first stop losing to plain on basics.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="direction"><div class="wrap">
+<h2>Direction: one brain, five modes, each better than plain for its job</h2>
+<p>The brain will stop acting the same way for everything. It reads the request and the project's state, picks one mode, and does only what that mode needs. Each mode has a test it must win, or at least tie at lower cost, before it ships.</p>
+<div class="modes">
+<div class="mode"><h3>Quick</h3><p>A question, an opinion, a one-line change. No scripts, no files, no helpers: answered in chat. Must match plain's correctness at plain's cost.</p><p class="tg">Tested by 6 quick chats; today +43% cost</p></div>
+<div class="mode"><h3>Fix</h3><p>One bounded change in any repository, brain-managed or not. Run that repository's own tests, report in two lines.</p><p class="tg">Tested by small fixes in other repos</p></div>
+<div class="mode"><h3>Build</h3><p>A new app, game, site or analysis. Feature list with pass flags, one feature at a time, a real browser check for anything visual, and a fresh reviewer before "done".</p><p class="tg">Tested by multi-chat 3D game, web app, phone app, website and statistics tasks</p></div>
+<div class="mode"><h3>Continue</h3><p>"Continue" or a new chat on open work. Restore saved work, run the quick check first, fix what broke, then the next failing feature, until done or blocked on you.</p><p class="tg">Today's only lead; to be proven over 2 to 3 chats</p></div>
+<div class="mode"><h3>Research</h3><p>"Go deep", "Find out", "Compare". Brief, wide then deep search, evidence log with exact quotes, an independent checker for every claim, false premises said first.</p><p class="tg">Tested by 6 sourced questions, including a trick premise and an unanswerable one</p></div>
+</div>
+<div class="two" style="margin-top:30px">
+<div class="pane">
+<h3>The learning system, made real</h3>
+<ul>
+<li><b>Everything is training data:</b> every graded trial and every working session becomes a record.</li>
+<li><b>Per kind of work:</b> it keeps a running scoreboard of which mode and settings win for games, web apps, research, statistics and so on.</li>
+<li><b>Background loops:</b> a nightly consolidation, and small paired re-runs on a schedule so the scoreboard keeps checking itself.</li>
+<li><b>Guarded:</b> a change ships only if it beats run-to-run noise in a paired test; nothing learned can change a rule without review.</li>
+</ul>
+</div>
+<div class="pane">
+<h3>What will be built from 8 am</h3>
+<ul>
+<li>The wrong-folder fix and its check, first.</li>
+<li>Mode picking in the always-loaded rules, with Quick truly free.</li>
+<li>The long-project kit: feature list, progress log, dead ends, smoke check, saved work restored.</li>
+<li>Visual checks with a real browser at phone width for games, sites and apps.</li>
+<li>The research procedure with its independent checker.</li>
+<li>Stronger tests where the planted bugs survived.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="night" style="background:var(--pane)"><div class="wrap two">
+<div>
+<h2>Tonight and tomorrow, Miami time</h2>
+<p>Each stop has an output you can open on your phone. Building starts at 8 am whether or not you are awake; anything that needs you waits in NEEDS_YOU.md.</p>
+</div>
+<div class="line">
+<div class="stop"><time>9 – 11 pm</time><p>Fix the wrong-folder flaw and the PDF check; re-run quick chats and research. Harder multi-chat projects land (continuing over 2 to 3 chats, visual apps, hidden omissions).</p></div>
+<div class="stop"><time>11 pm – 3 am</time><p>The main experiments, three runs each: long-project kit, thin rules, research procedure, browser checks, fresh review, modes, a noise check (same brain twice) and the learning replay.</p></div>
+<div class="stop"><time>3 – 6 am</time><p>Confirm the winners on Opus; write up what works and what does not.</p></div>
+<div class="stop big"><time>6 am</time><p><b>Plan v1</b>: verdict per kind of work, with evidence.</p></div>
+<div class="stop big"><time>8 am</time><p><b>Plan v2</b>, and building starts: fix, modes, long-project kit, checks, research, learning loops, each behind tests.</p></div>
+<div class="stop big"><time>10 am</time><p><b>Plan v3</b>, final and polished, with what was built and how it scored.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="limits"><div class="wrap two">
+<div>
+<h2>Limits, said plainly</h2>
+<ul>
+<li>Small samples: one to three runs per task. Differences of one or two runs are not proof; the decision rule needs at least 6 of 8 paired tasks.</li>
+<li>All runs so far use Sonnet at medium effort. The most important verdicts will be repeated on Opus.</li>
+<li>Long, multi-chat projects, visual apps and statistics work are not measured yet; that is the next block.</li>
+<li>Research runs are half done (about 19 of 24) at the time of writing.</li>
+</ul>
+</div>
+<div>
+<h3>Where everything lives</h3>
+<p class="note">Branch claude/lucid-bohr-e7opun. Programme and pre-registered experiments in docs/plan/overnight/. Raw results in evals/runs/. Research memos in docs/research/round5/.</p>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">Drawn from __N__ graded runs, every mark a real session. Generated from evals/runs at __WHEN__.</div></footer>
+
+<script>
+{
+const T=__DATA__;
+const G=[["build","One-chat builds"],["continue","Continuing a project"],["quick","Quick chats"],["research","Research"]];
+const A=["plain","core","full","thin","contkit","modes","research"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sel=(g,a)=>T.filter(r=>r.g===g&&r.a===a);
+const valid=rs=>rs.filter(r=>!r.x);
+const pass=rs=>valid(rs).filter(r=>r.p).length;
+const mean=(rs,k)=>{const v=valid(rs);return v.length?v.reduce((s,r)=>s+r[k],0)/v.length:0};
+let h='<div></div>'+G.map(g=>`<div class="h">${g[1]}</div>`).join('');
+for(const a of A){
+  if(!T.some(r=>r.a===a))continue;
+  h+=`<div class="r">${a}</div>`;
+  for(const [g] of G){
+    const rs=sel(g,a);
+    const dots=rs.map(r=>`<i class="d ${r.x?'x':r.p?'':r.m?'m':'f'}" title="${esc(r.t)}"></i>`).join('');
+    h+=`<div class="c">${dots}${rs.length?`<small>${pass(rs)}/${valid(rs).length}</small>`:''}</div>`;
+  }
+}
+document.getElementById('grid').innerHTML=h;
+const cp=sel('continue','plain'),cb=["core","full","contkit","modes"].flatMap(a=>sel('continue',a));
+document.getElementById('contcall').insertAdjacentText('beforeend',` Plain finished ${pass(cp)} of ${valid(cp).length} runs; brain versions finished ${pass(cb)} of ${valid(cb).length}. Small numbers, so it must be proven over 2 to 3 chats.`);
+const all=valid(T),spent=T.reduce((s,r)=>s+r.c,0);
+const qp=sel('quick','plain'),qf=sel('quick','full');
+const over=Math.round((mean(qf,'c')/mean(qp,'c')-1)*100);
+const brainCont=["core","full","contkit","modes"].flatMap(a=>sel('continue',a));
+const mis=T.filter(r=>r.m).length,bf=T.filter(r=>!r.x&&!r.p&&r.a!=='plain').length;
+const figs=[["",T.length,"graded runs tonight, $"+spent.toFixed(2)+" spent"],["good",pass(brainCont)+"/"+valid(brainCont).length,"brain runs that finished a half-built project; plain "+pass(sel('continue','plain'))+"/"+valid(sel('continue','plain')).length],["bad","+"+over+"%","cost of today's brain on a quick question"],["bad",mis+" of "+bf,"brain failures caused by one bug: files written into the brain's folder"]];
+document.getElementById('figs').innerHTML=figs.map(f=>`<div class="fig1 ${f[0]}"><b>${f[1]}</b><span>${esc(f[2])}</span></div>`).join('');
+const W=[["Quick question or one-line fix","quick","Tie on answers when the file lands in the right place; costs more.","Brain behind","Quick mode with no ceremony; wrong-folder fix"],["One-chat build (app, data clean-up, docs)","build","Every version passes nearly everything.","Tie","Harder tasks with hidden omissions"],["Continuing a half-built project","continue","Plain stopped before the end in half its runs; every valid brain run finished.","Brain ahead (early)","Prove over 2 to 3 chats, on Opus too"],["Research with sources","research","Brain reports mostly lost on the wrong folder; graded where written, most pass.","Brain behind (fixable)","Folder fix, PDF-aware checker, evidence log and independent checker"],["Long multi-chat project (3D game, web or phone app, website, statistics)",null,"","Not measured yet","Tonight's main block"]];
+const cell=(g,a)=>{if(!g)return '–';const rs=sel(g,a);return valid(rs).length?`${pass(rs)}/${valid(rs).length}`:'–'};
+const cls=v=>v.startsWith('Brain ahead')?'good':v.startsWith('Brain behind')?'bad':'eq';
+document.querySelector('#worktab tbody').innerHTML=W.map(w=>`<tr><td data-l="Work"><b>${w[0]}</b>${w[2]?`<br><span class="note">${w[2]}</span>`:''}</td><td class="n" data-l="Plain">${cell(w[1],'plain')}</td><td class="n" data-l="Brain">${cell(w[1],'full')}</td><td data-l="Verdict"><span class="v ${cls(w[3])}">${w[3]}</span></td><td data-l="Next">${w[4]}</td></tr>`).join('');
+const cmax=Math.max(...G.flatMap(([g])=>[mean(sel(g,'plain'),'c'),mean(sel(g,'full'),'c')]));
+document.getElementById('costbars').innerHTML=G.map(([g,n])=>{const p=mean(sel(g,'plain'),'c'),f=mean(sel(g,'full'),'c');return `<p style="margin:14px 0 0;font-weight:600;font-size:14px">${n}</p><div><span>plain</span><i style="width:${(p/cmax*100).toFixed(1)}%"></i><b>$${p.toFixed(3)}</b></div><div><span>brain</span><i class="lo" style="width:${(f/cmax*100).toFixed(1)}%"></i><b>$${f.toFixed(3)}</b></div>`}).join('');
+const sp=[["Runs graded",T.length],["Set aside (test faults)",T.filter(r=>r.x).length],["Spent on runs","$"+spent.toFixed(2)],["Average per run","$"+(spent/T.length).toFixed(3)],["Tokens read and written",Math.round(T.reduce((s,r)=>s+r.k,0)/1000*10)/10+" million"]];
+document.getElementById('spend').innerHTML=sp.map(s=>`<tr><td>${s[0]}</td><td class="n">${s[1]}</td></tr>`).join('');
+const M=[["guard",17],["learn",16],["recall",15],["gate",12],["state",12],["items",12],["detect",9],["ledger",9],["req",8],["contract",7]];
+document.getElementById('mutbars').innerHTML='<p style="margin:0 0 4px;font-weight:600">Planted bugs caught, of 20</p>'+M.map(m=>`<div><span>${m[0]}</span><i class="${m[1]<10?'lo':''}" style="width:${m[1]*5}%"></i><b>${m[1]}</b></div>`).join('');
+}
+</script>
+</body>
+</html>
