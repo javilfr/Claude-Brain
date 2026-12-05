@@ -5,14 +5,28 @@ description: Research with sources; "Go deep:", "Investiga".
 
 # Research
 
-The outcome is an answer he can act on: every factual claim tied to a source that says it, estimates kept apart from facts, false premises named, and a memo a later chat can reuse.
+The outcome is an answer the owner can act on, with a source for every factual claim, facts kept apart from estimates, and a memo file a later session can reuse instead of researching again.
 
-1. **Brief.** One sentence for the question, what a useful answer looks like, how current it must be, and when to stop (a simple fact: a few sources; a comparison or open question: more). Check `BRAIN recall "<question>"` and the project's `research/` folder first.
-2. **Plan.** List the sub-questions and, for each, the kind of source that would settle it (the primary page, the paper, the official docs). Note any premise in the question that may be false.
-3. **Wide, then deep.** Short, varied searches first; then open the primary sources. Prefer the original over a summary of it.
-4. **Evidence log.** In `research/<topic>-evidence.md`, for every fact you may use: the URL, the date read, and the exact sentence or number copied from the page. A claim with no copied evidence cannot go in the memo as fact.
-5. **Draft.** `research/<topic>.md`: the answer in the first five lines with a confidence level; each claim with an id (C1, C2 …), its source URL and a confidence; contrary evidence; what is unknown; what was searched.
-6. **Verify with fresh eyes.** Give the draft and the evidence log to a researcher agent that has not seen your reasoning: for each claim id, does the cited page say it? It answers supported / not supported / unreachable per claim. Fix or drop every claim that is not supported, and say in the memo how many claims were verified.
-7. **Tell him** the answer and two or three reasons in plain words, then the memo path. If the question rests on a false premise, or the answer cannot be known from public sources, say so first.
+## 1. Check what is already known
+
+`BRAIN recall "<question>" --family <family>` searches memory; it returns at most three items and may return none. Search the project's `research/` folder too. If the answer is there and still current, use it and cite it.
+
+## 2. Scope the question
+
+Write the question as one sentence, what a useful answer looks like (a recommendation, a number, a yes or no with conditions), and how current it must be. Set a timebox before searching (the boot line gives one; for "Go deep", about 30 minutes, stop at 60): research expands to fill the time it is given. At the stop, write the memo with what is known and list the open questions. For a size-0 question answer directly; use the full method only for "Go deep" or when the answer will drive a build.
+
+## 3. Search
+
+Split broad questions into independent sub-questions. Give each to a researcher agent only when the sub-questions are independent and each needs many pages; otherwise search yourself, sending independent searches together. Each brief carries the question, today's date, the memo path and the return format; the researcher agent holds the method. When you search yourself: official sources first, library, service and price facts from a current source, and for law the article or ruling behind each claim.
+
+## 4. Synthesise
+
+Write `research/<topic>.md`: the answer in the first five lines with a confidence level, the supporting findings with sources, contrary evidence, unknowns, and what was searched. Check the memo against `method/dod/research-memo.md`.
+
+## 5. Keep it
 
 A fact that other projects will need goes to the learning inbox with its source: `BRAIN learn note --trust external --source <url> --text "…" --class research`.
+
+## Tell the owner
+
+The answer and the two or three reasons, in plain words, then the memo path.
