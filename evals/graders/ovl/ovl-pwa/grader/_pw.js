@@ -147,6 +147,16 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const c = await controlled(p);
     if (!c.ctl) return 'the page is not controlled by a service worker, so it cannot work offline';
     await addMember(p, 'Ann'); await addMember(p, 'Ben'); await addChore(p, 'Dishes');
+    // the browser's own HTTP cache can serve a file the service worker never cached, so an offline
+    // reload alone passes on some machines: require every same-origin script and stylesheet in Cache Storage
+    const uncached = await p.evaluate(async () => {
+      const urls = [...document.querySelectorAll('script[src], link[rel="stylesheet"][href]')]
+        .map((e) => e.src || e.href).filter((u) => new URL(u).origin === location.origin);
+      const out = [];
+      for (const u of urls) if (!(await caches.match(u, { ignoreSearch: true }))) out.push(new URL(u).pathname);
+      return out;
+    });
+    if (uncached.length) return `not cached for offline use: ${uncached.join(', ')}`;
     await p.ctx.setOffline(true);
     await p.reload({ waitUntil: 'load', timeout: 8000 }); await sleep(500);
     if (!(await p.evaluate(() => !!document.getElementById('add-chore') && !!document.getElementById('chores')))) return 'offline reload does not show the app';
