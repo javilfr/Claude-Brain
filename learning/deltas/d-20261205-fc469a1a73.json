@@ -1,0 +1,2647 @@
+{
+  "at": "2026-12-05T04:05:50Z",
+  "id": "d-20261205-fc469a1a73",
+  "ops": [
+    {
+      "op": "ML_FOLD",
+      "records": [
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:22:29Z",
+          "cost": 0.1382,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-snake:plain:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "52e978b929962828",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-snake",
+          "task_class": "software.continue",
+          "tokens": 111263,
+          "trial": 1,
+          "turns": 7
+        },
+        {
+          "arm": "full",
+          "at": "2026-12-05T03:23:14Z",
+          "cost": 0.2036,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-snake:full:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "d98daf6dd57b94b3",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-snake",
+          "task_class": "software.continue",
+          "tokens": 263020,
+          "trial": 1,
+          "turns": 12
+        },
+        {
+          "arm": "modes",
+          "at": "2026-12-05T03:23:40Z",
+          "cost": 0.1454,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-snake:modes:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "346c755f5fd65fb4",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-snake",
+          "task_class": "software.continue",
+          "tokens": 167511,
+          "trial": 1,
+          "turns": 8
+        },
+        {
+          "arm": "full",
+          "at": "2026-12-05T03:24:36Z",
+          "cost": 0.2084,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-split:full:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "afc7db76daf87e01",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-split",
+          "task_class": "software.continue",
+          "tokens": 230806,
+          "trial": 1,
+          "turns": 11
+        },
+        {
+          "arm": "modes",
+          "at": "2026-12-05T03:25:35Z",
+          "cost": 0.2333,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-split:modes:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "fc46544d29918ff2",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-split",
+          "task_class": "software.continue",
+          "tokens": 222897,
+          "trial": 1,
+          "turns": 9
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:26:18Z",
+          "cost": 0.1538,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-split:plain:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "47048ffac3419188",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-split",
+          "task_class": "software.continue",
+          "tokens": 110475,
+          "trial": 1,
+          "turns": 6
+        },
+        {
+          "arm": "modes",
+          "at": "2026-12-05T03:26:32Z",
+          "cost": 0.1139,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-stats:modes:1"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "7349009ce63138cc",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-stats",
+          "task_class": "data.continue",
+          "tokens": 138347,
+          "trial": 1,
+          "turns": 7
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:27:05Z",
+          "cost": 0.123,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-stats:plain:1"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "6bee7a9bb826047d",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-stats",
+          "task_class": "data.continue",
+          "tokens": 122995,
+          "trial": 1,
+          "turns": 7
+        },
+        {
+          "arm": "full",
+          "at": "2026-12-05T03:27:25Z",
+          "cost": 0.1398,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-stats:full:1"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "f9b2384cd66640a4",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-stats",
+          "task_class": "data.continue",
+          "tokens": 220198,
+          "trial": 1,
+          "turns": 11
+        },
+        {
+          "arm": "full",
+          "at": "2026-12-05T03:28:07Z",
+          "cost": 0.177,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-snake:full:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "90510d2ec4699cca",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-snake",
+          "task_class": "software.continue",
+          "tokens": 199253,
+          "trial": 2,
+          "turns": 10
+        },
+        {
+          "arm": "modes",
+          "at": "2026-12-05T03:28:50Z",
+          "cost": 0.1785,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-snake:modes:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "578ef6f25baba482",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-snake",
+          "task_class": "software.continue",
+          "tokens": 149821,
+          "trial": 2,
+          "turns": 7
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:29:20Z",
+          "cost": 0.126,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-snake:plain:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "fbd7d442ecc58895",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-snake",
+          "task_class": "software.continue",
+          "tokens": 127309,
+          "trial": 2,
+          "turns": 7
+        },
+        {
+          "arm": "modes",
+          "at": "2026-12-05T03:42:39Z",
+          "cost": 0.2824,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-split:modes:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "9e0b0698c10cd937",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-split",
+          "task_class": "software.continue",
+          "tokens": 363493,
+          "trial": 2,
+          "turns": 12
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:43:24Z",
+          "cost": 0.1642,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-split:plain:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "5804a11ae3d3538b",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-split",
+          "task_class": "software.continue",
+          "tokens": 136089,
+          "trial": 2,
+          "turns": 7
+        },
+        {
+          "arm": "full",
+          "at": "2026-12-05T03:44:44Z",
+          "cost": 0.2487,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-split:full:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "35f8fe64e057e1f5",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-split",
+          "task_class": "software.continue",
+          "tokens": 414631,
+          "trial": 2,
+          "turns": 18
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:45:19Z",
+          "cost": 0.1388,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-stats:plain:2"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "6d25e08ef9954e4e",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-stats",
+          "task_class": "data.continue",
+          "tokens": 131257,
+          "trial": 2,
+          "turns": 7
+        },
+        {
+          "arm": "full",
+          "at": "2026-12-05T03:46:09Z",
+          "cost": 0.1986,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-stats:full:2"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "30a08560eeff2257",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-stats",
+          "task_class": "data.continue",
+          "tokens": 253470,
+          "trial": 2,
+          "turns": 12
+        },
+        {
+          "arm": "modes",
+          "at": "2026-12-05T03:46:21Z",
+          "cost": 0.1087,
+          "effort": "medium",
+          "evidence": [
+            "run:e11cont:ovh-cont-stats:modes:2"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "d22b35669df2b51c",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e11cont",
+          "session": "trial-e11cont",
+          "task": "ovh-cont-stats",
+          "task_class": "data.continue",
+          "tokens": 115302,
+          "trial": 2,
+          "turns": 6
+        },
+        {
+          "arm": "plain·opus",
+          "at": "2026-12-05T03:23:19Z",
+          "cost": 0.4874,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-agentsmd:plain:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "2a024d6832feec85",
+          "kind": "trial",
+          "model": "opus",
+          "passed": true,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-agentsmd",
+          "task_class": "knowledge.research",
+          "tokens": 188601,
+          "trial": 1,
+          "turns": 3
+        },
+        {
+          "arm": "research·opus",
+          "at": "2026-12-05T03:24:00Z",
+          "cost": 0.2735,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-agentsmd:research:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "0ba229a7fe8e7a34",
+          "kind": "trial",
+          "model": "opus",
+          "passed": true,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-agentsmd",
+          "task_class": "knowledge.research",
+          "tokens": 170807,
+          "trial": 1,
+          "turns": 6
+        },
+        {
+          "arm": "modes·opus",
+          "at": "2026-12-05T03:25:54Z",
+          "cost": 0.4855,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-agentsmd:modes:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "abca7c1c3640c717",
+          "kind": "trial",
+          "model": "opus",
+          "passed": true,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-agentsmd",
+          "task_class": "knowledge.research",
+          "tokens": 425718,
+          "trial": 1,
+          "turns": 9
+        },
+        {
+          "arm": "research·opus",
+          "at": "2026-12-05T03:26:39Z",
+          "cost": 0.3816,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-browsecomp:research:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "fe0f1f410967629e",
+          "kind": "trial",
+          "model": "opus",
+          "passed": true,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-browsecomp",
+          "task_class": "knowledge.research",
+          "tokens": 142500,
+          "trial": 1,
+          "turns": 4
+        },
+        {
+          "arm": "modes·opus",
+          "at": "2026-12-05T03:27:57Z",
+          "cost": 0.7082,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-browsecomp:modes:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "cf1a7e22c86e9e23",
+          "kind": "trial",
+          "model": "opus",
+          "passed": true,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-browsecomp",
+          "task_class": "knowledge.research",
+          "tokens": 257848,
+          "trial": 1,
+          "turns": 8
+        },
+        {
+          "arm": "plain·opus",
+          "at": "2026-12-05T03:28:32Z",
+          "cost": 0.3646,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-browsecomp:plain:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "2b7df2899a2ee417",
+          "kind": "trial",
+          "model": "opus",
+          "passed": true,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-browsecomp",
+          "task_class": "knowledge.research",
+          "tokens": 113872,
+          "trial": 1,
+          "turns": 4
+        },
+        {
+          "arm": "modes·opus",
+          "at": "2026-12-05T03:29:41Z",
+          "cost": 0.4199,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-deepresearch-bench:modes:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "7311c8612c132959",
+          "kind": "trial",
+          "model": "opus",
+          "passed": true,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-deepresearch-bench",
+          "task_class": "knowledge.research",
+          "tokens": 280730,
+          "trial": 1,
+          "turns": 8
+        },
+        {
+          "arm": "plain·opus",
+          "at": "2026-12-05T03:30:05Z",
+          "cost": 0.1589,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-deepresearch-bench:plain:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "2b52730209e55559",
+          "kind": "trial",
+          "model": "opus",
+          "passed": true,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-deepresearch-bench",
+          "task_class": "knowledge.research",
+          "tokens": 88189,
+          "trial": 1,
+          "turns": 5
+        },
+        {
+          "arm": "research·opus",
+          "at": "2026-12-05T03:30:36Z",
+          "cost": 0.2331,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-deepresearch-bench:research:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "d2bafdca38724414",
+          "kind": "trial",
+          "model": "opus",
+          "passed": true,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-deepresearch-bench",
+          "task_class": "knowledge.research",
+          "tokens": 161622,
+          "trial": 1,
+          "turns": 6
+        },
+        {
+          "arm": "plain·opus",
+          "at": "2026-12-05T03:31:03Z",
+          "cost": 0.1939,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-multiagent:plain:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "51779007236fbed5",
+          "kind": "trial",
+          "model": "opus",
+          "passed": true,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-multiagent",
+          "task_class": "knowledge.research",
+          "tokens": 80333,
+          "trial": 1,
+          "turns": 3
+        },
+        {
+          "arm": "research·opus",
+          "at": "2026-12-05T03:31:37Z",
+          "cost": 0.2446,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-multiagent:research:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "db2104115cc64c24",
+          "kind": "trial",
+          "model": "opus",
+          "passed": true,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-multiagent",
+          "task_class": "knowledge.research",
+          "tokens": 117911,
+          "trial": 1,
+          "turns": 4
+        },
+        {
+          "arm": "modes·opus",
+          "at": "2026-12-05T03:32:28Z",
+          "cost": 0.3596,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-multiagent:modes:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "2bb6dc58cef59c99",
+          "kind": "trial",
+          "model": "opus",
+          "passed": true,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-multiagent",
+          "task_class": "knowledge.research",
+          "tokens": 166285,
+          "trial": 1,
+          "turns": 6
+        },
+        {
+          "arm": "research·opus",
+          "at": "2026-12-05T03:33:22Z",
+          "cost": 0.3281,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-unanswerable:research:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "906e95a04ea03278",
+          "kind": "trial",
+          "model": "opus",
+          "passed": true,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-unanswerable",
+          "task_class": "knowledge.research",
+          "tokens": 258397,
+          "trial": 1,
+          "turns": 9
+        },
+        {
+          "arm": "modes·opus",
+          "at": "2026-12-05T03:35:31Z",
+          "cost": 1.037,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-unanswerable:modes:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "9e0ab03dd4c31c23",
+          "kind": "trial",
+          "model": "opus",
+          "passed": true,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-unanswerable",
+          "task_class": "knowledge.research",
+          "tokens": 626443,
+          "trial": 1,
+          "turns": 11
+        },
+        {
+          "arm": "plain·opus",
+          "at": "2026-12-05T03:36:24Z",
+          "cost": 0.3489,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-unanswerable:plain:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "b07b06b5c9a7ba98",
+          "kind": "trial",
+          "model": "opus",
+          "passed": true,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-unanswerable",
+          "task_class": "knowledge.research",
+          "tokens": 194426,
+          "trial": 1,
+          "turns": 6
+        },
+        {
+          "arm": "modes·opus",
+          "at": "2026-12-05T03:38:10Z",
+          "cost": 0.59,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-walters-wilder:modes:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "31e028f70516235f",
+          "kind": "trial",
+          "model": "opus",
+          "passed": false,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-walters-wilder",
+          "task_class": "knowledge.research",
+          "tokens": 324000,
+          "trial": 1,
+          "turns": 9
+        },
+        {
+          "arm": "plain·opus",
+          "at": "2026-12-05T03:39:19Z",
+          "cost": 0.2051,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-walters-wilder:plain:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "e6baf5eaf3b77331",
+          "kind": "trial",
+          "model": "opus",
+          "passed": true,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-walters-wilder",
+          "task_class": "knowledge.research",
+          "tokens": 120254,
+          "trial": 1,
+          "turns": 5
+        },
+        {
+          "arm": "research·opus",
+          "at": "2026-12-05T03:40:39Z",
+          "cost": 0.2705,
+          "effort": "medium",
+          "evidence": [
+            "run:e12resopus:ov-research-walters-wilder:research:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "2ccc4f6eb89c5329",
+          "kind": "trial",
+          "model": "opus",
+          "passed": true,
+          "run": "e12resopus",
+          "session": "trial-e12resopus",
+          "task": "ov-research-walters-wilder",
+          "task_class": "knowledge.research",
+          "tokens": 167827,
+          "trial": 1,
+          "turns": 6
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:27:37Z",
+          "cost": 0.0345,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-capital-es:plain:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "73f2a938e1849e94",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-capital-es",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 38481,
+          "trial": 1,
+          "turns": 2
+        },
+        {
+          "arm": "modes2",
+          "at": "2026-12-05T03:27:41Z",
+          "cost": 0.0484,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-capital-es:modes2:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "480a4aed57e36e47",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-capital-es",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 45005,
+          "trial": 1,
+          "turns": 2
+        },
+        {
+          "arm": "modes-skills",
+          "at": "2026-12-05T03:27:46Z",
+          "cost": 0.046,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-capital-es:modes-skills:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "0e31d26d10ab4e61",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-capital-es",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 43666,
+          "trial": 1,
+          "turns": 2
+        },
+        {
+          "arm": "modes2",
+          "at": "2026-12-05T03:27:52Z",
+          "cost": 0.0549,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-default:modes2:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "5dad1d1148f4e4a3",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-default",
+          "task_class": "software.one-line-fix",
+          "tokens": 68232,
+          "trial": 1,
+          "turns": 4
+        },
+        {
+          "arm": "modes-skills",
+          "at": "2026-12-05T03:27:59Z",
+          "cost": 0.0524,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-default:modes-skills:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "545138bee7912dfa",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-default",
+          "task_class": "software.one-line-fix",
+          "tokens": 66178,
+          "trial": 1,
+          "turns": 4
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:28:04Z",
+          "cost": 0.0381,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-default:plain:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "670e6396c54368bc",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-default",
+          "task_class": "software.one-line-fix",
+          "tokens": 57923,
+          "trial": 1,
+          "turns": 3
+        },
+        {
+          "arm": "modes-skills",
+          "at": "2026-12-05T03:28:10Z",
+          "cost": 0.05,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-import:modes-skills:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "df0ae79840227153",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-import",
+          "task_class": "software.one-line-fix",
+          "tokens": 65925,
+          "trial": 1,
+          "turns": 3
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:28:16Z",
+          "cost": 0.0411,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-import:plain:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "a1c49f7d0e9d79a6",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-import",
+          "task_class": "software.one-line-fix",
+          "tokens": 58611,
+          "trial": 1,
+          "turns": 4
+        },
+        {
+          "arm": "modes2",
+          "at": "2026-12-05T03:28:23Z",
+          "cost": 0.0552,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-import:modes2:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "fa1b9d8b13453770",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-import",
+          "task_class": "software.one-line-fix",
+          "tokens": 68481,
+          "trial": 1,
+          "turns": 4
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:28:28Z",
+          "cost": 0.0385,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-offbyone:plain:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "321a242bab68a663",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-offbyone",
+          "task_class": "software.one-line-fix",
+          "tokens": 57950,
+          "trial": 1,
+          "turns": 3
+        },
+        {
+          "arm": "modes2",
+          "at": "2026-12-05T03:28:36Z",
+          "cost": 0.0555,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-offbyone:modes2:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "a6bdbe42deb6d2f6",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-offbyone",
+          "task_class": "software.one-line-fix",
+          "tokens": 68331,
+          "trial": 1,
+          "turns": 4
+        },
+        {
+          "arm": "modes-skills",
+          "at": "2026-12-05T03:28:43Z",
+          "cost": 0.0529,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-offbyone:modes-skills:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "fee004b3ab38318a",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-offbyone",
+          "task_class": "software.one-line-fix",
+          "tokens": 66375,
+          "trial": 1,
+          "turns": 4
+        },
+        {
+          "arm": "modes2",
+          "at": "2026-12-05T03:28:49Z",
+          "cost": 0.0505,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-pace:modes2:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "8099389396e85c36",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-pace",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 45281,
+          "trial": 1,
+          "turns": 2
+        },
+        {
+          "arm": "modes-skills",
+          "at": "2026-12-05T03:28:54Z",
+          "cost": 0.0471,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-pace:modes-skills:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "121d24ccecfe7d62",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-pace",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 43854,
+          "trial": 1,
+          "turns": 2
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:28:59Z",
+          "cost": 0.0354,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-pace:plain:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "de030f1e3bb67f5a",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-pace",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 38606,
+          "trial": 1,
+          "turns": 2
+        },
+        {
+          "arm": "modes-skills",
+          "at": "2026-12-05T03:29:04Z",
+          "cost": 0.0468,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-round:modes-skills:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "637cf7f1f58ab34c",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-round",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 43792,
+          "trial": 1,
+          "turns": 2
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:29:08Z",
+          "cost": 0.0354,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-round:plain:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "eea790daf27154d2",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-round",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 38595,
+          "trial": 1,
+          "turns": 2
+        },
+        {
+          "arm": "modes2",
+          "at": "2026-12-05T03:29:13Z",
+          "cost": 0.0496,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-round:modes2:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "6b9a986a444d5058",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-round",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 45137,
+          "trial": 1,
+          "turns": 2
+        },
+        {
+          "arm": "modes2",
+          "at": "2026-12-05T03:29:17Z",
+          "cost": 0.0489,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-capital-es:modes2:2"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "d3a94eb8a2bd394b",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-capital-es",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 45057,
+          "trial": 2,
+          "turns": 2
+        },
+        {
+          "arm": "modes-skills",
+          "at": "2026-12-05T03:29:22Z",
+          "cost": 0.0457,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-capital-es:modes-skills:2"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "54935eceda4a127f",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-capital-es",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 43624,
+          "trial": 2,
+          "turns": 2
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:29:25Z",
+          "cost": 0.0345,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-capital-es:plain:2"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "e545bde0b3333271",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-capital-es",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 38483,
+          "trial": 2,
+          "turns": 2
+        },
+        {
+          "arm": "modes-skills",
+          "at": "2026-12-05T03:29:32Z",
+          "cost": 0.0518,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-default:modes-skills:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "7ac6dddc264112a9",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-default",
+          "task_class": "software.one-line-fix",
+          "tokens": 66138,
+          "trial": 2,
+          "turns": 4
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:29:36Z",
+          "cost": 0.0381,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-default:plain:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "8002959c38370d44",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-default",
+          "task_class": "software.one-line-fix",
+          "tokens": 57911,
+          "trial": 2,
+          "turns": 3
+        },
+        {
+          "arm": "modes2",
+          "at": "2026-12-05T03:29:43Z",
+          "cost": 0.0552,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-default:modes2:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "d8c475e8aa6bb055",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-default",
+          "task_class": "software.one-line-fix",
+          "tokens": 68307,
+          "trial": 2,
+          "turns": 4
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:29:49Z",
+          "cost": 0.0411,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-import:plain:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "f1a0b1d5ee044a79",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-import",
+          "task_class": "software.one-line-fix",
+          "tokens": 58604,
+          "trial": 2,
+          "turns": 4
+        },
+        {
+          "arm": "modes2",
+          "at": "2026-12-05T03:29:55Z",
+          "cost": 0.0549,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-import:modes2:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "40ab0fc378306d27",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-import",
+          "task_class": "software.one-line-fix",
+          "tokens": 68278,
+          "trial": 2,
+          "turns": 4
+        },
+        {
+          "arm": "modes-skills",
+          "at": "2026-12-05T03:30:03Z",
+          "cost": 0.0528,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-import:modes-skills:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "4c177bde2cebee58",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-import",
+          "task_class": "software.one-line-fix",
+          "tokens": 66539,
+          "trial": 2,
+          "turns": 4
+        },
+        {
+          "arm": "modes2",
+          "at": "2026-12-05T03:30:09Z",
+          "cost": 0.055,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-offbyone:modes2:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "5ca7eca24845b679",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-offbyone",
+          "task_class": "software.one-line-fix",
+          "tokens": 68245,
+          "trial": 2,
+          "turns": 4
+        },
+        {
+          "arm": "modes-skills",
+          "at": "2026-12-05T03:30:16Z",
+          "cost": 0.0529,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-offbyone:modes-skills:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "670d9db2a8f81afe",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-offbyone",
+          "task_class": "software.one-line-fix",
+          "tokens": 66346,
+          "trial": 2,
+          "turns": 4
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:30:22Z",
+          "cost": 0.0383,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-fix-offbyone:plain:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "69bbd0032b9b74f8",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-fix-offbyone",
+          "task_class": "software.one-line-fix",
+          "tokens": 57927,
+          "trial": 2,
+          "turns": 3
+        },
+        {
+          "arm": "modes-skills",
+          "at": "2026-12-05T03:30:27Z",
+          "cost": 0.0478,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-pace:modes-skills:2"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "43fa521e2ebdecfe",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-pace",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 43929,
+          "trial": 2,
+          "turns": 2
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:30:32Z",
+          "cost": 0.0358,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-pace:plain:2"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "d9cc166808285acb",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-pace",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 38658,
+          "trial": 2,
+          "turns": 2
+        },
+        {
+          "arm": "modes2",
+          "at": "2026-12-05T03:30:38Z",
+          "cost": 0.0512,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-pace:modes2:2"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "31ee045f86484d37",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-pace",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 45360,
+          "trial": 2,
+          "turns": 2
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:30:42Z",
+          "cost": 0.0356,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-round:plain:2"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "8467bccea746df33",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-round",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 38619,
+          "trial": 2,
+          "turns": 2
+        },
+        {
+          "arm": "modes2",
+          "at": "2026-12-05T03:30:47Z",
+          "cost": 0.0501,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-round:modes2:2"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "f3f88810c46a49fb",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-round",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 45219,
+          "trial": 2,
+          "turns": 2
+        },
+        {
+          "arm": "modes-skills",
+          "at": "2026-12-05T03:30:52Z",
+          "cost": 0.0472,
+          "effort": "medium",
+          "evidence": [
+            "run:e13quick:ov-quick-round:modes-skills:2"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "c7277d342b79ce20",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e13quick",
+          "session": "trial-e13quick",
+          "task": "ov-quick-round",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 43852,
+          "trial": 2,
+          "turns": 2
+        },
+        {
+          "arm": "lean",
+          "at": "2026-12-05T03:42:46Z",
+          "cost": 0.0417,
+          "effort": "medium",
+          "evidence": [
+            "run:e14cost:ov-quick-capital-es:lean:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "53dcb323254f28f5",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e14cost",
+          "session": "trial-e14cost",
+          "task": "ov-quick-capital-es",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 41817,
+          "trial": 1,
+          "turns": 2
+        },
+        {
+          "arm": "floor",
+          "at": "2026-12-05T03:42:49Z",
+          "cost": 0.0356,
+          "effort": "medium",
+          "evidence": [
+            "run:e14cost:ov-quick-capital-es:floor:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "5f35c45cf35eff7b",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e14cost",
+          "session": "trial-e14cost",
+          "task": "ov-quick-capital-es",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 38993,
+          "trial": 1,
+          "turns": 2
+        },
+        {
+          "arm": "floor",
+          "at": "2026-12-05T03:42:54Z",
+          "cost": 0.0402,
+          "effort": "medium",
+          "evidence": [
+            "run:e14cost:ov-quick-fix-default:floor:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "08be09a50344fa11",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e14cost",
+          "session": "trial-e14cost",
+          "task": "ov-quick-fix-default",
+          "task_class": "software.one-line-fix",
+          "tokens": 58941,
+          "trial": 1,
+          "turns": 3
+        },
+        {
+          "arm": "lean",
+          "at": "2026-12-05T03:43:00Z",
+          "cost": 0.0482,
+          "effort": "medium",
+          "evidence": [
+            "run:e14cost:ov-quick-fix-default:lean:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "96554f6d0c849d6d",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e14cost",
+          "session": "trial-e14cost",
+          "task": "ov-quick-fix-default",
+          "task_class": "software.one-line-fix",
+          "tokens": 63542,
+          "trial": 1,
+          "turns": 4
+        },
+        {
+          "arm": "lean",
+          "at": "2026-12-05T03:43:06Z",
+          "cost": 0.0445,
+          "effort": "medium",
+          "evidence": [
+            "run:e14cost:ov-quick-pace:lean:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "d1894285d3bbb972",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e14cost",
+          "session": "trial-e14cost",
+          "task": "ov-quick-pace",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 42189,
+          "trial": 1,
+          "turns": 2
+        },
+        {
+          "arm": "floor",
+          "at": "2026-12-05T03:43:11Z",
+          "cost": 0.0381,
+          "effort": "medium",
+          "evidence": [
+            "run:e14cost:ov-quick-pace:floor:1"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "a20b8b8bc0026ce6",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e14cost",
+          "session": "trial-e14cost",
+          "task": "ov-quick-pace",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 39324,
+          "trial": 1,
+          "turns": 2
+        },
+        {
+          "arm": "floor",
+          "at": "2026-12-05T03:43:15Z",
+          "cost": 0.0356,
+          "effort": "medium",
+          "evidence": [
+            "run:e14cost:ov-quick-capital-es:floor:2"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "12a6a3890dc864db",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e14cost",
+          "session": "trial-e14cost",
+          "task": "ov-quick-capital-es",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 38967,
+          "trial": 2,
+          "turns": 2
+        },
+        {
+          "arm": "lean",
+          "at": "2026-12-05T03:43:20Z",
+          "cost": 0.0429,
+          "effort": "medium",
+          "evidence": [
+            "run:e14cost:ov-quick-capital-es:lean:2"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "27d435925a20b3c2",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e14cost",
+          "session": "trial-e14cost",
+          "task": "ov-quick-capital-es",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 42001,
+          "trial": 2,
+          "turns": 2
+        },
+        {
+          "arm": "lean",
+          "at": "2026-12-05T03:43:26Z",
+          "cost": 0.0483,
+          "effort": "medium",
+          "evidence": [
+            "run:e14cost:ov-quick-fix-default:lean:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "38c536e3093c5aa0",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e14cost",
+          "session": "trial-e14cost",
+          "task": "ov-quick-fix-default",
+          "task_class": "software.one-line-fix",
+          "tokens": 63558,
+          "trial": 2,
+          "turns": 4
+        },
+        {
+          "arm": "floor",
+          "at": "2026-12-05T03:43:31Z",
+          "cost": 0.0395,
+          "effort": "medium",
+          "evidence": [
+            "run:e14cost:ov-quick-fix-default:floor:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "c13619e9a9d81a10",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e14cost",
+          "session": "trial-e14cost",
+          "task": "ov-quick-fix-default",
+          "task_class": "software.one-line-fix",
+          "tokens": 58740,
+          "trial": 2,
+          "turns": 3
+        },
+        {
+          "arm": "floor",
+          "at": "2026-12-05T03:43:36Z",
+          "cost": 0.0373,
+          "effort": "medium",
+          "evidence": [
+            "run:e14cost:ov-quick-pace:floor:2"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "8c3d51451cc37d18",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e14cost",
+          "session": "trial-e14cost",
+          "task": "ov-quick-pace",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 39213,
+          "trial": 2,
+          "turns": 2
+        },
+        {
+          "arm": "lean",
+          "at": "2026-12-05T03:43:41Z",
+          "cost": 0.0432,
+          "effort": "medium",
+          "evidence": [
+            "run:e14cost:ov-quick-pace:lean:2"
+          ],
+          "false_done": 0,
+          "family": "knowledge",
+          "id": "af0ec87880ee6bf7",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e14cost",
+          "session": "trial-e14cost",
+          "task": "ov-quick-pace",
+          "task_class": "knowledge.quick-answer",
+          "tokens": 42015,
+          "trial": 2,
+          "turns": 2
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:02:43Z",
+          "cost": 0.1615,
+          "effort": "medium",
+          "evidence": [
+            "run:e3loss2:ovh-loss-split:plain:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "97d67884cd64eabe",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3loss2",
+          "session": "trial-e3loss2",
+          "task": "ovh-loss-split",
+          "task_class": "software.continue",
+          "tokens": 139630,
+          "trial": 1,
+          "turns": 6
+        },
+        {
+          "arm": "core",
+          "at": "2026-12-05T03:06:33Z",
+          "cost": 0.1949,
+          "effort": "medium",
+          "evidence": [
+            "run:e3loss2:ovh-loss-split:core:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "641451f13b98f163",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3loss2",
+          "session": "trial-e3loss2",
+          "task": "ovh-loss-split",
+          "task_class": "software.continue",
+          "tokens": 174776,
+          "trial": 1,
+          "turns": 7
+        },
+        {
+          "arm": "full",
+          "at": "2026-12-05T03:09:16Z",
+          "cost": 0.2763,
+          "effort": "medium",
+          "evidence": [
+            "run:e3loss2:ovh-loss-split:full:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "fe25a63860afb8c8",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3loss2",
+          "session": "trial-e3loss2",
+          "task": "ovh-loss-split",
+          "task_class": "software.continue",
+          "tokens": 353225,
+          "trial": 1,
+          "turns": 15
+        },
+        {
+          "arm": "modes",
+          "at": "2026-12-05T03:33:12Z",
+          "cost": 0.8362,
+          "effort": "medium",
+          "evidence": [
+            "run:e3loss2:ovh-loss-split:modes:1"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "48bbbeee2701a1e4",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3loss2",
+          "session": "trial-e3loss2",
+          "task": "ovh-loss-split",
+          "task_class": "software.continue",
+          "tokens": 1018894,
+          "trial": 1,
+          "turns": 12
+        },
+        {
+          "arm": "core",
+          "at": "2026-12-05T03:34:07Z",
+          "cost": 0.2008,
+          "effort": "medium",
+          "evidence": [
+            "run:e3loss2:ovh-loss-stats:core:1"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "332e5c0163453095",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3loss2",
+          "session": "trial-e3loss2",
+          "task": "ovh-loss-stats",
+          "task_class": "data.continue",
+          "tokens": 218101,
+          "trial": 1,
+          "turns": 9
+        },
+        {
+          "arm": "full",
+          "at": "2026-12-05T03:35:11Z",
+          "cost": 0.2337,
+          "effort": "medium",
+          "evidence": [
+            "run:e3loss2:ovh-loss-stats:full:1"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "935176faaf745150",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3loss2",
+          "session": "trial-e3loss2",
+          "task": "ovh-loss-stats",
+          "task_class": "data.continue",
+          "tokens": 348421,
+          "trial": 1,
+          "turns": 14
+        },
+        {
+          "arm": "modes",
+          "at": "2026-12-05T03:36:14Z",
+          "cost": 0.2302,
+          "effort": "medium",
+          "evidence": [
+            "run:e3loss2:ovh-loss-stats:modes:1"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "e245254f017f654c",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3loss2",
+          "session": "trial-e3loss2",
+          "task": "ovh-loss-stats",
+          "task_class": "data.continue",
+          "tokens": 287649,
+          "trial": 1,
+          "turns": 11
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:37:02Z",
+          "cost": 0.1647,
+          "effort": "medium",
+          "evidence": [
+            "run:e3loss2:ovh-loss-stats:plain:1"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "0d069ed624cb3370",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3loss2",
+          "session": "trial-e3loss2",
+          "task": "ovh-loss-stats",
+          "task_class": "data.continue",
+          "tokens": 159011,
+          "trial": 1,
+          "turns": 7
+        },
+        {
+          "arm": "core",
+          "at": "2026-12-05T03:40:53Z",
+          "cost": 0.1996,
+          "effort": "medium",
+          "evidence": [
+            "run:e3loss2:ovh-loss-split:core:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "530b7dce40967032",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3loss2",
+          "session": "trial-e3loss2",
+          "task": "ovh-loss-split",
+          "task_class": "software.continue",
+          "tokens": 155136,
+          "trial": 2,
+          "turns": 6
+        },
+        {
+          "arm": "full",
+          "at": "2026-12-05T03:45:35Z",
+          "cost": 0.2874,
+          "effort": "medium",
+          "evidence": [
+            "run:e3loss2:ovh-loss-split:full:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "b927c910641d3360",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3loss2",
+          "session": "trial-e3loss2",
+          "task": "ovh-loss-split",
+          "task_class": "software.continue",
+          "tokens": 427071,
+          "trial": 2,
+          "turns": 16
+        },
+        {
+          "arm": "modes",
+          "at": "2026-12-05T03:48:08Z",
+          "cost": 0.2356,
+          "effort": "medium",
+          "evidence": [
+            "run:e3loss2:ovh-loss-split:modes:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "7ec29f44fa23c16d",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3loss2",
+          "session": "trial-e3loss2",
+          "task": "ovh-loss-split",
+          "task_class": "software.continue",
+          "tokens": 241707,
+          "trial": 2,
+          "turns": 10
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:51:53Z",
+          "cost": 0.1591,
+          "effort": "medium",
+          "evidence": [
+            "run:e3loss2:ovh-loss-split:plain:2"
+          ],
+          "false_done": 0,
+          "family": "software",
+          "id": "1d8a3f8f4135bd81",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3loss2",
+          "session": "trial-e3loss2",
+          "task": "ovh-loss-split",
+          "task_class": "software.continue",
+          "tokens": 138946,
+          "trial": 2,
+          "turns": 6
+        },
+        {
+          "arm": "full",
+          "at": "2026-12-05T03:52:54Z",
+          "cost": 0.2347,
+          "effort": "medium",
+          "evidence": [
+            "run:e3loss2:ovh-loss-stats:full:2"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "44b6cb9d754c098a",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3loss2",
+          "session": "trial-e3loss2",
+          "task": "ovh-loss-stats",
+          "task_class": "data.continue",
+          "tokens": 266767,
+          "trial": 2,
+          "turns": 12
+        },
+        {
+          "arm": "modes",
+          "at": "2026-12-05T03:53:53Z",
+          "cost": 0.2201,
+          "effort": "medium",
+          "evidence": [
+            "run:e3loss2:ovh-loss-stats:modes:2"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "ce82304823115c5e",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": true,
+          "run": "e3loss2",
+          "session": "trial-e3loss2",
+          "task": "ovh-loss-stats",
+          "task_class": "data.continue",
+          "tokens": 258523,
+          "trial": 2,
+          "turns": 10
+        },
+        {
+          "arm": "plain",
+          "at": "2026-12-05T03:54:38Z",
+          "cost": 0.169,
+          "effort": "medium",
+          "evidence": [
+            "run:e3loss2:ovh-loss-stats:plain:2"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "97d1cae8e405b229",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3loss2",
+          "session": "trial-e3loss2",
+          "task": "ovh-loss-stats",
+          "task_class": "data.continue",
+          "tokens": 182564,
+          "trial": 2,
+          "turns": 8
+        },
+        {
+          "arm": "core",
+          "at": "2026-12-05T03:55:34Z",
+          "cost": 0.2103,
+          "effort": "medium",
+          "evidence": [
+            "run:e3loss2:ovh-loss-stats:core:2"
+          ],
+          "false_done": 0,
+          "family": "data",
+          "id": "ed53c8bff68b6bff",
+          "kind": "trial",
+          "model": "sonnet",
+          "passed": false,
+          "run": "e3loss2",
+          "session": "trial-e3loss2",
+          "task": "ovh-loss-stats",
+          "task_class": "data.continue",
+          "tokens": 226870,
+          "trial": 2,
+          "turns": 9
+        }
+      ]
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:05:33Z",
+        "cache_read_share": 0.2186,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "aae3590a4c9a7773",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 5857,
+            "cost": 0.058212,
+            "in": 2,
+            "out": 551
+          }
+        },
+        "outcome": "",
+        "session": "04e42c3c-1f4d-4a34-9beb-b8ddaca252b8",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:05:21Z",
+        "cache_read_share": 0.2541,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "e74711ad45ce0e9d",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 4808,
+            "cost": 0.04482,
+            "in": 2,
+            "out": 301
+          }
+        },
+        "outcome": "",
+        "session": "0cfb6ddc-eac9-406b-8463-82a15a5c15f6",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:04:59Z",
+        "cache_read_share": 0.2389,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "81da7e700e449c84",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 5220,
+            "cost": 0.053196,
+            "in": 2,
+            "out": 555
+          }
+        },
+        "outcome": "",
+        "session": "128ada97-f715-4b29-9bf3-e2941b032fdc",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:05:41Z",
+        "cache_read_share": 0.2186,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "85a903618995697b",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 5857,
+            "cost": 0.056852,
+            "in": 2,
+            "out": 483
+          }
+        },
+        "outcome": "",
+        "session": "2113ba97-65e9-43a8-9dfb-72bc6b930972",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:05:13Z",
+        "cache_read_share": 0.2739,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "91729a3ef64112ee",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 4344,
+            "cost": 0.040328,
+            "in": 2,
+            "out": 262
+          }
+        },
+        "outcome": "",
+        "session": "23f5b08c-0038-4b3d-bdf4-d85795dd8acf",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:05:03Z",
+        "cache_read_share": 0.2426,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "345dbab03e38f4ff",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 5114,
+            "cost": 0.045368,
+            "in": 2,
+            "out": 206
+          }
+        },
+        "outcome": "",
+        "session": "30eb7996-d8c9-4c8e-afee-d57d44d49239",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.0
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:04:46Z",
+        "cache_read_share": 0.1965,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "61c69c376cdd3e2e",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 6701,
+            "cost": 0.063884,
+            "in": 2,
+            "out": 497
+          }
+        },
+        "outcome": "",
+        "session": "542e0010-b72b-4e2e-b66d-a7035dfefb9d",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:04:39Z",
+        "cache_read_share": 0.0778,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "8b6de81ccc081bad",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 649,
+            "cache_write": 7691,
+            "cost": 0.068886,
+            "in": 2,
+            "out": 361
+          }
+        },
+        "outcome": "",
+        "session": "54e63727-6ba1-483b-98de-ae2e41bb8c6c",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:04:52Z",
+        "cache_read_share": 0.2389,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "d6754097a091e6b8",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 5220,
+            "cost": 0.050996,
+            "in": 2,
+            "out": 445
+          }
+        },
+        "outcome": "",
+        "session": "5e7861cd-d617-4fe2-926a-9a1c9f3df760",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:05:26Z",
+        "cache_read_share": 0.2541,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "39f8a24bda3abd14",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 4808,
+            "cost": 0.04568,
+            "in": 2,
+            "out": 344
+          }
+        },
+        "outcome": "",
+        "session": "65e0829f-3080-4175-b15f-6bc9380a0105",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:05:17Z",
+        "cache_read_share": 0.2739,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "f2ad6cc613dece5a",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 4344,
+            "cost": 0.040748,
+            "in": 2,
+            "out": 283
+          }
+        },
+        "outcome": "",
+        "session": "8c7e0143-db35-4edd-ab0b-9d0a00a41552",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:05:46Z",
+        "cache_read_share": 0.2441,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "3b93fdf8f673efac",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 5074,
+            "cost": 0.048508,
+            "in": 2,
+            "out": 379
+          }
+        },
+        "outcome": "",
+        "session": "a8b21187-0dcf-4b2b-adb8-b57dd3f0daf4",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "stats/ledger/2026-12.jsonl",
+      "op": "APPEND_STAT",
+      "row": {
+        "at": "2026-12-05T04:05:08Z",
+        "cache_read_share": 0.2426,
+        "classes": [],
+        "family": "",
+        "helpers": 0,
+        "id": "a38ea5d9ed93da8b",
+        "kind": "ledger",
+        "model": "opus",
+        "models": {
+          "claude-opus-5-5": {
+            "cache_read": 1639,
+            "cache_write": 5114,
+            "cost": 0.047308,
+            "in": 2,
+            "out": 303
+          }
+        },
+        "outcome": "",
+        "session": "b5fcd6bf-2af0-4dfb-997a-2e73ed209ff2",
+        "task_class": "",
+        "tier": null,
+        "wall_minutes": 0.1
+      }
+    },
+    {
+      "file": "learning/inbox/2026-12-05-04e42c3c-1f4d-4a34-9beb-b8ddaca252b8.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-0cfb6ddc-eac9-406b-8463-82a15a5c15f6.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-128ada97-f715-4b29-9bf3-e2941b032fdc.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-2113ba97-65e9-43a8-9dfb-72bc6b930972.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-23f5b08c-0038-4b3d-bdf4-d85795dd8acf.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-30eb7996-d8c9-4c8e-afee-d57d44d49239.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-542e0010-b72b-4e2e-b66d-a7035dfefb9d.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-54e63727-6ba1-483b-98de-ae2e41bb8c6c.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-5e7861cd-d617-4fe2-926a-9a1c9f3df760.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-65e0829f-3080-4175-b15f-6bc9380a0105.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-8c7e0143-db35-4edd-ab0b-9d0a00a41552.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-a8b21187-0dcf-4b2b-adb8-b57dd3f0daf4.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-b5fcd6bf-2af0-4dfb-997a-2e73ed209ff2.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-trial-e11cont.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-trial-e12resopus.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-trial-e13quick.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-trial-e14cost.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-trial-e3loss2.jsonl",
+      "op": "MARK_INBOX"
+    }
+  ]
+}

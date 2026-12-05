@@ -1125,6 +1125,12 @@ def report(state: dict, cfg: dict) -> list[str]:
                 best.append(f"{k[2:]}: {t[0][0]} ({t[0][1]}/{t[0][2]})")
         if best:
             lines.append("Best variant by kind of work (pass rate, then false 'done' claims, then tokens): " + "; ".join(best) + ".")
+        try:
+            matched = paired_lines(trial_rows())
+        except Exception:  # the report never fails on a bad inbox file
+            matched = []
+        if matched:
+            lines.append("Matched trials (same task, same run): " + "; ".join(matched[:4]) + ".")
         moves = [v for v in (variant_verdict(st, k) for k in ["g:all"] + fams) if v["keep"] != "full"]
         lines.append("Variant to prefer: " + ("; ".join(f"{v['key'][2:] or 'all'}: {v['keep']} ({v['reason']})" for v in moves)
                                               if moves else "keep the current brain everywhere (no variant is surely better yet)") + ".")
@@ -1178,6 +1184,81 @@ def digest_line(state: dict, cfg: dict) -> str:
     return (f"Model choice: learned from {n:g} checked outcomes in {len(classes)} kinds of task on {len(arms)} settings; "
             f"cheaper settings tried on {expl} of {elig} eligible recent tasks; {saving}"
             + (f"; the owner corrected {owner} accepted pieces of work" if owner else "") + ".")
+
+
+# ---------------------------------------------------------------- paired variants
+def trial_rows(brain_root: Path | None = None) -> list[dict]:
+    """Every trial record kept in the learning inbox (consolidated or not),
+    newest import winning on a repeated id. Read at report time, so the fold
+    and its replay stay as they are."""
+    root = Path(brain_root or c.BRAIN_ROOT)
+    seen = {}
+    for f in sorted((root / "learning" / "inbox").glob("*trial*.jsonl")):
+        for r in c.read_jsonl(f):
+            if isinstance(r, dict) and r.get("kind") == "trial" and r.get("task") and r.get("arm"):
+                seen[(r.get("run"), r["task"], r["arm"], r.get("trial"))] = r
+    return list(seen.values())
+
+
+def paired(rows: list[dict], a: str, b: str, family: str | None = None) -> dict:
+    """Arm b against arm a on matched trials only: same run, task and trial
+    number, so both met the same task under the same conditions. Pooled pass
+    rates compare arms that ran different tasks; this does not. ``p_b_better``
+    is the posterior chance (Beta(1 + b wins, 1 + a wins) over the pairs that
+    differ) that b passes where a fails more often than the reverse."""
+    by = {}
+    for r in rows:
+        if family and (r.get("family") or str(r.get("task_class", "")).split(".")[0]) != family:
+            continue
+        by.setdefault((r.get("run"), r["task"], r.get("trial")), {})[r["arm"]] = r
+    wa = wb = ties = 0
+    ca = cb = 0.0
+    for cell in by.values():
+        if a in cell and b in cell:
+            pa, pb = bool(cell[a].get("passed")), bool(cell[b].get("passed"))
+            wa += pa and not pb
+            wb += pb and not pa
+            ties += pa == pb
+            ca += float(cell[a].get("cost") or 0)
+            cb += float(cell[b].get("cost") or 0)
+    n = wa + wb + ties
+    rng = random.Random(11)
+    p = sum(rng.betavariate(1 + wb, 1 + wa) > 0.5 for _ in range(4000)) / 4000 if n else 0.5
+    return {"a": a, "b": b, "family": family or "all", "pairs": n, "a_wins": wa, "b_wins": wb, "ties": ties,
+            "cost_ratio": round(cb / ca, 2) if ca else None, "p_b_better": round(p, 3)}
+
+
+def paired_lines(rows: list[dict], current: str = "full", min_differ: int = 4, sure: float = 0.8) -> list[str]:
+    """One line per arm that shares trials with ``current``: wins, losses,
+    ties, cost, and a verdict that names a winner only on enough differing
+    pairs."""
+    arms = sorted({r["arm"] for r in rows} - {current})
+    out = []
+    for b in arms:
+        v = paired(rows, current, b)
+        if not v["pairs"]:
+            continue
+        differ = v["a_wins"] + v["b_wins"]
+        if differ >= min_differ and v["p_b_better"] >= sure:
+            say = f"{b} better"
+        elif differ >= min_differ and v["p_b_better"] <= 1 - sure:
+            say = f"{current} better"
+        else:
+            say = "no difference shown"
+        cost = f", cost x{v['cost_ratio']}" if v["cost_ratio"] else ""
+        out.append(f"{b} vs {current}: {v['pairs']} matched trials, {b} won {v['b_wins']}, lost {v['a_wins']}, "
+                   f"tied {v['ties']}{cost}: {say}")
+    return out
+
+
+def _cmd_variants(args) -> int:
+    rows = trial_rows()
+    lines = paired_lines(rows, args.current)
+    if args.json:
+        print(json.dumps({"lines": lines}, ensure_ascii=False))
+    else:
+        print("\n".join(lines) if lines else f"no trials matched with {args.current}")
+    return 0
 
 
 # ---------------------------------------------------------------- cli
@@ -1238,4 +1319,8 @@ def register(sub) -> None:
     f.add_argument("gate", help="gate key as recorded in outcomes (the gate id, e.g. checks)")
     f.add_argument("--json", action="store_true")
     f.set_defaults(func=_cmd_flaky)
+    v = s.add_parser("variants", help="each brain variant against the current one on matched trials only")
+    v.add_argument("--current", default="full", help="the arm to compare against (default full)")
+    v.add_argument("--json", action="store_true")
+    v.set_defaults(func=_cmd_variants)
     p.set_defaults(func=_cmd("report"))

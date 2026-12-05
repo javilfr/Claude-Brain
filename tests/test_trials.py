@@ -85,6 +85,33 @@ class TrialModelTest(OutcomeCase):
         self.assertEqual(learn._record_problem(recs[1]), "")
 
 
+class PairedTest(OutcomeCase):
+    def test_only_matched_trials_count_and_easy_tasks_do_not_flatter_an_arm(self):
+        def t(run, task, arm, passed, trial=1, cost=0.1):
+            return {"kind": "trial", "run": run, "task": task, "arm": arm, "trial": trial, "passed": passed,
+                    "cost": cost, "family": "software", "task_class": "software.x"}
+        rows = [t("r1", "hard", "full", True), t("r1", "hard", "plain", False),
+                t("r1", "easy", "full", True), t("r1", "easy", "plain", True),
+                t("r2", "easy", "thin", True), t("r2", "easy2", "thin", True)]   # thin never met full
+        v = mlearn.paired(rows, "plain", "full")
+        self.assertEqual((v["pairs"], v["b_wins"], v["a_wins"], v["ties"]), (2, 1, 0, 1))
+        self.assertEqual(mlearn.paired(rows, "full", "thin")["pairs"], 0)
+        lines = mlearn.paired_lines(rows, "full")
+        self.assertEqual(len(lines), 1)
+        self.assertIn("no difference shown", lines[0])          # one differing pair proves nothing
+        many = rows + [t("r3", f"h{i}", "full", True) for i in range(6)] + [t("r3", f"h{i}", "plain", False) for i in range(6)]
+        self.assertIn("full better", mlearn.paired_lines(many, "full")[0])
+
+    def test_trial_rows_read_from_the_inbox_and_the_command_prints(self):
+        inbox = self.root / "learning" / "inbox"
+        inbox.mkdir(parents=True, exist_ok=True)
+        recs = outcomes.trial_records([row("t-cont", "plain", 0), row("t-cont", "full", 1)], TASKS, "e9")
+        (inbox / "2026-12-05-trial-e9.jsonl").write_text("\n".join(json.dumps(r) for r in recs) + "\n")
+        got = mlearn.trial_rows(self.root)
+        self.assertEqual(sorted(r["arm"] for r in got), ["full", "plain"])
+        self.assertIn("plain vs full: 1 matched", mlearn.paired_lines(got)[0])
+
+
 class VariantVerdictTest(OutcomeCase):
     def _state(self, cells):
         st = json.loads(json.dumps(mlearn.SKELETON))
