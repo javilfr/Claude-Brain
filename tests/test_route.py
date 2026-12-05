@@ -68,6 +68,40 @@ class Classify(unittest.TestCase):
         self.assertGreaterEqual(route.classify("explica como funciona y luego rehaz el modulo")["tier"], 1)
         self.assertEqual(route.classify("how do I fix this?")["tier"], 0)
 
+    def test_new_finance_and_personal_rows_all_correct(self):
+        new = [r for r in rows() if r.get("family") in ("finance", "personal") or "portfolio website" in r["text"]]
+        self.assertGreaterEqual(len(new), 40)
+        for r in new:
+            with self.subTest(text=r["text"]):
+                got = route.classify(r["text"])
+                self.assertEqual((got["tier"], got["family"]), (r["tier"], r["family"]))
+                if "class" in r:
+                    self.assertEqual(got["task_class"], r["class"])
+
+    def test_finance_routing(self):
+        self.assertEqual(route.classify("What is the S&P 500 PE ratio today?")["family"], "finance")
+        self.assertEqual(route.classify("What is the S&P 500 PE ratio today?")["tier"], 0)
+        bt = route.classify("Backtest a 60/40 portfolio since 2000")
+        self.assertEqual((bt["family"], bt["task_class"]), ("finance", "finance.backtest"))
+        self.assertGreaterEqual(bt["tier"], 1)
+        tool = route.classify("build me a portfolio tracker app")
+        self.assertEqual((tool["tier"], tool["family"], tool["task_class"]), (2, "finance", "finance.tool"))
+        self.assertEqual(route.classify("build a portfolio website for my photography")["family"], "software")
+
+    def test_task_verbs_make_tasks_and_questions_stay_answers(self):
+        for q in ("backtest a momentum strategy", "calcula mi hipoteca", "calculate my retirement savings",
+                  "compare two index funds"):
+            with self.subTest(q=q):
+                self.assertGreaterEqual(route.classify(q)["tier"], 1)
+        for q in ("should I invest in crypto?", "¿Qué es la inflación?", "how can I sleep better?"):
+            with self.subTest(q=q):
+                self.assertEqual(route.classify(q)["tier"], 0)
+
+    def test_personal_classes(self):
+        self.assertEqual(route.classify("make a study plan to learn guitar")["task_class"], "personal.learning")
+        self.assertEqual(route.classify("plan a trip to Japan")["task_class"], "personal.advice")
+        self.assertEqual(route.classify("build the whole travel journal: phases, waves, everything")["family"], "software")
+
     def test_exact_words_beat_one_edit_matches_for_family(self):
         # Found in the CB-202 trial: 'tests' matched 'tesis' (thesis) and a
         # Python tool was routed to long-form writing.
