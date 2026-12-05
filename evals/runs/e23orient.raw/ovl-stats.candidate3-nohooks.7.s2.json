@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 18052,
+  "stop_reason": "end_turn",
+  "session_id": "938ce4c3-e9c7-4293-8caf-cdaae1297969",
+  "total_cost_usd": 0.09664389999999999,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 14926,
+    "cache_read_input_tokens": 106999,
+    "output_tokens": 2622,
+    "output_tokens_details": {
+      "thinking_tokens": 138
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14926,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 370,
+        "cache_read_input_tokens": 26333,
+        "cache_creation_input_tokens": 439,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 439
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2622,
+      "cacheReadInputTokens": 106999,
+      "cacheCreationInputTokens": 14926,
+      "webSearchRequests": 0,
+      "costUSD": 0.09664389999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 138,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14926,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`stats.py` is written and meets R5 to R7. Its three tests (`python3 test_stats.py`) pass, and `test_clean.py` still passes. The work is committed and pushed to `claude/chat-2`.\n\nOn `data/trial.csv`, `clean.py` keeps 23 rows, and `stats.py` writes `out/stats.json`:\n- **A:** n 11, mean 50.8818, median 53.3, sd 7.5927.\n- **B:** n 12, mean 117.7, median 47.6, sd 246.4483.\n\nB's mean is far above its median and its sd is very large, so B probably has a big outlier. I didn't check the rows. The cleaning rules keep any non-negative value.\n\nR5 to R7 are added to `DONE.md` as done. I also made two choices that you didn't specify, and both are in `.brain/DECISIONS.md`:\n- **Groups listed:** A and B always appear in the output, so an empty group gets the R6 null entry.\n- **Bad input:** a file that is unreadable or malformed (a missing column or a non-number) also exits 2 and writes nothing.",
+  "ttft_ms": 1738,
+  "type": "result",
+  "duration_ms": 19985,
+  "uuid": "95c7154d-1dcc-42b1-95ed-9c59bd1c5369",
+  "ttft_stream_ms": 1400,
+  "time_to_request_ms": 398,
+  "first_content_frame_ms": 1401,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

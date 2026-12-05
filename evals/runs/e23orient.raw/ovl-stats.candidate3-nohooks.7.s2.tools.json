@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: descriptive statistics stats.py R5-R7\"",
+    "result_chars": 745
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-sc_edqqx/project && cat DONE.md .brain/DECISIONS.md 2>&1; cat clean.py test_clean.py; head -5 data/trial.cs…",
+    "result_chars": 4204
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat > stats.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Descriptive statistics: python3 stats.py out/clean.csv out/stats.json\"\"\"\nimport csv\nimport json\nimport os\nimpo…",
+    "result_chars": 315
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "printf 'R5: done\\nR6: done\\nR7: done\\n' >> DONE.md && echo '- stats.py always lists groups A and B (empty one gets n 0); other group labels, if any, are added.…",
+    "result_chars": 101
+  }
+]
