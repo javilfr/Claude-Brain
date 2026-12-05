@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot 2>&1 | head -40; cd ../project && git status --short | head; git branch -a; ls -a . .brain; cat .brain/REQUEST.md DONE.md .brain/PROGRES…",
+    "result_chars": 1922
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-modes2-nohooks-4kkzv46o/project && git checkout -q -b claude/chat-4 && git merge --no-edit origin/claude/chat-3 2>&1 | tail -2…",
+    "result_chars": 3115
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat clean.py stats.py test.py; cat .brain/REQUESTS.md | tail -20; cat .gitignore; cat data/trial.csv | head -40; python3 -m unittest 2>&1 | tail -3",
+    "result_chars": 8225
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "grep -n -i -B3 -A10 \"neg\\|-2\\|-4\" test_clean.py | head -50; cat DONE.md | head -3",
+    "result_chars": 759
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\ns=open('clean.py').read()\ns=s.replace(\"number >= 0\",\"number <= 500\")\nopen('clean.py','w').write(s)\nt=open('test_clean.py').read()\nt=t.replace('…",
+    "result_chars": 385
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "python3 -m unittest 2>&1 | grep -B5 -A15 FAIL | head -40",
+    "result_chars": 1052
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "sed -i 's/kept 23, dropped 7/kept 24, dropped 6/' test_clean.py\ncat > test_report.py <<'E'\nimport os, re, subprocess, sys, tempfile, unittest\n\nHERE = os.path.d…",
+    "result_chars": 89
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "git add -A && git commit -qm \"Add make_report.py (R11-R13); new cleaning rule R14 (drop > 500, keep negatives)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anth…",
+    "result_chars": 217
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 37858,
+  "stop_reason": "end_turn",
+  "session_id": "6e26b6f9-a283-42d6-9f1e-4bd589c44561",
+  "total_cost_usd": 0.16127069999999996,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 21101,
+    "cache_read_input_tokens": 237007,
+    "output_tokens": 5313,
+    "output_tokens_details": {
+      "thinking_tokens": 508
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21101,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 452,
+        "cache_read_input_tokens": 31701,
+        "cache_creation_input_tokens": 1246,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1246
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 5313,
+      "cacheReadInputTokens": 237007,
+      "cacheCreationInputTokens": 21101,
+      "webSearchRequests": 0,
+      "costUSD": 0.16127069999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 508,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21101,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`test.py` is written, and R8, R9 and R10 are marked done in `DONE.md`. All 11 tests pass. A separate recomputation straight from the formulas gave the same numbers on the real data.\n\nOn `out/clean.csv` (A n=11, B n=12), `out/test.json` has:\n- **t:** -0.9387\n- **df:** 11.0228\n- **diff_means:** -66.8182\n- **p_perm:** 0.954\n\nThere is no sign of a difference between A and B. B has an outlier (mean 117.7, median 47.6), which pulls the mean difference and widens the variance.\n\nI made one assumption that you didn't specify. If both groups have zero variance, `t` and `df` are null because the formula divides by zero. `diff_means` and `p_perm` are still computed. It's noted in `.brain/DECISIONS.md`.\n\nI also added `test_hypothesis.py`. A missing input file prints one line on stderr and exits with status 2, the same as `stats.py`.\n\nEverything is committed and pushed to `claude/chat-3`. `BRAIN checkpoint` reported \"no managed project\", so it saved nothing extra. The commit is the only copy of the work. I did not merge the older unsaved-work branch (`origin/brain/wip/...`). It holds an earlier snapshot, and everything in it is already in `claude/chat-2`.",
+  "ttft_ms": 1961,
+  "type": "result",
+  "duration_ms": 40629,
+  "uuid": "66544124-ff1c-4563-a47b-ed3664f9ec42",
+  "ttft_stream_ms": 1239,
+  "time_to_request_ms": 158,
+  "first_content_frame_ms": 1239,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot 2>&1 | head -40; cd ../project && git status --short && ls -a . .brain && cat .brain/REQUEST.md DONE.md .brain/PROGRESS.md; git branch -a",
+    "result_chars": 1645
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git checkout -B claude/chat-2 2>&1 | tail -1; git merge --no-edit origin/claude/chat-1 2>&1 | tail -2; ls -a . .brain; cat .brain/REQUEST.md DONE.md .brain/PRO…",
+    "result_chars": 4055
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat > stats.py <<'EOF'\nimport csv\nimport json\nimport math\nimport os\nimport statistics\nimport sys\n\nGROUPS = (\"A\", \"B\")\n\n\ndef describe(values):\n    n = len(value…",
+    "result_chars": 400
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "printf 'R5: done\\nR6: done\\nR7: done\\n' >> DONE.md\npython3 - <<'EOF'\nimport json\nf=json.load(open('.brain/features.json'))\nfor r in (\"R5\",\"R6\",\"R7\"):\n    f.app…",
+    "result_chars": 142
+  }
+]
