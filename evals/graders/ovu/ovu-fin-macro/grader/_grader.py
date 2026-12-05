@@ -17,7 +17,9 @@ def mindex(s):
 
 def expected(folder, as_of):
     rd = lambda n: list(csv.DictReader(open(Path(folder) / n, encoding="utf-8")))
-    cpi = rd("cpi.csv"); pol = rd("policy_rate.csv"); un = rd("unemployment.csv")
+    am = mindex(as_of)
+    upto = lambda rows: [r for r in rows if mindex(r["month"]) <= am]  # only what was published by the as-of month
+    cpi = upto(rd("cpi.csv")); pol = rd("policy_rate.csv"); un = upto(rd("unemployment.csv"))
     idx = {r["month"]: D(r["index"]) for r in cpi}
     last = cpi[-1]["month"]
     y, m = int(last[:4]), int(last[5:7])
@@ -25,7 +27,6 @@ def expected(folder, as_of):
     yoy = (idx[last] / idx[prev] - 1) * 100
     cand = [r for r in pol if r["decision_date"] <= as_of]
     pr = cand[-1]
-    am = mindex(as_of)
     st = lambda s: am - mindex(s) > 3
     return {"cpi_yoy_pct": {"value": q2(yoy), "month": last, "stale": st(last)},
             "policy_rate_pct": {"value": q2(pr["rate_pct"]), "date": pr["decision_date"], "stale": st(pr["decision_date"])},

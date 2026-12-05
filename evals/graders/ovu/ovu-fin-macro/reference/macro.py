@@ -19,7 +19,9 @@ def r2(x):
 
 
 def main(as_of):
-    cpi, pol, un = rows("cpi.csv"), rows("policy_rate.csv"), rows("unemployment.csv")
+    cpi = [r for r in rows("cpi.csv") if mi(r["month"]) <= mi(as_of)]
+    un = [r for r in rows("unemployment.csv") if mi(r["month"]) <= mi(as_of)]
+    pol = rows("policy_rate.csv")
     idx = {r["month"]: D(r["index"]) for r in cpi}
     last = cpi[-1]["month"]
     prev = f"{int(last[:4]) - 1:04d}{last[4:]}"
