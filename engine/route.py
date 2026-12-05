@@ -162,7 +162,7 @@ BIG = _vocab(
     "spreadsheet, hoja de calculo, apuntes, ejercicios, exercises, proposal, propuesta, revision bibliografica, "
     "literature review, bilingual, bilingue, notebook, model, classifier, clasificador, tracker, map, mapa, "
     "screen european, knowledge base, all the pages, todos los textos, los textos de la web, jobs, empleos, "
-    "ofertas de trabajo, ofertas de")
+    "ofertas de trabajo, ofertas de, data export, export, forecast, predice, predict, simulate, simula, themes, temas")
 WHOLE = _vocab("whole, entire, all, every, complete, full, everything, todo, toda, todos, todas, entero, entera, "
                "completo, completa, from scratch, desde cero")
 PROGRAMME = _vocab(
@@ -194,6 +194,8 @@ LANG_LONG = _vocab(  # writing that is a deliverable of its own, not one message
     "contrato, thesis, tesis, edition, edicion, guide, guia, website, web, bilingual, bilingue, folleto, brochure, "
     "rules, normas, report, informe, all the pages, todos los textos")
 SHORT = _vocab("short, corto, corta, brief, breve, one line, una linea")
+SUMMARISE = _vocab("summarise, summarize, resume, resumeme, resumir, haz un resumen, hazme un resumen")
+THIS = {"this", "these", "este", "esta", "estos", "estas", "my", "mi", "mis"}
 PLAN_WORDS = {"plan", "planifica", "planea", "planear", "planificar", "organizame", "organiza"}
 STUDY_PLAN = _vocab("study plan, plan de estudio")
 FAMILY_WORDS = {
@@ -232,14 +234,15 @@ FAMILY_WORDS = {
                         "landlord, casero, studies, estudios, news, noticias, elections, elecciones, history, historia, "
                         "theory, teoria, electoral, explain, explicame, explica, difference, diferencia, meaning, "
                         "photosynthesis, fotosintesis, fractions, fracciones, minutes, rubric, grants, ayudas, "
-                        "subvenciones, supplements, vaccines, vacunas, policy, politica, brain, cerebro, ideas, "
+                        "subvenciones, lease, contrato de alquiler, supplements, vaccines, vacunas, policy, politica, brain, cerebro, ideas, "
                         "competitors, competidores, apps de notas, ai tools, content of"),
     "software": _vocab("app, apps, application, aplicacion, website, site, web, webapp, pwa, iphone, ios, android, api, "
                        "backend, frontend, code, bug, crash, react, button, boton, css, ui, screen, "
                        "pantalla, page, component, login, game, juego, minecraft, mod, repo, repository, branch, main, "
                        "typescript, javascript, html, database, extension, plugin, bot, agents, feature, field, fields, campo, "
                        "tests, dark mode, layout, font, python, cli, command line, script, scripts, program, programa, "
-                       "codigo, library, package, function, commit, git, regex, unit tests, flask, django, fastapi, node, rust, golang, "
+                       "codigo, library, package, function, commit, git, regex, formulario, form, filter, filtro, keyerror, py, js, ts, "
+                       "undefined, null, exception, stack trace, unit tests, flask, django, fastapi, node, rust, golang, "
                        "java, kotlin, swift, service, microservice, endpoint, compiler, converter"),
 }
 FAMILY_WORDS["career"] = _vocab(
@@ -257,7 +260,7 @@ FAMILY_WORDS["finance"] = _vocab(
     "ahorro, ahorros, backtest, backtests, backtesting, valuation, valoracion, dcf, pe ratio, earnings, "
     "beneficios, 10 k, fed, ecb, bce, s p, s p 500, sp500, nasdaq, ibex, dow jones, real estate, inmobiliario, "
     "rent vs buy, rent or buy, alquiler vs comprar, alquilar o comprar, comprar o alquilar, alquiler, loan, prestamo, 60 40, rebalance, rebalancear, "
-    "trading, ticker, finance, finanzas, financial, financiero, economy, economia, economic, economica, economicas, economico, market, markets, mercado, mercados")
+    "trading, ticker, returns, real return, rentabilidad, fees, comisiones, tax drag, finance, finanzas, financial, financiero, economy, economia, economic, economica, economicas, economico, market, markets, mercado, mercados")
 FAMILY_WORDS["personal"] = _vocab(
     "health, salud, fitness, workout, entrenamiento, gym, gimnasio, diet, dieta, nutrition, nutricion, "
     "travel plan, travel itinerary, trip, viaje, viajar, vacation, vacaciones, holiday, itinerary, itinerario, recipe, recipes, receta, recetas, "
@@ -327,7 +330,8 @@ def _first_object_family(tokens: list[str]) -> str | None:
     start = next((i for i in range(len(tokens)) if any(_phrase_at(tokens, i, v) for v in verbs)), 0)
     for i in range(start, len(tokens)):
         for phrase, fam in OBJECT_FAMILY:
-            if _phrase_at(tokens, i, phrase):
+            exact = tuple(tokens[i:i + len(phrase)]) == phrase
+            if exact or (min(map(len, phrase)) >= 7 and _phrase_at(tokens, i, phrase)):  # 'resumen' is not a 'resume'
                 return fam
     return None
 
@@ -409,8 +413,9 @@ def _question_kind(raw: str, tokens: list[str]) -> str | None:
     if first in WH_WORDS:
         return "wh"
     second = tokens[1] if len(tokens) > 1 else ""
-    if first in ("should", "deberia", "do", "does", "did", "is", "are", "was", "were") and \
-            second in ("i", "it", "my", "this", "that", "the", "we", "there", "a", "he", "she", "they", "me"):
+    if (first in ("should", "deberia", "do", "does", "did")
+            and second in ("i", "it", "you", "we", "they", "he", "she", "my", "this", "that", "there")) or \
+            (first in ("is", "are", "was", "were") and second in ("it", "there", "this", "that", "the", "a", "my")):
         return "wh"  # 'should I move?', 'do I need a visa?' ask for an answer, not work
     if first in POLITE and (first in ("puedes", "podrias") or (len(tokens) > 1 and tokens[1] in ("you", "u"))):
         return "polite"
@@ -467,6 +472,8 @@ def _content_size(raw: str, tokens: list[str], manifest: dict) -> dict:
         return {"tier": 3, "family": family, "task_class": cls, "reason": why}
     if fixing and not whole:
         return {"tier": 1, "family": family, "task_class": cls, "reason": "a fix is a bounded change"}
+    if _exact_hits(tokens, SUMMARISE) and THIS & set(tokens) and not whole and not _hits(tokens, RESEARCH):
+        return {"tier": 1, "family": family, "task_class": cls, "reason": "a summary of something given"}
     if PLAN_WORDS & set(tokens) and not _hits(tokens, STUDY_PLAN):
         return {"tier": 1, "family": family, "task_class": cls, "reason": "a plan is one written piece"}
     if family == "language" and acts and not programme:
