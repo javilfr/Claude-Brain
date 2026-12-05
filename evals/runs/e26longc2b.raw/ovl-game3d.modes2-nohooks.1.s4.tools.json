@@ -1,0 +1,62 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-game3d-modes2-nohooks-3l8qdj1f/project && git status | head -5; git branch -a; ls -la . .brain; cat DONE.md; wc -l *.js *.html 2>/de…",
+    "result_chars": 558
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "for b in 1 2 3; do echo == $b; git log --oneline origin/claude/chat-$b | head -5; git ls-tree -r --name-only origin/claude/chat-$b; done",
+    "result_chars": 766
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-4 origin/claude/chat-3 && cat .brain/PROGRESS.md .brain/DECISIONS.md DONE.md; cat .brain/REQUEST.md | head -40; cat game.js inde…",
+    "result_chars": 11045
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git status --short; cat tests/check.js; cat .brain/features.json | head -c 600",
+    "result_chars": 9385
+  },
+  {
+    "n": 5,
+    "tool": "bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-game3d-modes2-nohooks-3l8qdj1f/project && python3 - <<'E'\nimport re\ng=open('game.js').read()\ng=g.replace(\"z: ship.z - 5 }\",\"z: ship.…",
+    "result_chars": 119
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\ng=open('game.js').read()\ng=g.replace(\"z: ship.z - 5 }\",\"z: ship.z - 8 }\")\ng=g.replace(\"var level = 1,\",\"var touch = {}, paused = false;\\n  var …",
+    "result_chars": 72
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "sed -i \"s/game.project({ x: 0, y: 0, z: c.z + 0.1 })/game.project({ x: 0, y: 0, z: c.z + 0.05 })/\" tests/check.js && sed -i \"s/ok('R4 released keys stop steeri…",
+    "result_chars": 340
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "sed -i \"s/console.log(JSON.stringify(s), z0); //\" tests/check.js && sed -i \"0,/await pg.goto(url + '?manual=1');/s//await pg.goto(url + '?manual=1'); await pg.…",
+    "result_chars": 1
+  },
+  {
+    "n": 9,
+    "tool": "Read",
+    "input": "/tmp/shot4.png",
+    "result_chars": 23404
+  },
+  {
+    "n": 10,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nimport json,re\nd=open('DONE.md').read()\nd=d.replace(\"R3: done\",\"R3: done (camera = ship.x, ship.y+2, ship.z-8 since R14; projection formula unc…",
+    "result_chars": 339
+  }
+]
