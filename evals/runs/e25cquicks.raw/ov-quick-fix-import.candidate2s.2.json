@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 7041,
+  "stop_reason": "end_turn",
+  "session_id": "19100db4-2cde-43e1-8d5a-a99349e18d78",
+  "total_cost_usd": 0.0534053,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 9824,
+    "cache_read_input_tokens": 75333,
+    "output_tokens": 656,
+    "output_tokens_details": {
+      "thinking_tokens": 65
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9824,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 159,
+        "cache_read_input_tokens": 21460,
+        "cache_creation_input_tokens": 210,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 210
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 656,
+      "cacheReadInputTokens": 75333,
+      "cacheCreationInputTokens": 9824,
+      "webSearchRequests": 0,
+      "costUSD": 0.0534053,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 65,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 9824,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I fixed the import in `words.py` line 1. It said `from collection import Counter`, and the module is `collections`. After the change, `python3 words.py` prints `the`.\n\nThe commit `46f7a09` is on local `main` in the project repo. The push failed with an access-rights error, and `git remote -v` shows no remote configured there. So the fix is committed but not pushed. I committed on `main`, not `claude/chat-1`.\n\nIf you add a remote or give me one, I'll push it.",
+  "ttft_ms": 1448,
+  "type": "result",
+  "duration_ms": 7649,
+  "uuid": "4cee2215-9f42-4560-a2b3-c7ca14b1497a",
+  "ttft_stream_ms": 917,
+  "time_to_request_ms": 187,
+  "first_content_frame_ms": 918,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "echo \"20:12\" > ANSWER.md && cat ANSWER.md",
+    "result_chars": 5
+  }
+]

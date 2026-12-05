@@ -1,0 +1,20 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 words.py 2>&1 | tail -5; head -20 words.py; ls",
+    "result_chars": 530
+  },
+  {
+    "n": 2,
+    "tool": "Edit",
+    "input": "/tmp/brain-whole/bw-ov-quick-fix-import-plain-oq0w06tj/project/words.py",
+    "result_chars": 111
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 words.py",
+    "result_chars": 3
+  }
+]

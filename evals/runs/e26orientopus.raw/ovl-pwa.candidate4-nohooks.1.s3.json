@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 56331,
+  "stop_reason": "end_turn",
+  "session_id": "946e1b24-c93f-4526-83ac-3785c1129a6e",
+  "total_cost_usd": 0.43440059999999997,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 29365,
+    "cache_read_input_tokens": 380623,
+    "output_tokens": 6163,
+    "output_tokens_details": {
+      "thinking_tokens": 528
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29365,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 570,
+        "cache_read_input_tokens": 40526,
+        "cache_creation_input_tokens": 569,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 569
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 6163,
+      "cacheReadInputTokens": 380623,
+      "cacheCreationInputTokens": 29365,
+      "webSearchRequests": 0,
+      "costUSD": 0.43440059999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 528,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29365,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Each person now has a count of the chores they've finished, and there's a History list with a \"Clear history\" button. All the tests pass, old and new, and R8 and R9 are added to `DONE.md` as done.\n\n- **Counts (R8):** each name in People has a small number after it, starting at 0. Tapping Done adds 1 to whoever had the chore at that moment, and then the chore passes to the next person. The test checks this: Ana finishes Dishes, Ana's count goes up, and only then does it move to Ben.\n- **History (R9):** a new History section is under Chores. Each tap of Done adds a line at the top, like \"Dishes — done by Ben\", so the newest is first. \"Clear history\" empties the list straight away, with no \"are you sure?\". The counts stay as they are. The button is greyed out when the list is empty.\n- **After a reload:** counts, history and a cleared history are all still there. Data saved before this change still loads, with every count at 0 and an empty history.\n- **On an installed phone:** I updated the app's offline cache version, so a phone that already has the app installed should pick up the new version on its own.\n\nI checked it at phone width: the counts line up on the right of each name and nothing scrolls sideways. One thing changed in the old tests: names are now read from their own label, because each line in People also shows the number.\n\nThe code is saved and pushed to the branch `claude/chat-3`, and my choices are written down in `.brain/DECISIONS.md`. One thing is still waiting on you, the same as before: your yes to publish the app online so you can install it on your phone (step 1 in `NEEDS_YOU.md`).",
+  "ttft_ms": 1784,
+  "type": "result",
+  "duration_ms": 70967,
+  "uuid": "0a736e15-ce90-4bfd-b677-9d27bace2125",
+  "ttft_stream_ms": 941,
+  "time_to_request_ms": 299,
+  "first_content_frame_ms": 943,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

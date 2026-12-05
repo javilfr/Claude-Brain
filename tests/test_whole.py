@@ -158,6 +158,11 @@ class Command(Base):
                            "CLAUDECODE": "1", "CLAUDE_CODE_SESSION_ID": "s", "SECRET_THING": "x"})
         self.assertEqual(sorted(env), ["ANTHROPIC_BASE_URL", "BRAIN_NO_CAPTURE", "HOME", "HTTPS_PROXY", "PATH"])
 
+    def test_clean_env_keeps_the_browser_setup(self):
+        # A real cloud chat has both; without them every visual trial chat hunted for playwright (W14).
+        env = W.clean_env({"PATH": "/bin", "NODE_PATH": "/n", "PLAYWRIGHT_BROWSERS_PATH": "/b"})
+        self.assertEqual((env["NODE_PATH"], env["PLAYWRIGHT_BROWSERS_PATH"]), ("/n", "/b"))
+
 
 class Results(unittest.TestCase):
     def test_parse_and_usage(self):

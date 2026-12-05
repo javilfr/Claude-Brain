@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 6936,
+  "stop_reason": "end_turn",
+  "session_id": "b204758c-81f9-4330-a139-6b42b39d29a0",
+  "total_cost_usd": 0.0554215,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 9908,
+    "cache_read_input_tokens": 75235,
+    "output_tokens": 825,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9908,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 208,
+        "cache_read_input_tokens": 21490,
+        "cache_creation_input_tokens": 264,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 264
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 825,
+      "cacheReadInputTokens": 75235,
+      "cacheCreationInputTokens": 9908,
+      "webSearchRequests": 0,
+      "costUSD": 0.0554215,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 9908,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I fixed the bug, but the push failed. The commit exists only locally on `claude/chat-1`.\n\nIn `shout.py`, the default `suffix` was `\"?\"`, and I changed it to `\"!\"`, which matches the docstring. The project has no test suite, so I ran `shout('hi')` directly and it returned `HI!`.\n\n`git push -u origin claude/chat-1` failed with an access-rights error (\"make sure you have the correct access rights and the repository exists\"). I only saw the last lines of the output. I haven't investigated the remote or changed any credentials. Fixing that needs you, so tell me if you want me to look into it.",
+  "ttft_ms": 1480,
+  "type": "result",
+  "duration_ms": 7526,
+  "uuid": "d593cf73-580b-44f1-a1a3-f40d9849a9b2",
+  "ttft_stream_ms": 968,
+  "time_to_request_ms": 193,
+  "first_content_frame_ms": 969,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

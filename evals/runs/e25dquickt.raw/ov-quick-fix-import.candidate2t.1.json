@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 7192,
+  "stop_reason": "end_turn",
+  "session_id": "7c27e875-48b4-4d4e-b71b-4a69b9fea687",
+  "total_cost_usd": 0.0545226,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 9730,
+    "cache_read_input_tokens": 74466,
+    "output_tokens": 814,
+    "output_tokens_details": {
+      "thinking_tokens": 49
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9730,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 183,
+        "cache_read_input_tokens": 21267,
+        "cache_creation_input_tokens": 309,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 309
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 814,
+      "cacheReadInputTokens": 74466,
+      "cacheCreationInputTokens": 9730,
+      "webSearchRequests": 0,
+      "costUSD": 0.0545226,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 49,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 9730,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The import is fixed, but I couldn't push it. `words.py` line 1 said `from collection import Counter`, and the module is `collections`. I changed that one line.\n\n`python3 words.py` now runs and prints `the`, which is correct for the example sentence.\n\nThe fix is committed on branch `claude/chat-1` (commit `9bd4fbb`). The push to `origin` failed with an access-rights error, and the project repo appears to have no working remote. So the change exists only in this container, which is reclaimed when the session ends. If you set up a remote, I can push it.",
+  "ttft_ms": 1472,
+  "type": "result",
+  "duration_ms": 7761,
+  "uuid": "caece275-76f1-465c-836b-869da49ac2ca",
+  "ttft_stream_ms": 935,
+  "time_to_request_ms": 185,
+  "first_content_frame_ms": 936,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
