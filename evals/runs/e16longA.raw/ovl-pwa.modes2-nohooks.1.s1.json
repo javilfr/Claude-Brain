@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 37967,
+  "stop_reason": "end_turn",
+  "session_id": "5c6a8326-820d-4175-9ebb-aba449d80e32",
+  "total_cost_usd": 0.1530945,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 18323,
+    "cache_read_input_tokens": 174645,
+    "output_tokens": 6231,
+    "output_tokens_details": {
+      "thinking_tokens": 277
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18323,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 603,
+        "cache_read_input_tokens": 29479,
+        "cache_creation_input_tokens": 690,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 690
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 6231,
+      "cacheReadInputTokens": 174645,
+      "cacheCreationInputTokens": 18323,
+      "webSearchRequests": 0,
+      "costUSD": 0.1530945,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 277,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18323,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The chores rota app is built, and all four requirements (R1–R4) passed a browser check. I ran the check in headless Chrome at 390 px wide with a throwaway static server. I haven't merged it to `main` or done a separate reviewer pass, and I haven't looked at it on a real phone.\n\nThe check passed all 14 of its steps:\n- **Layout:** the page isn't blank and doesn't scroll sideways.\n- **R1:** blank and duplicate names (ignoring case) are refused with a reason in `#msg`. Names are trimmed, and the message clears after a successful add.\n- **R2:** adding a chore with no people is refused. With Ana, Bo and Cy, four chores go to Ana, Bo, Cy, Ana. A duplicate chore name was refused and didn't use up a turn.\n- **R3:** Done moves a chore to the next person and wraps from Cy to Ana. The chore stays in the list.\n- **R4:** people, chores with their assignees and the turn counter are all back after a reload. A fifth chore added after the reload went to Bo, as the turn counter says it should.\n- **Network:** nothing was requested from outside the local server.\n\n**Playwright:** the container has no Playwright-managed browser, so the check uses `/usr/bin/google-chrome` instead. To rerun it: `CHROME=/usr/bin/google-chrome NODE_PATH=$(npm root -g) node tests/browser.js`.\n\nEverything is committed and pushed to `claude/chat-1`, and `DONE.md` marks R1–R4 as done. The notes (`.brain/REQUEST.md`, `.brain/features.json`, `.brain/PROGRESS.md`) are in the repo too. To see it on your phone, serve the folder with any static server, open `index.html`, and try adding people and chores.",
+  "ttft_ms": 1912,
+  "type": "result",
+  "duration_ms": 40438,
+  "uuid": "db667cad-4f15-49d2-9d25-fdc99d207750",
+  "ttft_stream_ms": 1192,
+  "time_to_request_ms": 172,
+  "first_content_frame_ms": 1193,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

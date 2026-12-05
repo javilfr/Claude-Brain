@@ -1,0 +1,108 @@
+{
+  "duration_api_ms": 112316,
+  "stop_reason": "end_turn",
+  "session_id": "4d2e5a7a-2ee2-461a-9cbf-1b6bfb3a5cef",
+  "total_cost_usd": 0.6020414000000001,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 2132,
+    "cache_read_input_tokens": 72727,
+    "output_tokens": 911,
+    "output_tokens_details": {
+      "thinking_tokens": 32
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2132,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 609,
+        "cache_read_input_tokens": 37218,
+        "cache_creation_input_tokens": 423,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 423
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 40,
+      "outputTokens": 12410,
+      "cacheReadInputTokens": 464967,
+      "cacheCreationInputTokens": 36591,
+      "webSearchRequests": 0,
+      "costUSD": 0.6020414000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 750,
+      "cacheCreationEphemeral5mInputTokens": 10680,
+      "cacheCreationEphemeral1hInputTokens": 25911,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx9ydvm8-5718cc9b"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 1,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've built the chores rota app and all four requirements work. I tested each one in a real browser at phone width (390 px), and `DONE.md` shows R1–R4 as done.\n\n**What's in the project:**\n- `index.html`, `app.js` and `style.css`: plain code, no libraries, nothing loaded from the network, and all links are relative.\n- `tests/gate.js` is the browser test. It loads the app from a subfolder, which shows the relative links work. It then:\n  - adds people and checks that blank names and repeats in any letter case are refused with a message;\n  - checks the message clears after a good add;\n  - checks chores are handed out in turn (Ana, Ben, Cleo, then Ana again), and that a refused chore doesn't use up a turn;\n  - taps \"Done\" and checks the chore moves to the next person, wrapping round after the last;\n  - reloads and checks that people, who has each chore and the turn count are all still there.\n\n  It also checks the page isn't blank and doesn't scroll sideways. All 26 checks passed. I also had a separate reviewer compare the code against your request, and it found nothing missing.\n- Notes for the next chat are in `.brain/`: your request word for word, the progress log, and the choices I made in `DECISIONS.md`. For example, repeated chore names are also checked ignoring letter case, and Enter in a box also adds.\n\n**Where it is:** everything is committed and pushed to the branch `claude/chat-1`. It is **not on `main` yet**, because I'm not allowed to push there without your OK. Reply \"merge it\" and I'll put it on `main`.\n\n**On your phone:** open `index.html` from the static server and add three names, then a few chores. Each chore should show a blue pill with a name, rotating through your people. Tap the green \"Done\" button and the pill moves to the next person. Reload the page and everything should still be there.",
+  "ttft_ms": 1500,
+  "type": "result",
+  "duration_ms": 10202,
+  "uuid": "0708839a-ff82-42d8-834e-e1fae9f934a3",
+  "ttft_stream_ms": 884,
+  "time_to_request_ms": 43,
+  "first_content_frame_ms": 884,
+  "queued_turn_count": 0,
+  "result_index": 1
+}

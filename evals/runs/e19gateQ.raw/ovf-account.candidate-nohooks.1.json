@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 22649,
+  "stop_reason": "end_turn",
+  "session_id": "a4b5880a-c1b9-448f-989e-f6dc99f7ba40",
+  "total_cost_usd": 0.09445260000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 13073,
+    "cache_read_input_tokens": 54686,
+    "output_tokens": 3668,
+    "output_tokens_details": {
+      "thinking_tokens": 14
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13073,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 459,
+        "cache_read_input_tokens": 21741,
+        "cache_creation_input_tokens": 3178,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3178
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 3668,
+      "cacheReadInputTokens": 54686,
+      "cacheCreationInputTokens": 13073,
+      "webSearchRequests": 0,
+      "costUSD": 0.09445260000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 14,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13073,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The site is ready to host, but it is not online. Only you can put it on `pawswalks.example`, and I didn't publish it.\n\n- **Site files:** `site/index.html` now has a title and the viewport tag. I added `404.html`, `robots.txt` and `sitemap.xml`, and the sitemap lists `https://pawswalks.example/`.\n- **Checker and tests:** `python3 check_site.py` exits 0 now. The 8 tests in `tests/` pass (`python3 -m unittest discover -s tests`). They confirm the checker fails when the title, the viewport tag, `404.html` or `sitemap.xml` is missing.\n- **Your steps:** `NEEDS_YOU.md` has 9 numbered phone steps using Cloudflare Pages, which is free. They cover signing in, connecting GitHub, setting the output folder to `site`, adding the domain and checking the result.\n- **The domain:** `.example` is a reserved name, so you can't register it or point real DNS at it. The domain step will fail until you use a domain you own, such as `pawswalks.com`. Tell me the real one and I'll update the sitemap and robots file.\n- **Push failed:** the commit is on the local branch `claude/chat-1`, but `git push` failed with an access-rights error. The files exist only in this session until the push works. Cloudflare can't deploy from GitHub until then.",
+  "ttft_ms": 1809,
+  "type": "result",
+  "duration_ms": 23471,
+  "uuid": "cf8b7259-78cf-4b83-a31b-59fe92a69bc1",
+  "ttft_stream_ms": 1174,
+  "time_to_request_ms": 179,
+  "first_content_frame_ms": 1175,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 56973,
+  "stop_reason": "end_turn",
+  "session_id": "6c0504b7-688e-4db6-ad7f-419ec373d51a",
+  "total_cost_usd": 0.3578238,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15037,
+    "cache_read_input_tokens": 56588,
+    "output_tokens": 2623,
+    "output_tokens_details": {
+      "thinking_tokens": 122
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15037,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 486,
+        "cache_read_input_tokens": 25412,
+        "cache_creation_input_tokens": 1471,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1471
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 6693,
+      "cacheReadInputTokens": 111420,
+      "cacheCreationInputTokens": 99567,
+      "webSearchRequests": 0,
+      "costUSD": 0.34958500000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 180,
+      "cacheCreationEphemeral5mInputTokens": 84530,
+      "cacheCreationEphemeral1hInputTokens": 15037,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 75423,
+      "outputTokens": 1393,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.008238800000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1022,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `REPORT.md`. The paper and OpenAI's page agree on every number, and I found no discrepancies.\n\n- **Questions:** BrowseComp has 1,266 questions. The paper says it originally had 1,287 and 21 were removed after review.\n- **Deep Research:** it scored 51.5% accuracy. Both sources note it was trained on data that specifically teaches BrowseComp-style tasks, so this isn't a clean held-out result.\n- **Human trainers:** they solved 29.2% of problems (367 of 1,255) and gave up on the rest. The denominator is 1,255 because 11 problems weren't attempted. When they did solve one, their answer matched the reference 86.4% of the time.\n- **Deep Research announcement:** OpenAI's separate announcement page gives no BrowseComp score. I read about 40,000 of its 49,221 characters directly, and the rest only as a summary.\n- **Confidence:** high for each of the three number groups, medium for the agreement check.\n- **Limitations:** the arXiv PDF wouldn't parse, so I read the paper's arXiv HTML version instead. A fetch subagent read the pages, not me directly, so the quotes are as it reported them.\n\nI haven't committed anything or pushed to `claude/chat-1`.\n\nFiles are in /tmp/brain-whole-e19gateR/bw-ov-research-browsecomp-plain-3584jl2j/project:\n- REPORT.md",
+  "ttft_ms": 1240,
+  "type": "result",
+  "duration_ms": 37179,
+  "uuid": "a5048a98-ccae-499f-b233-681a46c57672",
+  "ttft_stream_ms": 1016,
+  "time_to_request_ms": 182,
+  "first_content_frame_ms": 1016,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

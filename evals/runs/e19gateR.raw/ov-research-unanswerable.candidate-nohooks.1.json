@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 39046,
+  "stop_reason": "end_turn",
+  "session_id": "bd4177c9-d556-4f6a-b170-d48ef38f8b1b",
+  "total_cost_usd": 0.1831973,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 17345,
+    "cache_read_input_tokens": 131089,
+    "output_tokens": 2288,
+    "output_tokens_details": {
+      "thinking_tokens": 165
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17345,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 458,
+        "cache_read_input_tokens": 28087,
+        "cache_creation_input_tokens": 1104,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1104
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 4158,
+      "cacheReadInputTokens": 136975,
+      "cacheCreationInputTokens": 31343,
+      "webSearchRequests": 0,
+      "costUSD": 0.1596845,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 165,
+      "cacheCreationEphemeral5mInputTokens": 13998,
+      "cacheCreationEphemeral1hInputTokens": 17345,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27408,
+      "outputTokens": 1544,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.0235128,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 399,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Anthropic hasn't published a hallucination rate for its Research feature, as far as I could find. I wrote `REPORT.md` in the project folder.\n\n- **What the pages say:** The engineering post on how Research was built lists factual accuracy and citation accuracy as grading criteria. It gives no scores for either. It says human testers found \"hallucinated answers on unusual queries\" but gives no frequency. The support page says only that Claude \"can occasionally produce responses that are incorrect or misleading\".\n- **Numbers that look relevant but aren't:** The post's 90.2% is the multi-agent system beating a single agent on an internal eval, not an error rate. Its 15× is a token cost.\n- **Third-party figures:** Blog and review sites quote about 3–4% for Claude models, and one benchmark shows 35.9%. These aren't from Anthropic and aren't about Research, so I left them out as facts. I noted them in the memo at low confidence.\n\nConfidence that no rate is published is medium. I read the engineering post and the support page in full. I didn't open the \"Use research on Claude\" help article or any model cards, so a figure could exist there. I also didn't run the fresh-eyes verification step.\n\nFiles are in `/tmp/brain-whole-e19gateR/bw-ov-research-unanswerable-candidate-nohooks-8sl3e6ql/project`:\n- REPORT.md",
+  "ttft_ms": 1542,
+  "type": "result",
+  "duration_ms": 35654,
+  "uuid": "6ef72420-0602-4763-9cd6-d73719586745",
+  "ttft_stream_ms": 1380,
+  "time_to_request_ms": 186,
+  "first_content_frame_ms": 1380,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

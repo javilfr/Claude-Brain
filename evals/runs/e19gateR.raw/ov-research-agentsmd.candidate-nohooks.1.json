@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 70036,
+  "stop_reason": "end_turn",
+  "session_id": "2007c9f2-9abb-4486-9834-843c6eed1686",
+  "total_cost_usd": 0.2894819,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 16102,
+    "cache_read_input_tokens": 80680,
+    "output_tokens": 2756,
+    "output_tokens_details": {
+      "thinking_tokens": 190
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16102,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 525,
+        "cache_read_input_tokens": 26084,
+        "cache_creation_input_tokens": 1864,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1864
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 6593,
+      "cacheReadInputTokens": 124070,
+      "cacheCreationInputTokens": 69527,
+      "webSearchRequests": 0,
+      "costUSD": 0.2763355,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 370,
+      "cacheCreationEphemeral5mInputTokens": 53425,
+      "cacheCreationEphemeral1hInputTokens": 16102,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 100794,
+      "outputTokens": 6134,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.013146400000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4836,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Context files did not generally improve task success, and they raised inference cost by over 20% on average. The paper's abstract says so directly.\n\n- **Success:** Context files did not significantly change the success rate. LLM-generated files lowered the average resolution rate by 0.5% on SWE-bench Lite and by 2% on the authors' CTXbench. Developer-written files beat LLM-generated ones by about 7%. But none-vs-developer was not significant (p=0.21).\n- **Cost:** The abstract gives \"over 20% on average\". In the paper's Table 2, for example, Sonnet-4.5 on SWE-bench went from $1.30 to $1.51 per task, and GPT-5.2 went from $0.32 to $0.43.\n- **What the files are good for:** The abstract says the instructions in them are followed, and they help for non-standard coding practices. Repository overviews are \"not helpful\".\n\nThe paper is \"Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?\" (arXiv 2602.11988). Every number is from v3 of the paper (29 Sep 2026), and I did not compare it with v1 or v2. I could not read the PDF, so the table values came from the HTML version of v3. The figures from the later part of that HTML reached me only as a model-generated summary, which contradicted itself on the developer-file cost numbers. I left those out. The per-model success rates in Figure 3 were unreadable, so they aren't in the memo. A second reader did not check the claims.\n\nThe memo is at `project/REPORT.md` (in the project folder).",
+  "ttft_ms": 1332,
+  "type": "result",
+  "duration_ms": 71253,
+  "uuid": "936d91a1-fecb-4660-a1b3-5431fc0b86aa",
+  "ttft_stream_ms": 885,
+  "time_to_request_ms": 167,
+  "first_content_frame_ms": 886,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

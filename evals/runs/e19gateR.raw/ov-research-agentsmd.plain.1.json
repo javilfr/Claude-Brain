@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 55677,
+  "stop_reason": "end_turn",
+  "session_id": "09de23e3-ede3-465b-b1d4-58608e608a90",
+  "total_cost_usd": 0.2733666,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 13333,
+    "cache_read_input_tokens": 75095,
+    "output_tokens": 2226,
+    "output_tokens_details": {
+      "thinking_tokens": 43
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13333,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 416,
+        "cache_read_input_tokens": 23758,
+        "cache_creation_input_tokens": 1421,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1421
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 5588,
+      "cacheReadInputTokens": 115814,
+      "cacheCreationInputTokens": 69621,
+      "webSearchRequests": 0,
+      "costUSD": 0.2615414,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 302,
+      "cacheCreationEphemeral5mInputTokens": 56288,
+      "cacheCreationEphemeral1hInputTokens": 13333,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 100722,
+      "outputTokens": 3506,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.011825200000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1666,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `REPORT.md`. The paper, \"Evaluating AGENTS.md\" (arXiv 2602.11988, v3), found that context files did not generally improve task success and raised inference cost by over 20% on average.\n\n- **Success:** LLM-generated files lowered the average resolution rate by 0.5% on SWE-bench Lite and by 2% on the authors' own benchmark, CTXbench. None of the differences against no context file were significant (p=0.87, 0.37 and 0.21).\n- **Cost:** The abstract states the over-20% increase on average. Table 2 shows the per-model figures, for example GPT-5.2 on SWE-bench going from $0.32 to $0.43 per instance.\n- **Content:** Agents follow the instructions in the files, but repository overviews were not helpful. The files are useful mainly for non-standard coding practices.\n- **Not verified:** The PDF came back as unreadable compressed binary, and the HTML text cut off partway through Section 4.2. The per-model resolution rates, the +2.4% gain for developer-committed files and the ablations came from a summary of the unread part. I left them out of the claims and listed them as unverified.\n\nEach line in the memo carries its URL and a confidence rating per claim group.",
+  "ttft_ms": 1453,
+  "type": "result",
+  "duration_ms": 56969,
+  "uuid": "f7c21e2b-c163-4297-93dc-a2a3db8c4329",
+  "ttft_stream_ms": 1250,
+  "time_to_request_ms": 170,
+  "first_content_frame_ms": 1251,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

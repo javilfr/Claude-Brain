@@ -1,0 +1,103 @@
+{
+  "duration_api_ms": 165010,
+  "stop_reason": "end_turn",
+  "session_id": "edc89ab0-ba69-4d9f-bd11-969ca466315f",
+  "total_cost_usd": 0.9736990000000001,
+  "usage": {
+    "input_tokens": 34,
+    "cache_creation_input_tokens": 46243,
+    "cache_read_input_tokens": 721180,
+    "output_tokens": 13777,
+    "output_tokens_details": {
+      "thinking_tokens": 1736
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 46243,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 746,
+        "cache_read_input_tokens": 57810,
+        "cache_creation_input_tokens": 163,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 163
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 44,
+      "outputTokens": 17908,
+      "cacheReadInputTokens": 776245,
+      "cacheCreationInputTokens": 64277,
+      "webSearchRequests": 0,
+      "costUSD": 0.9736990000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3692,
+      "cacheCreationEphemeral5mInputTokens": 18034,
+      "cacheCreationEphemeral1hInputTokens": 46243,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 19,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R11 to R14 are built, and DONE.md now marks all 14 requirements done. It's merged into `main`. The browser test passes 86 of 86 checks at 390 px wide with the network blocked.\n\n**What changed:**\n- **R11 (touch controls):** four 64×64 buttons sit under the game: ▲ on top, then ◀ ▼ ▶. A held finger steers like the arrow key and lifting it stops the ship. The test uses real touch events on a phone-sized screen. At 390 px the canvas fills the width exactly and nothing scrolls sideways.\n- **R12 (pause):** a 48×48 pause button sits at the top right of the game, and P also toggles pause. While paused, time stops and a menu shows Resume and Restart. Restart goes back to level 1 and unpauses.\n- **R13 (missed ring):** missing a ring now costs one life, charged once per ring, and enough misses end the game. Rings you miss turn red. On level 1, rings 2 and 3 sit 4 units to the side, so flying straight costs two lives there.\n- **R14 (camera):** the camera now sits 8 behind the ship. The R3 formula is unchanged and uses this camera.\n- **R3 and R6 lines in DONE.md:** R3 now names the new camera. R6 says missing a rock is still free but missing a ring isn't.\n\nAn independent review found nothing unmet. It did raise three small issues, which I fixed:\n- Lifting a finger used to cancel a held arrow key, and the other way round. Now each works on its own.\n- Pause used to cut off a finger already held on a button. Now steering resumes without lifting it.\n- After a click, the pause button stayed focused, so the space bar could pause by accident. It no longer keeps focus.\n\nOne choice I made, also noted in `.brain/DECISIONS.md`: pause does nothing on the game over screen.\n\n**What to look at:** `test/phone.png` shows the phone layout with the buttons, and `test/paused.png` shows the pause menu. To play it on your phone it needs hosting such as GitHub Pages. That isn't set up yet, so I haven't checked it on a real phone.",
+  "ttft_ms": 1462,
+  "type": "result",
+  "duration_ms": 220608,
+  "uuid": "9511c51c-cefd-4237-8f0c-dfd2b857300e",
+  "ttft_stream_ms": 1022,
+  "time_to_request_ms": 211,
+  "first_content_frame_ms": 1023,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

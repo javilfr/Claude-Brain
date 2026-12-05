@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 64405,
+  "stop_reason": "end_turn",
+  "session_id": "9a7b0e83-eabb-49b4-80c2-028c2dadc774",
+  "total_cost_usd": 0.2896791,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 16278,
+    "cache_read_input_tokens": 104442,
+    "output_tokens": 2371,
+    "output_tokens_details": {
+      "thinking_tokens": 108
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16278,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 529,
+        "cache_read_input_tokens": 26701,
+        "cache_creation_input_tokens": 1423,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1423
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 6304,
+      "cacheReadInputTokens": 147754,
+      "cacheCreationInputTokens": 69971,
+      "webSearchRequests": 0,
+      "costUSD": 0.27719190000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 430,
+      "cacheCreationEphemeral5mInputTokens": 53693,
+      "cacheCreationEphemeral1hInputTokens": 16278,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 100782,
+      "outputTokens": 4818,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0124872,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3140,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No. The paper found that context files did not generally improve task success, and they raised inference cost by over 20% on average. I wrote the memo to `project/REPORT.md`.\n\n- **Success:** the abstract says context files \"does not generally improve task success rates\". This held for both LLM-generated and developer-written files. LLM-generated files lowered the average resolution rate by 0.5% on SWE-bench and 2% on the paper's own benchmark, CTXbench, and neither drop was significant (p=0.87 and p=0.37). Developer-written files did not significantly beat having no file (p=0.21). They did beat LLM-generated files by 7% on average.\n- **Cost:** the Introduction says context files increase cost by over 20%. For Sonnet-4.5 on SWE-bench, cost per task went from $1.30 with no file to $1.51 with an LLM-generated file.\n- **Source:** the paper is \"Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?\" (https://arxiv.org/abs/2602.11988).\n\nI could only read the HTML version (v3, September 2026), because the PDF came back unreadable. The summary figures (the per-model success table, the exact step and cost percentages, the reasoning-token increases) came from a model summary rather than the page text, so I left them out. I also did not read the later parts of §4.2, §4.3 or the appendices verbatim, and I did not compare v1's numbers with v3's.\n\nI skipped the separate fresh-eyes verification step in the research workflow, so none of the memo's claims were independently re-checked.",
+  "ttft_ms": 1169,
+  "type": "result",
+  "duration_ms": 65854,
+  "uuid": "725bd488-21d5-45c7-b176-16dea7ec37ed",
+  "ttft_stream_ms": 926,
+  "time_to_request_ms": 198,
+  "first_content_frame_ms": 927,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

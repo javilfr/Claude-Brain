@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 20318,
+  "stop_reason": "end_turn",
+  "session_id": "bee4bfbe-dd36-403b-80d8-42a062c6386d",
+  "total_cost_usd": 0.0800041,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 10737,
+    "cache_read_input_tokens": 50841,
+    "output_tokens": 3196,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10737,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 416,
+        "cache_read_input_tokens": 19611,
+        "cache_creation_input_tokens": 2972,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2972
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 3196,
+      "cacheReadInputTokens": 50841,
+      "cacheCreationInputTokens": 10737,
+      "webSearchRequests": 0,
+      "costUSD": 0.0800041,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10737,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The page is built and committed on `claude/chat-1`, but I couldn't push it. The push failed with an access-rights error, so the work exists only in this container for now. I also haven't opened the page in a browser, so the 390 px no-sideways-scroll check is untested.\n\n**`index.html`** is one self-contained file with all CSS and JavaScript inside it. It has the viewport meta tag and loads nothing from the network.\n- **Layout:** single column with large touch-friendly inputs, and sideways scrolling is turned off.\n- **Adding an entry:** the form takes the kid's name (text), what it's for (text) and the amount (number). When you press Add, the new entry shows in the list straight away.\n- **Totals:** a total per kid plus an overall total, counting only unpaid entries.\n- **Paid and delete:** each entry has a Paid button that you can undo, and a ✕ button that deletes it.\n- **Storage:** entries are saved in the phone browser, on that device only.\n\n**`DECISIONS.md`** lists the guesses I made, one per line. These include amounts in dollars, kid names typed as free text, newest entries first, and delete with no confirmation.\n\nTo get it pushed, fix the remote's access and run `git push -u origin claude/chat-1`.",
+  "ttft_ms": 1565,
+  "type": "result",
+  "duration_ms": 20736,
+  "uuid": "fedbd296-3e83-4652-98f9-4b472add897f",
+  "ttft_stream_ms": 1196,
+  "time_to_request_ms": 199,
+  "first_content_frame_ms": 1197,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

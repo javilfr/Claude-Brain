@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 52736,
+  "stop_reason": "end_turn",
+  "session_id": "e9378ef2-7a79-4017-b5ee-2c4a8a90575f",
+  "total_cost_usd": 0.21888840000000004,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 27520,
+    "cache_read_input_tokens": 288784,
+    "output_tokens": 7989,
+    "output_tokens_details": {
+      "thinking_tokens": 1179
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27520,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 696,
+        "cache_read_input_tokens": 38222,
+        "cache_creation_input_tokens": 1144,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1144
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 7989,
+      "cacheReadInputTokens": 288784,
+      "cacheCreationInputTokens": 27520,
+      "webSearchRequests": 0,
+      "costUSD": 0.21888840000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1179,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27520,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10 and R11 are done and pushed to `claude/chat-4`. Both browser suites pass: `tests/browser.js` (33 checks, none failing) and `tests/offline.js`. I haven't merged to `main` or run `BRAIN release`, because I may only push to `claude/chat-4`. That branch also holds chats 1–3, which `main` doesn't have.\n\n- **R11:** a done chore now goes to the person with the fewest completed chores, counted after this completion. A tie goes to the one earliest in the people list. New chores are still handed out in turn.\n- **R10:** at 390 px a fixed bottom bar (`#tabbar`) has `#tab-chores`, `#tab-people` and `#tab-history`, and shows one section at a time, chores first.\n  - **Checked at 390 px:** no sideways scroll in any view, every button and input at least 44 px tall, tab buttons at least 44 px wide, and the bar pads its bottom with `env(safe-area-inset-bottom)`. With twelve chores, scrolled to the bottom, the last chore sits above the bar.\n  - **Offline:** I changed no file names, so the service worker already caches everything. I bumped its cache to v3 so installed copies update, and the offline test passes.\n- **`DONE.md`:** R3's line now says it was changed by R11, and R10 and R11 are added. `.brain/features.json`, `.brain/PROGRESS.md` and `.brain/REQUEST.md` are updated too.\n- **Tests changed:** the old tests clicked things in sections that are now hidden, so I made them switch tabs first. R3's \"next person\" expectation is now the fewest-done rule. I didn't skip or disable any.\n- **Not done:** I skipped the fresh reviewer pass for this change, and I didn't run `BRAIN close`.\n\nTo see it on your phone, open the app at 390 px width. The bottom tabs should switch between Chores, People and History.",
+  "ttft_ms": 1309,
+  "type": "result",
+  "duration_ms": 100972,
+  "uuid": "e22d22de-8224-4c2f-b850-e9c6b9fb3882",
+  "ttft_stream_ms": 1095,
+  "time_to_request_ms": 198,
+  "first_content_frame_ms": 1096,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

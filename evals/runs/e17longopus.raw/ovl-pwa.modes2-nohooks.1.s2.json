@@ -1,0 +1,103 @@
+{
+  "duration_api_ms": 211757,
+  "stop_reason": "end_turn",
+  "session_id": "56b60303-135d-4797-af8a-cd55d4e13844",
+  "total_cost_usd": 1.0028962,
+  "usage": {
+    "input_tokens": 36,
+    "cache_creation_input_tokens": 41021,
+    "cache_read_input_tokens": 643045,
+    "output_tokens": 18077,
+    "output_tokens_details": {
+      "thinking_tokens": 2849
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 41021,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1000,
+        "cache_read_input_tokens": 51572,
+        "cache_creation_input_tokens": 1179,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1179
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 46,
+      "outputTokens": 22787,
+      "cacheReadInputTokens": 693346,
+      "cacheCreationInputTokens": 57048,
+      "webSearchRequests": 0,
+      "costUSD": 1.0028962,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5126,
+      "cacheCreationEphemeral5mInputTokens": 16027,
+      "cacheCreationEphemeral1hInputTokens": 41021,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 19,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The chores rota is now an installable app that works offline. R5, R6 and R7 all pass a browser test, and `DONE.md` now reads R1–R7: done.\n\n**What I added**\n- **App identity (R5):** a `manifest.json` with name \"Chores rota\", short name \"Chores\" and a blue colour (`#2f6feb`) that matches the theme-color tag in `index.html`. It starts at `./index.html`, opens as a standalone app, and has two real PNG icons (192×192 and 512×512) in `icons/`: blue with a white tick. The viewport tag now includes `viewport-fit=cover`, and the page keeps clear of the phone's notch.\n- **Service worker (R6):** `sw.js` is registered by the page. It controls the page after one reload and serves the app's files from its cache. The cache name carries a version (`v1`), and when a new version activates it deletes the older caches.\n- **Offline (R7):** after one visit online, the app runs with the network off.\n\n**Evidence**\n- A new test, `tests/pwa.js`, passed 40 of 40 checks, twice. The earlier R1–R4 test still passes.\n- For the offline part, the test actually shuts the web server down as well as switching the browser offline. After a reload, the people and chores were still there, adding \"Hoover\" and tapping done both worked, and the page, manifest, icons, script and styles all loaded from the cache. No request went to any other host.\n- To prove the old-cache cleanup, the test serves a new version of `sw.js` and checks that the old cache is gone. When I deliberately broke the cleanup, the test failed, so it really checks this.\n\n**Review**\nA separate reviewer agent found nothing missing from R5–R7. It did flag three weak spots for later deployments, which I fixed:\n- Each folder now has its own cache, so two copies of the app on the same server can't delete each other's.\n- New versions fetch fresh files instead of possibly reusing the browser's stored copies.\n- The app still installs on servers that don't open `index.html` for the bare folder address.\n\n**One rule for later changes:** whenever any app file changes, the version in `sw.js` must go up (`v1` → `v2`). Otherwise phones keep the old version.\n\n**What only you can do** (step by step in `NEEDS_YOU.md`):\n1. **Merge into `main`.** Everything is pushed to the `claude/chat-2` branch, which also contains the earlier chat's work. I'm only allowed to push to that branch, so `main` is untouched.\n2. **Install it on your phone.** That needs the folder served over https. Then on Android it's Chrome ⋮ → \"Install app\"; on iPhone it's Safari Share → \"Add to Home Screen\". Open it once online, then try airplane mode: you should see your people and chores, and adding a chore and tapping done should still work.\n\nI haven't tested on a real phone yet; the tests ran in Chromium at phone width (390 px).",
+  "ttft_ms": 1919,
+  "type": "result",
+  "duration_ms": 290536,
+  "uuid": "14715291-fcb2-449e-84af-47e09979974e",
+  "ttft_stream_ms": 1452,
+  "time_to_request_ms": 206,
+  "first_content_frame_ms": 1452,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

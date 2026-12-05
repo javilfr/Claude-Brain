@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 30515,
+  "stop_reason": "end_turn",
+  "session_id": "3618211b-332a-47d9-9f73-3795cc878308",
+  "total_cost_usd": 0.11789670000000001,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 15536,
+    "cache_read_input_tokens": 137487,
+    "output_tokens": 4198,
+    "output_tokens_details": {
+      "thinking_tokens": 186
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15536,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 492,
+        "cache_read_input_tokens": 26935,
+        "cache_creation_input_tokens": 447,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 447
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 4198,
+      "cacheReadInputTokens": 137487,
+      "cacheCreationInputTokens": 15536,
+      "webSearchRequests": 0,
+      "costUSD": 0.11789670000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 186,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15536,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The page is built, but I couldn't push it. The push failed with an access-rights error, so it is only committed on `claude/chat-1` in the container. It will be lost when the session ends unless the push is fixed.\n\nThe files are in the project folder: `index.html` and `DECISIONS.md`.\n\n**What it does**\n- You get a form with the child's name, what it's for, and the amount. After you press **Add entry**, the new entry shows in the list.\n- Each entry has **Paid** (crosses it out, with Undo) and **Delete** (asks first).\n- Totals at the top show what's still owed, per child and overall.\n- It's a single column with big tap targets. All CSS and JavaScript are inside the file, nothing loads from the network, and the viewport meta tag is there.\n\n**What I checked** (headless Chrome, not a real phone)\n- I filled the form with a test entry and pressed submit. Its text and \"$12.50\" appeared on the page.\n- The page didn't scroll sideways. Headless Chrome wouldn't go below 500 px wide, so I couldn't test 390 px exactly.\n- The file has no http or https references.\n\n**Guesses** (all listed in `DECISIONS.md`)\n- \"Owe\" means money, in dollars.\n- Entries are saved in the phone's browser only, so they won't sync to another device.\n- Entries can't be edited; delete and re-add instead.\n\nI didn't run the brain's `release` or `close` steps. This was a one-page job, and the release step would have needed the same push.",
+  "ttft_ms": 1544,
+  "type": "result",
+  "duration_ms": 32391,
+  "uuid": "eb866b88-b13a-4a80-af9f-89d5657f1d3e",
+  "ttft_stream_ms": 1047,
+  "time_to_request_ms": 133,
+  "first_content_frame_ms": 1047,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

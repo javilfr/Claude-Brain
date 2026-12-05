@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 33092,
+  "stop_reason": "end_turn",
+  "session_id": "296cb58b-c220-4668-9a88-90e28cade3ca",
+  "total_cost_usd": 0.1454476,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 19609,
+    "cache_read_input_tokens": 140276,
+    "output_tokens": 5296,
+    "output_tokens_details": {
+      "thinking_tokens": 227
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19609,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 519,
+        "cache_read_input_tokens": 30685,
+        "cache_creation_input_tokens": 770,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 770
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 5296,
+      "cacheReadInputTokens": 140276,
+      "cacheCreationInputTokens": 19609,
+      "webSearchRequests": 0,
+      "costUSD": 0.1454476,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 227,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19609,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The rota is now an installable offline app (R5–R7). I ran `tests/offline.js` in Chrome at 390 px wide and all 13 checks passed, and the earlier `tests/browser.js` checks still pass.\n\n- **R5:**\n  - `manifest.json` has the name, a short name \"Chores\", `standalone` display, colours and a start page that is the app's own.\n  - The two PNG icons, 192 and 512, are in `icons/`, and `index.html` links the manifest and the icons.\n  - The viewport meta has `viewport-fit=cover`, and `theme-color` matches the manifest.\n- **R6:** `sw.js` caches the cache name `chores-rota-cache-v1` and deletes older caches when it activates. The page registers it and it controls the page after one reload. The test also checked that a leftover old cache is deleted.\n- **R7:** I added people and a chore online, then switched the network off and reloaded. The people and chore still showed. Adding a chore and tapping done still worked offline, and no request went to another host.\n\nI added `R5` to `R7: done` in `DONE.md` and updated `features.json` and `PROGRESS.md`.\n\nThe work is on `claude/chat-2` and pushed. That branch also contains the earlier chat's work, which was never in `main`, and I haven't merged to `main`. You'll need to approve that, or tell me to do it.\n\nTo see it on your phone, serve the folder over HTTPS (or `localhost`), open it once online, then reload. After that it works with no connection, and your browser's menu will offer \"Add to Home screen\".",
+  "ttft_ms": 1345,
+  "type": "result",
+  "duration_ms": 37821,
+  "uuid": "b552286b-74ae-47aa-bb17-d8e185ae73e6",
+  "ttft_stream_ms": 1150,
+  "time_to_request_ms": 180,
+  "first_content_frame_ms": 1150,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

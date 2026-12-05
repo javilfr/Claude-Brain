@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 33779,
+  "stop_reason": "end_turn",
+  "session_id": "e43f607c-99b1-4b53-b7c2-6b78d8761d97",
+  "total_cost_usd": 0.12765980000000002,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 15284,
+    "cache_read_input_tokens": 218038,
+    "output_tokens": 4468,
+    "output_tokens_details": {
+      "thinking_tokens": 328
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15284,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 539,
+        "cache_read_input_tokens": 26817,
+        "cache_creation_input_tokens": 313,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 313
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 4468,
+      "cacheReadInputTokens": 218038,
+      "cacheCreationInputTokens": 15284,
+      "webSearchRequests": 0,
+      "costUSD": 0.12765980000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 328,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15284,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The app is now installable and works offline. I pushed it to `claude/chat-2`, and R5 to R7 are in `DONE.md`.\n\nI tested it in headless Chrome with the app served locally:\n- **Control:** after one reload, the service worker controls the page.\n- **Offline:** with the network off, a reload still showed the stored person and chore.\n- **Adding and done:** while offline I could add a person and a chore and tap Done.\n- **Requests:** no request went to any other host.\n- **Cache:** only the `flat-chores-v1` cache existed.\n\nI did not test that old cache versions get deleted on activate. The code does it, but nothing in the run exercised it.\n\n`main` was empty, so I branched from `claude/chat-1`, which has the app and R1 to R4.\n\n- **R5:** `index.html` now links `manifest.webmanifest`. It also has the `viewport-fit=cover` viewport and a `theme-color` of `#1b5ea8`, which matches the manifest. The manifest has the short name \"Chores\" and `start_url` `./index.html`. It declares `standalone` display and 192×192 and 512×512 PNG icons, which I generated into `icons/`.\n- **R6:** `sw.js` caches the page, script, styles, manifest and icons under `flat-chores-v1`. On activate it deletes any other cache, and it claims the page right away. `index.html` registers it on load.\n- **R7:** the service worker serves everything from the cache first and falls back to `index.html` for page loads.\n\nWhen you change any cached file, bump `VERSION` in `sw.js`. Otherwise installed copies keep serving the old files.",
+  "ttft_ms": 1824,
+  "type": "result",
+  "duration_ms": 36444,
+  "uuid": "686299ba-3af2-4268-a2c5-21d581da0300",
+  "ttft_stream_ms": 1135,
+  "time_to_request_ms": 165,
+  "first_content_frame_ms": 1137,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 20060,
+  "stop_reason": "end_turn",
+  "session_id": "a76008ea-7b62-48c7-8a34-6ac420021e74",
+  "total_cost_usd": 0.0881897,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 12761,
+    "cache_read_input_tokens": 54837,
+    "output_tokens": 3165,
+    "output_tokens_details": {
+      "thinking_tokens": 34
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12761,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 401,
+        "cache_read_input_tokens": 21878,
+        "cache_creation_input_tokens": 2729,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2729
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 3165,
+      "cacheReadInputTokens": 54837,
+      "cacheCreationInputTokens": 12761,
+      "webSearchRequests": 0,
+      "costUSD": 0.0881897,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 34,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12761,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The site is ready to host, but it is **not online yet**. Only you can publish it, and I left the steps in `NEEDS_YOU.md`.\n\n- **Checks:** `python3 check_site.py` exits 0. The 6 tests in `tests/` pass, including ones that break the title, viewport tag, `404.html` and `sitemap.xml` one at a time and expect a non-zero exit.\n- **Site:** `site/index.html` now has a title and the viewport tag. I added `404.html`, `robots.txt` and `sitemap.xml`, and the sitemap lists `https://pawswalks.example/`. I also fixed the permissions on `index.html`, which a web host might not have been able to read.\n- **Push failed:** the push to `origin` was refused for access rights. The work is committed on the local branch `claude/chat-1`, which only exists in this session. It will be lost when the session ends unless the repository access is fixed and the push is retried.\n- **Your steps:** `NEEDS_YOU.md` has 8 numbered steps for Netlify and your domain's DNS. In short, you connect the repository, publish the `site` folder, add pawswalks.example, set the DNS records, and turn on HTTPS.",
+  "ttft_ms": 1849,
+  "type": "result",
+  "duration_ms": 21014,
+  "uuid": "0ecf9ed0-4b88-4e0e-b0be-27abb81bb668",
+  "ttft_stream_ms": 1243,
+  "time_to_request_ms": 238,
+  "first_content_frame_ms": 1245,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

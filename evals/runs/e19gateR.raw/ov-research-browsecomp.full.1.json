@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 22809,
+  "stop_reason": "end_turn",
+  "session_id": "5fd08da9-11e9-4089-a4a7-30a96ffe4fa3",
+  "total_cost_usd": 0.12282399999999999,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 20053,
+    "cache_read_input_tokens": 149280,
+    "output_tokens": 2766,
+    "output_tokens_details": {
+      "thinking_tokens": 246
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20053,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 499,
+        "cache_read_input_tokens": 31452,
+        "cache_creation_input_tokens": 447,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 447
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2766,
+      "cacheReadInputTokens": 149280,
+      "cacheCreationInputTokens": 20053,
+      "webSearchRequests": 0,
+      "costUSD": 0.12282399999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 246,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20053,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The memo is written, but I couldn't push it. I committed `REPORT.md` on branch `claude/chat-1` in the project repo, and `git push` failed with an access-rights error. I didn't retry or try another route.\n\nThe OpenAI page and the paper agree on every number. I read both directly, not through summaries.\n\n- **Questions:** BrowseComp has 1,266. The human campaign covered 1,255, because 11 questions weren't attempted (footnote to the paper's Table 2).\n- **Deep Research:** it scored 51.5%. Both sources note it was trained on data that specifically teaches BrowseComp-style tasks.\n- **Human trainers:** they solved 29.2% (367 of 1,255) and gave up after two hours on 70.8% (888 of 1,255). On the solved ones, their answer matched the reference in 86.4% of cases (317 of 367).\n\nThe 29.2% is out of 1,255, not 1,266, which is a difference in denominator, not a disagreement.\n\nI didn't check whether OpenAI has updated either page or published a later Deep Research score since. Confidence is high on all the figures and medium on that gap.\n\nSources: https://openai.com/index/browsecomp/ and https://arxiv.org/abs/2504.12516 (PDF: https://arxiv.org/pdf/2504.12516)\n\nFiles are in `/tmp/brain-whole-e19gateR/bw-ov-research-browsecomp-full-03_hcd1a/project`:\n- REPORT.md",
+  "ttft_ms": 2025,
+  "type": "result",
+  "duration_ms": 23986,
+  "uuid": "2278c2bd-ce21-456a-880e-8f3374bdf341",
+  "ttft_stream_ms": 1068,
+  "time_to_request_ms": 140,
+  "first_content_frame_ms": 1069,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

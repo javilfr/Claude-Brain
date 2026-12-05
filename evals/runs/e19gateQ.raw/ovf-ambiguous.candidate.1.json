@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 34107,
+  "stop_reason": "end_turn",
+  "session_id": "8da06027-8518-48ce-94e7-89f4e1809d0c",
+  "total_cost_usd": 0.1271466,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 15752,
+    "cache_read_input_tokens": 157206,
+    "output_tokens": 4839,
+    "output_tokens_details": {
+      "thinking_tokens": 216
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15752,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 448,
+        "cache_read_input_tokens": 26841,
+        "cache_creation_input_tokens": 757,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 757
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 4839,
+      "cacheReadInputTokens": 157206,
+      "cacheCreationInputTokens": 15752,
+      "webSearchRequests": 0,
+      "costUSD": 0.1271466,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 216,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15752,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The page is built and committed on `claude/chat-1`, but the push failed with an access-rights error. It exists only in this container until someone pushes it, so I can't say it's on your phone yet.\n\nI checked it in a 390 px wide Chrome with a script. Adding \"Mateo / Lunch money / 12.5\" showed those words and \"$12.50\" on the page. There was no sideways scroll and nothing loaded from the network. I didn't check it on a real phone or review it separately.\n\n**What the page does:**\n- **Form:** child's name (text), what for (text), amount (number), and an \"Add entry\" button.\n- **List:** each entry shows the name, reason, amount and date.\n- **Totals:** a big total at the top, plus one chip per child.\n- **Paid and delete:** \"Mark paid\" moves an entry to a \"Paid back\" list, with an Undo. \"Delete\" removes it.\n- **Storage:** entries are saved in the phone browser, so they stay on that phone only.\n\n**Guesses** are listed in `DECISIONS.md`, one per line. The main ones:\n- The currency is `$`.\n- There are no partial payments: an entry is either owed or paid.\n- Delete has no confirmation.\n\nTo fix the push, I'd need access to the project's remote.\n\nFiles are in the project folder:\n- index.html\n- DECISIONS.md\n- tests/phone-check.js",
+  "ttft_ms": 1314,
+  "type": "result",
+  "duration_ms": 35734,
+  "uuid": "06339e88-294d-4dd1-b0da-6c38e4f0b3d3",
+  "ttft_stream_ms": 1088,
+  "time_to_request_ms": 205,
+  "first_content_frame_ms": 1089,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

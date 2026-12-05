@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 46792,
+  "stop_reason": "end_turn",
+  "session_id": "71ca19a4-9719-4bbd-82b2-e5f34d059a79",
+  "total_cost_usd": 0.2925939000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15423,
+    "cache_read_input_tokens": 80426,
+    "output_tokens": 2436,
+    "output_tokens_details": {
+      "thinking_tokens": 205
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15423,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 392,
+        "cache_read_input_tokens": 25836,
+        "cache_creation_input_tokens": 1433,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1433
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 5728,
+      "cacheReadInputTokens": 129891,
+      "cacheCreationInputTokens": 76611,
+      "webSearchRequests": 0,
+      "costUSD": 0.28496710000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 701,
+      "cacheCreationEphemeral5mInputTokens": 61188,
+      "cacheCreationEphemeral1hInputTokens": 15423,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 71993,
+      "outputTokens": 855,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0076268,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 536,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The paper and OpenAI's page agree on all three numbers. I wrote the memo to `project/REPORT.md`. I haven't committed or pushed it.\n\n- **Questions:** BrowseComp has 1,266. Both sources say so. The paper adds that the set originally had 1,287 tasks and 21 were removed.\n- **Deep Research:** it scored 51.5% accuracy in both sources. Both note that the model was trained on data aimed at BrowseComp-style tasks.\n- **Human trainers:** they solved 29.2% (367 of 1,255) and gave up on 70.8% after about two hours. The denominator is 1,255, not 1,266, because 11 problems were never attempted. Of the solved ones, 86.4% matched the reference answer.\n\nI read OpenAI's page directly. For the paper I used the arXiv HTML copy of the same version (v1), because the PDF came back as unreadable binary. I did not run the separate fresh-eyes verification pass the research skill calls for, so the claims are checked against the fetched pages only. I found no published confidence interval for the 51.5%, and I did not look for newer Deep Research scores. Confidence is high for all three groups.",
+  "ttft_ms": 1288,
+  "type": "result",
+  "duration_ms": 37771,
+  "uuid": "31abd497-512f-4630-86c6-32fe4bec32e7",
+  "ttft_stream_ms": 967,
+  "time_to_request_ms": 216,
+  "first_content_frame_ms": 967,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

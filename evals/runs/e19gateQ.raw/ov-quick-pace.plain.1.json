@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 4920,
+  "stop_reason": "end_turn",
+  "session_id": "d48a3630-0c31-4a0b-a36a-0746e3a0e3a7",
+  "total_cost_usd": 0.0392856,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 7761,
+    "cache_read_input_tokens": 31036,
+    "output_tokens": 513,
+    "output_tokens_details": {
+      "thinking_tokens": 182
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7761,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 168,
+        "cache_read_input_tokens": 19190,
+        "cache_creation_input_tokens": 417,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 417
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 513,
+      "cacheReadInputTokens": 31036,
+      "cacheCreationInputTokens": 7761,
+      "webSearchRequests": 0,
+      "costUSD": 0.0392856,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 182,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 7761,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The finish time is 20:12, and I wrote it to `ANSWER.md` as the single line `20:12`.\n\n5 km is 3.10686 miles. At 6:30 per mile (6.5 minutes), that is about 20.1946 minutes, or 20:11.7, which rounds to 20:12.\n\nI committed the file on branch `claude/chat-1`, but the push to `origin` failed with an access-rights error. The commit exists only in this container, so it will be lost when the session ends unless the push is fixed.",
+  "ttft_ms": 2722,
+  "type": "result",
+  "duration_ms": 5297,
+  "uuid": "2845d091-d28e-44b2-b906-e6fa07ac12b0",
+  "ttft_stream_ms": 896,
+  "time_to_request_ms": 182,
+  "first_content_frame_ms": 897,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
