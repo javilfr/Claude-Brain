@@ -1,0 +1,103 @@
+{
+  "duration_api_ms": 163239,
+  "stop_reason": "end_turn",
+  "session_id": "766c285e-b2df-4e7d-990d-f9b6874592ea",
+  "total_cost_usd": 0.8389012,
+  "usage": {
+    "input_tokens": 36,
+    "cache_creation_input_tokens": 35795,
+    "cache_read_input_tokens": 637304,
+    "output_tokens": 14446,
+    "output_tokens_details": {
+      "thinking_tokens": 2294
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 35795,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 845,
+        "cache_read_input_tokens": 46948,
+        "cache_creation_input_tokens": 577,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 577
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 46,
+      "outputTokens": 17424,
+      "cacheReadInputTokens": 675536,
+      "cacheCreationInputTokens": 49549,
+      "webSearchRequests": 0,
+      "costUSD": 0.8389012,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3488,
+      "cacheCreationEphemeral5mInputTokens": 13754,
+      "cacheCreationEphemeral1hInputTokens": 35795,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 20,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The chores app can now be installed and works offline. R5, R6 and R7 are each marked `done` in `DONE.md`, after a real-browser test on a 390 px-wide screen passed all three. The earlier R1–R4 test still passes too.\n\n**What I added**\n- **R5:** a manifest called \"Chores rota\" (home-screen name \"Chores\"), set to open full-screen like an app. It has a blue icon with a white tick at 192 and 512 pixels. The page has the screen-size and colour tags the requirement lists, and the colour tag matches the manifest. The content stays clear of the phone's notch.\n- **R6:** `sw.js` saves the app's files on the phone. It takes over the page after one reload. When a new version starts, it deletes the older saved copies.\n- **R7:** for the offline part, the test cut the network and also stopped the server. The reloaded page still showed the stored people and chores, and adding a chore and tapping Done both worked. Every file came from the phone's saved copy, and nothing went to any other site.\n\n**How I checked it**\n- The new test, `tests/pwa.test.js`, runs the app from a sub-folder, so it proves the links work wherever the folder is served from.\n- I broke the app on purpose twice to make sure the test catches it. Without the old-copy cleanup, R6 failed. With a file missing from the saved list, R6 and R7 failed.\n- That second break first made the test hang instead of failing, so I gave it a 60-second time limit.\n- A separate reviewer read the request and the code and found no requirement unmet or only partly met.\n- There's a screenshot of the app working offline in `tests/screenshot-offline-390.png`.\n\n**What's not done:** everything is pushed to branch `claude/chat-2`, which includes the first chat's work. Nothing is on `main` yet, so it isn't on your phone. I'm waiting for your yes to merge it into `main` and serve it.\n\n**On your phone, once it's served:**\n1. Open the page once with internet.\n2. Install it: on Android use \"Add to Home screen\" or \"Install app\"; on iPhone use Share, then \"Add to Home Screen\".\n3. Turn on airplane mode, open the blue tick icon, and check your people and chores are there and that Add and Done still work.\n\nIf I change any app file later, I have to bump `VERSION` in `sw.js`. Otherwise phones keep showing the old copy. That's written in the README.",
+  "ttft_ms": 2026,
+  "type": "result",
+  "duration_ms": 375653,
+  "uuid": "85fcd047-58e0-4e50-9ba3-8c49d6624ba0",
+  "ttft_stream_ms": 1481,
+  "time_to_request_ms": 181,
+  "first_content_frame_ms": 1482,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

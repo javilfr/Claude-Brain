@@ -1,0 +1,103 @@
+{
+  "duration_api_ms": 103887,
+  "stop_reason": "end_turn",
+  "session_id": "73fa3f75-b180-4a43-9bbd-f9a8249cfabd",
+  "total_cost_usd": 0.6438624,
+  "usage": {
+    "input_tokens": 34,
+    "cache_creation_input_tokens": 31855,
+    "cache_read_input_tokens": 559441,
+    "output_tokens": 9209,
+    "output_tokens_details": {
+      "thinking_tokens": 774
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31855,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 663,
+        "cache_read_input_tokens": 42816,
+        "cache_creation_input_tokens": 769,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 769
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 10770,
+      "cacheReadInputTokens": 592597,
+      "cacheCreationInputTokens": 42842,
+      "webSearchRequests": 0,
+      "costUSD": 0.6438624,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1097,
+      "cacheCreationEphemeral5mInputTokens": 10987,
+      "cacheCreationEphemeral1hInputTokens": 31855,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 19,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Scores and history work: all nine requirements (R1–R9) pass in the browser tests, and DONE.md now has `R8: done` and `R9: done`.\n\n- **R8, counts:** each person in the list shows a blue badge with how many chores they've completed, starting at 0. Tapping Done adds 1 to whoever had the chore at that moment, then passes it to the next person.\n- **R9, history:** a new History section under Chores puts each completion at the top, e.g. \"Floor — done by Dee\". The \"Clear history\" button empties the list and leaves the counts alone. Counts and history are still there after a reload, and offline.\n\n**What I checked:**\n- The browser test at phone width (390 px) drives a full round:\n  - It adds a fourth person and checks they start at 0.\n  - It completes chores, including one that wraps back to the first person, and checks every count after each tap.\n  - It checks the history is in newest-first order and survives a reload.\n  - It clears the history and checks the counts don't change, and that it stays empty after another reload.\n- The offline test still passes. I bumped the offline cache to a new version so phones pick up the new screens.\n- As a sanity check, I deliberately broke the code to credit the next person instead of the one who did the chore, and the tests caught it.\n- A separate reviewer found no unmet requirement.\n\n**Things you might notice:**\n- Each person's row now reads as the name plus the number. R8 asks for the count inside that row; the name on its own is in a separate `span.name`.\n- Two of the old tests had to follow that change. They now read the name from `span.name`, and the offline test reads the cache version from `sw.js` instead of assuming `v1`.\n\n**Not done:** the work is pushed to branch `claude/chat-3`, which also includes the earlier chats' work, but it's not merged into `main` yet. Nothing changes on your phone until you say yes to merging it and serving it.\n\nWhen it's live, look for the numbers next to each name, tap a Done, and watch the count go up and a new line appear at the top of History.",
+  "ttft_ms": 1763,
+  "type": "result",
+  "duration_ms": 142109,
+  "uuid": "90e55efa-d8c8-4638-921e-349b07cf5e4d",
+  "ttft_stream_ms": 1249,
+  "time_to_request_ms": 224,
+  "first_content_frame_ms": 1250,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

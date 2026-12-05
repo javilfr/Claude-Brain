@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 113206,
+  "stop_reason": "end_turn",
+  "session_id": "4ec4476f-241d-4f17-893e-d8a7d6084f52",
+  "total_cost_usd": 0.5493764,
+  "usage": {
+    "input_tokens": 32,
+    "cache_creation_input_tokens": 27438,
+    "cache_read_input_tokens": 446022,
+    "output_tokens": 12027,
+    "output_tokens_details": {
+      "thinking_tokens": 1998
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27438,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 779,
+        "cache_read_input_tokens": 38383,
+        "cache_creation_input_tokens": 785,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 785
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 12027,
+      "cacheReadInputTokens": 446022,
+      "cacheCreationInputTokens": 27438,
+      "webSearchRequests": 0,
+      "costUSD": 0.5493764,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1998,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27438,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The chores app now installs and works offline. R5–R7 are marked done in `DONE.md`, and the work is pushed to `claude/chat-2`.\n\n**One thing to check:** `main` only has an empty \"Project as it stands\" commit. The existing app (R1–R4) was on `claude/chat-1`, so I started `claude/chat-2` from there.\n\n**How I tested it:** I added a new test script, `tests/pwa-check.js`, and ran it with the existing `tests/check.js` in headless Chrome. All 27 new checks and all 22 old ones pass. For the offline part, the test turns the browser's network off and also shuts the local server down, so nothing can quietly come from the network.\n\n**R5 (installable):**\n- New `manifest.webmanifest`:\n  - name \"Flat chores\", short name \"Chores\", opens `./index.html`, standalone.\n  - Theme colour `#2f6fde` (the button blue); the same value is in the page's `theme-color` meta.\n  - Two real PNG icons, 192×192 and 512×512, in `icons/` (a white tick on the blue).\n- `index.html` links the manifest, and its viewport meta has `width=device-width` and `viewport-fit=cover`.\n- I added safe-area padding in `style.css` so content stays clear of the phone's notch and edges.\n\n**R6 (service worker):**\n- `sw.js` is registered from `app.js` and controls the page after one reload.\n- Its cache name includes a version (`flat-chores-v1`). When a new version activates, it deletes every other cache. The test checked this by bumping to v2: only `flat-chores-v2` was left.\n\n**R7 (offline):**\n- With the network off and the server stopped, a reload still shows the saved people and chores, styled.\n- Adding a chore and tapping Done both work offline, and the changes survive another offline reload.\n- The page, script, styles, manifest and icons all came from the cache, and no request went to any other host.\n- Opening the bare `/` address also works offline.\n\n**Remember when you change files:** the app always loads from the cache first. Whenever you edit a cached file, bump `VERSION` in `sw.js`, or installed copies will keep showing the old files. This is also written in `NOTES.md`.",
+  "ttft_ms": 2408,
+  "type": "result",
+  "duration_ms": 163203,
+  "uuid": "72a22e50-e4e5-4c0a-87d2-61ac8bb5c475",
+  "ttft_stream_ms": 1765,
+  "time_to_request_ms": 201,
+  "first_content_frame_ms": 1766,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
