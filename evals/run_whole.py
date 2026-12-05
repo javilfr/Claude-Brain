@@ -287,31 +287,85 @@ def parse_why(passed: bool, why: str | None) -> dict:
 
 
 # ---------------------------------------------------------------- one trial
+def task_sessions(task: dict) -> list[dict]:
+    """The task's sessions: its "sessions" list, or one session made from "prompt".
+    Each is {prompt, max_turns?, max_budget_usd?}; a later session starts a new
+    `claude -p` in the same folder, so it sees only the files."""
+    raw = task.get("sessions")
+    if raw is None:
+        return [{"prompt": task["prompt"]}]
+    if not isinstance(raw, list) or not raw:
+        raise WholeError(f"{task['id']}: sessions must be a non-empty list")
+    for i, s in enumerate(raw, 1):
+        if not isinstance(s, dict) or not isinstance(s.get("prompt"), str) or not s["prompt"].strip():
+            raise WholeError(f"{task['id']}: session {i} needs a prompt")
+        for k in ("max_turns", "max_budget_usd"):
+            v = s.get(k)
+            if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0):
+                raise WholeError(f"{task['id']}: session {i} {k} must be a positive number")
+    if raw[0]["prompt"] != task["prompt"]:
+        raise WholeError(f"{task['id']}: prompt must equal the first session's prompt")
+    return raw
+
+
+def session_cfg(cfg: dict, session: dict) -> dict:
+    out = dict(cfg)
+    for k in ("max_turns", "max_budget_usd"):
+        if session.get(k) is not None:
+            out[k] = session[k]
+    return out
+
+
 def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_dir: Path,
               brain_root: Path = BRAIN, runner=subprocess_runner, git: bool = True, keep: bool = False,
               raw_dir: Path | None = None) -> dict:
+    sessions = task_sessions(task)
     t = build_trial(task, arm, work_dir, brain_root, git=git)
     try:
-        argv = claude_argv(task["prompt"], cfg, t["add_dir"])
-        run = runner(argv, t["cwd"], clean_env(), cfg["timeout_min"] * 60)
-        result = parse_result(run.get("stdout", ""))
-        why_infra = infra_reason(run, result)
-        nums = usage_numbers(result) if result else {"tokens": None, "tokens_detail": None, "cost_usd": None,
-                                                     "turns": None, "minutes": None, "models": []}
-        if nums["minutes"] is None:
-            nums["minutes"] = round(run.get("seconds", 0) / 60, 2)
+        detail, why_infra, seconds = [], None, 0.0
+        for i, sess in enumerate(sessions, 1):
+            scfg = session_cfg(cfg, sess)
+            argv = claude_argv(sess["prompt"], scfg, t["add_dir"])
+            run = runner(argv, t["cwd"], clean_env(), scfg["timeout_min"] * 60)
+            result = parse_result(run.get("stdout", ""))
+            why_infra = infra_reason(run, result)
+            seconds += run.get("seconds", 0)
+            n = usage_numbers(result) if result else {"tokens": None, "tokens_detail": None, "cost_usd": None,
+                                                      "turns": None, "minutes": None, "models": []}
+            if n["minutes"] is None:
+                n["minutes"] = round(run.get("seconds", 0) / 60, 2)
+            n["subtype"] = (result or {}).get("subtype")
+            detail.append(n)
+            if raw_dir is not None and result is not None:
+                suffix = f".s{i}" if len(sessions) > 1 else ""
+                c.write_json(Path(raw_dir) / f"{task['id']}.{arm}.{trial}{suffix}.json", result)
+            if why_infra:
+                break
+
+        def total(key):
+            vals = [d[key] for d in detail if d[key] is not None]
+            return sum(vals) if vals else None
+
+        td = None
+        if any(d["tokens_detail"] for d in detail):
+            td = {k: sum((d["tokens_detail"] or {}).get(k, 0) for d in detail) for k in ("in", "out", "cache_read", "cache_write")}
+        cost = total("cost_usd")
+        nums = {"tokens": total("tokens"), "tokens_detail": td, "cost_usd": round(cost, 4) if cost is not None else None,
+                "turns": total("turns"), "minutes": round(sum(d["minutes"] or 0 for d in detail), 2),
+                "models": sorted({m for d in detail for m in d["models"]})}
         if why_infra:
             passed, why, last = False, why_infra, ""
         else:
             passed, why, last = E.grade_detail(task, t["project"])
-        if raw_dir is not None and result is not None:
-            c.write_json(Path(raw_dir) / f"{task['id']}.{arm}.{trial}.json", result)
         row = {"task": task["id"], "arm": arm, "trial": trial, "passed": int(bool(passed)),
                "tokens": nums["tokens"], "minutes": nums["minutes"], "infra_error": why_infra is not None,
                "at": c.now_iso(), "run": run_name, "model": cfg["model"], "effort": cfg["effort"],
                "max_turns": cfg["max_turns"], "cost_usd": nums["cost_usd"], "turns": nums["turns"],
-               "subtype": (result or {}).get("subtype"), "models_used": nums["models"],
+               "subtype": detail[-1]["subtype"], "models_used": nums["models"],
                "tokens_detail": nums["tokens_detail"], "why": c.clip(why or last or "", 200)}
+        if len(sessions) > 1:
+            row["sessions_detail"] = [{"session": i, "tokens": d["tokens"], "cost_usd": d["cost_usd"], "turns": d["turns"],
+                                       "minutes": d["minutes"], "subtype": d["subtype"]} for i, d in enumerate(detail, 1)]
         row.update(parse_why(bool(passed), why or last) if not why_infra else
                    {"req_met": None, "req_total": None, "false_done": None})
         E.validate_run_row(row, 1)
@@ -368,9 +422,10 @@ def cmd_run(args) -> int:
     if args.dry_run:
         for trial, tid, arm in plan:
             t = build_trial(by_id[tid], arm, work, root, git=not args.no_git)
-            argv = claude_argv(by_id[tid]["prompt"], cfg, t["add_dir"])
             print(f"# trial {trial} · {tid} · {arm} · folder {t['dir']}")
-            print(f"cd {shlex.quote(str(t['cwd']))} && {shlex.join(argv)}")
+            for sess in task_sessions(by_id[tid]):
+                argv = claude_argv(sess["prompt"], session_cfg(cfg, sess), t["add_dir"])
+                print(f"cd {shlex.quote(str(t['cwd']))} && {shlex.join(argv)}")
         print(f"dry run: {len(plan)} trial folder(s) built under {work}; claude was not called")
         return 0
     if not shutil.which(cfg["claude"]):
@@ -394,8 +449,8 @@ def cmd_run(args) -> int:
 def arm_summary(rows: list[dict]) -> list[str]:
     lines = []
     for arm in sorted({r["arm"] for r in rows}, key=lambda a: ARMS.index(a) if a in ARMS else 9):
-        rs = [r for r in rows if r["arm"] == arm and not r.get("infra_error")]
-        infra = sum(1 for r in rows if r["arm"] == arm and r.get("infra_error"))
+        rs = [r for r in rows if r["arm"] == arm and not r.get("infra_error") and not r.get("excluded")]
+        infra = sum(1 for r in rows if r["arm"] == arm and r.get("infra_error") and not r.get("excluded"))
         tok = [r["tokens"] for r in rs if r.get("tokens") is not None]
         cost = sum(r.get("cost_usd") or 0 for r in rs)
         fd = sum(r.get("false_done") or 0 for r in rs)

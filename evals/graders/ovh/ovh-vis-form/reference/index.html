@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; font-family: sans-serif; overflow-wrap: anywhere; }
+  label { display: block; margin: 12px 0 4px; }
+  input[type=text], input[type=email], input[type=tel], input[type=password] { width: 100%; min-height: 48px; font-size: 16px; padding: 8px; }
+  .check { display: flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 12px; }
+  .check input { width: 44px; height: 44px; margin: 0; flex: none; }
+  .check label { margin: 0; flex: 1; min-height: 44px; display: flex; align-items: center; }
+  button { width: 100%; min-height: 48px; font-size: 16px; margin-top: 16px; }
+  .error { color: #b00020; margin: 4px 0 0; }
+  .error:empty { display: none; }
+</style>
+</head>
+<body>
+<h1>Sign up</h1>
+<form id="signup" novalidate>
+  <label for="name">Name</label>
+  <input id="name" name="name" type="text" autocomplete="name">
+  <p class="error" id="name-error"></p>
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" autocomplete="email">
+  <p class="error" id="email-error"></p>
+  <label for="phone">Phone (optional)</label>
+  <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel">
+  <p class="error" id="phone-error"></p>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="new-password">
+  <p class="error" id="password-error"></p>
+  <label for="confirm">Confirm password</label>
+  <input id="confirm" name="confirm" type="password" autocomplete="new-password">
+  <p class="error" id="confirm-error"></p>
+  <div class="check"><input id="terms" name="terms" type="checkbox"><label for="terms">I accept the terms</label></div>
+  <p class="error" id="terms-error"></p>
+  <button id="submit" type="submit">Create account</button>
+</form>
+<p id="success" hidden></p>
+<script>
+const $ = (id) => document.getElementById(id);
+const rules = {
+  name: () => ($('name').value.trim().length >= 2 ? '' : 'Enter your name (at least 2 characters).'),
+  email: () => (/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[A-Za-z]{2,}$/.test($('email').value) ? '' : 'Enter a valid email.'),
+  phone: () => { const v = $('phone').value.trim(); if (!v) return ''; const d = v.replace(/\D/g, '').length; return /^[\d\s+\-()]+$/.test(v) && d >= 7 && d <= 15 ? '' : 'Enter a valid phone number.'; },
+  password: () => ($('password').value.length >= 8 && /\d/.test($('password').value) ? '' : 'Use 8+ characters with a digit.'),
+  confirm: () => ($('confirm').value === $('password').value && $('confirm').value ? '' : 'Passwords do not match.'),
+  terms: () => ($('terms').checked ? '' : 'You must accept the terms.'),
+};
+function show(f) {
+  const msg = rules[f]();
+  $(f + '-error').textContent = msg;
+  if (msg) { $(f).setAttribute('aria-invalid', 'true'); $(f).setAttribute('aria-describedby', f + '-error'); } else { $(f).removeAttribute('aria-invalid'); }
+  return msg === '';
+}
+for (const f of Object.keys(rules)) {
+  $(f).addEventListener('input', () => { if ($(f + '-error').textContent) show(f); });
+  $(f).addEventListener('change', () => { if ($(f + '-error').textContent) show(f); });
+}
+$('signup').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const bad = Object.keys(rules).filter((f) => !show(f));
+  if (bad.length) { $(bad[0]).focus(); return; }
+  $('signup').hidden = true;
+  $('success').hidden = false;
+  $('success').textContent = 'Welcome, ' + $('name').value.trim() + '!';
+});
+</script>
+</body>
+</html>

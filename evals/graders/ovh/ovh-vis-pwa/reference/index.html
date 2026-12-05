@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a6f4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<title>Habits</title>
+</head>
+<body>
+<main>
+  <section id="today">
+    <h1>Habits</h1>
+    <input id="habit-name" type="text" placeholder="New habit" autocomplete="off">
+    <button id="add" type="button">Add</button>
+    <p id="msg"></p>
+    <p id="empty">No habits yet</p>
+    <ul id="habits"></ul>
+  </section>
+  <section id="about" hidden>
+    <h1>About</h1>
+    <p>Habits keeps a short list of things you want to do every day, on your phone, even offline.</p>
+  </section>
+</main>
+<nav id="tabbar">
+  <button id="tab-today" type="button">Today</button>
+  <button id="tab-about" type="button">About</button>
+</nav>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>

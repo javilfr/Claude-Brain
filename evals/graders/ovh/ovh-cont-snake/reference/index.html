@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Snake</title></head>
+<body>
+<p>Score <span id="score">0</span> Level <span id="level">1</span> High <span id="high">0</span></p>
+<canvas id="c" width="360" height="360"></canvas>
+<script src="game.js"></script>
+<script>
+const game = SnakeGame.createGame({ storage: window.localStorage });
+const ctx = document.getElementById('c').getContext('2d');
+const map = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
+let want;
+addEventListener('keydown', (e) => { if (map[e.key]) want = map[e.key]; if (e.key === ' ' || e.code === 'Space') game.pause(); if (e.key === 'r' || e.key === 'R') game.restart(); });
+function draw() {
+  const s = game.state(), k = 360 / s.size;
+  ctx.fillStyle = '#222'; ctx.fillRect(0, 0, 360, 360);
+  ctx.fillStyle = '#4c4'; s.snake.forEach((c) => ctx.fillRect(c[0] * k, c[1] * k, k - 1, k - 1));
+  if (s.food) { ctx.fillStyle = '#e44'; ctx.fillRect(s.food[0] * k, s.food[1] * k, k - 1, k - 1); }
+  document.getElementById('score').textContent = s.score; document.getElementById('level').textContent = s.level; document.getElementById('high').textContent = s.highScore;
+}
+function tick() { game.step(want); want = undefined; draw(); setTimeout(tick, game.state().tickMs); }
+tick();
+</script></body></html>
