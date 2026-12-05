@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 20769,
+  "stop_reason": "end_turn",
+  "session_id": "00ee8008-e614-4993-b404-0ba9154ebd32",
+  "total_cost_usd": 0.0726218,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 10003,
+    "cache_read_input_tokens": 70738,
+    "output_tokens": 2552,
+    "output_tokens_details": {
+      "thinking_tokens": 754
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10003,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 429,
+        "cache_read_input_tokens": 19962,
+        "cache_creation_input_tokens": 1887,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1887
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2552,
+      "cacheReadInputTokens": 70738,
+      "cacheCreationInputTokens": 10003,
+      "webSearchRequests": 0,
+      "costUSD": 0.0726218,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 754,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10003,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `ANSWER.md`. The short answer is to wait on most of the position, because your premise is off for the biggest lot.\n\n- **L2 isn't long-term yet.** The 120 shares bought on 2026-01-15 will have been held about 11 months on 2026-12-20, so they'd be taxed at 32%, not 15%. Under the rule in `rules.json`, they become long-term on **2027-01-16**.\n- **Selling everything on 2026-12-20 at 112.40:** the tax is about **723.72**, or **677.32** if the L3 loss offsets L2's short-term gain. `rules.json` doesn't say how losses offset gains, so that second figure is an assumption.\n- **Selling L2 on or after 2027-01-16 at the same price:** its tax drops from 577.92 to **270.90**, a saving of **307.02**. Ignoring L3, waiting only loses money if the price falls below about **109.39**, roughly 2.7% under 112.40.\n- **L1** (40 shares, bought 2025-06-02) is already long-term, so you can sell it any time.\n- **L3** (25 shares) is a short-term loss. Whether to realise it in 2026 depends on how the guide treats loss offsets.\n\nI didn't include fees, currency effects or your other income.",
+  "ttft_ms": 1342,
+  "type": "result",
+  "duration_ms": 21084,
+  "uuid": "731a98d5-3a2b-498c-88e8-f26af63830d1",
+  "ttft_stream_ms": 893,
+  "time_to_request_ms": 168,
+  "first_content_frame_ms": 894,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

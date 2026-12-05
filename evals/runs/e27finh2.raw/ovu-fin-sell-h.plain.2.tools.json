@@ -1,0 +1,20 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-keep/bw-ovu-fin-sell-h-plain-ucmlxyyt/project; ls -la; cat lots.csv rules.json",
+    "result_chars": 775
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-keep/bw-ovu-fin-sell-h-plain-ucmlxyyt/project; cat QUESTION.md",
+    "result_chars": 253
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-keep/bw-ovu-fin-sell-h-plain-ucmlxyyt/project; cat > ANSWER.md <<'EOF'\n# Sell VWRL on 2026-12-20, or wait?\n\n**Wait on lot L2, which is most of th…",
+    "result_chars": 31
+  }
+]
