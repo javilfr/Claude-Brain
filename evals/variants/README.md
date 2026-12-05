@@ -1,0 +1,12 @@
+# Variant brains for the overnight experiments
+
+Each folder is laid over a full copy of the brain by `evals/run_whole.py --variant <name>=evals/variants/<name>`: its files replace or add to the copy, and a `DELETE` file lists paths to remove. Experiments and verdicts: `docs/plan/overnight/EXPERIMENTS.md` and `RESULTS.md`.
+
+| Variant | Experiment | What it changes |
+|---|---|---|
+| thin | E4 | `CLAUDE.md` cut to what Claude cannot infer: owner facts, the commands that keep work alive between chats, release and secrets |
+| contkit | E3 | Long-project memory as Anthropic's long-running harness: a feature list whose `passes` flag changes only after its check passes, a progress log, a dead-ends log, a smoke check at the start of every chat, one feature at a time |
+| research | E5 | Research protocol: success criteria, wide then deep, verbatim evidence log, claim ids with confidence, a fresh verifier checks each claim against its source |
+| realrun | E6 | Visual work (game, web, phone) is done only after a scripted browser check exercises it |
+| review | E7 | A fresh read-only reviewer compares the work with every requirement before a size 2+ deliverable is called done |
+| modes | E8 | One brain, five procedures chosen from the request: quick, fix, build, continue, research (with the winning parts above) |
