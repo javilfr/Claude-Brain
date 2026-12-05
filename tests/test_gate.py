@@ -81,6 +81,19 @@ class VerdictTest(unittest.TestCase):
         self.assertEqual(v["kinds"]["research"]["cand"]["n"], 1)
         self.assertEqual(v["cost_ratio"], 1.0)
 
+    def test_excluded_row_not_counted(self):
+        bad = dict(row("b1", "cand", 0), excluded="variant defect, re-run")
+        v = W.gate_verdict(self.full({"a1": 1, "a2": 0, "b1": 1}) + [bad], "cand", "full", self.kinds)
+        self.assertTrue(v["ok"])
+        self.assertEqual(v["kinds"]["research"]["cand"]["n"], 1)
+
+    def test_rates_not_counts_when_trials_differ(self):
+        rows = self.full({"a1": 1, "a2": 0, "b1": 1}) + [row("b1", "full", 1)]  # full 2/2, cand 1/1
+        v = W.gate_verdict(rows, "cand", "full", self.kinds)
+        self.assertEqual(v["kinds"]["research"]["state"], "tie")
+        rows = self.full({"a1": 1, "a2": 0, "b1": 1}) + [row("b1", "cand", 0)]  # cand 1/2, full 1/1
+        self.assertEqual(W.gate_verdict(rows, "cand", "full", self.kinds)["kinds"]["research"]["state"], "LOST")
+
     def test_only_infra_is_incomplete(self):
         rows = [r for r in self.full({"a1": 1, "a2": 0}) ] + [row("b1", "cand", 0, infra=True)]
         v = W.gate_verdict(rows, "cand", "full", self.kinds)
