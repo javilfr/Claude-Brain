@@ -565,6 +565,9 @@ def cmd_checkpoint(args) -> int:
     write_status(project)
     write_checklist(project)
     print(f"checkpoint: stage {st['stage']} · item: {st['item'] or 'none'} · next: {st['next'] or '-'}")
+    refused = learned_zone_refusal()
+    if refused:
+        print(refused)
     if args.push:
         msg = push_bookkeeping(project)
         print(msg)
@@ -573,7 +576,56 @@ def cmd_checkpoint(args) -> int:
             print(brain_msg)
         if "FAILED" in msg or "FAILED" in brain_msg:
             return 1
+    # What the Stop hook does after every turn, done here too: hooks do not run
+    # in two-repository chats, so every changed project beside the brain gets
+    # its unsaved work pushed to its private side branch at each checkpoint.
+    try:
+        for n in autosave():
+            print("wip: " + n)
+    except Exception as e:  # saving is a fallback; it must not break the checkpoint
+        print(f"wip: snapshot failed ({type(e).__name__})")
+    if refused and refused.startswith("REFUSED"):
+        return 1
     return 0
+
+
+def learned_zone_hand_edits(brain_root: Path | None = None) -> list[str]:
+    """Uncommitted or unpushed changes to the brain's learned zone that the
+    learning pipeline did not make: `brain learn verify` replays the recorded
+    deltas and these files do not match. The backstop for the PreToolUse guard,
+    which does not run where hooks do not load (two-repository chats)."""
+    from . import learn
+    from .guard import zone_of
+    root = Path(brain_root or c.BRAIN_ROOT)
+    if not (root / ".git").exists():
+        return []
+    upstream = git(root, "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
+    base = upstream or "HEAD"
+    names = set(git(root, "diff", "--name-only", base, "--", *learn.ZONE_DIRS).splitlines())
+    names |= set(git(root, "ls-files", "--others", "--exclude-standard", "--", *learn.ZONE_DIRS).splitlines())
+    names = sorted(n for n in names if n and zone_of(n) == "learned")
+    if not names:
+        return []
+    ok, _lines = learn.verify(root, base)
+    return [] if ok else names
+
+
+def learned_zone_refusal(brain_root: Path | None = None) -> str:
+    """One line when the learned zone holds hand edits, else "". Checkpoints
+    never commit these files (only inbox records are committed); once the zone
+    is locked the line starts with REFUSED and the checkpoint exits 1."""
+    try:
+        names = learned_zone_hand_edits(brain_root)
+    except Exception:
+        return ""
+    if not names:
+        return ""
+    from .guard import locked
+    shown = ", ".join(names[:3]) + (f" (+{len(names) - 3})" if len(names) > 3 else "")
+    word = "REFUSED" if locked(brain_root) else "WARNING"
+    return (f"{word}: hand edits to the brain's learned zone ({shown}) did not come through `brain learn`; "
+            f"they are not committed. Undo with `git -C {Path(brain_root or c.BRAIN_ROOT)} checkout -- <file>` "
+            "and record the lesson with `brain learn note`.")
 
 
 def cmd_resume(args) -> int:
@@ -682,23 +734,34 @@ def _request_targets(brain_root: Path | None, since: float | None) -> list[Path]
     return out
 
 
+def _request_bodies(text: str) -> list[str]:
+    parts = _re.split(r"^## .+$", text, flags=_re.M)
+    return [" ".join(b.split()) for b in parts[1:]]
+
+
 def save_request(brain_root: Path | None, prompt: str, sid: str | None = None, since: float | None = None,
-                 push: bool = True) -> list[Path]:
+                 push: bool = True, via: str = "") -> list[Path]:
     """Append the message, timestamped and with secrets stripped, to
     `.brain/REQUESTS.md` of each target project; push its wip snapshot where
-    a remote exists. Returns the projects written."""
+    a remote exists. Returns the projects written. A text identical to one of
+    the last five saved is not saved again (the hook and `brain boot` may both
+    see it). ``via`` marks who saved it when it was not the hook ("boot")."""
     import datetime
     prompt = strip_secrets(str(prompt or "").strip())
     if not prompt:
         return []
     when = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    head = when + (f" · via {via}" if via else "")
+    flat = " ".join(prompt.split())
     done = []
     for p in _request_targets(brain_root, since):
         try:
             f = p / ".brain" / "REQUESTS.md"
             f.parent.mkdir(exist_ok=True)
             old = f.read_text(encoding="utf-8") if f.is_file() else "# Requests, as he wrote them\n"
-            f.write_text(old + f"\n## {when}\n\n{prompt}\n", encoding="utf-8")
+            if flat in _request_bodies(old)[-5:]:
+                continue
+            f.write_text(old + f"\n## {head}\n\n{prompt}\n", encoding="utf-8")
             done.append(p)
             if push and git(p, "remote"):
                 snapshot_to_wip(p, sid)

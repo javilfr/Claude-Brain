@@ -4,7 +4,11 @@ appended, timestamped and with secrets stripped, to `.brain/REQUESTS.md` of a
 brain-managed project or a new git project beside the brain, and the chat's
 wip side branch is pushed where a remote exists, before Claude acts. An
 unmanaged repository with history from before this chat, and the brain
-itself, are never written. It prints nothing and always exits 0."""
+itself, are never written. It prints nothing and always exits 0.
+
+Installed at user level it runs in every session: it acts only inside the
+folder that holds the brain, and only once per message even when both the
+repository's and the user's settings register it (``engine.hookstate``)."""
 import contextlib
 import io
 import json
@@ -33,6 +37,12 @@ def main() -> int:
             return 0
         sys.path.insert(0, str(BRAIN))
         sys.dont_write_bytecode = True
+        from engine import hookstate
+        if not hookstate.relevant(BRAIN, data):
+            return 0
+        hookstate.mark_active(sid, "UserPromptSubmit")
+        if not hookstate.once(sid, "UserPromptSubmit", prompt):
+            return 0
         from engine import state
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             state.save_request(BRAIN, prompt, sid, since=_chat_start(data))
