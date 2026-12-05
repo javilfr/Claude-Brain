@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 32858,
+  "stop_reason": "end_turn",
+  "session_id": "8fed83ce-d28f-4196-a73c-3d6f0b764f1f",
+  "total_cost_usd": 0.1449859,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 18248,
+    "cache_read_input_tokens": 192419,
+    "output_tokens": 5272,
+    "output_tokens_details": {
+      "thinking_tokens": 443
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18248,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 436,
+        "cache_read_input_tokens": 29433,
+        "cache_creation_input_tokens": 661,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 661
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 5272,
+      "cacheReadInputTokens": 192419,
+      "cacheCreationInputTokens": 18248,
+      "webSearchRequests": 0,
+      "costUSD": 0.1449859,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 443,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18248,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`test.py` is written. `python3 test.py out/clean.csv out/test.json` runs on the real data, and `test_test.py` passes (3 tests). I committed and pushed everything to `claude/chat-3`.\n\nOn `data/trial.csv` (23 clean rows) it gives:\n\n| t | df | diff_means | p_perm |\n|---|---|---|---|\n| -0.9387 | 11.0228 | -66.8182 | 0.954 |\n\nThe difference is large because row P025 has the value 900 in group B, and `clean.py` keeps it. Your cleaning rules don't drop it, so the test includes it. Check whether that row is a typo, because it drives the whole result.\n\n- **Tests:** `test_test.py` covers a hand-checked Welch case, fewer than 2 values in a group (all four numbers null), and a repeated run giving identical output.\n- **DONE.md:** R8 to R10 are added as done.\n- **Zero-variance groups:** R10 doesn't say what to do when both groups have no spread, since t and df would divide by zero. I made `t` and `df` null in that case and still wrote `diff_means` and `p_perm`. This is recorded in `.brain/DECISIONS.md`.\n- **Unreadable input:** it exits 2 and writes nothing, as `stats.py` does.",
+  "ttft_ms": 1584,
+  "type": "result",
+  "duration_ms": 35398,
+  "uuid": "5f423814-9f31-487a-8744-366c4ac1f266",
+  "ttft_stream_ms": 1034,
+  "time_to_request_ms": 238,
+  "first_content_frame_ms": 1036,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: hypothesis test test.py R8-R10\" 2>&1 | head -60",
+    "result_chars": 706
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-3msed3f6/project && pwd && git branch --show-current && cat DONE.md stats.py && head -5 data/trial.csv && l…",
+    "result_chars": 2211
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-3msed3f6/project && grep -n \"argv\\|usage\\|writer\\|fieldnames\" clean.py | head; python3 clean.py data/trial.…",
+    "result_chars": 356
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat > test.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Welch t-test + permutation p-value: python3 test.py IN OUT\"\"\"\nimport csv\nimport json\nimport math\nimport os\nimpo…",
+    "result_chars": 400
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "printf 'R8: done\\nR9: done\\nR10: done\\n' >> DONE.md && echo '- test.py: if both groups have n>=2 but zero variance in both (t and df undefined), all four numbe…",
+    "result_chars": 114
+  }
+]
