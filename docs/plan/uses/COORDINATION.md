@@ -49,3 +49,4 @@ Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead w
 - 09:13 W14 round 5 + W16 full suite: 942 tests OK (skipped=1), 1465 s. Pushed.
 - 09:27 +W19 full suite: 944 tests OK (skipped=1), 1468 s. Pushed. Final chain (W18 + e3d2d84 + lead M1 ae03497) suite running.
 - 09:29 +W18 + lead branch (incl. e3d2d84 secret-hook fix) full suite: 945 tests OK (skipped=1), 1474 s. Pushed. Lead's M1 (ae03497) on top: suite running.
+- 09:44 + lead M1 (ae03497) full suite: 949 tests OK (skipped=1), 1467 s. Pushed. Final chain (lead 70231b1 + W20 5a58b1d) suite running.
