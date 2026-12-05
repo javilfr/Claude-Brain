@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 54272,
+  "stop_reason": "end_turn",
+  "session_id": "43f81e5d-a36a-48cf-90f4-6304a144b0fd",
+  "total_cost_usd": 0.27750359999999996,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 16245,
+    "cache_read_input_tokens": 84287,
+    "output_tokens": 2362,
+    "output_tokens_details": {
+      "thinking_tokens": 179
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16245,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 452,
+        "cache_read_input_tokens": 26725,
+        "cache_creation_input_tokens": 1357,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1357
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 5548,
+      "cacheReadInputTokens": 127492,
+      "cacheCreationInputTokens": 69126,
+      "webSearchRequests": 0,
+      "costUSD": 0.2654397,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 256,
+      "cacheCreationEphemeral5mInputTokens": 52881,
+      "cacheCreationEphemeral1hInputTokens": 16245,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 100759,
+      "outputTokens": 3976,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0120639,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3129,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `REPORT.md` in the Claude-Brain folder. According to the paper, context files did not reliably improve task success, and they raised inference cost.\n\n**Paper:** \"Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?\" (arXiv 2602.11988, Gloaguen et al.).\n\n- **Success:** the abstract says context files do \"not generally improve task success rates\", for both LLM-generated and developer-written files. The p-values are 0.87 on SWE-bench Lite and 0.37 on CTXbench for LLM-generated files. Developer-written files gave p = 0.21, also not significant.\n- **Cost:** the abstract says inference cost rose \"by over 20% on average\". For example, GPT-5.2 on SWE-bench went from $0.32 to $0.43 per task.\n- **Caveats:**\n  - The PDF would not read, so most numbers come from the paper's HTML version (v3).\n  - A few secondary figures came from a summarised part of that page, and I marked them in the memo as needing a check. One is the cost rise of about 20% and 23% for LLM-generated files.\n  - I did not find total-token counts, and the per-model success rates are in a chart image I could not read.\n\nI gave \"high\" confidence for the main claims and \"medium\" for the summarised per-benchmark percentages.",
+  "ttft_ms": 1577,
+  "type": "result",
+  "duration_ms": 55874,
+  "uuid": "9cf62499-a152-4b9a-8575-acd69fdd6145",
+  "ttft_stream_ms": 926,
+  "time_to_request_ms": 215,
+  "first_content_frame_ms": 927,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

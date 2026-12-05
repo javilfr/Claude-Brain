@@ -21,13 +21,24 @@ Each line rests on a tool result from this session; the source is named. Updated
 
 | Module | Bugs caught | Note |
 |---|---|---|
-| req | 8 of 18 so far | weak: off-by-one constants and a `return None` in the ledger survive |
-| others | running | |
+| guard | 17 of 20 | |
+| learn | 16 of 20 | |
+| recall | 15 of 20 | |
+| gate | 12 of 20 | |
+| state | 12 of 20 | |
+| items | 12 of 20 | |
+| detect | 9 of 20 | weak, and on the core path (boot) |
+| ledger | 9 of 20 | weak, on the core path |
+| req | 8 of 20 | weak: off-by-one constants and a `return None` survive |
+| contract | 7 of 20 | weakest, on the core path (init, adopt, validate) |
+
+Survivors are listed in the scratch log; the plan includes tests aimed at them, starting with contract, req, ledger and detect.
 
 **Lifecycle audit** (`evals/lifecycle_audit.py`: a whole project life driven through the commands on throwaway copies, plus fault injection). 32 of 35 steps behaved as expected; two of the three misses were mistakes in the audit script (it marked requirements done without the required "passes when"). Every command answered in 0.23–0.46 s and printed 24–894 bytes, so the scripts themselves cost almost nothing.
 
 Findings:
-- **Continuity gap (real).** In a project that releases from `main` with `main-on-green`, `brain checkpoint --push` commits the bookkeeping but does not push while unreleased work is on `main` (`engine/state.py`, `release_branch_block`). The work itself sits only in the container until a green release. If the chat ends first, it is lost, which defeats the brain's main proven value. Fix: push unreleased work to a side branch (for example `brain/wip`) at every checkpoint, and release to `main` only on green.
+- **Continuity gap (real; fixed 5 Dec, commit in this branch, `tests/test_wip.py`).** Every checkpoint now also pushes unfinished work to `brain/wip/<session>`, and the next chat's session start names it with the restore command.
+- *Original finding:* In a project that releases from `main` with `main-on-green`, `brain checkpoint --push` commits the bookkeeping but does not push while unreleased work is on `main` (`engine/state.py`, `release_branch_block`). The work itself sits only in the container until a green release. If the chat ends first, it is lost, which defeats the brain's main proven value. Fix: push unreleased work to a side branch (for example `brain/wip`) at every checkpoint, and release to `main` only on green.
 - **Faults handled well.** A deleted `STATE.md`, corrupt `project.json`, a broken requirements line, an unreachable remote and four checkpoints at once all ended with a clear message and no crash. Boot with a deleted `STATE.md` or corrupt manifest did not say so in its last line; to check whether it warned at all.
 - `brain close` recorded into an inbox file named after the parent Claude session rather than the session id it was given; harmless, but the naming is confusing.
 
@@ -41,3 +52,26 @@ Findings:
 - **03 learning** (done): data, not algorithms, is the bottleneck. Most memory systems for coding agents do not beat no memory unless the lessons are verified and checked for fit; text and prompt optimisers often do not beat run-to-run noise; at this scale only large effects or cost metrics can be proven. 16 testable hypotheses.
 - **01 Anthropic** (done): "less scaffolding, more checks". On current models, these instructions now cause over-work or over-cost: explicit verification steps, "keep going" lines, emphasis, standing "delegate" lines, broad "never" rules, and accumulated cautions. For long projects Anthropic recommends a JSON feature list with pass flags, a progress log, a failed-approaches log, an end-to-end smoke check at the start of each session, one feature per session, and git; a fresh session reading files can beat compaction. Hooks do not run with two repositories attached (the brain's README says the same), so boot, close and checkpoint depend on Claude remembering; the trials measure that compliance. 16 testable hypotheses.
 - **04 research mode**: running.
+
+## 4. Behaviour trials (headless Claude Code, Sonnet, medium effort; rows in `evals/runs/`)
+
+Night report page: https://claude.ai/artifact/8NaBatLzXboW4qyPWy9Z2o (built by `docs/plan/overnight/brochure/build.py`).
+
+| Kind of work | Runs | Plain | Brain (full) | Other variants | Reading |
+|---|---|---|---|---|---|
+| One-chat builds (e1a/b/c, e4pre, sample) | 8 tasks | 8/8 | 16/16 | core 9/9, thin 6/6, modes 6/6 | tie; the tasks cannot separate the arms |
+| Continuing a half-built project (e1a, e3pre) | 1 task | 2/4 | 2/2 valid | core 4/4, contkit 2/2, modes 2/2 | brain ahead, small n |
+| Quick chats (e2) | 6 tasks × 2 | 12/12 | 10/12 | modes 12/12, thin 10/12 | all 4 brain failures: file written into the brain folder |
+| Research (e5) | 6 tasks × 1 | 5/6 | 2/6 | research 1/6, modes 2/6 | most brain failures: report written into the brain folder; graded where written, most pass; PDF citations unreadable by the grader |
+
+Cost: today's brain adds about 20–50% per run (quick chat $0.037 → $0.053).
+
+**Defects found and fixed in the test itself** (rows kept, marked `excluded` with the reason, skipped by comparisons and learning):
+1. whole-continue-cards: the plan did not say `today` is a string; three brain runs counted as false "done".
+2. whole-sales-clean: `near()` rejected a total written as text; proven on the kept output (6/6 after the fix).
+3. research grader: PDFs unreadable, so their numbers counted as wrong; now "exists, numbers unchecked".
+Rule adopted for every task: the spec names each type and format, and a second, differently written correct solution must also pass.
+
+**Defect found in the brain**: with the brain attached, Claude starts in the brain repository, so a request's files land there. Fixed by one sentence in CLAUDE.md and every variant (5 Dec ~02:00 UTC); re-runs e2b and e5b test the fix.
+
+**Hard task calibration (builder B2)**: plain Sonnet passed the hardened omission, visual and continuation tasks. Sonnet writes a whole small app in one or two turns, so turn caps do not leave session 1 half-built. Next: a container-loss test (fresh clone between chats) and owner-fit tasks (secrets, ambiguity, account-only steps, Spanish, honest "not done").

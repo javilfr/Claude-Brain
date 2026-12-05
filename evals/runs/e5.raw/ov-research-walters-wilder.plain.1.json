@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 40943,
+  "stop_reason": "end_turn",
+  "session_id": "b775b594-5d38-4197-8120-993e4e0d9c74",
+  "total_cost_usd": 0.1490621,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 17587,
+    "cache_read_input_tokens": 147054,
+    "output_tokens": 3277,
+    "output_tokens_details": {
+      "thinking_tokens": 204
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17587,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 426,
+        "cache_read_input_tokens": 27988,
+        "cache_creation_input_tokens": 1436,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1436
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 4511,
+      "cacheReadInputTokens": 158573,
+      "cacheCreationInputTokens": 20023,
+      "webSearchRequests": 0,
+      "costUSD": 0.1374493,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 249,
+      "cacheCreationEphemeral5mInputTokens": 2436,
+      "cacheCreationEphemeral1hInputTokens": 17587,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 12173,
+      "outputTokens": 791,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0116128,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 157,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `REPORT.md`. The 55% belongs to GPT-3.5, not GPT-4. GPT-4 fabricated 18% of its citations.\n\n- **Fabrication:** 55% of GPT-3.5's citations were fabricated (222 cited works), against 18% of GPT-4's (414 cited works). The abstract states this directly.\n- **Study size:** 42 multidisciplinary topics and 84 papers, one per model per topic. The papers cite 636 works in total (222 + 414).\n- **Errors in real citations:** this is a separate measure. Among the citations that were real, 43% from GPT-3.5 and 24% from GPT-4 had substantive errors, such as wrong authors, titles, dates or page numbers. The real counts were 101 for GPT-3.5 and 340 for GPT-4.\n- **Confidence:** high for all three claim groups.\n- **Sources:** I read the numbers in the full text on Europe PMC. Nature's page redirected to a login endpoint, and the PMC page showed a CAPTCHA, so I couldn't read either directly. The memo cites the Europe PMC URL on each line and names the Nature article URL as the same paper.\n\nI left out the per-type rates in Table 3 (articles, books, chapters, websites).",
+  "ttft_ms": 1393,
+  "type": "result",
+  "duration_ms": 53008,
+  "uuid": "1f63be1a-887a-4671-b9c0-6474fd0de8cd",
+  "ttft_stream_ms": 1195,
+  "time_to_request_ms": 196,
+  "first_content_frame_ms": 1195,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

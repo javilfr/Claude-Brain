@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 3822,
+  "stop_reason": "end_turn",
+  "session_id": "4fee3658-3498-4de2-8f71-489bb2fb1c46",
+  "total_cost_usd": 0.035530500000000007,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 7439,
+    "cache_read_input_tokens": 30865,
+    "output_tokens": 268,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7439,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 94,
+        "cache_read_input_tokens": 19028,
+        "cache_creation_input_tokens": 248,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 248
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 268,
+      "cacheReadInputTokens": 30865,
+      "cacheCreationInputTokens": 7439,
+      "webSearchRequests": 0,
+      "costUSD": 0.035530500000000007,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 7439,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `20:12` to `ANSWER.md`.\n\n5 km is about 3.10686 miles. At 390 seconds per mile (6:30), that comes to about 1211.7 seconds. Rounded to the nearest second, that is 1212 seconds, or 20:12.",
+  "ttft_ms": 2315,
+  "type": "result",
+  "duration_ms": 4081,
+  "uuid": "de1b5f8c-fc48-43cb-87ee-b12eaff81288",
+  "ttft_stream_ms": 1776,
+  "time_to_request_ms": 189,
+  "first_content_frame_ms": 1776,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

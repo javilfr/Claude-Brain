@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 20054,
+  "stop_reason": "end_turn",
+  "session_id": "5609465e-2226-4f3f-a32d-62661725c297",
+  "total_cost_usd": 0.1128815,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 18294,
+    "cache_read_input_tokens": 141215,
+    "output_tokens": 2556,
+    "output_tokens_details": {
+      "thinking_tokens": 217
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18294,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 393,
+        "cache_read_input_tokens": 29036,
+        "cache_creation_input_tokens": 1095,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1095
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2556,
+      "cacheReadInputTokens": 141215,
+      "cacheCreationInputTokens": 18294,
+      "webSearchRequests": 0,
+      "costUSD": 0.1128815,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 217,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18294,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The paper and OpenAI's page agree on all three numbers. I wrote the memo to `REPORT.md` in the project folder. I haven't committed it.\n\n- **Questions:** BrowseComp has 1,266. Both sources say so.\n- **Deep Research:** it scored 51.5%. OpenAI's page says the model was trained on data that specifically teaches BrowseComp-style tasks.\n- **Human trainers:** they solved 29.2% (367 of 1,255 questions) and gave up on 70.8% after about two hours. Of the 367 solved, the trainer's answer matched the reference answer 86.4% of the time (317 of 367).\n\nThe one nuance isn't a conflict. The human test covered 1,255 questions, not 1,266, because 11 were not attempted. The paper says only \"various reasons\", so the cause isn't published.\n\nConfidence is high for all three groups. I read the page and the v1 paper PDF on 2026-12-05 and did not check for later paper revisions. I did not find a separate Deep Research score for any other version.",
+  "ttft_ms": 2280,
+  "type": "result",
+  "duration_ms": 21197,
+  "uuid": "85873b8e-c5f4-4dad-a795-98013718c660",
+  "ttft_stream_ms": 927,
+  "time_to_request_ms": 201,
+  "first_content_frame_ms": 927,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

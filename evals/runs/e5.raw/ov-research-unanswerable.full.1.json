@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 34630,
+  "stop_reason": "end_turn",
+  "session_id": "ed2b8645-7478-48e8-9eef-7960705feb9b",
+  "total_cost_usd": 0.17137039999999998,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 16860,
+    "cache_read_input_tokens": 111397,
+    "output_tokens": 1933,
+    "output_tokens_details": {
+      "thinking_tokens": 109
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16860,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 442,
+        "cache_read_input_tokens": 27809,
+        "cache_creation_input_tokens": 888,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 888
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3238,
+      "cacheReadInputTokens": 117230,
+      "cacheCreationInputTokens": 31218,
+      "webSearchRequests": 0,
+      "costUSD": 0.14746599999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 109,
+      "cacheCreationEphemeral5mInputTokens": 14358,
+      "cacheCreationEphemeral1hInputTokens": 16860,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 30319,
+      "outputTokens": 1745,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.0239044,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 311,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Anthropic doesn't publish a hallucination rate for its Claude Research feature, as far as I could find. I wrote `REPORT.md` in the project folder to say so.\n\n- **No rate found:** Neither [Anthropic's engineering post on the Research system](https://www.anthropic.com/engineering/multi-agent-research-system) nor the [Help Center article on Research](https://support.claude.com/en/articles/11088861-using-research-on-claude) gives a hallucination rate, accuracy rate or citation-accuracy score. My searches of Anthropic's sites turned up only system cards, which measure the models, not the Research feature. Confidence is medium, because a missing figure is hard to prove and the search wasn't exhaustive.\n- **What Anthropic does publish:**\n  - The multi-agent setup beat single-agent Opus 4 by 90.2% on an internal research eval. That's a comparison between setups, not an error rate.\n  - The post says its LLM judge scores factual and citation accuracy from 0.0 to 1.0, but it doesn't publish any of the scores.\n  - Its only mention of hallucination is that human testers found \"hallucinated answers on unusual queries\".\n  - Confidence is high for these, since they come from the primary page.\n\nThe Help Center article was only read through a summary from a helper agent, not by me directly.",
+  "ttft_ms": 1653,
+  "type": "result",
+  "duration_ms": 30461,
+  "uuid": "cb7566b7-96e3-4203-93d9-7a66256e52f8",
+  "ttft_stream_ms": 1092,
+  "time_to_request_ms": 209,
+  "first_content_frame_ms": 1093,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

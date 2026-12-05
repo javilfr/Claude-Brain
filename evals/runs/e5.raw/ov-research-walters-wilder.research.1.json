@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 39861,
+  "stop_reason": "end_turn",
+  "session_id": "6e056fdb-abbd-448d-9ea9-0f395deeb47a",
+  "total_cost_usd": 0.1831234,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 16843,
+    "cache_read_input_tokens": 110144,
+    "output_tokens": 2134,
+    "output_tokens_details": {
+      "thinking_tokens": 162
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16843,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 518,
+        "cache_read_input_tokens": 27599,
+        "cache_creation_input_tokens": 1081,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1081
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 4635,
+      "cacheReadInputTokens": 119750,
+      "cacheCreationInputTokens": 34444,
+      "webSearchRequests": 0,
+      "costUSD": 0.1697315,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 199,
+      "cacheCreationEphemeral5mInputTokens": 17601,
+      "cacheCreationEphemeral1hInputTokens": 16843,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 25489,
+      "outputTokens": 1686,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0133919,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 761,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 55% is the GPT-3.5 fabrication rate, not GPT-4's. In Walters and Wilder (2023), GPT-4 fabricated 18% of its citations. I wrote the memo to `/tmp/brain-whole-e5/bw-ov-research-walters-wilder-research-exxd74oq/project/REPORT.md`, and each claim line carries its URL and confidence.\n\n- **What the 55% is:** 55% of the 222 citations in GPT-3.5's papers were fabricated.\n- **GPT-4:** 18% of its 414 citations were fabricated. The paper calls GPT-4 \"a major improvement over GPT-3.5\" but says problems remain.\n- **Size of the study:** 42 multidisciplinary topics. Each model wrote 42 short literature reviews, so there were 84 papers and 636 citations in total.\n- **Errors in real citations:** This is a separate figure. 43% of the real GPT-3.5 citations and 24% of the real GPT-4 citations had one or more substantive errors.\n- **Not published:** The paper doesn't give raw fabricated counts. Applying the percentages gives about 122 of 222 and about 75 of 414. Those are my estimates, and the memo marks them as such.\n\nI read the full text at the PMC copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC10484980. The nature.com page redirected to a login, so I couldn't read it directly. The memo says this.\n\nConfidence is high for the first three claim groups and medium for the estimated counts.",
+  "ttft_ms": 2175,
+  "type": "result",
+  "duration_ms": 41123,
+  "uuid": "d22d3dd3-ad2e-4b3a-8df9-c2c67e491b6d",
+  "ttft_stream_ms": 887,
+  "time_to_request_ms": 168,
+  "first_content_frame_ms": 888,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

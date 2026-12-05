@@ -42,7 +42,7 @@ from typing import Callable
 from . import common as c
 from . import items as items_mod
 
-KIND_ORDER = {"promotion": 0, "used": 1, "correction": 2, "review": 3, "outcome": 4, "hire": 6}
+KIND_ORDER = {"promotion": 0, "used": 1, "correction": 2, "review": 3, "outcome": 4, "hire": 6, "trial": 7}
 SKELETON = {
     "version": 1, "n": 0, "last_at": "", "seen": [],
     "hr": {"t": {}, "g": {}, "ratios": {}, "settled": 0},
@@ -910,6 +910,40 @@ def variant_table(state: dict, key: str = "g:all") -> list[tuple]:
     return sorted(rows, key=lambda t: (-t[1] / t[2], t[5], t[3], t[0]))
 
 
+def variant_verdict(state: dict, key: str = "g:all", current: str = "full", draws: int = 4000,
+                    min_n: int = 6, sure: float = 0.8, seed: int = 7) -> dict:
+    """Which brain variant to prefer for one kind of work, and how sure.
+
+    Each arm's pass rate gets a Beta(1 + passed, 1 + failed) posterior; the
+    chance that an arm is the best is the share of joint draws in which it
+    has the highest rate (ties go to the cheaper arm). A switch away from
+    ``current`` is recommended only when the leader has at least ``min_n``
+    trials, ``current`` has at least ``min_n`` too, and the leader is best in
+    at least ``sure`` of the draws; otherwise keep ``current``. At tonight's
+    sample sizes this is deliberately conservative: a pass rate seen on three
+    trials proves little, and the learner must not chase noise."""
+    rows = variant_table(state, key)
+    if not rows:
+        return {"key": key, "keep": current, "p_best": {}, "reason": "no trials"}
+    rng = random.Random(seed)
+    cost = {a: tok for a, _p, _n, tok, _c, _fd in rows}
+    wins = {a: 0 for a, *_ in rows}
+    for _ in range(draws):
+        best = max(rows, key=lambda t: (rng.betavariate(1 + t[1], 1 + t[2] - t[1]), -cost[t[0]]))
+        wins[best[0]] += 1
+    p_best = {a: round(w / draws, 3) for a, w in wins.items()}
+    leader = max(p_best, key=lambda a: (p_best[a], -cost[a]))
+    n = {a: nn for a, _p, nn, *_ in rows}
+    if leader == current:
+        why = f"{current} is most likely best (p={p_best[current]})"
+        return {"key": key, "keep": current, "p_best": p_best, "reason": why}
+    if n[leader] >= min_n and n.get(current, 0) >= min_n and p_best[leader] >= sure:
+        return {"key": key, "keep": leader, "p_best": p_best,
+                "reason": f"{leader} best in {p_best[leader]:.0%} of draws over {n[leader]} trials"}
+    return {"key": key, "keep": current, "p_best": p_best,
+            "reason": f"{leader} leads (p={p_best[leader]}) but the evidence is not enough to switch"}
+
+
 def _fold_one(st: dict, cfg: dict, rid: str, r: dict) -> None:
     kind = r.get("kind")
     if kind == "outcome":
@@ -1090,6 +1124,9 @@ def report(state: dict, cfg: dict) -> list[str]:
                 best.append(f"{k[2:]}: {t[0][0]} ({t[0][1]}/{t[0][2]})")
         if best:
             lines.append("Best variant by kind of work (pass rate, then false 'done' claims, then tokens): " + "; ".join(best) + ".")
+        moves = [v for v in (variant_verdict(st, k) for k in ["g:all"] + fams) if v["keep"] != "full"]
+        lines.append("Variant to prefer: " + ("; ".join(f"{v['key'][2:] or 'all'}: {v['keep']} ({v['reason']})" for v in moves)
+                                              if moves else "keep the current brain everywhere (no variant is surely better yet)") + ".")
     open_alarms = alarms(st, cfg)
     charted = sum(1 for ch in st["drift"].values() if len(ch["ref"]) >= cfg["drift"]["ref_n"] or ch["k"])
     lines += open_alarms or [f"Drift: no open alarm ({charted} classes charted; {len(st['alarms'])} alarms ever)."]

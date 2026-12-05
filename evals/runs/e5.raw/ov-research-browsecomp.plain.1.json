@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 42872,
+  "stop_reason": "end_turn",
+  "session_id": "da7d663c-be38-4402-b7cb-b825c8aca191",
+  "total_cost_usd": 0.3092305,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 12665,
+    "cache_read_input_tokens": 54519,
+    "output_tokens": 1901,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12665,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 454,
+        "cache_read_input_tokens": 23493,
+        "cache_creation_input_tokens": 1009,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1009
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 4821,
+      "cacheReadInputTokens": 103561,
+      "cacheCreationInputTokens": 89404,
+      "webSearchRequests": 0,
+      "costUSD": 0.3011056,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 64,
+      "cacheCreationEphemeral5mInputTokens": 76739,
+      "cacheCreationEphemeral1hInputTokens": 12665,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 75419,
+      "outputTokens": 1166,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.008124900000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 788,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `REPORT.md`. The paper and OpenAI's BrowseComp page agree on all three numbers.\n\n- **Questions:** BrowseComp has 1,266 questions, per both the paper and OpenAI's page. The paper also says the set originally had 1,287 tasks, and 21 were removed because their labelled answers were wrong or ambiguous.\n- **Deep Research score:** 51.5% in both. Both pages carry a footnote that the model was trained on data aimed specifically at BrowseComp-style tasks. OpenAI's February Deep Research launch post doesn't mention BrowseComp.\n- **Human trainers:** They solved 29.2% of problems (367 of 1,255) in both sources. The other 70.8% (888) gave up after about two hours. Where trainers did solve one, their answer matched the reference 86.4% of the time (317 of 367).\n\nThe 29.2% is out of 1,255 problems, not 1,266, because 11 were not attempted by humans. That is a different base, not a disagreement between the sources.\n\nI read the paper through its arXiv HTML version, since the PDF came back unreadable. The abstract page confirms the 1,266 figure but has no score or human-trainer numbers. I rated the question count, the score and the human solve rate \"high\" confidence. I rated the agreement check \"medium\" because I didn't read the PDF itself.",
+  "ttft_ms": 1233,
+  "type": "result",
+  "duration_ms": 30153,
+  "uuid": "16aa5dd8-1e09-461c-9585-a9f55bdac07b",
+  "ttft_stream_ms": 1023,
+  "time_to_request_ms": 205,
+  "first_content_frame_ms": 1024,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

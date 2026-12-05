@@ -288,16 +288,24 @@ def import_log(project: Path, brain_root: Path | None = None, task_class: str = 
 
 # ---------------------------------------------------------------- cli
 # ---------------------------------------------------------------- import-trials
-def trial_records(rows: list[dict], tasks: dict, run: str, current_arms=("full",)) -> list[dict]:
+def trial_records(rows: list[dict], tasks: dict, run: str, current_arms=("full",), rev: str = "",
+                  teach_router: bool = False) -> list[dict]:
     """Learning records from paired experiment trials (evals/run_whole.py rows).
 
     Every graded trial becomes a ``trial`` record (which brain variant did how
-    well on which kind of work). Trials of the current brain (``current_arms``)
-    also become ``outcome`` records, so the model and effort router learns from
-    designed comparisons instead of waiting for organic work that never varies
-    the model. Infrastructure errors are skipped, never counted as failures."""
+    well on which kind of work). Only with ``teach_router`` do trials of the
+    current brain also become ``outcome`` records for the model and effort
+    router, and that is meant for designed model comparisons (both models on
+    the same tasks): the router pools evidence across classes, so twelve easy
+    Sonnet passes on quick chats were enough to flip its choice for feature
+    work to Sonnet "proven cheaper" with no Sonnet feature run at all (found
+    on a throwaway copy, 5 Dec). Infrastructure errors and rows marked
+    ``excluded`` are skipped, never counted as failures."""
     out = []
     for r in rows:
+        # The brain version a trial ran (its row's own, else the importer's --rev): the learner keeps
+        # versions apart, so a fixed bug does not keep counting against the brain that fixed it.
+        brev = str(r.get("brain_rev") or rev or "")
         if r.get("infra_error") or r.get("passed") is None or r.get("excluded"):
             continue  # an 'excluded' row (task or grader defect, with its reason) teaches nothing
         t = tasks.get(str(r.get("task")), {})
@@ -310,12 +318,12 @@ def trial_records(rows: list[dict], tasks: dict, run: str, current_arms=("full",
         at = str(r.get("at") or c.now_iso())[:19].rstrip("Z") + "Z"
         base = {"session": sid, "at": at,
                 "task_class": cls, "family": fam or cls.split(".")[0], "passed": bool(r["passed"])}
-        trial = dict(base, kind="trial", task=str(r["task"]), arm=str(r["arm"]), trial=int(r.get("trial") or 1),
+        trial = dict(base, kind="trial", task=str(r["task"]), arm=str(r["arm"]) + (f"@{brev}" if brev else ""), trial=int(r.get("trial") or 1),
                      model=str(r.get("model") or ""), effort=str(r.get("effort") or ""), tokens=r.get("tokens"),
                      cost=r.get("cost_usd"), turns=r.get("turns"), false_done=r.get("false_done"), run=run,
                      evidence=[f"run:{run}:{r['task']}:{r['arm']}:{r.get('trial')}"])
         out.append(learn.with_id(trial))
-        if str(r["arm"]) in current_arms and r.get("model") and r.get("effort") in EFFORTS:
+        if teach_router and str(r["arm"]) in current_arms and not brev and r.get("model") and r.get("effort") in EFFORTS:
             oc = dict(base, kind="outcome", tier=int(t.get("tier") or 2), risk="standard", model=str(r["model"]),
                       effort=str(r["effort"]), has_check=True, first_pass=bool(r["passed"]), rework=0,
                       item=item_hash(f"{run}:{r['task']}:{r.get('trial')}", None), recorded_by="trial",
@@ -326,7 +334,8 @@ def trial_records(rows: list[dict], tasks: dict, run: str, current_arms=("full",
     return out
 
 
-def import_trials(paths: list[Path], brain_root: Path | None = None, dry_run: bool = False) -> dict:
+def import_trials(paths: list[Path], brain_root: Path | None = None, dry_run: bool = False, rev: str = "",
+                  teach_router: bool = False) -> dict:
     root = Path(brain_root or c.BRAIN_ROOT)
     tasks = {}
     for f in sorted((root / "evals" / "tasks").glob("*.json")):
@@ -336,7 +345,7 @@ def import_trials(paths: list[Path], brain_root: Path | None = None, dry_run: bo
     recs, counts = [], {"added": 0, "replaced": 0, "kept": 0}
     for p in paths:
         rows = c.read_jsonl(Path(p))
-        recs += trial_records(rows, tasks, Path(p).stem)
+        recs += trial_records(rows, tasks, Path(p).stem, rev=rev, teach_router=teach_router)
     if not dry_run:
         for rec in recs:
             status, _ = record(rec, root)
@@ -351,7 +360,7 @@ def cmd_import_trials(args) -> int:
     if missing:
         print("no such run file: " + ", ".join(missing))
         return 1
-    r = import_trials(paths, root, args.dry_run)
+    r = import_trials(paths, root, args.dry_run, getattr(args, "rev", "") or "", bool(getattr(args, "teach_router", False)))
     kinds = {}
     for rec in r["records"]:
         kinds[rec["kind"]] = kinds.get(rec["kind"], 0) + 1
@@ -472,4 +481,8 @@ def add_parsers(s) -> None:
     t = s.add_parser("import-trials", help="learning records from paired experiment trials (evals/runs/*.jsonl)")
     t.add_argument("files", nargs="+")
     t.add_argument("--dry-run", action="store_true")
+    t.add_argument("--rev", default="", help="label for the brain version these trials ran, when the rows carry none "
+                   "(e.g. pre-folder-fix); such trials teach the variant table only, not the model router")
+    t.add_argument("--teach-router", action="store_true",
+                   help="also feed the model router; only for designed model comparisons (each task run on both models)")
     t.set_defaults(func=cmd_import_trials)

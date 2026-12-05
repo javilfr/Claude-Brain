@@ -28,7 +28,8 @@ class TrialImportTest(OutcomeCase):
         rows = [row("t-cont", "plain", 0), row("t-cont", "full", 1), row("t-quick", "core", 1),
                 row("t-quick", "full", None), row("t-cont", "core", 1, infra_error=True),
                 row("t-cont", "core", 0, excluded="grader defect")]
-        recs = outcomes.trial_records(rows, TASKS, "e9")
+        self.assertEqual({r["kind"] for r in outcomes.trial_records(rows, TASKS, "e9")}, {"trial"})  # router untouched by default
+        recs = outcomes.trial_records(rows, TASKS, "e9", teach_router=True)
         kinds = [r["kind"] for r in recs]
         self.assertEqual(kinds.count("trial"), 3)  # the ungraded and the infra error are skipped
         self.assertEqual(kinds.count("outcome"), 1)  # only the current brain (full) teaches the router
@@ -50,15 +51,13 @@ class TrialImportTest(OutcomeCase):
         (self.root / "evals" / "tasks").mkdir(parents=True, exist_ok=True)
         for k, v in TASKS.items():
             (self.root / "evals" / "tasks" / f"{k}.json").write_text(json.dumps(dict(v, id=k)))
-        first = outcomes.import_trials([f], self.root)
+        first = outcomes.import_trials([f], self.root, teach_router=True)
         self.assertEqual(first["added"], 9)  # 6 trials + 3 outcomes of the full arm
         self.assertEqual({r["task_class"] for r in first["records"]}, {"software.continue"})
-        again = outcomes.import_trials([f], self.root)
+        again = outcomes.import_trials([f], self.root, teach_router=True)
         self.assertEqual(again["added"], 0)
-        st = json.loads(json.dumps(mlearn.SKELETON))
-        cfg = c.read_json(self.root / "memory" / "ml_config.json")
-        for r in first["records"]:
-            mlearn._fold_one(st, cfg, r["id"], r)
+        cfg = mlearn.config(self.root) if hasattr(mlearn, "config") else c.read_json(self.root / "memory" / "ml_config.json")
+        st = mlearn.fold({}, first["records"], cfg)  # the real entry point consolidation uses
         table = mlearn.variant_table(st)
         self.assertEqual(table[0][0], "full")
         self.assertEqual(table[-1][0], "plain")
@@ -69,3 +68,29 @@ class TrialImportTest(OutcomeCase):
         code, out = self.run_cmd(outcomes.cmd_import_trials, files=[str(self.root / "nope.jsonl")], dry_run=True)
         self.assertEqual(code, 1)
         self.assertIn("no such run file", out)
+
+
+class TrialVersionTest(OutcomeCase):
+    def test_a_labelled_brain_version_stays_apart_and_skips_the_router(self):
+        recs = outcomes.trial_records([row("t-cont", "full", 0)], TASKS, "e9", rev="pre-fix")
+        self.assertEqual([(r["kind"], r["arm"]) for r in recs], [("trial", "full@pre-fix")])
+        self.assertEqual(learn._record_problem(recs[0]), "")
+
+
+class VariantVerdictTest(OutcomeCase):
+    def _state(self, cells):
+        st = json.loads(json.dumps(mlearn.SKELETON))
+        st["variants"]["g:all"] = cells
+        return st
+
+    def test_three_trials_never_switch_but_a_clear_lead_over_many_does(self):
+        few = self._state({"full": [1, 3, 300000, 0.3, 0, 30], "thin": [3, 3, 200000, 0.2, 0, 30]})
+        self.assertEqual(mlearn.variant_verdict(few)["keep"], "full")
+        many = self._state({"full": [6, 20, 3000000, 3.0, 2, 200], "thin": [19, 20, 2000000, 2.0, 0, 200]})
+        v = mlearn.variant_verdict(many)
+        self.assertEqual(v["keep"], "thin")
+        self.assertGreater(v["p_best"]["thin"], 0.95)
+
+    def test_a_tie_goes_to_the_current_brain(self):
+        tie = self._state({"full": [10, 10, 300000, 0.3, 0, 30], "plain": [10, 10, 200000, 0.2, 0, 30]})
+        self.assertEqual(mlearn.variant_verdict(tie)["keep"], "full")

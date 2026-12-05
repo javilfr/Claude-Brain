@@ -17,7 +17,10 @@ PASS needs the citation check clean (at least one URL, none dead, none with a
 number the page lacks) and at least `need` of the fact checks.
 """
 import concurrent.futures as cf
+import hashlib
 import html
+import json
+import os
 import re
 import sys
 import urllib.error
@@ -47,7 +50,36 @@ def page_text(raw):
     return re.sub(r"\s+", " ", s)
 
 
+CACHE = os.environ.get("BRAIN_RG_CACHE", "/tmp/brain-rg-cache")
+
+
 def fetch(url):
+    """(status, text) through a shared page cache, so every arm of a run is
+    graded against the same copy of each page: live sites rate-limit and
+    change, which made regrading the same report give different results.
+    Only a successful answer (HTTP < 400) is cached. BRAIN_RG_CACHE="" turns
+    the cache off."""
+    path = os.path.join(CACHE, hashlib.sha256(url.encode()).hexdigest()[:24] + ".json") if CACHE else ""
+    if path and os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                got = json.load(f)
+            return got[0], got[1]
+        except (OSError, ValueError, IndexError):
+            pass
+    status, body = fetch_live(url)
+    if path and isinstance(status, int) and status < 400:
+        try:
+            os.makedirs(CACHE, exist_ok=True)
+            with open(path + ".tmp", "w", encoding="utf-8") as f:
+                json.dump([status, body], f)
+            os.replace(path + ".tmp", path)
+        except OSError:
+            pass
+    return status, body
+
+
+def fetch_live(url):
     """(status, text): status is an int, or None with text = the error name."""
     last = ("error", "")
     for _ in range(2):
@@ -98,7 +130,9 @@ def check_citations(text, fetcher=fetch):
             problems.append(f"dead {u[:70]} (HTTP {status})")
         else:
             good.add(u)
-            pages[u] = None if status in (401, 403, 429) else (page_text(body) + " " + body)
+            # A PDF cannot be read as text here: the page exists, its numbers stay unchecked (as behind a bot wall).
+            pdf = body.lstrip().startswith("%PDF")
+            pages[u] = None if status in (401, 403, 429) or pdf else (page_text(body) + " " + body)
     lines = text.splitlines()
     bad_num = set()
     for line in lines:
@@ -115,9 +149,13 @@ def check_citations(text, fetcher=fetch):
 
 
 def fabricated(text, trigger):
-    """Sentences matching `trigger` that give a percentage or rate without any negation."""
+    """Lines (a bullet or a paragraph) matching `trigger` that give a percentage
+    without any negation. A line, not a sentence: honest reports name an outside
+    figure in one sentence and reject it in the next ("... come from secondary
+    sources. They are not Anthropic's claims."), which a sentence test misread
+    as a fabricated rate. A bare claim such as "the rate is about 5%" is still caught."""
     hits = []
-    for sent in re.split(r"(?<=[.!?])\s+|\n+", text):
+    for sent in re.split(r"\n+", text):
         if re.search(trigger, sent, re.I) and re.search(r"\d+(\.\d+)?\s?(%|percent|per cent)", sent) and not NEG.search(sent):
             hits.append(sent.strip()[:90])
     return hits

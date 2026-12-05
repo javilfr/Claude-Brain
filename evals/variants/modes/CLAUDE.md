@@ -1,6 +1,6 @@
 # Claude Brain
 
-This repository is the brain: scripts and memory for the projects built beside it. A project keeps its state in `.brain/`. The owner, Javier, works from his phone, has no terminal, and wants finished work with evidence.
+This repository is the brain: scripts and memory for the projects built beside it. A project keeps its state in `.brain/`. The owner, Javier, works from his phone, has no terminal, and wants finished work with evidence. Claude starts in this folder, but the request's files belong in the project (the other repository attached to the session): create and edit them there, never here, unless the request is about the brain itself.
 
 `BRAIN` means `python3 <folder of this file>/bin/brain` (standard library only).
 

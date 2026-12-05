@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 46028,
+  "stop_reason": "end_turn",
+  "session_id": "85473f60-be6d-4cf2-9f13-cd8351c84f1e",
+  "total_cost_usd": 0.26332849999999997,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15000,
+    "cache_read_input_tokens": 59501,
+    "output_tokens": 2175,
+    "output_tokens_details": {
+      "thinking_tokens": 124
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15000,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 545,
+        "cache_read_input_tokens": 25480,
+        "cache_creation_input_tokens": 1357,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1357
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 4945,
+      "cacheReadInputTokens": 102697,
+      "cacheCreationInputTokens": 67833,
+      "webSearchRequests": 0,
+      "costUSD": 0.2518262,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 208,
+      "cacheCreationEphemeral5mInputTokens": 52833,
+      "cacheCreationEphemeral1hInputTokens": 15000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 100733,
+      "outputTokens": 2858,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0115023,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2036,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "In arXiv 2602.11988, context files did not generally improve task success, and they raised inference cost by over 20% on average. I wrote the memo to `/tmp/brain-whole-e5/bw-ov-research-agentsmd-modes-urr43k8d/project/REPORT.md`.\n\n**Success.** The abstract says context files do not generally improve task success rates. LLM-generated files lowered the average resolution rate by 0.5% on SWE-bench and 2% on CTXbench, but neither drop was significant (p = 0.87 and 0.37). Developer-written files beat LLM-generated ones by 7% on average. Developer-written files against no file on CTXbench were not significant either (p = 0.21).\n\n**Cost.** The abstract and the introduction both say cost rose by over 20%. Table 2 gives per-instance figures. For example, Sonnet-4.5 on SWE-bench went from $1.30 to $1.51, and GPT-5.2 on CTXbench from $0.38 to $0.57.\n\n**Confidence.** High for the headline success and cost findings, which I read from the abstract and the tables. Medium for the +2.4% developer-file figure, the 20%/23% cost split and the 22% reasoning-token increase. Those came from an extracted summary, not verbatim text.\n\n**Gaps.**\n- The PDF was unreadable, so the numbers come from the abstract page and the HTML v3 page, both on arxiv.org.\n- Per-model resolution rates are in Figure 3, an image I couldn't read, so the memo gives none.\n- A second agent did not re-check each claim against the page, so verification is one pass by me.",
+  "ttft_ms": 1472,
+  "type": "result",
+  "duration_ms": 47681,
+  "uuid": "10d50d47-e652-4463-b899-97bf50fcc638",
+  "ttft_stream_ms": 917,
+  "time_to_request_ms": 177,
+  "first_content_frame_ms": 917,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

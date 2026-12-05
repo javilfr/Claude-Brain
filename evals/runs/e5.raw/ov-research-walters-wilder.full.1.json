@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 38871,
+  "stop_reason": "end_turn",
+  "session_id": "0d0b4b47-bf05-41ff-a1af-525a90b69482",
+  "total_cost_usd": 0.16078740000000002,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 20360,
+    "cache_read_input_tokens": 167260,
+    "output_tokens": 2996,
+    "output_tokens_details": {
+      "thinking_tokens": 359
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20360,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 451,
+        "cache_read_input_tokens": 30911,
+        "cache_creation_input_tokens": 1286,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1286
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 4321,
+      "cacheReadInputTokens": 178945,
+      "cacheCreationInputTokens": 22979,
+      "webSearchRequests": 0,
+      "costUSD": 0.149136,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 418,
+      "cacheCreationEphemeral5mInputTokens": 2619,
+      "cacheCreationEphemeral1hInputTokens": 20360,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 11794,
+      "outputTokens": 944,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0116514,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 51,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 55% belongs to GPT-3.5, not GPT-4. The paper says GPT-4 fabricated 18% of its citations. I wrote the memo to `project/REPORT.md`.\n\n- **GPT-4 and GPT-3.5:** The paper says \"55% of the GPT-3.5 citations but just 18% of the GPT-4 citations are fabricated.\" Table 3 gives the totals behind each figure: 222 GPT-3.5 citations and 414 GPT-4 citations.\n- **Study size:** There were 636 citations in total. They came from 84 short literature reviews, which were one per model on each of 42 topics.\n- **Context:** Among real citations, 24% of GPT-4's had substantive errors, against 43% for GPT-3.5. 70% of GPT-4's cited book chapters were fabricated.\n\nI read the full text from the Europe PMC copy of the paper (PMC10484980). The nature.com and PMC pages blocked my automated fetch, so every line in the memo cites the Europe PMC URL instead.\n\nThe paper doesn't publish counts of fabricated works per model. I noted in the memo that my own estimates from Table 3 are about 122 for GPT-3.5 and 75 for GPT-4. Confidence is high on all three claim groups.\n\nI did not run the brain's boot or close steps, because this was a small lookup.",
+  "ttft_ms": 2372,
+  "type": "result",
+  "duration_ms": 43609,
+  "uuid": "c7e9cee5-237f-4265-85bd-32ff6dbabff5",
+  "ttft_stream_ms": 878,
+  "time_to_request_ms": 206,
+  "first_content_frame_ms": 879,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

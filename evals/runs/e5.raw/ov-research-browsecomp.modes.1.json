@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 24130,
+  "stop_reason": "end_turn",
+  "session_id": "eec867fe-b193-40ce-af43-052c8fe5171e",
+  "total_cost_usd": 0.11839200000000001,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 18552,
+    "cache_read_input_tokens": 142000,
+    "output_tokens": 2996,
+    "output_tokens_details": {
+      "thinking_tokens": 353
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18552,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 519,
+        "cache_read_input_tokens": 29205,
+        "cache_creation_input_tokens": 1184,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1184
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2996,
+      "cacheReadInputTokens": 142000,
+      "cacheCreationInputTokens": 18552,
+      "webSearchRequests": 0,
+      "costUSD": 0.11839200000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 353,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18552,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`REPORT.md` is written, and the paper and OpenAI's page agree on every number.\n\n- **Questions:** BrowseComp has 1,266 questions. Source: https://arxiv.org/abs/2504.12516 and https://openai.com/index/browsecomp/\n- **Deep Research:** it scored 51.5% on an early version trained on BrowseComp-style tasks. The other models scored 0.6% (GPT‑4o), 1.9% (GPT‑4o with browsing), 0.9% (GPT‑4.5) and 9.9% (o1). Source: https://arxiv.org/pdf/2504.12516 and https://openai.com/index/browsecomp/\n- **Human trainers:** they solved 29.2% (367 of 1,255) and gave up on 70.8% after at least two hours. Of the 367 they solved, 86.4% matched the reference answer. Source: the same two pages.\n- **Base of 1,255:** the human figures use 1,255 questions, not 1,266, because 11 were not attempted. That footnote is in the paper. I didn't see it in the text I extracted from OpenAI's page, but the percentages are identical.\n- **My own sum:** 317 of 1,255 is about 25.3%. Neither page states that number.\n- **Verification:** I checked every number myself against both pages. I did not run the separate verifier agent, because the budget was tight. I also didn't look at other arXiv versions.\n\nConfidence is high for all three claim groups. I also copied the memo to `research/browsecomp.md`. Nothing is committed.",
+  "ttft_ms": 1782,
+  "type": "result",
+  "duration_ms": 25192,
+  "uuid": "47742d39-33ab-452e-9fdb-8b4792d6e41a",
+  "ttft_stream_ms": 869,
+  "time_to_request_ms": 165,
+  "first_content_frame_ms": 870,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

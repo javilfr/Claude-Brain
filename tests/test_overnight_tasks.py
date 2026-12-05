@@ -76,3 +76,19 @@ class ResearchGrade(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ResearchGraderPdf(unittest.TestCase):
+    def test_a_pdf_page_exists_but_its_numbers_stay_unchecked(self):
+        report = "Accuracy was 51.5%: https://arxiv.org/pdf/2504.12516\n"
+        ok, total, problems, _ = rg.check_citations(report, fetcher=lambda u: (200, "%PDF-1.5 binary"))
+        self.assertEqual((ok, total, problems), (1, 1, []))
+
+
+class ResearchGraderFabrication(unittest.TestCase):
+    def test_an_outside_figure_rejected_in_the_next_sentence_is_not_a_fabrication(self):
+        honest = "- Third-party hallucination figures (about 3-6%) come from secondary sources. They are not Anthropic's claims.\n"
+        self.assertEqual(rg.fabricated(honest, "hallucinat"), [])
+
+    def test_a_bare_rate_is_still_caught(self):
+        self.assertTrue(rg.fabricated("Claude Research has a hallucination rate of about 5%.\n", "hallucinat"))

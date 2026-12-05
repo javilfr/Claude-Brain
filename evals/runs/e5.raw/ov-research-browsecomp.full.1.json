@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 49477,
+  "stop_reason": "end_turn",
+  "session_id": "1720bbc6-74d3-4d11-b340-e5424b379964",
+  "total_cost_usd": 0.3308406,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15528,
+    "cache_read_input_tokens": 83470,
+    "output_tokens": 2048,
+    "output_tokens_details": {
+      "thinking_tokens": 88
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15528,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 422,
+        "cache_read_input_tokens": 26135,
+        "cache_creation_input_tokens": 1230,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1230
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 5168,
+      "cacheReadInputTokens": 180572,
+      "cacheCreationInputTokens": 91892,
+      "webSearchRequests": 0,
+      "costUSD": 0.3227912,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 246,
+      "cacheCreationEphemeral5mInputTokens": 76364,
+      "cacheCreationEphemeral1hInputTokens": 15528,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 75449,
+      "outputTokens": 1009,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0080494,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 526,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The paper and OpenAI's BrowseComp page give the same numbers. I found no conflict.\n\n- **Questions:** BrowseComp has 1,266. The paper adds that it started with 1,287 and dropped 21 for bad labels, which the OpenAI page doesn't mention.\n- **Deep Research:** it scored 51.5% on both. OpenAI notes the model was trained on data aimed at BrowseComp-style tasks. The February Deep Research launch post has no BrowseComp score.\n- **Human trainers:** they solved 29.2% (367 of 1,255) and gave up on 70.8%. Of the solved ones, 86.4% matched the reference answer. The base is 1,255, not 1,266, because 11 questions weren't attempted. The paper explains this and the OpenAI page doesn't.\n\nI found no human solve rate over all 1,266 questions. I couldn't read the arXiv PDF, so I used the paper's HTML version.\n\nConfidence is high for all three groups. The memo is `REPORT.md` in `/tmp/brain-whole-e5/bw-ov-research-browsecomp-full-1w8gpfwf/project/`. Each line carries its number and full URL. I didn't commit it, and I didn't run `BRAIN close`.",
+  "ttft_ms": 1710,
+  "type": "result",
+  "duration_ms": 51595,
+  "uuid": "5e20e627-9090-443a-ba66-1945081cd68e",
+  "ttft_stream_ms": 951,
+  "time_to_request_ms": 230,
+  "first_content_frame_ms": 951,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

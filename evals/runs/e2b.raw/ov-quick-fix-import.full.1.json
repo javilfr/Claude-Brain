@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 4136,
+  "stop_reason": "end_turn",
+  "session_id": "3af8101f-add0-4135-9859-756fa86ca52c",
+  "total_cost_usd": 0.0557809,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 11462,
+    "cache_read_input_tokens": 57309,
+    "output_tokens": 419,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11462,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 67,
+        "cache_read_input_tokens": 22952,
+        "cache_creation_input_tokens": 347,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 347
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 419,
+      "cacheReadInputTokens": 57309,
+      "cacheCreationInputTokens": 11462,
+      "webSearchRequests": 0,
+      "costUSD": 0.0557809,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11462,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I fixed the import in `words.py` line 1. It said `from collection import Counter`, and the module is named `collections`. `python3 words.py` now runs and prints `the`. I haven't committed the change.",
+  "ttft_ms": 1450,
+  "type": "result",
+  "duration_ms": 4645,
+  "uuid": "693a85c3-51ff-43e8-8e54-3dda7b5e9e0c",
+  "ttft_stream_ms": 950,
+  "time_to_request_ms": 187,
+  "first_content_frame_ms": 951,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
