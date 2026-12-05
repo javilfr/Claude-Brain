@@ -18,4 +18,5 @@ Integration branch: `claude/ovn-integration` (from `claude/zen-heisenberg-dcu68j
 
 ## Log
 Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead when W1 and W4 are both merged (W10 starts then).
-- 05:55 Integration branch created at a174009. Baseline suite running.
+- 05:55 Integration branch created at a174009.
+- 06:06 Baseline suite on a174009: 730 tests OK (skipped=1), 1336 s. Merges will be batched, one full-suite run per batch.
