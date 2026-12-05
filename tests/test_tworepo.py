@@ -228,6 +228,22 @@ class BootFallbacks(Base):
         detect.boot_fallbacks("New project: a todo app", self.brain, "sess-boot-1")  # a second boot: not saved twice
         self.assertEqual((proj / ".brain" / "REQUESTS.md").read_text().count("a todo app"), 1)
 
+    def test_boot_saves_the_owners_own_words_from_the_transcript(self):
+        proj, _ = self.project(self.holder, managed=True, old=True)
+        t = self.base / "t.jsonl"
+        rows = [{"type": "user", "timestamp": "2026-12-05T06:00:00Z", "message": {"role": "user", "content": "Build the full report: F1 to F11 as specified, with tests"}},
+                {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "ok"}]}},
+                {"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "content": "x"}]}}]
+        t.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+        os.environ["BRAIN_TRANSCRIPT"] = str(t)
+        lines = detect.boot_fallbacks("Build report F1-F11", self.brain, "sess-boot-t")
+        text = (proj / ".brain" / "REQUESTS.md").read_text()
+        self.assertIn("Build the full report: F1 to F11 as specified, with tests", text)
+        self.assertNotIn("Build report F1-F11", text)  # Claude's summary is only the fallback
+        self.assertTrue(any(l.startswith("request saved") for l in lines))
+        state.save_request(self.brain, "Continue.", "s2", push=False)
+        self.assertIn("Build the full report", state.last_request(proj))  # "Continue." does not hide it
+
     def test_boot_says_hooks_on_and_leaves_the_request_to_the_hook(self):
         proj, _ = self.project(self.holder, managed=True, old=True)
         hookstate.mark_active("sess-boot-2", "SessionStart")

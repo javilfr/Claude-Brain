@@ -17,7 +17,7 @@ Everything else is an add-on: installed, tested and working, but used only when 
 | `CLAUDE.md` | The short always-loaded core: request sizing, core rules, pointers |
 | `.claude/agents/` | Six helper agents (scout, researcher, builder, writer, reviewer, redteam), each with a set model and effort |
 | `.claude/skills/` | Eleven skills loaded on demand: start, new, plan, build, verify, research, create, handover, learn, status, and career (the job-search add-on) |
-| `.claude/hooks/`, `.claude/settings.json`, `.claude-plugin/` | Optional hooks and a plugin manifest; hooks do not load in a two-repository cloud session, so nothing depends on them |
+| `.claude/hooks/`, `.claude/settings.json`, `.claude-plugin/` | Hooks and a plugin manifest. Repository hooks do not load in a two-repository cloud chat: install them at user level with `brain hooks install --user` (the cloud setup-script lines come from `brain hooks setup-script`); without them, boot and checkpoint do the must-happen steps (docs/TWO_REPOS.md) |
 | `bin/brain`, `engine/` | The command-line engine (Python standard library only) |
 | `method/` | Lifecycle, routing, efficiency, quality and model guidance, and `dod/` definitions of done, read on demand |
 | `playbooks/` | Practice per family of work (`.jsonl` items, with generated `.md` views) |

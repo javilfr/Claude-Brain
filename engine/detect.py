@@ -305,6 +305,18 @@ def _chat_start(sid: str) -> float | None:
     return None
 
 
+def owner_messages(sid: str, last: int = 5) -> list[str]:
+    """The last few messages the owner typed in this chat, from its transcript."""
+    try:
+        from . import learn
+        main, _ = c.transcript_paths(sid)
+        if main is None or not main.is_file():
+            return []
+        return [t.strip() for _ts, t in learn.owner_turns(main) if t.strip()][-last:]
+    except Exception:
+        return []
+
+
 def boot_fallbacks(request: str | None, root: Path | None = None, sid: str | None = None) -> list[str]:
     """What the hooks would have done, done by boot when they did not run.
 
@@ -320,9 +332,16 @@ def boot_fallbacks(request: str | None, root: Path | None = None, sid: str | Non
     on = hookstate.active(sid)
     out.append("hooks: on (" + ", ".join(on) + ")" if on else HOOKS_OFF)
     since = _chat_start(sid)
-    if request and "UserPromptSubmit" not in on:
+    if (request or owner_messages(sid)) and "UserPromptSubmit" not in on:
         try:
-            done = st_mod.save_request(root, request, sid, since=since, via="boot")
+            # The owner's own words from this chat's transcript, when it is on
+            # disk: the text Claude passes to boot is often a one-line summary,
+            # and a summary is not enough to continue a cut chat (e21 pilot,
+            # 5 Dec: 1/3 with the summary). The argument is the fallback.
+            msgs = owner_messages(sid)
+            done: list = []
+            for text in msgs or [request]:
+                done += [p for p in st_mod.save_request(root, text, sid, since=since, via="boot") if p not in done]
             if done:
                 out.append("request saved: " + ", ".join(f"{p.name}/.brain/REQUESTS.md" for p in done)
                            + " (and the wip branch pushed where a remote exists)")

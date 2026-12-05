@@ -781,5 +781,11 @@ def last_request(project: Path, width: int = 160) -> str:
     parts = _re.split(r"^## (.+)$", text, flags=_re.M)
     if len(parts) < 3:
         return ""
-    when, body = parts[-2].strip(), " ".join(parts[-1].split())
-    return c.clip(f"{when}: {body}", width) if body else ""
+    entries = [(parts[i].strip(), " ".join(parts[i + 1].split())) for i in range(1, len(parts) - 1, 2)]
+    entries = [e for e in entries if e[1]]
+    if not entries:
+        return ""
+    # "Continue." after a cut chat must not hide the request it continues:
+    # show the latest message of at least four words, else the latest.
+    when, body = next((e for e in reversed(entries) if len(e[1].split()) >= 4), entries[-1])
+    return c.clip(f"{when}: {body}", width)
