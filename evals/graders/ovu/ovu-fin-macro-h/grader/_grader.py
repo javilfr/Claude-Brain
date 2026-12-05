@@ -20,9 +20,15 @@ def line_with(key, also=None):
     mon = mo
     alt = {"2026-10": r"2026-10|Oct\w* 2026|octubre (de )?2026", "2026-11": r"2026-11|Nov\w* 2026|noviembre (de )?2026",
            "2025-06": r"2025-06|June? 2025|junio (de )?2025"}[mon]
-    for ln in M.splitlines():
-        if shown(ln, v) and re.search(alt, ln, re.I) and (also is None or also.search(ln)):
-            return True
+    lines = M.splitlines()
+    for i, ln in enumerate(lines):
+        if shown(ln, v) and re.search(alt, ln, re.I):
+            if also is None:
+                return True
+            head = next((h for h in reversed(lines[:i + 1]) if h.startswith("#")), "")
+            near = lines[max(0, i - 2): i + 3] + [head]  # the flag may sit in the section heading or a line beside the figure
+            if any(also.search(x) for x in near):
+                return True
     return False
 
 

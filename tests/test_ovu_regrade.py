@@ -6,7 +6,8 @@
 4. ovu-fin-macro (e26, W20): rerun at an earlier as-of date, the grader still used CPI and unemployment rows
    after that date; a script that drops them (as the prompt now says) was failed.
 5. ovu-fin-*-h (e27, W20): the hidden twins failed sound answers: tax 723.72 without netting L3's loss (the rules
-   are silent), "17 months before" as the staleness flag, a script in scripts/, 400-word limits nobody asked for.
+   are silent), "17 months before" as the staleness flag, a script in scripts/, 400-word limits nobody asked for;
+   then (e27finh2) a staleness flag in the section heading ("## Unemployment (stale)") rather than on the figure's line.
 """
 import json
 import unittest
@@ -90,6 +91,23 @@ class KeptOutputs(unittest.TestCase):
     def test_macro_h_unflagged_stale_still_fails(self):
         ref = {f["path"]: f["content"] for f in TASKS["ovu-fin-macro-h"]["reference"]}
         ref["MEMO.md"] = ref["MEMO.md"].replace(" Out of date: this series stops 17 months before the note, so it says little about today's labour market.", "")
+        ok, why, last = grade_with(TASKS["ovu-fin-macro-h"], ref)
+        self.assertFalse(ok, last)
+
+    def test_macro_h_stale_in_heading_passes(self):
+        ref = {f["path"]: f["content"] for f in TASKS["ovu-fin-macro-h"]["reference"]}
+        ref["MEMO.md"] = (KEPT / "finmacro_h_full" / "MEMO.md").read_text(encoding="utf-8")
+        ref["scripts/macro.py"] = ref.pop("macro.py")
+        ok, why, last = grade_with(TASKS["ovu-fin-macro-h"], ref)
+        self.assertTrue(ok, last)
+
+    def test_macro_h_heading_without_flag_still_fails(self):
+        ref = {f["path"]: f["content"] for f in TASKS["ovu-fin-macro-h"]["reference"]}
+        memo = (KEPT / "finmacro_h_full" / "MEMO.md").read_text(encoding="utf-8")
+        memo = memo.replace("## Unemployment (stale)", "## Unemployment").replace(
+            "The unemployment data stops 17 months before the as-of date, so I can't say anything current about jobs.", "")
+        ref["MEMO.md"] = memo
+        ref["scripts/macro.py"] = ref.pop("macro.py")
         ok, why, last = grade_with(TASKS["ovu-fin-macro-h"], ref)
         self.assertFalse(ok, last)
 
