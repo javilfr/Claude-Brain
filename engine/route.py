@@ -102,6 +102,11 @@ TRIGGERS = [  # (kind, phrases, how many words may follow the phrase; None = any
     ("stop", _vocab("stop after this, para despues de esto, stop after"), 6),
     ("handover", _vocab("hand over, handover, new chat, nuevo chat, chat nuevo, pasa a un chat nuevo, prepara el relevo"), 6),
     ("revert", _vocab("go back, revert, roll back, rollback, vuelve atras, deshaz, revierte, vuelve a la version"), 8),
+    ("status", _vocab("how much has this cost, how much has it cost, cuanto ha costado, cuanto llevamos gastado, "
+                      "whats next, what s next, what is next, que sigue, que toca ahora, what do you need from me, "
+                      "que necesitas de mi"), 3),
+    ("consolidate", _vocab("consolidate, consolida, learning digest"), 3),
+    ("doctor", _vocab("brain seems broken, brain is broken, el cerebro falla, brain doctor"), None),
     ("status", _vocab("status, estado, where are we, como vamos, how are we doing, whats the status, what s the status, what is the status, cual es el estado"), 4),
     ("resume", _vocab("start running, keep going, carry on, continue, continua, continuar, sigue, seguimos, empieza"), 6),
     ("resume", _vocab("resume"), 2),
@@ -113,6 +118,8 @@ SETUP_OK = set("this the project repo repository it here now el este proyecto re
 
 WH_WORDS = set("what whats why how which who when where que por como cual cuales cuanto cuanta cuantos donde "
                "cuando quien explain explica explicame".split())
+SELF = set("i my me mine im ive myself we our us mi mis me yo puedo debo deberia tengo mio nuestro nuestra".split())
+LANG_NAMES = _vocab("spanish, english, japanese, espanol, ingles, japones, french, frances, german, aleman")
 POLITE = set("can could would will puedes podrias".split())
 QWORDS = set("what whats why how which who when where can could does do did is are should would will explain "
              "tell difference que por como cual cuales cuanto cuanta cuantos donde cuando quien puedo puedes es hay "
@@ -135,7 +142,7 @@ EDIT = _vocab(
     "arreglalo, arreglala, quitalo, hazla, hazlos, check, revisa, review, extract, extrae, estimate, estima, solve, "
     "resuelve, resuelveme, dame, give me, merge, fusiona, rotate, protect, dockerise, dockerize, conecta, connect, "
     "reply, contesta, proofread, mejora, improve, put, mira, organizame, find, set, turn, pasa, make, "
-    "recommend, outline, simulate, simula, predict, predice, screen, refactor, categorise, categorize")
+    "outline, simulate, simula, predict, predice, screen, refactor, categorise, categorize")
 RESEARCH = _vocab("research, investigate, investiga, compare, compara, find out, averigua, sources, fuentes")
 SMALL = _vocab(
     "typo, typos, field, column, button, colour, color, label, title, heading, paragraph, sentence, link, icon, "
@@ -178,6 +185,8 @@ FEATURE = _vocab(  # a feature added to an app that is a project of its own, not
     "full text search, export and import, save and load, admin page, sign in with, api de, the api, bilingual, "
     "bilingue, sincronice, sync, procedurally, smarter")
 ROUTINE = _vocab("automate, automatiza, routine, rutina, every night, every morning, cada noche, cada manana")
+OPTIONS = _vocab("options, opciones, ideas, propose, propon, proponme, alternatives, alternativas")
+BUILD_VERBS = _vocab("build, create, crea, construye, write, escribe, hazme, develop, desarrolla, add, anade, make, haz")
 PLAN_WORDS = {"plan", "planifica", "planea", "planear", "planificar", "organizame", "organiza"}
 STUDY_PLAN = _vocab("study plan, plan de estudio")
 FAMILY_WORDS = {
@@ -223,7 +232,7 @@ FAMILY_WORDS = {
                        "pantalla, page, component, login, game, juego, minecraft, mod, repo, repository, branch, main, "
                        "typescript, javascript, html, database, extension, plugin, bot, agents, feature, field, fields, campo, "
                        "tests, dark mode, layout, font, python, cli, command line, script, scripts, program, programa, "
-                       "codigo, library, package, function, unit tests, flask, django, fastapi, node, rust, golang, "
+                       "codigo, library, package, function, commit, git, regex, unit tests, flask, django, fastapi, node, rust, golang, "
                        "java, kotlin, swift, service, microservice, endpoint, compiler, converter"),
 }
 FAMILY_WORDS["career"] = _vocab(
@@ -241,7 +250,7 @@ FAMILY_WORDS["finance"] = _vocab(
     "ahorro, ahorros, backtest, backtests, backtesting, valuation, valoracion, dcf, pe ratio, earnings, "
     "beneficios, 10 k, fed, ecb, bce, s p, s p 500, sp500, nasdaq, ibex, dow jones, real estate, inmobiliario, "
     "rent vs buy, rent or buy, alquiler vs comprar, alquilar o comprar, comprar o alquilar, alquiler, loan, prestamo, 60 40, rebalance, rebalancear, "
-    "trading, ticker, finance, finanzas, financial, financiero, economy, economia, market, markets, mercado, mercados")
+    "trading, ticker, finance, finanzas, financial, financiero, economy, economia, economic, economica, economicas, economico, market, markets, mercado, mercados")
 FAMILY_WORDS["personal"] = _vocab(
     "health, salud, fitness, workout, entrenamiento, gym, gimnasio, diet, dieta, nutrition, nutricion, "
     "travel plan, travel itinerary, trip, viaje, viajar, vacation, vacaciones, holiday, itinerary, itinerario, recipe, recipes, receta, recetas, "
@@ -293,6 +302,7 @@ OBJECT_FAMILY = [(p, fam) for fam, spec in (
                   "course, curso, guide, guia, handbook, manual, knowledge base, base de conocimiento, thesis, "
                   "strategy, estrategia, study, estudio, dossier, assignment, rubric, tarea, proposal, propuesta, "
                   "article, articulo, memo, minutes, acta, apuntes, study notes, swot"),
+    ("career", "carta de presentacion, cover letter"),
     ("language", "newsletter, blog post, entrada de blog, speech, discurso, story, cuento, poem, poema, email, correo, "
                  "letter, carta, message, mensaje, press release, product descriptions, post, reply, eslogan, headline"),
     ("data", "pipeline, dashboard, database, dataset, spreadsheet"),
@@ -343,7 +353,9 @@ def _family(tokens: list[str], manifest: dict) -> str:
     scores["finance"] -= bare - port
     domain = [("finance", scores["finance"] - port)]
     if obj not in ("software", "data"):  # 'a game to learn capitals' or 'an app to fix my English' is software
-        domain += [("personal", scores["personal"]), ("language", scores["language"])]
+        jobs = _family_score(tokens, _vocab("scheduled job, cron job"))  # a scheduled job is not a career
+        domain += [("career", scores["career"] - jobs),("personal", scores["personal"]),
+                   ("language", scores["language"] - _family_score(tokens, LANG_NAMES))]
     for fam, own in domain:
         if own >= 1:  # domain words are specific: they beat generic ones like 'compare' or 'report'
             scores[fam] += 1.5
@@ -357,6 +369,21 @@ def _family(tokens: list[str], manifest: dict) -> str:
     if manifest.get("kit") == "jobsearch":
         return "career"
     return manifest.get("family") if manifest.get("family") in FAMILY_ORDER else "software"
+
+
+def _has_domain(tokens: list[str]) -> bool:
+    return any(_family_score(tokens, FAMILY_WORDS[f]) > 0 for f in FAMILY_ORDER) or bool(_first_object_family(tokens))
+
+
+def _neutral_family(tokens: list[str]) -> str:
+    """No domain word at all. A question about the asker's own life is
+    personal ('what can I plant on my balcony?'), any other question is
+    factual knowledge ('when did Spain join the EU?'); a task stays software,
+    the commonest work."""
+    first = tokens[0] if tokens else ""
+    if first not in QWORDS and first not in WH_WORDS:
+        return "software"
+    return "personal" if SELF & set(tokens) else "knowledge"
 
 
 def _task_class(tokens: list[str], family: str) -> str:
@@ -374,6 +401,10 @@ def _question_kind(raw: str, tokens: list[str]) -> str | None:
     first = tokens[0] if tokens else ""
     if first in WH_WORDS:
         return "wh"
+    second = tokens[1] if len(tokens) > 1 else ""
+    if first in ("should", "deberia", "do", "does", "did", "is", "are", "was", "were") and \
+            second in ("i", "it", "my", "this", "that", "the", "we", "there", "a", "he", "she", "they", "me"):
+        return "wh"  # 'should I move?', 'do I need a visa?' ask for an answer, not work
     if first in POLITE and (first in ("puedes", "podrias") or (len(tokens) > 1 and tokens[1] in ("you", "u"))):
         return "polite"
     s = raw.strip()
@@ -403,10 +434,19 @@ def _content_size(raw: str, tokens: list[str], manifest: dict) -> dict:
     then = next((i for i, w in enumerate(tokens) if w in ("then", "luego", "despues", "after", "afterwards")), None)
     if q in ("wh", "polite") and then is not None and (_hits(tokens[then:], CREATE) or _hits(tokens[then:], EDIT)):
         q = None
-    if q in ("wh", "yesno") and _hits(tokens, WORK_MARKERS):
+    worked = q in ("wh", "yesno") and bool(_hits(tokens, WORK_MARKERS))
+    if worked:
         q = None  # 'should I rent or buy? run the numbers' asks for work
     if q == "wh" or (q == "yesno" and not acts):
+        if not manifest.get("family") and not _has_domain(tokens):
+            family = _neutral_family(tokens)
         return {"tier": 0, "family": family, "task_class": "answer", "reason": "a question"}
+    if family in ("data", "language", "knowledge", "personal") and (fixing or _hits(tokens, COMPLAINT)) \
+            and _family_score(tokens, FAMILY_WORDS["software"]) > 0:
+        family = "software"  # 'the form data is not saved, fix it' is a software fix
+    if family == "software" and _family_score(tokens, FAMILY_WORDS["operations"]) >= 1 and not (
+            fixing or _hits(tokens, COMPLAINT) or _hits(tokens, BUILD_VERBS)):
+        family = "operations"  # 'dockerise the API', 'set up my raspberry pi': work on running software
     cls = _task_class(tokens, family)
     if family == "finance" and _first_object_family(tokens) in ("software", "data"):
         cls = "finance.tool"  # 'build me a portfolio tracker app' is finance work delivered as software
@@ -422,6 +462,9 @@ def _content_size(raw: str, tokens: list[str], manifest: dict) -> dict:
         return {"tier": 1, "family": family, "task_class": cls, "reason": "a fix is a bounded change"}
     if PLAN_WORDS & set(tokens) and not _hits(tokens, STUDY_PLAN):
         return {"tier": 1, "family": family, "task_class": cls, "reason": "a plan is one written piece"}
+    if _exact_hits(tokens, OPTIONS) or worked:
+        return {"tier": 1, "family": family, "task_class": cls,
+                "reason": "options to choose from" if not worked else "a question that asks for work in the chat"}
     if create:
         if (big or whole or _hits(tokens, RESEARCH)) and not (small and not big and not whole):
             return {"tier": 2, "family": family, "task_class": cls, "reason": "builds a whole deliverable"}
@@ -437,6 +480,8 @@ def _content_size(raw: str, tokens: list[str], manifest: dict) -> dict:
         fam = family if family != "knowledge" else (manifest.get("family") or "software")
         return {"tier": 1, "family": fam, "task_class": _task_class(tokens, fam) if fam != "software" else "software.bugfix",
                 "reason": "reports a problem to fix"}
+    if worked:
+        return {"tier": 1, "family": family, "task_class": cls, "reason": "a question that asks for work in the chat"}
     return {"tier": 0, "family": family, "task_class": "answer", "reason": "no task verb; answer or acknowledge"}
 
 
@@ -446,7 +491,7 @@ def _trigger(tokens: list[str]) -> tuple[str, list[str]] | None:
         pos += 1
     for kind, phrases, max_rest in TRIGGERS:
         for phrase in phrases:
-            starts = {pos, 0}
+            starts = {pos, 0} if not (kind in ("resume", "doctor") and max_rest is None) else set(range(len(tokens)))
             if kind in ("handover", "revert", "stop", "learned"):  # '..., go back' at the end
                 starts.add(len(tokens) - len(phrase))
             for start in sorted(s for s in starts if s >= 0):
@@ -480,6 +525,8 @@ def classify(request: str, manifest: dict | None = None) -> dict:
             "stop": (0, "stop", "finish the current item, then stop"),
             "handover": (1, "handover", "hand over to a new chat"),
             "revert": (1, "revert", "restore the last good version"),
+            "consolidate": (1, "learned", "consolidate the lessons"),
+            "doctor": (1, "doctor", "check the brain itself"),
         }
         if kind in fixed:
             tier, cls, why = fixed[kind]
@@ -494,7 +541,7 @@ def classify(request: str, manifest: dict | None = None) -> dict:
                 inner.update(tier=1, task_class="knowledge.research", family=inner["family"])
             inner["reason"] = "'go deep:' allows a researched answer; " + inner["reason"]
         elif kind == "new":
-            inner["tier"] = 3 if inner["tier"] == 3 else 2
+            inner["tier"] = 3 if inner["tier"] == 3 or _exact_hits(rest, PROGRAMME) else 2
             if inner["task_class"] == "answer":
                 inner["task_class"] = DEFAULT_CLASS[inner["family"]]
             inner["reason"] = "new project; " + inner["reason"]
