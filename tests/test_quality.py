@@ -271,6 +271,27 @@ class JudgeRunTest(Base):
                                ("ovl-stats", "data", "longproject"), ("ovu-dash", "software", "app")):
             self.assertEqual(Q.kind_of(tid, fam), kind, tid)
 
+    def test_requirement_lines_and_wide_rubrics(self):
+        got = [Q._REQ.match(x) for x in ("R3: ok", "DONE.md: FAIL no file", "citation: 35.9 not on page",
+                                         "PASS met=1/1 false_done=0")]
+        self.assertEqual([(m.group(1), m.group(2)) if m else None for m in got],
+                         [("R3", "ok"), ("DONE.md", "FAIL"), None, None])
+        for name in ("wide-build", "wide-analysis"):
+            self.assertEqual(len(Q.rubric_criteria((ROOT / "evals" / "quality" / "rubrics" / f"{name}.md").read_text())), 25)
+
+    def test_detail_table(self):
+        rows = [{"task": "t", "arm": "plain", "kind": "code", "judge_n": 1, "quality": 70, "A": 80, "B": 6,
+                 "b_criteria": {"Naming": 6, "Tests written": 4}, "reqs": {"R1": 1, "R2": 0}, "minutes": 3,
+                 "tokens_detail": {"in": 10, "out": 20, "cache_read": 30, "cache_write": 40}, "cost_usd": 0.5, "turns": 9},
+                {"task": "t", "arm": "plain", "kind": "code", "judge_n": 1, "quality": 80, "A": 100, "B": 8,
+                 "b_criteria": {"Naming": 8, "Tests written": 6}, "reqs": {"R1": 1, "R2": 1}, "minutes": 5,
+                 "tokens_detail": {"in": 30, "out": 20, "cache_read": 30, "cache_write": 40}, "cost_usd": 0.7, "turns": 11}]
+        t = Q.detail_table(rows)["t"]["plain"]
+        self.assertEqual(t["criteria"], {"Naming": 7, "Tests written": 5})
+        self.assertEqual(t["requirements"], {"R1": 1, "R2": 0.5})
+        self.assertEqual((t["quality"], t["process"]["turns"], t["process"]["tokens_detail"]["in"]), (75, 10, 20))
+        self.assertEqual(t["judge_n"], [1])
+
     def test_generic_rubric_has_six_criteria(self):
         crit = Q.task_rubric({"id": "x", "kind": "code", "dir": None})
         self.assertEqual(len(crit), 6)
