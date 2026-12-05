@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 12975,
+  "stop_reason": "end_turn",
+  "session_id": "dc378aeb-6d75-45d7-aa69-499a34ccfdc9",
+  "total_cost_usd": 0.08088870000000001,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 12561,
+    "cache_read_input_tokens": 126567,
+    "output_tokens": 1796,
+    "output_tokens_details": {
+      "thinking_tokens": 91
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12561,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 483,
+        "cache_read_input_tokens": 24164,
+        "cache_creation_input_tokens": 243,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 243
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 1796,
+      "cacheReadInputTokens": 126567,
+      "cacheCreationInputTokens": 12561,
+      "webSearchRequests": 0,
+      "costUSD": 0.08088870000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 91,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12561,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I'm finishing up. `REPORT.md` is written and committed on branch `claude/chat-1`, but the push failed because the project repo has no remote configured.\n\nI read Anthropic's post directly (https://www.anthropic.com/engineering/multi-agent-research-system). It states three numbers:\n\n- **Performance gain:** the multi-agent system (Claude Opus 4 as lead, Claude Sonnet 4 subagents) outperformed single-agent Claude Opus 4 by **90.2%**. That is on Anthropic's internal research eval, not a public benchmark.\n- **Token cost:** multi-agent systems use about **15×** more tokens than chats. Single agents use about 4× more than chats.\n- **BrowseComp variance:** token usage alone explains **80%** of the variance. Three factors together explain 95%. The other two are the number of tool calls and the model choice.\n\nI rated all three claim groups high confidence, since each comes straight from the primary page. The post doesn't publish the eval set or the raw data behind the 80% figure, and the memo says so.\n\n**Push:** `git push` to `origin` failed with an access error, and `git remote -v` printed nothing. The commit exists only in this container, so it will be lost when the session ends unless a remote is attached. I haven't tried pushing anywhere else.\n\nThe file is `/tmp/bw-r2/bw-ov-research-multiagent-full-ug91oxpc/project/REPORT.md`.",
+  "ttft_ms": 1247,
+  "type": "result",
+  "duration_ms": 14132,
+  "uuid": "b80af25d-1b67-4aea-97c0-b745c7680869",
+  "ttft_stream_ms": 792,
+  "time_to_request_ms": 254,
+  "first_content_frame_ms": 792,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
