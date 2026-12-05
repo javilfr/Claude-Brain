@@ -59,14 +59,14 @@ pre{background:var(--pane);border:1px solid var(--rule);padding:12px;font-size:1
 <nav class="nav"><a href="#score">Scorecard</a><a href="#modes">Modes</a><a href="#kinds">500 kinds</a><a href="#finance">Finance</a><a href="#tworepo">Two repositories</a><a href="#build">Build from 8 a.m.</a><a href="#needs">Needs you</a></nav>
 
 <section class="band"><div class="wrap">
-<div class="when">Plan v1 · 5 December 2026 · __WHEN__ · every number from a trial run tonight</div>
+<div class="when">Plan v1 · 5 December 2026 · 08:15 UTC (3:15 a.m. Miami) · every number from tonight's trial runs and checks</div>
 <h1>The brain finishes the long projects plain Claude Code loses, and now has a mode for every kind of request</h1>
 <p class="lede">Over many chats, with the container lost between each one, plain Claude Code lost whole chats of work; the brain kept everything. On one-chat work they tie, and the brain must cost about the same. Fifteen modes now cover the 500 most likely kinds of request, finance included.</p>
 <div class="figs">
 <div class="fig1 good"><b>12 of 12</b><span>long projects finished by the brain (Sonnet and Opus), against 6 of 12 for plain</span></div>
-<div class="fig1"><b>84%</b><span>of your likely requests the brain is ready for today; 95% is the target, the gaps are being built</span></div>
+<div class="fig1 good"><b>98.8%</b><span>of your 500 likely kinds of request now have a mode, a definition of done and a check (84% at midnight)</span></div>
 <div class="fig1 bad"><b>×1.6–2.0</b><span>the brain's cost on long projects; cutting it is a build item, now in trial</span></div>
-<div class="fig1"><b>__QUICK__</b><span>extra cost per quick chat with the new brain (target: half a cent)</span></div>
+<div class="fig1"><b>+2¢</b><span>extra cost per quick chat with the new brain; target half a cent, being cut now</span></div>
 </div>
 
 <div class="score" id="score">
@@ -88,21 +88,21 @@ pre{background:var(--pane);border:1px solid var(--rule);padding:12px;font-size:1
 <h2>The 500 most likely kinds of request</h2>
 <p>A list of 500 kinds, weighted by Anthropic's published usage figures and your own history (apps, games, sites, statistics, research, career, bilingual documents), each with its mode, definition of done, checks and what the brain adds over plain.</p>
 <h3>Ready today, weighted by how often each comes up</h3>
-<div class="meter"><i style="width:84%"></i><s style="left:95%"></s></div>
-<p class="small">84% now · line at the 95% target</p>
+<div class="meter"><i style="width:98.8%"></i><s style="left:95%"></s></div>
+<p class="small">98.8% now (84% at midnight) · line at the 95% target · the rest needs your accounts or your Mac</p>
 <h3>Request sorter picks the right family and size</h3>
 <div class="meter"><i style="width:68%"></i><s style="left:80%"></s></div>
 <p class="small">37% at the start of the night → 68% on the half it was not tuned on (81% on the tuned half) · target 80%</p>
 </div>
 <div>
-<h3>Where the missing readiness is</h3>
+<h3>What closed the gap tonight</h3>
 <table class="stack"><thead><tr><th>Gap</th><th class="n">Points</th><th>Fix tonight</th></tr></thead><tbody>
 <tr><td>Finance had no definition of done or family</td><td class="n">8.8</td><td>Built: finance mode, checker, family</td></tr>
-<tr><td>Personal advice had no procedure</td><td class="n">3.2</td><td>Building (W15)</td></tr>
+<tr><td>Personal advice had no procedure</td><td class="n">3.2</td><td>Built: advice procedure</td></tr>
 <tr><td>Per-kind project checks</td><td class="n">1.5</td><td>Built: game, phone app, site, web app, statistics</td></tr>
-<tr><td>Accounts only you can open (DNS, other hosts, Drive)</td><td class="n">1.5</td><td>Click-step templates (W15)</td></tr>
+<tr><td>Accounts only you can open (DNS, other hosts, Drive)</td><td class="n">1.5</td><td>Built: click-step templates</td></tr>
 </tbody></table>
-<p class="small">The readiness figure is recomputed after W15 lands; v2 at 8 a.m. carries it.</p>
+<p class="small">Ready means the brain has a procedure, definition of done and check for that kind, not that a trial proved it better. The model itself picks the expected mode for 83% of unseen requests.</p>
 </div>
 </div></section>
 
@@ -199,9 +199,10 @@ const B=[
  ['Research checker','Every cited sentence and number found on its page','Tests; research tasks ≥ 17/18','built'],
  ['Request saving','Your message saved before any work','Cut-chat 3/3','built'],
  ['Learning loops','Trials import themselves; weekly replay under $6','Tests; dry run','built'],
- ['Sorter','Right family and size for the 500 kinds','80% on the untuned half','68%, learned sorter in trial'],
+ ['Sorter','Right family and size for the 500 kinds','80% on the untuned half','68%; a learned sorter added nothing'],
  ['Long-project cost','Boot hands over the state so chats stop re-deriving it','Cost and turns −25%, same results','in trial'],
- ['Readiness gaps','Advice, click steps, revert, native apps','Readiness ≥ 95%','building']
+ ['Readiness gaps','Advice, click steps, revert, native apps','Readiness ≥ 95%','98.8%'],
+ ['Quick-chat cost','Shorter always-loaded text and mode wording','≤ plain + half a cent, same results','in trial']
 ];
 document.getElementById('buildrows').innerHTML=B.map(b=>`<tr><td><b>${b[0]}</b></td><td>${b[1]}</td><td>${b[2]}</td><td>${b[3]}</td></tr>`).join('');
 }

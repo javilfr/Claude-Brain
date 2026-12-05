@@ -1,6 +1,6 @@
 # Plan v1: a brain that beats plain Claude Code, by kind of request
 
-Due 6 a.m. Miami (11:00 UTC). Written through the night from measured trials; every verdict names its run in `evals/runs/` or a section of `RESULTS.md`. v2 (8 a.m.) adds the morning's runs and starts the build; v3 (10 a.m.) is final.
+Due 6 a.m. Miami (11:00 UTC). Phone page: https://claude.ai/artifact/5JaXvpqzFZxCwnHuEYiwdi. Written through the night from measured trials; every verdict names its run in `evals/runs/` or a section of `RESULTS.md`. v2 (8 a.m.) adds the morning's runs and starts the build; v3 (10 a.m.) is final.
 
 ## 0. The answer in ten lines (final v1 pass, 08:10 UTC)
 
