@@ -263,7 +263,8 @@ class BootFallbacks(Base):
         hookstate.mark_active("sess-boot-2", "SessionStart")
         hookstate.mark_active("sess-boot-2", "UserPromptSubmit")
         lines = detect.boot_fallbacks("Add dark mode", self.brain, "sess-boot-2")
-        self.assertEqual(lines[0], "hooks: on (SessionStart, UserPromptSubmit)")
+        self.assertTrue(lines[0].startswith("hooks: on (SessionStart, UserPromptSubmit). "), lines[0])
+        self.assertIn("bin/brain save`", lines[0])  # a cut mid-turn never reaches the Stop hook
         self.assertFalse((proj / ".brain" / "REQUESTS.md").exists())
 
     def test_secrets_are_stripped_and_an_old_unmanaged_repo_is_left_alone(self):

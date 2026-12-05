@@ -379,12 +379,18 @@ def cmd_detect(args) -> int:
 HOOKS_OFF = "hooks: off (two-repository chat?) — fallbacks on: checkpoint pushes, close records"
 
 
-def hooks_off_line(root: Path | None = None) -> str:
-    """The hooks-off line with the one rule that replaces the Stop hook: a
-    chat can be cut at any call, so each call that writes files saves them."""
+def save_rule(root: Path | None = None) -> str:
+    """The one rule that keeps a cut chat's work: each call that writes files
+    saves them. Hooks do not cover it: the Stop hook runs at the end of a
+    turn, and a chat cut mid-turn (turn limit, closed tab, lost container)
+    never gets there (T1 trials, 5 Dec: lost in both arms)."""
     brain = Path(root or c.BRAIN_ROOT) / "bin" / "brain"
-    return (HOOKS_OFF + f". Nothing saves work for you: end every call that writes project files with "
-            f"`&& python3 {brain} save` (pushes it to a side branch)")
+    return (f"A chat can be cut at any call: end every call that writes project files with "
+            f"`&& python3 {brain} save` (pushes them to a side branch)")
+
+
+def hooks_off_line(root: Path | None = None) -> str:
+    return HOOKS_OFF + ". " + save_rule(root)
 
 
 def _chat_start(sid: str) -> float | None:
@@ -440,7 +446,7 @@ def boot_fallbacks(request: str | None, root: Path | None = None, sid: str | Non
     sid = sid or c.session_id()
     out: list[str] = []
     on = hookstate.active(sid)
-    out.append("hooks: on (" + ", ".join(on) + ")" if on else hooks_off_line(root))
+    out.append("hooks: on (" + ", ".join(on) + "). " + save_rule(root) if on else hooks_off_line(root))
     since = _chat_start(sid)
     if (request or owner_messages(sid)) and "UserPromptSubmit" not in on:
         try:
