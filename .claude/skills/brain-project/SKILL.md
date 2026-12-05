@@ -5,7 +5,11 @@ description: Build or continue a project: features with checks, checkpoints.
 
 # Long-project memory (Build and Continue)
 
-A chat can end at any moment and the next one sees only files. In the project's `.brain/`:
+A chat can end at any moment and the next one sees only files. Everything about the project, `.brain/` included, lives in the project's repository (the folder `BRAIN boot` names beside the brain), never in the brain's.
+
+**Start.** `BRAIN boot "<request>"` (Continue: `--restore`). If it says `bootstrap` (a new, empty repository), run `BRAIN init <folder> --title "<title>"`; if it says `adopt` (existing code, no `.brain/`), run `BRAIN adopt <folder>`: it only adds files and never edits the owner's. Both create `project.json`, `DECISIONS.md`, `PROGRESS.md` and `NEEDS_YOU.md`.
+
+In the project's `.brain/`:
 
 - `features.json`: every requirement of the request as `{"id", "description", "check", "passes"}`, all false at first. Set `passes` true only right after its check ran and passed in this chat; never reword a feature to make it pass.
 - `PROGRESS.md`: one dated line per finished step; at the end of each chat, where things stand and what is next.

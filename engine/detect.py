@@ -93,8 +93,8 @@ def detect(brain_root: Path | None = None, named: str | None = None, explicit: s
 
 MODE_HELP = {
     "brain-only": "no project attached: answer, maintain or learn; to build, attach a project repository",
-    "bootstrap": "empty project: on 'New project: …' run `brain init <path> --family F --title T`",
-    "adopt": "existing codebase without a contract: `brain adopt <path> --survey` first, then `brain adopt <path>`",
+    "bootstrap": "empty project: to build, first `brain init <path> --title T` (all project files go there, not in the brain)",
+    "adopt": "existing codebase without a contract: `brain adopt <path>` (adds .brain/ only; the owner's files stay as they are)",
     "migrate": "project is on an older contract: run `brain migrate`",
     "stale-brain": "project uses a newer contract than this brain: write nothing to .brain/; tell the owner the brain needs updating",
     "choose": "several projects attached: use the one the owner named",

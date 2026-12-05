@@ -100,18 +100,30 @@ def _create(path: Path, text: str, made: list[str], root: Path) -> None:
         made.append(str(path.relative_to(root)))
 
 
+STUB_PLACES = ("CLAUDE.md", ".claude/CLAUDE.md")  # Claude Code loads both
+
+
+def stub_place(project: Path) -> Path | None:
+    """The file that holds the pointer block, or None."""
+    for rel in STUB_PLACES:
+        if BEGIN in c.read_text(Path(project) / rel, ""):
+            return Path(project) / rel
+    return None
+
+
 def ensure_stub(project: Path, title: str, made: list[str]) -> None:
-    """Add the pointer block to CLAUDE.md. An existing file keeps all of its
-    content: the block is put in front once and never duplicated."""
-    target = project / "CLAUDE.md"
+    """Add the pointer block. The owner's files are never rewritten (owner,
+    5 Dec): a new project gets CLAUDE.md; a project that already has its own
+    CLAUDE.md gets the block in .claude/CLAUDE.md, which Claude Code loads as
+    well. When both are the owner's, nothing is added. Never duplicated."""
+    if stub_place(project) is not None:
+        return
     block = stub_text(title).rstrip() + "\n"
-    existing = c.read_text(target, "")
-    if not target.exists():
-        c.write_text(target, block)
-        made.append("CLAUDE.md")
-    elif BEGIN not in existing:
-        c.write_text(target, block + "\n" + existing)  # the block itself says which text wins
-        made.append("CLAUDE.md (pointer block added above existing content)")
+    for rel in STUB_PLACES:
+        if not (project / rel).exists():
+            c.write_text(project / rel, block)
+            made.append(rel)
+            return
 
 
 def init(project: Path, title: str, family: str, manifest_overrides: dict | None = None) -> list[str]:
@@ -134,6 +146,7 @@ def init(project: Path, title: str, family: str, manifest_overrides: dict | None
     _create(b / "requirements.jsonl", "", made, project)
     _create(b / "PLAN.md", c.read_text(TEMPLATE / ".brain" / "PLAN.md"), made, project)
     _create(b / "DECISIONS.md", c.read_text(TEMPLATE / ".brain" / "DECISIONS.md"), made, project)
+    _create(b / "PROGRESS.md", "# Progress\n", made, project)
     _create(b / "memory" / "lessons.jsonl", "", made, project)
     _create(b / "ext" / "README.md", "# Project extensions\n\nSkills, agents, tools and playbook overrides that belong only to this project. They add to the brain's defaults for this project; they cannot change the contract.\n", made, project)
     _create(b / "log" / ".gitkeep", "", made, project)
@@ -207,7 +220,7 @@ def adopt(project: Path, title: str | None = None, family: str | None = None) ->
 
 # ---------------------------------------------------------------- validate / migrate
 REQUIRED_FILES = (".brain/project.json", ".brain/STATE.md", ".brain/requirements.jsonl", ".brain/PLAN.md",
-                  ".brain/DECISIONS.md", "NEEDS_YOU.md", "STATUS.md", "CLAUDE.md")
+                  ".brain/DECISIONS.md", "NEEDS_YOU.md", "STATUS.md")
 
 
 def validate(project: Path, brain_root: Path | None = None) -> list[str]:
@@ -231,12 +244,15 @@ def validate(project: Path, brain_root: Path | None = None) -> list[str]:
     for rel in REQUIRED_FILES:
         if not (project / rel).is_file():
             errs.append(f"missing {rel}")
-    stub = c.read_text(project / "CLAUDE.md")
-    if BEGIN in stub and END in stub:
+    place = stub_place(project)
+    stub = c.read_text(place) if place else ""
+    if place and END in stub:
         block = stub[stub.index(BEGIN): stub.index(END) + len(END)]
         if len(block.encode()) > STUB_LIMIT:
-            errs.append(f"CLAUDE.md pointer block is {len(block.encode())} bytes (limit {STUB_LIMIT})")
-    elif (project / "CLAUDE.md").is_file():
+            errs.append(f"{place.relative_to(project).as_posix()} pointer block is {len(block.encode())} bytes (limit {STUB_LIMIT})")
+    elif place:
+        errs.append(f"{place.relative_to(project).as_posix()} has an unfinished brain pointer block")
+    elif not all((project / rel).is_file() for rel in STUB_PLACES):
         errs.append("CLAUDE.md has no brain pointer block")
     for g in m.get("gates", []) if isinstance(m.get("gates"), list) else []:
         if isinstance(g, dict) and g.get("kind") == "command" and "command" not in g:

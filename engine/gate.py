@@ -190,11 +190,42 @@ def judge_env(output: str, code: int | None, g: dict) -> dict:
     return {"failed": failed[:50], "env": env if env_only else [], "env_only": env_only}
 
 
-def run_gates(project: Path, only: str | None = None) -> tuple[int, list[dict]]:
+def project_check(project: Path) -> str:
+    """The project's own check, for a gate whose command was never set: the
+    manifest's full or fast check command, else the last whole-suite check
+    recorded with `brain check smoke -- <command>`. Empty when there is none.
+    Owner, 5 Dec: with no deploy gate, the project's own checks are the gate,
+    so a new project can be merged into main without a hand-edited manifest."""
+    cmds = c.load_manifest(project).get("commands") or {}
+    for k in ("check_full", "check_fast"):
+        v = cmds.get(k) if isinstance(cmds, dict) else None
+        if isinstance(v, str) and v.strip():
+            return v.strip()
+    from .orient import CHECKS, SMOKE_IDS
+    for row in reversed(c.read_jsonl(Path(project) / CHECKS)):
+        if isinstance(row, dict) and str(row.get("id", "")).lower() in SMOKE_IDS and str(row.get("command") or "").strip():
+            return str(row["command"]).strip()
+    return ""
+
+
+def effective_gates(project: Path) -> list[dict]:
+    """The manifest's gates, with an empty command gate filled from the
+    project's own check (project_check)."""
     m = c.load_manifest(project)
+    out = []
+    for g in m.get("gates", []) if isinstance(m.get("gates"), list) else []:
+        if isinstance(g, dict) and g.get("kind") == "command" and not (g.get("command") or "").strip():
+            cmd = project_check(project)
+            if cmd:
+                g = dict(g, command=cmd, source="project check")
+        out.append(g)
+    return out
+
+
+def run_gates(project: Path, only: str | None = None) -> tuple[int, list[dict]]:
     results = []
     worst = 0
-    for g in m.get("gates", []):
+    for g in effective_gates(project):
         if only and g.get("id") != only:
             continue
         rec = {"gate": g.get("id"), "kind": g.get("kind"), "at": c.now_iso(), "session": c.session_id(),
@@ -215,6 +246,8 @@ def run_gates(project: Path, only: str | None = None) -> tuple[int, list[dict]]:
             except ValueError:
                 log_ref = log.name
             rec.update({"command": g["command"], "exit": r["exit"], "seconds": r["seconds"], "log": log_ref})
+            if g.get("source"):
+                rec["source"] = g["source"]
             rec["_digest"] = r
             if r["exit"] != 0 and g.get("env_failures") is not None:
                 j = judge_env(c.read_text(log), r["exit"], g)
@@ -231,15 +264,15 @@ def run_gates(project: Path, only: str | None = None) -> tuple[int, list[dict]]:
 def green_at_head(project: Path) -> tuple[bool, list[str]]:
     """True when every command gate's latest record is exit 0, on the current
     commit, with a clean tree at the time. This is what 'green' means."""
-    m = c.load_manifest(project)
     head = head_commit(project)
     latest: dict[str, dict] = {}
     for rec in c.read_jsonl(gates_path(project)):
         latest[rec.get("gate")] = rec
     why = []
-    command_gates = [g for g in m.get("gates", []) if g.get("kind") == "command"]
+    command_gates = [g for g in effective_gates(project) if g.get("kind") == "command"]
     if not any((g.get("command") or "").strip() for g in command_gates):
-        why.append("no command gate is defined, so nothing proves this commit works")
+        why.append("no command gate is defined and no project check is recorded, so nothing proves this commit works; "
+                   "record one with `brain check smoke -- <command>`")
     for g in command_gates:
         if not (g.get("command") or "").strip():
             continue
