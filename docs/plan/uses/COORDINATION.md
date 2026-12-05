@@ -23,6 +23,7 @@ Integration branch: `claude/ovn-integration` (from `claude/zen-heisenberg-dcu68j
 | W17 regression gate | claude/ovn-w17-gate | merged, pushed | 08:43 | gate dry run $6.45 / 7.7 min (target <$8, <25 min); test_gate 13 OK; full suite 898 OK | 7eaaa62, 71a469d |
 | W18 v2 confirmation trials | claude/ovn-w18-trials | merged, pushed | 09:29 | V2_CONFIRM.md present; 269 run files parse; full suite 945 OK | 3bbde9e |
 | W19 gate on candidate4 | claude/ovn-w19-gate4 | merged, pushed | 09:27 | 58 run rows parse; no grader change; test_gate+test_variants 49 OK; full suite 944 OK | 710e8d0 |
+| W20 finance tasks (via W16 branch) | claude/ovn-w16-quickcost | merged, pushed | 10:30 | test_ovu + test_ovu_regrade OK; full suite 959 OK (with 5a58b1d); task-reading modules 340 OK (with c60dca0) | 5a58b1d, c60dca0 |
 
 ## Log
 Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead when W1 and W4 are both merged (W10 starts then).
@@ -50,3 +51,4 @@ Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead w
 - 09:27 +W19 full suite: 944 tests OK (skipped=1), 1468 s. Pushed. Final chain (W18 + e3d2d84 + lead M1 ae03497) suite running.
 - 09:29 +W18 + lead branch (incl. e3d2d84 secret-hook fix) full suite: 945 tests OK (skipped=1), 1474 s. Pushed. Lead's M1 (ae03497) on top: suite running.
 - 09:44 + lead M1 (ae03497) full suite: 949 tests OK (skipped=1), 1467 s. Pushed. Final chain (lead 70231b1 + W20 5a58b1d) suite running.
+- 10:30 Final chain: integration + lead 70231b1 + W20 5a58b1d full suite 959 tests OK (skipped=1), 1459 s; + W20 c60dca0: the 13 modules that read evals/tasks 340 OK, 1387 s; + lead docs-only commits to 80646db. Pushed.
