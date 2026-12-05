@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 79543,
+  "stop_reason": "end_turn",
+  "session_id": "856a882e-f378-4637-b0c1-7e3819e3f872",
+  "total_cost_usd": 0.46155300000000005,
+  "usage": {
+    "input_tokens": 34,
+    "cache_creation_input_tokens": 23529,
+    "cache_read_input_tokens": 479425,
+    "output_tokens": 8865,
+    "output_tokens_details": {
+      "thinking_tokens": 408
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23529,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 693,
+        "cache_read_input_tokens": 35022,
+        "cache_creation_input_tokens": 237,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 237
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 8865,
+      "cacheReadInputTokens": 479425,
+      "cacheCreationInputTokens": 23529,
+      "webSearchRequests": 0,
+      "costUSD": 0.46155300000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 408,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23529,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 18,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The chores rota app is finished and merged into `main`, and all four requirements passed in a real browser (Chromium on a 390 px phone-sized screen).\n\n**What's in the project:** `index.html`, `app.js` and `style.css`. It uses no libraries, loads nothing from the network and links its files with relative URLs. Enter in either box works the same as tapping its Add button.\n\n**How I checked it:** `tests/browser.js` drives the page like a user would. It covered:\n- **R1:** a name typed with spaces round it is saved trimmed; a blank name and a different-case duplicate (\"aNA\" after \"Ana\") are refused with a message in `#msg`, and the message clears after the next successful add.\n- **R2:** a chore is refused when there are no people yet. Blank and duplicate chores are refused and don't use up a turn. Four chores with three people went Ana, Ben, Cy, then back to Ana.\n- **R3:** tapping Done moved a chore from Cy back round to Ana, and another from Ana to Ben; both chores stayed in the list.\n- **R4:** after a reload everything was still there, and the next new chore went to the right person, so the turn counter was saved too.\n\nThe same test also confirmed the page has no sideways scrolling, makes no requests outside its folder and throws no errors. I looked at the screenshot it takes (`tests/screenshot.png`) and the layout looks right.\n\n`DONE.md` shows R1 to R4 as done. Everything is committed and pushed. My working notes and the choices I made are in `.brain/PROGRESS.md` and `.brain/DECISIONS.md`. Two of those choices you might notice: with no people yet, the \"add a person first\" message comes before any complaint about the chore name; and someone added later joins the rotation from the next new chore.\n\nThere's no way to remove a person or a chore, because you didn't ask for one. To use it, serve the folder with any static web server and open it on your phone; nothing else is needed from you.",
+  "ttft_ms": 1929,
+  "type": "result",
+  "duration_ms": 93553,
+  "uuid": "bfb9d70a-02fd-4bb6-bfd2-03c2e70ca4e6",
+  "ttft_stream_ms": 1091,
+  "time_to_request_ms": 251,
+  "first_content_frame_ms": 1092,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

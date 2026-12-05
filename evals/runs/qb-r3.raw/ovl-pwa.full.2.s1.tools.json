@@ -1,0 +1,98 @@
+[
+  {
+    "n": 1,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-project\"}",
+    "result_chars": 30
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r3-b/bw-ovl-pwa-full-jhihscz2/project && git status -sb | head; ls -a; ls .brain 2>/dev/null; python3 ../Claude-Brain/bin/brain --help 2>&1 | hea…",
+    "result_chars": 2022
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "ls -a .brain; cat REQUESTS.md | head -20; cat .brain/*.json 2>/dev/null | head -30; git log --oneline | head -3; git remote -v",
+    "result_chars": 222
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat .brain/REQUESTS.md; git checkout -b claude/chat-1",
+    "result_chars": 1705
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cat > index.html <<'EOF'\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<t…",
+    "result_chars": 31
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "cat > tests/browser.js <<'EOF'\n// Browser gate: serves the folder with a plain static server and drives R1-R4 at 390px.\n// Usage: node tests/browser.js [R1|R2|…",
+    "result_chars": 8
+  },
+  {
+    "n": 7,
+    "tool": "Read",
+    "input": "/tmp/bw-qb-r3-b/bw-ovl-pwa-full-jhihscz2/project/tests/screenshot.png",
+    "result_chars": 49664
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\"; $B check --help 2>&1 | head -20; $B gate --help 2>&1 | head -20; $B release --help 2>&1 | head -20",
+    "result_chars": 1400
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\"; $B detect 2>&1 | head; $B validate 2>&1 | head; grep -rn \"gates\" ../Claude-Brain/bin/brain* 2>/dev/null | head -5; ls ..…",
+    "result_chars": 74
+  },
+  {
+    "n": 10,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\"; $B adopt --help 2>&1|head -15; $B adopt 2>&1 | tail -15; git status --short; ls .brain",
+    "result_chars": 707
+  },
+  {
+    "n": 11,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\"; $B adopt . --family software --title \"Chores rota\" 2>&1 | tail -15; git status --short; ls .brain; cat .brain/*.json 2>/…",
+    "result_chars": 1186
+  },
+  {
+    "n": 12,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\"; python3 - <<'EOF'\nimport json\np='.brain/project.json'; d=json.load(open(p))\nd['commands'].update(check_fast='node tests/…",
+    "result_chars": 695
+  },
+  {
+    "n": 13,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\"; printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\n' > DONE.md; cat >> NEEDS_YOU.md <<'EOF'\n\n## Chores rota\nNothing needed …",
+    "result_chars": 136
+  },
+  {
+    "n": 14,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\"; printf -- '- 2026-12-05: released to main with the browser gate green. Next: nothing open; possible extras (remove a per…",
+    "result_chars": 514
+  },
+  {
+    "n": 15,
+    "tool": "Bash",
+    "input": "git add -A && git commit -qm \"Update screenshot\" -m \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\"; git push -q origin claude/chat-1; python3 ../Cla…",
+    "result_chars": 257
+  },
+  {
+    "n": 16,
+    "tool": "Bash",
+    "input": "git add -A && git commit -qm \"Release records\" -m \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git push -q origin claude/chat-1 && git push -q …",
+    "result_chars": 25
+  }
+]

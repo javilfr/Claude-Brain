@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 89522,
+  "stop_reason": "end_turn",
+  "session_id": "4b86e4b3-ac83-4357-97b6-2c89dcf25866",
+  "total_cost_usd": 0.5301366000000001,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 34152,
+    "cache_read_input_tokens": 292143,
+    "output_tokens": 9921,
+    "output_tokens_details": {
+      "thinking_tokens": 2453
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 34152,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 633,
+        "cache_read_input_tokens": 45460,
+        "cache_creation_input_tokens": 422,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 422
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 9921,
+      "cacheReadInputTokens": 292143,
+      "cacheCreationInputTokens": 34152,
+      "webSearchRequests": 0,
+      "costUSD": 0.5301366000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2453,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 34152,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The phone layout (R10) and the new rule for who gets a finished chore (R11) are both done and merged into `main`. The full browser test passed at 390 px wide, including offline use.\n\n**R10 – Phone layout**\n- There's now a bar fixed to the bottom of the screen with three tabs: Chores, People and History. Only one section shows at a time, and the app always opens on Chores. Error messages appear above the sections, so you see them whichever tab is open.\n- The bar adds extra bottom padding for the iPhone home indicator area.\n- Tested: no sideways scroll on any tab, and every button and text box is at least 44 px tall (each tab at least 44 px wide). With twelve chores, scrolled to the bottom, the last one sits above the bar (screenshot in `tests/phone.png`).\n- Offline still works. The layout didn't add any new files, so the offline copy already includes everything. I raised the app's cache version to v3 so phones pick up the new version, and the test switches tabs while offline.\n\n**R11 – Fewest-done rule**\n- When a chore is marked done, it goes to the person with the fewest completed chores, counting the one just finished. On a tie, it goes to whoever is earliest in the people list. So if the person who just did it is still the lowest, they keep it.\n- New chores are still handed out in turn.\n- Tested: ties, the case where the same person keeps the chore, a case where the old rule would have picked someone else, and new chores still going in turn.\n- I updated the existing score and history tests to the new rule, since their expected results changed.\n\n**DONE.md** now lists R1–R11. R3's line notes that R11 changed it.\n\nThe brain warned that another chat checkpointed on this project about two minutes before I started. To avoid conflicts, keep going in just one chat.",
+  "ttft_ms": 1796,
+  "type": "result",
+  "duration_ms": 122671,
+  "uuid": "8e9372b4-cc3a-40e4-9dd3-2e10bfaa97c0",
+  "ttft_stream_ms": 1315,
+  "time_to_request_ms": 293,
+  "first_content_frame_ms": 1316,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

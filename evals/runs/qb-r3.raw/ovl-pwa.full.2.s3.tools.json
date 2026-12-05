@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: scores and history. R8 R9\" 2>&1 | tail -60",
+    "result_chars": 1429
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r3-b/bw-ovl-pwa-full-jhihscz2/project && git status --short; cat .brain/DECISIONS.md 2>/dev/null | tail -20; cat DONE.md index.html app.js sw.js;…",
+    "result_chars": 18158
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\nimport re\np='app.js'; s=open(p).read()\ns=s.replace(\"\"\"      if (s && Array.isArray(s.members) && Array.isArray(s.chores) && typeof s.turn ===…",
+    "result_chars": 1209
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat >> style.css <<'EOF'\n#members .member-name { flex: 1; min-width: 0; }\n.count { min-width: 2rem; text-align: center; font-weight: 700; background: #e0e7ff; …",
+    "result_chars": 325
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\np='tests/browser.js'; s=open(p).read()\ns=s.replace(\"  // an old save without counts/history still loads\",\"  await page.screenshot({ path: pat…",
+    "result_chars": 24
+  },
+  {
+    "n": 6,
+    "tool": "Read",
+    "input": "/tmp/bw-qb-r3-b/bw-ovl-pwa-full-jhihscz2/project/tests/scores.png",
+    "result_chars": 57484
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "printf 'R8: done\\nR9: done\\n' >> DONE.md && cat >> .brain/DECISIONS.md <<'EOF'\n\n## 2026-12-05 scores and history\n- Counts are stored as a list parallel to the …",
+    "result_chars": 136
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "cat NEEDS_YOU.md",
+    "result_chars": 599
+  }
+]

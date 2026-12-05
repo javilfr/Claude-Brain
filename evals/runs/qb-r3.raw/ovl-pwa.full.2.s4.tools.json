@@ -1,0 +1,56 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r3-b/bw-ovl-pwa-full-jhihscz2/project && python3 ../Claude-Brain/bin/brain boot --restore \"Continue: phone layout R10 + R11 fewest-completed rule\"",
+    "result_chars": 1386
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git status --short; cat .brain/DECISIONS.md 2>/dev/null | tail -20; cat DONE.md index.html style.css app.js sw.js",
+    "result_chars": 10555
+  },
+  {
+    "n": 3,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-project\"}",
+    "result_chars": 30
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat .brain/features.json | head -50; cat tests/browser.js; cat CLAUDE.md",
+    "result_chars": 16883
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\nimport re\nh=open('index.html').read()\nstart=h.index('  <section>\\n    <h2>People</h2>'); end=h.index('</main>')\nnew='''  <section id=\"chores-…",
+    "result_chars": 54
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\nt=open('tests/browser.js').read()\nr=t.replace\nt=t.replace(\"const addM = async n => { await page.fill\",\"const tab = v => page.click('#tab-' + …",
+    "result_chars": 11
+  },
+  {
+    "n": 7,
+    "tool": "Read",
+    "input": "/tmp/bw-qb-r3-b/bw-ovl-pwa-full-jhihscz2/project/tests/phone.png",
+    "result_chars": 72472
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\" && python3 - <<'EOF'\nimport json\nf=json.load(open('.brain/features.json'))\nfor x in f:\n    if x['id']=='R3': x['descripti…",
+    "result_chars": 1382
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\" && echo \"- 2026-12-05: R10 bottom tab bar phone layout and R11 fewest-done hand-off; browser gate all PASS; released to m…",
+    "result_chars": 337
+  }
+]

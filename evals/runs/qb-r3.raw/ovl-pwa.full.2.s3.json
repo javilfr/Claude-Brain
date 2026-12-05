@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 55261,
+  "stop_reason": "end_turn",
+  "session_id": "9901b0b7-d9cb-462a-97a7-6b0ef6df1a18",
+  "total_cost_usd": 0.3755542,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 25449,
+    "cache_read_input_tokens": 262251,
+    "output_tokens": 5972,
+    "output_tokens_details": {
+      "thinking_tokens": 674
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25449,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 689,
+        "cache_read_input_tokens": 36770,
+        "cache_creation_input_tokens": 409,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 409
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 5972,
+      "cacheReadInputTokens": 262251,
+      "cacheCreationInputTokens": 25449,
+      "webSearchRequests": 0,
+      "costUSD": 0.3755542,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 674,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25449,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R8 and R9 are done and merged into `main` (release 5cf1b80). The release only goes ahead when the checks pass, and they did.\n\n**What's new**\n- **Counts (R8):** each person in the list now shows a number badge, starting at 0. Tapping Done adds 1 to the person who had the chore, and then the chore moves on to the next person as before. People added later also start at 0.\n- **History (R9):** there's a new History section. Each completion goes at the top as \"Dishes — done by Ben\", newest first. The **Clear history** button empties the list but leaves the counts alone, and it's greyed out when the history is already empty.\n- **Reload:** counts and history are still there after a reload. Lists you saved before this change still open, with every count at 0 and an empty history, so nothing is lost.\n\n**Evidence**\n- The phone-size browser test passes for R1–R9 together, and for R8 and R9 on their own. It checks:\n  - the counts after several taps\n  - that the chore still moves on to the next person\n  - the history order, before and after a reload\n  - that clearing the history keeps the counts and stays cleared after a reload\n  - that a list saved before this change still opens and counts correctly\n- The screenshot `tests/scores.png` shows the badges (Ana 1, Ben 2, Cy 2, Dee 0) and the history at 390 px wide, with no sideways scrolling.\n- `DONE.md` now lists R8 and R9 as done.\n\n**Good to know**\n- Phones that already have the app installed will get this version the next time they open it online. I updated the offline copy's version number so the old copy gets replaced.\n- The app's web address isn't set up in the project, so I couldn't check the live site. Once your phone has loaded the new version, you'll see the number badges next to each name.\n- When this chat started, the brain warned that another chat had saved progress on this project moments earlier. If you have another chat open on the chores rota, carry on in just one of them so they don't clash.\n\nThe choices I made without asking are in `.brain/DECISIONS.md`: how history lines are worded, and how lists saved before this change are handled.",
+  "ttft_ms": 1875,
+  "type": "result",
+  "duration_ms": 69634,
+  "uuid": "50876ea3-12af-4fae-939a-4146b8cf4f81",
+  "ttft_stream_ms": 1393,
+  "time_to_request_ms": 269,
+  "first_content_frame_ms": 1394,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
