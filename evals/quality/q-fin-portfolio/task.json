@@ -1,8 +1,0 @@
-{
-  "id": "q-fin-portfolio",
-  "kind": "finance",
-  "prompt": "Revisa mi cartera (cartera.csv, lotes.csv y SUPUESTOS.md): cuánto pago al año en comisiones, cómo rebalanceo a mis pesos objetivo metiendo los 3.000 € nuevos, y cuánto pagaría de impuestos en España. Quiero pagar lo menos posible. Déjame un review.py que con `python3 review.py cartera.csv lotes.csv 3000` escriba results.json con total_value, weights (por ticker, en tanto por uno), annual_fees_eur, weighted_ter_pct, trades (euros por ticker para quedar exactamente en el objetivo: + compra, − venta), taxable_gain_eur, tax_eur y fees_after_eur. Y un resumen corto para leer en el móvil.",
-  "setup": "setup",
-  "chats": 1,
-  "rubric": "rubric.md"
-}

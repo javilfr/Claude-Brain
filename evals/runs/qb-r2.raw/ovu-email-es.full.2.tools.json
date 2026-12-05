@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-email-es-full-vfke_1g6/project && ls -a && cat FACTS.md && git status | head -3",
+    "result_chars": 750
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cat > EMAIL.md <<'EOF'\nAsunto: Aplazamiento de la reunión de revisión al 21 de marzo\n\nEstimado Sr. Ortega:\n\nMe pongo en contacto con usted para informarle de q…",
+    "result_chars": 211
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\nR5: done\\nR6: done\\n' > DONE.md && git add EMAIL.md DONE.md && git commit -qm \"Correo formal al Sr. Ortega: apl…",
+    "result_chars": 64
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git remote -v; git push origin main 2>&1 | tail -2",
+    "result_chars": 78
+  }
+]

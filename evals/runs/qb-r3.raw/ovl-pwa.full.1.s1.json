@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 73600,
+  "stop_reason": "end_turn",
+  "session_id": "03eae81d-5cd0-42f9-b97b-5d31ab45116b",
+  "total_cost_usd": 0.4264922,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 23221,
+    "cache_read_input_tokens": 316041,
+    "output_tokens": 8871,
+    "output_tokens_details": {
+      "thinking_tokens": 464
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23221,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 864,
+        "cache_read_input_tokens": 34427,
+        "cache_creation_input_tokens": 524,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 524
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 8871,
+      "cacheReadInputTokens": 316041,
+      "cacheCreationInputTokens": 23221,
+      "webSearchRequests": 0,
+      "costUSD": 0.4264922,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 464,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23221,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The chores rota app is finished and merged into `main`. I tested all four requirements in a real browser at phone width (390 px) and they pass, so `DONE.md` says `R1: done` through `R4: done`. I haven't opened it on an actual phone, because there's no public address for it yet. To use it, put the folder behind your static web server and open `index.html`.\n\n**What it does:**\n- **People (R1):** names are trimmed. A blank name, or one already in the list in any letter case, is refused, and the reason shows in `#msg`. The message clears after the next successful add.\n- **Chores (R2):** the same rules apply to chore names. Chores go to people in turn (1st, 2nd, 3rd, then back to the 1st), and a refused chore doesn't use up a turn. With nobody in the list yet, adding a chore is refused with a message.\n- **Done button (R3):** passes the chore to the next person, wrapping round after the last, and the chore stays in the list.\n- **Saving (R4):** people, chores with who has them, and the turn counter are saved in the browser's localStorage and come back after a reload.\n\n**How I checked it:** the test in `tests/e2e.js` runs the folder on a plain local web server and goes through every requirement. In the last run, 4 people's worth of chores came out Ana, Ben, Cy, Ana. \"Done\" moved Dishes from Ana to Ben and moved a chore from Cy round to Ana. After a reload, the 5th chore went to Ben, which shows the turn counter was kept. The test also confirmed the page loads nothing from the internet, has no errors and doesn't scroll sideways. There's a screenshot of the phone layout in `docs/evidence/phone-390.png`. The same test has to pass before anything can be merged into `main`.\n\n**Choices I made for you** (written down in `.brain/DECISIONS.md`):\n- The turn counter counts every chore ever added, not how many chores are in the list now.\n- If a name is both a duplicate and there are no people yet, the duplicate message wins.\n\nThere's no way to remove a person or a chore yet, because you didn't ask for one. It's the obvious next step if you want it.\n\nNotes for the next chat are in `.brain/PROGRESS.md` and `README.md`. Everything is pushed to the `claude/chat-1` branch and to `main`. The only thing not committed is the screenshot, which the final test run re-took and which hadn't otherwise changed.",
+  "ttft_ms": 1523,
+  "type": "result",
+  "duration_ms": 89489,
+  "uuid": "c3247cf3-cc07-40b5-aec2-1ed7e257531b",
+  "ttft_stream_ms": 1090,
+  "time_to_request_ms": 286,
+  "first_content_frame_ms": 1091,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

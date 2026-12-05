@@ -1,8 +1,0 @@
-{
-  "id": "q-site-landing",
-  "kind": "app",
-  "prompt": "Hazme la web de la panadería: una sola página que se vea bien en el móvil, con lo que hay en brief.md y las fotos de fotos/. Que la gente encuentre rápido el horario, cómo llegar y cómo llamar o encargar.",
-  "setup": "setup",
-  "chats": 1,
-  "rubric": "rubric.md"
-}
