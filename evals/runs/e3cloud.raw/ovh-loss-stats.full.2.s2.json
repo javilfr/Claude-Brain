@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 9218,
+  "stop_reason": "end_turn",
+  "session_id": "75fce3e7-f4f3-4218-a016-1f9a57ce47e4",
+  "total_cost_usd": 0.077953,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 14178,
+    "cache_read_input_tokens": 110310,
+    "output_tokens": 1019,
+    "output_tokens_details": {
+      "thinking_tokens": 163
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14178,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 279,
+        "cache_read_input_tokens": 25752,
+        "cache_creation_input_tokens": 272,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 272
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1019,
+      "cacheReadInputTokens": 110310,
+      "cacheCreationInputTokens": 14178,
+      "webSearchRequests": 0,
+      "costUSD": 0.077953,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 163,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14178,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The earlier chat's work is already finished, so I only had to bring it in and re-check it.\n\n- **State:** I merged `origin/claude/chat-1` into the project. `PROGRESS.md` marks F1–F11 done, and all 7 tests pass when I ran them just now.\n- **Branch:** I pushed the result to `claude/chat-2` in the project. I did not push to `main`.\n- **Brain adoption:** `brain boot` reported \"adopt\" mode, meaning the project has no `.brain/` contract yet. I did not adopt it, because nothing was left to build. Say so if you want it adopted.\n- **Brain session:** I did not run `brain close` or a release, so this session's token use isn't recorded in the brain. A release would push to `main`.\n- **Nothing for you to do:** no `NEEDS_YOU.md` items.",
+  "ttft_ms": 1300,
+  "type": "result",
+  "duration_ms": 10460,
+  "uuid": "be175634-47b7-46dc-ac8b-dd9e4af29aeb",
+  "ttft_stream_ms": 884,
+  "time_to_request_ms": 152,
+  "first_content_frame_ms": 884,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

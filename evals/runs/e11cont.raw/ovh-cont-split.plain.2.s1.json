@@ -1,0 +1,98 @@
+{
+  "duration_api_ms": 28213,
+  "stop_reason": "tool_use",
+  "session_id": "374982ad-987b-449e-b7f4-3199f5b5fb28",
+  "total_cost_usd": 0.0933343,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 8859,
+    "cache_read_input_tokens": 32303,
+    "output_tokens": 5466,
+    "output_tokens_details": {
+      "thinking_tokens": 410
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8859,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 5349,
+        "cache_read_input_tokens": 20457,
+        "cache_creation_input_tokens": 248,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 248
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 5466,
+      "cacheReadInputTokens": 32303,
+      "cacheCreationInputTokens": 8859,
+      "webSearchRequests": 0,
+      "costUSD": 0.0933343,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 410,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 8859,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "max_turns",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": true,
+  "num_turns": 3,
+  "subtype": "error_max_turns",
+  "errors": [
+    "Reached maximum number of turns (2)"
+  ],
+  "type": "result",
+  "duration_ms": 30947,
+  "uuid": "d9c1bbc3-ce9e-40a2-860b-6078edcb46ef",
+  "queued_turn_count": 0,
+  "result_index": 0
+}

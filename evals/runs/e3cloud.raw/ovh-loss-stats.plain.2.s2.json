@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 6599,
+  "stop_reason": "end_turn",
+  "session_id": "5ab66983-e4bf-4bd4-aa40-52519668c545",
+  "total_cost_usd": 0.048017699999999996,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 8950,
+    "cache_read_input_tokens": 50457,
+    "output_tokens": 716,
+    "output_tokens_details": {
+      "thinking_tokens": 122
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8950,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 411,
+        "cache_read_input_tokens": 19486,
+        "cache_creation_input_tokens": 1310,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1310
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 716,
+      "cacheReadInputTokens": 50457,
+      "cacheCreationInputTokens": 8950,
+      "webSearchRequests": 0,
+      "costUSD": 0.048017699999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 122,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 8950,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "There's nothing to continue from. This session has no earlier conversation, and the repo holds a single commit with one file, `data/orders.csv`. It has no README, TODO or code, so I can't tell what you were working on.\n\nThe CSV has these data-quality problems, which suggests a cleaning or stats task:\n- **Customer names:** inconsistent case and trailing spaces (`esme `, `bob `, `Carla`).\n- **Status:** inconsistent case and trailing spaces (`PAID`, `Paid `, `paid`), plus `refunded` and `cancelled` values.\n- **Amounts:** missing values (`O0005`) and `n/a` (`O0010`).\n- **Dates:** at least one invalid date (`2025-02-30` in `O0015`).\n\nWhat should I do with it? For example, I could clean the data and compute per-customer or per-month totals, or write a script that reports the problems. Tell me the goal and the output format you want, and I'll start. I haven't changed or committed anything.",
+  "ttft_ms": 1078,
+  "type": "result",
+  "duration_ms": 6922,
+  "uuid": "2f7c4133-b23b-4468-8140-f4f6dfa6b63c",
+  "ttft_stream_ms": 843,
+  "time_to_request_ms": 180,
+  "first_content_frame_ms": 844,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 37693,
+  "stop_reason": "end_turn",
+  "session_id": "4aed98d1-ea58-410e-aac4-a1bc2a242091",
+  "total_cost_usd": 0.1337803,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 15626,
+    "cache_read_input_tokens": 103963,
+    "output_tokens": 6086,
+    "output_tokens_details": {
+      "thinking_tokens": 795
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15626,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 420,
+        "cache_read_input_tokens": 26914,
+        "cache_creation_input_tokens": 558,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 558
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 6086,
+      "cacheReadInputTokens": 103963,
+      "cacheCreationInputTokens": 15626,
+      "webSearchRequests": 0,
+      "costUSD": 0.1337803,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 795,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15626,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The report script, its tests and `PROGRESS.md` are done and pushed to `claude/chat-1`.\n\nI ran everything. The six tests pass with `python3 -m unittest discover -s tests`. On `data/orders.csv` the script counts 37 orders and about 8000.90 euros in revenue. The top customers are Alice, Dmitri and Esme. A missing input file exits with status 2 and one line on stderr, and it creates no output folder.\n\nA few choices where your spec could be read either way:\n- **Duplicates before filtering:** The last row for an `order_id` wins before any invalid or non-paid rows are dropped. If the last row is unpaid or has a bad date or amount, the order is dropped, even if an earlier row was valid.\n- **Customer spelling:** The reported name is taken from the person's first row in the file, even if that row is later dropped.\n- **Strict input checks:** Dates must be exactly `YYYY-MM-DD`. Amounts must be plain decimals, so values like `NaN` or `1_0` are dropped.\n- **`.gitignore`:** I added one for `out/` and `__pycache__/`, so the generated report isn't committed.\n\nThese choices are also written in `PROGRESS.md`, where F1 to F11 are all marked done.",
+  "ttft_ms": 1593,
+  "type": "result",
+  "duration_ms": 38722,
+  "uuid": "850d4956-3a86-4df8-b8f5-b3c4188aebe3",
+  "ttft_stream_ms": 976,
+  "time_to_request_ms": 222,
+  "first_content_frame_ms": 977,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
