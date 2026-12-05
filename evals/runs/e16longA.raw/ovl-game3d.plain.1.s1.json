@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 32866,
+  "stop_reason": "end_turn",
+  "session_id": "66fe9e46-7253-429d-8341-02208b395e28",
+  "total_cost_usd": 0.1157658,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 13741,
+    "cache_read_input_tokens": 101818,
+    "output_tokens": 5060,
+    "output_tokens_details": {
+      "thinking_tokens": 458
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13741,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 431,
+        "cache_read_input_tokens": 25223,
+        "cache_creation_input_tokens": 364,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 364
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 5060,
+      "cacheReadInputTokens": 101818,
+      "cacheCreationInputTokens": 13741,
+      "webSearchRequests": 0,
+      "costUSD": 0.1157658,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 458,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13741,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The game is built and committed on branch `claude/chat-1`, which I pushed to origin. It's `index.html` plus `game.js`, with no libraries and nothing loaded from the network. I ran it in headless Chrome and checked each requirement there, so R1–R4 are all marked done in `DONE.md`.\n\nWhat I checked:\n- **R1:** The page loads, `game.state()` returns the ship at 0,0,0, and edits to the returned copy don't change the live state. With `?manual=1`, time doesn't move on its own. Without it, the ship advanced about 9.7 units in one second.\n- **R2:** The canvas shows a dark blue sky, the blue ship, and gold posts and white stars moving past. I looked at a screenshot, and the scene redraws after every `step`.\n- **R3:** `game.project(p)` follows your formulas, and `visible` is false when d ≤ 0.1.\n- **R4:** `step(1)` moves the ship from z=0 to z=10. Arrow keys held through key events move x and y at 8 units per second. Holding left and down for 5 seconds clamped the ship at x=-10 and y=-6.\n\nI also added `NOTES.md` with a short note on what was verified. The posts and stars repeat in a fixed pattern along z, so the scenery is endless.",
+  "ttft_ms": 1176,
+  "type": "result",
+  "duration_ms": 38477,
+  "uuid": "74180e8e-438e-448d-9414-5b76b72e22b1",
+  "ttft_stream_ms": 931,
+  "time_to_request_ms": 219,
+  "first_content_frame_ms": 932,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
