@@ -1,0 +1,270 @@
+"""Pins for the start-of-session orientation: which lines `boot` prints, in
+what mode, and the exit codes of `detect` and `boot`."""
+import argparse
+import datetime as dt
+import io
+import json
+import os
+import unittest
+from contextlib import redirect_stdout
+from unittest import mock
+
+from engine import common as c, detect, radar
+from tests.test_core import Base, git_repo
+
+
+def run(fn, **kw):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = fn(argparse.Namespace(**kw))
+    return code, buf.getvalue()
+
+
+def routed(tier, family=None, task_class="x.y"):
+    return {"tier": tier, "family": family, "task_class": task_class, "reason": "because"}
+
+
+class BootPins(Base):
+    def set_state(self, p, **fields):
+        f = p / ".brain" / "STATE.md"
+        text = f.read_text()
+        for k, v in fields.items():
+            lines = [f"{k}: {v}" if l.startswith(f"{k}:") else l for l in text.splitlines()]
+            text = "\n".join(lines) + "\n"
+        f.write_text(text)
+
+    def boot(self, p, request=None):
+        return detect.boot_lines(request, brain_root=self.brain, project=str(p))
+
+    def test_work_mode_shows_position_next_blockers_and_requirement_counts(self):
+        p = self.project("alpha", "data")
+        self.set_state(p, item="CB-9", last_done="CB-8", next="step one; step two", blockers="waiting on keys")
+        f = p / ".brain" / "STATE.md"
+        f.write_text(f.read_text().replace("## Notes\n", "## Notes\n\n- remember the odd case\n"))
+        c.write_text(p / ".brain" / "requirements.jsonl",
+                     json.dumps({"id": "R-001", "status": "done", "passes_when": "w", "evidence": ["e"]}) + "\n"
+                     + json.dumps({"id": "R-002", "status": "open"}) + "\n")
+        lines = self.boot(p)
+        self.assertEqual(lines[0], "brain: Claude-Brain · mode: work")
+        self.assertEqual(lines[1], "project: alpha · Alpha · family data · contract v1 · stage intake")
+        self.assertEqual(lines[2], "item: CB-9 · last done: CB-8")
+        self.assertEqual(lines[3], "next: step one; step two")
+        self.assertEqual(lines[4], "blockers: waiting on keys")
+        self.assertEqual(lines[5], "notes: - remember the odd case")
+        self.assertEqual(lines[6], "requirements: 1/2 done, 1 open · needs owner: 0 · release: main-on-green")
+
+    def test_no_blockers_and_no_next_print_no_lines(self):
+        p = self.project("beta")
+        lines = self.boot(p)
+        self.assertEqual(lines[2], "item: none · last done: none")
+        self.assertFalse(any(l.startswith(("next:", "blockers:", "notes:")) for l in lines))
+        self.assertEqual(lines[3], "requirements: 0/0 done, 0 open · needs owner: 0 · release: main-on-green")
+
+    def test_an_unreadable_ledger_is_called_out_at_boot(self):
+        p = self.project("gamma")
+        c.write_text(p / ".brain" / "requirements.jsonl", "{broken\n")
+        self.assertTrue(any(l.startswith("PROBLEM: .brain/requirements.jsonl has an unreadable line") for l in self.boot(p)))
+
+    def test_brain_only_with_a_request_still_gets_a_size_line(self):
+        with mock.patch("engine.route.classify", return_value=routed(1, "software", "software.fix")) as m, \
+                mock.patch("engine.timebox.for_size", return_value={"target": 5, "stop": 10, "basis": "prior"}), \
+                mock.patch("engine.recall.recall", return_value=[]):
+            lines = detect.boot_lines("fix the typo", brain_root=self.brain, project="none")
+        m.assert_called_once_with("fix the typo", None)
+        self.assertEqual(lines[0].split(" · ")[1], "mode: brain-only")
+        self.assertIn("size: 1 small task · software · software.fix · because", lines)
+        self.assertIn("timebox: aim for 5 min, stop at 10 min (prior); at the stop, deliver what is there or re-size and say why", lines)
+
+    def test_timebox_line_for_big_sizes_asks_for_plan_targets(self):
+        p = self.project("delta")
+        for tier, name in ((2, "2 project"), (3, "3 programme")):
+            with mock.patch("engine.route.classify", return_value=routed(tier, "software")), \
+                    mock.patch("engine.timebox.for_size", return_value=None), \
+                    mock.patch("engine.recall.recall", return_value=[]):
+                lines = self.boot(p, "build it")
+            self.assertTrue(any(l.startswith(f"size: {name} ") for l in lines), lines)
+            self.assertIn("timebox: give each plan item a target in minutes; twice it is its stop", lines)
+        for tier in (0, 1, 4):
+            with mock.patch("engine.route.classify", return_value=routed(tier, "software")), \
+                    mock.patch("engine.timebox.for_size", return_value=None), \
+                    mock.patch("engine.recall.recall", return_value=[]):
+                lines = self.boot(p, "x")
+            self.assertFalse(any(l.startswith("timebox:") for l in lines), (tier, lines))
+
+    def test_timebox_uses_the_routed_family_else_the_projects(self):
+        p = self.project("eps", "data")
+        seen = []
+
+        def box(tier, task_class, family):
+            seen.append(family)
+            return {"target": 1, "stop": 2, "basis": family}
+        with mock.patch("engine.route.classify", return_value=routed(1, None)), \
+                mock.patch("engine.timebox.for_size", side_effect=box), mock.patch("engine.recall.recall", return_value=[]):
+            lines = self.boot(p, "x")
+        self.assertEqual(seen, ["data"])
+        self.assertIn("size: 1 small task · data · x.y · because", lines)
+        with mock.patch("engine.route.classify", return_value=routed(1, "language")), \
+                mock.patch("engine.timebox.for_size", side_effect=box), mock.patch("engine.recall.recall", return_value=[]):
+            self.boot(p, "x")
+        self.assertEqual(seen, ["data", "language"])
+
+    def test_recall_lines_appear_for_every_size_but_answers(self):
+        p = self.project("zeta")
+        hit = [{"id": "L-1", "text": "t" * 300}]
+        for tier, shown in ((0, False), (1, True), (2, True)):
+            with mock.patch("engine.route.classify", return_value=routed(tier)), \
+                    mock.patch("engine.timebox.for_size", return_value=None), \
+                    mock.patch("engine.recall.recall", return_value=hit) as rec:
+                lines = self.boot(p, "x")
+            got = [l for l in lines if l.startswith("recall [L-1] ")]
+            self.assertEqual(bool(got), shown, tier)
+            self.assertEqual(rec.called, shown, tier)
+            if shown:
+                self.assertEqual(got[0], "recall [L-1] " + "t" * 169 + "…")
+
+    def test_boot_stays_within_the_byte_budget(self):
+        p = self.project("long")
+        self.set_state(p, next="; ".join(f"step number {i} with some words" for i in range(80)))
+        lines = self.boot(p)
+        self.assertLessEqual(sum(len(l.encode()) + 1 for l in lines), detect.BOOT_LIMIT)
+        self.assertGreaterEqual(len(lines), 2)
+
+    def test_model_facts_note_appears_only_when_stale(self):
+        p = self.project("theta")
+        self.assertFalse(any(l.startswith("note: model facts") for l in self.boot(p)))
+        c.write_json(self.brain / "memory" / "models.json", {"verified_on": "2020-01-01", "recheck_days": 90, "models": {}})
+        self.assertTrue(any(l.startswith("note: model facts were verified") for l in self.boot(p)))
+        c.write_json(self.brain / "memory" / "models.json", {"verified_on": c.today(), "recheck_days": 90, "models": {}})
+        self.assertFalse(any(l.startswith("note: model facts") for l in self.boot(p)))
+
+    def test_choose_mode_names_the_others_and_unmanaged_repo_is_a_folder_line(self):
+        a, b = self.project("one"), self.project("two")
+        self.set_state(a, updated="2026-01-01T00:00:00Z")
+        self.set_state(b, updated="2026-06-01T00:00:00Z")
+        os.environ["BRAIN_PROJECT"] = ""
+        d = detect.detect(self.brain)
+        self.assertEqual(d["mode"], "choose")
+        self.assertEqual(d["project"], str(b))
+        self.assertEqual(d["others"], ["one"])
+        lines = detect.boot_lines(None, brain_root=self.brain)
+        self.assertIn("also attached: one (using the most recently active)", lines)
+        loose = git_repo(self.ws / "loose")
+        (loose / "f.txt").write_text("x")
+        self.assertIn("project folder: loose", detect.boot_lines(None, brain_root=self.brain, project=str(loose)))
+
+    def test_unmanaged_and_empty_projects_get_their_mode_help(self):
+        loose = git_repo(self.ws / "old")
+        (loose / "f.txt").write_text("x")
+        lines = detect.boot_lines(None, brain_root=self.brain, project=str(loose))
+        self.assertEqual(lines[0], "brain: Claude-Brain · mode: adopt · " + detect.MODE_HELP["adopt"])
+        fresh = git_repo(self.ws / "fresh")
+        lines = detect.boot_lines(None, brain_root=self.brain, project=str(fresh))
+        self.assertIn("mode: bootstrap · empty project", lines[0])
+
+
+class RadarDuePins(Base):
+    def stamp(self, when):
+        c.write_json(self.brain / radar.CHECKS_FILE, {"src": {"last_checked": when}})
+
+    def test_due_when_nothing_was_checked_or_the_stamp_is_old_or_unreadable(self):
+        self.assertIs(detect.radar_due(self.brain), True)
+        now = dt.datetime.now(dt.timezone.utc)
+        self.stamp((now - dt.timedelta(hours=2)).isoformat())
+        self.assertIs(detect.radar_due(self.brain), False)
+        self.stamp((now - dt.timedelta(hours=25)).isoformat())
+        self.assertIs(detect.radar_due(self.brain), True)
+        self.stamp("not-a-date")
+        self.assertIs(detect.radar_due(self.brain), True)
+        self.stamp("")
+        self.assertIs(detect.radar_due(self.brain), True)
+
+    def test_radar_runs_at_boot_only_when_asked_for(self):
+        for val, want in (("", False), ("0", False), ("1", True), (" TRUE ", True), ("yes", True), ("on", True), ("no", False)):
+            with mock.patch.dict(os.environ, {"BRAIN_RADAR": val}):
+                self.assertIs(detect.radar_at_boot(), want, val)
+
+    def test_news_lines_are_clipped_and_capped_when_the_radar_is_on(self):
+        with mock.patch.dict(os.environ, {"BRAIN_RADAR": "1"}), \
+                mock.patch("engine.radar.due_lines", return_value=["n" * 400]) as due:
+            lines = detect.session_start_lines(self.brain, None)
+        news = [l for l in lines if l.startswith("news: ")]
+        self.assertEqual(len(news), 1)
+        self.assertEqual(len(news[0]), 220)
+        self.assertEqual(due.call_args.kwargs["max_lines"], 2)
+        with mock.patch.dict(os.environ, {"BRAIN_RADAR": ""}), mock.patch("engine.radar.due_lines", return_value=["x"]) as due:
+            self.assertEqual([l for l in detect.session_start_lines(self.brain, None) if l.startswith("news")], [])
+        due.assert_not_called()
+
+    def test_unsaved_work_line_lists_the_snapshots_and_is_clipped(self):
+        p = self.project("wip")
+        refs = [f"origin/wip/session-{i:03d}" for i in range(40)]
+        with mock.patch("engine.state.wip_snapshots", return_value=refs):
+            lines = detect.session_start_lines(self.brain, p)
+        got = [l for l in lines if l.startswith("unsaved work from an earlier session: ")]
+        self.assertEqual(len(got), 1)
+        self.assertEqual(len(got[0]), 300)
+        with mock.patch("engine.state.wip_snapshots", return_value=["origin/wip/a"]):
+            lines = detect.session_start_lines(self.brain, p)
+        self.assertIn("unsaved work from an earlier session: origin/wip/a; compare with `git diff HEAD <ref> --stat`, restore with `git checkout <ref> -- .`", lines)
+        with mock.patch("engine.state.wip_snapshots", return_value=[]):
+            self.assertFalse(any("unsaved work" in l for l in detect.session_start_lines(self.brain, p)))
+
+
+class BrainWorkPins(Base):
+    def test_open_tickets_and_handover(self):
+        c.write_json(self.brain / "docs" / "plan" / "tickets.json", {"tickets": [
+            {"id": "T1", "status": "done", "title": "a"},
+            {"id": "T2", "status": "open", "title": "blocked", "deps": ["T3"]},
+            {"id": "T3", "status": "open", "title": "ready one", "deps": ["T1"]}, "junk"]})
+        self.assertEqual(detect.brain_work_lines(self.brain), ["brain work: 2 open ticket(s) in docs/plan/tickets.json · next: T3 ready one"])
+        c.write_text(self.brain / "docs" / "NEXT_SESSION.md", "hi")
+        out = detect.brain_work_lines(self.brain)
+        self.assertEqual(len(out), 2)
+        self.assertTrue(out[1].startswith("handover: read docs/NEXT_SESSION.md first"))
+        c.write_json(self.brain / "docs" / "plan" / "tickets.json", {"tickets": [{"id": "T1", "status": "done"}]})
+        self.assertEqual(detect.brain_work_lines(self.brain), [])
+
+
+class CommandPins(Base):
+    def test_detect_and_boot_exit_zero_and_print(self):
+        p = self.project("cmd")
+        code, out = run(detect.cmd_detect, name=None, project=str(p), json=False)
+        self.assertEqual(code, 0)
+        self.assertEqual(out.splitlines()[0], "mode: work · project: cmd")
+        self.assertEqual(out.splitlines()[1], "  cmd: managed")
+        code, out = run(detect.cmd_detect, name=None, project=str(p), json=True)
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(out)["mode"], "work")
+        code, out = run(detect.cmd_boot, request=None, name=None, project=str(p))
+        self.assertEqual(code, 0)
+        self.assertIn("mode: work", out.splitlines()[0])
+
+    def test_pointed_project_order_and_none_markers(self):
+        p = self.project("pt")
+        self.assertIsNone(detect.pointed_project(self.brain, "none"))
+        self.assertIsNone(detect.pointed_project(self.brain, "-"))
+        self.assertEqual(detect.pointed_project(self.brain, str(p)), p.resolve())
+        with mock.patch.dict(os.environ, {"BRAIN_PROJECT": str(p)}):
+            self.assertEqual(detect.pointed_project(self.brain), p.resolve())
+            self.assertIsNone(detect.pointed_project(self.brain, "none"))
+        cwd = os.getcwd()
+        try:
+            os.chdir(p)
+            self.assertEqual(detect.pointed_project(self.brain), p.resolve())
+            os.chdir(self.brain)
+            self.assertIsNone(detect.pointed_project(self.brain))
+        finally:
+            os.chdir(cwd)
+
+    def test_named_project_picks_the_match_among_several(self):
+        self.project("apple-app")
+        self.project("banana-app")
+        os.environ["BRAIN_PROJECT"] = ""
+        d = detect.detect(self.brain, named="Banana")
+        self.assertEqual(d["mode"], "work")
+        self.assertTrue(d["project"].endswith("banana-app"))
+        self.assertEqual(detect.detect(self.brain, named="app")["mode"], "choose")
+
+
+if __name__ == "__main__":
+    unittest.main()
