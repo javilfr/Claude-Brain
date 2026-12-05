@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r1-t2/bw-ovh-omit-recipes-full-bcfihzr8/project && ls -la && git status 2>&1 | head -5 && git log --oneline | head -3; ls .brain 2>/dev/null",
+    "result_chars": 337
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "mkdir -p tests && cat > render.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Render a JSON list of recipes into a single HTML page.\n\nUsage: python3 render.py recipes.js…",
+    "result_chars": 1406
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\np='tests/test_render.py'; s=open(p).read()\ns=s.replace('''import render  # noqa: E402\n''','''import render  # noqa: E402\n\n\ndef read(path):\n  …",
+    "result_chars": 173
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git remote -v; git branch --show-current",
+    "result_chars": 4
+  }
+]
