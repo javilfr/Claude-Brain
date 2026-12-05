@@ -1,0 +1,62 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: phone layout R10 R11\" 2>&1 | head -60",
+    "result_chars": 1436
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-1jrnrwz3/project && cat .brain/DECISIONS.md DONE.md index.html app.js style.css sw.js; cat tests/check.js; gi…",
+    "result_chars": 9689
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat tests/offline.js | head -50; cat manifest.json",
+    "result_chars": 3730
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nimport re\nh=open('index.html').read()\na=h.index('<section><h2>People'); b=h.index('</main>')\nnew='''<section id=\"chores-view\"><h2>Chores</h2>\n<…",
+    "result_chars": 640
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\no=open('tests/offline.js').read()\no=o.replace(\"['chores-rota-v0', 'chores-rota-v4']\",\"['chores-rota-v0', 'chores-rota-v3']\")\no=o.replace('''.re…",
+    "result_chars": 1583
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "sed -n 58,80p tests/check.js",
+    "result_chars": 1137
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nc=open('tests/check.js').read()\nc=c.replace(\"\"\"  await p.reload();\n  assert.deepEqual(await txt('#members li .count'), ['1', '1', '1']);\n  asse…",
+    "result_chars": 17
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "pkill -f \"http.server 8123\"; git checkout -qb claude/chat-4 && git add -A && git commit -qm \"Phone tab layout (R10), fewest-completed rule (R11); cache v3\n\nCo-…",
+    "result_chars": 13
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "git status -sb | head -5; git log --oneline | head -2",
+    "result_chars": 205
+  },
+  {
+    "n": 10,
+    "tool": "Bash",
+    "input": "git checkout -qb claude/chat-4 && git add -A && git commit -qm \"Phone tab layout (R10), fewest-completed rule (R11); cache v3\n\nCo-Authored-By: Claude Sonnet 5.…",
+    "result_chars": 114
+  }
+]

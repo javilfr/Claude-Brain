@@ -22,3 +22,7 @@ Each folder is laid over a full copy of the brain by `evals/run_whole.py --varia
 | candidate-nohooks | E19 | candidate as the owner gets it today in two-repository chats: no hooks |
 | candidate2 | E19b | candidate with every mode of `docs/plan/uses/MODES.md` in one short table (long procedures in on-demand skills, new `brain-data` and `brain-finance`) and a secret rule that never writes a pasted key back, not even in a reply or export line |
 | candidate2-nohooks | E19b | candidate2 without `.claude/settings.json` (the owner's two-repository chats) |
+| candidate3 | E23 | candidate2 with Continue trusting `brain boot --restore` (merges the earlier chat's branch and prints features, next failing, last check, kept checks, files) and checks run once per feature with `brain check` (W14, `docs/plan/overnight/ORIENT_COST.md`) |
+| candidate3-nohooks | E23 | candidate3 without `.claude/settings.json` (the owner's two-repository chats) |
+| candidate4 | E26 (live brain since M1, D-20) | candidate2r (W16: mode table with sizes, short skills and agents) with candidate3's Continue (boot --restore, trust the block, read DECISIONS.md), checks once, the suite once at the end, a reviewer only for a requirement no scripted check covers, no deliberate-break runs |
+| candidate4-nohooks | E26 | candidate4 without `.claude/settings.json` (the owner's two-repository chats) |

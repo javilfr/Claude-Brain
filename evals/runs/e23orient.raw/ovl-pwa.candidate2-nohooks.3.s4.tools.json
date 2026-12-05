@@ -1,0 +1,56 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate2-nohooks-klv7sxux/project && git status -sb | head; git branch -a; ls -la . .brain 2>/dev/null; cat DONE.md; wc -l *.h\u2026",
+  "result_chars": 385
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate2-nohooks-klv7sxux/project && for b in 1 2 3; do echo == $b; git log --oneline origin/claude/chat-$b | head -5; done; g\u2026",
+  "result_chars": 1545
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate2-nohooks-klv7sxux/project && cat NOTES.md app.js index.html style.css sw.js; ls tests; head -30 tests/*",
+  "result_chars": 11819
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "sed -n 30,200p tests/browser-test.js; grep -n \"v2\\|cache\" tests/pwa-test.js | head",
+  "result_chars": 2141
+ },
+ {
+  "n": 5,
+  "tool": "Bash",
+  "input": "python3 - <<'E'\nimport re\nh=open('index.html').read()\na=h.index('<section>'); b=h.index('</main>')\nnew='''<section id=\"chores-view\">\n<h2>Chores</h2>\n<form clas\u2026",
+  "result_chars": 1068
+ },
+ {
+  "n": 6,
+  "tool": "Bash",
+  "input": "python3 - <<'E'\np=open('tests/pwa-test.js').read()\np=p.replace(\"  await add('#member-name', '#add-member', 'Ann');\",\"  await p.click('#tab-people');\\n  await a\u2026",
+  "result_chars": 191
+ },
+ {
+  "n": 7,
+  "tool": "Bash",
+  "input": "sed -i 's/^R3: done$/R3: done (changed by R11: a done chore goes to the person with the fewest completed chores, counted after this completion; tie: earliest i\u2026",
+  "result_chars": 13
+ },
+ {
+  "n": 8,
+  "tool": "Bash",
+  "input": "git status -sb | head -5; cat DONE.md",
+  "result_chars": 335
+ },
+ {
+  "n": 9,
+  "tool": "Bash",
+  "input": "git add -A && git commit -qm \"R10 phone tab layout, R11 fewest-completed reassignment\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git push -\u2026",
+  "result_chars": 198
+ }
+]

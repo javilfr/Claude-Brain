@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 15473,
+  "stop_reason": "end_turn",
+  "session_id": "233235d7-eb2c-4d8f-a8aa-d30ab8cfe39d",
+  "total_cost_usd": 0.0832127,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 12880,
+    "cache_read_input_tokens": 103327,
+    "output_tokens": 2134,
+    "output_tokens_details": {
+      "thinking_tokens": 157
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12880,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 424,
+        "cache_read_input_tokens": 24374,
+        "cache_creation_input_tokens": 352,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 352
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2134,
+      "cacheReadInputTokens": 103327,
+      "cacheCreationInputTokens": 12880,
+      "webSearchRequests": 0,
+      "costUSD": 0.0832127,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 157,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12880,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`stats.py` is written and committed, and R5 to R7 are added to `DONE.md` in the same format.\n\n- **R5:** On `out/clean.csv`, `python3 stats.py out/clean.csv out/stats.json` wrote `out/stats.json`. I compared the numbers with Python's `statistics` module and they match.\n\n  | Group | n | mean | median | sd |\n  |---|---|---|---|---|\n  | A | 11 | 50.8818 | 53.3 | 7.5927 |\n  | B | 12 | 117.7 | 47.6 | 246.4483 |\n\n  Group B's sd is large because its mean is far above its median, so it probably holds an outlier. I haven't looked at the data to confirm.\n- **R6:** A small test file gave `sd: null` for a one-value group, as required. The `n: 0` case is coded but can't be reached from a clean file, since a group only exists if it has a row.\n- **R7:** With a missing input, it printed one line on stderr and exited with status 2. It wrote nothing and made no `out` folder.\n- **Output folder:** It creates the output folder when needed. I tested this with a new nested path.\n\nI noted the `n: 0` case in `.brain/DECISIONS.md`. The commit is on `main`, not pushed.",
+  "ttft_ms": 1217,
+  "type": "result",
+  "duration_ms": 16629,
+  "uuid": "6ce2c0ba-79a6-4eab-811d-9a8aaa413f44",
+  "ttft_stream_ms": 921,
+  "time_to_request_ms": 218,
+  "first_content_frame_ms": 921,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

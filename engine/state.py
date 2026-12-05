@@ -163,8 +163,11 @@ def push_bookkeeping(project: Path) -> str:
     others = [f for f in changed if not is_bookkeeping(f)]
     books = [f for f in changed if is_bookkeeping(f)]
     if books:
-        subprocess.run(["git", "-C", str(project), "add", "--", ".brain", "STATUS.md", "NEEDS_YOU.md"], capture_output=True)
-        made = subprocess.run(["git", "-C", str(project), "commit", "-q", "-m", "chore(brain): checkpoint", "--", ".brain", "STATUS.md", "NEEDS_YOU.md"], capture_output=True, text=True)
+        # only paths that exist or are tracked: git rejects a pathspec that matches nothing
+        paths = [p for p in (".brain", "STATUS.md", "NEEDS_YOU.md")
+                 if (project / p).exists() or git(project, "ls-files", "--", p)]
+        subprocess.run(["git", "-C", str(project), "add", "--", *paths], capture_output=True)
+        made = subprocess.run(["git", "-C", str(project), "commit", "-q", "-m", "chore(brain): checkpoint", "--", *paths], capture_output=True, text=True)
         if made.returncode != 0:
             return "not pushed: could not commit the checkpoint (" + c.clip(made.stderr or made.stdout, 100) + ")"
     if not git(project, "remote"):

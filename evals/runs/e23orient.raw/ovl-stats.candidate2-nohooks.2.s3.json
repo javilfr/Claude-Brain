@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 18998,
+  "stop_reason": "end_turn",
+  "session_id": "b0790f5b-f26e-4297-a678-fb33002f9ee7",
+  "total_cost_usd": 0.0998966,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 14186,
+    "cache_read_input_tokens": 153046,
+    "output_tokens": 2782,
+    "output_tokens_details": {
+      "thinking_tokens": 127
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14186,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 345,
+        "cache_read_input_tokens": 25630,
+        "cache_creation_input_tokens": 402,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 402
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 2782,
+      "cacheReadInputTokens": 153046,
+      "cacheCreationInputTokens": 14186,
+      "webSearchRequests": 0,
+      "costUSD": 0.0998966,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 127,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14186,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`test.py` is written and pushed on `claude/chat-3`. R8 to R10 are added to `DONE.md`.\n\nOn `out/clean.csv` (11 values in A, 12 in B) it wrote `out/test.json`:\n- **t:** -0.9387\n- **df:** 11.0228\n- **diff_means:** -66.8182\n- **p_perm:** 0.954\n\nI recomputed `t`, `df` and `diff_means` separately from the same file and they matched. I did not check `p_perm` independently. scipy isn't installed, so there was no library comparison.\n\nThe large difference comes from one B value of 900 (P025) that is still in the clean file. It pulls B's mean up and makes the test insensitive, which is why `p_perm` is so high.\n\nWith only one value per group, all four numbers come out null, as R10 requires.\n\n**Zero variance (my assumption):** If both groups have zero variance, `t` and `df` are null. `diff_means` and `p_perm` are still computed. I noted this in `.brain/DECISIONS.md`.",
+  "ttft_ms": 1464,
+  "type": "result",
+  "duration_ms": 19840,
+  "uuid": "345e4ddd-f447-458b-929d-132b00eb9bcb",
+  "ttft_stream_ms": 951,
+  "time_to_request_ms": 193,
+  "first_content_frame_ms": 952,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

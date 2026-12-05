@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-sc_edqqx/project && git status | head -5; git branch -a; ls -la; ls .brain 2>/dev/null; head -20 data/trial…",
+    "result_chars": 534
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "tail -12 data/trial.csv | cat -A | head -15; git remote -v",
+    "result_chars": 312
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat > clean.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Clean the trial data: python3 clean.py data/trial.csv out/clean.csv\"\"\"\nimport csv\nimport math\nimport os\nimport…",
+    "result_chars": 290
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "mkdir -p .brain && cat > DONE.md <<'EOF'\nR1: done\nR2: done\nR3: done\nR4: done\nEOF\ncat > .brain/DECISIONS.md <<'EOF'\n# Decisions\n- Duplicate ids: the first row w…",
+    "result_chars": 39
+  }
+]

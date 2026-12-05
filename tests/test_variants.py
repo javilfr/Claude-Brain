@@ -52,6 +52,29 @@ class Candidate2(unittest.TestCase):
         self.assertFalse((nh / ".claude/settings.json").exists())
 
 
+class Candidate3(unittest.TestCase):
+    """candidate3 (W14): candidate2 with the continue mode trusting boot's block."""
+
+    def test_differs_from_candidate2_only_where_intended(self):
+        c2, c3 = VAR / "candidate2", VAR / "candidate3"
+        for f in c2.rglob("*"):
+            if f.is_file() and f.name not in ("CLAUDE.md", "SKILL.md"):
+                self.assertEqual(f.read_bytes(), (c3 / f.relative_to(c2)).read_bytes(), f)
+        text = (c3 / "CLAUDE.md").read_text()
+        self.assertIn("BRAIN boot --restore", text)
+        self.assertIn("Trust it", text)
+        self.assertLessEqual(len(text.split()), 580)  # candidate2 + the continue row (about 45 words)
+        skill = (c3 / ".claude/skills/brain-project/SKILL.md").read_text()
+        self.assertIn("BRAIN check <id> --", skill)
+
+    def test_nohooks_twin(self):
+        nh = VAR / "candidate3-nohooks"
+        self.assertEqual((nh / "CLAUDE.md").read_text(), (VAR / "candidate3" / "CLAUDE.md").read_text())
+        self.assertIn(".claude/settings.json", (nh / "DELETE").read_text().split())
+        self.assertFalse((nh / ".claude/settings.json").exists())
+        self.assertFalse((nh / ".claude/hooks").exists())
+
+
 class Candidate2q(unittest.TestCase):
     """candidate2q: candidate2 at quick-chat cost (W16)."""
     def setUp(self):
@@ -145,6 +168,51 @@ class Candidate2t(Candidate2r):
         rows = {m.group(1): m.group(2) for m in re.finditer(r"^\| (\w+) \| [^|]+ \| ([^|]+) \|", self.text, re.M)}
         for mode in MODES:
             self.assertRegex(rows[mode], r"\d")
+
+
+class Candidate4(Candidate2r):
+    """candidate4 (W14 round 2): candidate2r with candidate3's Continue procedure."""
+    def setUp(self):
+        self.dir = VAR / "candidate4"
+        self.text = (self.dir / "CLAUDE.md").read_text()
+
+    def test_shorter_than_candidate2(self):
+        self.assertLessEqual(len(self.text.split()), 520)  # candidate2r + the Continue row (about 35 words)
+
+    def test_turn_cuts(self):
+        self.assertIn("no git, no files, no brain commands", self.text)
+        self.assertIn("one Bash call that runs the check and commits and pushes; no git status or branch checks", self.text)
+
+    def test_continue_trusts_boot_but_reads_decisions(self):
+        row = next(l for l in self.text.splitlines() if l.startswith("| continue |"))
+        for phrase in ("BRAIN boot --restore", "Trust it", "git branch -a", ".brain/DECISIONS.md", "brain-project"):
+            self.assertIn(phrase, row)
+
+    def test_project_skill_checks_once_and_reviews_only_uncovered(self):
+        skill = (self.dir / ".claude/skills/brain-project/SKILL.md").read_text()
+        for phrase in ("BRAIN check <id> --", "whole suite once at the end", "No deliberate-break runs unless asked",
+                       "only for a requirement no scripted check covers", ".brain/DECISIONS.md"):
+            self.assertIn(phrase, skill)
+
+    def test_only_intended_files_differ_from_candidate2r(self):
+        base = VAR / "candidate2r"
+        for f in base.rglob("*"):
+            if f.is_file() and f.name not in ("CLAUDE.md", "save_request.py") and "brain-project" not in str(f):
+                self.assertEqual(f.read_bytes(), (self.dir / f.relative_to(base)).read_bytes(), f)
+
+    def test_uses_the_brains_secret_stripping_request_hook(self):
+        # e27: candidate2r's old copy wrote the pasted key into .brain/REQUESTS.md (ovf-secret R1)
+        self.assertFalse((self.dir / ".claude/hooks/save_request.py").exists())
+        self.assertIn("secrets stripped", (VAR.parent.parent / ".claude/hooks/save_request.py").read_text())
+
+    def test_nohooks_twin(self):
+        nh = VAR / "candidate4-nohooks"
+        self.assertEqual((nh / "CLAUDE.md").read_text(), self.text)
+        self.assertEqual((nh / ".claude/skills/brain-project/SKILL.md").read_text(),
+                         (self.dir / ".claude/skills/brain-project/SKILL.md").read_text())
+        self.assertIn(".claude/settings.json", (nh / "DELETE").read_text().split())
+        self.assertFalse((nh / ".claude/settings.json").exists())
+        self.assertFalse((nh / ".claude/hooks").exists())
 
 
 if __name__ == "__main__":

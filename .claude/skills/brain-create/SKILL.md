@@ -1,6 +1,6 @@
 ---
 name: brain-create
-description: Diverge-then-choose creative pass for anything where taste decides: names, icons, palettes, layouts, landing pages, voice, story structure. Use for "Propose options", "Give me 5 …", "Design …", "Propón opciones", "Dame 5 …". Not for bug fixes or data work.
+description: Names, icons, palettes, layouts: numbered menu.
 ---
 
 # Create

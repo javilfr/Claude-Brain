@@ -58,8 +58,21 @@ class RealFile(unittest.TestCase):
     def test_finance_is_honest(self):
         fin = [r for r in self.rows if r["family"] == "finance"]
         self.assertGreaterEqual(len(fin), 45)
-        self.assertFalse(any(r["ready"] == "yes" for r in fin), "finance has no definition of done yet")
         self.assertTrue(all(r["expected_route"]["family"] == "finance" for r in fin))
+        # a finance kind may be "yes" only once its definition of done and checker exist and the row names them
+        for r in fin:
+            if r["ready"] == "yes":
+                self.assertEqual(r["dod"], "method/dod/finance.md", r["id"])
+                self.assertTrue((ROOT / "method/dod/finance.md").is_file(), r["id"])
+                self.assertTrue((ROOT / "kits/finance/fincheck.py").is_file(), r["id"])
+                self.assertIn("kits/finance/fincheck.py", r["tools"], r["id"])
+
+    def test_readiness_changes_are_logged(self):
+        log = [json.loads(l) for l in (ROOT / "evals/uses/readiness_changes.jsonl").read_text().splitlines() if l.strip()]
+        by = {r["id"]: r for r in self.rows}
+        for x in log:
+            self.assertTrue(x["reason"], x["id"])
+            self.assertEqual(by[x["id"]]["ready"], x["new"]["ready"], x["id"])
 
     def test_cli_runs_and_reports(self):
         code, out = check.run(KINDS)

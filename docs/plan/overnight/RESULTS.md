@@ -196,3 +196,35 @@ Four chats per project, container lost between each, `--cloud`, Opus medium, 1 t
 | **Total** | 3/4 projects, 45/55 requirements, $1.60 per project | **4/4, 55/55**, $3.26 per project |
 
 Opus plain keeps more of its work than Sonnet plain (3/4 vs 3/8 projects), but it lost the statistics project's scripts in all three rounds (Sonnet twice, Opus once) and claimed two of the lost requirements done. The brain finished everything, at about twice plain's cost on Opus (×2.0; ×1.6 on Sonnet). Cost is the brain's weak point on long projects: the extra turns are orientation and checks in every chat (72 vs 46 turns on the PWA). Build item: cut per-chat orientation (boot prints the next feature and the smoke-check result, so the model need not rediscover them).
+
+## 10. The 11 new kinds, quick-chat cost, 500-kinds readiness, two repositories (07:00–08:00 UTC)
+
+**e22ovu + e22b** (11 hidden-graded one-chat tasks for kinds no task covered: refactor, add tests, codebase questions, performance, SQL, CI, Spanish email, decision memo, phone dashboard, portfolio maths, backtest without look-ahead; Sonnet, `--cloud`). Three grader defects were found on kept outputs and fixed with tests (`tests/test_ovu_regrade.py`): the memo grader rejected a percentage given in the data (uptime 99.7%), the code-questions grader rejected the arithmetic line as a citation and erased module names written only inside citations. The memo and codeq rows of e22ovu are marked excluded and re-run (e22b, 2 trials). After the fix: **plain 11/11, candidate2 11/11, candidate 10/11** (candidate missed the refactor once). These one-chat kinds do not separate the arms; they show the new brain does not lose any of them.
+
+**e24quick** (quick and owner-fit tasks; stopped at 25 of 66 trials by a chat restart; 8 complete matched triples): plain 8/8 at $0.050, candidate2 8/8 at $0.069, candidate2 without hooks 8/8 at $0.067. The new brain still costs about 2 cents more per quick chat; hooks are not the cause. W16 measures where the tokens go and builds a trimmed candidate2q.
+
+**Model mode picks (W12, `evals/uses/MODEPICK.md`)**: Sonnet reading candidate2's mode table picks the expected mode for 83% of the 251 held-out kinds and the expected size for 68% (errors lean to too big). Three wording changes proposed (a size column, quick vs advise vs explore by stakes, three one-line boundaries); W16 folds them in.
+
+**Request sorter (W10)**: tier and family both right on the held-out half 42% → 68% (dev 82%); a learned classifier (W13) added nothing on held-out (67.7%) and was not merged.
+
+**Readiness of the 500 kinds**: 84% → 87.7% after W15's procedures (advice, click steps, revert, native apps) → **98.8%** after re-scoring the 66 finance and per-kind-gate kinds whose definitions of done and checks now exist (each change logged with its reason in `evals/uses/readiness_changes.jsonl`). Caveat: readiness means the brain has a procedure, definition of done and check for the kind, not that a trial proved it better than plain; and it counts candidate2's modes, which become the live brain only with build item M1.
+
+**Two repositories (W11, `docs/TWO_REPOS.md`)**: in a reproduction of the owner's layout, user-level hooks fire (SessionStart, UserPromptSubmit, Stop); without any hooks the fallbacks pass the cut-short chat and the lost container 3/3 each (before: 0/3 on the cut chat). Setup-script lines tested; their addition to the environment waits for the owner (NEEDS_YOU 5).
+## 11. Per-chat orientation cost (W14, e23, 08:00 UTC)
+
+Diagnosis and trial: `docs/plan/overnight/ORIENT_COST.md`. On Sonnet, boot's new continue block (`brain boot --restore`) cut orientation from 3.0 to 2.4 calls per continue chat, but cost and turns fell only 7% (target 25%); requirements held once the chat still reads `.brain/DECISIONS.md` (skipping it lost R6 in 3 of 6 statistics runs).
+
+**Harness note.** Until the commit that adds `NODE_PATH` and `PLAYWRIGHT_BROWSERS_PATH` to `ENV_KEEP` in `evals/run_whole.py`, every trial ran without the browser setup a real cloud chat has, so every visual chat in every arm (plain and brain alike) paid 2–5 extra calls finding playwright and chromium. Runs before that commit (e15–e25) are comparable with each other but overstate check cost; runs after it are not directly comparable with them on cost or turns.
+
+## 12. The gate on candidate4, and M1 (08:40–09:35 UTC)
+
+**Gate (W19, `gate-c4`, `gate-c4-r2`, `gate-c4-r3`, `gate-c4nh`; Sonnet, `--cloud`):** candidate4 against today's brain tied on long projects (2/2), owner fit (5/5 after the fix), quick chats (4/4), the eleven new kinds (3/3) and finance (2/2), at 0.87× its cost. Research ran three rounds. candidate4 passed 1/3 in round 1, then 3/3 and 3/3, plus 1/1 on a re-run probe: 8/10 against 9/9. candidate4 without hooks tied on quick, long and the secret task at lower cost.
+
+**Defects found by the gate, all fixed with tests:**
+- The candidate variants carried an old `save_request.py` copy that wrote the pasted key into `.brain/REQUESTS.md` (ovf-secret R1). The brain's own hook strips secrets (`engine.state.strip_secrets`). candidate4 now uses it, and the old row is excluded with that reason.
+- The trial copy of the brain held `evals/graders` (hidden graders, the planted key, reference outputs). No saved trace (165) touches `evals/`, and the copy now leaves the graders out (`tests/test_trial_copy.py`).
+- The gate verdict counted excluded rows and compared raw counts. It now compares pass rates.
+
+**M1 (D-20):** candidate4 became `CLAUDE.md`, the skills and the agents (full suite 926 OK, 1 skipped). It keeps the brain's request hook, the writer and redteam agents, and today's research procedure body (because of the 8/10).
+
+**Release re-check of research on the live brain (`r2-live-research`, 3 tasks × 2):** 5/6. The miss is ov-research-unanswerable without the launch post cited, the same requirement every arm misses at times. Over all runs: today's brain 5/9 on that task (4 launch-post misses), plain 2/5 (3 misses). So the live brain matches history on research.

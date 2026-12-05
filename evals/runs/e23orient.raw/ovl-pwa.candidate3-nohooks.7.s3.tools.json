@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: scores and history. R8 R9\" 2>&1 | head -60",
+    "result_chars": 1445
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-1jrnrwz3/project && cat .brain/DECISIONS.md; cat DONE.md index.html app.js sw.js tests/check.js; git branch",
+    "result_chars": 7053
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\np='app.js'; s=open(p).read()\ns=s.replace(\"var state = { members: [], chores: [], turn: 0 };\",\"var state = { members: [], chores: [], turn: 0, c…",
+    "result_chars": 1442
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "sed -n 20,50p tests/offline.js",
+    "result_chars": 2125
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "sed -i \"s/chores-rota-v2/chores-rota-v3/g;s/chores-rota-v1/chores-rota-v2/g;s/'#members li', e/'#members li .name', e/\" tests/offline.js\nsed -i \"/Dishes \\\\\\\\u2…",
+    "result_chars": 31
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "git checkout -B claude/chat-3 -q && git add -A && git commit -qm \"Scores and history (R8, R9); cache v2\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.c…",
+    "result_chars": 31
+  }
+]

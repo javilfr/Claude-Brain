@@ -146,7 +146,12 @@ def restore(project: Path, branches: list[str] | None = None, fetch: bool = True
     _, merges = source_ref(project, branches)
     if not merges:
         return []
-    if git(project, "status", "--porcelain"):
+    # New untracked files (a request note the chat wrote first, e26) do not
+    # block: git itself refuses, before touching anything, a merge that would
+    # overwrite one. Changed tracked files do, since aborting a conflicted
+    # merge over them could lose them.
+    changed = [l for l in git(project, "status", "--porcelain").splitlines() if l.strip() and not l.startswith("??")]
+    if changed:
         return [f"not restored: uncommitted changes in {project.name}; commit them, then merge {', '.join(merges)}"]
     out = []
     for m in merges:
@@ -175,6 +180,71 @@ def file_list(project: Path, n: int = 14) -> str:
     return " ".join(parts) + (f" +{len(names) - n} more" if len(names) > n else "")
 
 
+DONE_RE = r"^\s*[-*]?\s*\**([A-Za-z]+\d+)\**\s*[:\-]\s*(not done|done)\b"
+
+
+def done_summary(text: str | None) -> str:
+    """A DONE.md of `R1: done` / `R2: not done` lines, in one line."""
+    import re
+    done, todo = [], []
+    for line in (text or "").splitlines():
+        m = re.match(DONE_RE, line, re.I)
+        if m:
+            (todo if m.group(2).lower().startswith("not") else done).append(m.group(1))
+    if not (done or todo):
+        return ""
+    out = f"DONE.md: {len(done)} done ({_span(done)})"
+    return out + (f", not done: {', '.join(todo[:8])}" if todo else ", none marked not done")
+
+
+def _span(ids: list[str]) -> str:
+    return f"{ids[0]}-{ids[-1]}" if len(ids) > 2 else ", ".join(ids)
+
+
+def check_tools(project: Path) -> str:
+    """Check scripts kept in the repo and, for web work, how a browser check
+    runs here, so a chat need not hunt for chrome or playwright again."""
+    names = [f for f in git(project, "ls-files").splitlines()
+             if f and not f.startswith(".brain/") and ("test" in f.lower() or "check" in f.lower()) and not f.endswith(".md")]
+    parts = []
+    if names:
+        parts.append("kept checks: " + ", ".join(names[:5]) + (f" +{len(names) - 5}" if len(names) > 5 else ""))
+    web = any(f.endswith(".html") for f in git(project, "ls-files").splitlines())
+    if web:
+        where = playwright_dir()
+        if where is not None:
+            prefix = f"NODE_PATH={where} " if where else ""
+            parts.append(f"browser check: `{prefix}node <script>` with require('playwright'), chromium.launch(), "
+                         "page.goto a `python3 -m http.server` URL")
+    return " · ".join(parts)
+
+
+PLAYWRIGHT_DIRS = ("/usr/local/lib/node_modules_global", "/opt/node-tools/node_modules", "/usr/local/lib/node_modules",
+                   "/usr/lib/node_modules")
+
+
+def playwright_dir() -> str | None:
+    """"" when `require('playwright')` already works here, the node_modules
+    folder that holds it when NODE_PATH must name it, None when absent. Trial
+    and hook shells often lack the NODE_PATH an interactive shell has, and the
+    e23 traces show chats hunting for it every time."""
+    import os
+    try:
+        if subprocess.run(["node", "-e", "require.resolve('playwright')"], capture_output=True, timeout=10).returncode == 0:
+            return ""
+    except (OSError, subprocess.SubprocessError):
+        return None
+    cands = [d for d in os.environ.get("NODE_PATH", "").split(os.pathsep) if d]
+    try:
+        cands.append(subprocess.run(["npm", "root", "-g"], capture_output=True, text=True, timeout=10).stdout.strip())
+    except (OSError, subprocess.SubprocessError):
+        pass
+    for d in [*cands, *PLAYWRIGHT_DIRS]:
+        if d and (Path(d) / "playwright" / "package.json").is_file():
+            return d
+    return None
+
+
 def orient_lines(project: Path, branches: list[str] | None = None, fetch: bool = True) -> list[str]:
     """The continue block for one project: at most eight lines, or [] when the
     project holds no features, checks or chat branches (nothing to continue)."""
@@ -186,7 +256,8 @@ def orient_lines(project: Path, branches: list[str] | None = None, fetch: bool =
     features = parse_features(show(project, ref, FEATURES))
     checks = parse_checks(show(project, ref, CHECKS))
     progress = show(project, ref, PROGRESS)
-    if not (features or checks or merges or progress):
+    done_md = done_summary(show(project, ref, "DONE.md"))
+    if not (features or checks or merges or progress or done_md):
         return []
     current = git(project, "rev-parse", "--abbrev-ref", "HEAD") or "HEAD"
     p = shlex.quote(str(project))
@@ -208,9 +279,17 @@ def orient_lines(project: Path, branches: list[str] | None = None, fetch: bool =
         else:
             line += " · all pass: only the new request's features remain"
         out.append(line)
-    else:
+    elif not done_md:
         out.append(f"  features{where}: no {FEATURES} yet")
-    out.append("  " + check_line(project, ref, checks))
+    if done_md:
+        out.append(f"  {done_md}")
+    if checks or features:
+        out.append("  " + check_line(project, ref, checks))
+    tools = check_tools(project) if not ref else ""
+    if tools:
+        out.append("  " + tools)
+    dirty = git(project, "status", "--porcelain")
+    out.append(f"  working tree: {'uncommitted changes' if dirty else 'clean'} on {current}; nothing else to verify before you start")
     if not ref:
         files = file_list(project)
         if files:

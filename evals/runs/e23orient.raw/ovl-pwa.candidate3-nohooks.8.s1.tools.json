@@ -1,0 +1,20 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-5vm74zj7/project && ls -la && git status | head -5 && git branch -a; which chromium chromium-browser google-c…",
+    "result_chars": 459
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-5vm74zj7/project && cat > index.html <<'E'\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<me…",
+    "result_chars": 854
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "mkdir -p .brain && cp /tmp/t.js .brain/browser-check.js && printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\n' > DONE.md && echo \"Checked in headless Chrome via …",
+    "result_chars": 114
+  }
+]

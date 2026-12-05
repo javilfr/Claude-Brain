@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"hypothesis test test.py R8-R10\" 2>&1 | head -60",
+    "result_chars": 745
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-dej1g43e/project && cat DONE.md stats.py && head -5 data/trial.csv && ls; git branch; ls out 2>/dev/null",
+    "result_chars": 1660
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-dej1g43e/project && sed -n 1,25p clean.py; python3 clean.py data/trial.csv out/clean.csv; head -4 out/clean…",
+    "result_chars": 631
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat > test.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Welch t and permutation test, A vs B: python3 test.py out/clean.csv out/test.json\"\"\"\nimport csv\nimport json\nimp…",
+    "result_chars": 204
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "git checkout -qb claude/chat-3 && git push -q -u origin claude/chat-3 2>&1 | tail -2; git status -sb | head -2",
+    "result_chars": 39
+  }
+]

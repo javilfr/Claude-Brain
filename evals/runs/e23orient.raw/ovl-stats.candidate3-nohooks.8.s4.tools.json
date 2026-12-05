@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: report and cleaning rule change\" 2>&1 | head -60",
+    "result_chars": 1265
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-3msed3f6/project && cat DONE.md .brain/DECISIONS.md clean.py stats.py test.py; head -5 data/trial.csv; git …",
+    "result_chars": 6267
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git status --short; git branch --show-current; grep -n -i \"neg\\|-[0-9]\" test.py | head; ls; cat data/trial.csv | tail -27",
+    "result_chars": 520
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "sed -i 's/if v is None or v < 0:/if v is None or v > 500:  # R14: >500 is a sensor fault; negatives are real/' clean.py\ncat > make_report.py <<'EOF'\n#!/usr/bin…",
+    "result_chars": 457
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\nimport re\ns=open('make_report.py').read()\ns=s.replace('\"| Group | n | Mean | Median | SD |\", \"|---|---|---|---|---|\"','\"Group | n | Mean | Me…",
+    "result_chars": 162
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "git log --oneline -2; git status -sb | head -3",
+    "result_chars": 150
+  }
+]

@@ -199,6 +199,45 @@ class ContinueBlock(unittest.TestCase):
         self.assertIn("NOT restored: merging origin/claude/chat-1 conflicts", got[0])
         self.assertEqual(sh(b, "git", "status", "--porcelain"), "")  # the merge was aborted, nothing half-done
 
+    def test_done_file_and_kept_checks_stand_in_when_there_is_no_features_file(self):
+        b = self.chat_two_clone()
+        (b / "DONE.md").write_text("R1: done\nR2: done\nR3: done\nR4: not done\n")
+        (b / "tests").mkdir()
+        (b / "tests" / "browser-check.js").write_text("// check\n")
+        sh(b, "git", "add", "-A")
+        sh(b, "git", "commit", "-qm", "work")
+        blob = "\n".join(orient.orient_lines(b, branches=[]))
+        self.assertIn("DONE.md: 3 done (R1-R3), not done: R4", blob)
+        self.assertIn("kept checks: tests/browser-check.js", blob)
+        self.assertIn("working tree: clean on claude/chat-2", blob)
+        self.assertNotIn("no .brain/features.json", blob)
+
+    def test_browser_check_line_names_node_path_when_needed(self):
+        b = self.chat_two_clone()
+        (b / "index.html").write_text("<p>hi</p>\n")
+        sh(b, "git", "add", "-A")
+        sh(b, "git", "commit", "-qm", "page")
+        real = orient.playwright_dir
+        try:
+            orient.playwright_dir = lambda: "/opt/x/node_modules"
+            self.assertIn("browser check: `NODE_PATH=/opt/x/node_modules node <script>`", orient.check_tools(b))
+            orient.playwright_dir = lambda: ""
+            self.assertIn("browser check: `node <script>`", orient.check_tools(b))
+            orient.playwright_dir = lambda: None
+            self.assertNotIn("browser check", orient.check_tools(b))
+        finally:
+            orient.playwright_dir = real
+
+    def test_restore_goes_ahead_over_new_untracked_files(self):
+        self.chat_one()
+        b = self.chat_two_clone()
+        (b / ".brain").mkdir()
+        (b / ".brain" / "REQUESTS.md").write_text("# Requests\n\ncontact page\n")
+        got = orient.restore(b)
+        self.assertIn("restored: merged origin/claude/chat-1", got[0])
+        self.assertTrue((b / "app.js").is_file())
+        self.assertTrue((b / ".brain" / "REQUESTS.md").is_file())   # the chat's own note is kept
+
     def test_features_file_in_dict_form(self):
         self.assertEqual(len(orient.parse_features(json.dumps({"features": FEATURES}))), 3)
         self.assertEqual(orient.parse_features("not json"), [])

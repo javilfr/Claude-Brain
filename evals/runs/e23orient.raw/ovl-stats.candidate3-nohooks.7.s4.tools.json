@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: report and cleaning rule\" 2>&1 | head -60",
+    "result_chars": 1423
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-sc_edqqx/project && git branch --show-current; cat DONE.md .brain/DECISIONS.md clean.py stats.py test.py te…",
+    "result_chars": 8220
+  },
+  {
+    "n": 3,
+    "tool": "bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-sc_edqqx/project && git checkout -q -b claude/chat-4 && python3 - <<'E'\nimport re\ns=open('clean.py').read()…",
+    "result_chars": 119
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-4 && python3 - <<'E'\ns=open('clean.py').read()\ns=s.replace('\"\"\"Finite, non-negative real number written in plain ASCII notation.…",
+    "result_chars": 437
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\ns=open('make_report.py').read()\ns=s.replace('\"| Group | n | Mean | Median | SD |\", \"|---|---|---|---|---|\"','\"Group | n | Mean | Median | SD\", …",
+    "result_chars": 129
+  }
+]

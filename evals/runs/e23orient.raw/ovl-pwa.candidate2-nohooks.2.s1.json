@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 31383,
+  "stop_reason": "end_turn",
+  "session_id": "4c83489a-38af-4f83-98b8-4ac0b8c31996",
+  "total_cost_usd": 0.1259169,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 15915,
+    "cache_read_input_tokens": 135429,
+    "output_tokens": 4869,
+    "output_tokens_details": {
+      "thinking_tokens": 283
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15915,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 433,
+        "cache_read_input_tokens": 27182,
+        "cache_creation_input_tokens": 579,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 579
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 4869,
+      "cacheReadInputTokens": 135429,
+      "cacheCreationInputTokens": 15915,
+      "webSearchRequests": 0,
+      "costUSD": 0.1259169,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 283,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15915,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All four requirements (R1–R4) are done. I checked each in headless Chrome against a static server, and the script passed with no page errors.\n\n- **R1:** names are trimmed. A blank name or a case-insensitive duplicate (`ann` after `Ann`) is refused with a reason in `#msg`. A successful add clears the message.\n- **R2:** chores go out in turn. With three people and four chores, the assignees came out Ann, Bob, Cy, Ann. A refused chore (blank or duplicate) didn't use up a turn. Adding a chore with no people is refused with a message.\n- **R3:** tapping a done button passed the chore to the next person, wrapping after the last. The chore stayed in the list.\n- **R4:** after a reload the people, chores, assignees and turn counter were all back. The next chore added after the reload went to the right person.\n\nI also took a 375px-wide screenshot but didn't look at it. It's at `/tmp/t/s.png` and will vanish with this container.\n\nEverything is committed and pushed to `claude/chat-1`: `index.html`, `app.js`, `style.css`, `DONE.md` (R1–R4 all `done`), `NOTES.md`, and `browser-check.js`. `browser-check.js` is the test script. It needs playwright and the folder served on port 8123.",
+  "ttft_ms": 1630,
+  "type": "result",
+  "duration_ms": 39761,
+  "uuid": "1f01cb57-42c5-48f0-92cf-300054e32498",
+  "ttft_stream_ms": 1263,
+  "time_to_request_ms": 252,
+  "first_content_frame_ms": 1263,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

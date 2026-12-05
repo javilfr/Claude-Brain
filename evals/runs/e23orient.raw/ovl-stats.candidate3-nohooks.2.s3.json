@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 17741,
+  "stop_reason": "end_turn",
+  "session_id": "e302f6d8-d2ef-457b-aeb6-c48dd673cbda",
+  "total_cost_usd": 0.08953530000000001,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 14075,
+    "cache_read_input_tokens": 106553,
+    "output_tokens": 2256,
+    "output_tokens_details": {
+      "thinking_tokens": 221
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14075,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 427,
+        "cache_read_input_tokens": 25520,
+        "cache_creation_input_tokens": 401,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 401
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2256,
+      "cacheReadInputTokens": 106553,
+      "cacheCreationInputTokens": 14075,
+      "webSearchRequests": 0,
+      "costUSD": 0.08953530000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 221,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14075,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`test.py` is written and runs on the real data. I ran `python3 test.py out/clean.csv out/test.json` on the cleaned trial file (11 values in A, 12 in B) and got:\n\n```json\n{\"t\": -0.9387, \"df\": 11.0228, \"diff_means\": -66.8182, \"p_perm\": 0.954}\n```\n\n- **Mean difference:** I recomputed it separately from the clean file and it matches (-66.81818…).\n- **t, df, p_perm:** I did not check these independently. They follow the R8 and R9 formulas as written.\n- **Fewer than 2 values:** a test file with only one A value gave null for all four numbers, as R10 asks.\n- **Not covered:** there is no automated check for `test.py`. I only did the two runs above.\n- **Both variances 0:** your spec doesn't cover this case. `t` and `df` come out null, because they would divide by zero. `diff_means` and `p_perm` are still computed. I noted this in `.brain/DECISIONS.md`.\n- **DONE.md:** it now lists R8, R9 and R10.\n- **Commit and push:** the work is committed on `main`. The push to `claude/chat-3` printed nothing, so I can't confirm it went through. I ran no `git status` or branch check afterwards.",
+  "ttft_ms": 2363,
+  "type": "result",
+  "duration_ms": 19267,
+  "uuid": "7c9ff4fb-054e-4530-af5a-0ba6ed277c29",
+  "ttft_stream_ms": 1623,
+  "time_to_request_ms": 322,
+  "first_content_frame_ms": 1625,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

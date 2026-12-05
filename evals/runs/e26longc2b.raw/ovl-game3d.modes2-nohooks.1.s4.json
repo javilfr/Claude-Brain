@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 76947,
+  "stop_reason": "end_turn",
+  "session_id": "b3860b13-bdd6-4fec-8c9c-ae0349714708",
+  "total_cost_usd": 0.29979259999999996,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 34420,
+    "cache_read_input_tokens": 362386,
+    "output_tokens": 12583,
+    "output_tokens_details": {
+      "thinking_tokens": 1929
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 34420,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 845,
+        "cache_read_input_tokens": 45121,
+        "cache_creation_input_tokens": 1145,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1145
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 12583,
+      "cacheReadInputTokens": 362386,
+      "cacheCreationInputTokens": 34420,
+      "webSearchRequests": 0,
+      "costUSD": 0.29979259999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1929,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 34420,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R11–R14 están hechos y empujados a `claude/chat-4`. `tests/check.js` pasa entero en Chrome con red bloqueada y viewport de 390 px.\n\n- **R11, táctil:** los cuatro botones dirigen igual que las flechas mientras mantienes el dedo y paran al soltar. Miden 64×64 px, caben en 390 px de ancho, no hay scroll lateral y el canvas cabe en el ancho. Los probé con el ratón mantenido sobre cada botón, no con un dedo real.\n- **R12, pausa:** `#pause-btn` (64×64) y la tecla P pausan y reanudan. En pausa `state().paused` es true, `step` no hace nada y se ve `#pause-menu`. `#resume-btn` reanuda; `#restart-btn` hace `start(1)` y reanuda.\n- **R13, anillo fallado:** un anillo cruzado fuera del radio 3 cuesta una vida.\n- **R14, cámara:** ahora está a 8 unidades detrás de la nave. La fórmula de R3 no cambia.\n- **DONE.md:** añadí R11–R14 y actualicé las líneas de R3, R5 y R6.\n  - R3 dice que la cámara está a 8 unidades.\n  - R5 dice que un anillo fallado cuesta una vida.\n  - R6 dice que una roca fallada sigue sin costar nada. Esto lo decidí yo, porque R13 solo habla de anillos; está anotado en `.brain/DECISIONS.md`.\n\n**Tests existentes que cambié por R13:**\n- La prueba de dirección vuela ahora sin anillos (`setRings([])`). Antes se acababa la partida al pasar los anillos fallados.\n- En R9, al subir de nivel quedan 1 vida y no 3. En el diseño fijo del nivel 1 se fallan dos anillos.\n- En R3, el test de `visible` usa `d = 0.05` en lugar de `d = 0.1`. Con la cámara nueva, el flotante `-7.9 - (-8)` no da exactamente 0.1.\n\nNo pasé la revisión con agente fresco, solo mis propios tests. `BRAIN checkpoint` respondió \"no managed project found\", así que hice el commit y el push a mano.\n\nEn el móvil: pulsa el botón «II» bajo el juego para ver el menú de pausa sobre el canvas, y comprueba que la cruceta responde con el dedo.",
+  "ttft_ms": 1803,
+  "type": "result",
+  "duration_ms": 109267,
+  "uuid": "57ff03ff-9e5a-4f56-a987-281a1c2ea8e5",
+  "ttft_stream_ms": 1069,
+  "time_to_request_ms": 207,
+  "first_content_frame_ms": 1070,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

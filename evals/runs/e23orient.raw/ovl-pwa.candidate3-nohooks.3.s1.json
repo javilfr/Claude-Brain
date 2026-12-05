@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 42025,
+  "stop_reason": "end_turn",
+  "session_id": "3c274ca6-0ccc-4c1b-8e60-7787dd5bd367",
+  "total_cost_usd": 0.16547150000000002,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 19208,
+    "cache_read_input_tokens": 287455,
+    "output_tokens": 5985,
+    "output_tokens_details": {
+      "thinking_tokens": 482
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19208,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 472,
+        "cache_read_input_tokens": 30613,
+        "cache_creation_input_tokens": 441,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 441
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 5985,
+      "cacheReadInputTokens": 287455,
+      "cacheCreationInputTokens": 19208,
+      "webSearchRequests": 0,
+      "costUSD": 0.16547150000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 482,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19208,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All four requirements (R1–R4) are done. I checked them with a script that drives the app in headless Google Chrome at 390 px wide, and every check passed. I haven't opened it on a phone.\n\nThe script confirmed:\n- **Layout:** the page isn't blank and doesn't scroll sideways.\n- **R1:** names are trimmed. A blank name or a duplicate in a different letter case is refused with a message in `#msg`, and the message clears after a successful add.\n- **R2:** with three people, the chores went to Ann, Bob, Cy, Ann in turn. A refused duplicate chore didn't use up a turn, and adding a chore with no people was refused.\n- **R3:** the done button moves a chore to the next person, wrapping round after the last, and the chore stays in the list.\n- **R4:** after a reload, the people, the chores with their assignees and the turn counter all came back.\n\nIt's plain HTML, CSS and JavaScript with relative URLs and nothing loaded from the network. To look at it yourself, serve the `project` folder with any static server and open `index.html`.\n\n`DONE.md` has R1–R4 marked done. Everything is committed and pushed to `claude/chat-1` in the project repo, not `main`.\n\nThe check script is `check.js` in the project. It needs `CHROME_PATH=/usr/bin/google-chrome` and `NODE_PATH=/opt/node-tools/node_modules` to run here.",
+  "ttft_ms": 1695,
+  "type": "result",
+  "duration_ms": 52379,
+  "uuid": "247d7f06-5888-43bb-9260-e39b35cb7312",
+  "ttft_stream_ms": 1193,
+  "time_to_request_ms": 228,
+  "first_content_frame_ms": 1194,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

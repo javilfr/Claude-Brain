@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 63376,
+  "stop_reason": "end_turn",
+  "session_id": "de993a01-ff10-4620-95ae-d49b2e80f2fd",
+  "total_cost_usd": 0.248013,
+  "usage": {
+    "input_tokens": 30,
+    "cache_creation_input_tokens": 29289,
+    "cache_read_input_tokens": 483670,
+    "output_tokens": 8243,
+    "output_tokens_details": {
+      "thinking_tokens": 1968
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29289,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 662,
+        "cache_read_input_tokens": 40818,
+        "cache_creation_input_tokens": 317,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 317
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 8243,
+      "cacheReadInputTokens": 483670,
+      "cacheCreationInputTokens": 29289,
+      "webSearchRequests": 0,
+      "costUSD": 0.248013,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1968,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29289,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10 and R11 are both done and pushed to `claude/chat-4`. `DONE.md` now has R10 and R11, and R3's line says R11 replaced its \"next person\" rule.\n\n**Checks:** `tests/browser-check.js` ends with ALL PASS and `tests/pwa-check.js` also ends with ALL PASS. They drive headless Chrome. I haven't opened the app on a real phone.\n\n**R10 (phone layout):**\n- **Layout:** The bottom tab bar `#tabbar` is fixed, with `#tab-chores`, `#tab-people` and `#tab-history`. Only one section shows at a time, chores first. The bar's bottom padding uses `env(safe-area-inset-bottom)`.\n- **Measured at 390 px (headless Chrome, 12 chores, scrolled to the bottom):** The tabs are 130×56 px. The last chore ends at 703 px, above the bar, which starts at 743 px. There is no sideways scroll, and every button and input is at least 44 px tall.\n- **Offline:** No new files were added, so the service worker's file list is unchanged. I raised its version to `v3` so installed phones pick up the new files. The offline checks (R5–R7) still pass.\n\n**R11 (who gets a finished chore):** When a chore is done, it goes to the person with the fewest completed chores, counted after that completion. A tie goes to the earliest person in the people list. New chores are still handed out in turn.\n\n**Tests changed:**\n- I changed the old R3 checks into R11 checks.\n- I added a tie check: with Bob and Cy both on 1, the chore goes to Bob.\n- I changed the expected cache name in `pwa-check.js` to `v3`.\n\n**Browser caching:** On a browser that already has the old version, the old service worker serves the old files once before updating. Reload twice to see the new layout. This stale cache also made my first test run use the old code, so I cleared the test profiles and reran.\n\nI updated `NOTES.md`.",
+  "ttft_ms": 1932,
+  "type": "result",
+  "duration_ms": 204985,
+  "uuid": "cc54b3c0-2a87-4d96-ba0d-6fc7b13578e6",
+  "ttft_stream_ms": 1226,
+  "time_to_request_ms": 187,
+  "first_content_frame_ms": 1227,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

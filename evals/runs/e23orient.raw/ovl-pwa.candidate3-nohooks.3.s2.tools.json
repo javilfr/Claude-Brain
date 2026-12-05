@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: make it an installable offline app\" 2>&1 | head -60",
+    "result_chars": 1388
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-mazzkhwy/project && git branch --show-current; cat DONE.md index.html app.js check.js style.css; ls -a",
+    "result_chars": 6549
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nimport zlib,struct\ndef png(n,f):\n    rows=b''\n    for y in range(n):\n        r=b'\\0'\n        for x in range(n):\n            cx,cy=x/n-.5,y/n-.5…",
+    "result_chars": 748
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "sleep 5; cat /tmp/claude-0/*/*/tasks/b4lw908ny.output",
+    "result_chars": 31
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "pkill -f check.js; CHROME_PATH=/usr/bin/google-chrome NODE_PATH=/opt/node-tools/node_modules timeout 60 node check.js > /tmp/out.txt 2>&1; echo $?; cat /tmp/ou…",
+    "result_chars": 13
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "ls; CHROME_PATH=/usr/bin/google-chrome NODE_PATH=/opt/node-tools/node_modules timeout 60 node check.js > /tmp/out.txt 2>&1; echo $?; cat /tmp/out.txt",
+    "result_chars": 726
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\ns=open('check.js').read()\ns=s.replace(\"else { r.end(d); }\",\"else { r.writeHead(200, {'Content-Type': {'.png':'image/png','.js':'text/javascript…",
+    "result_chars": 350
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "cat >> DONE.md <<'E'\nR5: done (manifest.webmanifest, icon-192.png, icon-512.png, meta tags in index.html; checked in check.js)\nR6: done (sw.js, cache chores-v1…",
+    "result_chars": 78
+  }
+]

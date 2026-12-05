@@ -1,6 +1,6 @@
 ---
 name: brain-status
-description: Show where a project stands, what is next and what it has cost, in under 15 lines. Use for "Status", "Where are we?", "How much has this cost?", or in Spanish "Estado", "¿Cómo vamos?", "¿Cuánto ha costado?".
+description: Project status and cost; "Estado".
 ---
 
 # Status

@@ -1,0 +1,32 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "python3 bin/brain boot 2>&1 | tail -30; cd ../project && pwd && git status --short | head; git branch -a; ls -la; cat DONE.md; ls out .brain 2>/dev/null",
+  "result_chars": 955
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2-nohooks-2eybfll4/project && git checkout -b claude/chat-2 && git merge origin/claude/chat-1 2>&1 | tail -5; ls -la \u2026",
+  "result_chars": 1089
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "cat .brain/DECISIONS.md clean.py; cat out/clean.csv | cut -d, -f2 | sort | uniq -c",
+  "result_chars": 2174
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "cat > stats.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Descriptive statistics per group: python3 stats.py IN.csv OUT.json\"\"\"\nimport csv\nimport json\nimport math\nimpor\u2026",
+  "result_chars": 676
+ },
+ {
+  "n": 5,
+  "tool": "Bash",
+  "input": "printf 'R5: done\\nR6: done\\nR7: done\\n' >> DONE.md && echo '- stats.py always outputs groups A and B (empty ones as n 0); any other group found is added. Rows \u2026",
+  "result_chars": 85
+ }
+]

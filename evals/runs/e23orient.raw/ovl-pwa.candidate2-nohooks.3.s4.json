@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 48609,
+  "stop_reason": "end_turn",
+  "session_id": "5a088b5b-4c67-4448-826f-4b3dab44d4c9",
+  "total_cost_usd": 0.19733950000000003,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 24843,
+    "cache_read_input_tokens": 278175,
+    "output_tokens": 7011,
+    "output_tokens_details": {
+      "thinking_tokens": 895
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24843,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 585,
+        "cache_read_input_tokens": 36362,
+        "cache_creation_input_tokens": 327,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 327
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 7011,
+      "cacheReadInputTokens": 278175,
+      "cacheCreationInputTokens": 24843,
+      "webSearchRequests": 0,
+      "costUSD": 0.19733950000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 895,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24843,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10 and R11 are done and pushed to `claude/chat-4`. All four browser test scripts passed: `browser-test.js`, `pwa-test.js`, `sw-cleanup-test.js` and the new `phone-test.js` at 390 px.\n\nI did not run those four scripts again after the last commit, which only added the `DONE.md` and `NOTES.md` edits. The commit and push themselves finished cleanly.\n\n**R10, phone layout**\n- A fixed bottom bar has three tabs: Chores, People and History. Chores is shown first, and only one section shows at a time.\n- The bar's bottom padding uses `env(safe-area-inset-bottom)`.\n- At 390 px there is no sideways scroll. Every button and input is at least 44 px tall, and the tab buttons are also at least 44 px wide.\n- With twelve chores, scrolled to the bottom, the last chore ends at 746 px and the bar starts at 787 px. It isn't hidden.\n- The offline cache needed no new files. I bumped it from `v2` to `v3` so phones that already have the app pick up the changes.\n- I changed the older tests to switch tabs before touching people or history.\n- To look at it on your phone, open the app and tap through the three tabs at the bottom. Nobody has opened it on a real phone yet. I only checked it in a 390 px Chrome window.\n\n**R11, reassignment**\n- A chore marked done now goes to the person with the fewest completed chores, counted after that completion. A tie goes to whoever is earliest in the people list.\n- New chores are still handed out in turn.\n- I added a test where all three people tie at 1, and the chore went to the first person in the list.\n\n`DONE.md` has R10 and R11 added, and R3's line now says R11 changed it.",
+  "ttft_ms": 2910,
+  "type": "result",
+  "duration_ms": 65039,
+  "uuid": "8015ca5b-b022-446d-92fd-2500c8f7ce38",
+  "ttft_stream_ms": 2141,
+  "time_to_request_ms": 252,
+  "first_content_frame_ms": 2142,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
