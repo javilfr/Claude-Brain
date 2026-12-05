@@ -232,7 +232,20 @@ def claude_argv(prompt: str, cfg: dict, add_dir: Path | None = None, session: in
 
 def clean_env(environ: dict | None = None) -> dict:
     environ = dict(os.environ if environ is None else environ)
-    return {k: v for k, v in environ.items() if k in ENV_KEEP or k.startswith("ANTHROPIC_")}
+    env = {k: v for k, v in environ.items() if k in ENV_KEEP or k.startswith("ANTHROPIC_")}
+    env["BRAIN_NO_CAPTURE"] = "1"  # the Stop hook must not log harness calls as working sessions
+    return env
+
+
+def import_and_consolidate(run_file: Path, root: Path = BRAIN, consolidate: bool = True) -> int:
+    """After a run: the same import as ``brain learn import-trials <run>``, then
+    ``brain learn consolidate``. Returns the consolidate exit code (0 when skipped)."""
+    from engine import learn, outcomes
+    ns = argparse.Namespace(files=[str(run_file)], dry_run=False, rev="", teach_router=False, brain_root=str(root))
+    code = outcomes.cmd_import_trials(ns)
+    if code or not consolidate:
+        return code
+    return learn.cmd_consolidate(argparse.Namespace(force=False, dry_run=False, min_sessions=2))
 
 
 def subprocess_runner(argv: list[str], cwd: Path, env: dict, timeout: float) -> dict:
@@ -500,6 +513,8 @@ def cmd_run(args) -> int:
         state = "INFRA ERROR" if row["infra_error"] else ("pass" if row["passed"] else "fail")
         print(f"{tid} · {arm} · trial {n}: {state} · tokens {row['tokens']} · ${row['cost_usd']} · "
               f"{row['minutes']} min · {row['turns']} turns · {c.clip(row['why'], 90)}")
+    if getattr(args, "do_import", False):
+        return import_and_consolidate(out, root)
     return 0
 
 
@@ -620,6 +635,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--keep", action="store_true", help="keep each trial folder for inspection")
     s.add_argument("--no-git", action="store_true", help="do not make the folders git repositories")
     s.add_argument("--save-raw", action="store_true", help="also save each CLI result JSON beside the run file")
+    s.add_argument("--import", dest="do_import", action="store_true",
+                   help="after the run, import its rows (brain learn import-trials) and consolidate")
     claude_opts(s)
     s.set_defaults(func=cmd_run)
     s = sub.add_parser("report", help="per-arm summary and the paired verdicts")
