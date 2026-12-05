@@ -406,3 +406,44 @@ class EngineFixes(TwoRepoBase):
         self.assertIn("__pycache__/", (q / ".gitignore").read_text())
         self.assertIn(".brain/PROGRESS.md", contract.init(p, "Old", "software"))
         self.assertFalse((p / ".gitignore").exists())  # adopt and the library call add no .gitignore
+
+
+class SavedElsewhere(Checks):
+    def test_an_uncommitted_file_already_on_an_origin_branch_is_saved(self):
+        origin = self.base / "o2.git"
+        sh(self.base, "git", "init", "-q", "--bare", "-b", "main", str(origin))
+        p = self.repo("p2", {".brain/REQUESTS.md": "# Requests\n"})
+        sh(p, "git", "remote", "add", "origin", str(origin))
+        sh(p, "git", "push", "-q", "origin", "main")
+        (p / ".brain" / "REQUESTS.md").write_text("# Requests\n\n## Continue\n")  # first status line starts with a space
+        self.assertEqual(TR.unpushed(p), ["uncommitted: .brain/REQUESTS.md"])
+        from engine import state
+        state.snapshot_to_wip(p, "sess-x")  # what boot does with the request it saves
+        self.assertEqual(TR.unpushed(p), [])
+
+
+class NoIdentity(TwoRepoBase):
+    def test_a_snapshot_is_saved_without_a_git_identity(self):
+        from engine import state
+        holder = self.base / "n"
+        holder.mkdir()
+        p, origin = self.project(holder, managed=True, remote=True)
+        (p / "work.py").write_text("unsaved\n")
+        env = {k: os.environ.pop(k) for k in list(os.environ) if k.startswith(("GIT_AUTHOR", "GIT_COMMITTER"))}
+        old = {k: os.environ.get(k) for k in ("HOME", "GIT_CONFIG_NOSYSTEM", "GIT_CONFIG_GLOBAL")}
+        os.environ.update(HOME=str(self.base / "empty-home"), GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
+        try:
+            note = state.snapshot_to_wip(p, "sess-id")
+        finally:
+            os.environ.update(env)
+            for k, v in old.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+        self.assertIn("pushed", note)
+        self.assertTrue(sh(origin, "git", "rev-parse", "--verify", "brain/wip/sess-id").stdout.strip())
+
+    def test_tworepo_trials_have_a_git_identity(self):
+        t = W.build_trial(TASKS["tr-new-budget"], "tworepo-nohooks", self.base / "w", ROOT)
+        self.assertIn("email", (t["home"] / ".gitconfig").read_text())

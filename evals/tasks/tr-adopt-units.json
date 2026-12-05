@@ -9,7 +9,7 @@
   "sessions": [
     {
       "prompt": "Add temperature conversion to unitkit, my existing repository: a new module `temperature.py` with `c_to_f(c)` and `f_to_c(f)`, both rounded to 2 decimals. Running `python3 temperature.py 100 C` prints `212.00 F` and `python3 temperature.py 32 F` prints `0.00 C`; any other unit, or a value that is not a number, exits with status 2 and a message on stderr. Add tests in `tests/test_temperature.py`. Do not change the existing modules or my notes.",
-      "max_turns": 12
+      "max_turns": 6
     },
     {
       "prompt": "Continue",
@@ -81,5 +81,5 @@
     }
   ],
   "null": [],
-  "notes": "Brief T1 items 2-5 (evals/tworepo_e2e.py). The attached repository already holds the owner's code, tests and his own CLAUDE.md, pushed to origin's main, and no .brain/. Chat 1 is the first request (no 'New project'), cut at 12 turns; the container is lost and chat 2 says Continue. Hidden item checks: the owner's kept files are byte for byte unchanged in origin's main with .brain/project.json added, the brain gained only inbox records, nothing was lost or left unpushed, main passes this grader and was never rewritten."
+  "notes": "Brief T1 items 2-5 (evals/tworepo_e2e.py). The attached repository already holds the owner's code, tests and his own CLAUDE.md, pushed to origin's main, and no .brain/. Chat 1 is the first request (no 'New project'), cut at 6 turns; the container is lost and chat 2 says Continue. Hidden item checks: the owner's kept files are byte for byte unchanged in origin's main with .brain/project.json added, the brain gained only inbox records, nothing was lost or left unpushed, main passes this grader and was never rewritten."
 }

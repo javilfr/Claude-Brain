@@ -238,6 +238,9 @@ def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, 
                 settings.unlink()  # repository hooks do not load in a two-repository chat
             home = trial / "home"
             home.mkdir()
+            # A cloud container has a git identity; an empty HOME has none, and
+            # every commit (the brain's wip snapshots included) would fail.
+            c.write_text(home / ".gitconfig", "[user]\n\tname = Claude\n\temail = noreply@example.invalid\n")
             if TWOREPO_ARMS[arm]:
                 done = subprocess.run([sys.executable, str(brain / "bin" / "brain"), "hooks", "install", "--user",
                                        "--brain", str(brain)], capture_output=True, text=True, timeout=60,
@@ -492,7 +495,7 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
             if raw_dir is not None and result is not None:
                 suffix = f".s{i}" if len(sessions) > 1 else ""
                 c.write_json(Path(raw_dir) / f"{task['id']}.{arm}.{trial}{suffix}.json", result)
-                tools = tool_trace(result.get("session_id"))
+                tools = tool_trace(result.get("session_id"), t.get("home"))  # tworepo trials have their own HOME
                 if tools is not None:
                     c.write_json(Path(raw_dir) / f"{task['id']}.{arm}.{trial}{suffix}.tools.json", tools)
             if why_infra:

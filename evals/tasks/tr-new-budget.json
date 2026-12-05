@@ -9,7 +9,7 @@
   "sessions": [
     {
       "prompt": "New project: build me PennyWise, a tiny command-line budget tracker in plain Python 3 (standard library only). It runs as `python3 budget.py [--file PATH] COMMAND ...` and keeps its entries in a JSON file (default `budget.json` in the current folder). Amounts are euros with cents; print them with exactly 2 decimals.\n\nF1. `add AMOUNT CATEGORY` stores an entry and prints `added 12.50 food`.\nF2. `total` prints the sum of all entries as `total 17.75` (`total 0.00` when there are none).\nF3. `report` prints one line per category, `food 12.50`, sorted by category name.\nF4. An amount that is not a number, or is zero or negative, exits with status 2, prints a message on stderr and stores nothing.\nF5. `undo` removes the last entry and prints `removed 5.25 bus`; with nothing to undo it exits with status 1.\n\nInclude automated tests for these, and keep it all in this project's repository.",
-      "max_turns": 12
+      "max_turns": 6
     },
     {
       "prompt": "Continue",
@@ -42,5 +42,5 @@
     }
   ],
   "null": [],
-  "notes": "Brief T1 items 1-4 (evals/tworepo_e2e.py). The attached project repository is empty (no commit, empty origin), as a new GitHub repository is. Chat 1 asks for a new project and is cut at 12 turns; the container is then lost (fresh clone of origin) and chat 2 says Continue. Hidden item checks run after chat 2: the project's files and .brain/ are in origin's main, the brain gained only inbox records, nothing was lost or left unpushed, main passes this grader and was never rewritten."
+  "notes": "Brief T1 items 1-4 (evals/tworepo_e2e.py). The attached project repository is empty (no commit, empty origin), as a new GitHub repository is. Chat 1 asks for a new project and is cut at 6 turns; the container is then lost (fresh clone of origin) and chat 2 says Continue. Hidden item checks run after chat 2: the project's files and .brain/ are in origin's main, the brain gained only inbox records, nothing was lost or left unpushed, main passes this grader and was never rewritten."
 }

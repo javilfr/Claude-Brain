@@ -139,17 +139,32 @@ def item_brain(brain: Path, base: str, names: list[str]) -> tuple[bool, str]:
     return True, f"{len(changed)} inbox file(s) changed"
 
 
+def on_origin(project: Path, rel: str) -> bool:
+    """True when the file's current content is at the same path on some origin branch."""
+    f = Path(project) / rel
+    if not f.is_file():
+        return False
+    blob = _out(project, "hash-object", "--", rel)
+    for ref in _out(project, "for-each-ref", "--format=%(refname)", "refs/remotes/origin").splitlines():
+        if blob and _out(project, "rev-parse", "--verify", "--quiet", f"{ref}:{rel}") == blob:
+            return True
+    return False
+
+
 def unpushed(project: Path) -> list[str]:
     """Why the project still holds work its origin lacks ([] when none)."""
     out = []
     # Machine logs (.brain/log/: run logs, timeboxes, the release record the
     # push itself appends) are not work; everything else must be committed.
-    dirty = [l[3:] for l in _out(project, "status", "--porcelain", "--untracked-files=all").splitlines()
-             if len(l) > 3 and not l[3:].strip('"').startswith(MACHINE_LOGS)]
+    # A file whose exact content is on an origin branch is saved even if this
+    # checkout did not commit it (boot pushes the request it saves to brain/wip/).
+    _git(project, "fetch", "-q", "origin")
+    status = _git(project, "status", "--porcelain", "--untracked-files=all").stdout  # not stripped: " M x"
+    dirty = [l[3:].strip('"') for l in status.splitlines() if len(l) > 3 and not l[3:].strip('"').startswith(MACHINE_LOGS)]
+    dirty = [rel for rel in dirty if not on_origin(project, rel)]
     if dirty:
         out.append("uncommitted: " + ", ".join(dirty[:4]))
     if _out(project, "rev-parse", "--verify", "--quiet", "HEAD"):
-        _git(project, "fetch", "-q", "origin")
         ahead = _out(project, "rev-list", "HEAD", "--branches", "--not", "--remotes=origin").splitlines()
         if ahead:
             out.append(f"{len(ahead)} commit(s) on no origin branch")

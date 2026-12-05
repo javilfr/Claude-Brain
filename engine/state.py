@@ -210,6 +210,12 @@ def snapshot_to_wip(project: Path, sid: str | None = None) -> str:
     ref = wip_ref(sid)
     with tempfile.TemporaryDirectory() as td:
         env = dict(os.environ, GIT_INDEX_FILE=str(Path(td) / "index"))
+        if not git(project, "config", "user.email"):
+            # No identity configured (a fresh container or HOME): the snapshot
+            # must still be saved, so it is signed by the brain itself.
+            for k in ("GIT_AUTHOR", "GIT_COMMITTER"):
+                env.setdefault(f"{k}_NAME", "Claude Brain")
+                env.setdefault(f"{k}_EMAIL", "brain@localhost")
         def g(*a, input_text=None):
             return subprocess.run(["git", "-C", str(project), *a], capture_output=True, text=True, env=env,
                                   input=input_text, timeout=60)
