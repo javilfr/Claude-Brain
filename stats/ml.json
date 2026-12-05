@@ -147,8 +147,14 @@
     "software.perf": "software",
     "software.release": "software"
   },
-  "corrections": 5,
+  "corrections": 6,
   "credit": {
+    "lsn-run-trials-compare-brain-plain-his-real-a5eed0": [
+      0.0,
+      1.0,
+      1,
+      0
+    ],
     "own-main-deployable": [
       0.0,
       2.0,
@@ -491,7 +497,7 @@
       ]
     }
   },
-  "last_at": "2026-12-05T19:30:46Z",
+  "last_at": "2026-12-05T19:34:40Z",
   "log": [
     [
       "8c2c42392b428a76",
@@ -1126,7 +1132,7 @@
       1.0
     ]
   ],
-  "n": 1269,
+  "n": 1271,
   "owner": {
     "arm": {
       "software.bugfix|opus/medium": 2,
@@ -1576,6 +1582,10 @@
     [
       "2026-12-05T19:30:46Z",
       "lsn-run-trials-compare-brain-plain-his-real-a5eed0"
+    ],
+    [
+      "2026-12-05T19:34:40Z",
+      "lsn-should-recommend-fable-lead-chat-when-pr-02b697"
     ]
   ],
   "reviews": [],
@@ -2848,7 +2858,9 @@
     "82c01b5689e1f726",
     "4ab37a3782c0a3c9",
     "55abe6133aa21ec6",
-    "6a0bc0da781af240"
+    "6a0bc0da781af240",
+    "3c5aa06b0cdfc51e",
+    "be5105701b9cbbf1"
   ],
   "sizing": {
     "counts": {},

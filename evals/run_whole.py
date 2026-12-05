@@ -444,7 +444,7 @@ def session_cfg(cfg: dict, session: dict) -> dict:
 
 def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_dir: Path,
               brain_root: Path = BRAIN, runner=subprocess_runner, git: bool = True, keep: bool = False,
-              raw_dir: Path | None = None, score: dict | None = None) -> dict:
+              raw_dir: Path | None = None, out_dir: Path | None = None, score: dict | None = None) -> dict:
     """One trial. With `score` (a quality task, see quality_tasks) the output is
     scored with A and B, and copied to score["outputs"] for the pairwise judge."""
     sessions = task_sessions(task)
@@ -523,7 +523,7 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
                 row.update({k: v for k, v in qparts.items() if k != "why"})
             if score and score.get("outputs") and not why_infra:
                 dest = Path(score["outputs"]) / f"{task['id']}.{arm}.{trial}"
-                save_output(t["project"], dest)
+                save_output_dir(t["project"], dest)
                 row["output"] = dest.name
         if cfg.get("cloud"):
             row["cloud"] = True
@@ -540,10 +540,27 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
         E.validate_run_row(row, 1)
         return row
     finally:
+        if out_dir is not None:
+            save_output(t["project"], out_dir / f"{task['id']}.{arm}.{trial}.tar.gz")
         if keep:
             print(f"  kept {t['dir']}")
         else:
             shutil.rmtree(t["dir"], ignore_errors=True)
+
+
+def save_output(project: Path, dest: Path) -> None:
+    """Keep a trial's final project (without .git and dependency folders) so its
+    quality can be judged later, after the container that ran it is gone."""
+    import tarfile
+    skip = {".git", "node_modules", "__pycache__", ".venv", "venv"}
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    def filt(ti):
+        return None if any(part in skip for part in Path(ti.name).parts) else ti
+    try:
+        with tarfile.open(dest, "w:gz") as tf:
+            tf.add(str(project), arcname="project", filter=filt)
+    except OSError as e:
+        print(f"  output not saved ({e})")
 
 
 def hook_markers(t: dict) -> dict:
@@ -631,7 +648,7 @@ def wall_seconds(project: Path, first_call: float, last_end: float, git: bool = 
     return round(max(0.0, end - first_call), 1)
 
 
-def save_output(project: Path, dest: Path) -> None:
+def save_output_dir(project: Path, dest: Path) -> None:
     """Keep a trial's output for the pairwise judge (no .git, no installed packages)."""
     if dest.exists():
         shutil.rmtree(dest)
@@ -791,7 +808,8 @@ def cmd_run(args) -> int:
         rows = load_rows(out)
         n = next_trial(rows, tid, arm)
         row = run_trial(by_id[tid], arm, n, cfg, args.run, work, root, git=not args.no_git, keep=args.keep,
-                        raw_dir=raw, score=score)
+                        raw_dir=raw, out_dir=(out.parent / f"{args.run}.out") if args.save_output else None,
+                        score=score)
         c.append_jsonl(out, row)
         state = "INFRA ERROR" if row["infra_error"] else ("pass" if row["passed"] else "fail")
         extra = f" · A {row.get('score_a')} · B {row.get('score_b')}" if quality else ""
@@ -1107,6 +1125,8 @@ def main(argv: list[str] | None = None) -> int:
                    help="tell every arm what a cloud chat is told: commit and push to its own branch")
     s.add_argument("--dry-run", action="store_true", help="build the folders and print the commands only")
     s.add_argument("--keep", action="store_true", help="keep each trial folder for inspection")
+    s.add_argument("--save-output", dest="save_output", action="store_true",
+                   help="save each trial's final project as evals/runs/<run>.out/<task>.<arm>.<n>.tar.gz, for quality judging")
     s.add_argument("--no-git", action="store_true", help="do not make the folders git repositories")
     s.add_argument("--save-raw", action="store_true", help="also save each CLI result JSON beside the run file")
     s.add_argument("--import", dest="do_import", action="store_true",
