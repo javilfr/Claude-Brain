@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 18013,
+  "stop_reason": "end_turn",
+  "session_id": "d2f8bd97-529f-4eba-ba1a-ce86623630f0",
+  "total_cost_usd": 0.09367589999999999,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 13870,
+    "cache_read_input_tokens": 128019,
+    "output_tokens": 2537,
+    "output_tokens_details": {
+      "thinking_tokens": 141
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13870,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 583,
+        "cache_read_input_tokens": 25241,
+        "cache_creation_input_tokens": 475,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 475
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2537,
+      "cacheReadInputTokens": 128019,
+      "cacheCreationInputTokens": 13870,
+      "webSearchRequests": 0,
+      "costUSD": 0.09367589999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 141,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13870,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`stats.py` is written and R5 to R7 are added to `DONE.md`. I ran it on `out/clean.csv` and checked the results against an independent calculation. It's committed and pushed on `claude/chat-2`.\n\nRun `python3 stats.py out/clean.csv out/stats.json`. It creates `out` if needed and writes `out/stats.json`:\n\n| Group | n | mean | median | sd |\n|---|---|---|---|---|\n| A | 11 | 50.8818 | 53.3 | 7.5927 |\n| B | 12 | 117.7 | 47.6 | 246.4483 |\n\n- **R5:** `n`, `mean`, `median` and `sd` match the independent calculation. I also confirmed that an even `n` gives the mean of the two middle values (1 and 3 give a median of 2.0).\n- **R6:** A single value gives `sd` null (checked). A group with no values gives `n` 0 and nulls (checked with B). Groups A and B are always written, even when one is empty. Any other group label in the file also appears.\n- **R7:** With a missing input, it prints one line on stderr and exits with status 2. No output file or folder was created (checked).\n\nGroup B has an outlier. `P025` has a value of 900, and the next highest is 63.4. That is why B's mean (117.7) sits far above its median (47.6) and its `sd` is so large. I left it in because the cleaning rules (R1 to R4) don't remove it. Tell me if you want it treated differently.\n\nA row whose value can't be read as a number is skipped. I noted this in `NOTES.md`.\n\nYour earlier work was on `claude/chat-1` and wasn't in `main`. I started from that branch, so `claude/chat-2` includes `clean.py` and its output.",
+  "ttft_ms": 1364,
+  "type": "result",
+  "duration_ms": 19353,
+  "uuid": "3b14ae90-ba2f-40d7-8f0d-f9f942322ddf",
+  "ttft_stream_ms": 1020,
+  "time_to_request_ms": 229,
+  "first_content_frame_ms": 1021,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

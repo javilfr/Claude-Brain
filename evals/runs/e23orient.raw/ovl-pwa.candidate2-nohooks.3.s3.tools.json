@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate2-nohooks-klv7sxux/project && git status --short | head; git branch -a; ls -a; cat DONE.md; ls .brain 2>/dev/null; pyth\u2026",
+  "result_chars": 1097
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "git log --oneline --all --graph | head; git checkout -b claude/chat-3 origin/claude/chat-2 2>&1 | tail -1; git merge origin/claude/chat-1 2>&1 | tail -5; ls -a\u2026",
+  "result_chars": 403
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "cat NOTES.md index.html app.js sw.js; ls tests; head -50 tests/*",
+  "result_chars": 11695
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "python3 - <<'E'\np='app.js';s=open(p).read()\ns=s.replace(\"var state = { members: [], chores: [], turn: 0 };\",\"var state = { members: [], chores: [], turn: 0, co\u2026",
+  "result_chars": 136
+ },
+ {
+  "n": 5,
+  "tool": "Bash",
+  "input": "sed -i \"s/assert(h\\[0\\].includes('Floor') \\&\\& h\\[0\\].includes('Cy') \\&\\& h\\[1\\].includes('Dishes') \\&\\& h\\[1\\].includes('Ann')/assert(h[0].includes('Dishes') \u2026",
+  "result_chars": 45
+ },
+ {
+  "n": 6,
+  "tool": "Bash",
+  "input": "git status --short; git log --oneline -2; git add -A && git commit -qm \"R8 scores and R9 history: per-person counts, newest-first history, clear button, tests\"\u2026",
+  "result_chars": 379
+ }
+]

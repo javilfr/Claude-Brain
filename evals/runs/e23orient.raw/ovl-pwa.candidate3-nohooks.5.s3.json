@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 21736,
+  "stop_reason": "end_turn",
+  "session_id": "8ab215c6-48d9-44a3-a522-056522d58c3d",
+  "total_cost_usd": 0.1084981,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 15821,
+    "cache_read_input_tokens": 161461,
+    "output_tokens": 2904,
+    "output_tokens_details": {
+      "thinking_tokens": 281
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15821,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 356,
+        "cache_read_input_tokens": 27217,
+        "cache_creation_input_tokens": 450,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 450
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 2904,
+      "cacheReadInputTokens": 161461,
+      "cacheCreationInputTokens": 15821,
+      "webSearchRequests": 0,
+      "costUSD": 0.1084981,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 281,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15821,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R8 and R9 are built, and I added both to `DONE.md`. I checked them in headless Chrome with two people (Ann, Bob) and two chores (Dishes, Bins).\n\n- **Counts (R8):** each person starts at 0. After three done taps, Ann had 1 and Bob had 2. Each tap credited whoever held the chore at that moment.\n- **History (R9):** the list read `Dishes — Bob`, `Bins — Bob`, `Dishes — Ann`, newest first. Counts and history were identical after a reload. `#clear-history` emptied the list, and the counts were still 1 and 2 after a reload.\n- **Offline cache:** I bumped the service worker cache to `v2`. Without that, a phone that already installed the app would keep serving the old files from its cache.\n\nEverything is committed (`56eb4ff`) and pushed to `claude/chat-3`. I didn't open it on a phone. To try it there, reload the app, tap Done on a chore, and look at the new History section at the bottom. If the old version still shows, close and reopen the app once.",
+  "ttft_ms": 1827,
+  "type": "result",
+  "duration_ms": 27361,
+  "uuid": "1e676c99-94a3-43c3-82ce-c2249593d68d",
+  "ttft_stream_ms": 1293,
+  "time_to_request_ms": 333,
+  "first_content_frame_ms": 1294,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"make it an installable offline app\" 2>&1 | head -60",
+    "result_chars": 1381
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-5vm74zj7/project && ls -a; cat DONE.md index.html app.js style.css; cat .brain/DECISIONS.md 2>/dev/null; git …",
+    "result_chars": 3798
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nimport zlib,struct\ndef png(n,p):\n    bg=(0x1b,0x6e,0x5a);fg=(255,255,255)\n    rows=b''\n    for y in range(n):\n        r=b'\\0'\n        for x in …",
+    "result_chars": 891
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "ls /root/.cache/ms-playwright/ 2>&1; which chromium chromium-browser google-chrome 2>&1 | head",
+    "result_chars": 97
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cd /tmp && sed -i \"s/chromium.launch()/chromium.launch({executablePath:'\\/usr\\/bin\\/google-chrome',args:['--no-sandbox']})/\" pwa.js && NODE_PATH=/opt/node22/li…",
+    "result_chars": 265
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "pkill -f \"http.server 8123\"; cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-5vm74zj7/project && printf 'R5: done\\nR6: done\\nR7: done\\n' >> DONE.md && git ch…",
+    "result_chars": 13
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-5vm74zj7/project && git status -sb | head -5; git log --oneline | head -2; tail -3 DONE.md",
+    "result_chars": 204
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "ls; printf 'R5: done\\nR6: done\\nR7: done\\n' >> DONE.md && git checkout -q -B claude/chat-2 && git add -A && git commit -qm \"Installable offline app: manifest, …",
+    "result_chars": 128
+  }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "python3 bin/brain boot --restore \"Continue: scores and history R8 R9\" 2>&1 | head -60",
+  "result_chars": 1478
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-h1b4yzx1/project && git status -sb | head -3; cat DONE.md app.js index.html style.css sw.js tests/check.js",
+  "result_chars": 7973
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "python3 - <<'E'\na=open('app.js').read()\na=a.replace(\"var state={members:[],chores:[],turn:0};\",\"var state={members:[],chores:[],turn:0,counts:{},history:[]};\")\u2026",
+  "result_chars": 707
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "sed -i \"s/'2,1'/'1,2'/g\" tests/check.js && cat tests/offline.js | grep -n \"cache\\|offline reload\\|R7\"",
+  "result_chars": 516
+ },
+ {
+  "n": 5,
+  "tool": "Bash",
+  "input": "sed -i \"s/(await p.textContent('#members'))==='Ann'/(await p.textContent('#members'))==='Ann0'/; s/\\[\\\"chores-cache-v1\\\"\\]/[\\\"chores-cache-v2\\\"]/\" tests/offlin\u2026",
+  "result_chars": 80
+ }
+]

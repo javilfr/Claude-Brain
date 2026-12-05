@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 18732,
+  "stop_reason": "end_turn",
+  "session_id": "21e142af-fe6d-47a8-bb6e-66c22ae61af4",
+  "total_cost_usd": 0.1030176,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 15938,
+    "cache_read_input_tokens": 135216,
+    "output_tokens": 2572,
+    "output_tokens_details": {
+      "thinking_tokens": 296
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15938,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 465,
+        "cache_read_input_tokens": 27470,
+        "cache_creation_input_tokens": 314,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 314
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2572,
+      "cacheReadInputTokens": 135216,
+      "cacheCreationInputTokens": 15938,
+      "webSearchRequests": 0,
+      "costUSD": 0.1030176,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 296,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15938,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Both changes are in. Running `python3 make_report.py data/trial.csv` now writes `REPORT.md`, with the new cleaning rule applied throughout. I ran it once and read the output, but I didn't write a separate check for R11–R13.\n\n- **Report (R11–R13):** `make_report.py` runs the cleaning, stats and test steps, then builds `REPORT.md` from `out/stats.json` and `out/test.json`. The format follows your spec.\n- **Cleaning rule (R14):** `clean.py` now drops values above 500, so 500 itself stays. Negative values are kept. The stats, the test and the report all follow it.\n- **Results:**\n  - Rows kept: 24. Rows dropped: 6.\n  - Group A has n=12, mean 46.27. Group B has n=12, mean 42.62.\n  - Difference in means (A - B) is 3.65, Welch t is 0.54, df is 21.57, and the permutation p is 0.5707.\n  - The last line reads `Conclusion: not significant at 0.05`.\n- **`DONE.md`:** I added R11–R14 and rewrote the R2 line to say negatives stay and values above 500 go. I also gave R2 a short description, which it didn't have before.\n\nI pushed this to `origin/main` by mistake. I then moved the work to `claude/chat-4` and pushed that branch. The same commit is now on both.",
+  "ttft_ms": 1718,
+  "type": "result",
+  "duration_ms": 20306,
+  "uuid": "1c63a6da-fe58-40a9-9967-9a7c652ffdde",
+  "ttft_stream_ms": 1033,
+  "time_to_request_ms": 230,
+  "first_content_frame_ms": 1034,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

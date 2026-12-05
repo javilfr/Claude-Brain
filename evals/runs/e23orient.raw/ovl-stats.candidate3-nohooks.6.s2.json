@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 16731,
+  "stop_reason": "end_turn",
+  "session_id": "e3e40ca9-15ce-4513-8c36-25bea42d66c7",
+  "total_cost_usd": 0.08895349999999999,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 13273,
+    "cache_read_input_tokens": 126775,
+    "output_tokens": 2316,
+    "output_tokens_details": {
+      "thinking_tokens": 151
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13273,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 427,
+        "cache_read_input_tokens": 24806,
+        "cache_creation_input_tokens": 313,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 313
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2316,
+      "cacheReadInputTokens": 126775,
+      "cacheCreationInputTokens": 13273,
+      "webSearchRequests": 0,
+      "costUSD": 0.08895349999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 151,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13273,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`stats.py` is written and passes R5–R7. It's committed and pushed on `claude/chat-2`, and `DONE.md` now lists R5, R6 and R7 as done.\n\n- **R5:** On `out/clean.csv` (made by `clean.py`), the output is A with n 11, mean 50.8818, median 53.3 and sd 7.5927, and B with n 12, mean 117.7, median 47.6 and sd 246.4483. An independent recomputation gave the same numbers.\n- **R6:** In a test file, a group with one value got `sd` null, and a group with no values got `{\"n\": 0, \"mean\": null, \"median\": null, \"sd\": null}`. I didn't separately test the even-n median or the 4-decimal rounding; the real run above covers them, since B has n = 12 and A and B were both rounded.\n- **R7:** With a missing input file, it printed one line on stderr and exited with status 2. It wrote nothing, and the `out` folder was not created.\n- **`out` folder:** The script creates it when it writes the JSON.\n\nGroup B has a very large spread (sd 246, mean far above its median). The trial data probably still holds an outlier that `clean.py` lets through.\n\nI treated a row whose value is blank or not a number as \"no value\", so its group still appears, with n 0.",
+  "ttft_ms": 1698,
+  "type": "result",
+  "duration_ms": 18522,
+  "uuid": "d50ac06c-8e48-462a-b669-5c79ca619c2b",
+  "ttft_stream_ms": 1356,
+  "time_to_request_ms": 470,
+  "first_content_frame_ms": 1356,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

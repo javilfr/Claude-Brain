@@ -1,0 +1,32 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2-nohooks-5rpexf2r/project && git status --short | head; git branch -a; ls -a . .brain data out 2>/dev/null; cat DONE\u2026",
+  "result_chars": 357
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "for b in 1 2 3; do echo == $b; git log --oneline origin/claude/chat-$b | head -5; git ls-tree -r --name-only origin/claude/chat-$b; done",
+  "result_chars": 602
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "git checkout -q -b claude/chat-4 origin/claude/chat-3 && cat DONE.md NOTES.md clean.py stats.py test.py; cat data/trial.csv; cat out/stats.json out/test.json",
+  "result_chars": 6311
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "sed -i 's/return math.isfinite(v) and not v < 0/return math.isfinite(v) and v <= 500/' clean.py && cat > make_report.py <<'EOF'\nimport csv\nimport json\nimport o\u2026",
+  "result_chars": 686
+ },
+ {
+  "n": 5,
+  "tool": "Bash",
+  "input": "python3 - <<'EOF'\ns=open('make_report.py').read()\ns=s.replace('\"| Group | n | Mean | Median | SD |\", \"|---|---|---|---|---|\"','\"Group | n | Mean | Median | SD\"\u2026",
+  "result_chars": 434
+ }
+]

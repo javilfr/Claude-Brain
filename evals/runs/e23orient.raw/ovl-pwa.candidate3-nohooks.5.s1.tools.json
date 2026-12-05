@@ -1,0 +1,56 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-kx8es0rp/project && ls -la && git status | head -5 && git remote -v; which chromium chromium-browser google-c…",
+    "result_chars": 569
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-kx8es0rp/project && git checkout -q -b claude/chat-1\ncat > index.html <<'E'\n<!DOCTYPE html>\n<html lang=\"en\">\n…",
+    "result_chars": 124
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cp /tmp/t/test.html __t.html\ngoogle-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=5000 --dump-dom http://localhost:8765/__t.html 2>&1 …",
+    "result_chars": 1123
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "sed 's|^f.onload=function(){var w=f.contentWindow;|window.onerror=function(m,u,l){document.getElementById(\"out\").textContent=\"ERR \"+m+\" \"+l};\\nf.onload=functio…",
+    "result_chars": 1287
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "sed -i 's|\\[\\].pop.call(d.querySelectorAll(.\\.assignee.))|[].slice.call(d.querySelectorAll(\".assignee\")).pop()|' /tmp/t/test.html && cp /tmp/t/test.html __t.ht…",
+    "result_chars": 353
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "sed -i \"s|textContent==='Bob',|textContent==='Ann',|;s|'turn persisted'|'turn persisted (5th chore, 4 people -> Ann)'|\" /tmp/t/test.html && cp /tmp/t/test.html…",
+    "result_chars": 166
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "git status --short; grep -n \"turn persisted\" /tmp/t/test.html | cut -c1-250",
+    "result_chars": 165
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "sed -i \"s|textContent==='Bob');|textContent==='Ann');|\" /tmp/t/test.html && cp /tmp/t/test.html __t.html\npython3 -m http.server 8766 >/dev/null 2>&1 &\nsleep 1\n…",
+    "result_chars": 95
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\n' > DONE.md\nmkdir -p .brain && echo \"Checked in headless Chrome over http.server with an iframe test page (rota…",
+    "result_chars": 39
+  }
+]

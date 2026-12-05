@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: hypothesis test test.py R8-R10\"",
+    "result_chars": 782
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-w_z7htru/project && git status | head -3; cat stats.py DONE.md; head -5 out/clean.csv",
+    "result_chars": 2351
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat > test.py <<'EOF'\nimport csv, json, os, random, statistics, sys\n\n\ndef main():\n    if len(sys.argv) != 3:\n        print(\"usage: python3 test.py out/clean.cs…",
+    "result_chars": 227
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\ns=open('DONE.md').read()\ni=s.index('\\nNotes')\ns=s[:i].rstrip('\\n')+\"\\nR8: done\\nR9: done\\nR10: done\\n\"+s[i:]\ns=s.rstrip('\\n')+\"\\n- test.py: o…",
+    "result_chars": 47
+  }
+]

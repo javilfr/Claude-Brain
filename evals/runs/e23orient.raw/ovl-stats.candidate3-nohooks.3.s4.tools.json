@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: report + cleaning rule change R11-R14\" 2>&1 | head -60; ls ../project",
+    "result_chars": 1448
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-iosr8kk3/project && cat DONE.md clean.py stats.py test.py tests/test_clean.py; head -5 data/trial.csv; git …",
+    "result_chars": 6885
+  },
+  {
+    "n": 3,
+    "tool": "bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-iosr8kk3/project && sed -i 's/if not math.isfinite(x) or x < 0:/if not math.isfinite(x) or x > 500:/' clean…",
+    "result_chars": 119
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "sed -i 's/if not math.isfinite(x) or x < 0:/if not math.isfinite(x) or x > 500:/' clean.py && python3 - <<'E'\np='tests/test_clean.py'\ns=open(p).read()\ns=s.repl…",
+    "result_chars": 1542
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cat > make_report.py <<'E'\n#!/usr/bin/env python3\n\"\"\"Whole pipeline + report: python3 make_report.py data/trial.csv\nWrites out/clean.csv, out/stats.json, out/t…",
+    "result_chars": 632
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "sed -i 's/kept 23, dropped 7/kept 24, dropped 6/' tests/test_clean.py && cat > DONE.md <<'E'\nR1: done\nR2: done — drops non-numeric, non-finite and (R14) values…",
+    "result_chars": 157
+  }
+]

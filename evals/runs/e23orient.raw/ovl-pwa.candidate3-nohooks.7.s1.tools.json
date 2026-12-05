@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-1jrnrwz3/project && ls -la && git status | head -5 && git branch -a; which chromium chromium-browser google-c…",
+    "result_chars": 438
+  },
+  {
+    "n": 2,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-project\"}",
+    "result_chars": 30
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-1jrnrwz3/project && git checkout -q -b claude/chat-1 && mkdir -p .brain tests && \ncat > index.html <<'E'\n<!do…",
+    "result_chars": 31
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "node -e \"require('playwright');console.log('ok')\" 2>&1 | head -3; npm root -g; ls $(npm root -g)",
+    "result_chars": 210
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cat > tests/check.js <<'E'\nconst { chromium } = require('/opt/node22/lib/node_modules/playwright');\nconst assert = require('assert');\n(async () => {\n  const b …",
+    "result_chars": 349
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "sed -i \"s/turn counter 5 -> Cy/5th chore -> Bob/; s/\\[4\\], 'Cy'/[4], 'Bob'/\" tests/check.js && node tests/check.js && \ncat > DONE.md <<'E'\nR1: done\nR2: done\nR3…",
+    "result_chars": 20
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "git status -sb | head -3; git log --oneline | head -2; git ls-remote origin claude/chat-1",
+    "result_chars": 177
+  }
+]

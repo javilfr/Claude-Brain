@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 20028,
+  "stop_reason": "end_turn",
+  "session_id": "2e3b7f1c-8b3c-412d-8cf5-d41488128e83",
+  "total_cost_usd": 0.09953050000000001,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 14648,
+    "cache_read_input_tokens": 130345,
+    "output_tokens": 2788,
+    "output_tokens_details": {
+      "thinking_tokens": 151
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14648,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 326,
+        "cache_read_input_tokens": 26074,
+        "cache_creation_input_tokens": 420,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 420
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2788,
+      "cacheReadInputTokens": 130345,
+      "cacheCreationInputTokens": 14648,
+      "webSearchRequests": 0,
+      "costUSD": 0.09953050000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 151,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14648,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`test.py` is written. On `out/clean.csv` it gives t = -0.9387, df = 11.0228, diff_means = -66.8182 and p_perm = 0.954. A separate calculation of the same formulas and the same seeded shuffle gave identical numbers.\n\nI also ran a file with only one A value, and all four numbers came out null, as R10 requires. I did not test any other edge cases.\n\n- **Assumption:** the spec doesn't say what to do when both groups have at least 2 values but zero variance in both. Then t and df are undefined, so I write all four as null. This is recorded in `.brain/DECISIONS.md`.\n- **Outlier:** group B has a standard deviation of 246 against 7.6 for A, so there is an extreme value in B. It likely drives the diff_means and the high p-value. I didn't look into it.\n- **Bookkeeping:** R8–R10 are added to `DONE.md`. The work is committed and pushed on `claude/chat-3`.",
+  "ttft_ms": 1893,
+  "type": "result",
+  "duration_ms": 21469,
+  "uuid": "495fac28-862d-4a32-aa7e-28c045507811",
+  "ttft_stream_ms": 1302,
+  "time_to_request_ms": 265,
+  "first_content_frame_ms": 1303,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

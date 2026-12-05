@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "python3 bin/brain boot --restore \"Continue: phone layout R10 R11\" 2>&1 | head -60",
+  "result_chars": 1239
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-h1b4yzx1/project && git status --short | head; git branch --show-current; cat DONE.md index.html app.js style\u2026",
+  "result_chars": 13014
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "python3 - <<'E'\nh=open('index.html').read()\na=h.index('<section><h2>People'); b=h.index('</main>')\nnew='''<section id=\"chores-view\"><h2>Chores</h2>\n<div class=\u2026",
+  "result_chars": 368
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "python3 - <<'E'\nc=open('tests/check.js').read()\nc=c.replace(\"const add=async(i,b,v)=>{await p.fill(i,v);\",\"const tab=n=>p.click('#tab-'+n);\\nconst add=async(i,\u2026",
+  "result_chars": 1560
+ },
+ {
+  "n": 5,
+  "tool": "Bash",
+  "input": "python3 - <<'E'\no=open('tests/offline.js').read()\no=o.replace(\"await p.click('#tab-chores');await p.click('#add-member');\",\"await p.click('#add-member');await \u2026",
+  "result_chars": 253
+ },
+ {
+  "n": 6,
+  "tool": "Bash",
+  "input": "git checkout -q -B claude/chat-4 && git add -A && git commit -qm \"Phone layout with tab bar (R10), fewest-completed hand-over rule (R11)\n\nCo-Authored-By: Claud\u2026",
+  "result_chars": 146
+ }
+]

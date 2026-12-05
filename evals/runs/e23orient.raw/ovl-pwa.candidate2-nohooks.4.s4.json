@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 43492,
+  "stop_reason": "end_turn",
+  "session_id": "438eaada-d424-4042-8d6a-ecd501e7c56c",
+  "total_cost_usd": 0.18518260000000003,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 23497,
+    "cache_read_input_tokens": 275846,
+    "output_tokens": 6357,
+    "output_tokens_details": {
+      "thinking_tokens": 602
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23497,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 659,
+        "cache_read_input_tokens": 34707,
+        "cache_creation_input_tokens": 636,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 636
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 6357,
+      "cacheReadInputTokens": 275846,
+      "cacheCreationInputTokens": 23497,
+      "webSearchRequests": 0,
+      "costUSD": 0.18518260000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 602,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23497,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10 and R11 are done and pushed to `claude/chat-4`. I haven't looked at it on a real phone. Both browser test pages (the old R1–R9 one and a new 390 px layout one) pass in headless Chrome.\n\n- **R10, phone layout:**\n  - A fixed bottom bar has Chores, People and History tabs, with chores showing first and one section at a time.\n  - Every button and input is at least 44 px tall, and the tab buttons are also 44 px wide.\n  - At 390 px there is no sideways scroll. With twelve chores, scrolled to the bottom, the last chore sits above the bar.\n  - The bar pads its bottom with `env(safe-area-inset-bottom)`. The test only confirms that rule is in the stylesheet, not how it looks on a notched phone.\n- **R11, reassignment:** a done chore now goes to the person with the fewest completed chores, counted after that completion. Ties go to the earliest person in the list. New chores are still handed out in turn.\n- **Offline:** I added no new files to cache, so the cache list is unchanged. I bumped the service worker cache version to `v3` so installed copies refresh. I did not rerun the offline check (the airplane-mode test); I only changed the cache version.\n- **Earlier work:** the project's `main` branch was empty. I continued from `claude/chat-3`, which already contained the earlier chats' work. `claude/chat-2` and `claude/chat-1` merged cleanly with nothing new.\n- **Tests changed:** I changed the R3 test and the counts and history checks in `tests/browser.html` to match R11. The new `tests/layout.html` holds the phone-layout checks.\n- **Changelog:** `DONE.md` has R10 and R11 added, and R3's line now says R11 replaced its \"next person\" rule.\n\nTo check it on your phone, add a person, then add several chores. Tap Done on one and see that it moves to whoever has completed the fewest. Then switch between the three tabs.",
+  "ttft_ms": 1399,
+  "type": "result",
+  "duration_ms": 47286,
+  "uuid": "25fece19-578d-43a3-875f-5495ed5f84ed",
+  "ttft_stream_ms": 1185,
+  "time_to_request_ms": 290,
+  "first_content_frame_ms": 1186,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

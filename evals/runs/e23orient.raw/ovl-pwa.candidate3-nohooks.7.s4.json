@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 45028,
+  "stop_reason": "end_turn",
+  "session_id": "f2b5278d-431a-4bba-bd5e-ac89dcc9e461",
+  "total_cost_usd": 0.1935076,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 24469,
+    "cache_read_input_tokens": 321076,
+    "output_tokens": 6348,
+    "output_tokens_details": {
+      "thinking_tokens": 754
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24469,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 589,
+        "cache_read_input_tokens": 35995,
+        "cache_creation_input_tokens": 320,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 320
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 6348,
+      "cacheReadInputTokens": 321076,
+      "cacheCreationInputTokens": 24469,
+      "webSearchRequests": 0,
+      "costUSD": 0.1935076,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 754,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24469,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10 and R11 are built and pushed to `claude/chat-4`. Both kept checks pass: `tests/check.js` printed `ALL OK` and `tests/offline.js` printed `OFFLINE OK`. I haven't looked at it on a phone or in a screenshot. I tested it in Chrome at 390 px.\n\n**R10 (phone layout)**\n- The fixed bottom bar has Chores, People and History tabs. It shows one section at a time and starts on Chores.\n- The bar's bottom padding uses `env(safe-area-inset-bottom)`.\n- The test checks that all buttons and inputs are at least 44 px tall and the tab buttons at least 44 px wide.\n- The test also checks that the page doesn't scroll sideways. With twelve extra chores scrolled to the bottom, the last chore sits above the bar.\n\n**R11 (new rule)**\n- A finished chore now goes to the person with the fewest completed chores, counted after this completion. A tie goes to the earliest person in the list. New chores are still handed out in turn.\n- The test covers the tie case. When all three people have one completion, a finished chore goes to Ann.\n\n**Offline and DONE.md**\n- No new files were added, so the service worker caches the same list. I bumped the cache name to `chores-rota-v3` so installed phones pick up the new files.\n- `DONE.md` now has R10 and R11, and R3's line says R11 changed it.\n\n**Existing tests**\n- I edited both test files to click the tabs, because sections are now hidden until their tab is open.\n- I also moved the cache-name checks in `tests/offline.js` up one version, to v3 and v4.\n\nTo check it on your phone, open the app and look at the three tabs. On the Chores tab, add a dozen chores and scroll down.",
+  "ttft_ms": 1844,
+  "type": "result",
+  "duration_ms": 91554,
+  "uuid": "bf91e2f2-1363-4f21-9891-6b8cd3a71b2c",
+  "ttft_stream_ms": 1253,
+  "time_to_request_ms": 260,
+  "first_content_frame_ms": 1255,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

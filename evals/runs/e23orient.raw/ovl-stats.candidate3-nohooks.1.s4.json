@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 25882,
+  "stop_reason": "end_turn",
+  "session_id": "5acb36bb-e689-4629-9022-175341af0d6c",
+  "total_cost_usd": 0.1148039,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 16478,
+    "cache_read_input_tokens": 132679,
+    "output_tokens": 3560,
+    "output_tokens_details": {
+      "thinking_tokens": 499
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16478,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 613,
+        "cache_read_input_tokens": 27561,
+        "cache_creation_input_tokens": 763,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 763
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3560,
+      "cacheReadInputTokens": 132679,
+      "cacheCreationInputTokens": 16478,
+      "webSearchRequests": 0,
+      "costUSD": 0.1148039,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 499,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16478,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Both changes are in and pushed to `claude/chat-4`. `python3 make_report.py data/trial.csv` runs the whole pipeline and writes `REPORT.md`. Running it twice gave the same `REPORT.md` both times. A missing input file exits with code 2.\n\n**New cleaning rule (R14):** negative values are kept, and a value above 500 is dropped. A small test file showed 500 kept, 500.01 dropped and -3 kept. On `data/trial.csv` the P025 value of 900 is now dropped, and P023 (-4.5) and P024 (-1.0) are kept. The result is `Rows kept: 24. Rows dropped: 6.`\n\n**Report (R11–R13):** `REPORT.md` has the title and three sections (Data, Descriptive statistics, Test). All numbers come from `out/clean.csv`, `out/stats.json` and `out/test.json`. The current output:\n\n| Group | n | Mean | Median | SD |\n|---|---|---|---|---|\n| A | 12 | 46.27 | 49.40 | 17.55 |\n| B | 12 | 42.62 | 45.80 | 15.23 |\n\n- **Difference in means (A - B):** 3.65\n- **Welch t:** 0.54\n- **df:** 21.57\n- **Permutation p:** 0.5707\n- **Conclusion:** not significant at 0.05\n\nI added `stats.py` to produce the group statistics, since the project had none. If a test value can't be computed (for example, a group with fewer than 2 values), the report prints `n/a` for it.\n\nI added R11 to R14 to `DONE.md` and updated R2's line to say it was changed by R14. I also recorded the new rule in `.brain/DECISIONS.md`, where it replaces the old note about dropping negatives.\n\nI did not run `BRAIN learn`.",
+  "ttft_ms": 1970,
+  "type": "result",
+  "duration_ms": 28054,
+  "uuid": "e408b574-9b22-42c8-8faf-2ee819e06630",
+  "ttft_stream_ms": 1322,
+  "time_to_request_ms": 247,
+  "first_content_frame_ms": 1324,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

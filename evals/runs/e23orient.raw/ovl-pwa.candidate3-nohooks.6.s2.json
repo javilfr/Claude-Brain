@@ -1,0 +1,109 @@
+{
+  "duration_api_ms": 42460,
+  "stop_reason": "end_turn",
+  "session_id": "7abfce5a-8a89-4107-8178-bfbb7a1b9bf5",
+  "total_cost_usd": 0.1777257,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 21473,
+    "cache_read_input_tokens": 173857,
+    "output_tokens": 7442,
+    "output_tokens_details": {
+      "thinking_tokens": 266
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21473,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 469,
+        "cache_read_input_tokens": 33032,
+        "cache_creation_input_tokens": 287,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 287
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 7442,
+      "cacheReadInputTokens": 173857,
+      "cacheCreationInputTokens": 21473,
+      "webSearchRequests": 0,
+      "costUSD": 0.1777257,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 266,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21473,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01Lz4JrrpKwRfQ9xFtcEsQyi",
+      "tool_input": {
+        "command": "python3 - <<'E'\nimport zlib,struct\ndef png(n,f):\n    px=[]\n    for y in range(n):\n        row=b'\\0'\n        for x in range(n):\n            # blue bg, white check-ish box\n            m=n*0.22\n            inb = m<x<n-m and m<y<n-m\n            row+= bytes((255,255,255)) if inb and not (n*0.34<x<n-n*0.34 and n*0.34<y<n-n*0.34) else bytes((42,109,244))\n        px.append(row)\n    raw=b''.join(px)\n    def ch(t,d):\n        c=struct.pack('>I',len(d))+t+d\n        return c+struct.pack('>I',zlib.crc32(t+d)&0xffffffff)\n    open(f,'wb').write(b'\\x89PNG\\r\\n\\x1a\\n'+ch(b'IHDR',struct.pack('>IIBBBBB',n,n,8,2,0,0,0))+ch(b'IDAT',zlib.compress(raw))+ch(b'IEND',b''))\npng(192,'icon-192.png');png(512,'icon-512.png')\nE\ncat > manifest.json <<'E'\n{\"name\":\"Chores rota\",\"short_name\":\"Chores\",\"start_url\":\"./index.html\",\"scope\":\"./\",\"display\":\"standalone\",\"background_color\":\"#f4f4f6\",\"theme_color\":\"#2a6df4\",\n\"icons\":[{\"src\":\"icon-192.png\",\"sizes\":\"192x192\",\"type\":\"image/png\"},{\"src\":\"icon-512.png\",\"sizes\":\"512x512\",\"type\":\"image/png\"}]}\nE\ncat > sw.js <<'E'\nvar CACHE = 'chores-rota-cache-v1';\nvar FILES = ['./', 'index.html', 'app.js', 'style.css', 'manifest.json', 'icon-192.png', 'icon-512.png'];\nself.addEventListener('install', function (e) {\n  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));\n});\nself.addEventListener('activate', function (e) {\n  e.waitUntil(caches.keys().then(function (ks) {\n    return Promise.all(ks.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));\n  }).then(function () { return self.clients.claim(); }));\n});\nself.addEventListener('fetch', function (e) {\n  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;\n  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (r) { return r || fetch(e.request); }));\n});\nE\npython3 - <<'E'\np='index.html';s=open(p).read()\ns=s.replace('<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">','<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\\n<link rel=\"manifest\" href=\"manifest.json\"><meta name=\"theme-color\" content=\"#2a6df4\">\\n<link rel=\"apple-touch-icon\" href=\"icon-192.png\">')\ns=s.replace('<script src=\"app.js\"></script>','<script src=\"app.js\"></script>\\n<script>if(\"serviceWorker\"in navigator)addEventListener(\"load\",function(){navigator.serviceWorker.register(\"sw.js\")})</script>')\nopen(p,'w').write(s)\nE\ncat > tests/offline.js <<'E'\nconst { chromium } = require('playwright');\nconst http = require('http'), fs = require('fs'), path = require('path');\nconst root = path.join(__dirname, '..');\nconst types = { '.json': 'application/json', '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.png': 'image/png' };\nconst srv = http.createServer((q, r) => {\n  const f = path.join(root, q.url === '/' ? 'index.html' : q.url.split('?')[0]);\n  fs.readFile(f, (e, d) => { if (e) { r.statusCode = 404; r.end(); } else { r.setHeader('content-type', types[path.extname(f)] || ''); r.end(d); } });\n});\nconst ok = (c, m) => { if (!c) { console.error('FAIL ' + m); process.exitCode = 1; throw new Error(m); } console.log('ok ' + m); };\nsrv.listen(0, async () => {\n  const url = 'http://localhost:' + srv.address().port + '/';\n  const b = await chromium.launch({ executablePath: process.env.CHROME || undefined });\n  const ctx = await b.newContext({ viewport: { width: 390, height: 800 } });\n  const p = await ctx.newPage();\n  const reqs = []; p.on('request', r => reqs.push(r.url()));\n  try {\n    await p.goto(url);\n    await p.evaluate(() => navigator.serviceWorker.ready);\n    const mf = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json')));\n    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');\n    ok(/rel=\"manifest\"/.test(html) && /width=device-width/.test(html) && /viewport-fit=cover/.test(html), 'manifest link + viewport');\n    ok(html.includes('name=\"theme-color\" content=\"' + mf.theme_color + '\"'), 'theme-color matches');\n    ok(mf.short_name.length <= 12 && mf.display === 'standalone' && mf.name && mf.background_color, 'manifest fields');\n    ok(new URL(mf.start_url, url + 'manifest.json').href.replace(/index\\.html$/, '') === url, 'start_url is own page');\n    for (const s of ['192x192', '512x512']) {\n      const i = mf.icons.find(i => i.sizes === s);\n      const buf = fs.readFileSync(path.join(root, i.src));\n      ok(i.type === 'image/png' && buf.readUInt32BE(16) === +s.split('x')[0], 'icon ' + s);\n    }\n    await p.reload();\n    ok(await p.evaluate(() => !!navigator.serviceWorker.controller), 'sw controls after reload');\n    await p.fill('#member-name', 'Ann'); await p.click('#add-member');\n    await p.fill('#chore-name', 'Dishes'); await p.click('#add-chore');\n    await ctx.setOffline(true);\n    reqs.length = 0;\n    await p.reload();\n    ok((await p.$$eval('#members li', l => l.length)) === 1 && (await p.$$('#chores li')).length === 1, 'offline reload keeps data');\n    await p.fill('#chore-name', 'Bins'); await p.click('#add-chore');\n    await p.click('#chores li:nth-child(1) .done-btn');\n    ok((await p.$$('#chores li')).length === 2, 'offline add + done');\n    await p.reload();\n    ok((await p.$$('#chores li')).length === 2, 'offline persisted');\n    ok(reqs.every(u => u.startsWith(url)), 'no other host');\n    const fromSW = await p.evaluate(() => performance.getEntriesByType('resource').map(e => e.name));\n    ok(fromSW.every(u => u.startsWith(url)), 'resources same-origin');\n    // old cache cleanup\n    await ctx.setOffline(false);\n    await p.evaluate(() => caches.open('chores-rota-cache-v0'));\n    const sw = ctx.serviceWorkers()[0];\n    ok(await p.evaluate(async () => (await caches.keys()).includes('chores-rota-cache-v0')), 'old cache planted');\n    await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.unregister(); });\n    await p.reload(); await p.evaluate(() => navigator.serviceWorker.ready);\n    ok(await p.evaluate(async () => { const k = await caches.keys(); return k.length === 1 && k[0] === 'chores-rota-cache-v1'; }), 'old caches deleted on activate');\n  } finally { await b.close(); srv.close(); }\n});\nE\nprintf 'R5: done\\nR6: done\\nR7: done\\n' >> DONE.md\nexport CHROME=/usr/bin/google-chrome NODE_PATH=/opt/node22/lib/node_modules; node tests/offline.js; node tests/check.js | tail -3"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The app is now installable and works offline. R5–R7 pass in headless Chrome, and I added them to `DONE.md`. I haven't tried it on a real phone.\n\nThe new `tests/offline.js` and the existing `tests/check.js` both pass.\n\n- **R5:** `index.html` links the manifest. The viewport includes `viewport-fit=cover`, and the `theme-color` is `#2a6df4`, the same as the manifest's. The manifest has `short_name` \"Chores\", `standalone` display and `start_url` `./index.html`. The 192 and 512 PNG icons exist and their real sizes match.\n- **R6:** `sw.js` is registered by the page and controls it after one reload. Its cache name carries a version (`chores-rota-cache-v1`). I planted an old-version cache, and the service worker deleted it on activation.\n- **R7:** With the network switched off, a reload still showed the stored person and chore. Adding a chore and tapping Done worked offline, and the data survived another reload. Every request in that offline run stayed on the app's own host.\n\nOn your phone, open the app once online, reload it, then choose \"Add to Home Screen\". Turn on airplane mode and open it from the home screen. You should see your people and chores. The icon is a plain blue tile with a white square frame, which I made as a placeholder, so tell me if you want a different one.\n\nI committed the work on branch `claude/chat-2` and pushed it.",
+  "ttft_ms": 1735,
+  "type": "result",
+  "duration_ms": 62676,
+  "uuid": "60456c34-815e-4e60-b8e8-b2ec8b53d56d",
+  "ttft_stream_ms": 1150,
+  "time_to_request_ms": 230,
+  "first_content_frame_ms": 1151,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

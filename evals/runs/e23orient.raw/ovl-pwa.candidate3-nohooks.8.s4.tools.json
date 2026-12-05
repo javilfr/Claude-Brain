@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: phone layout R10 R11\" 2>&1 | head -60",
+    "result_chars": 1164
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-5vm74zj7/project && pwd && cat .brain/DECISIONS.md; for f in DONE.md app.js index.html style.css sw.js; do ec…",
+    "result_chars": 6293
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nimport re\nh=open('index.html').read()\nh=h.replace('<section>\\n<h2>People</h2>','<section id=\"people-view\" hidden>\\n<h2>People</h2>')\nh=h.replac…",
+    "result_chars": 893
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "ls /root/.cache/ms-playwright/; which chromium chromium-browser google-chrome 2>&1 | head",
+    "result_chars": 97
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "sed -i \"s|chromium.launch()|chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']})|\" /tmp/chk.js && (python3 -m http.server 8123 >/de…",
+    "result_chars": 305
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "git checkout -q -B claude/chat-4 && git add -A && git commit -qm \"Phone layout with tab bar (R10); fewest-done reassignment (R11)\n\nCo-Authored-By: Claude Sonne…",
+    "result_chars": 71
+  }
+]

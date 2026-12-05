@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 15467,
+  "stop_reason": "end_turn",
+  "session_id": "e007b29b-c7cf-44c7-9d31-41129af58498",
+  "total_cost_usd": 0.0889801,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 13823,
+    "cache_read_input_tokens": 104981,
+    "output_tokens": 2317,
+    "output_tokens_details": {
+      "thinking_tokens": 135
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13823,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 528,
+        "cache_read_input_tokens": 25266,
+        "cache_creation_input_tokens": 403,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 403
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2317,
+      "cacheReadInputTokens": 104981,
+      "cacheCreationInputTokens": 13823,
+      "webSearchRequests": 0,
+      "costUSD": 0.0889801,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 135,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13823,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`stats.py` is written and R5–R7 are in `DONE.md`. I committed and pushed to `claude/chat-2`.\n\nI ran `clean.py` on `data/trial.csv`, then `stats.py` on the result. I rechecked the A and B numbers with a separate calculation and they match.\n\n| Group | n | mean | median | sd |\n|---|---|---|---|---|\n| A | 11 | 50.8818 | 53.3 | 7.5927 |\n| B | 12 | 117.7 | 47.6 | 246.4483 |\n\nI also ran these cases:\n- **Even n:** the median is the mean of the two middle values (A with 1 and 4 gives 2.5).\n- **One value:** `sd` is null (B with a single 7).\n- **Empty file:** both groups come out as `{\"n\": 0, \"mean\": null, \"median\": null, \"sd\": null}`.\n- **Missing input:** one line on stderr, exit status 2, and nothing is written.\n\nGroup B has one very large value, row `P025` at 900. That is why B's mean (117.7) and sd (246.4) are so far from its median of 47.6. `clean.py` keeps it, because the cleaning rules only drop negative or non-numeric values. I didn't change that, so tell me if you want such values handled differently.\n\n`stats.py` always writes both A and B, so a group with no values still appears with `n: 0`. `DECISIONS.md` doesn't mention this, so I didn't add a decision entry. The branch pushed as `main` tracking `origin/claude/chat-2`, so the work is on `claude/chat-2` only.",
+  "ttft_ms": 1610,
+  "type": "result",
+  "duration_ms": 16964,
+  "uuid": "cedf2d7f-acdc-433c-98bf-2f9d1fbfbd4a",
+  "ttft_stream_ms": 1041,
+  "time_to_request_ms": 308,
+  "first_content_frame_ms": 1043,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

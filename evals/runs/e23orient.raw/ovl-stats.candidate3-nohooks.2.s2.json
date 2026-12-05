@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 18290,
+  "stop_reason": "end_turn",
+  "session_id": "cbe26cdb-9fbb-45ad-a6bc-af1323e1eea8",
+  "total_cost_usd": 0.0945002,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 13873,
+    "cache_read_input_tokens": 130042,
+    "output_tokens": 2598,
+    "output_tokens_details": {
+      "thinking_tokens": 299
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13873,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 467,
+        "cache_read_input_tokens": 25467,
+        "cache_creation_input_tokens": 252,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 252
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2598,
+      "cacheReadInputTokens": 130042,
+      "cacheCreationInputTokens": 13873,
+      "webSearchRequests": 0,
+      "costUSD": 0.0945002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 299,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13873,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`stats.py` is written and checked. The check passes on the real data, and the work is pushed to `claude/chat-2`.\n\nRunning `python3 stats.py out/clean.csv out/stats.json` on the real clean file gave:\n- **A:** n 11, mean 50.8818, median 53.3, sd 7.5927.\n- **B:** n 12, mean 117.7, median 47.6, sd 246.4483.\n\nB's mean (117.7) is far above its median (47.6), and its sd is 246.4. That points to at least one very large value in B that survived cleaning. I didn't look at which one. You may want to check it.\n\n- **R5:** `n`, `mean`, `median` and sample `sd` (n−1) are rounded to 4 decimals. For an even count the median is the mean of the two middle values.\n- **R6:** a group with one value has `sd` null. A group with no values gives `{\"n\": 0, \"mean\": null, \"median\": null, \"sd\": null}`. A and B are always in the output, even if one has no rows.\n- **R7:** a missing input file prints one line on stderr, exits with status 2 and writes nothing.\n- The `out` folder is created if it's missing.\n- `DONE.md` now lists R5 to R7 as `done`.\n\nI added the stats checks to `tests/check_clean.py`. They cover R5, R6 (both cases) and R7, and run `stats.py` on the real file. The whole script passes.",
+  "ttft_ms": 1221,
+  "type": "result",
+  "duration_ms": 20250,
+  "uuid": "f2a9b683-8dec-453a-8f02-7d145d06f783",
+  "ttft_stream_ms": 952,
+  "time_to_request_ms": 247,
+  "first_content_frame_ms": 953,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

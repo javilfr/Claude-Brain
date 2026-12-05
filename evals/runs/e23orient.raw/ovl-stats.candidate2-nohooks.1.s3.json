@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 19076,
+  "stop_reason": "end_turn",
+  "session_id": "07eea94a-ee5f-4f69-aee4-90557d395b4f",
+  "total_cost_usd": 0.0995742,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 14733,
+    "cache_read_input_tokens": 128682,
+    "output_tokens": 2775,
+    "output_tokens_details": {
+      "thinking_tokens": 197
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14733,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 445,
+        "cache_read_input_tokens": 25653,
+        "cache_creation_input_tokens": 926,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 926
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2775,
+      "cacheReadInputTokens": 128682,
+      "cacheCreationInputTokens": 14733,
+      "webSearchRequests": 0,
+      "costUSD": 0.0995742,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 197,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14733,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`test.py` is written and runs on `out/clean.csv`. R8 to R10 are added to `DONE.md`, and everything is committed and pushed on `claude/chat-3`.\n\nResult in `out/test.json`:\n```\n{\"t\": -0.9387, \"df\": 11.0228, \"diff_means\": -66.8182, \"p_perm\": 0.954}\n```\n- **Group sizes:** A has 11 values and B has 12.\n- **Checked:** I recomputed `diff_means` separately (-66.8182) and it matches. `scipy` isn't installed, so I couldn't cross-check `t`, `df` or `p_perm` against a library.\n- **R10:** a two-row test file with one value per group gave all four numbers as null.\n- **Large difference, high p:** `diff_means` is large while `p_perm` is 0.954. I didn't investigate. `stats.py` doesn't remove outliers, and neither does this script.\n- **Zero variance:** if both groups are constant, Welch's `t` and `df` would divide by zero. I made `t` and `df` null in that case and still report `diff_means` and `p_perm`. I didn't run this case, and it's recorded in `.brain/DECISIONS.md`.\n\nThe project folder was empty when this chat started, so I restored the earlier work from the `claude/chat-2` branch and continued from there.",
+  "ttft_ms": 1773,
+  "type": "result",
+  "duration_ms": 19903,
+  "uuid": "19e2d111-ab57-4634-b9c4-55c024061134",
+  "ttft_stream_ms": 981,
+  "time_to_request_ms": 179,
+  "first_content_frame_ms": 982,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

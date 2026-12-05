@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 29707,
+  "stop_reason": "end_turn",
+  "session_id": "baa70720-e0ad-4ced-b8bf-10c5ee3b3eb7",
+  "total_cost_usd": 0.13425900000000002,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 18169,
+    "cache_read_input_tokens": 197710,
+    "output_tokens": 4178,
+    "output_tokens_details": {
+      "thinking_tokens": 409
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18169,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 528,
+        "cache_read_input_tokens": 29564,
+        "cache_creation_input_tokens": 451,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 451
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 4178,
+      "cacheReadInputTokens": 197710,
+      "cacheCreationInputTokens": 18169,
+      "webSearchRequests": 0,
+      "costUSD": 0.13425900000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 409,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18169,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10 and R11 are built and committed (`adc2a50`). I pushed to `claude/chat-4`, and the push printed no errors.\n\nI tested in headless Chrome at 390 px wide, with 3 people and 12 chores:\n- **Tabs:** the bar has Chores, People and History, and shows one section at a time, chores first. Each tab button is 130 px wide, and no button or input is under 44 px tall.\n- **Layout:** the page has no sideways scroll. Scrolled to the bottom, the last chore ends at 710 px and the bar starts at 743 px, so the chore isn't hidden. The bar pads its bottom with `env(safe-area-inset-bottom)`; I didn't test that on a real phone.\n- **R11:**\n  - Ann finished c1, so it went to Bob.\n  - Bob finished c2, so it went to Cy.\n  - Cy finished c3 and everyone had 1, so it went to Ann, the first in the list.\n- **Offline:** I reloaded the page with the network off and it loaded. No new files were added. I bumped the service worker cache to `chores-cache-v3` so phones pick up the changes.\n- **R1–R9:** I didn't re-test these one by one. The add, done and history flows I used in the test still worked.\n- **DONE.md:** it now has R10 and R11, and R3's line says the chore goes to the person with the fewest completed chores, replaced by R11.\n\nOn your phone, open the app and tap the three tabs at the bottom. Add a few people and chores, then mark chores Done. Each one should land on whoever has done the fewest.",
+  "ttft_ms": 1713,
+  "type": "result",
+  "duration_ms": 37245,
+  "uuid": "77ac3f62-5122-4d96-9559-119ad5c906f2",
+  "ttft_stream_ms": 1159,
+  "time_to_request_ms": 217,
+  "first_content_frame_ms": 1160,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

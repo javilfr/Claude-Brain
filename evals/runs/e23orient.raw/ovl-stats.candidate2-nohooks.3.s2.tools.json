@@ -1,0 +1,26 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2-nohooks-d04qpg7o/project && git status --short | head; git branch -a; ls -a . .brain out 2>/dev/null; cat DONE.md; \u2026",
+  "result_chars": 218
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "git checkout -b claude/chat-2 origin/claude/chat-1 2>&1 | tail -1; ls -a . data out .brain 2>/dev/null; cat DONE.md; cat .brain/DECISIONS.md 2>/dev/null; cat c\u2026",
+  "result_chars": 2480
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "cat > stats.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Descriptive stats: python3 stats.py out/clean.csv out/stats.json\"\"\"\nimport csv\nimport json\nimport os\nimport st\u2026",
+  "result_chars": 513
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "printf 'R5: done\\nR6: done\\nR7: done\\n' >> DONE.md && echo \"- stats.py always outputs both groups A and B (empty one gets the n=0 form); median/sd computed wit\u2026",
+  "result_chars": 39
+ }
+]
