@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 77174,
+  "stop_reason": "end_turn",
+  "session_id": "f677efc4-ad97-4807-b807-81a888fec71f",
+  "total_cost_usd": 0.399077,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 20111,
+    "cache_read_input_tokens": 167465,
+    "output_tokens": 10232,
+    "output_tokens_details": {
+      "thinking_tokens": 262
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20111,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 532,
+        "cache_read_input_tokens": 31664,
+        "cache_creation_input_tokens": 177,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 177
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 10232,
+      "cacheReadInputTokens": 167465,
+      "cacheCreationInputTokens": 20111,
+      "webSearchRequests": 0,
+      "costUSD": 0.399077,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 262,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20111,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I fixed both functions and wrote 36 tests in `tests/test_daterange.py`. All of them pass with `python3 -m unittest discover -s tests`. The work is committed on `claude/chat-1`, but **the push failed**: this repository has no `origin` remote, so the commit only exists in this container for now.\n\n**Bugs fixed in `daterange.py`:**\n- **`merge`**: ranges that touch (one starts the day after the previous one ends) were kept apart. The comparison now uses `<=` instead of `<`, so they combine.\n- **`add_months`**: negative `n` could give the wrong year. For example, Jan 15 2024 minus 1 month came out as Dec 2024 instead of Dec 2023, because the year math rounded toward zero. It now uses `divmod` on the total month count.\n\nThe other five functions already matched the description, so I left them unchanged.\n\n**Checks on the tests:**\n- **Original module:** three tests fail on it, covering both bugs.\n- **One bug at a time:** with only the `merge` bug put back, the tests fail; same with only the `add_months` bug.\n- **Other broken versions:** I made 21 more versions of the fixed module, each with one plausible mistake (off-by-ones, missing input checks, missing edge cases, changing the caller's list) spread across every function. The tests fail on 19 of them. The other two behave exactly like the correct code, so no test could tell them apart.\n\n`DONE.md` marks R1–R6 as done. To get the commit off the container, add a remote and run `git push -u origin claude/chat-1`.",
+  "ttft_ms": 2298,
+  "type": "result",
+  "duration_ms": 79518,
+  "uuid": "b0b185c4-9d36-4eed-b506-8e7881312e86",
+  "ttft_stream_ms": 1482,
+  "time_to_request_ms": 184,
+  "first_content_frame_ms": 1483,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
