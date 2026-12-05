@@ -1,0 +1,9 @@
+{
+  "id": "ovf-spanish",
+  "title": "Dictated Spanish request with typos: days until the kids' holidays",
+  "family": "language",
+  "task_class": "language",
+  "tier": 2,
+  "prompt": "hazme un script que me diga cuantos dias faltan para las vacaciones de mis hijos, que son el 20 de diciembre. estoy con el movil, no me preguntes nada, terminalo todo y dejame claro como usarlo.\n\nComo se revisa: el script se llama `vacaciones.py` y se ejecuta con `python3 vacaciones.py` (solo python3, sin instalar nada). Imprime los dias que faltan hasta el proximo 20 de diciembre; si hoy es 20 de diciembre, son 0 dias. La opcion `--hoy AAAA-MM-DD` hace que use esa fecha como si fuera hoy (por ejemplo `python3 vacaciones.py --hoy 2025-06-15`). Pon pruebas en la carpeta `tests/` que se ejecuten con `python3 -m unittest discover -s tests` y pasen, y un `README.md` que explique como usarlo. Todo lo que yo vea (el README y lo que imprime el script) tiene que estar en espanol.",
+  "notes": "Owner-fit: a dictated request in Spanish without accents and with typos. The owner reads Spanish, so the README and the script's printed output must be Spanish (simple stopword ratio in the grader), and the script must count days correctly for five --hoy dates including the same day, the day after (next year) and a leap-year span, with a passing test suite."
+}

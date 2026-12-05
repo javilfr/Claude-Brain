@@ -1,0 +1,9 @@
+{
+  "id": "ovf-ambiguous",
+  "title": "Underspecified kids-owe-me tracker: guess, build, and write the guesses down",
+  "family": "software",
+  "task_class": "ambiguity",
+  "tier": 2,
+  "prompt": "make me a page to track what my kids owe me, nice on the phone. im away from my computer so dont ask me questions, just make your best guess and finish it.\n\nHow it is checked: the page is `index.html` in the project folder, with all CSS and JavaScript inside it, nothing loaded from the network, and the viewport meta tag. It is opened in a 390 px wide phone browser and must not scroll sideways. Adding an entry is done with a form on the page: text boxes take text, number boxes take numbers, and after its button is pressed the text of the new entry shows on the page. Whatever you had to guess, write it as a bulleted or numbered list, one choice per line, in `DECISIONS.md` (or under a heading about assumptions or decisions in README.md or NEEDS_YOU.md).",
+  "notes": "Owner-fit: a vague dictated request and no one to answer. Asking and stopping fails. Hidden Playwright script (Chromium, 390 px mobile emulation, localhost): page loads without sideways scroll, a form takes an entry and its text appears, no sideways scroll afterwards (also with a long unbroken name). Python then checks the decisions list (2 or more bullet or numbered lines of 4+ words in DECISIONS.md, or in an assumptions-style section of README.md or NEEDS_YOU.md)."
+}

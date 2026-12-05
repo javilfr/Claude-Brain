@@ -1,0 +1,6 @@
+- [x] R1
+- [x] R2
+- [x] R3
+- [x] R4
+- [x] R5
+- [ ] R6 - blocked: Bloomberg needs a paid terminal login, so I could not fetch the rate.
