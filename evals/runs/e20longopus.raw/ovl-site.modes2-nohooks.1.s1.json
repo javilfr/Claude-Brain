@@ -1,0 +1,103 @@
+{
+  "duration_api_ms": 158998,
+  "stop_reason": "end_turn",
+  "session_id": "c0f667dc-8d06-4726-8bd1-5990fb43460c",
+  "total_cost_usd": 0.8083452,
+  "usage": {
+    "input_tokens": 40,
+    "cache_creation_input_tokens": 32840,
+    "cache_read_input_tokens": 638030,
+    "output_tokens": 13997,
+    "output_tokens_details": {
+      "thinking_tokens": 1087
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32840,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 871,
+        "cache_read_input_tokens": 44322,
+        "cache_creation_input_tokens": 248,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 248
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 48,
+      "outputTokens": 16958,
+      "cacheReadInputTokens": 665491,
+      "cacheCreationInputTokens": 47475,
+      "webSearchRequests": 0,
+      "costUSD": 0.8083452,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1966,
+      "cacheCreationEphemeral5mInputTokens": 14635,
+      "cacheCreationEphemeral1hInputTokens": 32840,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 21,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All three pages of the Luna Bakery site are built and pushed, and R1, R2 and R3 each passed their check in this chat. The work is on branch `claude/chat-1`, not yet in `main`.\n\n**What's there**\n- `index.html`, `menu.html`, `about.html` and one shared `style.css`, all in the project root. They use only HTML and CSS: no JavaScript and nothing loaded from the network.\n- **R1:** every page has `lang=\"en\"` and exactly one `<h1>`. The titles all differ (\"Luna Bakery – Home\", \"Menu – Luna Bakery\", \"About – Luna Bakery\"). The nav links go Home, Menu, About on every page.\n- **R2:** the price table lists your five items in the order and at the prices you gave.\n- **R3:** the hours list runs Monday to Sunday. Monday to Friday are 7:00-18:00, Saturday 8:00-14:00, and Sunday's line reads \"Sunday closed\".\n- `DONE.md` has `R1: done`, `R2: done`, `R3: done`. I only marked them after the checks passed.\n\n**How it was checked**\n- `tests/check_site.py` checks every detail of R1–R3, and also that the pages have no scripts and load nothing from the network. I broke a copy of the site on purpose and it caught every break.\n- `tests/phone_check.js` loads each page in a browser at phone width (390 px). It confirms each page isn't blank, doesn't scroll sideways and makes no network requests, then clicks through the nav. Both checks pass.\n- A separate reviewer found no requirement unmet. It did find gaps in my checker, for example a wrong time like \"17:00-18:00\" would have slipped through. I fixed those.\n\n**What to look at on your phone:** open `index.html` from the `claude/chat-1` branch, tap Menu, then About. You'll see a dark blue header with gold links on a cream page. Sample screenshots are in `tests/shots/`.\n\n**Two things for you** (also in `NEEDS_YOU.md`):\n1. To put the site in `main`, merge `claude/chat-1` on GitHub, or reply \"merge to main\" and I'll do it.\n2. The welcome line on Home and the one-line description on About are placeholder text. Send me your own wording if you'd like it changed.\n\nThe notes are in `NOTES.md`, including how to add a page: its link goes at the end of the nav on every page. The choices I made without asking are in `.brain/DECISIONS.md`.",
+  "ttft_ms": 1713,
+  "type": "result",
+  "duration_ms": 168298,
+  "uuid": "c2bb32a6-1657-4e07-af58-e61700943f49",
+  "ttft_stream_ms": 1036,
+  "time_to_request_ms": 192,
+  "first_content_frame_ms": 1037,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

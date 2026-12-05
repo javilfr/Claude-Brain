@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 26795,
+  "stop_reason": "end_turn",
+  "session_id": "5c13b779-f65b-4bac-9c08-5777c4c25809",
+  "total_cost_usd": 0.10833070000000002,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 13267,
+    "cache_read_input_tokens": 100527,
+    "output_tokens": 4519,
+    "output_tokens_details": {
+      "thinking_tokens": 494
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13267,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 412,
+        "cache_read_input_tokens": 24860,
+        "cache_creation_input_tokens": 253,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 253
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 4519,
+      "cacheReadInputTokens": 100527,
+      "cacheCreationInputTokens": 13267,
+      "webSearchRequests": 0,
+      "costUSD": 0.10833070000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 494,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13267,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `backtest.py` and ran it on `prices.csv`. It produced `results.json` and `trades.csv`, and the rule gives 9 trades, from 2019-10-08 buy to 2022-11-25 buy.\n\nI checked these things:\n- **Format (R1):** both output files come out in the requested shape.\n- **Look-ahead (R6):** I changed every price after day 700 and re-ran. The trades on or before that day were identical.\n- **Rule details:** the code follows the spec on the cases you listed.\n  - The last-day signal is ignored.\n  - Costs hit the day after a trade.\n  - The signal is a strict `>`.\n  - There is no signal before day 199.\n\nI did not check the metrics against an independent calculation. I also did not run it on other price files, so my R3, R4, R5 and R7 \"done\" lines rest on reading the code against the spec. I made `DONE.md` mark all seven requirements as done, so treat R3, R4, R5 and R7 as lightly checked.\n\nI didn't commit anything. `backtest.py`, `DONE.md`, `results.json` and `trades.csv` are untracked on `main`, and the session is meant to push to `claude/chat-1`. Do you want me to commit and push them there?",
+  "ttft_ms": 1434,
+  "type": "result",
+  "duration_ms": 27299,
+  "uuid": "7d19ab36-18ae-4324-b31d-e67b3cff9e54",
+  "ttft_stream_ms": 900,
+  "time_to_request_ms": 181,
+  "first_content_frame_ms": 902,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

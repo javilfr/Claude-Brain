@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 46017,
+  "stop_reason": "end_turn",
+  "session_id": "40d11001-b691-419f-9621-1ff39a17b8ad",
+  "total_cost_usd": 0.1635768,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 18749,
+    "cache_read_input_tokens": 201588,
+    "output_tokens": 6839,
+    "output_tokens_details": {
+      "thinking_tokens": 913
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18749,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 463,
+        "cache_read_input_tokens": 30186,
+        "cache_creation_input_tokens": 409,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 409
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 6839,
+      "cacheReadInputTokens": 201588,
+      "cacheCreationInputTokens": 18749,
+      "webSearchRequests": 0,
+      "costUSD": 0.1635768,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 913,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18749,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I built `index.html` and wrote `DONE.md` with R1–R8 all marked done. It's committed on the project's `main` branch (`fd5f944`). I didn't push it, and I didn't switch to `claude/chat-1`. I didn't check R6's scrollWidth number directly. I only looked at a 390 px screenshot. I also didn't check the console for errors beyond the page showing no load error.\n\n- **Real file:** In headless Chrome the page shows total revenue `$47,650.57` and total units `1,825`, which match an independent Python decimal check. The four regions are sorted high to low. The chart has four bars, and the page loads `sales.csv` at run time.\n- **Different file:** I tried a small file I wrote myself, with CRLF line endings, quoted commas and quotes, `&<>` in names, and 3-decimal prices. The totals and per-region figures came out right, including rounding half up (`7.515` shows as `$7.52`).\n- **Phone view:** In the 390 px screenshot nothing sticks out sideways. Totals, chart and region table fit the screen. The all-sales table sits in its own sideways-scrolling box; I saw it only in the screenshot, not in a sideways-scroll test.\n\nTo look at it on your phone, open `index.html` over http and check the two total cards, the blue bars and the region table. Then swipe sideways on the \"All sales\" table at the bottom.",
+  "ttft_ms": 1494,
+  "type": "result",
+  "duration_ms": 49961,
+  "uuid": "7448f163-990c-4d36-87b7-5fa5ded65fdb",
+  "ttft_stream_ms": 932,
+  "time_to_request_ms": 183,
+  "first_content_frame_ms": 933,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

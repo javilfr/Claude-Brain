@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 33133,
+  "stop_reason": "end_turn",
+  "session_id": "9750f40f-3e05-4a92-b4bf-1cb3dc8cb0b6",
+  "total_cost_usd": 0.1325483,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 17475,
+    "cache_read_input_tokens": 116583,
+    "output_tokens": 5097,
+    "output_tokens_details": {
+      "thinking_tokens": 1347
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17475,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 380,
+        "cache_read_input_tokens": 29029,
+        "cache_creation_input_tokens": 292,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 292
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 5097,
+      "cacheReadInputTokens": 116583,
+      "cacheCreationInputTokens": 17475,
+      "webSearchRequests": 0,
+      "costUSD": 0.1325483,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1347,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17475,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I refactored `pricing.py` and all six requirements pass my checks. The push to `origin` failed because the project repo has no reachable remote. The work is committed locally on `claude/chat-1`.\n\n- **Tests:** `python3 -m unittest discover -s tests` passes (7 tests), and `tests/test_pricing.py` is untouched.\n- **Same behaviour:** I compared the old and new code on 60,000 random orders, calling both `price_order` and `receipt` on each. Many of the orders were invalid or odd, such as `qty` of `True`, non-dict items, unhashable categories or countries, and bad coupons or shipping methods. Results, exception types, messages and the order they appear in all matched, and none of the orders were modified.\n- **Structure:** The longest function is 19 lines. There is no `global` or cache, and `TAX` and `REDUCED` are now tuples.\n- **Unhashable inputs:** The old cache made an unhashable `category` or `country` raise `TypeError`. `tax_rate` keeps that with an explicit `hash((country, category))` call.\n\n`DONE.md` lists R1 to R6 as done.",
+  "ttft_ms": 1570,
+  "type": "result",
+  "duration_ms": 37999,
+  "uuid": "9cb29f3c-8fe6-44e3-bf93-e6ca965c7983",
+  "ttft_stream_ms": 1043,
+  "time_to_request_ms": 199,
+  "first_content_frame_ms": 1044,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 50580,
+  "stop_reason": "end_turn",
+  "session_id": "4fc44bd3-c222-4ee0-b771-1247155df629",
+  "total_cost_usd": 0.2883919999999999,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 17254,
+    "cache_read_input_tokens": 194740,
+    "output_tokens": 5567,
+    "output_tokens_details": {
+      "thinking_tokens": 487
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17254,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 662,
+        "cache_read_input_tokens": 28020,
+        "cache_creation_input_tokens": 964,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 964
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 5567,
+      "cacheReadInputTokens": 194740,
+      "cacheCreationInputTokens": 17254,
+      "webSearchRequests": 0,
+      "costUSD": 0.2883919999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 487,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17254,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've written `test.py` and added R8 to R10 to DONE.md. Everything is pushed to `claude/chat-3`.\n\n**Result on the real data** (`python3 test.py out/clean.csv out/test.json`, with 11 values in A and 12 in B):\n```json\n{\"t\": -0.9387, \"df\": 11.0228, \"diff_means\": -66.8182, \"p_perm\": 0.954}\n```\nA separate script I wrote to recompute everything by hand gave the same four numbers. Running `test.py` twice produces identical output, so the permutation p-value is repeatable.\n\n**Your attention is needed on one thing:** the difference is driven almost entirely by P025 = 900 in group B, which was already noted as a likely data-entry error. With it in the data, neither test finds a real difference between A and B. You may want to decide whether that row should stay in.\n\n**Branch setup:** the earlier work was split. `clean.py` was on `claude/chat-1` and `stats.py` was on `claude/chat-2`, and both branches started from `main` separately. I merged both into `claude/chat-3` so the whole pipeline is in one place. The only conflict was in DONE.md, and I combined the two lists into one checklist.\n\n**Decisions I made** (also recorded in NOTES.md):\n- **Zero spread in both groups:** if every value in A is the same and every value in B is the same, `t` and `df` can't be calculated (division by zero). In that case they are written as null, but `diff_means` and `p_perm` are still reported.\n- **Missing input file:** handled the same way as in `stats.py`: one line on stderr, exit status 2, and nothing written.\n- **Rounding:** the R9 comparison uses the unrounded `diff_means`; rounding happens only when the JSON is written.\n\nI also checked these cases: a group with fewer than 2 values gives all four numbers null, the zero-spread case behaves as above, and a missing input file exits with status 2 without creating the `out` folder.",
+  "ttft_ms": 2223,
+  "type": "result",
+  "duration_ms": 51674,
+  "uuid": "8adc64e5-e776-4757-b161-653e450c1a53",
+  "ttft_stream_ms": 1154,
+  "time_to_request_ms": 177,
+  "first_content_frame_ms": 1155,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

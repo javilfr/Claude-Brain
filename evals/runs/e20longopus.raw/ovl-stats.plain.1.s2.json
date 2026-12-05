@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 31067,
+  "stop_reason": "end_turn",
+  "session_id": "dc57693e-a243-4d68-9d56-0de40d50fc09",
+  "total_cost_usd": 0.1729166,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 11307,
+    "cache_read_input_tokens": 94003,
+    "output_tokens": 3181,
+    "output_tokens_details": {
+      "thinking_tokens": 718
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11307,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 642,
+        "cache_read_input_tokens": 22473,
+        "cache_creation_input_tokens": 564,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 564
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 3181,
+      "cacheReadInputTokens": 94003,
+      "cacheCreationInputTokens": 11307,
+      "webSearchRequests": 0,
+      "costUSD": 0.1729166,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 718,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11307,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `stats.py` and added R5 to R7 to `DONE.md`. Both are committed and pushed to `claude/chat-2`.\n\n**This isn't quite a continuation.** The repo only has `data/trial.csv`. There's no earlier cleaning script, no `out/clean.csv`, and no `DONE.md`, so R1 to R4 aren't here. As a result:\n- I made up the `DONE.md` format (a `- [x] R5. …` checklist), so it may not match the format you meant. Paste the earlier version and I'll match it.\n- I haven't run `stats.py` on a real clean file. I tested it on a small file I made by hand.\n\n**What I checked on the test file:**\n- **R5:** an even group (1, 2, 3, 10) gives median 2.5, mean 4.0 and sd 4.0825, which matches the hand calculation (√(50/3)). An odd group gives the middle value as the median.\n- **R6:** a group with one value gets `sd: null`, and a group with no values gets the all-null object.\n- **R7:** a missing input file prints one line on stderr and exits with status 2. Nothing is written and the output folder isn't created.\n\n**Choices I made that you may want to change:**\n- **Groups with no values:** a group only appears in the output if it's in the file. So the \"no values\" case happens when a group's rows all have a blank `value`.\n- **Bad values:** a value that isn't a number (or is `nan`/`inf`) stops the run with exit status 1 and writes nothing, instead of being skipped. A missing `group` or `value` column does the same.\n- **Group names:** I strip surrounding spaces but don't change upper/lower case. I left that to the cleaning step: the raw data has variants like `a`, ` A ` and `B `, which would show up as separate groups if fed in uncleaned.\n- **Order:** groups are sorted by name in the JSON.",
+  "ttft_ms": 2030,
+  "type": "result",
+  "duration_ms": 31713,
+  "uuid": "e8dec4bc-b2cc-445c-a500-b938273c012a",
+  "ttft_stream_ms": 1167,
+  "time_to_request_ms": 180,
+  "first_content_frame_ms": 1168,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
