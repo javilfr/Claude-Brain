@@ -606,8 +606,10 @@ def learned_zone_hand_edits(brain_root: Path | None = None) -> list[str]:
     names = sorted(n for n in names if n and zone_of(n) == "learned")
     if not names:
         return []
-    ok, _lines = learn.verify(root, base)
-    return [] if ok else names
+    ok, lines = learn.verify(root, base)
+    # While the zone is unlocked verify passes and lists mismatches as warnings.
+    mismatched = not ok or any(l.startswith("warning: ") for l in lines)
+    return names if mismatched else []
 
 
 def learned_zone_refusal(brain_root: Path | None = None) -> str:
