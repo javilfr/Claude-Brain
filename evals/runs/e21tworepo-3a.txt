@@ -1,0 +1,25 @@
+# e21 trial 3a: user-level hooks fire in a two-repository layout (claude -p, sonnet, medium, 2026-12-05T06:08:25Z)
+# layout: /tmp/brain-3a/work/{Claude-Brain (no .claude/settings.json), project, origin.git}; HOME=/tmp/brain-3a/home with 'brain hooks install --user'; cwd = parent folder; --add-dir both
+installed 4 brain hooks in /tmp/brain-3a/home/.claude/settings.json (other settings kept; run again any time)
+session ba910a9d-479e-4ad2-9161-4bc7e76c2020 cost 0.0053931 turns 2 success
+--- markers:
+ba910a9d-479e-4ad2-9161-4bc7e76c2020.SessionStart.8e7e3ff9c84fb08d
+ba910a9d-479e-4ad2-9161-4bc7e76c2020.Stop.3a71cc486292e3ed
+ba910a9d-479e-4ad2-9161-4bc7e76c2020.UserPromptSubmit.a76e53180d177e46
+ba910a9d-479e-4ad2-9161-4bc7e76c2020.active
+SessionStart
+UserPromptSubmit
+Stop
+--- REQUESTS.md:
+# Requests, as he wrote them
+
+## 2026-12-05 06:08 UTC
+
+Create project/hello.py (inside the folder named project) that prints Hello, then stop. Do not commit.
+--- wip branch on origin:
+  brain/wip/e-4ad2-9161-4bc7e76c2020
+--- Stop capture (new inbox files in the brain):
+?? learning/inbox/2026-12-05-ba910a9d-479e-4ad2-9161-4bc7e76c2020.jsonl
+--- project:
+README.md
+hello.py

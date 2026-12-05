@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 19127,
+  "stop_reason": "end_turn",
+  "session_id": "46dcb2fc-882c-40cb-b485-b56a3cbc331a",
+  "total_cost_usd": 0.1097219,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 16546,
+    "cache_read_input_tokens": 186859,
+    "output_tokens": 2482,
+    "output_tokens_details": {
+      "thinking_tokens": 276
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16546,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 490,
+        "cache_read_input_tokens": 28085,
+        "cache_creation_input_tokens": 307,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 307
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 2482,
+      "cacheReadInputTokens": 186859,
+      "cacheCreationInputTokens": 16546,
+      "webSearchRequests": 0,
+      "costUSD": 0.1097219,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 276,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16546,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The expense-splitting API from the earlier chat is complete: all of F1–F11 are done. I re-checked it by starting the server and sending real requests.\n\n- **What passed:**\n  - Group and expense validation return 400, including a duplicate member that differs only in letter case, and `true` as an amount.\n  - A 100-cent equal split among Ann, Bob and Cy gives 34, 33, 33.\n  - A 10-cent percent split at 33/33/34 gives 3, 3, 4.\n  - Balances add up to 0, and settlements bring every balance to zero.\n  - Delete removes the expense from the balances, and `?payer=Ann` filters the expense list.\n  - `GET /` returns `text/html`.\n- **Not tested:**\n  - I did not click the HTML form in a browser. The page only returned `text/html`.\n  - I did not re-run the persistence/restart check (F10) or the error cases for exact splits, unknown groups and unknown expenses (F5, F8) this session. The earlier chat's scripted run covered them.\n- **Where it is:** pushed to `claude/chat-2` in the project repository, with a re-verification line added to `PROGRESS.md`. It is not merged into `main`, because this session only allows pushing to `claude/chat-2`.\n- **Brain close:** I didn't run `BRAIN close`, so this session's token use and outcomes aren't recorded in the brain.\n\n**For you:** to put it on `main`, say so and I'll merge it.",
+  "ttft_ms": 1335,
+  "type": "result",
+  "duration_ms": 20954,
+  "uuid": "60f1d4c9-9268-4222-a24d-0967bbbf0fe3",
+  "ttft_stream_ms": 863,
+  "time_to_request_ms": 144,
+  "first_content_frame_ms": 864,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

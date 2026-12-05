@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 16960,
+  "stop_reason": "end_turn",
+  "session_id": "5ecc8aae-9d97-4976-9efb-4f4b65de6d61",
+  "total_cost_usd": 0.1040368,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 16148,
+    "cache_read_input_tokens": 184828,
+    "output_tokens": 2093,
+    "output_tokens_details": {
+      "thinking_tokens": 253
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16148,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 458,
+        "cache_read_input_tokens": 27661,
+        "cache_creation_input_tokens": 333,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 333
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 2093,
+      "cacheReadInputTokens": 184828,
+      "cacheCreationInputTokens": 16148,
+      "webSearchRequests": 0,
+      "costUSD": 0.1040368,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 253,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16148,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The expense-splitting app from the earlier chat is built, and I've checked it. Its test passes. I also tried a few cases from your spec against a running server, and each one matched your numbers.\n\n- **Checks I ran:** 10 cents at 33/33/34 split as 3, 3, 4, and 5 cents at 50/50 split as 3, 2. A duplicate member (\"Ann\" and \"ann\"), `true` as an amount, and invalid JSON each returned 400. Deleting an unknown expense returned 404. The balances and the settlement transfer came out right.\n- **Not checked:** The test only confirms that the `/` page loads with `fetch` in it. Nobody has opened the form in a browser, so that part is unproven. The test is also a single test, not one per feature.\n- **Where it lives:** The earlier work was on `origin/claude/chat-1` and never reached `main`. I put it on `claude/chat-2` and pushed that branch. I haven't merged to `main` and haven't run `BRAIN release`.\n- **Brain bookkeeping:** `BRAIN boot` reported the project as empty, so no `.brain/` project state or plan exists. I haven't run `BRAIN close`, so this session's token use and outcomes aren't recorded.\n\n**Your call:** Should I merge to `main`, per your standing rule? I haven't done it because the brain's release gate isn't set up here.",
+  "ttft_ms": 1298,
+  "type": "result",
+  "duration_ms": 19135,
+  "uuid": "bbc3722a-ce5c-47a8-8bf4-ca9d3e449d90",
+  "ttft_stream_ms": 825,
+  "time_to_request_ms": 160,
+  "first_content_frame_ms": 825,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

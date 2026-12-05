@@ -290,8 +290,97 @@ def cmd_detect(args) -> int:
     return 0
 
 
+HOOKS_OFF = "hooks: off (two-repository chat?) — fallbacks on: checkpoint pushes, close records"
+
+
+def _chat_start(sid: str) -> float | None:
+    """When this chat began (its transcript's creation time, a minute early),
+    so a project created during it counts as new; None when unknown."""
+    try:
+        main, _ = c.transcript_paths(sid)
+        if main is not None and main.is_file():
+            return main.stat().st_ctime - 60
+    except OSError:
+        pass
+    return None
+
+
+EARLIER_CHAT_HOURS = 24
+
+
+def owner_messages(sid: str, last: int = 5) -> list[str]:
+    """The last few messages the owner typed, oldest first: this chat's, and
+    before them those of earlier chats in the same folder whose transcripts
+    are still on disk (changed in the last day). A chat cut in its first turns
+    never ran boot, so the next chat recovers its request from its transcript
+    (e21, 5 Dec: the hookless arm lost the request in 2 of 3 cut chats)."""
+    try:
+        import time
+        from . import learn
+        main, _ = c.transcript_paths(sid)
+        if main is None:
+            return []
+        files = []
+        if main.parent.is_dir():
+            cutoff = time.time() - EARLIER_CHAT_HOURS * 3600
+            files = sorted((f for f in main.parent.glob("*.jsonl") if f != main and f.stat().st_mtime >= cutoff),
+                           key=lambda f: f.stat().st_mtime)
+        if main.is_file():
+            files.append(main)
+        msgs = [t.strip() for f in files for _ts, t in learn.owner_turns(f) if t.strip()]
+        return msgs[-last:]
+    except Exception:
+        return []
+
+
+def boot_fallbacks(request: str | None, root: Path | None = None, sid: str | None = None) -> list[str]:
+    """What the hooks would have done, done by boot when they did not run.
+
+    Two-repository chats load no repository hooks, so boot itself: says
+    whether hooks ran in this chat; saves the request to the project's
+    `.brain/REQUESTS.md` and pushes the wip branch (unless the request hook
+    already saved this session's message); and marks a new project's session
+    open, repairing an earlier one that never ran `close`. Never raises."""
+    from . import hookstate
+    root = Path(root or c.BRAIN_ROOT)
+    sid = sid or c.session_id()
+    out: list[str] = []
+    on = hookstate.active(sid)
+    out.append("hooks: on (" + ", ".join(on) + ")" if on else HOOKS_OFF)
+    since = _chat_start(sid)
+    if (request or owner_messages(sid)) and "UserPromptSubmit" not in on:
+        try:
+            # The owner's own words from this chat's transcript, when it is on
+            # disk: the text Claude passes to boot is often a one-line summary,
+            # and a summary is not enough to continue a cut chat (e21 pilot,
+            # 5 Dec: 1/3 with the summary). The argument is the fallback.
+            msgs = owner_messages(sid)
+            done: list = []
+            for text in msgs or [request]:
+                done += [p for p in st_mod.save_request(root, text, sid, since=since, via="boot") if p not in done]
+            if done:
+                out.append("request saved: " + ", ".join(f"{p.name}/.brain/REQUESTS.md" for p in done)
+                           + " (and the wip branch pushed where a remote exists)")
+        except Exception as e:
+            out.append(f"request not saved ({type(e).__name__})")
+    try:  # managed projects are handled in session_start_lines; new ones here
+        from . import ledger
+        for p in st_mod._request_targets(root, since):
+            if c.is_managed(p) or not (p / ".brain").is_dir():
+                continue
+            previous = ledger.mark_open(p, sid)
+            if previous:
+                out.append("earlier session was not closed: " + c.clip(ledger.repair_unclosed(p, previous, root), 150))
+    except Exception:
+        pass
+    return out
+
+
 def cmd_boot(args) -> int:
+    fallbacks = boot_fallbacks(args.request)  # first, so "last request:" below shows what it saved
     for l in boot_lines(args.request, named=args.name, project=getattr(args, "project", None)):
+        print(l)
+    for l in fallbacks:
         print(l)
     return 0
 

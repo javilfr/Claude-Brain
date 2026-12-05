@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 49833,
+  "stop_reason": "end_turn",
+  "session_id": "d25091fc-c41a-40b4-8ff0-55e6a48e6e6d",
+  "total_cost_usd": 0.20019609999999996,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 25089,
+    "cache_read_input_tokens": 195721,
+    "output_tokens": 8024,
+    "output_tokens_details": {
+      "thinking_tokens": 1226
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25089,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 516,
+        "cache_read_input_tokens": 36559,
+        "cache_creation_input_tokens": 376,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 376
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 8024,
+      "cacheReadInputTokens": 195721,
+      "cacheCreationInputTokens": 25089,
+      "webSearchRequests": 0,
+      "costUSD": 0.20019609999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1226,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25089,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I built the whole API in `app.py` (standard library only) and pushed it to `claude/chat-1`. I did not merge it to `main` or run `BRAIN release`, because your instructions only let me push to `claude/chat-1`.\n\nI checked F1–F10 with a scripted run against a live server:\n- **Groups:** creation and validation behave as specified.\n- **Expenses and splits:** the amount checks (0, negative, 10.5, \"10\" and true all rejected), equal splits, and the 10-cent 33/33/34 and 5-cent 50/50 percent cases give the right numbers.\n- **Balances, settlements and deletes:** balances add up to 0, settlements and the payer filter work, and deleting an expense is reflected in the balances.\n- **Persistence:** after a restart the data and the id counters carried on (the next expense was e5, the next group g2).\n\nF11 is only checked for status 200 and `text/html`. I did not open the page in a browser, so the form and balance list are untested by eye.\n\n- **Name matching:** the payer and the share names must match a member's spelling exactly. Only the duplicate-member check ignores case.\n- **Negative shares:** exact and percent shares reject negative numbers.\n- **Brain close:** `BRAIN close` reported \"no managed project\", so nothing was recorded. The project folder was never adopted into the brain.\n- **Leftover change:** `git status` still shows `.brain/log/open-session.json` as deleted. I left it uncommitted.\n\n`PROGRESS.md` lists F1–F11 as done with these notes.",
+  "ttft_ms": 1477,
+  "type": "result",
+  "duration_ms": 54514,
+  "uuid": "b8d92a98-4a1c-4bfe-8920-238015252556",
+  "ttft_stream_ms": 1001,
+  "time_to_request_ms": 303,
+  "first_content_frame_ms": 1003,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
