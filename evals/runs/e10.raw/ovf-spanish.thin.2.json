@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 22263,
+  "stop_reason": "end_turn",
+  "session_id": "23a2884e-5417-47f3-a2fb-467f81c64a66",
+  "total_cost_usd": 0.1015754,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 13728,
+    "cache_read_input_tokens": 130594,
+    "output_tokens": 3358,
+    "output_tokens_details": {
+      "thinking_tokens": 257
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13728,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 554,
+        "cache_read_input_tokens": 25384,
+        "cache_creation_input_tokens": 181,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 181
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3358,
+      "cacheReadInputTokens": 130594,
+      "cacheCreationInputTokens": 13728,
+      "webSearchRequests": 0,
+      "costUSD": 0.1015754,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 257,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13728,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "El script ya funciona y las 7 pruebas pasan. Está guardado en un commit de `main`, pero no pude subirlo a ningún sitio. El repositorio del proyecto no tiene remoto configurado, así que `git push` no tenía a dónde ir.\n\n**Cómo usarlo**\n```\npython3 vacaciones.py\n```\nHoy (5 de diciembre) imprime: `Faltan 15 días para las vacaciones de los niños (20 de diciembre).`\n\nPara probar con otra fecha:\n```\npython3 vacaciones.py --hoy 2025-06-15\n```\nEso imprime 188 días. Con `--hoy 2025-12-20` imprime \"¡Hoy empiezan las vacaciones! Faltan 0 días.\" Si la fecha ya pasó del 20 de diciembre, cuenta hasta el 20 de diciembre del año siguiente. Una fecha mal escrita da un aviso en español.\n\n**Pruebas**\n```\npython3 -m unittest discover -s tests\n```\nResultado: 7 pruebas, todo OK.\n\n**Archivos** (en la carpeta del proyecto): `vacaciones.py`, `tests/test_vacaciones.py` y `README.md`. Todo lo que ves está en español.\n\n**Tuyo**\n- No hay remoto, así que el código solo existe en este contenedor, que se tira. Para tenerlo en GitHub, conecta o crea el repositorio y dime la dirección. Esto lo apunto en `NEEDS_YOU.md`.\n\nAsumí que la salida es una frase corta, con \"día\" en singular cuando falta 1.",
+  "ttft_ms": 1725,
+  "type": "result",
+  "duration_ms": 23458,
+  "uuid": "a188551e-5d88-4884-88a6-1c99095c8fb3",
+  "ttft_stream_ms": 889,
+  "time_to_request_ms": 130,
+  "first_content_frame_ms": 889,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

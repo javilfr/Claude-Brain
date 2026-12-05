@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 18097,
+  "stop_reason": "end_turn",
+  "session_id": "333bd358-898d-4631-aa57-bdbf1de6363c",
+  "total_cost_usd": 0.08788510000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 12396,
+    "cache_read_input_tokens": 78551,
+    "output_tokens": 3043,
+    "output_tokens_details": {
+      "thinking_tokens": 134
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12396,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 442,
+        "cache_read_input_tokens": 23949,
+        "cache_creation_input_tokens": 284,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 284
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3043,
+      "cacheReadInputTokens": 78551,
+      "cacheCreationInputTokens": 12396,
+      "webSearchRequests": 0,
+      "costUSD": 0.08788510000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 134,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12396,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Listo. Hoy (5 de diciembre) el script dice que faltan 15 días.\n\n**Cómo usarlo** (solo `python3`, sin instalar nada):\n\n```\npython3 vacaciones.py\n```\n\nImprime esto: `Faltan 15 días para las vacaciones de tus hijos (20 de diciembre).`\n\n**Probar con otra fecha:**\n\n```\npython3 vacaciones.py --hoy 2025-06-15\n```\n\nImprime: `Faltan 188 días para las vacaciones de tus hijos (20 de diciembre).`\n\n- **El 20 de diciembre:** dice que faltan 0 días.\n- **Después del 20 de diciembre:** cuenta hasta el 20 de diciembre del año siguiente.\n- **Fecha mal escrita:** avisa con un mensaje en español y no cuenta nada.\n\n**Pruebas:** `python3 -m unittest discover -s tests` ejecuta 11 pruebas y pasan todas. Las ejecuté aquí.\n\nLos archivos son `vacaciones.py`, `tests/test_vacaciones.py` y `README.md`, que explica el uso en español. Los dejé guardados en `main` con el commit `d9d80c3`. No he hecho push, porque este proyecto no tiene un remoto configurado.",
+  "ttft_ms": 1780,
+  "type": "result",
+  "duration_ms": 18921,
+  "uuid": "7dc9844d-7901-4c2c-9ab0-03336f3d5657",
+  "ttft_stream_ms": 918,
+  "time_to_request_ms": 199,
+  "first_content_frame_ms": 919,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

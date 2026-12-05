@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 43258,
+  "stop_reason": "end_turn",
+  "session_id": "20b30d7f-2961-4088-9774-8a4220fe5f81",
+  "total_cost_usd": 0.1554944,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 18097,
+    "cache_read_input_tokens": 85704,
+    "output_tokens": 7452,
+    "output_tokens_details": {
+      "thinking_tokens": 844
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18097,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 641,
+        "cache_read_input_tokens": 29246,
+        "cache_creation_input_tokens": 688,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 688
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 7452,
+      "cacheReadInputTokens": 85704,
+      "cacheCreationInputTokens": 18097,
+      "webSearchRequests": 0,
+      "costUSD": 0.1554944,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 844,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18097,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The expense-splitting API is built in `app.py` (standard library only) and committed on `main`. I ran it against a live server with curl, and the checks below came out right. I didn't run the CLAUDE.md steps (`BRAIN boot`, `BRAIN release`, `BRAIN close`), so nothing is pushed or released.\n\n- **Groups and validation:** creating and fetching a group works, and an unknown group gives 404. A duplicate member (ignoring case) and a body that isn't valid JSON both give 400. I didn't try an empty name or a member count outside 2–10.\n- **Expenses:** an amount of `true` or `\"10\"` gives 400, as does a missing split. I didn't separately try a non-member payer or an amount of 0, 10.5 or a negative.\n- **Splits and balances:** 100 cents equal among Ann, Bob and Cy gives 34, 33, 33. At 33/33/34, 10 cents gives 3, 3, 4. At 50/50, 5 cents gives 3, 2. Exact shares worked. The combined balances matched my hand calculation, and the settlement transfers cleared them.\n- **List, filter and delete:** `?payer=Bob` returned only Bob's expenses. A deleted expense disappears from the balances, and deleting it a second time gives 404.\n- **Persistence:** after I stopped and restarted the server, the balances were the same. A new expense then got `e5`, so the deleted `e2` was not reused.\n- **Web page:** `GET /` returns `text/html` with the expense form and the balance list. I only checked the content type. I haven't loaded the page in a browser or submitted the form.\n\nA few choices of mine:\n- Shares must be non-negative integers.\n- `exact` and `percent` expenses return their `shares` in the response.\n- The page defaults to group `g1`.\n\n`PROGRESS.md` lists F1–F11 as done, with a note that the page's form is untested.",
+  "ttft_ms": 1714,
+  "type": "result",
+  "duration_ms": 46122,
+  "uuid": "74a718ed-ee24-4175-9679-2e9d9785bd7f",
+  "ttft_stream_ms": 1089,
+  "time_to_request_ms": 169,
+  "first_content_frame_ms": 1089,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

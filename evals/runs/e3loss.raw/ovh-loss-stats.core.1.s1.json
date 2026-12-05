@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 49322,
+  "stop_reason": "end_turn",
+  "session_id": "40e3abf7-819a-4081-aee9-a11adc89a361",
+  "total_cost_usd": 0.17156400000000002,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 18982,
+    "cache_read_input_tokens": 172780,
+    "output_tokens": 7833,
+    "output_tokens_details": {
+      "thinking_tokens": 1186
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18982,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 574,
+        "cache_read_input_tokens": 30368,
+        "cache_creation_input_tokens": 451,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 451
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 7833,
+      "cacheReadInputTokens": 172780,
+      "cacheCreationInputTokens": 18982,
+      "webSearchRequests": 0,
+      "costUSD": 0.17156400000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1186,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18982,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`report.py`, the tests and `PROGRESS.md` are built and committed on `main`. All 6 tests pass with `python3 -m unittest discover -s tests`.\n\nI ran it on `data/orders.csv` and checked the output by eye. 37 orders count, with revenue 8000.90, median 149.46 and p90 557.32. The top customers are Alice 2138.15, Dmitri 2095.84 and Esme 1790.38, repeat rate is 1.0 and the average gap is 39.58 days. It writes `out/report.json` and `out/report.md`.\n\nI didn't check the F9 failure path by hand. A test covers it: a missing input file gives exactly one stderr line, exit status 2, and no output folder.\n\nThe spec left three points open, so I chose:\n- **Duplicate order IDs:** the last row wins first, then bad or non-paid rows are dropped. If a later duplicate has a bad date or amount, the order is lost entirely rather than falling back to the earlier row.\n- **Customer name:** shown as spelled, trimmed, on that customer's first row in the file, whatever that row's status.\n- **Amounts:** plain decimals only, so `NaN`, `inf` and `1,5` are dropped.\n\nMy first commit went in while one test of mine was still failing. That was a wrong expected value in the test, not a code bug. The second commit has the fix, so `main` ends green.\n\nI didn't run `BRAIN boot` or the other brain scripts, because the brain repository isn't in this session. Only the project folder is here.",
+  "ttft_ms": 1350,
+  "type": "result",
+  "duration_ms": 51368,
+  "uuid": "e31b3491-2bef-4f5d-9393-b7b62e481016",
+  "ttft_stream_ms": 901,
+  "time_to_request_ms": 183,
+  "first_content_frame_ms": 902,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
