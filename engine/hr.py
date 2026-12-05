@@ -701,7 +701,8 @@ def hire(task: str, brain_root: Path | None = None, project: Path | None = None,
     lead_text = "\n".join([task, why] + list(extra or []))
     if dry_run:
         return {"id": "(dry run)", "template": (t or {}).get("id"), "base_agent": agent, "model": arm["model"], "effort": arm["effort"],
-                "explored": bool(arm.get("explored")), "wage_tokens": pay["tokens"], "wage_cost": pay["cost"], "wage_basis": pay["basis"],
+                "explored": bool(arm.get("explored")), "propensity": arm.get("propensity", 1.0),
+                "wage_tokens": pay["tokens"], "wage_cost": pay["cost"], "wage_basis": pay["basis"],
                 "time_target": clock["target"], "time_stop": clock["stop"], "time_basis": clock["basis"],
                 "brief": "(not written)", "runners_up": [x["id"] for x in chosen[1:3]], "model_basis": arm.get("basis", ""),
                 "lint": lint_brief(brief, arm["model"], lead_text), "words": _words(brief), "needs": (t or {}).get("needs", []),

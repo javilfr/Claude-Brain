@@ -463,6 +463,16 @@ class ReviewFindings(Base):
         code, out = self.run_cli("hr", "hire", "Build the settings screen for the phone", "--check", "true", "--dry-run", "--template", "auto")
         self.assertIn("template phone-first-ui-builder", out)
 
+    def test_a_dry_run_prints_even_when_the_draw_explores(self):
+        """A dry run must show the same fields as a real hire, explored or not
+        (it crashed on the missing propensity whenever the cold-start draw
+        tried a cheaper arm, which made this suite fail at random)."""
+        for seed in range(40):
+            code, out = self.run_cli("hr", "hire", "Build the settings screen for the phone", "--check", "true",
+                                     "--dry-run", "--seed", str(seed))
+            self.assertEqual(code, 0, out)
+            self.assertIn("dry run", out)
+
     def test_cap_counts_this_sessions_contracts_with_or_without_a_project(self):
         """S1: the four-helper cap applies with no project; other sessions' leftovers do not block."""
         os.environ["TMPDIR"] = str(Path(self._tmp.name) / "tmp")
