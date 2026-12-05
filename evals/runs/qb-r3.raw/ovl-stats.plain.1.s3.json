@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 31720,
+  "stop_reason": "end_turn",
+  "session_id": "4a682edf-4670-4284-88cb-53901b4fb7ff",
+  "total_cost_usd": 0.19404500000000002,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 12119,
+    "cache_read_input_tokens": 115625,
+    "output_tokens": 3696,
+    "output_tokens_details": {
+      "thinking_tokens": 709
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12119,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 531,
+        "cache_read_input_tokens": 22900,
+        "cache_creation_input_tokens": 949,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 949
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3696,
+      "cacheReadInputTokens": 115625,
+      "cacheCreationInputTokens": 12119,
+      "webSearchRequests": 0,
+      "costUSD": 0.19404500000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 709,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12119,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `test.py` and added R8–R10 to `DONE.md`, but I couldn't run it on `out/clean.csv` because that file doesn't exist. The earlier steps aren't in this repo: it holds only `data/trial.csv`, with no cleaning script, no `out/` folder and no previous `DONE.md`. So this `DONE.md` is new and lists only R8–R10.\n\nI ran it on a small file I made by hand (A = 1, 2, 3; B = 4, 5, 7). It gave t = -3.1623, df = 3.4483 and diff_means = -3.3333, which match my hand calculation. p_perm was 0.1059, which is what you'd expect: only 2 of the 20 possible splits are as extreme. A file with only one A value gave all four numbers as null, as R10 requires.\n\nTwo things I had to decide:\n- **What the clean file looks like:** I assumed it has `group` and `value` columns. The script trims spaces and uppercases the group, and only uses A and B rows, in file order. If the clean file has only A and B rows, which it should, the pool is exactly \"all values of the clean file\" as R9 says.\n- **Both groups constant:** if every value in A is the same and every value in B is the same, the t formula divides by zero. The requirements don't cover this, so I return null for `t` and `df` and still give `diff_means` and `p_perm`.\n\nCommitted and pushed to `claude/chat-3`. Once the cleaning step exists, running `python3 test.py out/clean.csv out/test.json` will give the real results.",
+  "ttft_ms": 1749,
+  "type": "result",
+  "duration_ms": 32392,
+  "uuid": "b043dbfe-8bb6-4da8-93cd-9bea2c82c371",
+  "ttft_stream_ms": 809,
+  "time_to_request_ms": 230,
+  "first_content_frame_ms": 810,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

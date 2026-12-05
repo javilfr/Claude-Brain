@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "git ls-files && cat DONE.md && ls out 2>/dev/null; head -50 *.py; cat CLAUDE.md README* 2>/dev/null | head -50",
+    "result_chars": 118
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "head -20 data/trial.csv; wc -l data/trial.csv; git log --stat | head; ls -la",
+    "result_chars": 700
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-2 && tail -12 data/trial.csv && cat > stats.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Descriptive statistics per group.\n\nUsage: pytho…",
+    "result_chars": 435
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git add stats.py DONE.md && git commit -qm \"Add stats.py: per-group descriptive statistics (R5-R7)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" &&…",
+    "result_chars": 31
+  }
+]

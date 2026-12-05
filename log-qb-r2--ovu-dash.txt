@@ -1,0 +1,10 @@
+B ovu-dash plain #1: 6.833 ($0.12)
+B ovu-dash full #1: 6.833 ($0.13)
+B ovu-dash full #2: 7.5 ($0.13)
+B ovu-dash plain #2: 6.833 ($0.12)
+C ovu-dash #1 plain vs full: full (orders 2, 1; $0.35)
+C ovu-dash #2 plain vs full: full (orders 2, 1; $0.34)
+kind        arm     n quality   90% interval   A+B     A    B   win wall min    tokens cost $
+app         plain   2    70.5   [70.5, 70.5]  88.1 100.0  6.8    0%      1.8    313554   0.41
+app         full    2    91.5   [90.5, 92.5]  89.4 100.0  7.2  100%      1.6    246074   0.42
+judge cost $1.19 · quality = 0.5 A + 0.3 x 10 B + 0.2 pairwise (needs a pair); A+B = the same without the pair, rescaled; win = share of decided pairs

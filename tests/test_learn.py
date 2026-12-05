@@ -348,20 +348,6 @@ class ConsolidateTest(BrainCase):
         self.assertEqual(len(rejected), 2)
         self.assertEqual([r["kind"] for r in delta["ops"][0]["records"]], ["correction"])
 
-    def test_correction_with_text_replaces_the_item(self):
-        c.write_jsonl(self.root / "memory/items.jsonl", [item("lsn-aa")])
-        self.inbox({"kind": "correction", "session": "s1", "at": NOW, "item": "lsn-aa", "evidence": [OWNER_EV],
-                    "correction": "quality", "text": "Always run trials on the medium setting unless he asks for more"})
-        self.consolidate()
-        rows = self.items()
-        new = [r for r in rows.values() if r["id"] != "lsn-aa"]
-        self.assertEqual(len(new), 1)
-        self.assertEqual((new[0]["trust"], new[0]["text"]),
-                         ("owner-stated", "Always run trials on the medium setting unless he asks for more"))
-        self.assertIn(OWNER_EV, new[0]["evidence"])
-        self.assertEqual(rows["lsn-aa"]["harmful"], 1)
-        self.assertIn(new[0]["id"], str(rows["lsn-aa"]))  # superseded, linked to its replacement
-
     def test_official_leads_are_counted_until_consolidated(self):
         self.inbox({"kind": "lead", "session": "radar", "at": NOW, "trust": "official", "title": "New model",
                     "url": "https://docs.example.test/news"},

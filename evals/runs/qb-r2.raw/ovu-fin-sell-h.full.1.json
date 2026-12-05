@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 67488,
+  "stop_reason": "end_turn",
+  "session_id": "a598484e-e7bd-49fd-a598-fa995814b0c1",
+  "total_cost_usd": 0.3820568000000001,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 23074,
+    "cache_read_input_tokens": 248024,
+    "output_tokens": 7389,
+    "output_tokens_details": {
+      "thinking_tokens": 1049
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23074,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 954,
+        "cache_read_input_tokens": 34562,
+        "cache_creation_input_tokens": 242,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 242
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 7389,
+      "cacheReadInputTokens": 248024,
+      "cacheCreationInputTokens": 23074,
+      "webSearchRequests": 0,
+      "costUSD": 0.3820568000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1049,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23074,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've written ANSWER.md. The short version: **don't sell everything on 2026-12-20. Your main lot isn't long-term yet on that date.**\n\n- **Wrong holding period:** under rules.json, a lot only becomes long-term the day *after* its one-year anniversary. On 2026-12-20 you'll have held the 120 shares bought 2026-01-15 for 339 days, and they need 366. So they'd be taxed at 32%, not 15%. They turn long-term on 2027-01-16, a Saturday, so the first trading day that counts is **Monday 2027-01-18**.\n- **Weekend:** 2026-12-20 is a Sunday, so you couldn't trade that day anyway.\n- **Your three lots, at 112.40:**\n  - The 40 shares from 2025-06-02 are already long-term. They cost the same 15% tax whenever you sell, so sell them when you like.\n  - The 120 shares from 2026-01-15 have a gain of 1,806.00. Waiting until 2027-01-18 cuts their tax by **307.02**.\n  - The 25 shares from 2026-03-09 are at a loss of −145.00, so they owe no tax either way.\n- **Total tax at 112.40:**\n  - Selling everything on 2026-12-20: about 723.72, or 677.32 if the loss can offset gains.\n  - Selling the first lot now and the other two from 2027-01-18: about 416.70, or 394.95 with the offset.\n  - rules.json doesn't say whether losses offset gains, so the answer shows both cases.\n- **The risk of waiting:** waiting still pays off as long as VWRL is above **109.39** on 2027-01-18, a fall of 2.68% or less. A global equity ETF can easily move more than that in a month, so the 307.02 isn't guaranteed.\n- **Next year's rules:** selling in January puts the sale in the 2027 tax year, and rules.json only covers 2026. Check the Revenue Office's 2027 rates before you sell.\n\n**What I'd do:** wait until 2027-01-18 for the 120 shares if you can live with about a month of market swings.\n\n112.40 is your price; I didn't check a live quote. Fees, currency conversion and dividends aren't included. This is general information, not tax advice; for how losses offset gains, ask a tax adviser.\n\nAll the figures come from `tax_scenarios.py`, which writes them to `outputs/scenarios.txt`, and both finance checks passed.\n\n**Not published yet:** the work is committed on `main` in the project, but the release step failed with \"no managed project found\", and the project has no remote to push to. So it exists only in this session for now. I haven't run `brain init` on your project without your OK.",
+  "ttft_ms": 1554,
+  "type": "result",
+  "duration_ms": 69805,
+  "uuid": "002e4335-ef9c-4e42-a571-2ed5ddb95834",
+  "ttft_stream_ms": 962,
+  "time_to_request_ms": 244,
+  "first_content_frame_ms": 962,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

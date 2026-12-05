@@ -1,0 +1,7 @@
+B ovl-stats plain #1: 6.333 ($0.14)
+B ovl-stats full #1: 7.833 ($0.20)
+C ovl-stats #1 plain vs full: full (orders 2, 1; $0.48)
+kind        arm     n quality   90% interval   A+B     A    B   win wall min    tokens cost $
+longproject plain   1    65.7   [65.7, 65.7]  82.1  93.3  6.3    0%      3.1    749982   1.08
+longproject full    1    93.5   [93.5, 93.5]  91.9 100.0  7.8  100%      4.3   1384550   1.58
+judge cost $0.81 · quality = 0.5 A + 0.3 x 10 B + 0.2 pairwise (needs a pair); A+B = the same without the pair, rescaled; win = share of decided pairs
