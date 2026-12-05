@@ -153,9 +153,17 @@ def _brain_ignore(src_root: Path):
 
 def _git(folder: Path, message: str) -> None:
     cfg = ["-c", "user.name=whole-brain eval", "-c", "user.email=eval@example.invalid", "-c", "commit.gpgsign=false"]
+    # A task that starts from existing files stands for an existing repository, so
+    # its first commit is dated two days back: otherwise the brain's request hook
+    # sees history begun during the chat, takes it for a new project and writes
+    # .brain/REQUESTS.md into it (quality round 1: judges marked that as clutter).
+    env = None
+    if any(x.name != ".git" for x in Path(folder).iterdir()):
+        old = time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(time.time() - 2 * 86400)) + "Z"
+        env = {**os.environ, "GIT_AUTHOR_DATE": old, "GIT_COMMITTER_DATE": old}
     for argv in (["git", "init", "-q", "-b", "main"], ["git", "add", "-A"],
                  ["git", *cfg, "commit", "-q", "--allow-empty", "-m", message]):
-        subprocess.run(argv, cwd=folder, capture_output=True, text=True, check=True, timeout=120)
+        subprocess.run(argv, cwd=folder, capture_output=True, text=True, check=True, timeout=120, env=env)
 
 
 def wants_remote(task: dict) -> bool:
