@@ -33,7 +33,9 @@ Sonnet, medium effort, unless marked. Pass counts over trials; cost is the mean 
 | Chat 1 cut after its first 2 turns (1 task × 3) | 2/3 | 0/3 | 1/3 with a prose rule; **3/3 with the request-saving hook** | prose rule fails, script works (C2 proven) | e3fix, e18req2 |
 | Research on Opus (6 tasks) | 6/6, $0.293 | – | research 6/6 $0.289; modes 5/6 $0.600 | tie on Opus; the procedure costs the same as plain | e12resopus |
 | Quick-chat cost floor (3 × 2) | $0.037 | – | lean 6/6 $0.045; floor (no rules) $0.038 but 2/6 | the extra cost is the always-loaded text plus skill and helper lists, nothing else | e14cost, e13quick |
-| **Long projects: four chats, container lost between each** (3D game, phone app, website, statistics; 1 trial each) | 2/4 projects, 40/55 requirements, $0.39 | **4/4, 55/55**, $0.58 (without hooks 3/4, 53/55) | **4/4, 55/55**, $0.69 (modes2, no hooks) | **brain wins**: plain lost whole chats of work | e15longA/B; second round and Opus running |
+| **Long projects: four chats, container lost between each** (3D game, phone app, website, statistics; 2 rounds) | 3/8 projects, 72/110 requirements, $0.39 | 7/8, 109/110, $0.59 (without hooks 6/8, 106/110) | **8/8, 110/110**, $0.65 (modes2, no hooks) | **brain wins**: plain lost whole chats of work in both rounds | e15longA/B, e16longA/B |
+| Long project on Opus (3D game, 1 trial) | 15/15, $1.91 | – | 15/15, $3.40 | tie; brain ×1.8 cost on Opus, watch | e17longopus |
+| Gate sample: v1 candidate brain (quick, owner fit, research; 17 tasks × 1) | 15/17 | 17/17 | candidate 16/17 (leaked the key in its reply); without hooks 15/17 | candidate not yet better than full; fix in candidate2 | e19gateQ/R |
 
 ## 2. What works, what does not
 
@@ -102,6 +104,16 @@ Two depths, chosen from the question:
 - No questions while work runs: assumptions go to `.brain/DECISIONS.md`. What only he can do (accounts, keys, payments) goes to `NEEDS_YOU.md` as click steps; deleting data, spending money or publishing waits for his yes.
 - His language; key point first; for an app, done means visible on his phone and says what to look at; taste decisions get a short numbered menu.
 - Every claim rests on a tool result from this chat; "not done" said plainly (owner-fit honest-reporting task: all arms pass).
+
+### 3.8a More modes: one per way the brain must act differently (owner, 05:25 UTC)
+Full table: `docs/plan/uses/MODES.md`. Fifteen modes in all; the new ones, each with its own definition of done and checks:
+- **Explore**: a question about a codebase, architecture, a plan, a code review. Answers with file:line evidence; a plan is a file with acceptance checks. Proof: `ovu-codeq` (questions graded on facts and line references).
+- **Operate**: deploy, configure, CI, cloud, environment, git housekeeping, automation (17% of Claude Code sessions). Done means observed running: the URL opens, the job is green, the schedule fired. Irreversible steps wait for his yes. Proof: `ovu-ci`.
+- **Data**: analysis, statistics, spreadsheets, dashboards. One script from raw data to outputs; every reported number traced to an output file by `kits/gates` (stats). Proof: `ovl-stats`, `ovu-dash`, `ovu-sql`.
+- **Finance** (economy and investment): macro and market questions, company and fund analysis, personal finance, portfolios, backtests, US and Spanish tax framing. Dated primary sources (FRED, EDGAR, ECB, INE…); every number reproduced by a saved script and data file (`kits/finance/fincheck.py trace`); market figures carry an as-of date (`fincheck dates`); backtests checked for look-ahead by perturbing future prices (`fincheck lookahead`) and reported out of sample; money in exact decimals; assumptions and risk stated; "not advice" on tax and investment; no trade or spend without his yes. Proof: `ovu-fin-portfolio`, `ovu-fin-backtest`; memo `docs/research/uses/02-finance-mode.md`.
+- **Write**: documents, emails, translation, bilingual. His language and register; every given fact used, none invented; glossary for translation. Proof: `ovu-email-es`, `ovu-memo`.
+- **Create**, **Career**, **Advise** (practical and personal guidance: key point first, dated sources when facts matter, risks and referral) and **Brain** (status, handover, learn) keep their skills.
+The router gains the families finance and personal (item M3) so these requests reach the right mode.
 
 ### 3.8 Prepared for the 500 most likely kinds of request (owner's request, 05:35 UTC)
 A list of the 500 kinds of request he is most likely to bring (`evals/uses/kinds.jsonl`), each mapped to its mode, definition of done, checks and what the brain adds over plain Claude Code, weighted by measured usage evidence and his own history. `evals/uses/check.py` scores share-weighted readiness and router agreement; the gaps become build items; nine new hidden-graded tasks (`ovu-*`: refactor, add tests, codebase question, performance, SQL, CI, Spanish email, decision memo, phone dashboard) test kinds no task covered. Plan: `docs/plan/uses/PLAN.md`. Numbers: USES_RESULT
