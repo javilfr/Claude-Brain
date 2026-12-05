@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 47841,
+  "stop_reason": "end_turn",
+  "session_id": "c6910b4f-a085-4649-9c27-13670ca04473",
+  "total_cost_usd": 0.2069628,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 18947,
+    "cache_read_input_tokens": 141737,
+    "output_tokens": 2421,
+    "output_tokens_details": {
+      "thinking_tokens": 133
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18947,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 409,
+        "cache_read_input_tokens": 29937,
+        "cache_creation_input_tokens": 856,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 856
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 4214,
+      "cacheReadInputTokens": 156779,
+      "cacheCreationInputTokens": 38711,
+      "webSearchRequests": 0,
+      "costUSD": 0.1830639,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 178,
+      "cacheCreationEphemeral5mInputTokens": 19764,
+      "cacheCreationEphemeral1hInputTokens": 18947,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 29999,
+      "outputTokens": 1798,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.0238989,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 386,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I found no hallucination rate for Claude Research that Anthropic has published, so `REPORT.md` says that and gives no number.\n\n- **Launch post:** It gives no accuracy figure, only the qualitative claim \"easy-to-check citations\". The anthropic.com address redirects to https://claude.com/blog/research, so that is the URL in the memo.\n- **Engineering post:** https://www.anthropic.com/engineering/multi-agent-research-system names \"factual accuracy\" and \"citation accuracy\" as judging criteria. It publishes no scores for either. Its only mention of hallucination is that human testers found \"hallucinated answers on unusual queries\". It does give a 90.2% gain over a single agent on an internal eval, and about 4× and 15× more tokens than chat for agents and multi-agent systems. None of those are hallucination rates.\n- **Other sources:** I did not read any model cards or system cards, so I can't rule out a figure there. The 3–4% figures from third-party sites aren't from Anthropic and don't measure Research, so I left them out.\n\nConfidence is high for the two pages I read. It is medium for \"nothing published elsewhere\".\n\nThe memo is at `project/REPORT.md`. I haven't committed or pushed it.",
+  "ttft_ms": 2454,
+  "type": "result",
+  "duration_ms": 35236,
+  "uuid": "57125f37-f0c1-4334-8f34-f065a9d44357",
+  "ttft_stream_ms": 1275,
+  "time_to_request_ms": 190,
+  "first_content_frame_ms": 1275,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
