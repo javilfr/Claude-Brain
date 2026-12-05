@@ -26,4 +26,4 @@ The owner stopped the chat at 05:22 UTC to continue in a new lead chat. Everythi
 - At most 4 helpers at once; verify each helper's acceptance command yourself before committing.
 - `memory/`, `owner/`, `stats/`, `playbooks/` change only through `brain learn`.
 - Never run `evals/mutate.py` in the live checkout. Never skip a test to get green.
-- The hourly heartbeat scheduled task (trig_01X2QU32tNK8zVPBkm7xMWsq) fires into the old chat; the new lead should delete it with delete_trigger and create its own if wanted.
+- The hourly heartbeat scheduled task of the old chat was deleted at handover; create a new one if wanted.
