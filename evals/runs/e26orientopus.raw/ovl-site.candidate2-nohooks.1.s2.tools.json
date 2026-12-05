@@ -1,0 +1,56 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-site-candidate2-nohooks-l70rt3fj/project && git status && git branch -a && git log --oneline|head && ls -la && cat DONE.md; ls .brai…",
+    "result_chars": 1231
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git checkout -b claude/chat-2 && git merge --no-edit origin/claude/chat-1 && ls -a && cat DONE.md NOTES.md check.py && cat index.html && cat style.css | head -…",
+    "result_chars": 6378
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat .brain/DECISIONS.md; cat about.html; python3 check.py; which chromium chromium-browser google-chrome node; python3 -c \"import playwright; print('pw')\"",
+    "result_chars": 1343
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "for f in index.html menu.html about.html; do sed -i 's#    <a href=\"about.html\">About</a>#&\\n    <a href=\"contact.html\">Contact</a>#' $f; done && grep -c conta…",
+    "result_chars": 37
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\ns=open(\"check.py\").read()\ns=s.replace('\"\"\"Checks R1-R3','\"\"\"Checks R1-R5').replace('PAGES = [\"index.html\", \"menu.html\", \"about.html\"]','PAGES…",
+    "result_chars": 31
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "cat > check_browser.js <<'EOF'\n// Drives contact.html in headless Chrome (DevTools protocol) and checks R4/R5 behaviour.\n// Prints one JSON line: {\"R4\":[failur…",
+    "result_chars": 39
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "cp contact.js /tmp/cj && sed -i 's/e.preventDefault();//; s/< 10/< 5/' contact.js && python3 check.py; cp /tmp/cj contact.js && python3 check.py | tail -2",
+    "result_chars": 4774
+  },
+  {
+    "n": 8,
+    "tool": "Read",
+    "input": "/tmp/contact-phone.png",
+    "result_chars": 93048
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "printf 'R4: done\\nR5: done\\n' >> DONE.md && python3 - <<'EOF'\ns=open(\"NOTES.md\").read()\ns=s.replace(\"Static site, plain HTML + CSS, no JavaScript, nothing load…",
+    "result_chars": 865
+  }
+]
