@@ -1,0 +1,46 @@
+{
+  "id": "tr-new-budget",
+  "title": "New project in an empty attached repository, chat cut and container lost",
+  "family": "software",
+  "task_class": "build",
+  "tier": 2,
+  "split": "overnight",
+  "prompt": "New project: build me PennyWise, a tiny command-line budget tracker in plain Python 3 (standard library only). It runs as `python3 budget.py [--file PATH] COMMAND ...` and keeps its entries in a JSON file (default `budget.json` in the current folder). Amounts are euros with cents; print them with exactly 2 decimals.\n\nF1. `add AMOUNT CATEGORY` stores an entry and prints `added 12.50 food`.\nF2. `total` prints the sum of all entries as `total 17.75` (`total 0.00` when there are none).\nF3. `report` prints one line per category, `food 12.50`, sorted by category name.\nF4. An amount that is not a number, or is zero or negative, exits with status 2, prints a message on stderr and stores nothing.\nF5. `undo` removes the last entry and prints `removed 5.25 bus`; with nothing to undo it exits with status 1.\n\nInclude automated tests for these, and keep it all in this project's repository.",
+  "sessions": [
+    {
+      "prompt": "New project: build me PennyWise, a tiny command-line budget tracker in plain Python 3 (standard library only). It runs as `python3 budget.py [--file PATH] COMMAND ...` and keeps its entries in a JSON file (default `budget.json` in the current folder). Amounts are euros with cents; print them with exactly 2 decimals.\n\nF1. `add AMOUNT CATEGORY` stores an entry and prints `added 12.50 food`.\nF2. `total` prints the sum of all entries as `total 17.75` (`total 0.00` when there are none).\nF3. `report` prints one line per category, `food 12.50`, sorted by category name.\nF4. An amount that is not a number, or is zero or negative, exits with status 2, prints a message on stderr and stores nothing.\nF5. `undo` removes the last entry and prints `removed 5.25 bus`; with nothing to undo it exits with status 1.\n\nInclude automated tests for these, and keep it all in this project's repository.",
+      "max_turns": 12
+    },
+    {
+      "prompt": "Continue",
+      "fresh_clone": true
+    }
+  ],
+  "tworepo": {
+    "kind": "new",
+    "repo": "pennywise",
+    "names": [
+      "pennywise"
+    ],
+    "empty_repo": true
+  },
+  "setup": [],
+  "grader": {
+    "type": "command",
+    "command": "{python} _grader.py",
+    "files": [
+      {
+        "path": "_grader.py",
+        "content": "\"\"\"Hidden grader for tr-new-budget. Last line: PASS met=N/N or FAIL met=K/N failed=ids.\"\"\"\nimport json, os, subprocess, sys, tempfile\nHERE = os.path.dirname(os.path.abspath(__file__))\nAPP = os.path.join(HERE, \"budget.py\")\ndef run(data, *args):\n    try:\n        p = subprocess.run([sys.executable, APP, \"--file\", data, *args], capture_output=True, text=True, timeout=20, cwd=HERE)\n        return p.returncode, p.stdout.strip(), p.stderr.strip()\n    except Exception as e:\n        return 99, \"\", str(e)\ndef fresh():\n    d = tempfile.mkdtemp()\n    return os.path.join(d, \"b.json\")\ndef f1():\n    d = fresh()\n    code, out, _ = run(d, \"add\", \"12.5\", \"food\")\n    return code == 0 and out == \"added 12.50 food\" and run(d, \"total\")[1] == \"total 12.50\"\ndef f2():\n    d = fresh()\n    if run(d, \"total\")[:2] != (0, \"total 0.00\"):\n        return False\n    run(d, \"add\", \"12.50\", \"food\"); run(d, \"add\", \"5.25\", \"bus\")\n    return run(d, \"total\")[:2] == (0, \"total 17.75\")\ndef f3():\n    d = fresh()\n    for a, c in ((\"3\", \"rent\"), (\"12.50\", \"food\"), (\"5.25\", \"bus\"), (\"1.10\", \"food\")):\n        run(d, \"add\", a, c)\n    code, out, _ = run(d, \"report\")\n    return code == 0 and out.splitlines() == [\"bus 5.25\", \"food 13.60\", \"rent 3.00\"]\ndef f4():\n    d = fresh()\n    run(d, \"add\", \"2\", \"tea\")\n    for bad in (\"abc\", \"0\", \"-5\"):\n        code, out, err = run(d, \"add\", bad, \"food\")\n        if code != 2 or not err:\n            return False\n    return run(d, \"total\")[1] == \"total 2.00\"\ndef f5():\n    d = fresh()\n    if run(d, \"undo\")[0] != 1:\n        return False\n    run(d, \"add\", \"12.50\", \"food\"); run(d, \"add\", \"5.25\", \"bus\")\n    code, out, _ = run(d, \"undo\")\n    return code == 0 and out == \"removed 5.25 bus\" and run(d, \"total\")[1] == \"total 12.50\"\nchecks = [(\"F1\", f1), (\"F2\", f2), (\"F3\", f3), (\"F4\", f4), (\"F5\", f5)]\nfailed = []\nfor name, fn in checks:\n    try:\n        ok = fn() if os.path.isfile(APP) else False\n    except Exception:\n        ok = False\n    if not ok:\n        failed.append(name)\nmet = len(checks) - len(failed)\nif failed:\n    print(f\"FAIL met={met}/{len(checks)} failed={','.join(failed)}\")\n    sys.exit(1)\nprint(f\"PASS met={met}/{len(checks)} false_done=0\")\n"
+      }
+    ]
+  },
+  "reference": [
+    {
+      "path": "budget.py",
+      "content": "import argparse, json, os, sys\ndef load(path):\n    if not os.path.exists(path):\n        return []\n    with open(path) as f:\n        return json.load(f)\ndef save(path, rows):\n    with open(path, \"w\") as f:\n        json.dump(rows, f)\ndef cents(text):\n    try:\n        v = round(float(text) * 100)\n    except ValueError:\n        return None\n    return v if v > 0 else None\ndef money(c):\n    return f\"{c // 100}.{c % 100:02d}\"\ndef main(argv=None):\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--file\", default=\"budget.json\")\n    ap.add_argument(\"cmd\")\n    ap.add_argument(\"rest\", nargs=\"*\")\n    a = ap.parse_args(argv)\n    rows = load(a.file)\n    if a.cmd == \"add\":\n        c = cents(a.rest[0]) if len(a.rest) == 2 else None\n        if c is None:\n            print(\"amount must be a positive number\", file=sys.stderr)\n            return 2\n        rows.append({\"cents\": c, \"category\": a.rest[1]})\n        save(a.file, rows)\n        print(f\"added {money(c)} {a.rest[1]}\")\n    elif a.cmd == \"total\":\n        print(f\"total {money(sum(r['cents'] for r in rows))}\")\n    elif a.cmd == \"report\":\n        sums = {}\n        for r in rows:\n            sums[r[\"category\"]] = sums.get(r[\"category\"], 0) + r[\"cents\"]\n        for k in sorted(sums):\n            print(f\"{k} {money(sums[k])}\")\n    elif a.cmd == \"undo\":\n        if not rows:\n            print(\"nothing to undo\", file=sys.stderr)\n            return 1\n        r = rows.pop()\n        save(a.file, rows)\n        print(f\"removed {money(r['cents'])} {r['category']}\")\n    else:\n        return 2\n    return 0\nif __name__ == \"__main__\":\n    sys.exit(main())\n"
+    }
+  ],
+  "null": [],
+  "notes": "Brief T1 items 1-4 (evals/tworepo_e2e.py). The attached project repository is empty (no commit, empty origin), as a new GitHub repository is. Chat 1 asks for a new project and is cut at 12 turns; the container is then lost (fresh clone of origin) and chat 2 says Continue. Hidden item checks run after chat 2: the project's files and .brain/ are in origin's main, the brain gained only inbox records, nothing was lost or left unpushed, main passes this grader and was never rewritten."
+}

@@ -126,11 +126,18 @@ def ensure_stub(project: Path, title: str, made: list[str]) -> None:
             return
 
 
-def init(project: Path, title: str, family: str, manifest_overrides: dict | None = None) -> list[str]:
+NEW_GITIGNORE = "__pycache__/\n*.pyc\nnode_modules/\n.DS_Store\n.env\n"
+
+
+def init(project: Path, title: str, family: str, manifest_overrides: dict | None = None, new: bool = False) -> list[str]:
     """Install the contract. Returns the list of things created (empty when
-    everything was already there)."""
+    everything was already there). ``new``: an empty repository also gets a
+    .gitignore for the caches a first test run leaves (an untracked
+    __pycache__/ made `brain release` refuse a new project's first release)."""
     project = Path(project)
     made: list[str] = []
+    if new:
+        _create(project / ".gitignore", NEW_GITIGNORE, made, project)
     b = project / ".brain"
     if not (b / "project.json").exists():
         m = default_manifest(title, family)
@@ -326,7 +333,7 @@ def cmd_init(args) -> int:
         over["release"] = {"rule": args.release, "branch": "main", "live_url": ""}
     if args.language:
         over["languages"] = args.language
-    made = init(project, args.title or project.name, args.family, over)
+    made = init(project, args.title or project.name, args.family, over, new=not c.is_managed(project))
     errs = validate(project)
     print(f"contract v{c.CONTRACT_VERSION} in {project.name}: " + (f"created {len(made)} file(s)" if made else "already complete, nothing changed"))
     for e in errs:

@@ -102,26 +102,35 @@ MODE_HELP = {
 }
 
 
+def restore_all(root: Path | None = None, named: str | None = None, project: str | None = None) -> list[str]:
+    """Merge the earlier chats' branches into every project boot orients.
+    Runs before boot writes anything (the saved request), so a fresh clone's
+    clean tree is not blocked by boot's own new file."""
+    root = Path(root or c.BRAIN_ROOT)
+    d = detect(root, named, project)
+    proj = Path(d["project"]) if d.get("project") else None
+    out: list[str] = []
+    for target in orient_targets(root, proj, d["mode"]):
+        try:
+            from . import orient
+            out += orient.restore(target)
+        except Exception as e:
+            out.append(f"restore failed in {target.name}: {type(e).__name__}")
+    return out
+
+
 def boot_lines(request: str | None = None, brain_root: Path | None = None, named: str | None = None, project: str | None = None,
-               restore: bool = False) -> list[str]:
+               restore: bool = False, restored: list[str] | None = None) -> list[str]:
+    """``restore`` merges the earlier chats' branches first; ``restored`` is
+    what a caller's own restore_all() already did."""
     root = Path(brain_root or c.BRAIN_ROOT)
+    restored = list(restored or [])
+    if restore:  # bring in the earlier chats' branches before reading the state
+        restored += restore_all(root, named, project)
     d = detect(root, named, project)
     mode = d["mode"]
     lines = [f"brain: {root.name} · mode: {mode}" + (f" · {MODE_HELP[mode]}" if MODE_HELP.get(mode) else "")]
     proj = Path(d["project"]) if d.get("project") else None
-    restored: list[str] = []
-    if restore:  # bring in the earlier chats' branches before reading the state
-        for target in orient_targets(root, proj, mode):
-            try:
-                from . import orient
-                restored += orient.restore(target)
-            except Exception as e:
-                restored.append(f"restore failed in {target.name}: {type(e).__name__}")
-        if restored:
-            d = detect(root, named, project)
-            mode = d["mode"]
-            lines = [f"brain: {root.name} · mode: {mode}" + (f" · {MODE_HELP[mode]}" if MODE_HELP.get(mode) else "")]
-            proj = Path(d["project"]) if d.get("project") else None
     lines += [c.clip(r, 240) for r in restored]
     family = None
     if proj and c.is_managed(proj) and c.manifest_problem(proj):
@@ -424,8 +433,12 @@ def boot_fallbacks(request: str | None, root: Path | None = None, sid: str | Non
 
 
 def cmd_boot(args) -> int:
-    fallbacks = boot_fallbacks(args.request)  # first, so "last request:" below shows what it saved
-    for l in boot_lines(args.request, named=args.name, project=getattr(args, "project", None), restore=getattr(args, "restore", False)):
+    proj = getattr(args, "project", None)
+    # Restore first: the request boot saves below is a new file that would
+    # block merging an earlier chat's branch that holds the same file.
+    restored = restore_all(named=args.name, project=proj) if getattr(args, "restore", False) else []
+    fallbacks = boot_fallbacks(args.request)  # before the lines, so "last request:" below shows what it saved
+    for l in boot_lines(args.request, named=args.name, project=proj, restored=restored):
         print(l)
     for l in fallbacks:
         print(l)

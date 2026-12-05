@@ -329,6 +329,13 @@ def wip_snapshots(project: Path, fetch: bool = True) -> list[str]:
         if git(project, "merge-base", "--is-ancestor", name, "HEAD") or subprocess.run(
                 ["git", "-C", str(project), "merge-base", "--is-ancestor", name, "HEAD"], capture_output=True).returncode == 0:
             continue
+        if head_tree:
+            # Only bookkeeping the snapshot adds or changes (the request boot
+            # saved before the work began) is not unsaved work: pointing a
+            # chat at it invites `git checkout <ref> -- .` over newer files.
+            extra = git(project, "diff", "--name-only", "--diff-filter=AM", "HEAD", name).splitlines()
+            if all(is_bookkeeping(x) for x in extra if x.strip()):
+                continue
         out.append(f"{name} ({when[:16]})")
     return out[:3]
 
@@ -344,7 +351,8 @@ def chat_branches(project: Path, fetch: bool = True) -> list[str]:
             subprocess.run(["git", "-C", str(project), "fetch", "-q", "origin"], capture_output=True, timeout=20)
         except (OSError, subprocess.SubprocessError):
             pass
-    current = git(project, "rev-parse", "--abbrev-ref", "HEAD")
+    born = bool(git(project, "rev-parse", "--verify", "--quiet", "HEAD"))
+    current = git(project, "rev-parse", "--abbrev-ref", "HEAD") if born else git(project, "symbolic-ref", "--short", "HEAD")
     refs = git(project, "for-each-ref", "--sort=-committerdate",
                "--format=%(refname:short) %(committerdate:iso-strict)", "refs/remotes/origin/").splitlines()
     out = []
@@ -353,7 +361,9 @@ def chat_branches(project: Path, fetch: bool = True) -> list[str]:
         short = name.split("/", 1)[-1] if "/" in name else name
         if short in ("HEAD", current) or name.endswith("/HEAD") or short.startswith(WIP_PREFIX) or name == "origin":
             continue
-        ahead = git(project, "rev-list", "--count", f"HEAD..{name}")
+        # An unborn branch (a fresh clone of a new repository whose main does
+        # not exist yet) lacks every commit of the earlier chats' branches.
+        ahead = git(project, "rev-list", "--count", f"HEAD..{name}" if born else name)
         if not ahead or ahead == "0":
             continue
         out.append(f"{name} ({when[:16]}, {ahead} commit(s) not in {current or 'HEAD'})")
