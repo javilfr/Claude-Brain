@@ -51,6 +51,7 @@ SKELETON = {
     "calib": {"c": {}, "f": {}, "g": {}},
     "drift": {}, "alarms": [], "promotions": [],
     "credit": {}, "baseline": {}, "pending": {}, "corrections": 0,
+    "variants": {},
     "gates": {}, "reviews": [], "owner": {"cls": {}, "arm": {}}, "classes": {},
     "sizing": {"counts": {}, "tot": {}, "vocab": {}, "strong": 0,
                "shadow": {"n": 0, "hint_right": 0, "rule_right": 0}},
@@ -881,6 +882,34 @@ def _fold_outcome(st: dict, cfg: dict, rid: str, r: dict) -> None:
     _sizing_learn(st, cfg, r, strong=bool(r.get("escalated")))
 
 
+VARIANT_FIELDS = ("passed", "n", "tokens", "cost", "false_done", "turns")
+
+
+def _fold_trial(st: dict, r: dict) -> None:
+    """A paired experiment trial (evals/run_whole.py): which brain variant
+    (plain, core, full, or a named variant such as a mode) did how well on
+    which kind of work. Kept per task class and per family, as plain sums, so
+    the report can say which variant wins where, with its n."""
+    cell_keys = [f"c:{r['task_class']}", f"f:{r.get('family') or str(r['task_class']).split('.')[0]}", "g:all"]
+    for key in cell_keys:
+        arms = st["variants"].setdefault(key, {})
+        v = arms.setdefault(str(r["arm"]), [0, 0, 0, 0.0, 0, 0])
+        v[0] += int(bool(r["passed"]))
+        v[1] += 1
+        v[2] += int(r.get("tokens") or 0)
+        v[3] = round(v[3] + float(r.get("cost") or 0.0), 6)
+        v[4] += int(r.get("false_done") or 0)
+        v[5] += int(r.get("turns") or 0)
+
+
+def variant_table(state: dict, key: str = "g:all") -> list[tuple]:
+    """(arm, passed, n, mean tokens, mean cost, false done) for one cell,
+    best first: higher pass rate, then fewer false 'done' claims, then cheaper."""
+    arms = _ensure(state or {})["variants"].get(key, {})
+    rows = [(a, v[0], v[1], v[2] / v[1], v[3] / v[1], v[4]) for a, v in arms.items() if v[1]]
+    return sorted(rows, key=lambda t: (-t[1] / t[2], t[5], t[3], t[0]))
+
+
 def _fold_one(st: dict, cfg: dict, rid: str, r: dict) -> None:
     kind = r.get("kind")
     if kind == "outcome":
@@ -918,6 +947,8 @@ def _fold_one(st: dict, cfg: dict, rid: str, r: dict) -> None:
         vals = [r.get("found_a"), r.get("found_b"), r.get("both")]
         if all(isinstance(v, int) and not isinstance(v, bool) and v >= 0 for v in vals) and vals[2] <= min(vals[:2]):
             st["reviews"] = (st["reviews"] + [vals])[-cfg["state"]["review_cap"]:]
+    elif kind == "trial":
+        _fold_trial(st, r)
     elif kind == "hire":
         from . import hr  # a settled HR contract: template record and wage accuracy
         hr.fold_hire(st, cfg, r)
@@ -1046,6 +1077,19 @@ def report(state: dict, cfg: dict) -> list[str]:
             lines.append(f"Estimates: {cls} tasks took {math.exp(cell['mu']):.2f}x the estimated tokens (typical, n={n}).")
         else:
             lines.append(f"Estimates: not calibrated yet (largest class n={n}; needs {cfg['calibration']['min_n']}).")
+    if st["variants"].get("g:all"):
+        rows = variant_table(st)
+        total = sum(t[2] for t in rows)
+        lines.append(f"Experiments: {total} paired trials; overall " + "; ".join(
+            f"{a} passed {p}/{n} at {tok / 1000:.0f}k tokens" for a, p, n, tok, _cost, _fd in rows[:5]) + ".")
+        fams = sorted(k for k in st["variants"] if k.startswith("f:"))
+        best = []
+        for k in fams:
+            t = variant_table(st, k)
+            if t and t[0][2] >= 3:
+                best.append(f"{k[2:]}: {t[0][0]} ({t[0][1]}/{t[0][2]})")
+        if best:
+            lines.append("Best variant by kind of work (pass rate, then false 'done' claims, then tokens): " + "; ".join(best) + ".")
     open_alarms = alarms(st, cfg)
     charted = sum(1 for ch in st["drift"].values() if len(ch["ref"]) >= cfg["drift"]["ref_n"] or ch["k"])
     lines += open_alarms or [f"Drift: no open alarm ({charted} classes charted; {len(st['alarms'])} alarms ever)."]

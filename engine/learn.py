@@ -44,8 +44,8 @@ from .guard import zone_of
 
 OPS = ("ADD", "INC_HELPFUL", "INC_HARMFUL", "EDIT_TEXT", "SET_STATUS", "MOVE_SCOPE", "SET_FIELD", "LINK", "SUPERSEDE",
        "APPEND_STAT", "ML_FOLD", "MARK_INBOX")
-KINDS = ("ledger", "outcome", "used", "note", "review", "correction", "lead", "hire")
-FOLD_KINDS = ("outcome", "used", "review", "correction", "hire")   # inbox records mlearn learns from
+KINDS = ("ledger", "outcome", "used", "note", "review", "correction", "lead", "hire", "trial")
+FOLD_KINDS = ("outcome", "used", "review", "correction", "hire", "trial")   # inbox records mlearn learns from
 # ML_FOLD also carries "promotion" records the consolidation itself makes, so
 # a drift alarm can name the item promoted just before a shift.
 ML_KINDS = FOLD_KINDS + ("promotion",)
@@ -195,6 +195,8 @@ def record_key(rec: dict) -> str:
         return f"{rec.get('task_class', '')}|{rec.get('round', '')}"
     if kind == "lead":
         return str(rec.get("url", ""))
+    if kind == "trial":
+        return f"{rec.get('run', '')}|{rec.get('task', '')}|{rec.get('arm', '')}|{rec.get('trial', '')}"
     return ""
 
 
@@ -1147,6 +1149,9 @@ def _record_problem(rec: dict) -> str:
     kind = rec.get("kind")
     if kind == "outcome" and (not rec.get("task_class") or not isinstance(rec.get("passed"), bool)):
         return "outcome needs task_class and passed (true or false)"
+    if kind == "trial" and (not rec.get("task") or not rec.get("arm") or not rec.get("task_class")
+                            or not isinstance(rec.get("passed"), bool)):
+        return "trial needs task, arm, task_class and passed (true or false)"
     if kind == "used" and (not isinstance(rec.get("item"), str) or not isinstance(rec.get("followed"), bool)):
         return "used needs item and followed (true or false)"
     if kind == "correction":

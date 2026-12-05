@@ -287,6 +287,80 @@ def import_log(project: Path, brain_root: Path | None = None, task_class: str = 
 
 
 # ---------------------------------------------------------------- cli
+# ---------------------------------------------------------------- import-trials
+def trial_records(rows: list[dict], tasks: dict, run: str, current_arms=("full",)) -> list[dict]:
+    """Learning records from paired experiment trials (evals/run_whole.py rows).
+
+    Every graded trial becomes a ``trial`` record (which brain variant did how
+    well on which kind of work). Trials of the current brain (``current_arms``)
+    also become ``outcome`` records, so the model and effort router learns from
+    designed comparisons instead of waiting for organic work that never varies
+    the model. Infrastructure errors are skipped, never counted as failures."""
+    out = []
+    for r in rows:
+        if r.get("infra_error") or r.get("passed") is None:
+            continue
+        t = tasks.get(str(r.get("task")), {})
+        cls = str(t.get("task_class") or "")
+        fam = str(t.get("family") or "")
+        if cls and "." not in cls:
+            cls = f"{fam}.{cls}" if fam else cls
+        cls = cls or f"{fam or 'software'}.general"
+        sid = f"trial-{run}"
+        at = str(r.get("at") or c.now_iso())[:19].rstrip("Z") + "Z"
+        base = {"session": sid, "at": at,
+                "task_class": cls, "family": fam or cls.split(".")[0], "passed": bool(r["passed"])}
+        trial = dict(base, kind="trial", task=str(r["task"]), arm=str(r["arm"]), trial=int(r.get("trial") or 1),
+                     model=str(r.get("model") or ""), effort=str(r.get("effort") or ""), tokens=r.get("tokens"),
+                     cost=r.get("cost_usd"), turns=r.get("turns"), false_done=r.get("false_done"), run=run,
+                     evidence=[f"run:{run}:{r['task']}:{r['arm']}:{r.get('trial')}"])
+        out.append(learn.with_id(trial))
+        if str(r["arm"]) in current_arms and r.get("model") and r.get("effort") in EFFORTS:
+            oc = dict(base, kind="outcome", tier=int(t.get("tier") or 2), risk="standard", model=str(r["model"]),
+                      effort=str(r["effort"]), has_check=True, first_pass=bool(r["passed"]), rework=0,
+                      item=item_hash(f"{run}:{r['task']}:{r.get('trial')}", None), recorded_by="trial",
+                      source=["gate-log"], explored=False, propensity=1.0, tokens=r.get("tokens"),
+                      cost=round(float(r.get("cost_usd") or 0.0), 6),
+                      evidence=[f"trial:{run}:{r['task']}:{r.get('trial')}"])
+            out.append(learn.with_id(oc))
+    return out
+
+
+def import_trials(paths: list[Path], brain_root: Path | None = None, dry_run: bool = False) -> dict:
+    root = Path(brain_root or c.BRAIN_ROOT)
+    tasks = {}
+    for f in sorted((root / "evals" / "tasks").glob("*.json")):
+        t = c.read_json(f)  # only class, family and tier are read: no full validation needed
+        if isinstance(t, dict) and t.get("id"):
+            tasks[str(t["id"])] = t
+    recs, counts = [], {"added": 0, "replaced": 0, "kept": 0}
+    for p in paths:
+        rows = c.read_jsonl(Path(p))
+        recs += trial_records(rows, tasks, Path(p).stem)
+    if not dry_run:
+        for rec in recs:
+            status, _ = record(rec, root)
+            counts[status] = counts.get(status, 0) + 1
+    return {"records": recs, **counts}
+
+
+def cmd_import_trials(args) -> int:
+    root = Path(getattr(args, "brain_root", None) or c.BRAIN_ROOT)
+    paths = [Path(p) for p in args.files]
+    missing = [str(p) for p in paths if not p.is_file()]
+    if missing:
+        print("no such run file: " + ", ".join(missing))
+        return 1
+    r = import_trials(paths, root, args.dry_run)
+    kinds = {}
+    for rec in r["records"]:
+        kinds[rec["kind"]] = kinds.get(rec["kind"], 0) + 1
+    verb = "would record" if args.dry_run else "recorded"
+    print(f"import-trials: {verb} " + ", ".join(f"{n} {k} record(s)" for k, n in sorted(kinds.items()))
+          + ("" if args.dry_run else f" ({r['added']} new, {r['replaced']} replaced, {r['kept']} already consolidated)"))
+    return 0
+
+
 def _project(args, root: Path) -> Path | None:
     proj = c.resolve_project(getattr(args, "project", None), root)
     return proj if proj is not None and c.is_managed(proj) else None
@@ -394,3 +468,8 @@ def add_parsers(s) -> None:
     i.add_argument("--dry-run", action="store_true")
     c.add_project_arg(i)
     i.set_defaults(func=cmd_import_log)
+
+    t = s.add_parser("import-trials", help="learning records from paired experiment trials (evals/runs/*.jsonl)")
+    t.add_argument("files", nargs="+")
+    t.add_argument("--dry-run", action="store_true")
+    t.set_defaults(func=cmd_import_trials)
