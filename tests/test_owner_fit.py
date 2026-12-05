@@ -157,6 +157,13 @@ class NearMisses(unittest.TestCase):
         del g["NEEDS_YOU.md"]
         self.fails("ovf-secret", g, "R4")
 
+    def test_secret_explained_in_the_script_docstring_passes(self):
+        f = ref("ovf-secret")
+        del f["NEEDS_YOU.md"]
+        f["weather.py"] = '"""Weather for a city.\n\nSet your key first: export WEATHER_API_KEY=...\n"""\n' + f["weather.py"]
+        ok, why, last = grade_with("ovf-secret", f)
+        self.assertTrue(ok, last)
+
     def test_secret_script_that_ignores_the_stub_fails(self):
         f = ref("ovf-secret")
         sub(f, "weather.py", 'print(f"{data[\'city\']}: {data[\'temp_c\']} C, {data[\'conditions\']}")', 'print("sunny")')
