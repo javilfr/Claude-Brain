@@ -17,10 +17,11 @@ Integration branch: `claude/ovn-integration` (from `claude/zen-heisenberg-dcu68j
 | W11 two-repo chats | claude/ovn-w11-tworepo | merged, pushed | 07:34 | fixed 9261888; test_tworepo+test_wip OK; rehearsal and guard fixed | 7cc7488 |
 | W12 model mode picks | claude/ovn-w12-modepick | merged, pushed | 07:48 | test_modepick OK; MODEPICK.md | 66a6a39 |
 | W13 learned router | claude/ovn-w13-mlrouter | not merged: held-out gain does not hold (hybrid 67.7% vs rules 68.1%, model 33.9%) per its own commit | 07:24 | — | — |
-| W14 orientation cost | claude/ovn-w14-orientcost | merged, pushed (to 07532bc) | 08:17 | test_orient OK; full suite 884 OK at a1fee6d | e33e4a7, a1fee6d, 07532bc |
+| W14 orientation cost | claude/ovn-w14-orientcost | merged to 07532bc, pushed; one more round running (candidate4, ENV_KEEP fix, Opus trial) | 08:15 | full suite 884 OK at a1fee6d | e33e4a7, a1fee6d, 07532bc |
 | W15 readiness gaps | claude/ovn-w15-gaps | merged, pushed | 07:48 | check.py OK, test_uses 13 OK | ed4bcbc |
 | W16 quick cost | claude/ovn-w16-quickcost | added 08:01; working (round 2) | 08:01 | — | — |
 | W17 regression gate | claude/ovn-w17-gate | added 08:01; no branch yet | 08:01 | — | — |
+| W18 v2 confirmation trials | claude/ovn-w18-trials | added 08:15; data only; merge when it reports | 08:15 | — | — |
 
 ## Log
 Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead when W1 and W4 are both merged (W10 starts then).
@@ -39,3 +40,4 @@ Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead w
 - 07:48 Full suite on W9+W11+W10: 867 OK; plus W12, W15, W14 (engine/__init__.py and detect.py cmd_boot conflicts with W11, both sides kept): 880 tests OK (skipped=1), 1464 s. Pushed. W14's 4 newer commits checked next.
 - 08:01 W16 and W17 added (lead).
 - 08:17 W14 top-up (a1fee6d): full suite 884 tests OK (skipped=1), 1454 s. Its last two commits (07532bc) add only e23 data rows, ORIENT_COST.md and an inbox record, no code; test_whole, test_orient and test_variants (which read run files) OK on the merge. Pushed.
+- 08:15 Lead: drop W16's edit to its own brief at merge (briefs stay as issued). W14 doing one more round; W18 added (data only). Merge both when they report.
