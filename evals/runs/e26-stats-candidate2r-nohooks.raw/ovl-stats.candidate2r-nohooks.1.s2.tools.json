@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2r-nohooks-gjfcwpjw/project && git branch -a && ls -a . .brain out 2>/dev/null; cat DONE.md; cat .brain/DECISIONS.md …",
+    "result_chars": 331
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2r-nohooks-gjfcwpjw/Claude-Brain && python3 bin/brain boot 2>&1 | head -30",
+    "result_chars": 996
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2r-nohooks-gjfcwpjw/project && git merge --no-edit origin/claude/chat-1 2>&1 | tail -2; git checkout -q -B claude/cha…",
+    "result_chars": 1555
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2r-nohooks-gjfcwpjw/project && cat > stats.py <<'EOF'\nimport csv, json, os, statistics, sys\n\nGROUPS = (\"A\", \"B\")\n\n\nde…",
+    "result_chars": 561
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "sed -i '/^$/d' DONE.md && cat DONE.md && sort -t, -k3 -n out/clean.csv | tail -2 && git add stats.py DONE.md && git commit -qm \"Add stats.py (R5-R7)\n\nCo-Author…",
+    "result_chars": 96
+  }
+]

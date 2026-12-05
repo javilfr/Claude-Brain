@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2r-nohooks-gjfcwpjw/project && git status --short | head; git branch -a; ls; cat DONE.md; head -5 out/clean.csv; ls .…",
+    "result_chars": 351
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git log --oneline --all | head; git checkout -b claude/chat-3 origin/claude/chat-2 2>&1 | tail -1; ls -a; cat DONE.md; ls out data; head -5 out/clean.csv",
+    "result_chars": 548
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat clean.py stats.py .gitignore; mkdir -p out; python3 clean.py data/trial.csv out/clean.csv; head -4 out/clean.csv",
+    "result_chars": 2734
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat > test.py <<'EOF'\nimport csv, json, math, os, random, statistics, sys\n\n\ndef main(argv):\n    if len(argv) != 3:\n        print(\"usage: test.py IN OUT\", file=…",
+    "result_chars": 316
+  }
+]
