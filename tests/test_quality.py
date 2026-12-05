@@ -263,6 +263,60 @@ class ValidateTest(Base):
         self.assertGreaterEqual(added, 1500)
 
 
+class JudgeRunTest(Base):
+    def test_kind_of(self):
+        for tid, fam, kind in (("ovh-vis-pwa", "software", "app"), ("ovu-refactor", "software", "code"),
+                               ("ov-research-unanswerable", "knowledge", "research"), ("ovu-memo", "knowledge", "document"),
+                               ("ovu-email-es", "language", "document"), ("ovu-fin-macro-h", "data", "finance"),
+                               ("ovl-stats", "data", "longproject"), ("ovu-dash", "software", "app")):
+            self.assertEqual(Q.kind_of(tid, fam), kind, tid)
+
+    def test_generic_rubric_has_six_criteria(self):
+        crit = Q.task_rubric({"id": "x", "kind": "code", "dir": None})
+        self.assertEqual(len(crit), 6)
+        self.assertIn("tests", crit[-1]["text"])
+
+    def test_judge_saved_outputs(self):
+        import tarfile
+        root = self.tmp / "root"
+        c.write_text(root / "evals" / "tasks" / "ovu-memo.json",
+                     json.dumps({"id": "ovu-memo", "family": "knowledge", "prompt": "Write a memo.\n\nHow it is checked: secret"}))
+        runs = self.tmp / "runs"
+        rows = []
+        for arm, body in (("plain", "short memo"), ("full", "memo because of X")):
+            proj = self.tmp / arm / "project"
+            c.write_text(proj / "MEMO.md", body)
+            (runs / "r.out").mkdir(parents=True, exist_ok=True)
+            with tarfile.open(runs / "r.out" / f"ovu-memo.{arm}.1.tar.gz", "w:gz") as tf:
+                tf.add(str(proj), arcname="project")
+            rows.append({"task": "ovu-memo", "arm": arm, "trial": 1, "passed": 1, "req_met": 3 if arm == "full" else 2,
+                         "req_total": 4, "minutes": 2.0, "wall_s": 150, "tokens": 1000, "cost_usd": 0.5,
+                         "infra_error": False})
+        rows.append({"task": "ovu-memo", "arm": "full", "trial": 2, "passed": 0, "infra_error": True})
+        c.write_jsonl(runs / "r.jsonl", rows)
+
+        def prefer_detail(p):
+            one, two = p.split("OUTPUT 1:")[1].split("OUTPUT 2:")
+            return "1" if "because of X" in one else "2" if "because of X" in two else "tie"
+        judge = FakeJudge(b_score=lambda p, i: 8 if "because of X" in p else 5, c_fn=prefer_detail)
+        q = Q.judge_run(runs / "r.jsonl", n=2, ask=judge, root=root, log=lambda *_: None)
+        self.assertEqual(len(q), 2)  # the infra row is left out
+        plain, full = q
+        self.assertEqual((plain["A"], full["A"]), (50.0, 75.0))
+        self.assertEqual((plain["B"], full["B"]), (5, 8))
+        self.assertEqual((plain["pairwise"], full["pairwise"]), ({"full": 0.0}, {"plain": 100.0}))
+        self.assertEqual(full["quality"], 0.5 * 75 + 0.3 * 80 + 0.2 * 100)
+        self.assertEqual(full["wall_min"], 2.5)
+        for prompt in judge.calls:
+            self.assertNotIn("secret", prompt)
+        calls = len(judge.calls)
+        again = Q.judge_run(runs / "r.jsonl", n=2, ask=judge, root=root, log=lambda *_: None)
+        self.assertEqual(len(judge.calls), calls)  # restart judges nothing twice
+        self.assertEqual(again[1]["quality"], full["quality"])
+        table = "\n".join(Q.run_table(again))
+        self.assertRegex(table, r"document +full +1 +81\.5")
+
+
 class RunWholeTest(Base):
     def test_defaults_are_the_owners_setup(self):
         self.assertEqual((W.DEFAULTS["model"], W.DEFAULTS["effort"]), ("opus", "medium"))
