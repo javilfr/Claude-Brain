@@ -113,7 +113,7 @@ def esc(s):
     return html.escape(str(s))
 
 
-def build(run_paths, quality_paths, title):
+def build(run_paths, quality_paths, title, findings=None):
     rs = rows(run_paths)
     qi = quality_index(rows(quality_paths)) if quality_paths else {}
     by_task = defaultdict(lambda: defaultdict(list))
@@ -141,10 +141,13 @@ def build(run_paths, quality_paths, title):
     out.append(f"<div class='when'>{esc(title)}</div>")
     n = len(rs)
     judged = sum(1 for r in rs if criteria_of(qi.get((r["task"], r["arm"], int(r.get("trial", 1))))))
+    ncrit = len({c for q in qi.values() for c in criteria_of(q)})
     out.append(f"<h1>Plain Claude Code against the brain, build by build</h1>")
     out.append(f"<p class='lede'>{n} builds on Opus 5.5, each graded separately on every hidden requirement"
-               f"{', on about 25 judged criteria' if judged else ''} and on minutes, tokens and cost. "
+               f"{f', on {ncrit} judged criteria' if judged else ''} and on minutes, tokens and cost. "
                f"{judged} of {n} builds have their judged criteria so far; the rest show hidden requirements and process measures only.</p>")
+    if findings:
+        out.append(Path(findings).read_text(encoding="utf-8"))
     out.append("<h2>Summary by kind of work</h2><table class='stack'><thead><tr><th>Kind</th><th>Arm</th><th class='n'>Builds</th>"
                "<th class='n'>Quality /100</th><th class='n'>Hidden requirements met</th><th class='n'>Minutes</th><th class='n'>Tokens</th><th class='n'>Cost</th></tr></thead><tbody>")
     for k in ["All kinds"] + sorted(x for x in summ if x != "All kinds"):
@@ -219,8 +222,9 @@ def main(argv=None):
     ap.add_argument("--quality", nargs="*", default=[])
     ap.add_argument("--out", default=str(BRAIN / "docs/plan/quality/brochure.html"))
     ap.add_argument("--title", default="Quality testing: plain Claude Code against the brain")
+    ap.add_argument("--findings", help="an HTML fragment with the conclusions, shown above the tables")
     a = ap.parse_args(argv)
-    Path(a.out).write_text(build(a.runs, a.quality, a.title), encoding="utf-8")
+    Path(a.out).write_text(build(a.runs, a.quality, a.title, a.findings), encoding="utf-8")
     print(f"wrote {a.out}")
     return 0
 
