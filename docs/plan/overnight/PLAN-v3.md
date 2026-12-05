@@ -11,8 +11,8 @@ v1 (`PLAN-v1.md`) holds the full night's scorecard, the architecture and the lea
 3. **On one-chat work where the request states its checks, plain is already good, and the brain ties without losing any kind.** That covers quick questions, fixes, small builds, visual apps, the eleven new kinds and four finance tasks. When the finance checks are hidden, the brain keeps its house rules (a saved script for every number, dated rules, not-advice) and plain does not: 4/4 against 0/4. It costs about 1 cent more per quick chat, and that is the floor while keeping the mode table, which is what wins the long work.
 4. **Long projects now cost about what plain costs.** On Opus that is $1.97–2.09 per project with every requirement met. v1's "twice the cost" came from a defect in the trial harness, which hit every arm, and from a reviewer helper started in every chat; both are gone.
 5. **Fifteen modes cover your 500 most likely kinds of request**, finance included. Each has a procedure, a definition of done and a check: readiness is 98.8%. The model picks the expected mode for 83% of unseen requests.
-6. **The live brain is candidate4** (decision D-20). It passed the regression gate against the previous brain at 0.87× its cost; research was within noise, so the proven research procedure was kept. It is live on the working branch. It reaches the `main` branch, where new chats start, when you merge it (Needs you 1).
-7. **Your two-repository chats work** without hooks: the cut-short chat and the lost container pass 3 of 3 each. Four setup lines put the hooks back as well (Needs you 2).
+6. **The live brain is candidate4** (decision D-20). It passed the regression gate against the previous brain at 0.87× its cost; research was within noise, so the proven research procedure was kept. It is live on the working branch. The brain merged it into `main` itself, so new chats start from it. Your standing rule since 5 Dec: the brain always merges finished work into `main` directly, in every project, and never asks you.
+7. **Your two-repository chats work** without hooks: the cut-short chat and the lost container pass 3 of 3 each. Four setup lines put the hooks back as well (Needs you 1).
 
 ## 1. Scorecard: plain Claude Code against the brain
 
@@ -68,7 +68,7 @@ v1 (`PLAN-v1.md`) holds the full night's scorecard, the architecture and the lea
   - This rests on two trials per arm, with graders fixed on the same outputs; each fix only widened what counts as correct (`FIN_EDGE.md`).
 - **The request sorter is at 68%** on unseen requests against an 80% target. It is only a hint: the model's own pick (83%) decides.
 - **Research on the live brain**: 5/6 on the release re-check. The one miss is a citation every arm sometimes misses: the previous brain passes that task 5 of 9 times, plain 2 of 5. Within noise, but not proven equal.
-- **Your own two-repository chat** has not run with the setup script yet (Needs you 2).
+- **Your own two-repository chat** has not run with the setup script yet (Needs you 1).
 
 ## 4. What happens next, without you
 
@@ -81,6 +81,5 @@ The first follow-ups, in order:
 
 ## 5. Needs you
 
-1. **Merge tonight's work into `main`.** New chats start from `main`, so until then they don't see tonight's brain. Open https://github.com/javilfr/Claude-Brain/compare/main...claude/zen-heisenberg-dcu68j, tap "Create pull request" (the description to paste is in `docs/plan/overnight/PR.md`), then "Merge". Or reply "open the pull request" and I'll open it for you to merge.
-2. **Setup script for two-repository chats** (`NEEDS_YOU.md` item 5): paste four lines in the environment's setup script, or reply "add the setup script" for a one-tap approval.
-3. **Free FRED, BEA and BLS keys**, only when you want live US data. Add them through the secure form when a finance chat asks.
+1. **Setup script for two-repository chats** (`NEEDS_YOU.md` item 5): paste four lines in the environment's setup script, or reply "add the setup script" for a one-tap approval.
+2. **Free FRED, BEA and BLS keys**, only when you want live US data. Add them through the secure form when a finance chat asks.

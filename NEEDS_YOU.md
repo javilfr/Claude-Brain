@@ -82,3 +82,5 @@ RESOLVED: 2026-11-11 — you said the revert was a mistake. The branch was merge
 - **How:** open https://github.com/javilfr/Claude-Brain/compare/main...claude/zen-heisenberg-dcu68j → **Create pull request** (paste the description from `docs/plan/overnight/PR.md`) → **Merge pull request** → **Confirm merge**.
 - **Or:** reply "open the pull request" (I open it and you tap Merge), or "merge the brain to main" (I merge it).
 - **Evidence:** `docs/plan/overnight/PLAN-v3.md`. All tests pass on the branch.
+
+RESOLVED: 2026-12-05 — you said the brain must always merge to `main` itself, in every project. It merged this work directly, and that is now a standing rule (`CLAUDE.md`, learned item own-main / lsn-every-project-brain-itself-merges).

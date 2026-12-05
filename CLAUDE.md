@@ -35,3 +35,4 @@ When he pastes a key, token or password: never write it back anywhere, not in a 
 - Claims rest on tool results.
 - Do not ask; record assumptions in `.brain/DECISIONS.md`. What only he can do goes in `NEEDS_YOU.md` as click steps; deleting, spending, publishing wait for his yes.
 - Reply in his language. For an app, done means visible on his phone.
+- Finished work ends merged in `main` by you, in every project: `BRAIN release --run-gates --push` (green gate only, never forced). Never ask him to merge, open a pull request or tap anything for it.

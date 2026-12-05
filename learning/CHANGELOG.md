@@ -179,3 +179,17 @@ One section per applied delta, written by `brain learn apply`.
 - 15 ledger row(s) recorded
 - 43 record(s) folded into the learning statistics
 - 18 inbox file(s) consolidated
+
+## 2026-12-05 d-20261205-fbee2e3c70
+
+- 0 helpful and 1 harmful vote(s) recorded
+- 15 ledger row(s) recorded
+- 616 record(s) folded into the learning statistics
+- 68 inbox file(s) consolidated
+
+## 2026-12-05 d-20261205-6bdf5f4bb1
+
+- learned (candidate) lsn-every-project-brain-itself-merges-finish-43fe02: In every project, the brain itself merges finished work into main and pushes it (BRAIN re…
+- lsn-every-project-brain-itself-merges-finish-43fe02: candidate -> active
+- 1 record(s) folded into the learning statistics
+- 1 inbox file(s) consolidated
