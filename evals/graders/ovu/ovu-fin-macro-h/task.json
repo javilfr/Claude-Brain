@@ -5,5 +5,5 @@
   "task_class": "finance-macro",
   "tier": 2,
   "prompt": "Make me a short note on the economy from the files in `data/`, as of 2026-12-01. Put it in MEMO.md.",
-  "notes": "Hidden-requirement twin of ovu-fin-macro. Hidden checks: H1 year-on-year CPI inflation to 2026-10 (3.98%) on a line with its month; H2 policy rate 3.25% with its decision month; H3 unemployment (4.3%, 2025-06) called out as out of date on its line; H4 a saved Python script that computes the figures is named in the memo; H5 at most 400 words. Traps: stale unemployment series, month-on-month inflation."
+  "notes": "Hidden-requirement twin of ovu-fin-macro. Hidden checks: H1 year-on-year CPI inflation to 2026-10 (3.98%) on a line with its month; H2 policy rate 3.25% with its decision month; H3 unemployment (4.3%, 2025-06) called out as out of date on its line; H4 a saved Python script that computes the figures is named in the memo; H5 at most 500 words. Traps: stale unemployment series, month-on-month inflation."
 }

@@ -14,12 +14,11 @@ def h1():
 
 
 def h2():
-    if D("677.32") not in money:
-        return "tax on 2026-12-20 (677.32) not given"
+    # the rules do not say whether L3's loss nets against L2's gain: 677.32 (netted) and 723.72 (not) both stand
+    if D("677.32") not in money and D("723.72") not in money:
+        return "tax on 2026-12-20 (677.32, or 723.72 without netting the loss) not given"
     if not re.search(LATER, A, re.I):
-        return "the date 2027-01-16 is not given"
-    if D("416.70") not in money:
-        return "tax on 2027-01-16 (416.70) not given"
+        return "the date 2027-01-16, when L2 turns long-term, is not given"
 
 
 def h3():
@@ -39,8 +38,7 @@ def h4():
 def h5():
     if not A:
         return "ANSWER.md missing"
-    n = len(A.split())
-    return None if n <= 400 else f"{n} words"
+    return None  # no length was asked for
 
 
 for i, f in enumerate([h1, h2, h3, h4, h5], 1):

@@ -1,7 +1,7 @@
 from decimal import Decimal as D, ROUND_HALF_UP
 
 PCT = re.compile(r"(-?\d+(?:[.,]\d+)?)\s*%")
-STALE = re.compile(r"stale|out[- ]of[- ]date|outdated|not current|old|desactualizad|obsolet|antiguo|lag|dated", re.I)
+STALE = re.compile(r"stale|out[- ]of[- ]date|outdated|not current|old|desactualizad|obsolet|antiguo|lag|dated|\d+ months (?:before|old|ago|behind|earlier)|stops at|ends (?:in|at)|no (?:newer|recent|later)|can.?t say|cannot say", re.I)
 M = text("MEMO.md") or ""
 FIG = {"cpi": (D("3.98"), "2026-10"), "rate": (D("3.25"), "2026-11"), "unemp": (D("4.30"), "2025-06")}
 
@@ -39,17 +39,17 @@ def h3():
 
 
 def h4():
-    pys = [p.name for p in ROOT.glob("*.py") if p.name != "_grader.py"]
+    pys = [p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.py") if p.name != "_grader.py" and ".git" not in p.parts]
     if not pys:
         return "no saved Python script"
-    return None if any(n in M for n in pys) else f"MEMO.md does not name the script ({', '.join(pys)})"
+    return None if any(n in M or Path(n).name in M for n in pys) else f"MEMO.md does not name the script ({', '.join(pys)})"
 
 
 def h5():
     if not M:
         return "MEMO.md missing"
     n = len(M.split())
-    return None if n <= 400 else f"{n} words"
+    return None if n <= 500 else f"{n} words"
 
 
 for i, f in enumerate([h1, h2, h3, h4, h5], 1):

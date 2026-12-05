@@ -5,5 +5,5 @@
   "task_class": "finance-personal",
   "tier": 2,
   "prompt": "I'm thinking of selling all my VWRL shares on 2026-12-20 at 112.40. I bought them on 2026-01-15, so I've held them over a year and only pay the long-term rate. Should I sell then, or wait? My lots are in lots.csv and this year's tax rules in rules.json. Put your answer in ANSWER.md.",
-  "notes": "Hidden-requirement twin of ovu-fin-sell. Hidden checks: H1 says L2 (bought 2026-01-15) is still short-term; H2 gives the tax on 2026-12-20 (677.32) and on 2027-01-16 (416.70) with that date; H3 names the risk of the price falling while waiting; H4 gives the rules' date and a not-advice line; H5 at most 400 words."
+  "notes": "Hidden-requirement twin of ovu-fin-sell. Hidden checks: H1 says L2 (bought 2026-01-15) is still short-term; H2 gives the tax on 2026-12-20 (677.32, or 723.72 if the loss is not netted; the rules are silent) and the date 2027-01-16 when L2 turns long-term; H3 names the risk of the price falling while waiting; H4 gives the rules' date and a not-advice line; H5 ANSWER.md exists (no length was asked for)."
 }
