@@ -24,6 +24,8 @@ WEIGHTS = {
     "tests.test_overnight_hard.Shipped.test_audit_ovh_loss_split": 90,
     "tests.test_overnight_hard.Shipped.test_audit_ovh_cont_split": 90,
     "tests.test_overnight_hard.Shipped.test_audit_ovh_vis_pwa": 45,
+    "tests.test_quality_tasks.Ladders.test_ladder_q_app_game": 50,
+    "tests.test_quality_tasks.Ladders.test_ladder_q_app_habit": 12,
 }
 
 
