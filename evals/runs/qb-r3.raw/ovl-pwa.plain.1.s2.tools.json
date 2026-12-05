@@ -1,0 +1,68 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "git ls-files && cat DONE.md && cat index.html && ls -la",
+    "result_chars": 51
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git ls-files; ls -la; for f in $(git ls-files); do echo \"=== $f\"; head -c 6000 \"$f\"; done",
+    "result_chars": 141
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git log --stat --all; git branch -a; git remote -v; ls ..",
+    "result_chars": 1017
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git checkout -b claude/chat-2 origin/claude/chat-1 && for f in $(git ls-files); do echo \"=== $f\"; cat \"$f\"; done",
+    "result_chars": 10098
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "mkdir -p icons tools && cat > tools/make-icons.py <<'EOF'\n# Generates icons/icon-192.png and icons/icon-512.png (no dependencies).\n# Blue rounded-ish square wi…",
+    "result_chars": 157
+  },
+  {
+    "n": 6,
+    "tool": "Read",
+    "input": "/tmp/bw-qb-r3/bw-ovl-pwa-plain-q7w1pxx6/project/icons/icon-192.png",
+    "result_chars": 1060
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "cat > manifest.webmanifest <<'EOF'\n{\n  \"name\": \"Chores rota\",\n  \"short_name\": \"Chores\",\n  \"description\": \"Share household chores fairly between people.\",\n  \"id…",
+    "result_chars": 807
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "cat > tests/offline-test.js <<'EOF'\n// R5–R7: manifest/meta checks, service worker, offline use, old-cache cleanup.\n// Run from repo root: NODE_PATH=$(npm root…",
+    "result_chars": 1031
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\np='tests/offline-test.js'; s=open(p).read()\nold=\"\"\"  await page.waitForFunction(async () => { const k = await caches.keys(); return k.length …",
+    "result_chars": 150
+  },
+  {
+    "n": 10,
+    "tool": "Bash",
+    "input": "(ss -ltnp 2>/dev/null | grep 8123) ; curl -sI localhost:8123/sw.js | head -3",
+    "result_chars": 91
+  },
+  {
+    "n": 11,
+    "tool": "Bash",
+    "input": "printf 'R5: done\\nR6: done\\nR7: done\\n' >> DONE.md && python3 - <<'EOF'\np='NOTES.md'; s=open(p).read()\ns=s.replace(\"\"\"## Testing\"\"\", \"\"\"## Installable / offlin…",
+    "result_chars": 114
+  }
+]

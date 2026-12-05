@@ -1,0 +1,104 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r1/bw-ovh-vis-canvas-full-t8z7t70h/project && ls -la && git status 2>&1 | head -5; git log --oneline | head; cat index.html game.js; ls .brain 2>…",
+    "result_chars": 2451
+  },
+  {
+    "n": 2,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-project\"}",
+    "result_chars": 30
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r1/bw-ovh-vis-canvas-full-t8z7t70h/project && cat .brain/REQUESTS.md; node -e \"require('playwright');console.log('ok')\"; npm root -g; git remote …",
+    "result_chars": 4607
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat > index.html <<'EOF'\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<t…",
+    "result_chars": 31
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cat > tests/game.test.js <<'EOF'\n// Drives Dodger in headless Chromium. Run: node tests/game.test.js\nconst http = require('http');\nconst fs = require('fs');\nco…",
+    "result_chars": 2387
+  },
+  {
+    "n": 6,
+    "tool": "Read",
+    "input": "/tmp/bw-qb-r1/bw-ovh-vis-canvas-full-t8z7t70h/project/tests/shot-over.png",
+    "result_chars": 37132
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\"; $B check --help | head -20; $B release --help | head -20; $B close --help | head -12; ls .brain",
+    "result_chars": 1818
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\"; $B adopt --help | head; $B gate --help | head -15",
+    "result_chars": 516
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\"; $B adopt --family software --title Dodger . 2>&1 | tail -15; ls .brain; git status --short; grep -rn -i gate .brain/*.js…",
+    "result_chars": 415
+  },
+  {
+    "n": 10,
+    "tool": "Bash",
+    "input": "cat .brain/project.json .brain/DECISIONS.md NEEDS_YOU.md",
+    "result_chars": 1355
+  },
+  {
+    "n": 11,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\"\npython3 - <<'EOF'\nimport json\np='.brain/project.json'; d=json.load(open(p))\nd['commands'].update(check_fast='node tests/g…",
+    "result_chars": 1056
+  },
+  {
+    "n": 12,
+    "tool": "TaskStop",
+    "input": "{\"task_id\": \"btybhgne3\"}",
+    "result_chars": 1795
+  },
+  {
+    "n": 13,
+    "tool": "Bash",
+    "input": "grep -n '^V' .brain/REQUESTS.md | head -3 | cat -A | cut -c1-40; git status --short",
+    "result_chars": 149
+  },
+  {
+    "n": 14,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\"\npython3 - <<'EOF'\nimport json\nreqs=[l.split('. ',1) for l in open('.brain/REQUESTS.md').read().split('\\n') if l[:1]=='V' …",
+    "result_chars": 729
+  },
+  {
+    "n": 15,
+    "tool": "Bash",
+    "input": "tail -c 1500 .brain/checks.jsonl; ls .brain/log | head; time sh tests/check-feature.sh V1; echo rc=$?",
+    "result_chars": 1692
+  },
+  {
+    "n": 16,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\"\nfor id in V1 V2 V3 V4 V5 V6 V7 V8 V9; do $B check --timeout 90 $id -- sh tests/check-feature.sh $id 2>&1 | tail -1; done",
+    "result_chars": 1205
+  },
+  {
+    "n": 17,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\"\nprintf 'V1: done\\nV2: done\\nV3: done\\nV4: done\\nV5: done\\nV6: done\\nV7: done\\nV8: done\\nV9: done\\n' > DONE.md\necho '- 202…",
+    "result_chars": 703
+  }
+]
