@@ -168,6 +168,37 @@ class ContinueBlock(unittest.TestCase):
         self.assertFalse(next(f for f in feats if f["id"] == "R3")["passes"])
         self.assertIn("next failing: R3", "\n".join(orient.orient_lines(a, branches=[])))
 
+    def test_boot_restore_merges_the_earlier_chat_and_lists_files_in_one_call(self):
+        self.chat_one()
+        b = self.chat_two_clone()
+        lines = detect.boot_lines("Continue", self.brain, restore=True)
+        blob = "\n".join(lines)
+        self.assertIn("restored: merged origin/claude/chat-1 into claude/chat-2", blob)
+        self.assertIn("mode: continue", lines[0])
+        self.assertTrue((b / "app.js").is_file())
+        self.assertNotIn("merge --no-edit", blob)
+        self.assertIn("files (lines): README.md(1) app.js(1) index.html(1)", blob)
+        self.assertIn("next failing: R2", blob)
+        self.assertLessEqual(len(blob.encode()), 1500)
+        # A second boot has nothing left to restore.
+        self.assertNotIn("restored:", "\n".join(detect.boot_lines("Continue", self.brain, restore=True)))
+
+    def test_restore_refuses_a_dirty_tree_and_aborts_a_conflict(self):
+        self.chat_one()
+        b = self.chat_two_clone()
+        (b / "README.md").write_text("local edit\n")
+        got = orient.restore(b)
+        self.assertIn("not restored: uncommitted changes", got[0])
+        self.assertFalse((b / "app.js").exists())
+        sh(b, "git", "commit", "-qam", "conflicting edit")
+        a = self.other / "chat1"
+        (a / "README.md").write_text("their edit\n")
+        sh(a, "git", "commit", "-qam", "their edit")
+        sh(a, "git", "push", "-q", "origin", "claude/chat-1")
+        got = orient.restore(b)
+        self.assertIn("NOT restored: merging origin/claude/chat-1 conflicts", got[0])
+        self.assertEqual(sh(b, "git", "status", "--porcelain"), "")  # the merge was aborted, nothing half-done
+
     def test_features_file_in_dict_form(self):
         self.assertEqual(len(orient.parse_features(json.dumps({"features": FEATURES}))), 3)
         self.assertEqual(orient.parse_features("not json"), [])

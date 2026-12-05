@@ -135,6 +135,46 @@ def check_line(project: Path, ref: str, checks: list[dict]) -> str:
     return line
 
 
+def restore(project: Path, branches: list[str] | None = None, fetch: bool = True) -> list[str]:
+    """Merge the earlier chats' branches into the checked-out branch, so the
+    chat starts from the newest work in the same call that orients it. Only
+    on a clean working tree, never forced; a conflict is aborted and said."""
+    from .state import chat_branches
+    project = Path(project)
+    if branches is None:
+        branches = chat_branches(project, fetch=fetch)
+    _, merges = source_ref(project, branches)
+    if not merges:
+        return []
+    if git(project, "status", "--porcelain"):
+        return [f"not restored: uncommitted changes in {project.name}; commit them, then merge {', '.join(merges)}"]
+    out = []
+    for m in merges:
+        p = subprocess.run(["git", "-C", str(project), "merge", "--no-edit", m], capture_output=True, text=True)
+        if p.returncode == 0:
+            out.append(f"restored: merged {m} into {git(project, 'rev-parse', '--abbrev-ref', 'HEAD') or 'HEAD'}")
+        else:
+            subprocess.run(["git", "-C", str(project), "merge", "--abort"], capture_output=True)
+            out.append(f"NOT restored: merging {m} conflicts; merge it by hand: `git -C {shlex.quote(str(project))} merge {m}`")
+    return out
+
+
+def file_list(project: Path, n: int = 14) -> str:
+    """Tracked project files with their line counts, so no `ls` is needed."""
+    names = [f for f in git(project, "ls-files").splitlines()
+             if f and not f.startswith(".brain/") and not f.startswith(".") and "node_modules/" not in f]
+    if not names:
+        return ""
+    parts = []
+    for f in names[:n]:
+        try:
+            lines = (Path(project) / f).read_bytes().count(b"\n")
+            parts.append(f"{f}({lines})")
+        except OSError:
+            parts.append(f)
+    return " ".join(parts) + (f" +{len(names) - n} more" if len(names) > n else "")
+
+
 def orient_lines(project: Path, branches: list[str] | None = None, fetch: bool = True) -> list[str]:
     """The continue block for one project: at most eight lines, or [] when the
     project holds no features, checks or chat branches (nothing to continue)."""
@@ -171,6 +211,10 @@ def orient_lines(project: Path, branches: list[str] | None = None, fetch: bool =
     else:
         out.append(f"  features{where}: no {FEATURES} yet")
     out.append("  " + check_line(project, ref, checks))
+    if not ref:
+        files = file_list(project)
+        if files:
+            out.append(f"  files (lines): {files}")
     touched = last_touched(project, ref)
     if touched:
         out.append(f"  last touched{where}: {touched}")

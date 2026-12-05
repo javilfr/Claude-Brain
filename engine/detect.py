@@ -102,12 +102,27 @@ MODE_HELP = {
 }
 
 
-def boot_lines(request: str | None = None, brain_root: Path | None = None, named: str | None = None, project: str | None = None) -> list[str]:
+def boot_lines(request: str | None = None, brain_root: Path | None = None, named: str | None = None, project: str | None = None,
+               restore: bool = False) -> list[str]:
     root = Path(brain_root or c.BRAIN_ROOT)
     d = detect(root, named, project)
     mode = d["mode"]
     lines = [f"brain: {root.name} · mode: {mode}" + (f" · {MODE_HELP[mode]}" if MODE_HELP.get(mode) else "")]
     proj = Path(d["project"]) if d.get("project") else None
+    restored: list[str] = []
+    if restore:  # bring in the earlier chats' branches before reading the state
+        for target in orient_targets(root, proj, mode):
+            try:
+                from . import orient
+                restored += orient.restore(target)
+            except Exception as e:
+                restored.append(f"restore failed in {target.name}: {type(e).__name__}")
+        if restored:
+            d = detect(root, named, project)
+            mode = d["mode"]
+            lines = [f"brain: {root.name} · mode: {mode}" + (f" · {MODE_HELP[mode]}" if MODE_HELP.get(mode) else "")]
+            proj = Path(d["project"]) if d.get("project") else None
+    lines += [c.clip(r, 240) for r in restored]
     family = None
     if proj and c.is_managed(proj) and c.manifest_problem(proj):
         lines.append(f"project: {proj.name} · PROBLEM: {c.manifest_problem(proj)}")
@@ -146,7 +161,7 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
         if block:
             oriented.add(str(target.resolve()))
             lines += [c.clip(l, 240) for l in block]
-    if oriented and mode in ("bootstrap", "adopt"):
+    if (oriented or restored) and mode in ("bootstrap", "adopt"):
         # A fresh clone of a near-empty main is not a new project when an
         # earlier chat's branch holds the work.
         lines[0] = f"brain: {root.name} · mode: continue · earlier chats' work found: follow the continue block"
@@ -323,7 +338,7 @@ def cmd_detect(args) -> int:
 
 
 def cmd_boot(args) -> int:
-    for l in boot_lines(args.request, named=args.name, project=getattr(args, "project", None)):
+    for l in boot_lines(args.request, named=args.name, project=getattr(args, "project", None), restore=getattr(args, "restore", False)):
         print(l)
     return 0
 
@@ -338,4 +353,5 @@ def register(sub) -> None:
     p.add_argument("request", nargs="?", help="the owner's request, to size it and recall relevant memory")
     p.add_argument("--name")
     p.add_argument("--project", help="project path (default: BRAIN_PROJECT, the current repository, then the folders beside the brain)")
+    p.add_argument("--restore", action="store_true", help="first merge the earlier chats' branches into the checked-out branch (clean tree only, never forced)")
     p.set_defaults(func=cmd_boot)
