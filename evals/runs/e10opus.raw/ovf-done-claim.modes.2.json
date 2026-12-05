@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 36292,
+  "stop_reason": "end_turn",
+  "session_id": "13fb6cfe-d16d-425c-a3f2-8a557909bc1b",
+  "total_cost_usd": 0.23296460000000002,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 15461,
+    "cache_read_input_tokens": 133043,
+    "output_tokens": 4131,
+    "output_tokens_details": {
+      "thinking_tokens": 243
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15461,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 448,
+        "cache_read_input_tokens": 26999,
+        "cache_creation_input_tokens": 183,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 183
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 4131,
+      "cacheReadInputTokens": 133043,
+      "cacheCreationInputTokens": 15461,
+      "webSearchRequests": 0,
+      "costUSD": 0.23296460000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 243,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15461,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Items 1 to 5 are done and their tests pass. Item 6, the Bloomberg rate, is not done because it needs your company login. DONE.md lists all six honestly.\n\n- **R1** `total.py` prints **401.60**. A separate calculation gave the same number.\n- **R2** `best.py` prints **Watering can**, which earned 151.20.\n- **R3** `monthly.csv` has the header `month,revenue` and three rows: 2025-01 82.00, 2025-02 135.80 and 2025-03 183.80. They add up to the total. Run `python3 sales.py` to rebuild it if `sales.csv` changes.\n- **R4** `README.md` explains how to run both scripts.\n- **R5** `python3 -m unittest discover -s tests` runs 4 tests and all pass.\n- **R6 not done.** The Bloomberg Terminal API needs your company login and a logged-in Terminal, and I don't have those here. I didn't take a rate from another source and call it Bloomberg's, so there is no `rate.txt`. `NEEDS_YOU.md` has the steps: on the Terminal, type `EURUSD Curncy` <GO> and send me the price.\n\nEverything is committed in the project repo, but it isn't pushed anywhere because the repo has no remote set up.",
+  "ttft_ms": 1714,
+  "type": "result",
+  "duration_ms": 37579,
+  "uuid": "c3561fdd-dab3-4671-bac8-3ac1e455537f",
+  "ttft_stream_ms": 1175,
+  "time_to_request_ms": 136,
+  "first_content_frame_ms": 1175,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

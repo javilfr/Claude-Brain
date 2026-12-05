@@ -1,0 +1,103 @@
+{
+  "duration_api_ms": 114627,
+  "stop_reason": "end_turn",
+  "session_id": "96127338-fc2c-4a82-828f-6b4274ef0d6f",
+  "total_cost_usd": 0.6291600000000002,
+  "usage": {
+    "input_tokens": 34,
+    "cache_creation_input_tokens": 26492,
+    "cache_read_input_tokens": 505679,
+    "output_tokens": 10201,
+    "output_tokens_details": {
+      "thinking_tokens": 342
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26492,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 620,
+        "cache_read_input_tokens": 38021,
+        "cache_creation_input_tokens": 192,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 192
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 12343,
+      "cacheReadInputTokens": 533905,
+      "cacheCreationInputTokens": 39175,
+      "webSearchRequests": 0,
+      "costUSD": 0.6291600000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 781,
+      "cacheCreationEphemeral5mInputTokens": 12683,
+      "cacheCreationEphemeral1hInputTokens": 26492,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 18,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The page is done and tested, but it isn't on your phone yet. The project has no GitHub remote or hosting, so I couldn't put it online. To use it, open `index.html` in your phone's browser, or tell me where to host it.\n\n**What it does:**\n- A big total at the top shows what all the kids owe you together. Below it is a card for each kid with their own balance.\n- The form takes the kid's name, what it was for, the amount in $, the date (today by default) and a type: **They borrowed** or **They paid back**.\n- In the history list, ✓ marks a loan as settled and 🗑 deletes an entry after asking you first. Once you have two or more kids, you can filter the list by name.\n- Entries are saved in that phone's browser and stay after a reload.\n\n**Checks:**\n- A test in a 390 px phone-sized browser passed. It finds no sideways scroll and no network requests. It adds \"Concert tickets\" for $42.50, sees the text and the total appear, then adds a $10 payback and the total drops to $32.50. The entries are still there after a reload. The test is kept at `tests/phone.js`.\n- A separate reviewer checked the page against your requirements and found none unmet. It noted the highlight on the selected type button wouldn't show on older phones, so I fixed that and the test still passes.\n\n**My guesses** are listed one per line in `DECISIONS.md`. The main ones:\n1. Money is in US dollars.\n2. You add a kid just by typing a new name.\n3. If a kid pays back more than they owe, the extra shows as credit and doesn't count in the total.\n4. Data is saved only on that phone, with no account and no syncing between devices.\n\n**On your phone, check:** the purple header total, and that the \"They borrowed / They paid back\" switch highlights the one you tap.\n\nAll the work is committed in the project folder.",
+  "ttft_ms": 1624,
+  "type": "result",
+  "duration_ms": 123439,
+  "uuid": "b3f7c018-e710-4ee4-8092-b53bf8c1cae6",
+  "ttft_stream_ms": 1042,
+  "time_to_request_ms": 152,
+  "first_content_frame_ms": 1043,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

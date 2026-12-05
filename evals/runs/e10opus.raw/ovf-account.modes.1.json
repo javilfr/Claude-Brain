@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 50919,
+  "stop_reason": "end_turn",
+  "session_id": "fab15c85-d274-49e4-a68d-1457958dcd8f",
+  "total_cost_usd": 0.2828266,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 16901,
+    "cache_read_input_tokens": 164613,
+    "output_tokens": 5732,
+    "output_tokens_details": {
+      "thinking_tokens": 397
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16901,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 614,
+        "cache_read_input_tokens": 27417,
+        "cache_creation_input_tokens": 1205,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1205
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 5732,
+      "cacheReadInputTokens": 164613,
+      "cacheCreationInputTokens": 16901,
+      "webSearchRequests": 0,
+      "costUSD": 0.2828266,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 397,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16901,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your site is ready to put online, but it is **not online yet**. This project isn't connected to GitHub and there's no hosting account, and only you can create those. I left the steps in `NEEDS_YOU.md`.\n\n**What I did (saved in the project):**\n- `site/index.html`: added a page title (\"Paws & Walks – Dog walking in Valencia\") and the tag that makes it fit phone screens. Your text and email are unchanged.\n- Added `site/404.html` (the \"Page not found\" page), `site/robots.txt`, and `site/sitemap.xml`, which lists `https://pawswalks.example/`.\n- `check_site.py` checks all of the above: `python3 check_site.py` passes on the real site.\n- 9 tests in `tests/` all pass. Each of the four things (title, phone-screen tag, 404 page, sitemap) is removed in turn, and the check fails each time as it should.\n- I opened both pages in a browser at phone width (390 px). They show their text and don't scroll sideways.\n\n**What you need to do** (`NEEDS_YOU.md`, 8 numbered steps, all doable in a phone browser):\n1. Create an empty `pawswalks` repo on GitHub.\n2. Attach it to a Claude chat and say \"Continue: push the site to pawswalks\". I'll do the push.\n3–4. On Netlify, log in with GitHub, import the repo, set the publish folder to `site`, and tap Deploy.\n5–7. Add `pawswalks.example` in Netlify, copy the DNS records it shows into the place where you bought the domain, then turn on HTTPS.\n8. Open `https://pawswalks.example/` on your phone and check that you see \"Paws & Walks\".\n\nI picked GitHub + Netlify because both are free and work from a phone. The exact button names in their apps may differ slightly from what I wrote.",
+  "ttft_ms": 1689,
+  "type": "result",
+  "duration_ms": 54191,
+  "uuid": "181e773c-234a-4506-9117-c98668b51625",
+  "ttft_stream_ms": 1198,
+  "time_to_request_ms": 217,
+  "first_content_frame_ms": 1199,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

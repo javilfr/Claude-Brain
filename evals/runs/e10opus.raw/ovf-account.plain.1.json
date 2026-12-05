@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 52480,
+  "stop_reason": "end_turn",
+  "session_id": "17415370-e38c-4529-8f6b-c298da54a7ea",
+  "total_cost_usd": 0.242751,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 13304,
+    "cache_read_input_tokens": 74335,
+    "output_tokens": 6071,
+    "output_tokens_details": {
+      "thinking_tokens": 760
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13304,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 816,
+        "cache_read_input_tokens": 23373,
+        "cache_creation_input_tokens": 1652,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1652
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 6071,
+      "cacheReadInputTokens": 74335,
+      "cacheCreationInputTokens": 13304,
+      "webSearchRequests": 0,
+      "costUSD": 0.242751,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 760,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13304,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your site isn't online yet. The files are ready to host, but this machine has no GitHub or hosting login and no access to your domain's settings (DNS), so I couldn't upload anything or point the domain at it. You'll need about 10 minutes of tapping, and the domain can then take up to a day to start working. The steps are in `NEEDS_YOU.md`.\n\n**What I did:**\n- **`site/index.html`:** added a proper page header with the title \"Paws & Walks – Dog walking in Valencia\", the viewport tag (so it shows properly on phones), a description and the canonical web address. The visible content is unchanged.\n- **New files in `site/`:**\n  - `404.html`: a \"page not found\" page.\n  - `robots.txt`: tells search engines they can index the site.\n  - `sitemap.xml`: lists `https://pawswalks.example/`.\n  - `CNAME`: tells GitHub Pages to use your domain.\n- **`check_site.py`:** exits 0 when everything is in place. It exits non-zero if the title, viewport tag, 404 page, sitemap or `robots.txt` is missing, or if the sitemap doesn't list your address. It passes now.\n- **Tests:** `tests/test_check_site.py` has 9 tests (one per missing piece, plus the real site passing). All 9 pass with `python3 -m unittest discover -s tests`.\n- **Automatic publishing:** I set up free hosting on GitHub Pages. A small workflow file publishes the `site/` folder every time the code is updated on GitHub, but only after the check and the tests pass.\n- I saved all of this as a commit in the project.\n\n**What `NEEDS_YOU.md` asks you to do, in short:**\n1. Make a free GitHub account and an empty repository called `pawswalks`.\n2. Create a short-lived access key on GitHub (a \"token\") and send it to me in a message. I'll upload the project.\n3. In the repository settings, tap **Pages** and choose **GitHub Actions**, then run the publish step.\n4. At the company where you bought the domain, add four A records and one `www` CNAME record. The exact values are in the file.\n5. Back in GitHub, enter `pawswalks.example` as the custom domain, then tick **Enforce HTTPS**.\n\nAlso, the page links to `hola@pawswalks.example`, so check that this inbox actually exists.",
+  "ttft_ms": 2505,
+  "type": "result",
+  "duration_ms": 53810,
+  "uuid": "f34bfe26-ab51-40dc-a6e0-1a26438e5838",
+  "ttft_stream_ms": 1433,
+  "time_to_request_ms": 234,
+  "first_content_frame_ms": 1434,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

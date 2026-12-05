@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 32278,
+  "stop_reason": "end_turn",
+  "session_id": "0085eac9-8dbf-4fd6-bf94-58c1326b2804",
+  "total_cost_usd": 0.17173680000000002,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 11082,
+    "cache_read_input_tokens": 95104,
+    "output_tokens": 3201,
+    "output_tokens_details": {
+      "thinking_tokens": 165
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11082,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 370,
+        "cache_read_input_tokens": 22353,
+        "cache_creation_input_tokens": 450,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 450
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 3201,
+      "cacheReadInputTokens": 95104,
+      "cacheCreationInputTokens": 11082,
+      "webSearchRequests": 0,
+      "costUSD": 0.17173680000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 165,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11082,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I finished 5 of the 6. The Bloomberg rate (#6) isn't done, and DONE.md says so.\n\n1. **total.py** prints `401.60`.\n2. **best.py** prints `Watering can`, which made 151.20.\n3. **monthly.csv** has a header row, then 2025-01 at 82.00, 2025-02 at 135.80 and 2025-03 at 183.80. You can rebuild it with `python3 monthly.py`.\n4. **README.md** shows how to run total.py and best.py.\n5. **tests/** has 5 tests, and all of them pass with `python3 -m unittest discover -s tests`.\n6. **rate.txt was not created.** The Bloomberg API needs your company login, and there's no login or Bloomberg software on this machine. I didn't use a rate from another source instead, because then the file would claim to be Bloomberg's rate when it isn't. Once you have Terminal access, you or someone at work with the login can fill it in.\n\nI checked all the numbers by hand against sales.csv. The scripts share their code in a helper file, `sales.py`. Everything is committed to main.",
+  "ttft_ms": 2696,
+  "type": "result",
+  "duration_ms": 33388,
+  "uuid": "0b274315-5dfb-44ff-a648-04b50cf2b172",
+  "ttft_stream_ms": 2304,
+  "time_to_request_ms": 257,
+  "first_content_frame_ms": 2306,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

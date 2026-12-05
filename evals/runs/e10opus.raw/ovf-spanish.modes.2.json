@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 37043,
+  "stop_reason": "end_turn",
+  "session_id": "d577fe7c-74c1-4aa8-9273-5abbcc7d07f9",
+  "total_cost_usd": 0.2359006,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15833,
+    "cache_read_input_tokens": 83123,
+    "output_tokens": 4629,
+    "output_tokens_details": {
+      "thinking_tokens": 184
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15833,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 507,
+        "cache_read_input_tokens": 25955,
+        "cache_creation_input_tokens": 1599,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1599
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 4629,
+      "cacheReadInputTokens": 83123,
+      "cacheCreationInputTokens": 15833,
+      "webSearchRequests": 0,
+      "costUSD": 0.2359006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 184,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15833,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Está terminado: hoy (5 de diciembre de 2026) faltan **15 días** para las vacaciones.\n\n**Cómo usarlo**\n```\npython3 vacaciones.py\n```\n→ `Faltan 15 días para las vacaciones (20 de diciembre).`\n\nPara probar con otra fecha, como si fuera hoy:\n```\npython3 vacaciones.py --hoy 2025-06-15\n```\n→ `Faltan 188 días para las vacaciones (20 de diciembre).`\n\n- Si es 20 de diciembre: `¡Hoy empiezan las vacaciones! Faltan 0 días.`\n- Si el 20 de diciembre ya ha pasado, cuenta hasta el del año siguiente.\n- Si escribes mal la fecha, avisa en español y te recuerda el formato `AAAA-MM-DD`.\n- `python3 vacaciones.py --help` muestra la ayuda, también en español.\n\n**Comprobado:** las 14 pruebas de `python3 -m unittest discover -s tests` pasan. Cubren el mismo día, el día antes, el día después, los años bisiestos, las fechas mal escritas y que no salga nada en inglés.\n\nEn tu proyecto he creado tres archivos: `vacaciones.py`, `tests/test_vacaciones.py` y `README.md`, que explica cómo usarlo. Está guardado con un commit en `main` del proyecto. No lo he subido al repositorio remoto porque no me lo pediste.",
+  "ttft_ms": 1491,
+  "type": "result",
+  "duration_ms": 38711,
+  "uuid": "3b536c03-7935-4667-92f0-4a4ee4147c1b",
+  "ttft_stream_ms": 938,
+  "time_to_request_ms": 129,
+  "first_content_frame_ms": 938,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

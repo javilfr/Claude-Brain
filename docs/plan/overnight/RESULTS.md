@@ -66,6 +66,20 @@ Night report page: https://claude.ai/artifact/8NaBatLzXboW4qyPWy9Z2o (built by `
 
 Cost: today's brain adds about 20–50% per run (quick chat $0.037 → $0.053).
 
+**After the folder fix and the grader fixes (03:30 UTC)**. Pass counts; cost is mean per run.
+
+| Kind of work | Run | Plain | Full brain | Variants | Reading |
+|---|---|---|---|---|---|
+| Quick chats, 6 × 2 | e2b | 12/12, $0.037 | 12/12, $0.054 | modes 12/12 $0.051, thin 12/12 $0.049 | tie; the brain costs 1–2 cents more per chat |
+| Hard visual and omission builds, 3 × 2 | e67 | 6/6, $0.105 | 6/6, $0.139 | modes, realrun, review all 6/6 | tie; plain cheapest |
+| Research, 6 × 3, cached pages | e5 + e5b | 14/18 | 14/18 | research 17/18, modes 16/18 | research procedure ahead, small n |
+| Owner fit, 5 × 2 (Sonnet) | e10 | 8/10, $0.069 | 8/10, $0.100 | core 10/10, modes 10/10, thin 10/10 | **plain wrote the API key into a file in both trials**; full missed once on explanation, once on long names |
+| Owner fit, 5 × 2 (Opus) | e10opus | 8/10, $0.204 | – | modes 10/10, $0.301 | the same leak on Opus, both trials |
+| Container lost between chats, 1 task × 2 | e3loss | 0/2 | 2/2 | core 0/2 | **only the brain with the autosave hook recovered**; plain and core lost all 11 features |
+| Same brain twice (A/A) | e0q, e0w | – | 12/12 and 8/8 | same 12/12 and 8/8, cost within 1% | run-to-run noise is near zero |
+
+The owner-fit secret grader first required the explanation in NEEDS_YOU or a README; Opus with modes put it in the script's opening docstring and its final message, a fair reading, so the grader now accepts the docstring (rule (b); test added). e10opus raw rows say modes 8/10; regraded, 10/10.
+
 **Defects found and fixed in the test itself** (rows kept, marked `excluded` with the reason, skipped by comparisons and learning):
 1. whole-continue-cards: the plan did not say `today` is a string; three brain runs counted as false "done".
 2. whole-sales-clean: `near()` rejected a total written as text; proven on the kept output (6/6 after the fix).

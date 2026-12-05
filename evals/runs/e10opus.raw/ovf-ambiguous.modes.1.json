@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 83197,
+  "stop_reason": "end_turn",
+  "session_id": "d4dae3d1-7700-417d-a0cb-6dbb1dddec29",
+  "total_cost_usd": 0.4212345,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 21580,
+    "cache_read_input_tokens": 261644,
+    "output_tokens": 8122,
+    "output_tokens_details": {
+      "thinking_tokens": 538
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21580,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 597,
+        "cache_read_input_tokens": 31977,
+        "cache_creation_input_tokens": 1324,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1324
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 8122,
+      "cacheReadInputTokens": 261644,
+      "cacheCreationInputTokens": 21580,
+      "webSearchRequests": 0,
+      "costUSD": 0.3874888,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 538,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21580,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1045,
+      "cacheReadInputTokens": 4652,
+      "cacheCreationInputTokens": 9129,
+      "webSearchRequests": 0,
+      "costUSD": 0.033745700000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 462,
+      "cacheCreationEphemeral5mInputTokens": 9129,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've built the page: `index.html` in the project folder, a tracker for what your kids owe you. On a 390 px wide phone screen it doesn't scroll sideways, and adding an entry works. A test script loads it at phone width, adds an entry, marks it paid, reloads, and passes.\n\n**What it does:**\n1. You add an entry with the kid's name, what it was for, the amount and the date (today unless you change it).\n2. The top shows the total you're owed, with one bubble per kid showing their share.\n3. \"Paid\" moves an entry to \"Paid back\" (and can be undone); ✕ deletes it after asking you to confirm.\n4. Entries are saved on the phone, so they're still there when you come back.\n\n**What to look at:** the purple total at the top, then add one entry and check that it appears under \"Still owed\" and the total goes up. The page doesn't need internet and uses no account.\n\n**Guesses I made** (all listed in `DECISIONS.md`):\n- Money is in € by default, with a menu at the top right to switch to $ or £.\n- The page is in English.\n- Entries are saved only in that phone's browser, so they won't show up on another device.\n- If a kid pays back part of what they owe, mark the entry paid and add a new one for what's left.\n\nA separate review found that some lines in `DECISIONS.md` held more than one choice. I split them so there is one per line.\n\n**Not done:** none of this is on GitHub yet. It's committed only in the project folder, because the project isn't set up in the brain, so the save-and-push step didn't run. Until it's pushed, you can't open the page on your phone. The page and test are in the project folder, and progress notes are in `.brain/`.",
+  "ttft_ms": 2089,
+  "type": "result",
+  "duration_ms": 91814,
+  "uuid": "5a4d6083-d101-4a2d-88fd-d7eccf0354be",
+  "ttft_stream_ms": 1551,
+  "time_to_request_ms": 148,
+  "first_content_frame_ms": 1551,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

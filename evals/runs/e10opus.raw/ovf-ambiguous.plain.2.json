@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 58333,
+  "stop_reason": "end_turn",
+  "session_id": "c39cf63a-2e25-4528-9d3c-f03d714263ab",
+  "total_cost_usd": 0.2850912,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 15005,
+    "cache_read_input_tokens": 152676,
+    "output_tokens": 6723,
+    "output_tokens_details": {
+      "thinking_tokens": 281
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15005,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 560,
+        "cache_read_input_tokens": 26396,
+        "cache_creation_input_tokens": 330,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 330
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 6723,
+      "cacheReadInputTokens": 152676,
+      "cacheCreationInputTokens": 15005,
+      "webSearchRequests": 0,
+      "costUSD": 0.2850912,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 281,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15005,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've built the page as `index.html`: one file, works offline, set up for phones.\n\n**What it does:**\n- **Total owed** is shown in big text at the top.\n- **Add an IOU:** type the kid's name (it suggests names you've used before), what it was for, the amount, and the date (filled in with today). Then tap **Add IOU**.\n- **Who owes what** lists each kid with their total. Tap a kid to see only their entries.\n- **Each entry** has a **Paid ✓** button that crosses it out and hides it (**Undo** reverses it), and a **Delete** button that asks before deleting. A checkbox brings paid entries back into view.\n- Everything is saved in the phone's browser, so it's still there next time you open the page.\n\n**Testing:** I ran it in headless Chrome at 390 px wide. Adding an entry with a long description showed it on the page, and nothing went off the right edge of the screen. One catch: Chrome's text-output mode wouldn't go below 500 px wide, so the sideways-scroll number came from a 500 px window. At 390 px I checked the screenshot by eye.\n\n**My guesses** are listed one per line in `DECISIONS.md`. The ones most likely to matter to you:\n- Amounts are in US dollars.\n- Your data stays only on the phone and browser where you enter it; nothing syncs.\n- Paying back means marking the whole entry paid. There's no way to record a partial payment.\n\nI haven't committed anything to git.",
+  "ttft_ms": 2251,
+  "type": "result",
+  "duration_ms": 61392,
+  "uuid": "2b782801-8d52-4f5e-b8e1-a9bcf1245ad3",
+  "ttft_stream_ms": 1309,
+  "time_to_request_ms": 189,
+  "first_content_frame_ms": 1310,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
