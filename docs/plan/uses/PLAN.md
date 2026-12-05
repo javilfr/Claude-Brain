@@ -12,3 +12,8 @@ Sized as a programme (size 3): a list, a measured coverage check, gap filling, a
 6. **Prove it** (trials): stratified sample of the most likely kinds with hidden graders, plain vs the candidate brain; new tasks for high-share kinds no current task covers.
 
 Acceptance: `python3 evals/uses/check.py` prints share-weighted readiness ≥ 95% and router agreement ≥ 90%; the trial sample shows the brain ≥ plain on every sampled kind at ≤ 1.3× cost (quick kinds ≤ plain + half a cent).
+
+## Added 05:25 UTC (owner): modes for everything, including economy and investment
+"Create as many modes as necessary. Make sure it is fully prepared for all kinds of tasks also including anything economy and investment."
+- Modes are added only where the brain should behave differently (procedure, definition of done, checks), each proven by a trial or a router test; see PLAN-v1 §3 for the current modes.
+- Economy and investment family to cover in `kinds.jsonl` and a mode: market and macro questions with dated sources; company and fund analysis (filings, ratios, valuation with stated assumptions); portfolio and personal-finance calculations (returns, fees, tax drag, rebalancing, mortgage, retirement) checked by script; backtests with no look-ahead and out-of-sample checks; Spanish and US tax framing flagged as not advice; every number reproducible from a saved script and data file with its date; risk and uncertainty stated; no trading or spending without his yes.
