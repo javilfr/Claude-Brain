@@ -156,12 +156,8 @@ class AutosaveByScript(unittest.TestCase):
             hints = state.restore_hints(self.brain)
         finally:
             os.environ.pop("BRAIN_SESSION_ID", None)
-        # The bare origin's HEAD names a branch that does not exist, so the clone
-        # checked out nothing: main itself is named too (an unborn branch lacks it).
-        self.assertEqual(len(hints), 2, hints)
-        self.assertIn("origin/main", hints[0])
-        hints = [h for h in hints if "brain/wip/session-aaa" in h]
         self.assertEqual(len(hints), 1, hints)
+        self.assertIn("brain/wip/session-aaa", hints[0])
         # boot says the same, so a chat whose hooks did not load (two repositories) is told too
         boot = "\n".join(detect.boot_lines(None, brain_root=self.brain))
         self.assertIn("brain/wip/session-aaa", boot)

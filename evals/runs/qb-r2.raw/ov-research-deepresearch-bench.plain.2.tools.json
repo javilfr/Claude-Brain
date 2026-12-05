@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "mkdir -p /tmp/dl1 && cd /tmp/dl1 && curl -sL https://arxiv.org/abs/2506.11763 -o abs.html && grep -o 'v[0-9]</a>\\|Submitted.*' abs.html | head; curl -sL https:…",
+    "result_chars": 146
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/dl1 && python3 -I -c \"\nimport re,html\ns=open('h.html').read()\nfor m in re.finditer(r'<figure class=\\\"ltx_table\\\".*?</figure>',s,re.S):\n  t=re.sub(r'<[^…",
+    "result_chars": 93
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/dl1 && grep -o 'ltx_table[^\"]*' h.html | sort | uniq -c | head; python3 -I -c \"\nimport re,html\ns=open('h.html').read()\nfor m in re.finditer(r'<table.*?…",
+    "result_chars": 4917
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp/dl1 && python3 -I -c \"\nimport re,html\ns=open('h.html').read()\nt=html.unescape(re.sub(r'\\s+',' ',re.sub(r'<[^>]+>',' ',s)))\nfor k in ['Table 2','citatio…",
+    "result_chars": 8328
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-1 && cat > REPORT.md <<'EOF'\n# DeepResearch Bench (arXiv 2506.11763): RACE and citation-accuracy leaders\n\nSource: Table 1 of the…",
+    "result_chars": 194
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "git remote -v; git log --oneline -2",
+    "result_chars": 66
+  }
+]
