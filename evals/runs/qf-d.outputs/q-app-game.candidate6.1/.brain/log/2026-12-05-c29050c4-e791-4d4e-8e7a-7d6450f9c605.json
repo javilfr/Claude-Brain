@@ -1,0 +1,41 @@
+{
+  "session": "c29050c4-e791-4d4e-8e7a-7d6450f9c605",
+  "at": "2026-12-05T21:01:49Z",
+  "tier": null,
+  "classes": [],
+  "outcome": "",
+  "note": "",
+  "models": {
+    "claude-opus-5-5": {
+      "in": 28,
+      "cache_write": 44308,
+      "cache_read": 408508,
+      "out": 18232,
+      "cost": 0.800918
+    }
+  },
+  "totals": {
+    "in": 28,
+    "cache_write": 44308,
+    "cache_read": 408508,
+    "out": 18232,
+    "thinking": 1988,
+    "cost": 0.800918,
+    "messages": 13
+  },
+  "helpers": 0,
+  "cache_read_share": 0.9021,
+  "wall_minutes": 4.2,
+  "gates": [
+    {
+      "gate": "checks",
+      "exit_code": 0,
+      "at": "2026-12-05T21:01:26Z"
+    },
+    {
+      "gate": "checks",
+      "exit_code": 0,
+      "at": "2026-12-05T21:01:41Z"
+    }
+  ]
+}

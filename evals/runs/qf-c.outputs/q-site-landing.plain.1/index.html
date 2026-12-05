@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panadería La Espiga · Pan de masa madre en Calle Feria, Sevilla</title>
+  <meta name="description" content="Panadería de barrio con obrador propio desde 1987 en Calle Feria 42, Sevilla. Pan de masa madre cada madrugada. Horario, cómo llegar y encargos por teléfono o WhatsApp: 954 21 37 80.">
+  <meta name="theme-color" content="#7a3e12">
+  <meta property="og:title" content="Panadería La Espiga">
+  <meta property="og:description" content="Pan de masa madre hecho cada madrugada en Calle Feria 42, Sevilla. Desde 1987.">
+  <meta property="og:image" content="img/obrador-1200.jpg">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BE%3C/text%3E%3C/svg%3E">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Panadería La Espiga",
+    "description": "Panadería de barrio con obrador propio desde 1987. Pan de masa madre hecho cada madrugada.",
+    "foundingDate": "1987",
+    "telephone": "+34954213780",
+    "email": "hola@laespiga.example",
+    "image": "img/obrador-1200.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle Feria 42",
+      "postalCode": "41003",
+      "addressLocality": "Sevilla",
+      "addressCountry": "ES"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:30", "closes": "14:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "17:30", "closes": "20:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "14:00" }
+    ],
+    "sameAs": ["https://www.instagram.com/laespigasevilla/"]
+  }
+  </script>
+
+  <style>
+    :root {
+      --crust: #7a3e12;
+      --crust-dark: #5a2c0b;
+      --flour: #fbf6ee;
+      --dough: #f1e4cf;
+      --ink: #2b1d12;
+      --muted: #6b5644;
+      --green: #1f7a3a;
+      --red: #a8321e;
+      --radius: 14px;
+      --bar-h: 64px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--flour);
+      padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom));
+    }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; margin: 0 0 .5em; }
+    h2 { font-size: 1.6rem; color: var(--crust-dark); }
+    p { margin: 0 0 1em; }
+    a { color: var(--crust); }
+    img { max-width: 100%; height: auto; display: block; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 2.5rem 0; scroll-margin-top: 1rem; }
+    section + section { border-top: 1px solid var(--dough); }
+
+    .skip { position: absolute; left: -999px; top: 0; background: #fff; padding: .5rem 1rem; z-index: 100; }
+    .skip:focus { left: 1rem; }
+    :focus-visible { outline: 3px solid #e0a03a; outline-offset: 2px; }
+
+    /* ---------- Cabecera ---------- */
+    .hero { position: relative; color: #fff; background: var(--crust-dark); }
+    .hero picture img {
+      width: 100%; height: 46vh; min-height: 260px; max-height: 460px;
+      object-fit: cover; opacity: .55;
+    }
+    .hero-text {
+      position: absolute; inset: auto 0 0 0;
+      padding: 1.5rem 0 1.75rem;
+      background: linear-gradient(to top, rgba(43,22,6,.92), rgba(43,22,6,0));
+    }
+    .hero h1 { font-size: clamp(2rem, 8vw, 3.2rem); margin-bottom: .25rem; }
+    .hero .tag { font-size: 1.05rem; margin: 0; opacity: .95; }
+
+    /* ---------- Estado + acciones rápidas ---------- */
+    .quick { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.06); padding: 1.25rem 0; }
+    .status {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-weight: 600; font-size: 1.05rem; margin: 0 0 1rem;
+    }
+    .status[hidden] { display: none; }
+    .dot { width: .75rem; height: .75rem; border-radius: 50%; background: var(--muted); flex: none; }
+    .status.open .dot { background: var(--green); box-shadow: 0 0 0 4px rgba(31,122,58,.18); }
+    .status.closed .dot { background: var(--red); }
+    .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+    .btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem;
+      min-height: 64px; padding: .6rem .4rem;
+      border-radius: var(--radius); text-decoration: none; font-weight: 600; text-align: center;
+      background: var(--crust); color: #fff; font-size: .95rem;
+    }
+    .btn:hover { background: var(--crust-dark); }
+    .btn.alt { background: var(--dough); color: var(--crust-dark); }
+    .btn.alt:hover { background: #e8d6b8; }
+    .btn svg { width: 24px; height: 24px; flex: none; }
+    .btn small { font-weight: 400; font-size: .8rem; opacity: .9; }
+
+    /* ---------- Horario ---------- */
+    .hours { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; }
+    .hours th, .hours td { text-align: left; padding: .8rem 1rem; border-bottom: 1px solid var(--dough); vertical-align: top; }
+    .hours tr:last-child th, .hours tr:last-child td { border-bottom: 0; }
+    .hours th { font-weight: 600; width: 40%; }
+    .hours tr.today { background: #fff4dc; }
+    .hours tr.today th::after {
+      content: "hoy"; display: inline-block; margin-left: .5rem; padding: 0 .45rem;
+      font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+      background: var(--crust); color: #fff; border-radius: 999px; vertical-align: middle;
+    }
+    .closed-day { color: var(--muted); }
+
+    /* ---------- Encargos ---------- */
+    .order {
+      margin-top: 2rem;
+      background: var(--crust-dark); color: #fff; border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .order h2 { color: #fff; }
+    .order ol { padding-left: 1.25rem; margin: 0 0 1.25rem; }
+    .order li { margin-bottom: .35rem; }
+    .order .actions { grid-template-columns: 1fr 1fr; }
+    .order .btn { background: #fff; color: var(--crust-dark); }
+    .order .btn:hover { background: var(--dough); }
+
+    /* ---------- Cómo llegar ---------- */
+    address { font-style: normal; font-size: 1.15rem; margin-bottom: 1rem; }
+    address strong { display: block; }
+
+    /* ---------- Productos ---------- */
+    .products { display: grid; gap: 1.5rem; align-items: center; }
+    .menu { list-style: none; padding: 0; margin: 0; }
+    .menu li {
+      display: flex; align-items: baseline; gap: .5rem;
+      padding: .75rem 0; border-bottom: 1px dashed #d9c4a3; font-size: 1.1rem;
+    }
+    .menu li::after { content: ""; order: 1; flex: 1; }
+    .menu .price { order: 2; font-weight: 700; color: var(--crust-dark); white-space: nowrap; }
+    .products figure { margin: 0; }
+    .products img { border-radius: var(--radius); aspect-ratio: 1; object-fit: cover; width: 100%; }
+
+    footer { background: var(--ink); color: #e9dcc8; padding: 2rem 0; font-size: .95rem; }
+    footer a { color: #fff; }
+    footer p { margin: .25rem 0; }
+
+    /* ---------- Barra fija inferior (móvil) ---------- */
+    .bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      height: calc(var(--bar-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: #fff; border-top: 1px solid #e3d3ba; box-shadow: 0 -2px 12px rgba(0,0,0,.08);
+    }
+    .bar a {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      text-decoration: none; color: var(--crust-dark); font-size: .8rem; font-weight: 600;
+    }
+    .bar a + a { border-left: 1px solid var(--dough); }
+    .bar svg { width: 24px; height: 24px; }
+
+    @media (min-width: 760px) {
+      body { padding-bottom: 0; }
+      .bar { display: none; }
+      .actions { max-width: 640px; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+      .order { margin-top: 0; }
+      .products { grid-template-columns: 1.2fr 1fr; gap: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#horario">Saltar al horario</a>
+
+  <!-- Iconos reutilizables -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42l-.76-1.83c-.2-.48-.4-.42-.56-.42h-.48a.9.9 0 0 0-.66.31 2.8 2.8 0 0 0-.86 2.07 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.2 3.7c1.56.68 2.18.73 2.96.62.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.17-.47-.29z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  </svg>
+
+  <header class="hero">
+    <picture>
+      <source type="image/webp" srcset="img/obrador-600.webp 600w, img/obrador-1200.webp 1200w" sizes="100vw">
+      <img src="img/obrador-1200.jpg" srcset="img/obrador-600.jpg 600w, img/obrador-1200.jpg 1200w" sizes="100vw"
+           width="1200" height="800" alt="El obrador de La Espiga" fetchpriority="high">
+    </picture>
+    <div class="hero-text">
+      <div class="wrap">
+        <h1>Panadería La Espiga</h1>
+        <p class="tag">Pan de masa madre hecho cada madrugada en Calle Feria, desde 1987.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="quick">
+    <div class="wrap">
+      <p id="status" class="status" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="status-text"></span></p>
+      <div class="actions">
+        <a class="btn" href="tel:+34954213780">
+          <svg aria-hidden="true"><use href="#i-phone"/></svg>Llamar<small>954 21 37 80</small>
+        </a>
+        <a class="btn" href="https://wa.me/34954213780">
+          <svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp<small>Encargos</small>
+        </a>
+        <a class="btn alt" href="#como-llegar">
+          <svg aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar<small>Calle Feria 42</small>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="horario" aria-labelledby="h-horario">
+      <div class="wrap two-col">
+        <div>
+          <h2 id="h-horario">Horario</h2>
+          <table class="hours">
+            <caption class="skip">Horario de apertura</caption>
+            <tbody>
+              <tr data-days="1"><th scope="row">Lunes</th><td>7:30 – 14:30<br>17:30 – 20:30</td></tr>
+              <tr data-days="2"><th scope="row">Martes</th><td>7:30 – 14:30<br>17:30 – 20:30</td></tr>
+              <tr data-days="3"><th scope="row">Miércoles</th><td>7:30 – 14:30<br>17:30 – 20:30</td></tr>
+              <tr data-days="4"><th scope="row">Jueves</th><td>7:30 – 14:30<br>17:30 – 20:30</td></tr>
+              <tr data-days="5"><th scope="row">Viernes</th><td>7:30 – 14:30<br>17:30 – 20:30</td></tr>
+              <tr data-days="6"><th scope="row">Sábado</th><td>8:00 – 14:00</td></tr>
+              <tr data-days="0"><th scope="row">Domingo</th><td class="closed-day">Cerrado</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="encargos" class="order" aria-labelledby="h-encargos">
+          <h2 id="h-encargos">Encargos</h2>
+          <p>Tartas y pan para eventos, cumpleaños y celebraciones.</p>
+          <ol>
+            <li>Escríbenos por WhatsApp o llámanos al <strong>954 21 37 80</strong>.</li>
+            <li>Dinos qué quieres, para cuántas personas y qué día.</li>
+            <li>Hazlo con <strong>48 horas de antelación</strong>.</li>
+          </ol>
+          <div class="actions">
+            <a class="btn" href="https://wa.me/34954213780?text=Hola%2C%20quiero%20hacer%20un%20encargo%20para%20el%20d%C3%ADa%20">
+              <svg aria-hidden="true"><use href="#i-wa"/></svg>Encargar por WhatsApp
+            </a>
+            <a class="btn" href="tel:+34954213780">
+              <svg aria-hidden="true"><use href="#i-phone"/></svg>Llamar
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-llegar" aria-labelledby="h-llegar">
+      <div class="wrap">
+        <h2 id="h-llegar">Cómo llegar</h2>
+        <address>
+          <strong>Calle Feria 42</strong>
+          41003 Sevilla<br>
+          Junto al mercado de la Feria
+        </address>
+        <div class="actions" style="grid-template-columns: 1fr 1fr;">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Panader%C3%ADa%20La%20Espiga%2C%20Calle%20Feria%2042%2C%2041003%20Sevilla">
+            <svg aria-hidden="true"><use href="#i-pin"/></svg>Abrir en el mapa
+          </a>
+          <a class="btn alt" href="tel:+34954213780">
+            <svg aria-hidden="true"><use href="#i-phone"/></svg>¿Dudas? Llámanos
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="pan" aria-labelledby="h-pan">
+      <div class="wrap products">
+        <div>
+          <h2 id="h-pan">Lo que más se lleva</h2>
+          <ul class="menu">
+            <li>Pan de masa madre <span class="price">3,20 €</span></li>
+            <li>Regañás de aceite <span class="price">2,50 €</span></li>
+            <li>Torta de aceite <span class="price">1,80 €</span></li>
+          </ul>
+        </div>
+        <figure>
+          <picture>
+            <source type="image/webp" srcset="img/masa-madre-400.webp 400w, img/masa-madre-800.webp 800w" sizes="(min-width: 760px) 400px, 100vw">
+            <img src="img/masa-madre-800.jpg" srcset="img/masa-madre-400.jpg 400w, img/masa-madre-800.jpg 800w"
+                 sizes="(min-width: 760px) 400px, 100vw" width="800" height="800" loading="lazy"
+                 alt="Pan de masa madre de La Espiga">
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <section id="nosotros" aria-labelledby="h-nosotros">
+      <div class="wrap">
+        <h2 id="h-nosotros">Panadería de barrio desde 1987</h2>
+        <p>Tenemos obrador propio y amasamos cada madrugada. Nuestro pan es de masa madre, con harinas ecológicas de Écija, y sale del horno a tiempo para tu desayuno.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Panadería La Espiga</strong> · Calle Feria 42, 41003 Sevilla</p>
+      <p>Teléfono y WhatsApp: <a href="tel:+34954213780">954 21 37 80</a></p>
+      <p>Email: <a href="mailto:hola@laespiga.example">hola@laespiga.example</a></p>
+      <p>Instagram: <a href="https://www.instagram.com/laespigasevilla/">@laespigasevilla</a></p>
+    </div>
+  </footer>
+
+  <nav class="bar" aria-label="Acciones rápidas">
+    <a href="tel:+34954213780"><svg aria-hidden="true"><use href="#i-phone"/></svg>Llamar</a>
+    <a href="https://wa.me/34954213780"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+    <a href="#como-llegar"><svg aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</a>
+  </nav>
+
+  <script>
+    // "¿Abrimos hoy?": calcula el estado con la hora de Sevilla, esté donde esté el visitante.
+    (function () {
+      // Tramos por día (0 = domingo). Minutos desde medianoche.
+      var H = {
+        0: [],
+        1: [[450, 870], [1050, 1230]],
+        2: [[450, 870], [1050, 1230]],
+        3: [[450, 870], [1050, 1230]],
+        4: [[450, 870], [1050, 1230]],
+        5: [[450, 870], [1050, 1230]],
+        6: [[480, 840]]
+      };
+      var NAMES = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+      function fmt(m) { return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); }
+
+      var day, mins;
+      try {
+        var parts = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Europe/Madrid", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+        }).formatToParts(new Date());
+        var get = function (t) { return parts.find(function (p) { return p.type === t; }).value; };
+        day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
+        mins = parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10);
+      } catch (e) { return; }
+      if (day < 0) return;
+
+      var row = document.querySelector('.hours tr[data-days="' + day + '"]');
+      if (row) row.classList.add("today");
+
+      var text, open = false, today = H[day];
+      for (var i = 0; i < today.length; i++) {
+        if (mins >= today[i][0] && mins < today[i][1]) {
+          open = true;
+          text = "Abierto ahora · cerramos a las " + fmt(today[i][1]);
+          break;
+        }
+      }
+      if (!open) {
+        var next = today.filter(function (r) { return r[0] > mins; })[0];
+        if (next) {
+          text = "Cerrado ahora · abrimos hoy a las " + fmt(next[0]);
+        } else {
+          for (var d = 1; d <= 7; d++) {
+            var nd = (day + d) % 7;
+            if (H[nd].length) {
+              text = "Cerrado ahora · abrimos " + (d === 1 ? "mañana" : "el " + NAMES[nd]) + " a las " + fmt(H[nd][0][0]);
+              break;
+            }
+          }
+        }
+      }
+      var el = document.getElementById("status");
+      el.classList.add(open ? "open" : "closed");
+      document.getElementById("status-text").textContent = text;
+      el.hidden = false;
+    })();
+  </script>
+</body>
+</html>

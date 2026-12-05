@@ -1,0 +1,9 @@
+reqs ovu-addtests plain #1: 7/7
+reqs ovu-addtests full #1: 7/7
+B ovu-addtests plain #1: 7.16 ($0.05)
+B ovu-addtests full #1: 7.56 ($0.12)
+C ovu-addtests #1 plain vs full: plain (orders 1, 2; $0.32)
+kind        arm     n quality   90% interval   A+B     A    B   win wall min    tokens cost $
+code        plain   1    91.5   [91.5, 91.5]  89.3 100.0  7.2  100%      1.4    200911   0.42
+code        full    1    72.7   [72.7, 72.7]  90.8 100.0  7.6    0%      1.2    148462   0.37
+judge cost $0.48 · quality = 0.5 A + 0.3 x 10 B + 0.2 pairwise (needs a pair); A+B = the same without the pair, rescaled; win = share of decided pairs
