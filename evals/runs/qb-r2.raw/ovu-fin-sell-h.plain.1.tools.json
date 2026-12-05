@@ -1,0 +1,14 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "ls -la && cat lots.csv rules.json && cat *.md 2>/dev/null",
+    "result_chars": 1029
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cat > ANSWER.md <<'EOF'\n# Sell VWRL on 2026-12-20 at 112.40, or wait?\n\n**Short answer: don't sell everything on 2026-12-20. The premise that it is all long-ter…",
+    "result_chars": 78
+  }
+]

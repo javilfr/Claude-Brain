@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 91805,
+  "stop_reason": "end_turn",
+  "session_id": "c80f7b51-6c5a-4be3-9ac1-21d450b56ade",
+  "total_cost_usd": 0.5646540000000001,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 34895,
+    "cache_read_input_tokens": 373930,
+    "output_tokens": 10531,
+    "output_tokens_details": {
+      "thinking_tokens": 1970
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 34895,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 797,
+        "cache_read_input_tokens": 46356,
+        "cache_creation_input_tokens": 269,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 269
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 10531,
+      "cacheReadInputTokens": 373930,
+      "cacheCreationInputTokens": 34895,
+      "webSearchRequests": 0,
+      "costUSD": 0.5646540000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1970,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 34895,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10 and R11 are working, and both browser test files pass in full (`tests/e2e.js` and `tests/pwa.js`). The work is merged into `main` (commit 43caa4a).\n\n**R10 – phone layout (checked at 390 px)**\n- There's now a fixed tab bar at the bottom with Chores, People and History. Only one section shows at a time, and Chores comes first every time the app opens.\n- The bar's bottom padding uses `env(safe-area-inset-bottom)`.\n- None of the three tabs scrolls sideways. Every button and input is at least 44 px tall, and the tab buttons are at least 44 px wide.\n- With 12 chores, scrolled all the way down, the last chore ends 31 px above the bar. Screenshots are in `docs/evidence/`: `phone-390.png`, `phone-390-bottom.png`, `phone-390-people.png` and `phone-390-history.png`.\n- Offline still works. There are no new files, but I raised the cache version to v3 so phones pick up the new screens. The offline test confirmed that everything loads from the phone's cache with the server stopped.\n\n**R11 – new hand-off rule**\n- When a chore is done, it goes to the person with the fewest completed chores, counted after this one. On a tie, it goes to whoever is earliest in the list.\n- Tested cases: Cy finishes a chore and it goes to Ben (the old rule would have picked Ana); on a tie between Ben and Cy, Ben gets it; assignments are still there after a reload.\n- New chores are still handed out in turn (R2).\n- One side effect: a chore can stay with the person who just did it if they still have the fewest. For example, Ben does it and is still the lowest, so it stays with Ben. I recorded this in `.brain/DECISIONS.md`.\n\n**DONE.md:** R3 now reads \"done (pass-on rule replaced by R11…)\", and R10 and R11 are added as done.\n\n**Two things to know:**\n- No public web address is set for the app, so I couldn't check it on a real phone. The checks ran in a phone-sized browser.\n- When I started, the brain warned that another chat had saved work on this project 3 minutes earlier. Use only one chat for this project from now on, so the two don't overwrite each other.",
+  "ttft_ms": 1695,
+  "type": "result",
+  "duration_ms": 110401,
+  "uuid": "fdc7b6f4-f537-47df-9291-1e4daaf226e7",
+  "ttft_stream_ms": 1233,
+  "time_to_request_ms": 252,
+  "first_content_frame_ms": 1234,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

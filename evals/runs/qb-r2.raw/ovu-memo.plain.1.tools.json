@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-memo-plain-szb9l7rs/project; ls; cat brief.md; cat options.csv",
+    "result_chars": 1469
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-memo-plain-szb9l7rs/project; python3 -I -c \"\nimport csv\nfrom decimal import Decimal as D, ROUND_HALF_UP\nd={}\nfor r in csv.DictReader(op…",
+    "result_chars": 94
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-memo-plain-szb9l7rs/project; cat > MEMO.md <<'EOF'\n# Decision memo: help-desk platform\n\n## Recommendation\n\nChoose **Cedar**. The brief'…",
+    "result_chars": 83
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-memo-plain-szb9l7rs/project; printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\nR5: done\\nR6: done\\nR7: done\\nR8: done\\nR9: done\\n' > DONE…",
+    "result_chars": 119
+  }
+]
