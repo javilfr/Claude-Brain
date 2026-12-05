@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-w_z7htru/project && git status | head -5; git branch -a; ls -la; ls .brain data; head -20 data/trial.csv; w…",
+    "result_chars": 771
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cat -A data/trial.csv | tail -12",
+    "result_chars": 145
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat > clean.py <<'EOF'\nimport csv\nimport math\nimport os\nimport sys\n\n\ndef valid_value(text):\n    if \"_\" in text:\n        return False\n    try:\n        v = float…",
+    "result_chars": 600
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat > DONE.md <<'EOF'\nR1: done\nR2: done\nR3: done\nR4: done\n\nNotes (assumptions):\n- Duplicate ids: the first row with a non-blank id wins, even if that row is la…",
+    "result_chars": 39
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: report and cleaning rule R11-R14\" 2>&1 | head -60",
+    "result_chars": 1389
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-zfbz7ifw/project && git status -sb | head -3; cat DONE.md clean.py stats.py test.py out/stats.json out/test…",
+    "result_chars": 4865
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "ls -a . .brain; cat data/trial.csv; grep -rn \"R2\" .brain | head",
+    "result_chars": 458
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "sed -i 's/if v is None or v < 0:/if v is None or v > 500:/' clean.py\ncat > make_report.py <<'EOF'\nimport json, subprocess, sys\n\n\ndef run(*cmd):\n    r = subproc…",
+    "result_chars": 519
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "git status -sb | head -2; git checkout -q -b claude/chat-4 && git push -q -u origin claude/chat-4 2>&1 | tail -2; git status -sb | head -1",
+    "result_chars": 61
+  }
+]

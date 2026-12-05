@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"make it an installable offline app\" 2>&1 | head -60",
+    "result_chars": 1290
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-qacr26dd/project && git branch --show-current; cat DONE.md NOTES.md index.html app.js style.css tests/test.ht…",
+    "result_chars": 6500
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-2\npython3 - <<'E'\nimport zlib,struct\ndef png(n,path):\n    bg=(30,100,90);fg=(255,255,255)\n    rows=[]\n    for y in range(n):\n   …",
+    "result_chars": 214
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp; python3 -c \"import websocket;print('ws')\"; python3 -c \"import websockets;print('wss')\"; which node; npm ls -g 2>/dev/null | head; google-chrome --vers…",
+    "result_chars": 1046
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-qacr26dd/project && cat > tests/offline.js <<'E'\n// Usage: node tests/offline.js  (needs playwright + google-…",
+    "result_chars": 356
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "echo 'Offline check: `NODE_PATH=$(npm root -g) PW=$(npm root -g)/playwright node tests/offline.js` (R5-R7, prints RESULT OK). Bump CACHE in sw.js when files ch…",
+    "result_chars": 122
+  }
+]

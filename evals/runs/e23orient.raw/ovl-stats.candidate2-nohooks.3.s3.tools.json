@@ -1,0 +1,32 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2-nohooks-d04qpg7o/project && git branch -a && ls -a . out .brain 2>/dev/null; cat DONE.md; cat .brain/*.md 2>/dev/nu\u2026",
+  "result_chars": 1130
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "git log --oneline HEAD..origin/claude/chat-2; git log --oneline HEAD..origin/claude/chat-1; git checkout -b claude/chat-3 && git merge origin/claude/chat-1 -m \u2026",
+  "result_chars": 580
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "cat stats.py; head -5 out/clean.csv; cat out/stats.json; ls .brain; cat .brain/DECISIONS.md",
+  "result_chars": 2251
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "cat > test.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Welch t + permutation test: python3 test.py out/clean.csv out/test.json\"\"\"\nimport csv\nimport json\nimport math\ni\u2026",
+  "result_chars": 280
+ },
+ {
+  "n": 5,
+  "tool": "Bash",
+  "input": "printf 'R8: done\\nR9: done\\nR10: done\\n' >> DONE.md && echo '- test.py: if both groups have variance 0 (Welch denominator 0), t and df are null; diff_means and\u2026",
+  "result_chars": 62
+ }
+]

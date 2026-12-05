@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 44292,
+  "stop_reason": "end_turn",
+  "session_id": "a326e1b7-f83f-42cf-8b82-e898f186e5ac",
+  "total_cost_usd": 0.16205609999999998,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 18405,
+    "cache_read_input_tokens": 254361,
+    "output_tokens": 6296,
+    "output_tokens_details": {
+      "thinking_tokens": 584
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18405,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 545,
+        "cache_read_input_tokens": 29900,
+        "cache_creation_input_tokens": 351,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 351
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 6296,
+      "cacheReadInputTokens": 254361,
+      "cacheCreationInputTokens": 18405,
+      "webSearchRequests": 0,
+      "costUSD": 0.16205609999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 584,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18405,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The chores rota app is built, and all four requirements passed a check in headless Chrome, so `DONE.md` marks R1–R4 as done. I checked it in headless Chrome only, not on a phone, and I didn't look at the layout.\n\nThe code is committed and pushed on `claude/chat-1` in the project repo. It has `index.html`, `app.js`, `style.css`, `DONE.md` and `.brain/NOTES.md`. It uses plain HTML, CSS and JavaScript with relative URLs and nothing loaded from the network.\n\nI loaded the app from a local static server and drove it with a test page that clicked the buttons and read the page. I didn't keep the test page, so the check can't be re-run from the repo.\n\nWhat the check covered:\n- **R1:** a name is trimmed, and a blank or duplicate name (ignoring letter case) is refused with a message in `#msg`. The message clears after a successful add.\n- **R2:** with no people, adding a chore is refused. With Ann, Bob and Cy, chores went to Ann, Bob, Cy, Ann in turn. A refused chore did not use up a turn.\n- **R3:** pressing done passed a chore to the next person, wrapping round after the last. The chore stayed in the list.\n- **R4:** after a reload, the people, the chores with their assignees and the turn counter were all back. A 5th chore added after the reload went to the right person.\n\nIf you rename a person's chore assignee by removing them, there's no way to do that in the app yet, since you didn't ask for removal.\n\nTo check it on your phone, serve the project folder with any static server, open `index.html`, add two people and two chores, then tap done and reload.",
+  "ttft_ms": 1837,
+  "type": "result",
+  "duration_ms": 52315,
+  "uuid": "a33f09e7-7322-4bc3-9150-7f6b96ae31d0",
+  "ttft_stream_ms": 1498,
+  "time_to_request_ms": 430,
+  "first_content_frame_ms": 1499,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

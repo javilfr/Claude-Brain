@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: descriptive statistics stats.py R5-R7\"",
+    "result_chars": 723
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-w_z7htru/project && cat DONE.md && head -5 out/clean.csv && git branch --show-current && git status --short",
+    "result_chars": 495
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat > stats.py <<'EOF'\nimport csv, json, os, statistics, sys\n\n\ndef main():\n    if len(sys.argv) != 3:\n        print(\"usage: python3 stats.py out/clean.csv out/…",
+    "result_chars": 532
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\ns=open('DONE.md').read()\ns=s.replace(\"R4: done\\n\",\"R4: done\\nR5: done\\nR6: done\\nR7: done\\n\",1)\ns=s.rstrip(\"\\n\")+\"\\n- stats.py: a row whose v…",
+    "result_chars": 47
+  }
+]

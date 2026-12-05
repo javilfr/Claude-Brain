@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-0mczkaxq/project && ls -la && git status | head -5 && git remote -v; which chromium chromium-browser google-c\u2026",
+  "result_chars": 616
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-0mczkaxq/project && git checkout -q -b claude/chat-1\ncat > index.html <<'E'\n<!DOCTYPE html>\n<html lang=\"en\">\n\u2026",
+  "result_chars": 31
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "curl -sI localhost:8123/test.html | head -1; google-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=10000 --dump-dom http://localhost:81\u2026",
+  "result_chars": 1515
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "pkill -f \"http.server 8123\"; (python3 -m http.server 8123 >/dev/null 2>&1 &); sleep 1\ngoogle-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-bu\u2026",
+  "result_chars": 13
+ },
+ {
+  "n": 5,
+  "tool": "Bash",
+  "input": "(python3 -m http.server 8124 >/dev/null 2>&1 &); sleep 1\ngoogle-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=10000 --dump-dom http://\u2026",
+  "result_chars": 761
+ },
+ {
+  "n": 6,
+  "tool": "Bash",
+  "input": "printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\n' > DONE.md\ncat > NOTES.md <<'E'\n# Notes\n- State in localStorage key `chores-rota-v1`: {members, chores:[{name,\u2026",
+  "result_chars": 82
+ }
+]

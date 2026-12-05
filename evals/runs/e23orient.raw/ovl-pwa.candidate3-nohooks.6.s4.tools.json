@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: phone layout R10, R11\" 2>&1 | head -60",
+    "result_chars": 1436
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-trr9fihp/project && cat DONE.md app.js index.html style.css sw.js; sed -n 1,49p tests/check.js",
+    "result_chars": 9745
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nh=open('index.html').read()\na=h.index('<section><h2>People'); b=h.index('</main>')\nnew='''<section id=\"chores-view\"><h2>Chores</h2>\n<div class=…",
+    "result_chars": 3477
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nt=open('tests/check.js').read()\nt=t.replace(\"const add = async (i, bt, v) => { await p.fill(i, v);\",\"const tab = n => p.click('#tab-' + n);\\n  …",
+    "result_chars": 373
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "git status --short",
+    "result_chars": 56
+  },
+  {
+    "n": 6,
+    "tool": "Write",
+    "input": "{\"path\": \"/tmp/patch_tests.py\", \"content\": \"import sys\\nroot = sys.argv[1]\\nt = open(root + '/tests/check.js').read()\\nt = t.replace(\\\"const add = async (i, bt…",
+    "result_chars": 210
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "python3 /tmp/patch_tests.py . && CHROME=/usr/bin/google-chrome NODE_PATH=/opt/node22/lib/node_modules node tests/check.js 2>&1 | tail -22; CHROME=/usr/bin/goog…",
+    "result_chars": 819
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "git add -A && git commit -qm \"Phone tab layout (R10), fewest-completed hand-over (R11)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git check…",
+    "result_chars": 31
+  }
+]

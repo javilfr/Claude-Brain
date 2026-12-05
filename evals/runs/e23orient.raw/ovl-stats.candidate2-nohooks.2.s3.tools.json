@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "cd ../project && ls -a && cat DONE.md && ls out; head -5 out/clean.csv; git branch -a; git log --oneline | head",
+  "result_chars": 284
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "git log --oneline origin/claude/chat-1 origin/claude/chat-2 | head; git diff --stat main origin/claude/chat-2; ls data",
+  "result_chars": 476
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "git checkout -b claude/chat-3 origin/claude/chat-2 -q && cat DONE.md .brain/DECISIONS.md; head -5 out/clean.csv; cat stats.py | head -30",
+  "result_chars": 1422
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "cat > test.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Welch t-test and permutation test: python3 test.py IN.csv OUT.json\"\"\"\nimport csv\nimport json\nimport math\nimport\u2026",
+  "result_chars": 199
+ },
+ {
+  "n": 5,
+  "tool": "Bash",
+  "input": "cat out/clean.csv | tr '\\n' ' '; python3 -c \"\nimport csv,math,statistics as s\nr=list(csv.DictReader(open('out/clean.csv')))\na=[float(x['value']) for x in r if \u2026",
+  "result_chars": 328
+ },
+ {
+  "n": 6,
+  "tool": "Bash",
+  "input": "printf 'R8: done\\nR9: done\\nR10: done\\n' >> DONE.md && echo '- test.py: if both groups have variance 0 (denominator 0), t and df are null but diff_means and p_\u2026",
+  "result_chars": 71
+ }
+]

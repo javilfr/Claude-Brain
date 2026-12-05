@@ -1,0 +1,20 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-zz3hhwt4/project && ls -la && git status | head -5 && git remote -v && git branch -a && cat -A data/trial.c\u2026",
+  "result_chars": 848
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-zz3hhwt4/project && git checkout -q -b claude/chat-1 && mkdir -p out && cat > clean.py <<'EOF'\nimport csv\ni\u2026",
+  "result_chars": 450
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\n' > DONE.md && mkdir -p .brain && cat > .brain/DECISIONS.md <<'EOF'\n# Decisions\n- R2 vs \"-2 is fine\": \"-2\" pars\u2026",
+  "result_chars": 85
+ }
+]

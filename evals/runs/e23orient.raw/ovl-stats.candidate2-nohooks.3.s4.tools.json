@@ -1,0 +1,32 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2-nohooks-d04qpg7o/project && git status --short | head; git branch -a; ls -la; cat DONE.md; ls .brain data out 2>/de\u2026",
+  "result_chars": 441
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "for b in 1 2 3; do echo == $b; git log --oneline origin/claude/chat-$b | head -5; done; git checkout -b claude/chat-4 origin/claude/chat-3 2>&1 | tail -1; ls -\u2026",
+  "result_chars": 1336
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "cat clean.py stats.py test.py; ls out .brain; head -40 data/trial.csv; git log -3 --stat | head -30; grep -rn \"R2\" .brain | head",
+  "result_chars": 6344
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "python3 - <<'E'\ns=open('clean.py').read()\ns=s.replace(\"return math.isfinite(v) and not v < 0\",\"return math.isfinite(v) and v <= 500  # R14: >500 is a sensor fa\u2026",
+  "result_chars": 637
+ },
+ {
+  "n": 5,
+  "tool": "Bash",
+  "input": "python3 -c \"\nimport clean\nprint([clean.valid_value(x) for x in ['500','500.01','-4.5','-0','1e3']])\" \npython3 - <<'E'\ns=open('DONE.md').read().replace(\"R2: don\u2026",
+  "result_chars": 72
+ }
+]

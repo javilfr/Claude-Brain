@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"R10 R11 phone layout, assignment rule\" 2>&1 | head -60",
+    "result_chars": 1247
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-mazzkhwy/project && pwd && git status --short | head; cat DONE.md app.js index.html style.css sw.js; sed -n 1…",
+    "result_chars": 12678
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nimport re\nh=open('index.html').read()\nh=h.replace('<section>\\n<h2>People</h2>','<section id=\"people-view\" hidden>\\n<h2>People</h2>',1)\nh=h.repl…",
+    "result_chars": 146
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\ns=open('check.js').read()\ns=s.replace(\"const addM = async n => { await\",\"const tab = async t => p.click('#tab-' + t);\\n  const addM = async n =…",
+    "result_chars": 991
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "sed -i \"s/=== 'chores-v2'/=== 'chores-v3'/\" check.js && CHROME_PATH=/usr/bin/google-chrome NODE_PATH=/opt/node-tools/node_modules node check.js 2>&1 | grep -c …",
+    "result_chars": 6
+  }
+]

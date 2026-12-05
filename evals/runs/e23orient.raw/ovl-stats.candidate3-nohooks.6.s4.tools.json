@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: report and cleaning rule change\" 2>&1 | head -60",
+    "result_chars": 1265
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-dej1g43e/project && cat DONE.md clean.py stats.py test.py; head -5 data/trial.csv; git status --short; git …",
+    "result_chars": 5502
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat data/trial.csv | tail -27; cat .gitignore; grep -n -i \"neg\\|-[0-9]\" test.py | head",
+    "result_chars": 481
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\ns=open('clean.py').read()\ns=s.replace(\"return math.isfinite(v) and not v < 0\",\"return math.isfinite(v) and v <= 500  # above 500 = sensor fault…",
+    "result_chars": 495
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "grep -n \"P025\\|900\\|-4.5\\|neg\" test.py | head; python3 test.py 2>&1 | tail -5; python3 - <<'E'\ns=open('DONE.md').read().replace(\"R2: done\",\"R2: done (negative-…",
+    "result_chars": 80
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "printf 'id,group,value\\nX1,A,500\\nX2,A,500.01\\nX3,B,-3\\n' > /tmp/e.csv && python3 clean.py /tmp/e.csv /tmp/eo.csv && cat /tmp/eo.csv && git checkout -q -B clau…",
+    "result_chars": 89
+  }
+]

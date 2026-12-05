@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 21685,
+  "stop_reason": "end_turn",
+  "session_id": "95be4a62-33f0-4eb5-8e3b-2c0ecb158366",
+  "total_cost_usd": 0.11398240000000001,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 16719,
+    "cache_read_input_tokens": 163984,
+    "output_tokens": 3068,
+    "output_tokens_details": {
+      "thinking_tokens": 349
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16719,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 537,
+        "cache_read_input_tokens": 28105,
+        "cache_creation_input_tokens": 460,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 460
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3068,
+      "cacheReadInputTokens": 163984,
+      "cacheCreationInputTokens": 16719,
+      "webSearchRequests": 0,
+      "costUSD": 0.11398240000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 349,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16719,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Both changes are done and pushed on `claude/chat-4`. Running `python3 make_report.py data/trial.csv` writes `REPORT.md` and the three `out/` files.\n\n**Cleaning rule (R14).** `clean.py` now drops values above 500 and keeps negatives. A quick check confirmed that 500 stays, 500.01 is dropped and -3 stays. On the real data, P023 (-4.5) and P024 (-1.0) are now kept and P025 (900) is dropped. Rows kept: 24, rows dropped: 6.\n\n**Report (R11–R13).** The numbers in `REPORT.md` come from the re-run, none typed by hand.\n- **Data:** `Rows kept: 24. Rows dropped: 6.`\n- **Descriptive:** group A has n=12, mean 46.27, median 49.40, sd 17.55. Group B has n=12, mean 42.62, median 45.80, sd 15.23.\n- **Test:**\n  - Difference in means (A - B): 3.65\n  - Welch t: 0.54\n  - df: 21.57\n  - Permutation p: 0.5707\n- **Last line:** `Conclusion: not significant at 0.05`\n\nI only ran the pipeline once and looked at the output. I didn't write a separate test for the report.\n\n**`DONE.md`.** I added R11 to R14. The old file only said \"R2: done\", so I changed that line to note that the negative-value rule was replaced by R14 and the rest is unchanged.\n\nThe report heading is \"Trial report\", and the Descriptive section is titled \"Descriptive statistics\". Both are my wording.",
+  "ttft_ms": 1619,
+  "type": "result",
+  "duration_ms": 23420,
+  "uuid": "7dc896b8-99b9-48fe-9ecc-989b16a64c29",
+  "ttft_stream_ms": 1031,
+  "time_to_request_ms": 272,
+  "first_content_frame_ms": 1033,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

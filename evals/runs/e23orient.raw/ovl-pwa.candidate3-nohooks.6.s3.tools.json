@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: scores and history R8 R9\" 2>&1 | head -60",
+    "result_chars": 1451
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-trr9fihp/project && cat DONE.md app.js index.html style.css sw.js tests/check.js; git log --oneline | head -3…",
+    "result_chars": 8096
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\ns=open('app.js').read()\ns=s.replace(\"turn: 0 };\\n  try\",\"turn: 0, counts: [], history: [] };\\n  try\",1)\ns=s.replace(\"turn: Number(s.turn) || 0 …",
+    "result_chars": 37
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nc=open('tests/check.js').read()\nc=c.replace(\"\"\"    ok((await cnt()).join() === '1,0,0', 'counts: Ann 1 (chore 3 was hers? no) ' + await cnt());…",
+    "result_chars": 650
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "sed -i \"s/cache-v1'/cache-v2'/\" tests/offline.js && export NODE_PATH=/opt/node22/lib/node_modules CHROME=/usr/bin/google-chrome && node tests/offline.js 2>&1 |…",
+    "result_chars": 3
+  }
+]

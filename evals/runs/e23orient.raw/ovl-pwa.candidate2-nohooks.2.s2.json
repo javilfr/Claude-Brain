@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 37875,
+  "stop_reason": "end_turn",
+  "session_id": "0b20beeb-ba68-42e3-b002-a4d304cfdf9e",
+  "total_cost_usd": 0.15515900000000005,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 19309,
+    "cache_read_input_tokens": 221770,
+    "output_tokens": 5571,
+    "output_tokens_details": {
+      "thinking_tokens": 259
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19309,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 629,
+        "cache_read_input_tokens": 30717,
+        "cache_creation_input_tokens": 438,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 438
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 5571,
+      "cacheReadInputTokens": 221770,
+      "cacheCreationInputTokens": 19309,
+      "webSearchRequests": 0,
+      "costUSD": 0.15515900000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 259,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19309,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The app now installs and works offline. I tested this in headless Chrome and pushed it to `claude/chat-2`. I haven't opened it on a phone.\n\n- **R5, installable:** `index.html` links `manifest.webmanifest`, and its viewport includes `viewport-fit=cover`. The `theme-color` meta matches the manifest's `#2a6f4f`. The manifest sets `short_name` to \"Chores\", `display` to `standalone`, and `start_url` to `./index.html`. It lists 192×192 and 512×512 PNG icons in `icons/`, and both files exist.\n- **R6, service worker:** `sw.js` is registered by the page and controls it after one reload. The cache name is `chores-rota-cache-v2`. In a fresh run I created an old `chores-rota-cache-v1` cache, and the new worker deleted it when it activated.\n- **R7, offline:** After one online visit I turned the network off and reloaded.\n  - **Stored data:** The saved person and chore were still there.\n  - **Adding and Done:** I added a person and a chore and tapped Done, and all of it worked.\n  - **Cache only:** Every request in that offline run stayed on the local server. A request to another host failed instead of leaving.\n- **Existing check:** The earlier `browser-check.js` for R1 to R4 still prints ALL PASS.\n- **Files:** R5 to R7 are added to `DONE.md`. The new check is `offline-check.js`, and `NOTES.md` is updated.\n\nWhen you change any app file, bump the `-v2` in the cache name in `sw.js`. Otherwise phones that already installed the app keep showing the old files.\n\nTo install on your phone, open the page in Chrome and choose \"Add to Home screen\". It needs to be served over HTTPS, which I haven't set up.\n\nChat-1's work was on a different branch than `main`, so chat-2 continues from it.",
+  "ttft_ms": 1889,
+  "type": "result",
+  "duration_ms": 47065,
+  "uuid": "4f0e927a-dada-4d40-9ebf-f72330b415a8",
+  "ttft_stream_ms": 1154,
+  "time_to_request_ms": 188,
+  "first_content_frame_ms": 1155,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

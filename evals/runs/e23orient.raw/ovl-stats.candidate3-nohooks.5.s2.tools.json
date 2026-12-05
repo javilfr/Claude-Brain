@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: stats.py descriptive statistics R5-R7\" 2>&1 | head -60",
+    "result_chars": 720
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-zfbz7ifw/project && cat DONE.md && head -5 out/clean.csv && git status --short | head",
+    "result_chars": 98
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat > stats.py <<'EOF'\nimport csv, json, os, statistics, sys\n\n\ndef main():\n    if len(sys.argv) != 3:\n        print(\"usage: stats.py IN.csv OUT.json\", file=sys…",
+    "result_chars": 532
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "printf 'R5: done\\nR6: done\\nR7: done\\n' >> DONE.md && git add -A && git commit -qm \"Add stats.py (R5-R7)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.…",
+    "result_chars": 28
+  }
+]
