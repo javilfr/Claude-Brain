@@ -687,7 +687,25 @@ def cmd_handover(args) -> int:
     return 0
 
 
+def cmd_save(args) -> int:
+    """What the Stop hook does after every turn, as one cheap command: every
+    changed project beside the brain gets its unsaved work (committed or not)
+    pushed to its private side branch brain/wip/<session>. Works before
+    `init`. Without hooks (two-repository chats) nothing else saves work
+    between commits: a chat cut right after writing its code lost all of it
+    (T1 trial, 5 Dec: 5 features written, cut before the commit)."""
+    try:
+        notes = autosave()
+    except Exception as e:
+        print(f"save failed ({type(e).__name__})")
+        return 1
+    print("; ".join(notes) if notes else "saved: nothing unsaved")
+    return 1 if any("not saved" in n or "NOT pushed" in n or "failed" in n for n in notes) else 0
+
+
 def register(sub) -> None:
+    p = sub.add_parser("save", help="push every changed project's unsaved work to its brain/wip side branch (no hooks needed)")
+    p.set_defaults(func=cmd_save)
     p = sub.add_parser("checkpoint", help="record where the project stands (the single state file)")
     c.add_project_arg(p)
     p.add_argument("--item", help="what is in progress now")

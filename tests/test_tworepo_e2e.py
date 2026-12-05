@@ -447,3 +447,24 @@ class NoIdentity(TwoRepoBase):
     def test_tworepo_trials_have_a_git_identity(self):
         t = W.build_trial(TASKS["tr-new-budget"], "tworepo-nohooks", self.base / "w", ROOT)
         self.assertIn("email", (t["home"] / ".gitconfig").read_text())
+
+
+class SaveCommand(TwoRepoBase):
+    def test_save_pushes_a_new_projects_uncommitted_work_without_hooks(self):
+        holder = self.base / "sv"
+        holder.mkdir()
+        brain = self.brain_copy(holder)
+        sh(brain, "git", "init", "-q", "-b", "main")
+        origin = holder / "o.git"
+        sh(holder, "git", "init", "-q", "--bare", "-b", "main", str(origin))
+        p = holder / "app"
+        sh(holder, "git", "clone", "-q", str(origin), str(p))  # empty: no commit yet, no init
+        (p / "app.py").write_text("print('written, never committed')\n")
+        r = subprocess.run([sys.executable, str(brain / "bin" / "brain"), "save"], cwd=brain, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("pushed", r.stdout)
+        refs = sh(origin, "git", "for-each-ref", "--format=%(refname)", "refs/heads/brain/wip").stdout.split()
+        self.assertEqual(len(refs), 1)
+        self.assertIn("app.py", sh(origin, "git", "ls-tree", "--name-only", refs[0]).stdout)
+        again = subprocess.run([sys.executable, str(brain / "bin" / "brain"), "save"], cwd=brain, capture_output=True, text=True)
+        self.assertEqual(again.returncode, 0)

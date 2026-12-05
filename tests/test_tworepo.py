@@ -220,7 +220,8 @@ class BootFallbacks(Base):
     def test_hooks_off_line_and_request_saved_by_boot(self):
         proj, r = self.project(self.holder, managed=True, remote=True, old=True)
         lines = detect.boot_fallbacks("New project: a todo app", self.brain, "sess-boot-1")
-        self.assertEqual(lines[0], detect.HOOKS_OFF)
+        self.assertTrue(lines[0].startswith(detect.HOOKS_OFF), lines[0])
+        self.assertIn("bin/brain save`", lines[0])
         self.assertIn("hooks: off (two-repository chat?)", lines[0])
         text = (proj / ".brain" / "REQUESTS.md").read_text()
         self.assertRegex(text, r"## \d{4}-\d\d-\d\d \d\d:\d\d UTC · via boot\n\nNew project: a todo app\n")
