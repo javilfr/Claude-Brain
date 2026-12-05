@@ -232,6 +232,15 @@ def session_start_lines(root: Path, project: Path | None) -> list[str]:
                 out.append("earlier session was not closed: " + c.clip(ledger.repair_unclosed(project, previous), 150))
         except Exception:
             pass
+    if project is not None:
+        try:  # work an earlier session saved but never committed or released
+            from .state import wip_snapshots
+            snaps = wip_snapshots(project)
+            if snaps:
+                out.append(c.clip("unsaved work from an earlier session: " + ", ".join(snaps)
+                                  + "; compare with `git diff HEAD <ref> --stat`, restore with `git checkout <ref> -- .`", 300))
+        except Exception:
+            pass
     try:  # a model update or a bad lesson shows up as a shift in the numbers
         from . import mlearn
         cfg = c.read_json(root / "memory" / "ml_config.json", {}) or {}

@@ -171,13 +171,102 @@ def push_bookkeeping(project: Path) -> str:
         return ("checkpoint committed; " if books else "") + "not pushed: the project has no remote"
     branch = git(project, "rev-parse", "--abbrev-ref", "HEAD")
     blocked = release_branch_block(project, branch)
+    # Work that is not on the remote is lost when the container is reclaimed:
+    # unreleased commits on the release branch, and uncommitted changes. A
+    # snapshot of the whole working folder goes to a private side branch, so
+    # the next session can restore it (boot points to it).
+    snap = snapshot_to_wip(project) if (blocked or others) else ""
+    snap = f"; {snap}" if snap else ""
     if blocked:
-        return "checkpoint committed; not pushed: " + blocked
+        return "checkpoint committed; not pushed: " + blocked + snap
     pushed = subprocess.run(["git", "-C", str(project), "push", "-q", "-u", "origin", branch], capture_output=True, text=True, timeout=120)
     if pushed.returncode != 0:
-        return "checkpoint committed; PUSH FAILED: " + c.clip(pushed.stderr, 140)
+        return "checkpoint committed; PUSH FAILED: " + c.clip(pushed.stderr, 140) + snap
     note = f"; {len(others)} other uncommitted change(s) left for their author" if others else ""
-    return f"checkpoint pushed to {branch}{note}"
+    return f"checkpoint pushed to {branch}{note}{snap}"
+
+
+WIP_PREFIX = "brain/wip/"
+
+
+def wip_ref(sid: str | None = None) -> str:
+    sid = "".join(ch for ch in (sid or c.session_id()) if ch.isalnum() or ch in "-_")[-24:] or "local"
+    return WIP_PREFIX + sid
+
+
+def snapshot_to_wip(project: Path) -> str:
+    """Push a snapshot of the whole working folder (tracked and untracked files,
+    .gitignore respected) to ``brain/wip/<session>`` without touching HEAD, the
+    index or any real branch. Each snapshot's parents are the previous snapshot
+    of this session (so the push is always a fast-forward, never forced) and
+    the current HEAD (so `git diff HEAD <ref>` shows exactly the unsaved work).
+    Returns a short note, or "" when nothing needed saving."""
+    project = Path(project)
+    import os
+    import tempfile
+    ref = wip_ref()
+    with tempfile.TemporaryDirectory() as td:
+        env = dict(os.environ, GIT_INDEX_FILE=str(Path(td) / "index"))
+        def g(*a, input_text=None):
+            return subprocess.run(["git", "-C", str(project), *a], capture_output=True, text=True, env=env,
+                                  input=input_text, timeout=60)
+        head = git(project, "rev-parse", "--verify", "--quiet", "HEAD")
+        if head:
+            g("read-tree", "HEAD")
+        if g("add", "-A").returncode != 0:
+            return "snapshot not saved (git add failed)"
+        tree = g("write-tree").stdout.strip()
+        if not tree:
+            return "snapshot not saved (no tree)"
+        on_remote = bool(head) and bool(git(project, "branch", "-r", "--contains", head))
+        if head and on_remote and tree == git(project, "rev-parse", "HEAD^{tree}"):
+            return ""  # nothing beyond HEAD, and HEAD is already on the remote
+        prev = git(project, "rev-parse", "--verify", "--quiet", f"refs/remotes/origin/{ref}") or \
+            git(project, "rev-parse", "--verify", "--quiet", f"refs/heads/{ref}")
+        parents = [x for x in (prev, head) if x]
+        args = ["commit-tree", tree] + [y for p in dict.fromkeys(parents) for y in ("-p", p)]
+        made = g(*args, input_text=f"brain: work-in-progress snapshot ({c.now_iso()})\n")
+        commit = made.stdout.strip()
+        if made.returncode != 0 or not commit:
+            return "snapshot not saved (" + c.clip(made.stderr, 80) + ")"
+    subprocess.run(["git", "-C", str(project), "update-ref", f"refs/heads/{ref}", commit], capture_output=True)
+    if not git(project, "remote"):
+        return f"work saved locally as {ref} (no remote)"
+    pushed = subprocess.run(["git", "-C", str(project), "push", "-q", "origin", f"{commit}:refs/heads/{ref}"],
+                            capture_output=True, text=True, timeout=120)
+    if pushed.returncode != 0:
+        return f"work snapshot NOT pushed ({c.clip(pushed.stderr, 100)})"
+    subprocess.run(["git", "-C", str(project), "update-ref", f"refs/remotes/origin/{ref}", commit], capture_output=True)
+    return f"unsaved work pushed as a snapshot to {ref}"
+
+
+def wip_snapshots(project: Path, fetch: bool = True) -> list[str]:
+    """Snapshot branches on the remote whose content is not in HEAD: lines for
+    boot, newest first. A fetch of only those refs, with a short timeout."""
+    project = Path(project)
+    if fetch and git(project, "remote"):
+        try:
+            subprocess.run(["git", "-C", str(project), "fetch", "-q", "origin", f"+refs/heads/{WIP_PREFIX}*:refs/remotes/origin/{WIP_PREFIX}*"],
+                           capture_output=True, timeout=15)
+        except (OSError, subprocess.SubprocessError):
+            pass
+    refs = git(project, "for-each-ref", "--sort=-committerdate", "--format=%(refname:short) %(committerdate:iso-strict)",
+               f"refs/remotes/origin/{WIP_PREFIX}", f"refs/heads/{WIP_PREFIX}").splitlines()
+    head_tree = git(project, "rev-parse", "--verify", "--quiet", "HEAD^{tree}")
+    out, seen = [], set()
+    for line in refs:
+        name, _, when = line.partition(" ")
+        short = name.split(WIP_PREFIX, 1)[-1]
+        if short in seen or short == wip_ref().split(WIP_PREFIX, 1)[-1]:
+            continue
+        seen.add(short)
+        if git(project, "rev-parse", f"{name}^{{tree}}") == head_tree:
+            continue
+        if git(project, "merge-base", "--is-ancestor", name, "HEAD") or subprocess.run(
+                ["git", "-C", str(project), "merge-base", "--is-ancestor", name, "HEAD"], capture_output=True).returncode == 0:
+            continue
+        out.append(f"{name} ({when[:16]})")
+    return out[:3]
 
 
 def push_brain_records(brain_root: Path | None = None) -> str:
