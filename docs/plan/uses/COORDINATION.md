@@ -12,7 +12,7 @@ Integration branch: `claude/ovn-integration` (from `claude/zen-heisenberg-dcu68j
 | W6 project gates | claude/ovn-w6-gates | merged, pushed | 06:20 | test_dod_gates OK; suite 736 OK | e72592a |
 | W7 claim checker | claude/ovn-w7-claimcheck | merged (batch 2), pushed | 06:45 | test_research_check OK, --help OK | 256e39c (batch 2 tip) |
 | W8 request hook | claude/ovn-w8-reqhook | merged (batch 2), pushed | 06:45 | test_wip 15 OK (skipped=1 root perms), doctor healthy | 256e39c (batch 2 tip) |
-| W9 learning loops | claude/ovn-w9-learn | merged alone (suite pending) | 07:12 | test_trials 12 OK; replay dry run $2.04 of $6 | pending push |
+| W9 learning loops | claude/ovn-w9-learn | merged, pushed | 07:33 | test_trials 12 OK; replay dry run $2.04 of $6 | 95cf0a4 |
 | W10 router on 500 kinds | claude/ovn-w10-router500 | fixed 24457e9; merged on W9+W11 in scratch (suite pending) | 07:24 | held-out 68.1% (target 80%, not reached; was 42.2%); dev 81.5%; 12 label changes logged per brief; test_jobs fixed in router | — |
 | W11 two-repo chats | claude/ovn-w11-tworepo | fixed 9261888; merged on top of W9 in scratch (suite pending) | 07:15 | test_rehearsal.test_full_story FAILS on own branch; test_guard.test_session_end_hook_records_ledger fails after merge | — |
 | W12 model mode picks | claude/ovn-w12-modepick | done; quick checks green, queued for batch 4 | 07:24 | test_modepick OK; MODEPICK.md written | — |
@@ -32,3 +32,4 @@ Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead w
 - 07:12 Batch 3 full suite: 866 tests, FAILED (failures=3). Re-ran the failing tests after each merge: W11 causes test_rehearsal (own branch too) and test_guard ledger (after merge); W10 causes test_jobs routing (own branch too). Both workers messaged with exact output. W9 merged alone on integration; full suite running.
 - 07:15 W11 fixed both failures (9261888). Merged on top of W9 in a scratch branch (same session_end.py docstring conflict, both notes kept); targeted tests OK; full suite running. W12-W15 added (lead).
 - 07:24 W10 fixed (24457e9), merged on top of W9+W11 in scratch; targeted tests OK; full suite running. W13 held back (no held-out gain). W12, W14, W15 queued for batch 4.
+- 07:33 W9 full suite on integration: 846 tests OK (skipped=1), 1448 s. Pushed.
