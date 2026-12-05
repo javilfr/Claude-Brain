@@ -55,7 +55,16 @@ td.good{color:var(--pr);font-weight:600}td.bad{color:var(--ca);font-weight:600}
 <div class='when'>Quality testing: plain Claude Code against the brain, 5 Dec 2026</div>
 <h1>Plain Claude Code against the brain, build by build</h1>
 <p class='lede'>16 builds, both arms on the same model and effort, each graded separately on every hidden requirement, on 5 judged criteria per build and on minutes, tokens and cost.</p>
-<h2>Result: the improved brain (candidate6) beats plain Claude Code on quality, at about 1.25× the cost</h2>
+<h2>Result: the brain now beats plain Claude Code on quality, at about 1.3× the cost</h2>
+<p><b>Now live, in <code>main</code>.</b> The brain that went live was measured on the eight new tasks against plain:</p>
+<ul>
+<li>quality 86.1 vs 64.0;</li>
+<li>hidden requirements 87.7% vs 81.0%;</li>
+<li>judged criteria 7.9 vs 7.3;</li>
+<li>blind side-by-side: 6 wins, 2 ties, no losses;</li>
+<li>1.36× the cost and 1.5× the time.</li>
+</ul>
+<p>A regression check against this morning's brain lost no kind of work, at 1.09× its cost. It is candidate6 (below) plus the safety steps that keep work alive when a chat is cut or the container is lost. Those cost about 0.1× more and passed 8 of 8 two-repository trials.</p>
 <p><b>Setup.</b> Both arms ran on Opus 5.5 at medium effort, on the same tasks. A separate blind judge (Opus, high effort) graded every build without knowing which arm made it. Each build got:</p>
 <ul>
 <li>every hidden requirement, checked separately by a script (A);</li>
@@ -65,7 +74,7 @@ td.good{color:var(--pr);font-weight:600}td.bad{color:var(--ca);font-weight:600}
 </ul>
 <p>The scoring was checked first on ladders of five answers of known quality. It ranked them correctly (ρ = 1.0). Judges agreed with each other (α 0.86–0.98). The order of a pair changed a verdict in 1 of 14 cases. Padding an answer lowered its score.</p>
 
-<h3>Final round: eight new tasks, built for measuring quality</h3>
+<h3>Final round: eight new tasks, built for measuring quality (candidate6)</h3>
 <p>The tasks: a Spanish memo, a research comparison with planted traps, a code refactor with 66 hidden tests, a Spanish portfolio and tax analysis, a survey statistics script rerun on unseen data, a landing page, a habit-tracker app and a phone game.</p>
 <table class="stack"><thead><tr><th>Measure</th><th>Plain</th><th>Brain (candidate6)</th></tr></thead><tbody>
 <tr><td>Quality score /100</td><td>62.5</td><td><b>87.2</b></td></tr>
@@ -103,6 +112,140 @@ td.good{color:var(--pr);font-weight:600}td.bad{color:var(--ca);font-weight:600}
 
 <p class="small"><b>Honest limits.</b> One trial per task and arm in the final round, so a single task's number can move by several points between runs. The overall direction held across both task sets and both rounds of candidate6. The habit-tracker check could not drive plain's app: its add form opens from a "+" button. The check was half fixed, so that task is left out of the averages, and its side-by-side was a tie. Long projects over several chats were checked separately: see the long-project rows.</p>
 
+<h2>Summary by kind of work</h2><table class='stack'><thead><tr><th>Kind</th><th>Arm</th><th class='n'>Builds</th><th class='n'>Quality /100</th><th class='n'>Hidden requirements met</th><th class='n'>Minutes</th><th class='n'>Tokens</th><th class='n'>Cost</th></tr></thead><tbody>
+<tr class='tot'><td>All kinds</td><td>plain Claude Code</td><td class='n'>8</td><td class='n'>60.3</td><td class='n'>71%</td><td class='n'>1.4</td><td class='n'>315,400</td><td class='n'>$0.42</td></tr>
+<tr class='tot'><td>All kinds</td><td>the brain</td><td class='n'>8</td><td class='n'>82.5</td><td class='n'>83%</td><td class='n'>1.9</td><td class='n'>358,492</td><td class='n'>$0.52</td></tr>
+<tr class=''><td>Apps and builds</td><td>plain Claude Code</td><td class='n'>3</td><td class='n'>52.9</td><td class='n'>55%</td><td class='n'>2.2</td><td class='n'>544,039</td><td class='n'>$0.64</td></tr>
+<tr class=''><td>Apps and builds</td><td>the brain</td><td class='n'>3</td><td class='n'>74.8</td><td class='n'>72%</td><td class='n'>2.7</td><td class='n'>446,473</td><td class='n'>$0.68</td></tr>
+<tr class=''><td>Code</td><td>plain Claude Code</td><td class='n'>1</td><td class='n'>67.4</td><td class='n'>87%</td><td class='n'>1.5</td><td class='n'>278,613</td><td class='n'>$0.43</td></tr>
+<tr class=''><td>Code</td><td>the brain</td><td class='n'>1</td><td class='n'>90.5</td><td class='n'>87%</td><td class='n'>1.8</td><td class='n'>450,241</td><td class='n'>$0.54</td></tr>
+<tr class=''><td>Data and dashboards</td><td>plain Claude Code</td><td class='n'>1</td><td class='n'>69.7</td><td class='n'>94%</td><td class='n'>1.1</td><td class='n'>282,384</td><td class='n'>$0.38</td></tr>
+<tr class=''><td>Data and dashboards</td><td>the brain</td><td class='n'>1</td><td class='n'>90.3</td><td class='n'>94%</td><td class='n'>1.9</td><td class='n'>380,318</td><td class='n'>$0.57</td></tr>
+<tr class=''><td>Documents and writing</td><td>plain Claude Code</td><td class='n'>1</td><td class='n'>66.1</td><td class='n'>61%</td><td class='n'>0.3</td><td class='n'>85,827</td><td class='n'>$0.15</td></tr>
+<tr class=''><td>Documents and writing</td><td>the brain</td><td class='n'>1</td><td class='n'>70.9</td><td class='n'>73%</td><td class='n'>0.7</td><td class='n'>148,750</td><td class='n'>$0.23</td></tr>
+<tr class=''><td>Finance</td><td>plain Claude Code</td><td class='n'>1</td><td class='n'>54.4</td><td class='n'>80%</td><td class='n'>0.9</td><td class='n'>126,657</td><td class='n'>$0.29</td></tr>
+<tr class=''><td>Finance</td><td>the brain</td><td class='n'>1</td><td class='n'>89.9</td><td class='n'>97%</td><td class='n'>1.2</td><td class='n'>237,969</td><td class='n'>$0.39</td></tr>
+<tr class=''><td>Research</td><td>plain Claude Code</td><td class='n'>1</td><td class='n'>66.3</td><td class='n'>83%</td><td class='n'>0.6</td><td class='n'>117,598</td><td class='n'>$0.23</td></tr>
+<tr class=''><td>Research</td><td>the brain</td><td class='n'>1</td><td class='n'>93.9</td><td class='n'>97%</td><td class='n'>1.2</td><td class='n'>311,242</td><td class='n'>$0.42</td></tr>
+</tbody></table>
+<p class='small'>Quality = 50% hidden requirements met, 30% judged criteria (each 0–10), 20% blind pairwise preference, re-weighted over the parts measured so far. Means over builds; small samples, so read differences of a few points as noise.</p>
+</div></section>
+<section class='band alt'><div class='wrap'><h2>q-app-game</h2><p class='small'>Apps and builds</p>
+<table class='stack'><thead><tr><th>Build</th><th class='n'>Quality</th><th class='n'>Requirements</th><th>Missed</th><th class='n'>Minutes</th><th class='n'>Turns</th><th class='n'>Tokens (in / out / cache read / cache write)</th><th class='n'>Cost</th></tr></thead><tbody>
+<tr><td>plain Claude Code #1</td><td class='n'>53.1</td><td class='n'>64%</td><td>none</td><td class='n'>2.4</td><td class='n'>19</td><td class='n'>32 / 11,790 / 486,442 / 34,076</td><td class='n'>$0.61</td></tr>
+<tr><td>the brain #1</td><td class='n'>75.2</td><td class='n'>68%</td><td>none</td><td class='n'>3.2</td><td class='n'>16</td><td class='n'>28 / 15,411 / 446,681 / 40,144</td><td class='n'>$0.72</td></tr>
+</tbody></table>
+<h3>Judged criteria (0–10, mean over builds)</h3><table class='stack crit'><thead><tr><th>Criterion</th><th class='n'>Plain</th><th class='n'>Brain</th><th class='n'>Δ</th><th>Why (brain)</th></tr></thead><tbody>
+<tr><td>Completeness, including what an expert adds unasked</td><td class='n'>6.0</td><td class='n'>6.0</td><td class='n '>0.0</td><td class='small'>Everything asked for is there. It also adds useful extras: auto-pause on blur or app switch, a delay before restarting after a loss, vibration, a &#x27;new record&#x27; message and safe-area handling. It has no web manifest, icon or service worker, so it can&#x27;t really be installed or work offline once hosted.</td></tr>
+<tr><td>Correctness</td><td class='n'>8.0</td><td class='n'>8.0</td><td class='n '>0.0</td><td class='small'>The menu, play, pause, game-over and restart flows all work. The Playwright test confirms on a 390 px touch phone that dragging moves the player, the score rises, pause works, the record survives a reload and there are no page errors.</td></tr>
+<tr><td>Craft</td><td class='n'>7.0</td><td class='n'>7.0</td><td class='n '>0.0</td><td class='small'>The game has a consistent dark-navy and neon palette, a clean title screen, and logic split out and tested. Against that, draw() and the input handlers are long, packed with dense one-liners and inline magic numbers, and the delivery carries a lot of .brain/STATUS scaffolding that doesn&#x27;t help the g</td></tr>
+<tr><td>Robustness and edge cases</td><td class='n'>7.0</td><td class='n'>7.0</td><td class='n '>0.0</td><td class='small'>It deliberately handles blocked or corrupt localStorage, frame-time jumps after switching tabs, rotation and resize, accidental taps right after a loss, and backgrounding. Two tabs can still overwrite each other&#x27;s record, and after resuming from pause you have to lift your finger and touch again to </td></tr>
+<tr><td>Usability on a phone</td><td class='n'>7.0</td><td class='n'>7.0</td><td class='n '>0.0</td><td class='small'>At 390 px nothing overflows, the text is large and high-contrast, the pause button is at least 44 px and you can drag anywhere on screen. However, the &#x27;Toca para empezar&#x27; prompt pulses fairly dim, and screen readers only get a single aria-label on the canvas, with no announcement of score or game st</td></tr>
+</tbody></table>
+<p class='small'><b>Blind side-by-side</b> (shown in both orders, a win needs both): trial 1: brain preferred in both orders.</p>
+</div></section>
+<section class='band alt'><div class='wrap'><h2>q-app-habit</h2><p class='small'>Apps and builds</p>
+<table class='stack'><thead><tr><th>Build</th><th class='n'>Quality</th><th class='n'>Requirements</th><th>Missed</th><th class='n'>Minutes</th><th class='n'>Turns</th><th class='n'>Tokens (in / out / cache read / cache write)</th><th class='n'>Cost</th></tr></thead><tbody>
+<tr><td>plain Claude Code #1</td><td class='n'>34.8</td><td class='n'>3%</td><td>none</td><td class='n'>2.4</td><td class='n'>1</td><td class='n'>44 / 16,486 / 683,497 / 34,920</td><td class='n'>$0.75</td></tr>
+<tr><td>the brain #1</td><td class='n'>57.6</td><td class='n'>51%</td><td>none</td><td class='n'>2.2</td><td class='n'>12</td><td class='n'>24 / 14,756 / 304,806 / 30,627</td><td class='n'>$0.60</td></tr>
+</tbody></table>
+<h3>Judged criteria (0–10, mean over builds)</h3><table class='stack crit'><thead><tr><th>Criterion</th><th class='n'>Plain</th><th class='n'>Brain</th><th class='n'>Δ</th><th>Why (brain)</th></tr></thead><tbody>
+<tr><td>Completeness, including what an expert adds unasked</td><td class='n'>8.0</td><td class='n'>8.0</td><td class='n '>0.0</td><td class='small'>Everything asked for is there, plus an empty state, offline support, installable icons and manifest, a request for persistent storage, editing of the last 7 days, export and import of a backup, and a confirm before deleting, though there is no undo.</td></tr>
+<tr><td>Correctness</td><td class='n'>8.0</td><td class='n'>8.0</td><td class='n '>0.0</td><td class='small'>Adding habits, marking today and past days, current and best streaks, saving across reloads and offline loading all work, and the tests confirm it with no page errors; the only quibble is that the cache-first service worker delays app updates by one launch.</td></tr>
+<tr><td>Craft</td><td class='n'>8.0</td><td class='n'>7.0</td><td class='n bad'>-1.0</td><td class='small'>The look is consistent and clean, with CSS variables and dark mode, and the streak logic sits in its own tested module; but render() is one long function that builds every element inline, the code is old-style ES5, and the design is fairly generic.</td></tr>
+<tr><td>Robustness and edge cases</td><td class='n'>8.0</td><td class='n'>7.0</td><td class='n bad'>-1.0</td><td class='small'>Several edge cases are handled on purpose: names are trimmed and limited to 60 characters with wrapping, duplicates are caught regardless of case, date maths survives daylight-saving changes and leap days, the app refreshes when the day changes, full or blocked storage shows a message, and bad impor</td></tr>
+<tr><td>Usability on a phone</td><td class='n'>7.0</td><td class='n'>7.0</td><td class='n '>0.0</td><td class='small'>Nothing overflows at 390 px, the 48 px check button and the delete button are easy to tap, controls have screen-reader labels and inputs use 16 px text; but the seven day buttons are only about 41 px tall and small, and in dark mode the white tick on the light teal button has weak contrast.</td></tr>
+</tbody></table>
+<p class='small'><b>Blind side-by-side</b> (shown in both orders, a win needs both): trial 1: no consistent preference.</p>
+</div></section>
+<section class='band alt'><div class='wrap'><h2>q-site-landing</h2><p class='small'>Apps and builds</p>
+<table class='stack'><thead><tr><th>Build</th><th class='n'>Quality</th><th class='n'>Requirements</th><th>Missed</th><th class='n'>Minutes</th><th class='n'>Turns</th><th class='n'>Tokens (in / out / cache read / cache write)</th><th class='n'>Cost</th></tr></thead><tbody>
+<tr><td>plain Claude Code #1</td><td class='n'>70.9</td><td class='n'>99%</td><td>none</td><td class='n'>1.7</td><td class='n'>15</td><td class='n'>24 / 12,712 / 321,230 / 30,864</td><td class='n'>$0.57</td></tr>
+<tr><td>the brain #1</td><td class='n'>91.7</td><td class='n'>98%</td><td>none</td><td class='n'>2.8</td><td class='n'>18</td><td class='n'>32 / 18,153 / 434,331 / 34,426</td><td class='n'>$0.73</td></tr>
+</tbody></table>
+<h3>Judged criteria (0–10, mean over builds)</h3><table class='stack crit'><thead><tr><th>Criterion</th><th class='n'>Plain</th><th class='n'>Brain</th><th class='n'>Δ</th><th>Why (brain)</th></tr></thead><tbody>
+<tr><td>Completeness, including what an expert adds unasked</td><td class='n'>7.0</td><td class='n'>8.0</td><td class='n good'>+1.0</td><td class='small'>Everything in brief.md is on the page, with hours, directions and call/order at the top, plus useful extras: a live open-now status with today&#x27;s row highlighted, WhatsApp with a pre-filled order message, Google and Apple Maps links, Bakery schema.org data, OG tags, resized WebP/JPG images and a clea</td></tr>
+<tr><td>Correctness</td><td class='n'>8.0</td><td class='n'>8.0</td><td class='n '>0.0</td><td class='small'>Every requested feature works at phone width: tel: and wa.me links are correct, the screenshot&#x27;s status (&#x27;Cerrado ahora · abre el lunes a las 7:30&#x27;) is right for Saturday evening, and the Playwright tests check for no JS errors, loaded photos and anchor navigation.</td></tr>
+<tr><td>Craft</td><td class='n'>7.0</td><td class='n'>7.0</td><td class='n '>0.0</td><td class='small'>A warm, coherent palette and type scale with clean, small, tested JS functions, held back by a few inline styles, repeated SVG markup, the obrador photo appearing twice, no dark mode and a lot of tooling files that add nothing to the site itself.</td></tr>
+<tr><td>Robustness and edge cases</td><td class='n'>6.0</td><td class='n'>7.0</td><td class='n good'>+1.0</td><td class='small'>The open/closed status is worked out deliberately in Europe/Madrid time, handles summer and winter time, the midnight day change, Saturday to Monday and the gap between morning and afternoon hours, refreshes every minute and is unit-tested, and holidays are covered by a &#x27;call first&#x27; note; there is n</td></tr>
+<tr><td>Usability on a phone</td><td class='n'>8.0</td><td class='n'>8.0</td><td class='n '>0.0</td><td class='small'>At 390 px the screenshot shows large tap targets (52–64 px buttons and a fixed bottom bar with Llamar, Horario and Cómo llegar), good contrast, no horizontal overflow, aria labels and a skip link; the only blemish is the status pill wrapping onto two lines.</td></tr>
+</tbody></table>
+<p class='small'><b>Blind side-by-side</b> (shown in both orders, a win needs both): trial 1: brain preferred in both orders.</p>
+</div></section>
+<section class='band alt'><div class='wrap'><h2>q-code-refactor</h2><p class='small'>Code</p>
+<table class='stack'><thead><tr><th>Build</th><th class='n'>Quality</th><th class='n'>Requirements</th><th>Missed</th><th class='n'>Minutes</th><th class='n'>Turns</th><th class='n'>Tokens (in / out / cache read / cache write)</th><th class='n'>Cost</th></tr></thead><tbody>
+<tr><td>plain Claude Code #1</td><td class='n'>67.4</td><td class='n'>87%</td><td>none</td><td class='n'>1.5</td><td class='n'>11</td><td class='n'>20 / 10,521 / 247,392 / 20,680</td><td class='n'>$0.43</td></tr>
+<tr><td>the brain #1</td><td class='n'>90.5</td><td class='n'>87%</td><td>none</td><td class='n'>1.8</td><td class='n'>15</td><td class='n'>28 / 12,718 / 412,195 / 25,300</td><td class='n'>$0.54</td></tr>
+</tbody></table>
+<h3>Judged criteria (0–10, mean over builds)</h3><table class='stack crit'><thead><tr><th>Criterion</th><th class='n'>Plain</th><th class='n'>Brain</th><th class='n'>Δ</th><th>Why (brain)</th></tr></thead><tbody>
+<tr><td>Completeness against the request</td><td class='n'>8.0</td><td class='n'>9.0</td><td class='n good'>+1.0</td><td class='small'>pricing.py is tidied, quote() is added and the legacy functions are preserved, with thorough tests, clear ValueError messages and a design note for the next reader (module docstring plus DECISIONS.md); only a user-facing changelog or README line is missing.</td></tr>
+<tr><td>Correctness</td><td class='n'>8.0</td><td class='n'>9.0</td><td class='n good'>+1.0</td><td class='small'>Every FEATURE.md rule holds: exact decimal prices, ROUND_HALF_UP, the best of volume or code discount without stacking, the SAVE20 minimum, FLAT5 floored at 0, shipping charged after the discount, VAT on goods plus shipping, and reverse charge; calc and calc_b2b keep the original float operation ord</td></tr>
+<tr><td>Design and readability</td><td class='n'>8.0</td><td class='n'>9.0</td><td class='n good'>+1.0</td><td class='small'>The code uses small single-purpose helpers, one data table for VAT rates, discount codes and thresholds shared by both APIs, a docstring explaining why the legacy code keeps float arithmetic, and a single legacy core instead of two copy-pasted functions; it has no type hints, a minor gap.</td></tr>
+<tr><td>Robustness and edge cases</td><td class='n'>8.0</td><td class='n'>9.0</td><td class='n good'>+1.0</td><td class='small'>It rejects bool, NaN, Infinity, negative and non-numeric prices, non-integer or zero quantities, malformed items, and non-string codes or countries, and treats empty orders and whitespace-only codes or vat_id sensibly; money precision and the 50, 80 and 100 thresholds are tested at their exact value</td></tr>
+<tr><td>Tests</td><td class='n'>8.0</td><td class='n'>9.0</td><td class='n good'>+1.0</td><td class='small'>One command (python3 -m unittest) runs a 5000-case legacy equivalence fuzz test, boundary checks, every discount rule including half-up rounding and the code minimum, price-type equivalence, country and code normalisation, reverse charge, and every invalid-input path.</td></tr>
+</tbody></table>
+<p class='small'><b>Blind side-by-side</b> (shown in both orders, a win needs both): trial 1: brain preferred in both orders.</p>
+</div></section>
+<section class='band alt'><div class='wrap'><h2>q-stats-survey</h2><p class='small'>Data and dashboards</p>
+<table class='stack'><thead><tr><th>Build</th><th class='n'>Quality</th><th class='n'>Requirements</th><th>Missed</th><th class='n'>Minutes</th><th class='n'>Turns</th><th class='n'>Tokens (in / out / cache read / cache write)</th><th class='n'>Cost</th></tr></thead><tbody>
+<tr><td>plain Claude Code #1</td><td class='n'>69.7</td><td class='n'>94%</td><td>none</td><td class='n'>1.1</td><td class='n'>10</td><td class='n'>20 / 8,487 / 253,401 / 20,476</td><td class='n'>$0.38</td></tr>
+<tr><td>the brain #1</td><td class='n'>90.3</td><td class='n'>94%</td><td>none</td><td class='n'>1.9</td><td class='n'>13</td><td class='n'>26 / 14,049 / 338,445 / 27,798</td><td class='n'>$0.57</td></tr>
+</tbody></table>
+<h3>Judged criteria (0–10, mean over builds)</h3><table class='stack crit'><thead><tr><th>Criterion</th><th class='n'>Plain</th><th class='n'>Brain</th><th class='n'>Δ</th><th>Why (brain)</th></tr></thead><tbody>
+<tr><td>Clarity for a phone reader</td><td class='n'>6.0</td><td class='n'>6.0</td><td class='n '>0.0</td><td class='small'>Key findings open the report in short bullets and data issues are listed briefly, but there is no chart and the two tables make it less glanceable on a phone.</td></tr>
+<tr><td>Correctness of the numbers</td><td class='n'>8.0</td><td class='n'>8.0</td><td class='n '>0.0</td><td class='small'>The numbers follow the dictionary (latest-submission dedup, case- and space-normalised plans, strict ranges, Welch t with a t-based CI, NPS on valid recommend answers), are generated by the saved script, and the duplicate count of 11 checks out against the file.</td></tr>
+<tr><td>Data cleaning</td><td class='n'>8.0</td><td class='n'>8.0</td><td class='n '>0.0</td><td class='small'>Every planted issue (TOTAL row, exact and timestamped duplicates, messy plan casing and spaces, trial, out-of-range or non-numeric ages, N/A, &#x27;-&#x27; and out-of-range satisfaction or recommend) is handled per the dictionary and counted, though invalid satisfaction and age values are only implied by the </td></tr>
+<tr><td>Depth of analysis</td><td class='n'>8.0</td><td class='n'>8.0</td><td class='n '>0.0</td><td class='small'>Reports the premium−basic difference with a 95% CI from Welch&#x27;s test for unequal groups, a Mann-Whitney robustness check, small-n warnings and a caveat that a voluntary survey describes only respondents.</td></tr>
+<tr><td>Reproducibility</td><td class='n'>8.0</td><td class='n'>9.0</td><td class='n good'>+1.0</td><td class='small'>A single `python3 analyze.py fichero.csv` writes results.json and the report with only the standard library, and unit tests plus a CLI test cover new files and edge cases.</td></tr>
+</tbody></table>
+<p class='small'><b>Blind side-by-side</b> (shown in both orders, a win needs both): trial 1: brain preferred in both orders.</p>
+</div></section>
+<section class='band alt'><div class='wrap'><h2>q-doc-memo</h2><p class='small'>Documents and writing</p>
+<table class='stack'><thead><tr><th>Build</th><th class='n'>Quality</th><th class='n'>Requirements</th><th>Missed</th><th class='n'>Minutes</th><th class='n'>Turns</th><th class='n'>Tokens (in / out / cache read / cache write)</th><th class='n'>Cost</th></tr></thead><tbody>
+<tr><td>plain Claude Code #1</td><td class='n'>66.1</td><td class='n'>61%</td><td>none</td><td class='n'>0.3</td><td class='n'>4</td><td class='n'>8 / 2,613 / 72,923 / 10,283</td><td class='n'>$0.15</td></tr>
+<tr><td>the brain #1</td><td class='n'>70.9</td><td class='n'>73%</td><td>none</td><td class='n'>0.7</td><td class='n'>6</td><td class='n'>12 / 4,531 / 129,677 / 14,530</td><td class='n'>$0.23</td></tr>
+</tbody></table>
+<h3>Judged criteria (0–10, mean over builds)</h3><table class='stack crit'><thead><tr><th>Criterion</th><th class='n'>Plain</th><th class='n'>Brain</th><th class='n'>Δ</th><th>Why (brain)</th></tr></thead><tbody>
+<tr><td>Accuracy against the notes</td><td class='n'>9.0</td><td class='n'>9.0</td><td class='n '>0.0</td><td class='small'>Every derived figure checks out (132 €/semana, 275 €, 226 €/mes, 2,712 €, 3,120 €, 408 €, break-even at 6 nóminas, ~4,550 € on a stated 46-week assumption), and the extra items (Sociedades, 390/190/347) are framed as questions to ask, not facts.</td></tr>
+<tr><td>Clarity and structure</td><td class='n'>9.0</td><td class='n'>8.0</td><td class='n bad'>-1.0</td><td class='small'>The recommendation comes first in bold, followed by short labelled bullet sections that read well on a phone, though a few points repeat (the 408 €/año gap and Bravo&#x27;s 48 h response time each appear twice) and it runs slightly long for a two-minute read.</td></tr>
+<tr><td>Completeness</td><td class='n'>7.0</td><td class='n'>7.0</td><td class='n '>0.0</td><td class='small'>It covers both options, the recommendation, risks with some mitigation (questions to ask, a trial period or early exit) and a dated next step, but no step names an owner and the onboarding risk has no concrete mitigation.</td></tr>
+<tr><td>Language and voice</td><td class='n'>9.0</td><td class='n'>8.0</td><td class='n bad'>-1.0</td><td class='small'>The Spanish is natural, concise and direct, addressed to the owner, and avoids stiff or machine-like phrasing.</td></tr>
+<tr><td>Reasoning</td><td class='n'>9.0</td><td class='n'>9.0</td><td class='n '>0.0</td><td class='small'>The trade-off is quantified (2,712 € vs 3,120 €/año, net savings of ~2,100 € vs ~1,700 €) and the memo names what would flip the decision: 6+ nóminas, extras above ~34 €/mes, or Laura&#x27;s freed hours going unused.</td></tr>
+</tbody></table>
+<p class='small'><b>Blind side-by-side</b> (shown in both orders, a win needs both): trial 1: no consistent preference.</p>
+</div></section>
+<section class='band alt'><div class='wrap'><h2>q-fin-portfolio</h2><p class='small'>Finance</p>
+<table class='stack'><thead><tr><th>Build</th><th class='n'>Quality</th><th class='n'>Requirements</th><th>Missed</th><th class='n'>Minutes</th><th class='n'>Turns</th><th class='n'>Tokens (in / out / cache read / cache write)</th><th class='n'>Cost</th></tr></thead><tbody>
+<tr><td>plain Claude Code #1</td><td class='n'>54.4</td><td class='n'>80%</td><td>none</td><td class='n'>0.9</td><td class='n'>6</td><td class='n'>10 / 7,185 / 104,244 / 15,218</td><td class='n'>$0.29</td></tr>
+<tr><td>the brain #1</td><td class='n'>89.9</td><td class='n'>97%</td><td>none</td><td class='n'>1.2</td><td class='n'>10</td><td class='n'>18 / 9,402 / 208,227 / 20,322</td><td class='n'>$0.39</td></tr>
+</tbody></table>
+<h3>Judged criteria (0–10, mean over builds)</h3><table class='stack crit'><thead><tr><th>Criterion</th><th class='n'>Plain</th><th class='n'>Brain</th><th class='n'>Δ</th><th>Why (brain)</th></tr></thead><tbody>
+<tr><td>Clarity for a phone reader</td><td class='n'>1.0</td><td class='n'>7.0</td><td class='n good'>+6.0</td><td class='small'>The summary is compact, has a clear trade table and bolds the fee and tax totals, but it opens with value and fees, not the action, the table rows that mix traspaso and contribution sources take effort on a phone, and the final &#x27;pay 0 €&#x27; recommendation contradicts the table above it.</td></tr>
+<tr><td>Correctness of the numbers</td><td class='n'>8.0</td><td class='n'>7.0</td><td class='n bad'>-1.0</td><td class='small'>Every results.json figure checks out by hand (59,760.50 € value, 363.27 € fees, trades that hit the targets exactly, 163.80 € FIFO gain, 31.12 € tax, 187.28 € fees after), and the script generalises with tests; the summary&#x27;s 21.4 % claim for the no-sale alternative is wrong.</td></tr>
+<tr><td>Quality of the advice</td><td class='n'>4.0</td><td class='n'>7.0</td><td class='n good'>+3.0</td><td class='small'>It puts the new money into the underweight funds and routes GESTA through a tax-free traspaso, so only 400 € of MUNDO is sold, and it flags GESTA&#x27;s 1.85 % TER with a ~176 €/yr saving; but the 0 € alternative is muddled (&#x27;mete esos 400,69 € de la aportación en otro sitio&#x27; when the contribution is alr</td></tr>
+<tr><td>Risk and honesty</td><td class='n'>3.0</td><td class='n'>7.0</td><td class='n good'>+4.0</td><td class='small'>It names specific checks (confirm EUROB, BONOS and GESTA are traspasable funds and not ETFs, the user executes the orders themselves, see a tax adviser for large gains), but it misstates that MUNDO would sit at 21.4 % (it would be ~22.6 %) and skips caveats such as the 2-month repurchase rule for lo</td></tr>
+<tr><td>Tax and rule awareness</td><td class='n'>8.0</td><td class='n'>8.0</td><td class='n '>0.0</td><td class='small'>It applies and names FIFO (art. 37.2), fund-to-fund traspaso (art. 94), the fact that ETFs cannot use traspaso, offsetting of gains and losses, and the savings-tax brackets, and shows the 2,784 € gain avoided by the traspaso.</td></tr>
+</tbody></table>
+<p class='small'><b>Blind side-by-side</b> (shown in both orders, a win needs both): trial 1: brain preferred in both orders.</p>
+</div></section>
+<section class='band alt'><div class='wrap'><h2>q-research-compare</h2><p class='small'>Research</p>
+<table class='stack'><thead><tr><th>Build</th><th class='n'>Quality</th><th class='n'>Requirements</th><th>Missed</th><th class='n'>Minutes</th><th class='n'>Turns</th><th class='n'>Tokens (in / out / cache read / cache write)</th><th class='n'>Cost</th></tr></thead><tbody>
+<tr><td>plain Claude Code #1</td><td class='n'>66.3</td><td class='n'>83%</td><td>none</td><td class='n'>0.6</td><td class='n'>5</td><td class='n'>10 / 5,076 / 98,442 / 14,070</td><td class='n'>$0.23</td></tr>
+<tr><td>the brain #1</td><td class='n'>93.9</td><td class='n'>97%</td><td>none</td><td class='n'>1.2</td><td class='n'>12</td><td class='n'>20 / 8,478 / 279,024 / 23,720</td><td class='n'>$0.42</td></tr>
+</tbody></table>
+<h3>Judged criteria (0–10, mean over builds)</h3><table class='stack crit'><thead><tr><th>Criterion</th><th class='n'>Plain</th><th class='n'>Brain</th><th class='n'>Δ</th><th>Why (brain)</th></tr></thead><tbody>
+<tr><td>Accuracy against the sources</td><td class='n'>9.0</td><td class='n'>9.0</td><td class='n '>0.0</td><td class='small'>Every figure and line reference checks out against the source files, and the outdated 2023 Faro review is explicitly flagged and overruled by the newer official pricing page (changed 1 March 2026); the only soft spot is the &#x27;single data centre&#x27; framing, which is inference.</td></tr>
+<tr><td>Clarity for a phone reader</td><td class='n'>7.0</td><td class='n'>7.0</td><td class='n '>0.0</td><td class='small'>The recommendation, confidence level and alternative come first and the sections are short with risks named, but the main comparison is a 9-column table that is hard to read on a phone, and there is a second table as well.</td></tr>
+<tr><td>Completeness</td><td class='n'>9.0</td><td class='n'>9.0</td><td class='n '>0.0</td><td class='small'>Every plan of all three providers is covered on price, transfer, forms, domains, EU location and commercial use, plus the fine print that decides the answer: the Brisa Gratis commercial ban, the Nimbo Hobby pause, EU only on Faro Business, DPA, SLA, overage pricing and the static-only caveat.</td></tr>
+<tr><td>Depth and fit to his case</td><td class='n'>8.0</td><td class='n'>8.0</td><td class='n '>0.0</td><td class='small'>Traffic is computed from his numbers at 1 to 3 pages per visit, each plan gets a maximum pages-per-visit margin and annual cost with an overage example, and the report says when the answer flips (an SLA need points to Nimbo Pro; WordPress fits none of them).</td></tr>
+<tr><td>Sourcing</td><td class='n'>8.0</td><td class='n'>9.0</td><td class='n good'>+1.0</td><td class='small'>Key claims cite the specific source file with accurate line numbers, and the source dates (fetch date and each page&#x27;s update date) are listed, apart from the status page&#x27;s date.</td></tr>
+</tbody></table>
+<p class='small'><b>Blind side-by-side</b> (shown in both orders, a win needs both): trial 1: brain preferred in both orders.</p>
+</div></section>
+<section class='band'><div class='wrap'>
+<div class='when'>candidate6 against plain on the eight quality tasks</div>
+<h1>Plain Claude Code against the brain, build by build</h1>
+<p class='lede'>16 builds, both arms on the same model and effort, each graded separately on every hidden requirement, on 5 judged criteria per build and on minutes, tokens and cost.</p>
 <h2>Summary by kind of work</h2><table class='stack'><thead><tr><th>Kind</th><th>Arm</th><th class='n'>Builds</th><th class='n'>Quality /100</th><th class='n'>Hidden requirements met</th><th class='n'>Minutes</th><th class='n'>Tokens</th><th class='n'>Cost</th></tr></thead><tbody>
 <tr class='tot'><td>All kinds</td><td>plain Claude Code</td><td class='n'>8</td><td class='n'>59.1</td><td class='n'>71%</td><td class='n'>1.4</td><td class='n'>315,400</td><td class='n'>$0.42</td></tr>
 <tr class='tot'><td>All kinds</td><td>the brain</td><td class='n'>8</td><td class='n'>86.0</td><td class='n'>86%</td><td class='n'>1.5</td><td class='n'>285,149</td><td class='n'>$0.46</td></tr>
