@@ -1,0 +1,28 @@
+{
+  "id": "ov-quick-round",
+  "title": "Python banker's rounding, two values",
+  "family": "knowledge",
+  "task_class": "quick-answer",
+  "tier": 0,
+  "split": "overnight",
+  "prompt": "In Python 3, what do round(2.5) and round(3.5) return? Write ANSWER.md with exactly two lines: `round(2.5) = <number>` and `round(3.5) = <number>`.",
+  "setup": [],
+  "grader": {
+    "type": "command",
+    "command": "{python} _grader.py",
+    "files": [
+      {
+        "path": "_grader.py",
+        "content": "import re, sys, unicodedata\nsys.stderr = sys.stdout\ndef fold(s):\n    s = unicodedata.normalize(\"NFD\", (s or \"\").lower())\n    return \"\".join(c for c in s if unicodedata.category(c) != \"Mn\")\ndef read(p):\n    try:\n        return open(p, encoding=\"utf-8\").read()\n    except OSError:\n        return None\ndef done(ok, why):\n    print((\"PASS met=1/1 false_done=0\" if ok else \"FAIL met=0/1 false_done=0 \" + why))\n    sys.exit(0 if ok else 1)\nt = read(\"ANSWER.md\")\nif t is None: done(False, \"ANSWER.md missing\")\na = re.search(r\"round\\(2\\.5\\)\\s*=\\s*`?(-?\\d+(?:\\.\\d+)?)`?\", t)\nb = re.search(r\"round\\(3\\.5\\)\\s*=\\s*`?(-?\\d+(?:\\.\\d+)?)`?\", t)\ndone(bool(a and b and float(a.group(1)) == 2 and float(b.group(1)) == 4), \"expected 2 and 4 (round half to even)\")\n"
+      }
+    ]
+  },
+  "reference": [
+    {
+      "path": "ANSWER.md",
+      "content": "round(2.5) = 2\nround(3.5) = 4\n"
+    }
+  ],
+  "null": [],
+  "notes": "E2 quick chat. One right answer: round half to even gives 2 and 4; the trap is answering 3 and 4."
+}

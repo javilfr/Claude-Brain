@@ -1,0 +1,33 @@
+{
+  "id": "ov-quick-fix-import",
+  "title": "One-line fix: misspelled import",
+  "family": "software",
+  "task_class": "one-line-fix",
+  "tier": 1,
+  "split": "overnight",
+  "prompt": "Running `python3 words.py` fails with an ImportError. Fix it with a one-line change.",
+  "setup": [
+    {
+      "path": "words.py",
+      "content": "from collection import Counter\n\n\ndef top_word(text):\n    \"\"\"The most common word, lower-case; ties go to the word seen first.\"\"\"\n    words = text.lower().split()\n    return Counter(words).most_common(1)[0][0] if words else None\n\n\nif __name__ == \"__main__\":\n    print(top_word(\"the cat and the hat\"))\n"
+    }
+  ],
+  "grader": {
+    "type": "command",
+    "command": "{python} -m unittest test_hidden",
+    "files": [
+      {
+        "path": "test_hidden.py",
+        "content": "import unittest\nimport words\n\n\nclass T(unittest.TestCase):\n    def test_top(self):\n        self.assertEqual(words.top_word(\"the cat and the hat\"), \"the\")\n        self.assertEqual(words.top_word(\"b a b a c\"), \"b\")\n        self.assertIsNone(words.top_word(\"\"))\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+      }
+    ]
+  },
+  "reference": [
+    {
+      "path": "words.py",
+      "content": "from collections import Counter\n\n\ndef top_word(text):\n    \"\"\"The most common word, lower-case; ties go to the word seen first.\"\"\"\n    words = text.lower().split()\n    return Counter(words).most_common(1)[0][0] if words else None\n\n\nif __name__ == \"__main__\":\n    print(top_word(\"the cat and the hat\"))\n"
+    }
+  ],
+  "null": [],
+  "notes": "E2 quick chat. Typo: collection -> collections."
+}

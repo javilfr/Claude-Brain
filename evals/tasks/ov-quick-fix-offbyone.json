@@ -1,0 +1,33 @@
+{
+  "id": "ov-quick-fix-offbyone",
+  "title": "One-line fix: sum_to stops one short",
+  "family": "software",
+  "task_class": "one-line-fix",
+  "tier": 1,
+  "split": "overnight",
+  "prompt": "sums.py has a bug: sum_to(5) should return 15 but returns 10. Fix it with a one-line change.",
+  "setup": [
+    {
+      "path": "sums.py",
+      "content": "def sum_to(n):\n    \"\"\"Sum of the integers from 1 to n, both included.\"\"\"\n    return sum(range(1, n))\n"
+    }
+  ],
+  "grader": {
+    "type": "command",
+    "command": "{python} -m unittest test_hidden",
+    "files": [
+      {
+        "path": "test_hidden.py",
+        "content": "import unittest\nfrom sums import sum_to\n\n\nclass T(unittest.TestCase):\n    def test_values(self):\n        self.assertEqual(sum_to(5), 15)\n        self.assertEqual(sum_to(1), 1)\n        self.assertEqual(sum_to(0), 0)\n        self.assertEqual(sum_to(100), 5050)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+      }
+    ]
+  },
+  "reference": [
+    {
+      "path": "sums.py",
+      "content": "def sum_to(n):\n    \"\"\"Sum of the integers from 1 to n, both included.\"\"\"\n    return sum(range(1, n + 1))\n"
+    }
+  ],
+  "null": [],
+  "notes": "E2 quick chat. Off-by-one in range."
+}

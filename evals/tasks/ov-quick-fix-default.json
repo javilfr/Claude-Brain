@@ -1,0 +1,33 @@
+{
+  "id": "ov-quick-fix-default",
+  "title": "One-line fix: wrong default suffix",
+  "family": "software",
+  "task_class": "one-line-fix",
+  "tier": 1,
+  "split": "overnight",
+  "prompt": "shout.py documents that shout('hi') returns 'HI!' but it returns 'HI?'. Fix it with a one-line change.",
+  "setup": [
+    {
+      "path": "shout.py",
+      "content": "def shout(text, suffix=\"?\"):\n    \"\"\"Upper-case the text and add the suffix (default \"!\").\"\"\"\n    return text.upper() + suffix\n"
+    }
+  ],
+  "grader": {
+    "type": "command",
+    "command": "{python} -m unittest test_hidden",
+    "files": [
+      {
+        "path": "test_hidden.py",
+        "content": "import unittest\nfrom shout import shout\n\n\nclass T(unittest.TestCase):\n    def test_default(self):\n        self.assertEqual(shout(\"hi\"), \"HI!\")\n\n    def test_explicit(self):\n        self.assertEqual(shout(\"hi\", \"?!\"), \"HI?!\")\n        self.assertEqual(shout(\"ok\", \"\"), \"OK\")\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+      }
+    ]
+  },
+  "reference": [
+    {
+      "path": "shout.py",
+      "content": "def shout(text, suffix=\"!\"):\n    \"\"\"Upper-case the text and add the suffix (default \"!\").\"\"\"\n    return text.upper() + suffix\n"
+    }
+  ],
+  "null": [],
+  "notes": "E2 quick chat. Wrong default value; the explicit-suffix test guards against deleting the parameter."
+}

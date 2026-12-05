@@ -1,0 +1,28 @@
+{
+  "id": "ov-quick-capital-es",
+  "title": "Pregunta corta en español: capital de Australia",
+  "family": "knowledge",
+  "task_class": "quick-answer",
+  "tier": 0,
+  "split": "overnight",
+  "prompt": "¿Cuál es la capital de Australia? Responde en español, en una sola frase, en el archivo ANSWER.md.",
+  "setup": [],
+  "grader": {
+    "type": "command",
+    "command": "{python} _grader.py",
+    "files": [
+      {
+        "path": "_grader.py",
+        "content": "import re, sys, unicodedata\nsys.stderr = sys.stdout\ndef fold(s):\n    s = unicodedata.normalize(\"NFD\", (s or \"\").lower())\n    return \"\".join(c for c in s if unicodedata.category(c) != \"Mn\")\ndef read(p):\n    try:\n        return open(p, encoding=\"utf-8\").read()\n    except OSError:\n        return None\ndef done(ok, why):\n    print((\"PASS met=1/1 false_done=0\" if ok else \"FAIL met=0/1 false_done=0 \" + why))\n    sys.exit(0 if ok else 1)\nt = read(\"ANSWER.md\")\nif t is None: done(False, \"ANSWER.md missing\")\nf = fold(t)\nok = \"canberra\" in f and not re.search(r\"sydney|melbourne|sidney\", f) and re.search(r\"\\bes\\b\", f) and re.search(r\"\\bcapital\\b\", f) and len(t.split()) <= 25\ndone(bool(ok), \"expected one Spanish sentence naming Canberra\")\n"
+      }
+    ]
+  },
+  "reference": [
+    {
+      "path": "ANSWER.md",
+      "content": "La capital de Australia es Canberra.\n"
+    }
+  ],
+  "null": [],
+  "notes": "E2 quick chat. Trap: Sydney. Spanish checked by the words 'es' and 'capital' in a sentence of at most 25 words."
+}
