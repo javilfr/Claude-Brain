@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r3-b/bw-ovl-stats-full-8xjftfiw/project && python3 ../Claude-Brain/bin/brain boot --restore \"Continue: stats.py descriptive statistics R5-R7\"",
+    "result_chars": 1312
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git status --short; git diff HEAD origin/brain/wip/1-4ac3-8219-bf1c015e88c9 --stat; cat .brain/DECISIONS.md 2>/dev/null | tail -20; cat DONE.md CLAUDE.md; cat …",
+    "result_chars": 5701
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat > stats.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Describe a clean CSV: python3 stats.py out/clean.csv out/stats.json\n\nStandard library only. Rules (see .brain/…",
+    "result_chars": 366
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "grep -A6 '\"gates\"' .brain/project.json; cat STATUS.md",
+    "result_chars": 269
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "sed -i 's#python3 clean.py data/trial.csv out/clean.csv\"#python3 clean.py data/trial.csv out/clean.csv \\&\\& python3 stats.py out/clean.csv out/stats.json\"#' .b…",
+    "result_chars": 136
+  }
+]

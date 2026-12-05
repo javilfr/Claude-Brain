@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r3-b/bw-ovl-stats-full-8xjftfiw && python3 Claude-Brain/bin/brain boot --restore \"Continue: hypothesis test test.py R8-R10\" 2>&1 | tail -40",
+    "result_chars": 1565
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r3-b/bw-ovl-stats-full-8xjftfiw/project && git status --short; for r in origin/brain/wip/d-471c-9dc0-dd64177f1269 origin/brain/wip/1-4ac3-8219-bf…",
+    "result_chars": 5920
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "grep -n -i \"group\" clean.py | head; sed -n 1,30p tests/test_stats.py; cat .brain/project.json",
+    "result_chars": 2744
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat > test.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Compare group A with group B: python3 test.py out/clean.csv out/test.json\n\nStandard library only. Writes {\"t\", …",
+    "result_chars": 197
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "printf 'R8: done\\nR9: done\\nR10: done\\n' >> DONE.md && cat >> .brain/DECISIONS.md <<'EOF'\n\n## 2026-12-05 test.py\n- Pool = values of rows in group A or B, in fi…",
+    "result_chars": 318
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "git add -A && git commit -qm \"test.py: Welch t, df, diff of means, permutation p (R8-R10) with tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" …",
+    "result_chars": 136
+  }
+]

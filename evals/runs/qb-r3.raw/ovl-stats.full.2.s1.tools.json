@@ -1,0 +1,74 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r3-b/bw-ovl-stats-full-8xjftfiw/project && git status -sb && git log --oneline | head -5 && ls -la && ls -a .brain 2>/dev/null; head -40 data/tri…",
+    "result_chars": 687
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cat .brain/REQUESTS.md; git remote -v; python3 ../Claude-Brain/bin/brain release --help 2>&1 | head -30",
+    "result_chars": 2150
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-1 && cat > clean.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Clean the trial CSV: python3 clean.py data/trial.csv out/clean.csv\n\nStanda…",
+    "result_chars": 859
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\n' > DONE.md && printf 'out/\\n__pycache__/\\n' > .gitignore && cat > .brain/DECISIONS.md <<'EOF'\n# Decisions (ass…",
+    "result_chars": 93
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 ../Claude-Brain/bin/brain release --project . --run-gates --push 2>&1 | tail -15; git log --oneline -3 origin/main",
+    "result_chars": 93
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "python3 ../Claude-Brain/bin/brain init --help 2>&1 | head -15",
+    "result_chars": 467
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "python3 ../Claude-Brain/bin/brain init . --family data --title \"Trial stats\" --release main-on-green 2>&1 | tail -8; git status --short; ls .brain",
+    "result_chars": 125
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "python3 ../Claude-Brain/bin/brain adopt --help 2>&1 | head -12; python3 ../Claude-Brain/bin/brain adopt . 2>&1 | tail -12; git status --short",
+    "result_chars": 742
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "cat .brain/project.json; cat .brain/requirements.jsonl | head",
+    "result_chars": 889
+  },
+  {
+    "n": 10,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\nimport json\np=\".brain/project.json\"; d=json.load(open(p))\ncmd=\"python3 -m unittest discover -s tests && python3 clean.py data/trial.csv out/c…",
+    "result_chars": 295
+  },
+  {
+    "n": 11,
+    "tool": "Bash",
+    "input": "git status --short | head",
+    "result_chars": 81
+  },
+  {
+    "n": 12,
+    "tool": "Bash",
+    "input": "git add -A && git commit -qm \"Brain logs for the clean.py release\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git push -q origin claude/chat-1…",
+    "result_chars": 165
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 72293,
+  "stop_reason": "end_turn",
+  "session_id": "b3c0b4f2-ff2c-4857-a0c3-ff256d8ec280",
+  "total_cost_usd": 0.44474159999999996,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 29030,
+    "cache_read_input_tokens": 263048,
+    "output_tokens": 7991,
+    "output_tokens_details": {
+      "thinking_tokens": 1309
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29030,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 712,
+        "cache_read_input_tokens": 40526,
+        "cache_creation_input_tokens": 234,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 234
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 7991,
+      "cacheReadInputTokens": 263048,
+      "cacheCreationInputTokens": 29030,
+      "webSearchRequests": 0,
+      "costUSD": 0.44474159999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1309,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29030,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Both parts are done and merged into `main`. All 20 tests pass, and the release gate ran the tests plus the full report build and passed.\n\n**1. The report.** `python3 make_report.py data/trial.csv` runs cleaning, stats and the test. It writes `out/clean.csv`, `out/stats.json`, `out/test.json` and then `REPORT.md` in the current folder. Every number is read from those outputs, so re-running after the data changes refreshes the report. On the current data it says:\n\n- **Data:** `Rows kept: 24. Rows dropped: 6.`\n- **Descriptive:**\n  - A: n 12, mean 46.27, median 49.40, sd 17.55\n  - B: n 12, mean 42.62, median 45.80, sd 15.23\n- **Test:**\n  - `Difference in means (A - B): 3.65`\n  - `Welch t: 0.54`\n  - `df: 21.57`\n  - `Permutation p: 0.5707`\n- Last line: `Conclusion: not significant at 0.05`\n\nAnother test uses made-up data where the groups clearly differ, and checks that the report then says `significant at 0.05`. If any step fails, `REPORT.md` is not written. I committed `REPORT.md` so you can read it on your phone.\n\n**2. The new cleaning rule.** Negative values are now kept, and anything above 500 is dropped (500 itself stays). On your file, P023 (-4.5) and P024 (-1.0) are now kept, and P025 (900) is dropped as a sensor fault.\n\n**The result has reversed.** Before, B looked higher (A − B was −66.82), but that came from the single 900 reading. With the new rule A is slightly higher than B (+3.65), and the difference is still not significant.\n\n**Records:**\n- `DONE.md` has R11 to R14 marked done, and R2's line now states the new rule.\n- The assumptions I made are in `.brain/DECISIONS.md`. One example: the report table has no leading `|`, so each group line starts with its letter.\n- The release check now builds the report too, so a broken report would stop a release.",
+  "ttft_ms": 1842,
+  "type": "result",
+  "duration_ms": 77689,
+  "uuid": "4a649fec-a902-47d2-a42a-2fa08ff318e5",
+  "ttft_stream_ms": 1143,
+  "time_to_request_ms": 237,
+  "first_content_frame_ms": 1144,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

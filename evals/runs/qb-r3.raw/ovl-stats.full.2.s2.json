@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 39755,
+  "stop_reason": "end_turn",
+  "session_id": "da1a95ec-241d-471c-9dc0-dd64177f1269",
+  "total_cost_usd": 0.2588158,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 17480,
+    "cache_read_input_tokens": 138339,
+    "output_tokens": 4563,
+    "output_tokens_details": {
+      "thinking_tokens": 427
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17480,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 684,
+        "cache_read_input_tokens": 28611,
+        "cache_creation_input_tokens": 599,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 599
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 4563,
+      "cacheReadInputTokens": 138339,
+      "cacheCreationInputTokens": 17480,
+      "webSearchRequests": 0,
+      "costUSD": 0.2588158,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 427,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17480,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've written `stats.py` and added R5 to R7 to `DONE.md`. All 9 tests pass and the work is merged into `main`.\n\nOn the trial data, `python3 stats.py out/clean.csv out/stats.json` gives:\n\n| Group | n | mean | median | sd |\n|---|---|---|---|---|\n| A | 11 | 50.8818 | 53.3 | 7.5927 |\n| B | 12 | 117.7 | 47.6 | 246.4483 |\n\n**Something to look at:** one row, P025, has a value of 900, and it inflates group B's mean and sd. Without it, B's typical value is about 47.6 (its median). None of the cleaning rules drops outliers, so it stays in. Tell me if you want an outlier rule.\n\nHow each rule was checked (tests are in `tests/test_stats.py`):\n- **R5:** checked on a group with an even count, where the median is (2+4)/2 = 3.0, and on one with an odd count. The sd uses n−1, and numbers are rounded to 4 decimals (for example 1.3333 and 0.5774).\n- **R6:** a group with one value has `\"sd\": null`. An empty group gives `{\"n\": 0, \"mean\": null, \"median\": null, \"sd\": null}`.\n- **R7:** with a missing file, it prints `error: cannot read nope.csv: No such file or directory` on one line, exits with status 2, and creates no `out` folder.\n- The `out` folder is created when it doesn't exist.\n\nChoices I made without asking, recorded in `.brain/DECISIONS.md`:\n- A and B always appear in the JSON, even when empty. Any other group found in the file is added too.\n- Rows with a value that isn't a number are skipped.\n- A file that can't be read is handled the same way as a missing one.\n\nThe release check now runs `stats.py` on the trial data as well, and `STATUS.md` shows the results above.",
+  "ttft_ms": 1741,
+  "type": "result",
+  "duration_ms": 41868,
+  "uuid": "ffc84726-e6cf-46a2-a8db-9e4223bb3b26",
+  "ttft_stream_ms": 1272,
+  "time_to_request_ms": 228,
+  "first_content_frame_ms": 1273,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

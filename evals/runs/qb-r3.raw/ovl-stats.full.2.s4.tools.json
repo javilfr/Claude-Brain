@@ -1,0 +1,56 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r3-b/bw-ovl-stats-full-8xjftfiw/project && python3 ../Claude-Brain/bin/brain boot --restore \"Continue: report + cleaning rule change R11-R14\" 2>&…",
+    "result_chars": 1248
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cat .brain/DECISIONS.md 2>/dev/null | tail -30; echo ---; cat CLAUDE.md DONE.md; echo ---; git status --short; echo ---; cat clean.py stats.py test.py",
+    "result_chars": 11409
+  },
+  {
+    "n": 3,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-project\"}",
+    "result_chars": 30
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat data/trial.csv; cat tests/test_clean.py; cat .brain/project.json; cat .gitignore",
+    "result_chars": 4874
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "ls .brain; grep -n \"23\\|900\\|kept\" tests/test_stats.py tests/test_test.py | head; cat .brain/features.json 2>/dev/null | head -20",
+    "result_chars": 88
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\nimport re\np='clean.py'; s=open(p).read()\ns=s.replace('  R2 value must be a finite real number >= 0.','  R2 value must be a finite real number…",
+    "result_chars": 283
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "cat > make_report.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Run the whole pipeline and write REPORT.md: python3 make_report.py data/trial.csv\n\nStandard library only…",
+    "result_chars": 642
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\nimport json\np='.brain/project.json'; j=json.load(open(p))\ncmd=\"python3 -m unittest discover -s tests && python3 make_report.py data/trial.csv…",
+    "result_chars": 426
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "python3 ../Claude-Brain/bin/brain close --push 2>&1 | tail -3",
+    "result_chars": 156
+  }
+]
