@@ -11,11 +11,13 @@ brain gets a snapshot pushed to ``brain/wip/<session>`` (``state.autosave``).
 It never blocks and never prints: it always exits 0, and it does nothing when
 ``stop_hook_active`` is set (Claude is already continuing because of a stop
 hook). Capture is keyed by session id, so running after every turn simply
-refreshes the same records.
+refreshes the same records. ``BRAIN_NO_CAPTURE=1`` (set by evaluation
+harnesses for their ``claude -p`` calls) skips the capture; saving still runs.
 """
 import contextlib
 import io
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -40,8 +42,8 @@ def main() -> int:
                 state.autosave(BRAIN, sid)
         except Exception:  # saving must never block the session or the capture
             pass
-        if not transcript:
-            return 0
+        if not transcript or os.environ.get("BRAIN_NO_CAPTURE") == "1":
+            return 0  # harness calls (evals, replays) are not working sessions
         from engine import common as c
         from engine import ledger
         main_path = Path(transcript)

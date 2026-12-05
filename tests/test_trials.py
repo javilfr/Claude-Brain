@@ -129,3 +129,57 @@ class VariantVerdictTest(OutcomeCase):
     def test_a_tie_goes_to_the_current_brain(self):
         tie = self._state({"full": [10, 10, 300000, 0.3, 0, 30], "plain": [10, 10, 200000, 0.2, 0, 30]})
         self.assertEqual(mlearn.variant_verdict(tie)["keep"], "full")
+
+
+class LearningLoopTest(OutcomeCase):
+    """L1: a run imports and consolidates itself, harness calls are not
+    captured as sessions, and the weekly replay plans within budget."""
+
+    def _whole(self):
+        import importlib
+        import sys
+        sys.path.insert(0, str(c.BRAIN_ROOT / "evals"))
+        return importlib.import_module("run_whole"), importlib.import_module("replay_weekly")
+
+    def test_run_import_uses_import_trials_then_consolidates(self):
+        from unittest import mock
+        W, _ = self._whole()
+        (self.root / "evals" / "tasks").mkdir(parents=True, exist_ok=True)
+        for k, v in TASKS.items():
+            (self.root / "evals" / "tasks" / f"{k}.json").write_text(json.dumps(dict(v, id=k)))
+        f = self.root / "e9.jsonl"
+        f.write_text(json.dumps(row("t-cont", "plain", 0)) + "\n" + json.dumps(row("t-cont", "full", 1)) + "\n")
+        with mock.patch.object(learn, "cmd_consolidate", return_value=0) as cons:
+            self.assertEqual(W.import_and_consolidate(f, self.root), 0)
+            cons.assert_called_once()
+        self.assertEqual(outcomes.import_trials([f], self.root)["added"], 0)  # already imported
+        with mock.patch.object(W, "cmd_run", side_effect=lambda a: int(not a.do_import)):
+            self.assertEqual(W.main(["run", "x", "--import"]), 0)
+
+    def test_harness_calls_skip_the_stop_hook_capture(self):
+        import os
+        import subprocess
+        import sys
+        W, _ = self._whole()
+        self.assertEqual(W.clean_env({"PATH": "/bin"})["BRAIN_NO_CAPTURE"], "1")
+        hook = c.BRAIN_ROOT / ".claude" / "hooks" / "session_end.py"
+        self.assertIn('BRAIN_NO_CAPTURE', hook.read_text())
+        t = self.root / "t.jsonl"
+        t.write_text("")
+        env = dict(os.environ, BRAIN_NO_CAPTURE="1")
+        r = subprocess.run([sys.executable, str(hook)], input=json.dumps({"session_id": "zz-test", "transcript_path": str(t)}),
+                           text=True, capture_output=True, env=env, timeout=60)
+        self.assertEqual((r.returncode, r.stdout), (0, ""))
+
+    def test_weekly_replay_plan_is_fixed_varied_and_under_budget(self):
+        _, R = self._whole()
+        p1, p2 = R.plan(), R.plan()
+        self.assertEqual(p1, p2)  # fixed sample
+        self.assertEqual(p1["arms"][0], "full")
+        self.assertNotEqual(p1["arms"][1], "full")
+        self.assertGreaterEqual(p1["trials"], 16)
+        self.assertLessEqual(p1["trials"], 24)
+        self.assertLess(p1["estimate_usd"], 6)
+        self.assertEqual(len({t["task_class"] for t in p1["tasks"]}), len(p1["tasks"]))
+        self.assertGreaterEqual(len({t["family"] for t in p1["tasks"]}), 4)
+        self.assertEqual(R.main(["--dry-run"]), 0)
