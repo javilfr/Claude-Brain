@@ -470,16 +470,23 @@ def grade(task: dict, produced: Path) -> tuple[bool, str | None]:
     A command grader runs on a temporary copy with ``grader.files`` written
     over it, so the graded work cannot edit its own tests (memo section 5.6)
     and grading never changes the directory it was given."""
+    passed, why, _ = grade_detail(task, produced)
+    return passed, why
+
+
+def grade_detail(task: dict, produced: Path) -> tuple[bool, str | None, str]:
+    """``grade`` plus the grader's last output line, kept on a pass as well
+    (the whole-brain graders report "PASS met=N/N" there)."""
     produced = Path(produced)
     if not produced.is_dir():
-        return False, f"not a directory: {produced}"
+        return False, f"not a directory: {produced}", ""
     g = task["grader"]
     if g["type"] == "checks":
         for chk in g["checks"]:
             why = run_check(chk, produced)
             if why:
-                return False, f"{chk['type']}: {why}"
-        return True, None
+                return False, f"{chk['type']}: {why}", why
+        return True, None, ""
     with tempfile.TemporaryDirectory(prefix="brain-grade-") as tmp:
         work = Path(tmp) / "work"
         shutil.copytree(produced, work)
@@ -488,13 +495,14 @@ def grade(task: dict, produced: Path) -> tuple[bool, str | None]:
         try:
             proc = subprocess.run(argv, cwd=work, capture_output=True, text=True, timeout=GRADER_TIMEOUT)
         except FileNotFoundError:
-            return False, f"command not found: {argv[0]}"
+            return False, f"command not found: {argv[0]}", ""
         except subprocess.TimeoutExpired:
-            return False, f"command timed out after {GRADER_TIMEOUT} s"
-    if proc.returncode == 0:
-        return True, None
+            return False, f"command timed out after {GRADER_TIMEOUT} s", ""
     tail = [ln for ln in (proc.stdout + "\n" + proc.stderr).splitlines() if ln.strip()]
-    return False, f"command exit {proc.returncode}: {c.clip(tail[-1] if tail else '', 140)}"
+    last = c.clip(tail[-1] if tail else "", 140)
+    if proc.returncode == 0:
+        return True, None, last
+    return False, f"command exit {proc.returncode}: {last}", last
 
 
 def audit_task(task: dict) -> str | None:

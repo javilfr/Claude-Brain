@@ -285,9 +285,9 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
         if nums["minutes"] is None:
             nums["minutes"] = round(run.get("seconds", 0) / 60, 2)
         if why_infra:
-            passed, why = False, why_infra
+            passed, why, last = False, why_infra, ""
         else:
-            passed, why = E.grade(task, t["project"])
+            passed, why, last = E.grade_detail(task, t["project"])
         if raw_dir is not None and result is not None:
             c.write_json(Path(raw_dir) / f"{task['id']}.{arm}.{trial}.json", result)
         row = {"task": task["id"], "arm": arm, "trial": trial, "passed": int(bool(passed)),
@@ -295,8 +295,8 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
                "at": c.now_iso(), "run": run_name, "model": cfg["model"], "effort": cfg["effort"],
                "max_turns": cfg["max_turns"], "cost_usd": nums["cost_usd"], "turns": nums["turns"],
                "subtype": (result or {}).get("subtype"), "models_used": nums["models"],
-               "tokens_detail": nums["tokens_detail"], "why": c.clip(why or "", 200)}
-        row.update(parse_why(bool(passed), why) if not why_infra else
+               "tokens_detail": nums["tokens_detail"], "why": c.clip(why or last or "", 200)}
+        row.update(parse_why(bool(passed), why or last) if not why_infra else
                    {"req_met": None, "req_total": None, "false_done": None})
         E.validate_run_row(row, 1)
         return row

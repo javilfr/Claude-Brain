@@ -190,6 +190,7 @@ class Trials(Base):
             runner = FakeRunner(self.task["reference"])
             row = self.trial(runner, arm)
             self.assertEqual((row["passed"], row["infra_error"], row["false_done"]), (1, False, 0), row["why"])
+            self.assertEqual((row["req_met"], row["req_total"]), (7, 7))
             call = runner.calls[0]
             self.assertEqual(call["timeout"], self.cfg["timeout_min"] * 60)
             self.assertNotIn("CLAUDECODE", call["env"])

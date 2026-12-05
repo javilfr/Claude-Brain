@@ -7,6 +7,8 @@ Tiers:
 - **1 Replay**: the deterministic modules run on recorded artefacts (`recall_golden.jsonl`, `routing.jsonl`, `fixtures/`). Free; shows instructions are followed, not that they help.
 - **2 Live paired benchmark**: both arms run the tasks in `tasks/`, `brain eval grade` scores each produced folder, `brain eval record` logs the trial in `runs/<run>.jsonl`, `brain eval compare` gives the verdict.
 
+Whole-brain test (plain Claude Code vs the brain's CLAUDE.md vs the whole brain, on eight project-sized `heldout-whole` tasks): `WHOLE_BRAIN.md`, run with `run_whole.py`.
+
 Other parts: `brain eval audit` (every grader passes its reference and fails its null solution), `brain ablate` (does an always-loaded rule earn its place), `seeded_defects/` with `brain eval defects score` (reviewer catch rate).
 
 Rules that stop self-deception:
