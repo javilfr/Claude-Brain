@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 34055,
+  "stop_reason": "end_turn",
+  "session_id": "9ef12a3f-642e-4a65-bf17-6203dca30078",
+  "total_cost_usd": 0.13849489999999998,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 17349,
+    "cache_read_input_tokens": 137949,
+    "output_tokens": 5528,
+    "output_tokens_details": {
+      "thinking_tokens": 95
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17349,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 523,
+        "cache_read_input_tokens": 28644,
+        "cache_creation_input_tokens": 551,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 551
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 5528,
+      "cacheReadInputTokens": 137949,
+      "cacheCreationInputTokens": 17349,
+      "webSearchRequests": 0,
+      "costUSD": 0.13849489999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 95,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17349,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The ship game is built, and R1–R4 all passed in a headless Chrome run (16 checks, no failures). The code is committed and pushed to `claude/chat-1`, not `main`.\n\nI have not looked at it on a phone. I checked a screenshot at 390 px wide, and it showed a dark-blue sky, rows of orange posts on both sides, a few stars and a cyan-and-red ship at the bottom centre.\n\n- **R1:** With `?manual=1` the ship stayed at z=0 for 300 ms, so time only moves when something calls `game.step`. Without it, the animation loop ran and the ship moved forward. `game.state()` returns a copy, and the ship starts at 0,0,0.\n- **R2:** The sky is not blank, and the image changed after a step.\n- **R3:** `game.project` matches your formula, and it reports `visible: false` when d ≤ 0.1.\n- **R4:** The ship moves +10 z per second, and the arrow keys steer at 8 units per second. x and y stop at ±10 and ±6.\n- **Offline:** The page made no network requests and had no page errors. It also had no sideways scroll at 390 px wide.\n\nI only tested one steering key at a time on each axis (left, right, up, down held together in pairs), not opposing keys on the same axis.\n\nFiles are in `project/`:\n- `index.html`\n- `game.js`\n- `DONE.md`: all four requirements marked done.\n- `tests/check.js`: the browser check, re-runnable with `node tests/check.js`.\n- `.brain/`: notes for the next chat.",
+  "ttft_ms": 1395,
+  "type": "result",
+  "duration_ms": 37196,
+  "uuid": "e4cb27b0-3932-4ae5-87ce-e5bf374ea7c9",
+  "ttft_stream_ms": 920,
+  "time_to_request_ms": 217,
+  "first_content_frame_ms": 921,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
