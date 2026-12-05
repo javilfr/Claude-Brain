@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-site-candidate2r-nohooks-a6ika1n5/project && pwd && git status | head -5 && git branch -a && ls -la && ls .brain 2>/dev/null",
+    "result_chars": 301
+  },
+  {
+    "n": 2,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-project\"}",
+    "result_chars": 30
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-site-candidate2r-nohooks-a6ika1n5/project && git checkout -b claude/chat-1 -q && mkdir -p .brain\nnav='<nav id=\"main-nav\"><a href=\"in…",
+    "result_chars": 1031
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "ls /root/.cache/ms-playwright/ 2>&1; which chromium chromium-browser google-chrome 2>&1 | head",
+    "result_chars": 97
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-site-candidate2r-nohooks-a6ika1n5/project && sed -i \"s#chromium.launch()#chromium.launch({executablePath:process.env.CHROME||undefin…",
+    "result_chars": 8
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "cat > DONE.md <<'EOF'\nR1: done\nR2: done\nR3: done\nEOF\ncat > .brain/features.json <<'EOF'\n[\n{\"id\":\"R1\",\"description\":\"Every page: lang en, unique title with Luna…",
+    "result_chars": 114
+  }
+]

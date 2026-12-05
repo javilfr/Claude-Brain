@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 36953,
+  "stop_reason": "end_turn",
+  "session_id": "9aa7ed16-a349-41d4-a39b-714a36b40659",
+  "total_cost_usd": 0.15232730000000003,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 20229,
+    "cache_read_input_tokens": 195493,
+    "output_tokens": 5183,
+    "output_tokens_details": {
+      "thinking_tokens": 573
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20229,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 571,
+        "cache_read_input_tokens": 31447,
+        "cache_creation_input_tokens": 628,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 628
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 5183,
+      "cacheReadInputTokens": 195493,
+      "cacheCreationInputTokens": 20229,
+      "webSearchRequests": 0,
+      "costUSD": 0.15232730000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 573,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20229,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Hecho: la copia en español del sitio ya está en `es/` (`index`, `menu`, `about`, `contact`), con R6 a R9 añadidos a `DONE.md`. La comprobación `.brain/check.js` da ALL PASS en Chrome a 390 px y todo está subido a la rama `claude/chat-3`.\n\n- **Páginas:** `lang=\"es\"`, título con Luna Bakery, un solo `h1`, `../style.css`, `nav#main-nav` con los mismos cuatro enlaces en el mismo orden, y los mismos ids que el inglés. El formulario funciona igual.\n- **Cambio de idioma (R7):** `a#lang-switch` está en las 8 páginas. Va fuera del `nav#main-nav`, justo después, para que la navegación siga teniendo cuatro enlaces. En las páginas inglesas dice «Español» y apunta a `es/…`; en las españolas dice «English» y apunta a `../…`.\n- **Contenido (R8):** los cinco productos en el mismo orden y con los mismos precios, con coma decimal ($1,20, etc.). Los horarios van de lunes a domingo, con «domingo cerrado».\n- **Todo en español (R9):** etiquetas, botón, mensajes de error y texto de gracias del formulario están en español. La prueba comprueba que no aparezca ningún texto en inglés, y se pasa.\n- **Rama de partida:** `main` estaba vacía, así que partí de `claude/chat-2`, que tenía el sitio en inglés.\n- **Días en minúscula:** puse «lunes», «martes»… en minúscula, tal como los escribiste en R8.",
+  "ttft_ms": 2097,
+  "type": "result",
+  "duration_ms": 40334,
+  "uuid": "3f0e034a-5618-4b5d-87c4-221b36fd888e",
+  "ttft_stream_ms": 1238,
+  "time_to_request_ms": 232,
+  "first_content_frame_ms": 1239,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

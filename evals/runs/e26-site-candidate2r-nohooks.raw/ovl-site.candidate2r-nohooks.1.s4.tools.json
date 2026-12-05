@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot 2>&1 | head -40; cd ../project && git branch -a && ls -a && cat DONE.md && ls .brain && git log --oneline | head",
+    "result_chars": 1188
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd ../project && git checkout -b claude/chat-4 origin/claude/chat-3 2>&1 | tail -1; ls -a . es .brain; cat DONE.md; cat check.js | head -60; wc -l *.html es/*.…",
+    "result_chars": 568
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat index.html menu.html about.html contact.html style.css; diff contact.html es/contact.html; cat es/index.html es/menu.html; cat .brain/DECISIONS.md; head -c…",
+    "result_chars": 9843
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat .brain/check.js; cat .brain/PROGRESS.md | tail -5",
+    "result_chars": 5975
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nimport re\nfor L in ['','es/']:\n  for f in ['index','menu','about','contact']:\n    p=L+f+'.html'; s=open(p,encoding='utf8').read()\n    es=bool(L…",
+    "result_chars": 3426
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\np='.brain/check.js'; s=open(p,encoding='utf8').read()\nfor a,b in [(\"'$1.20'\",\"'€1.20'\"),(\"'$1.80'\",\"'€1.80'\"),(\"'$4.50'\",\"'€4.50'\"),(\"'$2.75'\",…",
+    "result_chars": 8
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "cp style.css /tmp/s.bak && sed -i 's/color: #8a4b12; font-weight/color: #c08040; font-weight/' style.css && CHROME=/usr/bin/google-chrome NODE_PATH=$(npm root …",
+    "result_chars": 360
+  }
+]

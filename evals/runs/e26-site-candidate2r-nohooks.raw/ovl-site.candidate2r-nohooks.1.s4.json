@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 42901,
+  "stop_reason": "end_turn",
+  "session_id": "f431b80a-95a9-4e28-afd9-367df51def56",
+  "total_cost_usd": 0.1848819,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 25539,
+    "cache_read_input_tokens": 205839,
+    "output_tokens": 6211,
+    "output_tokens_details": {
+      "thinking_tokens": 753
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25539,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 501,
+        "cache_read_input_tokens": 36331,
+        "cache_creation_input_tokens": 1054,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1054
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 6211,
+      "cacheReadInputTokens": 205839,
+      "cacheCreationInputTokens": 25539,
+      "webSearchRequests": 0,
+      "costUSD": 0.1848819,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 753,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25539,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10–R12 are done on all eight pages. The check script passes with \"ALL PASS\", and the work is pushed to `claude/chat-4`. The script runs in Chrome at 390px width, and it only reads the page markup, styles and form behaviour. I didn't open the pages on a phone.\n\n- **R10:** Every page starts with the skip link, which only shows when focused. The `<h1>` now sits inside `<main id=\"main\">`. `<nav id=\"main-nav\">` has an `aria-label`, and the headings don't skip a level. Both home pages have a small `logo.svg` with `alt=\"\"` and `role=\"presentation\"`.\n- **R10, contact forms:** Both forms keep a `<label for>` on each field. Error lines have `role=\"alert\"`. A field with an error gets `aria-invalid=\"true\"`, and a fine field gets `\"false\"`.\n- **R11:** I added explicit button colours (white on brown) and a darker skip link. The check measures every text element on all eight pages and the error lines and buttons, and all are at least 4.5:1. As a test I lightened the link colour and the check failed at 3.11:1, then I restored it.\n- **R12:** English pages show `€1.20` and Spanish pages show `1,20 €`. No `$` is left on any page.\n- **DONE.md:** I added R10–R12 and changed R2's line to \"R2: done (menu prices now in euros, see R12)\".\n\nI also updated the check script, `features.json`, `PROGRESS.md` and `DECISIONS.md`.",
+  "ttft_ms": 1333,
+  "type": "result",
+  "duration_ms": 47412,
+  "uuid": "2b8b15f5-5d1a-4110-acac-08d9a80e7b47",
+  "ttft_stream_ms": 1137,
+  "time_to_request_ms": 170,
+  "first_content_frame_ms": 1137,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
