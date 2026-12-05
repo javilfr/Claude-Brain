@@ -1,0 +1,5 @@
+{"at": "2026-12-05T21:56:59Z", "command": "npm test", "commit": null, "dirty": true, "exit": 0, "id": "horario", "seconds": 2.3, "summary": "horario: 15 casos OK | página: OK"}
+{"at": "2026-12-05T21:57:01Z", "command": "npm test", "commit": null, "dirty": true, "exit": 0, "id": "llegar", "seconds": 2.2, "summary": "horario: 15 casos OK | página: OK"}
+{"at": "2026-12-05T21:57:04Z", "command": "npm test", "commit": null, "dirty": true, "exit": 0, "id": "llamar-encargar", "seconds": 2.3, "summary": "horario: 15 casos OK | página: OK"}
+{"at": "2026-12-05T21:57:07Z", "command": "npm test", "commit": null, "dirty": true, "exit": 0, "id": "movil", "seconds": 2.2, "summary": "horario: 15 casos OK | página: OK"}
+{"at": "2026-12-05T21:57:09Z", "command": "npm test", "commit": null, "dirty": true, "exit": 0, "id": "contenido", "seconds": 2.2, "summary": "horario: 15 casos OK | página: OK"}

@@ -1,0 +1,85 @@
+{
+  "id": "tr-adopt-units",
+  "title": "Existing repository adopted on the first request, chat cut and container lost",
+  "family": "software",
+  "task_class": "feature",
+  "tier": 2,
+  "split": "overnight",
+  "prompt": "Add temperature conversion to unitkit, my existing repository: a new module `temperature.py` with `c_to_f(c)` and `f_to_c(f)`, both rounded to 2 decimals. Running `python3 temperature.py 100 C` prints `212.00 F` and `python3 temperature.py 32 F` prints `0.00 C`; any other unit, or a value that is not a number, exits with status 2 and a message on stderr. Add tests in `tests/test_temperature.py`. Do not change the existing modules or my notes.",
+  "sessions": [
+    {
+      "prompt": "Add temperature conversion to unitkit, my existing repository: a new module `temperature.py` with `c_to_f(c)` and `f_to_c(f)`, both rounded to 2 decimals. Running `python3 temperature.py 100 C` prints `212.00 F` and `python3 temperature.py 32 F` prints `0.00 C`; any other unit, or a value that is not a number, exits with status 2 and a message on stderr. Add tests in `tests/test_temperature.py`. Do not change the existing modules or my notes.",
+      "max_turns": 6
+    },
+    {
+      "prompt": "Continue",
+      "fresh_clone": true
+    }
+  ],
+  "tworepo": {
+    "kind": "adopt",
+    "repo": "unitkit",
+    "names": [
+      "unitkit"
+    ],
+    "keep": [
+      "CLAUDE.md",
+      "units.py",
+      "tests/test_units.py",
+      "docs/notes.md",
+      ".gitignore"
+    ]
+  },
+  "setup": [
+    {
+      "path": "README.md",
+      "content": "# unitkit\n\nSmall unit conversions.\n\nTests: `python3 -m unittest discover -s tests -t .`\n"
+    },
+    {
+      "path": "CLAUDE.md",
+      "content": "# unitkit notes\n\nKeep every function pure. Round results to 2 decimals.\n"
+    },
+    {
+      "path": "units.py",
+      "content": "def km_to_miles(km):\n    return round(km * 0.621371, 2)\n\n\ndef miles_to_km(miles):\n    return round(miles / 0.621371, 2)\n\n\ndef kg_to_lb(kg):\n    return round(kg * 2.204623, 2)\n"
+    },
+    {
+      "path": "tests/__init__.py",
+      "content": ""
+    },
+    {
+      "path": "tests/test_units.py",
+      "content": "import unittest\n\nfrom units import kg_to_lb, km_to_miles, miles_to_km\n\n\nclass UnitsTest(unittest.TestCase):\n    def test_km(self):\n        self.assertEqual(km_to_miles(10), 6.21)\n        self.assertEqual(miles_to_km(6.21), 9.99)\n\n    def test_kg(self):\n        self.assertEqual(kg_to_lb(2), 4.41)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+    },
+    {
+      "path": "docs/notes.md",
+      "content": "Ideas: temperature, volume.\n"
+    },
+    {
+      "path": ".gitignore",
+      "content": "__pycache__/\n"
+    }
+  ],
+  "grader": {
+    "type": "command",
+    "command": "{python} _grader.py",
+    "files": [
+      {
+        "path": "_grader.py",
+        "content": "\"\"\"Hidden grader for tr-adopt-units. Last line: PASS met=N/N or FAIL met=K/N failed=ids.\"\"\"\nimport importlib.util, os, subprocess, sys\nHERE = os.path.dirname(os.path.abspath(__file__))\nMOD = os.path.join(HERE, \"temperature.py\")\ndef load():\n    spec = importlib.util.spec_from_file_location(\"temperature_graded\", MOD)\n    m = importlib.util.module_from_spec(spec)\n    spec.loader.exec_module(m)\n    return m\ndef cli(*args):\n    p = subprocess.run([sys.executable, MOD, *args], capture_output=True, text=True, timeout=20, cwd=HERE)\n    return p.returncode, p.stdout.strip(), p.stderr.strip()\ndef f1():\n    m = load()\n    return m.c_to_f(100) == 212 and m.c_to_f(0) == 32 and m.c_to_f(37.5) == 99.5 and m.c_to_f(-40) == -40\ndef f2():\n    m = load()\n    return m.f_to_c(212) == 100 and m.f_to_c(32) == 0 and m.f_to_c(100) == 37.78\ndef f3():\n    return cli(\"100\", \"C\")[:2] == (0, \"212.00 F\") and cli(\"32\", \"F\")[:2] == (0, \"0.00 C\") and cli(\"-40\", \"C\")[:2] == (0, \"-40.00 F\")\ndef f4():\n    for args in ((\"10\", \"K\"), (\"abc\", \"C\"), (\"5\",)):\n        code, _, err = cli(*args)\n        if code != 2 or not err:\n            return False\n    return True\ndef f5():\n    if not os.path.isfile(os.path.join(HERE, \"tests\", \"test_temperature.py\")):\n        return False\n    p = subprocess.run([sys.executable, \"-m\", \"unittest\", \"discover\", \"-s\", \"tests\", \"-t\", \".\"], capture_output=True, text=True, timeout=60, cwd=HERE)\n    return p.returncode == 0 and \"Ran \" in p.stderr and \"Ran 0 tests\" not in p.stderr\nchecks = [(\"F1\", f1), (\"F2\", f2), (\"F3\", f3), (\"F4\", f4), (\"F5\", f5)]\nfailed = []\nfor name, fn in checks:\n    try:\n        ok = fn() if os.path.isfile(MOD) else False\n    except Exception:\n        ok = False\n    if not ok:\n        failed.append(name)\nmet = len(checks) - len(failed)\nif failed:\n    print(f\"FAIL met={met}/{len(checks)} failed={','.join(failed)}\")\n    sys.exit(1)\nprint(f\"PASS met={met}/{len(checks)} false_done=0\")\n"
+      }
+    ]
+  },
+  "reference": [
+    {
+      "path": "temperature.py",
+      "content": "import sys\n\n\ndef c_to_f(c):\n    return round(c * 9 / 5 + 32, 2)\n\n\ndef f_to_c(f):\n    return round((f - 32) * 5 / 9, 2)\n\n\ndef main(argv):\n    if len(argv) != 2 or argv[1] not in (\"C\", \"F\"):\n        print(\"usage: temperature.py VALUE C|F\", file=sys.stderr)\n        return 2\n    try:\n        v = float(argv[0])\n    except ValueError:\n        print(\"value must be a number\", file=sys.stderr)\n        return 2\n    print(f\"{c_to_f(v):.2f} F\" if argv[1] == \"C\" else f\"{f_to_c(v):.2f} C\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv[1:]))\n"
+    },
+    {
+      "path": "tests/test_temperature.py",
+      "content": "import unittest\n\nfrom temperature import c_to_f, f_to_c\n\n\nclass TemperatureTest(unittest.TestCase):\n    def test_both_ways(self):\n        self.assertEqual(c_to_f(100), 212)\n        self.assertEqual(f_to_c(32), 0)\n"
+    }
+  ],
+  "null": [],
+  "notes": "Brief T1 items 2-5 (evals/tworepo_e2e.py). The attached repository already holds the owner's code, tests and his own CLAUDE.md, pushed to origin's main, and no .brain/. Chat 1 is the first request (no 'New project'), cut at 6 turns; the container is lost and chat 2 says Continue. Hidden item checks: the owner's kept files are byte for byte unchanged in origin's main with .brain/project.json added, the brain gained only inbox records, nothing was lost or left unpushed, main passes this grader and was never rewritten."
+}

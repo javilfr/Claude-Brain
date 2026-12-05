@@ -1,0 +1,11 @@
+{
+  "cmd:53532aec5114": {
+    "d": [
+      0.01,
+      0.0
+    ],
+    "to": 0,
+    "at": "2026-12-05T21:52:50Z",
+    "label": "sh -c 'test -s memo-gestoria.md && grep -q \"Ortiz\" memo-gestoria.md && grep -q…"
+  }
+}

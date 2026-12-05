@@ -1,9 +1,0 @@
-reqs ovu-perf plain #1: 6/6
-reqs ovu-perf full #1: 6/6
-B ovu-perf plain #1: 7.4 ($0.07)
-B ovu-perf full #1: 7.44 ($0.07)
-C ovu-perf #1 plain vs full: plain (orders 1, 2; $0.11)
-kind        arm     n quality   90% interval   A+B     A    B   win wall min    tokens cost $
-code        plain   1    92.2   [92.2, 92.2]  90.2 100.0  7.4  100%      0.7    134502   0.18
-code        full    1    72.3   [72.3, 72.3]  90.4 100.0  7.4    0%      0.5     95229   0.17
-judge cost $0.25 · quality = 0.5 A + 0.3 x 10 B + 0.2 pairwise (needs a pair); A+B = the same without the pair, rescaled; win = share of decided pairs

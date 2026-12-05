@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-tr-adopt-units-tworepo-hooks-ntgg_9de/unitkit && python3 /tmp/brain-whole/bw-tr-adopt-units-tworepo-hooks-ntgg_9de/Claude-Brain/bin/brai…",
+    "result_chars": 1689
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cat .brain/DECISIONS.md 2>/dev/null; echo ---; git status --short; git diff; echo ---; cat CLAUDE.md NEEDS_YOU.md README.md STATUS.md docs/notes.md units.py te…",
+    "result_chars": 2216
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat .brain/REQUESTS.md; git log --oneline -5; git log origin/main --oneline -3 2>/dev/null; python3 -m unittest discover -s tests -t . 2>&1 | tail -3",
+    "result_chars": 454
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat > STATUS.md <<'EOF'\n# Status: unitkit\n\nBuilt: length and weight (`units.py`), temperature C/F with a command line (`temperature.py`, e.g. `python3 temperat…",
+    "result_chars": 145
+  }
+]

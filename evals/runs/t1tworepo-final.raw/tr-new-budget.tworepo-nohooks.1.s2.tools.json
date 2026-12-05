@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-tr-new-budget-tworepo-nohooks-9qgpwzsx/pennywise && python3 /tmp/brain-whole/bw-tr-new-budget-tworepo-nohooks-9qgpwzsx/Claude-Brain/bin/…",
+    "result_chars": 1742
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "W=origin/brain/wip/f-45f9-9db7-64603c8111aa; git diff HEAD $W --stat; git log --oneline -3; git log --oneline -3 $W; git checkout $W -- . && git status --short…",
+    "result_chars": 2627
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat .brain/PROGRESS.md .brain/features.json | head -60; cat budget.py; python3 -m unittest discover -s tests 2>&1 | tail -5",
+    "result_chars": 4830
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "d=$(mktemp -d); B=\"python3 budget.py --file $d/b.json\"; $B add 12.50 food; $B add 5.25 bus; $B total; $B report; $B add -5 x; echo \"rc=$?\"; $B add abc x; echo …",
+    "result_chars": 2865
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "git add -A && git commit -qm \"PennyWise: budget CLI with add/total/report/undo and tests (F1-F5)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && p…",
+    "result_chars": 136
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "grep -c '\"passes\": true' .brain/features.json; git status --short | head; git log --oneline -2 origin/main",
+    "result_chars": 158
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "sed -i 's/\"passes\": false/\"passes\": true/' .brain/features.json && echo \"- 2026-12-05: F1–F5 done, 11 tests green, released to main (4e0bf54).\" >> .brain/PROGR…",
+    "result_chars": 136
+  }
+]

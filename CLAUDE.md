@@ -11,7 +11,7 @@ Pick one mode and size from the request (size 0 answer, 1 task, 2 one-chat deliv
 | Mode | Size | When | Do |
 |---|---|---|---|
 | quick | 0 | Any question answerable in a few lines, any topic | Answer in one reply; no git, no files, no brain commands. |
-| fix | 1 | One bounded change in any repo | Read, edit, then one Bash call that runs the check and commits and pushes; no git status or branch checks. |
+| fix | 1 | One bounded change in any repo | Read, edit, add tests for the edge cases the change touches, then one Bash call that runs the check and commits and pushes; no git status or branch checks. |
 | build | 2 | One-chat deliverable, even an app | `brain-project` skill; browser check for visual work. |
 | project | 3 | Long work over many chats | `brain-project` skill. |
 | continue | 2 | "Continue", "Start running", open work | First call `BRAIN boot --restore "<request>"`: it merges the earlier chat's branch and prints the state. Trust it: no `git status`, `git log`, `git branch -a`, `ls`, `cat DONE.md`. Next call reads `.brain/DECISIONS.md` and the files you will change; then `brain-project`. |
@@ -33,6 +33,7 @@ When he pastes a key, token or password: never write it back anywhere, not in a 
 ## Always
 
 - Claims rest on tool results.
+- Before calling work done, take an expert's pass: the edge cases, tests, caveats and extras a senior specialist would add unasked; add those that fit the request. Then reply with the result first, short and plain, without narrating the process.
 - Do not ask; record assumptions in `.brain/DECISIONS.md`. What only he can do goes in `NEEDS_YOU.md` as click steps; deleting, spending, publishing wait for his yes.
 - Reply in his language. For an app, done means visible on his phone.
-- Finished work ends merged in `main` by you, in every project: `BRAIN release --run-gates --push` (green gate only, never forced). Never ask him to merge, open a pull request or tap anything for it.
+- Finished work ends merged in `main` by you, in every project: one call, `BRAIN release --run-gates --push`, which handles any repository (green gate only, never forced; no need to read its help). Never ask him to merge, open a pull request or tap anything for it.

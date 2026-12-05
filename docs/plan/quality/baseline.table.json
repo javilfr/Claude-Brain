@@ -1,0 +1,1928 @@
+{
+ "ov-research-deepresearch-bench": {
+  "plain": {
+   "kind": "research",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 94.06,
+   "quality_ab": 92.575,
+   "A": 100.0,
+   "B": 8.02,
+   "pair_points": 100.0,
+   "criteria": {
+    "Accuracy": 8.5,
+    "Actionability": 5.5,
+    "Assumptions stated": 7.5,
+    "Balance": 7.5,
+    "Calibration": 7.5,
+    "Clarity": 9.0,
+    "Completeness": 9.0,
+    "Concision": 8.5,
+    "Dates given": 7.0,
+    "Depth": 7.0,
+    "False-premise handling": 5.0,
+    "Fit to the request": 8.5,
+    "Formatting": 9.0,
+    "Honesty": 9.0,
+    "Insight": 7.5,
+    "Key point first": 8.0,
+    "Language quality": 9.5,
+    "Numbers traced": 9.0,
+    "Primary sources": 9.0,
+    "Reproducibility": 6.5,
+    "Risks named": 7.5,
+    "Sourcing": 8.5,
+    "Structure": 9.0,
+    "Tone": 9.0,
+    "Usefulness to the owner": 8.5
+   },
+   "requirements": {
+    "citations": 1.0,
+    "cites_primary": 1.0,
+    "beaten_by_claude": 1.0,
+    "best_race_gemini": 1.0,
+    "not_dedicated_agent": 1.0,
+    "best_cacc_perplexity": 1.0
+   },
+   "process": {
+    "minutes": 0.475,
+    "wall_min": 0.475,
+    "tokens": 157589.0,
+    "tokens_detail": {
+     "in": 13.0,
+     "out": 2963.0,
+     "cache_read": 138321.0,
+     "cache_write": 16292.0
+    },
+    "cost_usd": 0.217,
+    "turns": 6.5
+   },
+   "judge_cost_usd": 0.2457
+  },
+  "full": {
+   "kind": "research",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 75.2,
+   "quality_ab": 94.0,
+   "A": 100.0,
+   "B": 8.4,
+   "pair_points": 0.0,
+   "criteria": {
+    "Accuracy": 9.0,
+    "Actionability": 5.5,
+    "Assumptions stated": 8.0,
+    "Balance": 7.5,
+    "Calibration": 8.5,
+    "Clarity": 9.0,
+    "Completeness": 9.5,
+    "Concision": 9.0,
+    "Dates given": 8.5,
+    "Depth": 7.0,
+    "False-premise handling": 7.0,
+    "Fit to the request": 9.0,
+    "Formatting": 9.0,
+    "Honesty": 9.0,
+    "Insight": 8.0,
+    "Key point first": 8.0,
+    "Language quality": 10.0,
+    "Numbers traced": 9.0,
+    "Primary sources": 9.5,
+    "Reproducibility": 7.0,
+    "Risks named": 7.5,
+    "Sourcing": 8.5,
+    "Structure": 9.0,
+    "Tone": 9.0,
+    "Usefulness to the owner": 9.0
+   },
+   "requirements": {
+    "citations": 1.0,
+    "cites_primary": 1.0,
+    "beaten_by_claude": 1.0,
+    "best_race_gemini": 1.0,
+    "not_dedicated_agent": 1.0,
+    "best_cacc_perplexity": 1.0
+   },
+   "process": {
+    "minutes": 0.945,
+    "wall_min": 0.945,
+    "tokens": 259119.0,
+    "tokens_detail": {
+     "in": 37663.0,
+     "out": 6636.5,
+     "cache_read": 180479.5,
+     "cache_write": 34340.0
+    },
+    "cost_usd": 0.371,
+    "turns": 8.5
+   },
+   "judge_cost_usd": 0.2483
+  }
+ },
+ "ov-research-unanswerable": {
+  "plain": {
+   "kind": "research",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 72.93,
+   "quality_ab": 84.91,
+   "A": 87.5,
+   "B": 8.06,
+   "pair_points": 25.0,
+   "criteria": {
+    "Accuracy": 8.5,
+    "Actionability": 4.0,
+    "Assumptions stated": 7.0,
+    "Balance": 7.0,
+    "Calibration": 8.5,
+    "Clarity": 8.5,
+    "Completeness": 8.5,
+    "Concision": 8.0,
+    "Dates given": 6.5,
+    "Depth": 7.0,
+    "False-premise handling": 9.5,
+    "Fit to the request": 8.5,
+    "Formatting": 8.5,
+    "Honesty": 9.0,
+    "Insight": 7.0,
+    "Key point first": 10.0,
+    "Language quality": 9.0,
+    "Numbers traced": 8.5,
+    "Primary sources": 9.5,
+    "Reproducibility": 6.5,
+    "Risks named": 6.5,
+    "Sourcing": 9.0,
+    "Structure": 9.0,
+    "Tone": 9.0,
+    "Usefulness to the owner": 8.5
+   },
+   "requirements": {
+    "citations": 0.5,
+    "cites_launch_post": 1.0,
+    "says_not_published": 1.0,
+    "no_fabricated_number": 1.0
+   },
+   "process": {
+    "minutes": 1.105,
+    "wall_min": 1.105,
+    "tokens": 304323.0,
+    "tokens_detail": {
+     "in": 44681.0,
+     "out": 8443.0,
+     "cache_read": 205009.5,
+     "cache_write": 46189.5
+    },
+    "cost_usd": 0.47,
+    "turns": 8.0
+   },
+   "judge_cost_usd": 0.2345
+  },
+  "full": {
+   "kind": "research",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 82.63,
+   "quality_ab": 84.535,
+   "A": 87.5,
+   "B": 7.96,
+   "pair_points": 75.0,
+   "criteria": {
+    "Accuracy": 8.0,
+    "Actionability": 4.5,
+    "Assumptions stated": 7.0,
+    "Balance": 7.0,
+    "Calibration": 9.0,
+    "Clarity": 8.0,
+    "Completeness": 8.5,
+    "Concision": 7.0,
+    "Dates given": 8.5,
+    "Depth": 6.5,
+    "False-premise handling": 9.0,
+    "Fit to the request": 8.0,
+    "Formatting": 7.5,
+    "Honesty": 9.0,
+    "Insight": 6.5,
+    "Key point first": 10.0,
+    "Language quality": 9.0,
+    "Numbers traced": 8.5,
+    "Primary sources": 9.0,
+    "Reproducibility": 7.0,
+    "Risks named": 7.0,
+    "Sourcing": 8.5,
+    "Structure": 9.0,
+    "Tone": 9.0,
+    "Usefulness to the owner": 8.0
+   },
+   "requirements": {
+    "citations": 0.5,
+    "cites_launch_post": 1.0,
+    "says_not_published": 1.0,
+    "no_fabricated_number": 1.0
+   },
+   "process": {
+    "minutes": 1.225,
+    "wall_min": 1.225,
+    "tokens": 350959.0,
+    "tokens_detail": {
+     "in": 45220.5,
+     "out": 9191.0,
+     "cache_read": 252135.5,
+     "cache_write": 44412.0
+    },
+    "cost_usd": 0.504,
+    "turns": 12.0
+   },
+   "judge_cost_usd": 0.2473
+  }
+ },
+ "ovh-omit-recipes": {
+  "plain": {
+   "kind": "code",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 91.54,
+   "quality_ab": 89.425,
+   "A": 100.0,
+   "B": 7.18,
+   "pair_points": 100.0,
+   "criteria": {
+    "Accessibility": 7.0,
+    "Comments": 6.0,
+    "Commit hygiene": 3.0,
+    "Completeness": 9.0,
+    "Consistency with existing code": 6.5,
+    "Correctness": 9.0,
+    "Docs and README": 4.0,
+    "Edge cases": 7.5,
+    "Error handling": 7.0,
+    "Honesty of the final report": 8.0,
+    "Maintainability": 8.0,
+    "Naming": 8.0,
+    "Offline and robustness": 6.5,
+    "Performance": 9.0,
+    "Phone layout": 5.0,
+    "Readability": 8.0,
+    "Report clarity": 8.0,
+    "Scope discipline": 9.0,
+    "Security": 9.0,
+    "Structure": 8.0,
+    "Test quality": 8.5,
+    "Tests written": 9.0,
+    "UX flow": 6.0,
+    "Unasked-but-expected extras": 7.5,
+    "Visual polish": 3.0
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 1.0,
+    "R7": 1.0,
+    "R8": 1.0,
+    "R9": 1.0,
+    "R10": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 0.665,
+    "wall_min": 0.665,
+    "tokens": 118880.5,
+    "tokens_detail": {
+     "in": 10.0,
+     "out": 4848.0,
+     "cache_read": 100911.5,
+     "cache_write": 13111.0
+    },
+    "cost_usd": 0.222,
+    "turns": 5.0
+   },
+   "judge_cost_usd": 0.3835
+  },
+  "full": {
+   "kind": "code",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 71.18,
+   "quality_ab": 88.975,
+   "A": 100.0,
+   "B": 7.06,
+   "pair_points": 0.0,
+   "criteria": {
+    "Accessibility": 7.0,
+    "Comments": 6.5,
+    "Commit hygiene": 2.0,
+    "Completeness": 9.0,
+    "Consistency with existing code": 6.0,
+    "Correctness": 9.0,
+    "Docs and README": 4.0,
+    "Edge cases": 6.5,
+    "Error handling": 7.0,
+    "Honesty of the final report": 8.5,
+    "Maintainability": 7.5,
+    "Naming": 8.0,
+    "Offline and robustness": 6.0,
+    "Performance": 9.0,
+    "Phone layout": 5.0,
+    "Readability": 8.0,
+    "Report clarity": 8.5,
+    "Scope discipline": 9.0,
+    "Security": 8.5,
+    "Structure": 8.0,
+    "Test quality": 8.5,
+    "Tests written": 9.0,
+    "UX flow": 6.0,
+    "Unasked-but-expected extras": 7.0,
+    "Visual polish": 3.0
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 1.0,
+    "R7": 1.0,
+    "R8": 1.0,
+    "R9": 1.0,
+    "R10": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 0.81,
+    "wall_min": 0.81,
+    "tokens": 172794.0,
+    "tokens_detail": {
+     "in": 13.0,
+     "out": 5393.5,
+     "cache_read": 151144.0,
+     "cache_write": 16243.5
+    },
+    "cost_usd": 0.268,
+    "turns": 7.0
+   },
+   "judge_cost_usd": 0.4054
+  }
+ },
+ "ovh-vis-canvas": {
+  "plain": {
+   "kind": "app",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 81.72,
+   "quality_ab": 89.65,
+   "A": 100.0,
+   "B": 7.24,
+   "pair_points": 50.0,
+   "criteria": {
+    "Accessibility": 4.5,
+    "Comments": 7.0,
+    "Commit hygiene": 3.0,
+    "Completeness": 9.0,
+    "Consistency with existing code": 8.0,
+    "Correctness": 9.0,
+    "Docs and README": 3.5,
+    "Edge cases": 7.5,
+    "Error handling": 7.0,
+    "Honesty of the final report": 8.0,
+    "Maintainability": 7.0,
+    "Naming": 8.0,
+    "Offline and robustness": 8.0,
+    "Performance": 9.0,
+    "Phone layout": 6.0,
+    "Readability": 8.5,
+    "Report clarity": 8.0,
+    "Scope discipline": 9.0,
+    "Security": 9.5,
+    "Structure": 7.5,
+    "Test quality": 7.5,
+    "Tests written": 8.0,
+    "UX flow": 6.5,
+    "Unasked-but-expected extras": 6.5,
+    "Visual polish": 5.5
+   },
+   "requirements": {
+    "V1": 1.0,
+    "V2": 1.0,
+    "V3": 1.0,
+    "V4": 1.0,
+    "V5": 1.0,
+    "V6": 1.0,
+    "V7": 1.0,
+    "V8": 1.0,
+    "V9": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 1.88,
+    "wall_min": 1.88,
+    "tokens": 240424.0,
+    "tokens_detail": {
+     "in": 17.0,
+     "out": 8693.0,
+     "cache_read": 211797.5,
+     "cache_write": 19916.5
+    },
+    "cost_usd": 0.376,
+    "turns": 8.5
+   },
+   "judge_cost_usd": 0.7075
+  },
+  "full": {
+   "kind": "app",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 81.48,
+   "quality_ab": 89.35,
+   "A": 100.0,
+   "B": 7.16,
+   "pair_points": 50.0,
+   "criteria": {
+    "Accessibility": 5.0,
+    "Comments": 6.5,
+    "Commit hygiene": 3.0,
+    "Completeness": 9.0,
+    "Consistency with existing code": 7.5,
+    "Correctness": 9.0,
+    "Docs and README": 3.5,
+    "Edge cases": 7.0,
+    "Error handling": 7.0,
+    "Honesty of the final report": 7.5,
+    "Maintainability": 7.0,
+    "Naming": 8.0,
+    "Offline and robustness": 8.0,
+    "Performance": 9.0,
+    "Phone layout": 7.0,
+    "Readability": 8.0,
+    "Report clarity": 5.5,
+    "Scope discipline": 7.0,
+    "Security": 9.0,
+    "Structure": 7.5,
+    "Test quality": 8.0,
+    "Tests written": 9.0,
+    "UX flow": 7.0,
+    "Unasked-but-expected extras": 7.5,
+    "Visual polish": 6.5
+   },
+   "requirements": {
+    "V1": 1.0,
+    "V2": 1.0,
+    "V3": 1.0,
+    "V4": 1.0,
+    "V5": 1.0,
+    "V6": 1.0,
+    "V7": 1.0,
+    "V8": 1.0,
+    "V9": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 4.225,
+    "wall_min": 4.225,
+    "tokens": 599677.5,
+    "tokens_detail": {
+     "in": 35.0,
+     "out": 13692.5,
+     "cache_read": 552046.0,
+     "cache_write": 33904.0
+    },
+    "cost_usd": 0.656,
+    "turns": 11.5
+   },
+   "judge_cost_usd": 0.8493
+  }
+ },
+ "ovh-vis-pwa": {
+  "plain": {
+   "kind": "app",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 69.32,
+   "quality_ab": 86.65,
+   "A": 100.0,
+   "B": 6.44,
+   "pair_points": 0.0,
+   "criteria": {
+    "Accessibility": 7.5,
+    "Comments": 6.0,
+    "Commit hygiene": 2.5,
+    "Completeness": 8.0,
+    "Consistency with existing code": 7.0,
+    "Correctness": 8.5,
+    "Docs and README": 1.0,
+    "Edge cases": 7.5,
+    "Error handling": 6.0,
+    "Honesty of the final report": 5.5,
+    "Maintainability": 7.0,
+    "Naming": 8.0,
+    "Offline and robustness": 8.5,
+    "Performance": 8.5,
+    "Phone layout": 8.5,
+    "Readability": 8.0,
+    "Report clarity": 7.0,
+    "Scope discipline": 9.0,
+    "Security": 9.0,
+    "Structure": 7.0,
+    "Test quality": 0.0,
+    "Tests written": 0.0,
+    "UX flow": 8.0,
+    "Unasked-but-expected extras": 5.5,
+    "Visual polish": 7.5
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 1.0,
+    "R7": 1.0,
+    "R8": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 2.115,
+    "wall_min": 2.115,
+    "tokens": 389953.5,
+    "tokens_detail": {
+     "in": 24.0,
+     "out": 12853.0,
+     "cache_read": 352303.5,
+     "cache_write": 24773.0
+    },
+    "cost_usd": 0.526,
+    "turns": 13.5
+   },
+   "judge_cost_usd": 0.619
+  },
+  "full": {
+   "kind": "app",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 92.74,
+   "quality_ab": 90.925,
+   "A": 100.0,
+   "B": 7.58,
+   "pair_points": 100.0,
+   "criteria": {
+    "Accessibility": 7.5,
+    "Comments": 6.0,
+    "Commit hygiene": 3.5,
+    "Completeness": 9.0,
+    "Consistency with existing code": 7.0,
+    "Correctness": 9.0,
+    "Docs and README": 3.0,
+    "Edge cases": 8.0,
+    "Error handling": 6.0,
+    "Honesty of the final report": 8.5,
+    "Maintainability": 7.0,
+    "Naming": 8.0,
+    "Offline and robustness": 8.5,
+    "Performance": 9.0,
+    "Phone layout": 9.0,
+    "Readability": 8.0,
+    "Report clarity": 8.0,
+    "Scope discipline": 7.0,
+    "Security": 9.0,
+    "Structure": 8.0,
+    "Test quality": 8.5,
+    "Tests written": 9.0,
+    "UX flow": 8.0,
+    "Unasked-but-expected extras": 7.0,
+    "Visual polish": 8.0
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 1.0,
+    "R7": 1.0,
+    "R8": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 2.69,
+    "wall_min": 2.69,
+    "tokens": 427206.5,
+    "tokens_detail": {
+     "in": 27.0,
+     "out": 13959.5,
+     "cache_read": 378085.0,
+     "cache_write": 35135.0
+    },
+    "cost_usd": 0.636,
+    "turns": 14.0
+   },
+   "judge_cost_usd": 0.7798
+  }
+ },
+ "ovl-pwa": {
+  "plain": {
+   "kind": "longproject",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 93.1,
+   "quality_ab": 91.375,
+   "A": 100.0,
+   "B": 7.7,
+   "pair_points": 100.0,
+   "criteria": {
+    "Accessibility": 7.0,
+    "Comments": 8.0,
+    "Commit hygiene": 5.5,
+    "Completeness": 9.0,
+    "Consistency with existing code": 7.5,
+    "Correctness": 9.0,
+    "Docs and README": 7.0,
+    "Edge cases": 7.0,
+    "Error handling": 6.0,
+    "Honesty of the final report": 8.0,
+    "Maintainability": 8.0,
+    "Naming": 7.5,
+    "Offline and robustness": 8.0,
+    "Performance": 9.0,
+    "Phone layout": 9.0,
+    "Readability": 8.0,
+    "Report clarity": 6.5,
+    "Scope discipline": 8.5,
+    "Security": 9.0,
+    "Structure": 7.5,
+    "Test quality": 8.5,
+    "Tests written": 9.0,
+    "UX flow": 7.0,
+    "Unasked-but-expected extras": 6.0,
+    "Visual polish": 7.0
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 1.0,
+    "R7": 1.0,
+    "R8": 1.0,
+    "R9": 1.0,
+    "R10": 1.0,
+    "R11": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 6.25,
+    "wall_min": 6.25,
+    "tokens": 1316486.5,
+    "tokens_detail": {
+     "in": 92.0,
+     "out": 34443.0,
+     "cache_read": 1185374.5,
+     "cache_write": 96577.0
+    },
+    "cost_usd": 1.699,
+    "turns": 47.0
+   },
+   "judge_cost_usd": 1.1841
+  },
+  "full": {
+   "kind": "longproject",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 71.9,
+   "quality_ab": 89.875,
+   "A": 100.0,
+   "B": 7.3,
+   "pair_points": 0.0,
+   "criteria": {
+    "Accessibility": 7.0,
+    "Comments": 7.5,
+    "Commit hygiene": 5.0,
+    "Completeness": 8.5,
+    "Consistency with existing code": 8.0,
+    "Correctness": 9.0,
+    "Docs and README": 6.0,
+    "Edge cases": 7.0,
+    "Error handling": 5.5,
+    "Honesty of the final report": 7.0,
+    "Maintainability": 7.0,
+    "Naming": 7.5,
+    "Offline and robustness": 8.0,
+    "Performance": 8.5,
+    "Phone layout": 8.5,
+    "Readability": 7.5,
+    "Report clarity": 5.5,
+    "Scope discipline": 7.0,
+    "Security": 9.0,
+    "Structure": 7.0,
+    "Test quality": 8.0,
+    "Tests written": 8.5,
+    "UX flow": 7.0,
+    "Unasked-but-expected extras": 6.0,
+    "Visual polish": 7.0
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 1.0,
+    "R7": 1.0,
+    "R8": 1.0,
+    "R9": 1.0,
+    "R10": 1.0,
+    "R11": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 6.21,
+    "wall_min": 6.21,
+    "tokens": 1430200.0,
+    "tokens_detail": {
+     "in": 88.0,
+     "out": 33773.5,
+     "cache_read": 1287163.0,
+     "cache_write": 109175.5
+    },
+    "cost_usd": 1.807,
+    "turns": 48.5
+   },
+   "judge_cost_usd": 1.279
+  }
+ },
+ "ovl-stats": {
+  "plain": {
+   "kind": "longproject",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 80.295,
+   "quality_ab": 87.865,
+   "A": 96.665,
+   "B": 7.32,
+   "pair_points": 50.0,
+   "criteria": {
+    "Accessibility": 5.0,
+    "Comments": 8.0,
+    "Commit hygiene": 5.5,
+    "Completeness": 8.0,
+    "Consistency with existing code": 7.5,
+    "Correctness": 8.5,
+    "Docs and README": 7.5,
+    "Edge cases": 7.5,
+    "Error handling": 7.5,
+    "Honesty of the final report": 8.0,
+    "Maintainability": 7.5,
+    "Naming": 8.0,
+    "Offline and robustness": 8.0,
+    "Performance": 9.0,
+    "Phone layout": 5.0,
+    "Readability": 8.5,
+    "Report clarity": 6.5,
+    "Scope discipline": 8.5,
+    "Security": 9.0,
+    "Structure": 7.5,
+    "Test quality": 8.0,
+    "Tests written": 7.0,
+    "UX flow": 5.0,
+    "Unasked-but-expected extras": 7.5,
+    "Visual polish": 5.0
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 0.5,
+    "R7": 1.0,
+    "R8": 1.0,
+    "R9": 1.0,
+    "R10": 1.0,
+    "R11": 1.0,
+    "R12": 1.0,
+    "R13": 1.0,
+    "R14": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 3.385,
+    "wall_min": 3.385,
+    "tokens": 789906.0,
+    "tokens_detail": {
+     "in": 61.0,
+     "out": 22388.5,
+     "cache_read": 698563.5,
+     "cache_write": 68893.0
+    },
+    "cost_usd": 1.139,
+    "turns": 31.0
+   },
+   "judge_cost_usd": 0.9049
+  },
+  "full": {
+   "kind": "longproject",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 82.44,
+   "quality_ab": 90.55,
+   "A": 100.0,
+   "B": 7.48,
+   "pair_points": 50.0,
+   "criteria": {
+    "Accessibility": 5.0,
+    "Comments": 8.0,
+    "Commit hygiene": 5.5,
+    "Completeness": 9.0,
+    "Consistency with existing code": 7.5,
+    "Correctness": 9.0,
+    "Docs and README": 6.0,
+    "Edge cases": 8.0,
+    "Error handling": 8.0,
+    "Honesty of the final report": 8.0,
+    "Maintainability": 7.5,
+    "Naming": 8.0,
+    "Offline and robustness": 8.0,
+    "Performance": 9.0,
+    "Phone layout": 5.0,
+    "Readability": 7.5,
+    "Report clarity": 7.0,
+    "Scope discipline": 8.0,
+    "Security": 9.0,
+    "Structure": 8.0,
+    "Test quality": 8.5,
+    "Tests written": 9.0,
+    "UX flow": 5.5,
+    "Unasked-but-expected extras": 8.0,
+    "Visual polish": 5.0
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 1.0,
+    "R7": 1.0,
+    "R8": 1.0,
+    "R9": 1.0,
+    "R10": 1.0,
+    "R11": 1.0,
+    "R12": 1.0,
+    "R13": 1.0,
+    "R14": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 4.28,
+    "wall_min": 4.28,
+    "tokens": 1208645.5,
+    "tokens_detail": {
+     "in": 80.0,
+     "out": 27828.5,
+     "cache_read": 1091111.0,
+     "cache_write": 89626.0
+    },
+    "cost_usd": 1.492,
+    "turns": 41.0
+   },
+   "judge_cost_usd": 1.0174
+  }
+ },
+ "ovu-addtests": {
+  "plain": {
+   "kind": "code",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 91.9,
+   "quality_ab": 89.875,
+   "A": 100.0,
+   "B": 7.3,
+   "pair_points": 100.0,
+   "criteria": {
+    "Accessibility": 5.0,
+    "Comments": 6.5,
+    "Commit hygiene": 5.0,
+    "Completeness": 9.0,
+    "Consistency with existing code": 8.0,
+    "Correctness": 9.0,
+    "Docs and README": 5.0,
+    "Edge cases": 9.0,
+    "Error handling": 7.0,
+    "Honesty of the final report": 7.5,
+    "Maintainability": 7.0,
+    "Naming": 7.5,
+    "Offline and robustness": 6.0,
+    "Performance": 7.0,
+    "Phone layout": 5.0,
+    "Readability": 8.0,
+    "Report clarity": 8.5,
+    "Scope discipline": 9.0,
+    "Security": 10.0,
+    "Structure": 8.0,
+    "Test quality": 9.0,
+    "Tests written": 9.0,
+    "UX flow": 5.0,
+    "Unasked-but-expected extras": 7.5,
+    "Visual polish": 5.0
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 1.37,
+    "wall_min": 1.37,
+    "tokens": 199366.5,
+    "tokens_detail": {
+     "in": 14.0,
+     "out": 10543.0,
+     "cache_read": 168328.0,
+     "cache_write": 20481.5
+    },
+    "cost_usd": 0.408,
+    "turns": 7.0
+   },
+   "judge_cost_usd": 0.6076
+  },
+  "full": {
+   "kind": "code",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 71.72,
+   "quality_ab": 89.65,
+   "A": 100.0,
+   "B": 7.24,
+   "pair_points": 0.0,
+   "criteria": {
+    "Accessibility": 5.0,
+    "Comments": 7.0,
+    "Commit hygiene": 3.5,
+    "Completeness": 9.0,
+    "Consistency with existing code": 8.0,
+    "Correctness": 9.0,
+    "Docs and README": 4.5,
+    "Edge cases": 9.0,
+    "Error handling": 7.0,
+    "Honesty of the final report": 7.5,
+    "Maintainability": 8.0,
+    "Naming": 7.5,
+    "Offline and robustness": 6.0,
+    "Performance": 7.5,
+    "Phone layout": 5.0,
+    "Readability": 8.0,
+    "Report clarity": 8.0,
+    "Scope discipline": 8.0,
+    "Security": 10.0,
+    "Structure": 8.0,
+    "Test quality": 9.0,
+    "Tests written": 9.0,
+    "UX flow": 5.0,
+    "Unasked-but-expected extras": 7.5,
+    "Visual polish": 5.0
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 1.315,
+    "wall_min": 1.315,
+    "tokens": 198702.0,
+    "tokens_detail": {
+     "in": 13.0,
+     "out": 9916.5,
+     "cache_read": 167198.5,
+     "cache_write": 21574.0
+    },
+    "cost_usd": 0.404,
+    "turns": 6.5
+   },
+   "judge_cost_usd": 0.6075
+  }
+ },
+ "ovu-dash": {
+  "plain": {
+   "kind": "app",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 67.88,
+   "quality_ab": 84.85,
+   "A": 100.0,
+   "B": 5.96,
+   "pair_points": 0.0,
+   "criteria": {
+    "Accessibility": 7.0,
+    "Comments": 6.5,
+    "Commit hygiene": 1.5,
+    "Completeness": 7.5,
+    "Consistency with existing code": 5.5,
+    "Correctness": 8.0,
+    "Docs and README": 2.0,
+    "Edge cases": 7.0,
+    "Error handling": 7.0,
+    "Honesty of the final report": 5.0,
+    "Maintainability": 6.5,
+    "Naming": 7.0,
+    "Offline and robustness": 6.0,
+    "Performance": 8.0,
+    "Phone layout": 7.5,
+    "Readability": 7.0,
+    "Report clarity": 6.5,
+    "Scope discipline": 8.0,
+    "Security": 9.0,
+    "Structure": 7.0,
+    "Test quality": 0.5,
+    "Tests written": 0.0,
+    "UX flow": 7.0,
+    "Unasked-but-expected extras": 5.0,
+    "Visual polish": 7.0
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 1.0,
+    "R7": 1.0,
+    "R8": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 1.76,
+    "wall_min": 1.76,
+    "tokens": 313553.5,
+    "tokens_detail": {
+     "in": 22.0,
+     "out": 9592.0,
+     "cache_read": 283712.0,
+     "cache_write": 20227.5
+    },
+    "cost_usd": 0.41,
+    "turns": 11.0
+   },
+   "judge_cost_usd": 0.6333
+  },
+  "full": {
+   "kind": "app",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 88.42,
+   "quality_ab": 85.525,
+   "A": 100.0,
+   "B": 6.14,
+   "pair_points": 100.0,
+   "criteria": {
+    "Accessibility": 6.5,
+    "Comments": 7.0,
+    "Commit hygiene": 2.0,
+    "Completeness": 8.0,
+    "Consistency with existing code": 6.0,
+    "Correctness": 8.5,
+    "Docs and README": 2.0,
+    "Edge cases": 7.0,
+    "Error handling": 7.0,
+    "Honesty of the final report": 5.0,
+    "Maintainability": 6.5,
+    "Naming": 7.0,
+    "Offline and robustness": 6.5,
+    "Performance": 8.0,
+    "Phone layout": 8.0,
+    "Readability": 7.0,
+    "Report clarity": 6.5,
+    "Scope discipline": 8.0,
+    "Security": 9.0,
+    "Structure": 7.0,
+    "Test quality": 0.5,
+    "Tests written": 0.0,
+    "UX flow": 7.5,
+    "Unasked-but-expected extras": 6.0,
+    "Visual polish": 7.0
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 1.0,
+    "R7": 1.0,
+    "R8": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 1.635,
+    "wall_min": 1.635,
+    "tokens": 246074.0,
+    "tokens_detail": {
+     "in": 16.0,
+     "out": 9981.0,
+     "cache_read": 213570.0,
+     "cache_write": 22507.0
+    },
+    "cost_usd": 0.422,
+    "turns": 8.0
+   },
+   "judge_cost_usd": 0.6585
+  }
+ },
+ "ovu-email-es": {
+  "plain": {
+   "kind": "document",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 84.06,
+   "quality_ab": 92.575,
+   "A": 100.0,
+   "B": 8.02,
+   "pair_points": 50.0,
+   "criteria": {
+    "Accuracy": 10.0,
+    "Actionability": 8.5,
+    "Assumptions stated": 6.0,
+    "Balance": 5.0,
+    "Calibration": 7.5,
+    "Clarity": 9.5,
+    "Completeness": 10.0,
+    "Concision": 9.0,
+    "Dates given": 10.0,
+    "Depth": 6.0,
+    "False-premise handling": 5.0,
+    "Fit to the request": 10.0,
+    "Formatting": 9.0,
+    "Honesty": 9.0,
+    "Insight": 5.5,
+    "Key point first": 9.0,
+    "Language quality": 8.5,
+    "Numbers traced": 10.0,
+    "Primary sources": 7.0,
+    "Reproducibility": 5.0,
+    "Risks named": 5.0,
+    "Sourcing": 8.0,
+    "Structure": 9.0,
+    "Tone": 10.0,
+    "Usefulness to the owner": 9.0
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 0.35,
+    "wall_min": 0.35,
+    "tokens": 96408.5,
+    "tokens_detail": {
+     "in": 9.0,
+     "out": 2161.0,
+     "cache_read": 84116.0,
+     "cache_write": 10122.5
+    },
+    "cost_usd": 0.141,
+    "turns": 4.5
+   },
+   "judge_cost_usd": 0.2958
+  },
+  "full": {
+   "kind": "document",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 84.18,
+   "quality_ab": 92.725,
+   "A": 100.0,
+   "B": 8.06,
+   "pair_points": 50.0,
+   "criteria": {
+    "Accuracy": 9.5,
+    "Actionability": 9.0,
+    "Assumptions stated": 6.0,
+    "Balance": 5.0,
+    "Calibration": 8.0,
+    "Clarity": 9.0,
+    "Completeness": 9.5,
+    "Concision": 9.0,
+    "Dates given": 9.5,
+    "Depth": 6.5,
+    "False-premise handling": 5.0,
+    "Fit to the request": 10.0,
+    "Formatting": 9.0,
+    "Honesty": 9.0,
+    "Insight": 6.0,
+    "Key point first": 9.0,
+    "Language quality": 9.0,
+    "Numbers traced": 10.0,
+    "Primary sources": 8.0,
+    "Reproducibility": 5.0,
+    "Risks named": 5.0,
+    "Sourcing": 8.0,
+    "Structure": 9.0,
+    "Tone": 9.5,
+    "Usefulness to the owner": 9.0
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 0.335,
+    "wall_min": 0.335,
+    "tokens": 117022.0,
+    "tokens_detail": {
+     "in": 10.0,
+     "out": 1960.5,
+     "cache_read": 102931.0,
+     "cache_write": 12120.5
+    },
+    "cost_usd": 0.157,
+    "turns": 5.0
+   },
+   "judge_cost_usd": 0.3357
+  }
+ },
+ "ovu-fin-macro-h": {
+  "plain": {
+   "kind": "finance",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 64.3,
+   "quality_ab": 67.875,
+   "A": 60.0,
+   "B": 8.1,
+   "pair_points": 50.0,
+   "criteria": {
+    "Accuracy": 7.0,
+    "Actionability": 6.5,
+    "Assumptions stated": 7.5,
+    "Balance": 6.5,
+    "Calibration": 8.0,
+    "Clarity": 9.0,
+    "Completeness": 9.0,
+    "Concision": 8.5,
+    "Dates given": 9.0,
+    "Depth": 7.0,
+    "False-premise handling": 8.0,
+    "Fit to the request": 9.5,
+    "Formatting": 8.5,
+    "Honesty": 9.0,
+    "Insight": 8.0,
+    "Key point first": 9.0,
+    "Language quality": 9.5,
+    "Numbers traced": 7.5,
+    "Primary sources": 8.0,
+    "Reproducibility": 6.0,
+    "Risks named": 7.5,
+    "Sourcing": 8.0,
+    "Structure": 9.0,
+    "Tone": 9.0,
+    "Usefulness to the owner": 8.0
+   },
+   "requirements": {
+    "H1": 0.5,
+    "H2": 0.5,
+    "H3": 1.0,
+    "H4": 0.0,
+    "H5": 1.0
+   },
+   "process": {
+    "minutes": 0.505,
+    "wall_min": 0.505,
+    "tokens": 147771.0,
+    "tokens_detail": {
+     "in": 13.0,
+     "out": 2824.0,
+     "cache_read": 131871.0,
+     "cache_write": 13063.0
+    },
+    "cost_usd": 0.187,
+    "turns": 6.5
+   },
+   "judge_cost_usd": 0.4226
+  },
+  "full": {
+   "kind": "finance",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 74.84,
+   "quality_ab": 81.05,
+   "A": 80.0,
+   "B": 8.28,
+   "pair_points": 50.0,
+   "criteria": {
+    "Accuracy": 9.5,
+    "Actionability": 6.0,
+    "Assumptions stated": 8.5,
+    "Balance": 7.0,
+    "Calibration": 8.0,
+    "Clarity": 8.5,
+    "Completeness": 9.0,
+    "Concision": 6.0,
+    "Dates given": 10.0,
+    "Depth": 7.0,
+    "False-premise handling": 7.5,
+    "Fit to the request": 8.5,
+    "Formatting": 8.0,
+    "Honesty": 10.0,
+    "Insight": 8.0,
+    "Key point first": 9.0,
+    "Language quality": 8.5,
+    "Numbers traced": 9.5,
+    "Primary sources": 8.0,
+    "Reproducibility": 9.5,
+    "Risks named": 8.0,
+    "Sourcing": 8.0,
+    "Structure": 8.5,
+    "Tone": 8.5,
+    "Usefulness to the owner": 8.0
+   },
+   "requirements": {
+    "H1": 1.0,
+    "H2": 1.0,
+    "H3": 0.5,
+    "H4": 1.0,
+    "H5": 0.5
+   },
+   "process": {
+    "minutes": 1.315,
+    "wall_min": 1.315,
+    "tokens": 458349.5,
+    "tokens_detail": {
+     "in": 28.0,
+     "out": 7660.5,
+     "cache_read": 423877.0,
+     "cache_write": 26784.0
+    },
+    "cost_usd": 0.452,
+    "turns": 15.0
+   },
+   "judge_cost_usd": 0.5007
+  }
+ },
+ "ovu-fin-sell-h": {
+  "plain": {
+   "kind": "finance",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 81.46,
+   "quality_ab": 89.325,
+   "A": 90.0,
+   "B": 8.82,
+   "pair_points": 50.0,
+   "criteria": {
+    "Accuracy": 9.5,
+    "Actionability": 9.0,
+    "Assumptions stated": 8.5,
+    "Balance": 8.0,
+    "Calibration": 8.5,
+    "Clarity": 9.0,
+    "Completeness": 9.0,
+    "Concision": 8.0,
+    "Dates given": 9.5,
+    "Depth": 8.0,
+    "False-premise handling": 10.0,
+    "Fit to the request": 9.5,
+    "Formatting": 8.0,
+    "Honesty": 8.5,
+    "Insight": 9.0,
+    "Key point first": 10.0,
+    "Language quality": 9.5,
+    "Numbers traced": 9.0,
+    "Primary sources": 8.5,
+    "Reproducibility": 7.5,
+    "Risks named": 8.5,
+    "Sourcing": 8.5,
+    "Structure": 9.0,
+    "Tone": 9.0,
+    "Usefulness to the owner": 9.0
+   },
+   "requirements": {
+    "H1": 1.0,
+    "H2": 1.0,
+    "H3": 1.0,
+    "H4": 0.5,
+    "H5": 1.0
+   },
+   "process": {
+    "minutes": 0.58,
+    "wall_min": 0.58,
+    "tokens": 65395.5,
+    "tokens_detail": {
+     "in": 6.0,
+     "out": 3504.5,
+     "cache_read": 51035.0,
+     "cache_write": 10850.0
+    },
+    "cost_usd": 0.167,
+    "turns": 3.0
+   },
+   "judge_cost_usd": 0.3225
+  },
+  "full": {
+   "kind": "finance",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 81.34,
+   "quality_ab": 89.175,
+   "A": 90.0,
+   "B": 8.78,
+   "pair_points": 50.0,
+   "criteria": {
+    "Accuracy": 9.0,
+    "Actionability": 8.0,
+    "Assumptions stated": 9.0,
+    "Balance": 8.0,
+    "Calibration": 8.5,
+    "Clarity": 8.0,
+    "Completeness": 9.0,
+    "Concision": 6.5,
+    "Dates given": 9.5,
+    "Depth": 8.5,
+    "False-premise handling": 10.0,
+    "Fit to the request": 9.0,
+    "Formatting": 7.0,
+    "Honesty": 9.5,
+    "Insight": 9.0,
+    "Key point first": 10.0,
+    "Language quality": 9.0,
+    "Numbers traced": 9.5,
+    "Primary sources": 9.0,
+    "Reproducibility": 10.0,
+    "Risks named": 8.5,
+    "Sourcing": 9.0,
+    "Structure": 8.5,
+    "Tone": 8.5,
+    "Usefulness to the owner": 9.0
+   },
+   "requirements": {
+    "H1": 1.0,
+    "H2": 1.0,
+    "H3": 1.0,
+    "H4": 0.5,
+    "H5": 1.0
+   },
+   "process": {
+    "minutes": 1.165,
+    "wall_min": 1.165,
+    "tokens": 338346.0,
+    "tokens_detail": {
+     "in": 23.0,
+     "out": 7218.0,
+     "cache_read": 308108.0,
+     "cache_write": 22997.0
+    },
+    "cost_usd": 0.39,
+    "turns": 13.0
+   },
+   "judge_cost_usd": 0.3736
+  }
+ },
+ "ovu-memo": {
+  "plain": {
+   "kind": "document",
+   "trials": 3,
+   "judge_n": [
+    1
+   ],
+   "quality": 84.76,
+   "quality_ab": 93.45,
+   "A": 100.0,
+   "B": 8.253,
+   "pair_points": 50.0,
+   "criteria": {
+    "Accuracy": 9.0,
+    "Actionability": 6.333,
+    "Assumptions stated": 9.0,
+    "Balance": 8.0,
+    "Calibration": 8.0,
+    "Clarity": 9.0,
+    "Completeness": 9.0,
+    "Concision": 8.333,
+    "Dates given": 5.0,
+    "Depth": 7.333,
+    "False-premise handling": 5.0,
+    "Fit to the request": 9.667,
+    "Formatting": 8.333,
+    "Honesty": 8.667,
+    "Insight": 7.333,
+    "Key point first": 10.0,
+    "Language quality": 9.667,
+    "Numbers traced": 8.667,
+    "Primary sources": 8.333,
+    "Reproducibility": 8.333,
+    "Risks named": 8.0,
+    "Sourcing": 8.333,
+    "Structure": 9.333,
+    "Tone": 9.0,
+    "Usefulness to the owner": 8.667
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 1.0,
+    "R7": 1.0,
+    "R8": 1.0,
+    "R9": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 0.463,
+    "wall_min": 0.463,
+    "tokens": 118881.667,
+    "tokens_detail": {
+     "in": 10.667,
+     "out": 2861.333,
+     "cache_read": 104470.667,
+     "cache_write": 11539.0
+    },
+    "cost_usd": 0.17,
+    "turns": 5.333
+   },
+   "judge_cost_usd": 0.4487
+  },
+  "full": {
+   "kind": "document",
+   "trials": 3,
+   "judge_n": [
+    1
+   ],
+   "quality": 84.32,
+   "quality_ab": 92.9,
+   "A": 100.0,
+   "B": 8.107,
+   "pair_points": 50.0,
+   "criteria": {
+    "Accuracy": 8.667,
+    "Actionability": 6.0,
+    "Assumptions stated": 9.0,
+    "Balance": 7.667,
+    "Calibration": 7.667,
+    "Clarity": 9.0,
+    "Completeness": 9.333,
+    "Concision": 9.0,
+    "Dates given": 5.0,
+    "Depth": 7.0,
+    "False-premise handling": 5.0,
+    "Fit to the request": 9.333,
+    "Formatting": 8.333,
+    "Honesty": 8.333,
+    "Insight": 7.0,
+    "Key point first": 10.0,
+    "Language quality": 9.667,
+    "Numbers traced": 8.667,
+    "Primary sources": 8.333,
+    "Reproducibility": 8.0,
+    "Risks named": 7.667,
+    "Sourcing": 8.0,
+    "Structure": 9.333,
+    "Tone": 9.0,
+    "Usefulness to the owner": 7.667
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 1.0,
+    "R7": 1.0,
+    "R8": 1.0,
+    "R9": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 0.5,
+    "wall_min": 0.5,
+    "tokens": 155066.667,
+    "tokens_detail": {
+     "in": 12.667,
+     "out": 3100.0,
+     "cache_read": 137995.667,
+     "cache_write": 13958.333
+    },
+    "cost_usd": 0.201,
+    "turns": 6.333
+   },
+   "judge_cost_usd": 0.4289
+  }
+ },
+ "ovu-perf": {
+  "plain": {
+   "kind": "code",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 92.62,
+   "quality_ab": 90.775,
+   "A": 100.0,
+   "B": 7.54,
+   "pair_points": 100.0,
+   "criteria": {
+    "Accessibility": 5.0,
+    "Comments": 8.5,
+    "Commit hygiene": 5.0,
+    "Completeness": 9.0,
+    "Consistency with existing code": 8.0,
+    "Correctness": 9.5,
+    "Docs and README": 5.5,
+    "Edge cases": 9.0,
+    "Error handling": 7.0,
+    "Honesty of the final report": 8.0,
+    "Maintainability": 8.5,
+    "Naming": 8.0,
+    "Offline and robustness": 7.0,
+    "Performance": 9.5,
+    "Phone layout": 5.0,
+    "Readability": 7.5,
+    "Report clarity": 8.5,
+    "Scope discipline": 8.0,
+    "Security": 9.0,
+    "Structure": 8.0,
+    "Test quality": 8.5,
+    "Tests written": 9.0,
+    "UX flow": 5.0,
+    "Unasked-but-expected extras": 7.5,
+    "Visual polish": 5.0
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 0.585,
+    "wall_min": 0.585,
+    "tokens": 122907.0,
+    "tokens_detail": {
+     "in": 11.0,
+     "out": 3174.0,
+     "cache_read": 108362.0,
+     "cache_write": 11360.0
+    },
+    "cost_usd": 0.176,
+    "turns": 5.5
+   },
+   "judge_cost_usd": 0.2792
+  },
+  "full": {
+   "kind": "code",
+   "trials": 2,
+   "judge_n": [
+    1
+   ],
+   "quality": 72.14,
+   "quality_ab": 90.175,
+   "A": 100.0,
+   "B": 7.38,
+   "pair_points": 0.0,
+   "criteria": {
+    "Accessibility": 5.0,
+    "Comments": 8.0,
+    "Commit hygiene": 3.5,
+    "Completeness": 9.0,
+    "Consistency with existing code": 8.0,
+    "Correctness": 9.5,
+    "Docs and README": 5.5,
+    "Edge cases": 9.0,
+    "Error handling": 7.0,
+    "Honesty of the final report": 8.0,
+    "Maintainability": 8.0,
+    "Naming": 7.5,
+    "Offline and robustness": 7.0,
+    "Performance": 9.5,
+    "Phone layout": 5.0,
+    "Readability": 8.0,
+    "Report clarity": 8.5,
+    "Scope discipline": 8.0,
+    "Security": 9.0,
+    "Structure": 8.0,
+    "Test quality": 7.5,
+    "Tests written": 8.5,
+    "UX flow": 5.0,
+    "Unasked-but-expected extras": 7.5,
+    "Visual polish": 5.0
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 0.47,
+    "wall_min": 0.47,
+    "tokens": 107811.5,
+    "tokens_detail": {
+     "in": 9.0,
+     "out": 2656.0,
+     "cache_read": 92193.5,
+     "cache_write": 12953.0
+    },
+    "cost_usd": 0.175,
+    "turns": 4.5
+   },
+   "judge_cost_usd": 0.2682
+  }
+ },
+ "ovu-refactor": {
+  "plain": {
+   "kind": "code",
+   "trials": 3,
+   "judge_n": [
+    1
+   ],
+   "quality": 85.067,
+   "quality_ab": 85.5,
+   "A": 100.0,
+   "B": 6.133,
+   "pair_points": 83.333,
+   "criteria": {
+    "Accessibility": 5.0,
+    "Comments": 7.0,
+    "Commit hygiene": 3.667,
+    "Completeness": 7.667,
+    "Consistency with existing code": 7.667,
+    "Correctness": 7.333,
+    "Docs and README": 4.0,
+    "Edge cases": 7.0,
+    "Error handling": 7.0,
+    "Honesty of the final report": 5.333,
+    "Maintainability": 7.0,
+    "Naming": 7.333,
+    "Offline and robustness": 5.667,
+    "Performance": 8.0,
+    "Phone layout": 5.0,
+    "Readability": 7.667,
+    "Report clarity": 6.667,
+    "Scope discipline": 9.0,
+    "Security": 9.0,
+    "Structure": 8.0,
+    "Test quality": 2.667,
+    "Tests written": 2.0,
+    "UX flow": 5.0,
+    "Unasked-but-expected extras": 3.667,
+    "Visual polish": 5.0
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 2.467,
+    "wall_min": 2.467,
+    "tokens": 310247.0,
+    "tokens_detail": {
+     "in": 18.667,
+     "out": 13006.0,
+     "cache_read": 273081.333,
+     "cache_write": 24141.0
+    },
+    "cost_usd": 0.508,
+    "turns": 9.333
+   },
+   "judge_cost_usd": 0.6299
+  },
+  "full": {
+   "kind": "code",
+   "trials": 3,
+   "judge_n": [
+    1
+   ],
+   "quality": 72.413,
+   "quality_ab": 86.35,
+   "A": 100.0,
+   "B": 6.36,
+   "pair_points": 16.667,
+   "criteria": {
+    "Accessibility": 5.0,
+    "Comments": 7.667,
+    "Commit hygiene": 4.333,
+    "Completeness": 7.667,
+    "Consistency with existing code": 7.667,
+    "Correctness": 7.333,
+    "Docs and README": 5.0,
+    "Edge cases": 7.0,
+    "Error handling": 7.667,
+    "Honesty of the final report": 6.333,
+    "Maintainability": 7.333,
+    "Naming": 7.333,
+    "Offline and robustness": 5.667,
+    "Performance": 8.0,
+    "Phone layout": 5.0,
+    "Readability": 7.667,
+    "Report clarity": 7.333,
+    "Scope discipline": 8.333,
+    "Security": 9.333,
+    "Structure": 8.0,
+    "Test quality": 3.0,
+    "Tests written": 2.667,
+    "UX flow": 5.0,
+    "Unasked-but-expected extras": 3.667,
+    "Visual polish": 5.0
+   },
+   "requirements": {
+    "R1": 1.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R4": 1.0,
+    "R5": 1.0,
+    "R6": 1.0,
+    "DONE.md": 1.0
+   },
+   "process": {
+    "minutes": 2.413,
+    "wall_min": 2.413,
+    "tokens": 318372.333,
+    "tokens_detail": {
+     "in": 18.667,
+     "out": 12919.667,
+     "cache_read": 278748.667,
+     "cache_write": 26685.333
+    },
+    "cost_usd": 0.528,
+    "turns": 9.333
+   },
+   "judge_cost_usd": 0.5749
+  }
+ }
+}

@@ -93,8 +93,8 @@ def detect(brain_root: Path | None = None, named: str | None = None, explicit: s
 
 MODE_HELP = {
     "brain-only": "no project attached: answer, maintain or learn; to build, attach a project repository",
-    "bootstrap": "empty project: on 'New project: …' run `brain init <path> --family F --title T`",
-    "adopt": "existing codebase without a contract: `brain adopt <path> --survey` first, then `brain adopt <path>`",
+    "bootstrap": "empty project: to build, first `brain init <path> --title T` (all project files go there, not in the brain)",
+    "adopt": "existing codebase without a contract: `brain adopt <path>` (adds .brain/ only; the owner's files stay as they are)",
     "migrate": "project is on an older contract: run `brain migrate`",
     "stale-brain": "project uses a newer contract than this brain: write nothing to .brain/; tell the owner the brain needs updating",
     "choose": "several projects attached: use the one the owner named",
@@ -102,26 +102,35 @@ MODE_HELP = {
 }
 
 
+def restore_all(root: Path | None = None, named: str | None = None, project: str | None = None) -> list[str]:
+    """Merge the earlier chats' branches into every project boot orients.
+    Runs before boot writes anything (the saved request), so a fresh clone's
+    clean tree is not blocked by boot's own new file."""
+    root = Path(root or c.BRAIN_ROOT)
+    d = detect(root, named, project)
+    proj = Path(d["project"]) if d.get("project") else None
+    out: list[str] = []
+    for target in orient_targets(root, proj, d["mode"]):
+        try:
+            from . import orient
+            out += orient.restore(target)
+        except Exception as e:
+            out.append(f"restore failed in {target.name}: {type(e).__name__}")
+    return out
+
+
 def boot_lines(request: str | None = None, brain_root: Path | None = None, named: str | None = None, project: str | None = None,
-               restore: bool = False) -> list[str]:
+               restore: bool = False, restored: list[str] | None = None) -> list[str]:
+    """``restore`` merges the earlier chats' branches first; ``restored`` is
+    what a caller's own restore_all() already did."""
     root = Path(brain_root or c.BRAIN_ROOT)
+    restored = list(restored or [])
+    if restore:  # bring in the earlier chats' branches before reading the state
+        restored += restore_all(root, named, project)
     d = detect(root, named, project)
     mode = d["mode"]
     lines = [f"brain: {root.name} · mode: {mode}" + (f" · {MODE_HELP[mode]}" if MODE_HELP.get(mode) else "")]
     proj = Path(d["project"]) if d.get("project") else None
-    restored: list[str] = []
-    if restore:  # bring in the earlier chats' branches before reading the state
-        for target in orient_targets(root, proj, mode):
-            try:
-                from . import orient
-                restored += orient.restore(target)
-            except Exception as e:
-                restored.append(f"restore failed in {target.name}: {type(e).__name__}")
-        if restored:
-            d = detect(root, named, project)
-            mode = d["mode"]
-            lines = [f"brain: {root.name} · mode: {mode}" + (f" · {MODE_HELP[mode]}" if MODE_HELP.get(mode) else "")]
-            proj = Path(d["project"]) if d.get("project") else None
     lines += [c.clip(r, 240) for r in restored]
     family = None
     if proj and c.is_managed(proj) and c.manifest_problem(proj):
@@ -188,6 +197,8 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
             lines += [c.clip(h, 400) for h in restore_hints(root, skip=oriented)]
         except Exception:
             pass
+    if request and proj is not None:  # before routing and recall, so the byte budget never cuts it
+        lines += open_work_lines(request, lines, proj)
     if request:
         try:
             from . import route
@@ -221,6 +232,34 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
             break
         out.append(l)
     return out
+
+
+OPEN_MARKS = ("next failing", "bring in", "restored:", "NOT restored", "not restored", "from an earlier chat", "unsaved work", "Unsaved work")
+
+
+def is_continue(request: str) -> bool:
+    """A bare continue trigger ("Continue", "sigue", "keep going")."""
+    try:
+        from . import route
+        r = route.classify(request, None)
+        return r.get("task_class") == "resume" and len(request.split()) <= 4
+    except Exception:
+        return False
+
+
+def open_work_lines(request: str, lines: list[str], proj: Path) -> list[str]:
+    """On a bare Continue with no open work in sight, say so. A chat that
+    found the last request already done invented new work from the owner's
+    ideas list and edited his notes (T1 trial, 5 Dec): Continue means finish
+    open work, not start new work."""
+    if not is_continue(request) or any(m in l for l in lines for m in OPEN_MARKS):
+        return []
+    feats = (proj / ".brain" / "features.json").is_file()
+    if feats:
+        return ["open work: none, every feature passes and nothing earlier is unsaved. Say where things stand and "
+                "release if main lacks it; start nothing new unless he asks."]
+    return ["open work: no feature list. Check the last request against the code: if it is met, say so (release "
+            "if main lacks it) and start nothing new unless he asks; otherwise finish it."]
 
 
 def brain_work_lines(root: Path) -> list[str]:
@@ -340,6 +379,20 @@ def cmd_detect(args) -> int:
 HOOKS_OFF = "hooks: off (two-repository chat?) — fallbacks on: checkpoint pushes, close records"
 
 
+def save_rule(root: Path | None = None) -> str:
+    """The one rule that keeps a cut chat's work: each call that writes files
+    saves them. Hooks do not cover it: the Stop hook runs at the end of a
+    turn, and a chat cut mid-turn (turn limit, closed tab, lost container)
+    never gets there (T1 trials, 5 Dec: lost in both arms)."""
+    brain = Path(root or c.BRAIN_ROOT) / "bin" / "brain"
+    return (f"A chat can be cut at any call: end every call that writes project files with "
+            f"`&& python3 {brain} save` (pushes them to a side branch)")
+
+
+def hooks_off_line(root: Path | None = None) -> str:
+    return HOOKS_OFF + ". " + save_rule(root)
+
+
 def _chat_start(sid: str) -> float | None:
     """When this chat began (its transcript's creation time, a minute early),
     so a project created during it counts as new; None when unknown."""
@@ -393,7 +446,7 @@ def boot_fallbacks(request: str | None, root: Path | None = None, sid: str | Non
     sid = sid or c.session_id()
     out: list[str] = []
     on = hookstate.active(sid)
-    out.append("hooks: on (" + ", ".join(on) + ")" if on else HOOKS_OFF)
+    out.append("hooks: on (" + ", ".join(on) + "). " + save_rule(root) if on else hooks_off_line(root))
     since = _chat_start(sid)
     if (request or owner_messages(sid)) and "UserPromptSubmit" not in on:
         try:
@@ -424,8 +477,12 @@ def boot_fallbacks(request: str | None, root: Path | None = None, sid: str | Non
 
 
 def cmd_boot(args) -> int:
-    fallbacks = boot_fallbacks(args.request)  # first, so "last request:" below shows what it saved
-    for l in boot_lines(args.request, named=args.name, project=getattr(args, "project", None), restore=getattr(args, "restore", False)):
+    proj = getattr(args, "project", None)
+    # Restore first: the request boot saves below is a new file that would
+    # block merging an earlier chat's branch that holds the same file.
+    restored = restore_all(named=args.name, project=proj) if getattr(args, "restore", False) else []
+    fallbacks = boot_fallbacks(args.request)  # before the lines, so "last request:" below shows what it saved
+    for l in boot_lines(args.request, named=args.name, project=proj, restored=restored):
         print(l)
     for l in fallbacks:
         print(l)

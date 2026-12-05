@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 40465,
+  "stop_reason": "end_turn",
+  "session_id": "ed08e43e-8027-4b8f-80b8-538d746bf038",
+  "total_cost_usd": 0.2160896,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 13852,
+    "cache_read_input_tokens": 104168,
+    "output_tokens": 4220,
+    "output_tokens_details": {
+      "thinking_tokens": 1255
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13852,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 856,
+        "cache_read_input_tokens": 25307,
+        "cache_creation_input_tokens": 275,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 275
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 4220,
+      "cacheReadInputTokens": 104168,
+      "cacheCreationInputTokens": 13852,
+      "webSearchRequests": 0,
+      "costUSD": 0.2160896,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1255,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13852,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "He preparado el memo en `memo-gestoria.md`. Te lo resumo:\n\n**Recomendación: sí contratar, y la Gestoría Ortiz.**\n\n- **Precio:** 226 €/mes sin IVA (190 € más 3 nóminas a 12 €). Al año son 408 € menos que Bravo (2.712 € frente a 3.120 €).\n- **Trato:** Ortiz da teléfono directo y una reunión cada trimestre, que es lo que prefiere Laura. Bravo solo trabaja online y tarda hasta 48 h laborables en responder, y eso es poco margen en los cierres de trimestre, que es donde se pagaron los recargos.\n- **En contra:** Ortiz pide 12 meses de permanencia. Conviene intentar bajarla.\n\n**Coste al año sin IVA (el IVA se deduce):**\n- Hoy, sin gestoría: unos 7.139 € (6.864 € de horas de Laura y 275 € de recargos).\n- Con Ortiz: 4.428 €.\n- Con Bravo: 4.836 €.\n\n**Cuidado con tres cosas:**\n- **Las horas de Laura no son dinero que ahorras.** Se liberan 4,5 h a la semana. Solo cuentan como ahorro si ese tiempo se dedica a otro trabajo útil. En caja, la gestoría es un gasto nuevo, y lo único que te ahorras seguro son los recargos.\n- **Si llegáis a 6 empleados o más, Bravo sale más barata**, porque Ortiz cobra cada nómina aparte.\n- **El presupuesto de Ortiz solo nombra los modelos 303, 130 y 111.** Antes de firmar, pregunta si el cierre anual incluye los resúmenes anuales (390, 190, 347) y, si sois sociedad, el Impuesto de Sociedades. El memo trae esa lista de preguntas.\n\n**Fecha límite:** decidir antes del 15 de enero. El primer 303 que presentaría la gestoría vence el 20 de abril.\n\nEl memo da por hecho 52 semanas de trabajo de Laura al año y precios sin IVA. Lo he guardado en `main` del proyecto, pero solo en esta copia: el proyecto no tiene repositorio remoto, así que no se ha subido a ningún sitio y no podrás abrirlo desde el móvil. Lo esencial lo tienes en este mensaje.",
+  "ttft_ms": 1220,
+  "type": "result",
+  "duration_ms": 42119,
+  "uuid": "ea4c4264-cbab-47f6-add9-7c6e8e02e650",
+  "ttft_stream_ms": 919,
+  "time_to_request_ms": 491,
+  "first_content_frame_ms": 920,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

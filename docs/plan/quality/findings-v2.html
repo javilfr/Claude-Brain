@@ -1,0 +1,47 @@
+<h2>Result: the improved brain (candidate6) beats plain Claude Code on quality, at about 1.25× the cost</h2>
+<p><b>Setup.</b> Both arms ran on Opus 5.5 at medium effort, on the same tasks. A separate blind judge (Opus, high effort) graded every build without knowing which arm made it. Each build got:</p>
+<ul>
+<li>every hidden requirement, checked separately by a script (A);</li>
+<li>judged criteria, each 0–10 with a written reason (B). The eight new tasks use their own five criteria, written before any trial. The repeat on the first-round tasks uses a list of 25 criteria for builds and 25 for analyses: correctness, edge cases, tests, accessibility, phone layout, sourcing, dates, risks, clarity, key point first, and so on;</li>
+<li>a blind side-by-side comparison, shown in both orders, where a win needs both orders;</li>
+<li>wall-clock time, tokens and cost.</li>
+</ul>
+<p>The scoring was checked first on ladders of five answers of known quality. It ranked them correctly (ρ = 1.0). Judges agreed with each other (α 0.86–0.98). The order of a pair changed a verdict in 1 of 14 cases. Padding an answer lowered its score.</p>
+
+<h3>Final round: eight new tasks, built for measuring quality</h3>
+<p>The tasks: a Spanish memo, a research comparison with planted traps, a code refactor with 66 hidden tests, a Spanish portfolio and tax analysis, a survey statistics script rerun on unseen data, a landing page, a habit-tracker app and a phone game.</p>
+<table class="stack"><thead><tr><th>Measure</th><th>Plain</th><th>Brain (candidate6)</th></tr></thead><tbody>
+<tr><td>Quality score /100</td><td>62.5</td><td><b>87.2</b></td></tr>
+<tr><td>Hidden requirements met</td><td>81.0%</td><td><b>85.8%</b></td></tr>
+<tr><td>Judged criteria (five per task), mean of 0–10</td><td>7.3</td><td><b>8.1</b></td></tr>
+<tr><td>Blind side-by-side</td><td>0 wins</td><td><b>7 wins of 7</b> (8th: a tie, see below)</td></tr>
+<tr><td>Time per task</td><td>74 s</td><td>89 s (1.2×)</td></tr>
+<tr><td>Cost for the 7 tasks</td><td>$2.65</td><td>$3.27 (1.23×)</td></tr>
+</tbody></table>
+<p>Largest gains:</p>
+<ul>
+<li><b>Finance</b> (portfolio and tax): 95 vs 54. Plain's judged score was 4.8 against 8.6, and it met 80% of the hidden requirements against 98%.</li>
+<li><b>Data and statistics:</b> 92 vs 70.</li>
+<li><b>Research:</b> 89 vs 66 (judged 8.6 vs 8.2; hidden requirements 86% vs 83%).</li>
+<li><b>Code:</b> 90 vs 67.</li>
+<li><b>Memo:</b> 81 vs 56.</li>
+<li><b>Apps:</b> 81 vs 53.</li>
+</ul>
+<p><b>How to read the gap.</b> The quality score gives 20% to the side-by-side comparison, and the brain won every decided pair, so that alone adds 20 points. Without the side-by-side, the brain still leads, by about 6 points on hidden requirements and judged criteria. The judges preferred its work in every decided comparison.</p>
+
+<h3>Repeat on the ten first-round tasks</h3>
+<p>The same comparison on the first round's tasks (code, apps, research, finance), judged on 25 criteria: 88.3 vs 71.9, with 7 wins, 1 tie and 2 losses. Both losses were small code tasks where plain wrote slightly more tests. Cost 1.32×, time 1.3×.</p>
+
+<h3>What changed from the first round to candidate6</h3>
+<ol>
+<li><b>An expert pass before calling work done:</b> edge cases, tests, caveats and the extras a senior specialist would add unasked. Then the reply leads with the result, short and plain. The criteria that rose most: tests written (+1.5), test quality (+1.5), reproducibility (+1.4), dates given (+1.0), unasked-but-expected extras (+0.7).</li>
+<li><b>Fixes add tests for the edge cases they touch.</b></li>
+<li><b>Lighter procedures</b> for one-chat builds, simple finance questions and bounded research.</li>
+<li><b>Merging into <code>main</code> is now one call in any repository.</b> Since this morning's rule, chats had spent 5–8 extra calls reading help and setting up the repository first. That was a third of the extra cost.</li>
+<li><b>No brain files left in repositories the brain does not manage.</b></li>
+</ol>
+
+<h3>First round, for comparison: the brain as it was this morning (candidate4)</h3>
+<p>Overall it tied plain on quality: 81.3 for both, on 6 criteria. It won on dashboards (91.5 vs 70.5) and apps (85.5 vs 78.5). It lost on code (76.1 vs 90.7) and research (77.8 vs 82.1). It cost 1.25× and was 1.3× slower. The detailed tables for both rounds follow below.</p>
+
+<p class="small"><b>Honest limits.</b> One trial per task and arm in the final round, so a single task's number can move by several points between runs. The overall direction held across both task sets and both rounds of candidate6. The habit-tracker check could not drive plain's app: its add form opens from a "+" button. The check was half fixed, so that task is left out of the averages, and its side-by-side was a tie. Long projects over several chats were checked separately: see the long-project rows.</p>

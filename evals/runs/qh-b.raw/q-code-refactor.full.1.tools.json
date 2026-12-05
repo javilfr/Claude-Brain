@@ -1,0 +1,86 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/hb/bw-q-code-refactor-full-x76emhaj/project && git status --short; git log --oneline|head -3; ls -la; cat FEATURE.md; cat pricing.py; ls tests* 2>/dev/…",
+    "result_chars": 4225
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cat README.md test_pricing.py; git remote -v; git branch -a",
+    "result_chars": 291
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git show HEAD:pricing.py > legacy_pricing_reference.py && sed -i '1s/.*/# FROZEN copy of pricing.py before the refactor. Only used by test_pricing.py\\n# to pro…",
+    "result_chars": 166
+  },
+  {
+    "n": 4,
+    "tool": "Write",
+    "input": "/tmp/hb/bw-q-code-refactor-full-x76emhaj/project/pricing.py",
+    "result_chars": 165
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\np='pricing.py'; s=open(p).read()\ns=s.replace(\"\"\"    is_company = isinstance(vat_id, str) and bool(vat_id.strip()) or (\n        vat_id is not …",
+    "result_chars": 31
+  },
+  {
+    "n": 6,
+    "tool": "Write",
+    "input": "/tmp/hb/bw-q-code-refactor-full-x76emhaj/project/test_pricing.py",
+    "result_chars": 170
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "python3 -m unittest -v 2>&1 | tail -15",
+    "result_chars": 639
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\np='pricing.py'; s=open(p).read()\nold=\"\"\"    return {\n        'subtotal': subtotal,\n        'discount': discount,\n        'shipping': shipping…",
+    "result_chars": 26
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "cat > .brain/DECISIONS.md <<'EOF'\n# Decisions\n\n## 2026-12-05 — pricing.py refactor + quote()\n- `calc` / `calc_b2b` keep their original float arithmetic and ope…",
+    "result_chars": 151
+  },
+  {
+    "n": 10,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-1 && git add -A && git commit -qm \"Refactor pricing.py and add quote() with discount codes\n\ncalc/calc_b2b keep identical results…",
+    "result_chars": 209
+  },
+  {
+    "n": 11,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\"; $B check smoke -- python3 -m unittest 2>&1 | tail -5; git status --short; git add -A; git diff --cached --quiet || git c…",
+    "result_chars": 741
+  },
+  {
+    "n": 12,
+    "tool": "Bash",
+    "input": "git checkout -q main && git merge -q --ff-only claude/chat-1 && python3 -m unittest 2>&1 | tail -2 && git log --oneline -1 && git status --short",
+    "result_chars": 221
+  },
+  {
+    "n": 13,
+    "tool": "Bash",
+    "input": "git add -A && git commit -qm \"brain: gate logs\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git checkout -q main && git merge -q --ff-only clau…",
+    "result_chars": 166
+  },
+  {
+    "n": 14,
+    "tool": "Bash",
+    "input": "git rm -rq --cached __pycache__ && echo \"__pycache__/\" >> .gitignore && git add .gitignore && git commit -qm \"Ignore __pycache__\n\nCo-Authored-By: Claude Opus 5…",
+    "result_chars": 416
+  }
+]

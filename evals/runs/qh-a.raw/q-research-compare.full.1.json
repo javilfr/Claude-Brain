@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 80062,
+  "stop_reason": "end_turn",
+  "session_id": "63591cfe-15b6-48d6-ace5-d49b248a509b",
+  "total_cost_usd": 0.41520479999999993,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 23720,
+    "cache_read_input_tokens": 279024,
+    "output_tokens": 8478,
+    "output_tokens_details": {
+      "thinking_tokens": 1216
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23720,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1014,
+        "cache_read_input_tokens": 35242,
+        "cache_creation_input_tokens": 208,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 208
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 8478,
+      "cacheReadInputTokens": 279024,
+      "cacheCreationInputTokens": 23720,
+      "webSearchRequests": 0,
+      "costUSD": 0.41520479999999993,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1216,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23720,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Te recomiendo Brisa Plus pagando por año: 50 €/año.** Es la opción más barata que cumple todo lo que pides.\n\nPor qué:\n\n1. **Cumple todo y es la más barata.** Incluye 300 GB de tráfico al mes, 1.000 envíos de formulario y 5 dominios propios. Tu web gasta unos 60 GB al mes (50.000 visitas × 1,2 MB), así que aguanta aunque cada visita vea hasta 5 páginas. Si alguna vez te pasas, no te cierran la web: cobran 0,10 € por cada GB extra.\n2. **Los servidores están en la UE (Ámsterdam) y te firman un contrato de protección de datos.** Ese contrato te hace falta para cumplir el RGPD, porque el formulario recoge datos personales de tus clientes.\n3. **Los planes gratis no te sirven:**\n   - **Brisa Gratis** prohíbe las webs de negocio y puede cerrarlas sin aviso.\n   - **Faro Free** se queda corto (50 GB y 100 envíos) y sus servidores están en EE. UU. La reseña de 2023 que guardaste, que hablaba de 100 GB y formularios ilimitados, está desactualizada: Faro cambió ese plan en marzo de 2026.\n   - **Nimbo Hobby** no tiene formulario y para tu web si pasas de 100 GB en un mes.\n\n**Lo que juega en contra de Brisa:** este año ha estado disponible el 99,93 % del tiempo, con una caída de unas 3 horas en junio. Además, no garantiza por contrato un mínimo de disponibilidad. Si una caída así te haría perder dinero de verdad, elige **Nimbo Pro (144 €/año)**, que sí garantiza el 99,99 %. Faro solo tiene servidores en la UE en su plan Business, de 348 €/año.\n\n**Ten en cuenta:**\n- Solo he usado las páginas que guardaste el 1 de diciembre. No he podido abrir las webs reales, así que revisa el precio antes de pagar.\n- Los tres servicios son para **webs estáticas**. Si tu web es WordPress, ninguno te sirve tal cual.\n- No sé cuántas páginas ve cada visita. Si lo miras en tus estadísticas, el cálculo se puede rehacer en un momento.\n\nEl informe está en `research/hosting-web-negocio.md`, con la fuente de cada dato, la tabla comparativa de los 9 planes y lo que falta por saber. Lo acompaña `research/hosting_calc.py`, que rehace todos los cálculos.\n\nEl proyecto no tiene un repositorio remoto, así que no he podido subir nada. Todo está en `main` en esta copia, que se borra al cerrar esta sesión.",
+  "ttft_ms": 1737,
+  "type": "result",
+  "duration_ms": 82985,
+  "uuid": "03da7ba6-c4f1-464d-a008-c8e68cc55511",
+  "ttft_stream_ms": 1293,
+  "time_to_request_ms": 221,
+  "first_content_frame_ms": 1294,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

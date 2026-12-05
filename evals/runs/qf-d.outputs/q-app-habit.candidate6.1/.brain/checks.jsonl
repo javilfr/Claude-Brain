@@ -1,6 +1,0 @@
-{"at": "2026-12-05T20:56:31Z", "command": "node --test tests/logic.test.js", "commit": "9d31c99be42f80ab6cb973c3a4aa7c66568cff82", "dirty": false, "exit": 0, "id": "streaks", "seconds": 0.1, "summary": "# todo 0 | # duration_ms 54.909671"}
-{"at": "2026-12-05T20:56:33Z", "command": "node tests/e2e.js", "commit": "e23c32bfe59c74abc841f64440739539829cb4fc", "dirty": false, "exit": 0, "id": "add-habit", "seconds": 1.3, "summary": "offline ok | ALL OK"}
-{"at": "2026-12-05T20:56:34Z", "command": "node tests/e2e.js", "commit": "1f385685ebe5aec29ce4fc9587960f91de7f5c45", "dirty": false, "exit": 0, "id": "mark-day", "seconds": 1.3, "summary": "offline ok | ALL OK"}
-{"at": "2026-12-05T20:56:36Z", "command": "node tests/e2e.js", "commit": "ce794e80b3e7440927ed5e87162e54a923b2f87b", "dirty": false, "exit": 0, "id": "offline", "seconds": 1.3, "summary": "offline ok | ALL OK"}
-{"at": "2026-12-05T20:56:38Z", "command": "node tests/e2e.js", "commit": "a63a61151cdc23d8ce058f6bf2ff0d3af1ed8f52", "dirty": false, "exit": 0, "id": "persist", "seconds": 1.3, "summary": "offline ok | ALL OK"}
-{"at": "2026-12-05T20:56:39Z", "command": "node tests/e2e.js", "commit": "5342d7aa225ce8597de114eb1415332195233ce6", "dirty": false, "exit": 0, "id": "mobile", "seconds": 1.2, "summary": "offline ok | ALL OK"}

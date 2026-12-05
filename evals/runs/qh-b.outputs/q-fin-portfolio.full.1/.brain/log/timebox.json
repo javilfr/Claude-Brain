@@ -1,0 +1,11 @@
+{
+  "cmd:3cdf800487da": {
+    "d": [
+      0.09,
+      0.1
+    ],
+    "to": 0,
+    "at": "2026-12-05T21:55:45Z",
+    "label": "sh -c 'python3 -m unittest -q test_review && python3 review.py cartera.csv lote…"
+  }
+}

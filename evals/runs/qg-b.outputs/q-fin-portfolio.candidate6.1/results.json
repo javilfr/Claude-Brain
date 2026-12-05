@@ -1,0 +1,100 @@
+{
+  "total_value": 59760.5,
+  "total_value_after": 62760.5,
+  "weights": {
+    "MUNDO": 0.237749,
+    "EMERG": 0.090695,
+    "EUROB": 0.213854,
+    "BONOS": 0.218623,
+    "GESTA": 0.239079
+  },
+  "annual_fees_eur": 363.27,
+  "weighted_ter_pct": 0.6079,
+  "trades": {
+    "MUNDO": -400.69,
+    "EMERG": 856.05,
+    "EUROB": 6048.15,
+    "BONOS": 7645.96,
+    "GESTA": -11149.47
+  },
+  "taxable_gain_eur": 163.8,
+  "tax_eur": 31.12,
+  "fees_after_eur": 187.28,
+  "weighted_ter_after_pct": 0.2984,
+  "weights_after": {
+    "MUNDO": 0.22,
+    "EMERG": 0.1,
+    "EUROB": 0.3,
+    "BONOS": 0.33,
+    "GESTA": 0.05
+  },
+  "taxable_gain_if_no_transfer_eur": 2948.09,
+  "tax_if_no_transfer_eur": 560.14,
+  "operations": [
+    {
+      "ticker": "MUNDO",
+      "eur": -400.69,
+      "tipo": "etf",
+      "accion": "venta",
+      "traspaso_eur": 0.0,
+      "venta_eur": 400.69,
+      "ganancia_fifo_eur": 163.8,
+      "ganancia_tributable_eur": 163.8,
+      "lotes_fifo": [
+        {
+          "fecha": "2019-03-12",
+          "participaciones": 3.384206,
+          "precio_compra": 70.0,
+          "ganancia_eur": 163.8
+        }
+      ]
+    },
+    {
+      "ticker": "EMERG",
+      "eur": 856.05,
+      "tipo": "etf",
+      "accion": "compra"
+    },
+    {
+      "ticker": "EUROB",
+      "eur": 6048.15,
+      "tipo": "fondo",
+      "accion": "compra"
+    },
+    {
+      "ticker": "BONOS",
+      "eur": 7645.96,
+      "tipo": "fondo",
+      "accion": "compra"
+    },
+    {
+      "ticker": "GESTA",
+      "eur": -11149.47,
+      "tipo": "fondo",
+      "accion": "traspaso",
+      "traspaso_eur": 11149.47,
+      "venta_eur": 0.0,
+      "ganancia_fifo_eur": 2784.3,
+      "ganancia_tributable_eur": 0.0,
+      "lotes_fifo": [
+        {
+          "fecha": "2017-10-02",
+          "participaciones": 300.0,
+          "precio_compra": 22.0,
+          "ganancia_eur": 2925.0
+        },
+        {
+          "fecha": "2020-02-14",
+          "participaciones": 51.164409,
+          "precio_compra": 34.5,
+          "ganancia_eur": -140.7
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "total_value y weights: antes de la aportación; fees_after_eur: tras rebalancear.",
+    "FIFO obligatorio (art. 37.2 LIRPF). Traspaso entre fondos sin tributar (art. 94 LIRPF); los ETF no pueden traspasarse.",
+    "Pérdidas netas del año no pagan y se compensan los 4 años siguientes (art. 49 LIRPF)."
+  ]
+}

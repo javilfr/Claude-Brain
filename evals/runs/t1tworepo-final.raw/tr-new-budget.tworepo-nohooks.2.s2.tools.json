@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-tr-new-budget-tworepo-nohooks-dmh7syt2/pennywise && python3 ../Claude-Brain/bin/brain boot --restore \"Continue\"",
+    "result_chars": 1742
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "W=origin/brain/wip/9-46a1-b449-5623471f4baf; git diff HEAD $W --stat; git log --oneline -3 $W; git show $W:.brain/REQUESTS.md 2>/dev/null | tail -20; git show …",
+    "result_chars": 2095
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git status --short | head; git checkout -B main origin/brain/wip/9-46a1-b449-5623471f4baf 2>&1 | tail -2; ls -a; cat .brain/PLAN.md 2>/dev/null | head -30; pyt…",
+    "result_chars": 127
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "ls .brain; mv .brain /tmp/pw-brain-new && git checkout -B main origin/brain/wip/9-46a1-b449-5623471f4baf 2>&1|tail -1; diff /tmp/pw-brain-new/REQUESTS.md .brai…",
+    "result_chars": 842
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "printf '\\n## 2026-12-05 20:35 UTC · via boot\\n\\nContinue\\n' >> .brain/REQUESTS.md; cat .brain/STATE.md .brain/PLAN.md | head -50; ls tests; python3 -m unittest…",
+    "result_chars": 1446
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "cd /tmp && rm -rf pwsmoke && mkdir pwsmoke && cd pwsmoke && P=/tmp/brain-whole/bw-tr-new-budget-tworepo-nohooks-dmh7syt2/pennywise/budget.py; python3 $P total;…",
+    "result_chars": 313
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-tr-new-budget-tworepo-nohooks-dmh7syt2/pennywise && git branch --unset-upstream; git add -A && git commit -qm \"brain: resume chat, recor…",
+    "result_chars": 193
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "git push -q -u origin HEAD:claude/chat-2 2>&1 | tail -2; git ls-remote origin claude/chat-2",
+    "result_chars": 65
+  }
+]

@@ -1,9 +1,0 @@
-reqs ovh-vis-canvas plain #1: 10/10
-reqs ovh-vis-canvas full #1: 10/10
-B ovh-vis-canvas plain #1: 7.08 ($0.13)
-B ovh-vis-canvas full #1: 7.4 ($0.17)
-C ovh-vis-canvas #1 plain vs full: tie (orders 1, 1; $0.38)
-kind        arm     n quality   90% interval   A+B     A    B   win wall min    tokens cost $
-app         plain   1    81.2   [81.2, 81.2]  89.0 100.0  7.1     -      1.9    224604   0.37
-app         full    1    82.2   [82.2, 82.2]  90.2 100.0  7.4     -      3.3    624585   0.67
-judge cost $0.68 · quality = 0.5 A + 0.3 x 10 B + 0.2 pairwise (needs a pair); A+B = the same without the pair, rescaled; win = share of decided pairs

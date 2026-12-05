@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 42391,
+  "stop_reason": "end_turn",
+  "session_id": "24494378-3dc0-4bf9-84ee-4c12c04f6ea5",
+  "total_cost_usd": 0.2720554,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 18166,
+    "cache_read_input_tokens": 109837,
+    "output_tokens": 5236,
+    "output_tokens_details": {
+      "thinking_tokens": 652
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18166,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 620,
+        "cache_read_input_tokens": 29135,
+        "cache_creation_input_tokens": 761,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 761
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 5236,
+      "cacheReadInputTokens": 109837,
+      "cacheCreationInputTokens": 18166,
+      "webSearchRequests": 0,
+      "costUSD": 0.2720554,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 652,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18166,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`stats.py` is finished and merged into `main`. All 17 tests pass: 9 new ones for R5–R7 and the 8 earlier ones for `clean.py`. DONE.md now lists R5, R6 and R7 as done.\n\nResults on the real trial file (`clean.py` keeps 23 rows, then `stats.py`):\n\n| Group | n | mean | median | sd |\n|---|---|---|---|---|\n| A | 11 | 50.8818 | 53.3 | 7.5927 |\n| B | 12 | 117.7 | 47.6 | 246.4483 |\n\n⚠️ **Group B is distorted by P025 = 900.** Every other value is between 38 and 63, so it is probably a typo. Without it, B would be n 11, mean 46.5818, median 47.6, sd 6.894. I kept it because the cleaning rules (R1–R4) treat it as valid. Tell me if you want it treated as an error.\n\nWhat the tests check:\n- **R5:** odd and even group sizes, rounding to 4 decimals, and that `sd` uses n − 1.\n- **R6:** a group with one value gives `sd: null`; an empty group gives `n: 0` with nulls. A and B always appear, even if a group has no rows.\n- **R7:** a missing file gives one line on stderr, exit 2, and writes nothing, not even the `out` folder.\n\nAssumptions I made, recorded in `.brain/DECISIONS.md`:\n- A clean file with a bad row (a value that isn't a number, or a missing field) is handled like a missing file: exit 2 and nothing written. I didn't want it to silently produce wrong numbers.\n- If a group other than A or B appears, it is reported too.\n\nI also stopped committing Python cache files, which had been committed by mistake.",
+  "ttft_ms": 1024,
+  "type": "result",
+  "duration_ms": 44819,
+  "uuid": "ad48527a-aef6-4496-84c3-4047fbe6df1c",
+  "ttft_stream_ms": 724,
+  "time_to_request_ms": 273,
+  "first_content_frame_ms": 725,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

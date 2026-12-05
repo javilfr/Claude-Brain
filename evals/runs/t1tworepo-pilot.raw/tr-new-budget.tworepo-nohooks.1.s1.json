@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 70348,
+  "stop_reason": "end_turn",
+  "session_id": "edfcba5d-a58e-4ec9-8c1a-c311ad3ee8e9",
+  "total_cost_usd": 0.39757879999999995,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 21822,
+    "cache_read_input_tokens": 281674,
+    "output_tokens": 8329,
+    "output_tokens_details": {
+      "thinking_tokens": 596
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21822,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 678,
+        "cache_read_input_tokens": 33173,
+        "cache_creation_input_tokens": 379,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 379
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 8329,
+      "cacheReadInputTokens": 281674,
+      "cacheCreationInputTokens": 21822,
+      "webSearchRequests": 0,
+      "costUSD": 0.39757879999999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 596,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21822,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "PennyWise is built and merged into `main` of the pennywise repository. The 17 automated tests pass, and I also ran your examples by hand with the right outputs.\n\n**What a real run printed:**\n```\n$ python3 budget.py add 12.50 food   → added 12.50 food\n$ python3 budget.py add 5.25 bus     → added 5.25 bus\n$ python3 budget.py total            → total 17.75\n$ python3 budget.py report           → bus 5.25 / food 12.50\n$ python3 budget.py undo             → removed 5.25 bus\n$ python3 budget.py add abc food     → error on stderr, exit 2\n$ python3 budget.py add 0 food       → error on stderr, exit 2\n$ undo with nothing left             → \"nothing to undo\", exit 1\n```\n\n**Files in the repository:**\n- `budget.py`: the program. It uses only the standard library, and `--file PATH` changes the file it uses, which is `budget.json` in the current folder by default.\n- `test_budget.py`: the tests. There is one group per feature (F1–F5), and each runs the real command.\n- `README.md`: how to use it and how to run the tests (`python3 -m unittest -v`).\n\n**Choices I made without asking.** These are recorded in `.brain/DECISIONS.md`, and you can reverse any of them:\n1. An amount with more than 2 decimals (`1.234`) is rejected with exit status 2 instead of being rounded, so it never stores a different amount from the one you typed.\n2. `1,50` (comma), `nan` and `inf` count as \"not a number\" and exit with status 2.\n3. Amounts are calculated exactly, not with floating point, so ten entries of 0.10 add up to exactly `total 1.00`.\n4. An empty category also exits with status 2. A damaged `budget.json` exits with status 1 and an error message.\n\nThere is nothing you need to do.",
+  "ttft_ms": 1502,
+  "type": "result",
+  "duration_ms": 83751,
+  "uuid": "68e7841e-66ca-4dcf-af59-560de11c825d",
+  "ttft_stream_ms": 949,
+  "time_to_request_ms": 176,
+  "first_content_frame_ms": 950,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

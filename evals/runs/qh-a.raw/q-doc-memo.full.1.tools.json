@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/ha/bw-q-doc-memo-full-mm39hce7/project && ls -la && cat notas-reunion.md && ls .brain 2>/dev/null && git log --oneline | head -3",
+    "result_chars": 1568
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "python3 -c \"\nah=4.5*22; print('ahorro sem',ah,'mes',ah*52/12,'año',ah*52, 'año 46sem',ah*46)\no=190+3*12; print('Ortiz mes',o,'año',o*12); print('Bravo año',260…",
+    "result_chars": 173
+  },
+  {
+    "n": 3,
+    "tool": "Write",
+    "input": "/tmp/ha/bw-q-doc-memo-full-mm39hce7/project/memo-gestoria.md",
+    "result_chars": 156
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp/ha/bw-q-doc-memo-full-mm39hce7/project && mkdir -p .brain && cat > .brain/DECISIONS.md <<'EOF'\n# Decisions\n\n- 2026-12-05 memo-gestoria.md: ahorro de La…",
+    "result_chars": 284
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "B=\"python3 /tmp/ha/bw-q-doc-memo-full-mm39hce7/Claude-Brain/bin/brain\"; $B check smoke -- sh -c 'test -s memo-gestoria.md && grep -q \"Ortiz\" memo-gestoria.md &…",
+    "result_chars": 403
+  }
+]
