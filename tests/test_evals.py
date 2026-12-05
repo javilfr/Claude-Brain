@@ -350,8 +350,10 @@ class ShippedTasks(unittest.TestCase):
         self.assertEqual({t["family"] for t in tasks}, set(E.FAMILIES))
         for t in tasks:
             lines = sum(f["content"].count("\n") for f in t["setup"])
-            # Small tasks stay small; whole-brain tasks are project-sized but still bounded.
-            self.assertLess(lines, 400 if t["split"] == E.WHOLE_SPLIT else 60, t["id"])
+            # Small tasks stay small; whole-brain tasks are project-sized but still bounded;
+            # ovu-* tasks ship a codebase or data files (daily prices, a SQL dump) by design.
+            bound = 1200 if t["id"].startswith("ovu-") else 400 if t["split"] == E.WHOLE_SPLIT else 60
+            self.assertLess(lines, bound, t["id"])
 
     def test_grade_command_reports_failing_check(self):
         work = Path(tempfile.mkdtemp())
