@@ -1,0 +1,103 @@
+{
+  "duration_api_ms": 25925,
+  "stop_reason": "end_turn",
+  "session_id": "36279763-99a2-45fe-8c83-1f47c5bbe61e",
+  "total_cost_usd": 0.1184276,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 17567,
+    "cache_read_input_tokens": 112438,
+    "output_tokens": 2623,
+    "output_tokens_details": {
+      "thinking_tokens": 411
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17567,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 548,
+        "cache_read_input_tokens": 28498,
+        "cache_creation_input_tokens": 915,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 915
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3294,
+      "cacheReadInputTokens": 118366,
+      "cacheCreationInputTokens": 18909,
+      "webSearchRequests": 0,
+      "costUSD": 0.1184276,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 488,
+      "cacheCreationEphemeral5mInputTokens": 1342,
+      "cacheCreationEphemeral1hInputTokens": 17567,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 55% belongs to GPT-3.5, not GPT-4. GPT-4's fabrication rate in the paper was 18%.\n\n- **What was studied:** 636 bibliographic citations in 84 short papers on 42 multidisciplinary topics. GPT-3.5 and GPT-4 each wrote a paper per topic. GPT-3.5 contributed 222 citations and GPT-4 contributed 414.\n- **Fabrication:** 55% of GPT-3.5's citations were fabricated and 18% of GPT-4's were.\n- **Errors in real citations:** Of the real citations, 43% from GPT-3.5 and 24% from GPT-4 had substantive errors.\n- **GPT-4 weak spot:** 70% of GPT-4's cited book chapters were fabricated, though that is only 23 chapters.\n- **Source:** Scientific Reports 13:14045, 7 September 2023.\n\nI read the open-access PubMed Central copy at https://pmc.ncbi.nlm.nih.gov/articles/PMC10484980/ (abstract and Table 3), because the nature.com page redirected to a login handshake and wouldn't load. I'm highly confident in the figures above.\n\nThe paper doesn't say where the \"GPT-4 fabricated 55%\" claim came from, so I couldn't trace it. The memo also gives \"122 of 222\" for GPT-3.5, which is my own arithmetic (55% × 222), not a number the paper prints. I marked that as medium confidence.\n\nThe memo is `REPORT.md` in the project repo. It has one claim per line with the URL on each line. I haven't committed or pushed it.",
+  "ttft_ms": 2994,
+  "type": "result",
+  "duration_ms": 50438,
+  "uuid": "62ddd8dd-d9f7-43ef-a821-2b2e78d0e75b",
+  "ttft_stream_ms": 904,
+  "time_to_request_ms": 192,
+  "first_content_frame_ms": 905,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
