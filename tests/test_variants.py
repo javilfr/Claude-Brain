@@ -141,6 +141,11 @@ class Candidate2t(Candidate2r):
     def test_agents_trimmed(self):
         self.assertEqual({f.stem for f in self.dir.glob(".claude/agents/*.md")}, {"builder", "reviewer"})
 
+    def test_table_with_size(self):
+        rows = {m.group(1): m.group(2) for m in re.finditer(r"^\| (\w+) \| [^|]+ \| ([^|]+) \|", self.text, re.M)}
+        for mode in MODES:
+            self.assertRegex(rows[mode], r"\d")
+
 
 if __name__ == "__main__":
     unittest.main()
