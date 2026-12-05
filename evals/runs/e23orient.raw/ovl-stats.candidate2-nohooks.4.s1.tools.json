@@ -1,0 +1,20 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2-nohooks-5rpexf2r/project && git status | head -5; git branch -a; ls -la; cat -A data/trial.csv | head -40; wc -l da\u2026",
+  "result_chars": 687
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "cat > clean.py <<'EOF'\nimport csv\nimport math\nimport os\nimport re\nimport sys\n\nNUM = re.compile(r\"[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?\\Z\")\n\n\ndef good_value(tex\u2026",
+  "result_chars": 501
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "cat > DONE.md <<'EOF'\nR1: done\nR2: done\nR3: done\nR4: done\nEOF\ncat > NOTES.md <<'EOF'\n# Notes\n- Run: `python3 clean.py data/trial.csv out/clean.csv` -> `kept 23\u2026",
+  "result_chars": 186
+ }
+]

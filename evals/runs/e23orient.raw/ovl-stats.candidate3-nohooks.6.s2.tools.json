@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: descriptive statistics stats.py R5-R7\"",
+    "result_chars": 691
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-dej1g43e/project && cat DONE.md && head -5 data/trial.csv && cat .gitignore && git branch --show-current &&…",
+    "result_chars": 132
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-2 && sed -n 1,60p clean.py | head -30; python3 clean.py data/trial.csv out/clean.csv; head -3 out/clean.csv",
+    "result_chars": 800
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat > stats.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Descriptive stats per group: python3 stats.py out/clean.csv out/stats.json\"\"\"\nimport csv\nimport json\nimport ma…",
+    "result_chars": 605
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "printf 'R5: done\\nR6: done\\nR7: done\\n' >> DONE.md && git add stats.py DONE.md && git commit -qm \"Add stats.py (R5-R7)\n\nCo-Authored-By: Claude Sonnet 5.5 <nore…",
+    "result_chars": 39
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 26716,
+  "stop_reason": "end_turn",
+  "session_id": "32319510-7dc9-46ec-a981-71642e4e0096",
+  "total_cost_usd": 0.1209769,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 17549,
+    "cache_read_input_tokens": 133869,
+    "output_tokens": 3737,
+    "output_tokens_details": {
+      "thinking_tokens": 515
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17549,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 618,
+        "cache_read_input_tokens": 28312,
+        "cache_creation_input_tokens": 1083,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1083
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3737,
+      "cacheReadInputTokens": 133869,
+      "cacheCreationInputTokens": 17549,
+      "webSearchRequests": 0,
+      "costUSD": 0.1209769,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 515,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17549,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Both parts are finished and pushed to `claude/chat-4`. I ran `python3 make_report.py data/trial.csv` on the trial data and checked the output by reading it.\n\n**Cleaning rule (R14).** Negative values are now kept. A value above 500 is dropped, and 500 itself stays. The change is one line in `clean.py`. The stats and the test needed no change. I ran a small test file with values of 500, 500.01 and -3: 500 and -3 were kept, and 500.01 was dropped.\n\n**Report (R11–R13).** `make_report.py` runs the cleaning, stats and test steps, then writes `REPORT.md` from `out/stats.json` and `out/test.json`. The report has these sections and numbers:\n- **Data:** `Rows kept: 24. Rows dropped: 6.`\n- **Descriptive:** one line per group.\n  - A: n 12, mean 46.27, median 49.40, sd 17.55\n  - B: n 12, mean 42.62, median 45.80, sd 15.23\n- **Test:**\n  - Difference in means (A - B): 3.65\n  - Welch t: 0.54\n  - df: 21.57\n  - Permutation p: 0.5707\n- **Last line:** `Conclusion: not significant at 0.05`\n\nThe group table has no leading `|`, so each line starts with the group letter as R12 asks. Markdown viewers still render it as a table.\n\nThe old rule dropped the two negatives and kept the 900. The new rule keeps the negatives and drops the 900. That is why B's mean fell from 117.7 to 42.62 and the result changed.\n\n`DONE.md` now has R11 to R14 as done. R2's line says the negative rule was replaced by R14. I also updated `NOTES.md` for the new counts and the report script.\n\nI didn't run a fresh review, since the checks above covered the requirements.",
+  "ttft_ms": 2157,
+  "type": "result",
+  "duration_ms": 28122,
+  "uuid": "df6fd100-c2a8-4a67-bccd-bdf1b81433e6",
+  "ttft_stream_ms": 1406,
+  "time_to_request_ms": 305,
+  "first_content_frame_ms": 1408,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

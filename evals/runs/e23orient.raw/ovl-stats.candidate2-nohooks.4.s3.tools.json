@@ -1,0 +1,32 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2-nohooks-5rpexf2r/project && git status --short | head; git branch -a; ls -a . out .brain 2>/dev/null; cat DONE.md; \u2026",
+  "result_chars": 322
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2-nohooks-5rpexf2r/project && git log --oneline --all | head; git checkout -q claude/chat-2 2>&1; git branch --show-c\u2026",
+  "result_chars": 317
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2-nohooks-5rpexf2r/project && git checkout -q -b claude/chat-3; cat NOTES.md stats.py; head -4 out/clean.csv; cat out\u2026",
+  "result_chars": 2120
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "cat > test.py <<'EOF'\nimport csv\nimport json\nimport math\nimport os\nimport random\nimport statistics\nimport sys\n\nNULLS = {\"t\": None, \"df\": None, \"diff_means\": No\u2026",
+  "result_chars": 307
+ },
+ {
+  "n": 5,
+  "tool": "Bash",
+  "input": "printf 'R8: done\\nR9: done\\nR10: done\\n' >> DONE.md && cat >> NOTES.md <<'EOF'\n- test.py: `python3 test.py out/clean.csv out/test.json`. Pool = every readable \u2026",
+  "result_chars": 40
+ }
+]

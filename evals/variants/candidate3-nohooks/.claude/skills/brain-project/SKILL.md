@@ -12,7 +12,7 @@ In the project's `.brain/`:
 - `PROGRESS.md`: one dated line per chat: what was done, what is next.
 - `DEAD_ENDS.md`: only when something failed and why.
 
-**Orient once.** On Continue the first call is `BRAIN boot --restore "<request>"` (from the brain folder). Its block is the state: the merge is done, the next failing feature, the last check and the files are named. Do not re-derive any of it with `git log`, `git branch -a`, `ls`, or by reading notes and files you will not change. Read only the files the next feature touches, in one call.
+**Orient once.** On Continue the first call is `BRAIN boot --restore "<request>"` (from the brain folder). Its block is the state: the merge is done, the next failing feature, the last check and the files are named. Do not re-derive any of it with `git log`, `git branch -a` or `ls`. In one call read `.brain/DECISIONS.md` (earlier choices bind this chat) and the files the next feature touches, nothing else.
 
 **Check once per feature.** Write one small check per feature (a script for logic, a Playwright script for anything visual). Run it once with `BRAIN check <id> -- <command>` from the project: it records the result in `.brain/checks.jsonl`, sets `passes` and commits both. Fix and re-run only on a failure. Run the whole suite once at the end with `BRAIN check smoke -- <command>`, not after every step; if boot says the last smoke check passed on the code you start from, do not run it at the start. No deliberate-break runs unless asked.
 

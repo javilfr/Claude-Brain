@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 20660,
+  "stop_reason": "end_turn",
+  "session_id": "c7bf4601-3005-4c64-bdcd-ccabfde16389",
+  "total_cost_usd": 0.09420919999999999,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 13572,
+    "cache_read_input_tokens": 104512,
+    "output_tokens": 2945,
+    "output_tokens_details": {
+      "thinking_tokens": 642
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13572,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 525,
+        "cache_read_input_tokens": 24821,
+        "cache_creation_input_tokens": 597,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 597
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2945,
+      "cacheReadInputTokens": 104512,
+      "cacheCreationInputTokens": 13572,
+      "webSearchRequests": 0,
+      "costUSD": 0.09420919999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 642,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13572,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`clean.py` is written, and all four requirements ran correctly. It's committed and pushed on `claude/chat-1`.\n\n- **Real file:** `python3 clean.py data/trial.csv out/clean.csv` printed `kept 23, dropped 7`. The 7 dropped rows are:\n  - P023 and P024 (negative values)\n  - P026 (group C)\n  - P027 (`n/a`)\n  - P028 (blank value)\n  - the repeat of P001\n  - the row with a blank id\n- **Output:** `out/clean.csv` has the header and 23 rows in file order. `out` is created if it's missing.\n- **Missing input:** the run printed one line on stderr, exited with status 2, and wrote nothing.\n- **Extra edge cases I tried:**\n  - ` 1e3 ` is kept as `1e3`.\n  - `inf`, `nan`, `1e999`, `1_0` and `-2` are dropped.\n  - `-0` is kept, because it isn't negative.\n  - A repeated id on a later row is dropped.\n\nI made three judgement calls, which are in `.brain/DECISIONS.md`:\n- **Duplicate ids:** \"first row wins\" counts only rows that pass the other rules, so a bad earlier row doesn't block a good later one. Say so if you want it literal.\n- **Id matching:** ids are case-sensitive.\n- **Blank lines:** they aren't counted as rows read.\n\n`DONE.md` has R1 to R4 marked `done`. I added `out/` to `.gitignore`, so the generated file isn't committed.",
+  "ttft_ms": 1582,
+  "type": "result",
+  "duration_ms": 21563,
+  "uuid": "802f5f74-d9a4-4fa3-af2a-582706001eb9",
+  "ttft_stream_ms": 1020,
+  "time_to_request_ms": 290,
+  "first_content_frame_ms": 1021,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
