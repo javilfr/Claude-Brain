@@ -30,7 +30,7 @@ Sonnet, medium effort, unless marked. Pass counts over trials; cost is the mean 
 | Same brain twice (A/A noise) | – | 12/12 and 8/8 | – | noise near zero; cost within 1% | e0q, e0w |
 
 | Container lost, real cloud flow: each chat pushes to its own branch (2 tasks × 3) | 2/6 | after the boot fix 4/4 (with hooks), 6/6 without hooks | 6/6 without hooks (modes2) | **brain wins once boot names the earlier branch, with no hook needed** | e3cloud, e3fix |
-| Chat 1 cut after its first 2 turns (1 task × 3) | 2/3 | 0/3 | 1/3 | **plain ahead**: the brain orients before writing; needs a script (C2) | e3fix |
+| Chat 1 cut after its first 2 turns (1 task × 3) | 2/3 | 0/3 | 1/3 with a prose rule; **3/3 with the request-saving hook** | prose rule fails, script works (C2 proven) | e3fix, e18req2 |
 | Research on Opus (6 tasks) | 6/6, $0.293 | – | research 6/6 $0.289; modes 5/6 $0.600 | tie on Opus; the procedure costs the same as plain | e12resopus |
 | Quick-chat cost floor (3 × 2) | $0.037 | – | lean 6/6 $0.045; floor (no rules) $0.038 but 2/6 | the extra cost is the always-loaded text plus skill and helper lists, nothing else | e14cost, e13quick |
 | **Long projects: four chats, container lost between each** (3D game, phone app, website, statistics; 1 trial each) | 2/4 projects, 40/55 requirements, $0.39 | **4/4, 55/55**, $0.58 (without hooks 3/4, 53/55) | **4/4, 55/55**, $0.69 (modes2, no hooks) | **brain wins**: plain lost whole chats of work | e15longA/B; second round and Opus running |
@@ -153,7 +153,7 @@ Four streams run in parallel (at most four helpers); the lead owns the kernel fi
 | O1 | **Owner-fit rules** in the always-loaded text (secrets, NEEDS_YOU, DECISIONS, language, honest "not done") | lead (with M1) | owner-fit suite 10/10 on Sonnet and Opus | with M1 |
 | L1 | **Learning loops**: `run_whole --import` imports and consolidates after a run; nightly and weekly scheduled tasks; digest | helper (builder) | `tests/test_trials.py` new cases; a dry run of the weekly replay prints its plan and cost estimate under $6 | 60 min |
 | T1 | **Engine tests** that kill the surviving mutants (contract, req, ledger, detect) | done tonight (2ec2704) | contract 20, req 18, ledger 20, detect 19 of 20 (the rest equivalent) | done |
-| C2 | **Save the request by script**: a UserPromptSubmit hook adds his message to the project's wip snapshot at once, so a chat cut in its first minute still leaves the request; boot shows it | helper (builder) | `tests/test_wip.py` new case; the cut-chat task (ovh-cont-stats) passes on the brain | 45 min |
+| C2 | **Save the request by script** (prototype proven tonight: `evals/variants/modes2-req`, 3/3 vs 0–1/3): move the UserPromptSubmit hook into the brain, write only to managed or new projects (not other repositories' quick fixes), boot shows the latest request | helper (builder) | `tests/test_wip.py` new case; the cut-chat task passes 3/3 on the brain | 45 min |
 | T2 | **Faster CI**: the two slow test files (every grader audited, browser graders) run in parallel or are cached by task hash; CI under 12 minutes | helper (builder) | CI run time on the branch | 45 min |
 | G1 | **Eval suite as regression gate**: a fixed 20-trial sample per kind of work, run before any merge of brain text | lead | `evals/run_whole.py` profile `gate` documented in `evals/README.md`; it runs in under 25 minutes and $8 | 45 min |
 

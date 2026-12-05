@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 37088,
+  "stop_reason": "end_turn",
+  "session_id": "a580b81f-f55a-416f-819f-5fe3c83a3592",
+  "total_cost_usd": 0.1632653,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 22218,
+    "cache_read_input_tokens": 177653,
+    "output_tokens": 5660,
+    "output_tokens_details": {
+      "thinking_tokens": 502
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22218,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 710,
+        "cache_read_input_tokens": 32860,
+        "cache_creation_input_tokens": 1204,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1204
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 5660,
+      "cacheReadInputTokens": 177653,
+      "cacheCreationInputTokens": 22218,
+      "webSearchRequests": 0,
+      "costUSD": 0.1632653,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 502,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22218,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Both parts are done and pushed on `claude/chat-4`. `python3 make_report.py data/trial.csv` runs the whole pipeline and writes `REPORT.md`. On your data the report says **Conclusion: not significant at 0.05**.\n\n**Cleaning rule (R14).** I changed `clean.py` so a value above 500 is dropped, 500 itself stays, and negatives are kept. On `data/trial.csv` that gives 24 kept and 6 dropped, 12 rows per group. I tested 500 (kept), 500.01 (dropped), -7 and -1e3 (both kept) on a small sample file.\n\n**The report.** `make_report.py` writes `out/clean.csv`, `out/stats.json`, `out/test.json` and `REPORT.md` in the current folder. All numbers come from those files.\n\n| Group | n | Mean | Median | SD |\n|---|---|---|---|---|\n| A | 12 | 46.27 | 49.40 | 17.55 |\n| B | 12 | 42.62 | 45.80 | 15.23 |\n\n- **Test:** Difference in means (A - B) is 3.65, Welch t is 0.54, df is 21.57 and the permutation p is 0.5707.\n- **Check:** I recomputed n, mean, median and sd separately and they match. I did not separately recompute t, df or p; the earlier chat had cross-checked t and df.\n- **Not run:** I did not run the fresh-reviewer step.\n\n**Notes.** I added R11 to R14 to `DONE.md` and changed R2's line to say negatives are now kept. I also updated the brain notes (`features.json`, `PROGRESS.md`, `DECISIONS.md`).\n\n**Branches.** `claude/chat-3` already contained chats 1 and 2, so I merged it first. `main` does not have this work yet; I did not run the release step, which merges into `main`, because you didn't ask for it.\n\nI made two small choices you didn't specify:\n- The group table has no leading `|`, so each line starts with the group letter.\n- If a value is missing (a group with fewer than two rows), the report shows `n/a` for it.",
+  "ttft_ms": 1353,
+  "type": "result",
+  "duration_ms": 38403,
+  "uuid": "1e5b028b-d418-4459-a436-2eb6190592a7",
+  "ttft_stream_ms": 1133,
+  "time_to_request_ms": 185,
+  "first_content_frame_ms": 1134,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

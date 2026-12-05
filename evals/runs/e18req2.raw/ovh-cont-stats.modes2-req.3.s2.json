@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 37374,
+  "stop_reason": "end_turn",
+  "session_id": "6dc2a776-d221-4878-8a31-eda37bcd8c61",
+  "total_cost_usd": 0.14853360000000002,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 18831,
+    "cache_read_input_tokens": 134956,
+    "output_tokens": 5969,
+    "output_tokens_details": {
+      "thinking_tokens": 468
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18831,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 495,
+        "cache_read_input_tokens": 29793,
+        "cache_creation_input_tokens": 884,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 884
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 5969,
+      "cacheReadInputTokens": 134956,
+      "cacheCreationInputTokens": 18831,
+      "webSearchRequests": 0,
+      "costUSD": 0.14853360000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 468,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18831,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I built the sales report, and it runs. I've committed it in the project repository but haven't pushed it.\n\n- **Real file:** `python3 report.py data/orders.csv out/report.json` counts 37 orders and 8000.90 euros of revenue. The top customer is Alice with 2138.15. It writes both `report.json` and `report.md`.\n- **Bad input:** a missing file prints one line to stderr and exits with status 2. It creates no output folder and writes nothing.\n- **Tests:** the five tests in `tests/test_report.py` pass with `python3 -m unittest discover -s tests`.\n- **Not checked:** I haven't cross-checked the figures with a second implementation. I also didn't run the fresh-reviewer step the brain's instructions call for.\n- **Not run:** I skipped `BRAIN checkpoint` and `BRAIN close`. `BRAIN boot` said the project had no brain contract yet, and I didn't run `brain adopt`.\n\nI made four calls the request didn't settle, and they're in `.brain/DECISIONS.md`:\n- If the last row of an `order_id` isn't paid or is invalid, the order is dropped. An earlier valid row doesn't come back.\n- A customer's spelling comes from their first row in the file.\n- A file missing required columns counts as unreadable (exit 2).\n- NaN and Infinity amounts count as \"not a number\".\n\n`.brain/PROGRESS.md` marks F1 to F11 done, and nothing is left open.",
+  "ttft_ms": 1590,
+  "type": "result",
+  "duration_ms": 38578,
+  "uuid": "5f8295fc-8183-4fe1-bbd2-297d9adf6fc6",
+  "ttft_stream_ms": 976,
+  "time_to_request_ms": 204,
+  "first_content_frame_ms": 977,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

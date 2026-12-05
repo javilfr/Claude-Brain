@@ -1,0 +1,98 @@
+{
+  "duration_api_ms": 2724,
+  "stop_reason": "tool_use",
+  "session_id": "7cb59dbd-06fd-4d5f-b8f1-0a89b7fadd84",
+  "total_cost_usd": 0.054697300000000004,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 12054,
+    "cache_read_input_tokens": 35233,
+    "output_tokens": 295,
+    "output_tokens_details": {
+      "thinking_tokens": 27
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12054,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 121,
+        "cache_read_input_tokens": 23387,
+        "cache_creation_input_tokens": 513,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 513
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 295,
+      "cacheReadInputTokens": 35233,
+      "cacheCreationInputTokens": 12054,
+      "webSearchRequests": 0,
+      "costUSD": 0.054697300000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 27,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12054,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "max_turns",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": true,
+  "num_turns": 3,
+  "subtype": "error_max_turns",
+  "errors": [
+    "Reached maximum number of turns (2)"
+  ],
+  "type": "result",
+  "duration_ms": 3052,
+  "uuid": "cc685113-0973-4dfb-9438-4910680c136a",
+  "queued_turn_count": 0,
+  "result_index": 0
+}

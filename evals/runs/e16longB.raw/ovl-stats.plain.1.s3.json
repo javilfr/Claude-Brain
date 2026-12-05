@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 16088,
+  "stop_reason": "end_turn",
+  "session_id": "7f3a1f85-a79b-4870-b89d-93b65e8057f2",
+  "total_cost_usd": 0.0713203,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 10158,
+    "cache_read_input_tokens": 92183,
+    "output_tokens": 2145,
+    "output_tokens_details": {
+      "thinking_tokens": 204
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10158,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 475,
+        "cache_read_input_tokens": 20631,
+        "cache_creation_input_tokens": 1373,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1373
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2145,
+      "cacheReadInputTokens": 92183,
+      "cacheCreationInputTokens": 10158,
+      "webSearchRequests": 0,
+      "costUSD": 0.0713203,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 204,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10158,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `test.py` and added R8–R10 to `DONE.md`. I haven't committed or pushed anything yet.\n\nI tried it on two small files I made up. A 3-vs-3 file gave `t` 4.6, `df` 3.9936, `diff_means` 3.8333 and `p_perm` 0.097. A 1-vs-1 file gave null for all four numbers, as R10 requires. I haven't run it on a real `out/clean.csv`.\n\n- **Missing files:** The repo has only `data/trial.csv`. There was no cleaning script, no `out/clean.csv` and no `DONE.md`, so I created `DONE.md` with just R8–R10. R1–R7 aren't in the repo.\n- **Assumed format:** I assumed `clean.csv` has `id,group,value` columns with numeric values. `test.py` upper-cases and strips the group labels and ignores any group other than A or B. Rows from other groups are still in the permutation pool, since R9 says the pool is every value in the file. If your clean file has other groups, tell me whether they should be in the pool.\n- **Zero variance:** If both groups have zero variance, Welch's `t` divides by zero. In that case `t` and `df` are null, while `diff_means` and `p_perm` are still computed. The spec doesn't cover this, so say if you want something else.\n\nI'm on branch `claude/chat-3`. Say the word and I'll commit and push.",
+  "ttft_ms": 1813,
+  "type": "result",
+  "duration_ms": 16717,
+  "uuid": "5610e343-4ac6-43cf-bc64-e07b3a964f72",
+  "ttft_stream_ms": 1156,
+  "time_to_request_ms": 291,
+  "first_content_frame_ms": 1157,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

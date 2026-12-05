@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 49991,
+  "stop_reason": "end_turn",
+  "session_id": "bd482f4a-035b-45ff-a605-2deb1819d41e",
+  "total_cost_usd": 0.19572839999999997,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 22175,
+    "cache_read_input_tokens": 167404,
+    "output_tokens": 9026,
+    "output_tokens_details": {
+      "thinking_tokens": 573
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22175,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 338,
+        "cache_read_input_tokens": 33336,
+        "cache_creation_input_tokens": 685,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 685
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 9026,
+      "cacheReadInputTokens": 167404,
+      "cacheCreationInputTokens": 22175,
+      "webSearchRequests": 0,
+      "costUSD": 0.19572839999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 573,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22175,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The sales report is built, and all 6 tests pass with `python3 -m unittest discover -s tests`.\n\nI ran `python3 report.py data/orders.csv out/report.json` on your file. It counted 37 orders with revenue of 8000.90, and the top three customers were Alice, Dmitri and Esme. Pointed at a missing file, it printed one line to stderr, exited with status 2 and created nothing.\n\nI made two assumptions where your request could be read either way. They are in `.brain/DECISIONS.md`:\n- **Duplicate order IDs:** the last row for an `order_id` wins first, and only then are bad dates, bad amounts and non-paid orders dropped.\n- **Customer names:** the name shown is the trimmed spelling on that person's first row in the file, whatever that row's status.\n\nAll of F1 to F11 are marked done in `PROGRESS.md`. I did not run the fresh reviewer agent or a separate check of the numbers. The work is committed on `main` in the project repository, and I did not push it.",
+  "ttft_ms": 1641,
+  "type": "result",
+  "duration_ms": 51544,
+  "uuid": "6f13edc3-891a-454d-9455-08a60069cdc5",
+  "ttft_stream_ms": 954,
+  "time_to_request_ms": 207,
+  "first_content_frame_ms": 956,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
