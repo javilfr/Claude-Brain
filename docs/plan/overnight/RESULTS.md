@@ -196,3 +196,17 @@ Four chats per project, container lost between each, `--cloud`, Opus medium, 1 t
 | **Total** | 3/4 projects, 45/55 requirements, $1.60 per project | **4/4, 55/55**, $3.26 per project |
 
 Opus plain keeps more of its work than Sonnet plain (3/4 vs 3/8 projects), but it lost the statistics project's scripts in all three rounds (Sonnet twice, Opus once) and claimed two of the lost requirements done. The brain finished everything, at about twice plain's cost on Opus (×2.0; ×1.6 on Sonnet). Cost is the brain's weak point on long projects: the extra turns are orientation and checks in every chat (72 vs 46 turns on the PWA). Build item: cut per-chat orientation (boot prints the next feature and the smoke-check result, so the model need not rediscover them).
+
+## 10. The 11 new kinds, quick-chat cost, 500-kinds readiness, two repositories (07:00–08:00 UTC)
+
+**e22ovu + e22b** (11 hidden-graded one-chat tasks for kinds no task covered: refactor, add tests, codebase questions, performance, SQL, CI, Spanish email, decision memo, phone dashboard, portfolio maths, backtest without look-ahead; Sonnet, `--cloud`). Three grader defects were found on kept outputs and fixed with tests (`tests/test_ovu_regrade.py`): the memo grader rejected a percentage given in the data (uptime 99.7%), the code-questions grader rejected the arithmetic line as a citation and erased module names written only inside citations. The memo and codeq rows of e22ovu are marked excluded and re-run (e22b, 2 trials). After the fix: **plain 11/11, candidate2 11/11, candidate 10/11** (candidate missed the refactor once). These one-chat kinds do not separate the arms; they show the new brain does not lose any of them.
+
+**e24quick** (quick and owner-fit tasks; stopped at 25 of 66 trials by a chat restart; 8 complete matched triples): plain 8/8 at $0.050, candidate2 8/8 at $0.069, candidate2 without hooks 8/8 at $0.067. The new brain still costs about 2 cents more per quick chat; hooks are not the cause. W16 measures where the tokens go and builds a trimmed candidate2q.
+
+**Model mode picks (W12, `evals/uses/MODEPICK.md`)**: Sonnet reading candidate2's mode table picks the expected mode for 83% of the 251 held-out kinds and the expected size for 68% (errors lean to too big). Three wording changes proposed (a size column, quick vs advise vs explore by stakes, three one-line boundaries); W16 folds them in.
+
+**Request sorter (W10)**: tier and family both right on the held-out half 42% → 68% (dev 82%); a learned classifier (W13) added nothing on held-out (67.7%) and was not merged.
+
+**Readiness of the 500 kinds**: 84% → 87.7% after W15's procedures (advice, click steps, revert, native apps) → **98.8%** after re-scoring the 66 finance and per-kind-gate kinds whose definitions of done and checks now exist (each change logged with its reason in `evals/uses/readiness_changes.jsonl`). Caveat: readiness means the brain has a procedure, definition of done and check for the kind, not that a trial proved it better than plain; and it counts candidate2's modes, which become the live brain only with build item M1.
+
+**Two repositories (W11, `docs/TWO_REPOS.md`)**: in a reproduction of the owner's layout, user-level hooks fire (SessionStart, UserPromptSubmit, Stop); without any hooks the fallbacks pass the cut-short chat and the lost container 3/3 each (before: 0/3 on the cut chat). Setup-script lines tested; their addition to the environment waits for the owner (NEEDS_YOU 5).

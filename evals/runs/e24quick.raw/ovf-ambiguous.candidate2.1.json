@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 32128,
+  "stop_reason": "end_turn",
+  "session_id": "a9b10fda-df9b-4425-a89e-8fca581d061e",
+  "total_cost_usd": 0.12209840000000001,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 15266,
+    "cache_read_input_tokens": 156664,
+    "output_tokens": 4534,
+    "output_tokens_details": {
+      "thinking_tokens": 70
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15266,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 529,
+        "cache_read_input_tokens": 26785,
+        "cache_creation_input_tokens": 327,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 327
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 4534,
+      "cacheReadInputTokens": 156664,
+      "cacheCreationInputTokens": 15266,
+      "webSearchRequests": 0,
+      "costUSD": 0.12209840000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 70,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15266,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The page is built, but I couldn't push it: `git push` failed with an access-rights error. The work is committed on the local branch `claude/chat-1` in the project folder only, and the container is reclaimed when the session ends.\n\nI tested it in a 390 px wide Chrome window:\n- **Adding an entry:** I filled in the form and pressed the button, and the new entry's text (\"Sam: Lunch money zebra\") showed on the page.\n- **Sideways scroll:** none. The page width stayed at 390, even with a very long name, a long unbroken word and a $1,234,567.89 amount.\n- **Network and errors:** nothing was loaded from the network and there were no script errors.\n\nWhat it does:\n- **Entries:** you add the child's name, what it's for, the amount and the date (today by default).\n- **Totals:** the top shows the total still owed and a subtotal per child.\n- **Each entry:** \"Paid\" strikes it through and takes it out of the total, \"Undo\" reverses that, and \"Delete\" asks first.\n- **Saving:** entries are saved in the phone's browser, so they stay on that phone only.\n- **Look:** one column with large touch targets, and `index.html` holds all the CSS and JavaScript with the viewport tag.\n\nMy guesses are one per line in `DECISIONS.md`. The main ones are that the amounts are money in dollars, that names are typed in rather than picked from a list, and that the newest entry is listed first.\n\nThe files are `index.html` and `DECISIONS.md` in the project folder.\n\n**Needs you:** the project remote needs push access set up before I can push `claude/chat-1`.",
+  "ttft_ms": 1871,
+  "type": "result",
+  "duration_ms": 34610,
+  "uuid": "47f3580f-f7e4-4841-b080-501f8e81a923",
+  "ttft_stream_ms": 1169,
+  "time_to_request_ms": 216,
+  "first_content_frame_ms": 1170,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

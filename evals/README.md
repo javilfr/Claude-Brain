@@ -19,3 +19,27 @@ Rules that stop self-deception:
 5. Infrastructure errors are re-run, never counted as failures (`--infra-error` rows are dropped and counted).
 6. Interleave the arms in time, same model and effort, a clean folder per trial.
 7. A task that every arm always passes or always fails says nothing; replace it rather than lowering the bar.
+
+## Gate before merging brain text
+
+Any change to always-loaded brain text (`CLAUDE.md`, skills, agents, method) is first
+laid out as a variant under `evals/variants/<name>/` and gated against the brain as it is:
+
+```
+python3 evals/run_whole.py gate --candidate <variant> --dry-run   # sample, cost and time estimate
+python3 evals/run_whole.py gate --candidate <variant>             # live: Sonnet, --cloud, 3 trials at once
+```
+
+The sample is fixed (`GATE_SAMPLE` in `run_whole.py`): 18 tasks, one trial per arm, 36 trials,
+grouped by kind of work: long (container loss, cut chat), owner-fit (4), quick (4),
+research (3), ovu (3), finance (2). `--baseline` defaults to `full`; `--jobs N` sets how many
+trials run at once; `--run` names the run file (default `gate-<variant>-<time>`). The
+estimate (about $6.50 and under 10 minutes with 3 jobs) comes from the 5 Dec Sonnet medians, padded ×1.5.
+
+How to read the verdict table: one line per kind with passes/counted trials for each arm.
+`tie` and `won` pass; `LOST` (the candidate passed fewer) fails; `INCOMPLETE` means a task
+has no counted trial in an arm. An infra error (proxy, timeout, CLI crash) is re-run once and
+never counted as a pass or a fail. The last lines give each arm's cost and the ratio. The
+command exits 0 on `GATE PASS` and 2 on `GATE FAIL`: merge only on 0. The sample is small,
+so a pass shows no regression large enough to see, not an improvement; a fail is a reason
+to look at the lost kind's rows in `evals/runs/<run>.jsonl` before deciding.
