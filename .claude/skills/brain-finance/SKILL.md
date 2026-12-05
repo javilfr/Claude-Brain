@@ -12,3 +12,5 @@ Definition of done: `method/dod/finance.md`. Checker: `python3 kits/finance/finc
 3. State assumptions and risks. Backtests: no look-ahead, keep an out-of-sample period, include costs.
 4. Tax and investment answers carry a "not advice" line and name when a professional is due.
 5. No trade, transfer or spend without his yes in `NEEDS_YOU.md`.
+
+Size 1 (a question, not a backtest or model): one short script with its data computes every number and runs once; run the checker only for backtests and multi-part analyses. The reply leads with the answer and the one or two numbers that decide it, then the caveats an expert would raise.
