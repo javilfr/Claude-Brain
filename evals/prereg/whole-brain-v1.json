@@ -1,0 +1,42 @@
+{
+  "change": "whole-brain-v1",
+  "hypothesis": "Attaching the whole brain (arm full: the brain checkout beside the project, Claude started in it so its CLAUDE.md, skills, agents and hooks load) makes Claude Code pass more of the 8 project-sized heldout-whole tasks than plain Claude Code (arm plain), at no more than 1.3x the median tokens. Secondary, same rule: arm core (only the brain's CLAUDE.md as the project's CLAUDE.md) against plain.",
+  "metric": "pass",
+  "direction": "up",
+  "tasks": [
+    "whole-backup-six",
+    "whole-continue-cards",
+    "whole-garden-guide",
+    "whole-habit-streaks",
+    "whole-invoice-bugs",
+    "whole-job-application",
+    "whole-sales-clean",
+    "whole-word-game"
+  ],
+  "min_pairs": 8,
+  "decision": {
+    "alpha": 0.05,
+    "ship_prob": 0.95,
+    "revert_prob": 0.8,
+    "cost_guard": 1.3
+  },
+  "decision_text": "revert if P(B worse) >= revert_prob; ship if exact sign test p <= alpha and P(B better) >= ship_prob and the guard holds (median tokens of B within 1.3x A); otherwise keep A; fewer than 8 paired tasks is always not proven",
+  "arms": {
+    "a": "plain",
+    "b": "full",
+    "secondary_b": "core"
+  },
+  "settings": {
+    "runner": "evals/run_whole.py",
+    "model": "sonnet",
+    "effort": "medium",
+    "max_turns": 80,
+    "timeout_min": 30,
+    "trials_per_cell": 3,
+    "permission_mode": "bypassPermissions",
+    "tokens": "input + output + cache reads + cache writes, summed over every model a trial used",
+    "infra_errors": "timeouts and CLI errors are re-run, never counted as failures"
+  },
+  "notes": "A task's score per arm is its pass fraction over trials. A different model, effort or task set is a new change id. The one-task sample in evals/runs/whole-sample.jsonl is a cost probe, not evidence.",
+  "created": "2026-12-05T01:02:51Z"
+}

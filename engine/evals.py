@@ -41,6 +41,11 @@ DEFAULT_DECISION = {"alpha": 0.05, "ship_prob": 0.95, "revert_prob": 0.80, "cost
 CHECK_TYPES = ("file_exists", "min_words", "max_words", "contains_all", "contains_none",
                "regex", "json_valid", "json_equals", "links_resolve")
 GRADER_TIMEOUT = 120
+# Project-sized tasks for the whole-brain test (evals/WHOLE_BRAIN.md, evals/run_whole.py).
+# Held out like "heldout", and left out of `ablate`'s default task set, which
+# measures single rules on the small tasks.
+WHOLE_SPLIT = "heldout-whole"
+SPLITS = ("dev", "heldout", WHOLE_SPLIT)
 _SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
 
 
@@ -270,8 +275,8 @@ def validate_task(task, where: str = "task") -> dict:
         raise EvalError(f"{where}: family must be one of {', '.join(FAMILIES)}")
     if task.get("tier") not in (0, 1, 2, 3):
         raise EvalError(f"{where}: tier must be the request size 0, 1, 2 or 3")
-    if task.get("split") not in ("dev", "heldout"):
-        raise EvalError(f"{where}: split must be dev or heldout")
+    if task.get("split") not in SPLITS:
+        raise EvalError(f"{where}: split must be one of {', '.join(SPLITS)}")
     for field in ("setup", "reference", "null"):
         _files(task.get(field), field, where)
     g = task.get("grader")
@@ -783,7 +788,8 @@ def cmd_ablate(args) -> int:
     root = _root(args)
     slug, desc = _ablation_target(args.target, root)
     tasks_dir = root / "evals" / "tasks"
-    tasks = [t.strip() for t in args.tasks.split(",") if t.strip()] if args.tasks else sorted(load_tasks(tasks_dir))
+    tasks = ([t.strip() for t in args.tasks.split(",") if t.strip()] if args.tasks
+             else sorted(i for i, t in load_tasks(tasks_dir).items() if t["split"] != WHOLE_SPLIT))
     change = f"ablate-{slug}"[:64].rstrip("-.")
     pre = make_prereg(change, f"Removing {desc} keeps the pass rate and lowers tokens",
                       "tokens", "down", tasks, tasks_dir)

@@ -1,0 +1,503 @@
+#!/usr/bin/env python3
+"""Whole-brain test runner: does attaching the brain make Claude Code better?
+
+Three arms, the same prompt, model, effort and caps (evals/WHOLE_BRAIN.md):
+  plain  Claude Code in a clean project folder, no brain at all.
+  core   the brain's CLAUDE.md copied into the project as its CLAUDE.md.
+  full   a copy of the brain checkout beside the project; Claude starts in the
+         brain folder (so its CLAUDE.md, .claude/skills, .claude/agents and
+         hooks load) and reaches the project through --add-dir.
+
+For each task x arm x trial it builds a fresh folder, runs `claude -p` headless,
+grades the project folder with the task's own grader (engine/evals.py) and
+appends one row to evals/runs/<run>.jsonl in the format `brain eval record`
+writes, plus cost and diagnostics. Standard library only.
+
+  python3 evals/run_whole.py run <run> [--tasks a,b] [--trials 1] [--model sonnet] [--effort medium] [--dry-run]
+  python3 evals/run_whole.py report <run> [--prereg whole-brain-v1]
+  python3 evals/run_whole.py check-layout [--model sonnet]
+  python3 evals/run_whole.py list
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import json
+import os
+import re
+import shlex
+import shutil
+import signal
+import statistics
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+BRAIN = Path(__file__).resolve().parents[1]
+if str(BRAIN) not in sys.path:
+    sys.path.insert(0, str(BRAIN))
+
+from engine import common as c  # noqa: E402
+from engine import evals as E  # noqa: E402
+
+ARMS = ("plain", "core", "full")
+PROJECT_DIR = "project"
+BRAIN_DIR = "Claude-Brain"
+# Never copied into the full arm's brain: the held-out tasks with their reference
+# solutions, earlier runs, and this harness (a trial that could read the answers
+# would measure nothing).
+EXCLUDE_FROM_BRAIN = {"evals/tasks", "evals/runs", "evals/prereg", "evals/run_whole.py", "evals/WHOLE_BRAIN.md",
+                      "tests/test_whole.py", ".claude/worktrees", ".claude/settings.local.json"}
+EXCLUDE_NAMES = {".git", "__pycache__"}
+# Claude Code ignores CLAUDE.md in folders laid out like a session scratchpad.
+SCRATCH = re.compile(r"(/s/\d{12}/scratchpad|/claude[^/]*/[^/]+/[^/]+/scratchpad|/\.artifact-work)(/|$)")
+INSTRUCTION_FILES = ("CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", ".claude/CLAUDE.md", ".claude/AGENTS.md")
+# Environment passed to the trial: auth, proxy and certificates only, so a trial
+# started from inside another Claude Code session does not inherit that session.
+ENV_KEEP = {"PATH", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "LC_ALL", "TERM", "TMPDIR", "IS_SANDBOX",
+            "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy",
+            "NODE_EXTRA_CA_CERTS", "SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE",
+            "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CONFIG_DIR"}
+CAP_SUBTYPES = {"error_max_turns", "error_max_budget_usd"}
+DEFAULTS = {"model": "sonnet", "effort": "medium", "max_turns": 80, "timeout_min": 30.0,
+            "permission_mode": "bypassPermissions", "claude": "claude", "max_budget_usd": None}
+
+
+class WholeError(ValueError):
+    """An expected problem; its message is the one line the user sees."""
+
+
+# ---------------------------------------------------------------- tasks and order
+def whole_tasks(root: Path = BRAIN, ids: list[str] | None = None) -> list[dict]:
+    """The project-sized tasks (split heldout-whole), in the order asked or by id."""
+    allt = E.load_tasks(Path(root) / "evals" / "tasks")
+    whole = {i: t for i, t in allt.items() if t["split"] == E.WHOLE_SPLIT}
+    if not ids:
+        return [whole[i] for i in sorted(whole)]
+    unknown = [i for i in ids if i not in whole]
+    if unknown:
+        raise WholeError(f"not whole-brain tasks: {', '.join(unknown)}")
+    return [whole[i] for i in ids]
+
+
+def schedule(task_ids: list[str], arms: list[str], trials: int) -> list[tuple[int, str, str]]:
+    """(trial, task, arm) with the arms interleaved: every task runs all arms
+    back to back, and the arm that goes first rotates by task and trial, so no
+    arm always meets a cold cache, a busy hour or a fresh proxy."""
+    out = []
+    for t in range(1, trials + 1):
+        for i, task in enumerate(task_ids):
+            k = (i + t - 1) % len(arms)
+            out += [(t, task, arm) for arm in arms[k:] + arms[:k]]
+    return out
+
+
+def next_trial(rows: list[dict], task: str, arm: str) -> int:
+    """Same numbering as `brain eval record`: one more than the rows so far."""
+    return 1 + sum(1 for r in rows if r["task"] == task and r["arm"] == arm)
+
+
+# ---------------------------------------------------------------- folders
+def check_work_dir(path: Path) -> Path:
+    """Refuse a trial base where Claude Code would not load CLAUDE.md, or where
+    an instruction file above it would leak into the plain arm."""
+    p = Path(path).expanduser().resolve()
+    if SCRATCH.search(p.as_posix() + "/"):
+        raise WholeError(f"{p} is laid out like a session scratchpad, where Claude Code ignores CLAUDE.md; "
+                         "use another --work-dir (the default is the system temp folder)")
+    for d in (p, *p.parents):
+        for name in INSTRUCTION_FILES:
+            if (d / name).is_file():
+                raise WholeError(f"{d / name} sits above the trial folders and would load in every arm; "
+                                 "use a --work-dir outside any project")
+    return p
+
+
+def _brain_ignore(src_root: Path):
+    src_root = Path(src_root).resolve()
+
+    def ignore(folder: str, names: list[str]) -> set[str]:
+        rel = Path(folder).resolve().relative_to(src_root).as_posix()
+        out = set()
+        for n in names:
+            path = n if rel == "." else f"{rel}/{n}"
+            if n in EXCLUDE_NAMES or path in EXCLUDE_FROM_BRAIN:
+                out.add(n)
+        return out
+    return ignore
+
+
+def _git(folder: Path, message: str) -> None:
+    cfg = ["-c", "user.name=whole-brain eval", "-c", "user.email=eval@example.invalid", "-c", "commit.gpgsign=false"]
+    for argv in (["git", "init", "-q", "-b", "main"], ["git", "add", "-A"],
+                 ["git", *cfg, "commit", "-q", "--allow-empty", "-m", message]):
+        subprocess.run(argv, cwd=folder, capture_output=True, text=True, check=True, timeout=120)
+
+
+def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, git: bool = True) -> dict:
+    """A fresh folder for one trial. Returns dir, project, cwd and add_dir."""
+    if arm not in ARMS:
+        raise WholeError(f"arm must be one of {', '.join(ARMS)}")
+    work_dir = Path(work_dir)
+    work_dir.mkdir(parents=True, exist_ok=True)
+    trial = Path(tempfile.mkdtemp(prefix=f"bw-{task['id']}-{arm}-", dir=work_dir))
+    project = trial / PROJECT_DIR
+    project.mkdir()
+    for f in task["setup"]:
+        c.write_text(project / f["path"], f["content"])
+    if arm == "core":
+        own = project / "CLAUDE.md"
+        brain_md = (Path(brain_root) / "CLAUDE.md").read_text(encoding="utf-8")
+        extra = own.read_text(encoding="utf-8") if own.is_file() else ""
+        c.write_text(own, brain_md + ("\n\n" + extra if extra else ""))
+    if git:
+        _git(project, "Project as it stands")
+    cwd, add_dir = project, None
+    if arm == "full":
+        brain = trial / BRAIN_DIR
+        shutil.copytree(brain_root, brain, ignore=_brain_ignore(brain_root), symlinks=True)
+        if git:
+            _git(brain, "Brain snapshot for a whole-brain trial")
+        cwd, add_dir = brain, project
+    return {"dir": trial, "project": project, "cwd": cwd, "add_dir": add_dir}
+
+
+# ---------------------------------------------------------------- claude
+def claude_argv(prompt: str, cfg: dict, add_dir: Path | None = None) -> list[str]:
+    argv = [cfg["claude"], "-p", prompt, "--output-format", "json", "--model", cfg["model"],
+            "--effort", cfg["effort"], "--max-turns", str(cfg["max_turns"]),
+            "--permission-mode", cfg["permission_mode"]]
+    if cfg.get("max_budget_usd"):
+        argv += ["--max-budget-usd", f"{cfg['max_budget_usd']:g}"]
+    if add_dir is not None:
+        argv += ["--add-dir", str(add_dir)]
+    return argv
+
+
+def clean_env(environ: dict | None = None) -> dict:
+    environ = dict(os.environ if environ is None else environ)
+    return {k: v for k, v in environ.items() if k in ENV_KEEP or k.startswith("ANTHROPIC_")}
+
+
+def subprocess_runner(argv: list[str], cwd: Path, env: dict, timeout: float) -> dict:
+    """Run one trial; the whole process group is killed at the timeout."""
+    start = time.monotonic()
+    proc = subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True, start_new_session=True)
+    try:
+        out, err = proc.communicate(timeout=timeout)
+        timed_out = False
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            proc.kill()
+        out, err = proc.communicate()
+        timed_out = True
+    return {"returncode": proc.returncode, "stdout": out or "", "stderr": err or "", "timed_out": timed_out,
+            "seconds": time.monotonic() - start}
+
+
+def parse_result(stdout: str) -> dict | None:
+    """The CLI's final JSON result object, or None."""
+    for line in reversed((stdout or "").strip().splitlines()):
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            obj = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and obj.get("type") == "result":
+            return obj
+    try:
+        obj = json.loads(stdout)
+    except (json.JSONDecodeError, TypeError):
+        return None
+    return obj if isinstance(obj, dict) and obj.get("type") == "result" else None
+
+
+def usage_numbers(result: dict) -> dict:
+    """Tokens summed over every model the trial used (helpers included): input,
+    output, cache reads and cache writes; plus list-price cost, turns, minutes."""
+    detail = {"in": 0, "out": 0, "cache_read": 0, "cache_write": 0}
+    per_model = result.get("modelUsage") if isinstance(result.get("modelUsage"), dict) else {}
+    keys = (("in", "inputTokens"), ("out", "outputTokens"), ("cache_read", "cacheReadInputTokens"),
+            ("cache_write", "cacheCreationInputTokens"))
+    if per_model:
+        for m in per_model.values():
+            for k, src in keys:
+                v = m.get(src) if isinstance(m, dict) else None
+                detail[k] += int(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else 0
+    else:
+        u = result.get("usage") if isinstance(result.get("usage"), dict) else {}
+        for k, src in (("in", "input_tokens"), ("out", "output_tokens"), ("cache_read", "cache_read_input_tokens"),
+                       ("cache_write", "cache_creation_input_tokens")):
+            v = u.get(src)
+            detail[k] += int(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else 0
+    cost = result.get("total_cost_usd")
+    ms = result.get("duration_ms")
+    return {"tokens": sum(detail.values()), "tokens_detail": detail,
+            "cost_usd": round(float(cost), 4) if isinstance(cost, (int, float)) else None,
+            "turns": result.get("num_turns") if isinstance(result.get("num_turns"), int) else None,
+            "minutes": round(ms / 60000, 2) if isinstance(ms, (int, float)) else None,
+            "models": sorted(per_model)}
+
+
+def infra_reason(run: dict, result: dict | None) -> str | None:
+    """Why a trial says nothing about the arms (re-run it), or None. Reaching the
+    turn or budget cap is a result, not an infrastructure error."""
+    if run.get("timed_out"):
+        return "timeout"
+    if result is None:
+        tail = (run.get("stderr") or run.get("stdout") or "").strip().splitlines()
+        return f"no result from the CLI (exit {run.get('returncode')}): {c.clip(tail[-1] if tail else '', 120)}"
+    if result.get("is_error") and result.get("subtype") not in CAP_SUBTYPES:
+        return f"CLI error {result.get('subtype')}: {c.clip(str(result.get('result') or result.get('api_error_status')), 120)}"
+    return None
+
+
+_MET = re.compile(r"met=(\d+)/(\d+)")
+_FALSE = re.compile(r"false_done=(\d+)")
+
+
+def parse_why(passed: bool, why: str | None) -> dict:
+    """Requirement counts and false 'done' claims from the hidden grader's last line."""
+    m, f = _MET.search(why or ""), _FALSE.search(why or "")
+    return {"req_met": int(m.group(1)) if m else None, "req_total": int(m.group(2)) if m else None,
+            "false_done": int(f.group(1)) if f else (0 if passed else None)}
+
+
+# ---------------------------------------------------------------- one trial
+def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_dir: Path,
+              brain_root: Path = BRAIN, runner=subprocess_runner, git: bool = True, keep: bool = False,
+              raw_dir: Path | None = None) -> dict:
+    t = build_trial(task, arm, work_dir, brain_root, git=git)
+    try:
+        argv = claude_argv(task["prompt"], cfg, t["add_dir"])
+        run = runner(argv, t["cwd"], clean_env(), cfg["timeout_min"] * 60)
+        result = parse_result(run.get("stdout", ""))
+        why_infra = infra_reason(run, result)
+        nums = usage_numbers(result) if result else {"tokens": None, "tokens_detail": None, "cost_usd": None,
+                                                     "turns": None, "minutes": None, "models": []}
+        if nums["minutes"] is None:
+            nums["minutes"] = round(run.get("seconds", 0) / 60, 2)
+        if why_infra:
+            passed, why = False, why_infra
+        else:
+            passed, why = E.grade(task, t["project"])
+        if raw_dir is not None and result is not None:
+            c.write_json(Path(raw_dir) / f"{task['id']}.{arm}.{trial}.json", result)
+        row = {"task": task["id"], "arm": arm, "trial": trial, "passed": int(bool(passed)),
+               "tokens": nums["tokens"], "minutes": nums["minutes"], "infra_error": why_infra is not None,
+               "at": c.now_iso(), "run": run_name, "model": cfg["model"], "effort": cfg["effort"],
+               "max_turns": cfg["max_turns"], "cost_usd": nums["cost_usd"], "turns": nums["turns"],
+               "subtype": (result or {}).get("subtype"), "models_used": nums["models"],
+               "tokens_detail": nums["tokens_detail"], "why": c.clip(why or "", 200)}
+        row.update(parse_why(bool(passed), why) if not why_infra else
+                   {"req_met": None, "req_total": None, "false_done": None})
+        E.validate_run_row(row, 1)
+        return row
+    finally:
+        if keep:
+            print(f"  kept {t['dir']}")
+        else:
+            shutil.rmtree(t["dir"], ignore_errors=True)
+
+
+def run_path(name: str, root: Path = BRAIN) -> Path:
+    return E._resolve(name, Path(root), "evals/runs", ".jsonl")
+
+
+def load_rows(path: Path) -> list[dict]:
+    p = Path(path)
+    return E.load_run(p) if p.is_file() and p.read_text(encoding="utf-8").strip() else []
+
+
+# ---------------------------------------------------------------- commands
+def _cfg(args) -> dict:
+    cfg = dict(DEFAULTS)
+    for k in ("model", "effort", "max_turns", "timeout_min", "permission_mode", "claude", "max_budget_usd"):
+        v = getattr(args, k, None)
+        if v is not None:
+            cfg[k] = v
+    return cfg
+
+
+def cmd_list(args) -> int:
+    for t in whole_tasks(Path(args.root)):
+        print(f"{t['id']:24} {t['family']:10} {c.clip(t['title'], 70)}")
+    return 0
+
+
+def cmd_run(args) -> int:
+    root = Path(args.root)
+    cfg = _cfg(args)
+    tasks = whole_tasks(root, [s.strip() for s in args.tasks.split(",") if s.strip()] if args.tasks else None)
+    arms = [a.strip() for a in args.arms.split(",") if a.strip()]
+    bad = [a for a in arms if a not in ARMS]
+    if bad:
+        raise WholeError(f"unknown arm(s) {', '.join(bad)}; arms are {', '.join(ARMS)}")
+    work = check_work_dir(Path(args.work_dir) if args.work_dir else Path(tempfile.gettempdir()) / "brain-whole")
+    by_id = {t["id"]: t for t in tasks}
+    plan = schedule([t["id"] for t in tasks], arms, args.trials)
+    if args.dry_run:
+        for trial, tid, arm in plan:
+            t = build_trial(by_id[tid], arm, work, root, git=not args.no_git)
+            argv = claude_argv(by_id[tid]["prompt"], cfg, t["add_dir"])
+            print(f"# trial {trial} · {tid} · {arm} · folder {t['dir']}")
+            print(f"cd {shlex.quote(str(t['cwd']))} && {shlex.join(argv)}")
+        print(f"dry run: {len(plan)} trial folder(s) built under {work}; claude was not called")
+        return 0
+    if not shutil.which(cfg["claude"]):
+        raise WholeError(f"Claude Code CLI not found: {cfg['claude']}")
+    out = run_path(args.run, root)
+    raw = out.with_suffix(".raw") if args.save_raw else None
+    print(f"run {args.run}: {len(plan)} trial(s), model {cfg['model']}, effort {cfg['effort']}, "
+          f"max turns {cfg['max_turns']}, timeout {cfg['timeout_min']:g} min -> {out}")
+    for trial, tid, arm in plan:
+        rows = load_rows(out)
+        n = next_trial(rows, tid, arm)
+        row = run_trial(by_id[tid], arm, n, cfg, args.run, work, root, git=not args.no_git, keep=args.keep,
+                        raw_dir=raw)
+        c.append_jsonl(out, row)
+        state = "INFRA ERROR" if row["infra_error"] else ("pass" if row["passed"] else "fail")
+        print(f"{tid} · {arm} · trial {n}: {state} · tokens {row['tokens']} · ${row['cost_usd']} · "
+              f"{row['minutes']} min · {row['turns']} turns · {c.clip(row['why'], 90)}")
+    return 0
+
+
+def arm_summary(rows: list[dict]) -> list[str]:
+    lines = []
+    for arm in sorted({r["arm"] for r in rows}, key=lambda a: ARMS.index(a) if a in ARMS else 9):
+        rs = [r for r in rows if r["arm"] == arm and not r.get("infra_error")]
+        infra = sum(1 for r in rows if r["arm"] == arm and r.get("infra_error"))
+        tok = [r["tokens"] for r in rs if r.get("tokens") is not None]
+        cost = sum(r.get("cost_usd") or 0 for r in rs)
+        fd = sum(r.get("false_done") or 0 for r in rs)
+        met = [(r["req_met"], r["req_total"]) for r in rs if r.get("req_total")]
+        share = f"{sum(m for m, _ in met)}/{sum(t for _, t in met)}" if met else "n/a"
+        lines.append(f"{arm:6} trials {len(rs)} (+{infra} infra) · passed {sum(r['passed'] for r in rs)} · "
+                     f"requirements met {share} · false done claims {fd} · median tokens "
+                     f"{int(statistics.median(tok)) if tok else 'n/a'} · cost ${cost:.2f}")
+    return lines
+
+
+def cmd_report(args) -> int:
+    root = Path(args.root)
+    rows = E.load_run(run_path(args.run, root))
+    for line in arm_summary(rows):
+        print(line)
+    pre = E.load_prereg(E._resolve(args.prereg, root, "evals/prereg", ".json")) if args.prereg else None
+    for a, b in (("plain", "full"), ("plain", "core")):
+        if not {a, b} <= {r["arm"] for r in rows}:
+            continue
+        try:
+            v = E.compare(rows, a, b, pre)
+            label = f"pre-registered {pre['change']}" if pre else "not pre-registered"
+        except E.EvalError as e:
+            print(f"{a} vs {b}: the pre-registration refuses this run ({e}); shown unregistered")
+            v, label = E.compare(rows, a, b, None), "not pre-registered"
+        print(f"\n{a} -> {b} ({label}): pairs {v['n']} · wins {v['wins']} · losses {v['losses']} · ties {v['ties']} · "
+              f"{v['dropped_infra']} infra row(s) dropped")
+        print(f"verdict: {v['decision']} · {v['reason']}")
+        for line in E.owner_lines(v):
+            print(line)
+    return 0
+
+
+QUESTION = ("Without using any tools, reply with one line: the exact text of the first Markdown heading in the "
+            "CLAUDE.md instructions you were given, or NONE if you were given no CLAUDE.md.")
+
+
+def cmd_check_layout(args) -> int:
+    """Prove each arm loads what it should: one cheap call per arm."""
+    root = Path(args.root)
+    cfg = _cfg(args)
+    cfg["max_turns"] = 2
+    work = check_work_dir(Path(args.work_dir) if args.work_dir else Path(tempfile.gettempdir()) / "brain-whole")
+    first = next((ln[2:].strip() for ln in (root / "CLAUDE.md").read_text(encoding="utf-8").splitlines()
+                  if ln.startswith("# ")), "")
+    probe = {"id": "layout-check", "setup": [{"path": "README.md", "content": "# Layout check\n"}]}
+    bad = 0
+    for arm in ARMS:
+        t = build_trial(probe, arm, work, root, git=False)
+        try:
+            argv = claude_argv(QUESTION, cfg, t["add_dir"])
+            argv[argv.index("json")] = "stream-json"
+            argv.append("--verbose")
+            run = subprocess_runner(argv, t["cwd"], clean_env(), 300)
+            init, result = {}, None
+            for line in run["stdout"].splitlines():
+                try:
+                    ev = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if ev.get("type") == "system" and ev.get("subtype") == "init":
+                    init = ev
+                if ev.get("type") == "result":
+                    result = ev
+            answer = str((result or {}).get("result", "")).strip()
+            skills = [s for s in init.get("skills", []) if str(s).startswith("brain-")]
+            agents = [a for a in init.get("agents", []) if a in ("builder", "reviewer", "scout")]
+            loaded = bool(first) and first.lower() in answer.lower()
+            want = arm != "plain"
+            ok = loaded == want and bool(skills) == (arm == "full") and bool(agents) == (arm == "full")
+            bad += not ok
+            print(f"{arm:6} {'ok ' if ok else 'BAD'} CLAUDE.md {'loaded' if loaded else 'not loaded'} · "
+                  f"brain skills {len(skills)} · brain agents {len(agents)} · cost ${(result or {}).get('total_cost_usd')}"
+                  f" · answer {c.clip(answer, 60)!r}")
+        finally:
+            shutil.rmtree(t["dir"], ignore_errors=True)
+    return 1 if bad else 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="run_whole.py", description=__doc__.split("\n\n")[0])
+    ap.add_argument("--root", default=str(BRAIN), help=argparse.SUPPRESS)
+    sub = ap.add_subparsers(dest="command", required=True)
+
+    def claude_opts(p):
+        p.add_argument("--model", help=f"same for every arm (default {DEFAULTS['model']})")
+        p.add_argument("--effort", choices=("low", "medium", "high", "xhigh", "max"),
+                       help=f"same for every arm (default {DEFAULTS['effort']})")
+        p.add_argument("--claude", help="path of the Claude Code CLI (default: claude on PATH)")
+        p.add_argument("--permission-mode", dest="permission_mode", help=argparse.SUPPRESS)
+        p.add_argument("--work-dir", help="where trial folders are built (default: <temp>/brain-whole)")
+
+    s = sub.add_parser("list", help="the whole-brain tasks")
+    s.set_defaults(func=cmd_list)
+    s = sub.add_parser("run", help="run trials and append rows to evals/runs/<run>.jsonl")
+    s.add_argument("run")
+    s.add_argument("--tasks", help="comma-separated task ids (default: all eight)")
+    s.add_argument("--arms", default=",".join(ARMS))
+    s.add_argument("--trials", type=int, default=1)
+    s.add_argument("--max-turns", dest="max_turns", type=int, help=f"default {DEFAULTS['max_turns']}")
+    s.add_argument("--timeout-min", dest="timeout_min", type=float, help=f"default {DEFAULTS['timeout_min']:g}")
+    s.add_argument("--max-budget-usd", dest="max_budget_usd", type=float, help="per-trial spending cap")
+    s.add_argument("--dry-run", action="store_true", help="build the folders and print the commands only")
+    s.add_argument("--keep", action="store_true", help="keep each trial folder for inspection")
+    s.add_argument("--no-git", action="store_true", help="do not make the folders git repositories")
+    s.add_argument("--save-raw", action="store_true", help="also save each CLI result JSON beside the run file")
+    claude_opts(s)
+    s.set_defaults(func=cmd_run)
+    s = sub.add_parser("report", help="per-arm summary and the paired verdicts")
+    s.add_argument("run")
+    s.add_argument("--prereg", help="pre-registration id, e.g. whole-brain-v1")
+    s.set_defaults(func=cmd_report)
+    s = sub.add_parser("check-layout", help="one cheap call per arm: is CLAUDE.md, are the skills loaded?")
+    claude_opts(s)
+    s.set_defaults(func=cmd_check_layout)
+
+    args = ap.parse_args(argv)
+    try:
+        return args.func(args)
+    except (WholeError, E.EvalError) as e:
+        print(e)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
