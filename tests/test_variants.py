@@ -162,8 +162,13 @@ class Candidate4(Candidate2r):
     def test_only_intended_files_differ_from_candidate2r(self):
         base = VAR / "candidate2r"
         for f in base.rglob("*"):
-            if f.is_file() and f.name not in ("CLAUDE.md",) and "brain-project" not in str(f):
+            if f.is_file() and f.name not in ("CLAUDE.md", "save_request.py") and "brain-project" not in str(f):
                 self.assertEqual(f.read_bytes(), (self.dir / f.relative_to(base)).read_bytes(), f)
+
+    def test_uses_the_brains_secret_stripping_request_hook(self):
+        # e27: candidate2r's old copy wrote the pasted key into .brain/REQUESTS.md (ovf-secret R1)
+        self.assertFalse((self.dir / ".claude/hooks/save_request.py").exists())
+        self.assertIn("secrets stripped", (VAR.parent.parent / ".claude/hooks/save_request.py").read_text())
 
     def test_nohooks_twin(self):
         nh = VAR / "candidate4-nohooks"
