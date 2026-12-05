@@ -20,7 +20,7 @@ BRAIN = Path(__file__).resolve().parents[1]
 SRC = BRAIN / "evals" / "graders" / "ovu"
 TASKS = {t["id"]: t for t in E.load_tasks(BRAIN / "evals" / "tasks").values() if t["id"].startswith("ovu-")}
 EXPECTED = ["ovu-addtests", "ovu-ci", "ovu-codeq", "ovu-dash", "ovu-email-es", "ovu-fin-backtest",
-            "ovu-fin-macro", "ovu-fin-portfolio", "ovu-memo", "ovu-perf", "ovu-refactor", "ovu-sql"]
+            "ovu-fin-macro", "ovu-fin-portfolio", "ovu-fin-sell", "ovu-memo", "ovu-perf", "ovu-refactor", "ovu-sql"]
 _ENV = {**os.environ, "NODE_PATH": os.environ.get("NODE_PATH", "/usr/local/lib/node_modules_global")}
 HAVE_BROWSER = bool(shutil.which("node")) and subprocess.run(
     ["node", "-e", "require('playwright')"], capture_output=True, env=_ENV).returncode == 0
@@ -50,7 +50,7 @@ def grade_with(task, files: dict):
 
 
 class Shipped(unittest.TestCase):
-    def test_twelve_tasks_in_the_overnight_split(self):
+    def test_thirteen_tasks_in_the_overnight_split(self):
         self.assertEqual(sorted(TASKS), EXPECTED)
         self.assertEqual({t["split"] for t in TASKS.values()}, {"overnight"})
         self.assertTrue(all(t["tier"] in (1, 2) for t in TASKS.values()))
