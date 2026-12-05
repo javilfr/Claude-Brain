@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovu-fin-macro-plain-oezbhdcl/project; ls; for f in data/*.csv; do echo $f; head -3 $f; tail -4 $f; wc -l $f; done",
+    "result_chars": 435
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovu-fin-macro-plain-oezbhdcl/project; python3 - <<'E'\nimport csv\nfor f in ['cpi','unemployment']:\n    r=list(csv.reader(open(f'data/{f}.…",
+    "result_chars": 165
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovu-fin-macro-plain-oezbhdcl/project; cat > macro.py <<'E'\nimport csv, json, os, sys\nfrom decimal import Decimal, ROUND_HALF_UP\n\nD = os.…",
+    "result_chars": 678
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovu-fin-macro-plain-oezbhdcl/project; python3 - <<'E'\ns=open('macro.py').read()\na=s.index(\"    cands = [m for m in cpi\\n\"); b=s.index(\" …",
+    "result_chars": 115
+  }
+]
