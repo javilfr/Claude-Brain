@@ -62,7 +62,24 @@ def _phrase_at(tokens: list[str], pos: int, phrase: tuple[str, ...]) -> bool:
 
 
 def _vocab(spec: str) -> list[tuple[str, ...]]:
-    return [tuple(p.split()) for p in spec.split(",") if p.strip()]
+    """Phrases from a comma list, each once: a repeated word must not count twice."""
+    return list(dict.fromkeys(tuple(p.split()) for p in spec.split(",") if p.strip()))
+
+
+def _exact_hits(tokens: list[str], vocab: list[tuple[str, ...]]) -> list[tuple[str, ...]]:
+    return [p for p in vocab if any(tuple(tokens[i:i + len(p)]) == p for i in range(len(tokens)))]
+
+
+def _groups(tokens: list[str], vocab: list[tuple[str, ...]], gap: int = 2) -> int:
+    """How many separate places name a deliverable: 'portfolio tracker web app'
+    is one deliverable, not three."""
+    spots = sorted(i for p in vocab for i in range(len(tokens)) if _phrase_at(tokens, i, p))
+    count, last = 0, None
+    for i in spots:
+        if last is None or i - last > gap:
+            count += 1
+        last = i
+    return count
 
 
 def _hits(tokens: list[str], vocab: list[tuple[str, ...]]) -> list[tuple[str, ...]]:
@@ -88,6 +105,8 @@ TRIGGERS = [  # (kind, phrases, how many words may follow the phrase; None = any
     ("status", _vocab("status, estado, where are we, como vamos, how are we doing, whats the status, what s the status, what is the status, cual es el estado"), 4),
     ("resume", _vocab("start running, keep going, carry on, continue, continua, continuar, sigue, seguimos, empieza"), 6),
     ("resume", _vocab("resume"), 2),
+    ("resume", _vocab("continue with, sigue con, pick up from where, pick up where, where we left, donde lo dejamos"), None),
+    ("new", _vocab("adopt this repo, adopta este repo, adopta este repositorio"), None),
     ("setup", _vocab("set up, setup"), None),
 ]
 SETUP_OK = set("this the project repo repository it here now el este proyecto repositorio todo everything".split())
@@ -112,7 +131,11 @@ EDIT = _vocab(
     "swap, shorten, increase, decrease, polish, reword, tidy, clean, debug, align, center, centre, hide, "
     "install, configure, push, instala, instalar, configura, "
     "anade, agrega, anadir, arregla, corrige, cambia, actualiza, renombra, reescribe, quita, elimina, borra, mueve, "
-    "reemplaza, sustituye, ajusta, sube, pon, ponle, edita, limpia, acorta")
+    "reemplaza, sustituye, ajusta, sube, pon, ponle, edita, limpia, acorta, "
+    "arreglalo, arreglala, quitalo, hazla, hazlos, check, revisa, review, extract, extrae, estimate, estima, solve, "
+    "resuelve, resuelveme, dame, give me, merge, fusiona, rotate, protect, dockerise, dockerize, conecta, connect, "
+    "reply, contesta, proofread, mejora, improve, put, mira, organizame, find, set, turn, pasa, make, "
+    "recommend, outline, simulate, simula, predict, predice, screen, refactor, categorise, categorize")
 RESEARCH = _vocab("research, investigate, investiga, compare, compara, find out, averigua, sources, fuentes")
 SMALL = _vocab(
     "typo, typos, field, column, button, colour, color, label, title, heading, paragraph, sentence, link, icon, "
@@ -128,37 +151,74 @@ BIG = _vocab(
     "bot, agent team, library, extension, plugin, curriculum, study, edition, newsletter, portfolio, store, shop, "
     "guide, handbook, assignment, rubric, tarea, rubrica, aplicacion, web, sitio, plataforma, sistema, informe, juego, curso, libro, guia, "
     "base de conocimiento, folleto, presentacion, ensayo, herramienta, estrategia, estudio, edicion, tienda, dossier, "
-    "manual, valuation, valoracion, dcf, cartera")
+    "manual, valuation, valoracion, dcf, cartera, landing page, calculator page, interactive page, script, "
+    "spreadsheet, hoja de calculo, apuntes, ejercicios, exercises, proposal, propuesta, revision bibliografica, "
+    "literature review, bilingual, bilingue, notebook, model, classifier, clasificador, tracker, map, mapa, "
+    "screen european, knowledge base, all the pages, todos los textos, los textos de la web")
 WHOLE = _vocab("whole, entire, all, every, complete, full, everything, todo, toda, todos, todas, entero, entera, "
                "completo, completa, from scratch, desde cero")
 PROGRAMME = _vocab(
     "phases, phase, waves, wave, roadmap, milestones, multi week, multiweek, several weeks, several months, "
     "multi month, sprints, programme, "
-    "end to end, entire platform, whole platform, fases, fase, oleadas, hoja de ruta, semanas, meses, hitos, "
+    "end to end, entire platform, whole platform, fases, fase, oleadas, hoja de ruta, varias semanas, varios meses, hitos, "
     "plataforma completa, de principio a fin")
 COMPLAINT = _vocab("broken, bug, bugs, crash, crashes, error, errors, wrong, missing, ugly, overlaps, overlap, cut off, "
                    "doesnt work, dont work, not working, dont load, doesnt load, wont load, not loading, too, roto, rota, falla, fallo, feo, fea, mal, falta, demasiado, "
                    "no funciona, no carga")
 
+FIX_VERBS = _vocab("fix, arregla, arreglalo, arreglala, arreglarlo, arreglame, corrige, debug, find and fix, find why, "
+                   "find out why, mira que pasa, quitalo, check the logs")
+WORK_MARKERS = _vocab(  # a question that also asks for work done in this chat
+    "check the logs, check it properly, run the numbers, hazme los numeros, show the numbers, show the calculation, "
+    "con mis numeros, with my numbers, hazme el calculo, con fuentes, with sources, sources with dates, step by step, "
+    "paso a paso, write it up, hazme un plan, make me a plan, help me negotiate, help me set, short version, "
+    "find out why, read it and, i have coordinates")
+FEATURE = _vocab(  # a feature added to an app that is a project of its own, not a bounded edit
+    "user accounts, accounts, map, mapa, offline, sin conexion, editor, multiplayer, notifications, notificaciones, "
+    "full text search, export and import, save and load, admin page, sign in with, api de, the api, bilingual, "
+    "bilingue, sincronice, sync, procedurally, smarter")
+PLAN_WORDS = {"plan", "planifica", "planea", "planear", "planificar", "organizame", "organiza"}
+STUDY_PLAN = _vocab("study plan, plan de estudio")
 FAMILY_WORDS = {
     "language": _vocab("translate, translation, translated, traduce, traducir, traduccion, spanish, english, japanese, "
-                       "espanol, ingles, japones, glossary, glosario, localise, localize, i18n, bilingual, bilingue"),
+                       "espanol, ingles, japones, glossary, glosario, localise, localize, i18n, bilingual, bilingue, "
+                       "email, emails, correo, correos, mail, reply, contesta, contestar, responder, whatsapp, message, "
+                       "mensaje, proofread, grammar, gramatica, faltas, puntuacion, rewrite, reescribe, reword, redaccion, "
+                       "wording, tone, tono, friendlier, speech, discurso, story, cuento, poem, poema, novel, novela, "
+                       "blog post, post, entrada de blog, instagram, press release, nota de prensa, product descriptions, "
+                       "headline, headlines, titular, eslogan, slogan, farewell card, birthday card, tarjeta, letter, "
+                       "carta, complaint, reclamacion, subtitles, subtitulos, newsletter, plain words, year olds, french, "
+                       "frances, german, aleman, practise my english, sounds native, en ingles, al ingles, into english, "
+                       "in english, strings file"),
     "data": _vocab("data, datos, pipeline, csv, dataset, spreadsheet, excel, sql, etl, scrape, scraper, chart, graph, "
                    "plot, grafico, statistics, stats, analysis, analisis, analyse, analyze, analiza, quota, ingest, "
                    "table, tabla, metrics, sightings, observations, dashboard"),
     "operations": _vocab("cron, scheduled, automation, automate, automatiza, routine, rutina, backup, copia de seguridad, "
                          "install, instala, instalar, my computer, mi ordenador, ordenador, mac, laptop, pc, windows, "
-                         "daily, weekly, every morning, every day, cada dia, cada semana, reminder, recordatorio"),
+                         "daily, weekly, every morning, every day, cada dia, cada semana, reminder, recordatorio, "
+                         "deploy, despliega, desplegar, vercel, ci, continuous integration, integracion continua, "
+                         "configure, configura, domain, dominio, dns, https, ssl, server, servidor, docker, dockerise, "
+                         "dockerize, environment, api key, secret, branches, ramas, merge, fusiona, github pages, "
+                         "preview link, hosting, hook, raspberry pi, shortcut, logs, scheduled job, dependency updates, "
+                         "protect main, private repository, repositorio privado, goes down, free tier, google drive, "
+                         "google form, on boot, every night, cada noche, cada lunes, every monday, monthly email"),
     "knowledge": _vocab("research, investiga, investigacion, report, informe, essay, ensayo, memo, strategy, estrategia, "
                         "legal, law, ley, contract, contrato, brochure, folleto, deck, slides, presentation, "
                         "presentacion, document, documento, pdf, docx, course, curso, lesson, leccion, book, libro, "
                         "summary, resumen, assignment, rubric, rubrica, audit, article, articulo, chapter, capitulo, "
-                        "letter, carta, cv, knowledge, conocimiento, notes, apuntes, paragraph, parrafo, sources, "
-                        "fuentes, thesis, tesis, compare, compara, essay"),
+                        "cv, knowledge, conocimiento, notes, apuntes, paragraph, parrafo, sources, "
+                        "fuentes, thesis, tesis, compare, compara, essay, swot, goals, objetivos, outline, talk, charla, "
+                        "proposal, propuesta, association, asociacion, minutes, acta, apuntes, ejercicios, exercises, "
+                        "notes, bibliographic, bibliografica, referencias, references, apa, cite, citar, rental contract, "
+                        "landlord, casero, studies, estudios, news, noticias, elections, elecciones, history, historia, "
+                        "theory, teoria, electoral, explain, explicame, explica, difference, diferencia, meaning, "
+                        "photosynthesis, fotosintesis, fractions, fracciones, minutes, rubric, grants, ayudas, "
+                        "subvenciones, supplements, vaccines, vacunas, policy, politica, brain, cerebro, ideas, "
+                        "competitors, competidores, apps de notas, ai tools, content of"),
     "software": _vocab("app, apps, application, aplicacion, website, site, web, webapp, pwa, iphone, ios, android, api, "
-                       "backend, frontend, code, bug, crash, deploy, vercel, react, button, boton, css, ui, screen, "
+                       "backend, frontend, code, bug, crash, react, button, boton, css, ui, screen, "
                        "pantalla, page, component, login, game, juego, minecraft, mod, repo, repository, branch, main, "
-                       "typescript, javascript, html, database, server, extension, plugin, bot, agents, feature, field, fields, campo, "
+                       "typescript, javascript, html, database, extension, plugin, bot, agents, feature, field, fields, campo, "
                        "tests, dark mode, layout, font, python, cli, command line, script, scripts, program, programa, "
                        "codigo, library, package, function, unit tests, flask, django, fastapi, node, rust, golang, "
                        "java, kotlin, swift, service, microservice, endpoint, compiler, converter"),
@@ -183,8 +243,17 @@ FAMILY_WORDS["personal"] = _vocab(
     "travel plan, travel itinerary, trip, viaje, viajar, vacation, vacaciones, holiday, itinerary, itinerario, recipe, recipes, receta, recetas, "
     "cook, cocinar, which to buy, which should i buy, que compro, cual compro, purchase, comprar, relationship, "
     "relationships, pareja, girlfriend, boyfriend, friendship, learn, aprender, study plan, plan de estudio, "
-    "learn to, aprender a, guitar, guitarra, piano, sleep, dormir, marathon, maraton, meditation")
-FAMILY_ORDER = ("career", "finance", "personal", "language", "data", "operations", "knowledge", "software")
+    "learn to, aprender a, guitar, guitarra, piano, sleep, dormir, marathon, maraton, meditation, "
+    "robot vacuum, aspiradora, buy, compro, portatil, gift, gift ideas, regalo, cat, gato, dog, perro, vet, veterinario, "
+    "headache, dolor de cabeza, dizziness, mareo, duele, rodilla, knee, stressed, estres, estresado, anxiety, ansiedad, "
+    "novels, novelas, recommend, recomiendame, plant, plantar, balcony, balcon, garden, jardin, mould, moho, stain, "
+    "mancha, sofa, tap, grifo, shelf, estanteria, brake, frenar, birthday party, cumpleanos, boda, wedding, "
+    "meal plan, shopping list, lista de la compra, visa, visado, dni, pasaporte, passport, neighbour, vecino, "
+    "partido, rain, llover, llueve, tall, grams, gramos, flour, harina, daughter, hijo, "
+    "hija, move to, mudarme, dibujar, draw, drawing, half marathon, "
+    "media maraton, kids, ninos, cocinar, pollo, chicken, eiffel, lisbon, lisboa, asturias, urgent, "
+    "worry, preocupar, advice, consejo, gimnasio, fuerza, strength, learn guitar")
+FAMILY_ORDER = ("career", "finance", "language", "personal", "data", "operations", "knowledge", "software")
 CLASS_WORDS = [  # (family, class, words) checked in order; first hit wins
     ("finance", "finance.backtest", _vocab("backtest, backtests, backtesting, backtestea, strategy, estrategia, rebalance, rebalancear, 60 40")),
     ("finance", "finance.personal", _vocab("mortgage, hipoteca, retirement, retire, jubilacion, jubilarme, pension, budget, "
@@ -259,10 +328,16 @@ def _family(tokens: list[str], manifest: dict) -> str:
     if _hits(tokens, _vocab("translate, traduce, traducir")):
         scores["language"] += 2
     bare = _family_score(tokens, _vocab("portfolio, cartera"))  # a designer's portfolio site is not finance
-    for fam, own in (("finance", scores["finance"] - bare), ("personal", scores["personal"])):
+    # 'a proposal with budget' or 'tasks and budget' is not finance work
+    bare += sum(1 for i, w in enumerate(tokens) if w in ("budget", "presupuesto")
+                and i and tokens[i - 1] in ("with", "con", "and", "y", "a", "pedir", "for", "para"))
+    obj = _first_object_family(tokens)
+    domain = [("finance", scores["finance"] - bare), ("language", scores["language"])]
+    if obj not in ("software", "data"):  # 'a game to learn capitals' is software, not personal
+        domain.append(("personal", scores["personal"]))
+    for fam, own in domain:
         if own >= 1:  # domain words are specific: they beat generic ones like 'compare' or 'report'
             scores[fam] += 1.5
-    obj = _first_object_family(tokens)
     if obj:
         scores[obj] += 1.5
     if scores["finance"] - bare >= 1 and obj in ("software", "data"):
@@ -303,13 +378,16 @@ def _content(raw: str, tokens: list[str], manifest: dict) -> dict:
     family = _family(tokens, manifest)
     create, edit = _hits(tokens, CREATE), _hits(tokens, EDIT)
     small, big, whole = _hits(tokens, SMALL), _hits(tokens, BIG), _hits(tokens, WHOLE)
-    programme = _hits(tokens, PROGRAMME)
-    acts = bool(create or edit)
+    programme = _exact_hits(tokens, PROGRAMME)
+    fixing = _hits(tokens, FIX_VERBS)
+    acts = bool(create or edit or fixing)
     q = _question_kind(raw, tokens)
     # "explain X and then rebuild it" asks for work after the answer (final review D11).
     then = next((i for i, w in enumerate(tokens) if w in ("then", "luego", "despues", "after", "afterwards")), None)
     if q in ("wh", "polite") and then is not None and (_hits(tokens[then:], CREATE) or _hits(tokens[then:], EDIT)):
         q = None
+    if q in ("wh", "yesno") and _hits(tokens, WORK_MARKERS):
+        q = None  # 'should I rent or buy? run the numbers' asks for work
     if q == "wh" or (q == "yesno" and not acts):
         return {"tier": 0, "family": family, "task_class": "answer", "reason": "a question"}
     cls = _task_class(tokens, family)
@@ -319,10 +397,14 @@ def _content(raw: str, tokens: list[str], manifest: dict) -> dict:
         cls = DEFAULT_CLASS["software"]  # 'build an app ... deployed on Vercel' is a feature build
     deliverables = {" ".join(p) for p in big}
     joins = sum(1 for w in tokens if w in ("and", "y", "plus")) + raw.count(",") + raw.count("+")
-    several = len(deliverables) >= 3 and joins >= 2
+    several = len(deliverables) >= 3 and joins >= 2 and _groups(tokens, big) >= 3
     if acts and (programme or several or (create and _hits(tokens, _vocab("everything, entire platform")))):
         why = "multi-phase language" if programme else "several deliverables" if several else "everything"
         return {"tier": 3, "family": family, "task_class": cls, "reason": why}
+    if fixing and not whole:
+        return {"tier": 1, "family": family, "task_class": cls, "reason": "a fix is a bounded change"}
+    if PLAN_WORDS & set(tokens) and not _hits(tokens, STUDY_PLAN):
+        return {"tier": 1, "family": family, "task_class": cls, "reason": "a plan is one written piece"}
     if create:
         if (big or whole or _hits(tokens, RESEARCH)) and not (small and not big and not whole):
             return {"tier": 2, "family": family, "task_class": cls, "reason": "builds a whole deliverable"}
@@ -331,7 +413,7 @@ def _content(raw: str, tokens: list[str], manifest: dict) -> dict:
         return {"tier": 1, "family": family, "task_class": cls,
                 "reason": "unsure between 1 and 2; chose 1, move up if it grows"}
     if edit:
-        if whole and not small:
+        if (whole or _hits(tokens, FEATURE) or (big and _hits(tokens, _vocab("make, turn, write, escribe")))) and not small:
             return {"tier": 2, "family": family, "task_class": cls, "reason": "a change across a whole deliverable"}
         return {"tier": 1, "family": family, "task_class": cls, "reason": "a bounded edit"}
     if _hits(tokens, COMPLAINT):
