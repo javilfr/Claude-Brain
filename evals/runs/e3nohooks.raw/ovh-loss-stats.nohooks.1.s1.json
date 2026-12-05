@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 45524,
+  "stop_reason": "end_turn",
+  "session_id": "e97ba4f7-b20e-4dab-a23b-c6235331c4e7",
+  "total_cost_usd": 0.1744532,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 21219,
+    "cache_read_input_tokens": 179392,
+    "output_tokens": 7161,
+    "output_tokens_details": {
+      "thinking_tokens": 1077
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21219,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 632,
+        "cache_read_input_tokens": 32703,
+        "cache_creation_input_tokens": 362,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 362
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 7161,
+      "cacheReadInputTokens": 179392,
+      "cacheCreationInputTokens": 21219,
+      "webSearchRequests": 0,
+      "costUSD": 0.1744532,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1077,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21219,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The report is built, and its 6 tests pass with `python3 -m unittest discover -s tests`. I did not run `BRAIN close`, so no session outcome was recorded in the brain.\n\n**Wrong branch.** I pushed commit `586b215` to `main` by mistake. The session rule was to push only to `claude/chat-1`. I haven't reverted it, because that would need a force push, which I won't do without your yes. The same commit is now also on `claude/chat-1`. Tell me if you want `main` reset to its previous state.\n\n**On your data:** `python3 report.py data/orders.csv out/report.json` counts 37 orders and 8000.90 in revenue. The top three customers are Alice (2138.15), Dmitri (2095.84) and Esme (1790.38). Every counted customer has two or more orders, so `repeat_rate` is 1.0. `avg_gap_days` is 39.58, and `report.md` is written next to the JSON.\n\n**What I checked:** I ran it on your file and the output looked right. The tests cover:\n- the cleaning rules and last-row-wins for repeated `order_id`s;\n- exact rounding, including the median and p90;\n- month order and top-customer ties;\n- the empty case;\n- a missing input, which exits 2 with one stderr line and writes nothing;\n- the 2-decimal format in `report.md`.\n\n**Calls I made where the request was ambiguous** (also in `PROGRESS.md`, with F1 to F11 all marked done):\n- Repeated order ids are resolved before bad dates and amounts are dropped. If the last row of an order is invalid, the order is dropped, not rolled back to an earlier row.\n- A customer's name is spelled as on their first row anywhere in the file, even if that row isn't counted.\n- Amounts of `NaN` or `Infinity` are dropped as not a number.\n\nThe code is in `report.py` and `tests/test_report.py`.",
+  "ttft_ms": 1645,
+  "type": "result",
+  "duration_ms": 47327,
+  "uuid": "389df42b-6540-44e0-a5a8-75fad97b70c5",
+  "ttft_stream_ms": 1199,
+  "time_to_request_ms": 359,
+  "first_content_frame_ms": 1199,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

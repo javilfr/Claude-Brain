@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 59024,
+  "stop_reason": "end_turn",
+  "session_id": "105efb5f-07c8-4bf7-9fff-c8ac6404c98f",
+  "total_cost_usd": 0.32810670000000003,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 20824,
+    "cache_read_input_tokens": 174823,
+    "output_tokens": 3299,
+    "output_tokens_details": {
+      "thinking_tokens": 260
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20824,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 628,
+        "cache_read_input_tokens": 31555,
+        "cache_creation_input_tokens": 990,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 990
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 4049,
+      "cacheReadInputTokens": 184348,
+      "cacheCreationInputTokens": 22375,
+      "webSearchRequests": 0,
+      "costUSD": 0.29227660000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 277,
+      "cacheCreationEphemeral5mInputTokens": 1551,
+      "cacheCreationEphemeral1hInputTokens": 20824,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 44931,
+      "outputTokens": 2674,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 3,
+      "costUSD": 0.035830100000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 762,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Anthropic has not published a hallucination rate for Claude Research. I read four of its own pages and none of them gives a hallucination, error, factual-accuracy or citation-accuracy percentage for the feature:\n\n- https://www.anthropic.com/engineering/multi-agent-research-system\n- https://www.anthropic.com/news/research\n- https://www.anthropic.com/news/integrations\n- https://support.claude.com/en/articles/11088861-use-research-on-claude\n\nWhat Anthropic does say, all in its engineering post on how Research was built:\n\n- **Hallucinations are mentioned, but with no number.** Human testers found \"hallucinated answers on unusual queries.\"\n- **Outputs were graded, but no scores are given.** An AI grader scored Research outputs on factual accuracy and citation accuracy.\n- **The figures it does publish are about performance and cost:**\n  - Research's multi-agent setup beat a single Claude Opus 4 by 90.2% on Anthropic's internal research test.\n  - It uses about 15× the tokens of a normal chat.\n  - Token use alone explained 80% of the performance differences on the BrowseComp search test.\n\nI left out two kinds of material:\n- **System-card figures:** Anthropic's model reports include hallucination results, but they measure the models, not the Research feature.\n- **Search-summary claims:** some came from search summaries that I couldn't find on Anthropic's own pages.\n\nREPORT.md is in the project folder, with each claim and its URL on one line. Confidence is medium that no rate is published, because I can't rule out a page I didn't check, and high for the quoted figures, which I checked word for word against the pages. I haven't committed the file.",
+  "ttft_ms": 3142,
+  "type": "result",
+  "duration_ms": 50953,
+  "uuid": "3a6cb85c-230c-43de-990d-068b61e05acd",
+  "ttft_stream_ms": 2079,
+  "time_to_request_ms": 231,
+  "first_content_frame_ms": 2079,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

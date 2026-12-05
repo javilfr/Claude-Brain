@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 32009,
+  "stop_reason": "end_turn",
+  "session_id": "6cc5fbf3-6644-4e96-ae9d-97a4b75f1853",
+  "total_cost_usd": 0.12245409999999998,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15033,
+    "cache_read_input_tokens": 78761,
+    "output_tokens": 5443,
+    "output_tokens_details": {
+      "thinking_tokens": 547
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15033,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 285,
+        "cache_read_input_tokens": 26190,
+        "cache_creation_input_tokens": 689,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 689
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 5443,
+      "cacheReadInputTokens": 78761,
+      "cacheCreationInputTokens": 15033,
+      "webSearchRequests": 0,
+      "costUSD": 0.12245409999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 547,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15033,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`report.py` is written and pushed to `claude/chat-1`. The 6 unit tests pass, and I ran it on `data/orders.csv`. That file gives 37 counted orders and 8000.90 revenue.\n\nIt writes `out/report.json` and `out/report.md`, and all of F1–F11 are marked done in `PROGRESS.md`.\n\nI made two choices where the spec was ambiguous. Both are recorded in `PROGRESS.md`:\n- **Duplicates:** I drop duplicate `order_id`s first (last row wins, ids trimmed). Only then do I drop non-paid and invalid rows. So a bad last row still replaces a good earlier one.\n- **Customer names:** I report the trimmed spelling from that customer's first row in the file, whatever that row's status.\n\nThe `out/` folder is committed too, since I ran the report into it.",
+  "ttft_ms": 1412,
+  "type": "result",
+  "duration_ms": 33229,
+  "uuid": "e69b6b65-8802-4c7d-8aff-1e420eba103a",
+  "ttft_stream_ms": 858,
+  "time_to_request_ms": 164,
+  "first_content_frame_ms": 859,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

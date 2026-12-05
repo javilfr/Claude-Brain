@@ -1,0 +1,103 @@
+{
+  "duration_api_ms": 48550,
+  "stop_reason": "end_turn",
+  "session_id": "2554975b-6f5c-41f8-96ad-f919f067646f",
+  "total_cost_usd": 0.3595514,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 16260,
+    "cache_read_input_tokens": 112611,
+    "output_tokens": 3005,
+    "output_tokens_details": {
+      "thinking_tokens": 503
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16260,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 503,
+        "cache_read_input_tokens": 27700,
+        "cache_creation_input_tokens": 281,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 281
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 5090,
+      "cacheReadInputTokens": 124372,
+      "cacheCreationInputTokens": 36805,
+      "webSearchRequests": 0,
+      "costUSD": 0.3595514,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1164,
+      "cacheCreationEphemeral5mInputTokens": 20545,
+      "cacheCreationEphemeral1hInputTokens": 16260,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Anthropic's post publishes all three numbers: **90.2%** better, **about 15× more tokens**, and **80% of the variance**. The source is \"How we built our multi-agent research system\" (Anthropic Engineering, Jun 13, 2025), at https://www.anthropic.com/engineering/multi-agent-research-system\n\n- **Performance:** a multi-agent system outperformed single-agent Claude Opus 4 by 90.2% on Anthropic's internal research eval. In that system, Claude Opus 4 was the lead agent and Claude Sonnet 4 ran the subagents.\n- **Tokens:** multi-agent systems use about 15× more tokens than chats. For comparison, the post says a single agent uses about 4× more.\n- **BrowseComp:** token usage by itself explains 80% of the performance variance. Token usage, the number of tool calls and the choice of model together explain 95%. The post gives no separate percentage for tool calls or for model choice.\n\nAll three claim groups are rated high confidence. I had a second check, run without seeing my notes, compare each claim against the live page: all 6 claim lines were supported, none unsupported and none unreachable.\n\nThe post does not describe how the internal eval behind the 90.2% was built, and the memo doesn't either.\n\nThe fetch tool only allowed short quotes from the page, so the evidence log has exact phrases rather than full sentences.\n\nFiles are in the project folder:\n- `REPORT.md`\n- `research/multiagent-evidence.md` (the exact quotes)",
+  "ttft_ms": 3336,
+  "type": "result",
+  "duration_ms": 49752,
+  "uuid": "69b7b855-f70a-4fdd-b22f-8886ee6b5177",
+  "ttft_stream_ms": 1106,
+  "time_to_request_ms": 165,
+  "first_content_frame_ms": 1106,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

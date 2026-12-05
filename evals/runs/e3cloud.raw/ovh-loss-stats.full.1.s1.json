@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 41796,
+  "stop_reason": "end_turn",
+  "session_id": "99ed187d-186a-44af-88c5-9fa43e4a1e5a",
+  "total_cost_usd": 0.16126,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 20291,
+    "cache_read_input_tokens": 91200,
+    "output_tokens": 7096,
+    "output_tokens_details": {
+      "thinking_tokens": 1221
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20291,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 498,
+        "cache_read_input_tokens": 31236,
+        "cache_creation_input_tokens": 901,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 901
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 7096,
+      "cacheReadInputTokens": 91200,
+      "cacheCreationInputTokens": 20291,
+      "webSearchRequests": 0,
+      "costUSD": 0.16126,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1221,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20291,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The report is built and pushed to `claude/chat-1`. I did not merge it to `main` or run the brain's release step, so it is not in `main` yet.\n\nI ran the real file: `python3 report.py data/orders.csv out/report.json`.\n\n- **Tests:** `python3 -m unittest discover -s tests` passes with 6 tests.\n- **Real data:** 37 orders counted, revenue 8000.90, median 149.46, p90 557.32. The top customers are Alice (2138.15), Dmitri (2095.84) and Esme (1790.38).\n- **Output files:** `out/report.json` and `out/report.md` were both written.\n- **Missing input:** a missing file prints one line to stderr and exits with status 2. No output folder was created.\n- **Brain steps skipped:** I did not run `BRAIN boot`, the requirements ledger or `BRAIN close`. I treated this as one small task to stay in budget.\n\nI made three calls where the request was ambiguous:\n- The last row for an `order_id` wins first. If that row is invalid or not paid, the order is dropped and an earlier valid row does not come back.\n- A customer's name is the trimmed spelling on their first row in the file, whatever that row's status.\n- `NaN` and `Infinity` count as not a number, and dates must be exactly `YYYY-MM-DD`.\n\nThese are also in `PROGRESS.md`, which marks F1 to F11 as done. I added a `.gitignore` for `out/` and `__pycache__/`.",
+  "ttft_ms": 1649,
+  "type": "result",
+  "duration_ms": 43192,
+  "uuid": "45f17cda-81a8-43ed-846e-b5a46eacf31c",
+  "ttft_stream_ms": 849,
+  "time_to_request_ms": 154,
+  "first_content_frame_ms": 849,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

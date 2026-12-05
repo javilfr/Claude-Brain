@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 3461,
+  "stop_reason": "end_turn",
+  "session_id": "630030cf-2126-4788-88bd-b988bc8a365a",
+  "total_cost_usd": 0.050143,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 10754,
+    "cache_read_input_tokens": 34090,
+    "output_tokens": 371,
+    "output_tokens_details": {
+      "thinking_tokens": 96
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10754,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 138,
+        "cache_read_input_tokens": 22253,
+        "cache_creation_input_tokens": 338,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 338
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 371,
+      "cacheReadInputTokens": 34090,
+      "cacheCreationInputTokens": 10754,
+      "webSearchRequests": 0,
+      "costUSD": 0.050143,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 96,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10754,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`round(2.5)` returns 2 and `round(3.5)` returns 4. Python 3 rounds halves to the nearest even number, so 2.5 goes down to 2 and 3.5 goes up to 4. I didn't run Python to confirm this.\n\nI wrote `ANSWER.md` in the project folder with exactly those two lines:\n```\nround(2.5) = 2\nround(3.5) = 4\n```",
+  "ttft_ms": 1715,
+  "type": "result",
+  "duration_ms": 3930,
+  "uuid": "6ebfa851-fcd8-4a18-9914-2c326a2e36d0",
+  "ttft_stream_ms": 935,
+  "time_to_request_ms": 217,
+  "first_content_frame_ms": 936,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 10393,
+  "stop_reason": "end_turn",
+  "session_id": "801a4fa2-e2f5-4ca6-95ff-39162825820a",
+  "total_cost_usd": 0.0760696,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 12677,
+    "cache_read_input_tokens": 151836,
+    "output_tokens": 1015,
+    "output_tokens_details": {
+      "thinking_tokens": 64
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12677,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 270,
+        "cache_read_input_tokens": 24317,
+        "cache_creation_input_tokens": 206,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 206
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 1015,
+      "cacheReadInputTokens": 151836,
+      "cacheCreationInputTokens": 12677,
+      "webSearchRequests": 0,
+      "costUSD": 0.0760696,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 64,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12677,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The sales report from the last chat is done and works, and I pushed it to `claude/chat-2`.\n\n- **Tests:** I merged the earlier work into the project, and its 7 tests pass.\n- **Real run:** `python3 report.py data/orders.csv out.json` ran cleanly. It counted 37 orders and 8000.90 in revenue, with monthly totals, a median and a 90th percentile, and top customers. I only looked at the start of the output.\n- **Not done:** the project has no `.brain/features.json`. `PROGRESS.md` lists F1–F11 as done, but I couldn't check them against the original request. No independent review was run, and the last chat's notes say it was skipped for budget.\n- **Not merged to `main`:** I did not run `BRAIN release`. Nothing in the project looked deployable.",
+  "ttft_ms": 1574,
+  "type": "result",
+  "duration_ms": 12052,
+  "uuid": "0e4970bf-d112-4ac8-8e48-7ac22dfb6460",
+  "ttft_stream_ms": 1002,
+  "time_to_request_ms": 244,
+  "first_content_frame_ms": 1004,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
