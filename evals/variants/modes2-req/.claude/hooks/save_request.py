@@ -25,7 +25,8 @@ def main() -> int:
         sys.dont_write_bytecode = True
         from engine import state
         when = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-        for p in state._work_repos(BRAIN):
+        from engine import common as c
+        for p in [d for d in c.sibling_dirs(BRAIN) if (d / ".git").exists()]:  # with or without a remote
             f = p / ".brain" / "REQUESTS.md"
             f.parent.mkdir(exist_ok=True)
             old = f.read_text(encoding="utf-8") if f.is_file() else "# Requests, as he wrote them\n"
