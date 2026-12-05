@@ -244,6 +244,19 @@ class BootFallbacks(Base):
         state.save_request(self.brain, "Continue.", "s2", push=False)
         self.assertIn("Build the full report", state.last_request(proj))  # "Continue." does not hide it
 
+    def test_a_chat_cut_before_boot_is_recovered_from_its_transcript(self):
+        proj, _ = self.project(self.holder, managed=True, old=True)
+        folder = self.base / "transcripts"
+        folder.mkdir()
+        (folder / "first.jsonl").write_text(json.dumps({"type": "user", "message": {"role": "user", "content": "Build the sales report with F1 to F11"}}) + "\n")
+        now = folder / "second.jsonl"
+        now.write_text(json.dumps({"type": "user", "message": {"role": "user", "content": "Continue."}}) + "\n")
+        os.environ["BRAIN_TRANSCRIPT"] = str(now)
+        detect.boot_fallbacks(None, self.brain, "second")
+        text = (proj / ".brain" / "REQUESTS.md").read_text()
+        self.assertLess(text.index("Build the sales report with F1 to F11"), text.index("Continue."))
+        self.assertIn("Build the sales report", state.last_request(proj))
+
     def test_boot_says_hooks_on_and_leaves_the_request_to_the_hook(self):
         proj, _ = self.project(self.holder, managed=True, old=True)
         hookstate.mark_active("sess-boot-2", "SessionStart")

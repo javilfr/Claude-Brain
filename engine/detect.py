@@ -305,14 +305,30 @@ def _chat_start(sid: str) -> float | None:
     return None
 
 
+EARLIER_CHAT_HOURS = 24
+
+
 def owner_messages(sid: str, last: int = 5) -> list[str]:
-    """The last few messages the owner typed in this chat, from its transcript."""
+    """The last few messages the owner typed, oldest first: this chat's, and
+    before them those of earlier chats in the same folder whose transcripts
+    are still on disk (changed in the last day). A chat cut in its first turns
+    never ran boot, so the next chat recovers its request from its transcript
+    (e21, 5 Dec: the hookless arm lost the request in 2 of 3 cut chats)."""
     try:
+        import time
         from . import learn
         main, _ = c.transcript_paths(sid)
-        if main is None or not main.is_file():
+        if main is None:
             return []
-        return [t.strip() for _ts, t in learn.owner_turns(main) if t.strip()][-last:]
+        files = []
+        if main.parent.is_dir():
+            cutoff = time.time() - EARLIER_CHAT_HOURS * 3600
+            files = sorted((f for f in main.parent.glob("*.jsonl") if f != main and f.stat().st_mtime >= cutoff),
+                           key=lambda f: f.stat().st_mtime)
+        if main.is_file():
+            files.append(main)
+        msgs = [t.strip() for f in files for _ts, t in learn.owner_turns(f) if t.strip()]
+        return msgs[-last:]
     except Exception:
         return []
 
@@ -361,9 +377,10 @@ def boot_fallbacks(request: str | None, root: Path | None = None, sid: str | Non
 
 
 def cmd_boot(args) -> int:
+    fallbacks = boot_fallbacks(args.request)  # first, so "last request:" below shows what it saved
     for l in boot_lines(args.request, named=args.name, project=getattr(args, "project", None)):
         print(l)
-    for l in boot_fallbacks(args.request):
+    for l in fallbacks:
         print(l)
     return 0
 
