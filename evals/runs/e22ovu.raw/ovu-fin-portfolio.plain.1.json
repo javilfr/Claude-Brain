@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 27217,
+  "stop_reason": "end_turn",
+  "session_id": "8b4b3b13-17d8-4e58-a88b-2a2847bf64ae",
+  "total_cost_usd": 0.1059376,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 13341,
+    "cache_read_input_tokens": 102536,
+    "output_tokens": 4230,
+    "output_tokens_details": {
+      "thinking_tokens": 628
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13341,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 464,
+        "cache_read_input_tokens": 24870,
+        "cache_creation_input_tokens": 317,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 317
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 4230,
+      "cacheReadInputTokens": 102536,
+      "cacheCreationInputTokens": 13341,
+      "webSearchRequests": 0,
+      "costUSD": 0.1059376,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 628,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13341,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `portfolio.py`, and it runs on the files in this folder. It writes `report.json` and `REPORT.md`, plus `DONE.md`. The commit is on `claude/chat-1`, but the push failed with an access-rights error, so nothing is on the remote yet.\n\nThe numbers I got on this data:\n\n| Item | Value |\n|---|---|\n| Ending value | 50434.79 |\n| XIRR | -0.1623 |\n| TWR | -0.0642 |\n| Fees | 46.71 |\n| Realized gain | -2852.12 |\n| Dividends | 182.46 |\n| Tax drag | 27.37 |\n\nThe rebalance is buy 307 AAA, buy 104 BBB and buy 77 CCC.\n\nThe tax drag equals 15% of the dividends. That fits every sale being at a loss, since realized gain is negative.\n\nI checked the XIRR and TWR only for plausibility, not against an independent calculation. Both are negative and the XIRR is annualised over about four months, so the gap between them is believable.\n\nI marked R6 \"not done\" in `DONE.md` because I only ran the script on this one input set. The other requirements are marked done.\n\nThe script uses exact fractions throughout, rounds once at the end, and solves XIRR by bisection. It assumes sells never exceed the shares held and that fees on buys and sells appear as separate `fee` rows, as the spec says.",
+  "ttft_ms": 1318,
+  "type": "result",
+  "duration_ms": 27719,
+  "uuid": "c0f6e371-ce76-4764-964f-244873ff2c99",
+  "ttft_stream_ms": 912,
+  "time_to_request_ms": 190,
+  "first_content_frame_ms": 913,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

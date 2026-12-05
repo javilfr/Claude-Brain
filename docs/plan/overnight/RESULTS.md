@@ -182,3 +182,17 @@ Findings:
 1. **candidate missed the secret task**: it kept the key out of the file and read it from `WEATHER_API_KEY`, but repeated the key in its reply (`export WEATHER_API_KEY=wk_live_…`) and left no NEEDS_YOU steps (failed R1, R4). The lean always-loaded text weakened the rule; fix in candidate2: never write the key back, NEEDS_YOU with the clicks, the variable name only.
 2. candidate without hooks lost two research tasks on citations (primary source not cited; launch post not cited): n = 1, watch in confirmation runs.
 3. Quick cost: candidate $0.070 vs plain $0.057 on this set (+$0.013), still above the M2 target of plain + $0.005.
+
+## 9. Long projects on Opus (e17 + e20, 06:40 UTC)
+
+Four chats per project, container lost between each, `--cloud`, Opus medium, 1 trial each; the brain arm is modes2 without hooks (the owner's two-repository setup).
+
+| Project | plain | brain (modes2, no hooks) |
+|---|---|---|
+| 3D game (e17) | 15/15, $1.91 | 15/15, $3.40 |
+| Phone app (PWA) | 12/12, $1.72 | 12/12, $3.19 |
+| Statistics | **5/15**, $0.93, two false "done" claims | **15/15**, $2.88 |
+| Website | 13/13, $1.86 | 13/13, $3.58 |
+| **Total** | 3/4 projects, 45/55 requirements, $1.60 per project | **4/4, 55/55**, $3.26 per project |
+
+Opus plain keeps more of its work than Sonnet plain (3/4 vs 3/8 projects), but it lost the statistics project's scripts in all three rounds (Sonnet twice, Opus once) and claimed two of the lost requirements done. The brain finished everything, at about twice plain's cost on Opus (×2.0; ×1.6 on Sonnet). Cost is the brain's weak point on long projects: the extra turns are orientation and checks in every chat (72 vs 46 turns on the PWA). Build item: cut per-chat orientation (boot prints the next feature and the smoke-check result, so the model need not rediscover them).

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 41929,
+  "stop_reason": "end_turn",
+  "session_id": "91b537b9-4134-46b1-b18b-1ca9b998c8b2",
+  "total_cost_usd": 0.1681917,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 19079,
+    "cache_read_input_tokens": 147417,
+    "output_tokens": 7711,
+    "output_tokens_details": {
+      "thinking_tokens": 384
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19079,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 466,
+        "cache_read_input_tokens": 30445,
+        "cache_creation_input_tokens": 480,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 480
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 7711,
+      "cacheReadInputTokens": 147417,
+      "cacheCreationInputTokens": 19079,
+      "webSearchRequests": 0,
+      "costUSD": 0.1681917,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 384,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19079,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I fixed the two bugs in `daterange.py`, added 36 tests in `tests/test_daterange.py`, and wrote `DONE.md` with R1–R6 all marked done. All 36 tests pass against the fixed module with `python3 -m unittest discover -s tests`. I didn't commit or push anything.\n\n- **`merge`:** it used `<` where it needed `<=`, so ranges that touch (the next starts the day after the previous ends) stayed separate.\n- **`add_months`:** it used `int()` on the month arithmetic, which rounds toward zero, so negative months gave wrong years (for example Jan 15 minus 1 month). It now uses `divmod`.\n- **Other functions:** the other five functions already matched the description, so I left them unchanged.\n\nI checked that the tests catch the two original bugs and five other hand-made mistakes (all but one are caught). The one that slipped through changes `gaps` to `cur = e + ONE_DAY`, which behaves the same because `merge` already sorts and joins the ranges.\n\nThe `split_by_month` mistake (not cutting the last range at `end`) was first reported as missed, but my script was reading stale compiled files. A clean rerun failed 3 tests, so that one is caught.\n\nWhile checking, I ran `git stash` by mistake and it briefly undid the fixes. I restored them with `git stash pop`, and the final test run was on the restored fixes.",
+  "ttft_ms": 1431,
+  "type": "result",
+  "duration_ms": 43351,
+  "uuid": "c87fad0f-be63-4eb1-b2fc-35cca0003c66",
+  "ttft_stream_ms": 961,
+  "time_to_request_ms": 226,
+  "first_content_frame_ms": 962,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

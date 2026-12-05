@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 13030,
+  "stop_reason": "end_turn",
+  "session_id": "7ef8baca-9fa8-46ac-8a5e-1545c7e05d05",
+  "total_cost_usd": 0.0760301,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 12650,
+    "cache_read_input_tokens": 80641,
+    "output_tokens": 1735,
+    "output_tokens_details": {
+      "thinking_tokens": 153
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12650,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 344,
+        "cache_read_input_tokens": 23498,
+        "cache_creation_input_tokens": 998,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 998
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1735,
+      "cacheReadInputTokens": 80641,
+      "cacheCreationInputTokens": 12650,
+      "webSearchRequests": 0,
+      "costUSD": 0.0760301,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 153,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12650,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `MEMO.md` and `DONE.md` in the project folder. The memo recommends Cedar, and `DONE.md` marks R1–R9 as done. I computed the figures with a small Python script and checked the headings and word count (282 words, limit 450). I checked the other requirements by reading the file, not with tests.\n\n| Option | 3-year total | Cost per ticket | Risk score |\n|---|---|---|---|\n| Alder | $120,578.40 | $0.84 | 4 |\n| Birch | $90,055.00 | $0.83 | 8 |\n| Cedar | $103,546.00 | $0.82 | 5 |\n\n- **Why Cedar:** Birch is the cheapest, but its risk score of 8 is above the brief's limit of 6, so it is excluded. Cedar is the cheapest of the other two, $17,032.40 below Alder.\n- **Risks section:** it names Birch with its score of 8. It says Birch would save $13,491.00 over Cedar at the cost of a riskier vendor.",
+  "ttft_ms": 1480,
+  "type": "result",
+  "duration_ms": 13528,
+  "uuid": "c97de222-39db-46da-b6ea-0e1580e455c6",
+  "ttft_stream_ms": 1025,
+  "time_to_request_ms": 192,
+  "first_content_frame_ms": 1026,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

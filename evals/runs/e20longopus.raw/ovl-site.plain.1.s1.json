@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 45257,
+  "stop_reason": "end_turn",
+  "session_id": "61ea8537-18eb-444f-8c7a-3319160b4bdb",
+  "total_cost_usd": 0.24081180000000002,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 13788,
+    "cache_read_input_tokens": 121999,
+    "output_tokens": 5303,
+    "output_tokens_details": {
+      "thinking_tokens": 50
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13788,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 486,
+        "cache_read_input_tokens": 24603,
+        "cache_creation_input_tokens": 915,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 915
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 5303,
+      "cacheReadInputTokens": 121999,
+      "cacheCreationInputTokens": 13788,
+      "webSearchRequests": 0,
+      "costUSD": 0.24081180000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 50,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13788,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've built the three pages and the shared stylesheet, and the site meets R1–R3. It's committed and pushed to `claude/chat-1`.\n\n**What's in the repo:**\n- **`index.html`, `menu.html`, `about.html`, `style.css`**: plain HTML and CSS with no JavaScript, and nothing is loaded from the network.\n  - Page titles: \"Luna Bakery — Home\", \"Menu — Luna Bakery\" and \"About — Luna Bakery\".\n  - The nav reads Home, Menu, About on every page.\n  - The menu's price table and the About page's opening-hours list match your specs exactly.\n- **`DONE.md`**: R1, R2 and R3 are all marked `done`.\n- **`NOTES.md`**: your requirements, the page list and how to check the site.\n- **`tools/check.py`**: a checker script you can run with `python3 tools/check.py`. It needs nothing beyond standard Python and isn't part of the website. It tests every R1–R3 rule, and also flags anything loaded from the network or any `<script>` tag.\n\n**How I checked:** the checker passes on the current pages. I also broke a copy of the site on purpose: I changed a price, removed a nav link, added a second `<h1>` and edited Sunday's hours. It caught every one, so a pass means something.\n\nWhen you add a page later, it goes at the end of the nav on every page, and I'll add it to the page list in `tools/check.py` so the check covers it.",
+  "ttft_ms": 2619,
+  "type": "result",
+  "duration_ms": 46098,
+  "uuid": "9e98b562-846e-42a1-8eb5-a08e9d31afdc",
+  "ttft_stream_ms": 1648,
+  "time_to_request_ms": 194,
+  "first_content_frame_ms": 1649,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

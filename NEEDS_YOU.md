@@ -29,11 +29,22 @@ RESOLVED: 2026-11-10 — you approved it in chat and `main` was fast-forwarded t
 - **B (how it works today):** every learning change is a pull request that waits for your click on **Merge**.
 - **Meanwhile:** B.
 
-## 5. Optional guards in two-repo chats (later; I will give exact clicks when it is confirmed)
+## 5. Make the brain's hooks run in your two-repository chats (3 minutes; updated 5 Dec 2026)
 
-- **Why:** in a chat with two repositories, Claude Code does not load a repository's own guard hooks. The brain does not depend on them, but they add a second layer (blocking a wrong edit before it happens, recording the session automatically at the end).
-- **What is needed:** one setting in your cloud environment. Whether that route works has to be tested in a live two-repo chat first (ticket CB-106 in `docs/BUILD_STATUS.md`, under "Needs a live session").
-- **Meanwhile:** the rules are enforced by the scripts themselves and by the check in item 2.
+- **Why:** in a chat with two repositories, Claude Code does not load the brain's own hooks (autosave, request saving, session record, learned-zone guard). Hooks in your user settings do load. Four lines in your environment's setup script put them there at the start of every chat. Tested 5 Dec: the lines install the hooks, running them twice changes nothing, they do nothing when the brain is not attached, and they never fail the setup (`docs/TWO_REPOS.md`, trial e21).
+- **How:** claude.ai → **Code** → your environment menu → **Default** → **Edit** (settings) → **Setup script** → paste:
+
+```
+# Claude Brain: install its hooks at user level, so they run in two-repository chats
+# (repository hooks do not load there). Never fails the setup.
+if [ -d Claude-Brain ]; then
+  python3 Claude-Brain/bin/brain hooks install --user --brain "$PWD/Claude-Brain" || true
+fi
+```
+  → **Save**. Or reply "add the setup script" and I will propose it for your one-tap approval (twice tonight the approval prompt was closed by a chat restart before you saw it).
+- **Works once:** tonight's work is on `main` (the `brain hooks` command is new). Until then the lines do nothing, harmlessly.
+- **Check it worked:** in a new chat with the brain and a project, type "brain hooks status": it should say "4 installed" and "this chat: hooks on".
+- **Meanwhile:** the brain does the same steps without hooks (boot saves your request, checkpoint pushes unsaved work, close records the session): in tonight's two-repository trials it passed the cut-short chat and the lost container 3/3 each with no hooks at all.
 
 ## 6. Switch on the weekly learning run (reply "schedule the weekly learning run")
 

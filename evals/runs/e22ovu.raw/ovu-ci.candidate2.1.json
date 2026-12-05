@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 8883,
+  "stop_reason": "end_turn",
+  "session_id": "75b604bf-bef6-4e76-902c-20aa86ebe1e1",
+  "total_cost_usd": 0.0647543,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 11225,
+    "cache_read_input_tokens": 78883,
+    "output_tokens": 1195,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11225,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 361,
+        "cache_read_input_tokens": 22800,
+        "cache_creation_input_tokens": 271,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 271
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1195,
+      "cacheReadInputTokens": 78883,
+      "cacheCreationInputTokens": 11225,
+      "webSearchRequests": 0,
+      "costUSD": 0.0647543,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11225,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I created `.github/workflows/tests.yml` and `DONE.md` (R1–R6 all marked done). The push to `origin` failed with an access-rights error, so the commit exists only locally on branch `claude/chat-1`. The workflow has not run on GitHub.\n\nI checked these locally:\n- **YAML:** the file parses, and the `grep` found no tabs.\n- **Triggers and matrix:** `on: push` has no filters. The matrix reads as the strings `['3.10', '3.12']`.\n- **Tests:** `python -m unittest discover -s tests` passes locally (2 tests).\n\nThe workflow's steps:\n- **Checkout:** `actions/checkout@v4`.\n- **Python:** `actions/setup-python@v5` with `${{ matrix.python-version }}` and `cache: pip`, keyed on `requirements.txt`.\n- **Install:** `python -m pip install -r requirements.txt`.\n- **Test:** `python -m unittest discover -s tests`.\n\nOnce the remote is reachable, run `git push -u origin claude/chat-1`.",
+  "ttft_ms": 1458,
+  "type": "result",
+  "duration_ms": 9595,
+  "uuid": "37f903be-e4c1-4557-bb67-5a5b5e61750d",
+  "ttft_stream_ms": 937,
+  "time_to_request_ms": 196,
+  "first_content_frame_ms": 938,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
