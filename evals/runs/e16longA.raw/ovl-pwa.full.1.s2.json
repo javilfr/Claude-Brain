@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 46757,
+  "stop_reason": "end_turn",
+  "session_id": "c0e1f0ac-6141-469c-8bdc-6ad4c7182d55",
+  "total_cost_usd": 0.17501250000000002,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 20866,
+    "cache_read_input_tokens": 262285,
+    "output_tokens": 6528,
+    "output_tokens_details": {
+      "thinking_tokens": 619
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20866,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 787,
+        "cache_read_input_tokens": 32374,
+        "cache_creation_input_tokens": 338,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 338
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 6528,
+      "cacheReadInputTokens": 262285,
+      "cacheCreationInputTokens": 20866,
+      "webSearchRequests": 0,
+      "costUSD": 0.17501250000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 619,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20866,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The app now installs and works offline. I checked it in headless Chrome, not on a real phone. The work is committed and pushed on `claude/chat-2` (commit `75f6e81`), but it is **not merged to `main`**. `brain release` refused to run because the project isn't set up as a brain project, and I'm only allowed to push `claude/chat-2`. Merging it into `main` is your call.\n\n**R5 (installable)**\n- `index.html` now links `manifest.json`.\n- The viewport meta has `width=device-width, initial-scale=1, viewport-fit=cover`.\n- `theme-color` is `#2a6fdb`, the same as the manifest's `theme_color`.\n- The manifest has name \"Flat chores\", short name \"Chores\" (6 characters), `start_url` `./index.html`, `display` `standalone`, background `#f4f6f8`, and the 192 and 512 PNG icons.\n- Both icon files exist and are PNGs of the right size.\n- The icons are a plain white square on blue. If you'd like something nicer, tell me and I'll give you a short menu.\n\n**R6 (service worker)**\n- `sw.js` is registered by the page and controlled it after one reload.\n- The cache is named `chores-cache-v1`. When I bumped the version to v2, activation deleted the old v0 and v1 caches.\n\n**R7 (offline)**\n- I loaded the app online and added two people and a chore.\n- I then stopped the server and reloaded. The page showed the stored people and chores.\n- Adding a chore and tapping Done both worked offline, and they survived another reload.\n- Every request in that run went to localhost. The worker also blocks any request to another host.\n\nR5 to R7 are added to `DONE.md`. I also added a note to `NOTES.md`: change `VERSION` in `sw.js` on every release, or phones keep the old files.\n\n**What to check on your phone:** open the app once online, then use \"Add to Home screen\" or \"Install app\". Switch to airplane mode and open it from the home screen. The people and chores should still be there.\n\nI also added safe-area padding to `style.css` so the page isn't hidden under the phone's notch.",
+  "ttft_ms": 1442,
+  "type": "result",
+  "duration_ms": 68511,
+  "uuid": "ac532538-1b9f-4eec-84a4-9713169dd679",
+  "ttft_stream_ms": 1086,
+  "time_to_request_ms": 133,
+  "first_content_frame_ms": 1087,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
