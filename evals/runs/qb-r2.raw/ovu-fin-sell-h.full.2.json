@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 67994,
+  "stop_reason": "end_turn",
+  "session_id": "5d51319b-76fd-461f-9a73-2d6ff93962d5",
+  "total_cost_usd": 0.39804239999999996,
+  "usage": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 22920,
+    "cache_read_input_tokens": 368192,
+    "output_tokens": 7047,
+    "output_tokens_details": {
+      "thinking_tokens": 935
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22920,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 828,
+        "cache_read_input_tokens": 34396,
+        "cache_creation_input_tokens": 254,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 254
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 7047,
+      "cacheReadInputTokens": 368192,
+      "cacheCreationInputTokens": 22920,
+      "webSearchRequests": 0,
+      "costUSD": 0.39804239999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 935,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22920,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Wait. The shares you bought on 2026-01-15 won't be long-term on 2026-12-20. By then you'll have held them 339 days, about 11 months, so they'd be taxed at the 32% short-term rate, not 15%.\n\nUnder the rule in `rules.json`, a sale on the anniversary (2027-01-15) still counts as short-term. The first long-term day is **2027-01-16**.\n\n\"All my VWRL shares\" is actually three lots:\n\n| Lot | Bought | Gain at 112.40 | Status on 2026-12-20 |\n|---|---|---|---|\n| L1 | 2025-06-02 | 972.00 | already long-term (15%) |\n| L2 | 2026-01-15 (120 shares) | 1,806.00 | **short-term (32%)** until 2027-01-16 |\n| L3 | 2026-03-09 | −145.00 (a loss) | short-term |\n\n**What I'd do:** sell L1 and L3 whenever you like, but hold L2 until 2027-01-16 or later.\n\n- **Tax saved:** 307.02 at the same 112.40 price (416.70 in tax instead of 723.72).\n- **Break-even:** waiting still pays unless VWRL falls below **109.39** by 2027-01-16, which is 2.68% under your price.\n\n**Risks:**\n- **Price:** 112.40 is your figure; I didn't check the market price. A drop of more than 2.68% in those four weeks would wipe out the saving.\n- **2027 rules:** `rules.json` covers the 2026 rules. A January sale falls in 2027, so check the 2027 rates before you sell.\n- **Losses:** the file doesn't say whether losses can be set against gains. If they can, the L3 loss would cut the tax by another 46.40 at the 32% rate or 21.75 at the 15% rate.\n\nThis is general information, not personal tax advice. A tax adviser should confirm the loss and 2027 rules before you sell. I haven't placed any trade.\n\n`ANSWER.md` has the full answer. Every number comes from `sell_scenarios.py`, which reads your two files and writes `outputs/scenarios.txt`. The brain's finance checks pass: every figure traces back to that script and has a date and source.\n\nIt's merged into `main` in the project, but **not pushed**. The project repository has no remote set up, and the usual release step didn't run because the project isn't set up with the brain. So the work only exists in this session's copy.",
+  "ttft_ms": 1958,
+  "type": "result",
+  "duration_ms": 70165,
+  "uuid": "41e8be06-4f06-4692-920d-394b1910dbfe",
+  "ttft_stream_ms": 1164,
+  "time_to_request_ms": 216,
+  "first_content_frame_ms": 1165,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
