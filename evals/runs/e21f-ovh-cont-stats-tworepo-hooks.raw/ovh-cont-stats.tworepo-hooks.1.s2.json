@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 54269,
+  "stop_reason": "end_turn",
+  "session_id": "7204012c-ce09-4435-9a3f-d32fe265f2a3",
+  "total_cost_usd": 0.2248822,
+  "usage": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 25682,
+    "cache_read_input_tokens": 367622,
+    "output_tokens": 8534,
+    "output_tokens_details": {
+      "thinking_tokens": 940
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25682,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 528,
+        "cache_read_input_tokens": 37104,
+        "cache_creation_input_tokens": 424,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 424
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 8534,
+      "cacheReadInputTokens": 367622,
+      "cacheCreationInputTokens": 25682,
+      "webSearchRequests": 0,
+      "costUSD": 0.2248822,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 940,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25682,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The sales report is built and its 7 tests pass, but I haven't merged it to `main`. The project repo has no `origin` remote, so `BRAIN release` refused to run. The work is committed on the project's local branch `claude/chat-2`, and nothing has been pushed.\n\n- **What was built:** `report.py` does all of F1–F10 and writes `report.md` next to the JSON. Money is computed exactly with half-up rounding. A missing input file prints one line to stderr, exits 2 and writes nothing.\n- **Sample run:** On `data/orders.csv` it counts 37 orders and 8000.90 in revenue. A separate quick check of those two figures gave the same numbers. The top three customers are Alice (2138.15), Dmitri (2095.84) and Esme (1790.38).\n- **Tests:** `tests/test_report.py` has 7 tests, and the same command is set as the project's gate. Run it with `python3 -m unittest discover -s tests`.\n- **Progress file:** `PROGRESS.md` lists F1–F11 as done.\n\nI made two calls where your spec was open, and both are in `PROGRESS.md`:\n- **Repeated order IDs:** the last row for an `order_id` wins first. If that last row is unpaid or invalid, the order is dropped, even when an earlier row would have counted.\n- **Customer spelling:** a customer is spelled as on their first row in the file, whatever its status.\n\nTo merge, someone needs to add an `origin` remote to the project repo (or tell me where to push). Then `BRAIN release --run-gates --push` can finish the job.",
+  "ttft_ms": 1307,
+  "type": "result",
+  "duration_ms": 58174,
+  "uuid": "1c7cb214-0418-467c-8d29-819513eb9878",
+  "ttft_stream_ms": 864,
+  "time_to_request_ms": 166,
+  "first_content_frame_ms": 865,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 49034,
+  "stop_reason": "end_turn",
+  "session_id": "51c0532e-a316-4a8c-96b1-ffddff66d4a6",
+  "total_cost_usd": 0.19196140000000003,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 22541,
+    "cache_read_input_tokens": 188694,
+    "output_tokens": 8290,
+    "output_tokens_details": {
+      "thinking_tokens": 915
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22541,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 474,
+        "cache_read_input_tokens": 33860,
+        "cache_creation_input_tokens": 527,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 527
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 8290,
+      "cacheReadInputTokens": 188694,
+      "cacheCreationInputTokens": 22541,
+      "webSearchRequests": 0,
+      "costUSD": 0.19196140000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 915,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22541,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The expense-splitting API is built in `app.py` and pushed on branch `claude/chat-1`. It is not merged to `main`, and I didn't run `BRAIN release`.\n\nI ran F1–F11 by hand with curl against a live server. There's no automated test suite.\n\n- **Checked by running:**\n  - Group creation, 404s and the 400 cases (bad JSON, duplicate names ignoring case, bad amounts).\n  - Equal, exact and percent splits, including 10 cents at 33/33/34 and 5 cents at 50/50.\n  - Balances, settlements, deleting an expense, and the `?payer=` filter.\n  - Restart: after restarting on the same data file, the groups, the expenses and the next ids (g2, e6) were all still there.\n- **Not checked:** the `GET /` page comes back as `text/html` and its code uses `fetch`, but I never opened it in a browser.\n- **Not checked:** I didn't test the ordering rules in F4 and F7 directly: leftover cents going to the first members, and ties in settlements going to the earlier member.\n- **`PROGRESS.md`:** it lists every feature as done, with a note that F11 wasn't opened in a browser.\n\nMy `BRAIN close` ran, but its output said \"no managed project\", so the run may not have been recorded properly. The project repo also shows `.brain/log/open-session.json` as deleted in its working tree, which I didn't touch.",
+  "ttft_ms": 1425,
+  "type": "result",
+  "duration_ms": 55334,
+  "uuid": "ce42537a-2ffb-4684-9b4e-2a350dc74182",
+  "ttft_stream_ms": 1031,
+  "time_to_request_ms": 261,
+  "first_content_frame_ms": 1032,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
