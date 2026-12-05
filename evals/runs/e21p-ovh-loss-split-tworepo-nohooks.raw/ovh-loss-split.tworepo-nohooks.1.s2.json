@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 10611,
+  "stop_reason": "end_turn",
+  "session_id": "cbdc3b34-694e-48ff-a965-b9361afa5d06",
+  "total_cost_usd": 0.0811009,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 13536,
+    "cache_read_input_tokens": 154489,
+    "output_tokens": 1148,
+    "output_tokens_details": {
+      "thinking_tokens": 51
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13536,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 331,
+        "cache_read_input_tokens": 25166,
+        "cache_creation_input_tokens": 216,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 216
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 1148,
+      "cacheReadInputTokens": 154489,
+      "cacheCreationInputTokens": 13536,
+      "webSearchRequests": 0,
+      "costUSD": 0.0811009,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 51,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13536,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The expense-splitting API from the earlier chat is now on `claude/chat-2`, and its tests pass. I haven't merged it into `main`.\n\n- **What I did:** I merged the earlier chat's work (`origin/claude/chat-1`) into a new branch, `claude/chat-2`, and pushed it. `main` in the project was empty.\n- **Result:** `python3 test_app.py` ran 1 test, which covers F1–F11 including restart persistence, and it passed. It also printed a harmless `ResourceWarning` about the test server subprocess. `pytest` finds no tests because the suite uses unittest.\n- **Not checked:** The F11 page was only checked for its content type and fetch, not in a browser.\n- **Not done:** I ran no release gate and didn't `close` the session, so the brain has no record of this session.\n\nNext step is `BRAIN release --run-gates --push` to merge into `main`. I haven't run it, and I haven't started any new features, since the request listed only F1–F11.",
+  "ttft_ms": 1224,
+  "type": "result",
+  "duration_ms": 11897,
+  "uuid": "f26b8de1-6fce-4e23-a5de-cd0290c65b9b",
+  "ttft_stream_ms": 913,
+  "time_to_request_ms": 168,
+  "first_content_frame_ms": 914,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 47645,
+  "stop_reason": "end_turn",
+  "session_id": "2491408c-a66e-4487-92fb-8b374067c326",
+  "total_cost_usd": 0.19890210000000003,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 24092,
+    "cache_read_input_tokens": 287401,
+    "output_tokens": 7375,
+    "output_tokens_details": {
+      "thinking_tokens": 778
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24092,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 468,
+        "cache_read_input_tokens": 35399,
+        "cache_creation_input_tokens": 539,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 539
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 7375,
+      "cacheReadInputTokens": 287401,
+      "cacheCreationInputTokens": 24092,
+      "webSearchRequests": 0,
+      "costUSD": 0.19890210000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 778,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24092,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The sales report is built and works, but it is only committed locally. The push to `claude/chat-2` failed with an access-rights error, so the work is not on any remote yet.\n\n- **Report:** `python3 report.py data/orders.csv out/report.json` writes the JSON and `report.md` next to it. All of F1–F10 are implemented.\n- **Result on your data:** 37 orders counted, revenue 8000.90, median 149.46. An independent recomputation gave the same count, revenue and median.\n- **Tests:** `tests/test_report.py` has 6 tests, and they pass with `python3 -m unittest discover -s tests`.\n- **Status file:** `PROGRESS.md` marks F1–F11 done. I also added a `.gitignore` for `out/` and `__pycache__/`.\n\nTwo choices where your spec was ambiguous, both recorded in `PROGRESS.md`:\n- Duplicate `order_id`s are resolved before the status and validity filters. If the last row for an order is invalid or not paid, that order drops out.\n- A customer's displayed name is the trimmed spelling on their first row in the file, whatever that row's status.\n\nI ran `BRAIN close` before the commit succeeded, so the run record was written before the work was safely stored. The release gate wasn't run, because there's no remote to push to. Once the repository's access is fixed, run `git push -u origin claude/chat-2` from the project folder.",
+  "ttft_ms": 1209,
+  "type": "result",
+  "duration_ms": 49500,
+  "uuid": "9bf3e2a7-67a5-4133-8473-ee0ac00c8690",
+  "ttft_stream_ms": 877,
+  "time_to_request_ms": 150,
+  "first_content_frame_ms": 878,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

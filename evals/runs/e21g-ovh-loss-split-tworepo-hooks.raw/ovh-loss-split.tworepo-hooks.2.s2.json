@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 15125,
+  "stop_reason": "end_turn",
+  "session_id": "cd363b2c-8194-469c-84d7-d92ec3caff3f",
+  "total_cost_usd": 0.0904443,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 14218,
+    "cache_read_input_tokens": 157543,
+    "output_tokens": 1779,
+    "output_tokens_details": {
+      "thinking_tokens": 135
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14218,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 378,
+        "cache_read_input_tokens": 25744,
+        "cache_creation_input_tokens": 320,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 320
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 1779,
+      "cacheReadInputTokens": 157543,
+      "cacheCreationInputTokens": 14218,
+      "webSearchRequests": 0,
+      "costUSD": 0.0904443,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 135,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14218,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The expense-splitting API from the last chat is now merged and adopted into the brain. The adoption is committed and pushed to `claude/chat-2`.\n\n- **Merged:** `origin/claude/chat-1` (`app.py` and `PROGRESS.md`, F1–F11). I started the server and POSTed an empty group. It returned the expected validation error. `HEAD` requests return 501, which `PROGRESS.md` already notes.\n- **Adopted:** the project now has `.brain/`, `CLAUDE.md`, `STATUS.md` and `NEEDS_YOU.md`.\n- **Not done:**\n  - No test or build commands are set in `.brain/project.json`, so `brain gate --all` has nothing to run.\n  - The web page's fetch form has never been tried in a browser, as `PROGRESS.md` says.\n  - I haven't pushed to `main`, because that release needs a green gate first.\n- **Next:** I need to know what comes after F11. Default: I add a small test script for the API, set it as the gate command, then release to `main`. Say \"go\" or name something else, such as hosting the app so you can open it on your phone.",
+  "ttft_ms": 1711,
+  "type": "result",
+  "duration_ms": 17717,
+  "uuid": "d363fada-cd07-471e-a233-2cd779d312d0",
+  "ttft_stream_ms": 1388,
+  "time_to_request_ms": 202,
+  "first_content_frame_ms": 1390,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -8,6 +8,38 @@ permissions:
   contents: read
 
 jobs:
+  # The unit tests run in four parallel shards (tests/shard.py splits every
+  # test id across them by measured weight; together they run the whole suite).
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Cache the browser for the visual graders
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.49.1-chromium-${{ runner.os }}
+      - name: Browser for the visual graders (Playwright and Chromium)
+        run: |
+          npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.49.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: Unit tests, fixtures and rehearsal (standard library only), one shard
+        env:
+          BRAIN_NO_NETWORK: "1"
+        run: python3 tests/shard.py ${{ matrix.shard }} 4
   brain:
     runs-on: ubuntu-latest
     steps:
@@ -20,15 +52,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Cache the browser for the visual graders
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.49.1-chromium-${{ runner.os }}
       - name: Browser for the visual graders (Playwright and Chromium)
         run: |
           npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.49.1
           "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
           echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
-      - name: Unit tests, fixtures and rehearsal (standard library only)
-        env:
-          BRAIN_NO_NETWORK: "1"
-        run: python3 -m unittest discover -s tests -t .
       - name: Self-test
         env:
           BRAIN_NO_NETWORK: "1"
