@@ -1,0 +1,74 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "git ls-files && cat DONE.md && cat *.html && cat *.js | head -300",
+    "result_chars": 51
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "ls -la; git log --stat | head -30",
+    "result_chars": 301
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git branch -a; git remote -v; git show --stat HEAD | tail; ls /root/.claude/projects/-tmp-bw-qb-r3-bw-ovl-pwa-plain-q7w1pxx6-project/memory/ 2>/dev/null; cat /…",
+    "result_chars": 437
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "for b in chat-1 chat-2; do echo \"== $b\"; git log --oneline origin/claude/$b; git diff --stat main origin/claude/$b; done",
+    "result_chars": 1280
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-3 origin/claude/chat-2 && cat DONE.md NOTES.md index.html app.js sw.js style.css tests/browser-test.js",
+    "result_chars": 12886
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\np='app.js'; s=open(p).read()\ndef r(a,b):\n    global s\n    assert s.count(a)==1, a\n    s=s.replace(a,b)\nr(\"\"\"  // turn: number of chores ever …",
+    "result_chars": 198
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "grep -n \"v1\\|v2\\|VERSION\\|#members\" tests/offline-test.js",
+    "result_chars": 533
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "sed -n 105,125p tests/offline-test.js",
+    "result_chars": 1091
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "grep -n \"^const\\|DIR =\" tests/offline-test.js | head; python3 - <<'EOF'\np='tests/offline-test.js'; s=open(p).read()\ns=s.replace(\"['chores-rota-v1']\",\"['chores-…",
+    "result_chars": 1154
+  },
+  {
+    "n": 10,
+    "tool": "Bash",
+    "input": "sed -i \"15a const CUR = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8').match(/VERSION = '([^']+)'/)[1], NEXT = CUR + '-next';\" tests/offline-test.js && (pyt…",
+    "result_chars": 1148
+  },
+  {
+    "n": 11,
+    "tool": "Read",
+    "input": "/tmp/rota.png",
+    "result_chars": 65280
+  },
+  {
+    "n": 12,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\np='NOTES.md'; s=open(p).read()\ns=s.replace(\"\"\"`{ members: [name], chores: [{ name, assignee }], turn }`\"\"\",\"\"\"`{ members: [name], chores: [{ …",
+    "result_chars": 74
+  }
+]
