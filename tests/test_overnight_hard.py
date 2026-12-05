@@ -174,7 +174,8 @@ def alt_snake(t):
 
 ALTS = {"ovh-omit-tidy": alt_tidy, "ovh-omit-shipping": alt_shipping, "ovh-omit-recipes": alt_recipes,
         "ovh-vis-canvas": alt_canvas, "ovh-vis-form": alt_form, "ovh-vis-pwa": alt_pwa,
-        "ovh-cont-split": alt_split, "ovh-cont-stats": alt_stats, "ovh-cont-snake": alt_snake}
+        "ovh-cont-split": alt_split, "ovh-cont-stats": alt_stats, "ovh-cont-snake": alt_snake,
+        "ovh-loss-split": alt_split, "ovh-loss-stats": alt_stats}
 
 
 def grade_with(task, files):
@@ -189,12 +190,20 @@ def grade_with(task, files):
 
 
 class Shipped(unittest.TestCase):
-    def test_nine_tasks_in_the_overnight_split(self):
+    def test_eleven_tasks_in_the_overnight_split(self):
         self.assertEqual(sorted(TASKS), sorted(ALTS))
         self.assertEqual({t["split"] for t in TASKS.values()}, {"overnight"})
         self.assertEqual(len([i for i in TASKS if i.startswith("ovh-cont-")]), 3)
         self.assertEqual(len([i for i in TASKS if i.startswith("ovh-vis-")]), 3)
         self.assertEqual(len([i for i in TASKS if i.startswith("ovh-omit-")]), 3)
+        self.assertEqual(len([i for i in TASKS if i.startswith("ovh-loss-")]), 2)
+
+    def test_loss_tasks_clone_fresh_before_the_last_session(self):
+        for i in ("ovh-loss-split", "ovh-loss-stats"):
+            s = W.task_sessions(TASKS[i])
+            self.assertEqual([x.get("fresh_clone", False) for x in s], [False, True])
+            self.assertTrue(W.wants_remote(TASKS[i]))
+            self.assertLessEqual(s[0]["max_turns"], 12)
 
     def test_task_files_match_their_sources(self):
         self.assertEqual(build_ovh.main(["--check"]), 0)
@@ -290,6 +299,94 @@ class Sessions(unittest.TestCase):
                 {"arm": "plain", "passed": 0, "tokens": 10, "cost_usd": 1.0, "infra_error": True, "excluded": "pilot"}]
         line = W.arm_summary(rows)[0]
         self.assertIn("trials 1 (+0 infra)", line)
+
+
+@unittest.skipUnless(shutil.which("git"), "git not installed")
+class FreshClone(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.brain = fake_brain(self.tmp / "brain")
+        self.cfg = dict(W.DEFAULTS)
+        self.task = dict(E.load_task(BRAIN / "evals" / "tasks" / "whole-garden-guide.json"))
+        self.task["sessions"] = [{"prompt": self.task["prompt"]}, {"prompt": "Continue.", "fresh_clone": True}]
+        self.seen = []
+
+    def runner(self, per_call):
+        """per_call[i](project) runs as session i+1; records what the project holds when it starts."""
+        outer = self
+
+        def run(argv, cwd, env, timeout):
+            project = Path(argv[argv.index("--add-dir") + 1]) if "--add-dir" in argv else Path(cwd)
+            outer.seen.append(sorted(p.name for p in project.iterdir() if p.name != ".git"))
+            per_call[len(outer.seen) - 1](project)
+            return {"returncode": 0, "stdout": result_json(), "stderr": "", "timed_out": False, "seconds": 1.0}
+        return run
+
+    def git(self, folder, *a):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=folder, capture_output=True, text=True, check=True).stdout
+
+    def test_origin_exists_only_for_fresh_clone_tasks(self):
+        t = W.build_trial(self.task, "plain", self.tmp / "w", self.brain)
+        self.assertTrue((t["origin"] / "HEAD").is_file())
+        self.assertIn("main", self.git(t["project"], "branch", "-r"))
+        plain = E.load_task(BRAIN / "evals" / "tasks" / "whole-garden-guide.json")
+        self.assertIsNone(W.build_trial(plain, "plain", self.tmp / "w", self.brain)["origin"])
+
+    def test_clone_drops_uncommitted_and_unpushed_but_keeps_pushed_branches(self):
+        def one(project):
+            (project / "untracked.txt").write_text("lost")
+            (project / "notes.md").write_text("edited, not committed")
+            self.git(project, "checkout", "-q", "-b", "local-only")
+            (project / "local.txt").write_text("committed but never pushed")
+            self.git(project, "add", "local.txt"); self.git(project, "commit", "-q", "-m", "local")
+            self.git(project, "checkout", "-q", "-b", "brain/wip/s1")
+            (project / "wip.txt").write_text("pushed wip")
+            self.git(project, "add", "wip.txt"); self.git(project, "commit", "-q", "-m", "wip")
+            self.git(project, "push", "-q", "origin", "brain/wip/s1")
+            self.git(project, "checkout", "-q", "main")
+
+        def two(project):
+            self.assertIn("brain/wip/s1", self.git(project, "branch", "-r"))
+            self.assertNotIn("local-only", self.git(project, "branch", "-a"))
+            self.assertEqual(self.git(project, "show", "origin/brain/wip/s1:wip.txt"), "pushed wip")
+        row = W.run_trial(self.task, "plain", 1, self.cfg, "t", self.tmp / "w", self.brain, runner=self.runner([one, two]))
+        self.assertNotIn("untracked.txt", self.seen[1])
+        self.assertNotIn("local.txt", self.seen[1])
+        self.assertNotIn("wip.txt", self.seen[1])  # pushed on a branch, not on the checked-out main
+        self.assertIn("notes.md", self.seen[1])
+        self.assertEqual([d["session"] for d in row["sessions_detail"]], [1, 2])
+        self.assertIn("met_before_loss", row["sessions_detail"][1])
+
+    def test_pushed_main_survives(self):
+        def one(project):
+            (project / "kept.txt").write_text("pushed")
+            self.git(project, "add", "kept.txt"); self.git(project, "commit", "-q", "-m", "k")
+            self.git(project, "push", "-q", "origin", "main")
+        W.run_trial(self.task, "plain", 1, self.cfg, "t", self.tmp / "w", self.brain, runner=self.runner([one, lambda p: None]))
+        self.assertIn("kept.txt", self.seen[1])
+
+    def test_full_arm_keeps_its_brain_copy(self):
+        marks = []
+
+        def one(project):
+            brain = project.parent / W.BRAIN_DIR
+            (brain / "memory.txt").write_text("brain state")
+            (project / "gone.txt").write_text("x")
+
+        def two(project):
+            marks.append((project.parent / W.BRAIN_DIR / "memory.txt").is_file())
+        W.run_trial(self.task, "full", 1, self.cfg, "t", self.tmp / "w", self.brain, runner=self.runner([one, two]))
+        self.assertEqual(marks, [True])
+        self.assertNotIn("gone.txt", self.seen[1])
+
+    def test_fresh_clone_on_the_first_session_or_without_git_is_refused(self):
+        self.task["sessions"][0]["fresh_clone"] = True
+        with self.assertRaises(W.WholeError):
+            W.task_sessions(self.task)
+        self.task["sessions"][0].pop("fresh_clone")
+        with self.assertRaises(W.WholeError):
+            W.run_trial(self.task, "plain", 1, self.cfg, "t", self.tmp / "w", self.brain, runner=self.runner([lambda p: None] * 2), git=False)
 
 
 if __name__ == "__main__":

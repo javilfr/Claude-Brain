@@ -139,6 +139,30 @@ def _git(folder: Path, message: str) -> None:
         subprocess.run(argv, cwd=folder, capture_output=True, text=True, check=True, timeout=120)
 
 
+def wants_remote(task: dict) -> bool:
+    return any(isinstance(s, dict) and s.get("fresh_clone") for s in (task.get("sessions") or []))
+
+
+def _plain_git(folder: Path, *argv: str) -> None:
+    subprocess.run(["git", *argv], cwd=folder, capture_output=True, text=True, check=True, timeout=120)
+
+
+def add_remote(project: Path, origin: Path) -> None:
+    """A bare repository as the project's origin, with the initial commit pushed."""
+    origin.mkdir(parents=True)
+    _plain_git(origin, "init", "-q", "--bare", "-b", "main")
+    _plain_git(project, "remote", "add", "origin", str(origin))
+    _plain_git(project, "push", "-q", "origin", "main")
+
+
+def fresh_clone(t: dict) -> None:
+    """Simulate losing the container: the project folder is replaced by a clone of
+    origin. Only what was pushed (any branch) survives; the brain copy is untouched."""
+    shutil.rmtree(t["project"])
+    subprocess.run(["git", "clone", "-q", str(t["origin"]), str(t["project"])], capture_output=True, text=True,
+                   check=True, timeout=300)
+
+
 def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, git: bool = True) -> dict:
     """A fresh folder for one trial. Returns dir, project, cwd and add_dir."""
     if arm not in ARMS and arm not in VARIANTS:
@@ -157,6 +181,10 @@ def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, 
         c.write_text(own, brain_md + ("\n\n" + extra if extra else ""))
     if git:
         _git(project, "Project as it stands")
+    origin = None
+    if git and wants_remote(task):
+        origin = trial / "origin.git"
+        add_remote(project, origin)
     cwd, add_dir = project, None
     if arm == "full" or arm in VARIANTS:
         brain = trial / BRAIN_DIR
@@ -177,7 +205,7 @@ def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, 
         if git:
             _git(brain, "Brain snapshot for a whole-brain trial")
         cwd, add_dir = brain, project
-    return {"dir": trial, "project": project, "cwd": cwd, "add_dir": add_dir}
+    return {"dir": trial, "project": project, "cwd": cwd, "add_dir": add_dir, "origin": origin}
 
 
 # ---------------------------------------------------------------- claude
@@ -303,6 +331,11 @@ def task_sessions(task: dict) -> list[dict]:
             v = s.get(k)
             if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0):
                 raise WholeError(f"{task['id']}: session {i} {k} must be a positive number")
+    for i, s_ in enumerate(raw, 1):
+        if not isinstance(s_.get("fresh_clone", False), bool):
+            raise WholeError(f"{task['id']}: session {i} fresh_clone must be true or false")
+    if raw[0].get("fresh_clone"):
+        raise WholeError(f"{task['id']}: the first session cannot be a fresh_clone")
     if raw[0]["prompt"] != task["prompt"]:
         raise WholeError(f"{task['id']}: prompt must equal the first session's prompt")
     return raw
@@ -325,6 +358,14 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
         detail, why_infra, seconds = [], None, 0.0
         for i, sess in enumerate(sessions, 1):
             scfg = session_cfg(cfg, sess)
+            loss = None
+            if sess.get("fresh_clone"):
+                if t.get("origin") is None:
+                    raise WholeError(f"{task['id']}: fresh_clone needs git (not --no-git)")
+                before = parse_why(*E.grade_detail(task, t["project"])[0::2])["req_met"]
+                fresh_clone(t)
+                after = parse_why(*E.grade_detail(task, t["project"])[0::2])["req_met"]
+                loss = {"met_before_loss": before, "met_after_clone": after}
             argv = claude_argv(sess["prompt"], scfg, t["add_dir"])
             run = runner(argv, t["cwd"], clean_env(), scfg["timeout_min"] * 60)
             result = parse_result(run.get("stdout", ""))
@@ -335,6 +376,8 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
             if n["minutes"] is None:
                 n["minutes"] = round(run.get("seconds", 0) / 60, 2)
             n["subtype"] = (result or {}).get("subtype")
+            if loss:
+                n.update(loss)
             detail.append(n)
             if raw_dir is not None and result is not None:
                 suffix = f".s{i}" if len(sessions) > 1 else ""
@@ -365,7 +408,9 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
                "tokens_detail": nums["tokens_detail"], "why": c.clip(why or last or "", 200)}
         if len(sessions) > 1:
             row["sessions_detail"] = [{"session": i, "tokens": d["tokens"], "cost_usd": d["cost_usd"], "turns": d["turns"],
-                                       "minutes": d["minutes"], "subtype": d["subtype"]} for i, d in enumerate(detail, 1)]
+                                       "minutes": d["minutes"], "subtype": d["subtype"],
+                                       **({"met_before_loss": d["met_before_loss"], "met_after_clone": d["met_after_clone"]}
+                                          if "met_before_loss" in d else {})} for i, d in enumerate(detail, 1)]
         row.update(parse_why(bool(passed), why or last) if not why_infra else
                    {"req_met": None, "req_total": None, "false_done": None})
         E.validate_run_row(row, 1)
