@@ -303,14 +303,20 @@ _ITEM = re.compile(r"^\s*(?:\d+[.)]|[-*])\s+\*\*(.+?)\*\*")
 
 
 def rubric_criteria(text: str) -> list[dict]:
-    """Criteria of a rubric.md: each `## name` (or `### name`, or a `1. **name**`
-    list item) with the text under it. A heading named like 'anchors' or
-    'notes' is not a criterion."""
+    """Criteria of a rubric.md: each `## name` or `### name` heading (a leading
+    "1." is dropped) with the text under it. Only when there are no headings,
+    `1. **name**` list items. Anchor bullets such as `- **2:** ...` and headings
+    like 'Anchors' or 'Notes' are never criteria."""
+    lines = (text or "").splitlines()
+    heads = [i for i, ln in enumerate(lines) if _HEAD.match(ln)]
+    pattern = _HEAD if heads else _ITEM
     crit, cur = [], None
-    for line in (text or "").splitlines():
-        m = _HEAD.match(line) or _ITEM.match(line)
+    for line in lines:
+        m = pattern.match(line)
+        name = re.sub(r"[*_`]", "", m.group(1)).strip().rstrip(":") if m else ""
+        if m and re.fullmatch(r"[\d\s.:/-]*", name):  # an anchor ("2:", "5", "8/10"), not a criterion
+            m = None
         if m:
-            name = re.sub(r"[*_`]", "", m.group(1)).strip().rstrip(":")
             name = re.sub(r"\s*\(.*?\)\s*$", "", name).strip() or name
             if name.lower() in ("anchors", "notes", "scale", "scoring", "how to score", "rubric"):
                 cur = None
@@ -489,9 +495,10 @@ def main(argv=None) -> int:
     ap.add_argument("--n", type=int, default=3)
     ap.add_argument("--model", default="opus")
     ap.add_argument("--effort", default="high")
+    ap.add_argument("--base", default=str(HERE), help="folder holding the task folders (default evals/quality)")
     a = ap.parse_args(argv)
     try:
-        task = find_task(a.task)
+        task = find_task(a.task, Path(a.base))
         if a.part == "A":
             res = A(task, Path(a.outputs[0]))
         elif a.part == "B":

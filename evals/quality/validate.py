@@ -192,10 +192,11 @@ def main(argv=None) -> int:
     ap.add_argument("--skip", default="", help="comma list of checks to skip: position,length")
     ap.add_argument("--budget", type=float, default=3.0, help="dollars of judge calls at most")
     ap.add_argument("--out", help="write the full result as JSON here")
+    ap.add_argument("--base", default=str(HERE), help="folder holding the task folders (default evals/quality)")
     a = ap.parse_args(argv)
     skip = {s.strip() for s in a.skip.split(",") if s.strip()}
     try:
-        task = S.find_task(a.task)
+        task = S.find_task(a.task, Path(a.base))
     except S.ScoreError as e:
         print(e)
         return 1

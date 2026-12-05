@@ -152,6 +152,13 @@ class RubricTest(Base):
         self.assertEqual([x["name"] for x in crit], ["Depth", "Craft"])
         self.assertEqual(len(Q.rubric_criteria("")), 6)
 
+    def test_numbered_headings_with_anchor_bullets(self):
+        text = ("# Rubric\n\nScore each 0-10.\n\n## 1. Accuracy against the notes\n- **2:** wrong\n- **5:** ok\n"
+                "- **8:** right\n\n## 2. Completeness\n- **2:** half\n")
+        crit = Q.rubric_criteria(text)
+        self.assertEqual([x["name"] for x in crit], ["Accuracy against the notes", "Completeness"])
+        self.assertIn("**8:** right", crit[0]["text"])
+
 
 class JudgeBTest(Base):
     def test_median_of_runs_and_shuffled_order(self):
