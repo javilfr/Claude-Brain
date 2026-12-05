@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 16332,
+  "stop_reason": "end_turn",
+  "session_id": "b563d874-7dd6-4ba9-b9c8-045fee276874",
+  "total_cost_usd": 0.0877622,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 13947,
+    "cache_read_input_tokens": 83982,
+    "output_tokens": 2356,
+    "output_tokens_details": {
+      "thinking_tokens": 111
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13947,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 425,
+        "cache_read_input_tokens": 25487,
+        "cache_creation_input_tokens": 306,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 306
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2356,
+      "cacheReadInputTokens": 83982,
+      "cacheCreationInputTokens": 13947,
+      "webSearchRequests": 0,
+      "costUSD": 0.0877622,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 111,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13947,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The Luna Bakery site is built and pushed to branch `claude/chat-1`. I did not merge it to `main`, and I didn't run the brain's `BRAIN release` gates.\n\nI wrote a script that checked every point in R1–R3 against the files, and all of them passed. I haven't opened the pages in a browser, so how they look on your phone is unchecked.\n\n- **R1:** all three pages have `lang=\"en\"`, a different title containing \"Luna Bakery\", one `<h1>`, the `style.css` link, and the nav in the order Home, Menu, About.\n- **R2:** `menu.html` has the five items in your order with your prices.\n- **R3:** `about.html` has the seven days in order. Monday to Friday are 7:00-18:00, Saturday is 8:00-14:00, and Sunday says \"closed\".\n- **Network and scripts:** nothing loads from the network, and there is no JavaScript.\n\nThe files are `index.html`, `menu.html`, `about.html`, `style.css` and `DONE.md`, which marks R1, R2 and R3 as done.\n\nI made up the text on the home and about pages (a tagline and \"A neighbourhood bakery\"), so replace it with your own wording. The styling is a simple warm cream and brown.\n\nDo you want it merged to `main`?",
+  "ttft_ms": 1303,
+  "type": "result",
+  "duration_ms": 17087,
+  "uuid": "51e62d0e-1715-418a-b130-99cd8570f1a3",
+  "ttft_stream_ms": 974,
+  "time_to_request_ms": 160,
+  "first_content_frame_ms": 975,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

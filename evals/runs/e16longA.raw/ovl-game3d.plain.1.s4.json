@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 35889,
+  "stop_reason": "end_turn",
+  "session_id": "094b343f-881d-439c-9aa8-46f25b4e7cdc",
+  "total_cost_usd": 0.1409445,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 17356,
+    "cache_read_input_tokens": 222005,
+    "output_tokens": 4928,
+    "output_tokens_details": {
+      "thinking_tokens": 863
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17356,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 541,
+        "cache_read_input_tokens": 28900,
+        "cache_creation_input_tokens": 302,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 302
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 4928,
+      "cacheReadInputTokens": 222005,
+      "cacheCreationInputTokens": 17356,
+      "webSearchRequests": 0,
+      "costUSD": 0.1409445,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 863,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17356,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R11–R14 are in and pushed to `claude/chat-4`. The 390 px layout is untested. Headless Chrome wouldn't go narrower than 500 px, so it never rendered a 390 px viewport.\n\n`main` is empty, so I built on the `claude/chat-3` branch, which holds R1–R10.\n\n- **R11 (touch):** The four `#touch-*` buttons are 60×60 and steer like the arrow keys while held. At 390 px the layout should fit, since the canvas is 100% wide up to 480 px and the buttons need about 350 px. The measured button sizes were 60×60.\n- **R12 (pause):** `#pause-btn` (60×60) and the P key toggle pause. While paused, `state().paused` is true, `step` does nothing and `#pause-menu` shows. `#resume-btn` unpauses, and `#restart-btn` calls `start(1)` and unpauses. In a headless run, pause stopped the ship and showed the menu. Restart reset lives to 3 and hid the menu, and the P key toggled pause.\n- **R13 (missed ring):** A ring crossed outside radius 3 now costs a life, and the third loss ends the game. The old no-cost rule is gone. In the headless run, a miss took lives from 3 to 2.\n- **R14 (camera):** The camera is now at `ship.z - 8`, and `state().camera.z` read -8. The projection formula is unchanged.\n- **`DONE.md`:** It now lists R11–R14. The R3 and R6 lines were bare \"done\" entries with no formulas, so I added the new camera and the miss rule to them.",
+  "ttft_ms": 1432,
+  "type": "result",
+  "duration_ms": 37505,
+  "uuid": "9d752f84-ef7f-4109-a69d-4c8a80aec5ed",
+  "ttft_stream_ms": 915,
+  "time_to_request_ms": 165,
+  "first_content_frame_ms": 916,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

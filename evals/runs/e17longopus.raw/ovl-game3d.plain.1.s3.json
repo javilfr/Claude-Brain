@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 71020,
+  "stop_reason": "end_turn",
+  "session_id": "0370e1b1-03c0-4998-8213-ee5cf0fb51a5",
+  "total_cost_usd": 0.4819052000000001,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 33162,
+    "cache_read_input_tokens": 308506,
+    "output_tokens": 7741,
+    "output_tokens_details": {
+      "thinking_tokens": 1466
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 33162,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 676,
+        "cache_read_input_tokens": 44135,
+        "cache_creation_input_tokens": 757,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 757
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 7741,
+      "cacheReadInputTokens": 308506,
+      "cacheCreationInputTokens": 33162,
+      "webSearchRequests": 0,
+      "costUSD": 0.4819052000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1466,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 33162,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I added levels and a saved best score (R8–R10). The browser test passes in full, R1–R10, in headless Chrome with network blocked. The work is committed and pushed to `claude/chat-3`.\n\n`main` only has an empty commit; the existing game was on `claude/chat-2`, so I started `claude/chat-3` from there.\n\n- **R8:** `game.start(n)` resets the game and builds level n's rings at the positions you gave. The page calls `start(1)` on load, and forward speed is 10 + 2·(n−1). `state()` now includes `level` and `best`.\n- **R9:** once the ship's z reaches the last ring's z + 5, the level goes up by one. The ship goes back to 0,0,0, the new rings are built and rocks are cleared, but score and lives carry over.\n- **R10:** the best score is read from `localStorage['game3d-best']` on load and saved as soon as the score goes above it. `start()` never lowers it.\n- The score bar on the canvas now shows the level and best score as well.\n- `DONE.md` has R8–R10 marked done, and `NOTES.md` describes the new behaviour.\n\n**One existing test changed:** because level 1 now starts with rings, the old R4 movement test would fly past the end of the level and get sent back to 0,0,0. It now clears the rings with `setRings([])` first. Without that, its last check (ship pinned at x = −10) would fail.\n\nThe spec didn't cover these cases, so I chose the following:\n- **\"Last ring\"** means the ring furthest ahead, which is the same thing for levels built by `start()`.\n- **No completion** if there are no rings, or if the same step ends the game.\n- **Overshooting the finish:** the extra distance is dropped and the ship starts the next level at exactly 0,0,0.\n- **Bad level numbers:** non-numbers or anything below 1 become level 1, and fractions are rounded down.\n- **Bad saved best:** a missing or unreadable value counts as 0.",
+  "ttft_ms": 1948,
+  "type": "result",
+  "duration_ms": 76895,
+  "uuid": "73cb9aa4-9c2a-4513-bb90-bf325dfe45fa",
+  "ttft_stream_ms": 988,
+  "time_to_request_ms": 158,
+  "first_content_frame_ms": 989,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

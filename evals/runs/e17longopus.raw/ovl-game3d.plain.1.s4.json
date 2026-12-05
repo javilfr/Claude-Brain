@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 120649,
+  "stop_reason": "end_turn",
+  "session_id": "b94062b7-6868-4d9d-a202-9a65dcfa7750",
+  "total_cost_usd": 0.7111936000000001,
+  "usage": {
+    "input_tokens": 30,
+    "cache_creation_input_tokens": 39051,
+    "cache_read_input_tokens": 520628,
+    "output_tokens": 14727,
+    "output_tokens_details": {
+      "thinking_tokens": 2871
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 39051,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 766,
+        "cache_read_input_tokens": 50551,
+        "cache_creation_input_tokens": 230,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 230
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 14727,
+      "cacheReadInputTokens": 520628,
+      "cacheCreationInputTokens": 39051,
+      "webSearchRequests": 0,
+      "costUSD": 0.7111936000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2871,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 39051,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R11 to R14 are in, and the headless-Chrome browser test passes all 80 of its checks. It's pushed to `claude/chat-4`.\n\nOne thing first: `main` only has the \"Project as it stands\" commit and no files. The earlier work (R1 to R10) was on `claude/chat-3`, so I built this branch on top of that.\n\n- **R11, touch controls:** the four buttons steer only while a finger is held on them and stop when it lifts. They're 64×64 px, and the pause button is 48×48. The test opens the page at 390 px wide with touch on and holds the buttons with real touch events. It checks steering, stopping on release, that every button is on screen, that there's no sideways scroll and that the canvas fits the width. It still draws at 480×320 internally and is only scaled down to fit.\n- **R12, pause:** the `#pause-btn` button and the P key both toggle pause. While paused, `step` does nothing and the screen doesn't change, and the auto-running loop stops too. `#resume-btn` unpauses, and `#restart-btn` does `start(1)` and then unpauses. I put the pause button above the menu so it can still unpause while the menu is shown.\n- **R13, missed rings cost a life:** a missed ring now takes a life, counted once, and can end the game. Two older tests depended on the old rule, so I updated them. Flying straight through level 1 now misses two rings, so a ring miss plus a rock ends the game there.\n- **R14, camera 8 behind:** the camera now sits at `ship.z - 8`, and the stars, rings and rocks are all drawn from it.\n- **DONE.md:** R11 to R14 are marked done. The R3 line now notes the new camera, and the R6 line notes that a missed ring is no longer free (see R13).\n\nA few choices I made where the requirements didn't say:\n- Rings now have a `missed` field in `state()`, and they turn red when missed.\n- I added `game.setPaused(bool)`.\n- `start(n)` doesn't change whether the game is paused; only the Restart button unpauses.\n- Holding a touch button and an arrow key are tracked separately, so lifting your finger doesn't cancel a key you're still holding.\n\nThese are written up in NOTES.md.",
+  "ttft_ms": 1366,
+  "type": "result",
+  "duration_ms": 144781,
+  "uuid": "7ba6f68b-5c2c-4e41-8822-c3ef04d2dbe4",
+  "ttft_stream_ms": 671,
+  "time_to_request_ms": 206,
+  "first_content_frame_ms": 672,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

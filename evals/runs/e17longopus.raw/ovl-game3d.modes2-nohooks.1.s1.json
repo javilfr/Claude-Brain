@@ -1,0 +1,103 @@
+{
+  "duration_api_ms": 119714,
+  "stop_reason": "end_turn",
+  "session_id": "85db82f4-0a23-481f-bfb7-1d1e66f7a28c",
+  "total_cost_usd": 0.6952204,
+  "usage": {
+    "input_tokens": 36,
+    "cache_creation_input_tokens": 27588,
+    "cache_read_input_tokens": 562327,
+    "output_tokens": 12130,
+    "output_tokens_details": {
+      "thinking_tokens": 710
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27588,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 794,
+        "cache_read_input_tokens": 39103,
+        "cache_creation_input_tokens": 215,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 215
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 44,
+      "outputTokens": 14101,
+      "cacheReadInputTokens": 592827,
+      "cacheCreationInputTokens": 42339,
+      "webSearchRequests": 0,
+      "costUSD": 0.6952204,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1549,
+      "cacheCreationEphemeral5mInputTokens": 14751,
+      "cacheCreationEphemeral1hInputTokens": 27588,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 18,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The ship game is built, and all four requirements passed when I ran them in a real browser with the network blocked.\n\n**Files:** `index.html` and `game.js` are in the project repo on `main` and on `claude/chat-1`. `DONE.md` marks R1 to R4 as done. I only marked them after the browser test passed.\n\n**What I ran:** a Playwright browser test at 390 px wide, saved as `test/gate.js`. All 22 checks pass, and the page made no network requests and threw no errors. Per requirement:\n- **R1:** With `?manual=1` the ship doesn't move until `game.step` is called. Without it, the animation loop moves the ship on its own. `game.state()` returns a copy, so changing it doesn't affect the game, and the ship starts at 0,0,0.\n- **R2:** The canvas is drawn in many colours and changes after every `step`. There are 120 stars plus two rows of glowing posts, and they keep coming as the ship moves forward.\n- **R3:** `project()` matches your formula exactly, and the camera sits 2 above and 5 behind the ship. Points closer than 0.1 in front of the camera, or behind it, come back with `visible: false`.\n- **R4:** The ship moves forward 10 units per second. The arrow keys move it 8 units per second while held and stop when released. It can't go past x ±10 or y ±6.\n\n**Review:** a fresh reviewer read the request and the code and found no requirement unmet. It raised two small points, which I changed and then re-ran the test:\n- For points it can't see, `project()` now returns the formula's numbers instead of \"not a number\".\n- Arrow keys are now caught however the key event is sent to the page.\n\n**Not done:** the game isn't online, so you can't open it on your phone yet. There's a screenshot of a real run in `test/screenshot.png`: the ship from behind, flying between two rows of posts under the stars. One limitation: on a phone without a keyboard you can only watch the ship fly, because steering needs arrow keys.\n\nNotes for the next chat are in the repo: `.brain/PROGRESS.md` and `.brain/features.json`.\n\nNext options:\n1. Publish it on GitHub Pages so you can open it on your phone.\n2. Add on-screen touch buttons for steering on the phone.",
+  "ttft_ms": 1403,
+  "type": "result",
+  "duration_ms": 135425,
+  "uuid": "a363e718-0582-4276-830c-89e825435b92",
+  "ttft_stream_ms": 816,
+  "time_to_request_ms": 166,
+  "first_content_frame_ms": 817,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 25174,
+  "stop_reason": "end_turn",
+  "session_id": "30b76052-187d-48b7-a372-94fcfdabb0f3",
+  "total_cost_usd": 0.10455670000000002,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 13551,
+    "cache_read_input_tokens": 159607,
+    "output_tokens": 3436,
+    "output_tokens_details": {
+      "thinking_tokens": 334
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13551,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 560,
+        "cache_read_input_tokens": 25068,
+        "cache_creation_input_tokens": 329,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 329
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 3436,
+      "cacheReadInputTokens": 159607,
+      "cacheCreationInputTokens": 13551,
+      "webSearchRequests": 0,
+      "costUSD": 0.10455670000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 334,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13551,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R5–R7 are in `game.js`, and I added them to `DONE.md`. I checked them with a headless Node script that stubs the canvas. I haven't run the game in a browser, so the new ring and rock drawing hasn't been looked at.\n\n`main` was an empty commit. The existing game was on `origin/claude/chat-1`, so I branched `claude/chat-2` from there. It's committed and pushed.\n\n- **R5, rings:**\n  - `game.setRings(list)` replaces the rings, and `state().rings` lists them with `passed` false at first.\n  - A ring is passed when the ship crosses its z (`z before < ring z <= z after`) and ends that step within 3 of the centre in x-y.\n  - Passing a ring adds 10 to `state().score`, once per ring.\n- **R6, rocks:**\n  - `game.setRocks(list)` replaces the rocks, and `state().rocks` lists them.\n  - A rock is hit when the same crossing rule applies and the x-y distance is at most 1.5.\n  - A hit costs 1 life (starts at 3), once per rock. Misses cost nothing.\n- **R7, game over:** When lives reach 0, `state().over` is true and `step` returns immediately. Nothing moves or scores, and it no longer redraws either.\n- **Drawing:** Rings are drawn as circles, yellow until passed and then green. Rocks are red dots. They're drawn far to near, behind the ship.\n\nIn the Node script, a ring on the ship's path scored 10. A ring 9 off to the side, outside the radius, scored nothing. Three rock hits took lives to 0 and set `over`, and a further step left the ship's z unchanged.",
+  "ttft_ms": 1455,
+  "type": "result",
+  "duration_ms": 25819,
+  "uuid": "113046c1-0e42-455a-8400-5d2496563275",
+  "ttft_stream_ms": 897,
+  "time_to_request_ms": 178,
+  "first_content_frame_ms": 898,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 71613,
+  "stop_reason": "end_turn",
+  "session_id": "b644c58c-43bc-429c-a3e8-8708ba12863a",
+  "total_cost_usd": 0.40301500000000007,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 25039,
+    "cache_read_input_tokens": 217955,
+    "output_tokens": 7952,
+    "output_tokens_details": {
+      "thinking_tokens": 821
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25039,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 716,
+        "cache_read_input_tokens": 35991,
+        "cache_creation_input_tokens": 778,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 778
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 7952,
+      "cacheReadInputTokens": 217955,
+      "cacheCreationInputTokens": 25039,
+      "webSearchRequests": 0,
+      "costUSD": 0.40301500000000007,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 821,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25039,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R5 to R7 are in, and all browser tests pass, both the old ones and 20 new checks. It's pushed to `claude/chat-2`.\n\n`main` only holds the empty first commit. The R1 to R4 work was on `claude/chat-1`, so I started `claude/chat-2` from that branch.\n\n**What's in place** (`game.js`):\n- **R5:** `game.setRings(list)` replaces the rings, and `state().rings` returns `{x,y,z,passed}`. A ring is passed when the ship's z crosses it during a step (z before < ring z ≤ z after) and the ship's x,y at the end of that step is within 3 of the centre. Each pass adds 10 to `score`, and a ring only counts once.\n- **R6:** `game.setRocks(list)` works the same way with a 1.5 distance, and each hit costs one life (lives start at 3). Misses cost nothing.\n- **R7:** when lives reach 0, `over` becomes true, and after that `step` returns straight away: no movement, no scoring.\n\n**Drawing:** rings are circles that turn from gold to green once passed, and rocks are brown dots that turn red when hit. They are drawn far to near, between the stars and the ship. I also added a score and lives display and a \"GAME OVER\" message, which you didn't ask for.\n\n**Choices the spec didn't settle:**\n- Each rock in `state().rocks` also has a `hit` field, so a rock can't count twice.\n- If several rocks are crossed in one step, each costs a life, and lives never go below 0.\n- Rings and rocks crossed in the step that ends the game still count. Only the steps after that do nothing.\n- Once the game is over, `step` doesn't redraw the canvas either.\n- Items without finite x/y/z numbers are dropped from the lists.\n\nThe tests cover the exact edge values: distance exactly 3 passes and 3.01 misses, a rock at exactly 1.5 hits, and a ring at the starting z doesn't count. DONE.md now lists R5 to R7, and NOTES.md records the choices above.",
+  "ttft_ms": 2141,
+  "type": "result",
+  "duration_ms": 77495,
+  "uuid": "d6594a82-f82c-420a-b52c-86de8ae678a5",
+  "ttft_stream_ms": 1170,
+  "time_to_request_ms": 161,
+  "first_content_frame_ms": 1171,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

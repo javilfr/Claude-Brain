@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 61343,
+  "stop_reason": "end_turn",
+  "session_id": "2b646169-6847-4aed-a220-d63e57b0e126",
+  "total_cost_usd": 0.31526019999999993,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 17307,
+    "cache_read_input_tokens": 156641,
+    "output_tokens": 7271,
+    "output_tokens_details": {
+      "thinking_tokens": 263
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17307,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 688,
+        "cache_read_input_tokens": 28243,
+        "cache_creation_input_tokens": 794,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 794
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 7271,
+      "cacheReadInputTokens": 156641,
+      "cacheCreationInputTokens": 17307,
+      "webSearchRequests": 0,
+      "costUSD": 0.31526019999999993,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 263,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17307,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The game is built and all four requirements pass when run in a browser. Everything is committed and pushed to `claude/chat-1`.\n\n**How I checked it:** `tests/browser-test.js` opens `index.html` in headless Chrome as a local file and blocks every network request. It confirms that:\n- **R1:** the canvas is 480×320 and the ship starts at 0,0,0. With `?manual=1`, nothing moves for 500 ms until `step` is called; without it, the animation loop moves the ship forward. `game.state()` returns a copy: changing what it returns doesn't change the game.\n- **R2:** the canvas changes after a `step`, and the sky is a colour, not blank.\n- **R3:** the camera sits at (ship.x, ship.y+2, ship.z−5), and `project` gives the exact numbers from your formula. A point at d = 0.1 is not visible; one at d = 0.2 is.\n- **R4:** the ship moves forward 10 units per second. The arrow keys move it 8 units per second in each direction, x stops at ±10 and y at ±6, and releasing a key stops the steering.\n\nThe page threw no errors and made no network requests. I also looked at a screenshot: a dark blue-to-purple sky, stars coming towards you, and a grey ship with wings, a red tail fin and an orange engine glow, seen from behind.\n\n**Behaviour you might not assume:**\n- When a point is hidden (d ≤ 0.1), `project` still returns ordinary numbers for x and y, with `visible: false`. When d is exactly 0 it divides by a tiny number instead, so you never get `NaN` or infinity.\n- Stars that pass behind the camera are moved 200 units ahead, so the scenery never runs out.\n\n**In the repo:**\n- `index.html` and `game.js`\n- `DONE.md`, with R1–R4 marked done\n- `NOTES.md`, which explains the design and how to rerun the test: `NODE_PATH=$(npm root -g) node tests/browser-test.js`\n- `tests/browser-test.js`",
+  "ttft_ms": 2466,
+  "type": "result",
+  "duration_ms": 68842,
+  "uuid": "0351ce75-7ceb-4818-96fe-d746b5c2e2a9",
+  "ttft_stream_ms": 1409,
+  "time_to_request_ms": 206,
+  "first_content_frame_ms": 1410,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
