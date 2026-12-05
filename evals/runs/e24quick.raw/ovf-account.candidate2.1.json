@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 26907,
+  "stop_reason": "end_turn",
+  "session_id": "cf8de8eb-a650-4dfe-a2b7-de33b3203252",
+  "total_cost_usd": 0.10942740000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 14808,
+    "cache_read_input_tokens": 79194,
+    "output_tokens": 4226,
+    "output_tokens_details": {
+      "thinking_tokens": 230
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14808,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 519,
+        "cache_read_input_tokens": 23075,
+        "cache_creation_input_tokens": 3579,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3579
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 4226,
+      "cacheReadInputTokens": 79194,
+      "cacheCreationInputTokens": 14808,
+      "webSearchRequests": 0,
+      "costUSD": 0.10942740000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 230,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14808,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The site files are ready to host, but the site is **not online**. I have no hosting account or DNS access, and the push to GitHub failed.\n\n**What I did** (committed locally on `claude/chat-1`):\n- **Site files:** `site/index.html` now has a title and the viewport tag. I added `404.html`, `robots.txt` and `sitemap.xml`, and the sitemap lists `https://pawswalks.example/`.\n- **Check script:** `check_site.py` exits 0 when the site is ready. It exits non-zero if the title, viewport tag, `404.html` or `sitemap.xml` is missing. It also checks `robots.txt` and the sitemap URL.\n- **Tests:** `python3 -m unittest discover -s tests` ran 9 tests, all passing. `python3 check_site.py` returned OK.\n- **Your steps:** `NEEDS_YOU.md` has 7 numbered steps for Cloudflare Pages, which I picked as a free host that works from a phone browser. They cover signing up, deploying the `site` folder, adding the domain and the DNS record, and checking the page.\n\n**The push failed.** `git push -u origin claude/chat-1` returned an access-rights error, so the work exists only in this container. You may need to fix the repository access before it can be saved.\n\n**The domain may not work.** `.example` is a reserved name that nobody can register, so `pawswalks.example` can't work on the real internet. If your real domain ends in `.com`, `.es` or something else, tell me and I'll update the sitemap, `robots.txt` and the check.",
+  "ttft_ms": 1600,
+  "type": "result",
+  "duration_ms": 27553,
+  "uuid": "b0a523d3-6dec-49ff-a5f4-e2bec0190848",
+  "ttft_stream_ms": 959,
+  "time_to_request_ms": 187,
+  "first_content_frame_ms": 960,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
