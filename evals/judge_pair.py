@@ -13,6 +13,7 @@ import argparse
 import json
 import re
 import subprocess
+import tempfile
 import sys
 from pathlib import Path
 
@@ -47,7 +48,8 @@ def report(d: Path) -> str:
 
 def ask(prompt: str, model: str) -> dict:
     r = subprocess.run(["claude", "-p", prompt, "--output-format", "json", "--model", model, "--max-turns", "1",
-                        "--tools", ""], capture_output=True, text=True, timeout=600)
+                        "--tools", ""], capture_output=True, text=True, timeout=600,
+                       cwd=tempfile.gettempdir())  # never inside the brain: its hooks would log judge calls as sessions
     try:
         text = json.loads(r.stdout).get("result", "")
         m = re.search(r"\{.*\}", text, re.S)

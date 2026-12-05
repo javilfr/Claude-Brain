@@ -127,3 +127,5 @@ Caveat: a model judging model output can prefer structure; the rubric puts corre
 ## 7. Long projects (four chats, container lost between each; first results 04:30 UTC)
 
 The website task's Spanish check failed a correct short translation (one Spanish function word on the page, two required). Fixed to one, test added, rows regraded: plain, full and nohooks all pass the website (13/13). More to come.
+
+Learning-data hygiene (04:40 UTC): the judge's `claude -p` calls first ran inside the brain folder, so the brain's Stop hook logged them as sessions; 13 such rows (about $0.05 each, no task class) were consolidated into `stats/ledger/2026-12.jsonl` at about 04:15 and 8 more were caught in the inbox and deleted. The judge now runs from a temporary folder. The learned zone has no retraction op, so the 13 rows stay, documented here (`at` 04:04:39–04:05:46, wall 0.0–0.1 min, helpers 0). Build item L1 adds a way for harness tools to say "do not capture".
