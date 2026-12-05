@@ -125,7 +125,7 @@ CREATE = _vocab(
     "construye, construir, crea, crear, creame, haz, hazme, hacer, disena, disenar, desarrolla, escribe, escribir, "
     "redacta, traduce, traducir, investiga, implementa, genera, prepara, monta, programa, automatiza, despliega, "
     "publica, lanza, analiza, audita, resumir, migra, convierte, planifica, planea, organiza, quiero, necesito, "
-    "me gustaria, backtest, backtestea, calculate, calcula, calcular, calculame, compare, compara, tailor, adapta, find me, busca, buscame, encuentra, apply, aplica, track, negotiate, negocia")
+    "me gustaria, escribeme, redactame, write me, do a, do an, haz un, haz una, backtest, backtestea, calculate, calcula, calcular, calculame, compare, compara, tailor, adapta, find me, busca, buscame, encuentra, apply, aplica, track, negotiate, negocia")
 EDIT = _vocab(
     "add, fix, change, update, rename, rewrite, remove, delete, move, replace, tweak, adjust, bump, edit, correct, "
     "swap, shorten, increase, decrease, polish, reword, tidy, clean, debug, align, center, centre, hide, "
@@ -177,12 +177,13 @@ FEATURE = _vocab(  # a feature added to an app that is a project of its own, not
     "user accounts, accounts, map, mapa, offline, sin conexion, editor, multiplayer, notifications, notificaciones, "
     "full text search, export and import, save and load, admin page, sign in with, api de, the api, bilingual, "
     "bilingue, sincronice, sync, procedurally, smarter")
+ROUTINE = _vocab("automate, automatiza, routine, rutina, every night, every morning, cada noche, cada manana")
 PLAN_WORDS = {"plan", "planifica", "planea", "planear", "planificar", "organizame", "organiza"}
 STUDY_PLAN = _vocab("study plan, plan de estudio")
 FAMILY_WORDS = {
     "language": _vocab("translate, translation, translated, traduce, traducir, traduccion, spanish, english, japanese, "
                        "espanol, ingles, japones, glossary, glosario, localise, localize, i18n, bilingual, bilingue, "
-                       "email, emails, correo, correos, mail, reply, contesta, contestar, responder, whatsapp, message, "
+                       "an email, un correo, this email, este correo, email to, follow up email, reply, contesta, contestar, responder, whatsapp, message, "
                        "mensaje, proofread, grammar, gramatica, faltas, puntuacion, rewrite, reescribe, reword, redaccion, "
                        "wording, tone, tono, friendlier, speech, discurso, story, cuento, poem, poema, novel, novela, "
                        "blog post, post, entrada de blog, instagram, press release, nota de prensa, product descriptions, "
@@ -192,7 +193,9 @@ FAMILY_WORDS = {
                        "in english, strings file"),
     "data": _vocab("data, datos, pipeline, csv, dataset, spreadsheet, excel, sql, etl, scrape, scraper, chart, graph, "
                    "plot, grafico, statistics, stats, analysis, analisis, analyse, analyze, analiza, quota, ingest, "
-                   "table, tabla, metrics, sightings, observations, dashboard"),
+                   "table, tabla, metrics, sightings, observations, dashboard, survey, encuesta, responses, respuestas, "
+                   "regression, regresion, sample size, participants, test estadistico, p values, forecast, predice, "
+                   "export, watch, reloj, simulate, queue, tables, tablas, notebook"),
     "operations": _vocab("cron, scheduled, automation, automate, automatiza, routine, rutina, backup, copia de seguridad, "
                          "install, instala, instalar, my computer, mi ordenador, ordenador, mac, laptop, pc, windows, "
                          "daily, weekly, every morning, every day, cada dia, cada semana, reminder, recordatorio, "
@@ -227,7 +230,8 @@ FAMILY_WORDS["career"] = _vocab(
     "job, jobs, job search, job hunt, career, careers, resume, resumes, cv, cover letter, interview, interviews, recruiter, "
     "recruiters, hiring, hire me, linkedin, salary, offer letter, job offer, negotiate my offer, referral, networking, "
     "applications, apply to, job posting, postings, empleo, trabajo, busqueda de empleo, entrevista, entrevistas, curriculum, "
-    "carta de presentacion, reclutador, oferta de trabajo, sueldo, salario")
+    "carta de presentacion, reclutador, oferta de trabajo, sueldo, salario, freelance, oposiciones, rejected me, "
+    "negotiate, negocio, offer of, me han ofrecido, job offers")
 FAMILY_WORDS["finance"] = _vocab(
     "stock, stocks, share price, acciones, accion, etf, etfs, fund, funds, fondo, fondos, index fund, fondo indexado, "
     "portfolio, cartera, portfolio tracker, investment portfolio, stock portfolio, invest, investing, investment, investments, invertir, inversion, inversiones, dividend, dividends, "
@@ -236,7 +240,7 @@ FAMILY_WORDS["finance"] = _vocab(
     "bonos, crypto, bitcoin, ethereum, capital gains, plusvalias, irpf, taxes, impuestos, budget, presupuesto, savings, "
     "ahorro, ahorros, backtest, backtests, backtesting, valuation, valoracion, dcf, pe ratio, earnings, "
     "beneficios, 10 k, fed, ecb, bce, s p, s p 500, sp500, nasdaq, ibex, dow jones, real estate, inmobiliario, "
-    "rent vs buy, alquiler vs comprar, alquilar o comprar, alquiler, loan, prestamo, 60 40, rebalance, rebalancear, "
+    "rent vs buy, rent or buy, alquiler vs comprar, alquilar o comprar, comprar o alquilar, alquiler, loan, prestamo, 60 40, rebalance, rebalancear, "
     "trading, ticker, finance, finanzas, financial, financiero, economy, economia, market, markets, mercado, mercados")
 FAMILY_WORDS["personal"] = _vocab(
     "health, salud, fitness, workout, entrenamiento, gym, gimnasio, diet, dieta, nutrition, nutricion, "
@@ -247,7 +251,7 @@ FAMILY_WORDS["personal"] = _vocab(
     "robot vacuum, aspiradora, buy, compro, portatil, gift, gift ideas, regalo, cat, gato, dog, perro, vet, veterinario, "
     "headache, dolor de cabeza, dizziness, mareo, duele, rodilla, knee, stressed, estres, estresado, anxiety, ansiedad, "
     "novels, novelas, recommend, recomiendame, plant, plantar, balcony, balcon, garden, jardin, mould, moho, stain, "
-    "mancha, sofa, tap, grifo, shelf, estanteria, brake, frenar, birthday party, cumpleanos, boda, wedding, "
+    "mancha, sofa, dripping tap, grifo, shelf, estanteria, brake, frenar, birthday party, cumpleanos, boda, wedding, "
     "meal plan, shopping list, lista de la compra, visa, visado, dni, pasaporte, passport, neighbour, vecino, "
     "partido, rain, llover, llueve, tall, grams, gramos, flour, harina, daughter, hijo, "
     "hija, move to, mudarme, dibujar, draw, drawing, half marathon, "
@@ -287,7 +291,10 @@ OBJECT_FAMILY = [(p, fam) for fam, spec in (
                  "command line, script, program, programa, library, package, service, converter"),
     ("knowledge", "report, informe, essay, ensayo, book, libro, brochure, folleto, deck, presentation, presentacion, "
                   "course, curso, guide, guia, handbook, manual, knowledge base, base de conocimiento, thesis, "
-                  "strategy, estrategia, study, estudio, newsletter, dossier, assignment, rubric, tarea, letter, carta"),
+                  "strategy, estrategia, study, estudio, dossier, assignment, rubric, tarea, proposal, propuesta, "
+                  "article, articulo, memo, minutes, acta, apuntes, study notes, swot"),
+    ("language", "newsletter, blog post, entrada de blog, speech, discurso, story, cuento, poem, poema, email, correo, "
+                 "letter, carta, message, mensaje, press release, product descriptions, post, reply, eslogan, headline"),
     ("data", "pipeline, dashboard, database, dataset, spreadsheet"),
     ("career", "resume, cv, cover letter, curriculum, job search, jobs, job, interview, carta de presentacion, empleo, trabajo"),
 ) for p in _vocab(spec)]
@@ -316,8 +323,8 @@ def _family_score(tokens: list[str], vocab: list[tuple[str, ...]]) -> float:
         exact = any(tuple(tokens[i:i + len(phrase)]) == phrase for i in range(len(tokens)))
         if exact:
             score += 1.0
-        elif any(_phrase_at(tokens, i, phrase) for i in range(len(tokens))):
-            score += 0.5
+        elif min(map(len, phrase)) >= 6 and any(_phrase_at(tokens, i, phrase) for i in range(len(tokens))):
+            score += 0.5  # short words are too close to others ('nivel' and 'novel', 'corta' and 'carta')
     return score
 
 
@@ -332,15 +339,17 @@ def _family(tokens: list[str], manifest: dict) -> str:
     bare += sum(1 for i, w in enumerate(tokens) if w in ("budget", "presupuesto")
                 and i and tokens[i - 1] in ("with", "con", "and", "y", "a", "pedir", "for", "para"))
     obj = _first_object_family(tokens)
-    domain = [("finance", scores["finance"] - bare), ("language", scores["language"])]
-    if obj not in ("software", "data"):  # 'a game to learn capitals' is software, not personal
-        domain.append(("personal", scores["personal"]))
+    port = _family_score(tokens, _vocab("portfolio, cartera"))
+    scores["finance"] -= bare - port
+    domain = [("finance", scores["finance"] - port)]
+    if obj not in ("software", "data"):  # 'a game to learn capitals' or 'an app to fix my English' is software
+        domain += [("personal", scores["personal"]), ("language", scores["language"])]
     for fam, own in domain:
         if own >= 1:  # domain words are specific: they beat generic ones like 'compare' or 'report'
             scores[fam] += 1.5
     if obj:
         scores[obj] += 1.5
-    if scores["finance"] - bare >= 1 and obj in ("software", "data"):
+    if domain[0][1] >= 1 and obj in ("software", "data"):
         return "finance"  # a portfolio tracker app or budget dashboard is finance work (class finance.tool)
     best = max(FAMILY_ORDER, key=lambda f: (scores[f], f == manifest.get("family"), -FAMILY_ORDER.index(f)))
     if scores[best] > 0:
@@ -375,9 +384,17 @@ def _question_kind(raw: str, tokens: list[str]) -> str | None:
 
 def _content(raw: str, tokens: list[str], manifest: dict) -> dict:
     """Size a request that is not a command phrase."""
+    out = _content_size(raw, tokens, manifest)
+    if out["family"] == "operations" and out["tier"] == 2 and not _hits(tokens, ROUTINE):
+        out.update(tier=1, reason="an operation is one bounded change, done when observed running")
+    return out
+
+
+def _content_size(raw: str, tokens: list[str], manifest: dict) -> dict:
     family = _family(tokens, manifest)
     create, edit = _hits(tokens, CREATE), _hits(tokens, EDIT)
-    small, big, whole = _hits(tokens, SMALL), _hits(tokens, BIG), _hits(tokens, WHOLE)
+    small, big = _hits(tokens, SMALL), _hits(tokens, BIG)
+    whole = [] if _hits(tokens, _vocab("todo el rato, every time")) else _exact_hits(tokens, WHOLE)
     programme = _exact_hits(tokens, PROGRAMME)
     fixing = _hits(tokens, FIX_VERBS)
     acts = bool(create or edit or fixing)
