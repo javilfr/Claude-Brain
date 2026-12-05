@@ -811,6 +811,18 @@ def cmd_gate(args) -> int:
     cfg["cloud"] = True
     plan = gate_plan(cand, base)
     kinds = {tid: k for k, tid, _ in plan}
+    if args.verdict_only:
+        if not args.run:
+            raise WholeError("--verdict-only needs --run <name>")
+        v = gate_verdict(load_rows(run_path(args.run, root)), cand, base, kinds)
+        print_gate(v, cand, base)
+        return 0 if v["ok"] else 2
+    if args.tasks:
+        want = [t.strip() for t in args.tasks.split(",") if t.strip()]
+        bad = [t for t in want if t not in kinds]
+        if bad:
+            raise WholeError(f"not in the gate sample: {', '.join(bad)}")
+        plan = [p for p in plan if p[1] in want]
     by_id = {t["id"]: t for t in whole_tasks(root, list(kinds), GATE_SPLIT)}
     est_cost, est_min = gate_estimate(plan, args.jobs)
     print(f"gate: {cand} vs {base} · {len(kinds)} tasks × 2 arms = {len(plan)} trials · model {cfg['model']} · "
@@ -843,6 +855,11 @@ def cmd_gate(args) -> int:
         return gate_trial(attempt)[0]
 
     rows = run_pool(plan, one, args.jobs)
+    if args.tasks:  # part of the sample: the verdict is read from the whole run file
+        v = gate_verdict(load_rows(out), cand, base, kinds)
+        print_gate(v, cand, base)
+        print(f"(partial: run file {out.name}; finish the sample, then --verdict-only --run {name})")
+        return 0
     v = gate_verdict(rows, cand, base, kinds)
     print_gate(v, cand, base)
     return 0 if v["ok"] else 2
@@ -896,6 +913,9 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--jobs", type=int, default=3, help="trial processes at once (default 3)")
     s.add_argument("--run", help="run file name (default gate-<candidate>-<time>)")
     s.add_argument("--dry-run", action="store_true", help="print the sample, cost and time estimate only")
+    s.add_argument("--tasks", help="run only these sample tasks (restart-safe parts; use with --run)")
+    s.add_argument("--verdict-only", dest="verdict_only", action="store_true",
+                   help="print the verdict from --run's file without running anything")
     claude_opts(s)
     s.set_defaults(func=cmd_gate)
     s = sub.add_parser("check-layout", help="one cheap call per arm: is CLAUDE.md, are the skills loaded?")
