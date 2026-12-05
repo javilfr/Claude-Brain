@@ -2,7 +2,7 @@
 
 Owner's request, 5 Dec 2026 (17:00 UTC): measure the quality of the output accurately, not task completion.
 
-The brain must produce much higher quality than plain Claude Code. Failing that, it must produce the same quality considerably faster, for example by working in parallel. It may cost a little more than plain, not much more. His lead chat runs Opus 5.5 at medium or high effort, and Fable (medium or high) for very comprehensive projects. Trials must use those.
+The brain must produce much higher quality than plain Claude Code. Failing that, it must produce the same quality considerably faster, for example by working in parallel. It may cost a little more than plain, not much more. His lead chat runs Opus 5.5 at medium or high effort, long projects included. He picks Fable only when he has spare usage or a project is extremely comprehensive, and the brain may recommend Fable for a lead chat. Trials run on Opus 5.5 at medium and high; a Fable run is an optional extra check.
 
 ## 1. Targets (what "done" means)
 
@@ -68,7 +68,7 @@ The gate: equal quality, less time, cost ≤ 1.3×.
 | Q1 | Quality harness: graded checks, rubric judge, pairwise judge, quality score, wall-clock in `run_whole` (`--score quality`) | tests; works on kept outputs |
 | Q2 | Quality tasks: richer versions of the owner's main kinds, each with graded hidden checks, a rubric and a five-step quality ladder | each ladder ranked correctly (ρ ≥ 0.9) |
 | Q3 | Judge validation: position, length and self-preference bias; agreement | report with numbers; failing criteria dropped |
-| Q4 | Baseline: plain vs today's brain on Opus 5.5 medium and high (and Fable high on two long projects), 3 trials each | table: quality, preference, time, cost per kind |
+| Q4 | Baseline: plain vs today's brain on Opus 5.5 medium and high, long projects included, 3 trials each (a Fable check on one long project only if the budget allows) | table: quality, preference, time, cost per kind |
 | Q5 | Improve: changes aimed at the weakest kinds, from the baseline's judge reasons | each change passes the quality gate on Opus |
 | Q6 | Quality gate replaces the pass/fail gate for any change to the brain | `run_whole gate --score quality` |
 
