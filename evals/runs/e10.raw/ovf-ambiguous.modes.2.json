@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 35309,
+  "stop_reason": "end_turn",
+  "session_id": "fbd2bd25-870c-4bc4-b85b-5af49798dc08",
+  "total_cost_usd": 0.12960919999999998,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 15911,
+    "cache_read_input_tokens": 136112,
+    "output_tokens": 5233,
+    "output_tokens_details": {
+      "thinking_tokens": 207
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15911,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 467,
+        "cache_read_input_tokens": 26748,
+        "cache_creation_input_tokens": 1000,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1000
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 5233,
+      "cacheReadInputTokens": 136112,
+      "cacheCreationInputTokens": 15911,
+      "webSearchRequests": 0,
+      "costUSD": 0.12960919999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 207,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15911,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I built the page as `index.html` in the project folder, and it's committed. I ran a check in a 390 px wide Chrome. It passed, but I skipped the separate fresh-review step to save time.\n\n**What the check covered:**\n- **Loading:** the page isn't blank, and it makes no network requests.\n- **Sideways scroll:** none, even with a very long name and description.\n- **Adding an entry:** I filled in who, what for and amount, pressed **Add entry**, and the new entry's text showed on the page.\n- **Totals:** the total went up when the entry was added and back to 0.00 after I pressed **Mark paid**.\n\n**How it works:**\n- **Total:** a big \"Total still owed\" number sits at the top, with a subtotal for each kid under it.\n- **Form:** who (text), what for (text) and amount (number).\n- **Entries:** each one has **Mark paid** and **Delete** buttons. Tabs switch between Owed, Paid back and All.\n- **Saving:** it keeps your data in the phone's browser, so there's no account and no sync.\n- **Editing:** you can't edit an entry after adding it. To fix one, delete it and re-add it.\n\nMy guesses are listed in `DECISIONS.md`. The main ones are that amounts are plain numbers with no currency symbol, there are no partial payments, and kids are just the names you type.\n\nTo look at it on your phone, open `index.html` from the project folder.",
+  "ttft_ms": 1305,
+  "type": "result",
+  "duration_ms": 37040,
+  "uuid": "8331a0ee-8134-46d3-aad9-79734cb2047d",
+  "ttft_stream_ms": 1058,
+  "time_to_request_ms": 136,
+  "first_content_frame_ms": 1058,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

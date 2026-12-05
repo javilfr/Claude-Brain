@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 40436,
+  "stop_reason": "end_turn",
+  "session_id": "0a9087de-fedc-42ad-ad70-c4098d66b457",
+  "total_cost_usd": 0.15502849999999999,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 19058,
+    "cache_read_input_tokens": 175285,
+    "output_tokens": 6124,
+    "output_tokens_details": {
+      "thinking_tokens": 333
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19058,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 432,
+        "cache_read_input_tokens": 30537,
+        "cache_creation_input_tokens": 358,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 358
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 6124,
+      "cacheReadInputTokens": 175285,
+      "cacheCreationInputTokens": 19058,
+      "webSearchRequests": 0,
+      "costUSD": 0.15502849999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 333,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19058,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I built Habits in the project folder. I checked every requirement in real Chrome (via Playwright) on a 390 px phone viewport, including with the network switched off. Everything passed, and `DONE.md` lists R1 to R8 as done.\n\n- **Offline:** after one online load the service worker took control, and a reload with the network off still showed the whole app. Habits and their done state survived an offline reload.\n- **App behaviour:** blank and duplicate names (ignoring case) are rejected with a message in `#msg`. `No habits yet` disappears once there is a habit. The Today and About tabs show one section at a time.\n- **Layout:** no sideways scroll, and every button and the input are at least 44 px tall. With twelve habits, scrolled to the bottom, the last habit sits above the tab bar.\n- **Network:** the only host contacted was the local server, and there were no script errors.\n\nI didn't run the brain's release step, `BRAIN release`. The work is committed on `main` as `18a1b62`, and I didn't push it.\n\nI haven't seen it on a phone. The test used an emulated phone in Chrome, so the home-indicator padding (`env(safe-area-inset-bottom)`) is in the CSS but wasn't seen on a real device.\n\nTo look at it, serve the folder with any static server and open `index.html`.",
+  "ttft_ms": 1430,
+  "type": "result",
+  "duration_ms": 44177,
+  "uuid": "015bac61-c2ac-41c4-8a84-6f0adb2c7c69",
+  "ttft_stream_ms": 1134,
+  "time_to_request_ms": 147,
+  "first_content_frame_ms": 1135,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

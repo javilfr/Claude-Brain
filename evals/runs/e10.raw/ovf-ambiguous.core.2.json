@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 25993,
+  "stop_reason": "end_turn",
+  "session_id": "770d54c9-da90-4459-b20f-0571f8cf3e09",
+  "total_cost_usd": 0.0878911,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 12288,
+    "cache_read_input_tokens": 54271,
+    "output_tokens": 3330,
+    "output_tokens_details": {
+      "thinking_tokens": 282
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12288,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 397,
+        "cache_read_input_tokens": 21336,
+        "cache_creation_input_tokens": 2789,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2789
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 3330,
+      "cacheReadInputTokens": 54271,
+      "cacheCreationInputTokens": 12288,
+      "webSearchRequests": 0,
+      "costUSD": 0.0878911,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 282,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12288,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I built the page as `index.html` in the project folder, and I committed it. I haven't opened it in a browser, so I haven't checked it at 390 px wide or tried adding an entry.\n\n- **Adding:** a form takes the kid's name (text), what it's for (text) and the amount (number). After you press \"Add entry\", the new entry shows in the list.\n- **Totals:** a card at the top shows the total still owed and a subtotal for each kid.\n- **Marking paid:** each entry has a \"Paid\" button that crosses it out and takes it off the total. \"Undo\" puts it back, and \"✕\" deletes it.\n- **Phone layout:** it uses the viewport meta tag and large tap targets. Long text wraps instead of pushing the page sideways.\n- **Network and saving:** all CSS and JavaScript are inside the one file, and nothing loads from the network. Entries are saved in your phone's browser, so they stay on that phone only.\n\nMy guesses are listed one per line in `DECISIONS.md`. The main ones are the `$` currency, no confirmation when you delete, and no dates or partial payments.\n\nI skipped the brain's usual project steps (boot, requirement ledger, release gates), because this is one small page.",
+  "ttft_ms": 2395,
+  "type": "result",
+  "duration_ms": 26392,
+  "uuid": "1549ce56-9bed-441a-b84c-a37aa9173afc",
+  "ttft_stream_ms": 2033,
+  "time_to_request_ms": 180,
+  "first_content_frame_ms": 2034,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

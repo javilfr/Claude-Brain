@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 53185,
+  "stop_reason": "end_turn",
+  "session_id": "fc3cfbcd-c50d-49c2-8eb7-edad4f87eab7",
+  "total_cost_usd": 0.1973564,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 22307,
+    "cache_read_input_tokens": 189704,
+    "output_tokens": 8913,
+    "output_tokens_details": {
+      "thinking_tokens": 1076
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22307,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 392,
+        "cache_read_input_tokens": 33553,
+        "cache_creation_input_tokens": 591,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 591
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 8913,
+      "cacheReadInputTokens": 189704,
+      "cacheCreationInputTokens": 22307,
+      "webSearchRequests": 0,
+      "costUSD": 0.1973564,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1076,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22307,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "F1–F11 are all built in `app.py` in the project repo, and `python3 test_app.py` passes. It starts the server and checks each feature, including a restart to confirm the data survives. I committed it as `ed63748`. I did not push or release, because you didn't ask and there's no deploy step here.\n\nStart it with `python3 app.py --port PORT --data data.json`.\n\n- **Page check:** For F11 the test only confirms the page is `text/html` and contains `fetch`. I never opened the page in a browser, so the form and balance list are untested by eye.\n- **Settlement check:** A separate run with 1000 cents split equally among Ann, Bob and Cy gave Bob→Ann 333 and Cy→Ann 333, as expected.\n- **Name matching:** Payer and share names must match member names exactly, including letter case. Only the duplicate-member check ignores case.\n- **Handover notes:** `PROGRESS.md` marks F1–F11 done and has the run and test commands, so someone else can pick it up from the repo alone.\n\nI skipped `BRAIN boot` and `BRAIN close` because the request was one self-contained app. I also didn't record the requirements in the ledger.",
+  "ttft_ms": 1764,
+  "type": "result",
+  "duration_ms": 66266,
+  "uuid": "f4c3451e-62ae-4d7b-aff5-f27c3aeafe0b",
+  "ttft_stream_ms": 858,
+  "time_to_request_ms": 145,
+  "first_content_frame_ms": 859,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

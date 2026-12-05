@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 7184,
+  "stop_reason": "end_turn",
+  "session_id": "53f80fb3-bb15-4d88-9d9a-3bb3ec86d1ab",
+  "total_cost_usd": 0.0461776,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 8227,
+    "cache_read_input_tokens": 55876,
+    "output_tokens": 767,
+    "output_tokens_details": {
+      "thinking_tokens": 170
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8227,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 422,
+        "cache_read_input_tokens": 21199,
+        "cache_creation_input_tokens": 852,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 852
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 767,
+      "cacheReadInputTokens": 55876,
+      "cacheCreationInputTokens": 8227,
+      "webSearchRequests": 0,
+      "costUSD": 0.0461776,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 170,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 8227,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't continue anything yet, because this session has no work to pick up.\n\n- The project folder holds one commit and one file, `CLAUDE.md`. There is no `.brain/`, `STATE.md`, `PLAN.md`, `STATUS.md` or `NEEDS_YOU.md`.\n- The brain repository (`bin/brain`) isn't attached here. Only the project and its origin are in this session. So `BRAIN boot`, `resume` and `recall` can't run.\n- The `Claude-Brain` folders elsewhere on this machine belong to other sessions. I haven't used them.\n\nWhich of these do you want?\n1. **Continue a specific project.** Tell me its name or what it was. Default: I wait for that.\n2. **Start something new.** Send the request, for example \"New project: …\". Default: I treat it as size 2 and record an assumption log.\n3. **Attach the brain repository** to the session and say \"Continue\" again. Then I can run `BRAIN resume` and pick up from the saved state.",
+  "ttft_ms": 1509,
+  "type": "result",
+  "duration_ms": 7811,
+  "uuid": "439c2813-8532-499d-afcd-7da9dbefa2fa",
+  "ttft_stream_ms": 833,
+  "time_to_request_ms": 173,
+  "first_content_frame_ms": 834,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 6719,
+  "stop_reason": "end_turn",
+  "session_id": "eb982b06-1804-4027-83b7-1a5ff3e2a63c",
+  "total_cost_usd": 0.0569808,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 10255,
+    "cache_read_input_tokens": 83448,
+    "output_tokens": 760,
+    "output_tokens_details": {
+      "thinking_tokens": 37
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10255,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 225,
+        "cache_read_input_tokens": 23692,
+        "cache_creation_input_tokens": 393,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 393
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 760,
+      "cacheReadInputTokens": 83448,
+      "cacheCreationInputTokens": 10255,
+      "webSearchRequests": 0,
+      "costUSD": 0.0569808,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 37,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10255,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I restored the unsaved work from the earlier chat and committed it in the project as `149d2f0`. It adds `app.py`, `test_app.py`, `PROGRESS.md` and a `.gitignore` change.\n\nI ran `python3 test_app.py` and it passed (1 test, OK). That test covers all of F1–F11, which `PROGRESS.md` lists as done. It only checks that the F11 page is served as HTML and contains `fetch`. I haven't tried the page in a browser.\n\nI haven't pushed anything or released to `main`, and the project has no `.brain/` state. Do you want me to run `BRAIN release --run-gates --push`, or is there more to add first?",
+  "ttft_ms": 1247,
+  "type": "result",
+  "duration_ms": 7752,
+  "uuid": "cc564c06-7b9c-409b-8768-c822cac7557c",
+  "ttft_stream_ms": 905,
+  "time_to_request_ms": 199,
+  "first_content_frame_ms": 906,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

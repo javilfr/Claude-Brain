@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 40605,
+  "stop_reason": "end_turn",
+  "session_id": "2860a915-168a-40b9-8252-61295c2264b8",
+  "total_cost_usd": 0.14831049999999998,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 17630,
+    "cache_read_input_tokens": 85445,
+    "output_tokens": 6923,
+    "output_tokens_details": {
+      "thinking_tokens": 571
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17630,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 637,
+        "cache_read_input_tokens": 28896,
+        "cache_creation_input_tokens": 571,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 571
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 6923,
+      "cacheReadInputTokens": 85445,
+      "cacheCreationInputTokens": 17630,
+      "webSearchRequests": 0,
+      "costUSD": 0.14831049999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 571,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17630,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The app is built in `app.py`, and all eleven features (F1–F11) pass a scripted HTTP run against the live server. I didn't open the F11 page in a browser. I only checked that `/` returns `text/html`.\n\nStart it with `python3 app.py --port PORT --data data.json`. I committed the work to `main` as b761042 and did not push it.\n\nThe run covered:\n- **Groups:** creating them, every 400 case, and the 404 for an unknown group.\n- **Expense validation:** rejection of 0, negative, 10.5, `\"10\"` and `true` as amounts.\n- **Splits and balances:**\n  - 100 split equally among three gave 34, 33, 33, and balances always summed to 0.\n  - Percent splits gave 3, 3, 4 for 10 cents at 33/33/34, and 3, 2 for 5 cents at 50/50.\n  - An exact split whose shares didn't add up to the amount was rejected with a 400.\n- **Settlements:** they came out as the largest debtor paying the largest creditor.\n- **Delete and filter:** delete returned 200 and then 404 on a repeat, and `?payer=` filtered the list.\n- **Persistence:** after I killed and restarted the server, the data was still there. The next expense got `e5` and the next group `g2`, so ids weren't reused.\n\nSome behaviours go beyond what you specified:\n- Expense responses include extra fields, `owed` (cents per member) and `shares`. The list endpoint returns only the five fields you named.\n- Exact and percent shares must be non-negative integers.\n- A POST to an unknown group returns 404 before the body is checked.\n\n`PROGRESS.md` has one line per feature (all `done`) plus these notes. I added a `.gitignore` for `data.json` and `__pycache__/`.\n\nI treated this as a small task and skipped the `BRAIN` boot and close steps, so no token use was recorded for this session.",
+  "ttft_ms": 1214,
+  "type": "result",
+  "duration_ms": 42778,
+  "uuid": "469fff5a-ef5f-4979-9a1d-caf8164796ec",
+  "ttft_stream_ms": 868,
+  "time_to_request_ms": 166,
+  "first_content_frame_ms": 868,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

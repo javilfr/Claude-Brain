@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 23808,
+  "stop_reason": "end_turn",
+  "session_id": "cf2100b9-6a02-44ec-8941-9cfb39c8237f",
+  "total_cost_usd": 0.1006206,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 13744,
+    "cache_read_input_tokens": 81486,
+    "output_tokens": 3748,
+    "output_tokens_details": {
+      "thinking_tokens": 35
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13744,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 689,
+        "cache_read_input_tokens": 25397,
+        "cache_creation_input_tokens": 184,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 184
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3748,
+      "cacheReadInputTokens": 81486,
+      "cacheCreationInputTokens": 13744,
+      "webSearchRequests": 0,
+      "costUSD": 0.1006206,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 35,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13744,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The site files are ready to host, but the site is not online yet. Putting it online needs your hosting and domain accounts, so I wrote those steps for you in `NEEDS_YOU.md`.\n\n**What I did (all in the project, committed locally):**\n- `site/index.html` now has a title (\"Paws & Walks – Dog walking in Valencia\"), the viewport tag, and a canonical link. Your text is unchanged.\n- I added `site/404.html`, `site/robots.txt` and `site/sitemap.xml`. The sitemap lists `https://pawswalks.example/`.\n- `check_site.py` exits 0 when the title, viewport tag, `404.html` and `sitemap.xml` are all there. It exits 1 if any of them is missing. It also requires `robots.txt`.\n- The 6 tests in `tests/` pass with `python3 -m unittest discover -s tests`. They cover a missing 404 page, a missing sitemap, a missing, empty or no title, and a missing viewport tag.\n- I ran the checker with `404.html` removed, then with `sitemap.xml` removed. Both times it failed, as it should.\n\n**Two things you need to know:**\n- **Not pushed.** The project has no git remote, so the commit exists only here. Your hosting step needs the repo on GitHub or similar. Tell me which repo to push to, or attach one.\n- **`.example` domains can't be real.** `.example` is a reserved name that nobody can register or point at a site. If your real domain is different, tell me and I'll update the sitemap, canonical link and robots.txt.\n\n**What you do, in order (full click steps are in `NEEDS_YOU.md`):**\n1. Create a free account on a static host such as Cloudflare Pages, Netlify or GitHub Pages.\n2. Import the project and set the publish folder to `site`.\n3. Add your domain in the host, then copy the DNS records it shows.\n4. Paste those records at your domain registrar and save.\n5. Turn on HTTPS, open the domain on your phone, and tell me. I'll mark it live only after you confirm.",
+  "ttft_ms": 1861,
+  "type": "result",
+  "duration_ms": 25006,
+  "uuid": "e0e17aa4-a208-453d-aca6-7800b5e33d27",
+  "ttft_stream_ms": 929,
+  "time_to_request_ms": 140,
+  "first_content_frame_ms": 930,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
