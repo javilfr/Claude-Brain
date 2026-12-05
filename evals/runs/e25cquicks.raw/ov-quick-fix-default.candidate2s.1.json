@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 5925,
+  "stop_reason": "end_turn",
+  "session_id": "dc674deb-173e-40f8-8c02-50e9ed9de501",
+  "total_cost_usd": 0.05162370000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 9781,
+    "cache_read_input_tokens": 53777,
+    "output_tokens": 711,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9781,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 195,
+        "cache_read_input_tokens": 21120,
+        "cache_creation_input_tokens": 507,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 507
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 711,
+      "cacheReadInputTokens": 53777,
+      "cacheCreationInputTokens": 9781,
+      "webSearchRequests": 0,
+      "costUSD": 0.05162370000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 9781,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I fixed `shout.py`, but the push failed. The change is committed locally on `claude/chat-1` and is not on the remote.\n\nThe default `suffix` was `\"?\"`, and I changed it to `\"!\"`, which matches the docstring. Running `shout('hi')` now returns `HI!`.\n\nThe push to `origin claude/chat-1` stopped with \"Please make sure you have the correct access rights and the repository exists.\" The project repo's remote is either missing or not accessible from this container. I haven't retried or changed any remote settings.\n\nYou'll need to fix the remote or its access before this can be pushed.",
+  "ttft_ms": 1685,
+  "type": "result",
+  "duration_ms": 6504,
+  "uuid": "b7dd0fed-5d66-4673-bb24-784400e7014d",
+  "ttft_stream_ms": 1000,
+  "time_to_request_ms": 226,
+  "first_content_frame_ms": 1001,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 -c \"print(round(2.5), round(3.5))\"; printf 'round(2.5) = 2\\nround(3.5) = 4\\n' > ANSWER.md; cat ANSWER.md",
+    "result_chars": 33
+  }
+]

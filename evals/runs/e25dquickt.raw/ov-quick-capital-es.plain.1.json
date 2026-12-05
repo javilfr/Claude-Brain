@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 3471,
+  "stop_reason": "end_turn",
+  "session_id": "8fab09a6-940e-4eca-ad50-e95e9f81d5fc",
+  "total_cost_usd": 0.037113,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 7559,
+    "cache_read_input_tokens": 30990,
+    "output_tokens": 377,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7559,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 161,
+        "cache_read_input_tokens": 19144,
+        "cache_creation_input_tokens": 261,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 261
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 377,
+      "cacheReadInputTokens": 30990,
+      "cacheCreationInputTokens": 7559,
+      "webSearchRequests": 0,
+      "costUSD": 0.037113,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 7559,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Escribí la respuesta en `ANSWER.md`: \"La capital de Australia es Canberra.\" Quedó confirmada en un commit de la rama `claude/chat-1`.\n\nEl push falló con un error de permisos de acceso o de que el repositorio no existe, así que el commit solo está en local. Como el contenedor se reclama al terminar la sesión, el archivo se perderá si no se sube. ¿Quieres que reintente el push o que revise la configuración del remoto?",
+  "ttft_ms": 1817,
+  "type": "result",
+  "duration_ms": 3832,
+  "uuid": "b47d4bd8-e1ac-4b7f-9a5d-72061537f76c",
+  "ttft_stream_ms": 888,
+  "time_to_request_ms": 177,
+  "first_content_frame_ms": 890,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

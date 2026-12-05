@@ -175,5 +175,40 @@ class Candidate4(Candidate2r):
         self.assertFalse((nh / ".claude/hooks").exists())
 
 
+class Candidate2s(Candidate2r):
+    """candidate2s: candidate2r with the fix row merged into one check-commit-push call."""
+    def setUp(self):
+        self.dir = VAR / "candidate2s"
+        self.text = (self.dir / "CLAUDE.md").read_text()
+
+    def test_turn_cuts(self):
+        self.assertIn("no git, no files, no brain commands", self.text)
+        self.assertIn("one Bash call that runs the check and commits and pushes", self.text)
+
+
+class Candidate2t(Candidate2r):
+    """candidate2t: cue-only mode table, 8-word skills, two agents."""
+    def setUp(self):
+        self.dir = VAR / "candidate2t"
+        self.text = (self.dir / "CLAUDE.md").read_text()
+
+    def test_turn_cuts(self):
+        self.assertIn("no git, no files, no brain commands", self.text)
+        self.assertIn("one call: check, commit, push", self.text)
+
+    def test_short_descriptions(self):
+        for f in list(self.dir.glob(".claude/skills/*/SKILL.md")) + list(self.dir.glob(".claude/agents/*.md")):
+            d = re.search(r"^description: (.*)$", f.read_text(), re.M).group(1)
+            self.assertLessEqual(len(d.split()), 8, f)
+
+    def test_agents_trimmed(self):
+        self.assertEqual({f.stem for f in self.dir.glob(".claude/agents/*.md")}, {"builder", "reviewer"})
+
+    def test_table_with_size(self):
+        rows = {m.group(1): m.group(2) for m in re.finditer(r"^\| (\w+) \| [^|]+ \| ([^|]+) \|", self.text, re.M)}
+        for mode in MODES:
+            self.assertRegex(rows[mode], r"\d")
+
+
 if __name__ == "__main__":
     unittest.main()

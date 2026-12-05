@@ -79,3 +79,41 @@ e25bquickr cost trial (11 tasks × 2 trials, Sonnet, `--cloud --save-raw`; rows 
 | candidate2r | all 11 | 22 | 21 | $0.0737 | 4.9 |
 
 Cost target (≤ plain + $0.008) missed: + $0.017 per chat. Pass 21/22 vs plain 20/22. The turn cuts did not cut turns (quick 3.8 vs plain 2.7, owner-fit 6.2 vs 4.3), so the extra turns come from something the prose does not control — likely candidates: the UserPromptSubmit hook's output, the brain folder as working directory with the project as `--add-dir` (orientation reads to find the project), and git push attempts in the cloud text. Next: read the raw transcripts for the first extra tool call per chat.
+
+## Transcript diagnosis (e25bquickr `*.tools.json`) and candidate2s
+
+First extra tool call per candidate2r quick chat with more turns than plain:
+
+| Chat | Extra calls vs plain | First extra call | Prompted by |
+|---|---|---|---|
+| fix-default ×2 | +3, +2 | `git status; git branch` before editing; later `git checkout -b … && commit`, `git remote -v` | Fix row "commit and push" (plain never commits) + brain-as-cwd layout (`cd project && git status`) |
+| fix-import ×2 | +1, +1 | `git branch --show-current; git remote -v` with the check, then a separate commit call | Fix row "commit and push" |
+| fix-offbyone ×2 | +2, +2 | `git branch -a; git remote -v` with the check, then commit | Fix row "commit and push" |
+| pace t2 | +1 | `git checkout -B … && commit` after writing ANSWER.md | cloud "commit and push" text, acted on only by the brain arm |
+| round t2 | +2 | re-running `round()` to verify, then commit | "claims rest on tool results" + cloud commit text |
+
+Dominant cause: committing/pushing (and checking git first) in fix chats; plain skips that despite the same cloud text. Hooks and boot output played no part (no hook-triggered calls). candidate2s = candidate2r with only the fix row changed to "Read, edit, then one Bash call that runs the check and commits and pushes; no git status or branch checks."
+
+e25cquicks (6 ov-quick tasks × 2 trials, plain vs candidate2s), with e25bquickr for comparison:
+
+| Arm | Chats | Passed | Cost/chat | Mean turns | Mean cache write |
+|---|---:|---:|---:|---:|---:|
+| plain, answer (e25c) | 6 | 6 | $0.0358 | 2.2 | 7,494 |
+| candidate2s, answer | 6 | 6 | $0.0484 | 2.3 | 9,624 |
+| plain, fix (e25c) | 6 | 6 | $0.0394 | 3.3 | 7,743 |
+| candidate2s, fix | 6 | 6 | $0.0514 | 3.7 | 9,714 |
+| candidate2r, fix (e25b) | 6 | 6 | $0.0561 | 5.2 | 9,971 |
+
+The fix cut fix-chat turns from 5.2 to 3.7 (plain 3.3) and $0.005 per fix chat. What is left is the per-chat prompt: at equal turns, answer chats still cost + $0.013, from ~2,100 more cache-write tokens (1-hour cache writes are billed at about 2× input, so ~$0.006 per 1,000 tokens) plus slightly longer replies. Reaching plain + $0.005 needs the always-loaded text at about 800 tokens over plain, i.e. roughly half of candidate2r's.
+
+## candidate2t (last round): cue-only table, ≤8-word skill descriptions, agents builder + reviewer
+
+| Variant | First-call tokens vs plain | modepick mode | size | both | Quick cost/chat vs plain | Quick turns |
+|---|---:|---:|---:|---:|---:|---:|
+| candidate2 | +2,357 | 83.3% | 68.1% | 57.4% | (e24) +$0.019 | |
+| candidate2r / 2s | +1,637 | 80.1% | 77.3% | 63.7% | 2s: +$0.012 | 2s: 3.0 vs 2.8 |
+| candidate2t | +1,304 | 78.5% | 79.7% | 62.2% | +$0.0106 ($0.0491 vs $0.0385) | 3.2 vs 2.8 |
+
+e25dquickt: 6 ov-quick tasks × 2 trials, 12/12 pass both arms (rows `evals/runs/e25dquickt.jsonl`); modepick cache `evals/uses/modepick_cache.candidate2t.jsonl`.
+
+The ~800-token target was not reached: with the table kept, the floor is about +1,300 (fixed parts: Claude Code's CLAUDE.md wrapper, the secret rule, the folder/owner lines, the brain folder's own context ~215). At +1,304 the mode floor (≥ 80%) fails by 1.5 points (advise 20%, operate 47%, explore 45%); size holds (79.7%). The smallest tested size that holds mode ≥ 80% and size ≥ 74% is candidate2r/2s at +1,637 tokens. Cost scales at roughly $0.003 per 400 tokens per quick chat, so candidate2s → candidate2t saves ~$0.002.
