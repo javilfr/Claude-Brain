@@ -1,0 +1,60 @@
+{
+  "at": "2026-12-05T19:30:26Z",
+  "id": "d-20261205-e21f05217f",
+  "ops": [
+    {
+      "op": "ML_FOLD",
+      "records": [
+        {
+          "at": "2026-12-05T19:30:26Z",
+          "id": "55abe6133aa21ec6",
+          "item": "lsn-judge-brain-measured-quality-output-not-4b6a58",
+          "kind": "promotion",
+          "session": ""
+        }
+      ]
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "class": [
+          "evaluation"
+        ],
+        "conflicts": [],
+        "created": "2026-12-05",
+        "evidence": [
+          "owner:turn@2026-12-05T19:29:40.120Z#e94d55c127ed",
+          "session:2fa25717-e3dd-5d33-add5-8e9b16193247"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-judge-brain-measured-quality-output-not-4b6a58",
+        "importance": 2,
+        "last_used": "",
+        "origins": [
+          "brain"
+        ],
+        "projects": 1,
+        "provenance": "note:2fa25717-e3d",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Judge the brain by the measured quality of its output, not task completion. Target: much higher quality than plain at a similar cost (a little more, never much more), or the same quality considerably faster, for example by working in parallel.",
+        "trust": "owner-stated",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-2fa25717-e3dd-5d33-add5-8e9b16193247-n3.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "id": "lsn-judge-brain-measured-quality-output-not-4b6a58",
+      "op": "SET_STATUS",
+      "status": "active"
+    }
+  ]
+}

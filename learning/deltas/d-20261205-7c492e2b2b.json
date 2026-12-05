@@ -1,0 +1,60 @@
+{
+  "at": "2026-12-05T19:30:46Z",
+  "id": "d-20261205-7c492e2b2b",
+  "ops": [
+    {
+      "op": "ML_FOLD",
+      "records": [
+        {
+          "at": "2026-12-05T19:30:46Z",
+          "id": "6a0bc0da781af240",
+          "item": "lsn-run-trials-compare-brain-plain-his-real-a5eed0",
+          "kind": "promotion",
+          "session": ""
+        }
+      ]
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "class": [
+          "models"
+        ],
+        "conflicts": [],
+        "created": "2026-12-05",
+        "evidence": [
+          "owner:turn@2026-12-05T19:29:40.120Z#3df2df08fedb",
+          "session:2fa25717-e3dd-5d33-add5-8e9b16193247"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-run-trials-compare-brain-plain-his-real-a5eed0",
+        "importance": 2,
+        "last_used": "",
+        "origins": [
+          "brain"
+        ],
+        "projects": 1,
+        "provenance": "note:2fa25717-e3d",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "Run trials that compare the brain with plain on his real setup: Opus 5.5 at medium or high effort, and Fable (medium or high) for very comprehensive projects.",
+        "trust": "owner-stated",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-2fa25717-e3dd-5d33-add5-8e9b16193247-n6.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "id": "lsn-run-trials-compare-brain-plain-his-real-a5eed0",
+      "op": "SET_STATUS",
+      "status": "active"
+    }
+  ]
+}

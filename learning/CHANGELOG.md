@@ -193,3 +193,25 @@ One section per applied delta, written by `brain learn apply`.
 - lsn-every-project-brain-itself-merges-finish-43fe02: candidate -> active
 - 1 record(s) folded into the learning statistics
 - 1 inbox file(s) consolidated
+
+## 2026-12-05 d-20261205-e21f05217f
+
+- learned (candidate) lsn-judge-brain-measured-quality-output-not-4b6a58: Judge the brain by the measured quality of its output, not task completion. Target: much…
+- lsn-judge-brain-measured-quality-output-not-4b6a58: candidate -> active
+- 1 record(s) folded into the learning statistics
+- 1 inbox file(s) consolidated
+
+## 2026-12-05 d-20261205-372ba44d0f
+
+- 1 inbox file(s) consolidated
+
+## 2026-12-05 d-20261205-9608e95a5a
+
+- 1 inbox file(s) consolidated
+
+## 2026-12-05 d-20261205-7c492e2b2b
+
+- learned (candidate) lsn-run-trials-compare-brain-plain-his-real-a5eed0: Run trials that compare the brain with plain on his real setup: Opus 5.5 at medium or hig…
+- lsn-run-trials-compare-brain-plain-his-real-a5eed0: candidate -> active
+- 1 record(s) folded into the learning statistics
+- 1 inbox file(s) consolidated
