@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "ls -la . data && head -c 1500 data/* | head -200",
+    "result_chars": 3217
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovu-fin-macro-h-plain-4uqzdy_m/project/data && tail -n 14 unemployment.csv; python3 -I -c \"\nimport csv\nr=[(a,float(b)) for a,b in list(c…",
+    "result_chars": 247
+  },
+  {
+    "n": 3,
+    "tool": "Write",
+    "input": "/tmp/brain-whole/bw-ovu-fin-macro-h-plain-4uqzdy_m/project/MEMO.md",
+    "result_chars": 162
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovu-fin-macro-h-plain-4uqzdy_m/project && sed -i 's/from Nov 2024 to Aug 2025/from Aug 2024 to Aug 2025/; s/largest single move in the s…",
+    "result_chars": 352
+  }
+]
