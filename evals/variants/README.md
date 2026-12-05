@@ -10,3 +10,5 @@ Each folder is laid over a full copy of the brain by `evals/run_whole.py --varia
 | realrun | E6 | Visual work (game, web, phone) is done only after a scripted browser check exercises it |
 | review | E7 | A fresh read-only reviewer compares the work with every requirement before a size 2+ deliverable is called done |
 | modes | E8 | One brain, five procedures chosen from the request: quick, fix, build, continue, research (with the winning parts above) |
+| nohooks | E3b | The full brain without `.claude/settings.json`: what the owner gets in a two-repository cloud chat, where repository hooks do not load (Anthropic docs) |
+| modes-nohooks | E3b | modes without `.claude/settings.json`, for the same reason |
