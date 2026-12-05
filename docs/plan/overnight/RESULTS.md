@@ -34,6 +34,8 @@ Each line rests on a tool result from this session; the source is named. Updated
 
 Survivors are listed in the scratch log; the plan includes tests aimed at them, starting with contract, req, ledger and detect.
 
+**After the new tests (5 Dec ~04:00 UTC, commit 2ec2704, `tests/test_{contract,req,ledger,detect}_pinned.py`, 61 tests)**, same seed and mutants before and after: contract 6 → 20 of 20, req 8 → 18 (the 2 survivors are equivalent: a counter only tested for truth), ledger 12 → 20, detect 7 → 19 (the survivor is equivalent: `return None` to `return None`). No engine code changed; no real bug was found. Full suite 694 tests OK.
+
 **Lifecycle audit** (`evals/lifecycle_audit.py`: a whole project life driven through the commands on throwaway copies, plus fault injection). 32 of 35 steps behaved as expected; two of the three misses were mistakes in the audit script (it marked requirements done without the required "passes when"). Every command answered in 0.23–0.46 s and printed 24–894 bytes, so the scripts themselves cost almost nothing.
 
 Findings:
