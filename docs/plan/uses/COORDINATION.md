@@ -14,7 +14,11 @@ Integration branch: `claude/ovn-integration` (from `claude/zen-heisenberg-dcu68j
 | W8 request hook | claude/ovn-w8-reqhook | merged (batch 2), pushed | 06:45 | test_wip 15 OK (skipped=1 root perms), doctor healthy | 256e39c (batch 2 tip) |
 | W9 learning loops | claude/ovn-w9-learn | merged alone (suite pending) | 07:12 | test_trials 12 OK; replay dry run $2.04 of $6 | pending push |
 | W10 router on 500 kinds | claude/ovn-w10-router500 | red: sent fix request 07:12 | 07:12 | held-out 68.1% (target 80%, not reached); dev 81.5%; test_jobs.test_career_requests FAILS on own branch | — |
-| W11 two-repo chats | claude/ovn-w11-tworepo | red: sent fix request 07:12 | 07:12 | test_rehearsal.test_full_story FAILS on own branch; test_guard.test_session_end_hook_records_ledger fails after merge | — |
+| W11 two-repo chats | claude/ovn-w11-tworepo | fixed 9261888; merged on top of W9 in scratch (suite pending) | 07:15 | test_rehearsal.test_full_story FAILS on own branch; test_guard.test_session_end_hook_records_ledger fails after merge | — |
+| W12 model mode picks | claude/ovn-w12-modepick | added 07:15 | 07:15 | — | — |
+| W13 learned router | claude/ovn-w13-mlrouter | added 07:15 (based on W10; merge only if held-out gain holds) | 07:15 | — | — |
+| W14 orientation cost | claude/ovn-w14-orientcost | added 07:15 | 07:15 | — | — |
+| W15 readiness gaps | claude/ovn-w15-gaps | added 07:15 | 07:15 | — | — |
 
 ## Log
 Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead when W1 and W4 are both merged (W10 starts then).
@@ -26,3 +30,4 @@ Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead w
 - 06:45 Batch 3 (W11, W10, W9) test-merged on top of batch 2 in a scratch branch; one conflict in .claude/hooks/session_end.py (docstring: kept W11's user-level note and W9's BRAIN_NO_CAPTURE). Hook-related tests 121 OK; full suite running.
 - 07:06 Batch 2 full suite on integration (256e39c): 841 tests OK (skipped=1), 1480 s. Pushed.
 - 07:12 Batch 3 full suite: 866 tests, FAILED (failures=3). Re-ran the failing tests after each merge: W11 causes test_rehearsal (own branch too) and test_guard ledger (after merge); W10 causes test_jobs routing (own branch too). Both workers messaged with exact output. W9 merged alone on integration; full suite running.
+- 07:15 W11 fixed both failures (9261888). Merged on top of W9 in a scratch branch (same session_end.py docstring conflict, both notes kept); targeted tests OK; full suite running. W12-W15 added (lead).
