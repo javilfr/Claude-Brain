@@ -215,12 +215,12 @@ class ConsolidateTest(BrainCase):
 
     def test_two_key_promotion(self):
         text = "Check the phone layout at 390 pixels before calling a screen done"
-        self.inbox(note(text, session="s1"), outcome("s9"))  # mlearn now holds data
+        self.inbox(note(text, session="s1", origin="a" * 12), outcome("s9"))  # mlearn now holds data
         self.consolidate()
         (iid, row), = self.items().items()
         self.assertEqual((row["status"], row["sessions"]), ("candidate", 1))
         self.ml.scores[iid] = 0.8  # mlearn has data and its lower bound is weak
-        self.inbox(note(text + " today", session="s2"))
+        self.inbox(note(text + " today", session="s2", origin="b" * 12))  # a second project: origins key met
         self.consolidate()
         row = self.items()[iid]
         self.assertEqual((row["status"], row["sessions"]), ("probation", 2))  # sessions key met, mlearn key not

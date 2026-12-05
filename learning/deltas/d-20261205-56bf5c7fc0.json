@@ -1,0 +1,290 @@
+{
+  "at": "2026-12-05T00:49:23Z",
+  "id": "d-20261205-56bf5c7fc0",
+  "ops": [
+    {
+      "field": "class",
+      "id": "lsn-run-wholesuite-gate-separate-git-worktre-829f72",
+      "op": "SET_FIELD",
+      "value": [
+        "process",
+        "gates"
+      ]
+    },
+    {
+      "field": "class",
+      "id": "lsn-give-each-parallel-chat-sole-ownership-n-5ef81c",
+      "op": "SET_FIELD",
+      "value": [
+        "process",
+        "parallel"
+      ]
+    },
+    {
+      "field": "class",
+      "id": "lsn-when-lead-applies-one-builder-patch-file-34772d",
+      "op": "SET_FIELD",
+      "value": [
+        "process",
+        "parallel"
+      ]
+    },
+    {
+      "field": "class",
+      "id": "lsn-measure-stutter-checks-each-system-own-w-0289bd",
+      "op": "SET_FIELD",
+      "value": [
+        "testing",
+        "performance"
+      ]
+    },
+    {
+      "field": "class",
+      "id": "lsn-hold-each-mainthread-piece-about-two-thi-682d4c",
+      "op": "SET_FIELD",
+      "value": [
+        "testing",
+        "performance"
+      ]
+    },
+    {
+      "field": "class",
+      "id": "lsn-preview-build-should-not-held-back-new-c-1a8b3f",
+      "op": "SET_FIELD",
+      "value": [
+        "gates",
+        "release"
+      ]
+    },
+    {
+      "field": "class",
+      "id": "lsn-before-giving-finished-builder-chat-new-30cd7d",
+      "op": "SET_FIELD",
+      "value": [
+        "process",
+        "cost"
+      ]
+    },
+    {
+      "field": "class",
+      "id": "lsn-if-builder-next-report-ignores-urgent-re-076905",
+      "op": "SET_FIELD",
+      "value": [
+        "process",
+        "parallel"
+      ]
+    },
+    {
+      "field": "class",
+      "id": "lsn-let-two-builders-share-one-place-agreein-452a7b",
+      "op": "SET_FIELD",
+      "value": [
+        "process",
+        "parallel"
+      ]
+    },
+    {
+      "field": "class",
+      "id": "lsn-surfaces-would-share-plane-should-kept-l-336a92",
+      "op": "SET_FIELD",
+      "value": [
+        "graphics",
+        "quality"
+      ]
+    },
+    {
+      "field": "class",
+      "id": "lsn-realism-such-gaits-timings-should-fitted-916d13",
+      "op": "SET_FIELD",
+      "value": [
+        "research",
+        "licensing"
+      ]
+    },
+    {
+      "field": "class",
+      "id": "lsn-perpixel-procedural-surface-patterns-sho-f51053",
+      "op": "SET_FIELD",
+      "value": [
+        "graphics",
+        "performance"
+      ]
+    },
+    {
+      "field": "class",
+      "id": "lsn-keep-delivering-builds-continuously-wide-a129c3",
+      "op": "SET_FIELD",
+      "value": [
+        "owner",
+        "process"
+      ]
+    },
+    {
+      "field": "class",
+      "id": "lsn-every-running-chat-should-get-scheduled-969ff8",
+      "op": "SET_FIELD",
+      "value": [
+        "owner",
+        "usage"
+      ]
+    },
+    {
+      "field": "class",
+      "id": "lsn-every-kind-glitch-should-get-automatic-c-fef637",
+      "op": "SET_FIELD",
+      "value": [
+        "owner",
+        "quality"
+      ]
+    },
+    {
+      "id": "lsn-run-wholesuite-gate-separate-git-worktre-829f72",
+      "op": "MOVE_SCOPE",
+      "scope": "family:software"
+    },
+    {
+      "id": "lsn-give-each-parallel-chat-sole-ownership-n-5ef81c",
+      "op": "MOVE_SCOPE",
+      "scope": "family:software"
+    },
+    {
+      "id": "lsn-when-lead-applies-one-builder-patch-file-34772d",
+      "op": "MOVE_SCOPE",
+      "scope": "family:software"
+    },
+    {
+      "id": "lsn-test-reads-cache-filled-earlier-tests-mu-495e2b",
+      "op": "MOVE_SCOPE",
+      "scope": "family:software"
+    },
+    {
+      "id": "lsn-preview-build-should-not-held-back-new-c-1a8b3f",
+      "op": "MOVE_SCOPE",
+      "scope": "family:software"
+    },
+    {
+      "id": "lsn-before-giving-finished-builder-chat-new-30cd7d",
+      "op": "MOVE_SCOPE",
+      "scope": "family:software"
+    },
+    {
+      "id": "lsn-if-builder-next-report-ignores-urgent-re-076905",
+      "op": "MOVE_SCOPE",
+      "scope": "family:software"
+    },
+    {
+      "id": "lsn-let-two-builders-share-one-place-agreein-452a7b",
+      "op": "MOVE_SCOPE",
+      "scope": "family:software"
+    },
+    {
+      "field": "trust",
+      "id": "lsn-ask-acquaintances-not-only-close-contact-585bad",
+      "op": "SET_FIELD",
+      "value": "sourced"
+    },
+    {
+      "field": "trust",
+      "id": "lsn-make-person-findable-recruiters-headline-9fff35",
+      "op": "SET_FIELD",
+      "value": "sourced"
+    },
+    {
+      "field": "trust",
+      "id": "lsn-aiassisted-applications-must-read-specif-ebae77",
+      "op": "SET_FIELD",
+      "value": "sourced"
+    },
+    {
+      "field": "trust",
+      "id": "lsn-career-changer-lead-proof-new-work-case-eff1d3",
+      "op": "SET_FIELD",
+      "value": "sourced"
+    },
+    {
+      "field": "trust",
+      "id": "lsn-person-profile-tracker-documents-target-a03016",
+      "op": "SET_FIELD",
+      "value": "sourced"
+    },
+    {
+      "field": "trust",
+      "id": "lsn-when-person-out-work-keep-gap-short-fill-537e09",
+      "op": "SET_FIELD",
+      "value": "sourced"
+    },
+    {
+      "field": "trust",
+      "id": "lsn-build-six-eight-interview-stories-number-f5fc09",
+      "op": "SET_FIELD",
+      "value": "sourced"
+    },
+    {
+      "field": "trust",
+      "id": "lsn-mark-earlycareer-pay-estimates-estimates-5de17e",
+      "op": "SET_FIELD",
+      "value": "sourced"
+    },
+    {
+      "field": "trust",
+      "id": "lsn-always-look-referral-path-each-toptier-t-13b6f5",
+      "op": "SET_FIELD",
+      "value": "sourced"
+    },
+    {
+      "field": "trust",
+      "id": "lsn-always-prepare-counter-every-job-offer-b-f9a49a",
+      "op": "SET_FIELD",
+      "value": "sourced"
+    },
+    {
+      "field": "trust",
+      "id": "lsn-limit-tailoring-each-application-about-2-421b1c",
+      "op": "SET_FIELD",
+      "value": "sourced"
+    },
+    {
+      "field": "trust",
+      "id": "lsn-cite-bls-oews-metro-area-occupation-code-d9b364",
+      "op": "SET_FIELD",
+      "value": "sourced"
+    },
+    {
+      "field": "trust",
+      "id": "lsn-record-every-job-application-channel-col-c78799",
+      "op": "SET_FIELD",
+      "value": "sourced"
+    },
+    {
+      "field": "trust",
+      "id": "lsn-always-apply-first-postings-under-about-436791",
+      "op": "SET_FIELD",
+      "value": "sourced"
+    },
+    {
+      "id": "lsn-surfaces-would-share-plane-should-kept-l-336a92",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "id": "lsn-perpixel-procedural-surface-patterns-sho-f51053",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "id": "lsn-realism-such-gaits-timings-should-fitted-916d13",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "id": "lsn-measure-stutter-checks-each-system-own-w-0289bd",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "id": "lsn-hold-each-mainthread-piece-about-two-thi-682d4c",
+      "op": "SET_STATUS",
+      "status": "retired"
+    }
+  ]
+}

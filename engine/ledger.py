@@ -386,7 +386,10 @@ def capture(brain_root: Path | None = None, sid: str | None = None, main_path=No
     kinds: tuple[str, ...] = ("ledger", "outcome")
     if used is not None:
         kinds += ("used",)
-        records += [{"kind": "used", "session": sid, "at": at, "item": item, "followed": followed}
+        # The origin (hashed project id, or "brain") lets a shared lesson
+        # followed in several projects earn the origins promotion needs.
+        origin = learn.project_origin(project if project is not None and c.is_managed(project) else None)
+        records += [{"kind": "used", "session": sid, "at": at, "item": item, "followed": followed, "origin": origin}
                     for item, followed in used]
     written = learn.replace_session_records(root, sid, records, kinds=kinds)
     if written is None:

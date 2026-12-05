@@ -42,7 +42,7 @@ from . import common as c
 from . import items as I
 from .guard import zone_of
 
-OPS = ("ADD", "INC_HELPFUL", "INC_HARMFUL", "EDIT_TEXT", "SET_STATUS", "MOVE_SCOPE", "LINK", "SUPERSEDE",
+OPS = ("ADD", "INC_HELPFUL", "INC_HARMFUL", "EDIT_TEXT", "SET_STATUS", "MOVE_SCOPE", "SET_FIELD", "LINK", "SUPERSEDE",
        "APPEND_STAT", "ML_FOLD", "MARK_INBOX")
 KINDS = ("ledger", "outcome", "used", "note", "review", "correction", "lead", "hire")
 FOLD_KINDS = ("outcome", "used", "review", "correction", "hire")   # inbox records mlearn learns from
@@ -58,14 +58,39 @@ MIN_EDIT_CHARS = 40       # and may not leave fewer characters than this
 PROMOTE_MULTIPLIER = 1.0  # default mlearn.item_score for probation -> active; memory/ml_config.json learning.promote_multiplier overrides (review item M18)
 
 
+MIN_ORIGINS = 2           # distinct origins a shared (global or family) lesson needs for probation -> active; learning.min_origins overrides
+
+
 def promote_multiplier(root: Path) -> float:
     cfg = c.read_json(Path(root) / ML_CONFIG, {})
     v = ((cfg or {}).get("learning") or {}).get("promote_multiplier", PROMOTE_MULTIPLIER) if isinstance(cfg, dict) else PROMOTE_MULTIPLIER
     return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 else PROMOTE_MULTIPLIER
+
+
+def min_origins(root: Path) -> int:
+    """How many distinct origins (projects, or the brain itself) a shared
+    lesson needs before it goes active: one project's habits are not a rule
+    for every project. memory/ml_config.json learning.min_origins overrides."""
+    cfg = c.read_json(Path(root) / ML_CONFIG, {})
+    v = ((cfg or {}).get("learning") or {}).get("min_origins", MIN_ORIGINS) if isinstance(cfg, dict) else MIN_ORIGINS
+    return v if isinstance(v, int) and not isinstance(v, bool) and v >= 1 else MIN_ORIGINS
+
+
+def project_origin(project: Path | None) -> str:
+    """The origin a note or use record carries: the first 12 hex characters
+    of the sha256 of the managed project's manifest id (never the id or name
+    itself, I-05), or "brain" when no managed project is attached."""
+    if project is None:
+        return "brain"
+    pid = str((c.load_manifest(project).get("project") or {}).get("id") or "").strip()
+    return c.sha256_text(pid or Path(project).name)[:12]
 DEMOTE_AFTER_DAYS = 90    # fallback when mlearn.retention is unavailable
 RETIRE_AFTER_DAYS = 90 + 180
 RETENTION_FLOOR = 0.15    # fallback for memory/ml_config.json retention.threshold
-TRUST_NOTE = ("observed", "owner-stated", "external")
+TRUST_NOTE = ("observed", "owner-stated", "external", "sourced")
+SET_FIELDS = ("class", "trust")   # what SET_FIELD may change, each with its own validation
+CLASS_TAG_RE = re.compile(r"^[a-z0-9][a-z0-9.-]{0,40}$")
+HAND_TRUST = ("observed", "derived", "sourced", "external")  # trust a hand delta may set
 SIGNALS = ("gate-failed", "rework", "owner-correction", "token-outlier", "first-success")
 # Evidence must point at an event a script can check: a gate, a test, an
 # outcome record, an owner turn, a run record or a review.
@@ -85,7 +110,7 @@ ITEM_FILE_RE = re.compile(r"^(?:memory/(?:items|facts)\.jsonl|owner/(?:standing|
 INBOX_FILE_RE = re.compile(r"^learning/inbox/[A-Za-z0-9][A-Za-z0-9_.-]{0,120}\.jsonl$")
 # Owner evidence is written only by the script that found the owner's words in
 # a turn he typed: the turn's timestamp and a hash of the normalised quote.
-MANUAL_OPS = ("EDIT_TEXT", "SET_STATUS", "SUPERSEDE", "MOVE_SCOPE", "LINK")
+MANUAL_OPS = ("EDIT_TEXT", "SET_STATUS", "SUPERSEDE", "MOVE_SCOPE", "SET_FIELD", "LINK")
 # Deltas stamped before this moment were applied before the owner-item guard
 # existed; they replay as recorded (the manifest pins their content).
 OWNER_GUARD_FROM = "2026-11-11T01:15:00Z"
@@ -320,6 +345,10 @@ def check_note(rec: dict) -> list[str]:
         errs.append(f"trust must be one of {', '.join(TRUST_NOTE)}")
     if rec.get("signal") and rec["signal"] not in SIGNALS:
         errs.append(f"signal must be one of {', '.join(SIGNALS)}")
+    if trust == "sourced" and not any(isinstance(e, str) and e.startswith("review:") for e in ev):
+        errs.append("sourced needs review: evidence (the research memo the rule is derived from)")
+    if "origin" in rec and not (isinstance(rec["origin"], str) and I.ORIGIN_RE.match(rec["origin"])):
+        errs.append("origin must be a 12-hex project hash or \"brain\"")
     if trust == "external" and isinstance(text, str):
         if is_imperative(text):
             errs.append("external text cannot become a rule; state it as a fact with a source")
@@ -493,7 +522,7 @@ def note_item(rec: dict, day: str, kind: str = "rule", by_model: str = "") -> di
         "id": f"{prefix}-{slug}-{c.sha256_text(text)[:6]}",
         "type": kind,
         "scope": rec.get("scope", "global"),
-        "class": list(rec.get("class") or []),
+        "class": I.split_classes(rec.get("class")),
         "text": text,
         "evidence": list(rec.get("evidence") or []),
         "provenance": f"note:{safe_session(rec.get('session', 'local'))[:12]}",
@@ -502,6 +531,9 @@ def note_item(rec: dict, day: str, kind: str = "rule", by_model: str = "") -> di
         "status": "candidate",
         "sessions": 0,
     })
+    origin = rec.get("origin")
+    item["origins"] = [origin] if isinstance(origin, str) and I.ORIGIN_RE.match(origin) else []
+    item["projects"] = len(item["origins"])
     if by_model:
         item["by_model"] = by_model
     if fact:
@@ -656,6 +688,17 @@ class Workspace:
                 if e not in ev:
                     ev.append(e)
             row["evidence"] = ev
+            # The origin (hashed project id, or "brain") of a supporting
+            # session: a shared lesson needs several before it goes active.
+            origin = op.get("origin")
+            if origin is not None and not (isinstance(origin, str) and I.ORIGIN_RE.match(origin)):
+                return f"{kind}: origin must be a 12-hex project hash or \"brain\""
+            if origin and field == "helpful" and n > 0:
+                origins = list(row.get("origins") or [])
+                if origin not in origins:
+                    origins.append(origin)
+                row["origins"] = origins
+                row["projects"] = len(origins)
             self._touch_item(rel, row["id"])
             return ""
         if kind in ("EDIT_TEXT", "SET_STATUS", "MOVE_SCOPE"):
@@ -694,6 +737,8 @@ class Workspace:
             self._touch_item(rel, row["id"])
             self.notes.append(f"{row['id']}: scope {old} -> {op.get('scope')}")
             return ""
+        if kind == "SET_FIELD":
+            return self._set_field(op)
         if kind == "LINK":
             rel_a, a = self.find(str(op.get("a", "")))
             rel_b, b = self.find(str(op.get("b", "")))
@@ -792,6 +837,39 @@ class Workspace:
         self.text[ML_STATE] = json.dumps(new, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
         self.touched.add(ML_STATE)
         self.counts["ML_FOLD"] += len(records)
+        return ""
+
+    def _set_field(self, op: dict) -> str:
+        """Curate one metadata field: ``class`` (a list of tags) or ``trust``.
+        Text, status and scope have their own ops; counters, origins and
+        evidence come only from consolidation. What the owner stated keeps
+        its trust, and its classes change only in form (a comma string split)."""
+        rel, row = self.find(str(op.get("id", "")))
+        if row is None:
+            return f"SET_FIELD: unknown item {op.get('id')}"
+        field, value = op.get("field"), op.get("value")
+        owner = row.get("trust") == "owner-stated"
+        if field not in SET_FIELDS:
+            return f"SET_FIELD: field must be one of {', '.join(SET_FIELDS)}"
+        if field == "class":
+            if not isinstance(value, list) or not value or len(set(map(str, value))) != len(value) or not all(
+                    isinstance(v, str) and CLASS_TAG_RE.match(v) for v in value):
+                return "SET_FIELD: class must be a non-empty list of distinct lower-case tags (no commas)"
+            if owner and value != I.split_classes(row.get("class")):
+                return f"SET_FIELD: {row['id']} is owner-stated; its classes may only be split, not changed"
+        else:
+            if value not in HAND_TRUST:
+                return f"SET_FIELD: trust may be set to {', '.join(HAND_TRUST)} only"
+            if owner:
+                return f"SET_FIELD: {row['id']} is owner-stated; only the owner can change its trust"
+            a0, b0 = I.PRIOR.get(str(row.get("trust")), (1, 1))
+            a1, b1 = I.PRIOR.get(value, (1, 1))
+            if a1 / (a1 + b1) > a0 / (a0 + b0):
+                return f"SET_FIELD: trust {row.get('trust')} -> {value} would raise {row['id']}'s prior; trust is earned, not set"
+        old = row.get(field)
+        row[field] = list(value) if field == "class" else value
+        self._touch_item(rel, row["id"])
+        self.notes.append(f"{row['id']}: {field} {json.dumps(old, ensure_ascii=False)} -> {json.dumps(row[field], ensure_ascii=False)}")
         return ""
 
     def _set_status(self, iid: str, status, day: str) -> str:
@@ -931,6 +1009,7 @@ def _transitions(ws: Workspace, at: str, min_sessions: int) -> list[dict]:
     stated (I-08)."""
     score = _item_scorer(ws)
     bar = promote_multiplier(ws.root)
+    need_origins = min_origins(ws.root)
     ops = []
     for _ in range(3):  # candidate -> probation -> active can happen in one pass
         moved = False
@@ -948,7 +1027,8 @@ def _transitions(ws: Workspace, at: str, min_sessions: int) -> list[dict]:
             elif st == "candidate" and h >= 1:
                 new = "probation"
             elif st == "probation" and it["sessions"] >= min_sessions and (
-                    score is None or score(it) >= bar):
+                    score is None or score(it) >= bar) and (
+                    it["trust"] == "seed" or not _shared(it) or len(set(it.get("origins") or [])) >= need_origins):
                 new = "active"
             if new:
                 op = {"op": "SET_STATUS", "id": it["id"], "status": new}
@@ -958,6 +1038,12 @@ def _transitions(ws: Workspace, at: str, min_sessions: int) -> list[dict]:
         if not moved:
             break
     return ops
+
+
+def _shared(item: dict) -> bool:
+    """True for a lesson served beyond one project: global or family scope."""
+    scope = str(item.get("scope", ""))
+    return scope == "global" or scope.startswith("family:")
 
 
 def _fail_pass_pairs(outcomes: list[dict]) -> dict[str, tuple[str, str]]:
@@ -983,7 +1069,7 @@ def _pitfall_pair(rec: dict, pairs: dict[str, tuple[str, str]]) -> tuple[str, st
     (``software`` matches outcomes of ``software.feature``)."""
     if rec.get("signal") != "gate-failed":
         return None
-    tags = set(rec.get("class") or [])
+    tags = set(I.split_classes(rec.get("class")))
     for cls, pair in sorted(pairs.items()):
         if cls in tags or cls.split(".")[0] in tags:
             return pair
@@ -1022,8 +1108,11 @@ def _note_ops(ws: Workspace, rec: dict, at: str, pairs: dict, by_model: str, ids
             best, best_sim = row, sim
     sid = str(rec.get("session", ""))
     if best is not None and negative(best["text"]) == negative(item["text"]):
-        return [{"op": "INC_HELPFUL", "id": best["id"], "n": 1, "session": sid,
-                 "evidence": list(rec.get("evidence") or [])}], ""
+        op = {"op": "INC_HELPFUL", "id": best["id"], "n": 1, "session": sid,
+              "evidence": list(rec.get("evidence") or [])}
+        if item["origins"]:
+            op["origin"] = item["origins"][0]
+        return [op], ""
     item["sessions"] = 1 if sid else 0
     if sid:
         item["evidence"].append(f"session:{sid}")
@@ -1043,7 +1132,11 @@ def _used_op(rec: dict, outcomes: list[dict]) -> dict | None:
     mine = [o for o in outcomes if str(o.get("session", "")) == sid]
     ev = [f"outcome:{o['id']}" for o in mine]
     if mine and all(o.get("passed") is True and o.get("first_pass", True) is True for o in mine):
-        return {"op": "INC_HELPFUL", "id": rec.get("item"), "n": 1, "session": sid, "evidence": ev}
+        op = {"op": "INC_HELPFUL", "id": rec.get("item"), "n": 1, "session": sid, "evidence": ev}
+        origin = rec.get("origin")
+        if isinstance(origin, str) and I.ORIGIN_RE.match(origin):
+            op["origin"] = origin
+        return op
     if any(o.get("passed") is False for o in mine):
         return {"op": "INC_HARMFUL", "id": rec.get("item"), "n": 1, "session": sid, "evidence": ev}
     return {"op": "INC_HELPFUL", "id": rec.get("item"), "n": 0, "session": sid, "evidence": []}
@@ -1415,7 +1508,7 @@ def build_note(args, root: Path) -> tuple[dict | None, Path | None, str]:
     paths (I-05), and evidence that resolves to this session's own records."""
     sid = c.session_id()
     rec = {"kind": "note", "session": sid, "at": c.now_iso(), "text": " ".join((args.text or "").split()),
-           "class": list(args.cls or []), "scope": args.scope, "trust": args.trust,
+           "class": I.split_classes(args.cls), "scope": args.scope, "trust": args.trust,
            "evidence": [" ".join(str(e).split()) for e in (args.evidence or [])]}
     if args.signal:
         rec["signal"] = args.signal
@@ -1430,6 +1523,7 @@ def build_note(args, root: Path) -> tuple[dict | None, Path | None, str]:
     if errs:
         return None, None, "; ".join(errs)
     project = _managed_project(args, root)
+    rec["origin"] = project_origin(project)
     if args.scope != "project":
         names = known_project_ids(root) + project_words(project)
         if project_specific(rec["text"], names):
@@ -1733,13 +1827,16 @@ def register(sub) -> None:
 
     n = s.add_parser("note", help="record a lesson candidate with evidence", description=EVIDENCE_HELP)
     n.add_argument("--text", required=True)
-    n.add_argument("--class", dest="cls", action="append", default=[], required=True)
+    n.add_argument("--class", dest="cls", action="append", default=[], required=True,
+                   help="task class tag (repeatable; \"a,b\" is split into two tags)")
     n.add_argument("--evidence", action="append", default=[],
                    help="gate:<id>, test:<name>, run:<log>, outcome:<id> or review:<file> (repeatable)")
     n.add_argument("--quote", help="the owner's own words from a turn he typed in this session (checked in the transcript)")
     n.add_argument("--scope", default="global")
     n.add_argument("--trust", default="observed", choices=TRUST_NOTE,
-                   help="owner-stated needs --quote; external needs --source and must be a fact")
+                   help="observed: learned from an outcome seen in this session; sourced: a rule derived from cited "
+                        "research (needs review:<memo> evidence); owner-stated needs --quote; external needs "
+                        "--source and must be a fact")
     n.add_argument("--signal", choices=SIGNALS)
     n.add_argument("--source", help="where an external fact comes from")
     c.add_project_arg(n)
