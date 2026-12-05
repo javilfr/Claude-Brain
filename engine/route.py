@@ -151,7 +151,7 @@ SMALL = _vocab(
     "dropdown, toggle, checkbox, quote, citation, badge, border, shadow, message, one, single, small, tiny, little, "
     "minor, quick, errata, campo, columna, boton, etiqueta, titulo, parrafo, frase, enlace, icono, fuente, margen, "
     "grafico, linea, palabra, comentario, imagen, foto, fecha, texto, mensaje, celda, fila, diapositiva, cita, "
-    "pequeno, pequena, solo")
+    "pequeno, pequena, solo, these two, these three, estos dos, estas dos, estos tres, estas tres")
 BIG = _vocab(
     "app, apps, application, website, site, webapp, platform, system, report, pipeline, dashboard, api, backend, "
     "game, course, book, knowledge base, database, brochure, deck, presentation, essay, thesis, strategy, tool, "
@@ -161,7 +161,8 @@ BIG = _vocab(
     "manual, valuation, valoracion, dcf, cartera, landing page, calculator page, interactive page, script, "
     "spreadsheet, hoja de calculo, apuntes, ejercicios, exercises, proposal, propuesta, revision bibliografica, "
     "literature review, bilingual, bilingue, notebook, model, classifier, clasificador, tracker, map, mapa, "
-    "screen european, knowledge base, all the pages, todos los textos, los textos de la web")
+    "screen european, knowledge base, all the pages, todos los textos, los textos de la web, jobs, empleos, "
+    "ofertas de trabajo, ofertas de")
 WHOLE = _vocab("whole, entire, all, every, complete, full, everything, todo, toda, todos, todas, entero, entera, "
                "completo, completa, from scratch, desde cero")
 PROGRAMME = _vocab(
@@ -187,6 +188,12 @@ FEATURE = _vocab(  # a feature added to an app that is a project of its own, not
 ROUTINE = _vocab("automate, automatiza, routine, rutina, every night, every morning, cada noche, cada manana")
 OPTIONS = _vocab("options, opciones, ideas, propose, propon, proponme, alternatives, alternativas")
 BUILD_VERBS = _vocab("build, create, crea, construye, write, escribe, hazme, develop, desarrolla, add, anade, make, haz")
+LANG_LONG = _vocab(  # writing that is a deliverable of its own, not one message
+    "book, libro, manuscript, manuscrito, chapter, capitulo, novel, novela, speech, discurso, blog post, "
+    "entrada de blog, article, articulo, newsletter, press release, nota de prensa, subtitles, subtitulos, contract, "
+    "contrato, thesis, tesis, edition, edicion, guide, guia, website, web, bilingual, bilingue, folleto, brochure, "
+    "rules, normas, report, informe, all the pages, todos los textos")
+SHORT = _vocab("short, corto, corta, brief, breve, one line, una linea")
 PLAN_WORDS = {"plan", "planifica", "planea", "planear", "planificar", "organizame", "organiza"}
 STUDY_PLAN = _vocab("study plan, plan de estudio")
 FAMILY_WORDS = {
@@ -240,7 +247,7 @@ FAMILY_WORDS["career"] = _vocab(
     "recruiters, hiring, hire me, linkedin, salary, offer letter, job offer, negotiate my offer, referral, networking, "
     "applications, apply to, job posting, postings, empleo, trabajo, busqueda de empleo, entrevista, entrevistas, curriculum, "
     "carta de presentacion, reclutador, oferta de trabajo, sueldo, salario, freelance, oposiciones, rejected me, "
-    "negotiate, negocio, offer of, me han ofrecido, job offers")
+    "negotiate, negocio, offer of, me han ofrecido, job offers, earn, cobra, rejected, rechazado")
 FAMILY_WORDS["finance"] = _vocab(
     "stock, stocks, share price, acciones, accion, etf, etfs, fund, funds, fondo, fondos, index fund, fondo indexado, "
     "portfolio, cartera, portfolio tracker, investment portfolio, stock portfolio, invest, investing, investment, investments, invertir, inversion, inversiones, dividend, dividends, "
@@ -462,6 +469,10 @@ def _content_size(raw: str, tokens: list[str], manifest: dict) -> dict:
         return {"tier": 1, "family": family, "task_class": cls, "reason": "a fix is a bounded change"}
     if PLAN_WORDS & set(tokens) and not _hits(tokens, STUDY_PLAN):
         return {"tier": 1, "family": family, "task_class": cls, "reason": "a plan is one written piece"}
+    if family == "language" and acts and not programme:
+        long_ = (whole or _hits(tokens, LANG_LONG)) and not _exact_hits(tokens, SHORT)
+        return {"tier": 2 if long_ else 1, "family": family, "task_class": cls,
+                "reason": "a long piece of writing" if long_ else "one piece of writing"}
     if _exact_hits(tokens, OPTIONS) or worked:
         return {"tier": 1, "family": family, "task_class": cls,
                 "reason": "options to choose from" if not worked else "a question that asks for work in the chat"}
@@ -542,6 +553,8 @@ def classify(request: str, manifest: dict | None = None) -> dict:
             inner["reason"] = "'go deep:' allows a researched answer; " + inner["reason"]
         elif kind == "new":
             inner["tier"] = 3 if inner["tier"] == 3 or _exact_hits(rest, PROGRAMME) else 2
+            if inner["family"] == "operations" and _first_object_family(rest) == "software":
+                inner["family"] = "software"  # a new app 'deployed on Vercel' is a software project
             if inner["task_class"] == "answer":
                 inner["task_class"] = DEFAULT_CLASS[inner["family"]]
             inner["reason"] = "new project; " + inner["reason"]
