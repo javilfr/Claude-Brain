@@ -1,7 +1,0 @@
-B ovl-pwa full #1: 7.0 ($0.25)
-B ovl-pwa plain #1: 8.167 ($0.20)
-C ovl-pwa #1 plain vs full: plain (orders 1, 2; $0.71)
-kind        arm     n quality   90% interval   A+B     A    B   win wall min    tokens cost $
-longproject plain   1    94.5   [94.5, 94.5]  93.1 100.0  8.2  100%      6.1   1336570   1.75
-longproject full    1    71.0   [71.0, 71.0]  88.8 100.0  7.0    0%      5.8   1387618   1.77
-judge cost $1.15 · quality = 0.5 A + 0.3 x 10 B + 0.2 pairwise (needs a pair); A+B = the same without the pair, rescaled; win = share of decided pairs
