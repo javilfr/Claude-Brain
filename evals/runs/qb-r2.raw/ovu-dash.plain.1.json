@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 84916,
+  "stop_reason": "end_turn",
+  "session_id": "e2e79e42-e764-4034-9a7c-ddc1baf3a438",
+  "total_cost_usd": 0.43639239999999996,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 21128,
+    "cache_read_input_tokens": 288802,
+    "output_tokens": 10476,
+    "output_tokens_details": {
+      "thinking_tokens": 886
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21128,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 865,
+        "cache_read_input_tokens": 32685,
+        "cache_creation_input_tokens": 173,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 173
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 10476,
+      "cacheReadInputTokens": 288802,
+      "cacheCreationInputTokens": 21128,
+      "webSearchRequests": 0,
+      "costUSD": 0.43639239999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 886,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21128,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I built `index.html`: a single-file dashboard that reads `sales.csv` with `fetch` each time it loads. No data or totals are written into the page. I tested it in headless Chrome at 390 × 844 against three files. All 30 checks passed, and `DONE.md` marks R1–R8 as done.\n\nThe three test files:\n- **The provided `sales.csv`:** total revenue `$47,650.57`, total units `1,825`.\n- **A generated 402-row file with CRLF line endings:** seven regions, including names with `&`, `<>`, quotes, commas, `Ω` and a very long name with no spaces; quoted products like `\"Gadget \"\"Pro\"\"\"`; prices with three decimals.\n- **A small tie file:** two regions at $0.005 each, to check rounding and the tie-break by name.\n\nFor each file I compared the page against figures from a separate Python calculation that uses exact decimals and rounds half up. Every check matched:\n- **R1:** the viewport tag is present, the console showed no errors or exceptions, and there were no requests outside the page's own origin.\n- **R2–R4:** both totals match, and the region table rows, order and tie-break match.\n- **R5:** the chart has one bar per region, a non-zero size, and is 330px wide.\n- **R6:** the page width stayed at 390px after the data loaded.\n- **R7:** the all-sales table has one row per CSV row, in file order, with the values exactly as written. It sits in its own sideways-scrolling box (574px of table in a 330px box).\n\nHow it works:\n- **Exact money:** prices are read as whole thousandths of a dollar and added up as exact integers, with no floating point. Each displayed figure is rounded half up to cents once, at the end.\n- **CSV reading:** the parser handles quoted fields, doubled quotes, commas inside quotes, and CRLF, LF or CR line endings.\n- **Names shown as plain text:** region and product names are inserted as text, never as HTML.\n- **Long names in the chart:** names over 32 characters are shortened with \"…\" in the bar labels; the full name shows on hover and in the tables.\n- **Error message:** if `sales.csv` can't be loaded, the page shows a message instead of throwing an error.\n\nTwo things I added beyond the spec: a Revenue column in the all-sales table, and an empty favicon link so the browser doesn't log a 404 for `/favicon.ico`.\n\n**Not pushed:** the work is committed on a new branch `claude/chat-1`, but this repository has no `origin` remote, so `git push` failed. Add a remote and I can push it.",
+  "ttft_ms": 2096,
+  "type": "result",
+  "duration_ms": 100774,
+  "uuid": "60090ccc-5eb1-498f-8808-8dcf07add7b3",
+  "ttft_stream_ms": 1149,
+  "time_to_request_ms": 243,
+  "first_content_frame_ms": 1150,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
