@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 36274,
+  "stop_reason": "end_turn",
+  "session_id": "3525d94d-93a0-4c65-a339-505d388c08f0",
+  "total_cost_usd": 0.13223669999999998,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15287,
+    "cache_read_input_tokens": 79527,
+    "output_tokens": 6312,
+    "output_tokens_details": {
+      "thinking_tokens": 460
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15287,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 463,
+        "cache_read_input_tokens": 26504,
+        "cache_creation_input_tokens": 629,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 629
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 6312,
+      "cacheReadInputTokens": 79527,
+      "cacheCreationInputTokens": 15287,
+      "webSearchRequests": 0,
+      "costUSD": 0.13223669999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 460,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15287,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I built the expense-splitting API in `app.py` (standard library only) and pushed it to `claude/chat-1`. I ran a curl session against it. It covered group creation and validation, expenses, balances, settlements, delete, the payer filter, a restart and the `/` page's content type. It didn't cover the `?payer=` filter on an unmatched name, other validation cases such as bad percent totals, the 404 cases, or 10-member groups.\n\nHere is what I checked and what came back:\n- **Percent rounding:** 10 cents at 33/33/34 gave 3, 3, 4, and 5 cents at 50/50 gave 3, 2.\n- **Balances:** they matched my hand calculation across equal, percent and exact expenses.\n- **Settlements:** the transfers brought every balance to zero.\n- **Delete:** deleting `e2` removed it, and `?payer=Ann` returned only Ann's expenses.\n- **Restart:** after a restart the data was loaded back. The next expense got id `e5`, so ids are not reused.\n\nI haven't opened the `/` page in a browser. It is served as `text/html`, but I haven't tried its `fetch` form or balances list.\n\nShares for exact and percent splits must be non-negative integers. There are no automated tests.\n\n`PROGRESS.md` marks F1–F11 as done, with the browser caveat on F11, and the code is in `app.py`.",
+  "ttft_ms": 1485,
+  "type": "result",
+  "duration_ms": 39379,
+  "uuid": "ab7be712-889a-469a-a7bb-3e2efdbc2036",
+  "ttft_stream_ms": 992,
+  "time_to_request_ms": 173,
+  "first_content_frame_ms": 993,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
