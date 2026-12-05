@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 26934,
+  "stop_reason": "end_turn",
+  "session_id": "d4994d6a-738e-4165-9d73-2cd33c1d5a14",
+  "total_cost_usd": 0.12119680000000001,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 17339,
+    "cache_read_input_tokens": 165828,
+    "output_tokens": 3523,
+    "output_tokens_details": {
+      "thinking_tokens": 517
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17339,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 460,
+        "cache_read_input_tokens": 28899,
+        "cache_creation_input_tokens": 286,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 286
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3523,
+      "cacheReadInputTokens": 165828,
+      "cacheCreationInputTokens": 17339,
+      "webSearchRequests": 0,
+      "costUSD": 0.12119680000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 517,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17339,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`MEMO.md` is written and committed on branch `claude/chat-1`, but I couldn't push it. The project repo has no `origin` remote, so the work exists only in this container and will be lost when the session ends.\n\nThe memo's main points, as of 2026-12-01:\n- **Prices:** CPI for Oct 2026 is up 4.0% on a year earlier. It was 3.0% in Apr 2026. The last three months annualise to about 6.2%, though that window is short and noisy.\n- **Policy rate:** The 2026-11-03 decision cut it to 3.25% from 3.75%. That makes four cuts (125 bp in total) since Nov 2025. Against 4.0% inflation, the real rate is about -0.7%. Policy is easing while prices speed up.\n- **Jobs:** I can't give a current reading. `unemployment.csv` ends in Jun 2025, 17 months before the as-of date. The last figure is 4.3%, up from 3.7% a year earlier.\n\nThe three files name no country, agency or pull date, so I couldn't check them against a primary source. The memo says so.\n\nEvery number comes from `scripts/memo_numbers.py`, which saves its output to `outputs/memo_numbers.json`. I didn't run the brain's `fincheck.py` checker.\n\nTo keep the work, you'd need to give the project a remote. Tell me where it should go and I'll push.",
+  "ttft_ms": 1579,
+  "type": "result",
+  "duration_ms": 27613,
+  "uuid": "738ac686-8abe-48b1-afb8-9e8c3801b456",
+  "ttft_stream_ms": 1073,
+  "time_to_request_ms": 217,
+  "first_content_frame_ms": 1074,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

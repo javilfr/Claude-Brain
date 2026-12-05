@@ -59,7 +59,7 @@ pre{background:var(--pane);border:1px solid var(--rule);padding:12px;font-size:1
 <nav class="nav"><a href="#score">Scorecard</a><a href="#changed">What changed</a><a href="#modes">Modes</a><a href="#kinds">500 kinds</a><a href="#finance">Finance</a><a href="#tworepo">Two repositories</a><a href="#build">Build from 8 a.m.</a><a href="#needs">Needs you</a></nav>
 
 <section class="band"><div class="wrap">
-<div class="when">Plan v2 · 5 December 2026 · 09:10 UTC (4:10 a.m. Miami) · every number from tonight's trial runs and checks</div>
+<div class="when">Plan v2 · 5 December 2026 · 09:20 UTC (4:20 a.m. Miami) · every number from tonight's trial runs and checks</div>
 <h1>The brain finishes the long projects plain Claude Code loses, now at about plain's cost, with a mode for every kind of request</h1>
 <p class="lede">Over many chats, with the container lost between each one, plain Claude Code lost whole chats of work; the brain kept everything. On one-chat work they tie, and the brain must cost about the same. Fifteen modes now cover the 500 most likely kinds of request, finance included.</p>
 <div class="figs">
@@ -84,7 +84,9 @@ pre{background:var(--pane);border:1px solid var(--rule);padding:12px;font-size:1
 <li><b>Long-project cost is fixed.</b> On Opus: $1.97–2.09 per project with every requirement met and no helper started. v1's ×2 came from a test-harness defect that hit every arm and from a reviewer helper in every chat.</li>
 <li><b>A fresh round of long projects</b> (Sonnet): 4 of 4 projects and 55 of 55 requirements again.</li>
 <li><b>Quick chats</b>: about 1 cent more than plain is the floor while keeping the mode table. Accepted, because the table is what wins the long work.</li>
-<li><b>A regression gate</b> now runs 18 tasks over six kinds of work ($6.45, 8 minutes) before any change to the brain. It is running on candidate4 now.</li>
+<li><b>A regression gate</b> now runs 18 tasks over six kinds of work ($6.45, 8 minutes) before any change to the brain. On candidate4 it tied today's brain on long projects, your rules, quick chats, the new kinds and finance, at 0.87× the cost. Research went 8 of 10 against 9 of 9, so the live brain keeps today's proven research procedure.</li>
+<li><b>Two flaws found and fixed:</b> a test copy of the brain saved a pasted key (the brain's own script strips it), and the hidden answer checkers sat inside the brain's test folders (no trial read them; now kept out).</li>
+<li><b>candidate4 is now the live brain</b> on the working branch (926 tests pass). It reaches your main branch with the pull request.</li>
 </ul>
 </div></section>
 
@@ -203,7 +205,7 @@ const M=[
 ];
 document.getElementById('modelist').innerHTML=M.map(m=>`<div class="mode ${m[2]?'new':''}"><h3>${m[0]}</h3><p>${m[1]}</p></div>`).join('');
 const B=[
- ['Live brain (M1)','candidate4: 15-mode table, one-call Fix, boot hand-over','Gate green; all tests pass','prepared; merges after the gate'],
+ ['Live brain (M1)','candidate4: 15-mode table, one-call Fix, boot hand-over','Gate green; all tests pass','done (926 tests)'],
  ['Two repositories','Hook jobs without hooks; user-level hooks','Trials 3/3 and 3/3','built'],
  ['Finance mode','Definition of done, checker, sorter family','Checker tests; finance tasks','built'],
  ['Project checks','Game, phone app, site, web app, statistics','Good passes, planted defect fails','built'],
@@ -215,7 +217,8 @@ const B=[
  ['Readiness gaps','Advice, click steps, revert, native apps','Readiness ≥ 95%','98.8%'],
  ['Quick-chat cost','One-call Fix habit; mode table kept','≤ plain + half a cent','+1¢ is the floor; accepted'],
  ['Regression gate','18 tasks, six kinds, before any brain change','Under $8 and 25 min','built ($6.45, 8 min)'],
- ['Gate on candidate4','The brain to ship against today\'s brain','No kind of work loses','running']
+ ['Gate on candidate4','The brain to ship against today\'s brain','No kind of work loses','ties on all; research 8/10 vs 9/9, proven procedure kept'],
+ ['Finance edge','Graded finance tasks where the procedure should matter','Brain ahead of plain','in trial']
 ];
 document.getElementById('buildrows').innerHTML=B.map(b=>`<tr><td><b>${b[0]}</b></td><td>${b[1]}</td><td>${b[2]}</td><td>${b[3]}</td></tr>`).join('');
 }

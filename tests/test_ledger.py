@@ -186,6 +186,40 @@ class CloseTest(unittest.TestCase):
             code = args.func(args)
         return code, buf.getvalue()
 
+    def test_close_push_commits_and_pushes_records_only(self):
+        """M1: one call records, commits and pushes the session's records; the
+        project's own work and the brain's other files stay uncommitted."""
+        import subprocess
+        def git(d, *a):
+            return subprocess.run(["git", "-C", str(d), *a], capture_output=True, text=True, check=True).stdout
+        for d in (self.brain, self.proj):
+            remote = self.tmp / (d.name + ".git")
+            subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
+            git(d, "init", "-q", "-b", "work")
+            git(d, "config", "user.email", "t@example.com"); git(d, "config", "user.name", "t")
+            (d / "README.md").write_text("x\n")
+            git(d, "add", "README.md"); git(d, "commit", "-q", "-m", "init")
+            git(d, "remote", "add", "origin", str(remote))
+        (self.proj / "app.py").write_text("work in progress\n")
+        (self.brain / "CLAUDE.md").write_text("edited\n")
+        code, out = self.close_cmd("--outcome", "ok", "--push")
+        self.assertEqual(code, 0, out)
+        self.assertIn("brain records pushed to work", out)
+        self.assertIn("project:", out)
+        self.assertIn("learning/inbox", git(self.tmp / "brain.git", "ls-tree", "-r", "--name-only", "work"))
+        self.assertIn(".brain/", git(self.tmp / "secret-project-name.git", "ls-tree", "-r", "--name-only", "work"))
+        self.assertIn("app.py", git(self.proj, "status", "--porcelain"))
+        self.assertIn("CLAUDE.md", git(self.brain, "status", "--porcelain"))
+
+    def test_close_without_push_commits_nothing(self):
+        import subprocess
+        subprocess.run(["git", "init", "-q", str(self.brain)], check=True)
+        code, out = self.close_cmd("--outcome", "ok")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("pushed", out)
+        log = subprocess.run(["git", "-C", str(self.brain), "log", "--oneline"], capture_output=True, text=True).stdout
+        self.assertEqual(log, "")
+
     def test_close_without_transcript_records_outcomes_with_unknown_usage(self):
         """S6: no transcript still records the gate outcomes and clears the marker."""
         ledger.mark_open(self.proj, "sess-1")

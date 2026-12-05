@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 26741,
+  "stop_reason": "end_turn",
+  "session_id": "95931cba-c05d-400f-97b3-e50f40cd284b",
+  "total_cost_usd": 0.12425029999999998,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 17914,
+    "cache_read_input_tokens": 168463,
+    "output_tokens": 3572,
+    "output_tokens_details": {
+      "thinking_tokens": 329
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17914,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 419,
+        "cache_read_input_tokens": 29462,
+        "cache_creation_input_tokens": 298,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 298
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3572,
+      "cacheReadInputTokens": 168463,
+      "cacheCreationInputTokens": 17914,
+      "webSearchRequests": 0,
+      "costUSD": 0.12425029999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 329,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17914,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the memo to `MEMO.md` in the project, but I couldn't push it. The project repo has no working remote, so the commits are only on local branch `claude/chat-1`.\n\nThe memo's main points:\n- **Inflation:** CPI for 2026-10 is 4.0% year on year, up from 3.0% in 2026-04. The last three months annualise to 6.2%.\n- **Policy rate:** The latest decision, on 2026-11-03, cut it to 3.25%. That makes the real rate about -0.7%, so policy is loose while inflation rises.\n- **Unemployment:** The file stops at 2025-06 (4.3%), 17 months before 2026-12-01. I can't say where unemployment stands now, so the memo says that instead of guessing.\n\nThe data files name no country, agency or pull date, so I couldn't check them against a primary source. The memo says so. It also carries a \"not advice\" line.\n\nEvery figure comes from `analyze.py`, and the results are saved in `outputs/results.txt`. The brain's `fincheck` passes both checks: 13/13 figures traced to the saved results, and 4/4 market figures carry an as-of date and a source.\n\nThe 2025-07 to 2026-10 unemployment data would close the biggest gap in the memo.",
+  "ttft_ms": 1535,
+  "type": "result",
+  "duration_ms": 27799,
+  "uuid": "2925792c-e16e-4999-afb4-0b52d5ffa070",
+  "ttft_stream_ms": 1079,
+  "time_to_request_ms": 229,
+  "first_content_frame_ms": 1079,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

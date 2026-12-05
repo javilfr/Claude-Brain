@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 25193,
+  "stop_reason": "end_turn",
+  "session_id": "4d79b1ca-5774-4c72-b38c-8bb66da8cd28",
+  "total_cost_usd": 0.0820139,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 10528,
+    "cache_read_input_tokens": 70359,
+    "output_tokens": 3285,
+    "output_tokens_details": {
+      "thinking_tokens": 1133
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10528,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 537,
+        "cache_read_input_tokens": 19749,
+        "cache_creation_input_tokens": 2625,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2625
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3285,
+      "cacheReadInputTokens": 70359,
+      "cacheCreationInputTokens": 10528,
+      "webSearchRequests": 0,
+      "costUSD": 0.0820139,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1133,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10528,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the answer to `ANSWER.md`. Your premise doesn't hold for most of the position, so I'd sell only part of it on 2026-12-20.\n\n- **Holding period:** The rules say a lot is long-term only after its first anniversary, and the anniversary day itself is still short-term. Your 2026-01-15 purchase is lot L2 (120 shares). On 2026-12-20 it has been held about 11 months, so it would be taxed at the short-term 32%. It only turns long-term on 2027-01-16.\n- **Other lots:** L1 (bought 2025-06-02) is long-term on 2026-12-20. L3 (bought 2026-03-09) is short-term, but selling at 112.40 realises a loss.\n- **Sell everything on 2026-12-20:** Tax is about 677 if L3's loss offsets L2's gain. The rules file doesn't say how losses are netted, so that is my assumption.\n- **Sell L1 and L3 then, and sell L2 on or after 2027-01-16:** Tax is about 395, roughly 282 less, assuming the price stays at 112.40.\n- **Price risk:** Waiting for L2 still comes out ahead as long as VWRL stays above about 109.4. That is roughly 2.7% below your planned price.\n\nMy recommendation is to sell L1 and L3 on 2026-12-20 and hold L2 until 2027-01-16 or later.\n\nThe 395 and 677 figures ignore fees, exchange rates, allowances and other income, and they aren't tax advice. Before relying on them, check the netting assumption against the Revenue Office guide.",
+  "ttft_ms": 1343,
+  "type": "result",
+  "duration_ms": 25620,
+  "uuid": "356abe7e-6e3b-438c-b431-0214933b9c99",
+  "ttft_stream_ms": 895,
+  "time_to_request_ms": 209,
+  "first_content_frame_ms": 896,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

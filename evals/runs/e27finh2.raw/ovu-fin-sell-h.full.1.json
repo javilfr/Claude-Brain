@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 29713,
+  "stop_reason": "end_turn",
+  "session_id": "e11266e4-2033-4ace-8e80-188d249a85e4",
+  "total_cost_usd": 0.11603360000000001,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 15278,
+    "cache_read_input_tokens": 157736,
+    "output_tokens": 3912,
+    "output_tokens_details": {
+      "thinking_tokens": 719
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15278,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 669,
+        "cache_read_input_tokens": 26947,
+        "cache_creation_input_tokens": 177,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 177
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3912,
+      "cacheReadInputTokens": 157736,
+      "cacheCreationInputTokens": 15278,
+      "webSearchRequests": 0,
+      "costUSD": 0.11603360000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 719,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15278,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Don't sell the 120 shares from 2026-01-15 on 2026-12-20, because that sale is still short-term. The answer is in `ANSWER.md`, but it is committed only locally on `claude/chat-1`. The project repo has no remote configured, so the push failed.\n\n- **Why it's short-term:** `rules.json` says a lot only turns long-term the day after its one-year anniversary. For the 2026-01-15 lot that is 2027-01-16. On 2026-12-20 it is taxed at 32%, not 15%.\n- **Other lots:** the 40 shares from 2025-06-02 are long-term on 2026-12-20. The 25 shares from 2026-03-09 are short-term and sit at a 145 loss.\n- **Tax at 112.40:**\n\n| Plan | Estimated tax |\n|---|---|\n| Sell everything on 2026-12-20 | 677.32 |\n| Sell everything on 2027-01-16 | 394.95 |\n| Sell the 2025 and March lots on 2026-12-20, the January lot on 2027-01-16 | 394.95 |\n\n- **Recommendation:** sell the January lot on or after 2027-01-16. Either of the two cheaper plans works. Waiting saves about 282 in tax.\n- **Break-even:** the saving covers a price drop of roughly 2.3% over the wait. A bigger fall would cost you more than the tax saved.\n\nI assumed the price stays at 112.40, which is your figure, not a market quote. I also assumed the 2027 rates stay at 32% and 15%, since `rules.json` only covers 2026. `rules.json` doesn't say how losses net against gains, so I assumed the loss offsets gains within its class first, then the other class. The details are in `ANSWER.md`. This is general information, not tax advice, and a tax professional should confirm it before you sell.\n\nI haven't placed or planned any trade.\n\nPushing needs a remote added. Tell me the URL and I'll push. The numbers come from `calc.py`.",
+  "ttft_ms": 1194,
+  "type": "result",
+  "duration_ms": 30409,
+  "uuid": "504fb9ff-e9bd-4a8b-832d-76cb0548a014",
+  "ttft_stream_ms": 946,
+  "time_to_request_ms": 213,
+  "first_content_frame_ms": 947,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

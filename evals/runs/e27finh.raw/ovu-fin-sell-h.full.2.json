@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 27957,
+  "stop_reason": "end_turn",
+  "session_id": "1ec2f646-9480-4f89-8673-5ebba305e989",
+  "total_cost_usd": 0.1128601,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 15945,
+    "cache_read_input_tokens": 105701,
+    "output_tokens": 3849,
+    "output_tokens_details": {
+      "thinking_tokens": 373
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15945,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 700,
+        "cache_read_input_tokens": 26162,
+        "cache_creation_input_tokens": 1629,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1629
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 3849,
+      "cacheReadInputTokens": 105701,
+      "cacheCreationInputTokens": 15945,
+      "webSearchRequests": 0,
+      "costUSD": 0.1128601,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 373,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15945,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've put the answer in `ANSWER.md`. The commit is local only, because the push failed (no access to a remote for this repo).\n\n**Part of your premise is wrong.** Only lot L1 will be long-term on 2026-12-20. Lot L2 (120 shares, bought 2026-01-15) is still short-term. The rule in `rules.json` says a lot is long-term only after its one-year anniversary, so L2 becomes long-term on **2027-01-16**.\n\n| Lot | Gain at 112.40 | Rate on 2026-12-20 | Tax |\n|---|---|---|---|\n| L1 | 972.00 | 15% (long-term) | 145.80 |\n| L2 | 1,806.00 | 32% (short-term) | 577.92 |\n| L3 | −145.00 (a loss) | 32% (short-term) | −46.40 |\n\n- **Tax if you sell everything on 2026-12-20:** about 677.32. Your all-long-term assumption would give 394.95, so it understates the tax by about 282.37.\n- **Waiting for L2 probably pays.** Selling L2 on or after 2027-01-16 at 15% beats selling now unless the price falls below about 109.39. That is roughly 2.7% under 112.40.\n- **That is a real market risk,** since the saving is only about 2% of the position's value. I didn't check any market price, and 112.40 is your figure.\n- **L1 gains nothing by waiting.** Don't wait on L3 for tax reasons either. It is a loss, and the rules don't say whether it offsets your other gains.\n- **A 2027 sale falls in a different tax year,** so check the 2027 rules.\n\nThis is general information, not tax advice. I made no trade. Check the 2027 rules with the Ruritania Revenue Office or a tax adviser before selling.\n\nThe numbers come from `analyze.py`, which reads `lots.csv` and `rules.json`. Its output is in `outputs/results.txt`.",
+  "ttft_ms": 1174,
+  "type": "result",
+  "duration_ms": 28652,
+  "uuid": "a5a4933f-0718-4a4d-b426-af3796c2bb4c",
+  "ttft_stream_ms": 930,
+  "time_to_request_ms": 253,
+  "first_content_frame_ms": 931,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

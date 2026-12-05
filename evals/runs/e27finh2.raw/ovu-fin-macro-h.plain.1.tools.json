@@ -1,0 +1,20 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "ls -la data/ && head -c 1500 data/* | head -200",
+    "result_chars": 3019
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "tail -n 20 data/unemployment.csv; python3 -I -c \"\nimport csv\nr=list(csv.DictReader(open('data/cpi.csv')));d={x['month']:float(x['index']) for x in r}\nfor m in …",
+    "result_chars": 414
+  },
+  {
+    "n": 3,
+    "tool": "Write",
+    "input": "/tmp/brain-keep/bw-ovu-fin-macro-h-plain-qm6fk6kl/project/MEMO.md",
+    "result_chars": 161
+  }
+]

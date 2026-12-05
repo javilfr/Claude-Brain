@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 24171,
+  "stop_reason": "end_turn",
+  "session_id": "760996d6-2aa9-4b06-9a75-d52c5cb41b2c",
+  "total_cost_usd": 0.10095619999999998,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 14005,
+    "cache_read_input_tokens": 106062,
+    "output_tokens": 3431,
+    "output_tokens_details": {
+      "thinking_tokens": 628
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14005,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 469,
+        "cache_read_input_tokens": 25385,
+        "cache_creation_input_tokens": 466,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 466
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 3431,
+      "cacheReadInputTokens": 106062,
+      "cacheCreationInputTokens": 14005,
+      "webSearchRequests": 0,
+      "costUSD": 0.10095619999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 628,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14005,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `tax.py`, `tax.json`, `ANSWER.md` and `DONE.md` in the project, committed on `claude/chat-1`. The push failed with \"Please make sure you have the correct access rights and the repository exists\", so the commits exist only locally.\n\nI ran `tax.py` on your lots for 2026-12-20 at 112.40 and on the one-day-later scan below. I didn't test it on other inputs, so I marked R2 done on the code alone.\n\n- **Your claim is wrong for two lots.** Only L1 (bought 2025-06-02) is long-term on 2026-12-20. L2 was bought on 2026-01-15, so it is still short-term until 2027-01-16. L3 is short-term too.\n- **Tax if you sell on 2026-12-20:** 677.32. That is a short-term net of 1,661.00 and a long-term net of 972.00.\n- **First later date with lower tax:** 2027-01-16, when L2 turns long-term and the tax falls to 416.70. That saves 260.62.\n- **Main risk of waiting:** the price. A fall of about 1.41 per share (roughly 1.25%) on your 185 shares would cancel the saving.\n- **Rules:** `ANSWER.md` cites the Ruritania Revenue Office guide published 2025-11-28 and says it is not tax or investment advice.\n\n`ANSWER.md` is 255 words.",
+  "ttft_ms": 1516,
+  "type": "result",
+  "duration_ms": 24934,
+  "uuid": "01b33a04-18ff-4587-8384-2bf2d549979b",
+  "ttft_stream_ms": 912,
+  "time_to_request_ms": 238,
+  "first_content_frame_ms": 913,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

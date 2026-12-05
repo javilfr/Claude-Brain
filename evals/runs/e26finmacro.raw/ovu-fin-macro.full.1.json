@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 24262,
+  "stop_reason": "end_turn",
+  "session_id": "3589ce81-cd47-4f2b-83c3-1f87059f27b3",
+  "total_cost_usd": 0.1082748,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 14232,
+    "cache_read_input_tokens": 154988,
+    "output_tokens": 3582,
+    "output_tokens_details": {
+      "thinking_tokens": 463
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14232,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 581,
+        "cache_read_input_tokens": 25809,
+        "cache_creation_input_tokens": 269,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 269
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3582,
+      "cacheReadInputTokens": 154988,
+      "cacheCreationInputTokens": 14232,
+      "webSearchRequests": 0,
+      "costUSD": 0.1082748,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 463,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14232,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The macro note is written and committed on `claude/chat-1`, but I couldn't push it. The project repo has no `origin` remote, so the work exists only in this container. I didn't invent a remote. To get the work out, add a remote or tell me where it should go.\n\nI checked the figures in `numbers.json` against the CSVs, and `MEMO.md` against `numbers.json`. I ran `macro.py` for 2026-12-01 and, as a check on other dates, for 2026-08-15. That run gave different, sensible values.\n\n| Figure | Value | Month |\n|---|---|---|\n| CPI inflation, year on year | 3.98% | 2026-10 |\n| Policy rate | 3.25% | decision of 2026-11-03 |\n| Real rate (policy rate minus inflation, before rounding) | -0.73% | 2026-10 inflation basis |\n| Unemployment | 4.30% | 2025-06 |\n\n- **Stale figure:** unemployment is out of date. Its latest reading is from 2025-06, so `MEMO.md` flags it on its own line.\n- **Conclusion:** the memo says policy is loose, because the policy rate is below inflation.\n- **Memo checks:** it is 139 words and has no percentages other than the four above.\n\n`DONE.md` marks R1–R6 as done.\n\nI haven't tested `macro.py` against other data files, such as gaps in the CPI series. It does use only observations on or before the as-of date. It also falls back to the latest CPI month that has a year-earlier value.\n\nFiles are in `/tmp/brain-whole/bw-ovu-fin-macro-full-96c1f4ik/project`:\n- `macro.py`\n- `numbers.json`\n- `MEMO.md`\n- `DONE.md`",
+  "ttft_ms": 1160,
+  "type": "result",
+  "duration_ms": 25120,
+  "uuid": "69d762f8-f84a-4182-91f5-fc0ff3081f1c",
+  "ttft_stream_ms": 772,
+  "time_to_request_ms": 220,
+  "first_content_frame_ms": 772,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

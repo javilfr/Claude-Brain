@@ -215,3 +215,16 @@ Opus plain keeps more of its work than Sonnet plain (3/4 vs 3/8 projects), but i
 Diagnosis and trial: `docs/plan/overnight/ORIENT_COST.md`. On Sonnet, boot's new continue block (`brain boot --restore`) cut orientation from 3.0 to 2.4 calls per continue chat, but cost and turns fell only 7% (target 25%); requirements held once the chat still reads `.brain/DECISIONS.md` (skipping it lost R6 in 3 of 6 statistics runs).
 
 **Harness note.** Until the commit that adds `NODE_PATH` and `PLAYWRIGHT_BROWSERS_PATH` to `ENV_KEEP` in `evals/run_whole.py`, every trial ran without the browser setup a real cloud chat has, so every visual chat in every arm (plain and brain alike) paid 2–5 extra calls finding playwright and chromium. Runs before that commit (e15–e25) are comparable with each other but overstate check cost; runs after it are not directly comparable with them on cost or turns.
+
+## 12. The gate on candidate4, and M1 (08:40–09:35 UTC)
+
+**Gate (W19, `gate-c4`, `gate-c4-r2`, `gate-c4-r3`, `gate-c4nh`; Sonnet, `--cloud`):** candidate4 against today's brain tied on long projects (2/2), owner fit (5/5 after the fix), quick chats (4/4), the eleven new kinds (3/3) and finance (2/2), at 0.87× its cost. Research ran three rounds. candidate4 passed 1/3 in round 1, then 3/3 and 3/3, plus 1/1 on a re-run probe: 8/10 against 9/9. candidate4 without hooks tied on quick, long and the secret task at lower cost.
+
+**Defects found by the gate, all fixed with tests:**
+- The candidate variants carried an old `save_request.py` copy that wrote the pasted key into `.brain/REQUESTS.md` (ovf-secret R1). The brain's own hook strips secrets (`engine.state.strip_secrets`). candidate4 now uses it, and the old row is excluded with that reason.
+- The trial copy of the brain held `evals/graders` (hidden graders, the planted key, reference outputs). No saved trace (165) touches `evals/`, and the copy now leaves the graders out (`tests/test_trial_copy.py`).
+- The gate verdict counted excluded rows and compared raw counts. It now compares pass rates.
+
+**M1 (D-20):** candidate4 became `CLAUDE.md`, the skills and the agents (full suite 926 OK, 1 skipped). It keeps the brain's request hook, the writer and redteam agents, and today's research procedure body (because of the 8/10).
+
+**Release re-check of research on the live brain (`r2-live-research`, 3 tasks × 2):** 5/6. The miss is ov-research-unanswerable without the launch post cited, the same requirement every arm misses at times. Over all runs: today's brain 5/9 on that task (4 launch-post misses), plain 2/5 (3 misses). So the live brain matches history on research.

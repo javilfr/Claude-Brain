@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 60610,
+  "stop_reason": "end_turn",
+  "session_id": "98380c7d-313f-46c2-82bb-d363d2300568",
+  "total_cost_usd": 0.2987376,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 16267,
+    "cache_read_input_tokens": 159341,
+    "output_tokens": 3050,
+    "output_tokens_details": {
+      "thinking_tokens": 189
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16267,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 691,
+        "cache_read_input_tokens": 27939,
+        "cache_creation_input_tokens": 174,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 174
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 6755,
+      "cacheReadInputTokens": 202675,
+      "cacheCreationInputTokens": 69838,
+      "webSearchRequests": 0,
+      "costUSD": 0.28685700000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 614,
+      "cacheCreationEphemeral5mInputTokens": 53571,
+      "cacheCreationEphemeral1hInputTokens": 16267,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 100801,
+      "outputTokens": 3601,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.011880600000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2074,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The paper found that context files didn't generally improve task success, and they raised inference cost by over 20% on average. I wrote `REPORT.md` and committed it on `claude/chat-1` in the project repo. The push failed because that repo has no remote configured, so the memo exists only in this container and will be lost when it's reclaimed unless you add a remote and push it.\n\nThe paper is \"Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?\" (Gloaguen et al., first submitted 12 Feb 2026; I read v3, 29 Sep 2026): https://arxiv.org/abs/2602.11988\n\n- **Success:** The abstract says context files \"do not generally improve task success rates\", for both LLM-generated and developer-written files. LLM-generated files lowered the resolution rate in 5 of 8 settings. The average change was -0.5% on SWE-bench and -2% on the paper's own CTXbench. Developer-written files beat LLM-generated ones by 7% on average, and that gap is the only statistically significant result (p=0.038).\n- **Cost:** The abstract says inference cost rose \"by over 20% on average\". The paper attributes this to more exploration, testing and reasoning by the agents. In its cost table, Sonnet-4.5 on SWE-bench went from $1.30 to $1.51 per task with an LLM-generated file.\n- **What helps:** Instructions in the files are followed, but repository overviews aren't helpful. The files are useful for non-standard coding practices. The authors suggest leaving out LLM-generated files for now.\n\n**Confidence:** High on the direction (no general gain) and on the \"over 20%\" cost figure, which is stated in the abstract. Medium on the exact per-setting percentages and per-model dollar figures, which came from the v3 HTML page.\n\n**Gaps:** I couldn't read the PDF text, so I didn't verify the per-model success-rate table or the token counts. The v1 and v2 numbers may differ from v3. `REPORT.md` says so and puts each claim on its own line with its URL.",
+  "ttft_ms": 1176,
+  "type": "result",
+  "duration_ms": 62387,
+  "uuid": "ac6965c4-05a5-4c68-985b-9078feb29192",
+  "ttft_stream_ms": 728,
+  "time_to_request_ms": 210,
+  "first_content_frame_ms": 729,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

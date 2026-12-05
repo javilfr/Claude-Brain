@@ -1,0 +1,20 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp && curl -sL https://www.anthropic.com/engineering/multi-agent-research-system -o /tmp/ma.html; wc -c /tmp/ma.html; python3 -I -c \"\nimport re,html\nt=ope…",
+    "result_chars": 4234
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-r2/bw-ov-research-multiagent-full-4sdbsy8h/project && cat > REPORT.md <<'EOF'\n# Anthropic multi-agent research system: three numbers\n\nSource (primar…",
+    "result_chars": 83
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git remote -v; git log --oneline | head -3; git checkout -q -b claude/chat-1 && git push -u origin claude/chat-1 2>&1 | tail -3",
+    "result_chars": 179
+  }
+]

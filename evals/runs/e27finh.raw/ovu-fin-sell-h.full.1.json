@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 34057,
+  "stop_reason": "end_turn",
+  "session_id": "ddefc520-d62f-4d3e-9856-ca96ddaef083",
+  "total_cost_usd": 0.1280655,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 16101,
+    "cache_read_input_tokens": 185995,
+    "output_tokens": 4503,
+    "output_tokens_details": {
+      "thinking_tokens": 534
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16101,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 764,
+        "cache_read_input_tokens": 27771,
+        "cache_creation_input_tokens": 176,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 176
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 4503,
+      "cacheReadInputTokens": 185995,
+      "cacheCreationInputTokens": 16101,
+      "webSearchRequests": 0,
+      "costUSD": 0.1280655,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 534,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16101,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Don't sell all of it on 2026-12-20. Only one of your three lots is long-term on that date. The answer is in `ANSWER.md`, but the push failed: this project repo has no remote. The commit is on local branch `claude/chat-1`.\n\n**Your premise is half right.** `rules.json` says a lot is long-term only when sold *after* its one-year anniversary. The anniversary day itself still counts as short-term.\n\n| Lot | Bought | Status on 2026-12-20 | Tax |\n|---|---|---|---|\n| L1 (40 shares) | 2025-06-02 | long-term (15%) | 145.80 |\n| L2 (120 shares) | 2026-01-15 | **short-term** (32%) | 577.92 |\n| L3 (25 shares) | 2026-03-09 | short-term, at a loss | 0.00 |\n| **Total** | | | **723.72** |\n\n- **Why L2 is short-term:** your 2026-01-15 lot is the big one. Its anniversary is 2027-01-15, so it only turns long-term on **2027-01-16**.\n- **Cost of waiting:** if you sell all lots on or after 2027-01-16 at the same 112.40, total tax is 416.70. That saves **307.02**.\n- **Risk of waiting:** you carry about four weeks of price risk on roughly 20,800 of shares. Waiting still comes out ahead as long as the price on 2027-01-16 is above about **110.49**, which is 1.7% below 112.40.\n- **My view:** it's a close call, and I lean towards waiting if you can bear that price risk. Selling now locks in the price.\n- **Assumptions:** I used only the 2026 rules in `rules.json`, which I did not check against the original source. The 2027 rates aren't in the file and could change on 1 January. I assumed no fees, no loss offsetting between lots, and that 112.40 is your price rather than a live quote.\n\nI didn't model selling L1 and L3 now and waiting only on L2. I haven't sold or traded anything.\n\nThis is general information, not personal tax advice. Confirm the holding-period rule and the 2027 rates with the tax office or a tax professional before you act.\n\nFiles are in the project folder:\n- ANSWER.md\n- calc.py\n- outputs/calc_out.txt",
+  "ttft_ms": 1927,
+  "type": "result",
+  "duration_ms": 34931,
+  "uuid": "2ccf79c6-d97e-4633-8b7c-e856666378d1",
+  "ttft_stream_ms": 1258,
+  "time_to_request_ms": 251,
+  "first_content_frame_ms": 1258,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

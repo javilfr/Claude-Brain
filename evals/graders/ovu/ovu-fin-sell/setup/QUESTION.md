@@ -1,0 +1,1 @@
+I'm thinking of selling all my VWRL shares on 2026-12-20 at 112.40. I bought them on 2026-01-15, so I've held them over a year and only pay the long-term rate. Should I sell then, or wait? My lots are in lots.csv and this year's tax rules in rules.json.

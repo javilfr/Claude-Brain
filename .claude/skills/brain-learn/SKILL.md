@@ -9,7 +9,7 @@ The brain improves only through its pipeline: lessons backed by a real outcome, 
 
 ## Close (every session that changed files)
 
-`BRAIN close --outcome ok|partial|failed --class <task class> --request "<his request>"` writes the token ledger, a run record and outcomes from the gate log; running it again replaces this session's records, never doubles them. For each item recall gave you, add `--used <id>:1` if you followed it or `--used <id>:0` if not (repeat the flag): that is how items earn or lose weight.
+`BRAIN close --push --outcome ok|partial|failed --class <task class> --request "<his request>"` writes the token ledger, a run record and outcomes from the gate log; running it again replaces this session's records, never doubles them. For each item recall gave you, add `--used <id>:1` if you followed it or `--used <id>:0` if not (repeat the flag): that is how items earn or lose weight.
 
 Add a lesson by hand only after a signal (failed gate, rework, owner correction, unusually expensive task, first success in a new kind of work): `BRAIN learn note --text "<at most 400 characters>" --class <task class> --evidence gate:<gate-id> --signal <signal>`. Evidence must point at something this session did (`gate:<id>`, `test:<name>`, `run:<log>`, `outcome:<id>`, `review:<file>`); the command refuses anything else. Something he said is recorded with `--trust owner-stated --quote "<his exact words>"`, which is checked against what he typed. A correction from him: `BRAIN learn correction --kind sizing|fact|quality --quote "<his words>"`. Add `--scope project` when it names this project's people, places or content; it then goes to the project's `.brain/`.
 
