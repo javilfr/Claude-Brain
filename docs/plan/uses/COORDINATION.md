@@ -17,9 +17,9 @@ Integration branch: `claude/ovn-integration` (from `claude/zen-heisenberg-dcu68j
 | W11 two-repo chats | claude/ovn-w11-tworepo | merged, pushed | 07:34 | fixed 9261888; test_tworepo+test_wip OK; rehearsal and guard fixed | 7cc7488 |
 | W12 model mode picks | claude/ovn-w12-modepick | merged, pushed | 07:48 | test_modepick OK; MODEPICK.md | 66a6a39 |
 | W13 learned router | claude/ovn-w13-mlrouter | not merged: held-out gain does not hold (hybrid 67.7% vs rules 68.1%, model 33.9%) per its own commit | 07:24 | — | — |
-| W14 orientation cost | claude/ovn-w14-orientcost | round 5 done (bb741f8); merged in scratch (suite pending) | 08:48 | full suite 884 OK at a1fee6d; test_orient OK on merge | e33e4a7, a1fee6d, 07532bc |
+| W14 orientation cost | claude/ovn-w14-orientcost | merged, pushed (round 5 included) | 09:13 | full suite 942 OK | e33e4a7, a1fee6d, 07532bc, bb741f8 |
 | W15 readiness gaps | claude/ovn-w15-gaps | merged, pushed | 07:48 | check.py OK, test_uses 13 OK | ed4bcbc |
-| W16 quick cost | claude/ovn-w16-quickcost | done (0ef2ff9); merged in scratch with W14 round 5, brief edit dropped (suite pending) | 08:48 | test_variants OK | — |
+| W16 quick cost | claude/ovn-w16-quickcost | merged, pushed (brief edit dropped) | 09:13 | test_variants OK; full suite 942 OK | 0ef2ff9 |
 | W17 regression gate | claude/ovn-w17-gate | merged, pushed | 08:43 | gate dry run $6.45 / 7.7 min (target <$8, <25 min); test_gate 13 OK; full suite 898 OK | 7eaaa62, 71a469d |
 | W18 v2 confirmation trials | claude/ovn-w18-trials | added 08:15; data only; merge when it reports | 08:15 | — | — |
 | W19 gate on candidate4 | claude/ovn-w19-gate4 | done (710e8d0); merged in scratch on W14+W16 (suite pending) | 09:00 | 58 run rows parse; no grader change; test_gate+test_variants 49 OK | — |
@@ -46,3 +46,4 @@ Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead w
 - 08:48 W14 round 5 + W16 merged in scratch: RESULTS.md (two section 10s; W14's became 11) and tests/test_variants.py (both classes kept) conflicts; W16's own-brief edit reverted to the issued brief. Targeted tests 89 OK; full suite running. New branch claude/ovn-w19-gate4 seen; not mine until the lead says.
 - 08:50 Lead: W19 (gate run files on candidate4 vs full, grader fixes) is mine once done. claude/ovn-m1 is the lead's own; not merged by the coordinator.
 - 09:00 W19 acceptance green; merged in scratch on top of W14+W16 (RESULTS.md blank-line conflict, took the lead's text). Full suite running. Verdict (W19): candidate4 lost owner-fit through a secret leak in save_request.py.
+- 09:13 W14 round 5 + W16 full suite: 942 tests OK (skipped=1), 1465 s. Pushed.
