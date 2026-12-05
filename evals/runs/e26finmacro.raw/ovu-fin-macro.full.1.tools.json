@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovu-fin-macro-full-96c1f4ik/project && git status --short | head; ls; for f in data/*.csv; do echo == $f; head -3 $f; echo ...; tail -4 …",
+    "result_chars": 467
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "awk -F, 'NF!=2||$2==\"\"' data/*.csv; tail -c 100 data/cpi.csv | od -c | tail -3; sed -n 1,3p .brain/* 2>/dev/null | head -20",
+    "result_chars": 157
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat > macro.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Usage: python3 macro.py YYYY-MM-DD  -> reads data/*.csv, writes numbers.json\"\"\"\nimport csv, json, os, sys\nfrom…",
+    "result_chars": 363
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "grep -E '^(2025-10|2026-10)' data/cpi.csv; cat > MEMO.md <<'EOF'\n# Macro note, as of 2026-12-01\n\nQuestion: is policy tight or loose? On the latest data it is l…",
+    "result_chars": 64
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 macro.py 2026-08-15 && python3 -c \"import json;print(json.load(open('numbers.json')))\" && python3 macro.py 2026-12-01 && cat > DONE.md <<'EOF'\nR1: done…",
+    "result_chars": 349
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "git remote -v; git log --oneline | head -3; git push -u origin claude/chat-1 2>&1 | head -5",
+    "result_chars": 261
+  }
+]
