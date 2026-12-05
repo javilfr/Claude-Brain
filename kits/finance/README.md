@@ -12,6 +12,7 @@
 Conventions
 - `trace` skips years, ISO dates, single-digit integers, list numbering, inline code, fenced code and any line containing `fincheck: ignore` (use it for inputs such as "rule of 72", and say why).
 - `lookahead` runs `python3 strategy.py PRICES` and reads trades from stdout: one per line, starting with an ISO date. Prices: CSV, header row, first column ISO date. Cut dates default to 25%, 50% and 75% through the file; `--cut 2020-01-01` sets them.
+- `dates` is a heuristic (a money or percent figure plus a market word such as rate, price, CPI); it can flag prose like "pass rate 30%". Mark such lines `fincheck: ignore` rather than weakening the check.
 - `money` formulas are in each function's docstring. XIRR uses Actual/365 like Excel; Sharpe uses the sample standard deviation and √periods annualisation.
 
 Examples

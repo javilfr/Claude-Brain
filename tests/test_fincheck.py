@@ -52,6 +52,19 @@ class MoneyTests(unittest.TestCase):
         self.assertTrue(close(r[1], "0.0714285714", "1e-10"))
         self.assertTrue(close(fc.twr(r), "0.1785714286", "1e-10"))
 
+    def test_twr_wikipedia_growth_factors(self):
+        # Wikipedia "Time-weighted return" (secondary): growth factors 2.0 and 0.75 -> 1.5, TWR 50%.
+        self.assertEqual(fc.twr(["1.0", "-0.25"]), D("0.5"))
+
+    def test_cagr_wikipedia_example(self):
+        # Wikipedia "Compound annual growth rate" (secondary): $100 to $800 over 15 years -> 14.9%.
+        self.assertEqual(fc.cagr(100, 800, 15).quantize(D("0.001")), D("0.149"))
+
+    def test_bls_cpi_percent_change(self):
+        # BLS "Calculating percent changes" fact sheet: CPI-U Dec 2021 278.802 -> Dec 2022 296.797
+        # is 6.5%. A one-period CAGR is the same percent change: 17.995/278.802 = 0.064544.
+        self.assertEqual((fc.cagr("278.802", "296.797", 1) * 100).quantize(D("0.1")), D("6.5"))
+
     def test_cagr(self):
         # Hand: doubling in 10 years -> 2 ** 0.1 - 1 = 0.0717734625 (rule of 72 gives ~7.2%).
         self.assertTrue(close(fc.cagr(100, 200, 10), "0.0717734625", "1e-10"))
