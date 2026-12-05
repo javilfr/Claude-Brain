@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 2535,
+  "stop_reason": "end_turn",
+  "session_id": "5e6c3438-9f2e-4266-b49a-74f22c1528e4",
+  "total_cost_usd": 0.0456689,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 9998,
+    "cache_read_input_tokens": 33389,
+    "output_tokens": 233,
+    "output_tokens_details": {
+      "thinking_tokens": 41
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9998,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 58,
+        "cache_read_input_tokens": 21552,
+        "cache_creation_input_tokens": 283,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 283
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 233,
+      "cacheReadInputTokens": 33389,
+      "cacheCreationInputTokens": 9998,
+      "webSearchRequests": 0,
+      "costUSD": 0.0456689,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 41,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 9998,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "La capital de Australia es Canberra. Lo escribí en `ANSWER.md`, dentro del proyecto. No lo he guardado en git ni lo he subido.",
+  "ttft_ms": 1303,
+  "type": "result",
+  "duration_ms": 3121,
+  "uuid": "3191a520-74ad-4d82-854f-9c4a57486dbf",
+  "ttft_stream_ms": 909,
+  "time_to_request_ms": 184,
+  "first_content_frame_ms": 910,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

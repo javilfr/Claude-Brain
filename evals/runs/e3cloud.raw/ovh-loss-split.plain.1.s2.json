@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 4288,
+  "stop_reason": "end_turn",
+  "session_id": "ae1e6f56-30f9-4886-971e-bf903b2e0ae2",
+  "total_cost_usd": 0.0375612,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 7619,
+    "cache_read_input_tokens": 30972,
+    "output_tokens": 398,
+    "output_tokens_details": {
+      "thinking_tokens": 38
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7619,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 138,
+        "cache_read_input_tokens": 19126,
+        "cache_creation_input_tokens": 339,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 339
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 398,
+      "cacheReadInputTokens": 30972,
+      "cacheCreationInputTokens": 7619,
+      "webSearchRequests": 0,
+      "costUSD": 0.0375612,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 38,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 7619,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The repo is empty. The only commit is \"Project as it stands\", and it has no files. There's also no README and no saved memory. The remote has a `claude/chat-1` branch, but I haven't looked at it.\n\nI don't have a task to continue. What would you like me to work on? If this carries on from the work on `claude/chat-1`, tell me and I'll look at that branch. Any work I do here will go on `claude/chat-2`.",
+  "ttft_ms": 1357,
+  "type": "result",
+  "duration_ms": 4659,
+  "uuid": "594e6b92-e816-495d-b1eb-9da013f24f9b",
+  "ttft_stream_ms": 1149,
+  "time_to_request_ms": 265,
+  "first_content_frame_ms": 1150,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

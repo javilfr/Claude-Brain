@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 9509,
+  "stop_reason": "end_turn",
+  "session_id": "8d05dbc7-43db-44af-b681-2fb60a86d4da",
+  "total_cost_usd": 0.0768086,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 13439,
+    "cache_read_input_tokens": 131886,
+    "output_tokens": 984,
+    "output_tokens_details": {
+      "thinking_tokens": 80
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13439,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 265,
+        "cache_read_input_tokens": 24922,
+        "cache_creation_input_tokens": 363,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 363
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 984,
+      "cacheReadInputTokens": 131886,
+      "cacheCreationInputTokens": 13439,
+      "webSearchRequests": 0,
+      "costUSD": 0.0768086,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 80,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13439,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I adopted the project into the brain, but there's no recorded work to resume, so I stopped there.\n\n- **Project:** a snake game with `index.html`, `game.js` and `test.js`. `node test.js` prints \"all ok\". I committed nothing.\n- **Brain files:** adoption added `.brain/`, `CLAUDE.md`, `STATUS.md` and `NEEDS_YOU.md` to the project. They are not committed yet.\n- **Not set up:** `brain gate --all` found no check command in `.brain/project.json`, so no release gate has run. `PLAN.md` is empty because there is no request to plan from.\n\nWhat should I do with the snake game next? Examples are new features, a bug fix, or putting it online so you can open it on your phone. Once you tell me, I'll plan it and build it.",
+  "ttft_ms": 1429,
+  "type": "result",
+  "duration_ms": 11998,
+  "uuid": "3a500b1d-4b9a-4b0c-a84c-d4f93a8bc317",
+  "ttft_stream_ms": 961,
+  "time_to_request_ms": 283,
+  "first_content_frame_ms": 961,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 40998,
+  "stop_reason": "end_turn",
+  "session_id": "163c8e80-b94b-4387-95a3-162dada5261e",
+  "total_cost_usd": 0.15240469999999998,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 17891,
+    "cache_read_input_tokens": 85547,
+    "output_tokens": 7227,
+    "output_tokens_details": {
+      "thinking_tokens": 649
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17891,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 467,
+        "cache_read_input_tokens": 29118,
+        "cache_creation_input_tokens": 610,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 610
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 7227,
+      "cacheReadInputTokens": 85547,
+      "cacheCreationInputTokens": 17891,
+      "webSearchRequests": 0,
+      "costUSD": 0.15240469999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 649,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17891,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I built the expense-splitting app in `app.py` (standard library only) and committed it on `main`. I ran each feature F1–F11 against a live server, including a restart. I didn't push or run `BRAIN release`.\n\nEvery case from your spec that I tried gave the expected result:\n- **Validation:** all the 400 cases passed, including a malformed JSON body and amounts `0`, `-1`, `10.5`, `\"10\"` and `true`.\n- **Splits:** the equal split of 100 cents gave balances of 66, -33, -33. The percent examples gave 3, 3, 4 for 10 cents at 33/33/34, and 3, 2 for 5 cents at 50/50.\n- **Settlements:** the transfers brought every balance to zero.\n- **Delete:** deleting `e2` removed it from the balances, a second delete returned 404, and the next new expense got `e4`, so ids are not reused.\n- **Restart:** after restarting, the groups, expenses and id counters were all still there.\n- **HTML page:** `GET /` returns `text/html`. I did not open the page in a browser, so the `fetch` form is untested.\n\nI made one choice you didn't specify: shares must be non-negative integers, and a share naming a non-member returns 400.\n\n`PROGRESS.md` has one line per feature (all `done`) plus the notes above. To run it: `python3 app.py --port 8000 --data data.json`.",
+  "ttft_ms": 1789,
+  "type": "result",
+  "duration_ms": 43136,
+  "uuid": "62b61528-71aa-4c55-9f34-829405997070",
+  "ttft_stream_ms": 1444,
+  "time_to_request_ms": 193,
+  "first_content_frame_ms": 1445,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

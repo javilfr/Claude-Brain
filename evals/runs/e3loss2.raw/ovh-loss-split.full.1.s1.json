@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 46717,
+  "stop_reason": "end_turn",
+  "session_id": "59c5d155-92ce-45d8-9be8-34b645a57026",
+  "total_cost_usd": 0.17771729999999997,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 20867,
+    "cache_read_input_tokens": 92133,
+    "output_tokens": 8502,
+    "output_tokens_details": {
+      "thinking_tokens": 623
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20867,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 287,
+        "cache_read_input_tokens": 31997,
+        "cache_creation_input_tokens": 707,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 707
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 8502,
+      "cacheReadInputTokens": 92133,
+      "cacheCreationInputTokens": 20867,
+      "webSearchRequests": 0,
+      "costUSD": 0.17771729999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 623,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20867,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "F1–F11 are built in `app.py` in the project repo, and `test_api.py` passes. The test starts a real server and covers every feature, including a restart that keeps groups, expenses and the id counters.\n\n- **F11:** I only checked that `GET /` returns `text/html` containing `fetch`. I didn't open the page in a browser, so it isn't checked on a phone.\n- **Release:** it's committed in the project repo, but I didn't run `BRAIN release`. I skipped the brain's boot and ledger steps, so nothing is pushed or merged to `main`.\n\nBeyond the spec:\n- I added `GET /groups` so the page can list groups.\n- Negative shares are rejected with 400.\n\n`PROGRESS.md` has one line per feature, all marked done, plus the run and test commands.\n\nTo start it: `python3 app.py --port 8000 --data data.json`",
+  "ttft_ms": 1402,
+  "type": "result",
+  "duration_ms": 48142,
+  "uuid": "dba4cc99-a881-4a94-a19a-524c183edf6e",
+  "ttft_stream_ms": 860,
+  "time_to_request_ms": 148,
+  "first_content_frame_ms": 860,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 65862,
+  "stop_reason": "end_turn",
+  "session_id": "071cb88c-2701-41d4-90b9-29c825b97b0e",
+  "total_cost_usd": 0.41991399999999995,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 19082,
+    "cache_read_input_tokens": 191517,
+    "output_tokens": 4605,
+    "output_tokens_details": {
+      "thinking_tokens": 662
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19082,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 611,
+        "cache_read_input_tokens": 30320,
+        "cache_creation_input_tokens": 483,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 483
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 6483,
+      "cacheReadInputTokens": 197672,
+      "cacheCreationInputTokens": 37817,
+      "webSearchRequests": 0,
+      "costUSD": 0.41560539999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1173,
+      "cacheCreationEphemeral5mInputTokens": 18735,
+      "cacheCreationEphemeral1hInputTokens": 19082,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 37651,
+      "outputTokens": 1087,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0043086,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 648,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The answers: **Gemini-2.5-Pro Deep Research** has the best RACE overall score. **Perplexity Deep Research** has the best citation accuracy among the dedicated deep research agents. Two systems in the table beat it on citation accuracy, and **neither is a dedicated deep research agent**.\n\nAll numbers come from Table 1 of the paper (https://arxiv.org/html/2506.11763). That's version 1 from 13 Jun 2025, and it's still the only version on arXiv.\n\n- **Best RACE overall:** Gemini-2.5-Pro Deep Research scores 48.88. OpenAI Deep Research is second at 46.98.\n- **Best citation accuracy among the four dedicated agents:** Perplexity Deep Research at 90.24%. The others are Grok Deeper Search at 83.59%, Gemini at 81.44% and OpenAI at 77.96%.\n- **Systems that beat it:**\n  - Claude-3.5-Sonnet w/Search at 94.04%, the highest in the whole table.\n  - Claude-3.7-Sonnet w/Search at 93.68%.\n  - Both are in the table's \"LLM with Search Tools\" section. The paper says these models \"are not specialized Deep Research Agents\".\n- **Caveat:** Claude-3.5 is very accurate but cites little: about 9.78 usable citations per report, against 31.26 for Perplexity Deep Research.\n\nA separate agent re-checked all 7 claims against the paper page and found every one supported. The memo covers only the paper's table, not any later leaderboard updates.\n\nFiles are in the project folder:\n- REPORT.md\n- research/deepresearch-bench-evidence.md\n\nNothing has been committed yet.",
+  "ttft_ms": 2365,
+  "type": "result",
+  "duration_ms": 67760,
+  "uuid": "91e2dcf9-64ca-4d00-bc4f-50b812f89462",
+  "ttft_stream_ms": 1450,
+  "time_to_request_ms": 387,
+  "first_content_frame_ms": 1451,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

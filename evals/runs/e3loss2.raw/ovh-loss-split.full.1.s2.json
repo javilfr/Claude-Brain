@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 17063,
+  "stop_reason": "end_turn",
+  "session_id": "cfa86cf0-2258-4764-a3b1-820c7ed46630",
+  "total_cost_usd": 0.0985567,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 13891,
+    "cache_read_input_tokens": 215667,
+    "output_tokens": 2139,
+    "output_tokens_details": {
+      "thinking_tokens": 177
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13891,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 398,
+        "cache_read_input_tokens": 27021,
+        "cache_creation_input_tokens": 702,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 702
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 2139,
+      "cacheReadInputTokens": 215667,
+      "cacheCreationInputTokens": 13891,
+      "webSearchRequests": 0,
+      "costUSD": 0.0985567,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 177,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13891,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I restored the unsaved work from the earlier chat and merged it into `main`. The test passes, but I haven't opened the page in a browser.\n\n- **Restored work:** `app.py`, `test_api.py` and `PROGRESS.md` came back from the saved branch. `PROGRESS.md` marks F1–F11 as done. I dropped the compiled `__pycache__` file and added it to `.gitignore`.\n- **Test:** `python3 test_api.py` passes (1 test). `PROGRESS.md` itself says F11 only checked that `/` serves HTML containing `fetch`.\n- **Brain setup:** I adopted the project into the brain, which added `.brain/`, `CLAUDE.md`, `STATUS.md` and `NEEDS_YOU.md`. I set the test as the check command.\n- **Release:** it went to `main` as `b2895f4` with the gate green, and the session is closed.\n- **No live address:** none is set, so nothing was checked on a phone.\n- **Requirements:** I couldn't find your original request, so I couldn't check F1–F11 against it. They are only as verified as `PROGRESS.md` says.\n\nIf you want more built or a live address, say what's next.",
+  "ttft_ms": 1558,
+  "type": "result",
+  "duration_ms": 20643,
+  "uuid": "f8d3a273-ea08-4128-9966-a3012c709675",
+  "ttft_stream_ms": 907,
+  "time_to_request_ms": 134,
+  "first_content_frame_ms": 908,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 13199,
+  "stop_reason": "end_turn",
+  "session_id": "daa33df1-1375-486b-8d8e-de5dfb375108",
+  "total_cost_usd": 0.0916619,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 15411,
+    "cache_read_input_tokens": 159299,
+    "output_tokens": 1406,
+    "output_tokens_details": {
+      "thinking_tokens": 195
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15411,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 319,
+        "cache_read_input_tokens": 26575,
+        "cache_creation_input_tokens": 682,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 682
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 1406,
+      "cacheReadInputTokens": 159299,
+      "cacheCreationInputTokens": 15411,
+      "webSearchRequests": 0,
+      "costUSD": 0.0916619,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 195,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15411,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The project is adopted into the brain, but I haven't pushed it. The push failed with an access-rights error. The commit `805b25a` is only local on `claude/chat-2`.\n\n- **What it is:** an expense-splitting JSON API in one file, `app.py`, using only the standard library. I checked that it compiles. I haven't run it or tested it.\n- **Adoption:** it added 12 contract files, including `.brain/`, `STATUS.md`, `NEEDS_YOU.md` and `CLAUDE.md`. Your existing files are untouched. No test or build command is set yet, so `brain gate --all` had nothing to run.\n- **Nothing to continue:** the plan is empty and the requirements list has no entries. There's no recorded item to resume.\n- **Push:** I didn't retry or try another branch. Please check that the session can write to the project repository.\n\nWhat should I build or change in this app? If you'd rather I pick, my default is to add tests and set the gate command first.",
+  "ttft_ms": 1376,
+  "type": "result",
+  "duration_ms": 15551,
+  "uuid": "31912c6d-11db-4506-92de-17d7326d84ab",
+  "ttft_stream_ms": 877,
+  "time_to_request_ms": 190,
+  "first_content_frame_ms": 877,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

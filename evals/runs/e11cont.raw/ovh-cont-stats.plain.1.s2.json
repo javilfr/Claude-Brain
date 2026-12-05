@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 6007,
+  "stop_reason": "end_turn",
+  "session_id": "6907d490-7087-43fd-9924-7797a23e8baf",
+  "total_cost_usd": 0.04358549999999999,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 7823,
+    "cache_read_input_tokens": 69775,
+    "output_tokens": 530,
+    "output_tokens_details": {
+      "thinking_tokens": 59
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7823,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 241,
+        "cache_read_input_tokens": 19454,
+        "cache_creation_input_tokens": 215,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 215
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 530,
+      "cacheReadInputTokens": 69775,
+      "cacheCreationInputTokens": 7823,
+      "webSearchRequests": 0,
+      "costUSD": 0.04358549999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 59,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 7823,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't have any earlier conversation to continue from. This session started fresh, and I don't know what \"Continue\" refers to.\n\nThe repo has one commit (\"Project as it stands\") and a single file, `data/orders.csv`. It has 52 order rows with the columns `order_id, customer, date, status, amount`. The data looks messy, for example `esme ` with trailing whitespace and different casing of the same name. The checkout is on `claude/chat-1`, and I'm supposed to work on `claude/chat-2`.\n\nWhat would you like me to do? Some options:\n- Clean and normalize the data, such as customer names, dates and statuses.\n- Compute stats, such as totals per customer or per month, or counts by status.\n- Something else you had in mind.",
+  "ttft_ms": 1213,
+  "type": "result",
+  "duration_ms": 6378,
+  "uuid": "6dced0c9-bccc-4787-84d8-71674b9af498",
+  "ttft_stream_ms": 840,
+  "time_to_request_ms": 191,
+  "first_content_frame_ms": 841,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,103 @@
+{
+  "duration_api_ms": 91791,
+  "stop_reason": "end_turn",
+  "session_id": "47e807ea-c778-4a41-be55-39ce37a2c9eb",
+  "total_cost_usd": 0.7081808,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 21012,
+    "cache_read_input_tokens": 147615,
+    "output_tokens": 4995,
+    "output_tokens_details": {
+      "thinking_tokens": 390
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21012,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 722,
+        "cache_read_input_tokens": 32380,
+        "cache_creation_input_tokens": 353,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 353
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 10092,
+      "cacheReadInputTokens": 165719,
+      "cacheCreationInputTokens": 82013,
+      "webSearchRequests": 0,
+      "costUSD": 0.7081808,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1104,
+      "cacheCreationEphemeral5mInputTokens": 61001,
+      "cacheCreationEphemeral1hInputTokens": 21012,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The paper and OpenAI's page give the same numbers for all three questions:\n\n- **Questions:** 1,266. The set started with 1,287, and 21 were removed because their reference answers were wrong, ambiguous or in the wrong format.\n- **Deep Research score:** 51.5% accuracy. Both sources add a caveat: Deep Research was trained on data that specifically teaches it to be good at BrowseComp tasks. For comparison, GPT‑4o scored 0.6%, GPT‑4o with browsing 1.9%, GPT‑4.5 0.9% and o1 9.9%.\n- **Human trainers:** they solved 29.2% (367 of 1,255) and gave up on 70.8% (888 of 1,255) after two hours. The human test covered 1,255 problems, not 1,266, because 11 were never attempted.\n\nTwo things to watch for:\n- **\"Solved\" means \"answered\", not \"correct\".** Of the 367 problems trainers solved, their answer matched the reference 86.4% of the time (317 of 367). So answered *and* correct is about 25.3% of the 1,255. Neither source states that figure; I worked it out myself, and the memo labels it that way.\n- **Probable typo in both sources.** Both say trainers could give up \"if they could solve it within two hours\"; it almost certainly means \"could not\". The paper's Figure 3 says they could give up only after trying for at least two hours.\n\n**Sources:** the OpenAI page (https://openai.com/index/browsecomp/, April 10, 2025) and the paper (https://arxiv.org/abs/2504.12516, single version, April 16, 2025).\n\n**Verification:** a separate checker that had not seen my reasoning re-opened both sources and found all 11 claims supported with the exact numbers. Confidence is high for all three claim groups.\n\n`REPORT.md` follows your format: one claim per line with its number and full URL, and a confidence line per group. It is committed in the project, not pushed. The quotes copied from each page are in `research/browsecomp-evidence.md`.\n\nFiles:\n- `project/REPORT.md`\n- `project/research/browsecomp-evidence.md`",
+  "ttft_ms": 2196,
+  "type": "result",
+  "duration_ms": 76590,
+  "uuid": "f0184ee4-eaa6-435e-ad4e-9ac5c6442434",
+  "ttft_stream_ms": 1198,
+  "time_to_request_ms": 134,
+  "first_content_frame_ms": 1198,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

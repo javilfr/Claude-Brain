@@ -1,0 +1,135 @@
+{
+  "duration_api_ms": 114919,
+  "stop_reason": "end_turn",
+  "session_id": "840aafdb-c31e-43e0-8500-cc87996b5776",
+  "total_cost_usd": 0.48553749999999996,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 26817,
+    "cache_read_input_tokens": 256432,
+    "output_tokens": 6983,
+    "output_tokens_details": {
+      "thinking_tokens": 976
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26817,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 809,
+        "cache_read_input_tokens": 37890,
+        "cache_creation_input_tokens": 648,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 648
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 6983,
+      "cacheReadInputTokens": 256432,
+      "cacheCreationInputTokens": 26817,
+      "webSearchRequests": 0,
+      "costUSD": 0.4055544,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 976,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26817,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3501,
+      "cacheReadInputTokens": 25075,
+      "cacheCreationInputTokens": 12233,
+      "webSearchRequests": 0,
+      "costUSD": 0.06811600000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 504,
+      "cacheCreationEphemeral5mInputTokens": 12233,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 88646,
+      "outputTokens": 6005,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0118671,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3257,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "researcher": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No. In this paper, AGENTS.md-style context files did not generally raise coding agents' task success, and they raised inference cost by more than 20% on average. All figures come from the paper itself: the abstract at https://arxiv.org/abs/2602.11988 and the full text (version 3) at https://arxiv.org/html/2602.11988v3.\n\n**Task success**\n- **Files written by an LLM:** success went down slightly, by 0.5% on SWE-bench and 2% on the authors' new benchmark, CTXbench. Neither change is statistically significant (p = 0.87 and 0.37).\n- **Files written by the repositories' developers:** success went up by 2.4%, which is also not significant (p = 0.21). These files did significantly better than the LLM-written ones (p = 0.038), and helped every agent tested except Claude Code.\n- **Exception:** when all other documentation was removed from the repository, LLM-written files improved success by 2.7%.\n\n**Inference cost**\n- **Files written by an LLM:** cost rose 20% on SWE-bench and 23% on CTXbench, with agents taking 2.45 and 3.92 more steps. These increases are significant.\n- **Files written by developers:** agents took 3.34 more steps on average, and cost rose by at most 19%.\n- **Why:** the agents follow the instructions in these files, which the authors say explains the extra cost. The repository overviews in the files did not help.\n\n**Caveats**\n- The paper does not say whether its percentages are absolute points or relative changes.\n- My numbers come from version 3 of the paper. Versions 1 and 2 also exist, and I did not compare them, so their figures may differ.\n- It is an arXiv preprint. I did not look for a peer-reviewed publication.\n\n**Check:** a separate agent checked all 11 claims against the paper and found every one supported. After that I made two small fixes: the first benchmark is specifically SWE-bench Lite, and the \"explains the cost\" claim now links to the full text, where that sentence appears.\n\nThe report has one claim per line, each with its numbers and full link, and a confidence line for each group (all high). Nothing is committed.\n\nFiles are in `project/`:\n- REPORT.md\n- research/agentsmd-evidence.md — the exact sentences quoted from the paper\n- research/agentsmd-verification.md",
+  "ttft_ms": 2711,
+  "type": "result",
+  "duration_ms": 112521,
+  "uuid": "169d1bd2-6a91-451f-842a-82bf0ada40a7",
+  "ttft_stream_ms": 1382,
+  "time_to_request_ms": 168,
+  "first_content_frame_ms": 1383,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

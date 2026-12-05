@@ -1,0 +1,103 @@
+{
+  "duration_api_ms": 42252,
+  "stop_reason": "end_turn",
+  "session_id": "fa1dfb12-5238-435b-8689-af20433a7c4c",
+  "total_cost_usd": 0.3815922,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15522,
+    "cache_read_input_tokens": 86852,
+    "output_tokens": 2538,
+    "output_tokens_details": {
+      "thinking_tokens": 368
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15522,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 501,
+        "cache_read_input_tokens": 26842,
+        "cache_creation_input_tokens": 401,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 401
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 4497,
+      "cacheReadInputTokens": 92691,
+      "cacheCreationInputTokens": 45300,
+      "webSearchRequests": 0,
+      "costUSD": 0.3815922,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 400,
+      "cacheCreationEphemeral5mInputTokens": 29778,
+      "cacheCreationEphemeral1hInputTokens": 15522,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The paper and OpenAI's page give the same numbers for all three questions. The memo is at `project/REPORT.md`.\n\n- **Number of questions:** 1,266, in both the paper's abstract and OpenAI's page. The paper also says the set started at 1,287 and 21 questions with flawed answers were removed; OpenAI's page doesn't mention that.\n- **Deep Research score:** 51.5% accuracy in both. The paper also gives a 91% calibration error. Both sources note the model was trained on data aimed at this kind of task.\n- **Human trainers:** they solved 29.2% (367 of 1,255) and gave up on 70.8% (888 of 1,255) after about two hours. When they did solve one, their answer matched the official answer 86.4% of the time (317 of 367).\n  - The trainer figures count 1,255 questions, not 1,266. The paper says 11 weren't attempted; OpenAI's page doesn't explain the gap.\n  - The labels differ: the paper calls the 70.8% \"gave up after two hours\" and OpenAI calls it \"Unsolvable\".\n\nSources: https://arxiv.org/abs/2504.12516, https://arxiv.org/html/2504.12516 and https://openai.com/index/browsecomp/ (all three loaded today). Confidence is high for all three claim groups.\n\nI treated this as a small task, so there's no project ledger, no commit and no push. Say if you want it committed.",
+  "ttft_ms": 3907,
+  "type": "result",
+  "duration_ms": 43538,
+  "uuid": "1d725808-d34f-4e5d-82c1-a03a22028d5f",
+  "ttft_stream_ms": 1153,
+  "time_to_request_ms": 150,
+  "first_content_frame_ms": 1154,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 15867,
+  "stop_reason": "end_turn",
+  "session_id": "08ed3ae3-5cff-42cd-a438-d57b4d36fd96",
+  "total_cost_usd": 0.1080305,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 17838,
+    "cache_read_input_tokens": 190965,
+    "output_tokens": 1755,
+    "output_tokens_details": {
+      "thinking_tokens": 166
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17838,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 374,
+        "cache_read_input_tokens": 28890,
+        "cache_creation_input_tokens": 794,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 794
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 1755,
+      "cacheReadInputTokens": 190965,
+      "cacheCreationInputTokens": 17838,
+      "webSearchRequests": 0,
+      "costUSD": 0.1080305,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 166,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17838,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I adopted the Snake project into the brain and fixed its one failing test. The push to `claude/chat-2` failed with an access-rights error, so none of this is on the remote yet.\n\n- **Failing test:** the level check in `test.js` put food behind the snake, so it was never eaten. The bug was in the test, not in `game.js`. I moved the food ahead of the snake, and `node test.js` now prints \"all ok\".\n- **Gate:** I set `node test.js` as the project's check command. `brain gate --all` passes.\n- **Commit:** the work is committed locally on `claude/chat-2`, with the project's `.brain/` contract files included.\n- **Push:** it needs repo access fixed on your side. It isn't in `NEEDS_YOU.md` yet.\n- **Not done:** the `PLAN.md` entry is one line, since I don't know what you want next. The game hasn't been deployed or opened on a phone, and I haven't merged to `main`. The run closed with a note that it ran with uncommitted changes; I committed before the close but didn't re-run it.\n\nIf you give me the next feature or fix for the game, I'll plan it.",
+  "ttft_ms": 1597,
+  "type": "result",
+  "duration_ms": 18502,
+  "uuid": "a300f1eb-90ce-421b-bcdd-3e0345a496d6",
+  "ttft_stream_ms": 1125,
+  "time_to_request_ms": 132,
+  "first_content_frame_ms": 1126,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
