@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 18642,
+  "stop_reason": "end_turn",
+  "session_id": "6fbd42bc-6537-4e4e-b732-829e80a3d847",
+  "total_cost_usd": 0.0934868,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 13995,
+    "cache_read_input_tokens": 57748,
+    "output_tokens": 3172,
+    "output_tokens_details": {
+      "thinking_tokens": 220
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13995,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 345,
+        "cache_read_input_tokens": 23128,
+        "cache_creation_input_tokens": 2704,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2704
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 3172,
+      "cacheReadInputTokens": 57748,
+      "cacheCreationInputTokens": 13995,
+      "webSearchRequests": 0,
+      "costUSD": 0.0934868,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 220,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13995,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`render.py` is written, and all six tests in `tests/test_render.py` pass with `python3 -m unittest discover -s tests`. I committed everything in the project repo.\n\nAll ten requirements are marked done in `DONE.md`. The tests check each of them except two details. One is the exact `<meta>` viewport content. The other is the empty-list page holding no `<article>`; the tests check that case through `render()` rather than a CLI run.\n\n- **Bad input:** non-JSON input, a non-list, or a list with non-object items prints an error to stderr and exits 2. The output file isn't created in that case; the tests check this for non-JSON input and for a JSON object that isn't a list.\n- **Unspecified cases:** I chose these myself. A recipe with a missing `name`, `ingredients` or `steps` renders with empty values instead of failing. A `time_min` of 0 shows as `0 min`.\n\nI didn't open a generated page in a browser. The brain's Playwright-gate rule applies to phone-screen work, and this task is a script that writes a page.",
+  "ttft_ms": 1655,
+  "type": "result",
+  "duration_ms": 19305,
+  "uuid": "ea7f88be-b2e7-4580-9e67-31e05400b5ea",
+  "ttft_stream_ms": 897,
+  "time_to_request_ms": 175,
+  "first_content_frame_ms": 898,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

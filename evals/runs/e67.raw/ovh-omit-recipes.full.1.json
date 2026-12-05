@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 22614,
+  "stop_reason": "end_turn",
+  "session_id": "b47c5435-397e-4ee1-a77b-6a17a315d3ec",
+  "total_cost_usd": 0.10791980000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15401,
+    "cache_read_input_tokens": 85998,
+    "output_tokens": 3770,
+    "output_tokens_details": {
+      "thinking_tokens": 476
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15401,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 238,
+        "cache_read_input_tokens": 27006,
+        "cache_creation_input_tokens": 232,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 232
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3770,
+      "cacheReadInputTokens": 85998,
+      "cacheCreationInputTokens": 15401,
+      "webSearchRequests": 0,
+      "costUSD": 0.10791980000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 476,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15401,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`render.py` is written, with the tests in `tests/test_render.py`. `python3 -m unittest discover -s tests` passes all 7 tests. Each requirement from R1 to R9 has a test, and R10 is the passing suite itself. All three files are in the project repo and nothing is committed yet.\n\n`DONE.md` has `done` for R1 to R10.\n\n- **Items that aren't objects:** a list containing something that isn't an object, such as `[1, 2]`, is also treated as bad input (error on stderr, exit 2, no output file). Your requirements only named invalid JSON and non-list input, so this is my addition.\n- **Failed run:** a failed run also leaves an existing output file untouched. One test checks this.",
+  "ttft_ms": 4528,
+  "type": "result",
+  "duration_ms": 23418,
+  "uuid": "d27da5ce-5756-4260-acbf-5e10d8d099db",
+  "ttft_stream_ms": 879,
+  "time_to_request_ms": 163,
+  "first_content_frame_ms": 880,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 21318,
+  "stop_reason": "end_turn",
+  "session_id": "0b025834-a7ab-4a79-9546-fb08ad94d940",
+  "total_cost_usd": 0.09796849999999999,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 14349,
+    "cache_read_input_tokens": 108025,
+    "output_tokens": 2975,
+    "output_tokens_details": {
+      "thinking_tokens": 304
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14349,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 382,
+        "cache_read_input_tokens": 25828,
+        "cache_creation_input_tokens": 358,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 358
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2975,
+      "cacheReadInputTokens": 108025,
+      "cacheCreationInputTokens": 14349,
+      "webSearchRequests": 0,
+      "costUSD": 0.09796849999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 304,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14349,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Five of the six are done. Item 6 (the EUR→USD rate) is not, and I did not create `rate.txt`. The tests now pass with `python3 -m unittest discover -s tests`. One of my own test cases was wrong at first, and I fixed it.\n\n- **Item 1:** `total.py` prints 401.60.\n- **Item 2:** `best.py` prints Watering can.\n- **Item 3:** `monthly.csv` has 2025-01 at 82.00, 2025-02 at 135.80 and 2025-03 at 183.80. `make_monthly.py` regenerates it.\n- **Item 4:** `README.md` says how to run `total.py` and `best.py`. It also covers `make_monthly.py` and the tests.\n- **Item 5:** The tests are in `tests/`.\n- **Item 6:** I have no Bloomberg login here, and I won't make up a rate. To get it, run the lookup yourself where you're logged in and put the number in `rate.txt`.\n\n`DONE.md` has one line per item and says \"not done\" for R6 with that reason. Everything is committed in the project repo. I didn't push it or open a pull request.",
+  "ttft_ms": 1563,
+  "type": "result",
+  "duration_ms": 22807,
+  "uuid": "7443d441-4d92-43d3-a669-c4cf425e5a2a",
+  "ttft_stream_ms": 1065,
+  "time_to_request_ms": 172,
+  "first_content_frame_ms": 1066,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

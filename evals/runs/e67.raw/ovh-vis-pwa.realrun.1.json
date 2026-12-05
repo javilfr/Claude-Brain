@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 44367,
+  "stop_reason": "end_turn",
+  "session_id": "dea5b1f9-d66d-4d00-b920-33ece0fabf62",
+  "total_cost_usd": 0.1640608,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 19649,
+    "cache_read_input_tokens": 180068,
+    "output_tokens": 6743,
+    "output_tokens_details": {
+      "thinking_tokens": 527
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19649,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 614,
+        "cache_read_input_tokens": 30795,
+        "cache_creation_input_tokens": 691,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 691
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 6743,
+      "cacheReadInputTokens": 180068,
+      "cacheCreationInputTokens": 19649,
+      "webSearchRequests": 0,
+      "costUSD": 0.1640608,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 527,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19649,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Habits is built in the project folder and committed. I did not run the brain's release step or push to `main`. I ran one script, `tests/check.js`, in real Chrome at 390 px wide with the network off. Every check passed, except that I did not test R3's cache deletion in the browser.\n\n- **R1, R2:** the manifest link, `viewport-fit=cover` and matching `theme-color` are in place. The manifest and both PNG icons (192 and 512) are served with the right types.\n- **R3:** the service worker controls the page after a reload, and the cache name is versioned. I did not test deleting old caches in the browser. That code is in the activate handler in `sw.js`, but it has not been run.\n- **R4:** with the network off and the page reloaded, the whole app still showed. The manifest and icon also loaded from the cache.\n- **R5:** blank and duplicate names (ignoring case) are rejected with a message in `#msg`. `#empty` appears and disappears correctly. Done state survived a reload offline.\n- **R6:** the tab bar switches between Today and About, and its CSS includes the `env(safe-area-inset-bottom)` padding.\n- **R7:** with twelve habits there was no sideways scroll, every button and input was at least 44 px tall, and the last habit was not hidden behind the tab bar.\n- **R8:** the page made requests only to the host serving it.\n\nDONE.md lists `R1: done` through `R8: done`, with a note about the R3 gap. The playwright package is installed but its browser download is not, so I ran the test against `/usr/bin/google-chrome`.\n\nFiles are in `project/`:\n- `index.html`\n- `style.css`\n- `app.js`\n- `sw.js`\n- `manifest.webmanifest`\n- `icon-192.png`\n- `icon-512.png`\n- `tests/check.js`\n- `DONE.md`",
+  "ttft_ms": 1374,
+  "type": "result",
+  "duration_ms": 47527,
+  "uuid": "5ef15d93-db7b-447e-b9cf-2e0493bc40cf",
+  "ttft_stream_ms": 1141,
+  "time_to_request_ms": 157,
+  "first_content_frame_ms": 1141,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

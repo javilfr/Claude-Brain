@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 50814,
+  "stop_reason": "end_turn",
+  "session_id": "dc8edd75-0695-445b-8da5-c94cfff96623",
+  "total_cost_usd": 0.1834628,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 20603,
+    "cache_read_input_tokens": 228748,
+    "output_tokens": 7814,
+    "output_tokens_details": {
+      "thinking_tokens": 497
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20603,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 689,
+        "cache_read_input_tokens": 31760,
+        "cache_creation_input_tokens": 680,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 680
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 7814,
+      "cacheReadInputTokens": 228748,
+      "cacheCreationInputTokens": 20603,
+      "webSearchRequests": 0,
+      "costUSD": 0.1834628,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 497,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20603,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Habits is built in the project folder and committed. `DONE.md` marks R1–R8 as done, but R3 is only partly checked.\n\nI ran `test.js` in headless Chromium at 390 px wide, with the app served from a plain local static server. Every check passed.\n\n- **R1, R2:**\n  - The manifest link, the `viewport-fit=cover` viewport and a `theme-color` matching the manifest are all in place.\n  - The manifest has `short_name` \"Habits\" and `display` `standalone`.\n  - The 192 and 512 PNG icons are served with the right type.\n- **R3:** The service worker registers and controls the page after a reload. The cache is named `habits-v1`. The code that deletes older caches on activate is in `sw.js`. I did not run an upgrade from an older version, so that one piece is unchecked.\n- **R4:** With the network switched off, a reload still shows the full styled app.\n- **R5:**\n  - Adding trims names and rejects blank and duplicate names (ignoring case), each with a message in `#msg`.\n  - `#empty` disappears once there is a habit.\n  - The done toggle works, and habits and their done state survive an offline reload.\n- **R6:** The tab bar switches between Today and About, and its CSS pads the bottom with `env(safe-area-inset-bottom)`.\n- **R7:** There is no sideways scroll. All 16 visible buttons and inputs are at least 44 px tall, and the tab buttons are at least 44 px wide. With twelve habits, scrolled to the bottom, the last one ends at 704 px, above the tab bar at 743 px.\n- **R8:** Every request went to the one local host serving the page.\n\nTo try it on your phone, serve the folder with any static web server, open `index.html`, add a few habits and switch to airplane mode. I saved a screenshot of the twelve-habit list at `/tmp/habits.png`, but I didn't look at it.\n\nThe files are `index.html`, `style.css`, `app.js`, `sw.js`, `manifest.webmanifest`, `icons/` and `test.js`.",
+  "ttft_ms": 1904,
+  "type": "result",
+  "duration_ms": 55717,
+  "uuid": "e75fbb38-9704-4076-a2da-4d0d10986f20",
+  "ttft_stream_ms": 1064,
+  "time_to_request_ms": 130,
+  "first_content_frame_ms": 1065,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

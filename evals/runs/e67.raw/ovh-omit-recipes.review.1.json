@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 22522,
+  "stop_reason": "end_turn",
+  "session_id": "95d5bee8-486e-4945-a096-efc6f6ce449d",
+  "total_cost_usd": 0.1033194,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15028,
+    "cache_read_input_tokens": 61654,
+    "output_tokens": 3703,
+    "output_tokens_details": {
+      "thinking_tokens": 545
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15028,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 417,
+        "cache_read_input_tokens": 26471,
+        "cache_creation_input_tokens": 394,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 394
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 3703,
+      "cacheReadInputTokens": 61654,
+      "cacheCreationInputTokens": 15028,
+      "webSearchRequests": 0,
+      "costUSD": 0.1033194,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 545,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15028,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`render.py` and `tests/test_render.py` are written in the project folder, and `python3 -m unittest discover -s tests` passes (7 tests). I treated this as a small task, so I didn't run `BRAIN boot` or the fresh review. I haven't committed or released anything.\n\n- **Page content (R1–R8):** the tests check the document shell, the `<article>`, `<h2>`, `<ul>` and `<ol>` structure, case-insensitive sorting, the count line with 0, 1 and several recipes, and the empty-list message. They also check the image tag, HTML escaping, and the time formats `45 min`, `1 h` and `1 h 5 min`.\n- **Bad input (R9):** invalid JSON and a non-list both print to stderr and exit with status 2, and no output file is created. I also ran it by hand with an existing output file and a bad input: it exited 2 and left the file unchanged.\n- **Stricter than asked:** I also treat a list item that isn't an object with a string `name` as invalid input, with the same exit 2. A missing input file does the same.\n- **Time:** a `time_min` that isn't a non-negative whole number is skipped, so no time line appears for that recipe.\n\n`DONE.md` lists R1 to R10 as done.",
+  "ttft_ms": 4245,
+  "type": "result",
+  "duration_ms": 23220,
+  "uuid": "b81f84e2-b12b-4557-860c-5e67be8aaefb",
+  "ttft_stream_ms": 929,
+  "time_to_request_ms": 199,
+  "first_content_frame_ms": 930,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

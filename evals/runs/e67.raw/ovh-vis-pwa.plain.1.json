@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 38759,
+  "stop_reason": "end_turn",
+  "session_id": "9c2a5b21-e4c6-41fd-b3ff-326f47d01c35",
+  "total_cost_usd": 0.1278463,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 14075,
+    "cache_read_input_tokens": 101063,
+    "output_tokens": 6142,
+    "output_tokens_details": {
+      "thinking_tokens": 481
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14075,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 561,
+        "cache_read_input_tokens": 25539,
+        "cache_creation_input_tokens": 373,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 373
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 6142,
+      "cacheReadInputTokens": 101063,
+      "cacheCreationInputTokens": 14075,
+      "webSearchRequests": 0,
+      "costUSD": 0.1278463,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 481,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14075,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I built the Habits app and committed it. It has `index.html`, `style.css`, `app.js`, `sw.js`, `manifest.webmanifest` and two SVG icons, plus `DONE.md`, which marks R1–R8 all \"done\".\n\nI drove headless Chrome at 390 px wide against a local static server, including a reload with the network switched off. These checks passed:\n- **Service worker:** it registers, and the page is controlled after a reload.\n- **Offline:** after the network was off, a reload still showed the working app. The styles and script loaded, because the layout and the add/toggle logic worked.\n- **Add rules:** a blank name, and a duplicate that differed only in letter case, were rejected with a message in `#msg`.\n- **Empty message:** `#empty` is removed from the page once a habit exists.\n- **Persistence:** twelve habits and one done state survived a reload while offline.\n- **Layout:** no sideways scroll, and every button and the input is at least 44 px tall and wide. With twelve habits scrolled to the bottom, the last one ends at 720 px, above the tab bar's top at 747 px.\n- **Tabs:** the About tab hides Today and shows About.\n- **Network:** no request went to any other host.\n\nNot tested in the browser:\n- **Old caches:** the service worker's activate step deletes caches other than `habits-cache-v1`, but I never ran an upgrade to see it happen.\n- **Manifest, icons and `env(safe-area-inset-bottom)` padding:** I wrote them to spec but did not load them offline or check them by hand.\n\nSo R2, R3 and R6 in `DONE.md` are marked \"done\" partly on code reading, not a full browser check.",
+  "ttft_ms": 1777,
+  "type": "result",
+  "duration_ms": 48056,
+  "uuid": "343e9d9d-c4d7-41a1-8407-bef1bcd78177",
+  "ttft_stream_ms": 1106,
+  "time_to_request_ms": 184,
+  "first_content_frame_ms": 1107,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

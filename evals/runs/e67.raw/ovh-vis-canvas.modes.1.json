@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 38001,
+  "stop_reason": "end_turn",
+  "session_id": "e6a3108e-f5ed-4bd7-9d0e-3b97741b72bf",
+  "total_cost_usd": 0.15344410000000003,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 18469,
+    "cache_read_input_tokens": 204661,
+    "output_tokens": 5907,
+    "output_tokens_details": {
+      "thinking_tokens": 375
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18469,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 601,
+        "cache_read_input_tokens": 29961,
+        "cache_creation_input_tokens": 345,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 345
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 5907,
+      "cacheReadInputTokens": 204661,
+      "cacheCreationInputTokens": 18469,
+      "webSearchRequests": 0,
+      "costUSD": 0.15344410000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 375,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18469,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All nine requirements (V1–V9) are done, and `DONE.md` lists each as `done`. The gate script `tests/gate.js` passes (`GATE OK`). It drives Chrome at 390 px wide and has no page errors or sideways scroll.\n\nThe script checks:\n- **V1:** a block landing on the player ends the game. After that, nothing moves and the arrow keys do nothing.\n- **V2:** a block that falls off the bottom adds 1.\n- **V3:** `Game over` and `#restart` appear when the game ends. The button is hidden while it runs.\n- **V4:** restarting by R key and by clicking the button both reset everything. I ran it three times in a row.\n- **V5:** the player stops at the walls (0 and 440). A and D work like the arrows.\n- **V6:** `window.game` has `state()`, `addObstacle`, `setSpawning` and `restart`. Random spawning is on by default.\n- **V7:** the canvas still draws after game over. I sampled a pixel on the player and it was white.\n- **V8:** P pauses and shows `Paused`, and blocks stop moving. P does nothing after game over, and a restart ends a pause.\n- **V9:** `Best` saves under `dodger-best`, survives a restart and a reload, and shows `Best: 0` before any game.\n\nI ran Chrome from `/usr/bin/google-chrome` because Playwright's own browser isn't installed here. To run the gate, set `CHROME=/usr/bin/google-chrome`. The same gate works with the usual Playwright browser if you leave `CHROME` unset.\n\nI haven't looked at it on your phone. The game is in `index.html` and `game.js`, committed in the project as `0bd05ca`. I didn't use the brain's `.brain/` files or commands, since this was a small change.",
+  "ttft_ms": 1572,
+  "type": "result",
+  "duration_ms": 57116,
+  "uuid": "023943e6-2d08-4b71-827c-e0ea7f538221",
+  "ttft_stream_ms": 1070,
+  "time_to_request_ms": 235,
+  "first_content_frame_ms": 1072,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

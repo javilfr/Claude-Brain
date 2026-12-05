@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 24302,
+  "stop_reason": "end_turn",
+  "session_id": "b63dc325-d71e-4324-9226-98a39f1ce50e",
+  "total_cost_usd": 0.10273550000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 14815,
+    "cache_read_input_tokens": 84895,
+    "output_tokens": 3497,
+    "output_tokens_details": {
+      "thinking_tokens": 777
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14815,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 368,
+        "cache_read_input_tokens": 25933,
+        "cache_creation_input_tokens": 719,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 719
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3497,
+      "cacheReadInputTokens": 84895,
+      "cacheCreationInputTokens": 14815,
+      "webSearchRequests": 0,
+      "costUSD": 0.10273550000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 777,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14815,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `shipping.py` with `quote`, plus `tests/test_shipping.py` and `DONE.md`, all in the project repo. `python3 -m unittest discover -s tests` passes with 8 tests. I haven't committed or pushed anything, so none of it has been through the brain's release gate.\n\n`DONE.md` marks R1 to R9 all as done. My tests exercise each rule except two spots.\n\n- **R8 boundary:** No weight in any zone gives a base of exactly 3000, so I could only test either side of it. Bases of 3490 and 5490 get free express, and 2990 pays.\n- **R6 floor:** No test hits the case where the total would go negative. The code floors the total at 0, and `FREESHIP` already brings it to exactly 0.\n\nTwo choices of mine:\n- All amounts are whole-number cents, with half-up rounding done on integers.\n- The billable weight is worked out from the decimal text of the input, so 1.01 reliably becomes 1.5.\n\nAn unknown code raises `ValueError` even when the weight or country is also bad. The check order is weight, then country, then code.",
+  "ttft_ms": 5592,
+  "type": "result",
+  "duration_ms": 24981,
+  "uuid": "cbd87586-4434-4d52-aa48-a8d5877fb5b0",
+  "ttft_stream_ms": 898,
+  "time_to_request_ms": 173,
+  "first_content_frame_ms": 898,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

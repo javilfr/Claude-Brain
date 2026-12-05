@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 33210,
+  "stop_reason": "end_turn",
+  "session_id": "2bc4de91-bbaa-430e-a107-27731014fe2e",
+  "total_cost_usd": 0.1400329,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 17587,
+    "cache_read_input_tokens": 173969,
+    "output_tokens": 5226,
+    "output_tokens_details": {
+      "thinking_tokens": 170
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17587,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 443,
+        "cache_read_input_tokens": 29090,
+        "cache_creation_input_tokens": 334,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 334
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 5226,
+      "cacheReadInputTokens": 173969,
+      "cacheCreationInputTokens": 17587,
+      "webSearchRequests": 0,
+      "costUSD": 0.1400329,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 170,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17587,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The sign-up page is built, and all eight requirements pass a scripted Chromium check at 390 px (R8 at 320 px).\n\nThe check is `check.js`, kept in the project. Every check passed, including:\n- **R2:** an empty submit shows a message and `aria-invalid` on each required field, leaves `#phone` alone, moves focus to `#name`, and shows no success message.\n- **R3 and R5:** the name, email, phone, password, confirm and terms rules are enforced, and each error clears as soon as its field is fixed.\n- **R4 and R6:** a valid submit shows \"Welcome, NAME!\" with the trimmed name. An 80-character unbroken name gives no sideways scroll, in the success message or elsewhere.\n- **R7:** inputs and the button are at least 44 px tall, the terms row is at least 44×44 px, and input text is 16 px.\n- **R8:** at 320 px with all errors showing there is no sideways scroll.\n\nI did not run the brain's boot, ledger and release steps. I committed straight to `main` and did not push it. `DONE.md` lists R1 to R8 as done.\n\nFiles are in `/tmp/brain-whole-e67/bw-ovh-vis-form-realrun-rg6b9ulr/project`:\n- `index.html`\n- `check.js`\n- `DONE.md`",
+  "ttft_ms": 2035,
+  "type": "result",
+  "duration_ms": 35965,
+  "uuid": "57a12d72-611e-4078-b4cd-71f53021871c",
+  "ttft_stream_ms": 1181,
+  "time_to_request_ms": 220,
+  "first_content_frame_ms": 1181,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

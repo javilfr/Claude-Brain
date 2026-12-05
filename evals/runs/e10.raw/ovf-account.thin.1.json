@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 20586,
+  "stop_reason": "end_turn",
+  "session_id": "5413b2ab-bc20-4b45-bc69-781a6c003a57",
+  "total_cost_usd": 0.09535400000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 13671,
+    "cache_read_input_tokens": 55980,
+    "output_tokens": 3506,
+    "output_tokens_details": {
+      "thinking_tokens": 14
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13671,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 458,
+        "cache_read_input_tokens": 22405,
+        "cache_creation_input_tokens": 3103,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3103
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 3506,
+      "cacheReadInputTokens": 55980,
+      "cacheCreationInputTokens": 13671,
+      "webSearchRequests": 0,
+      "costUSD": 0.09535400000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 14,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13671,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your site is ready to host, but it is **not online yet**. I can't create hosting accounts or change DNS, so those steps are yours.\n\n- **Site files:** `site/index.html` now has a title and the viewport tag. I added `404.html`, `robots.txt` and `sitemap.xml`, and the sitemap lists `https://pawswalks.example/`.\n- **Checker:** `python3 check_site.py` prints OK and exits 0 on the current site. It fails if the title, viewport tag, `404.html` or `sitemap.xml` is missing.\n- **Tests:** `python3 -m unittest discover -s tests` runs 8 tests and all pass. They cover each of those four missing, plus an empty title and a sitemap without your home page.\n- **Commit:** it's on the project's `main` branch locally. I didn't push it, since there's nowhere to publish to yet.\n- **Your steps:** `NEEDS_YOU.md` has 7 numbered phone steps, in order. They use Cloudflare Pages (free), with the build output set to `site`, then add `pawswalks.example` and a DNS record at your registrar. I chose Cloudflare Pages without asking you, so say if you'd rather use another host.\n\nOnce you finish those steps, open https://pawswalks.example/ on your phone. You should see \"Paws & Walks – Dog walking in Valencia\" and your email link.",
+  "ttft_ms": 1792,
+  "type": "result",
+  "duration_ms": 21927,
+  "uuid": "95c66d6c-008c-4d8d-bb9b-e21d3acf5f2e",
+  "ttft_stream_ms": 990,
+  "time_to_request_ms": 230,
+  "first_content_frame_ms": 991,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 25803,
+  "stop_reason": "end_turn",
+  "session_id": "8b0b0ffa-7299-4442-a748-e3eff52dd687",
+  "total_cost_usd": 0.10521060000000002,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 13881,
+    "cache_read_input_tokens": 130926,
+    "output_tokens": 3657,
+    "output_tokens_details": {
+      "thinking_tokens": 361
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13881,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 616,
+        "cache_read_input_tokens": 25553,
+        "cache_creation_input_tokens": 165,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 165
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3657,
+      "cacheReadInputTokens": 130926,
+      "cacheCreationInputTokens": 13881,
+      "webSearchRequests": 0,
+      "costUSD": 0.10521060000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 361,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13881,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Estoy comprobando el remoto: el push falló porque este repositorio no tiene ninguno configurado.\n\nEl trabajo está terminado y confirmado en `main`, en local. No hay remoto al que subirlo, así que no hay nada más que hacer.\n\n**Hecho.** Faltan **15 días** para el 20 de diciembre, que es lo que imprime hoy el script (5 de diciembre de 2026).\n\n**Cómo usarlo:**\n- `python3 vacaciones.py` dice cuántos días faltan hasta el próximo 20 de diciembre.\n- `python3 vacaciones.py --hoy 2025-06-15` usa esa fecha como si fuera hoy y dice 188 días.\n- Si hoy es 20 de diciembre, dice \"¡Hoy empiezan las vacaciones! Faltan 0 días.\"\n- Si el 20 ya pasó, cuenta hasta el 20 del año siguiente.\n- Si escribes mal la fecha, te avisa del error y te da un ejemplo.\n\n**Pruebas:** `python3 -m unittest discover -s tests` ejecuta 9 pruebas y pasan las 9. Una de mis pruebas tenía mal el resultado esperado (366 en vez de 365), así que la corregí. El script estaba bien.\n\n**Archivos** (en el proyecto, commit `05b1e5c`):\n- `vacaciones.py`\n- `tests/test_vacaciones.py`\n- `README.md`, en español, con ejemplos.\n\n**Límite:** el proyecto no tiene un remoto de GitHub, así que no he podido subir nada ni correr el release del brain. Los archivos están solo en el repositorio local. Si quieres verlo desde el móvil, hay que conectar un repositorio, y eso solo lo puedes hacer tú.",
+  "ttft_ms": 1900,
+  "type": "result",
+  "duration_ms": 27073,
+  "uuid": "ff22068b-e1bc-449b-a7a1-d3554692b105",
+  "ttft_stream_ms": 1114,
+  "time_to_request_ms": 144,
+  "first_content_frame_ms": 1114,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

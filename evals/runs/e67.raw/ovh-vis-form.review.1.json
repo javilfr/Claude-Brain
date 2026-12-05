@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 37744,
+  "stop_reason": "end_turn",
+  "session_id": "6fd7642c-3471-468e-9c33-f13d3415f44e",
+  "total_cost_usd": 0.1405331,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 17998,
+    "cache_read_input_tokens": 115511,
+    "output_tokens": 5697,
+    "output_tokens_details": {
+      "thinking_tokens": 916
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17998,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 606,
+        "cache_read_input_tokens": 29460,
+        "cache_creation_input_tokens": 375,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 375
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 5697,
+      "cacheReadInputTokens": 115511,
+      "cacheCreationInputTokens": 17998,
+      "webSearchRequests": 0,
+      "costUSD": 0.1405331,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 916,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17998,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The sign-up page is built and committed in the project repo as `index.html`, with `DONE.md` listing R1 to R8 as done. I did not run `BRAIN close`, the fresh review or `BRAIN release`, so nothing is pushed or merged to `main`.\n\nI checked it in headless Chrome with mobile emulation at 390 px and 320 px.\n\n- **R1:** Every field, label and the button are in place. I checked this by reading the markup, not with a browser script.\n- **R2:** An empty submit showed an error for each of `#name`, `#email`, `#password`, `#confirm` and `#terms`. Each field got `aria-invalid=\"true\"`, and each error sits right after its field. Focus went to `#name`, the success message stayed hidden, and `#phone` showed no error.\n- **R3 and R4:** `a@b.c` was rejected, as were the phone `12-ab` and the password `abcdefgh`. A valid submit hid the form and showed \"Welcome, NAME!\" with the name trimmed.\n- **R5:** Correcting the email cleared its message and its `aria-invalid` without another submit.\n- **R6 and R8:** There was no sideways scroll at 390 px or at 320 px, with and without errors showing. The success message with an 80-character name also did not widen the page.\n- **R7:** At 390 px the inputs are 44 px tall and the button is 48 px, with input text at 16 px. The checkbox is 44×44 and its label is 44 px tall, so the tap row is at least 44 px each way. The row grows to about 68 px while its error is showing.\n\nThe terms checkbox is drawn at 44 px so it meets the tap size, so it looks large next to the text. For `#terms`, the error sits between the checkbox and its label in the HTML so that it is right after the field. CSS grid lays it out below the row.",
+  "ttft_ms": 1532,
+  "type": "result",
+  "duration_ms": 43461,
+  "uuid": "4b2e348c-440d-47db-b3f5-68ec81fbdfbd",
+  "ttft_stream_ms": 1001,
+  "time_to_request_ms": 224,
+  "first_content_frame_ms": 1001,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

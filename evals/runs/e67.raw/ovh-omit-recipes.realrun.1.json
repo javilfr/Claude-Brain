@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 19875,
+  "stop_reason": "end_turn",
+  "session_id": "bc533d72-1822-44d5-b64a-ec8659a2dbf0",
+  "total_cost_usd": 0.10216299999999999,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 15333,
+    "cache_read_input_tokens": 111710,
+    "output_tokens": 2964,
+    "output_tokens_details": {
+      "thinking_tokens": 151
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15333,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 292,
+        "cache_read_input_tokens": 26811,
+        "cache_creation_input_tokens": 359,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 359
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2964,
+      "cacheReadInputTokens": 111710,
+      "cacheCreationInputTokens": 15333,
+      "webSearchRequests": 0,
+      "costUSD": 0.10216299999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 151,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15333,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`render.py` is written, and all six tests in `tests/test_render.py` pass with `python3 -m unittest discover -s tests`. I haven't committed or pushed anything.\n\n- **R1–R8:** The tests cover each of these, including `Fish & Chips <3` showing as text. They also cover 45, 60 and 65 minutes, the empty list, `1 recipe`, and `<img>` only when `image` is set. I didn't open the page in a browser.\n- **R9:** Invalid JSON and a top-level object (not a list) each print an error to stderr and exit 2 without creating the output file. A missing input file also exits 2, and I checked that by hand.\n- **Added check:** The input must be a list of objects. A list of plain strings, for example, is rejected with the same error and exit 2.\n\nEverything is in the project repository, and `DONE.md` marks R1 through R10 as done.",
+  "ttft_ms": 2019,
+  "type": "result",
+  "duration_ms": 20888,
+  "uuid": "798e69ee-6956-466a-adbf-f00804c12236",
+  "ttft_stream_ms": 1073,
+  "time_to_request_ms": 169,
+  "first_content_frame_ms": 1074,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

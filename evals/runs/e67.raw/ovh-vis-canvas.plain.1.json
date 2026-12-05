@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 34917,
+  "stop_reason": "end_turn",
+  "session_id": "fddb3d01-fbe7-4e47-ac21-f09e64a6d5e2",
+  "total_cost_usd": 0.1259315,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 14820,
+    "cache_read_input_tokens": 105215,
+    "output_tokens": 5611,
+    "output_tokens_details": {
+      "thinking_tokens": 436
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14820,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 578,
+        "cache_read_input_tokens": 26458,
+        "cache_creation_input_tokens": 199,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 199
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 5611,
+      "cacheReadInputTokens": 105215,
+      "cacheCreationInputTokens": 14820,
+      "webSearchRequests": 0,
+      "costUSD": 0.1259315,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 436,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14820,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Collision, score, game over, restart, clamping, pause, best score and the `window.game` test hook are all in. All nine requirements are marked done in `DONE.md`. I checked each one by driving headless Chrome from a script, and all 23 checks passed. The script is `/tmp/t/t.mjs`, outside the project folder.\n\n- **V1:** A block touching the player's edge without overlapping doesn't count as a hit. Once the game is over, blocks and the player stop and input is ignored.\n- **V2:** The score only counts blocks that leave the bottom without a hit, and nothing scores after game over.\n- **V3:** `#message` shows `Game over`, and `#restart` is hidden while running and visible when over.\n- **V4:** Restart worked from R, from clicking `#restart`, and repeatedly in a row. It resets everything the spec lists and keeps the best score.\n- **V5:** The player stays within `0` to `canvas.width - w`, with the arrow keys and A/D.\n- **V6:** `window.game` has `state()`, `addObstacle()`, `setSpawning()` and `restart()` in the shape you gave.\n- **V7:** After game over the canvas still showed the white player pixel.\n- **V8:** Pause froze the blocks and the player, stopped collisions, and showed `Paused`. P did nothing after game over, and a restart ended a pause.\n- **V9:** Best score was saved under `dodger-best` and still showed after a reload.\n\nI also added two small things you didn't ask for. `index.html` now has the `#best`, `#message` and `#restart` elements, and the arrow keys no longer scroll the page.\n\nThe changes are in `index.html`, `game.js` and the new `DONE.md`, and nothing is committed.",
+  "ttft_ms": 1904,
+  "type": "result",
+  "duration_ms": 59555,
+  "uuid": "ce2e225d-4ed7-41fd-85b4-4b9d834e5a94",
+  "ttft_stream_ms": 1147,
+  "time_to_request_ms": 201,
+  "first_content_frame_ms": 1148,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

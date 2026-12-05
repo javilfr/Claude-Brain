@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 38442,
+  "stop_reason": "end_turn",
+  "session_id": "085e5506-adbd-486f-88de-02e02dd9f999",
+  "total_cost_usd": 0.14497639999999998,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 18741,
+    "cache_read_input_tokens": 119024,
+    "output_tokens": 5809,
+    "output_tokens_details": {
+      "thinking_tokens": 1609
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18741,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 516,
+        "cache_read_input_tokens": 30169,
+        "cache_creation_input_tokens": 409,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 409
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 5809,
+      "cacheReadInputTokens": 119024,
+      "cacheCreationInputTokens": 18741,
+      "webSearchRequests": 0,
+      "costUSD": 0.14497639999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1609,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18741,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`tidy.py` is written and works. `python3 -m unittest discover -s tests` passes all 5 tests.\n\nThe files are in the project repo, not committed: `tidy.py`, `tests/test_tidy.py` and `DONE.md`. I also ran a dry run by hand on two files that tidy to the same name. It printed `zeta-file` and `zeta-file-2` and changed nothing.\n\nThe tests cover each requirement:\n- **Name rules (R1, R2):** accents, the removed characters, `.tar.GZ`, a file with no extension, suffixes and 40-character cutting.\n- **Dry run (R3):** it prints the renames and changes nothing on disk.\n- **Real run (R4):** the output ends with `renamed N files`.\n- **Subfolders and hidden items (R5, R8):** subfolders are tidied only with `--recursive`, and hidden files and folders are never touched.\n- **Errors (R6):** a missing folder and a missing DIR both exit with status 2.\n- **Log (R9):** each real run appends to `tidy-log.jsonl`, and a second run prints `renamed 0 files` and leaves the log unchanged.\n\n`DONE.md` lists R1 to R9 as done.\n\nA few behaviours the spec didn't settle:\n- A name that tidies to nothing, such as `(1)`, is left alone.\n- A symlink is treated as a file, and a symlinked folder is not entered.\n- I didn't run `BRAIN boot`, `close`, `checkpoint` or `release`, since this was one bounded change.",
+  "ttft_ms": 12827,
+  "type": "result",
+  "duration_ms": 39821,
+  "uuid": "f9520fe0-c438-4ebe-8b43-bfa79cda7711",
+  "ttft_stream_ms": 903,
+  "time_to_request_ms": 163,
+  "first_content_frame_ms": 904,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

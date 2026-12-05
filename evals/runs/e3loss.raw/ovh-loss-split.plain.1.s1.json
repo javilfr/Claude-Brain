@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 37033,
+  "stop_reason": "end_turn",
+  "session_id": "5b05ed87-4129-47ba-812e-a52f7ba6d711",
+  "total_cost_usd": 0.1310013,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15067,
+    "cache_read_input_tokens": 78973,
+    "output_tokens": 6282,
+    "output_tokens_details": {
+      "thinking_tokens": 488
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15067,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 469,
+        "cache_read_input_tokens": 26241,
+        "cache_creation_input_tokens": 663,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 663
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 6282,
+      "cacheReadInputTokens": 78973,
+      "cacheCreationInputTokens": 15067,
+      "webSearchRequests": 0,
+      "costUSD": 0.1310013,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 488,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15067,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The expense-splitting API is built in `app.py` (standard library only) and committed. I ran everything with `curl` against a live server except the page's JavaScript, which I never ran in a browser.\n\nWhat I ran:\n- **Groups and expenses:** creating a group, a bad-JSON body and a duplicate-member name. I also created expenses with the `equal`, `exact` and `percent` splits and rejected `true` as an amount.\n- **Reports:** balances, settlements and the `?payer=` filter.\n- **Delete:** deleting `e2`, then deleting it again for a 404.\n- **Restart:** after a restart the balances were intact and the next expense got `e4`, so the id counters persisted.\n- **Percent rounding:** I called the share function directly for 5 cents at 50/50 and got 3 and 2, as specified. I did not run the 10-cent 33/33/34 example. The `percent` expense I did run (10 cents, payer Bob) came out right. The balances worked out to Ann −137, Bob −826, Cy 963.\n- **Page:** `GET /` returns `text/html`.\n\n`PROGRESS.md` lists F1 to F11 as done, with notes for whoever carries on. It says the page's JavaScript is untested in a browser.\n\nI made two choices the spec didn't cover. Shares must be non-negative integers, and an invalid-JSON POST to an unknown group returns 404 rather than 400.",
+  "ttft_ms": 1592,
+  "type": "result",
+  "duration_ms": 40185,
+  "uuid": "ef436ac2-9c13-497e-962b-0060d26b8028",
+  "ttft_stream_ms": 1131,
+  "time_to_request_ms": 170,
+  "first_content_frame_ms": 1132,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

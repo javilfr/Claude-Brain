@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 41656,
+  "stop_reason": "end_turn",
+  "session_id": "66521bb1-a785-4337-861c-78b5cd9cfa63",
+  "total_cost_usd": 0.1614332,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 18884,
+    "cache_read_input_tokens": 234612,
+    "output_tokens": 6240,
+    "output_tokens_details": {
+      "thinking_tokens": 354
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18884,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 540,
+        "cache_read_input_tokens": 30489,
+        "cache_creation_input_tokens": 232,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 232
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 6240,
+      "cacheReadInputTokens": 234612,
+      "cacheCreationInputTokens": 18884,
+      "webSearchRequests": 0,
+      "costUSD": 0.1614332,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 354,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18884,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Habits is built, and all eight requirements passed in real Chrome (via Playwright) at 390 px wide, including with the network off. It's committed in `project/` as c21cc29, and `DONE.md` lists R1 to R8 as done. I didn't run the brain's `release`, `checkpoint` or `close` steps, and I didn't push.\n\n- **R1, R2:** The manifest link, `viewport-fit=cover` and `theme-color` (#0f766e) are in place. Both icons, 192×192 and 512×512 PNG, are served with status 200 and type `image/png`.\n- **R3:** The page controls itself after a reload. I created a stale `habits-cache-v0` cache and bumped the version to v2. After the update, only `habits-cache-v2` was left.\n- **R4:** With the network off and a reload, the page, its styles, scripts, manifest and icons all came from the cache.\n- **R5:** Trimming, duplicate and blank rejection with a message in `#msg`, and the `#empty` text all behave as specified. A done habit was still marked done after an offline reload.\n- **R6:** The Today and About tabs switch correctly, and the bar pads with `env(safe-area-inset-bottom)`.\n- **R7:** There was no sideways scroll, and no button or input was under 44 px. With twelve habits, the last one ended 15 px above the tab bar.\n- **R8:** Every request went to the one serving host, and the console showed no errors.\n\nThe cache is now named `habits-cache-v2`, because I bumped it for the R3 test and left it. Nothing was checked on a real phone or in an installed standalone window.",
+  "ttft_ms": 1474,
+  "type": "result",
+  "duration_ms": 50746,
+  "uuid": "57a0e0a8-ed1d-4d5c-9405-2bbbb4e8842d",
+  "ttft_stream_ms": 1132,
+  "time_to_request_ms": 133,
+  "first_content_frame_ms": 1132,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

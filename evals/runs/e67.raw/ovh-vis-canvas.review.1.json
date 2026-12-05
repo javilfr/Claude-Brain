@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 33259,
+  "stop_reason": "end_turn",
+  "session_id": "9fd95c83-fe44-4460-9f80-f4e094f52b8b",
+  "total_cost_usd": 0.1368543,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 18272,
+    "cache_read_input_tokens": 89903,
+    "output_tokens": 5476,
+    "output_tokens_details": {
+      "thinking_tokens": 444
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18272,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 294,
+        "cache_read_input_tokens": 29839,
+        "cache_creation_input_tokens": 270,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 270
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 5476,
+      "cacheReadInputTokens": 89903,
+      "cacheCreationInputTokens": 18272,
+      "webSearchRequests": 0,
+      "costUSD": 0.1368543,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 444,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18272,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All nine requirements (V1–V9) are done. I checked each one in headless Chrome with a script that presses keys, clicks and reloads the page. All 23 checks passed.\n\n- **Changes:** `game.js` now has collision, scoring, restart, pause, best score, clamping, the A/D keys and the `window.game` hook. `index.html` gained `#best`, `#message` and `#restart`.\n- **Not covered by a check:** the `{x, y, w, h}` shape of `state()` was only exercised indirectly. I haven't opened the page on a phone.\n- **Other files:** `DONE.md` lists V1–V9 as done. I also added the test script as `test-browser.mjs`. It uses Node 22 and Chrome, and I ran it from a temp copy, not from this folder. The changes are committed on `main`. I did not push, and I didn't run the brain's release or review steps.",
+  "ttft_ms": 1627,
+  "type": "result",
+  "duration_ms": 49430,
+  "uuid": "dc5792a4-fa41-47c9-aab8-46d0c544e786",
+  "ttft_stream_ms": 1030,
+  "time_to_request_ms": 221,
+  "first_content_frame_ms": 1031,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

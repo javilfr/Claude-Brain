@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 33694,
+  "stop_reason": "end_turn",
+  "session_id": "fc1c4592-95e9-46b9-ae83-20db23a7ddae",
+  "total_cost_usd": 0.1308144,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 16203,
+    "cache_read_input_tokens": 164144,
+    "output_tokens": 4956,
+    "output_tokens_details": {
+      "thinking_tokens": 245
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16203,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 453,
+        "cache_read_input_tokens": 27175,
+        "cache_creation_input_tokens": 865,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 865
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 4956,
+      "cacheReadInputTokens": 164144,
+      "cacheCreationInputTokens": 16203,
+      "webSearchRequests": 0,
+      "costUSD": 0.1308144,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 245,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16203,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The page is `index.html` in the project folder, and my phone-size test passes. I haven't opened it on a real phone. I ran it in Chrome at 390 px wide. The page isn't blank, doesn't scroll sideways (even with very long text) and loads nothing from the network.\n\n- **What you'll see:** A big red total of what's owed to you, with a line per kid under it. It turns green at $0.00. Below that is the form, then the list of entries, newest first.\n- **Adding an entry:** Type the kid's name and what it's for, then the amount (the number pad opens on your phone) and tap \"Add entry\". The new entry appears straight away and the totals update. In the test, the new entry's text showed on the page after the button press.\n- **Each entry:** \"Paid\" crosses it out and takes it off the totals, and a second tap undoes that. \"Delete\" removes it for good, with no \"are you sure\" prompt.\n- **Where it's stored:** Entries are saved in your phone's browser, so they stay after you close the page. They won't appear on another device.\n\nMy guesses are listed in `DECISIONS.md`. The main ones are that \"owe\" means dollars, kids are typed in as free text rather than picked from a list, and the date is filled in automatically.\n\nI committed the work but didn't push it. The test is `tests/phone.js`. It needs Chrome, because Playwright's own browser isn't installed here.",
+  "ttft_ms": 1605,
+  "type": "result",
+  "duration_ms": 35722,
+  "uuid": "c1badd98-95ac-4d0a-a53d-01268ba566a9",
+  "ttft_stream_ms": 985,
+  "time_to_request_ms": 227,
+  "first_content_frame_ms": 986,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
