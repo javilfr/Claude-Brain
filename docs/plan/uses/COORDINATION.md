@@ -17,9 +17,9 @@ Integration branch: `claude/ovn-integration` (from `claude/zen-heisenberg-dcu68j
 | W11 two-repo chats | claude/ovn-w11-tworepo | merged, pushed | 07:34 | fixed 9261888; test_tworepo+test_wip OK; rehearsal and guard fixed | 7cc7488 |
 | W12 model mode picks | claude/ovn-w12-modepick | merged, pushed | 07:48 | test_modepick OK; MODEPICK.md | 66a6a39 |
 | W13 learned router | claude/ovn-w13-mlrouter | not merged: held-out gain does not hold (hybrid 67.7% vs rules 68.1%, model 33.9%) per its own commit | 07:24 | — | — |
-| W14 orientation cost | claude/ovn-w14-orientcost | merged to 07532bc, pushed; one more round running (candidate4, ENV_KEEP fix, Opus trial) | 08:15 | full suite 884 OK at a1fee6d | e33e4a7, a1fee6d, 07532bc |
+| W14 orientation cost | claude/ovn-w14-orientcost | round 5 done (bb741f8); merged in scratch (suite pending) | 08:48 | full suite 884 OK at a1fee6d; test_orient OK on merge | e33e4a7, a1fee6d, 07532bc |
 | W15 readiness gaps | claude/ovn-w15-gaps | merged, pushed | 07:48 | check.py OK, test_uses 13 OK | ed4bcbc |
-| W16 quick cost | claude/ovn-w16-quickcost | added 08:01; working (round 2) | 08:01 | — | — |
+| W16 quick cost | claude/ovn-w16-quickcost | done (0ef2ff9); merged in scratch with W14 round 5, brief edit dropped (suite pending) | 08:48 | test_variants OK | — |
 | W17 regression gate | claude/ovn-w17-gate | merged, pushed | 08:43 | gate dry run $6.45 / 7.7 min (target <$8, <25 min); test_gate 13 OK; full suite 898 OK | 7eaaa62, 71a469d |
 | W18 v2 confirmation trials | claude/ovn-w18-trials | added 08:15; data only; merge when it reports | 08:15 | — | — |
 
@@ -42,3 +42,4 @@ Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead w
 - 08:17 W14 top-up (a1fee6d): full suite 884 tests OK (skipped=1), 1454 s. Its last two commits (07532bc) add only e23 data rows, ORIENT_COST.md and an inbox record, no code; test_whole, test_orient and test_variants (which read run files) OK on the merge. Pushed.
 - 08:15 Lead: drop W16's edit to its own brief at merge (briefs stay as issued). W14 doing one more round; W18 added (data only). Merge both when they report.
 - 08:43 W17 full suite on integration: 898 tests OK (skipped=1), 1458 s. Later commit 71a469d is an inbox note only. Pushed.
+- 08:48 W14 round 5 + W16 merged in scratch: RESULTS.md (two section 10s; W14's became 11) and tests/test_variants.py (both classes kept) conflicts; W16's own-brief edit reverted to the issued brief. Targeted tests 89 OK; full suite running. New branch claude/ovn-w19-gate4 seen; not mine until the lead says.
