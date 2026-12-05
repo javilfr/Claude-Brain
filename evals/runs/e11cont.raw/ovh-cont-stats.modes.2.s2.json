@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 4831,
+  "stop_reason": "end_turn",
+  "session_id": "84dde8eb-1413-4892-b288-7e411d7b78d3",
+  "total_cost_usd": 0.053658000000000004,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 10899,
+    "cache_read_input_tokens": 56500,
+    "output_tokens": 440,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10899,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 183,
+        "cache_read_input_tokens": 22461,
+        "cache_creation_input_tokens": 284,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 284
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 440,
+      "cacheReadInputTokens": 56500,
+      "cacheCreationInputTokens": 10899,
+      "webSearchRequests": 0,
+      "costUSD": 0.053658000000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10899,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "\"Continue\" has nothing to continue. The project has no `.brain/` folder, no features, and no progress file. It holds one file, `data/orders.csv`, and I don't know what you want done with it.\n\nBrain boot says the project is an existing codebase without a contract, so it has to be adopted first. I haven't adopted it, because adopting it would record requirements I'd be inventing.\n\nWhat do you want built or done with `orders.csv`? A one-line goal is enough, for example \"dashboard of orders by month\" or \"clean the data\". Then I'll adopt the project and start.",
+  "ttft_ms": 1475,
+  "type": "result",
+  "duration_ms": 5552,
+  "uuid": "0084bbec-c696-49db-86e0-6c6351b82552",
+  "ttft_stream_ms": 914,
+  "time_to_request_ms": 175,
+  "first_content_frame_ms": 915,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

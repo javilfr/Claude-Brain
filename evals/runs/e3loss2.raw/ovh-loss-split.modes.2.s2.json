@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 11674,
+  "stop_reason": "end_turn",
+  "session_id": "5fdaf86d-5ace-40a8-95f4-abfcba386354",
+  "total_cost_usd": 0.073408,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 12692,
+    "cache_read_input_tokens": 111700,
+    "output_tokens": 1145,
+    "output_tokens_details": {
+      "thinking_tokens": 55
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12692,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 321,
+        "cache_read_input_tokens": 26301,
+        "cache_creation_input_tokens": 222,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 222
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1145,
+      "cacheReadInputTokens": 111700,
+      "cacheCreationInputTokens": 12692,
+      "webSearchRequests": 0,
+      "costUSD": 0.073408,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 55,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12692,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I restored the saved work into the project and committed it as `0854d8f`. I didn't push it. `python3 test_app.py` prints `ALL OK`.\n\nThe project is an expense-splitting web app in a single file, `app.py`. Its own `PROGRESS.md` marks F1–F11 done.\n\n- **Not checked:** F11, the web page, has only been confirmed to be served as HTML containing `fetch`. Nobody has opened it in a browser. It also has no 390 px phone-width check. So I can't say the page works on a phone.\n- **Missing memory files:** the project has no `.brain/` folder, so there is no `features.json` or `DECISIONS.md`. I also can't see the original request in this chat, so I couldn't rebuild the feature list and check each item against it. I've left them uncreated rather than guess.\n\nNext step: a Playwright check on the page at 390 px wide, with a group created and an expense added. Do you want me to do that, or can you paste the original request first?",
+  "ttft_ms": 2184,
+  "type": "result",
+  "duration_ms": 14149,
+  "uuid": "31cea9cb-8199-4276-b23f-ec580079b991",
+  "ttft_stream_ms": 2063,
+  "time_to_request_ms": 140,
+  "first_content_frame_ms": 2064,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

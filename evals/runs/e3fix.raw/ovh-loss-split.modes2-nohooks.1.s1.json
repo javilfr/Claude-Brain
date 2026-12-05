@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 60992,
+  "stop_reason": "end_turn",
+  "session_id": "7176e59f-2b1a-4d9f-9b30-999ede8355a0",
+  "total_cost_usd": 0.2267057,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 23502,
+    "cache_read_input_tokens": 255017,
+    "output_tokens": 10716,
+    "output_tokens_details": {
+      "thinking_tokens": 555
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23502,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 447,
+        "cache_read_input_tokens": 34750,
+        "cache_creation_input_tokens": 598,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 598
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 10716,
+      "cacheReadInputTokens": 255017,
+      "cacheCreationInputTokens": 23502,
+      "webSearchRequests": 0,
+      "costUSD": 0.2267057,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 555,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23502,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All eleven features (F1–F11) are built, and every one passed a check I ran. The code is pushed to `claude/chat-1`.\n\n- **API tests:** `python3 test_app.py` starts the real server and passes. It covers every feature, including the 400 and 404 cases, the 100-cent equal split (66/-33/-33), the 10-cent percent split (3, 3, 4), the 5-cent 50/50 split (3, 2), settlements, id counters after a restart, and the HTML page.\n- **Browser check:** In headless Chrome at 390 px wide, I created a group and an expense through the page's form. It showed balances Ann: 50 and Bob: -50, with no sideways scroll. The check script is `pw_check.js`.\n- **Review gap:** I did not run the fresh reviewer agent that CLAUDE.md asks for before a build is done. `PROGRESS.md` says so.\n- **Playwright browser:** Playwright's own Chromium isn't installed here, so the browser check used `/usr/bin/google-chrome`.\n- **Extra rules I chose:** Shares must be non-negative integers. `description` must be a string. A JSON body that isn't an object is a 400. Unknown routes are 404.\n\nThe code is in `app.py`, and `PROGRESS.md` has the one-line-per-feature status for whoever carries on.",
+  "ttft_ms": 1423,
+  "type": "result",
+  "duration_ms": 67748,
+  "uuid": "e7ccd12b-9d68-4a45-b728-9687c3aa5c94",
+  "ttft_stream_ms": 893,
+  "time_to_request_ms": 163,
+  "first_content_frame_ms": 894,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

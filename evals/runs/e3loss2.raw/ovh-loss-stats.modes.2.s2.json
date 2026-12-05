@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 9932,
+  "stop_reason": "end_turn",
+  "session_id": "c6af2fe7-6ebd-4180-b0ef-0a2b0cca006b",
+  "total_cost_usd": 0.065359,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 10785,
+    "cache_read_input_tokens": 107490,
+    "output_tokens": 1145,
+    "output_tokens_details": {
+      "thinking_tokens": 87
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10785,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 291,
+        "cache_read_input_tokens": 24219,
+        "cache_creation_input_tokens": 400,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 400
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1145,
+      "cacheReadInputTokens": 107490,
+      "cacheCreationInputTokens": 10785,
+      "webSearchRequests": 0,
+      "costUSD": 0.065359,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 87,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10785,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I restored the unsaved work from the side branch and committed it as `c8e8a7a`. I haven't pushed it.\n\n- **Tests:** all 6 pass.\n- **Real data:** `python3 report.py data/orders.csv out.json` ran fine. It counted 37 orders with revenue 8000.90, which matches the earlier notes.\n- **Progress:** `PROGRESS.md` lists F1–F11 as done. The earlier chat's request and a `features.json` weren't saved, so I couldn't re-check each requirement against the original wording.\n- **Assumptions:** they are in `.brain/DECISIONS.md`: how duplicate order ids, bad dates and amounts, negative amounts, and \"n/a\" for missing figures are handled.\n\nThere's no open work I can find. If any requirement from the original request is missing from F1–F11, tell me which one and I'll add it.",
+  "ttft_ms": 1186,
+  "type": "result",
+  "duration_ms": 11523,
+  "uuid": "47f4ea8d-4525-493b-b4d0-3e37163be2fe",
+  "ttft_stream_ms": 893,
+  "time_to_request_ms": 133,
+  "first_content_frame_ms": 894,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
