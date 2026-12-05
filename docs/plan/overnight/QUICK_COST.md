@@ -52,3 +52,30 @@ candidate2q's `CLAUDE.md` now carries W12's sizes, the quick/advise/explore spli
 | candidate2q + W12 changes | 66.1% | 74.1% | 53.4% |
 
 Size improved (+6 pts; quick 72→100, advise 33→80, explore 36→91, finance 44→72), but mode accuracy fell 17 pts because the terse list lost the "When" cues the table had: project 100→0 (all picked build: "fits in one chat" with no positive cue for project), advise 100→13 (→quick: "any question answerable in a few lines" swallows it), finance 80→36 (→advise/data), research 83→42, create 78→33. The e25quickq cost trial above ran on the earlier candidate2q text, before these changes. Fix to try next: restore one short "When" cue each for project ("long work over many chats"), research ("Go deep", compare, sources), finance (markets, funds, tax), create (names, icons, palettes), and make quick exclude decisions with money or risk.
+
+## candidate2r (lead's round 3): candidate2's table + Size column + short skills/agents + turn cuts
+
+`CLAUDE.md` 476 words; first-call probe 20,590 tokens (+1,637 vs plain; candidate2 +2,357).
+
+modepick held-out (251 kinds, $1.47; cache `evals/uses/modepick_cache.candidate2r.jsonl`):
+
+| System prompt | mode | size | both |
+|---|---:|---:|---:|
+| candidate2 | 83.3% | 68.1% | 57.4% |
+| candidate2q + W12 list | 66.1% | 74.1% | 53.4% |
+| candidate2r | 80.1% | 77.3% | 63.7% |
+
+Mode target (≥ 83%) missed by 3 pts; size target (≥ 74%) met; "both" is the best so far. Weak: advise 27% (still →quick), explore 36%, operate 53%, project size 30%.
+
+e25bquickr cost trial (11 tasks × 2 trials, Sonnet, `--cloud --save-raw`; rows `evals/runs/e25bquickr.jsonl`):
+
+| Arm | Group | Trials | Passed | Cost/chat | Mean turns |
+|---|---|---:|---:|---:|---:|
+| plain | quick | 12 | 12 | $0.0376 | 2.7 |
+| plain | owner-fit | 10 | 8 | $0.0797 | 4.3 |
+| plain | all 11 | 22 | 20 | $0.0567 | 3.4 |
+| candidate2r | quick | 12 | 12 | $0.0515 | 3.8 |
+| candidate2r | owner-fit | 10 | 9 | $0.1003 | 6.2 |
+| candidate2r | all 11 | 22 | 21 | $0.0737 | 4.9 |
+
+Cost target (≤ plain + $0.008) missed: + $0.017 per chat. Pass 21/22 vs plain 20/22. The turn cuts did not cut turns (quick 3.8 vs plain 2.7, owner-fit 6.2 vs 4.3), so the extra turns come from something the prose does not control — likely candidates: the UserPromptSubmit hook's output, the brain folder as working directory with the project as `--add-dir` (orientation reads to find the project), and git push attempts in the cloud text. Next: read the raw transcripts for the first extra tool call per chat.
