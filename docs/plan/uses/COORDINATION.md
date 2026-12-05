@@ -21,7 +21,7 @@ Integration branch: `claude/ovn-integration` (from `claude/zen-heisenberg-dcu68j
 | W15 readiness gaps | claude/ovn-w15-gaps | merged, pushed | 07:48 | check.py OK, test_uses 13 OK | ed4bcbc |
 | W16 quick cost | claude/ovn-w16-quickcost | merged, pushed (brief edit dropped) | 09:13 | test_variants OK; full suite 942 OK | 0ef2ff9 |
 | W17 regression gate | claude/ovn-w17-gate | merged, pushed | 08:43 | gate dry run $6.45 / 7.7 min (target <$8, <25 min); test_gate 13 OK; full suite 898 OK | 7eaaa62, 71a469d |
-| W18 v2 confirmation trials | claude/ovn-w18-trials | added 08:15; data only; merge when it reports | 08:15 | — | — |
+| W18 v2 confirmation trials | claude/ovn-w18-trials | merged, pushed | 09:29 | V2_CONFIRM.md present; 269 run files parse; full suite 945 OK | 3bbde9e |
 | W19 gate on candidate4 | claude/ovn-w19-gate4 | merged, pushed | 09:27 | 58 run rows parse; no grader change; test_gate+test_variants 49 OK; full suite 944 OK | 710e8d0 |
 
 ## Log
@@ -48,3 +48,4 @@ Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead w
 - 09:00 W19 acceptance green; merged in scratch on top of W14+W16 (RESULTS.md blank-line conflict, took the lead's text). Full suite running. Verdict (W19): candidate4 lost owner-fit through a secret leak in save_request.py.
 - 09:13 W14 round 5 + W16 full suite: 942 tests OK (skipped=1), 1465 s. Pushed.
 - 09:27 +W19 full suite: 944 tests OK (skipped=1), 1468 s. Pushed. Final chain (W18 + e3d2d84 + lead M1 ae03497) suite running.
+- 09:29 +W18 + lead branch (incl. e3d2d84 secret-hook fix) full suite: 945 tests OK (skipped=1), 1474 s. Pushed. Lead's M1 (ae03497) on top: suite running.
