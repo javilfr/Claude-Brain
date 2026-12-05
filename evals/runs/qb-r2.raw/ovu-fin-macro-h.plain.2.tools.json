@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd data && ls -la && head -50 *",
+    "result_chars": 2170
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd data 2>/dev/null; tail -30 cpi.csv; tail -30 unemployment.csv; wc -l *; ls ..; cat ../*.md 2>/dev/null | head -50",
+    "result_chars": 851
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-fin-macro-h-plain-a5wd8ran/project && python3 -I -c \"\nimport csv\nc=dict((r['month'],float(r['index'])) for r in csv.DictReader(open('da…",
+    "result_chars": 442
+  },
+  {
+    "n": 4,
+    "tool": "Write",
+    "input": "/tmp/bw-qb-r2/bw-ovu-fin-macro-h-plain-a5wd8ran/project/MEMO.md",
+    "result_chars": 159
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "sed -i 's/Not seasonally adjusted, as far as the files say. No units or country given./The files do not say what country this is or whether the series are seas…",
+    "result_chars": 209
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "sed -i 's/so the 3-month annualised rate overstates the signal/so the 3-month annualised rate may overstate the trend/' MEMO.md && git commit -qam \"Soften seas…",
+    "result_chars": 168
+  }
+]

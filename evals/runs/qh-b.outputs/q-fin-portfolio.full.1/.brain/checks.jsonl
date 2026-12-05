@@ -1,1 +1,0 @@
-{"at": "2026-12-05T21:55:44Z", "command": "sh -c 'python3 -m unittest -q test_review && python3 review.py cartera.csv lotes.csv 3000 >/dev/null'", "commit": "d49028c90bb3a8b5c2bdae1bed68009e4f10a23f", "dirty": false, "exit": 0, "id": "smoke", "seconds": 0.1, "summary": "| OK"}

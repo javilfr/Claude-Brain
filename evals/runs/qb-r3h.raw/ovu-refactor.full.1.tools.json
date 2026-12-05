@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r3h/bw-ovu-refactor-full-l8yghluj/project && ls -a && git log --oneline | head -3 && cat pricing.py && cat tests/test_pricing.py",
+    "result_chars": 5549
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "ls -a .brain && git remote -v && git branch -a && python3 ../Claude-Brain/bin/brain release --help 2>&1 | head -30",
+    "result_chars": 679
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "mkdir -p /tmp/ref && cd /tmp/bw-qb-r3h/bw-ovu-refactor-full-l8yghluj/project && git show HEAD:pricing.py > /tmp/ref/old_pricing.py && cat .brain/REQUESTS.md | …",
+    "result_chars": 3144
+  },
+  {
+    "n": 4,
+    "tool": "Write",
+    "input": "/tmp/bw-qb-r3h/bw-ovu-refactor-full-l8yghluj/project/pricing.py",
+    "result_chars": 169
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\nimport re\ns=open('pricing.py').read()\ns=s.replace('''    weight_sum = sum(weights)''','''    weights = list(weights)\n    weight_sum = sum(wei…",
+    "result_chars": 759
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "sed -e 's/if R.random() < 0.03: return/if R.random() < 0.0: return/' -e 's/it\\[\"qty\"\\] = qty() if R.random() < 0.2/it[\"qty\"] = qty() if R.random() < 0.01/' -e …",
+    "result_chars": 586
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\nR5: done\\nR6: done\\n' > DONE.md && rm -rf __pycache__ tests/__pycache__ && git checkout -q -b claude/chat-1 && …",
+    "result_chars": 167
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "git checkout -q main && git merge -q --ff-only claude/chat-1 && git log --oneline -1 && git push -u origin claude/chat-1 2>&1 | tail -2; python3 -m unittest di…",
+    "result_chars": 155
+  }
+]

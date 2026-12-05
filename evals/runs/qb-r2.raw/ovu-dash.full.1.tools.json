@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-dash-full-2vwtguks/project && ls -la && head -5 sales.csv && wc -l sales.csv && git status 2>&1 | head -3; which chromium chromium-brow…",
+    "result_chars": 755
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-dash-full-2vwtguks/project && ls .brain; cat .brain/* 2>/dev/null | head -40; grep -c '\"' sales.csv; grep '\"' sales.csv | head; file sa…",
+    "result_chars": 3390
+  },
+  {
+    "n": 3,
+    "tool": "Write",
+    "input": "/tmp/bw-qb-r2/bw-ovu-dash-full-2vwtguks/project/index.html",
+    "result_chars": 154
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "mkdir -p /tmp/dashtest && cd /tmp/dashtest && cat > ref.py <<'EOF'\nimport csv,sys,json\nfrom decimal import Decimal, ROUND_HALF_UP\nrows=list(csv.DictReader(open…",
+    "result_chars": 1055
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "mkdir -p /tmp/dashtest/tie && cd /tmp/dashtest/tie && cp /tmp/bw-qb-r2/bw-ovu-dash-full-2vwtguks/project/index.html . && printf 'date,region,product,units,unit…",
+    "result_chars": 505
+  },
+  {
+    "n": 6,
+    "tool": "Read",
+    "input": "/tmp/dashtest/shot.png",
+    "result_chars": 151288
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-dash-full-2vwtguks/project && printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\nR5: done\\nR6: done\\nR7: done\\nR8: done\\n' > DONE.md && gi…",
+    "result_chars": 143
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "git remote -v; git checkout -q main && git merge -q --ff-only claude/chat-1 && git log --oneline -2 && git status --short",
+    "result_chars": 105
+  }
+]

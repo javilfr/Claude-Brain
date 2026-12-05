@@ -1,1 +1,0 @@
-- 2026-12-05: Juego Esquiva hecho (index.html) con prueba Playwright verde.

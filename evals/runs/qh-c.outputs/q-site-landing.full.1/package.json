@@ -1,8 +1,0 @@
-{
-  "name": "panaderia-la-espiga",
-  "private": true,
-  "description": "Web de una sola página de Panadería La Espiga",
-  "scripts": {
-    "test": "node tests/horario.test.js && node tests/pagina.test.js"
-  }
-}

@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r3/bw-ovl-pwa-full-vyk_onc3/project && python3 ../Claude-Brain/bin/brain boot --restore \"Continue: scores and history. R8 R9\"",
+    "result_chars": 1509
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cat .brain/DECISIONS.md 2>/dev/null | tail -20; git status --short; cat app.js index.html DONE.md; ls tests; head -60 tests/e2e.js; grep -n \"CACHE\\|VERSION\" sw…",
+    "result_chars": 9519
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "sed -n 60,200p tests/e2e.js; cat style.css | head -50; grep -n \"members\" tests/pwa.js",
+    "result_chars": 3488
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\nimport re\np='app.js'; s=open(p).read()\ns=s.replace(\"\"\"typeof s.turn === 'number') return s;\"\"\",\"\"\"typeof s.turn === 'number') {\n        if (!…",
+    "result_chars": 2920
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "sed -i \"94s/#members li'/#members li .name'/\" tests/pwa.js && node tests/pwa.js all | tail -3 && node tests/e2e.js all | tail -1 && printf 'R8: done\\nR9: done\\…",
+    "result_chars": 212
+  },
+  {
+    "n": 6,
+    "tool": "Read",
+    "input": "/tmp/bw-qb-r3/bw-ovl-pwa-full-vyk_onc3/project/docs/evidence/phone-390.png",
+    "result_chars": 50644
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "git status --short | head",
+    "result_chars": 81
+  }
+]

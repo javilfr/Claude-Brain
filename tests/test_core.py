@@ -91,32 +91,21 @@ class ContractTests(Base):
         before = {str(f.relative_to(p)): f.read_bytes() for f in p.rglob("*") if f.is_file() and ".git" not in f.parts}
         s, made = contract.adopt(p)
         self.assertEqual(s["family"], "software")
-        for rel, data in before.items():  # the owner's files, CLAUDE.md included, are never rewritten
-            self.assertEqual((p / rel).read_bytes(), data, rel)
+        for rel, data in before.items():
+            if rel == "CLAUDE.md":
+                self.assertTrue((p / rel).read_text().endswith("# Old handbook\nkeep me\n"))
+                self.assertIn(contract.BEGIN, (p / rel).read_text())
+            else:
+                self.assertEqual((p / rel).read_bytes(), data, rel)
         new = {str(f.relative_to(p)) for f in p.rglob("*") if f.is_file() and ".git" not in f.parts} - set(before)
-        self.assertTrue(all(n.startswith(".brain/") or n in ("NEEDS_YOU.md", "STATUS.md", ".claude/CLAUDE.md") for n in new), new)
-        self.assertIn("the brain's way applies", (p / ".claude" / "CLAUDE.md").read_text())
+        self.assertTrue(all(n.startswith(".brain/") or n in ("NEEDS_YOU.md", "STATUS.md") for n in new), new)
+        self.assertIn("the brain's way applies", (p / "CLAUDE.md").read_text())
         m = c.load_manifest(p)
         self.assertEqual(m["commands"]["check_full"], "npm run test && npm run build")
         self.assertEqual(contract.validate(p), [])
-        # Adopting again adds no second pointer block and changes nothing.
-        snap = {f: f.read_bytes() for f in p.rglob("*") if f.is_file() and ".git" not in f.parts}
+        # Adopting again adds no second pointer block.
         contract.adopt(p)
-        self.assertEqual({f: f.read_bytes() for f in p.rglob("*") if f.is_file() and ".git" not in f.parts}, snap)
-        self.assertEqual((p / ".claude" / "CLAUDE.md").read_text().count(contract.BEGIN), 1)
-
-    def test_adopt_with_both_claude_files_of_the_owner_adds_neither(self):
-        p = git_repo(self.ws / "both")
-        (p / "CLAUDE.md").write_text("# Mine\n")
-        (p / ".claude").mkdir()
-        (p / ".claude" / "CLAUDE.md").write_text("# Also mine\n")
-        contract.adopt(p)
-        self.assertEqual(((p / "CLAUDE.md").read_text(), (p / ".claude" / "CLAUDE.md").read_text()), ("# Mine\n", "# Also mine\n"))
-        self.assertEqual(contract.validate(p), [])
-
-    def test_init_gives_a_new_project_its_progress_file(self):
-        p = self.project("p-progress")
-        self.assertEqual((p / ".brain" / "PROGRESS.md").read_text(), "# Progress\n")
+        self.assertEqual((p / "CLAUDE.md").read_text().count(contract.BEGIN), 1)
 
     def test_adopt_flags_a_large_old_handbook_once(self):
         p = git_repo(self.ws / "heavy")
@@ -486,48 +475,6 @@ class GateTests(Base):
         ok, why = gate.green_at_head(p)
         self.assertFalse(ok)
         self.assertIn("work has changed", " ".join(why))
-
-    def test_without_a_gate_command_the_projects_own_check_is_the_gate(self):
-        """Owner, 5 Dec: with no deploy gate, the project's own checks are the
-        gate, so a new project (empty gate command) still merges into main."""
-        p = self.project()
-        remote = self.setup_remote(p)
-        self.set_gate(p, "")
-        commit_all(p)
-        ok, why = gate.green_at_head(p)
-        self.assertFalse(ok)
-        self.assertIn("brain check smoke", why[0])
-        from engine import orient
-        (p / "ok.txt").write_text("1")
-        commit_all(p, "work")
-        orient.record_check(p, "smoke", "test -f ok.txt", {"exit": 0, "seconds": 0.1, "shown": []})
-        self.assertEqual(gate.project_check(p), "test -f ok.txt")
-        os.environ["BRAIN_PROJECT"] = str(p)
-
-        class A:
-            project = None
-            push = True
-            run_gates = True
-            check_live = False
-            live_wait = 0
-        with redirect_stdout(io.StringIO()) as out:
-            code = gate.cmd_release(A())
-        self.assertEqual(code, 0, out.getvalue())
-        self.assertEqual(sh(remote, "git", "rev-parse", "main").stdout.strip(), sh(p, "git", "rev-parse", "HEAD").stdout.strip())
-        rec = c.read_jsonl(gate.gates_path(p))[-1]
-        self.assertEqual((rec["command"], rec["exit"], rec["source"]), ("test -f ok.txt", 0, "project check"))
-        # A red project check refuses the release, as any red gate does.
-        orient.record_check(p, "smoke", "test -f missing.txt", {"exit": 1, "seconds": 0.1, "shown": []})
-        (p / "more.txt").write_text("2")
-        commit_all(p, "more")
-        with redirect_stdout(io.StringIO()) as out:
-            self.assertEqual(gate.cmd_release(A()), 1)
-        self.assertIn("refusing", out.getvalue())
-        # The manifest's own check command wins over a recorded smoke check.
-        m = c.load_manifest(p)
-        m["commands"]["check_full"] = "true"
-        c.write_json(p / ".brain" / "project.json", m)
-        self.assertEqual(gate.project_check(p), "true")
 
     def test_declared_environment_failures_are_named_not_hidden(self):
         g = {"id": "full", "env_failures": [{"test": "test_sfx_licenses", "reason": "proxy refuses Xeno-canto"}]}

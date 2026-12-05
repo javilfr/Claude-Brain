@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r1/bw-ovu-refactor-full-zf0n7ke6/project && git status --short && git log --oneline | head -3 && ls -a && cat pricing.py && cat tests/test_pricin…",
+    "result_chars": 5560
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "python3 --version && python3 -c \"\ntry: ([1],'a') in {}\nexcept Exception as e: print(repr(e))\ntry: hash(('a',[1]))\nexcept Exception as e: print(repr(e))\ntry: {}…",
+    "result_chars": 142
+  },
+  {
+    "n": 3,
+    "tool": "Write",
+    "input": "/tmp/bw-qb-r1/bw-ovu-refactor-full-zf0n7ke6/project/pricing.py",
+    "result_chars": 168
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "mkdir -p /tmp/fz && cat > /tmp/fz/fuzz.py <<'EOF'\nimport sys, random, copy, importlib.util\ndef load(name, path):\n    s = importlib.util.spec_from_file_location…",
+    "result_chars": 142
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "sed -e 's/^def val(kind):/def val(kind):\\n    if R.random() < 0.95:\\n        return {\"qty\": R.choice([1,2,9,10,11,49,50,51,R.randint(1,120),True]), \"unit\": R.c…",
+    "result_chars": 529
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\nR5: done\\nR6: done\\n' > DONE.md && cat >> .brain/DECISIONS.md <<'EOF'\n- 2026-12-05 pricing refactor: the FLAT50…",
+    "result_chars": 64
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "git remote -v; git branch --show-current; git log --oneline | head -3",
+    "result_chars": 105
+  }
+]
