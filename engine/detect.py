@@ -241,7 +241,10 @@ def session_start_lines(root: Path, project: Path | None) -> list[str]:
             pass
     if project is not None:
         try:  # work an earlier session saved but never committed or released
-            from .state import wip_snapshots
+            from .state import wip_snapshots, chat_branches
+            for b in chat_branches(project):
+                out.append(c.clip(f"work from an earlier chat on branch {b}; see it with `git log --oneline HEAD..{b.split(' ')[0]}`, "
+                                  f"bring it in with `git merge {b.split(' ')[0]}`", 300))
             snaps = wip_snapshots(project)
             if snaps:
                 out.append(c.clip("unsaved work from an earlier session: " + ", ".join(snaps)

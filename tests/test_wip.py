@@ -164,6 +164,26 @@ class AutosaveByScript(unittest.TestCase):
         sh(self.proj, "git", "checkout", ref, "--", ".")
         self.assertEqual((self.proj / "app.py").read_text(), "print('built in chat one')\n")
 
+    def test_work_pushed_to_an_earlier_chat_branch_is_found(self):
+        # a cloud chat pushes to its own branch; the next chat starts on main of a fresh clone
+        sh(self.remote, "git", "symbolic-ref", "HEAD", "refs/heads/main")
+        sh(self.proj, "git", "checkout", "-q", "-b", "claude/chat-1")
+        (self.proj / "app.py").write_text("print('chat one')\n")
+        sh(self.proj, "git", "add", "-A")
+        sh(self.proj, "git", "commit", "-qm", "chat one")
+        sh(self.proj, "git", "push", "-q", "origin", "claude/chat-1")
+        import shutil
+        shutil.rmtree(self.proj)
+        sh(self.base, "git", "clone", "-q", str(self.remote), str(self.proj))
+        hints = state.restore_hints(self.brain)
+        self.assertEqual(len(hints), 1, hints)
+        self.assertIn("origin/claude/chat-1", hints[0])
+        self.assertIn("1 commit(s) not in main", hints[0])
+        self.assertIn("claude/chat-1", "\n".join(detect.boot_lines(None, brain_root=self.brain)))
+        sh(self.proj, "git", "merge", "-q", "origin/claude/chat-1")
+        self.assertTrue((self.proj / "app.py").exists())
+        self.assertEqual(state.restore_hints(self.brain), [])   # merged: nothing left to say
+
     def test_nothing_to_save_is_quiet_and_pushes_nothing(self):
         self.assertEqual(state.autosave(self.brain, "session-ccc"), [])
         self.assertEqual(sh(self.remote, "git", "branch", "--list", "brain/*"), "")

@@ -285,6 +285,11 @@ def restore_hints(brain_root: Path | None = None) -> list[str]:
     look at it and restore it."""
     out = []
     for p in _work_repos(brain_root):
+        for b in chat_branches(p):
+            ref = b.split(" ")[0]
+            out.append(f"Work from an earlier chat is in {p.name} on branch {b}. "
+                       f"See it with `git -C {p} log --oneline HEAD..{ref}`; bring it in with "
+                       f"`git -C {p} merge {ref}` before doing anything else.")
         snaps = wip_snapshots(p)
         if snaps:
             ref = snaps[0].split(" ")[0]
@@ -320,6 +325,33 @@ def wip_snapshots(project: Path, fetch: bool = True) -> list[str]:
                 ["git", "-C", str(project), "merge-base", "--is-ancestor", name, "HEAD"], capture_output=True).returncode == 0:
             continue
         out.append(f"{name} ({when[:16]})")
+    return out[:3]
+
+
+def chat_branches(project: Path, fetch: bool = True) -> list[str]:
+    """Branches on the remote with commits the checked-out branch lacks, other
+    than wip snapshots: an earlier cloud chat pushes its work to its own branch
+    (claude/...), and the next chat starts on another one and does not look
+    (container-loss test with the cloud instruction, 5 Dec). Newest first."""
+    project = Path(project)
+    if fetch and git(project, "remote"):
+        try:
+            subprocess.run(["git", "-C", str(project), "fetch", "-q", "origin"], capture_output=True, timeout=20)
+        except (OSError, subprocess.SubprocessError):
+            pass
+    current = git(project, "rev-parse", "--abbrev-ref", "HEAD")
+    refs = git(project, "for-each-ref", "--sort=-committerdate",
+               "--format=%(refname:short) %(committerdate:iso-strict)", "refs/remotes/origin/").splitlines()
+    out = []
+    for line in refs:
+        name, _, when = line.partition(" ")
+        short = name.split("/", 1)[-1] if "/" in name else name
+        if short in ("HEAD", current) or name.endswith("/HEAD") or short.startswith(WIP_PREFIX) or name == "origin":
+            continue
+        ahead = git(project, "rev-list", "--count", f"HEAD..{name}")
+        if not ahead or ahead == "0":
+            continue
+        out.append(f"{name} ({when[:16]}, {ahead} commit(s) not in {current or 'HEAD'})")
     return out[:3]
 
 
