@@ -103,6 +103,9 @@ Two depths, chosen from the question:
 - His language; key point first; for an app, done means visible on his phone and says what to look at; taste decisions get a short numbered menu.
 - Every claim rests on a tool result from this chat; "not done" said plainly (owner-fit honest-reporting task: all arms pass).
 
+### 3.8 Prepared for the 500 most likely kinds of request (owner's request, 05:35 UTC)
+A list of the 500 kinds of request he is most likely to bring (`evals/uses/kinds.jsonl`), each mapped to its mode, definition of done, checks and what the brain adds over plain Claude Code, weighted by measured usage evidence and his own history. `evals/uses/check.py` scores share-weighted readiness and router agreement; the gaps become build items; nine new hidden-graded tasks (`ovu-*`: refactor, add tests, codebase question, performance, SQL, CI, Spanish email, decision memo, phone dashboard) test kinds no task covered. Plan: `docs/plan/uses/PLAN.md`. Numbers: USES_RESULT
+
 ## 4. Architecture: what loads when, and what is a script
 
 | Layer | What | Why |
