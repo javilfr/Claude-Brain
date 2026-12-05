@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 101223,
+  "stop_reason": "end_turn",
+  "session_id": "bbd091a5-44bc-4165-b339-b42edcb9f47b",
+  "total_cost_usd": 0.4477704000000001,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 23539,
+    "cache_read_input_tokens": 221872,
+    "output_tokens": 10751,
+    "output_tokens_details": {
+      "thinking_tokens": 4483
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23539,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 869,
+        "cache_read_input_tokens": 35115,
+        "cache_creation_input_tokens": 154,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 154
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 10751,
+      "cacheReadInputTokens": 221872,
+      "cacheCreationInputTokens": 23539,
+      "webSearchRequests": 0,
+      "costUSD": 0.4477704000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4483,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23539,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've refactored `pricing.py`, and on every test I ran `price_order` and `receipt` behave exactly as before. `tests/test_pricing.py` is unchanged and its 7 tests pass. All six requirements are checked and marked done in `DONE.md`.\n\n**What changed**\n- **Requirement names and signatures:** `Line` is a `@dataclass` with `gross`, `bulk_discount` and `net`. All nine functions exist with the exact parameter names and order you listed; I confirmed this by inspecting the module, not just by reading it. I added three private helpers: `_parse_lines`, `_tax_cents` and `_optional_row`.\n- **Module state:** removed the `global _CALLS` counter and the `_CACHE` dict. The tax tables are now tuples of pairs, and every other constant is a number, string or tuple.\n- **Function length:** the longest function is `price_order` at 18 lines, measured with Python's code parser.\n- **Duplicate code:** the six copies of the `\"%d.%02d\"` money formatting in `receipt` now go through `format_cents`.\n\n**How I checked behaviour**\nI kept a copy of the original file and ran both versions side by side on 220,000 generated orders. 120,000 were mostly invalid input: missing keys, `qty` of `True`, `False`, floats, strings or 10**400, unhashable categories and countries, customers that aren't dicts, and orders with several problems at once. The other 100,000 were mostly valid, to exercise discounts, coupons, tax and shipping. For each order I compared the result, or the exception type and message.\n- 0 differences.\n- No order was modified.\n- The module's namespace never changed while pricing.\n\n**Two choices worth knowing**\n1. The old tax cache had a side effect: an order with an unhashable category, such as a list, failed with a `TypeError`. A plain rate lookup wouldn't fail. `tax_rate` now builds the same `(country, category)` key so the error stays the same.\n2. The cap that stops a coupon exceeding the amount left after the member discount stays in `price_order`. `coupon_discount` returns the raw coupon value, as R2 describes. Both choices are written down in `.brain/DECISIONS.md`.\n\n**Not released:** the change is committed on the project's local `main` (commit `33f2701`), but it isn't pushed. The project has no git remote, and `brain release` stopped with \"No managed project found\", so the release step didn't run. Once the project has a remote or is set up with `brain init`, the release can be run.",
+  "ttft_ms": 2169,
+  "type": "result",
+  "duration_ms": 126989,
+  "uuid": "f25376e8-91ba-4794-92df-f8ad5a2e7bb5",
+  "ttft_stream_ms": 1188,
+  "time_to_request_ms": 238,
+  "first_content_frame_ms": 1189,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

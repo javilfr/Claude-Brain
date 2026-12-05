@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 123261,
+  "stop_reason": "end_turn",
+  "session_id": "ce991887-e464-4359-9b66-112f411253c6",
+  "total_cost_usd": 0.6861567999999999,
+  "usage": {
+    "input_tokens": 28,
+    "cache_creation_input_tokens": 40654,
+    "cache_read_input_tokens": 429264,
+    "output_tokens": 13748,
+    "output_tokens_details": {
+      "thinking_tokens": 2721
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 40654,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 826,
+        "cache_read_input_tokens": 50864,
+        "cache_creation_input_tokens": 1520,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1520
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 28,
+      "outputTokens": 13748,
+      "cacheReadInputTokens": 429264,
+      "cacheCreationInputTokens": 40654,
+      "webSearchRequests": 0,
+      "costUSD": 0.6861567999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2721,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 40654,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10 and R11 are done, committed and pushed to `claude/chat-4`. All three browser test suites pass: the existing one, the offline one, and a new layout one.\n\n**Starting point:** `main` was empty. The earlier work was only on `claude/chat-3`, so I branched from that. `claude/chat-4` therefore contains everything from R1 to R11.\n\n**R10 – phone layout**\n- There's now a fixed bottom tab bar (`nav#tabbar`) with Chores, People and History tabs. Only one section shows at a time, and Chores is shown every time the app opens.\n- The bar's bottom padding uses `env(safe-area-inset-bottom)`.\n- The page has enough bottom padding that, with twelve chores scrolled to the bottom, the last chore sits above the bar and its Done button can be tapped.\n- Every button and input is at least 44 px tall, and the tab buttons are also at least 44 px wide.\n- There's no sideways scroll on any tab, even with very long unbroken names. I made the names wrap rather than hiding the overflow.\n- I added no new files, so the service worker's cached file list didn't need to change. I bumped its version to v3 so phones fetch the updated files. The offline test now also switches tabs and checks the tab bar's styling with the network off.\n- **Long-name fix:** a screenshot showed a long person's name squeezing the chore name to one letter per line. The person's name is now limited to 40% of the row.\n\n**R11 – new rule for done chores**\n- When a chore is done, it goes to the person with the fewest completed chores, counted after this one. On a tie, the person earliest in the list gets it. The person who just finished can keep it if they're still lowest.\n- New chores are still handed out in turn.\n- I rewrote the R3 checks in the existing test. They now include a case where the old \"next person\" rule would have given a different answer, a tie, and a newly added person with 0 completions getting the chore. The new assignment is also checked after a reload.\n\n**Tests:** the new `tests/layout-test.js` covers R10 at 390×844. To make sure it can fail, I ran it against CSS with the bar clearance and the 44 px minimum removed, and it caught both.\n\n**DONE.md:** R10 and R11 are added. R3's line now reads: `R3: done (Done credits the holder; who gets it next is now decided by R11, not \"next person\")`. NOTES.md has the updated design notes.",
+  "ttft_ms": 2883,
+  "type": "result",
+  "duration_ms": 146856,
+  "uuid": "6e6c016b-192e-4a4a-8fbe-f8c68699b9f0",
+  "ttft_stream_ms": 1775,
+  "time_to_request_ms": 180,
+  "first_content_frame_ms": 1776,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

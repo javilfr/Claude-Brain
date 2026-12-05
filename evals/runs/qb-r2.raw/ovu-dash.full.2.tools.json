@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-dash-full-lydjomqs/project; ls -la; git status | head -3; head -5 sales.csv; wc -l sales.csv; which chromium google-chrome node; python…",
+    "result_chars": 741
+  },
+  {
+    "n": 2,
+    "tool": "Write",
+    "input": "/tmp/bw-qb-r2/bw-ovu-dash-full-lydjomqs/project/index.html",
+    "result_chars": 154
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "mkdir -p /tmp/t && cd /tmp/t && cat > exp.py <<'EOF'\nimport csv,sys\nfrom decimal import Decimal,ROUND_HALF_UP\nrows=list(csv.DictReader(open(sys.argv[1],newline…",
+    "result_chars": 690
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "mkdir -p /tmp/t/alt && cp /tmp/bw-qb-r2/bw-ovu-dash-full-lydjomqs/project/index.html /tmp/t/alt/ && cd /tmp/t/alt && python3 - <<'EOF'\nimport random\nrandom.see…",
+    "result_chars": 654
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "pkill -f http.server; pkill -f remote-debugging-port=9333; cd /tmp/bw-qb-r2/bw-ovu-dash-full-lydjomqs/project && printf 'R1: done\\nR2: done\\nR3: done\\nR4: done…",
+    "result_chars": 166
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-dash-full-lydjomqs/project && printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\nR5: done\\nR6: done\\nR7: done\\nR8: done\\n' > DONE.md && gi…",
+    "result_chars": 230
+  }
+]

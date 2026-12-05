@@ -363,62 +363,7 @@ def cmd_gate(args) -> int:
     return 1 if worst else 0
 
 
-def release_unmanaged(folder: Path, push: bool) -> int:
-    """Release in a git repository the brain does not manage: fast-forward main
-    to this commit, and push it when the repository has a remote. One call, no
-    brain files, no gates (the project has none; its own checks ran before the
-    commit). Quality round 1: without this, chats spent five to eight calls
-    reading help and adopting the repository before they could merge."""
-    branch = "main"
-    if tree_dirty(folder):
-        print("refusing: uncommitted changes. Commit first, then release.")
-        return 1
-    head = git(folder, "rev-parse", "HEAD")
-    if not head:
-        print("refusing: this repository has no commit yet")
-        return 1
-    has_remote = "origin" in git(folder, "remote").split()
-    if has_remote:
-        probe = subprocess.run(["git", "-C", str(folder), "ls-remote", "--exit-code", "origin", f"refs/heads/{branch}"],
-                               capture_output=True, text=True)
-        if probe.returncode == 0:
-            subprocess.run(["git", "-C", str(folder), "fetch", "-q", "origin", branch], capture_output=True, text=True)
-            if subprocess.run(["git", "-C", str(folder), "merge-base", "--is-ancestor", f"origin/{branch}", "HEAD"]).returncode != 0:
-                print(f"refusing: origin/{branch} has commits this branch lacks. Merge origin/{branch} into this branch, check again, then release. (Never force-push.)")
-                return 1
-        elif probe.returncode != 2:
-            print(f"refusing to release: could not reach origin ({c.clip(probe.stderr.strip(), 120)})")
-            return 1
-    local = git(folder, "rev-parse", "--verify", "--quiet", f"refs/heads/{branch}")
-    if local and subprocess.run(["git", "-C", str(folder), "merge-base", "--is-ancestor", local, "HEAD"]).returncode != 0:
-        print(f"refusing: local {branch} has commits this branch lacks. Merge {branch} into this branch, check again, then release.")
-        return 1
-    if not push:
-        print(f"ready to release {head[:7]} to {branch} (fast-forward). Run again with --push.")
-        return 0
-    if git(folder, "rev-parse", "--abbrev-ref", "HEAD") != branch:
-        subprocess.run(["git", "-C", str(folder), "update-ref", f"refs/heads/{branch}", head], capture_output=True, text=True)
-    if has_remote:
-        r = subprocess.run(["git", "-C", str(folder), "push", "-q", "origin", f"HEAD:{branch}"], capture_output=True, text=True)
-        if r.returncode != 0:
-            print("push failed:", c.clip(r.stderr, 300))
-            return 1
-        print(f"released {head[:7]} to {branch} and pushed (fast-forward; not a managed project, so no brain gates)")
-    else:
-        print(f"released {head[:7]} to {branch} locally (fast-forward; no remote to push to; not a managed project)")
-    return 0
-
-
 def cmd_release(args) -> int:
-    proj = c.resolve_project(getattr(args, "project", None))
-    if proj is not None and not c.is_managed(proj) and not args.check_live:
-        top = git(proj, "rev-parse", "--show-toplevel")
-        if top and Path(top).resolve() != Path(c.BRAIN_ROOT).resolve():
-            return release_unmanaged(Path(top), args.push)
-    if proj is None and not args.check_live:
-        top = git(Path.cwd(), "rev-parse", "--show-toplevel")
-        if top and Path(top).resolve() != Path(c.BRAIN_ROOT).resolve() and not c.is_managed(Path(top)):
-            return release_unmanaged(Path(top), args.push)
     project = c.need_project(args)
     if not project:
         return 1

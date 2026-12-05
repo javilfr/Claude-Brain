@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 35462,
+  "stop_reason": "end_turn",
+  "session_id": "952c5752-5c3b-4c63-b92d-984dca6952d4",
+  "total_cost_usd": 0.16852620000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 10912,
+    "cache_read_input_tokens": 51031,
+    "output_tokens": 3550,
+    "output_tokens_details": {
+      "thinking_tokens": 942
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10912,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 767,
+        "cache_read_input_tokens": 19956,
+        "cache_creation_input_tokens": 2686,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2686
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 3550,
+      "cacheReadInputTokens": 51031,
+      "cacheCreationInputTokens": 10912,
+      "webSearchRequests": 0,
+      "costUSD": 0.16852620000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 942,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10912,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I'd wait: don't sell everything on 2026-12-20. Your 2026-01-15 shares won't be long-term yet, so they'd be taxed at 32%, not 15%. The full write-up is in `ANSWER.md`.\n\n- **Holding period:** 2026-01-15 to 2026-12-20 is only 339 days. Under `rules.json`, a lot becomes long-term the day *after* its one-year anniversary. For the 2026-01-15 lot that day is **2027-01-16**.\n- **You have three lots, not one:**\n\n  | Bought | Shares | Gain (loss) at 112.40 | Tax if sold 2026-12-20 |\n  |---|---|---|---|\n  | 2025-06-02 | 40 | 972.00 | 145.80 (already long-term, 15%) |\n  | 2026-01-15 | 120 | 1,806.00 | 577.92 (short-term, 32%) |\n  | 2026-03-09 | 25 | (145.00) | none; it's a loss, short-term until 2027-03-10 |\n\n- **Selling everything on 12-20:** the tax comes to about 677–724, depending on whether the loss can be offset (`rules.json` doesn't say). You were expecting about 395.\n- **Waiting on the 2026-01-15 lot:** sell those 120 shares on or after 2027-01-16 and the tax drops to 270.90, a saving of **307.02**. That's worth it unless the price falls below about **109.39** (−2.7%) by mid-January.\n- **The other two lots:** the 2025 lot is taxed at 15% either way, so sell it whenever suits you. When to sell the loss lot depends on how losses are netted, which you'd need to check.\n\n**Caveats:**\n- `rules.json` only covers 2026. If you sell in January, check the 2027 long-term rate first.\n- Selling in January probably also delays the tax payment a year, if the tax year follows the calendar.\n- If you sell only part before 2027-01-16, make sure your broker sells the specific lots you choose rather than the oldest first.\n\nI committed `ANSWER.md` on branch `claude/chat-1`, but the push failed with an access-rights error. It's only on this container, which gets deleted when the session ends, so it needs pushing before then.",
+  "ttft_ms": 2199,
+  "type": "result",
+  "duration_ms": 35991,
+  "uuid": "28e35422-151e-405c-a568-14d5c22a3a59",
+  "ttft_stream_ms": 1376,
+  "time_to_request_ms": 240,
+  "first_content_frame_ms": 1377,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

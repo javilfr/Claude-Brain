@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 54497,
+  "stop_reason": "end_turn",
+  "session_id": "1f3232b1-7b43-40b9-b350-2dd7cac8b62e",
+  "total_cost_usd": 0.37627229999999995,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 16003,
+    "cache_read_input_tokens": 162260,
+    "output_tokens": 2924,
+    "output_tokens_details": {
+      "thinking_tokens": 342
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16003,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 569,
+        "cache_read_input_tokens": 27538,
+        "cache_creation_input_tokens": 195,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 195
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 5873,
+      "cacheReadInputTokens": 168197,
+      "cacheCreationInputTokens": 34568,
+      "webSearchRequests": 0,
+      "costUSD": 0.3720284,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 778,
+      "cacheCreationEphemeral5mInputTokens": 18565,
+      "cacheCreationEphemeral1hInputTokens": 16003,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 37654,
+      "outputTokens": 957,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0042439,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 422,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I read the paper and wrote `REPORT.md` with the answers below. It is committed locally in the project, but the push failed: the project repository has no git remote, so the commit is only on this machine for now. The brain's release command also refused to run, because it found no managed project.\n\n**Answers** (all from Table 1 of https://arxiv.org/html/2506.11763; v1 of 13 Jun 2025 is the only version on arXiv):\n\n- **Best RACE overall:** Gemini-2.5-Pro Deep Research scored **48.88**, the highest of all 16 systems. OpenAI Deep Research came next at 46.98.\n- **Best citation accuracy among dedicated deep research agents:** Perplexity Deep Research at **90.24%**. The others were Grok Deeper Search 83.59%, Gemini-2.5-Pro Deep Research 81.44% and OpenAI Deep Research 77.96%. The paper's text never names a citation-accuracy winner; I read this from the table.\n- **Did anything beat it?** Yes, two systems did: Claude-3.5-Sonnet w/Search at **94.04%** (the highest in the table) and Claude-3.7-Sonnet w/Search at **93.68%**.\n- **Are those deep research agents?** No. The table lists both under \"LLM with Search Tools\". Claude-3.5-Sonnet w/Search also averaged only 9.78 effective citations, against 31.26 for Perplexity Deep Research.\n\nConfidence is high for all three claim groups. The numbers come from the paper, not the live leaderboard, which may have changed since.\n\nEach claim in the memo sits on its own line with its number and the paper URL.",
+  "ttft_ms": 1364,
+  "type": "result",
+  "duration_ms": 56427,
+  "uuid": "438be9c9-8274-450a-9934-c8716018c148",
+  "ttft_stream_ms": 751,
+  "time_to_request_ms": 222,
+  "first_content_frame_ms": 752,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

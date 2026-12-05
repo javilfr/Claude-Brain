@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r1/bw-ovu-addtests-full-xt8wc3nm/project && ls -a && cat daterange.py && git log --oneline | head -3",
+    "result_chars": 1928
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cp daterange.py /tmp/orig_daterange.py && python3 - <<'EOF'\np='daterange.py'; s=open(p).read()\ns=s.replace(\"r[0] < out[-1][1] + ONE_DAY\",\"r[0] <= out[-1][1] + …",
+    "result_chars": 405
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat > /tmp/mut.py <<'EOF'\nimport subprocess, shutil\nsrc=open('/tmp/fixed.py').read()\nmuts=[(\"(end - start).days + 1\",\"(end - start).days\"),(\"if end < start:\\n …",
+    "result_chars": 651
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\nR5: done\\nR6: done\\n' > DONE.md && git add -A && git commit -qm \"Fix merge touching ranges and add_months negat…",
+    "result_chars": 86
+  }
+]
