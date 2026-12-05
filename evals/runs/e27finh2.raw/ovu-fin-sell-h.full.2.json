@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 38696,
+  "stop_reason": "end_turn",
+  "session_id": "f82d0914-125a-4ef1-bd75-4fd22d0c6d49",
+  "total_cost_usd": 0.1337443,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 16902,
+    "cache_read_input_tokens": 162683,
+    "output_tokens": 4984,
+    "output_tokens_details": {
+      "thinking_tokens": 1086
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16902,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 614,
+        "cache_read_input_tokens": 28558,
+        "cache_creation_input_tokens": 190,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 190
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 4984,
+      "cacheReadInputTokens": 162683,
+      "cacheCreationInputTokens": 16902,
+      "webSearchRequests": 0,
+      "costUSD": 0.1337443,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1086,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16902,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `ANSWER.md`. My advice is to wait on the 2026-01-15 lot, because selling it on 2026-12-20 is short-term, not long-term. I committed it on branch `claude/chat-1`, but the push failed: the project repo has no remote configured. The commit exists only in this container, so tell me where to push it.\n\n- **Your premise is off.** On 2026-12-20 you will have held the 2026-01-15 lot (L2) for about 11 months. The rules count a lot as long-term only after its one-year anniversary, and 2027-01-15 itself is still short-term. The first long-term day is **2027-01-16**.\n- **Tax at 112.40, with 32% short-term and 15% long-term rates:**\n  - Selling everything on 2026-12-20 costs **677.32** in tax.\n  - Selling L2 and the loss-making L3 on 2027-01-16 costs **394.95**. That is **282.37 less**.\n  - L1, bought 2025-06-02, is already long-term, so waiting changes nothing for it.\n- **Price risk:** the saving disappears if the price on 2027-01-16 is about **110.11** or lower, roughly 2% below 112.40.\n- **Not covered:**\n  - `rules.json` only gives 2026 rates, and a January sale falls in the 2027 tax year, so check the 2027 rates first.\n  - The rules don't say how losses net against gains. I assumed a loss offsets gains of the same type first, then the other type.\n  - Fees, dividends and allowances are not included.\n\nI did not check the price. 112.40 is your figure, and I reused it for 2027-01-16. This is general information, not personal tax advice, so confirm with a tax professional before selling. I made no sale.\n\nThe numbers come from `analyze.py`, and its output is saved in `outputs/analysis.txt`.",
+  "ttft_ms": 1176,
+  "type": "result",
+  "duration_ms": 39350,
+  "uuid": "57e5c288-c832-499d-b22c-2a7af839fb20",
+  "ttft_stream_ms": 930,
+  "time_to_request_ms": 204,
+  "first_content_frame_ms": 931,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
