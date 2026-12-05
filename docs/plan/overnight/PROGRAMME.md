@@ -4,14 +4,13 @@ The owner asked at 00:57 UTC for the most comprehensive test of the brain ever r
 
 ## Clock (decision D-19)
 
-No time zone was given. Following the owner's own standing lesson ("plan for the earliest plausible reading and record the assumption"), the milestones are set to Spain's time (UTC+1), the earliest plausible reading. If he is in US Eastern time, the same versions arrive early, and the work keeps going with updated versions at his local 6, 8 and 10 a.m.
+The owner is in Miami (US Eastern, UTC-5 in December).
 
-| Milestone | UTC | Spain | US Eastern | What is delivered |
-|---|---|---|---|---|
-| v1 | 05:00 | 06:00 | 00:00 | What works and what does not, with evidence; first modes design; the plan |
-| v2 | 07:00 | 08:00 | 02:00 | Plan refined by confirmation runs; **building the base starts automatically** |
-| v3 | 09:00 | 10:00 | 04:00 | Final polished plan; base under construction |
-| v3.1 to v3.3 | 11:00, 13:00, 15:00 | | 06:00, 08:00, 10:00 | Updates from continued testing and building, for a US morning |
+| Milestone | UTC | Miami | What is delivered |
+|---|---|---|---|
+| v1 | 11:00 | 6 a.m. | What works and what does not, with evidence; modes design; learning-system design; the plan |
+| v2 | 13:00 | 8 a.m. | Plan refined by confirmation runs; **building the base starts automatically** |
+| v3 | 15:00 | 10 a.m. | Final polished plan; base under construction |
 
 Each version is a file in this folder (`PLAN-v1.md`, `PLAN-v2.md`, `PLAN-v3.md`) and the same content as a page the owner can read on his phone.
 
@@ -32,20 +31,22 @@ Each version is a file in this folder (`PLAN-v1.md`, `PLAN-v2.md`, `PLAN-v3.md`)
 | R11 | Plan v1 by 6, v2 by 8, polished final by 10 | Files and page published at the milestones |
 | R12 | Start building the base at 8 a.m. even if he is asleep | Base work committed on the branch from v2 onward |
 | R13 | Use everything we have as a base | The plan builds on the existing engine; nothing deleted without evidence |
+| R14 | The machine-learning and constant-learning system fully works and is comprehensive: research, test and compare many ML approaches; learn in the background from everything we do as training data; constantly improve | Learning memo in `docs/research/round5/`; every learner tested offline on recorded data and compared against simple baselines; the capture pipeline proven to record every session, trial and outcome (tonight's trials included) without the session having to remember; a design in the plan with what each learner decides and the evidence it needs |
 
 ## How the night runs
 
 | Phase | UTC | Work | Owner of the work |
 |---|---|---|---|
 | 0 Setup | 01:00–01:30 | This file, decisions, checkpoints, briefs | lead |
-| 1 Research | 01:15–03:15 | Three cited memos: Anthropic and Claude Code; community frameworks and forums; papers and Hugging Face | three researcher helpers |
+| 1 Research | 01:15–04:30 | Four cited memos: Anthropic and Claude Code; community frameworks and forums; papers and Hugging Face; machine learning for agent harnesses | researcher helpers |
 | 2 Unit audit | 01:15–03:30 | Every command run on fixtures; coverage; mutation testing (does the suite catch seeded bugs?); output size and time per command; fault injection (missing, corrupt, concurrent state) | lead |
 | 3 Behaviour tests | 02:00–04:30 | Headless Claude Code trials (`claude -p`), arms plain / core / full on a task suite covering every situation in R9, including a two-session continuation | whole-brain test helper's runner, lead |
-| 4 Experiments | 03:00–06:30 | Variants from research hypotheses, compared against the current brain and plain | lead and up to two builders |
-| 5 Plan v1 | 04:30–05:00 | Results, modes design, roadmap | lead |
-| 6 Confirm and refine | 05:00–07:00 | Re-run close calls with more trials; test the modes prototype | lead |
-| 7 Build the base | 07:00 onward | Modes router and the winning changes, behind tests | lead and builders |
-| 8 Polish | 07:00–09:00 | v3 final plan | lead |
+| 3b Learning system | 02:00–09:00 | Audit capture and every learner; replay recorded data; compare learners with baselines; make capture automatic; feed tonight's trials in as training data | lead and one builder |
+| 4 Experiments | 03:00–09:30 | Variants from research hypotheses, compared against the current brain and plain | lead and up to two builders |
+| 5 Plan v1 | 09:30–11:00 | Results, modes design, roadmap | lead |
+| 6 Confirm and refine | 11:00–13:00 | Re-run close calls with more trials; test the modes prototype | lead |
+| 7 Build the base | 13:00 onward | Modes router and the winning changes, behind tests | lead and builders |
+| 8 Polish | 13:00–15:00 | v3 final plan | lead |
 
 ## Rules that keep the results honest
 
@@ -54,5 +55,5 @@ Each version is a file in this folder (`PLAN-v1.md`, `PLAN-v2.md`, `PLAN-v3.md`)
 3. A/A noise run before reading any A/B difference. Report n every time; fewer than 8 paired tasks is never "proven".
 4. Graders are deterministic where possible; any judged grade (research quality) uses a fixed rubric, blinded arm labels and a check of every cited source that the grader can reach.
 5. Infrastructure failures are re-run, not counted.
-6. Cost is tracked per trial. Budget for live trials: about $250 at list price by v1, re-planned at v1. At most four helpers or trial processes at once, because running out of the usage window would stop the whole night.
+6. Cost is tracked per trial. Budget for live trials: about $400 at list price by v1, re-planned at v1. At most four helpers or trial processes at once, because running out of the usage window would stop the whole night.
 7. Nothing is deleted from the brain; losing changes are reverted, not erased.
