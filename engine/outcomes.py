@@ -288,6 +288,17 @@ def import_log(project: Path, brain_root: Path | None = None, task_class: str = 
 
 # ---------------------------------------------------------------- cli
 # ---------------------------------------------------------------- import-trials
+# Trials run on Sonnet unless a designed model comparison says otherwise; a
+# trial on another model gets its own arm label (modes·opus) so models never
+# pool on the variant scoreboard. (Imported before 5 Dec 03:40 UTC: e10opus.)
+TRIAL_BASE_MODEL = "sonnet"
+
+
+def trial_arm(r: dict) -> str:
+    arm, model = str(r["arm"]), str(r.get("model") or "")
+    return arm if not model or TRIAL_BASE_MODEL in model else f"{arm}·{model}"
+
+
 def trial_records(rows: list[dict], tasks: dict, run: str, current_arms=("full",), rev: str = "",
                   teach_router: bool = False) -> list[dict]:
     """Learning records from paired experiment trials (evals/run_whole.py rows).
@@ -318,7 +329,7 @@ def trial_records(rows: list[dict], tasks: dict, run: str, current_arms=("full",
         at = str(r.get("at") or c.now_iso())[:19].rstrip("Z") + "Z"
         base = {"session": sid, "at": at,
                 "task_class": cls, "family": fam or cls.split(".")[0], "passed": bool(r["passed"])}
-        trial = dict(base, kind="trial", task=str(r["task"]), arm=str(r["arm"]) + (f"@{brev}" if brev else ""), trial=int(r.get("trial") or 1),
+        trial = dict(base, kind="trial", task=str(r["task"]), arm=trial_arm(r) + (f"@{brev}" if brev else ""), trial=int(r.get("trial") or 1),
                      model=str(r.get("model") or ""), effort=str(r.get("effort") or ""), tokens=r.get("tokens"),
                      cost=r.get("cost_usd"), turns=r.get("turns"), false_done=r.get("false_done"), run=run,
                      evidence=[f"run:{run}:{r['task']}:{r['arm']}:{r.get('trial')}"])

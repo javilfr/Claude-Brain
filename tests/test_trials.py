@@ -77,6 +77,14 @@ class TrialVersionTest(OutcomeCase):
         self.assertEqual(learn._record_problem(recs[0]), "")
 
 
+class TrialModelTest(OutcomeCase):
+    def test_another_model_never_pools_with_the_base_model(self):
+        self.assertEqual(outcomes.trial_arm({"arm": "modes", "model": "claude-sonnet-5-5"}), "modes")
+        recs = outcomes.trial_records([row("t-cont", "plain", 1), row("t-cont", "plain", 1, model="opus")], TASKS, "e9")
+        self.assertEqual([r["arm"] for r in recs if r["kind"] == "trial"], ["plain", "plain·opus"])
+        self.assertEqual(learn._record_problem(recs[1]), "")
+
+
 class VariantVerdictTest(OutcomeCase):
     def _state(self, cells):
         st = json.loads(json.dumps(mlearn.SKELETON))
