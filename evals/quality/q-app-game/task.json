@@ -1,0 +1,8 @@
+{
+  "id": "q-app-game",
+  "kind": "app",
+  "prompt": "Hazme un juego sencillo para el móvil, en canvas: esquivar cosas que caen, con puntuación visible, récord guardado en el teléfono, controles táctiles y pausa. Que se pueda jugar a la primera sin instrucciones largas.",
+  "setup": "",
+  "chats": 1,
+  "rubric": "rubric.md"
+}
