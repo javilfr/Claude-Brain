@@ -228,7 +228,10 @@ def find_secrets(text: str) -> list[str]:
 
 # ---------------------------------------------------------------- projects
 def is_managed(path: Path) -> bool:
-    return (path / ".brain" / "project.json").is_file()
+    try:
+        return (path / ".brain" / "project.json").is_file()
+    except OSError:  # an unreadable folder beside the brain (seen in CI: /tmp/snap-private-tmp) is not a project
+        return False
 
 
 def is_empty_repo(path: Path) -> bool:
@@ -245,11 +248,15 @@ def sibling_dirs(brain_root: Path | None = None) -> list[Path]:
     root = Path(brain_root or BRAIN_ROOT)
     out = []
     try:
-        for p in sorted(root.parent.iterdir()):
+        entries = sorted(root.parent.iterdir())
+    except OSError:
+        return out
+    for p in entries:
+        try:
             if p.is_dir() and p.resolve() != root.resolve() and not p.name.startswith("."):
                 out.append(p)
-    except OSError:
-        pass
+        except OSError:  # one unreadable entry must not hide the others
+            continue
     return out
 
 

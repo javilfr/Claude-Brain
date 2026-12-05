@@ -312,11 +312,36 @@ class Audit(unittest.TestCase):
                 E.validate_task(dict(good, **{field: value}))
 
 
+def _browser_ok() -> bool:
+    """Node with Playwright and its Chromium, which the visual graders (_pw.js) drive."""
+    import subprocess
+    try:
+        return subprocess.run(["node", "-e", "require('playwright')"], capture_output=True, timeout=30).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def _needs_browser(task_file: Path) -> bool:
+    t = json.loads(task_file.read_text())
+    return any(f.get("path", "").endswith("_pw.js") for f in (t.get("grader") or {}).get("files", []))
+
+
 class ShippedTasks(unittest.TestCase):
     def test_every_shipped_task_passes_audit(self):
         results = E.audit(BRAIN / "evals" / "tasks")
         self.assertGreaterEqual(len(results), 12)
-        self.assertEqual([r for r in results if r[1]], [])
+        bad = [r for r in results if r[1]]
+        if not _browser_ok():  # CI installs Playwright; elsewhere the browser tasks are left to test_browser_tasks
+            browser = {p.stem for p in (BRAIN / "evals" / "tasks").glob("*.json") if _needs_browser(p)}
+            bad = [r for r in bad if r[0] not in browser]
+        self.assertEqual(bad, [])
+
+    def test_browser_tasks_pass_audit(self):
+        if not _browser_ok():
+            self.skipTest("Node Playwright is not installed: the visual graders cannot run here")
+        files = [p for p in sorted((BRAIN / "evals" / "tasks").glob("*.json")) if _needs_browser(p)]
+        self.assertGreaterEqual(len(files), 4)
+        self.assertEqual([(p.stem, E.audit_task(E.load_task(p))) for p in files if E.audit_task(E.load_task(p))], [])
 
     def test_split_families_and_size(self):
         tasks = E.load_tasks(BRAIN / "evals" / "tasks").values()

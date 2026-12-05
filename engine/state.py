@@ -246,8 +246,11 @@ def _work_repos(brain_root: Path | None = None) -> list[Path]:
     and folders without a remote are left out."""
     out = []
     for p in c.sibling_dirs(brain_root):
-        if (p / ".git").exists() and git(p, "remote"):
-            out.append(p)
+        try:
+            if (p / ".git").exists() and git(p, "remote"):
+                out.append(p)
+        except OSError:
+            continue
     return out
 
 

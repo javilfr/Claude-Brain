@@ -178,3 +178,24 @@ class AutosaveByScript(unittest.TestCase):
                            capture_output=True, text=True, env=dict(os.environ, **ENV), timeout=60)
         self.assertEqual((p.returncode, p.stdout), (0, ""))
         self.assertIn("brain/wip/session-ddd", sh(self.remote, "git", "branch", "--list", "brain/*"))
+
+
+class UnreadableNeighbour(unittest.TestCase):
+    """CI found it: a folder beside the brain that cannot be read made
+    is_managed raise, which broke consolidation and the Stop hook."""
+
+    def test_an_unreadable_folder_beside_the_brain_is_skipped(self):
+        from engine import common as c
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            (base / "Claude-Brain").mkdir()
+            locked = base / "locked"
+            (locked / ".brain").mkdir(parents=True)
+            locked.chmod(0)
+            try:
+                if os.access(locked, os.R_OK):  # running as root: permissions are not enforced
+                    self.skipTest("permissions not enforced for this user")
+                self.assertFalse(c.is_managed(locked))
+                self.assertEqual(state._work_repos(base / "Claude-Brain"), [])
+            finally:
+                locked.chmod(0o755)
