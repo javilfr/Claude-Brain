@@ -14,3 +14,4 @@ Each folder is laid over a full copy of the brain by `evals/run_whole.py --varia
 | modes-nohooks | E3b | modes without `.claude/settings.json`, for the same reason |
 | modes2 | E8b | modes plus the morning fixes: request written first on Build, Continue looks at other branches before giving up, reply in the message's language |
 | modes-skills | E13 | modes2 with the project and research procedures moved to on-demand skills: same behaviour at lower always-loaded cost? |
+| modes2-nohooks | E3c | modes2 without repository hooks (the owner's two-repository chats) |
