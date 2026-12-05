@@ -1,0 +1,51 @@
+{
+  "_help": "Claude Brain project contract. Edit values, keep the keys. Commands are whatever can be run to check the work; leave empty when nothing can.",
+  "contract": 1,
+  "project": {
+    "id": "cartera",
+    "title": "Cartera",
+    "created": "2026-12-05"
+  },
+  "family": "data",
+  "types": [],
+  "stage": "plan",
+  "tier": 2,
+  "commands": {
+    "setup": "",
+    "check_fast": "python3 -m unittest test_review && python3 review.py cartera.csv lotes.csv 3000",
+    "check_full": "python3 -m unittest test_review && python3 review.py cartera.csv lotes.csv 3000",
+    "run": ""
+  },
+  "gates": [
+    {
+      "id": "checks",
+      "kind": "command",
+      "command": "python3 -m unittest test_review && python3 review.py cartera.csv lotes.csv 3000"
+    }
+  ],
+  "release": {
+    "rule": "main-on-green",
+    "branch": "main",
+    "live_url": ""
+  },
+  "paths": {
+    "deliverables": [
+      "review.py",
+      "results.json",
+      "RESUMEN.md"
+    ],
+    "evidence": "docs/evidence/",
+    "never_touch": []
+  },
+  "languages": [
+    "es"
+  ],
+  "risk": "standard",
+  "privacy": {
+    "share_lessons": "method-only"
+  },
+  "brain": {
+    "last_seen": "",
+    "min_contract": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "q-code-refactor",
+  "kind": "code",
+  "prompt": "En este repo, pricing.py está hecho un lío. Haz lo que pide FEATURE.md: ordénalo y añade los códigos de descuento con quote(). El checkout y las facturas siguen usando calc y calc_b2b, no los rompas.",
+  "setup": "setup",
+  "chats": 1,
+  "rubric": "rubric.md"
+}

@@ -1,0 +1,36 @@
+{
+  "n_rows": 424,
+  "invalid_rows": 1,
+  "duplicates_removed": 11,
+  "n_valid": 412,
+  "n_satisfaction": 398,
+  "mean_satisfaction": {
+    "basic": 3.3784,
+    "premium": 3.7848,
+    "all": 3.5402
+  },
+  "n_by_plan": {
+    "basic": 222,
+    "premium": 158
+  },
+  "mean_by_age_group": {
+    "18-29": 3.4022,
+    "30-44": 3.474,
+    "45-64": 3.694,
+    "65+": 3.6923,
+    "unknown": 3.6
+  },
+  "n_by_age_group": {
+    "18-29": 92,
+    "30-44": 154,
+    "45-64": 134,
+    "65+": 13,
+    "unknown": 5
+  },
+  "premium_vs_basic": {
+    "diff": 0.4064,
+    "p_value": 0.0001,
+    "test": "t"
+  },
+  "nps": -25.7282
+}

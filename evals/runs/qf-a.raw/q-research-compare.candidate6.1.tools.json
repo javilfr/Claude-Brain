@@ -1,0 +1,68 @@
+[
+  {
+    "n": 1,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-research\"}",
+    "result_chars": 31
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/fa/bw-q-research-compare-candidate6-b4u9d4mu/project && ls -la && ls -la sources .brain 2>/dev/null; git log --oneline | head",
+    "result_chars": 720
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat README.md; for f in sources/*; do echo \"=== $f\"; cat \"$f\"; echo; done; cat ../Claude-Brain/method/dod/research-memo.md",
+    "result_chars": 4596
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\"; $B recall \"hosting web estática UE precio formularios\" --family research 2>&1 | head -20; python3 -c \"\nv=50000;mb=1.2;gb…",
+    "result_chars": 854
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 ../Claude-Brain/bin/brain recall \"hosting web estática UE precio formularios\" --family knowledge 2>&1 | head; python3 ../Claude-Brain/bin/brain release…",
+    "result_chars": 682
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "mkdir -p research && grep -n \"\" sources/*.md | grep -E \"Plus|4.2|4.5|Ámsterdam|99.93|2026-06|2026-02|Free|Starter|Business|US data|EU data|commercial|March|100…",
+    "result_chars": 3000
+  },
+  {
+    "n": 7,
+    "tool": "Write",
+    "input": "/tmp/fa/bw-q-research-compare-candidate6-b4u9d4mu/project/research/hosting-web-negocio.md",
+    "result_chars": 185
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-1 && git add research && git commit -qm \"Informe: comparativa de hosting Nimbo, Faro y Brisa\n\nCo-Authored-By: Claude Opus 5.5 <n…",
+    "result_chars": 64
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "python3 ../Claude-Brain/bin/brain release --project . --run-gates --push 2>&1 | tail -15",
+    "result_chars": 64
+  },
+  {
+    "n": 10,
+    "tool": "Bash",
+    "input": "git remote -v; git push -u origin claude/chat-1 2>&1 | tail -3",
+    "result_chars": 78
+  },
+  {
+    "n": 11,
+    "tool": "Bash",
+    "input": "git checkout -q main && git merge -q --ff-only claude/chat-1 && git log --oneline -2",
+    "result_chars": 88
+  }
+]

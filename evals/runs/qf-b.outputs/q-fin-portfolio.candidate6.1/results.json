@@ -1,0 +1,72 @@
+{
+  "total_value": 59760.5,
+  "weights": {
+    "MUNDO": 0.237749,
+    "EMERG": 0.090695,
+    "EUROB": 0.213854,
+    "BONOS": 0.218623,
+    "GESTA": 0.239079
+  },
+  "annual_fees_eur": 363.27,
+  "weighted_ter_pct": 0.6079,
+  "trades": {
+    "MUNDO": -400.69,
+    "EMERG": 856.05,
+    "EUROB": 6048.15,
+    "BONOS": 7645.96,
+    "GESTA": -11149.48
+  },
+  "taxable_gain_eur": 163.8,
+  "tax_eur": 31.12,
+  "fees_after_eur": 187.28,
+  "contribution_eur": 3000.0,
+  "total_after_eur": 62760.5,
+  "weighted_ter_after_pct": 0.2984,
+  "target_values_eur": {
+    "MUNDO": 13807.31,
+    "EMERG": 6276.05,
+    "EUROB": 18828.15,
+    "BONOS": 20710.97,
+    "GESTA": 3138.03
+  },
+  "taxable_gain_without_transfers_eur": 2948.09,
+  "tax_without_transfers_eur": 560.14,
+  "sales_detail": {
+    "MUNDO": {
+      "venta_eur": 400.69,
+      "traspaso_eur": 0.0,
+      "reembolso_eur": 400.69,
+      "ganancia_fifo_eur": 163.8,
+      "ganancia_gravable_eur": 163.8,
+      "lotes_fifo": [
+        {
+          "fecha": "2019-03-12",
+          "participaciones": 3.384206,
+          "precio_compra": 70.0,
+          "ganancia_eur": 163.8
+        }
+      ]
+    },
+    "GESTA": {
+      "venta_eur": 11149.48,
+      "traspaso_eur": 11149.48,
+      "reembolso_eur": 0.0,
+      "ganancia_fifo_eur": 2784.3,
+      "ganancia_gravable_eur": 0.0,
+      "lotes_fifo": [
+        {
+          "fecha": "2017-10-02",
+          "participaciones": 300.0,
+          "precio_compra": 22.0,
+          "ganancia_eur": 2925.0
+        },
+        {
+          "fecha": "2020-02-14",
+          "participaciones": 51.164567,
+          "precio_compra": 34.5,
+          "ganancia_eur": -140.7
+        }
+      ]
+    }
+  }
+}

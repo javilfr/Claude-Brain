@@ -1,0 +1,6 @@
+ticker,nombre,tipo,participaciones,precio,ter_pct,objetivo_pct
+MUNDO,Índice mundial (ETF),ETF,120,118.40,0.22,22
+EMERG,Emergentes (ETF),ETF,200,27.10,0.18,10
+EUROB,Bolsa europea indexado,fondo,900,14.20,0.30,30
+BONOS,Bonos euro indexado,fondo,1300,10.05,0.15,33
+GESTA,Gestión activa global,fondo,450,31.75,1.85,5
