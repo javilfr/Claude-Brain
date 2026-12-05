@@ -15,7 +15,7 @@ On Continue, `BRAIN boot --restore` has already merged the earlier work and name
 
 Per feature: implement, run its check once with `BRAIN check <id> -- <command>` (records the result and sets `passes`), commit, `BRAIN checkpoint --push` (it also saves unfinished work to a side branch). Deployable work ends merged in `main` with `BRAIN release --run-gates --push`, which pushes only on a green gate and never forces. Never skip or disable a test to get green. Before the last message: update `PROGRESS.md`, then `BRAIN close --push` (it commits and pushes its records).
 
-**One-chat build (size 2).** Write `features.json`, build, and check each feature as you go, but run `BRAIN checkpoint --push` only every two or three features, not after each one. Write independent files in one call each.
+**One-chat build (size 2).** Write `features.json`, build, and check each feature as you go, but run `BRAIN checkpoint --push` only every two or three features, not after each one. Write independent files in one call each. In a repository the brain does not manage (no `.brain/project.json`) and that you were not asked to set up, skip `features.json`, `BRAIN check` and checkpoints: run the checks directly, commit, then `BRAIN release --run-gates --push`.
 
 **Visual work** (game, web page, phone screen): done needs a short Playwright script (installed: `require('playwright')`, `chromium.launch()`) that loads the page at 390 px wide, checks it is not blank and has no sideways scroll, and drives the main interaction and sees the state change. One script covers every visual feature and runs once at the end, plus once after a fix; keep it as a gate.
 
