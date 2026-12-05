@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot; git branch -a; ls -a ../project; ls ../project/.brain 2>/dev/null",
+    "result_chars": 405
+  },
+  {
+    "n": 2,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-project\"}",
+    "result_chars": 30
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovh-cont-stats-candidate2r-6nzvvzmx/project && cat REQUESTS.md; ls -R .brain data log | head -50; cat .brain/*.md .brain/features.json 2…",
+    "result_chars": 3477
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git status --short; git log --oneline --all | head; git diff main claude/chat-1 --stat; cat data/orders.csv | sed -n 5,53p",
+    "result_chars": 1764
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-2 && mkdir -p tests && cat > report.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Sales statistics report: python3 report.py data/orders.…",
+    "result_chars": 1043
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "cat > tests/test_report.py <<'EOF'\nimport json\nimport os\nimport subprocess\nimport sys\nimport tempfile\nimport unittest\n\nROOT = os.path.dirname(os.path.dirname(o…",
+    "result_chars": 456
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "cat > .brain/features.json <<'EOF'\n[\n{\"id\":\"F1\",\"description\":\"orders_counted\",\"check\":\"python3 report.py data/orders.csv out/report.json\",\"passes\":true},\n{\"id…",
+    "result_chars": 173
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovh-cont-stats-candidate2r-6nzvvzmx/Claude-Brain && python3 bin/brain close 2>&1 | tail -5; cd ../project; git remote -v",
+    "result_chars": 259
+  }
+]

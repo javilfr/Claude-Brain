@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 53164,
+  "stop_reason": "end_turn",
+  "session_id": "9ecfd0e3-6084-46d9-bfa1-f086a790d52a",
+  "total_cost_usd": 0.19123119999999996,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 21470,
+    "cache_read_input_tokens": 197092,
+    "output_tokens": 8561,
+    "output_tokens_details": {
+      "thinking_tokens": 949
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21470,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 681,
+        "cache_read_input_tokens": 32985,
+        "cache_creation_input_tokens": 331,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 331
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 8561,
+      "cacheReadInputTokens": 197092,
+      "cacheCreationInputTokens": 21470,
+      "webSearchRequests": 0,
+      "costUSD": 0.19123119999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 949,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21470,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The sales report is built and works on `data/orders.csv`, but I couldn't push it. The push to `claude/chat-2` failed with an access-rights error, and the project has no remote configured. The work is committed locally on that branch (`dd5bb75`).\n\nAll 8 tests pass with `python3 -m unittest discover -s tests`. Running `python3 report.py data/orders.csv out/report.json` also writes `out/report.md` next to the JSON.\n\n**Results on your file**\n- **Orders counted:** 37.\n- **Revenue:** 8000.90.\n- **Median order:** 149.46.\n- **90th percentile order:** 557.32.\n- **Repeat rate:** 1. Every customer has two or more orders.\n- **Average gap between a customer's orders:** 39.58 days.\n- **Top customers:** Alice 2138.15, Dmitri 2095.84, Esme 1790.38.\n\n**What I checked**\n- Money arithmetic is exact. A missing input file prints one line to stderr, exits with status 2, and writes nothing. The tests also cover cleaning, duplicate order ids, an empty result and the `report.md` format.\n- I didn't have the reviewer agent check it against the request.\n\n**Choices I made where the request was open** (also in `.brain/DECISIONS.md`)\n- **Duplicate order ids:** the last row wins first, and only then do the status, date and amount checks apply. So O0031 (last row `refunded`) and O0003 (last row 11.94) behave accordingly, and a later invalid row removes an earlier valid one.\n- **Customer name:** shown as spelled on that person's first row in the file, whatever its status.\n- **Whole numbers:** `repeat_rate` of 1 and `revenue` of 0 are written as `1` and `0`, not `1.0` or `0.0`.\n\n`PROGRESS.md` lists F1 to F11 as done.\n\n**To do (needs your access):** the push needs access to the project's repository. Once that is set up, run `git push -u origin claude/chat-2` in the project folder.",
+  "ttft_ms": 1405,
+  "type": "result",
+  "duration_ms": 54657,
+  "uuid": "272c54b2-76ba-4275-9cd8-e73642229bd3",
+  "ttft_stream_ms": 980,
+  "time_to_request_ms": 223,
+  "first_content_frame_ms": 980,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

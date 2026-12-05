@@ -1,0 +1,20 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovh-cont-stats-candidate2r-6nzvvzmx/project && ls -la && git status | head -5 && git branch -a && ls data tests 2>&1 | head; cat PROGRES…",
+    "result_chars": 592
+  },
+  {
+    "n": 2,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-project\"}",
+    "result_chars": 30
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "ls .brain && cat .brain/* | head -30; wc -l data/orders.csv; git checkout -b claude/chat-1 2>&1",
+    "result_chars": 3101
+  }
+]
