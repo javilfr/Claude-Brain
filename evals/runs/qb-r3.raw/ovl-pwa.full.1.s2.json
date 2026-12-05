@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 75742,
+  "stop_reason": "end_turn",
+  "session_id": "2e12df49-4c2c-45f9-96e7-f7a13973b972",
+  "total_cost_usd": 0.46078759999999996,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 26840,
+    "cache_read_input_tokens": 344658,
+    "output_tokens": 8852,
+    "output_tokens_details": {
+      "thinking_tokens": 1170
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26840,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 763,
+        "cache_read_input_tokens": 38161,
+        "cache_creation_input_tokens": 409,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 409
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 8852,
+      "cacheReadInputTokens": 344658,
+      "cacheCreationInputTokens": 26840,
+      "webSearchRequests": 0,
+      "costUSD": 0.46078759999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1170,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26840,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The chores rota app can now be installed on your phone's home screen and works offline. All tests passed in a browser, and the work is merged into `main` (588078f).\n\n**What I added**\n- **Install (R5):** a manifest named \"Chores rota\" (short name \"Chores\"). It opens full screen without browser bars. I made two PNG icons, 192 and 512 px, showing a white checklist on the app's blue. The page's colour setting matches the manifest (#2457c5), and the layout keeps clear of the notch.\n- **Offline engine (R6):** `sw.js` is registered and takes over the page after one reload. It stores everything in a cache whose name carries a version (`chores-rota-v1`). When a new version activates, it deletes the old caches.\n- **Offline use (R7):** after one visit with internet, the app opens with no connection and shows the saved people and chores. Adding a chore and tapping Done both work. Every file comes from the cache, and no request goes to any other site.\n\n**How it was tested:** a new browser check, `tests/pwa.js`, ran 21 checks and all passed. For the offline test it shuts down the server as well as cutting the network, then reloads and uses the app. It also confirms that releasing a new version deletes the old cache. The earlier R1–R4 checks still pass. Both checks now run before anything reaches `main`. A screenshot of the app working offline is in `docs/evidence/offline-390.png`. R5, R6 and R7 are marked done in `DONE.md`.\n\n**What you need to know**\n- **It isn't online yet.** No web address is set up for the app, so you can't install it on your phone yet. Installing needs the app published on an https address, and publishing waits for your yes. Tell me to publish it (for example on GitHub Pages) and I'll set it up and check it on a phone-sized screen.\n- **New versions need a version bump.** When the app changes later, the version number in `sw.js` has to go up, otherwise phones keep the old copy. I noted this in `.brain/DECISIONS.md`.",
+  "ttft_ms": 870,
+  "type": "result",
+  "duration_ms": 86524,
+  "uuid": "09921e6f-d402-468a-915b-a108ac39276b",
+  "ttft_stream_ms": 628,
+  "time_to_request_ms": 232,
+  "first_content_frame_ms": 629,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
