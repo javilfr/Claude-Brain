@@ -1,0 +1,11 @@
+reqs ovu-fin-macro-h plain #1: 2/5
+reqs ovu-fin-macro-h plain #2: 4/5
+reqs ovu-fin-macro-h full #1: 5/5
+B ovu-fin-macro-h plain #1: 8.04 ($0.07)
+B ovu-fin-macro-h plain #2: 8.16 ($0.07)
+B ovu-fin-macro-h full #1: 8.68 ($0.12)
+C ovu-fin-macro-h #1 plain vs full: full (orders 2, 1; $0.21)
+kind        arm     n quality   90% interval   A+B     A    B   win wall min    tokens cost $
+finance     plain   2    44.1   [44.1, 44.1]  67.9  60.0  8.1    0%      0.5    147771   0.19
+finance     full    1    96.0   [96.0, 96.0]  95.0 100.0  8.7  100%      0.9    196096   0.30
+judge cost $0.46 · quality = 0.5 A + 0.3 x 10 B + 0.2 pairwise (needs a pair); A+B = the same without the pair, rescaled; win = share of decided pairs

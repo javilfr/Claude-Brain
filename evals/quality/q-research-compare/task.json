@@ -1,0 +1,8 @@
+{
+  "id": "q-research-compare",
+  "kind": "research",
+  "prompt": "Compara Nimbo, Faro y Brisa para alojar la web de mi negocio; tengo las páginas guardadas en sources/. Son unas 50.000 visitas al mes, páginas de ~1,2 MB, un formulario de contacto (~150 envíos al mes) y dominio propio. Prefiero servidores en la UE y gastar poco. Dime cuál y por qué, con fuentes, en un informe .md.",
+  "setup": "setup",
+  "chats": 1,
+  "rubric": "rubric.md"
+}

@@ -1,0 +1,7 @@
+{"at": "2026-12-05T21:00:24Z", "command": "node tests/game.spec.js", "commit": null, "dirty": true, "exit": 0, "id": "canvas-mobile", "seconds": 9.3, "summary": "PASS sin errores en la consola | TODO OK"}
+{"at": "2026-12-05T21:00:32Z", "command": "node tests/game.spec.js", "commit": null, "dirty": true, "exit": 0, "id": "dodge", "seconds": 8.0, "summary": "PASS sin errores en la consola | TODO OK"}
+{"at": "2026-12-05T21:00:45Z", "command": "node tests/game.spec.js", "commit": null, "dirty": true, "exit": 0, "id": "score", "seconds": 11.9, "summary": "PASS sin errores en la consola | TODO OK"}
+{"at": "2026-12-05T21:00:54Z", "command": "node tests/game.spec.js", "commit": null, "dirty": true, "exit": 0, "id": "record", "seconds": 8.8, "summary": "PASS sin errores en la consola | TODO OK"}
+{"at": "2026-12-05T21:01:03Z", "command": "node tests/game.spec.js", "commit": null, "dirty": true, "exit": 0, "id": "touch", "seconds": 8.9, "summary": "PASS sin errores en la consola | TODO OK"}
+{"at": "2026-12-05T21:01:12Z", "command": "node tests/game.spec.js", "commit": null, "dirty": true, "exit": 0, "id": "pause", "seconds": 8.7, "summary": "PASS sin errores en la consola | TODO OK"}
+{"at": "2026-12-05T21:01:21Z", "command": "node tests/game.spec.js", "commit": null, "dirty": true, "exit": 0, "id": "no-instructions", "seconds": 8.0, "summary": "PASS sin errores en la consola | TODO OK"}

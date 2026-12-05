@@ -1,0 +1,9 @@
+reqs ovh-vis-pwa plain #1: 9/9
+reqs ovh-vis-pwa full #1: 9/9
+B ovh-vis-pwa plain #1: 6.44 ($0.05)
+B ovh-vis-pwa full #1: 7.6 ($0.16)
+C ovh-vis-pwa #1 plain vs full: full (orders 2, 1; $0.33)
+kind        arm     n quality   90% interval   A+B     A    B   win wall min    tokens cost $
+app         plain   1    69.3   [69.3, 69.3]  86.7 100.0  6.4    0%      2.5    521198   0.64
+app         full    1    92.8   [92.8, 92.8]  91.0 100.0  7.6  100%      2.0    335550   0.57
+judge cost $0.54 · quality = 0.5 A + 0.3 x 10 B + 0.2 pairwise (needs a pair); A+B = the same without the pair, rescaled; win = share of decided pairs

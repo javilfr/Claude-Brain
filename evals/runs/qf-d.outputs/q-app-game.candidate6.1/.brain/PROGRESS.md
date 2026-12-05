@@ -1,0 +1,1 @@
+- 2026-12-05: juego Esquiva (canvas, táctil, pausa, récord) construido; 7/7 requisitos pasan con tests/game.spec.js.

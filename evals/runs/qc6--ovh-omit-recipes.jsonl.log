@@ -1,0 +1,9 @@
+reqs ovh-omit-recipes plain #1: 11/11
+reqs ovh-omit-recipes full #1: 11/11
+B ovh-omit-recipes plain #1: 7.44 ($0.10)
+B ovh-omit-recipes full #1: 7.24 ($0.11)
+C ovh-omit-recipes #1 plain vs full: tie (orders 1, 1; $0.19)
+kind        arm     n quality   90% interval   A+B     A    B   win wall min    tokens cost $
+code        plain   1    82.3   [82.3, 82.3]  90.4 100.0  7.4     -      0.7    118873   0.22
+code        full    1    81.7   [81.7, 81.7]  89.7 100.0  7.2     -      0.8    158489   0.27
+judge cost $0.40 · quality = 0.5 A + 0.3 x 10 B + 0.2 pairwise (needs a pair); A+B = the same without the pair, rescaled; win = share of decided pairs

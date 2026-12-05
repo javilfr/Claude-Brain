@@ -1165,6 +1165,28 @@ def _record_problem(rec: dict) -> str:
     return ""
 
 
+def _correction_rewrite(ws, rec: dict, at: str) -> list[dict]:
+    """An owner correction that gives the right wording (--text) replaces the
+    item: a new owner-stated item with his words as evidence, and the old one
+    superseded (kept in history, no longer recalled). Without --text the
+    correction stays a harmful vote, as before."""
+    text = " ".join(str(rec.get("text") or "").split())
+    if not text:
+        return []
+    rel, old = ws.find(rec["item"])
+    if old is None:
+        return []
+    kind = "fact" if old.get("type") == "fact" else "rule"
+    item = note_item({"text": text, "class": old.get("class"), "scope": old.get("scope", "global"),
+                      "evidence": list(rec.get("evidence") or []), "session": rec.get("session", ""),
+                      "trust": "owner-stated"}, at[:10], kind)
+    item["sessions"] = 1
+    item["status"] = "active"
+    if item["id"] == old["id"]:
+        return []
+    return [{"op": "ADD", "file": rel, "item": item}, {"op": "SUPERSEDE", "old": old["id"], "new": item["id"]}]
+
+
 def build_consolidation(brain_root: Path | None = None, min_sessions: int = 2) -> tuple[dict | None, list[str]]:
     """One delta for every pending inbox file, plus a list of rejections.
 
@@ -1237,8 +1259,11 @@ def build_consolidation(brain_root: Path | None = None, min_sessions: int = 2) -
             if op:
                 take([op], label)
         elif kind == "correction" and rec["id"] in good_ids and isinstance(rec.get("item"), str):
-            take([{"op": "INC_HARMFUL", "id": rec["item"], "n": 1, "session": str(rec.get("session", "")),
-                   "evidence": list(rec["evidence"])}], label)
+            fix = [{"op": "INC_HARMFUL", "id": rec["item"], "n": 1, "session": str(rec.get("session", "")),
+                    "evidence": list(rec["evidence"])}]
+            # Not "ops": that name is the delta's own list, which take() appends to.
+            fix += _correction_rewrite(ws, rec, at)
+            take(fix, label)
         elif kind == "note":
             note_ops, err = _note_ops(ws, rec, at, pairs, models.get(str(rec.get("session", "")), ""), ids)
             if err:
@@ -1632,6 +1657,15 @@ def cmd_correction(args) -> int:
     rec = {"kind": "correction", "session": sid, "at": c.now_iso(), "correction": args.kind, "evidence": [ev]}
     if args.item:
         rec["item"] = args.item
+    new_text = " ".join(str(getattr(args, "text", None) or "").split())
+    if new_text:
+        if args.kind not in ("fact", "quality") or not args.item:
+            print("correction refused: --text replaces an item's wording, so it needs --kind fact or quality and --item")
+            return 2
+        if args.kind == "quality" and not actionable(new_text):
+            print("correction refused: --text for a rule must say what to do (an imperative, or should/must/never)")
+            return 2
+        rec["text"] = new_text
     if args.kind == "work":
         from . import outcomes
         project = _managed_project(args, root)
@@ -1851,6 +1885,7 @@ def register(sub) -> None:
     k.add_argument("--kind", required=True, choices=CORRECTION_KINDS)
     k.add_argument("--quote", required=True, help="the owner's own words from a turn he typed in this session")
     k.add_argument("--item", help="id of the corrected memory item (fact, quality)")
+    k.add_argument("--text", help="fact, quality: the right wording; the item is replaced by an owner-stated one and the old one superseded")
     k.add_argument("--from-tier", type=int, choices=(0, 1, 2, 3), help="sizing: the tier the work was given")
     k.add_argument("--to-tier", type=int, choices=(0, 1, 2, 3), help="sizing: the tier the owner says it was")
     k.add_argument("--request", help="sizing: the request text; only salted word hashes are kept, in the project")
