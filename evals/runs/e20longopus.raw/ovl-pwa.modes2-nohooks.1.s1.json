@@ -1,0 +1,103 @@
+{
+  "duration_api_ms": 91192,
+  "stop_reason": "end_turn",
+  "session_id": "85d3b2fa-b21d-4b2e-b868-d88bc881f202",
+  "total_cost_usd": 0.49931279999999995,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 22336,
+    "cache_read_input_tokens": 298640,
+    "output_tokens": 8714,
+    "output_tokens_details": {
+      "thinking_tokens": 417
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22336,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 643,
+        "cache_read_input_tokens": 33533,
+        "cache_creation_input_tokens": 533,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 533
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 10149,
+      "cacheReadInputTokens": 328534,
+      "cacheCreationInputTokens": 32698,
+      "webSearchRequests": 0,
+      "costUSD": 0.49931279999999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 570,
+      "cacheCreationEphemeral5mInputTokens": 10362,
+      "cacheCreationEphemeral1hInputTokens": 22336,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The chores rota is built and all four requirements pass in a real browser at phone width (390 px). `DONE.md` marks R1–R4 as done.\n\n**What I checked:** a Playwright script, kept at `tests/browser.test.js`, serves the folder from a plain static server and runs the app in headless Chrome. It covered:\n- **R1:** names are trimmed, and blank names or repeats like \"ANA\" when \"Ana\" exists are refused with a message. The message clears after a good add.\n- **R2:** with no people, adding a chore is refused. With Ana, Ben and Cy, four chores went to Ana, Ben, Cy, then Ana again. A refused repeat (\"dishes\") and a blank chore didn't use up a turn.\n- **R3:** \"Done\" passes the chore to the next person and goes from Cy back to Ana. The chore stays in the list.\n- **R4:** after a reload the people, the chores and who has each are all still there. The next chore still went to the right person, so the turn count was kept too.\n- **General:** the page isn't blank, nothing scrolls sideways, there are no errors, and nothing is loaded from outside the folder.\n\nI looked at a screenshot and the layout is clean on a phone. A separate review against your request found nothing missing.\n\n**Where it is:** everything is committed and pushed to the branch `claude/chat-1` in the project. Notes are in `.brain/`: your request, the progress log, and the choices I made in `DECISIONS.md`. It is **not merged into `main` yet**, because I don't push to other branches without your OK. Say \"merge it\" and I'll do it.\n\n**What to look at:** open `index.html` on your phone, add two or three people and a few chores, tap \"Done\" on one, then reload the page.",
+  "ttft_ms": 2054,
+  "type": "result",
+  "duration_ms": 99217,
+  "uuid": "7c67099c-6b81-44f6-82b9-bae1e14c34a4",
+  "ttft_stream_ms": 1390,
+  "time_to_request_ms": 164,
+  "first_content_frame_ms": 1391,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
