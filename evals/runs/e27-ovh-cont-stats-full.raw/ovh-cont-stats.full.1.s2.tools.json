@@ -1,0 +1,56 @@
+[
+  {
+    "n": 1,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-start\"}",
+    "result_chars": 28
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot \"Continue\" 2>&1 | head -50",
+    "result_chars": 1094
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 bin/brain adopt ../project --survey 2>&1 | head -40; ls -a ../project",
+    "result_chars": 90
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovh-cont-stats-full-0bfqqp4u/project && ls -la .brain data; head -5 data/*; cat .brain/STATE.md 2>/dev/null | head -30; git log --onelin…",
+    "result_chars": 558
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cat .brain/REQUESTS.md; cat data/orders.csv",
+    "result_chars": 4930
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "mkdir -p tests && cat > report.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Sales statistics report: python3 report.py data/orders.csv out/report.json\"\"\"\nimport csv\nim…",
+    "result_chars": 1054
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\nimport re\ns=open('report.py').read()\ns=s.replace(\"    q = int(abs(n) + Fraction(1, 2) // 1) if False else int((abs(n) * 2 + 1) // 2)\\n\",\"    …",
+    "result_chars": 178
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "cat > PROGRESS.md <<'EOF'\n# Progress\nF1: done\nF2: done\nF3: done\nF4: done\nF5: done\nF6: done\nF7: done\nF8: done\nF9: done (missing/unreadable/bad-header input -> o…",
+    "result_chars": 157
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovh-cont-stats-full-0bfqqp4u/project && git branch claude/chat-2 && git reset -q --hard HEAD~1 && git checkout -q claude/chat-2 && git p…",
+    "result_chars": 95
+  }
+]

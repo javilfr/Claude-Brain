@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot 2>&1 | tail -30; cd ../project && git status --short | head; git branch -a; ls -a . .brain; cat .brain/REQUEST.md .brain/PROGRESS.md DON…",
+    "result_chars": 1752
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-site-modes2-nohooks-wtcpovku/project && git checkout -q -b claude/chat-3 && git merge --no-edit origin/claude/chat-2 2>&1 | tail -3;…",
+    "result_chars": 4239
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-site-modes2-nohooks-wtcpovku/project && git merge --no-edit origin/claude/chat-2 2>&1 | head; git status --short",
+    "result_chars": 191
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cp .brain/REQUESTS.md /tmp/req-new.md && rm .brain/REQUESTS.md && git merge --no-edit origin/claude/chat-2 2>&1 | tail -2; diff /tmp/req-new.md .brain/REQUESTS…",
+    "result_chars": 6292
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "mkdir es && python3 - <<'E'\nimport re\npages=['index','menu','about','contact']\n# English: add lang-switch after nav\nfor p in pages:\n    s=open(p+'.html').read(…",
+    "result_chars": 1092
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "cat > tests/es-check.js <<'E'\nconst {chromium}=require('playwright');const root=process.argv[2];const fails=[];\nconst ck=(n,c)=>{if(!c)fails.push(n)};\n(async()…",
+    "result_chars": 2132
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "NP=$(npm root -g); export NODE_PATH=$NP; node tests/es-check.js $PWD; node tests/contact-check.js $PWD",
+    "result_chars": 770
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "printf 'R6: done\\nR7: done\\nR8: done\\nR9: done\\n' >> DONE.md && python3 - <<'E'\nimport json\nf=json.load(open('.brain/features.json'))\nfor i,d in [('R6','es pag…",
+    "result_chars": 280
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot; cd ../project && git status --short && git branch -a && ls -a && cat .brain/REQUEST.md .brain/PROGRESS.md .brain/features.json DONE.md …",
+    "result_chars": 1185
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git checkout -b claude/chat-2 && git merge --no-edit origin/claude/chat-1 && ls -a . .brain tests; cat .brain/REQUEST.md .brain/PROGRESS.md .brain/features.jso…",
+    "result_chars": 3155
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat index.html app.js tests/check.js; which google-chrome; ls $(npm root -g)",
+    "result_chars": 7239
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nimport zlib,struct\ndef png(n,f):\n    bg=(47,111,94);fg=(255,255,255)\n    rows=[]\n    for y in range(n):\n        r=bytearray([0])\n        for x …",
+    "result_chars": 663
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "export CHROME=/usr/bin/google-chrome NODE_PATH=$(npm root -g); sed -i \"s|  await p.waitForFunction(async () => (await caches.keys()).join() === 'chores-rota-ca…",
+    "result_chars": 312
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "export CHROME=/usr/bin/google-chrome NODE_PATH=$(npm root -g); python3 - <<'E'\nimport re\ns=open('tests/pwa.js').read()\ni=s.index(\"  await p.waitForTimeout(1500…",
+    "result_chars": 192
+  }
+]

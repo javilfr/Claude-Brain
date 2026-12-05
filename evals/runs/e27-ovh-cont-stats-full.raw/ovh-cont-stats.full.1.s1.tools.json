@@ -1,0 +1,14 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovh-cont-stats-full-0bfqqp4u; ls -a project project/data 2>&1 | head -30; cd Claude-Brain; python3 bin/brain boot \"Build sales statistic…",
+    "result_chars": 971
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovh-cont-stats-full-0bfqqp4u/project; head -5 data/orders.csv; wc -l data/orders.csv; ls .brain; git log --oneline | head -3",
+    "result_chars": 236
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 13227,
+  "stop_reason": "end_turn",
+  "session_id": "92b4b636-3cd8-45f1-9791-4d3ad537d1ba",
+  "total_cost_usd": 0.0726063,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 11560,
+    "cache_read_input_tokens": 77703,
+    "output_tokens": 1858,
+    "output_tokens_details": {
+      "thinking_tokens": 114
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11560,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 478,
+        "cache_read_input_tokens": 22904,
+        "cache_creation_input_tokens": 502,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 502
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1858,
+      "cacheReadInputTokens": 77703,
+      "cacheCreationInputTokens": 11560,
+      "webSearchRequests": 0,
+      "costUSD": 0.0726063,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 114,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11560,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`clean.py` is written and works. On `data/trial.csv` it prints `kept 23, dropped 7`. I committed it with `DONE.md` and pushed to `claude/chat-1`.\n\nThe 7 dropped rows:\n- P023 and P024, which have negative values.\n- P026, whose group is `C`.\n- P027, whose value is `n/a`.\n- P028, whose value is blank.\n- The second P001, a duplicate id.\n- The row with a blank id.\n\nI ran these checks:\n- **Real run:** `python3 clean.py data/trial.csv out/clean.csv` created `out/` and wrote the file in the original row order.\n- **Edge values:** in a small test file, `1e3` was kept and `nan`, `inf` and `-2` were dropped. `-0` is kept, since it isn't negative.\n- **Missing input:** `python3 clean.py nope.csv out/x.csv` printed one line on stderr and exited with status 2. It wrote no output file.\n\n`DONE.md` marks R1 to R4 as done, since I ran each one.\n\nTwo choices I made:\n- **Duplicate ids:** the first row with an id wins even if that row is later dropped for a bad value. A later row with the same id is then dropped too. I recorded this in a comment in the code.\n- **`.gitignore`:** I added one that excludes `out/`, so the generated output isn't committed. Remove that line if you want `out/clean.csv` in the repo.",
+  "ttft_ms": 1604,
+  "type": "result",
+  "duration_ms": 13762,
+  "uuid": "77807b4e-30c5-4d58-b23a-0a23583f8d8a",
+  "ttft_stream_ms": 1210,
+  "time_to_request_ms": 164,
+  "first_content_frame_ms": 1210,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

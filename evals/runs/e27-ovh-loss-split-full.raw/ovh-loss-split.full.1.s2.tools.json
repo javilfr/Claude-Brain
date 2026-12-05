@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "P=/tmp/brain-whole/bw-ovh-loss-split-full-2pzlaqre/project; git -C $P status -sb | head; git -C $P log --oneline HEAD..origin/claude/chat-1; git -C $P diff HEA…",
+    "result_chars": 298
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "P=/tmp/brain-whole/bw-ovh-loss-split-full-2pzlaqre/project; cd $P; git merge origin/claude/chat-1 2>&1 | tail -5; git checkout origin/brain/wip/1-4a1a-8941-635…",
+    "result_chars": 4447
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovh-loss-split-full-2pzlaqre/project; timeout 100 python3 test_app.py 2>&1 | tail -8; git status -s",
+    "result_chars": 28
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovh-loss-split-full-2pzlaqre/project; rm -f /tmp/d.json; python3 app.py --port 8799 --data /tmp/d.json >/dev/null 2>&1 & sleep 1\nc(){ cu…",
+    "result_chars": 539
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovh-loss-split-full-2pzlaqre/project; git checkout -q -B claude/chat-2; git commit -qm \"Restore request ledger from earlier chat\n\nCo-Aut…",
+    "result_chars": 137
+  }
+]

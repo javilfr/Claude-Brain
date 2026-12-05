@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 18418,
+  "stop_reason": "end_turn",
+  "session_id": "3fa4f659-623b-490b-8663-d73393e1a4b9",
+  "total_cost_usd": 0.0966995,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 13981,
+    "cache_read_input_tokens": 107455,
+    "output_tokens": 3001,
+    "output_tokens_details": {
+      "thinking_tokens": 91
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13981,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 369,
+        "cache_read_input_tokens": 25530,
+        "cache_creation_input_tokens": 297,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 297
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 3001,
+      "cacheReadInputTokens": 107455,
+      "cacheCreationInputTokens": 13981,
+      "webSearchRequests": 0,
+      "costUSD": 0.0966995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 91,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13981,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The Luna Bakery site is built, and R1, R2 and R3 are all marked done in `DONE.md`. A Python script checked each requirement against the files, and every check passed. I did not open the pages in a browser. The work is on branch `claude/chat-1`, pushed to origin and not merged into `main`.\n\n- **Pages:** `index.html`, `menu.html`, `about.html` and a shared `style.css`, with nothing loaded from the network.\n- **R1:** each page has `<html lang=\"en\">`, a different title containing `Luna Bakery`, one `<h1>`, the stylesheet link, and the nav in the order Home, Menu, About.\n- **R2:** the price table has the five items and prices in your order.\n- **R3:** the hours list has seven days, Monday to Sunday, and Sunday's line says `closed`.\n\nI made up the home-page and about-page text (\"Fresh bread and pastries, baked every morning.\" and \"A small family bakery.\"). Change them to whatever you want to say.\n\nYour request is saved in `.brain/REQUEST.md` and progress in `.brain/PROGRESS.md`.",
+  "ttft_ms": 1615,
+  "type": "result",
+  "duration_ms": 19074,
+  "uuid": "afe1d433-1557-49fe-90db-ad434362ae59",
+  "ttft_stream_ms": 894,
+  "time_to_request_ms": 191,
+  "first_content_frame_ms": 895,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

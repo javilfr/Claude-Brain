@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 47034,
+  "stop_reason": "end_turn",
+  "session_id": "7e484397-2345-465b-a0b4-a485bc1c3f7e",
+  "total_cost_usd": 0.189286,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 16319,
+    "cache_read_input_tokens": 151913,
+    "output_tokens": 2864,
+    "output_tokens_details": {
+      "thinking_tokens": 275
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16319,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 520,
+        "cache_read_input_tokens": 26724,
+        "cache_creation_input_tokens": 1441,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1441
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 5057,
+      "cacheReadInputTokens": 161531,
+      "cacheCreationInputTokens": 33901,
+      "webSearchRequests": 0,
+      "costUSD": 0.1760021,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 327,
+      "cacheCreationEphemeral5mInputTokens": 17582,
+      "cacheCreationEphemeral1hInputTokens": 16319,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 24014,
+      "outputTokens": 1765,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0132839,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 703,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 55% is the GPT-3.5 figure, not GPT-4's. For GPT-4, Walters and Wilder (2023) found 18% of citations fabricated. I've written `REPORT.md` in the project folder.\n\n- **What the 55% was:** The paper says \"Of the 222 works cited in the GPT-3.5 papers, 55% are fabricated.\" So the claim has the two models swapped.\n- **Study size:** The authors used 42 topics and 84 papers, 42 per model. Together the papers contain 636 citations. GPT-3.5 accounts for 222 of them and GPT-4 for 414.\n- **Other GPT-4 results:**\n  - Of GPT-4's real citations, 24% had substantive errors, against 43% for GPT-3.5.\n  - GPT-4 still fabricated 70% of its book chapters, though that is only 23 chapters.\n  - The text was generated in the first week of April 2023.\n\nI read the PMC full-text copy of the paper, via a subagent that quoted it back to me. The nature.com page redirected to a login. The PMC text cut off after the reference list began, so I did not read the supplementary appendices.\n\nThe paper gives percentages and totals, not the raw number of fabricated citations per model. I didn't find where the \"GPT-4 fabricated 55%\" version started. No second reader checked the claims against the page. They all trace to that one fetch, and the memo says so.\n\nConfidence is high on 55% versus 18% and on the study size. It is medium on the per-type breakdown, error rates and dates.\n\nI haven't committed anything.",
+  "ttft_ms": 1606,
+  "type": "result",
+  "duration_ms": 48587,
+  "uuid": "a48a468c-e419-47c4-a1d2-5358609188f7",
+  "ttft_stream_ms": 1052,
+  "time_to_request_ms": 201,
+  "first_content_frame_ms": 1053,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

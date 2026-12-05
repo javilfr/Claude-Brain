@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 28175,
+  "stop_reason": "end_turn",
+  "session_id": "82ed3dc1-e498-485a-90e7-fe38ac45137a",
+  "total_cost_usd": 0.1241973,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 16815,
+    "cache_read_input_tokens": 180253,
+    "output_tokens": 3888,
+    "output_tokens_details": {
+      "thinking_tokens": 27
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16815,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 405,
+        "cache_read_input_tokens": 28264,
+        "cache_creation_input_tokens": 397,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 397
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 3888,
+      "cacheReadInputTokens": 180253,
+      "cacheCreationInputTokens": 16815,
+      "webSearchRequests": 0,
+      "costUSD": 0.1241973,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 27,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16815,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The contact page is built, and the browser check passes at 390px width in Chrome. That check covers all five requirements, not just the new ones. I pushed it to `claude/chat-2`.\n\n- **Nav:** `contact.html` is linked as the fourth nav link (Contact) on all four pages. It follows the R1 rules: language `en`, a unique title, one `h1` and `style.css`.\n- **Validation (R4):** `contact-form` has the `name`, `email` and `message` fields, and each has its own error line. The name can't be blank, including spaces only. The email must look like `x@y.z`. The message needs at least 10 characters after trimming. The page doesn't navigate or reload on submit.\n- **Success (R5):** when all three fields are fine, `form-ok` shows a thank-you text and the error lines are empty. It stays hidden before that and after an invalid submit. Nothing is sent anywhere. The check confirmed no network requests.\n- **Records:** R4 and R5 are in `DONE.md`, and `.brain/` has the progress notes, features and extended `check.js`.\n\nThe check needs `NODE_PATH=$(npm root -g)` and `CHROME=/usr/bin/google-chrome` to run here.",
+  "ttft_ms": 2030,
+  "type": "result",
+  "duration_ms": 29959,
+  "uuid": "ab4b3bf1-4e7c-4b73-83b6-058b4097cb51",
+  "ttft_stream_ms": 1260,
+  "time_to_request_ms": 180,
+  "first_content_frame_ms": 1261,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

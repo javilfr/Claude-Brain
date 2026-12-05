@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-modes2-nohooks-xhvtvu7q/project && git status | head -5; git branch -a; ls -a; git remote -v",
+    "result_chars": 246
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git checkout -b claude/chat-1 && mkdir .brain && cat > .brain/REQUEST.md <<'EOF'\nChores rota for my flat, a small phone web app. Plain HTML, CSS and JavaScript…",
+    "result_chars": 40
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat > index.html <<'EOF'\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<t…",
+    "result_chars": 909
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "ls /root/.cache/ms-playwright/ 2>&1; which chromium chromium-browser google-chrome 2>&1 | head",
+    "result_chars": 97
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "sed -i \"s|chromium.launch()|chromium.launch({ executablePath: process.env.CHROME \\|\\| undefined })|\" tests/check.js && CHROME=/usr/bin/google-chrome NODE_PATH=…",
+    "result_chars": 446
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\n' > DONE.md\ncat > .brain/features.json <<'EOF'\n[{\"id\":\"R1\",\"description\":\"People add with trim/blank/dup rules\"…",
+    "result_chars": 39
+  }
+]

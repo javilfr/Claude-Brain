@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 49840,
+  "stop_reason": "end_turn",
+  "session_id": "d82a2e12-6223-4b3b-a622-185bb057b063",
+  "total_cost_usd": 0.2232633,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 28149,
+    "cache_read_input_tokens": 369593,
+    "output_tokens": 7366,
+    "output_tokens_details": {
+      "thinking_tokens": 748
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28149,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 642,
+        "cache_read_input_tokens": 39733,
+        "cache_creation_input_tokens": 262,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 262
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 7366,
+      "cacheReadInputTokens": 369593,
+      "cacheCreationInputTokens": 28149,
+      "webSearchRequests": 0,
+      "costUSD": 0.2232633,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 748,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28149,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10, R11 and R12 are done on all eight pages. They're pushed to `claude/chat-4`, and `DONE.md` now has R10 to R12 plus the fixed R2 line.\n\nI ran the new browser check `tests/a11y-check.js` at 390 px wide, and it passed. It covers the skip link, `<main id=\"main\">`, heading order, image `alt`s, nav labels, form labels and alerts, `aria-invalid`, euro prices, no `$`, no sideways scroll and the contrast ratios. The earlier Spanish and contact checks still pass too. I had to update the Spanish check's price assertion from dollars to euros.\n\n- **R10:** Every page starts with the skip link, which shows when focused (Spanish pages say \"Saltar al contenido\"). The `<h1>` and content sit inside `<main id=\"main\">`, and the nav has an `aria-label`. Both home pages show a small decorative logo from the new `logo.svg`, with `alt=\"\"` and `role=\"presentation\"`. Error lines use `role=\"alert\"`, and each field's `aria-invalid` switches between `true` and `false` on submit.\n- **R11:** Text and button colours are now set explicitly. The check measured every text element and all of them reach at least 4.5:1, or 3:1 for large text.\n- **R12:** English prices read `€1.20`, `€1.80`, `€4.50`, `€2.75` and `€3.60`. Spanish prices read `1,20 €`, `1,80 €`, `4,50 €`, `2,75 €` and `3,60 €`.\n\nA search for `$` still finds one in each contact page. That is the regex in the form script, not a price.\n\nI did not run a separate fresh reviewer pass.\n\nTo see it on your phone, open `index.html` or `es/index.html` for the logo. On `contact.html`, submit the form empty to see the errors. On `menu.html` and `es/menu.html`, look at the euro prices.",
+  "ttft_ms": 1431,
+  "type": "result",
+  "duration_ms": 55773,
+  "uuid": "59c4f204-cc7a-4c5a-948c-50770cb23cf4",
+  "ttft_stream_ms": 957,
+  "time_to_request_ms": 184,
+  "first_content_frame_ms": 957,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

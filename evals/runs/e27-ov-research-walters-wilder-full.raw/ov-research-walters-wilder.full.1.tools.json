@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Agent",
+    "input": "Fetch Walters Wilder paper",
+    "result_chars": 2369
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp && mkdir -p ww && cd ww && curl -sL -m 60 \"https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41598-023-41032-5&format=json&res…",
+    "result_chars": 1142
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/ww && curl -sL -m 60 -A \"Mozilla/5.0\" \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10484980/\" -o p.html; ls -l p.html; python3 -I - <<'E'\nimport re,html\nt…",
+    "result_chars": 8171
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ov-research-walters-wilder-full-4f82wzjv/project && U=https://pmc.ncbi.nlm.nih.gov/articles/PMC10484980/ && cat > REPORT.md <<E\n# Memo: …",
+    "result_chars": 23
+  }
+]

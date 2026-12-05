@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 43954,
+  "stop_reason": "end_turn",
+  "session_id": "1bb0aeb0-d278-4cd0-a316-52c9d865d67d",
+  "total_cost_usd": 0.1737689,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 24225,
+    "cache_read_input_tokens": 181009,
+    "output_tokens": 5874,
+    "output_tokens_details": {
+      "thinking_tokens": 1603
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24225,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 547,
+        "cache_read_input_tokens": 35454,
+        "cache_creation_input_tokens": 617,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 617
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 5874,
+      "cacheReadInputTokens": 181009,
+      "cacheCreationInputTokens": 24225,
+      "webSearchRequests": 0,
+      "costUSD": 0.1737689,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1603,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24225,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Levels and the best score (R8–R10) are in. I ran the gate in Chrome at 390px and all 40 checks pass, including the ones for R1–R7. The gate uses `?manual=1`, so I didn't try the game with real arrow-key play.\n\n- **R8:** `game.start(n)` resets the ship, score, lives and rocks. It builds the 3+n rings at z = 30k, x = ((k mod 3) − 1)·4, y = 0. Forward speed is 10 + 2(n−1) per second, and `state().level` shows the level. The page calls `start(1)` on load.\n- **R9:** When the ship's z reaches the last ring's z + 5, the level goes up and the ship returns to 0,0,0. The new rings are built and the rocks are cleared. Score and lives carry over.\n- **R10:** `state().best` is stored in `localStorage` under `game3d-best` as an integer string. It is read at page load and updated as soon as the score goes above it. `start()` never lowers it.\n- **DONE.md:** R8 to R10 are added as done.\n\nThe level-end z is fixed when a level's rings are built, so a `setRings` call doesn't change when the level ends. I wrote that in `.brain/DECISIONS.md`.\n\nI changed one old gate check. The R5 \"initial state\" check now expects 4 rings, because the page builds level 1's rings on load.\n\nI committed and pushed to `claude/chat-3`, branched from `origin/claude/chat-2`. I didn't restore the unsaved-work branch `origin/brain/wip/…`: it only held `.brain/REQUESTS.md`, which isn't needed here.",
+  "ttft_ms": 1476,
+  "type": "result",
+  "duration_ms": 50696,
+  "uuid": "f31a6552-0a25-4e88-bdfd-8d707ed84443",
+  "ttft_stream_ms": 1081,
+  "time_to_request_ms": 167,
+  "first_content_frame_ms": 1081,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
