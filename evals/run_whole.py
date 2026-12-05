@@ -43,6 +43,13 @@ from engine import common as c  # noqa: E402
 from engine import evals as E  # noqa: E402
 
 ARMS = ("plain", "core", "full")
+# --layout tworepo: the owner's two-repository cloud chat (docs/TWO_REPOS.md).
+# Claude starts in the brain with the project added, CLAUDE.md, skills and agents
+# load, but the repository's .claude/settings.json hooks do not: the brain copy
+# has none. Each trial gets its own empty HOME; in the "-hooks" arm the brain's
+# hooks are installed there at user level (`brain hooks install --user`), as the
+# environment's setup script would. Arm name -> user-level hooks on?
+TWOREPO_ARMS = {"tworepo-hooks": True, "tworepo-nohooks": False}
 # --cloud: what Claude Code on the web tells every session about its container
 # (paraphrased), so plain and brain arms both get the real cloud instruction to
 # commit and push. Each chat is told its own branch, as a new cloud chat is.
@@ -173,8 +180,8 @@ def fresh_clone(t: dict) -> None:
 
 def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, git: bool = True) -> dict:
     """A fresh folder for one trial. Returns dir, project, cwd and add_dir."""
-    if arm not in ARMS and arm not in VARIANTS:
-        raise WholeError(f"arm must be one of {', '.join(ARMS + tuple(VARIANTS))}")
+    if arm not in ARMS and arm not in VARIANTS and arm not in TWOREPO_ARMS:
+        raise WholeError(f"arm must be one of {', '.join(ARMS + tuple(VARIANTS) + tuple(TWOREPO_ARMS))}")
     work_dir = Path(work_dir)
     work_dir.mkdir(parents=True, exist_ok=True)
     trial = Path(tempfile.mkdtemp(prefix=f"bw-{task['id']}-{arm}-", dir=work_dir))
@@ -193,8 +200,8 @@ def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, 
     if git and wants_remote(task):
         origin = trial / "origin.git"
         add_remote(project, origin)
-    cwd, add_dir = project, None
-    if arm == "full" or arm in VARIANTS:
+    cwd, add_dir, home = project, None, None
+    if arm == "full" or arm in VARIANTS or arm in TWOREPO_ARMS:
         brain = trial / BRAIN_DIR
         shutil.copytree(brain_root, brain, ignore=_brain_ignore(brain_root), symlinks=True)
         if arm in VARIANTS:  # a variant brain: the overlay's files replace or add to the copy
@@ -210,10 +217,22 @@ def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, 
                         shutil.rmtree(target)
                     elif target.exists():
                         target.unlink()
+        if arm in TWOREPO_ARMS:
+            settings = brain / ".claude" / "settings.json"
+            if settings.exists():
+                settings.unlink()  # repository hooks do not load in a two-repository chat
+            home = trial / "home"
+            home.mkdir()
+            if TWOREPO_ARMS[arm]:
+                done = subprocess.run([sys.executable, str(brain / "bin" / "brain"), "hooks", "install", "--user",
+                                       "--brain", str(brain)], capture_output=True, text=True, timeout=60,
+                                      env=dict(clean_env(), HOME=str(home)))
+                if done.returncode != 0:
+                    raise WholeError(f"user-level hooks not installed: {c.clip(done.stdout + done.stderr, 160)}")
         if git:
             _git(brain, "Brain snapshot for a whole-brain trial")
         cwd, add_dir = brain, project
-    return {"dir": trial, "project": project, "cwd": cwd, "add_dir": add_dir, "origin": origin}
+    return {"dir": trial, "project": project, "cwd": cwd, "add_dir": add_dir, "origin": origin, "home": home}
 
 
 # ---------------------------------------------------------------- claude
@@ -232,7 +251,20 @@ def claude_argv(prompt: str, cfg: dict, add_dir: Path | None = None, session: in
 
 def clean_env(environ: dict | None = None) -> dict:
     environ = dict(os.environ if environ is None else environ)
-    return {k: v for k, v in environ.items() if k in ENV_KEEP or k.startswith("ANTHROPIC_")}
+    env = {k: v for k, v in environ.items() if k in ENV_KEEP or k.startswith("ANTHROPIC_")}
+    env["BRAIN_NO_CAPTURE"] = "1"  # the Stop hook must not log harness calls as working sessions
+    return env
+
+
+def import_and_consolidate(run_file: Path, root: Path = BRAIN, consolidate: bool = True) -> int:
+    """After a run: the same import as ``brain learn import-trials <run>``, then
+    ``brain learn consolidate``. Returns the consolidate exit code (0 when skipped)."""
+    from engine import learn, outcomes
+    ns = argparse.Namespace(files=[str(run_file)], dry_run=False, rev="", teach_router=False, brain_root=str(root))
+    code = outcomes.cmd_import_trials(ns)
+    if code or not consolidate:
+        return code
+    return learn.cmd_consolidate(argparse.Namespace(force=False, dry_run=False, min_sessions=2))
 
 
 def subprocess_runner(argv: list[str], cwd: Path, env: dict, timeout: float) -> dict:
@@ -351,6 +383,48 @@ def task_sessions(task: dict) -> list[dict]:
     return raw
 
 
+def _short(value, n: int = 160) -> str:
+    text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+    return text if len(text) <= n else text[: n - 1] + "\u2026"
+
+
+def tool_trace(session_id: str | None, home: Path | None = None) -> list[dict] | None:
+    """The tool calls of one finished session, read from the CLI's own transcript
+    (~/.claude/projects/<folder>/<session_id>.jsonl): one {n, tool, input, result_chars}
+    per call, inputs clipped, so a run can show where its turns went. None when the
+    transcript is not found."""
+    if not session_id:
+        return None
+    base = Path(os.environ.get("CLAUDE_CONFIG_DIR") or (Path(home or Path.home()) / ".claude")) / "projects"
+    hits = sorted(base.glob(f"*/{session_id}.jsonl")) if base.is_dir() else []
+    if not hits:
+        return None
+    calls, by_id = [], {}
+    for line in hits[0].read_text(encoding="utf-8", errors="replace").splitlines():
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        content = (ev.get("message") or {}).get("content")
+        if not isinstance(content, list):
+            continue
+        for part in content:
+            if not isinstance(part, dict):
+                continue
+            if part.get("type") == "tool_use":
+                if part.get("id") in by_id:  # the transcript repeats a message as it streams
+                    continue
+                inp = part.get("input") or {}
+                key = inp.get("command") or inp.get("file_path") or inp.get("pattern") or inp.get("description") or inp
+                item = {"n": len(calls) + 1, "tool": part.get("name"), "input": _short(key)}
+                calls.append(item)
+                by_id[part.get("id")] = item
+            elif part.get("type") == "tool_result" and part.get("tool_use_id") in by_id:
+                body = part.get("content")
+                by_id[part["tool_use_id"]]["result_chars"] = len(body if isinstance(body, str) else json.dumps(body))
+    return calls
+
+
 def session_cfg(cfg: dict, session: dict) -> dict:
     out = dict(cfg)
     for k in ("max_turns", "max_budget_usd"):
@@ -377,7 +451,10 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
                 after = parse_why(*E.grade_detail(task, t["project"])[0::2])["req_met"]
                 loss = {"met_before_loss": before, "met_after_clone": after}
             argv = claude_argv(sess["prompt"], scfg, t["add_dir"], i)
-            run = runner(argv, t["cwd"], clean_env(), scfg["timeout_min"] * 60)
+            env = clean_env()
+            if t.get("home"):
+                env["HOME"] = str(t["home"])
+            run = runner(argv, t["cwd"], env, scfg["timeout_min"] * 60)
             result = parse_result(run.get("stdout", ""))
             why_infra = infra_reason(run, result)
             seconds += run.get("seconds", 0)
@@ -392,6 +469,9 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
             if raw_dir is not None and result is not None:
                 suffix = f".s{i}" if len(sessions) > 1 else ""
                 c.write_json(Path(raw_dir) / f"{task['id']}.{arm}.{trial}{suffix}.json", result)
+                tools = tool_trace(result.get("session_id"))
+                if tools is not None:
+                    c.write_json(Path(raw_dir) / f"{task['id']}.{arm}.{trial}{suffix}.tools.json", tools)
             if why_infra:
                 break
 
@@ -418,6 +498,9 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
                "tokens_detail": nums["tokens_detail"], "why": c.clip(why or last or "", 200)}
         if cfg.get("cloud"):
             row["cloud"] = True
+        if arm in TWOREPO_ARMS:
+            row["layout"], row["user_hooks"] = "tworepo", TWOREPO_ARMS[arm]
+            row["hook_markers"] = hook_markers(t)
         if len(sessions) > 1:
             row["sessions_detail"] = [{"session": i, "tokens": d["tokens"], "cost_usd": d["cost_usd"], "turns": d["turns"],
                                        "minutes": d["minutes"], "subtype": d["subtype"],
@@ -432,6 +515,20 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
             print(f"  kept {t['dir']}")
         else:
             shutil.rmtree(t["dir"], ignore_errors=True)
+
+
+def hook_markers(t: dict) -> dict:
+    """Evidence of what the hooks did in a tworepo trial: requests saved, and
+    run records captured by the Stop hook in the trial's brain inbox."""
+    project, brain = Path(t["project"]), Path(t["cwd"])
+    req = project / ".brain" / "REQUESTS.md"
+    text = req.read_text(encoding="utf-8") if req.is_file() else ""
+    heads = re.findall(r"^## (.+)$", text, flags=re.M)
+    inbox = brain / "learning" / "inbox"
+    tracked = subprocess.run(["git", "-C", str(brain), "ls-files", "learning/inbox"], capture_output=True, text=True).stdout.split()
+    new_inbox = [f for f in sorted(inbox.glob("*.jsonl")) if f.relative_to(brain).as_posix() not in tracked] if inbox.is_dir() else []
+    return {"requests_by_hook": sum("via" not in h for h in heads), "requests_by_boot": sum("via boot" in h for h in heads),
+            "inbox_files": len(new_inbox)}
 
 
 def run_path(name: str, root: Path = BRAIN) -> Path:
@@ -469,8 +566,10 @@ def cmd_run(args) -> int:
         VARIANTS[name] = Path(folder).resolve()
     tasks = whole_tasks(root, [s.strip() for s in args.tasks.split(",") if s.strip()] if args.tasks else None,
                         getattr(args, "split", None))
-    arms = [a.strip() for a in args.arms.split(",") if a.strip()]
-    bad = [a for a in arms if a not in ARMS and a not in VARIANTS]
+    arms = [a.strip() for a in (args.arms or (",".join(TWOREPO_ARMS) if args.layout == "tworepo" else ",".join(ARMS))).split(",") if a.strip()]
+    if args.layout == "tworepo" and any(a not in TWOREPO_ARMS for a in arms):
+        raise WholeError(f"--layout tworepo runs the arms {', '.join(TWOREPO_ARMS)}")
+    bad = [a for a in arms if a not in ARMS and a not in VARIANTS and a not in TWOREPO_ARMS]
     if bad:
         raise WholeError(f"unknown arm(s) {', '.join(bad)}; arms are {', '.join(ARMS)}")
     work = check_work_dir(Path(args.work_dir) if args.work_dir else Path(tempfile.gettempdir()) / "brain-whole")
@@ -500,6 +599,8 @@ def cmd_run(args) -> int:
         state = "INFRA ERROR" if row["infra_error"] else ("pass" if row["passed"] else "fail")
         print(f"{tid} · {arm} · trial {n}: {state} · tokens {row['tokens']} · ${row['cost_usd']} · "
               f"{row['minutes']} min · {row['turns']} turns · {c.clip(row['why'], 90)}")
+    if getattr(args, "do_import", False):
+        return import_and_consolidate(out, root)
     return 0
 
 
@@ -606,7 +707,9 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("run", help="run trials and append rows to evals/runs/<run>.jsonl")
     s.add_argument("run")
     s.add_argument("--tasks", help="comma-separated task ids (default: all eight)")
-    s.add_argument("--arms", default=",".join(ARMS))
+    s.add_argument("--arms", default=None, help=f"default {','.join(ARMS)}; with --layout tworepo {','.join(TWOREPO_ARMS)}")
+    s.add_argument("--layout", choices=("default", "tworepo"), default="default",
+                   help="tworepo: the two-repository cloud chat (no repository hooks; user-level hooks on or off per arm)")
     s.add_argument("--split", default=None, help="task split to draw from (default heldout-whole; overnight for the 5 Dec experiments)")
     s.add_argument("--variant", action="append", default=[],
                    help="name=folder: an extra arm that is the full brain with the folder's files laid over it (a DELETE file lists paths to remove)")
@@ -620,6 +723,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--keep", action="store_true", help="keep each trial folder for inspection")
     s.add_argument("--no-git", action="store_true", help="do not make the folders git repositories")
     s.add_argument("--save-raw", action="store_true", help="also save each CLI result JSON beside the run file")
+    s.add_argument("--import", dest="do_import", action="store_true",
+                   help="after the run, import its rows (brain learn import-trials) and consolidate")
     claude_opts(s)
     s.set_defaults(func=cmd_run)
     s = sub.add_parser("report", help="per-arm summary and the paired verdicts")

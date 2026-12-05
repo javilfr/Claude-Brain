@@ -102,12 +102,27 @@ MODE_HELP = {
 }
 
 
-def boot_lines(request: str | None = None, brain_root: Path | None = None, named: str | None = None, project: str | None = None) -> list[str]:
+def boot_lines(request: str | None = None, brain_root: Path | None = None, named: str | None = None, project: str | None = None,
+               restore: bool = False) -> list[str]:
     root = Path(brain_root or c.BRAIN_ROOT)
     d = detect(root, named, project)
     mode = d["mode"]
     lines = [f"brain: {root.name} · mode: {mode}" + (f" · {MODE_HELP[mode]}" if MODE_HELP.get(mode) else "")]
     proj = Path(d["project"]) if d.get("project") else None
+    restored: list[str] = []
+    if restore:  # bring in the earlier chats' branches before reading the state
+        for target in orient_targets(root, proj, mode):
+            try:
+                from . import orient
+                restored += orient.restore(target)
+            except Exception as e:
+                restored.append(f"restore failed in {target.name}: {type(e).__name__}")
+        if restored:
+            d = detect(root, named, project)
+            mode = d["mode"]
+            lines = [f"brain: {root.name} · mode: {mode}" + (f" · {MODE_HELP[mode]}" if MODE_HELP.get(mode) else "")]
+            proj = Path(d["project"]) if d.get("project") else None
+    lines += [c.clip(r, 240) for r in restored]
     family = None
     if proj and c.is_managed(proj) and c.manifest_problem(proj):
         lines.append(f"project: {proj.name} · PROBLEM: {c.manifest_problem(proj)}")
@@ -134,6 +149,22 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
             lines.append("also attached: " + ", ".join(d["others"]) + " (using the most recently active)")
     elif proj:
         lines.append(f"project folder: {proj.name}")
+    # The continue block: where the work stands, read once by script, so a
+    # long project's next chat need not rediscover it (ORIENT_COST.md).
+    oriented: set[str] = set()
+    for target in orient_targets(root, proj, mode):
+        try:
+            from . import orient
+            block = orient.orient_lines(target)
+        except Exception:
+            block = []
+        if block:
+            oriented.add(str(target.resolve()))
+            lines += [c.clip(l, 240) for l in block]
+    if (oriented or restored) and mode in ("bootstrap", "adopt"):
+        # A fresh clone of a near-empty main is not a new project when an
+        # earlier chat's branch holds the work.
+        lines[0] = f"brain: {root.name} · mode: continue · earlier chats' work found: follow the continue block"
     if proj:
         try:
             last = st_mod.last_request(proj)
@@ -150,11 +181,11 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
     if mode == "brain-only":
         lines += brain_work_lines(root)
     managed = proj if proj and c.is_managed(proj) and mode in ("work", "choose") else None
-    lines += session_start_lines(root, managed)
+    lines += session_start_lines(root, managed, skip_branches=bool(managed and str(managed.resolve()) in oriented))
     if managed is None:  # a new or unmanaged project: its saved work must still be found (no hooks in two-repo chats)
         try:
             from .state import restore_hints
-            lines += [c.clip(h, 400) for h in restore_hints(root)]
+            lines += [c.clip(h, 400) for h in restore_hints(root, skip=oriented)]
         except Exception:
             pass
     if request:
@@ -234,7 +265,23 @@ def radar_due(root: Path) -> bool:
     return (c.now() - newest).total_seconds() > RADAR_EVERY_HOURS * 3600
 
 
-def session_start_lines(root: Path, project: Path | None) -> list[str]:
+def orient_targets(root: Path, proj: Path | None, mode: str) -> list[Path]:
+    """Projects that get a continue block: the managed project, else the git
+    projects beside the brain (or the one named), at most two."""
+    if mode in ("brain-only", "stale-brain"):
+        return []
+    if proj is not None and c.is_managed(proj):
+        return [proj]
+    cands = [proj] if proj is not None else []
+    try:
+        from .state import _work_repos
+        cands += [p for p in _work_repos(root) if proj is None or p.resolve() != proj.resolve()]
+    except Exception:
+        pass
+    return [p for p in cands if p is not None and (p / ".git").exists()][:2]
+
+
+def session_start_lines(root: Path, project: Path | None, skip_branches: bool = False) -> list[str]:
     """Extra orientation that depends on optional modules. Every part is
     guarded: a failure here must never cost the session its start."""
     out: list[str] = []
@@ -249,7 +296,7 @@ def session_start_lines(root: Path, project: Path | None) -> list[str]:
     if project is not None:
         try:  # work an earlier session saved but never committed or released
             from .state import wip_snapshots, chat_branches
-            for b in chat_branches(project):
+            for b in ([] if skip_branches else chat_branches(project)):
                 out.append(c.clip(f"work from an earlier chat on branch {b}; see it with `git log --oneline HEAD..{b.split(' ')[0]}`, "
                                   f"bring it in with `git merge {b.split(' ')[0]}`", 300))
             snaps = wip_snapshots(project)
@@ -290,8 +337,97 @@ def cmd_detect(args) -> int:
     return 0
 
 
+HOOKS_OFF = "hooks: off (two-repository chat?) — fallbacks on: checkpoint pushes, close records"
+
+
+def _chat_start(sid: str) -> float | None:
+    """When this chat began (its transcript's creation time, a minute early),
+    so a project created during it counts as new; None when unknown."""
+    try:
+        main, _ = c.transcript_paths(sid)
+        if main is not None and main.is_file():
+            return main.stat().st_ctime - 60
+    except OSError:
+        pass
+    return None
+
+
+EARLIER_CHAT_HOURS = 24
+
+
+def owner_messages(sid: str, last: int = 5) -> list[str]:
+    """The last few messages the owner typed, oldest first: this chat's, and
+    before them those of earlier chats in the same folder whose transcripts
+    are still on disk (changed in the last day). A chat cut in its first turns
+    never ran boot, so the next chat recovers its request from its transcript
+    (e21, 5 Dec: the hookless arm lost the request in 2 of 3 cut chats)."""
+    try:
+        import time
+        from . import learn
+        main, _ = c.transcript_paths(sid)
+        if main is None:
+            return []
+        files = []
+        if main.parent.is_dir():
+            cutoff = time.time() - EARLIER_CHAT_HOURS * 3600
+            files = sorted((f for f in main.parent.glob("*.jsonl") if f != main and f.stat().st_mtime >= cutoff),
+                           key=lambda f: f.stat().st_mtime)
+        if main.is_file():
+            files.append(main)
+        msgs = [t.strip() for f in files for _ts, t in learn.owner_turns(f) if t.strip()]
+        return msgs[-last:]
+    except Exception:
+        return []
+
+
+def boot_fallbacks(request: str | None, root: Path | None = None, sid: str | None = None) -> list[str]:
+    """What the hooks would have done, done by boot when they did not run.
+
+    Two-repository chats load no repository hooks, so boot itself: says
+    whether hooks ran in this chat; saves the request to the project's
+    `.brain/REQUESTS.md` and pushes the wip branch (unless the request hook
+    already saved this session's message); and marks a new project's session
+    open, repairing an earlier one that never ran `close`. Never raises."""
+    from . import hookstate
+    root = Path(root or c.BRAIN_ROOT)
+    sid = sid or c.session_id()
+    out: list[str] = []
+    on = hookstate.active(sid)
+    out.append("hooks: on (" + ", ".join(on) + ")" if on else HOOKS_OFF)
+    since = _chat_start(sid)
+    if (request or owner_messages(sid)) and "UserPromptSubmit" not in on:
+        try:
+            # The owner's own words from this chat's transcript, when it is on
+            # disk: the text Claude passes to boot is often a one-line summary,
+            # and a summary is not enough to continue a cut chat (e21 pilot,
+            # 5 Dec: 1/3 with the summary). The argument is the fallback.
+            msgs = owner_messages(sid)
+            done: list = []
+            for text in msgs or [request]:
+                done += [p for p in st_mod.save_request(root, text, sid, since=since, via="boot") if p not in done]
+            if done:
+                out.append("request saved: " + ", ".join(f"{p.name}/.brain/REQUESTS.md" for p in done)
+                           + " (and the wip branch pushed where a remote exists)")
+        except Exception as e:
+            out.append(f"request not saved ({type(e).__name__})")
+    try:  # managed projects are handled in session_start_lines; new ones here
+        from . import ledger
+        for p in st_mod._request_targets(root, since):
+            if c.is_managed(p) or not (p / ".brain").is_dir():
+                continue
+            previous = ledger.mark_open(p, sid)
+            if previous:
+                out.append("earlier session was not closed: " + c.clip(ledger.repair_unclosed(p, previous, root), 150))
+    except Exception:
+        pass
+    return out
+
+
 def cmd_boot(args) -> int:
-    for l in boot_lines(args.request, named=args.name, project=getattr(args, "project", None)):
+    fallbacks = boot_fallbacks(args.request)  # first, so "last request:" below shows what it saved
+    for l in boot_lines(args.request, named=args.name, project=getattr(args, "project", None), restore=getattr(args, "restore", False)):
+        print(l)
+    for l in fallbacks:
         print(l)
     return 0
 
@@ -306,4 +442,5 @@ def register(sub) -> None:
     p.add_argument("request", nargs="?", help="the owner's request, to size it and recall relevant memory")
     p.add_argument("--name")
     p.add_argument("--project", help="project path (default: BRAIN_PROJECT, the current repository, then the folders beside the brain)")
+    p.add_argument("--restore", action="store_true", help="first merge the earlier chats' branches into the checked-out branch (clean tree only, never forced)")
     p.set_defaults(func=cmd_boot)

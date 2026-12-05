@@ -537,6 +537,9 @@ def cmd_close(args) -> int:
             stop = box["stop"] if box else est * 2
             verdict = "within the target" if s["wall_minutes"] <= est else "within the stop" if s["wall_minutes"] <= stop else "OVER THE STOP"
             print(f"time: {s['wall_minutes']:g} min against a timebox of {est:g} (stop {stop:g}): {verdict}")
+    for sib in c.sibling_dirs(getattr(args, "brain_root", None)):  # a new project's marker, set by boot
+        if (sib / ".brain" / "log" / "open-session.json").is_file():
+            clear_open(sib, sid)
     print(f"run record: {r['run_record'] or 'none (no managed project)'}")
     print(f"inbox: {r['skipped'] or str(r['inbox_records']) + ' record(s) in ' + Path(r['inbox']).name}")
     try:  # helpers hired this session are settled here, so no wage goes unrecorded

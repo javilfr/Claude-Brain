@@ -1,0 +1,12 @@
+{"id": "sw-095", "old": {"tier": 1, "family": "software"}, "new": {"tier": 2, "family": "software"}, "reason": "CLAUDE.md lists 'Continue' as size 2 (resume at recorded size); the row's own size is 2"}
+{"id": "sw-096", "old": {"tier": 1, "family": "software"}, "new": {"tier": 2, "family": "software"}, "reason": "'sigue ... donde lo dejamos' is Continue, size 2 in CLAUDE.md; the row's own size is 2"}
+{"id": "sw-129", "old": {"tier": 1, "family": "software"}, "new": {"tier": 0, "family": "software"}, "reason": "a one-line regex is a question answered in chat; the row's own size is 0 (quick mode)"}
+{"id": "data-006", "old": {"tier": 2, "family": "data"}, "new": {"tier": 1, "family": "data"}, "reason": "one regression with explanation is one bounded analysis, like data-001; choose the smaller"}
+{"id": "data-047", "old": {"tier": 2, "family": "data"}, "new": {"tier": 1, "family": "data"}, "reason": "a single analytic question on given data, like data-024 (size 1); choose the smaller"}
+{"id": "fin-023", "old": {"tier": 2, "family": "finance"}, "new": {"tier": 1, "family": "finance"}, "reason": "one savings calculation answer, same kind as fin-016 and fin-024 (size 1); choose the smaller"}
+{"id": "know-042", "old": {"tier": 2, "family": "knowledge"}, "new": {"tier": 1, "family": "knowledge"}, "reason": "one plan document is one bounded piece; the row's own size is 1; choose the smaller"}
+{"id": "know-043", "old": {"tier": 2, "family": "knowledge"}, "new": {"tier": 1, "family": "knowledge"}, "reason": "one plan document is one bounded piece; the row's own size is 1; choose the smaller"}
+{"id": "know-044", "old": {"tier": 2, "family": "knowledge"}, "new": {"tier": 1, "family": "knowledge"}, "reason": "a written-up strategy answer is one bounded piece; the row's own size is 1; choose the smaller"}
+{"id": "know-062", "old": {"tier": 1, "family": "knowledge"}, "new": {"tier": 1, "family": "personal"}, "reason": "MODES.md puts learning under personal; same kind as pers-017/pers-018 (learning plans)"}
+{"id": "lang-021", "old": {"tier": 2, "family": "language"}, "new": {"tier": 1, "family": "language"}, "reason": "a short speech ('discurso corto') is one bounded piece of writing, like lang-024's poem"}
+{"id": "lang-022", "old": {"tier": 2, "family": "language"}, "new": {"tier": 1, "family": "language"}, "reason": "same kind as lang-023 (short children's story, size 1); choose the smaller"}

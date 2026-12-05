@@ -16,6 +16,7 @@ import argparse
 import json
 import re
 import sys
+import zlib
 from collections import defaultdict
 from pathlib import Path
 
@@ -257,7 +258,7 @@ def strict_ok(rep: dict) -> bool:
 def render(rep: dict, errors: list[str]) -> str:
     L = []
     rd, rt = rep["readiness"], rep["router"]["overall"]
-    L.append(f"Kinds of use: {rep['kinds']} kinds, shares sum {rep['share_total']}, "
+    L.append(f"Kinds of use: {rep['kinds']} kinds{'' if rep.get('split', 'all') == 'all' else ' (split ' + rep['split'] + ')'}, shares sum {rep['share_total']}, "
              f"file {'VALID' if not errors else 'INVALID'}")
     L.append(f"Readiness (share-weighted): {rd['overall']}%   target {STRICT_READINESS:g}%   "
              f"[yes {rd['counts'].get('yes', 0)}, partial {rd['counts'].get('partial', 0)}, no {rd['counts'].get('no', 0)}]")
@@ -293,8 +294,14 @@ def render(rep: dict, errors: list[str]) -> str:
     return "\n".join(L)
 
 
+def split_of(kind_id: str) -> str:
+    """Fixed split by a hash of the id: odd CRC-32 is dev (tuning allowed),
+    even is held-out (report only). Stable across runs and machines."""
+    return "dev" if zlib.crc32(kind_id.encode("utf-8")) % 2 else "heldout"
+
+
 def run(path: Path, as_json: bool = False, strict: bool = False, expect_count: int | None = 500,
-        modes_file: Path = MODES_FILE) -> tuple[int, str]:
+        modes_file: Path = MODES_FILE, split: str | None = None) -> tuple[int, str]:
     modes, weights = load_modes(modes_file)
     if not path.is_file():
         return 1, f"no such file: {path}"
@@ -303,7 +310,10 @@ def run(path: Path, as_json: bool = False, strict: bool = False, expect_count: i
     valid_rows = [r for r in rows if all(isinstance(r.get(f), t) for f, t in REQUIRED.items())
                   and r.get("ready") in READY_VALUE and isinstance(r["expected_route"], dict)
                   and "tier" in r["expected_route"]]
+    if split:
+        valid_rows = [r for r in valid_rows if split_of(r["id"]) == split]
     rep = report(valid_rows)
+    rep["split"] = split or "all"
     rep["valid"] = not errors
     rep["errors"] = errors
     code = 0 if not errors else 1
@@ -320,8 +330,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--strict", action="store_true",
                     help=f"exit 1 unless readiness >= {STRICT_READINESS:g}% and router agreement >= {STRICT_AGREEMENT:g}%")
     ap.add_argument("--count", type=int, default=500, help="expected number of kinds (0 = any)")
+    ap.add_argument("--split", choices=("dev", "heldout"),
+                    help="report only one half of the kinds, split by a fixed hash of the id (tune on dev)")
     a = ap.parse_args(argv)
-    code, out = run(Path(a.file), a.json, a.strict, a.count or None)
+    code, out = run(Path(a.file), a.json, a.strict, a.count or None, split=a.split)
     try:
         print(out)
     except BrokenPipeError:  # `| head` closes the pipe early

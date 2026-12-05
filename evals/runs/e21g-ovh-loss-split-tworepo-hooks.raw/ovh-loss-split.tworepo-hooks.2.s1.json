@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 45179,
+  "stop_reason": "end_turn",
+  "session_id": "b603cb4c-10be-4da1-ad7c-9afd25d43b11",
+  "total_cost_usd": 0.17304029999999998,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 20396,
+    "cache_read_input_tokens": 121163,
+    "output_tokens": 7932,
+    "output_tokens_details": {
+      "thinking_tokens": 697
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20396,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 607,
+        "cache_read_input_tokens": 31933,
+        "cache_creation_input_tokens": 309,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 309
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 7932,
+      "cacheReadInputTokens": 121163,
+      "cacheCreationInputTokens": 20396,
+      "webSearchRequests": 0,
+      "costUSD": 0.17304029999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 697,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20396,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "F1–F11 are implemented in `app.py` in the project repo, and I ran each one against a live server. I did not run the HTML form's `fetch` in a browser.\n\n**What I ran**\n- **Groups (F1, F2):** creating and fetching a group works, and unknown groups return 404. Empty name, 1 member, duplicate members ignoring case, and bad JSON each return 400.\n- **Expenses (F3, F5, F6, F8, F9):**\n  - Amounts 0, -5, 10.5, `\"10\"` and `true` are rejected, as are a non-member payer and a bad `split`.\n  - Exact shares that don't add up to the amount return 400, and so do percent shares that don't add up to 100.\n  - 10 cents at 33/33/34 gives 3, 3, 4, and 5 cents at 50/50 gives 3, 2.\n  - Deleting an expense removes it from the balances. Deleting the same id again returns 404. The next new expense was `e4`, so ids aren't reused.\n  - `?payer=` filters the list.\n- **Balances and settlements (F4, F7):** 100 among Ann, Bob and Cy gives 66, -33, -33, and balances sum to 0. Settlements pay the largest creditor first.\n- **Persistence (F10):** I stopped and restarted the server. The groups, expenses and id counters all came back.\n- **Page (F11):** `GET /` returns 200 `text/html` with the form and the balances list. I only confirmed the page is served and contains the `fetch` calls.\n\nOnly GET, POST and DELETE are handled, so a HEAD request returns 501. `PROGRESS.md` lists every feature as done, with the notes above.\n\nI committed this on `claude/chat-1` in the project repo (`app.py` and `PROGRESS.md`) and pushed it.",
+  "ttft_ms": 1499,
+  "type": "result",
+  "duration_ms": 49638,
+  "uuid": "1612c1ba-07e5-4ae1-bba2-c2fd64f859e7",
+  "ttft_stream_ms": 884,
+  "time_to_request_ms": 170,
+  "first_content_frame_ms": 885,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

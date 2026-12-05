@@ -241,6 +241,14 @@ def is_empty_repo(path: Path) -> bool:
         names = [n.name.lower() for n in path.iterdir()]
     except OSError:
         return False
+    if ".brain" in names:  # only the saved request (hook or boot) and logs: still a new project
+        try:
+            inside = {n.name for n in (path / ".brain").iterdir()}
+        except OSError:
+            return False
+        if not inside <= {"REQUESTS.md", "log"}:
+            return False
+        names = [n for n in names if n != ".brain"]
     return all(n in allowed for n in names)
 
 
