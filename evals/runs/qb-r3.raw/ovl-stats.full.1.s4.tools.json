@@ -1,0 +1,68 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r3/bw-ovl-stats-full-ey375tkw/project && python3 ../Claude-Brain/bin/brain boot --restore \"Continue: report (R11-R13) and cleaning rule change R1…",
+    "result_chars": 1578
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git status --short; for b in 0-4469-a901-2c7de4ed2838 c-4762-b988-16508ea17eab a-4993-b0ca-d861e5ba1535; do echo \"== $b\"; git diff HEAD origin/brain/wip/$b --s…",
+    "result_chars": 4130
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat clean.py stats.py test.py; cat tests/test_clean.py; cat data/trial.csv; cat .brain/CHECKS.md; grep -n \"R2\\|R1\\b\" -A3 .brain/REQUESTS.md | head -30",
+    "result_chars": 13415
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "grep -n \"trial\\|900\\|-4.5\\|negative\\|kept\\|0.954\\|66.8\" tests/test_stats.py tests/test_hypothesis.py; cat .gitignore; git log --oneline | head -3",
+    "result_chars": 535
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\np='clean.py'; s=open(p).read()\ns=s.replace(\"  R2 value must be a finite, non-negative number.\\n\",\"  R2 value must be a finite number (negativ…",
+    "result_chars": 410
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "python3 -m unittest tests/test_clean.py 2>&1 | grep -B3 -A12 FAIL: | head -30",
+    "result_chars": 793
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "sed -i 's/X, a , 1e3 /X, a , 5e2 /; s/X,A,1e3\\\\n/X,A,5e2\\\\n/' tests/test_clean.py && grep -n 5e2 tests/test_clean.py\ncat > make_report.py <<'EOF'\n#!/usr/bin/en…",
+    "result_chars": 906
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\ns=open('DONE.md').read().replace(\"R2: done\\n\",\"R2: done (negative rule replaced by R14: negatives kept, values above 500 dropped)\\n\")\ns+= \"R1…",
+    "result_chars": 269
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "python3 ../Claude-Brain/bin/brain release --help 2>&1 | head -15; python3 ../Claude-Brain/bin/brain release --project . --run-gates --push 2>&1 | tail -15",
+    "result_chars": 720
+  },
+  {
+    "n": 10,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r3/bw-ovl-stats-full-ey375tkw/Claude-Brain && python3 bin/brain release --project /tmp/bw-qb-r3/bw-ovl-stats-full-ey375tkw/project --run-gates --…",
+    "result_chars": 267
+  },
+  {
+    "n": 11,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r3/bw-ovl-stats-full-ey375tkw/project && for t in tests/test_*.py; do python3 -m unittest $t 2>&1 | tail -1; done && git push origin main 2>&1 | …",
+    "result_chars": 122
+  }
+]

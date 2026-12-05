@@ -1,8 +1,0 @@
-{
-  "id": "q-app-habit",
-  "kind": "app",
-  "prompt": "Hazme una app web para el móvil para seguir mis hábitos: añadir hábitos, marcar cada día los que he hecho, ver la racha actual y la mejor racha de cada uno. Tiene que funcionar sin conexión y guardar los datos en el teléfono.",
-  "setup": "",
-  "chats": 1,
-  "rubric": "rubric.md"
-}

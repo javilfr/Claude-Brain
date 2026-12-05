@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 32605,
+  "stop_reason": "end_turn",
+  "session_id": "0ad2d7eb-b432-4c19-ae66-5dda7d386157",
+  "total_cost_usd": 0.1969282,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 13592,
+    "cache_read_input_tokens": 144581,
+    "output_tokens": 2961,
+    "output_tokens_details": {
+      "thinking_tokens": 367
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13592,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 434,
+        "cache_read_input_tokens": 24945,
+        "cache_creation_input_tokens": 377,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 377
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 2961,
+      "cacheReadInputTokens": 144581,
+      "cacheCreationInputTokens": 13592,
+      "webSearchRequests": 0,
+      "costUSD": 0.1969282,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 367,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13592,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've written the memo in `MEMO.md` and committed it to the `claude/chat-1` branch, but the push failed. The repo has no git remote set up, so the commit only exists in this container and will be lost when the session ends unless a remote is added.\n\nWhat the memo says:\n\n- **Inflation has picked up again.** Prices were 4.0% higher in October 2026 than a year earlier (the latest month in the data). That's up from a 2026 low of about 2.7%. Over the last three months prices rose at a 6.2% annual pace.\n- **The central bank is cutting rates anyway.** It cut by 0.5 percentage points on 2026-11-03, taking the rate to 3.25%, the biggest single cut since it started cutting from 4.50%. With inflation at 4.0%, the rate is now below inflation, by about 0.75 points.\n- **The unemployment data is out of date.** The file stops at June 2025, when unemployment was 4.3% and rising. Without anything newer, the memo can't say whether the jobs market justifies the November cut, so it flags this as the main gap.\n\nThe memo also notes that the files don't name the country or say whether the figures are seasonally adjusted. If they aren't, the three-month inflation pace may overstate the trend.",
+  "ttft_ms": 2013,
+  "type": "result",
+  "duration_ms": 33455,
+  "uuid": "23178380-95b6-43e9-811b-406de8b53374",
+  "ttft_stream_ms": 1379,
+  "time_to_request_ms": 188,
+  "first_content_frame_ms": 1381,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

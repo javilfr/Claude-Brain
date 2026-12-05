@@ -360,8 +360,7 @@ CRAFT = {"app": "code quality and visual design", "longproject": "code quality, 
 
 def task_rubric(task: dict) -> list[dict]:
     """The task's rubric.md, else evals/quality/rubrics/<kind>.md, else the generic rubric."""
-    for p in (Path(task["rubric_path"]) if task.get("rubric_path") else None,
-              (Path(task["dir"]) / task.get("rubric", "rubric.md")) if task.get("dir") else None,
+    for p in ((Path(task["dir"]) / task.get("rubric", "rubric.md")) if task.get("dir") else None,
               HERE / "rubrics" / f"{task['kind']}.md"):
         if p is not None and p.is_file():
             return rubric_criteria(p.read_text(encoding="utf-8"))
@@ -548,54 +547,7 @@ def run_task(task_id: str, root: Path = BRAIN) -> dict:
     sessions = t.get("sessions") or [{"prompt": t["prompt"]}]
     prompts = [str(x.get("prompt", "")).split("How it is checked")[0].strip() for x in sessions]
     prompt = prompts[0] if len(prompts) == 1 else "\n\n".join(f"[Chat {i}] {q}" for i, q in enumerate(prompts, 1))
-    kind = kind_of(task_id, t.get("family"))
-    wide = "wide-build" if kind in ("app", "code", "longproject") else "wide-analysis"
-    return {"id": task_id, "kind": kind, "prompt": prompt[:8000], "dir": None,
-            "rubric_path": str(HERE / "rubrics" / f"{wide}.md"), "rubric_name": wide}
-
-
-_REQ = re.compile(r"^\s*([\w][\w./-]*)\s*:\s*(ok|FAIL)\b\s*(.*)$")  # "R3: ok", "DONE.md: FAIL why"
-
-
-def requirements(task_id: str, project: Path, root: Path = BRAIN) -> dict:
-    """Re-run the task's hidden grader on the project; each requirement met or not.
-    Returns {"reqs": {id: 0|1}, "why": {id: reason}, "last": last line, "error": str|None}."""
-    sys.path.insert(0, str(root))
-    from engine import evals as E
-    try:
-        task = E.load_tasks(Path(root) / "evals" / "tasks").get(task_id)
-    except Exception as e:  # noqa: BLE001 - a broken task file must not stop the judging
-        task, err = None, str(e)[:160]
-    else:
-        err = f"no task {task_id}"
-    if not task or not task.get("grader"):
-        return {"reqs": {}, "why": {}, "last": "", "error": err if not task else "task has no grader"}
-    g = task["grader"]
-    reqs, why = {}, {}
-    if g["type"] == "checks":
-        for i, chk in enumerate(g["checks"], 1):
-            rid = f"C{i}-{chk['type']}"
-            w = E.run_check(chk, Path(project))
-            reqs[rid], why[rid] = (0, str(w)[:160]) if w else (1, "")
-        return {"reqs": reqs, "why": why, "last": "", "error": None}
-    import shlex
-    with tempfile.TemporaryDirectory(prefix="q-grade-") as tmp:
-        work = Path(tmp) / "work"
-        shutil.copytree(project, work, symlinks=True)
-        E._write_files(work, g.get("files", []))
-        argv = [sys.executable if a == "{python}" else a for a in shlex.split(g["command"])]
-        try:
-            proc = subprocess.run(argv, cwd=work, capture_output=True, text=True, timeout=E.GRADER_TIMEOUT)
-        except (OSError, subprocess.TimeoutExpired) as e:
-            return {"reqs": {}, "why": {}, "last": "", "error": str(e)[:200]}
-    lines = (proc.stdout + "\n" + proc.stderr).splitlines()
-    for ln in lines:
-        m = _REQ.match(ln)
-        if m and m.group(1) not in reqs:
-            reqs[m.group(1)] = int(m.group(2) == "ok")
-            why[m.group(1)] = m.group(3)[:160]
-    tail = [ln for ln in lines if ln.strip()]
-    return {"reqs": reqs, "why": why, "last": tail[-1][:200] if tail else "", "error": None}
+    return {"id": task_id, "kind": kind_of(task_id, t.get("family")), "prompt": prompt[:8000], "dir": None}
 
 
 def unpack(tarball: Path, dest: Path) -> Path:
@@ -627,12 +579,12 @@ def wall_minutes(row: dict) -> float | None:
     return row.get("minutes")
 
 
-def judge_run(run: Path, n: int = 1, judge: str = "opus", effort: str = "high", ref: str = "plain",
+def judge_run(run: Path, n: int = 3, judge: str = "opus", effort: str = "high", ref: str = "plain",
               budget: float | None = None, tasks: list[str] | None = None, ask=None, root: Path = BRAIN,
-              log=print, qpath: Path | None = None) -> list[dict]:
+              log=print) -> list[dict]:
     run = Path(run)
     outdir = run.with_suffix(".out")
-    qpath = Path(qpath) if qpath else run.with_suffix(".quality.jsonl")
+    qpath = run.with_suffix(".quality.jsonl")
     rows = [json.loads(ln) for ln in run.read_text(encoding="utf-8").splitlines() if ln.strip()]
     rows = [r for r in rows if not r.get("infra_error") and not r.get("excluded") and (not tasks or r["task"] in tasks)]
     old = {}
@@ -653,11 +605,9 @@ def judge_run(run: Path, n: int = 1, judge: str = "opus", effort: str = "high", 
         key = (r["task"], r["arm"], r["trial"])
         q = old.get(key) or {"task": r["task"], "arm": r["arm"], "trial": r["trial"], "B": None, "b_criteria": None,
                              "b_reasons": None, "pairwise": {}, "judge_cost_usd": 0.0}
-        q.update({"kind": get_task(r["task"])["kind"], "rubric": get_task(r["task"]).get("rubric_name"),
-                  "A": a_from_row(r), "req_met": r.get("req_met"), "req_total": r.get("req_total"),
-                  "wall_min": wall_minutes(r), "minutes": r.get("minutes"), "tokens": r.get("tokens"),
-                  "tokens_detail": r.get("tokens_detail"), "cost_usd": r.get("cost_usd"), "turns": r.get("turns"),
-                  "run": run.stem, "tarball": f"{r['task']}.{r['arm']}.{r['trial']}.tar.gz"})
+        q.update({"kind": get_task(r["task"])["kind"], "A": a_from_row(r), "wall_min": wall_minutes(r),
+                  "tokens": r.get("tokens"), "cost_usd": r.get("cost_usd"), "run": run.stem,
+                  "tarball": f"{r['task']}.{r['arm']}.{r['trial']}.tar.gz"})
         q["has_output"] = (outdir / q["tarball"]).is_file()
         out.append(q)
 
@@ -681,19 +631,11 @@ def judge_run(run: Path, n: int = 1, judge: str = "opus", effort: str = "high", 
                 return unpack(outdir / q["tarball"], dest)
             return dest / "project" if (dest / "project").is_dir() else dest
         for q in out:
-            if q.get("reqs") is None and q["has_output"]:
-                g = requirements(q["task"], folder(q), root)
-                q.update({"reqs": g["reqs"], "req_why": g["why"], "grader_last": g["last"], "grader_error": g["error"]})
-                save()
-                log(f"reqs {q['task']} {q['arm']} #{q['trial']}: {sum(g['reqs'].values())}/{len(g['reqs'])}"
-                    f"{' (' + g['error'] + ')' if g['error'] else ''}")
-        for q in out:
             if q["B"] is not None or not q["has_output"] or not room():
                 continue
             b = B(get_task(q["task"]), folder(q), judge, effort, n, ask=ask, seed=q["trial"])
             spent[0] += b["cost_usd"]
-            q.update({"B": b["mean"], "b_criteria": b["criteria"], "b_reasons": b["reasons"], "judge_n": n,
-                      "judge": f"{judge} {effort}", "b_screenshot": b.get("screenshot"),
+            q.update({"B": b["mean"], "b_criteria": b["criteria"], "b_reasons": b["reasons"],
                       "judge_cost_usd": round((q.get("judge_cost_usd") or 0) + b["cost_usd"], 4)})
             save()
             log(f"B {q['task']} {q['arm']} #{q['trial']}: {b['mean']} (${b['cost_usd']:.2f})")
@@ -751,51 +693,10 @@ def run_table(qrows: list[dict]) -> list[str]:
     return lines
 
 
-def detail_table(qrows: list[dict]) -> dict:
-    """Per task and arm: the mean of every rubric criterion, the share met of
-    every requirement, the parts and the process numbers (JSON for a phone page)."""
-    def mean(xs):
-        xs = [x for x in xs if x is not None]
-        return round(statistics.fmean(xs), 3) if xs else None
-    out = {}
-    for tid in sorted({q["task"] for q in qrows}):
-        out[tid] = {}
-        for arm in sorted({q["arm"] for q in qrows if q["task"] == tid}, key=lambda a: (a != "plain", a)):
-            rs = [q for q in qrows if q["task"] == tid and q["arm"] == arm]
-            crit = sorted({k for q in rs for k in (q.get("b_criteria") or {})})
-            reqs = sorted({k for q in rs for k in (q.get("reqs") or {})}, key=lambda k: (len(k), k))
-            td = {k: mean([(q.get("tokens_detail") or {}).get(k) for q in rs])
-                  for k in ("in", "out", "cache_read", "cache_write")}
-            out[tid][arm] = {
-                "kind": rs[0].get("kind"), "trials": len(rs), "judge_n": sorted({q.get("judge_n") for q in rs if q.get("judge_n")}),
-                "quality": mean([q.get("quality") for q in rs]), "quality_ab": mean([q.get("quality_ab") for q in rs]),
-                "A": mean([q.get("A") for q in rs]), "B": mean([q.get("B") for q in rs]),
-                "pair_points": mean([q.get("pair_points") for q in rs]),
-                "criteria": {k: mean([(q.get("b_criteria") or {}).get(k) for q in rs]) for k in crit},
-                "requirements": {k: mean([(q.get("reqs") or {}).get(k) for q in rs]) for k in reqs},
-                "process": {"minutes": mean([q.get("minutes") for q in rs]), "wall_min": mean([q.get("wall_min") for q in rs]),
-                            "tokens": mean([q.get("tokens") for q in rs]), "tokens_detail": td,
-                            "cost_usd": mean([q.get("cost_usd") for q in rs]), "turns": mean([q.get("turns") for q in rs])},
-                "judge_cost_usd": round(sum(q.get("judge_cost_usd") or 0 for q in rs), 4)}
-    return out
-
-
-def main_table(argv) -> int:
-    ap = argparse.ArgumentParser(prog="score.py table", description="per task and arm, every criterion and requirement, as JSON")
-    ap.add_argument("files", nargs="+", help="<run>.quality.jsonl files")
-    a = ap.parse_args(argv)
-    qrows = []
-    for f in a.files:
-        qrows += [json.loads(ln) for ln in Path(f).read_text(encoding="utf-8").splitlines() if ln.strip()]
-    print(json.dumps(detail_table(qrows), indent=1, ensure_ascii=False))
-    return 0
-
-
 def main_judge(argv) -> int:
     ap = argparse.ArgumentParser(prog="score.py judge", description="B and C on a whole-brain run's saved outputs")
     ap.add_argument("run", help="evals/runs/<run>.jsonl (outputs in <run>.out/)")
-    ap.add_argument("--n", type=int, default=1, help="rubric judge runs per output (default 1, recorded per row)")
-    ap.add_argument("--out", help="quality file (default <run>.quality.jsonl)")
+    ap.add_argument("--n", type=int, default=3)
     ap.add_argument("--model", default="opus")
     ap.add_argument("--effort", default="high")
     ap.add_argument("--ref", default="plain", help="the arm every other arm is paired with (default plain)")
@@ -808,13 +709,12 @@ def main_judge(argv) -> int:
         print(f"run file not found: {run}")
         return 1
     if a.table_only:
-        qpath = Path(a.out) if a.out else run.with_suffix(".quality.jsonl")
+        qpath = run.with_suffix(".quality.jsonl")
         qrows = [json.loads(ln) for ln in qpath.read_text(encoding="utf-8").splitlines() if ln.strip()]
     else:
         try:
             qrows = judge_run(run, a.n, a.model, a.effort, a.ref, a.budget,
-                              [t.strip() for t in a.tasks.split(",")] if a.tasks else None,
-                              qpath=Path(a.out) if a.out else None)
+                              [t.strip() for t in a.tasks.split(",")] if a.tasks else None)
         except ScoreError as e:
             print(e)
             return 1
@@ -827,8 +727,6 @@ def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else list(argv)
     if argv[:1] == ["judge"]:
         return main_judge(argv[1:])
-    if argv[:1] == ["table"]:
-        return main_table(argv[1:])
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("part", choices=("A", "B", "C"))
     ap.add_argument("task")

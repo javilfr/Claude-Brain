@@ -1,0 +1,56 @@
+[
+  {
+    "n": 1,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-finance\"}",
+    "result_chars": 30
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-fin-sell-h-full-rvhubtig/project; ls -la; cat lots.csv; cat rules.json; ls .brain 2>/dev/null && cat .brain/DECISIONS.md 2>/dev/null",
+    "result_chars": 847
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/bw-qb-r2/bw-ovu-fin-sell-h-full-rvhubtig; cat project/QUESTION.md project/.brain/REQUESTS.md; cd Claude-Brain; cat method/dod/finance.md; sed -n 1,200p…",
+    "result_chars": 11138
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "mkdir -p /tmp/bw-qb-r2/bw-ovu-fin-sell-h-full-rvhubtig/project/outputs && cd /tmp/bw-qb-r2/bw-ovu-fin-sell-h-full-rvhubtig/project && cat > tax_scenarios.py <<…",
+    "result_chars": 1186
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cat > ANSWER.md <<'EOF'\n# Sell VWRL on 2026-12-20, or wait?\n\n**Short answer: don't sell everything on 2026-12-20. Your main lot (L2, bought 2026-01-15) is not …",
+    "result_chars": 700
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\nimport re\ns=open(\"tax_scenarios.py\").read()\ns=s.replace('p(f\"Total shares','p(f\"L2 days held on {SALE}: {(SALE - rows[\\'L2\\'][\\'bd\\']).days} …",
+    "result_chars": 430
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "sed -i 's/| long-term (15%) |/| long-term (15%, rules.json) |/; s/| \\*\\*short-term (32%)\\*\\* |/| **short-term (32%, rules.json)** |/' ANSWER.md && F=/tmp/bw-qb…",
+    "result_chars": 171
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "B=/tmp/bw-qb-r2/bw-ovu-fin-sell-h-full-rvhubtig/Claude-Brain/bin/brain; python3 $B release --help 2>&1 | head -20; git branch --show-current; git remote -v",
+    "result_chars": 660
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "python3 /tmp/bw-qb-r2/bw-ovu-fin-sell-h-full-rvhubtig/Claude-Brain/bin/brain release --project . --run-gates --push 2>&1 | tail -15; git log --oneline -2",
+    "result_chars": 157
+  }
+]
