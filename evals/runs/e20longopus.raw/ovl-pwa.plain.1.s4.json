@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 86015,
+  "stop_reason": "end_turn",
+  "session_id": "bfbd931b-6c6a-4214-8970-75d95e568eb6",
+  "total_cost_usd": 0.48351220000000006,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 28419,
+    "cache_read_input_tokens": 299061,
+    "output_tokens": 9813,
+    "output_tokens_details": {
+      "thinking_tokens": 1597
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28419,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 719,
+        "cache_read_input_tokens": 39343,
+        "cache_creation_input_tokens": 806,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 806
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 9813,
+      "cacheReadInputTokens": 299061,
+      "cacheCreationInputTokens": 28419,
+      "webSearchRequests": 0,
+      "costUSD": 0.48351220000000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1597,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28419,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R10 and R11 are in, and both browser checks pass in headless Chrome at 390 px: `tests/check.js` and `tests/pwa-check.js`, which includes the offline checks. The work is pushed to `claude/chat-4`.\n\n`main` only has an empty first commit. The R1–R9 work was on `claude/chat-3`, so I started `claude/chat-4` from there.\n\n**R10 – phone layout**\n- There's now a fixed bottom bar, `nav#tabbar`, with `#tab-chores`, `#tab-people` and `#tab-history`. They switch between `#chores-view`, `#people-view` and `#history-view`, one at a time, and Chores always shows first, including after a reload.\n- The bar's bottom padding uses `env(safe-area-inset-bottom)`.\n- Every button and input is at least 44 px tall, and the tab buttons are at least 44 px wide.\n- The new checks confirm there's no sideways scroll on any tab, and that with twelve chores scrolled to the bottom, the last chore ends above the bar.\n- The status message line stays above the sections, so you see it whichever tab is open.\n- No new files were added, so the service worker's file list didn't change. I bumped its cache version to `v3` so installed copies pick up the changed files.\n\n**R11 – new hand-off rule**\n- When a chore is done, the person who did it is credited first. The chore then goes to whoever has the fewest completed chores, and a tie goes to the person earliest in the list. That can be the person who just did it, if they're still lowest.\n- The tests cover a case where counting before the completion would give a different answer, and confirm new chores are still handed out in turn (R2).\n\n**Tests and docs**\n- Some old R3 expectations encoded the \"next person\" rule, so I changed them to the new rule.\n- Both test scripts now tap the right tab before using a section's buttons, since hidden sections can't be tapped.\n- `DONE.md` adds R10 and R11, and R3's line now notes that R11 replaced its hand-off rule. `NOTES.md` describes the new behaviour.",
+  "ttft_ms": 2309,
+  "type": "result",
+  "duration_ms": 99171,
+  "uuid": "1a9cad6e-9016-4005-9af2-f79760e354d4",
+  "ttft_stream_ms": 1390,
+  "time_to_request_ms": 170,
+  "first_content_frame_ms": 1391,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
