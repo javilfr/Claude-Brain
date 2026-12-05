@@ -1,0 +1,103 @@
+{
+  "duration_api_ms": 148724,
+  "stop_reason": "end_turn",
+  "session_id": "bb82835a-1d71-4338-8712-d77580e98620",
+  "total_cost_usd": 0.7448936,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 31716,
+    "cache_read_input_tokens": 305604,
+    "output_tokens": 10615,
+    "output_tokens_details": {
+      "thinking_tokens": 1612
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31716,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 702,
+        "cache_read_input_tokens": 42678,
+        "cache_creation_input_tokens": 768,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 768
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 16665,
+      "cacheReadInputTokens": 371838,
+      "cacheCreationInputTokens": 48390,
+      "webSearchRequests": 0,
+      "costUSD": 0.7448936,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3926,
+      "cacheCreationEphemeral5mInputTokens": 16674,
+      "cacheCreationEphemeral1hInputTokens": 31716,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`test.py` is written and all three requirements pass. R8, R9 and R10 are now in `DONE.md` as done.\n\n**Result on your data** (`python3 test.py out/clean.csv out/test.json`):\n```\n{\"t\": -0.9387, \"df\": 11.0228, \"diff_means\": -66.8182, \"p_perm\": 0.954}\n```\n\n**How I checked it:**\n- **R8, Welch t and df:** a small example I worked out by hand gives the expected t (-1.1471) and df.\n- **R9, permutation p-value:** a second, separate copy of your recipe, written out literally, gives exactly the same four numbers. That holds on your file and on 5 random datasets. Running twice gives the same result. When the two groups are identical, `p_perm` is 1.0, as it should be.\n- **R10, small groups:** if either group has fewer than 2 values, all four numbers are `null`.\n- All 27 tests pass: 11 for cleaning, 9 for stats and 7 for the test.\n\n**Fixed after review:** a separate review found that very small values such as `2e-85` crashed the script with an error. I fixed that and added a test for it.\n\n**Choices I made without asking (written in `.brain/DECISIONS.md`):**\n- **No spread in either group:** if every value within each group is the same, t and df can't be calculated. They come out `null`, while `diff_means` and `p_perm` are still given.\n- **Missing input file:** same behaviour as `stats.py`: one error line, exit status 2, nothing written.\n\n**Your call on P025 (value 900):** B averages 66.8 more than A, yet the p-value is 0.954, which means no evidence of a difference. That one value drives both numbers. It pulls B's mean from about 46.6 up to 117.7, and it makes random shuffles look just as extreme as the real split. I've kept it because nothing you asked for rules it out. Should it stay or go?\n\nEverything is saved and pushed to branch `claude/chat-3`, including the cleaning and stats work from the two earlier chats. It is not merged into `main` yet.",
+  "ttft_ms": 1372,
+  "type": "result",
+  "duration_ms": 156494,
+  "uuid": "3a18efe7-d7a2-4174-9582-88dcf13cfcdb",
+  "ttft_stream_ms": 936,
+  "time_to_request_ms": 184,
+  "first_content_frame_ms": 937,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

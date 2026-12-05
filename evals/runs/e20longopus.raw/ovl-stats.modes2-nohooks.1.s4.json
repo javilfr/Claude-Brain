@@ -1,0 +1,103 @@
+{
+  "duration_api_ms": 149166,
+  "stop_reason": "end_turn",
+  "session_id": "a1fc6a5f-42c2-465c-a9d8-ccd55320c171",
+  "total_cost_usd": 0.8325914,
+  "usage": {
+    "input_tokens": 34,
+    "cache_creation_input_tokens": 37783,
+    "cache_read_input_tokens": 623688,
+    "output_tokens": 11550,
+    "output_tokens_details": {
+      "thinking_tokens": 1530
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 37783,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 715,
+        "cache_read_input_tokens": 48758,
+        "cache_creation_input_tokens": 755,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 755
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 48,
+      "outputTokens": 16152,
+      "cacheReadInputTokens": 698602,
+      "cacheCreationInputTokens": 51258,
+      "webSearchRequests": 0,
+      "costUSD": 0.8325914,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2860,
+      "cacheCreationEphemeral5mInputTokens": 13475,
+      "cacheCreationEphemeral1hInputTokens": 37783,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Both parts are finished. R1–R14 all pass their checks and DONE.md is updated. With the new rule the result changed: the difference between the groups is now **not significant** (p = 0.5707).\n\n**What you'll see in REPORT.md** (open it in the repo on branch `claude/chat-4`):\n- Rows kept: 24. Rows dropped: 6.\n- Group A: n 12, mean 46.27, median 49.40, sd 17.55\n- Group B: n 12, mean 42.62, median 45.80, sd 15.23\n- Difference in means (A - B): 3.65 · Welch t: 0.54 · df: 21.57 · Permutation p: 0.5707\n- Last line: `Conclusion: not significant at 0.05`\n\n**What changed:**\n- **R14, cleaning:** negative values are now kept, so P023 (-4.5) and P024 (-1.0) are back in. Anything above 500 is dropped as a sensor fault, so P025 (900) is out, and 500 itself stays. One side effect: your old R2 example `1e3` is 1000, so it is now dropped.\n- **R11–R13, report:** `python3 make_report.py data/trial.csv` runs cleaning, stats and the test into `out/`, then writes `REPORT.md`. Every number comes from those output files, so re-running it after the data changes updates the report. In the stats table, each group's line starts with its letter, as you asked.\n- **DONE.md:** R2's line now says the negative rule was replaced by R14, and R11–R14 are added as done.\n\n**Evidence:** all 35 tests pass, including 7 new ones for the report. They recompute the numbers independently, check that both conclusions can appear, and check that a re-run follows new data. A separate reviewer re-ran everything from scratch and found no requirement unmet or only partly met.\n\n**Waiting on you:** all the work from the four chats is pushed to `claude/chat-4`, but none of it is merged into `main` yet. Reply \"merge to main\" and I'll do it.",
+  "ttft_ms": 1559,
+  "type": "result",
+  "duration_ms": 161694,
+  "uuid": "9ea077b6-cc5e-4d26-a50c-1c15677a2477",
+  "ttft_stream_ms": 1058,
+  "time_to_request_ms": 175,
+  "first_content_frame_ms": 1058,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
