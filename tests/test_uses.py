@@ -69,7 +69,12 @@ class RealFile(unittest.TestCase):
         rep = json.loads(out)
         self.assertTrue(rep["valid"])
         self.assertLessEqual(len(rep["top_gaps"]), 20)
-        self.assertIn("method/dod/finance.md", rep["missing_dod"])
+        # Every reported gap names a definition of done that really is absent
+        # (method/dod/finance.md was a gap until W3 added it).
+        for path in rep["missing_dod"]:
+            self.assertFalse((ROOT / path).exists(), path)
+        self.assertEqual("method/dod/finance.md" in rep["missing_dod"],
+                         not (ROOT / "method/dod/finance.md").exists())
 
 
 class Fixture(unittest.TestCase):

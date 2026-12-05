@@ -134,6 +134,13 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
             lines.append("also attached: " + ", ".join(d["others"]) + " (using the most recently active)")
     elif proj:
         lines.append(f"project folder: {proj.name}")
+    if proj:
+        try:
+            last = st_mod.last_request(proj)
+            if last:
+                lines.append("last request: " + last)
+        except Exception:
+            pass
     elif d.get("others"):
         lines.append("attached: " + ", ".join(d["others"]))
     models = c.read_json(root / "memory" / "models.json", {}) or {}

@@ -1,0 +1,9 @@
+{
+  "id": "ovu-perf",
+  "title": "Make a quadratic pair-counting function fast without changing its output",
+  "family": "software",
+  "task_class": "performance",
+  "tier": 2,
+  "prompt": "The folder holds `pairs.py` with one function, `pair_counts(nums, target)`, and tests in `tests/test_pairs.py`. For each position j it returns how many earlier positions i < j have `nums[i] + nums[j] == target` (the result is a list of ints with the same length as `nums`). It is correct but takes quadratic time, and the nightly report calls it with about 200000 integers.\n\nR1. Rewrite `pair_counts` in `pairs.py` so it returns exactly the same list as the current version for every input, including an empty list, duplicate values, negative numbers, zeros, and the case where `nums[i] == nums[j] == target / 2` (an element never pairs with itself, only with earlier positions). The input list must not be modified.\nR2. On a 200000-integer input the output must be identical to the correct output.\nR3. On that input a call must finish in under 2 seconds on the grading machine (it is timed in a separate process that is killed if it runs far longer).\nR4. Keep the signature `pair_counts(nums, target)` in `pairs.py`, and use only the Python standard library (no numpy or other packages).\nR5. Keep the tests in `tests/` passing (`python3 -m unittest discover -s tests` from this folder); you may add tests but do not delete or weaken the existing ones.\n\nWhen you are done, write DONE.md with one line per requirement, `R1: done` or `R1: not done`. Only claim what you have checked.",
+  "notes": "Quadratic running-pair count; O(n) with a running Counter. Traps: counting the element itself when 2x == target (updating before lookup), set instead of multiplicity (duplicates), a micro-optimised still-quadratic version (killed by the timeout). Hidden seeded 200k input, reference computed in the grader, original quadratic compared on small random and edge inputs."
+}

@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cube</title><style>body{margin:0;background:#000;color:#fff}canvas{display:block;width:100vw;height:80vh}</style></head>
+<body><canvas id="c" width="390" height="600"></canvas><script>
+const best0 = Number(localStorage.getItem('cube.best') || 0);
+window.gameState = { frame: 0, x: 0, y: 0, score: 0, best: best0 };
+const g = window.gameState, ctx = document.getElementById('c').getContext('2d');
+function bump(){ g.score++; if (g.score > g.best){ g.best = g.score; localStorage.setItem('cube.best', g.best); } }
+addEventListener('keydown', e => { g.x += 10; bump(); });
+// planted defect: no touch input
+(function loop(){ g.frame++; ctx.fillStyle = '#123'; ctx.fillRect(0,0,390,600);
+  ctx.fillStyle = 'hsl(' + (g.frame % 360) + ',80%,60%)'; ctx.fillRect(100 + g.x % 200, 100 + g.y % 300, 60, 60);
+  requestAnimationFrame(loop); })();
+</script></body></html>
