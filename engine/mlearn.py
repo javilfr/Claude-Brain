@@ -904,10 +904,11 @@ def _fold_trial(st: dict, r: dict) -> None:
 
 def variant_table(state: dict, key: str = "g:all") -> list[tuple]:
     """(arm, passed, n, mean tokens, mean cost, false done) for one cell,
-    best first: higher pass rate, then fewer false 'done' claims, then cheaper."""
+    best first: higher posterior mean pass rate (passed + 1) / (n + 2), so
+    2/2 does not outrank 19/20, then fewer false 'done' claims, then cheaper."""
     arms = _ensure(state or {})["variants"].get(key, {})
     rows = [(a, v[0], v[1], v[2] / v[1], v[3] / v[1], v[4]) for a, v in arms.items() if v[1]]
-    return sorted(rows, key=lambda t: (-t[1] / t[2], t[5], t[3], t[0]))
+    return sorted(rows, key=lambda t: (-(t[1] + 1) / (t[2] + 2), t[5], t[3], t[0]))
 
 
 def variant_verdict(state: dict, key: str = "g:all", current: str = "full", draws: int = 4000,
