@@ -89,3 +89,16 @@ Rule adopted for every task: the spec names each type and format, and a second, 
 **Defect found in the brain**: with the brain attached, Claude starts in the brain repository, so a request's files land there. Fixed by one sentence in CLAUDE.md and every variant (5 Dec ~02:00 UTC); re-runs e2b and e5b test the fix.
 
 **Hard task calibration (builder B2)**: plain Sonnet passed the hardened omission, visual and continuation tasks. Sonnet writes a whole small app in one or two turns, so turn caps do not leave session 1 half-built. Next: a container-loss test (fresh clone between chats) and owner-fit tasks (secrets, ambiguity, account-only steps, Spanish, honest "not done").
+
+## 5. The real cloud flow: every chat pushes to its own branch (03:30 UTC)
+
+`--cloud` gives every arm what a real cloud chat is told: the container is reclaimed, commit and push, develop on branch `claude/chat-N` (a new branch each chat). On the container-loss task:
+
+- **Plain** built all 11 features, committed and pushed them to `claude/chat-1`. The next chat started on `main`, said "The remote has a `claude/chat-1` branch, but I haven't looked at it", and asked what to do. Result 0/11.
+- **Full brain (with hooks)**: the same. It pushed to `claude/chat-1` (so autosave had nothing uncommitted to save), and the next chat said "There's nothing to continue" and asked for a "New project:" line. Result 0/11.
+- **modes, chat 1 cut at 2 turns (continuation task)**: spent both turns reading its rules, wrote nothing; the next chat had no request to continue, answered in Spanish to an English "Continue." and asked a question.
+
+So the earlier container-loss win (e3loss) held only because chat 1 did not commit and the Stop hook saved the uncommitted work. In the owner's real flow, work is committed to a chat branch, and **neither plain nor the brain looked for it**. Fixes, the same night:
+1. `brain boot` and the SessionStart hook list any remote branch with commits the current branch lacks, with the commands to see and merge it (`state.chat_branches`, `tests/test_wip.py`). Trials built after 03:33 UTC carry it.
+2. Boot now also shows wip snapshots for a new, unmanaged project (before: managed projects only).
+3. `modes2` variant: on Build, the first action writes the request to `.brain/REQUEST.md` and pushes it; Continue looks at other branches before saying there is nothing; replies in the language of the message.
