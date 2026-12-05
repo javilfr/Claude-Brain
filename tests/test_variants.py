@@ -144,6 +144,10 @@ class Candidate4(Candidate2r):
     def test_shorter_than_candidate2(self):
         self.assertLessEqual(len(self.text.split()), 520)  # candidate2r + the Continue row (about 35 words)
 
+    def test_turn_cuts(self):
+        self.assertIn("no git, no files, no brain commands", self.text)
+        self.assertIn("one Bash call that runs the check and commits and pushes; no git status or branch checks", self.text)
+
     def test_continue_trusts_boot_but_reads_decisions(self):
         row = next(l for l in self.text.splitlines() if l.startswith("| continue |"))
         for phrase in ("BRAIN boot --restore", "Trust it", "git branch -a", ".brain/DECISIONS.md", "brain-project"):

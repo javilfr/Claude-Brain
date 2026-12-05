@@ -123,3 +123,6 @@ For reference (before the harness fix, so not directly comparable): e20 modes2 w
 Reading: no gain from candidate4 on Opus (+6% cost, n = 1). Neither arm spawned a reviewer, so candidate2's lean table had already removed e20's main Opus extra, and with the browser setup kept both arms sit close to e20's plain cost. Two leaks in candidate4's traces:
 1. Website chat 2: `boot --restore` refused because the chat had first written an untracked `.brain/` file; the model then merged by hand (3 extra calls). Fixed: restore now goes ahead over untracked files (git refuses, untouched, a merge that would overwrite one) and still refuses over changed tracked files. Test `test_restore_goes_ahead_over_new_untracked_files`.
 2. Opus follows the skill's "`BRAIN close` before the last message" (`brain --help`, `brain close`, commit its records: 2–3 calls per chat). That is the brain's own bookkeeping; a Stop hook does it where hooks load, so in no-hook chats it is worth either dropping from the skill or making `close` commit its own records in one call.
+
+Later (lead): candidate4's Fix row is now candidate2s's (W16, a745874): "Read, edit, then one Bash call that runs the check and commits and pushes; no git status or branch checks" (fix-chat turns 5.2 → 3.7 in W16's trial). It came after the e26 trial and does not touch the long-project modes e26 measured.
+

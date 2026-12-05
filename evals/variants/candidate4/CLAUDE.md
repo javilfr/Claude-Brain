@@ -11,7 +11,7 @@ Pick one mode and size from the request (size 0 answer, 1 task, 2 one-chat deliv
 | Mode | Size | When | Do |
 |---|---|---|---|
 | quick | 0 | Any question answerable in a few lines, any topic | Answer in one reply; no git, no files, no brain commands. |
-| fix | 1 | One bounded change in any repo | Change, run that repo's test command once, commit and push in one step. |
+| fix | 1 | One bounded change in any repo | Read, edit, then one Bash call that runs the check and commits and pushes; no git status or branch checks. |
 | build | 2 | One-chat deliverable, even an app | `brain-project` skill; browser check for visual work. |
 | project | 3 | Long work over many chats | `brain-project` skill. |
 | continue | 2 | "Continue", "Start running", open work | First call `BRAIN boot --restore "<request>"`: it merges the earlier chat's branch and prints the state. Trust it: no `git status`, `git log`, `git branch -a`, `ls`, `cat DONE.md`. Next call reads `.brain/DECISIONS.md` and the files you will change; then `brain-project`. |
