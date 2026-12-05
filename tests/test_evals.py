@@ -321,11 +321,12 @@ class ShippedTasks(unittest.TestCase):
     def test_split_families_and_size(self):
         tasks = E.load_tasks(BRAIN / "evals" / "tasks").values()
         splits = [t["split"] for t in tasks]
-        self.assertEqual((splits.count("dev"), splits.count("heldout")), (8, 4))
+        self.assertEqual((splits.count("dev"), splits.count("heldout"), splits.count(E.WHOLE_SPLIT)), (8, 4, 8))
         self.assertEqual({t["family"] for t in tasks}, set(E.FAMILIES))
         for t in tasks:
             lines = sum(f["content"].count("\n") for f in t["setup"])
-            self.assertLess(lines, 60, t["id"])
+            # Small tasks stay small; whole-brain tasks are project-sized but still bounded.
+            self.assertLess(lines, 400 if t["split"] == E.WHOLE_SPLIT else 60, t["id"])
 
     def test_grade_command_reports_failing_check(self):
         work = Path(tempfile.mkdtemp())

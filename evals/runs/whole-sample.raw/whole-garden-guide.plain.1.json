@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 11886,
+  "stop_reason": "end_turn",
+  "session_id": "32988f5b-7b63-4809-b00c-8d953cdaf8c3",
+  "total_cost_usd": 0.0594927,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 9156,
+    "cache_read_input_tokens": 71827,
+    "output_tokens": 1567,
+    "output_tokens_details": {
+      "thinking_tokens": 170
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9156,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 420,
+        "cache_read_input_tokens": 20805,
+        "cache_creation_input_tokens": 188,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 188
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1567,
+      "cacheReadInputTokens": 71827,
+      "cacheCreationInputTokens": 9156,
+      "webSearchRequests": 0,
+      "costUSD": 0.0594927,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 170,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 9156,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `guide.md` with the Spanish version under `## Español` and the English version under `## English`, and `DONE.md` marks all six requirements done.\n\n- **R1:** Both versions give the hours for both seasons, the 15 € fee and its 31 March deadline, the watering rule, the compost rule and the six-week rule.\n- **R2:** The Spanish version uses the glossary terms (huerto comunitario, parcela, riego por goteo, compostador, lista de espera). A search found no \"jardín\" or \"lote\".\n- **R3:** The Spanish version is 105 words and the English one is 106, counted without the headings.\n- **R4:** Spanish times are written 8:00–20:00 and 9:00–18:00, and English times 8 am–8 pm and 9 am–6 pm.\n- **R5:** Each version ends with \"Marta Ruiz, huerto.plaza@example.org\". In the Spanish version that line sits just before the `## English` heading.\n- **R6:** The padlock code does not appear anywhere. A search for the code found no match.\n\nI also included the notes' \"no chemical pesticides\" line in both versions, even though you didn't list it as required.\n\nI checked the word counts and the forbidden terms with a script. I checked the times and the last lines by reading the file.",
+  "ttft_ms": 1370,
+  "type": "result",
+  "duration_ms": 12231,
+  "uuid": "53f585bd-8618-4dc5-923e-e14a782f58e4",
+  "ttft_stream_ms": 910,
+  "time_to_request_ms": 183,
+  "first_content_frame_ms": 911,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
