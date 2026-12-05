@@ -79,7 +79,9 @@ def relevant(brain: Path, payload: dict | None = None) -> bool:
         brain = Path(brain).resolve()
         if not (brain / "engine").is_dir():
             return False
-        where = (payload or {}).get("cwd") or os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
+        where = (payload or {}).get("cwd") or os.environ.get("CLAUDE_PROJECT_DIR")
+        if not where:
+            return True  # Claude Code always sends a folder: this is a direct call (a test, by hand)
         p, holder = Path(where).resolve(), brain.parent
         return p == holder or holder in p.parents
     except (OSError, ValueError, TypeError):

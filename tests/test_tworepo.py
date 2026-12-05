@@ -293,6 +293,17 @@ class BootFallbacks(Base):
         self.assertFalse((proj / ".brain" / "log" / "open-session.json").exists())
 
 
+class EmptyProjectStaysNew(Base):
+    def test_a_saved_request_does_not_turn_an_empty_project_into_an_existing_one(self):
+        p = self.base / "fresh"
+        (p / ".brain" / "log").mkdir(parents=True)
+        (p / "README.md").write_text("x\n")
+        (p / ".brain" / "REQUESTS.md").write_text("# Requests\n")
+        self.assertTrue(c.is_empty_repo(p))
+        (p / ".brain" / "project.json").write_text("{}")
+        self.assertFalse(c.is_empty_repo(p))
+
+
 class CheckpointFallbacks(Base):
     def test_checkpoint_pushes_the_wip_snapshot_without_hooks(self):
         holder = self.base / "checkouts"
