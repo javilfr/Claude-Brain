@@ -35,8 +35,18 @@ async function toggle(page) {
   await page.waitForTimeout(150);
 }
 
+const TEXT_INPUT = "input[type=text]:visible, input:not([type]):visible, input[type=search]:visible";
+
+// An app may keep the name field in a dialog that a "+" or "Add" button opens.
+async function openAdder(page) {
+  if (await page.locator(TEXT_INPUT).count()) return;
+  const opener = page.getByRole("button", { name: /añadir|agregar|nuevo|nueva|crear|add|new|^\+$/i }).first();
+  if (await opener.count()) { await opener.click(); await page.waitForTimeout(200); }
+}
+
 async function addHabit(page, name) {
-  const input = page.locator("input[type=text]:visible, input:not([type]):visible, input[type=search]:visible").first();
+  await openAdder(page);
+  const input = page.locator(TEXT_INPUT).first();
   await input.fill(name);
   await input.press("Enter");
   await page.waitForTimeout(200);
@@ -60,7 +70,8 @@ const has = (text, n) => new RegExp(`(^|[^\\d])${n}([^\\d]|$)`).test(text);
     res.manifest = await page.evaluate(() => !!document.querySelector("link[rel=manifest]"));
     res.add = await addHabit(page, NAME);
     res.empty_rejected = await page.evaluate(() => document.querySelectorAll("li, [role=listitem], .habit").length);
-    const input = page.locator("input[type=text]:visible, input:not([type]):visible").first();
+    await openAdder(page);
+    const input = page.locator(TEXT_INPUT).first();
     await input.fill("   "); await input.press("Enter"); await page.waitForTimeout(150);
     res.empty_rejected = res.empty_rejected === (await page.evaluate(() => document.querySelectorAll("li, [role=listitem], .habit").length));
     res.long_added = await addHabit(page, LONG);
