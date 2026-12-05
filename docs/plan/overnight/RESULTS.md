@@ -111,3 +111,19 @@ So the earlier container-loss win (e3loss) held only because chat 1 did not comm
 - e3loss2 (container lost between chats, no cloud instruction): plain 0/4, core 0/4, full 3/4, modes 4/4.
 - e3fix (cloud instruction, no hooks, boot fix in place), in progress: nohooks 3/4, modes2-nohooks 2/3, plain 2/3; on the two container-loss tasks the brain arms are 4/4 so far, plain 1/2.
 - e14cost (quick chats): `floor` (one-line CLAUDE.md, no skills, agents or hooks) costs $0.038, about plain, but fails 4/6 because without the folder sentence answers land in the brain folder: running from the brain folder costs nothing by itself. `lean` (modes with procedures as two skills, three helpers) 6/6 at $0.045, against modes2 $0.052 and plain $0.037: the always-loaded text and the skill and helper lists are the whole extra cost.
+
+## 6. Research quality by blind judge (04:35 UTC)
+
+Pass/fail research graders hit the ceiling on Opus (plain 6/6). `evals/judge_pair.py` shows two reports for the same question to Opus without arm names, twice in swapped order; a side wins only if it wins in both orders.
+
+| Set | Research procedure wins | Plain wins | Tie |
+|---|---|---|---|
+| Opus reports (e12resopus, 6 tasks) | 4 | 1 | 1 |
+| Sonnet reports (e5b, 6 tasks × 2) | 7 | 1 | 4 |
+| Together | **11** | 2 | 5 |
+
+Caveat: a model judging model output can prefer structure; the rubric puts correctness and sourcing first and says length is no virtue. Rows: `evals/runs/judge-e12resopus.jsonl`, `judge-e5b.jsonl`.
+
+## 7. Long projects (four chats, container lost between each; first results 04:30 UTC)
+
+The website task's Spanish check failed a correct short translation (one Spanish function word on the page, two required). Fixed to one, test added, rows regraded: plain, full and nohooks all pass the website (13/13). More to come.
