@@ -161,3 +161,9 @@ One section per applied delta, written by `brain learn apply`.
 - lsn-realism-such-gaits-timings-should-fitted-916d13: candidate -> retired
 - lsn-measure-stutter-checks-each-system-own-w-0289bd: candidate -> retired
 - lsn-hold-each-mainthread-piece-about-two-thi-682d4c: candidate -> retired
+
+## 2026-12-05 d-20261205-588e0cf886
+
+- 1 ledger row(s) recorded
+- 372 record(s) folded into the learning statistics
+- 17 inbox file(s) consolidated
