@@ -1,0 +1,23 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const L = require('../app/logic.js');
+const T = '2026-03-01';
+test('empty', () => { assert.equal(L.currentStreak([], T), 0); assert.equal(L.bestStreak([], T), 0); });
+test('today done counts', () => assert.equal(L.currentStreak(['2026-02-27','2026-02-28',T], T), 3));
+test('today not yet done keeps streak from yesterday', () => assert.equal(L.currentStreak(['2026-02-27','2026-02-28'], T), 2));
+test('missed yesterday breaks streak', () => assert.equal(L.currentStreak(['2026-02-26','2026-02-27'], T), 0));
+test('month boundary Feb->Mar (non-leap)', () => assert.equal(L.addDays('2026-02-28', 1), '2026-03-01'));
+test('leap day', () => { assert.equal(L.addDays('2028-02-28', 1), '2028-02-29'); assert.equal(L.currentStreak(['2028-02-28','2028-02-29','2028-03-01'], '2028-03-01'), 3); });
+test('year boundary', () => assert.equal(L.currentStreak(['2026-12-30','2026-12-31','2027-01-01'], '2027-01-01'), 3));
+test('DST change day (Europe, 29 Mar 2026)', () => assert.equal(L.currentStreak(['2026-03-28','2026-03-29','2026-03-30'], '2026-03-30'), 3));
+test('best streak with gaps and unsorted duplicates', () => assert.equal(L.bestStreak(['2026-01-05','2026-01-01','2026-01-02','2026-01-02','2026-01-03','2026-01-06'], T), 3));
+test('best >= current', () => { const d=['2026-02-28',T]; assert.ok(L.bestStreak(d,T) >= L.currentStreak(d,T)); });
+test('future days ignored for best', () => assert.equal(L.bestStreak(['2026-03-02','2026-03-03'], T), 0));
+test('toggle on/off', () => { let d = L.toggle([], T); assert.deepEqual(d, [T]); d = L.toggle(d, T); assert.deepEqual(d, []); });
+test('cleanName trims and limits', () => { assert.equal(L.cleanName('  Leer   20 min '), 'Leer 20 min'); assert.equal(L.cleanName('   '), ''); assert.equal(L.cleanName('x'.repeat(100)).length, 60); });
+test('normalize rejects garbage, keeps good', () => {
+  assert.equal(L.normalize(null), null); assert.equal(L.normalize({}), null);
+  const n = L.normalize({ habits: [{ id: 'a', name: ' Correr ', done: ['2026-01-01', 'bad', '2026-01-01'] }, { name: '' }, null, { id: 'a', name: 'Dup id' }] });
+  assert.equal(n.habits.length, 2); assert.deepEqual(n.habits[0].done, ['2026-01-01']); assert.notEqual(n.habits[1].id, 'a');
+});
+test('dayKey uses local date', () => assert.equal(L.dayKey(new Date(2026, 0, 9, 23, 59)), '2026-01-09'));

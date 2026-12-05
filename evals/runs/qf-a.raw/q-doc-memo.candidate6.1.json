@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 44466,
+  "stop_reason": "end_turn",
+  "session_id": "208049fb-c9e7-4c45-90a8-d7903a403b96",
+  "total_cost_usd": 0.23015940000000001,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 14462,
+    "cache_read_input_tokens": 129977,
+    "output_tokens": 4421,
+    "output_tokens_details": {
+      "thinking_tokens": 1305
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14462,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 911,
+        "cache_read_input_tokens": 25800,
+        "cache_creation_input_tokens": 392,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 392
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 4421,
+      "cacheReadInputTokens": 129977,
+      "cacheCreationInputTokens": 14462,
+      "webSearchRequests": 0,
+      "costUSD": 0.23015940000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1305,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14462,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Te recomiendo contratar la **Gestoría Ortiz**. Está en `memo-gestoria.md`, con frases cortas y sin tablas para que se lea bien en el móvil.\n\n**Recomendación:**\n- **Sí conviene contratar.** Laura pasaría de 6 h a 1,5 h por semana. Esas 4,5 h libres valen unos 4.650 €/año. Además evitaríamos recargos como los 275 € de este año.\n- **Ortiz cuesta 226 €/mes sin IVA** (190 € más 3 nóminas a 12 €). Al año son 2.712 €, **408 € menos que Bravo** (3.120 €).\n- **Ortiz tiene teléfono directo**, que es lo que pide Laura. Bravo puede tardar 48 h en responder, y eso es un riesgo en los cierres de trimestre, que es justo donde vinieron los recargos.\n- **Ahorro neto:** unos 2.200 €/año con Ortiz y unos 1.800 €/año con Bravo.\n\n**Riesgos que recoge el memo:**\n- Las horas que se ahorra Laura solo valen dinero si las dedica a otro trabajo. En dinero real, pagaremos unos 2.700 €/año.\n- Ortiz exige 12 meses de permanencia, así que te comprometes a 2.712 € como máximo. Bravo no tiene permanencia.\n- Si llegamos a 6 nóminas o más, Bravo sale más barato.\n- Lo más costoso es el cambio, porque hay que pasarles el histórico del año. Conviene empezar el 1 de enero.\n\nEl memo incluye también 4 preguntas para Ortiz antes de firmar: si cobran aparte el histórico, si incluyen el cierre de 2026 y los resúmenes anuales, qué cubren los 12 € por nómina y si suben el precio a los 12 meses. Tienes que decidir **antes del 15 de enero**.\n\nPara calcular las horas de Laura he supuesto 47 semanas laborables al año. Ese supuesto está apuntado en `.brain/DECISIONS.md`. Con 52 semanas el ahorro sube unos 500 € y la recomendación es la misma.\n\n**Los archivos no están subidos a GitHub.** El proyecto no tiene un repositorio remoto configurado y el intento de subida falló. Los cambios solo están guardados y unidos a `main` dentro de este entorno temporal, que se borra al cerrar la sesión. Si quieres conservarlos, hay que conectar el proyecto a un repositorio en GitHub.",
+  "ttft_ms": 1629,
+  "type": "result",
+  "duration_ms": 46147,
+  "uuid": "54386035-eac1-4a39-a31b-4add6a755e00",
+  "ttft_stream_ms": 1161,
+  "time_to_request_ms": 207,
+  "first_content_frame_ms": 1162,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,51 @@
+{
+  "_help": "Claude Brain project contract. Edit values, keep the keys. Commands are whatever can be run to check the work; leave empty when nothing can.",
+  "contract": 1,
+  "project": {
+    "id": "encuesta-de-satisfacci-n",
+    "title": "Encuesta de satisfacción",
+    "created": "2026-12-05"
+  },
+  "family": "data",
+  "types": [],
+  "stage": "plan",
+  "tier": 2,
+  "commands": {
+    "setup": "",
+    "check_fast": "python3 -m unittest test_analyze && python3 analyze.py encuesta.csv",
+    "check_full": "python3 -m unittest test_analyze && python3 analyze.py encuesta.csv",
+    "run": ""
+  },
+  "gates": [
+    {
+      "id": "checks",
+      "kind": "command",
+      "command": "python3 -m unittest test_analyze && python3 analyze.py encuesta.csv"
+    }
+  ],
+  "release": {
+    "rule": "main-on-green",
+    "branch": "main",
+    "live_url": ""
+  },
+  "paths": {
+    "deliverables": [
+      "analyze.py",
+      "results.json",
+      "informe.md"
+    ],
+    "evidence": "docs/evidence/",
+    "never_touch": []
+  },
+  "languages": [
+    "es"
+  ],
+  "risk": "standard",
+  "privacy": {
+    "share_lessons": "method-only"
+  },
+  "brain": {
+    "last_seen": "",
+    "min_contract": 1
+  }
+}
