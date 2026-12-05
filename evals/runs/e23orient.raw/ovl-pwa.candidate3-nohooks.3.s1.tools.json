@@ -1,0 +1,68 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-mazzkhwy/project && ls -la && git status | head -5 && git branch -a; which chromium chromium-browser google-c…",
+    "result_chars": 302
+  },
+  {
+    "n": 2,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-project\"}",
+    "result_chars": 30
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-mazzkhwy/project && git checkout -q -b claude/chat-1 && mkdir -p .brain && cat > index.html <<'EOF'\n<!DOCTYPE…",
+    "result_chars": 1366
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-mazzkhwy/project && python3 - <<'EOF'\nimport json\nf=[{\"id\":f\"R{i}\",\"description\":d,\"check\":\"node check.js\",\"p…",
+    "result_chars": 431
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "NP=$(find / -type d -name playwright -path '*node_modules*' -maxdepth 6 2>/dev/null | head -1); echo $NP; npm root -g",
+    "result_chars": 68
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "git add -A && git commit -qm \"Chores rota app and check\" && NODE_PATH=/opt/node-tools/node_modules python3 ../Claude-Brain/bin/brain check smoke -- node check.…",
+    "result_chars": 366
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "head -15 /tmp/brain-run/20261205-072641-2a6e749e.log",
+    "result_chars": 793
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "sed -i \"s|chromium.launch()|chromium.launch({executablePath: process.env.CHROME_PATH \\|\\| undefined})|\" check.js && git commit -qam \"check: allow chrome path\" …",
+    "result_chars": 606
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "sed -i \"s|ok(JSON.stringify(c2) === JSON.stringify(c) \\&\\&|console.log(JSON.stringify(c),JSON.stringify(c2),await txt('#members'));\\n  ok(JSON.stringify(c2) ==…",
+    "result_chars": 273
+  },
+  {
+    "n": 10,
+    "tool": "Bash",
+    "input": "sed -i \"/console.log(JSON.stringify(c),/d; s|txt('#members')|txt('#members li')|g\" check.js && git commit -qam \"check: fix member selector\" && CHROME_PATH=/usr…",
+    "result_chars": 230
+  },
+  {
+    "n": 11,
+    "tool": "Bash",
+    "input": "printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\n' > DONE.md && python3 - <<'EOF'\nimport json\np='.brain/features.json';f=json.load(open(p))\nfor x in f:x['passes…",
+    "result_chars": 39
+  }
+]

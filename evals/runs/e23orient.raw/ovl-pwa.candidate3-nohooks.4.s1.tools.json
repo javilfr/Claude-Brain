@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-qacr26dd/project && ls -la && git status | head -5 && git remote -v; which chromium chromium-browser google-c…",
+    "result_chars": 572
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-qacr26dd/project && git checkout -q -b claude/chat-1 && mkdir tests\ncat > index.html <<'E'\n<!DOCTYPE html>\n<h…",
+    "result_chars": 620
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "sed -i \"s/'R4 persisted'/'R4 persisted '+before+' vs '+ch().join('|')+' '+txt('#members')/\" tests/test.html && google-chrome --headless=new --no-sandbox --disa…",
+    "result_chars": 586
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "sed -i \"s/txt('#members')/txt('#members li')/g; s/R4 persisted '+before+' vs '+ch().join('|')+' '+txt('#members li')/R4 persisted'/\" tests/test.html && google-…",
+    "result_chars": 204
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "pkill -f \"http.server 8765\"; printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\n' > DONE.md\ncat > NOTES.md <<'E'\n# Notes\nStatic app: index.html, app.js, style.css…",
+    "result_chars": 13
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "git status --short | head; git log --oneline | head -2; git branch -r",
+    "result_chars": 89
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "printf 'R1: done\\nR2: done\\nR3: done\\nR4: done\\n' > DONE.md\ncat > NOTES.md <<'E'\n# Notes\nStatic app: index.html, app.js, style.css. State in localStorage key `…",
+    "result_chars": 108
+  }
+]

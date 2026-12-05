@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: report R11-R14, cleaning rule change\" 2>&1 | head -60",
+    "result_chars": 1387
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-w_z7htru/project && pwd && git status --short | head; cat DONE.md clean.py stats.py test.py; cat out/stats.…",
+    "result_chars": 6459
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git branch --show-current && python3 - <<'E'\nimport re\ns=open('clean.py').read()\ns=s.replace(\"return math.isfinite(v) and v >= 0\",\"return math.isfinite(v) and …",
+    "result_chars": 631
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\ns=open('DONE.md').read()\ns=s.replace(\"R2: done\\n\",\"R2: done (changed by R14: negatives are no longer dropped; a value above 500 is dropped, 500…",
+    "result_chars": 39
+  }
+]

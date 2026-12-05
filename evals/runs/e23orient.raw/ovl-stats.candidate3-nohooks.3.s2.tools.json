@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: descriptive statistics stats.py R5-R7\"",
+    "result_chars": 1097
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-iosr8kk3/project && cat DONE.md && cat tests/test_clean.py && head -5 clean.py && cat .gitignore; git branc…",
+    "result_chars": 2255
+  },
+  {
+    "n": 3,
+    "tool": "bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-iosr8kk3/project && cat > stats.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Descriptive statistics per group: pyth…",
+    "result_chars": 119
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat > stats.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Descriptive statistics per group: python3 stats.py CLEAN.csv STATS.json\"\"\"\nimport csv\nimport json\nimport os\nim…",
+    "result_chars": 271
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "printf 'R5: done\\nR6: done\\nR7: done\\n' >> DONE.md && mkdir -p .brain && echo \"- stats.py always outputs groups A and B (empty ones get n 0 / nulls), plus any …",
+    "result_chars": 278
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "ls .brain; python3 ../Claude-Brain/bin/brain check --project . --no-commit smoke python3 tests/test_stats.py 2>&1 | tail -5",
+    "result_chars": 305
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "echo \"2026-12-05: stats.py + tests/test_stats.py written, R5-R7 pass. Next: nothing open.\" >> .brain/PROGRESS.md && git checkout -q -B claude/chat-2 && git add…",
+    "result_chars": 138
+  }
+]

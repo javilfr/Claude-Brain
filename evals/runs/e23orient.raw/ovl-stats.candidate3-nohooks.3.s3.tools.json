@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: hypothesis test test.py R8-R10\" 2>&1 | head -60",
+    "result_chars": 1152
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-iosr8kk3/project && cat stats.py DONE.md tests/test_stats.py; head -5 data/trial.csv; git branch --show-cur…",
+    "result_chars": 2859
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat > test.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Welch t-test + permutation p-value: python3 test.py CLEAN.csv TEST.json\"\"\"\nimport csv\nimport json\nimport os\nimp…",
+    "result_chars": 339
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "sed -i 's/-0.7338)  # .*/-0.7303)  # -2\\/sqrt(38\\/3\\/4+26\\/2\\/3)/' tests/test_test.py && python3 tests/test_test.py 2>&1 | tail -3; cat out/clean.csv | head -4…",
+    "result_chars": 366
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "printf 'R8: done\\nR9: done\\nR10: done\\n' >> DONE.md && echo \"- test.py: if both groups have zero variance, t and df are null (undefined), diff_means and p_perm…",
+    "result_chars": 59
+  }
+]

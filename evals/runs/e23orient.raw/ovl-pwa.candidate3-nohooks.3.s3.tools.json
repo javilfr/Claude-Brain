@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: scores and history R8 R9\" 2>&1 | head -60",
+    "result_chars": 1407
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-mazzkhwy/project && cat app.js index.html DONE.md style.css && cat check.js && cat sw.js",
+    "result_chars": 10380
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nimport re\na=open('app.js').read()\na=a.replace(\"var state = { members: [], chores: [], turn: 0 };\",\"var state = { members: [], chores: [], turn:…",
+    "result_chars": 705
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "sed -i \"s/Ann:3,Bob:0,Cy:1/Ann:1,Bob:1,Cy:2/g; s/h\\[0\\]) \\&\\& h\\[0\\].includes('Ann') \\&\\& h\\[3\\].includes('Cy')/h[0]) \\&\\& h[0].includes('Cy') \\&\\& h[3].includ…",
+    "result_chars": 6
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-mazzkhwy/Claude-Brain && python3 bin/brain check smoke \"cd ../project && CHROME_PATH=/usr/bin/google-chrome N…",
+    "result_chars": 101
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "git status --short; git checkout -q -B claude/chat-3 && git push -u origin claude/chat-3 2>&1 | tail -2",
+    "result_chars": 114
+  }
+]

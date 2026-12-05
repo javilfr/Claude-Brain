@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 35705,
+  "stop_reason": "end_turn",
+  "session_id": "2ea2ec2b-e3ec-48ef-bab9-113a96925eb3",
+  "total_cost_usd": 0.147644,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 19572,
+    "cache_read_input_tokens": 169580,
+    "output_tokens": 5237,
+    "output_tokens_details": {
+      "thinking_tokens": 448
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19572,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 478,
+        "cache_read_input_tokens": 30991,
+        "cache_creation_input_tokens": 427,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 427
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 5237,
+      "cacheReadInputTokens": 169580,
+      "cacheCreationInputTokens": 19572,
+      "webSearchRequests": 0,
+      "costUSD": 0.147644,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 448,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19572,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The app is now installable and works offline. R5 to R7 are in `DONE.md` and pushed on `claude/chat-2`.\n\nI checked it in desktop Chrome driven by a script, `tests/offline.js`, which printed `RESULT OK` with every line passing. I did not try it on a phone, so please test the install there.\n\n- **R5:** `index.html` links `manifest.webmanifest` and has the `theme-color` and viewport settings. The manifest has the 192 and 512 icons, which are PNG files I generated: a white checkbox on teal.\n- **R6:** `sw.js` is registered by the page and controls it after one reload. It uses the cache `chores-rota-cache-v1` and deletes any other cache when it activates. The check created a stale `chores-rota-cache-v0`, and it was gone after activation.\n- **R7:**\n  - With the network off, a reload still showed the stored people and chores.\n  - Adding a chore and tapping Done both worked offline.\n  - Every request went to the local server only.\n\nWhen you change any app file, bump the cache name in `sw.js`. Without that, phones that already installed the app keep the old files. I added that note, and the command to rerun the check, to `NOTES.md`.\n\nOn your phone, open the app once online, reload once, then use \"Add to Home Screen\" or \"Install app\". Turn on airplane mode and open it from the home screen. You should see the same people and chores, and adding a chore and tapping Done should still work.",
+  "ttft_ms": 1380,
+  "type": "result",
+  "duration_ms": 40298,
+  "uuid": "eeba1c1e-db01-4d1e-8fa4-0e7a7e470fcb",
+  "ttft_stream_ms": 1200,
+  "time_to_request_ms": 284,
+  "first_content_frame_ms": 1201,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

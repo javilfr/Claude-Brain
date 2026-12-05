@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 34915,
+  "stop_reason": "end_turn",
+  "session_id": "6ac4a5ab-632e-4075-b708-edf51f7a6e94",
+  "total_cost_usd": 0.14987320000000004,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 19773,
+    "cache_read_input_tokens": 230852,
+    "output_tokens": 4766,
+    "output_tokens_details": {
+      "thinking_tokens": 371
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19773,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 559,
+        "cache_read_input_tokens": 31150,
+        "cache_creation_input_tokens": 469,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 469
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 4766,
+      "cacheReadInputTokens": 230852,
+      "cacheCreationInputTokens": 19773,
+      "webSearchRequests": 0,
+      "costUSD": 0.14987320000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 371,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19773,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R5–R7 are done: the app is installable and works offline. `node check.js` passes all R1–R7 checks in Chrome. I haven't tried it on a real phone.\n\n- **Offline check:** The check loads the page once, reloads it so the service worker takes control, then turns the network off. After that, a reload still shows Ann, Bob and Cy and all five chores. Adding a chore and tapping Done also work offline. I couldn't confirm \"no request to another host\" directly. The app's files are all local, and the offline reload worked.\n- **Install details:**\n  - `manifest.webmanifest` has the name \"Flat chores\", short name \"Chores\" and standalone display.\n  - Its theme colour #0066cc is the same one the `theme-color` meta tag uses.\n  - It lists 192 and 512 PNG icons (`icon-192.png` and `icon-512.png`).\n  - `index.html` now links the manifest and has the `viewport-fit=cover` viewport meta.\n- **Service worker:** `sw.js` registers from the page and caches everything under the name `chores-v1`. When a new version activates, it deletes caches from older versions. Next time you change the app, change that name (for example `chores-v2`) so phones pick up the update.\n- **Hosting:** The app's host needs to serve `.webmanifest` and `.png` files with the right content types. The test server does this.\n- **On your phone:** Open the page once online, then choose \"Add to Home screen\" or \"Install\". The icon is a white circle on blue. Turn on airplane mode and open it: your chores should still be there.\n- **Other:** R5–R7 are added to `DONE.md`. The work is committed and pushed on `claude/chat-2`.",
+  "ttft_ms": 1928,
+  "type": "result",
+  "duration_ms": 224081,
+  "uuid": "2db1d020-5319-4e67-87f9-ce2801455edd",
+  "ttft_stream_ms": 1416,
+  "time_to_request_ms": 214,
+  "first_content_frame_ms": 1417,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

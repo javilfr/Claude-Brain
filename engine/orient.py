@@ -206,13 +206,38 @@ def check_tools(project: Path) -> str:
         parts.append("kept checks: " + ", ".join(names[:5]) + (f" +{len(names) - 5}" if len(names) > 5 else ""))
     web = any(f.endswith(".html") for f in git(project, "ls-files").splitlines())
     if web:
-        try:
-            ok = subprocess.run(["node", "-e", "require.resolve('playwright')"], capture_output=True, timeout=10).returncode == 0
-        except (OSError, subprocess.SubprocessError):
-            ok = False
-        if ok:
-            parts.append("browser check: node with require('playwright'), chromium.launch(), page.goto a `python3 -m http.server` URL")
+        where = playwright_dir()
+        if where is not None:
+            prefix = f"NODE_PATH={where} " if where else ""
+            parts.append(f"browser check: `{prefix}node <script>` with require('playwright'), chromium.launch(), "
+                         "page.goto a `python3 -m http.server` URL")
     return " · ".join(parts)
+
+
+PLAYWRIGHT_DIRS = ("/usr/local/lib/node_modules_global", "/opt/node-tools/node_modules", "/usr/local/lib/node_modules",
+                   "/usr/lib/node_modules")
+
+
+def playwright_dir() -> str | None:
+    """"" when `require('playwright')` already works here, the node_modules
+    folder that holds it when NODE_PATH must name it, None when absent. Trial
+    and hook shells often lack the NODE_PATH an interactive shell has, and the
+    e23 traces show chats hunting for it every time."""
+    import os
+    try:
+        if subprocess.run(["node", "-e", "require.resolve('playwright')"], capture_output=True, timeout=10).returncode == 0:
+            return ""
+    except (OSError, subprocess.SubprocessError):
+        return None
+    cands = [d for d in os.environ.get("NODE_PATH", "").split(os.pathsep) if d]
+    try:
+        cands.append(subprocess.run(["npm", "root", "-g"], capture_output=True, text=True, timeout=10).stdout.strip())
+    except (OSError, subprocess.SubprocessError):
+        pass
+    for d in [*cands, *PLAYWRIGHT_DIRS]:
+        if d and (Path(d) / "playwright" / "package.json").is_file():
+            return d
+    return None
 
 
 def orient_lines(project: Path, branches: list[str] | None = None, fetch: bool = True) -> list[str]:

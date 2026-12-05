@@ -212,6 +212,22 @@ class ContinueBlock(unittest.TestCase):
         self.assertIn("working tree: clean on claude/chat-2", blob)
         self.assertNotIn("no .brain/features.json", blob)
 
+    def test_browser_check_line_names_node_path_when_needed(self):
+        b = self.chat_two_clone()
+        (b / "index.html").write_text("<p>hi</p>\n")
+        sh(b, "git", "add", "-A")
+        sh(b, "git", "commit", "-qm", "page")
+        real = orient.playwright_dir
+        try:
+            orient.playwright_dir = lambda: "/opt/x/node_modules"
+            self.assertIn("browser check: `NODE_PATH=/opt/x/node_modules node <script>`", orient.check_tools(b))
+            orient.playwright_dir = lambda: ""
+            self.assertIn("browser check: `node <script>`", orient.check_tools(b))
+            orient.playwright_dir = lambda: None
+            self.assertNotIn("browser check", orient.check_tools(b))
+        finally:
+            orient.playwright_dir = real
+
     def test_features_file_in_dict_form(self):
         self.assertEqual(len(orient.parse_features(json.dumps({"features": FEATURES}))), 3)
         self.assertEqual(orient.parse_features("not json"), [])
