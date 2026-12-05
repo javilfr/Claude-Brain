@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 43257,
+  "stop_reason": "end_turn",
+  "session_id": "0e8d6327-bd32-4e3f-8b97-608523a9dfe0",
+  "total_cost_usd": 0.2452954,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15470,
+    "cache_read_input_tokens": 81917,
+    "output_tokens": 5256,
+    "output_tokens_details": {
+      "thinking_tokens": 866
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15470,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 737,
+        "cache_read_input_tokens": 26158,
+        "cache_creation_input_tokens": 1042,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1042
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 5256,
+      "cacheReadInputTokens": 81917,
+      "cacheCreationInputTokens": 15470,
+      "webSearchRequests": 0,
+      "costUSD": 0.2452954,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 866,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15470,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've written `clean.py` and it's merged and pushed to `main`. On your file it prints **`kept 23, dropped 7`**. All 8 tests pass, and `DONE.md` marks R1–R4 done.\n\n**The 7 dropped rows:**\n- negative value: P023 (-4.5) and P024 (-1.0)\n- group C: P026\n- not a number: P027 (`n/a`)\n- blank value: P028\n- the second P001\n- the row with a blank id\n\nGroup fixes like ` A `, `a`, `B ` and `b` are kept as `A` and `B`.\n\n**One row to check:** P025 has a value of **900**, while every other value is between 38 and 63. It's a valid number and not negative, so the rules keep it, but it may be a typo (maybe 90.0?).\n\n**Choices I made where your rules didn't say** (written down in `.brain/DECISIONS.md`):\n- **Duplicates:** the first row with an id wins even if that row gets dropped for another reason. Later rows with the same id are always dropped. P001 is the only duplicate in your file and its first row is valid, so this doesn't change anything today.\n- **Ids are case-sensitive:** `p001` and `P001` count as different ids.\n- **Values:** `.5`, `+3` and `-0` are kept. `1e999` is dropped because it's too large to be a finite number. `1_000` and `1,5` are dropped.\n- **Wrong number of fields:** a row like that is dropped and counted as dropped. Completely blank lines aren't counted as rows at all.\n- **Unreadable input:** a missing file, a folder, a file that isn't UTF-8, or one whose first line isn't `id,group,value` is treated as unreadable. You get one line on stderr, exit status 2, and no `out` folder or output file.\n\nThe tests are in `tests/test_clean.py`. They cover each requirement's edge cases, including `nan`, `inf`, `-inf`, `1e999`, rows with too few or too many fields, the bad-encoding case, and your real file. `out/` is in `.gitignore`, so the generated `clean.csv` isn't committed.",
+  "ttft_ms": 1384,
+  "type": "result",
+  "duration_ms": 45041,
+  "uuid": "ae48b12c-a3b9-4eb1-9941-ad1d8977705e",
+  "ttft_stream_ms": 702,
+  "time_to_request_ms": 224,
+  "first_content_frame_ms": 703,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

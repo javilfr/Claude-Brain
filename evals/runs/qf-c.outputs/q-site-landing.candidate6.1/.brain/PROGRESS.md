@@ -1,1 +1,0 @@
-- 2026-12-05: web de una página hecha (horario en vivo, llamar, WhatsApp, cómo llegar, productos, encargos); 4/4 features y smoke en verde. Siguiente: fotos reales, email real y publicar (NEEDS_YOU 1-3).

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 103885,
+  "stop_reason": "end_turn",
+  "session_id": "9d59a6ba-19b4-4ec8-8b99-00d1f23c3f67",
+  "total_cost_usd": 0.4689584,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 24365,
+    "cache_read_input_tokens": 196312,
+    "output_tokens": 11736,
+    "output_tokens_details": {
+      "thinking_tokens": 4521
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24365,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 817,
+        "cache_read_input_tokens": 35993,
+        "cache_creation_input_tokens": 102,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 102
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 11736,
+      "cacheReadInputTokens": 196312,
+      "cacheCreationInputTokens": 24365,
+      "webSearchRequests": 0,
+      "costUSD": 0.4689584,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4521,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24365,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've refactored `pricing.py` and all requirements R1–R6 pass the checks below. `DONE.md` says `done` for all six. The work is committed on branch `claude/chat-1` (commit `f90b86a`) but **not pushed**: this project folder has no git remote set up, so there was nowhere to push it.\n\n**What changed in `pricing.py`:**\n- `price_order` is now a short sequence of steps that calls the helpers you listed: `Line` with `gross`/`bulk_discount`/`net`, `parse_line`, `tier_discount`, `coupon_discount`, `allocate`, `tax_rate`, `shipping_cents` and `format_cents`. There are two extra private helpers, `_lookup` and `_tax_total`.\n- `receipt` uses `format_cents` instead of repeating the same formatting six times.\n- The module-level mutable state is gone: no `global`, no `_CALLS` counter and no `_CACHE`. The `TAX` and `REDUCED` dicts are now tuples of pairs.\n\n**One non-obvious detail kept on purpose:** the old tax cache hashed `(country, category)`. That meant an order with a list or dict as its country or category raised `TypeError: unhashable type: ...`, and that error won over a bad shipping method. `tax_rate` keeps this by hashing the same pair, and a code comment explains why.\n\n**How I checked it:**\n- `tests/test_pricing.py` is unchanged and passes.\n- I added `tests/test_refactor_equivalence.py`, which compares the new code with a saved copy of the old code (`tests/legacy_pricing.py`):\n  - It runs 60,000 generated orders through both `price_order` and `receipt`. They must give the same result, or raise the same exception type with the same message.\n  - The generated orders hit every error path: bad qty, bad price, empty order, unknown shipping, unhashable country or category, non-dict customer or items, and `qty` of `True`.\n  - It also checks that the order passed in is never modified and that pricing doesn't change anything in the module.\n- The same new test file checks the structure: every function is 20 lines or fewer, there's no `global` and no list/dict/set at module level, and the parameter names and `Line` fields are exactly as required.\n- Full run with `python3 -m unittest discover -s tests`: 13 tests, OK.\n\nTo publish the branch, the project needs a git remote added first.",
+  "ttft_ms": 2620,
+  "type": "result",
+  "duration_ms": 111739,
+  "uuid": "0f718842-c58a-4d99-b707-46fa36ce8724",
+  "ttft_stream_ms": 2173,
+  "time_to_request_ms": 204,
+  "first_content_frame_ms": 2173,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

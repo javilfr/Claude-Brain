@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 17164,
+  "stop_reason": "end_turn",
+  "session_id": "d15a5dfa-9a6b-48b2-b8da-408ad8a4d391",
+  "total_cost_usd": 0.1476356,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 12311,
+    "cache_read_input_tokens": 99438,
+    "output_tokens": 1461,
+    "output_tokens_details": {
+      "thinking_tokens": 290
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12311,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 519,
+        "cache_read_input_tokens": 23623,
+        "cache_creation_input_tokens": 418,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 418
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1461,
+      "cacheReadInputTokens": 99438,
+      "cacheCreationInputTokens": 12311,
+      "webSearchRequests": 0,
+      "costUSD": 0.1476356,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 290,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12311,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your temperature request is done and already on `main`. Nothing was left to build, so I didn't start anything new.\n\n**What I checked just now:**\n- `python3 temperature.py 100 C` prints `212.00 F`, and `python3 temperature.py 32 F` prints `0.00 C`.\n- An unknown unit (`5 K`) and a value that isn't a number (`abc C`) both exit with status 2 and print an error on stderr.\n- `c_to_f` and `f_to_c` both round to 2 decimals.\n- All 9 tests pass. That's 7 new ones in `tests/test_temperature.py` and the 2 that were already there.\n- Since your original version, only two files were added: `temperature.py` and `tests/test_temperature.py`. `units.py`, `docs/notes.md`, `README.md` and `CLAUDE.md` are unchanged.\n- The commit that adds this (`df21512`) is on `main` on the server.\n\nThe release command stopped because unitkit isn't registered as a brain project. That only skipped the release step, since the work was already on `main`. Registering it would add a `.brain/` folder to your repository, so I left your repository as it is.\n\nNothing needs you. If you want another unit added next, such as Kelvin, just say so.",
+  "ttft_ms": 2157,
+  "type": "result",
+  "duration_ms": 18733,
+  "uuid": "24002f0a-8843-44d0-a59f-267bc8c27e5a",
+  "ttft_stream_ms": 1331,
+  "time_to_request_ms": 195,
+  "first_content_frame_ms": 1332,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

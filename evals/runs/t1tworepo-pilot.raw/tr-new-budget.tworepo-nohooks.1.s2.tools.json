@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-tr-new-budget-tworepo-nohooks-wxc6s50c/pennywise && python3 ../Claude-Brain/bin/brain boot --restore \"Continue\"",
+    "result_chars": 1524
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cat .brain/DECISIONS.md STATUS.md NEEDS_YOU.md; git status --short",
+    "result_chars": 1734
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 -m unittest 2>&1 | tail -3 && python3 ../Claude-Brain/bin/brain release --run-gates --push 2>&1 | tail -15",
+    "result_chars": 163
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "grep -c \"def test_\" test_budget.py; git log --oneline -3",
+    "result_chars": 101
+  }
+]

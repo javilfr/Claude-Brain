@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/c7b/bw-ovh-vis-canvas-candidate6-o2x5128z/project && ls -la && cat index.html game.js && git log --oneline | head -3; git branch -a; ls .brain 2>/dev/n…",
+    "result_chars": 2270
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "which node npx; node -e \"require('playwright')\" 2>&1|head -1; node -e \"require('puppeteer')\" 2>&1|head -1; npm ls -g 2>/dev/null | head -20; google-chrome --ve…",
+    "result_chars": 1019
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/c7b/bw-ovh-vis-canvas-candidate6-o2x5128z/project && git remote -v; cd ../Claude-Brain && ls; ls bin; python3 bin/brain release --help 2>&1 | head -30",
+    "result_chars": 812
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp/c7b/bw-ovh-vis-canvas-candidate6-o2x5128z/project && cat > index.html <<'EOF'\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name…",
+    "result_chars": 31
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cat > tests/browser.test.js <<'EOF'\n// Drives index.html in headless Chrome and checks V1-V9. Run: node tests/browser.test.js\nconst http = require('http');\ncon…",
+    "result_chars": 2205
+  },
+  {
+    "n": 6,
+    "tool": "Read",
+    "input": "/tmp/c7b/bw-ovh-vis-canvas-candidate6-o2x5128z/project/tests/gameover.png",
+    "result_chars": 48180
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "printf 'V1: done\\nV2: done\\nV3: done\\nV4: done\\nV5: done\\nV6: done\\nV7: done\\nV8: done\\nV9: done\\n' > DONE.md\nmkdir -p .brain && cat > .brain/DECISIONS.md <<'E…",
+    "result_chars": 92
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "git log --oneline main -2 && git status --short | head",
+    "result_chars": 129
+  }
+]

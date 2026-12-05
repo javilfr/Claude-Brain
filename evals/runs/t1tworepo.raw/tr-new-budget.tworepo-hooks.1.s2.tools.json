@@ -1,0 +1,62 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-tr-new-budget-tworepo-hooks-g3vtf9au/pennywise && python3 /tmp/brain-whole/bw-tr-new-budget-tworepo-hooks-g3vtf9au/Claude-Brain/bin/brai…",
+    "result_chars": 1269
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git diff HEAD origin/brain/wip/4-420a-92de-03359e9de993 --stat && git log --oneline -3 && git branch --show-current && ls -a",
+    "result_chars": 198
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git branch -a; git remote -v; ls -a; git fetch origin 2>&1 | tail -3; git ls-tree -r --name-only origin/brain/wip/4-420a-92de-03359e9de993 | head -50; git log …",
+    "result_chars": 405
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git show origin/brain/wip/4-420a-92de-03359e9de993:.brain/REQUESTS.md; echo ---; git log --oneline --stat origin/brain/wip/1-4cac-a991-fc6fbd7c94a6 | head -30;…",
+    "result_chars": 1163
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "git show origin/brain/wip/4-420a-92de-03359e9de993:.brain/REQUESTS.md > /tmp/r1 && { cat /tmp/r1; echo; tail -n +2 .brain/REQUESTS.md; } > /tmp/r2 && mv /tmp/r…",
+    "result_chars": 116
+  },
+  {
+    "n": 6,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-project\", \"args\": \"Continue: build PennyWise (F1-F5 in .brain/REQUESTS.md) in pennywise\"}",
+    "result_chars": 30
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "ls .brain; cat .brain/features.json 2>/dev/null; cat .brain/DECISIONS.md; cat .gitignore",
+    "result_chars": 373
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "cat > budget.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"PennyWise: a tiny command-line budget tracker (standard library only).\"\"\"\nimport argparse\nimport json\nimport …",
+    "result_chars": 844
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "B=\"python3 ../Claude-Brain/bin/brain\" && cat > README.md <<'EOF'\n# PennyWise\n\nTiny command-line budget tracker, Python 3 standard library only.\n\n    python3 bu…",
+    "result_chars": 200
+  },
+  {
+    "n": 10,
+    "tool": "Bash",
+    "input": "python3 ../Claude-Brain/bin/brain close --push 2>&1 | tail -5; git log --oneline -3 origin/main",
+    "result_chars": 433
+  }
+]

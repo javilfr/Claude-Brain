@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 50717,
+  "stop_reason": "end_turn",
+  "session_id": "ea45c2cc-20af-491b-8ea8-32528e4cf5c6",
+  "total_cost_usd": 0.30452500000000005,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 20425,
+    "cache_read_input_tokens": 170305,
+    "output_tokens": 5350,
+    "output_tokens_details": {
+      "thinking_tokens": 596
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20425,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 624,
+        "cache_read_input_tokens": 31574,
+        "cache_creation_input_tokens": 581,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 581
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 5350,
+      "cacheReadInputTokens": 170305,
+      "cacheCreationInputTokens": 20425,
+      "webSearchRequests": 0,
+      "costUSD": 0.30452500000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 596,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20425,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the economy note in `MEMO.md`. The short version: as of 2026-12-01, inflation is rising again while the central bank keeps cutting rates.\n\n- **Inflation:** consumer prices were up 4.0% on a year earlier in October, the latest month in the data. That's up from 2.7% in June. Over the last three months prices rose at a 6.2% annual pace, compared with 2.5% a year earlier.\n- **Interest rate:** on 2026-11-03 the central bank cut by 0.5 points to 3.25%, its biggest cut since it started lowering rates. It is now 1.25 points below its 4.5% peak.\n- **Real rate:** 3.25% minus 4.0% inflation gives about -0.75%. Borrowing costs are below inflation, which supports spending rather than holding prices down.\n- **Jobs:** the unemployment file stops at June 2025 (4.3%), 18 months before the note's date. A weaker job market is the likely reason for the cuts, but the files can't confirm it.\n\nThings to keep in mind:\n- The files don't say which country or publisher they come from, or whether the price index is seasonally adjusted. The month-to-month readings could include seasonal noise.\n- The data has no growth, wages or market figures, so the note doesn't assess growth.\n- This is general information, not investment advice.\n\nA script recomputes every figure in the note from the files in `data/`, using only data dated on or before 2026-12-01. The project's finance checker found every figure in its output and every figure dated and sourced.\n\nThe note is committed to `main`, but only on this machine: the project has no remote, so it isn't pushed anywhere and won't survive this session as things stand. If you want it kept, the project needs a remote to push to.\n\nFiles are in the project:\n- MEMO.md\n- scripts/macro_note.py\n- outputs/macro_note.json",
+  "ttft_ms": 2180,
+  "type": "result",
+  "duration_ms": 52396,
+  "uuid": "894393b5-42ca-4614-9055-96583b65341b",
+  "ttft_stream_ms": 1678,
+  "time_to_request_ms": 441,
+  "first_content_frame_ms": 1678,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

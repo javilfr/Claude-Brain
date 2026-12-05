@@ -21,11 +21,14 @@ from pathlib import Path
 BRAIN = Path(__file__).resolve().parents[2]
 ARMS = ("plain", "full")
 LABEL = {"plain": "plain Claude Code", "full": "the brain"}
+ALIAS = {}  # e.g. {"candidate6": "full"}: a variant shown as the brain
 
 
-def rows(paths):
+def rows(paths, quality=False):
     out = []
     for p in paths:
+        if not quality and str(p).endswith(".quality.jsonl"):
+            continue  # judge rows are not builds
         for line in Path(p).read_text(encoding="utf-8").splitlines():
             line = line.strip()
             if not line:
@@ -34,6 +37,8 @@ def rows(paths):
                 r = json.loads(line)
             except ValueError:
                 continue
+            if r.get("arm") in ALIAS:
+                r["arm"] = ALIAS[r["arm"]]
             if r.get("arm") in ARMS and not r.get("excluded") and not r.get("infra_error"):
                 out.append(r)
     return out
@@ -42,6 +47,18 @@ def rows(paths):
 def failed_reqs(why: str) -> list[str]:
     m = re.search(r"failed=([^\s]+)", why or "")
     return [x for x in m.group(1).split(",") if x] if m else []
+
+
+def req_pct(r):
+    """Share of hidden requirements met: req_met/req_total, or a quality task's A score."""
+    if r.get("req_total"):
+        return 100.0 * r["req_met"] / r["req_total"]
+    return float(r["score_a"]) if isinstance(r.get("score_a"), (int, float)) else None
+
+
+def minutes(r):
+    """Wall-clock minutes when recorded (a chat's API minutes miss its own tool time)."""
+    return r["wall_s"] / 60 if isinstance(r.get("wall_s"), (int, float)) and r["wall_s"] > 0 else r.get("minutes")
 
 
 def mean(xs):
@@ -113,9 +130,9 @@ def esc(s):
     return html.escape(str(s))
 
 
-def build(run_paths, quality_paths, title, findings=None):
+def build(run_paths, quality_paths, title, findings=None, labels=None):
     rs = rows(run_paths)
-    qi = quality_index(rows(quality_paths)) if quality_paths else {}
+    qi = quality_index(rows(quality_paths, quality=True)) if quality_paths else {}
     by_task = defaultdict(lambda: defaultdict(list))
     for r in rs:
         by_task[r["task"]][r["arm"]].append(r)
@@ -127,10 +144,10 @@ def build(run_paths, quality_paths, title, findings=None):
         k = kind_of(t)
         for a in ARMS:
             for r in by_task[t][a]:
-                q = qi.get((t, a, int(r.get("trial", 1))))
-                for key, val in (("quality", score_of(r, q)), ("minutes", r.get("minutes")),
+                q = qi.get((t, a, int(r.get("trial", 1)))) or (r if r.get("b_criteria") else None)
+                for key, val in (("quality", score_of(r, q)), ("minutes", minutes(r)),
                                  ("tokens", r.get("tokens")), ("cost", r.get("cost_usd")),
-                                 ("req", 100.0 * r["req_met"] / r["req_total"] if r.get("req_total") else None)):
+                                 ("req", req_pct(r))):
                     summ[k][a][key].append(val)
                     summ["All kinds"][a][key].append(val)
 
@@ -140,12 +157,15 @@ def build(run_paths, quality_paths, title, findings=None):
     out.append("<section class='band'><div class='wrap'>")
     out.append(f"<div class='when'>{esc(title)}</div>")
     n = len(rs)
-    judged = sum(1 for r in rs if criteria_of(qi.get((r["task"], r["arm"], int(r.get("trial", 1))))))
-    ncrit = len({c for q in qi.values() for c in criteria_of(q)})
+    judged = sum(1 for r in rs if criteria_of(qi.get((r["task"], r["arm"], int(r.get("trial", 1)))) or r))
+    per = [len(criteria_of(qi.get((r["task"], r["arm"], int(r.get("trial", 1)))) or r)) for r in rs]
+    per = [x for x in per if x]
+    ncrit = (f"{min(per)}" if min(per) == max(per) else f"{min(per)}–{max(per)}") if per else "0"
     out.append(f"<h1>Plain Claude Code against the brain, build by build</h1>")
     out.append(f"<p class='lede'>{n} builds, both arms on the same model and effort, each graded separately on every hidden requirement"
-               f"{f', on {ncrit} judged criteria' if judged else ''} and on minutes, tokens and cost. "
-               f"{judged} of {n} builds have their judged criteria so far; the rest show hidden requirements and process measures only.</p>")
+               f"{f', on {ncrit} judged criteria per build' if judged else ''} and on minutes, tokens and cost."
+               + (f" {judged} of {n} builds have their judged criteria so far; the rest show hidden requirements and process measures only." if judged < n else "")
+               + "</p>")
     if findings:
         out.append(Path(findings).read_text(encoding="utf-8"))
     out.append("<h2>Summary by kind of work</h2><table class='stack'><thead><tr><th>Kind</th><th>Arm</th><th class='n'>Builds</th>"
@@ -169,13 +189,13 @@ def build(run_paths, quality_paths, title, findings=None):
                    "<th class='n'>Minutes</th><th class='n'>Turns</th><th class='n'>Tokens (in / out / cache read / cache write)</th><th class='n'>Cost</th></tr></thead><tbody>")
         for a in ARMS:
             for r in sorted(by_task[t][a], key=lambda x: x.get("trial", 1)):
-                q = qi.get((t, a, int(r.get("trial", 1))))
+                q = qi.get((t, a, int(r.get("trial", 1)))) or (r if r.get("b_criteria") else None)
                 td = r.get("tokens_detail") or {}
                 reqs = (q or {}).get("requirements")
                 missed = [k for k, v in reqs.items() if not v] if isinstance(reqs, dict) else failed_reqs(r.get("why", ""))
                 out.append(f"<tr><td>{LABEL[a]} #{r.get('trial', 1)}</td><td class='n'>{fmt(score_of(r, q))}</td>"
-                           f"<td class='n'>{r.get('req_met', '–')}/{r.get('req_total', '–')}</td><td>{esc(', '.join(missed) or 'none')}</td>"
-                           f"<td class='n'>{fmt(r.get('minutes'), 1)}</td><td class='n'>{r.get('turns', '–')}</td>"
+                           f"<td class='n'>{f"{r['req_met']}/{r['req_total']}" if r.get('req_total') else fmt(req_pct(r), 0, suf='%')}</td><td>{esc(', '.join(missed) or 'none')}</td>"
+                           f"<td class='n'>{fmt(minutes(r), 1)}</td><td class='n'>{r.get('turns', '–')}</td>"
                            f"<td class='n'>{td.get('in', 0):,} / {td.get('out', 0):,} / {td.get('cache_read', 0):,} / {td.get('cache_write', 0):,}</td>"
                            f"<td class='n'>{fmt(r.get('cost_usd'), 2, pre='$')}</td></tr>")
         out.append("</tbody></table>")
@@ -184,7 +204,7 @@ def build(run_paths, quality_paths, title, findings=None):
         reasons = {}
         for a in ARMS:
             for r in by_task[t][a]:
-                q = qi.get((t, a, int(r.get("trial", 1))))
+                q = qi.get((t, a, int(r.get("trial", 1)))) or (r if r.get("b_criteria") else None)
                 for name, v in criteria_of(q).items():
                     sc = v.get("score") if isinstance(v, dict) else v
                     crits[name].setdefault(a, []).append(sc)
@@ -203,8 +223,10 @@ def build(run_paths, quality_paths, title, findings=None):
             out.append("</tbody></table>")
         pw = []
         for r in sorted(by_task[t]["full"], key=lambda x: x.get("trial", 1)):
-            q = qi.get((t, "full", int(r.get("trial", 1)))) or {}
+            q = qi.get((t, "full", int(r.get("trial", 1)))) or r
             p = q.get("pair_points")
+            if p is None and isinstance(q.get("pairwise"), dict) and q["pairwise"]:
+                p = list(q["pairwise"].values())[0]
             if isinstance(p, (int, float)):
                 pw.append(f"trial {r.get('trial', 1)}: " + ("brain preferred in both orders" if p >= 100 else
                           "plain preferred in both orders" if p <= 0 else "no consistent preference"))
@@ -223,8 +245,18 @@ def main(argv=None):
     ap.add_argument("--out", default=str(BRAIN / "docs/plan/quality/brochure.html"))
     ap.add_argument("--title", default="Quality testing: plain Claude Code against the brain")
     ap.add_argument("--findings", help="an HTML fragment with the conclusions, shown above the tables")
+    ap.add_argument("--alias", nargs="*", default=[], help="arm=shown-as, e.g. candidate6=full")
+    ap.add_argument("--append", nargs="*", default=[], help="other brochure pages whose sections are added at the end")
     a = ap.parse_args(argv)
-    Path(a.out).write_text(build(a.runs, a.quality, a.title, a.findings), encoding="utf-8")
+    for spec in a.alias:
+        k, _, v = spec.partition("=")
+        ALIAS[k] = v
+    page = build(a.runs, a.quality, a.title, a.findings)
+    for extra in a.append:
+        body = Path(extra).read_text(encoding="utf-8")
+        body = body[body.index("<section"):body.rindex("<script>")]
+        page = page.replace("<script>new MutationObserver", body + "<script>new MutationObserver", 1)
+    Path(a.out).write_text(page, encoding="utf-8")
     print(f"wrote {a.out}")
     return 0
 

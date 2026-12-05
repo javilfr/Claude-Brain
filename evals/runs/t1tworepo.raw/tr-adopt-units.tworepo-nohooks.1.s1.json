@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 33448,
+  "stop_reason": "end_turn",
+  "session_id": "43528f06-f5c9-443e-ae20-a9664194446a",
+  "total_cost_usd": 0.210148,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 13736,
+    "cache_read_input_tokens": 123660,
+    "output_tokens": 3774,
+    "output_tokens_details": {
+      "thinking_tokens": 581
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13736,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 690,
+        "cache_read_input_tokens": 24909,
+        "cache_creation_input_tokens": 557,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 557
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3774,
+      "cacheReadInputTokens": 123660,
+      "cacheCreationInputTokens": 13736,
+      "webSearchRequests": 0,
+      "costUSD": 0.210148,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 581,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13736,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "unitkit can now convert temperatures, and the change is merged into `main`.\n\n**What I added**\n- `temperature.py` has `c_to_f(c)` and `f_to_c(f)`, both rounded to 2 decimals.\n- When you run it as a command, it gives the output you specified:\n  - `python3 temperature.py 100 C` prints `212.00 F` (exit code 0).\n  - `python3 temperature.py 32 F` prints `0.00 C` (exit code 0).\n  - `python3 temperature.py 10 K` prints `error: unknown unit 'K', use C or F` on stderr and exits with code 2.\n  - `python3 temperature.py abc C` prints `error: not a number: 'abc'` on stderr and exits with code 2.\n- `tests/test_temperature.py` has 7 tests covering the two functions, both commands above, bad units, bad values and a wrong number of arguments.\n\n**Evidence:** I ran each command above and saw the output and exit code shown. The full test suite (`python3 -m unittest discover -s tests -t .`) ran 9 tests, all passing, including your existing ones.\n\n**Choices I made**\n- Units are case-sensitive, so `c` and `k` are rejected. Values like `nan` and `inf` are rejected as not numbers.\n- A tiny negative result shows as `0.00` instead of `-0.00` (for example `31.999 F`).\n- Giving the wrong number of arguments also exits with code 2.\n\n**Untouched:** `units.py`, `tests/test_units.py`, `docs/notes.md`, `README.md` and `CLAUDE.md`. The commit only adds the two new files.\n\n**Merge:** I committed on `claude/chat-1` and pushed it. The brain's usual release command refused to run because unitkit hasn't been set up as a brain project (it has no `.brain/` folder). So I merged into `main` myself, after the tests passed, using a plain fast-forward with nothing forced, and pushed. `main` is now at commit `08d357f`. There's nothing you need to do.",
+  "ttft_ms": 3238,
+  "type": "result",
+  "duration_ms": 35038,
+  "uuid": "1df98902-544a-4b97-b5b3-3ff47f79a610",
+  "ttft_stream_ms": 1203,
+  "time_to_request_ms": 156,
+  "first_content_frame_ms": 1204,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

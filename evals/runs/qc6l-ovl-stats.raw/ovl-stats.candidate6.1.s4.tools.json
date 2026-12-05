@@ -1,0 +1,86 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/lovl-stats/bw-ovl-stats-candidate6-szgmquo5/project && python3 ../Claude-Brain/bin/brain boot --restore \"Continue: report make_report.py R11-R14, chang…",
+    "result_chars": 1637
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git status --short; for b in 0-4436-be8a-3be558550c1c 0-4bf9-84ee-4c12c04f6ea5; do echo \"== $b\"; git diff HEAD origin/brain/wip/$b --stat; done; cat .brain/DEC…",
+    "result_chars": 11294
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat .brain/REQUESTS.md; git diff .brain/REQUESTS.md | head -30; cat tests/test_clean.py; sed -n 1,30p tests/test_hypothesis.py; ls; cat .gitignore",
+    "result_chars": 9988
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "grep -n \"trial\\|real\\|900\\|negative\" tests/test_stats.py tests/test_hypothesis.py",
+    "result_chars": 219
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "sed -n 85,101p tests/test_stats.py; sed -n 30,126p tests/test_hypothesis.py | grep -n \"def \\|ROOT\" ",
+    "result_chars": 1145
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\nimport re\np='clean.py'; s=open(p).read()\ns=s.replace('''GROUPS = {\"A\", \"B\"}\n''','''GROUPS = {\"A\", \"B\"}\nMAX_VALUE = 500  # R14: above this is …",
+    "result_chars": 261
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "sed -i '59s/1e3/1e2/; 60s/1e3/1e2/' tests/test_clean.py && sed -n 58,61p tests/test_clean.py",
+    "result_chars": 166
+  },
+  {
+    "n": 8,
+    "tool": "Write",
+    "input": "/tmp/lovl-stats/bw-ovl-stats-candidate6-szgmquo5/project/make_report.py",
+    "result_chars": 167
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "python3 make_report.py data/trial.csv && cat REPORT.md && cat out/test.json out/stats.json",
+    "result_chars": 902
+  },
+  {
+    "n": 10,
+    "tool": "Write",
+    "input": "/tmp/lovl-stats/bw-ovl-stats-candidate6-szgmquo5/project/tests/test_report.py",
+    "result_chars": 173
+  },
+  {
+    "n": 11,
+    "tool": "Edit",
+    "input": "/tmp/lovl-stats/bw-ovl-stats-candidate6-szgmquo5/project/tests/test_report.py",
+    "result_chars": 183
+  },
+  {
+    "n": 12,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\np='DONE.md'; s=open(p).read()\ns=s.replace(\"R2: done\\n\",\"R2: done (negative rule replaced by R14: negatives kept, values above 500 dropped)\\n\"…",
+    "result_chars": 114
+  },
+  {
+    "n": 13,
+    "tool": "Bash",
+    "input": "python3 -m unittest discover -s tests 2>&1 | grep -B3 -A15 FAIL: | head -30",
+    "result_chars": 860
+  },
+  {
+    "n": 14,
+    "tool": "Bash",
+    "input": "sed -i 's/self.assertEqual(row\\[1:\\], \\[str/self.assertEqual(row, [str/' tests/test_report.py && sed -i 's/self.line(text, \"A |\").split(\"|\")\\[2\\]/self.line(tex…",
+    "result_chars": 259
+  }
+]

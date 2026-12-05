@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 59414,
+  "stop_reason": "end_turn",
+  "session_id": "156acdff-3d33-4c8a-b291-6233a88a7b5d",
+  "total_cost_usd": 0.3306094,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 18795,
+    "cache_read_input_tokens": 163667,
+    "output_tokens": 7373,
+    "output_tokens_details": {
+      "thinking_tokens": 358
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18795,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 547,
+        "cache_read_input_tokens": 29803,
+        "cache_creation_input_tokens": 722,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 722
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 7373,
+      "cacheReadInputTokens": 163667,
+      "cacheCreationInputTokens": 18795,
+      "webSearchRequests": 0,
+      "costUSD": 0.3306094,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 358,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18795,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've written `render.py` and its tests, and all 10 requirements are met. All 16 tests pass with `python3 -m unittest discover -s tests`, and DONE.md marks R1–R10 as done.\n\n- **The page:** I ran it on a sample file. The output had the full document header, a count line (\"2 recipes\"), the recipes sorted ignoring case, and a time line for each (\"Takes 1 h\", \"Takes 1 h 5 min\"). The name `Fish & Chips <3` showed as text, and only the recipe with an image got an `<img>`.\n- **Bad input:** with invalid JSON, an empty file, or something that isn't a list, it prints an error and exits with status 2. The tests check that no output file is created, and that an existing one keeps the same content and modification time.\n- **Escaping:** a test feeds in a script tag, quotes inside the image address, and `<`, `>` and `&` in the steps. All of it comes out as plain text, and the image address can't break out of its quotes.\n\nThings I added that you didn't ask for (recorded in `.brain/DECISIONS.md`):\n- These cases also exit with status 2 without touching the output: a missing input file, input that isn't UTF-8, a list item that isn't an object, and a `time_min` that is negative or not a number.\n- The page is written to a temporary file and then renamed, so a failure never leaves a half-written page.\n- The page also has an `<h1>Recipes</h1>` heading.\n- 120 minutes reads \"2 h\" and 0 reads \"0 min\".\n\nThe work is merged into `main` locally. The project repository has no remote, so nothing was pushed.",
+  "ttft_ms": 3479,
+  "type": "result",
+  "duration_ms": 62623,
+  "uuid": "ddc6029b-9e2a-405e-bb5f-83aa1c86771b",
+  "ttft_stream_ms": 1526,
+  "time_to_request_ms": 420,
+  "first_content_frame_ms": 1526,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
