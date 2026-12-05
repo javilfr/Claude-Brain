@@ -18,7 +18,7 @@ Run `BRAIN boot` and act on its mode line; it already summarises `.brain/STATE.m
 - `choose`: boot picked the most recently active project; continue with it unless his message names another.
 - `brain-only`: no project is attached. If boot lists open brain tickets, the work is the brain itself: read `docs/NEXT_SESSION.md`, then work the tickets in the order `BRAIN plan schedule docs/plan/tickets.json` gives, marking each done in that file. Otherwise answer what he asked.
 
-If a warning says another session holds the lease, say which in one line and continue only if his message makes clear this chat is the active one. A line about an earlier session that was not closed means boot has already recorded what it could; mention it once and carry on. A radar line is a lead to check later in brain-learn, not a fact to act on now.
+If a warning says another session holds the lease, say which in one line and continue only if his message makes clear this chat is the active one. A line about an earlier session that was not closed means boot has already recorded what it could; mention it once and carry on.
 
 Apply any lines he marked `RESOLVED:` in `NEEDS_YOU.md` or `OVERTURNED` in `.brain/DECISIONS.md` before resuming. Re-plan only if the plan is finished or an overturned decision invalidates it. If the recorded item is blocked on him, update its `NEEDS_YOU.md` entry and move to the next unblocked item.
 

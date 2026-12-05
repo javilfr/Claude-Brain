@@ -60,11 +60,16 @@ The brain is an expert job-search team. In a chat with your job-search repositor
 
 Postings come only from feeds employers publish; nothing logs in for you, and nothing is sent or submitted without you.
 
-## The HR department
+## Add-ons
 
-When a piece of work is worth giving to a helper, the brain does not improvise one. Its HR department keeps a rack of 100 agent templates, one for each kind of work (a phone-screen builder, a Spanish–English translator, a code reviewer, a deploy doctor and so on). For each task it picks the model and effort level that have worked for that kind of task and a token wage, which is a budget for that helper, and writes the helper's instructions. It suggests the closest templates, and Claude uses one only when it is clearly the same kind of work: in the first fair test, briefs built on automatically chosen templates did worse than plain ones, mostly because the wrong kind of template was picked. Two helpers hired from the same template still differ, because the task details differ.
+A normal chat uses only the brain's core: it orients itself, plans against your exact words, builds, checks, releases, saves and pushes. Some extras stay installed but run only when you ask for them or a skill needs them:
 
-When the helper finishes, the brain runs the task's check itself, compares what the helper really used with its wage, and records the result. Over time that record changes which template gets picked and how large the wages are. Wages are shown as list-price equivalents; on a subscription they are not charges. Ask "HR report" to see which templates are used, how often they pass first time, and how accurate the wages have been.
+- **HR department**: a rack of 100 helper templates, with a token wage and a timebox for each helper. Claude now gives helpers short plain instructions by default, because in the one fair test plain instructions passed 8 tasks of 8, while instructions built on automatically chosen templates passed 6 of 8 and used 80% more tokens. Say "use HR" or ask for an "HR report" to use it.
+- **Model learning**: suggestions for cheaper models and effort levels. It has too little variety to save anything yet (almost every result so far is on one model), so it only reports. Ask "what has the brain learned about cost?".
+- **News radar**: checks official Anthropic and Claude Code pages for changes. It no longer runs at the start of every chat, which used the network and changed brain files each time; it runs when the brain consolidates what it learned, or when you ask "what is new?".
+- **Job search**, **parallel schedules** for very large projects, **code maps** and **evaluations**.
+
+Nothing was deleted; any of these can go back on the default path (see D-18 in `docs/DECISIONS.md`).
 
 ## Undoing something the brain learned
 
