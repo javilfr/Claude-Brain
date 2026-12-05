@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 4527,
+  "stop_reason": "end_turn",
+  "session_id": "1aadbeaf-136e-42e4-bf05-38038679952f",
+  "total_cost_usd": 0.0512495,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 11016,
+    "cache_read_input_tokens": 34375,
+    "output_tokens": 374,
+    "output_tokens_details": {
+      "thinking_tokens": 126
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11016,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 132,
+        "cache_read_input_tokens": 22538,
+        "cache_creation_input_tokens": 315,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 315
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 374,
+      "cacheReadInputTokens": 34375,
+      "cacheCreationInputTokens": 11016,
+      "webSearchRequests": 0,
+      "costUSD": 0.0512495,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 126,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11016,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The finish time is **20:12**. I wrote it to `ANSWER.md` in the project repository.\n\nThe calculation: 6:30 per mile is 390 s per mile, and 5 km is 3.106856 miles. That gives 3.106856 × 390 ≈ 1211.67 s, which rounds to 1212 s, or 20:12. I worked this out by hand and ran no tools to check it.",
+  "ttft_ms": 2157,
+  "type": "result",
+  "duration_ms": 4963,
+  "uuid": "75cb9934-7fc9-4a8b-b914-17ced70c3284",
+  "ttft_stream_ms": 907,
+  "time_to_request_ms": 179,
+  "first_content_frame_ms": 908,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
