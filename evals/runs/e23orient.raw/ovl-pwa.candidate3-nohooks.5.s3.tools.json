@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: scores and history. R8 R9\" 2>&1 | head -60",
+    "result_chars": 1376
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-kx8es0rp/project && cat app.js index.html DONE.md sw.js; git status | head -3",
+    "result_chars": 4796
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\np='app.js'; s=open(p).read()\ns=s.replace(\"turn: 0 };\\n  try\",\"turn: 0, counts: {}, history: [] };\\n  try\",1)\ns=s.replace(\"turn: Number(s.turn) …",
+    "result_chars": 889
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "ls /root/.cache/ms-playwright/ 2>&1; which chromium chromium-browser google-chrome 2>&1 | head",
+    "result_chars": 97
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "sed -i \"s/chromium.launch()/chromium.launch({executablePath:'\\/usr\\/bin\\/google-chrome',args:['--no-sandbox']})/\" /tmp/t.js && (python3 -m http.server 8123 >/d…",
+    "result_chars": 158
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "git add -A && git commit -qm \"Scores and history (R8, R9)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git checkout -q -B claude/chat-3 && gi…",
+    "result_chars": 35
+  }
+]

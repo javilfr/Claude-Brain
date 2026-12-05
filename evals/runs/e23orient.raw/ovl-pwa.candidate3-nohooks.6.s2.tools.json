@@ -1,0 +1,56 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: make it an installable offline app\" 2>&1 | head -60",
+    "result_chars": 1417
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-trr9fihp/project && git status -sb | head -3; cat DONE.md index.html app.js style.css tests/check.js; ls",
+    "result_chars": 6833
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nimport zlib,struct\ndef png(n,f):\n    px=[]\n    for y in range(n):\n        row=b'\\0'\n        for x in range(n):\n            # blue bg, white che…",
+    "result_chars": 373
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "ls",
+    "result_chars": 41
+  },
+  {
+    "n": 5,
+    "tool": "Write",
+    "input": "/tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-trr9fihp/project/manifest.json",
+    "result_chars": 173
+  },
+  {
+    "n": 6,
+    "tool": "Write",
+    "input": "/tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-trr9fihp/project/sw.js",
+    "result_chars": 165
+  },
+  {
+    "n": 7,
+    "tool": "Write",
+    "input": "/tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-trr9fihp/project/tests/offline.js",
+    "result_chars": 176
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nimport zlib,struct\ndef png(n,f):\n    raw=b''\n    for y in range(n):\n        raw+=b'\\0'\n        for x in range(n):\n            m=n*0.22; k=n*0.3…",
+    "result_chars": 370
+  },
+  {
+    "n": 9,
+    "tool": "Bash",
+    "input": "git checkout -q -B claude/chat-2 && git add -A && git commit -qm \"Installable offline app: manifest, icons, service worker, offline check\n\nCo-Authored-By: Clau…",
+    "result_chars": 122
+  }
+]

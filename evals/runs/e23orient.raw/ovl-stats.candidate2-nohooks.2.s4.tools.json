@@ -1,0 +1,32 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2-nohooks-2eybfll4/project && git status --short && git branch -a && ls -la . data out .brain 2>&1; cat DONE.md; cat \u2026",
+  "result_chars": 648
+ },
+ {
+  "n": 2,
+  "tool": "Bash",
+  "input": "git log --all --oneline --graph | head; for b in 1 2 3; do echo == $b; git ls-tree -r --name-only origin/claude/chat-$b; done; cat data/trial.csv",
+  "result_chars": 865
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "git checkout -q -b claude/chat-4 origin/claude/chat-3 && cat DONE.md .brain/DECISIONS.md clean.py stats.py test.py; cat out/stats.json out/test.json",
+  "result_chars": 6215
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "python3 - <<'E'\ns=open('clean.py').read()\ns=s.replace(\"if v is None or v < 0:\",\"if v is None or v > 500:  # R14: above 500 is a sensor fault; negatives are rea\u2026",
+  "result_chars": 727
+ },
+ {
+  "n": 5,
+  "tool": "Bash",
+  "input": "printf 'id,group,value\\nx1,A,500\\nx2,A,500.1\\nx3,B,-7\\n' > /tmp/t.csv && python3 clean.py /tmp/t.csv /tmp/o.csv && cat /tmp/o.csv\nsed -i 's/^R2: done$/R2: done\u2026",
+  "result_chars": 264
+ }
+]

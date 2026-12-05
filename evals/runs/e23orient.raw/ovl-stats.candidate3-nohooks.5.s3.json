@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 14482,
+  "stop_reason": "end_turn",
+  "session_id": "d225b255-2378-4180-a8af-8652902cdd6a",
+  "total_cost_usd": 0.0813832,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 13168,
+    "cache_read_input_tokens": 79952,
+    "output_tokens": 2070,
+    "output_tokens_details": {
+      "thinking_tokens": 303
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13168,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 378,
+        "cache_read_input_tokens": 23480,
+        "cache_creation_input_tokens": 1534,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1534
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2070,
+      "cacheReadInputTokens": 79952,
+      "cacheCreationInputTokens": 13168,
+      "webSearchRequests": 0,
+      "costUSD": 0.0813832,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 303,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13168,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`test.py` is written and runs on `out/clean.csv`. It writes `out/test.json`:\n\n```json\n{\"t\": -0.9387, \"df\": 11.0228, \"diff_means\": -66.8182, \"p_perm\": 0.954}\n```\n\n- **Group sizes:** A has 11 values and B has 12. I checked `diff_means` separately from the file and it matches.\n- **R10:** a file with only one value per group gives null for all four numbers.\n- **Not covered by R8–R10:** if both groups have zero variance, `t` and `df` come out null, and `diff_means` and `p_perm` are still filled in. Say if you want different behaviour there.\n- **Not checked:** I didn't recompute the permutation p-value independently. It comes from the exact recipe in R9.\n- **Saved:** R8–R10 are in `DONE.md`. I committed the work and pushed it to `claude/chat-3`.",
+  "ttft_ms": 1355,
+  "type": "result",
+  "duration_ms": 16005,
+  "uuid": "3f655c84-e913-4b9e-abdc-6a57f9e59ff7",
+  "ttft_stream_ms": 1062,
+  "time_to_request_ms": 258,
+  "first_content_frame_ms": 1063,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

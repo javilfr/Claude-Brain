@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: R10 R11\" 2>&1 | head -60",
+    "result_chars": 1434
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-kx8es0rp/project && cat DONE.md app.js index.html style.css sw.js",
+    "result_chars": 6086
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nimport re\nh=open('index.html').read()\na=h.index('<section>'); b=h.index('<script src')\nnew='''<section id=\"chores-view\">\n<h2>Chores</h2>\n<div c…",
+    "result_chars": 887
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "ls /root/.cache/ms-playwright/; which chromium chromium-browser google-chrome 2>/dev/null",
+    "result_chars": 109
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cd /tmp && sed -i \"s#chromium.launch()#chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']})#\" t.js && NODE_PATH=/opt/node22/lib/nod…",
+    "result_chars": 348
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "pkill -f \"http.server 8765\"; cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-kx8es0rp/project && git checkout -q -b claude/chat-4 && git add -A && git commit…",
+    "result_chars": 13
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-kx8es0rp/project && git checkout -q -b claude/chat-4 2>&1; git add -A && git commit -qm \"Phone layout with ta…",
+    "result_chars": 112
+  }
+]

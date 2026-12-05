@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: phone layout R10 R11\" 2>&1 | head -60",
+    "result_chars": 1115
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-qacr26dd/project && git status | head -3; cat DONE.md NOTES.md app.js index.html style.css sw.js tests/test.h…",
+    "result_chars": 13724
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nimport re\nh=open('index.html').read()\na=h.index('<section>');b=h.index('<script src')\nnew='''<section id=\"chores-view\">\n<h2>Chores</h2>\n<div cl…",
+    "result_chars": 195
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nt=open('tests/test.html').read()\nt=t.replace(\" document.getElementById('out')\",\" var as=txt('.assignee');d().querySelectorAll('.done-btn')[1].c…",
+    "result_chars": 1367
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "sed -i \"s/txt('.assignee')\\[1\\]==='Cy'&&txt('#members .count').join()==='2,1,1','R11 fewest (Cy)/txt('.assignee')[1]==='Bob'\\&\\&txt('#members .count').join()==…",
+    "result_chars": 154
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "git status --short; cat DONE.md | head -4; tail -2 DONE.md",
+    "result_chars": 298
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "git add -A && git commit -qm \"Phone layout with tab bar (R10); done goes to fewest completed (R11)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" …",
+    "result_chars": 96
+  }
+]

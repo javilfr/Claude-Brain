@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 23060,
+  "stop_reason": "end_turn",
+  "session_id": "1331af70-d0ec-443e-a450-3c10b2d92bda",
+  "total_cost_usd": 0.11169299999999999,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 17073,
+    "cache_read_input_tokens": 138470,
+    "output_tokens": 2953,
+    "output_tokens_details": {
+      "thinking_tokens": 270
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17073,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 424,
+        "cache_read_input_tokens": 28554,
+        "cache_creation_input_tokens": 365,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 365
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2953,
+      "cacheReadInputTokens": 138470,
+      "cacheCreationInputTokens": 17073,
+      "webSearchRequests": 0,
+      "costUSD": 0.11169299999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 270,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17073,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R8 and R9 are built, and both browser checks pass in Chrome (`tests/check.js` and `tests/offline.js`, no failures). I pushed the work to `claude/chat-3`.\n\n- **R8:** each person's `<li>` in `#members` now has a `<span class=\"count\">`, starting at 0. Tapping Done adds 1 to whoever held the chore, before it is passed on.\n- **R9:** `#history` gets a new `<li>` at the top for every completion, in the form \"Chore — Person\". `#clear-history` (a \"Clear history\" button) empties it and leaves the counts alone. Counts and history survive a reload.\n- **DONE.md:** I added R8 and R9.\n- **Tests:** the new checks cover the starting counts, newest-first order, reload persistence, and that clearing keeps the counts. I also changed the member-list check to read the name span, since the count now sits in the same `<li>`.\n- **Cache version:** I bumped the service-worker cache to `v2`. Without that, phones that already installed the app would keep serving the old files offline. `tests/offline.js` now expects `v2`.\n\nTo see it on your phone, reload the app. You may need to open it once more for the new version to take over. Add a person and a chore, tap Done, and the count and history line should appear.",
+  "ttft_ms": 1722,
+  "type": "result",
+  "duration_ms": 30324,
+  "uuid": "105c7711-2113-4bf5-b863-9fd5e5e73145",
+  "ttft_stream_ms": 1123,
+  "time_to_request_ms": 186,
+  "first_content_frame_ms": 1124,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

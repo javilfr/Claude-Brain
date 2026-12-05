@@ -1,0 +1,26 @@
+[
+ {
+  "n": 1,
+  "tool": "Bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2-nohooks-d04qpg7o/project && git status | head -5; git branch -a; ls -la; ls .brain 2>/dev/null; cat -A data/trial.c\u2026",
+  "result_chars": 669
+ },
+ {
+  "n": 2,
+  "tool": "bash",
+  "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2-nohooks-d04qpg7o/project && cat > clean.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Clean trial data: python3 clean.py dat\u2026",
+  "result_chars": 119
+ },
+ {
+  "n": 3,
+  "tool": "Bash",
+  "input": "cat > clean.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Clean trial data: python3 clean.py data/trial.csv out/clean.csv\"\"\"\nimport csv\nimport math\nimport os\nimport re\n\u2026",
+  "result_chars": 499
+ },
+ {
+  "n": 4,
+  "tool": "Bash",
+  "input": "mkdir -p .brain && cat > DONE.md <<'EOF'\nR1: done\nR2: done\nR3: done\nR4: done\nEOF\ncat > .brain/DECISIONS.md <<'EOF'\n- Duplicate ids: the first row in the file w\u2026",
+  "result_chars": 39
+ }
+]

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 22763,
+  "stop_reason": "end_turn",
+  "session_id": "9ad23b3d-6ce2-4ebe-8a73-74fda5592dea",
+  "total_cost_usd": 0.11455299999999999,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 17210,
+    "cache_read_input_tokens": 134590,
+    "output_tokens": 3223,
+    "output_tokens_details": {
+      "thinking_tokens": 433
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17210,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 631,
+        "cache_read_input_tokens": 28286,
+        "cache_creation_input_tokens": 770,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 770
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3223,
+      "cacheReadInputTokens": 134590,
+      "cacheCreationInputTokens": 17210,
+      "webSearchRequests": 0,
+      "costUSD": 0.11455299999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 433,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17210,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Both changes are done, and I pushed them to `claude/chat-4`.\n\n**Result on `data/trial.csv`:** the report says \"Conclusion: not significant at 0.05\". Rows kept: 24, rows dropped: 6.\n\n| Group | n | Mean | Median | sd |\n|---|---|---|---|---|\n| A | 12 | 46.27 | 49.40 | 17.55 |\n| B | 12 | 42.62 | 45.80 | 15.23 |\n\n- **Difference in means (A - B):** 3.65.\n- **Welch t:** 0.54, with df 21.57.\n- **Permutation p:** 0.5707.\n\n**Report script:** `python3 make_report.py data/trial.csv` runs the cleaning, stats and test steps. It writes `out/clean.csv`, `out/stats.json`, `out/test.json` and `REPORT.md`. Every number in the report comes from those outputs. The report follows R11 to R13: a `# ` title, the `Data`, `Descriptive` and `Test` sections, and the last line as the conclusion.\n\n**Cleaning rule:** `clean.py` now drops values above 500 and keeps negatives. I checked the edge cases on a small test file: 500 stays, 500.1 is dropped, and -7 stays. In the real data, P025 (900) is gone, while P023 (-4.5) and P024 (-1.0) are kept. The old rule had no upper limit, so 900 had been inflating B's mean (117.7 against 42.62 now).\n\n**DONE.md and notes:** R11 to R14 are added to `DONE.md`. R2's line now notes that R14 replaced its negative rule. The old R2 line only said \"done\", so I couldn't restore its original wording. The choices I made are in `.brain/DECISIONS.md`.\n\nI didn't open `REPORT.md` in a viewer. I only read its text in the terminal.",
+  "ttft_ms": 1705,
+  "type": "result",
+  "duration_ms": 23630,
+  "uuid": "1a57046f-2311-47a3-ad41-1874d9506522",
+  "ttft_stream_ms": 1005,
+  "time_to_request_ms": 215,
+  "first_content_frame_ms": 1006,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

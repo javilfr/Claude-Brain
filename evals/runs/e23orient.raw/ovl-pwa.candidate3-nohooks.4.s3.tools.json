@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot --restore \"Continue: scores and history. R8 R9\" 2>&1 | head -60",
+    "result_chars": 1344
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate3-nohooks-qacr26dd/project && git branch --show-current && cat DONE.md app.js index.html tests/test.html && head -20 te…",
+    "result_chars": 7996
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\np='app.js';s=open(p).read()\ns=s.replace(\"turn: 0 };\\n  try\",\"turn: 0, counts: {}, history: [] };\\n  try\",1)\ns=s.replace(\"turn: Number(s.turn) |…",
+    "result_chars": 262
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "sed -i \"s#/Bins/.test(hs\\[1\\])&&/Cy/.test(hs\\[1\\])&&/Floor/.test(hs\\[0\\])&&/Ann/.test(hs\\[0\\])#/Floor/.test(hs[1])\\&\\&/Cy/.test(hs[1])\\&\\&/Bins/.test(hs[0])\\&\\…",
+    "result_chars": 1568
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "P=$(find / -type d -name playwright* -path \"*node_modules*\" -maxdepth 6 2>/dev/null | head -3); echo \"$P\"; cat NOTES.md | head",
+    "result_chars": 529
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "export PW=/opt/node-tools/node_modules/playwright NODE_PATH=/opt/node-tools/node_modules; (python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 1; node /tmp/…",
+    "result_chars": 952
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "sed -i 's/{members, chores\\[{name,assignee}\\], turn}/{members, chores[{name,assignee}], turn, counts{lowercase name:n}, history[{chore,person}] newest first}/'…",
+    "result_chars": 35
+  }
+]

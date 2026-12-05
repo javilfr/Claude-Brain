@@ -1,0 +1,20 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate3-nohooks-zfbz7ifw/project && git status | head -5; git branch -a; ls -la; ls .brain 2>/dev/null; head -30 data/trial…",
+    "result_chars": 648
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cat > clean.py <<'EOF'\nimport csv, math, os, sys\n\n\ndef parse_value(text):\n    if \"_\" in text:\n        return None\n    try:\n        v = float(text)\n    except V…",
+    "result_chars": 489
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "mkdir -p .brain && cat > DONE.md <<'EOF'\nR1: done\nR2: done\nR3: done\nR4: done\nEOF\ncat > .brain/DECISIONS.md <<'EOF'\n- Duplicate ids: the first row with a given …",
+    "result_chars": 39
+  }
+]

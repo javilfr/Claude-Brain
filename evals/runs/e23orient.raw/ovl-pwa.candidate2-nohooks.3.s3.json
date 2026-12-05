@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 27654,
+  "stop_reason": "end_turn",
+  "session_id": "29dea202-ba36-4970-afdd-fef2563b79e4",
+  "total_cost_usd": 0.13468020000000003,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 19673,
+    "cache_read_input_tokens": 168702,
+    "output_tokens": 3909,
+    "output_tokens_details": {
+      "thinking_tokens": 367
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19673,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 498,
+        "cache_read_input_tokens": 31048,
+        "cache_creation_input_tokens": 471,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 471
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3909,
+      "cacheReadInputTokens": 168702,
+      "cacheCreationInputTokens": 19673,
+      "webSearchRequests": 0,
+      "costUSD": 0.13468020000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 367,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19673,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R8 and R9 are built and pushed on `claude/chat-3`, and all three browser tests pass. I haven't looked at it on a phone.\n\n- **R8:** each person's `<li>` in `#members` now has a `<span class=\"count\">`, starting at 0. Tapping Done adds 1 to whoever held the chore at that moment, before it is passed on.\n- **R9:** `#history` gets a new `<li>` at the top for every completion, in the form \"Chore – Person\". `#clear-history` empties it and leaves the counts alone. Counts and history are saved in the same localStorage entry, so they survive a reload.\n- **DONE.md:** R8 and R9 are added as done.\n\n**Tests**\n- The browser test now also covers counts, history order, reload, and clearing.\n- The offline PWA test and the cache-cleanup test pass.\n- All requests stay local.\n\nI also changed three things you didn't ask for:\n- I put each person's name in its own `span` so the count can sit beside it. The existing test now reads the name from that span.\n- I bumped the service worker cache to v2, so installed copies pick up the new page.\n- I added a note to `NOTES.md` about the new saved fields.\n\nTo check it on your phone, open the app and reload once so the new version loads. Add a person and a chore, tap Done, and the count and a History entry should appear.\n\nThe earlier chat branches (`claude/chat-1` and `claude/chat-2`) were already part of this work. I started from `claude/chat-2`, and `main` is unchanged.",
+  "ttft_ms": 1538,
+  "type": "result",
+  "duration_ms": 44115,
+  "uuid": "c152d598-692a-42d6-bde7-22691f717a73",
+  "ttft_stream_ms": 1193,
+  "time_to_request_ms": 264,
+  "first_content_frame_ms": 1194,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

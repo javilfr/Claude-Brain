@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 18514,
+  "stop_reason": "end_turn",
+  "session_id": "f94179d9-e358-4124-850d-9a8eb3c93fca",
+  "total_cost_usd": 0.0962403,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 14156,
+    "cache_read_input_tokens": 128423,
+    "output_tokens": 2675,
+    "output_tokens_details": {
+      "thinking_tokens": 237
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14156,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 339,
+        "cache_read_input_tokens": 25597,
+        "cache_creation_input_tokens": 405,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 405
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2675,
+      "cacheReadInputTokens": 128423,
+      "cacheCreationInputTokens": 14156,
+      "webSearchRequests": 0,
+      "costUSD": 0.0962403,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 237,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14156,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`test.py` is written, and R8 to R10 are added to `DONE.md`. I committed on `claude/chat-3` and pushed it.\n\nRunning `python3 test.py out/clean.csv out/test.json` wrote `out/test.json`:\n```\n{\"t\": -0.9387, \"df\": 11.0228, \"diff_means\": -66.8182, \"p_perm\": 0.954}\n```\nI checked `t` and `df` against a separate calculation with the `statistics` module, and they match. I couldn't cross-check `p_perm` because scipy isn't installed. A file with one A row and one B row gives four nulls, as R10 says.\n\nThe spec didn't cover two cases, so I made these choices and noted them in `NOTES.md`:\n- **Pool:** it holds every readable value in the file, in file order. On this file that is just groups A and B.\n- **Zero variance:** if both groups have 2 or more values but no spread, `t` and `df` are null, because the formula divides by zero. `diff_means` and `p_perm` are still written.",
+  "ttft_ms": 1597,
+  "type": "result",
+  "duration_ms": 19646,
+  "uuid": "066dc7f7-79e1-4ee7-9238-d5f60c5aaaa9",
+  "ttft_stream_ms": 1301,
+  "time_to_request_ms": 350,
+  "first_content_frame_ms": 1302,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
