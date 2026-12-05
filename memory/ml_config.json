@@ -130,5 +130,10 @@
     "too_early": 5,
     "medium": 15,
     "high": 30
+  },
+  "learning": {
+    "_help": "Promotion bars of engine/learn.py (learning/PROMOTION_RULES.md). promote_multiplier is the mlearn.item_score a lesson on probation needs to go active. min_origins is how many distinct origins (hashed project ids, or the brain itself) a global or family lesson needs before it goes active, so the habits of one project never become a shared rule; owner-stated and seed items are exempt.",
+    "promote_multiplier": 1.0,
+    "min_origins": 2
   }
 }

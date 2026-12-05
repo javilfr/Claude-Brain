@@ -116,3 +116,48 @@ One section per applied delta, written by `brain learn apply`.
 
 - 3 record(s) folded into the learning statistics
 - 1 inbox file(s) consolidated
+
+## 2026-12-05 d-20261205-56bf5c7fc0
+
+- lsn-run-wholesuite-gate-separate-git-worktre-829f72: class ["process,gates"] -> ["process", "gates"]
+- lsn-give-each-parallel-chat-sole-ownership-n-5ef81c: class ["process,parallel"] -> ["process", "parallel"]
+- lsn-when-lead-applies-one-builder-patch-file-34772d: class ["process,parallel"] -> ["process", "parallel"]
+- lsn-measure-stutter-checks-each-system-own-w-0289bd: class ["testing,performance"] -> ["testing", "performance"]
+- lsn-hold-each-mainthread-piece-about-two-thi-682d4c: class ["testing,performance"] -> ["testing", "performance"]
+- lsn-preview-build-should-not-held-back-new-c-1a8b3f: class ["gates,release"] -> ["gates", "release"]
+- lsn-before-giving-finished-builder-chat-new-30cd7d: class ["process,cost"] -> ["process", "cost"]
+- lsn-if-builder-next-report-ignores-urgent-re-076905: class ["process,parallel"] -> ["process", "parallel"]
+- lsn-let-two-builders-share-one-place-agreein-452a7b: class ["process,parallel"] -> ["process", "parallel"]
+- lsn-surfaces-would-share-plane-should-kept-l-336a92: class ["graphics,quality"] -> ["graphics", "quality"]
+- lsn-realism-such-gaits-timings-should-fitted-916d13: class ["research,licensing"] -> ["research", "licensing"]
+- lsn-perpixel-procedural-surface-patterns-sho-f51053: class ["graphics,performance"] -> ["graphics", "performance"]
+- lsn-keep-delivering-builds-continuously-wide-a129c3: class ["owner,process"] -> ["owner", "process"]
+- lsn-every-running-chat-should-get-scheduled-969ff8: class ["owner,usage"] -> ["owner", "usage"]
+- lsn-every-kind-glitch-should-get-automatic-c-fef637: class ["owner,quality"] -> ["owner", "quality"]
+- lsn-run-wholesuite-gate-separate-git-worktre-829f72: scope global -> family:software
+- lsn-give-each-parallel-chat-sole-ownership-n-5ef81c: scope global -> family:software
+- lsn-when-lead-applies-one-builder-patch-file-34772d: scope global -> family:software
+- lsn-test-reads-cache-filled-earlier-tests-mu-495e2b: scope global -> family:software
+- lsn-preview-build-should-not-held-back-new-c-1a8b3f: scope global -> family:software
+- lsn-before-giving-finished-builder-chat-new-30cd7d: scope global -> family:software
+- lsn-if-builder-next-report-ignores-urgent-re-076905: scope global -> family:software
+- lsn-let-two-builders-share-one-place-agreein-452a7b: scope global -> family:software
+- lsn-ask-acquaintances-not-only-close-contact-585bad: trust "observed" -> "sourced"
+- lsn-make-person-findable-recruiters-headline-9fff35: trust "observed" -> "sourced"
+- lsn-aiassisted-applications-must-read-specif-ebae77: trust "observed" -> "sourced"
+- lsn-career-changer-lead-proof-new-work-case-eff1d3: trust "observed" -> "sourced"
+- lsn-person-profile-tracker-documents-target-a03016: trust "observed" -> "sourced"
+- lsn-when-person-out-work-keep-gap-short-fill-537e09: trust "observed" -> "sourced"
+- lsn-build-six-eight-interview-stories-number-f5fc09: trust "observed" -> "sourced"
+- lsn-mark-earlycareer-pay-estimates-estimates-5de17e: trust "observed" -> "sourced"
+- lsn-always-look-referral-path-each-toptier-t-13b6f5: trust "observed" -> "sourced"
+- lsn-always-prepare-counter-every-job-offer-b-f9a49a: trust "observed" -> "sourced"
+- lsn-limit-tailoring-each-application-about-2-421b1c: trust "observed" -> "sourced"
+- lsn-cite-bls-oews-metro-area-occupation-code-d9b364: trust "observed" -> "sourced"
+- lsn-record-every-job-application-channel-col-c78799: trust "observed" -> "sourced"
+- lsn-always-apply-first-postings-under-about-436791: trust "observed" -> "sourced"
+- lsn-surfaces-would-share-plane-should-kept-l-336a92: candidate -> retired
+- lsn-perpixel-procedural-surface-patterns-sho-f51053: candidate -> retired
+- lsn-realism-such-gaits-timings-should-fitted-916d13: candidate -> retired
+- lsn-measure-stutter-checks-each-system-own-w-0289bd: candidate -> retired
+- lsn-hold-each-mainthread-piece-about-two-thi-682d4c: candidate -> retired

@@ -10,7 +10,11 @@ Optional fields (round2/01 sections 3.6, 3.7, 3.15):
                         gets ``valid_to`` and stays on disk as history;
   superseded_by         ids of the items that replaced this one;
   by_model              model that wrote the lesson, because memory written
-                        by a stronger model can mislead a weaker one.
+                        by a stronger model can mislead a weaker one;
+  origins               distinct hashed project ids (or "brain") whose
+                        sessions noted or confirmed the lesson; ``projects``
+                        is their count. A shared lesson needs two origins to
+                        go active, so one project cannot make a global rule.
 A ``pitfall`` is a rule learned from a failure that was later fixed; like a
 rule it can never come from text that was merely read.
 """
@@ -23,16 +27,20 @@ from pathlib import Path
 from . import common as c
 
 TYPES = ("rule", "pitfall", "fact", "preference", "standing", "playbook")
-TRUST = ("owner-stated", "observed", "derived", "seed", "external")
+# "sourced": a rule derived from cited research (a review memo), not from an
+# outcome Claude observed; unlike "external" it may be a rule.
+TRUST = ("owner-stated", "observed", "derived", "seed", "external", "sourced")
 STATUS = ("candidate", "probation", "active", "demoted", "retired")
 FAMILIES = ("software", "data", "knowledge", "language", "operations", "career")
 MAX_TEXT = 400
 ID_RE = re.compile(r"^[a-z]{2,8}-[a-z0-9][a-z0-9-]{1,60}$")
 SCOPE_RE = re.compile(r"^(global|project|family:(%s))$" % "|".join(FAMILIES))
+ORIGIN_RE = re.compile(r"^(brain|[0-9a-f]{12})$")
 MODEL_RE = re.compile(r"^[a-z0-9][a-z0-9.\-]{1,60}$")
 
 # Prior (helpful, harmful) pseudo-counts by trust: what you stated starts strong.
-PRIOR = {"owner-stated": (8, 0), "observed": (2, 1), "seed": (2, 1), "derived": (1, 1), "external": (1, 1)}
+PRIOR = {"owner-stated": (8, 0), "observed": (2, 1), "seed": (2, 1), "derived": (1, 1), "external": (1, 1),
+         "sourced": (1, 1)}
 
 DEFAULTS = {
     "class": [], "evidence": [], "provenance": "", "importance": 2, "helpful": 0, "harmful": 0,
@@ -49,6 +57,20 @@ def confidence(item: dict) -> float:
     h = max(0, int(item.get("helpful", 0) or 0))
     x = max(0, int(item.get("harmful", 0) or 0))
     return round((h + a0 + 1) / (h + x + a0 + b0 + 2), 3)
+
+
+def split_classes(value) -> list[str]:
+    """Class tags as a clean list: comma strings split, blanks dropped,
+    order kept, duplicates removed (``["testing,performance"]`` becomes
+    ``["testing", "performance"]``)."""
+    raw = [value] if isinstance(value, str) else list(value or [])
+    out: list[str] = []
+    for v in raw:
+        for part in str(v).split(","):
+            part = part.strip()
+            if part and part not in out:
+                out.append(part)
+    return out
 
 
 def normalise(item: dict) -> dict:
@@ -85,7 +107,7 @@ def validate_item(item: dict) -> list[str]:
         errs.append(f"{iid}: status must be one of {STATUS}")
     if item.get("importance", 2) not in (1, 2, 3):
         errs.append(f"{iid}: importance must be 1, 2 or 3")
-    for k in ("class", "evidence", "supersedes", "conflicts", "superseded_by"):
+    for k in ("class", "evidence", "supersedes", "conflicts", "superseded_by", "origins"):
         if not isinstance(item.get(k, []), list):
             errs.append(f"{iid}: {k} must be a list")
     for k in ("helpful", "harmful", "uses", "sessions", "projects"):
@@ -111,6 +133,9 @@ def validate_item(item: dict) -> list[str]:
     if item.get("type") != "fact" and not item.get("provenance") and not item.get("evidence"):
         errs.append(f"{iid}: needs evidence or provenance")
     blob = " ".join(str(item.get(k, "")) for k in ("text", "provenance", "source")) + " ".join(map(str, item.get("evidence", [])))
+    origins = item.get("origins", [])
+    if isinstance(origins, list) and not all(isinstance(o, str) and ORIGIN_RE.match(o) for o in origins):
+        errs.append(f"{iid}: origins must be 12-hex project hashes or \"brain\"")
     if c.find_secrets(blob):
         errs.append(f"{iid}: looks like it contains a secret")
     if c.EMAIL_PATTERN.search(blob):
