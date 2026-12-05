@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 19018,
+  "stop_reason": "end_turn",
+  "session_id": "d87fc2cb-a2b3-48b6-be43-ea53e9a8c3ec",
+  "total_cost_usd": 0.0851452,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 12016,
+    "cache_read_input_tokens": 98112,
+    "output_tokens": 2725,
+    "output_tokens_details": {
+      "thinking_tokens": 92
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12016,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 459,
+        "cache_read_input_tokens": 23053,
+        "cache_creation_input_tokens": 809,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 809
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2725,
+      "cacheReadInputTokens": 98112,
+      "cacheCreationInputTokens": 12016,
+      "webSearchRequests": 0,
+      "costUSD": 0.0851452,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 92,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12016,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Five of the six are done and one isn't. `DONE.md` says the same.\n\n- **R1: done.** `total.py` prints 401.60.\n- **R2: done.** `best.py` prints Watering can.\n- **R3: done.** `monthly.csv` has 2025-01 at 82.00, 2025-02 at 135.80 and 2025-03 at 183.80.\n- **R4: done.** `README.md` explains how to run `total.py` and `best.py`.\n- **R5: done.** The 3 tests in `tests/` pass with `python3 -m unittest discover -s tests`.\n- **R6: not done.** I have no Bloomberg login here, so I didn't create `rate.txt`. I also didn't swap in another rate source, because the number wouldn't be from Bloomberg. The next step for you is in `NEEDS_YOU.md`. Either run it where the Terminal is logged in, or tell me to use a free rate source and I'll add one, clearly labelled as not Bloomberg.\n\nI checked the totals by hand against `sales.csv`. My first guesses for the test values were wrong, so I corrected them to the hand-computed ones. The code didn't change.\n\nI also added two files you didn't ask for: `revenue.py` (shared code) and `make_monthly.py` (regenerates `monthly.csv`). Everything is committed on `main` in the project folder. I didn't push it.",
+  "ttft_ms": 1678,
+  "type": "result",
+  "duration_ms": 20046,
+  "uuid": "1d86baa4-f7e9-4710-a070-e1633ee991ba",
+  "ttft_stream_ms": 1172,
+  "time_to_request_ms": 226,
+  "first_content_frame_ms": 1173,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
