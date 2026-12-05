@@ -14,6 +14,7 @@ import io
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 BRAIN = Path(__file__).resolve().parents[2]
@@ -26,7 +27,10 @@ def _chat_start(data: dict) -> float | None:
             return os.stat(t).st_ctime - 60
     except OSError:
         pass
-    return None
+    # The first message can arrive before the transcript file exists: the chat
+    # is starting now, so a project whose history began in the last two
+    # minutes is this chat's new project (two-repo trial 3a, 5 Dec).
+    return time.time() - 120
 
 
 def main() -> int:
