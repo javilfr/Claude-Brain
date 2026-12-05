@@ -112,5 +112,16 @@ class Candidate2r(Candidate2q):
         self.assertIn("test command once, commit and push in one step", self.text)
 
 
+class Candidate2s(Candidate2r):
+    """candidate2s: candidate2r with the fix row merged into one check-commit-push call."""
+    def setUp(self):
+        self.dir = VAR / "candidate2s"
+        self.text = (self.dir / "CLAUDE.md").read_text()
+
+    def test_turn_cuts(self):
+        self.assertIn("no git, no files, no brain commands", self.text)
+        self.assertIn("one Bash call that runs the check and commits and pushes", self.text)
+
+
 if __name__ == "__main__":
     unittest.main()
