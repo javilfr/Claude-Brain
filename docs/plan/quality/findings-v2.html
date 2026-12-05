@@ -1,4 +1,13 @@
-<h2>Result: the improved brain (candidate6) beats plain Claude Code on quality, at about 1.25× the cost</h2>
+<h2>Result: the brain now beats plain Claude Code on quality, at about 1.3× the cost</h2>
+<p><b>Now live, in <code>main</code>.</b> The brain that went live was measured on the eight new tasks against plain:</p>
+<ul>
+<li>quality 86.1 vs 64.0;</li>
+<li>hidden requirements 87.7% vs 81.0%;</li>
+<li>judged criteria 7.9 vs 7.3;</li>
+<li>blind side-by-side: 6 wins, 2 ties, no losses;</li>
+<li>1.36× the cost and 1.5× the time.</li>
+</ul>
+<p>A regression check against this morning's brain lost no kind of work, at 1.09× its cost. It is candidate6 (below) plus the safety steps that keep work alive when a chat is cut or the container is lost. Those cost about 0.1× more and passed 8 of 8 two-repository trials.</p>
 <p><b>Setup.</b> Both arms ran on Opus 5.5 at medium effort, on the same tasks. A separate blind judge (Opus, high effort) graded every build without knowing which arm made it. Each build got:</p>
 <ul>
 <li>every hidden requirement, checked separately by a script (A);</li>
@@ -8,7 +17,7 @@
 </ul>
 <p>The scoring was checked first on ladders of five answers of known quality. It ranked them correctly (ρ = 1.0). Judges agreed with each other (α 0.86–0.98). The order of a pair changed a verdict in 1 of 14 cases. Padding an answer lowered its score.</p>
 
-<h3>Final round: eight new tasks, built for measuring quality</h3>
+<h3>Final round: eight new tasks, built for measuring quality (candidate6)</h3>
 <p>The tasks: a Spanish memo, a research comparison with planted traps, a code refactor with 66 hidden tests, a Spanish portfolio and tax analysis, a survey statistics script rerun on unseen data, a landing page, a habit-tracker app and a phone game.</p>
 <table class="stack"><thead><tr><th>Measure</th><th>Plain</th><th>Brain (candidate6)</th></tr></thead><tbody>
 <tr><td>Quality score /100</td><td>62.5</td><td><b>87.2</b></td></tr>
