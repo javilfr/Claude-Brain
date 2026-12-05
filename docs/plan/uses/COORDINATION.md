@@ -12,9 +12,9 @@ Integration branch: `claude/ovn-integration` (from `claude/zen-heisenberg-dcu68j
 | W6 project gates | claude/ovn-w6-gates | merged, pushed | 06:20 | test_dod_gates OK; suite 736 OK | e72592a |
 | W7 claim checker | claude/ovn-w7-claimcheck | merged (batch 2, suite pending) | 06:45 | test_research_check OK, --help OK | pending push |
 | W8 request hook | claude/ovn-w8-reqhook | merged (batch 2, suite pending) | 06:45 | test_wip 15 OK (skipped=1 root perms), doctor healthy | pending push |
-| W9 learning loops | claude/ovn-w9-learn | working | 06:20 | — | — |
-| W10 router on 500 kinds | claude/ovn-w10-router500 | started by lead 06:15 | 06:20 | — | — |
-| W11 two-repo chats | claude/ovn-w11-tworepo | working (final e21g run) | 06:20 | test_tworepo+test_wip 35 OK at 3ae903e | — |
+| W9 learning loops | claude/ovn-w9-learn | done; batch 3 test-merged (suite pending) | 06:45 | test_trials 12 OK; replay dry run $2.04 of $6 budget | — |
+| W10 router on 500 kinds | claude/ovn-w10-router500 | done; batch 3 test-merged (suite pending) | 06:45 | held-out tier+family 68.1% (target 80%, not reached); dev 81.5%; test_route+test_uses 36 OK | — |
+| W11 two-repo chats | claude/ovn-w11-tworepo | done; batch 3 test-merged (suite pending) | 06:45 | test_tworepo+test_wip 35 OK; setup-script prints | — |
 
 ## Log
 Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead when W1 and W4 are both merged (W10 starts then).
@@ -23,3 +23,4 @@ Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead w
 - 06:20 Batch 1 merged locally: W1, W4, W3, W5, W6. Integration fix: tests/test_uses.py expected method/dod/finance.md to be missing; W3 adds it, so the test now checks every reported gap is really absent. Full suite running.
 - 06:41 Batch 1 full suite on integration: 783 tests OK (skipped=1), 1343 s. Pushed.
 - 06:45 Batch 2 merged locally: ovn-lead-fixes (lead + W2 tip + grader fix 3a120cb), W7, W8. Targeted tests 102 OK; full suite running.
+- 06:45 Batch 3 (W11, W10, W9) test-merged on top of batch 2 in a scratch branch; one conflict in .claude/hooks/session_end.py (docstring: kept W11's user-level note and W9's BRAIN_NO_CAPTURE). Hook-related tests 121 OK; full suite running.
