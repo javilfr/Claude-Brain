@@ -1,0 +1,60 @@
+{
+  "at": "2026-12-05T19:34:40Z",
+  "id": "d-20261205-14e7e3169c",
+  "ops": [
+    {
+      "op": "ML_FOLD",
+      "records": [
+        {
+          "at": "2026-12-05T19:34:40Z",
+          "id": "be5105701b9cbbf1",
+          "item": "lsn-should-recommend-fable-lead-chat-when-pr-02b697",
+          "kind": "promotion",
+          "session": ""
+        }
+      ]
+    },
+    {
+      "file": "memory/items.jsonl",
+      "item": {
+        "class": [
+          "routing"
+        ],
+        "conflicts": [],
+        "created": "2026-12-05",
+        "evidence": [
+          "owner:turn@2026-12-05T19:33:58.832Z#096d801d5e41",
+          "session:2fa25717-e3dd-5d33-add5-8e9b16193247"
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "id": "lsn-should-recommend-fable-lead-chat-when-pr-02b697",
+        "importance": 2,
+        "last_used": "",
+        "origins": [
+          "brain"
+        ],
+        "projects": 1,
+        "provenance": "note:2fa25717-e3d",
+        "scope": "global",
+        "sessions": 1,
+        "status": "candidate",
+        "supersedes": [],
+        "text": "You should recommend Fable for a lead chat when a project is extremely comprehensive and worth the extra usage; otherwise his default is Opus 5.5 at medium or high effort.",
+        "trust": "owner-stated",
+        "type": "rule",
+        "uses": 0
+      },
+      "op": "ADD"
+    },
+    {
+      "file": "learning/inbox/2026-12-05-2fa25717-e3dd-5d33-add5-8e9b16193247-n9.jsonl",
+      "op": "MARK_INBOX"
+    },
+    {
+      "id": "lsn-should-recommend-fable-lead-chat-when-pr-02b697",
+      "op": "SET_STATUS",
+      "status": "active"
+    }
+  ]
+}

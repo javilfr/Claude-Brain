@@ -215,3 +215,24 @@ One section per applied delta, written by `brain learn apply`.
 - lsn-run-trials-compare-brain-plain-his-real-a5eed0: candidate -> active
 - 1 record(s) folded into the learning statistics
 - 1 inbox file(s) consolidated
+
+## 2026-12-05 d-20261205-9977836c15
+
+- 1 helpful and 1 harmful vote(s) recorded
+- 1 record(s) folded into the learning statistics
+- 1 inbox file(s) consolidated
+
+## 2026-12-05 d-20261205-1996f6b755
+
+- 1 inbox file(s) consolidated
+
+## 2026-12-05 d-20261205-14e7e3169c
+
+- learned (candidate) lsn-should-recommend-fable-lead-chat-when-pr-02b697: You should recommend Fable for a lead chat when a project is extremely comprehensive and…
+- lsn-should-recommend-fable-lead-chat-when-pr-02b697: candidate -> active
+- 1 record(s) folded into the learning statistics
+- 1 inbox file(s) consolidated
+
+## 2026-12-05 d-20261205-owner-fable-fix
+
+- lsn-run-trials-compare-brain-plain-his-real-a5eed0: text edited
