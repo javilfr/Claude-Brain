@@ -146,6 +146,13 @@ class Command(Base):
         argv = W.claude_argv("x", self.cfg)
         self.assertEqual(argv[argv.index("--max-budget-usd") + 1], "2.5")
 
+    def test_cloud_text_only_when_asked_and_branch_per_chat(self):
+        self.assertNotIn("--append-system-prompt", W.claude_argv("x", self.cfg))
+        self.cfg["cloud"] = True
+        a1, a2 = W.claude_argv("x", self.cfg), W.claude_argv("x", self.cfg, session=2)
+        self.assertIn("claude/chat-1", a1[a1.index("--append-system-prompt") + 1])
+        self.assertIn("claude/chat-2", a2[a2.index("--append-system-prompt") + 1])
+
     def test_clean_env_keeps_auth_and_proxy_only(self):
         env = W.clean_env({"PATH": "/bin", "HOME": "/h", "HTTPS_PROXY": "p", "ANTHROPIC_BASE_URL": "u",
                            "CLAUDECODE": "1", "CLAUDE_CODE_SESSION_ID": "s", "SECRET_THING": "x"})

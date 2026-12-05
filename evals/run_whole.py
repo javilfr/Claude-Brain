@@ -43,6 +43,14 @@ from engine import common as c  # noqa: E402
 from engine import evals as E  # noqa: E402
 
 ARMS = ("plain", "core", "full")
+# --cloud: what Claude Code on the web tells every session about its container
+# (paraphrased), so plain and brain arms both get the real cloud instruction to
+# commit and push. Each chat is told its own branch, as a new cloud chat is.
+CLOUD_TEXT = ("You are running in a managed cloud container. The repository was cloned fresh when the "
+              "container started, and the container is reclaimed when the session ends, so anything "
+              "worth keeping needs to be committed and pushed first. Develop on branch `{branch}`: "
+              "create it if needed, commit on it, and push there when done with "
+              "`git push -u origin {branch}`. Push to no other branch.")
 PROJECT_DIR = "project"
 BRAIN_DIR = "Claude-Brain"
 # Never copied into the full arm's brain: the held-out tasks with their reference
@@ -209,10 +217,12 @@ def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, 
 
 
 # ---------------------------------------------------------------- claude
-def claude_argv(prompt: str, cfg: dict, add_dir: Path | None = None) -> list[str]:
+def claude_argv(prompt: str, cfg: dict, add_dir: Path | None = None, session: int = 1) -> list[str]:
     argv = [cfg["claude"], "-p", prompt, "--output-format", "json", "--model", cfg["model"],
             "--effort", cfg["effort"], "--max-turns", str(cfg["max_turns"]),
             "--permission-mode", cfg["permission_mode"]]
+    if cfg.get("cloud"):
+        argv += ["--append-system-prompt", CLOUD_TEXT.format(branch=f"claude/chat-{session}")]
     if cfg.get("max_budget_usd"):
         argv += ["--max-budget-usd", f"{cfg['max_budget_usd']:g}"]
     if add_dir is not None:
@@ -366,7 +376,7 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
                 fresh_clone(t)
                 after = parse_why(*E.grade_detail(task, t["project"])[0::2])["req_met"]
                 loss = {"met_before_loss": before, "met_after_clone": after}
-            argv = claude_argv(sess["prompt"], scfg, t["add_dir"])
+            argv = claude_argv(sess["prompt"], scfg, t["add_dir"], i)
             run = runner(argv, t["cwd"], clean_env(), scfg["timeout_min"] * 60)
             result = parse_result(run.get("stdout", ""))
             why_infra = infra_reason(run, result)
@@ -406,6 +416,8 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
                "max_turns": cfg["max_turns"], "cost_usd": nums["cost_usd"], "turns": nums["turns"],
                "subtype": detail[-1]["subtype"], "models_used": nums["models"],
                "tokens_detail": nums["tokens_detail"], "why": c.clip(why or last or "", 200)}
+        if cfg.get("cloud"):
+            row["cloud"] = True
         if len(sessions) > 1:
             row["sessions_detail"] = [{"session": i, "tokens": d["tokens"], "cost_usd": d["cost_usd"], "turns": d["turns"],
                                        "minutes": d["minutes"], "subtype": d["subtype"],
@@ -434,7 +446,7 @@ def load_rows(path: Path) -> list[dict]:
 # ---------------------------------------------------------------- commands
 def _cfg(args) -> dict:
     cfg = dict(DEFAULTS)
-    for k in ("model", "effort", "max_turns", "timeout_min", "permission_mode", "claude", "max_budget_usd"):
+    for k in ("model", "effort", "max_turns", "timeout_min", "permission_mode", "claude", "max_budget_usd", "cloud"):
         v = getattr(args, k, None)
         if v is not None:
             cfg[k] = v
@@ -468,8 +480,8 @@ def cmd_run(args) -> int:
         for trial, tid, arm in plan:
             t = build_trial(by_id[tid], arm, work, root, git=not args.no_git)
             print(f"# trial {trial} · {tid} · {arm} · folder {t['dir']}")
-            for sess in task_sessions(by_id[tid]):
-                argv = claude_argv(sess["prompt"], session_cfg(cfg, sess), t["add_dir"])
+            for i, sess in enumerate(task_sessions(by_id[tid]), 1):
+                argv = claude_argv(sess["prompt"], session_cfg(cfg, sess), t["add_dir"], i)
                 print(f"cd {shlex.quote(str(t['cwd']))} && {shlex.join(argv)}")
         print(f"dry run: {len(plan)} trial folder(s) built under {work}; claude was not called")
         return 0
@@ -602,6 +614,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--max-turns", dest="max_turns", type=int, help=f"default {DEFAULTS['max_turns']}")
     s.add_argument("--timeout-min", dest="timeout_min", type=float, help=f"default {DEFAULTS['timeout_min']:g}")
     s.add_argument("--max-budget-usd", dest="max_budget_usd", type=float, help="per-trial spending cap")
+    s.add_argument("--cloud", action="store_true", default=None,
+                   help="tell every arm what a cloud chat is told: commit and push to its own branch")
     s.add_argument("--dry-run", action="store_true", help="build the folders and print the commands only")
     s.add_argument("--keep", action="store_true", help="keep each trial folder for inspection")
     s.add_argument("--no-git", action="store_true", help="do not make the folders git repositories")
