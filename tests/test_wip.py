@@ -157,6 +157,9 @@ class AutosaveByScript(unittest.TestCase):
             os.environ.pop("BRAIN_SESSION_ID", None)
         self.assertEqual(len(hints), 1, hints)
         self.assertIn("brain/wip/session-aaa", hints[0])
+        # boot says the same, so a chat whose hooks did not load (two repositories) is told too
+        boot = "\n".join(detect.boot_lines(None, brain_root=self.brain))
+        self.assertIn("brain/wip/session-aaa", boot)
         ref = hints[0].split("checkout ")[1].split(" ")[0]
         sh(self.proj, "git", "checkout", ref, "--", ".")
         self.assertEqual((self.proj / "app.py").read_text(), "print('built in chat one')\n")

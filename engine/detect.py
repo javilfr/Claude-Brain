@@ -142,7 +142,14 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
         lines.append(f"note: model facts were verified {age} days ago; re-check memory/models.json before relying on prices or model names")
     if mode == "brain-only":
         lines += brain_work_lines(root)
-    lines += session_start_lines(root, proj if proj and c.is_managed(proj) and mode in ("work", "choose") else None)
+    managed = proj if proj and c.is_managed(proj) and mode in ("work", "choose") else None
+    lines += session_start_lines(root, managed)
+    if managed is None:  # a new or unmanaged project: its saved work must still be found (no hooks in two-repo chats)
+        try:
+            from .state import restore_hints
+            lines += [c.clip(h, 400) for h in restore_hints(root)]
+        except Exception:
+            pass
     if request:
         try:
             from . import route
