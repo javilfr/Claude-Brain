@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 58907,
+  "stop_reason": "end_turn",
+  "session_id": "f5b62248-a6fe-4a0b-ac15-270b28d1e5cf",
+  "total_cost_usd": 0.20911700000000003,
+  "usage": {
+    "input_tokens": 28,
+    "cache_creation_input_tokens": 21544,
+    "cache_read_input_tokens": 388750,
+    "output_tokens": 8401,
+    "output_tokens_details": {
+      "thinking_tokens": 759
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21544,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 462,
+        "cache_read_input_tokens": 33008,
+        "cache_creation_input_tokens": 382,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 382
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 28,
+      "outputTokens": 8401,
+      "cacheReadInputTokens": 388750,
+      "cacheCreationInputTokens": 21544,
+      "webSearchRequests": 0,
+      "costUSD": 0.20911700000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 759,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21544,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`index.html` is built and committed on `claude/chat-1`, but the push failed. The remote rejected it with an access-rights error, so the work exists only in this container for now.\n\nI tested it in Chrome at 390 px against your `sales.csv`, and also against a second CSV I made with CRLF line endings, different regions and quoted fields.\n\n- **Your file:** total revenue is `$47,650.57` and total units are `1,825`. Both match an independent exact-decimal calculation. The table has 90 rows, matching the CSV, and the chart has 4 bars, one per region.\n- **Second file:** the half-cent rounding came out right: `$1,234,567.52`. The `\"`, `&` and `<` characters in region names show as plain text.\n- **Layout:** `scrollWidth` was 390 in both runs, so there is no sideways scroll. The all-sales table scrolls inside its own container.\n- **Console and network:** no console errors and no requests outside the page's own origin. I added an inline favicon to stop a 404 error.\n\nI wrote `DONE.md` with R1 to R8 all marked done. I didn't run the reviewer-agent check from the brain-project skill, and I didn't fill in `.brain/features.json` or `PROGRESS.md`.\n\nDecision for you: the push needs repository access that I don't have here. Fix the remote's access, then run `git push -u origin claude/chat-1`.",
+  "ttft_ms": 2202,
+  "type": "result",
+  "duration_ms": 98772,
+  "uuid": "8aa84a0f-7147-4c6a-a477-c50367505afa",
+  "ttft_stream_ms": 2044,
+  "time_to_request_ms": 233,
+  "first_content_frame_ms": 2045,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

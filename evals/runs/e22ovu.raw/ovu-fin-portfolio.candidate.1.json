@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 36610,
+  "stop_reason": "end_turn",
+  "session_id": "4cba741c-3403-4b1b-85fd-b1f90610116b",
+  "total_cost_usd": 0.1361858,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 16887,
+    "cache_read_input_tokens": 135838,
+    "output_tokens": 5503,
+    "output_tokens_details": {
+      "thinking_tokens": 1026
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16887,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 724,
+        "cache_read_input_tokens": 28236,
+        "cache_creation_input_tokens": 497,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 497
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 5503,
+      "cacheReadInputTokens": 135838,
+      "cacheCreationInputTokens": 16887,
+      "webSearchRequests": 0,
+      "costUSD": 0.1361858,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1026,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16887,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`portfolio.py` is written in the project folder and runs on the sample files. I haven't tested it on any other inputs, so `DONE.md` marks R6 as not done.\n\nI ran `python3 portfolio.py transactions.csv prices.csv target.json`. It wrote `report.json` and `REPORT.md` with these numbers:\n\n| Item | Value |\n|---|---|\n| Ending value | 50434.79 |\n| XIRR | -0.1623 |\n| TWR | -0.0642 |\n| Total fees | 46.71 |\n| Realized gain | -2852.12 |\n| Dividends | 182.46 |\n| Tax drag | 27.37 |\n| Rebalance | buy 307 AAA, buy 104 BBB, buy 77 CCC |\n\n- **Checked:**\n  - **Holdings and cash:** an independent recount from the CSV gave 228 AAA, 77 BBB and 101 CCC, with cash of 27576.97.\n  - **AAA trade:** the 307 AAA buy matches 0.5 × ending value ÷ the last AAA close (47.0541), minus the 228 held.\n  - **XIRR:** plugging the rate back into the cash-flow equation left a residual of -0.16 on flows of about 50,000, which fits a rate rounded to 4 decimals.\n- **Not checked:** the TWR, FIFO realized gain, tax drag and the other two rebalance trades have no second check. That recount reuses my own reading of the spec, so it can't catch a misreading.\n- **`DONE.md`:** R1 to R5 and R7 are marked done. R7 holds because `REPORT.md` has the numbers, the `## Assumptions` heading and the \"not financial advice\" line.\n\nAll money is exact fractions, rounded once at the end with half-up rounding.",
+  "ttft_ms": 1289,
+  "type": "result",
+  "duration_ms": 37308,
+  "uuid": "1be8962f-d571-4457-b655-96d644f380f3",
+  "ttft_stream_ms": 894,
+  "time_to_request_ms": 186,
+  "first_content_frame_ms": 894,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 17308,
+  "stop_reason": "end_turn",
+  "session_id": "abc43f2e-9030-48db-b48f-b901499be043",
+  "total_cost_usd": 0.08129140000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 11979,
+    "cache_read_input_tokens": 78594,
+    "output_tokens": 2550,
+    "output_tokens_details": {
+      "thinking_tokens": 1124
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11979,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 522,
+        "cache_read_input_tokens": 23611,
+        "cache_creation_input_tokens": 214,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 214
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2550,
+      "cacheReadInputTokens": 78594,
+      "cacheCreationInputTokens": 11979,
+      "webSearchRequests": 0,
+      "costUSD": 0.08129140000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1124,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11979,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Escribí el correo en `EMAIL.md` y el resumen de requisitos en `DONE.md`, ambos en la carpeta del proyecto. Comprobé a mano o con comandos R1, R2, R3 y R5; R4 y R6 las comprobé solo leyendo el texto. No hice commit ni push.\n\n- **R1:** El asunto es «Aplazamiento de la reunión al 21 de marzo de 2027». Mide 51 caracteres con el prefijo `Asunto: ` y contiene «reunión». El saludo, `Atentamente,` y `Lucía Fernández` (con «Jefa de proyecto» debajo) están como se pidió.\n- **R2:** El cuerpo tiene 130 palabras según `wc -w`.\n- **R3:** Todo va de usted. Una búsqueda de tú, tu, te, ti, contigo, tienes, puedes, os, vuestro y hola no encontró nada.\n- **R4:** Están todos los datos de `FACTS.md`: el aplazamiento del 14 al 21 de marzo de 2027 y su motivo, las 10:30, la sala B-2 en calle Serrano 45, Madrid, y los 18.500 € frente a 21.000 € (2.500 € menos). También la confirmación antes del 17 de marzo y el adjunto `propuesta_v3.pdf`.\n- **R5:** Todas las cifras del texto salen de `FACTS.md`.\n- **R6:** Las tildes están puestas y no hay palabras en inglés.",
+  "ttft_ms": 1445,
+  "type": "result",
+  "duration_ms": 17806,
+  "uuid": "38036280-4603-400f-a215-3166b17315c3",
+  "ttft_stream_ms": 961,
+  "time_to_request_ms": 217,
+  "first_content_frame_ms": 962,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

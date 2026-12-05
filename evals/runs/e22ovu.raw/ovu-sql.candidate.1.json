@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 14379,
+  "stop_reason": "end_turn",
+  "session_id": "941802aa-9602-4f6b-8354-1719caa700f2",
+  "total_cost_usd": 0.08787709999999999,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 14503,
+    "cache_read_input_tokens": 83491,
+    "output_tokens": 2150,
+    "output_tokens_details": {
+      "thinking_tokens": 214
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14503,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 376,
+        "cache_read_input_tokens": 26204,
+        "cache_creation_input_tokens": 145,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 145
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2150,
+      "cacheReadInputTokens": 83491,
+      "cacheCreationInputTokens": 14503,
+      "webSearchRequests": 0,
+      "costUSD": 0.08787709999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 214,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14503,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote `queries.sql` with the six queries, and `DONE.md` marks R1–R6 as done. I ran all six against `shop.sql` in SQLite. Each returned its columns in the stated order, with plausible rows:\n\n- **Q1:** five countries, ES first.\n- **Q2:** Globe 49, Dice 38 and Kite 33.\n- **Q3:** Ivan Petrov, Nils Berg and Omar Haddad.\n- **Q4:** twelve months, with 0 for April, August and December.\n- **Q5 and Q6:** 13 customers each.\n\nI did not check the results against a reference answer, only that they look right. Nothing is hard-coded, so the queries will run on the other database as they are.\n\nI made these choices where the spec left room:\n- **Q2:** \"Sold\" counts only units on paid orders.\n- **Q5:** A paid order with no items would count as value 0. This `shop.sql` has no such order.\n- **Q6:** `days_to_first` is the whole number of days between `created_at` and the date of the first paid order.\n\nBoth files are in the project folder, uncommitted. I did not commit or push them.",
+  "ttft_ms": 1523,
+  "type": "result",
+  "duration_ms": 14897,
+  "uuid": "1516e39f-041b-4341-8259-1fe01eccd56f",
+  "ttft_stream_ms": 958,
+  "time_to_request_ms": 201,
+  "first_content_frame_ms": 959,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

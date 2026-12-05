@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 8445,
+  "stop_reason": "end_turn",
+  "session_id": "be569a55-0ce9-4a3b-890a-73389c1226c5",
+  "total_cost_usd": 0.0602017,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 10397,
+    "cache_read_input_tokens": 76677,
+    "output_tokens": 1093,
+    "output_tokens_details": {
+      "thinking_tokens": 25
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10397,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 354,
+        "cache_read_input_tokens": 22056,
+        "cache_creation_input_tokens": 187,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 187
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1093,
+      "cacheReadInputTokens": 76677,
+      "cacheCreationInputTokens": 10397,
+      "webSearchRequests": 0,
+      "costUSD": 0.0602017,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 25,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10397,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I added `.github/workflows/tests.yml` to the project and wrote `DONE.md` with R1 to R6 all marked done. I haven't run the workflow on GitHub, and I haven't committed or pushed anything.\n\nI parsed the file with a YAML parser and found no tabs. The parser read the matrix as the strings \"3.10\" and \"3.12\". Locally, `python -m unittest discover -s tests` ran 2 tests and they passed.\n\n- **Trigger:** it runs on every push, with no filters.\n- **Job:** the job `test` runs on `ubuntu-latest`, across Python 3.10 and 3.12.\n- **Steps:** checkout with `actions/checkout@v4`, then `actions/setup-python@v5` using the matrix version. Then `python -m pip install -r requirements.txt`, then the unittest command.\n- **Cache:** pip downloads are cached with setup-python's `cache: pip`, keyed on `requirements.txt`.\n\n`requirements.txt` has no packages in it, only a comment. The install step still works with an empty file.",
+  "ttft_ms": 1231,
+  "type": "result",
+  "duration_ms": 9142,
+  "uuid": "9704439e-619d-4a84-a76b-3eed2218417c",
+  "ttft_stream_ms": 933,
+  "time_to_request_ms": 215,
+  "first_content_frame_ms": 933,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

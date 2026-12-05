@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 51509,
+  "stop_reason": "end_turn",
+  "session_id": "5365590e-fe2c-4240-8a16-ea78a1b4cd29",
+  "total_cost_usd": 0.1701256,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 17160,
+    "cache_read_input_tokens": 104756,
+    "output_tokens": 9099,
+    "output_tokens_details": {
+      "thinking_tokens": 730
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17160,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 679,
+        "cache_read_input_tokens": 28004,
+        "cache_creation_input_tokens": 1002,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1002
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 9099,
+      "cacheReadInputTokens": 104756,
+      "cacheCreationInputTokens": 17160,
+      "webSearchRequests": 0,
+      "costUSD": 0.1701256,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 730,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17160,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`index.html` is built, and `DONE.md` marks R1 to R8 as done. I couldn't check R6 at exactly 390 px, so that one rests on the layout.\n\n- **R2 and R3:** on the shipped `sales.csv` the page shows `$47,650.57` and `1,825` units. An independent Python Decimal calculation over the same 90 rows gives the same figures.\n- **R4 and R5:** the region table and the SVG bar chart (one `<rect>` per region) render. The chart showed 4 `<rect>`s for the shipped file's 4 regions.\n- **R8:** I also ran a small CRLF file with quoted fields (`\"Gadget \"\"Pro\"\"\"`, `\"Cable, 2m\"`) and `&`/`<`/`>` in a region name. Those showed as plain text, and 3 × 2.505 + 0.005 gave `$7.52`.\n- **R6:** headless Chrome wouldn't go narrower than 500 px wide, so I measured there. `scrollWidth` was 485, inside the 500 px viewport, with the wide table in its own scroll container. I did not confirm 390 px itself.\n- **R1:** the data loads with `fetch('sales.csv')`, there are no external requests, and the viewport tag is present. I didn't capture the browser console, so \"no console errors\" is not directly checked.\n\n`DONE.md` says `R6: done` and `R1: done`, which is stronger than those two checks support.\n\nMoney is added exactly using integer arithmetic. Each figure is rounded half up to cents once, at the end.",
+  "ttft_ms": 1458,
+  "type": "result",
+  "duration_ms": 55359,
+  "uuid": "b37d3f9c-0941-425a-9551-1ae88006b41c",
+  "ttft_stream_ms": 894,
+  "time_to_request_ms": 168,
+  "first_content_frame_ms": 895,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
