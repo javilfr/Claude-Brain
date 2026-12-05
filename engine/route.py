@@ -196,6 +196,7 @@ LANG_LONG = _vocab(  # writing that is a deliverable of its own, not one message
 SHORT = _vocab("short, corto, corta, brief, breve, one line, una linea")
 SUMMARISE = _vocab("summarise, summarize, resume, resumeme, resumir, haz un resumen, hazme un resumen")
 THIS = {"this", "these", "este", "esta", "estos", "estas", "my", "mi", "mis"}
+FORMAL = _vocab("landlord, casero, law, ley, legal, contract, contrato, lawyer, abogado, court, juzgado")
 PLAN_WORDS = {"plan", "planifica", "planea", "planear", "planificar", "organizame", "organiza"}
 STUDY_PLAN = _vocab("study plan, plan de estudio")
 FAMILY_WORDS = {
@@ -374,6 +375,8 @@ def _family(tokens: list[str], manifest: dict) -> str:
         scores[obj] += 1.5
     if domain[0][1] >= 1 and obj in ("software", "data"):
         return "finance"  # a portfolio tracker app or budget dashboard is finance work (class finance.tool)
+    if _exact_hits(tokens, _vocab("letter, carta")) and _exact_hits(tokens, FORMAL):
+        scores["knowledge"] = max(scores["knowledge"], scores["language"] + 0.5)  # a formal letter is a document
     best = max(FAMILY_ORDER, key=lambda f: (scores[f], f == manifest.get("family"), -FAMILY_ORDER.index(f)))
     if scores[best] > 0:
         return best
