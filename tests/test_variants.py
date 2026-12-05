@@ -92,5 +92,25 @@ class Candidate2q(unittest.TestCase):
             self.assertTrue(a.stem in kept or f".claude/agents/{a.name}" in deleted, a.name)
 
 
+class Candidate2r(Candidate2q):
+    """candidate2r: candidate2's mode table with sizes, candidate2q's short skills and agents."""
+    def setUp(self):
+        self.dir = VAR / "candidate2r"
+        self.text = (self.dir / "CLAUDE.md").read_text()
+
+    def test_shorter_than_candidate2(self):
+        self.assertLessEqual(len(self.text.split()), 500)
+
+    def test_table_with_size(self):
+        rows = {m.group(1): m.group(2) for m in re.finditer(r"^\| (\w+) \| ([^|]+) \|", self.text, re.M)}
+        for mode in MODES:
+            self.assertIn(mode, rows)
+            self.assertRegex(rows[mode], r"\d")
+
+    def test_turn_cuts(self):
+        self.assertIn("no git, no files, no brain commands", self.text)
+        self.assertIn("test command once, commit and push in one step", self.text)
+
+
 if __name__ == "__main__":
     unittest.main()
