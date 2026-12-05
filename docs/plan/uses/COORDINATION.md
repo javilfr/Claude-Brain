@@ -52,3 +52,4 @@ Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead w
 - 09:29 +W18 + lead branch (incl. e3d2d84 secret-hook fix) full suite: 945 tests OK (skipped=1), 1474 s. Pushed. Lead's M1 (ae03497) on top: suite running.
 - 09:44 + lead M1 (ae03497) full suite: 949 tests OK (skipped=1), 1467 s. Pushed. Final chain (lead 70231b1 + W20 5a58b1d) suite running.
 - 10:30 Final chain: integration + lead 70231b1 + W20 5a58b1d full suite 959 tests OK (skipped=1), 1459 s; + W20 c60dca0: the 13 modules that read evals/tasks 340 OK, 1387 s; + lead docs-only commits to 80646db. Pushed.
+- 10:33 Correction: the lead's docs/learning commits were only checked at 10:22, not merged. Merged now to 1488ce3 (docs, NEEDS_YOU.md, 614 imported trial records in learning/inbox; no code). The 12 modules that read the inbox: 291 OK; doctor healthy. Pushed; the lead can fast-forward.
