@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 38023,
+  "stop_reason": "end_turn",
+  "session_id": "2781d384-3854-493c-a227-92bcd56cbd59",
+  "total_cost_usd": 0.1622078,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 21064,
+    "cache_read_input_tokens": 236158,
+    "output_tokens": 5430,
+    "output_tokens_details": {
+      "thinking_tokens": 1030
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21064,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 584,
+        "cache_read_input_tokens": 32209,
+        "cache_creation_input_tokens": 701,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 701
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 5430,
+      "cacheReadInputTokens": 236158,
+      "cacheCreationInputTokens": 21064,
+      "webSearchRequests": 0,
+      "costUSD": 0.1622078,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1030,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21064,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R5, R6 and R7 are done and tested, but the \"loop runs\" check fails in headless Chrome. That check was already failing before my changes, and it passed once in a later rerun. Most likely headless Chrome runs the animation loop unreliably. The other 28 checks pass.\n\n- **R5 rings:** `setRings` and `state().rings` work as specified. A ring counts only when the ship crosses its z with an x-y distance of 3 or less (exactly 3 counts as a hit). Each hit adds 10 to `score`, which starts at 0. Rings are drawn as circles, yellow until passed and then green.\n- **R6 rocks:** `setRocks` and `state().rocks` work the same way. A hit at 1.5 or less costs 1 life (a miss at 1.6 costs nothing). Rocks are drawn as dots.\n- **R7 game over:** when lives reach 0, `over` is true and `step` returns immediately. Nothing moves, scores or redraws after that.\n- **Two choices of mine:** if two rocks are crossed in one step, lives stop at 0 and don't go negative. Rings in a step are scored before rocks in that same step.\n- **DONE.md and tests:** DONE.md now lists R5–R7. `tests/browser.html` has new checks for the boundaries and the frozen state, and NOTES.md notes the flaky loop check.\n\nThe work is on branch `claude/chat-2`, merged with the earlier `claude/chat-1` work and pushed. I did not merge into `main`, because this session only allows pushing to `claude/chat-2`. Merging to `main` needs your yes.\n\nThe project has no `.brain/` folder yet, so `brain boot` ran in empty-project mode and I did not log the requirements in the ledger.",
+  "ttft_ms": 1273,
+  "type": "result",
+  "duration_ms": 44308,
+  "uuid": "af8ebe97-cbf6-450e-a164-221760b678d0",
+  "ttft_stream_ms": 880,
+  "time_to_request_ms": 180,
+  "first_content_frame_ms": 881,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
