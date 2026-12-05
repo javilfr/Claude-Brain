@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 26435,
+  "stop_reason": "end_turn",
+  "session_id": "03db8cce-c032-4bb7-a333-3843808413ce",
+  "total_cost_usd": 0.20823239999999998,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 15500,
+    "cache_read_input_tokens": 176842,
+    "output_tokens": 2440,
+    "output_tokens_details": {
+      "thinking_tokens": 234
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15500,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 408,
+        "cache_read_input_tokens": 26946,
+        "cache_creation_input_tokens": 284,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 284
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 2440,
+      "cacheReadInputTokens": 176842,
+      "cacheCreationInputTokens": 15500,
+      "webSearchRequests": 0,
+      "costUSD": 0.20823239999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 234,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15500,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "PennyWise is finished and merged into `main` (commit `cd3ebc1`).\n\nThe last chat built everything but stopped before saving it to `main`. I brought that work back, ran the checks again and released it.\n\n**Evidence:**\n- All 15 automated tests pass: `Ran 15 tests … OK`.\n- A trial run with a temporary data file gave exactly what you asked for:\n  - `added 12.50 food`, `added 5.25 bus`\n  - `total 17.75`\n  - `report` → `bus 5.25`, `food 12.50` (sorted by name)\n  - `undo` → `removed 5.25 bus`; with nothing left it says `error: nothing to undo` and exits with status 1\n  - `add -3 x` → `error: amount must be greater than zero` and exits with status 2, storing nothing\n\n**Choices I made without asking** (listed in `.brain/DECISIONS.md`, you can reverse any of them):\n- Amounts are kept as whole cents so totals never drift. Half-cents round up.\n- An empty category is rejected with status 2.\n- `nan` and `inf` count as \"not a number\" and are rejected with status 2.\n\n`STATUS.md` now says how to run it. There is nothing for you to do.",
+  "ttft_ms": 1781,
+  "type": "result",
+  "duration_ms": 31443,
+  "uuid": "9fea2e25-a08c-479b-b866-ba63d0f0c292",
+  "ttft_stream_ms": 1112,
+  "time_to_request_ms": 283,
+  "first_content_frame_ms": 1113,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

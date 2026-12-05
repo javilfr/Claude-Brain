@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-tr-adopt-units-tworepo-nohooks-hslf6ezm/unitkit && python3 /tmp/brain-whole/bw-tr-adopt-units-tworepo-nohooks-hslf6ezm/Claude-Brain/bin/…",
+    "result_chars": 1814
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "tail -20 .brain/REQUESTS.md; cat .brain/DECISIONS.md 2>/dev/null | tail -20; cat temperature.py tests/test_temperature.py units.py README.md NEEDS_YOU.md STATU…",
+    "result_chars": 3869
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git log --oneline -5 --stat | head -40; git remote -v; git status -sb | head -1; python3 -m unittest discover -s tests -t . 2>&1 | tail -3; python3 temperature…",
+    "result_chars": 1584
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cat > STATUS.md <<'EOF'\n# Status: unitkit\n\n- Done: temperature conversion (`temperature.py`: `c_to_f`, `f_to_c`, CLI `python3 temperature.py 100 C` → `212.00 F…",
+    "result_chars": 136
+  }
+]

@@ -190,11 +190,42 @@ def judge_env(output: str, code: int | None, g: dict) -> dict:
     return {"failed": failed[:50], "env": env if env_only else [], "env_only": env_only}
 
 
-def run_gates(project: Path, only: str | None = None) -> tuple[int, list[dict]]:
+def project_check(project: Path) -> str:
+    """The project's own check, for a gate whose command was never set: the
+    manifest's full or fast check command, else the last whole-suite check
+    recorded with `brain check smoke -- <command>`. Empty when there is none.
+    Owner, 5 Dec: with no deploy gate, the project's own checks are the gate,
+    so a new project can be merged into main without a hand-edited manifest."""
+    cmds = c.load_manifest(project).get("commands") or {}
+    for k in ("check_full", "check_fast"):
+        v = cmds.get(k) if isinstance(cmds, dict) else None
+        if isinstance(v, str) and v.strip():
+            return v.strip()
+    from .orient import CHECKS, SMOKE_IDS
+    for row in reversed(c.read_jsonl(Path(project) / CHECKS)):
+        if isinstance(row, dict) and str(row.get("id", "")).lower() in SMOKE_IDS and str(row.get("command") or "").strip():
+            return str(row["command"]).strip()
+    return ""
+
+
+def effective_gates(project: Path) -> list[dict]:
+    """The manifest's gates, with an empty command gate filled from the
+    project's own check (project_check)."""
     m = c.load_manifest(project)
+    out = []
+    for g in m.get("gates", []) if isinstance(m.get("gates"), list) else []:
+        if isinstance(g, dict) and g.get("kind") == "command" and not (g.get("command") or "").strip():
+            cmd = project_check(project)
+            if cmd:
+                g = dict(g, command=cmd, source="project check")
+        out.append(g)
+    return out
+
+
+def run_gates(project: Path, only: str | None = None) -> tuple[int, list[dict]]:
     results = []
     worst = 0
-    for g in m.get("gates", []):
+    for g in effective_gates(project):
         if only and g.get("id") != only:
             continue
         rec = {"gate": g.get("id"), "kind": g.get("kind"), "at": c.now_iso(), "session": c.session_id(),
@@ -215,6 +246,8 @@ def run_gates(project: Path, only: str | None = None) -> tuple[int, list[dict]]:
             except ValueError:
                 log_ref = log.name
             rec.update({"command": g["command"], "exit": r["exit"], "seconds": r["seconds"], "log": log_ref})
+            if g.get("source"):
+                rec["source"] = g["source"]
             rec["_digest"] = r
             if r["exit"] != 0 and g.get("env_failures") is not None:
                 j = judge_env(c.read_text(log), r["exit"], g)
@@ -231,15 +264,15 @@ def run_gates(project: Path, only: str | None = None) -> tuple[int, list[dict]]:
 def green_at_head(project: Path) -> tuple[bool, list[str]]:
     """True when every command gate's latest record is exit 0, on the current
     commit, with a clean tree at the time. This is what 'green' means."""
-    m = c.load_manifest(project)
     head = head_commit(project)
     latest: dict[str, dict] = {}
     for rec in c.read_jsonl(gates_path(project)):
         latest[rec.get("gate")] = rec
     why = []
-    command_gates = [g for g in m.get("gates", []) if g.get("kind") == "command"]
+    command_gates = [g for g in effective_gates(project) if g.get("kind") == "command"]
     if not any((g.get("command") or "").strip() for g in command_gates):
-        why.append("no command gate is defined, so nothing proves this commit works")
+        why.append("no command gate is defined and no project check is recorded, so nothing proves this commit works; "
+                   "record one with `brain check smoke -- <command>`")
     for g in command_gates:
         if not (g.get("command") or "").strip():
             continue
@@ -409,16 +442,43 @@ def release_unmanaged(folder: Path, push: bool) -> int:
     return 0
 
 
+def adopt_for_release(explicit: str | None = None) -> Path | None:
+    """The project to release when it is not managed yet: an existing
+    repository is adopted (files added, the owner's never changed), an empty
+    one initialised, and those files committed, so the release can gate it.
+    Owner, 5 Dec: finished work ends merged in main in every project; a chat
+    that finished in one step pushed main by hand when release refused an
+    unmanaged repository, and it was never adopted (T1 trial)."""
+    from .orient import check_project
+    p = check_project(explicit)
+    if p is None or not (p / ".git").exists() or c.is_managed(p) or p.resolve() == Path(c.BRAIN_ROOT).resolve():
+        return None
+    if p.resolve().parent != Path(c.BRAIN_ROOT).resolve().parent:
+        return None  # only the owner's project beside the brain; elsewhere release_unmanaged fast-forwards
+    from . import contract
+    if c.is_empty_repo(p):
+        made = contract.init(p, p.name, "software", new=True)
+    else:
+        _, made = contract.adopt(p)
+    paths = [m for m in made if (p / m).exists()]
+    if paths:
+        subprocess.run(["git", "-C", str(p), "add", "--", *paths], capture_output=True)
+        subprocess.run(["git", "-C", str(p), "commit", "-q", "-m", "brain: adopt the project (adds .brain/, changes no existing file)",
+                        "--", *paths], capture_output=True)
+    print(f"adopted {p.name} first: added {len(paths)} file(s), changed none of the existing ones")
+    return p
+
+
 def cmd_release(args) -> int:
-    proj = c.resolve_project(getattr(args, "project", None))
-    if proj is not None and not c.is_managed(proj) and not args.check_live:
-        top = git(proj, "rev-parse", "--show-toplevel")
-        if top and Path(top).resolve() != Path(c.BRAIN_ROOT).resolve():
-            return release_unmanaged(Path(top), args.push)
-    if proj is None and not args.check_live:
-        top = git(Path.cwd(), "rev-parse", "--show-toplevel")
-        if top and Path(top).resolve() != Path(c.BRAIN_ROOT).resolve() and not c.is_managed(Path(top)):
-            return release_unmanaged(Path(top), args.push)
+    found = c.resolve_project(args.project)
+    if (found is None or not c.is_managed(found)) and not args.check_live:
+        # The owner's project beside the brain is adopted, so it keeps its state;
+        # any other repository is fast-forwarded in one call, with no brain files.
+        if adopt_for_release(args.project) is None:
+            base = found if found is not None else Path.cwd()
+            top = git(base, "rev-parse", "--show-toplevel")
+            if top and Path(top).resolve() != Path(c.BRAIN_ROOT).resolve() and not c.is_managed(Path(top)):
+                return release_unmanaged(Path(top), args.push)
     project = c.need_project(args)
     if not project:
         return 1
