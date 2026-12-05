@@ -1,0 +1,103 @@
+{
+  "duration_api_ms": 123440,
+  "stop_reason": "end_turn",
+  "session_id": "66f9fb72-a372-4aa4-aa75-cab009c3b1c5",
+  "total_cost_usd": 0.7263824,
+  "usage": {
+    "input_tokens": 30,
+    "cache_creation_input_tokens": 33277,
+    "cache_read_input_tokens": 521926,
+    "output_tokens": 10992,
+    "output_tokens_details": {
+      "thinking_tokens": 1540
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 33277,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 793,
+        "cache_read_input_tokens": 44863,
+        "cache_creation_input_tokens": 144,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 144
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 38,
+      "outputTokens": 13837,
+      "cacheReadInputTokens": 558072,
+      "cacheCreationInputTokens": 47609,
+      "webSearchRequests": 0,
+      "costUSD": 0.7263824,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3223,
+      "cacheCreationEphemeral5mInputTokens": 14332,
+      "cacheCreationEphemeral1hInputTokens": 33277,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R5, R6 and R7 are done and released to `main`. All 45 browser checks pass, R1–R4 included.\n\n**What changed in the game**\n- **Rings (R5):** `game.setRings(list)` replaces the rings. A ring counts when the ship crosses its z and, at the end of that step, is at most 3 from its centre in x-y; it then gives +10 once. They're drawn as yellow circles that turn green once passed.\n- **Rocks (R6):** `game.setRocks(list)` works the same way, with a hit distance of 1.5. A hit costs one life; a miss costs nothing. Rocks are drawn as brown dots that turn red when hit.\n- **Game over (R7):** when lives reach 0, `state().over` is true and every later `step` returns at once: no movement, no scoring, no redraw. A \"GAME OVER\" overlay appears.\n- Score and lives are shown at the top of the screen.\n\n**How it was checked**\nThe browser test runs at 390 px wide with the network blocked. It covers the edge cases:\n- a ring exactly at the ship's end position counts, and one exactly at its start position doesn't;\n- distance exactly 3 passes and 3.01 misses; for rocks, 1.5 hits and 1.51 misses;\n- the ship's x-y at the end of the step decides, not where it started;\n- `state()` returns a copy;\n- after game over, nothing moves, nothing scores and the picture stays the same.\n\nA separate reviewer found no requirement unmet. `DONE.md` now lists R1–R7 as done.\n\n**Choices I made where the request didn't say** (written down in `.brain/DECISIONS.md`):\n1. With `?manual=1` the game starts with no rings and no rocks. Without it, a generated course is loaded so there's something to fly through.\n2. `state().rocks` items also include a `hit` field, and each rock can cost at most one life.\n\n**What to look at on your phone:** open `index.html` from `main` to see the course with rings, rocks, score and lives. You can't steer on a phone yet: there are only arrow keys, with no touch controls, so the ship flies straight and will eventually hit enough rocks to end the game. Adding touch steering would be a good next step if you want one.",
+  "ttft_ms": 1088,
+  "type": "result",
+  "duration_ms": 134134,
+  "uuid": "3b6ab181-e390-4884-8d94-b8ba711d897a",
+  "ttft_stream_ms": 891,
+  "time_to_request_ms": 210,
+  "first_content_frame_ms": 891,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

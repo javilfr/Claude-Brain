@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 31707,
+  "stop_reason": "end_turn",
+  "session_id": "57c2cdf3-4dbe-4b96-8f94-bf5d1602748b",
+  "total_cost_usd": 0.14824130000000002,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 21100,
+    "cache_read_input_tokens": 175033,
+    "output_tokens": 4631,
+    "output_tokens_details": {
+      "thinking_tokens": 546
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21100,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 530,
+        "cache_read_input_tokens": 32061,
+        "cache_creation_input_tokens": 885,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 885
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 4631,
+      "cacheReadInputTokens": 175033,
+      "cacheCreationInputTokens": 21100,
+      "webSearchRequests": 0,
+      "costUSD": 0.14824130000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 546,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21100,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R5–R7 are built and `test.js` passes in Chrome at 390 px wide. That test covers the new rules and the old R1–R4 checks. I did not run `BRAIN checkpoint` or `release`, and nothing is merged into `main`. The work is committed and pushed on `claude/chat-2`, built on top of chat 1's branch.\n\n- **R5, rings:** `setRings` and `state().rings` work as specified. A ring is passed when the ship crosses its z and ends the step within 3 of the centre, for +10 score. In the test, two rings give score 20, a ring at distance 3.01 is missed, and one at exactly 3 counts. A ring only counts once.\n- **R6, rocks:** the same crossing rule applies, with a hit at distance 1.5 or less costing 1 life. Misses cost nothing. Several rocks hit in one step each cost a life, but lives never go below 0.\n- **R7, game over:** at 0 lives `state().over` is true. After that `step` returns immediately, and the test shows the whole state unchanged.\n- **Drawing:** rings are circles, yellow until passed and then green, and rocks are red dots. The screenshot shows a green circle for a passed ring.\n- **Records:** `DONE.md` now lists R5, R6 and R7 as done, and `.brain/` is updated with the request, the features and a progress line.\n\n`state()` now also returns `rings`, `rocks`, `score`, `lives` and `over`. I changed the test's expected initial state to match.\n\nOne thing to look at on your phone: the ring circles are large when close and can fill the screen.",
+  "ttft_ms": 1327,
+  "type": "result",
+  "duration_ms": 34503,
+  "uuid": "78b78507-4b7b-4ca6-815c-dec0ceef4e59",
+  "ttft_stream_ms": 981,
+  "time_to_request_ms": 198,
+  "first_content_frame_ms": 981,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

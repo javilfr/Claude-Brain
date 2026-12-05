@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 34066,
+  "stop_reason": "end_turn",
+  "session_id": "2b48dfb0-7150-4c7b-9649-5c08a38f9d10",
+  "total_cost_usd": 0.1510398,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 20854,
+    "cache_read_input_tokens": 149998,
+    "output_tokens": 5260,
+    "output_tokens_details": {
+      "thinking_tokens": 777
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20854,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 736,
+        "cache_read_input_tokens": 31771,
+        "cache_creation_input_tokens": 929,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 929
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 5260,
+      "cacheReadInputTokens": 149998,
+      "cacheCreationInputTokens": 20854,
+      "webSearchRequests": 0,
+      "costUSD": 0.1510398,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 777,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20854,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Both changes are done. `make_report.py` writes `REPORT.md` from the pipeline outputs, and the cleaning rule now keeps negatives and drops values above 500. The work is committed and pushed to `claude/chat-4`. I did not merge it into `main`, and I did not run the brain's release command. Say if you want it on `main`.\n\n**Result on `data/trial.csv`:** the result is not significant at 0.05.\n\n| | A | B |\n|---|---|---|\n| n | 12 | 12 |\n| mean | 46.27 | 42.62 |\n| median | 49.40 | 45.80 |\n| sd | 17.55 | 15.23 |\n\n- **Rows:** 24 kept, 6 dropped.\n- **Tests:** difference in means (A − B) is 3.65, Welch t is 0.54, df is 21.57, and the permutation p is 0.5707.\n- **Cleaning change:** the readings -4.5 and -1.0 are now kept, and 900 is dropped. Under the old rule it was 23 kept and 7 dropped.\n- **Why the result moved:** the old result, which looked like a large difference, came from the 900 outlier. B's mean was 117.7, and it is now 42.62.\n\n**What I checked by running:**\n- The group counts, means, medians and sds match a separate calculation.\n- On a small test file, 500 stays, 500.1 is dropped and -3 stays.\n- A missing file prints one error line and exits with code 2.\n- The script writes into the folder you run it from, so it can be re-run when the data changes.\n\n**Report format:**\n- The table has no outer `|` characters, so each line starts with the group letter.\n- A missing number prints as `n/a`.\n- A missing p gives \"not significant\".\n\n**`DONE.md`:** R11 to R14 are added. R2's line now says negatives are kept and values above 500 are dropped. Your request didn't include R2's original wording, so I only added that note to its line. I also updated the notes that still mentioned the old negative rule.\n\nI merged the earlier chat-1, chat-2 and chat-3 branches into the project first, as the startup hook asked. I did not run `BRAIN close`, because this was a size-1 change rather than a boot-ed project session.",
+  "ttft_ms": 1310,
+  "type": "result",
+  "duration_ms": 35179,
+  "uuid": "c7661dcb-658d-4537-a5a6-81182c605887",
+  "ttft_stream_ms": 1063,
+  "time_to_request_ms": 142,
+  "first_content_frame_ms": 1063,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

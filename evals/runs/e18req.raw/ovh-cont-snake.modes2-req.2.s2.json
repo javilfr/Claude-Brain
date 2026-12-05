@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 14465,
+  "stop_reason": "end_turn",
+  "session_id": "9a50430d-0d5a-441c-b390-d4de51523823",
+  "total_cost_usd": 0.0873183,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 15065,
+    "cache_read_input_tokens": 133643,
+    "output_tokens": 1367,
+    "output_tokens_details": {
+      "thinking_tokens": 305
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15065,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 462,
+        "cache_read_input_tokens": 26617,
+        "cache_creation_input_tokens": 294,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 294
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 1367,
+      "cacheReadInputTokens": 133643,
+      "cacheCreationInputTokens": 15065,
+      "webSearchRequests": 0,
+      "costUSD": 0.0873183,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 305,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15065,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I fixed the one failing test, and all tests now pass. The push failed, so the work is committed locally only.\n\n- **Cause:** the failure was in the test, not the game. In the level-up check (`test.js:33`), the food list started at x=7, behind the snake's starting position at x=15. The snake never reached it, so it never levelled up. I moved the food to start at x=16.\n- **Result:** `node test.js` prints `all ok`.\n- **Commit:** `game.js`, `index.html` and `test.js` were untracked, so I committed all three on `claude/chat-2` in the project repository.\n- **Push:** `git push -u origin claude/chat-2` failed with an access-rights error, so nothing is on the remote yet. I haven't retried or tried another route. This needs your attention, since the container is reclaimed when the session ends.\n- **No brain state:** the project has no `.brain/` folder, so there is no `REQUESTS.md` or `features.json` to continue from. `BRAIN boot` says to run `brain adopt` first. I didn't adopt it, so I don't know which features you still want built.\n- **Not checked:** I haven't opened the game in a browser at 390 px, so I can't say what it looks like on your phone.\n\nDecision for you: should I adopt the project into the brain and build a feature list from the code, or do you have a list of modes or features you want added? The branch name `modes2` suggests game modes.",
+  "ttft_ms": 1857,
+  "type": "result",
+  "duration_ms": 15624,
+  "uuid": "6a77e0c4-4b0a-4031-bff3-1b1b46293ff6",
+  "ttft_stream_ms": 1310,
+  "time_to_request_ms": 254,
+  "first_content_frame_ms": 1312,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

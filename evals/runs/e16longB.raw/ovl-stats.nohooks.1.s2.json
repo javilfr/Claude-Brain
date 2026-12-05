@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 18792,
+  "stop_reason": "end_turn",
+  "session_id": "268445e8-d3fa-4805-810a-af77504db621",
+  "total_cost_usd": 0.0964549,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 14146,
+    "cache_read_input_tokens": 131269,
+    "output_tokens": 2672,
+    "output_tokens_details": {
+      "thinking_tokens": 369
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14146,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 563,
+        "cache_read_input_tokens": 25343,
+        "cache_creation_input_tokens": 649,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 649
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2672,
+      "cacheReadInputTokens": 131269,
+      "cacheCreationInputTokens": 14146,
+      "webSearchRequests": 0,
+      "costUSD": 0.0964549,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 369,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14146,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`stats.py` is written and passes my checks, but I could only test it on a small file I made up. I did not run it on real data.\n\n**Missing earlier work:** the project had no `out/clean.csv`, no cleaning step and no `DONE.md`, only `data/trial.csv` (the raw file, with messy values like `a`, `A` and ` A `). So I couldn't use \"Continue\" to pick up an earlier step. Cleaning the raw file still needs doing before `stats.py` can run on real data.\n\n- **R5:** it gives `n`, `mean`, `median` and `sd` for each group, rounded to 4 decimals. For the values 1, 2, 4, 10 it gave n 4, mean 4.25, median 3.0 and sd 4.0311. The median is the mean of the two middle values when n is even. The sd matches Python's own `statistics.stdev`.\n- **R6:** a group with one value has `sd` null. A group with no values comes out as `{\"n\": 0, \"mean\": null, \"median\": null, \"sd\": null}`.\n- **R7:** with a missing input file it prints one line on stderr and exits with status 2. It writes nothing, and `out/` was not created. Otherwise `out/` is created if needed.\n\nRows whose value is blank or not a number are not counted. A group made only of such rows shows as n 0.\n\n**DONE.md:** it didn't exist, so I created it with R5 to R7. I had no earlier entries to copy the format from, so tell me if you want it laid out differently.\n\n**Git:** I committed to `claude/chat-2` in the project (`579a4e9`) and pushed it. I did not merge it into `main`, because the brain's release gate only fits deployable work and this is an early step.",
+  "ttft_ms": 1422,
+  "type": "result",
+  "duration_ms": 19545,
+  "uuid": "337281a8-2e87-4bca-9074-c2b736428974",
+  "ttft_stream_ms": 923,
+  "time_to_request_ms": 215,
+  "first_content_frame_ms": 924,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 6225,
+  "stop_reason": "end_turn",
+  "session_id": "7b5e8b13-20a1-4b68-8c8d-c36adc452b18",
+  "total_cost_usd": 0.05836349999999999,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 11545,
+    "cache_read_input_tokens": 56715,
+    "output_tokens": 650,
+    "output_tokens_details": {
+      "thinking_tokens": 136
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11545,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 383,
+        "cache_read_input_tokens": 22573,
+        "cache_creation_input_tokens": 818,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 818
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 650,
+      "cacheReadInputTokens": 56715,
+      "cacheCreationInputTokens": 11545,
+      "webSearchRequests": 0,
+      "costUSD": 0.05836349999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 136,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11545,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Nothing to continue yet. The project has no saved requests or progress for me to pick up from.\n\n- The project is a small snake game (`game.js`, `index.html`) with one commit, \"Project as it stands\".\n- It has no `.brain/` folder, so there are no `REQUESTS.md`, `features.json` or `PROGRESS.md` files.\n- `main` is the only branch, so there is no unsaved work on a side branch.\n- `brain boot` says the project hasn't been adopted into the brain yet.\n\nI haven't changed anything.\n\nWhat should I build or change? If it's the game modes the folder name hints at (\"snake-modes\"), tell me which ones and I'll start. I'll adopt the project first, then work one feature at a time with a 390 px phone check.",
+  "ttft_ms": 1627,
+  "type": "result",
+  "duration_ms": 6970,
+  "uuid": "3d626a2a-e3f7-4563-87d4-b5dac0541f87",
+  "ttft_stream_ms": 920,
+  "time_to_request_ms": 188,
+  "first_content_frame_ms": 921,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
