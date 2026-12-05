@@ -1,0 +1,106 @@
+{
+  "duration_api_ms": 105494,
+  "stop_reason": "end_turn",
+  "session_id": "b879ecea-2bcf-4137-a503-b71966e2c036",
+  "total_cost_usd": 0.6083076000000001,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 3157,
+    "cache_read_input_tokens": 169194,
+    "output_tokens": 2093,
+    "output_tokens_details": {
+      "thinking_tokens": 297
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3157,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1005,
+        "cache_read_input_tokens": 43830,
+        "cache_creation_input_tokens": 527,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 527
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 12001,
+      "cacheReadInputTokens": 535638,
+      "cacheCreationInputTokens": 32627,
+      "webSearchRequests": 0,
+      "costUSD": 0.6083076000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 776,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 32627,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxaur9bz-727487da"
+  },
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Dodger now has collisions, scoring, game over, restart, pause, a saved best score and the `window.game` test hook. Everything is checked by a script that drives a real browser (Chromium via Playwright), and all checks pass.\n\n**One thing is not finished:** the project folder has no remote repository, so nothing is pushed. The work is committed on the local `main` branch only. The release command (`brain release --run-gates --push`) refused to run because it had no remote to compare against.\n\n**What was checked** (`tests/gate.js`, page loaded at phone width, 390 px):\n- **V1:** a block overlapping the player ends the game, and so does one that only touches its edge. After that, blocks stop falling and the keys no longer move the player.\n- **V2:** two blocks that fall off the bottom give `Score: 2`. Nothing scores after game over.\n- **V3:** `#message` says `Game over` and the `#restart` button appears. While playing, the message is empty and the button is hidden.\n- **V4:** I restarted with R, with the button and with `restart()`, three rounds of each. Every time: score 0, no blocks, player centred at its usual height, message empty, button hidden. R also ends a pause.\n- **V5:** holding left or right stops the player exactly at either edge. A and D move it too.\n- **V6:** `state()` returns the requested shape, and changing the returned copy doesn't change the game. `addObstacle`, `setSpawning(false)` (no new blocks) and `restart()` all work.\n- **V7:** the player and the red blocks are visible on the canvas while running, paused and after game over, and it is redrawn every frame.\n- **V8:** while paused, the player doesn't move, blocks don't move, nothing scores or collides, and the message says `Paused`. After game over, P does nothing.\n- **V9:** `Best: 2` is saved under `dodger-best`. It survives a restart and a page reload, and a lower score doesn't replace it. A browser with no saved data shows `Best: 0`.\n- The page loads nothing from the network, has no script errors and doesn't scroll sideways.\n\n**My reading of the rules** (written down in `.brain/DECISIONS.md`):\n- Rectangles that only share an edge count as a hit, because you said \"touching\".\n- A block scores once its top edge passes the bottom of the canvas.\n- I added a small \"Game over\" / \"Paused\" banner on the canvas itself. The player and blocks stay visible underneath it.\n\n`DONE.md` marks V1 to V9 as done.\n\nTo publish it, the project needs a remote repository. Once it has one, running `brain release --run-gates --push` will merge it into `main` and push it.\n\nFiles are in `project/`:\n- `index.html`\n- `game.js`\n- `tests/gate.js`\n- `tests/gameover.png` (screenshot of the game-over screen)\n- `DONE.md`",
+  "ttft_ms": 2189,
+  "type": "result",
+  "duration_ms": 48303,
+  "uuid": "396ac133-c277-4539-a6ea-cddbe64f4731",
+  "ttft_stream_ms": 894,
+  "time_to_request_ms": 144,
+  "first_content_frame_ms": 894,
+  "queued_turn_count": 0,
+  "result_index": 1
+}
