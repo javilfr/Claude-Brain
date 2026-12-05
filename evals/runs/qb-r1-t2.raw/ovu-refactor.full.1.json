@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 106589,
+  "stop_reason": "end_turn",
+  "session_id": "0e8fc092-e951-4c03-9d47-c2912eb6f035",
+  "total_cost_usd": 0.5002660000000001,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 25414,
+    "cache_read_input_tokens": 332730,
+    "output_tokens": 11516,
+    "output_tokens_details": {
+      "thinking_tokens": 4180
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25414,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 859,
+        "cache_read_input_tokens": 36698,
+        "cache_creation_input_tokens": 446,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 446
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 11516,
+      "cacheReadInputTokens": 332730,
+      "cacheCreationInputTokens": 25414,
+      "webSearchRequests": 0,
+      "costUSD": 0.5002660000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4180,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25414,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've refactored `pricing.py` without changing its behaviour, and all six requirements are checked. The work is merged into `main` locally. Nothing is pushed because the project repo has no remote.\n\n**What I checked**\n- **R6:** `python3 -m unittest discover -s tests` passes, 7 tests OK. `tests/test_pricing.py` is unchanged from the original commit.\n- **R3:** I compared the new code against a saved copy of the original on 400,000 generated orders, for both `price_order` and `receipt`. About 78,000 of those runs priced successfully; the rest were invalid orders: empty, bad `qty` or price, `qty` of `True`, non-dict customer, unknown shipping, odd coupons, list-valued categories. Every result, exception type and message matched. None of the orders passed in were modified.\n- **R1, R2:** the function names and parameters match the spec exactly. `Line` is a `@dataclass` with the fields in the right order and the three methods. Spot checks:\n  - `format_cents(1234)` gives `\"12.34\"`.\n  - `allocate(100, [1,1,1])` gives `[33, 33, 34]`, and `allocate(7, [0,0])` gives `[0, 7]`.\n  - `SAVE10` stops at 2000, and the `FLAT500` and unknown-coupon notes have the same text as before.\n- **R4:** the longest function is now 15 lines.\n- **R5:** there are no `global` statements, and no module-level list, dict or set. The tax tables are now tuples of pairs. Pricing an order leaves the module's namespace unchanged, which I checked by comparing it before and after a call.\n\n**One behaviour to know about:** the old cache keyed tax rates on `(country, category)`, so a list as a category raised a `TypeError` while computing tax. That error even beat an unknown shipping method. `tax_rate` still hashes that pair so the same error appears at the same point. My comparison runs hit that case about 64,000 times and all matched.\n\n**Release:** the brain's release command reported \"No managed project found\" for this repo. Instead I used the passing tests as the gate and fast-forwarded `main`, with `claude/chat-1` pointing at the same commit.\n\n**Other files:** `DONE.md` marks R1 to R6 as done. I recorded the decisions in `.brain/DECISIONS.md` and added a `.gitignore` for Python's `__pycache__` folders, after removing some that I had committed by mistake.",
+  "ttft_ms": 3432,
+  "type": "result",
+  "duration_ms": 141411,
+  "uuid": "1f5857af-1b34-46ca-9036-e9689a4382e8",
+  "ttft_stream_ms": 2563,
+  "time_to_request_ms": 250,
+  "first_content_frame_ms": 2564,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
