@@ -108,3 +108,73 @@ class WipSnapshot(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AutosaveByScript(unittest.TestCase):
+    """The container-loss test (5 Dec): asked to build a new app, the brain never
+    checkpointed, so a lost container lost everything. The Stop hook now saves
+    every changed project beside the brain, and the SessionStart hook points
+    the next chat at it, with no command needed from Claude."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self._tmp.name)
+        self.brain = self.base / "Claude-Brain"
+        self.brain.mkdir()
+        self.remote = self.base / "origin.git"   # a bare repo beside the brain is never treated as a project
+        sh(self.base, "git", "init", "-q", "--bare", str(self.remote))
+        self.proj = self.base / "project"
+        self.proj.mkdir()
+        sh(self.proj, "git", "init", "-q", "-b", "main")
+        sh(self.proj, "git", "remote", "add", "origin", str(self.remote))
+        (self.proj / "README.md").write_text("start\n")
+        sh(self.proj, "git", "add", "-A")
+        sh(self.proj, "git", "commit", "-qm", "start")
+        sh(self.proj, "git", "push", "-q", "origin", "main")
+        (self.base / "notes").mkdir()            # a plain folder, no git: ignored
+        os.environ.update(ENV)
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def test_new_unmanaged_work_survives_a_fresh_clone_and_the_next_chat_is_told(self):
+        self.assertEqual(state._work_repos(self.brain), [self.proj])
+        (self.proj / "app.py").write_text("print('built in chat one')\n")   # never committed
+        notes = state.autosave(self.brain, "session-aaa")
+        self.assertEqual(len(notes), 1, notes)
+        self.assertIn("pushed", notes[0])
+        self.assertEqual(sh(self.proj, "git", "status", "--porcelain"), "?? app.py")  # the folder is untouched
+        self.assertEqual(sh(self.proj, "git", "rev-parse", "--abbrev-ref", "HEAD"), "main")
+        # the container is lost: the next chat starts from a fresh clone
+        import shutil
+        shutil.rmtree(self.proj)
+        sh(self.base, "git", "clone", "-q", str(self.remote), str(self.proj))
+        self.assertFalse((self.proj / "app.py").exists())
+        os.environ["BRAIN_SESSION_ID"] = "session-bbb"
+        try:
+            hints = state.restore_hints(self.brain)
+        finally:
+            os.environ.pop("BRAIN_SESSION_ID", None)
+        self.assertEqual(len(hints), 1, hints)
+        self.assertIn("brain/wip/session-aaa", hints[0])
+        ref = hints[0].split("checkout ")[1].split(" ")[0]
+        sh(self.proj, "git", "checkout", ref, "--", ".")
+        self.assertEqual((self.proj / "app.py").read_text(), "print('built in chat one')\n")
+
+    def test_nothing_to_save_is_quiet_and_pushes_nothing(self):
+        self.assertEqual(state.autosave(self.brain, "session-ccc"), [])
+        self.assertEqual(sh(self.remote, "git", "branch", "--list", "brain/*"), "")
+
+    def test_the_stop_hook_saves_even_without_a_transcript(self):
+        import shutil
+        import sys
+        hooks = self.brain / ".claude" / "hooks"
+        hooks.mkdir(parents=True)
+        root = Path(__file__).resolve().parents[1]
+        shutil.copy(root / ".claude" / "hooks" / "session_end.py", hooks / "session_end.py")
+        shutil.copytree(root / "engine", self.brain / "engine")
+        (self.proj / "half.py").write_text("x = 1\n")
+        p = subprocess.run([sys.executable, str(hooks / "session_end.py")], input=json.dumps({"session_id": "session-ddd"}),
+                           capture_output=True, text=True, env=dict(os.environ, **ENV), timeout=60)
+        self.assertEqual((p.returncode, p.stdout), (0, ""))
+        self.assertIn("brain/wip/session-ddd", sh(self.remote, "git", "branch", "--list", "brain/*"))

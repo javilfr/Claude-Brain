@@ -217,7 +217,10 @@ class HookTest(unittest.TestCase):
         pre = s["hooks"]["PreToolUse"][0]
         self.assertEqual(pre["matcher"], "Edit|Write|MultiEdit")
         self.assertIn('"$CLAUDE_PROJECT_DIR"/.claude/hooks/guard_paths.py', pre["hooks"][0]["command"])
-        self.assertEqual(s["hooks"]["Stop"][0]["hooks"][0]["timeout"], 20)
+        # 60 s: the Stop hook now also pushes unsaved project work to its side branch (state.autosave)
+        self.assertEqual(s["hooks"]["Stop"][0]["hooks"][0]["timeout"], 60)
+        start = s["hooks"]["SessionStart"][0]["hooks"][0]
+        self.assertIn('"$CLAUDE_PROJECT_DIR"/.claude/hooks/session_start.py', start["command"])
 
 
 if __name__ == "__main__":

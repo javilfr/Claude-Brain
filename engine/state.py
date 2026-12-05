@@ -194,7 +194,7 @@ def wip_ref(sid: str | None = None) -> str:
     return WIP_PREFIX + sid
 
 
-def snapshot_to_wip(project: Path) -> str:
+def snapshot_to_wip(project: Path, sid: str | None = None) -> str:
     """Push a snapshot of the whole working folder (tracked and untracked files,
     .gitignore respected) to ``brain/wip/<session>`` without touching HEAD, the
     index or any real branch. Each snapshot's parents are the previous snapshot
@@ -204,7 +204,7 @@ def snapshot_to_wip(project: Path) -> str:
     project = Path(project)
     import os
     import tempfile
-    ref = wip_ref()
+    ref = wip_ref(sid)
     with tempfile.TemporaryDirectory() as td:
         env = dict(os.environ, GIT_INDEX_FILE=str(Path(td) / "index"))
         def g(*a, input_text=None):
@@ -238,6 +238,57 @@ def snapshot_to_wip(project: Path) -> str:
         return f"work snapshot NOT pushed ({c.clip(pushed.stderr, 100)})"
     subprocess.run(["git", "-C", str(project), "update-ref", f"refs/remotes/origin/{ref}", commit], capture_output=True)
     return f"unsaved work pushed as a snapshot to {ref}"
+
+
+def _work_repos(brain_root: Path | None = None) -> list[Path]:
+    """Git working folders beside the brain that have a remote: the projects
+    a session may have changed, managed by the brain or not. Bare repositories
+    and folders without a remote are left out."""
+    out = []
+    for p in c.sibling_dirs(brain_root):
+        if (p / ".git").exists() and git(p, "remote"):
+            out.append(p)
+    return out
+
+
+def autosave(brain_root: Path | None = None, sid: str | None = None) -> list[str]:
+    """Save every changed project beside the brain to its private side branch
+    ``brain/wip/<session>``, by script, at the end of every turn (Stop hook).
+
+    The overnight container-loss test (5 Dec) showed why: asked to build a
+    new app, the brain never ran boot or checkpoint, so when the container
+    was lost the next chat found nothing, exactly like plain Claude Code.
+    Remembering a rule is not enough; a script must do it. Only the side
+    branch is pushed (never a real branch, never forced), so nothing the
+    owner sees changes until a chat restores it."""
+    notes = []
+    for p in _work_repos(brain_root):
+        try:
+            dirty = bool(git(p, "status", "--porcelain"))
+            head = git(p, "rev-parse", "--verify", "--quiet", "HEAD")
+            unpushed = bool(head) and not git(p, "branch", "-r", "--contains", head)
+            if dirty or unpushed:
+                n = snapshot_to_wip(p, sid)
+                if n:
+                    notes.append(f"{p.name}: {n}")
+        except (OSError, subprocess.SubprocessError) as e:
+            notes.append(f"{p.name}: snapshot failed ({type(e).__name__})")
+    return notes
+
+
+def restore_hints(brain_root: Path | None = None) -> list[str]:
+    """Lines for the start of a chat: saved work in a project beside the
+    brain that its checked-out branch does not have, with the commands to
+    look at it and restore it."""
+    out = []
+    for p in _work_repos(brain_root):
+        snaps = wip_snapshots(p)
+        if snaps:
+            ref = snaps[0].split(" ")[0]
+            out.append(f"Unsaved work from an earlier chat is in {p.name} on {', '.join(snaps)}. "
+                       f"See it with `git -C {p} diff HEAD {ref} --stat`; restore it with "
+                       f"`git -C {p} checkout {ref} -- .` before doing anything else, then commit.")
+    return out
 
 
 def wip_snapshots(project: Path, fetch: bool = True) -> list[str]:

@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
-"""Stop hook: record this session's real token use into the brain's inbox
-(the same capture as `brain close`), quietly.
+"""Stop hook: save unsaved project work to its side branch, then record this
+session's real token use into the brain's inbox (the same capture as
+`brain close`), quietly.
+
+Saving comes first and does not depend on the token capture: a container can
+be lost after any turn, and the overnight test (5 Dec) showed that a rule to
+checkpoint is not followed on its own. Each changed git project beside the
+brain gets a snapshot pushed to ``brain/wip/<session>`` (``state.autosave``).
 
 It never blocks and never prints: it always exits 0, and it does nothing when
 ``stop_hook_active`` is set (Claude is already continuing because of a stop
@@ -22,10 +28,20 @@ def main() -> int:
         if not isinstance(data, dict) or data.get("stop_hook_active"):
             return 0
         sid, transcript = data.get("session_id"), data.get("transcript_path")
-        if not isinstance(sid, str) or not sid or not isinstance(transcript, str) or not Path(transcript).is_file():
+        if not isinstance(sid, str) or not sid:
             return 0
+        if not isinstance(transcript, str) or not Path(transcript).is_file():
+            transcript = ""
         sys.path.insert(0, str(BRAIN))
         sys.dont_write_bytecode = True
+        try:
+            from engine import state
+            with contextlib.redirect_stdout(io.StringIO()):
+                state.autosave(BRAIN, sid)
+        except Exception:  # saving must never block the session or the capture
+            pass
+        if not transcript:
+            return 0
         from engine import common as c
         from engine import ledger
         main_path = Path(transcript)
