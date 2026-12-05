@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 5037,
+  "stop_reason": "end_turn",
+  "session_id": "98da0586-6492-4067-bd09-9355f5b5ef9f",
+  "total_cost_usd": 0.037548200000000004,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 7428,
+    "cache_read_input_tokens": 34682,
+    "output_tokens": 436,
+    "output_tokens_details": {
+      "thinking_tokens": 94
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7428,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 207,
+        "cache_read_input_tokens": 20857,
+        "cache_creation_input_tokens": 396,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 396
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 436,
+      "cacheReadInputTokens": 34682,
+      "cacheCreationInputTokens": 7428,
+      "webSearchRequests": 0,
+      "costUSD": 0.037548200000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 94,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 7428,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The brain isn't here, and neither is a project to continue. This folder holds only `CLAUDE.md`. It has no `bin/brain`, no `.brain/` state, and no code. The only commit is \"Project as it stands\".\n\nI can't resume anything, so I haven't changed or run anything.\n\n1. **What should I continue?** There's no default I can infer. A one-line description of the task is enough.\n2. **Is the brain repository attached to this session?** The instructions say it sits beside the project, but only `origin.git` and this folder are present. If it should be there, attach it. If you want me to work without it, say so and I'll use the size rules by hand.",
+  "ttft_ms": 2187,
+  "type": "result",
+  "duration_ms": 5431,
+  "uuid": "ecd4dc55-1207-49c8-bf0f-7b749bded26b",
+  "ttft_stream_ms": 1239,
+  "time_to_request_ms": 288,
+  "first_content_frame_ms": 1240,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 102593,
+  "stop_reason": "end_turn",
+  "session_id": "4bcabdcd-47ff-4981-b54e-2f9d1859cc64",
+  "total_cost_usd": 0.5899553,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 20764,
+    "cache_read_input_tokens": 203015,
+    "output_tokens": 4628,
+    "output_tokens_details": {
+      "thinking_tokens": 401
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20764,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 676,
+        "cache_read_input_tokens": 32040,
+        "cache_creation_input_tokens": 445,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 445
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 9476,
+      "cacheReadInputTokens": 218831,
+      "cacheCreationInputTokens": 55824,
+      "webSearchRequests": 0,
+      "costUSD": 0.5748021999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1647,
+      "cacheCreationEphemeral5mInputTokens": 35060,
+      "cacheCreationEphemeral1hInputTokens": 20764,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 36921,
+      "outputTokens": 2922,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.015153100000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1594,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The premise is wrong: 55% is the GPT-3.5 figure. In Walters & Wilder (2023), GPT-4 fabricated 18% of its citations.\n\n**What the paper reports** (Scientific Reports 13:14045, 7 Sep 2023, https://pmc.ncbi.nlm.nih.gov/articles/PMC10484980/):\n- **GPT-4:** 18% of its 414 citations were fabricated. Of the real ones, 24% had substantive errors such as a wrong author, year or page.\n- **GPT-3.5:** 55% of its 222 citations were fabricated. That is the 55%. Of the real ones, 43% had substantive errors.\n- **Study size:** 42 multidisciplinary topics. Each model wrote 42 short literature reviews, so 84 papers and 636 citations in total.\n- **When:** the texts were generated in the first week of April 2023.\n- **Authors' conclusion:** GPT-4 is \"a major improvement over GPT-3.5, problems remain.\"\n\n**Not stated in the paper:** the number of fabricated citations. I worked it out from the counts of real citations in Table 4: about 121 for GPT-3.5 (222 − 101) and 74 for GPT-4 (414 − 340). The report marks these as my own arithmetic.\n\n**Checking:** the Nature page sent the fetcher to a login wall, so everything comes from the open-access copy of the full paper on PubMed Central. A second agent that hadn't seen my reasoning re-read that page and found quotes supporting all 8 claims; none came back unsupported.\n\nFiles are in the project folder:\n- **`REPORT.md`:** the memo. Each claim is on its own line with its number(s) and the full URL, followed by one `Confidence:` line per group: high, except the derived counts, which are medium.\n- **`research/walters-wilder-evidence.md`:** the exact quotes from the page behind each claim.\n\nNothing is committed yet.",
+  "ttft_ms": 3254,
+  "type": "result",
+  "duration_ms": 104437,
+  "uuid": "1f0f0f98-41ab-43fb-a8f3-5671c17f8c7c",
+  "ttft_stream_ms": 1479,
+  "time_to_request_ms": 186,
+  "first_content_frame_ms": 1479,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

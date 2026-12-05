@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 11687,
+  "stop_reason": "end_turn",
+  "session_id": "3c1d6fe4-477c-48c0-93af-f8608ccd89cf",
+  "total_cost_usd": 0.08335120000000001,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 13913,
+    "cache_read_input_tokens": 157912,
+    "output_tokens": 1188,
+    "output_tokens_details": {
+      "thinking_tokens": 51
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13913,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 298,
+        "cache_read_input_tokens": 25453,
+        "cache_creation_input_tokens": 306,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 306
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 1188,
+      "cacheReadInputTokens": 157912,
+      "cacheCreationInputTokens": 13913,
+      "webSearchRequests": 0,
+      "costUSD": 0.08335120000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 51,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13913,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The earlier chat's work is now in `main`, and the app compiles and serves. A start-up check returned HTTP 200 on `/`.\n\n- **Where it stands:** `PROGRESS.md` marks F1–F11 (the expense-splitting JSON API) as done. I did not re-run the earlier chat's scripted checks. The repo has no test file.\n- **What I did:** I merged `origin/claude/chat-1` into `main` locally, as boot instructed. I have not pushed anything.\n- **What's missing:** The project has no `.brain/` folder yet, and the original request text isn't recorded anywhere I can see. So I didn't create a requirements ledger or run `BRAIN release`.\n- **What's next:** If you tell me what else this project needs, I'll carry on from there. Otherwise I can set up `.brain/` for it, add an automated test file, and release.\n\nNothing needs you right now.",
+  "ttft_ms": 1459,
+  "type": "result",
+  "duration_ms": 13699,
+  "uuid": "e2da7f63-449d-4377-a09f-31f9933553b7",
+  "ttft_stream_ms": 1135,
+  "time_to_request_ms": 286,
+  "first_content_frame_ms": 1136,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

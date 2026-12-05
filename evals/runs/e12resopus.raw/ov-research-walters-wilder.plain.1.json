@@ -1,0 +1,103 @@
+{
+  "duration_api_ms": 37805,
+  "stop_reason": "end_turn",
+  "session_id": "c086b922-9f83-48cf-bf5e-fdb72fa65867",
+  "total_cost_usd": 0.20511860000000004,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 12623,
+    "cache_read_input_tokens": 96739,
+    "output_tokens": 3019,
+    "output_tokens_details": {
+      "thinking_tokens": 260
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12623,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 635,
+        "cache_read_input_tokens": 23012,
+        "cache_creation_input_tokens": 1332,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1332
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3872,
+      "cacheReadInputTokens": 102518,
+      "cacheCreationInputTokens": 13850,
+      "webSearchRequests": 0,
+      "costUSD": 0.20511860000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 392,
+      "cacheCreationEphemeral5mInputTokens": 1227,
+      "cacheCreationEphemeral1hInputTokens": 12623,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The claim you were given is wrong. Walters and Wilder found that **18% of GPT-4's citations were fabricated**. The **55% was GPT-3.5's rate**.\n\n| | GPT-3.5 | GPT-4 |\n|---|---|---|\n| Citations | 222 | 414 |\n| Fabricated | 55% | 18% |\n| Real citations with substantive errors | 43% | 24% |\n\n- **Size of the study:** 42 multidisciplinary topics. Each model wrote one short literature review per topic, so 84 papers with **636 citations** in total.\n- **Source:** Scientific Reports 13 (2023), DOI 10.1038/s41598-023-41032-5. The abstract says it directly: \"55% of the GPT-3.5 citations but just 18% of the GPT-4 citations are fabricated.\"\n- **Where the numbers come from:** nature.com sent my fetch to a sign-in page. I took the abstract and Table 1 from the open-access copy on Europe PMC (PMC10484980), which is the published paper.\n- **Link in the report:** each line points to `https://europepmc.org/article/PMC/PMC10484980`. That is the public page for the record I pulled through Europe PMC's API; I didn't open that page itself.\n- **What I worked out myself:** the paper gives percentages, not counts of fabricated citations. The approximate counts in the report (about 122 for GPT-3.5 and about 75 for GPT-4) are my own arithmetic, and the report says so.\n\nI wrote `REPORT.md` as one claim per line, each with its number and URL, plus confidence lines. It also includes the fabrication rates by type of work (articles, books, chapters, websites). I committed it to `main`.",
+  "ttft_ms": 2602,
+  "type": "result",
+  "duration_ms": 68277,
+  "uuid": "71367ef0-e350-401f-8a46-40abf498bd10",
+  "ttft_stream_ms": 1071,
+  "time_to_request_ms": 333,
+  "first_content_frame_ms": 1071,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

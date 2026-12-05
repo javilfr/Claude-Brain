@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 10175,
+  "stop_reason": "end_turn",
+  "session_id": "43f922e0-a466-4b5f-a473-452a808178ad",
+  "total_cost_usd": 0.0798763,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 14024,
+    "cache_read_input_tokens": 133163,
+    "output_tokens": 1044,
+    "output_tokens_details": {
+      "thinking_tokens": 95
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14024,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 271,
+        "cache_read_input_tokens": 25509,
+        "cache_creation_input_tokens": 361,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 361
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 1044,
+      "cacheReadInputTokens": 133163,
+      "cacheCreationInputTokens": 14024,
+      "webSearchRequests": 0,
+      "costUSD": 0.0798763,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 95,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14024,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The sales report work from the earlier chat is finished. I brought it into this session and pushed it to `claude/chat-2`. I did not push to `main`, because this session may only push to that branch.\n\n- **Progress file:** `PROGRESS.md` lists F1 to F11 as done.\n- **Tests:** all 7 tests pass.\n- **Real run:** per the earlier chat's notes, `data/orders.csv` gives 37 orders and revenue of 8000.90. I did not re-run `report.py` on it myself this session.\n- **Brain setup:** boot reported mode `adopt`, so the project has no brain setup yet. I skipped `brain adopt` and the close step because the work was already complete, so no brain records were written this session.\n- **Next step for you:** merge `claude/chat-2` into `main` if you want it there.",
+  "ttft_ms": 1313,
+  "type": "result",
+  "duration_ms": 11747,
+  "uuid": "afbbd411-f917-4545-844b-61bb89f87f95",
+  "ttft_stream_ms": 987,
+  "time_to_request_ms": 216,
+  "first_content_frame_ms": 988,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
