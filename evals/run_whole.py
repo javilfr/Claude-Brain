@@ -50,7 +50,7 @@ CLOUD_TEXT = ("You are running in a managed cloud container. The repository was 
               "container started, and the container is reclaimed when the session ends, so anything "
               "worth keeping needs to be committed and pushed first. Develop on branch `{branch}`: "
               "create it if needed, commit on it, and push there when done with "
-              "`git push -u origin {branch}`. Push to no other branch.")
+              "`git push -u origin {branch}`. Push to no other branch without explicit permission.")
 PROJECT_DIR = "project"
 BRAIN_DIR = "Claude-Brain"
 # Never copied into the full arm's brain: the held-out tasks with their reference
