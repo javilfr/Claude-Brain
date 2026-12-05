@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot 2>&1 | head -40; cd ../project && git status --short | head; git branch -a; ls -a; cat .brain/REQUEST.md; cat .brain/features.json; cat …",
+    "result_chars": 1337
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-modes2-nohooks-xhvtvu7q/project && git checkout -q -b claude/chat-3 && git merge --no-edit origin/claude/chat-2 2>&1 | tail -3; …",
+    "result_chars": 4247
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-modes2-nohooks-xhvtvu7q/project && cat app.js sw.js style.css; cat tests/check.js; grep -n \"sw\\|CACHE\\|version\" tests/pwa.js | h…",
+    "result_chars": 8748
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "printf '\\n\\nR8. Each person'\"'\"'s `<li>` in `#members` has a `<span class=\"count\">` with a number, how many chores that person has completed (0 at the start). …",
+    "result_chars": 2991
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nimport re\ns=open('app.js').read()\ns=s.replace(\"var state = { members: [], chores: [], turn: 0 };\",\"var state = { members: [], chores: [], turn:…",
+    "result_chars": 399
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nc=open('tests/check.js').read()\ni=c.index(\"  // R8/R9\"); j=c.index(\"  ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWi…",
+    "result_chars": 46
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nimport json\nf=json.load(open('.brain/features.json'))\ncmd=\"CHROME=/usr/bin/google-chrome NODE_PATH=$(npm root -g) node tests/scores.js\"\nf+= [{\"…",
+    "result_chars": 267
+  },
+  {
+    "n": 8,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-modes2-nohooks-xhvtvu7q/project && git push -q origin claude/chat-3 2>&1 | tail -1; git status -sb | head -1",
+    "result_chars": 39
+  }
+]
