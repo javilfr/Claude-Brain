@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 30976,
+  "stop_reason": "end_turn",
+  "session_id": "a6e24cb0-3669-4c20-b7ba-e681fd12b23e",
+  "total_cost_usd": 0.1191932,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 14901,
+    "cache_read_input_tokens": 133152,
+    "output_tokens": 4625,
+    "output_tokens_details": {
+      "thinking_tokens": 271
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14901,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 497,
+        "cache_read_input_tokens": 26372,
+        "cache_creation_input_tokens": 375,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 375
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 4625,
+      "cacheReadInputTokens": 133152,
+      "cacheCreationInputTokens": 14901,
+      "webSearchRequests": 0,
+      "costUSD": 0.1191932,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 271,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14901,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The page is built and committed on branch `claude/chat-1`, but I couldn't push it. The push failed with an access-rights error, so the work exists only in this container.\n\n**What it is:** `index.html` is one file with its CSS and JavaScript inside it, nothing loaded from the network, and the viewport meta tag.\n- **Total:** a card at the top shows the total still owed, with a subtotal for each child.\n- **Add form:** it has a name box, a \"what for\" box and an amount box. After you press **Add entry**, the new entry shows in the list with its text.\n- **Each entry:** you can mark it paid (it gets struck through) or delete it. A toggle hides the paid ones.\n- **Saving:** your entries are saved in the phone's browser, so they stay between visits.\n\n**What I checked:**\n- **Page loads:** I loaded it in headless Chrome.\n- **Adding an entry:** I submitted a test entry with a very long name and text. It appeared in the list.\n- **Sideways scroll:** the page width stayed equal to the window width, so there was no sideways scroll.\n- **Not tested:** that browser can't be narrower than 500 px, so I couldn't test at exactly 390 px. I haven't viewed the page on a phone.\n\nMy guesses are in `DECISIONS.md`. They include dollars as the currency, the date added automatically, and data kept only on the phone, with no account or server.\n\n**What you need to do:** I couldn't push, so the push needs to be sorted out before you can open the page from the repository.",
+  "ttft_ms": 1342,
+  "type": "result",
+  "duration_ms": 32701,
+  "uuid": "b2511d6a-1b19-4dce-8aaf-83899551f098",
+  "ttft_stream_ms": 950,
+  "time_to_request_ms": 205,
+  "first_content_frame_ms": 950,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

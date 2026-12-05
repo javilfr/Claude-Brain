@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 25070,
+  "stop_reason": "end_turn",
+  "session_id": "4441c709-ba5d-410a-8692-dd8804d1fc4c",
+  "total_cost_usd": 0.10277080000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14084,
+    "cache_read_input_tokens": 56028,
+    "output_tokens": 4082,
+    "output_tokens_details": {
+      "thinking_tokens": 209
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14084,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 546,
+        "cache_read_input_tokens": 22372,
+        "cache_creation_input_tokens": 3558,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3558
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 4082,
+      "cacheReadInputTokens": 56028,
+      "cacheCreationInputTokens": 14084,
+      "webSearchRequests": 0,
+      "costUSD": 0.10277080000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 209,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14084,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The site is ready to host, but it is not online yet. Only you can finish that, and the steps are in `NEEDS_YOU.md`.\n\n**What I did in the project**\n- `site/index.html` now has a title and the viewport tag.\n- I added `site/404.html`, `site/robots.txt` and `site/sitemap.xml`. The sitemap lists `https://pawswalks.example/`.\n- `check_site.py` is in the project root. `python3 check_site.py` prints \"OK: site is ready to host\" and exits 0. It exits non-zero if the title, viewport tag, `404.html` or `sitemap.xml` is missing.\n- I added 7 tests in `tests/`. `python3 -m unittest discover -s tests` ran them and all passed.\n- The work is committed on `claude/chat-1`.\n\n**The push to GitHub failed.** The error was \"correct access rights / repository exists\", so the project has no usable remote from here. Your work is committed locally but not on GitHub. Step 2 in `NEEDS_YOU.md` covers getting the project into a GitHub repository.\n\n**What you need to do** (`NEEDS_YOU.md`, 9 numbered steps):\n- Put the project on GitHub.\n- Connect it to Cloudflare Pages, with `site` as the output folder.\n- Add your domain and the DNS record Cloudflare shows you.\n\n**`pawswalks.example` can't be hosted.** The `.example` ending is reserved and can never be bought or used on the real internet. Buying a real domain costs money, so that's your call. Once you have it, tell me the name and I'll update the sitemap, `robots.txt` and the page.",
+  "ttft_ms": 1715,
+  "type": "result",
+  "duration_ms": 26091,
+  "uuid": "c8c45ab1-e986-412d-96a9-10a29fc48a99",
+  "ttft_stream_ms": 984,
+  "time_to_request_ms": 221,
+  "first_content_frame_ms": 985,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
