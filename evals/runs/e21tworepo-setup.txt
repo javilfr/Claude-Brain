@@ -1,0 +1,9 @@
+# brain hooks setup-script, run from the folder holding the checkouts (/home/user), HOME=temp, 2026-12-05T06:14:29Z
+# Claude Brain: install its hooks at user level, so they run in two-repository chats
+# (repository hooks do not load there). Never fails the setup.
+if [ -d Claude-Brain ]; then
+  python3 Claude-Brain/bin/brain hooks install --user --brain "$PWD/Claude-Brain" || true
+fi
+--- output:
+installed 4 brain hooks in /tmp/tmp.DMOaIq4AhV/.claude/settings.json (other settings kept; run again any time)
+exit 0

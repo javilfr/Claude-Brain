@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovf-spanish-candidate2r-52sk9k4a/project && ls -la && git status | head -5 && git branch -a",
+    "result_chars": 303
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "ls -la .brain && git log --oneline | head -3; git checkout -b claude/chat-1",
+    "result_chars": 218
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat .brain/REQUESTS.md",
+    "result_chars": 837
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "mkdir -p tests && cat > vacaciones.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Cuenta los dias que faltan para las vacaciones (20 de diciembre).\"\"\"\nimport argparse\nim…",
+    "result_chars": 15
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "sed -i 's/test_año_bisiesto/test_año_siguiente_bisiesto/' tests/test_vacaciones.py\ncat > README.md <<'EOF'\n# Días para las vacaciones\n\nScript que dice cuántos …",
+    "result_chars": 324
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "printf '__pycache__/\\n' > .gitignore && git add -A && git commit -qm \"Añade vacaciones.py: días que faltan para el 20 de diciembre\n\nCo-Authored-By: Claude Sonn…",
+    "result_chars": 78
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "git remote -v; git log --oneline | head -2; git status --short",
+    "result_chars": 97
+  }
+]

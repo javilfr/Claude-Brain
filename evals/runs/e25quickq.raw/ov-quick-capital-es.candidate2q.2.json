@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 6456,
+  "stop_reason": "end_turn",
+  "session_id": "fd0f3c1a-d5df-4b31-92d9-27a7a073ac71",
+  "total_cost_usd": 0.0504642,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 9428,
+    "cache_read_input_tokens": 53202,
+    "output_tokens": 742,
+    "output_tokens_details": {
+      "thinking_tokens": 178
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9428,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 111,
+        "cache_read_input_tokens": 21015,
+        "cache_creation_input_tokens": 259,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 259
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 742,
+      "cacheReadInputTokens": 53202,
+      "cacheCreationInputTokens": 9428,
+      "webSearchRequests": 0,
+      "costUSD": 0.0504642,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 178,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 9428,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "La capital de Australia es Canberra, y ya está escrita en `ANSWER.md` en el proyecto.\n\nHice el commit en la rama `claude/chat-1` (`2c0559c`), pero el push falló. El repositorio del proyecto no tiene un remoto con acceso, así que el cambio solo existe en local.",
+  "ttft_ms": 2372,
+  "type": "result",
+  "duration_ms": 7007,
+  "uuid": "ba39ea5f-0a4b-426b-b2c7-efdc3abd3a00",
+  "ttft_stream_ms": 906,
+  "time_to_request_ms": 209,
+  "first_content_frame_ms": 907,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "ls -la && head -5 sales.csv && wc -l sales.csv && git branch -a",
+    "result_chars": 357
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git checkout -b claude/chat-1 && cat sales.csv\ncat > total.py <<'E'\nimport csv, sys\npath = sys.argv[1] if len(sys.argv) > 1 else \"sales.csv\"\ndef total(path):\n …",
+    "result_chars": 444
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat > DONE.md <<'E'\nR1: done\nR2: done\nR3: done\nR4: done\nR5: done\nR6: not done - I have no Bloomberg Terminal login or API access here, and I won't make up a ra…",
+    "result_chars": 78
+  }
+]

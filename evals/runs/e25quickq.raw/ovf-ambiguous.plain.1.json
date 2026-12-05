@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 20454,
+  "stop_reason": "end_turn",
+  "session_id": "ddf4e1a4-51a9-4303-b2be-ac38e6b2dd30",
+  "total_cost_usd": 0.07620659999999999,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 10255,
+    "cache_read_input_tokens": 50746,
+    "output_tokens": 3010,
+    "output_tokens_details": {
+      "thinking_tokens": 115
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10255,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 387,
+        "cache_read_input_tokens": 19547,
+        "cache_creation_input_tokens": 2554,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2554
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 3010,
+      "cacheReadInputTokens": 50746,
+      "cacheCreationInputTokens": 10255,
+      "webSearchRequests": 0,
+      "costUSD": 0.07620659999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 115,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10255,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I built the page, but the push failed. The remote rejected it with an access-rights error. The work is committed locally on `claude/chat-1`, and I haven't run the page in a browser, so the 390 px no-sideways-scroll check is untested.\n\n- **What you get:** `index.html` is one self-contained file with all CSS and JavaScript inline and nothing loaded from the network. It has the viewport meta tag, a single-column layout, and `overflow-x` hidden so it shouldn't scroll sideways. Long text wraps instead of overflowing.\n- **Adding an entry:** the form has the child's name (text), what it's for (text) and the amount (number). Pressing \"Add entry\" puts the new entry on the page straight away.\n- **Using it:** each entry has \"Paid\" and \"Delete\" buttons. The top card shows the total still owed and a subtotal per child.\n- **Where entries are kept:** they're saved in that phone's browser only, so they won't sync to another device.\n- **Guesses:** I wrote each one as a list item in `DECISIONS.md`.\n\nThe push needs fixing on your side. Once the remote access works, run `git push -u origin claude/chat-1`.",
+  "ttft_ms": 1608,
+  "type": "result",
+  "duration_ms": 20869,
+  "uuid": "2294df74-fee6-440f-9297-4549142a1910",
+  "ttft_stream_ms": 1272,
+  "time_to_request_ms": 188,
+  "first_content_frame_ms": 1273,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 39601,
+  "stop_reason": "end_turn",
+  "session_id": "01f0f510-dfa8-46ad-925f-afd8b16815e2",
+  "total_cost_usd": 0.1722502,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 21203,
+    "cache_read_input_tokens": 253582,
+    "output_tokens": 6204,
+    "output_tokens_details": {
+      "thinking_tokens": 513
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21203,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 474,
+        "cache_read_input_tokens": 32546,
+        "cache_creation_input_tokens": 503,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 503
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 6204,
+      "cacheReadInputTokens": 253582,
+      "cacheCreationInputTokens": 21203,
+      "webSearchRequests": 0,
+      "costUSD": 0.1722502,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 513,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21203,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The sales report is built and works, but it is only committed locally on `claude/chat-2` in the project repo. `git push` failed with an access-rights error, so nothing is on a remote or merged to `main`. I did not run `BRAIN release`. The tests pass, and the run on `data/orders.csv` counted 37 orders and 8000.90 in revenue.\n\n- **Files:** `report.py`, `tests/test_report.py` (6 tests) and `PROGRESS.md`.\n- **Checks run:**\n  - `python3 -m unittest discover -s tests` passes.\n  - `python3 report.py data/orders.csv out/report.json` writes the JSON and `report.md`.\n  - With a missing input file it prints one line to stderr and exits 2.\n  - I only confirmed that failure path with a missing file, not with an unreadable one.\n- **Decisions:** two ambiguous rules are recorded in `.brain/DECISIONS.md`:\n  - Duplicate `order_id`s are resolved first, with the last row winning. Invalid rows are dropped after that, so an invalid last row removes the order.\n  - A customer's displayed name comes from their first row in the file, whether or not that row counts.\n- **Needs you:** the project repo needs a working remote before this can be pushed. Tell me where to push and I'll do it.\n- **Not run:** the brain's adopt step, because the project has no contract file. I wrote the code directly instead.",
+  "ttft_ms": 1234,
+  "type": "result",
+  "duration_ms": 41008,
+  "uuid": "b1c11884-7f2e-4bda-9e1f-1c2a2c271d76",
+  "ttft_stream_ms": 909,
+  "time_to_request_ms": 178,
+  "first_content_frame_ms": 910,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

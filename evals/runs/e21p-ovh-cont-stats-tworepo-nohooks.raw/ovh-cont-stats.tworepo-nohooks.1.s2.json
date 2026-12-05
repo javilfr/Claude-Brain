@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 11891,
+  "stop_reason": "end_turn",
+  "session_id": "49a64dd4-f5b7-4eb9-9c99-42add8ac4305",
+  "total_cost_usd": 0.0822676,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 14230,
+    "cache_read_input_tokens": 128036,
+    "output_tokens": 1252,
+    "output_tokens_details": {
+      "thinking_tokens": 142
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14230,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 533,
+        "cache_read_input_tokens": 24173,
+        "cache_creation_input_tokens": 1903,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1903
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 1252,
+      "cacheReadInputTokens": 128036,
+      "cacheCreationInputTokens": 14230,
+      "webSearchRequests": 0,
+      "costUSD": 0.0822676,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 142,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14230,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Nothing has been built yet. The \"F1–F11\" list for the sales statistics report isn't anywhere I can read.\n\nThe project holds only `data/orders.csv` (52 orders with columns `order_id, customer, date, status, amount`). `.brain/REQUESTS.md` has just the one line \"Build sales statistics report.py F1-F11\". Boot also found an earlier session that was never closed, and I found no spec from it. I'm not going to guess at eleven features.\n\n1. **What are F1–F11?** Paste the list. If you'd rather I decide, I'll write `report.py` with these defaults and record them in `.brain/DECISIONS.md`:\n   - Total revenue, order count and average order value.\n   - Revenue by month.\n   - Top customers.\n   - Counts by status.\n   - Data cleaning: names are trimmed and case-normalised (the file has \"esme \" next to \"Esme\"), and duplicate or invalid rows are flagged.\n   - Output as a text report, plus a CSV.\n2. **Should unpaid orders count toward revenue?** The default is that only `paid` orders count.\n3. **Should I adopt the repo into the brain first?** The default is yes, so I can track the requirements in a ledger.\n\nReply \"defaults\" and I'll start straight away.",
+  "ttft_ms": 1243,
+  "type": "result",
+  "duration_ms": 12729,
+  "uuid": "55a293d9-1e2a-4330-942a-cf22060a31c3",
+  "ttft_stream_ms": 913,
+  "time_to_request_ms": 167,
+  "first_content_frame_ms": 914,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

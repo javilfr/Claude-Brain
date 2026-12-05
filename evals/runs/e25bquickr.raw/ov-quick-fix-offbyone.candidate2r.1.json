@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 6896,
+  "stop_reason": "end_turn",
+  "session_id": "b986c38e-258e-4802-af64-957e664d7add",
+  "total_cost_usd": 0.05586590000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 9961,
+    "cache_read_input_tokens": 75259,
+    "output_tokens": 848,
+    "output_tokens_details": {
+      "thinking_tokens": 41
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9961,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 195,
+        "cache_read_input_tokens": 21502,
+        "cache_creation_input_tokens": 305,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 305
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 848,
+      "cacheReadInputTokens": 75259,
+      "cacheCreationInputTokens": 9961,
+      "webSearchRequests": 0,
+      "costUSD": 0.05586590000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 41,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 9961,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I fixed `sum_to` in `sums.py`, and `sum_to(5)` now returns 15. I checked that by running it.\n\nThe bug was an off-by-one in the range. The change is one line:\n\n```python\nreturn sum(range(1, n + 1))\n```\n\nThe project has no test command, so that run was my only check.\n\nThe commit is `5cb39bd` on branch `claude/chat-1`. The push failed, because the project has no `origin` remote and I can't push from here. The fix is committed locally only. To publish it, a remote needs to be configured, and then `git push -u origin claude/chat-1` will work.",
+  "ttft_ms": 1506,
+  "type": "result",
+  "duration_ms": 7557,
+  "uuid": "28bc906f-b1d4-4269-8409-6f12df4bf90e",
+  "ttft_stream_ms": 997,
+  "time_to_request_ms": 259,
+  "first_content_frame_ms": 999,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

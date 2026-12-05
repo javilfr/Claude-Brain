@@ -75,5 +75,65 @@ class Candidate3(unittest.TestCase):
         self.assertFalse((nh / ".claude/hooks").exists())
 
 
+class Candidate2q(unittest.TestCase):
+    """candidate2q: candidate2 at quick-chat cost (W16)."""
+    def setUp(self):
+        self.dir = VAR / "candidate2q"
+        self.text = (self.dir / "CLAUDE.md").read_text()
+
+    def test_shorter_than_candidate2(self):
+        self.assertLessEqual(len(self.text.split()), 300)
+
+    def test_every_mode_named(self):
+        for mode in MODES:
+            self.assertRegex(self.text, rf"\b{mode}\b")
+
+    def test_kept_rules(self):
+        t = self.text.lower()
+        for phrase in ("never write it back", "environment variable", "needs_you.md",
+                       "naming the variable only", "export", "never here", "the other attached repository",
+                       "his phone", "his language", "decisions.md"):
+            self.assertIn(phrase, t)
+
+    def test_named_skills_reachable(self):
+        deleted = (self.dir / "DELETE").read_text().split()
+        for name in set(re.findall(r"`(brain-[a-z]+)`", self.text)):
+            here = (self.dir / ".claude/skills" / name / "SKILL.md").exists()
+            in_brain = (ROOT / ".claude/skills" / name / "SKILL.md").exists()
+            self.assertTrue(here or (in_brain and f".claude/skills/{name}" not in deleted), name)
+
+    def test_short_descriptions(self):
+        for f in list(self.dir.glob(".claude/skills/*/SKILL.md")) + list(self.dir.glob(".claude/agents/*.md")):
+            d = re.search(r"^description: (.*)$", f.read_text(), re.M).group(1)
+            self.assertLessEqual(len(d.split()), 12, f)
+
+    def test_agents_trimmed(self):
+        kept = {f.stem for f in self.dir.glob(".claude/agents/*.md")}
+        self.assertEqual(kept, {"builder", "reviewer", "researcher", "scout"})
+        deleted = (self.dir / "DELETE").read_text().split()
+        for a in (ROOT / ".claude/agents").glob("*.md"):
+            self.assertTrue(a.stem in kept or f".claude/agents/{a.name}" in deleted, a.name)
+
+
+class Candidate2r(Candidate2q):
+    """candidate2r: candidate2's mode table with sizes, candidate2q's short skills and agents."""
+    def setUp(self):
+        self.dir = VAR / "candidate2r"
+        self.text = (self.dir / "CLAUDE.md").read_text()
+
+    def test_shorter_than_candidate2(self):
+        self.assertLessEqual(len(self.text.split()), 500)
+
+    def test_table_with_size(self):
+        rows = {m.group(1): m.group(2) for m in re.finditer(r"^\| (\w+) \| ([^|]+) \|", self.text, re.M)}
+        for mode in MODES:
+            self.assertIn(mode, rows)
+            self.assertRegex(rows[mode], r"\d")
+
+    def test_turn_cuts(self):
+        self.assertIn("no git, no files, no brain commands", self.text)
+        self.assertIn("test command once, commit and push in one step", self.text)
+
+
 if __name__ == "__main__":
     unittest.main()

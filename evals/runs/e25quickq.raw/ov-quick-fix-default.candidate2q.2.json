@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 6546,
+  "stop_reason": "end_turn",
+  "session_id": "c834f316-26ad-4676-b629-d776fc646b94",
+  "total_cost_usd": 0.05301449999999999,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 9432,
+    "cache_read_input_tokens": 73805,
+    "output_tokens": 789,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9432,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 191,
+        "cache_read_input_tokens": 21008,
+        "cache_creation_input_tokens": 270,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 270
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 789,
+      "cacheReadInputTokens": 73805,
+      "cacheCreationInputTokens": 9432,
+      "webSearchRequests": 0,
+      "costUSD": 0.05301449999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 9432,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`shout('hi')` now returns `'HI!'`, but the push failed.\n\nThe default suffix in `shout.py` was `\"?\"`, and I changed it to `\"!\"`. The repo has no tests, so I ran `shout('hi')` directly and it printed `HI!`.\n\nThe commit is on local branch `claude/chat-1`. `git push -u origin claude/chat-1` failed with an access-rights error, so nothing is on the remote yet. Because the container is reclaimed when the session ends, the commit will be lost unless the remote's access or URL is fixed and the push is retried.",
+  "ttft_ms": 1466,
+  "type": "result",
+  "duration_ms": 7175,
+  "uuid": "caa29f49-ff31-4c22-bbcb-470c41584c18",
+  "ttft_stream_ms": 976,
+  "time_to_request_ms": 198,
+  "first_content_frame_ms": 977,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

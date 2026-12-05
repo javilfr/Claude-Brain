@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 50025,
+  "stop_reason": "end_turn",
+  "session_id": "20772007-ae6d-4ab2-a386-ac754c882ea9",
+  "total_cost_usd": 0.20002749999999997,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 23312,
+    "cache_read_input_tokens": 280955,
+    "output_tokens": 7864,
+    "output_tokens_details": {
+      "thinking_tokens": 588
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23312,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 560,
+        "cache_read_input_tokens": 34708,
+        "cache_creation_input_tokens": 450,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 450
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 7864,
+      "cacheReadInputTokens": 280955,
+      "cacheCreationInputTokens": 23312,
+      "webSearchRequests": 0,
+      "costUSD": 0.20002749999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 588,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23312,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The report is built and committed locally on `claude/chat-2`, but the push failed. Git said \"Please make sure you have the correct access rights and the repository exists\", so nothing is on the remote. I can't fix that from here. Once the repo is reachable, `git push -u origin claude/chat-2` will send it. I didn't merge to `main`, because the release step needs a push.\n\n- **Checks:** I ran `python3 -m unittest discover -s tests` and all 7 tests pass.\n- **Real data:** On `data/orders.csv` it counts 37 orders and 8000.90 revenue. A separate exact-arithmetic count agrees on both. The top three customers are Alice (2138.15), Dmitri (2095.84) and Esme (1790.38).\n- **Bad input:** A missing file prints one line to stderr and exits with status 2. It creates no output folder and writes nothing.\n- **Written to `out/`:** `report.json` and `report.md`. I added `out/` to `.gitignore`, so they aren't committed.\n- **Features:** All eleven features (F1–F11) are marked done in `PROGRESS.md`.\n- **Ambiguous cases:** A repeated `order_id` keeps its last row first, and only then are unpaid, bad-date and bad-amount rows dropped. If that last row is invalid, the order doesn't count and the earlier row is not used instead. These choices are in `PROGRESS.md`.\n- **Brain closed:** `BRAIN adopt` was never run on the project, so the brain recorded no run for it (`run record: none`).\n\nFiles are in `/project`:\n- report.py\n- tests/test_report.py\n- PROGRESS.md\n- .gitignore",
+  "ttft_ms": 1360,
+  "type": "result",
+  "duration_ms": 52175,
+  "uuid": "d82e0bf5-f9eb-4658-a663-6d50994f6b3b",
+  "ttft_stream_ms": 892,
+  "time_to_request_ms": 169,
+  "first_content_frame_ms": 893,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

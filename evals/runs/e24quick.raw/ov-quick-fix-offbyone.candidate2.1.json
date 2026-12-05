@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 6224,
+  "stop_reason": "end_turn",
+  "session_id": "c5b74310-9805-469b-a9c3-c4f2f8d772de",
+  "total_cost_usd": 0.0549908,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 10526,
+    "cache_read_input_tokens": 55148,
+    "output_tokens": 736,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10526,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 220,
+        "cache_read_input_tokens": 21791,
+        "cache_creation_input_tokens": 581,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 581
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 736,
+      "cacheReadInputTokens": 55148,
+      "cacheCreationInputTokens": 10526,
+      "webSearchRequests": 0,
+      "costUSD": 0.0549908,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10526,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`sum_to(5)` now returns 15. The fix is committed locally on `claude/chat-1` (548ca3d), but the push failed.\n\nThe change in `sums.py` is `range(1, n)` to `range(1, n + 1)`. I ran `sum_to(5)`, `sum_to(1)` and `sum_to(0)`, which gave 15, 1 and 0. The project has no test suite, so that was the only check.\n\n`git push -u origin claude/chat-1` failed with \"Please make sure you have the correct access rights and the repository exists.\" I didn't try other pushes. The commit isn't on any remote yet, so it will be lost if this container is reclaimed.",
+  "ttft_ms": 1572,
+  "type": "result",
+  "duration_ms": 6853,
+  "uuid": "660081d0-1257-4b3a-830e-37814e34c16a",
+  "ttft_stream_ms": 1102,
+  "time_to_request_ms": 225,
+  "first_content_frame_ms": 1103,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

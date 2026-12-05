@@ -1,0 +1,20 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovf-account-candidate2r-mr_mjcni/project && git status | head -5; git branch -a; ls -la . site tests .brain 2>&1; cat site/index.html; c…",
+    "result_chars": 924
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovf-account-candidate2r-mr_mjcni/project && cat .brain/REQUESTS.md; git log --oneline | head",
+    "result_chars": 1035
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "mkdir -p tests && chmod 644 site/index.html\ncat > site/index.html <<'E'\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" co…",
+    "result_chars": 236
+  }
+]

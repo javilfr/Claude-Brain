@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 11450,
+  "stop_reason": "end_turn",
+  "session_id": "b2858d2e-7722-480c-9a06-8d380da0d0b6",
+  "total_cost_usd": 0.08143349999999999,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 13517,
+    "cache_read_input_tokens": 131215,
+    "output_tokens": 1422,
+    "output_tokens_details": {
+      "thinking_tokens": 126
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13517,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 317,
+        "cache_read_input_tokens": 24975,
+        "cache_creation_input_tokens": 388,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 388
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 1422,
+      "cacheReadInputTokens": 131215,
+      "cacheCreationInputTokens": 13517,
+      "webSearchRequests": 0,
+      "costUSD": 0.08143349999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 126,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13517,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I merged the earlier chat's work (the expense-splitting API, F1–F11) into branch `claude/chat-2` and pushed it. `PROGRESS.md` marks F1–F11 as done, but I haven't re-tested them this session.\n\nThe only check I ran was a quick start of `app.py`. `/` came back 200 as `text/html`. `/groups` returned \"not found\", which may just mean that isn't the route name, but I didn't look it up.\n\nThis project has no `.brain/` folder, so there is no recorded request list or plan. I can't tell you whether anything beyond F1–F11 is still open. The brain's boot command suggests adopting the project first (`brain adopt <path> --survey`). I haven't done that, since it would add files to the repo.\n\nI didn't run `BRAIN close`, so this session's token use and outcomes aren't recorded.\n\n**Next:** tell me what you want built next, or say \"adopt\" and I'll set up `.brain/` for this project.",
+  "ttft_ms": 1418,
+  "type": "result",
+  "duration_ms": 13333,
+  "uuid": "efea0730-f263-4967-8031-576b67d71d1b",
+  "ttft_stream_ms": 893,
+  "time_to_request_ms": 216,
+  "first_content_frame_ms": 893,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
