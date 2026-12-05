@@ -41,3 +41,14 @@ Note: Claude Code does not load CLAUDE.md in folders laid out like a session scr
 | candidate2q | all 11 | 22 | 21 | $0.0709 | 4.8 |
 
 **Target missed.** Pass rate is at least plain's (21/22 vs 20/22; plain failed ovf-secret twice, candidate2q once), but cost is plain + $0.016 per chat (target ≤ + $0.005), barely better than candidate2 in e24 ($0.069 vs plain $0.050). Halving the prompt overhead saved ~$0.005 per chat on paper; the rest of the gap is behaviour: candidate2q takes 1.6 more turns per chat (fix tasks 5 vs 3, ovf-ambiguous 9 vs 4), each turn re-reading a larger context and adding output. Next lever is turn count (e.g. the save_request hook and "run that repo's tests, commit" in fix mode prompting extra steps, and the brain folder inviting orientation reads), not more words cut from CLAUDE.md. Total spend $2.76 (+ ~$0.6 probes).
+
+## W12 mode changes folded in (lead's request), modepick held-out
+
+candidate2q's `CLAUDE.md` now carries W12's sizes, the quick/advise/explore split and the operate/build/brain boundaries, as a list (299 words). `python3 evals/uses/modepick.py --variant candidate2q` (251 held-out kinds, Sonnet, $1.48; cache `evals/uses/modepick_cache.candidate2q.jsonl`):
+
+| System prompt | mode | size | both |
+|---|---:|---:|---:|
+| candidate2 (W12 baseline) | 83.3% | 68.1% | 57.4% |
+| candidate2q + W12 changes | 66.1% | 74.1% | 53.4% |
+
+Size improved (+6 pts; quick 72→100, advise 33→80, explore 36→91, finance 44→72), but mode accuracy fell 17 pts because the terse list lost the "When" cues the table had: project 100→0 (all picked build: "fits in one chat" with no positive cue for project), advise 100→13 (→quick: "any question answerable in a few lines" swallows it), finance 80→36 (→advise/data), research 83→42, create 78→33. The e25quickq cost trial above ran on the earlier candidate2q text, before these changes. Fix to try next: restore one short "When" cue each for project ("long work over many chats"), research ("Go deep", compare, sources), finance (markets, funds, tax), create (names, icons, palettes), and make quick exclude decisions with money or risk.
