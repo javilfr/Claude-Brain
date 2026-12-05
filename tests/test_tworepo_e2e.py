@@ -159,11 +159,13 @@ class Trials(unittest.TestCase):
                                 ("tr-new-budget", "force", ["4"]),
                                 # no init: no .brain/, no .gitignore (caches left uncommitted), no release
                                 ("tr-new-budget", "no-init", ["1", "3", "4"]),
-                                ("tr-adopt-units", "edit-owner", ["5"]), ("tr-adopt-units", "no-init", ["4", "5"])):
+                                ("tr-adopt-units", "edit-owner", ["5"]),
+                                # a chat that never ran adopt is adopted by release itself
+                                ("tr-adopt-units", "no-init", [])):
             with self.subTest(flaw=flaw):
                 row = self.trial(tid, (flaw,))
                 self.assertEqual(self.failing(row), item, row["items"])
-                self.assertEqual(row["passed"], 0)
+                self.assertEqual(row["passed"], int(not item))
 
     def test_work_lost_with_the_container_fails_item_3(self):
         row = self.trial("tr-new-budget", ("lose",))
