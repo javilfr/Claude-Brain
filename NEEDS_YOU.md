@@ -75,3 +75,10 @@ RESOLVED: 2026-11-11 — you said the revert was a mistake. The branch was merge
 - **How:** github.com → **+** → **New repository** → name `job-search` → **Private** → leave everything else unticked → **Create repository**. Then reply "repo created" in the chat where the job search was built: it pushes everything there (profile, ranked list, matches, resume, research, the daily sweep). In a new chat instead, attach **javilfr/Claude-Brain** and **javilfr/job-search** and say "Set up my job search": the kit installs in one step, and the files that chat sent you can be dropped in.
 - **Meanwhile:** the brain's job-search capabilities are on `main` and work in any chat.
 
+
+## 10. Put the overnight brain (5 Dec) on `main` (2 minutes)
+
+- **Why:** new chats start from `main`. Until this merge they don't see tonight's brain: the fifteen modes, the finance mode, the fixes for two-repository chats and `brain close --push`.
+- **How:** open https://github.com/javilfr/Claude-Brain/compare/main...claude/zen-heisenberg-dcu68j → **Create pull request** (paste the description from `docs/plan/overnight/PR.md`) → **Merge pull request** → **Confirm merge**.
+- **Or:** reply "open the pull request" (I open it and you tap Merge), or "merge the brain to main" (I merge it).
+- **Evidence:** `docs/plan/overnight/PLAN-v3.md`. All tests pass on the branch.
