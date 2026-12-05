@@ -746,11 +746,13 @@ def gate_verdict(rows: list[dict], candidate: str, baseline: str, kinds: dict[st
         tids = [t for t, k in kinds.items() if k == kind]
         line = {}
         for arm in (candidate, baseline):
-            rs = [r for r in rows if r["task"] in tids and r["arm"] == arm and not r.get("infra_error")]
+            rs = [r for r in rows if r["task"] in tids and r["arm"] == arm and not r.get("infra_error")
+                  and not r.get("excluded")]
             line[arm] = {"passed": sum(int(r["passed"]) for r in rs), "n": len(rs)}
             cost[arm] += sum(r.get("cost_usd") or 0 for r in rs)
         missing = {t for t in tids for arm in (candidate, baseline)
-                   if not any(r["task"] == t and r["arm"] == arm and not r.get("infra_error") for r in rows)}
+                   if not any(r["task"] == t and r["arm"] == arm and not r.get("infra_error") and not r.get("excluded")
+                              for r in rows)}
         lost = line[candidate]["passed"] < line[baseline]["passed"]
         state = "INCOMPLETE" if missing else ("LOST" if lost else
                                               ("won" if line[candidate]["passed"] > line[baseline]["passed"] else "tie"))

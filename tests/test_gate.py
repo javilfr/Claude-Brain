@@ -81,6 +81,11 @@ class VerdictTest(unittest.TestCase):
         self.assertEqual(v["kinds"]["research"]["cand"]["n"], 1)
         self.assertEqual(v["cost_ratio"], 1.0)
 
+    def test_excluded_rows_not_counted(self):
+        rows = self.full({"a1": 1, "a2": 0, "b1": 1})
+        rows.insert(0, dict(row("b1", "cand", 0), excluded="old hook"))
+        self.assertTrue(W.gate_verdict(rows, "cand", "full", self.kinds)["ok"])
+
     def test_only_infra_is_incomplete(self):
         rows = [r for r in self.full({"a1": 1, "a2": 0}) ] + [row("b1", "cand", 0, infra=True)]
         v = W.gate_verdict(rows, "cand", "full", self.kinds)
