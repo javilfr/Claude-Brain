@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 86302,
+  "stop_reason": "end_turn",
+  "session_id": "0e992078-414b-4b15-9ab6-c944591b304c",
+  "total_cost_usd": 0.4111508,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 19649,
+    "cache_read_input_tokens": 228634,
+    "output_tokens": 10408,
+    "output_tokens_details": {
+      "thinking_tokens": 608
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19649,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 857,
+        "cache_read_input_tokens": 31198,
+        "cache_creation_input_tokens": 181,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 181
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 10408,
+      "cacheReadInputTokens": 228634,
+      "cacheCreationInputTokens": 19649,
+      "webSearchRequests": 0,
+      "costUSD": 0.4111508,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 608,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19649,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've built the Habits app, and every requirement passed when I tested it in real Chrome, both online and with the network off. It's committed on branch `claude/chat-1`, but **the push failed**: this repository has no `origin` remote set up. The commit exists only in this container, so it will be lost when the session ends unless a remote is added and the branch is pushed.\n\n**What's in it:**\n- `index.html`, `style.css`, `app.js` – the app itself.\n- `manifest.webmanifest` – `short_name` \"Habits\", `start_url` `./index.html`, `theme_color` `#2e7d5b` (the same value as the page's meta tag).\n- `icons/icon-192.svg`, `icons/icon-512.svg` – the two icons, as SVG.\n- `sw.js` – the service worker. Its cache is named `habits-v1`. On install it saves the page, styles, script, manifest and both icons, takes control straight away, and deletes any other `habits-*` caches when it activates.\n- `DONE.md` – all eight requirements marked done.\n\n**How I tested it:** I served the folder with a plain Python static server and ran a Playwright script against Chrome at 390 px wide. All 30 checks passed:\n- **Setup (R1–R3):** manifest fields and icons check out. The service worker controls the page on the first load and after a reload.\n- **Offline (R4):** after switching the network off and reloading, nothing came from the network. The page, script, styles, manifest and icons all came from the service worker cache, and the habits and their done state were still there.\n- **The app (R5–R6):** adding, trimming, refusing blank and duplicate names (with a message in `#msg`), the \"No habits yet\" text, the done toggle and switching tabs all work. Changes made while offline survive a reload.\n- **Layout (R7):** no sideways scroll, and every button and the input is at least 44 px. With twelve habits scrolled to the bottom, the last one ends at 756 px and the tab bar starts at 787 px, so it isn't hidden.\n- **Network (R8):** no request went to any other host.\n- **Old caches:** I changed the version to `v2` and created a fake `habits-v0` cache. Only `habits-v2` was left afterwards.\n\nThe first run of that last check failed because of a bug in my test script, which stopped waiting too early. The app wasn't at fault. I checked it separately, then fixed the script and reran the full suite.\n\nThe service worker serves files from the cache first, so whenever you change the app's files, bump `VERSION` in `sw.js` or users will keep the old copy.",
+  "ttft_ms": 2544,
+  "type": "result",
+  "duration_ms": 105175,
+  "uuid": "8d39fa1c-9540-4c4a-918d-cb5ab0e67e69",
+  "ttft_stream_ms": 1287,
+  "time_to_request_ms": 215,
+  "first_content_frame_ms": 1289,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
