@@ -12,9 +12,9 @@ Integration branch: `claude/ovn-integration` (from `claude/zen-heisenberg-dcu68j
 | W6 project gates | claude/ovn-w6-gates | merged, pushed | 06:20 | test_dod_gates OK; suite 736 OK | e72592a |
 | W7 claim checker | claude/ovn-w7-claimcheck | merged (batch 2), pushed | 06:45 | test_research_check OK, --help OK | 256e39c (batch 2 tip) |
 | W8 request hook | claude/ovn-w8-reqhook | merged (batch 2), pushed | 06:45 | test_wip 15 OK (skipped=1 root perms), doctor healthy | 256e39c (batch 2 tip) |
-| W9 learning loops | claude/ovn-w9-learn | done; batch 3 test-merged (suite pending) | 06:45 | test_trials 12 OK; replay dry run $2.04 of $6 budget | — |
-| W10 router on 500 kinds | claude/ovn-w10-router500 | done; batch 3 test-merged (suite pending) | 06:45 | held-out tier+family 68.1% (target 80%, not reached); dev 81.5%; test_route+test_uses 36 OK | — |
-| W11 two-repo chats | claude/ovn-w11-tworepo | done; batch 3 test-merged (suite pending) | 06:45 | test_tworepo+test_wip 35 OK; setup-script prints | — |
+| W9 learning loops | claude/ovn-w9-learn | merged alone (suite pending) | 07:12 | test_trials 12 OK; replay dry run $2.04 of $6 | pending push |
+| W10 router on 500 kinds | claude/ovn-w10-router500 | red: sent fix request 07:12 | 07:12 | held-out 68.1% (target 80%, not reached); dev 81.5%; test_jobs.test_career_requests FAILS on own branch | — |
+| W11 two-repo chats | claude/ovn-w11-tworepo | red: sent fix request 07:12 | 07:12 | test_rehearsal.test_full_story FAILS on own branch; test_guard.test_session_end_hook_records_ledger fails after merge | — |
 
 ## Log
 Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead when W1 and W4 are both merged (W10 starts then).
@@ -25,3 +25,4 @@ Merge priority (lead, 05:59): W1, W4, W3, W5, W2, then the rest. Tell the lead w
 - 06:45 Batch 2 merged locally: ovn-lead-fixes (lead + W2 tip + grader fix 3a120cb), W7, W8. Targeted tests 102 OK; full suite running.
 - 06:45 Batch 3 (W11, W10, W9) test-merged on top of batch 2 in a scratch branch; one conflict in .claude/hooks/session_end.py (docstring: kept W11's user-level note and W9's BRAIN_NO_CAPTURE). Hook-related tests 121 OK; full suite running.
 - 07:06 Batch 2 full suite on integration (256e39c): 841 tests OK (skipped=1), 1480 s. Pushed.
+- 07:12 Batch 3 full suite: 866 tests, FAILED (failures=3). Re-ran the failing tests after each merge: W11 causes test_rehearsal (own branch too) and test_guard ledger (after merge); W10 causes test_jobs routing (own branch too). Both workers messaged with exact output. W9 merged alone on integration; full suite running.
