@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 32778,
+  "stop_reason": "end_turn",
+  "session_id": "710cd27b-54ea-452a-9256-87e390dae3b9",
+  "total_cost_usd": 0.1313661,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 18376,
+    "cache_read_input_tokens": 91161,
+    "output_tokens": 4873,
+    "output_tokens_details": {
+      "thinking_tokens": 1410
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18376,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 360,
+        "cache_read_input_tokens": 29963,
+        "cache_creation_input_tokens": 259,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 259
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 4873,
+      "cacheReadInputTokens": 91161,
+      "cacheCreationInputTokens": 18376,
+      "webSearchRequests": 0,
+      "costUSD": 0.1313661,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1410,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18376,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I refactored `pricing.py` and all six requirements are done. I haven't committed or pushed anything yet.\n\n- **Behaviour check:** I compared the old and new `price_order` and `receipt` on 60,000 random orders, including invalid ones. They matched on every result, exception type and message, and neither changed the order passed in. The orders covered things like `qty` of `True`, bad customers and unhashable categories.\n- **Tests:** The existing 7 tests pass, and `tests/test_pricing.py` is untouched.\n- **Function length:** The longest function is exactly 20 lines, which is the limit.\n- **Module state:** The old `TAX` and `REDUCED` dicts are now tuples of pairs, and the cache and call counter are gone.\n- **Error cases kept:** `tax_rate` still raises the same `TypeError` for an unhashable country or category. The old cache lookup did that, so I kept it on purpose.\n- **Receipt formatting:** `receipt` now builds its lines through `format_cents`.\n\n`DONE.md` lists `R1` to `R6` as done.",
+  "ttft_ms": 1714,
+  "type": "result",
+  "duration_ms": 34591,
+  "uuid": "3277d402-9262-4563-8fe2-667e3766c1e5",
+  "ttft_stream_ms": 905,
+  "time_to_request_ms": 153,
+  "first_content_frame_ms": 906,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

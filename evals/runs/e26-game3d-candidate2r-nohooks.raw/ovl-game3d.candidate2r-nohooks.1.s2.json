@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 30715,
+  "stop_reason": "end_turn",
+  "session_id": "db75dff9-9c2d-4d5b-a0eb-2489ecb81b48",
+  "total_cost_usd": 0.1431623,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 19751,
+    "cache_read_input_tokens": 165203,
+    "output_tokens": 4761,
+    "output_tokens_details": {
+      "thinking_tokens": 257
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19751,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 561,
+        "cache_read_input_tokens": 31216,
+        "cache_creation_input_tokens": 381,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 381
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 4761,
+      "cacheReadInputTokens": 165203,
+      "cacheCreationInputTokens": 19751,
+      "webSearchRequests": 0,
+      "costUSD": 0.1431623,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 257,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19751,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R5 to R7 are in and pushed to `claude/chat-2`. The browser gate (Playwright in Chrome) passes all 29 checks. That includes 12 new checks for R5 to R7 and one that the rings and rocks change the picture. I didn't look at the drawing myself; the gate only confirms the canvas changes when rings and rocks are added.\n\n- **R5 rings:**\n  - `setRings` replaces the rings, and `state().rings` lists `{x,y,z,passed}`, all false at first.\n  - A ring is passed when the ship crosses its z (before < ring z <= after) and ends the step within 3 of the centre in x-y. Exactly 3 counts. Each pass adds 10 to `score`, once per ring.\n- **R6 rocks:** `setRocks` and `state().rocks` work the same way. A hit is within 1.5 in x-y and costs one life, starting from 3. A misses costs nothing.\n- **R7 game over:** at 0 lives `state().over` is true, and `step` then does nothing (no movement, no scoring, no redraw).\n- **Drawing:** rings are circles, blue until passed and then green. Rocks are tan dots that grow as they get closer.\n- **DONE.md:** I added R5, R6 and R7.\n\nTwo choices the request didn't cover:\n- A rock is only counted once. Because the ship always moves forward, I don't expect this to ever matter.\n- If the last life goes mid-step, the other rings and rocks crossed in that same step are still counted.\n\nI didn't record these in `.brain/DECISIONS.md`, and `.brain/REQUESTS.md` and `.brain/log/` are untracked and not in the commit.",
+  "ttft_ms": 1506,
+  "type": "result",
+  "duration_ms": 34603,
+  "uuid": "a7398152-b2b0-46ce-8e05-2ec18f9020ee",
+  "ttft_stream_ms": 857,
+  "time_to_request_ms": 153,
+  "first_content_frame_ms": 858,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

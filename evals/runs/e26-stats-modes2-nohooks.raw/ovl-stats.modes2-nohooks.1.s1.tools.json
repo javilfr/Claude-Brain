@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-modes2-nohooks-4kkzv46o/project && git status | head -5 && git branch -a && ls -la . data 2>&1 | head -30",
+    "result_chars": 426
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git checkout -b claude/chat-1 && mkdir -p .brain && cat > .brain/REQUEST.md <<'EOF'\nStats project for my trial, python 3 standard library only, nothing from th…",
+    "result_chars": 555
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat > clean.py <<'EOF'\nimport csv\nimport math\nimport os\nimport re\nimport sys\n\nNUMBER = re.compile(r\"[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?\")\n\n\ndef valid_value(t…",
+    "result_chars": 521
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\ns=open('clean.py').read()\na=s.index(\"    return math.isfinite(number) and not text\")\nb=s.index(\"def clean\")\ns=s[:a]+\"    return math.isfinite…",
+    "result_chars": 172
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 - <<'EOF'\nimport json\nc=\"python3 -m unittest test_clean\"\njson.dump([{\"id\":f\"R{i}\",\"description\":f\"Requirement R{i} of .brain/REQUEST.md\",\"check\":c,\"pas…",
+    "result_chars": 311
+  }
+]

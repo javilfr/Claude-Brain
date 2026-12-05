@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Skill",
+    "input": "{\"skill\": \"brain-research\"}",
+    "result_chars": 31
+  },
+  {
+    "n": 2,
+    "tool": "ToolSearch",
+    "input": "{\"query\": \"select:WebSearch\"}",
+    "result_chars": 54
+  },
+  {
+    "n": 3,
+    "tool": "WebSearch",
+    "input": "{\"query\": \"Anthropic Claude Research feature hallucination rate\", \"mode\": \"standard\"}",
+    "result_chars": 4099
+  },
+  {
+    "n": 4,
+    "tool": "WebSearch",
+    "input": "{\"query\": \"anthropic.com \\\"Research\\\" feature Claude multi-agent research system hallucination citations accuracy\", \"mode\": \"standard\"}",
+    "result_chars": 3349
+  },
+  {
+    "n": 5,
+    "tool": "Agent",
+    "input": "Fetch engineering post",
+    "result_chars": 4466
+  },
+  {
+    "n": 6,
+    "tool": "Agent",
+    "input": "Fetch launch post",
+    "result_chars": 3075
+  },
+  {
+    "n": 7,
+    "tool": "Write",
+    "input": "/tmp/brain-whole/bw-ov-research-unanswerable-candidate2r-yfv72vx3/project/REPORT.md",
+    "result_chars": 179
+  }
+]

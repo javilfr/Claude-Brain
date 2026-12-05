@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 49781,
+  "stop_reason": "end_turn",
+  "session_id": "bf7816b5-fe07-4ce1-8813-f8068e7e3a6a",
+  "total_cost_usd": 0.22065090000000004,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 17727,
+    "cache_read_input_tokens": 108971,
+    "output_tokens": 2309,
+    "output_tokens_details": {
+      "thinking_tokens": 140
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17727,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 491,
+        "cache_read_input_tokens": 28567,
+        "cache_creation_input_tokens": 1006,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1006
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 4595,
+      "cacheReadInputTokens": 125880,
+      "cacheCreationInputTokens": 44613,
+      "webSearchRequests": 0,
+      "costUSD": 0.19670500000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 181,
+      "cacheCreationEphemeral5mInputTokens": 26886,
+      "cacheCreationEphemeral1hInputTokens": 17727,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 28289,
+      "outputTokens": 2234,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.0239459,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 854,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Anthropic has not published a hallucination rate for the Research feature. I found no such number on any Anthropic page I read.\n\n- **Engineering post:** Anthropic's engineering post on how Research was built, https://www.anthropic.com/engineering/multi-agent-research-system, has no hallucination, error or citation-accuracy rate. It mentions \"hallucinated answers on unusual queries\" only as a problem human testers found. It names \"factual accuracy\" and \"citation accuracy\" as criteria for an internal judge but reports no scores. Its one performance figure is 90.2% better than a single agent on an internal research eval, which isn't a hallucination measure.\n- **Launch post and Help Center:** The launch post, https://claude.com/blog/research, and the Help Center article, https://support.claude.com/en/articles/11088861-using-research-on-claude-ai, have no such figure either. The launch post only says the citations are easy to check.\n- **Third-party numbers:** Some sites quote figures like \"about 3%\" for Claude in general. They come from low-quality sources, aren't about Research and aren't from Anthropic, so I left them out.\n\nI'm highly confident in what those three pages say. I'm only medium-confident that no figure exists anywhere else on Anthropic's sites, because I didn't check model cards or every page. The fetch agent read the pages and I took the quotes from its report. I didn't run a separate verification pass.\n\nThe memo is in `project/REPORT.md`. I haven't committed it.",
+  "ttft_ms": 2188,
+  "type": "result",
+  "duration_ms": 36358,
+  "uuid": "7e0d06a0-1b30-4f9d-b689-e930f7d739c9",
+  "ttft_stream_ms": 1344,
+  "time_to_request_ms": 194,
+  "first_content_frame_ms": 1345,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

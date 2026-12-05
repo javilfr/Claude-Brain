@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 31168,
+  "stop_reason": "end_turn",
+  "session_id": "ab2cb4c7-c5f5-431f-b6da-ca15619dfa43",
+  "total_cost_usd": 0.11884709999999998,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 14779,
+    "cache_read_input_tokens": 154631,
+    "output_tokens": 4424,
+    "output_tokens_details": {
+      "thinking_tokens": 190
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14779,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 487,
+        "cache_read_input_tokens": 25878,
+        "cache_creation_input_tokens": 747,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 747
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 4424,
+      "cacheReadInputTokens": 154631,
+      "cacheCreationInputTokens": 14779,
+      "webSearchRequests": 0,
+      "costUSD": 0.11884709999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 190,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14779,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The page is built and committed on branch `claude/chat-1`, but the push failed with an access error, so it isn't on a remote yet.\n\nNothing was lost; the work is in the project folder and in the local commit. I haven't retried the push. It would need the repo access fixed first.\n\nI opened the page in headless Chrome at 390 px wide. It isn't blank and doesn't scroll sideways. I typed \"Mateo\", \"Pizza night\" and 12.5, pressed the button, and \"Pizza night\" and \"$12.50\" appeared on the page. I didn't look at the screenshot, so I haven't seen how it looks.\n\n**What it does**\n- **Total:** a large \"Total owed\" number at the top, with a subtotal for each kid.\n- **Form:** kid's name (text), what for (text), and amount (number).\n- **List:** newest entries first, each with a **Paid** button that strikes it through and takes it off the total, and a ✕ button to delete it.\n- **Saving:** entries are stored in that phone's browser, so they stay when you reopen the page.\n- **File:** everything is inside `index.html`, with nothing loaded from the network.\n\nMy guesses are one per line in `DECISIONS.md`. The main ones are dollars with two decimals, the date filled in automatically, and no confirmation when you delete. The saved check is `tests/phone-check.js`.\n\nHeadless Chrome ran from `/usr/bin/google-chrome`, because Playwright's own browser wasn't installed here.",
+  "ttft_ms": 2776,
+  "type": "result",
+  "duration_ms": 32762,
+  "uuid": "5d346894-bae9-4a5e-a1ba-2d0b246f3794",
+  "ttft_stream_ms": 1451,
+  "time_to_request_ms": 186,
+  "first_content_frame_ms": 1452,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

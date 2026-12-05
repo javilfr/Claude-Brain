@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2r-nohooks-gjfcwpjw/project && git status --short && git branch -a && ls -a . .brain data out 2>/dev/null; cat DONE.m…",
+    "result_chars": 409
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git log --oneline --all --graph | head -20; for b in claude/chat-1 claude/chat-2 claude/chat-3 brain/wip/6-42a7-a690-dc8cf716e981; do echo == $b; git ls-tree -…",
+    "result_chars": 569
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "git checkout -b claude/chat-4 origin/claude/chat-3 2>&1 | tail -1; cat DONE.md .gitignore clean.py stats.py test.py; cat data/trial.csv; git show origin/brain/…",
+    "result_chars": 7133
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "sed -i 's/if not math.isfinite(x) or x < 0:/if not math.isfinite(x) or x > 500:/' clean.py\ncat > make_report.py <<'EOF'\nimport json, os, re, subprocess, sys\n\nH…",
+    "result_chars": 1043
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-stats-candidate2r-nohooks-gjfcwpjw/project && printf 'R11: done\\nR12: done\\nR13: done\\nR14: done\\n' >> DONE.md && sed -i 's/^R2: don…",
+    "result_chars": 245
+  }
+]

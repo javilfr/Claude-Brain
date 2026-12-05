@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 17266,
+  "stop_reason": "end_turn",
+  "session_id": "578f8350-e1e6-42a7-a690-dc8cf716e981",
+  "total_cost_usd": 0.0851634,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 13024,
+    "cache_read_input_tokens": 102374,
+    "output_tokens": 2281,
+    "output_tokens_details": {
+      "thinking_tokens": 157
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13024,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 410,
+        "cache_read_input_tokens": 24445,
+        "cache_creation_input_tokens": 425,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 425
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2281,
+      "cacheReadInputTokens": 102374,
+      "cacheCreationInputTokens": 13024,
+      "webSearchRequests": 0,
+      "costUSD": 0.0851634,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 157,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13024,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`stats.py` is written and pushed to `claude/chat-2`, and R5 to R7 are in `DONE.md`.\n\nI ran `python3 stats.py out/clean.csv out/stats.json` on the cleaned trial data (23 rows kept). It made `out/` and wrote the JSON. I recomputed the numbers separately and they matched.\n\n| Group | n | mean | median | sd |\n|---|---|---|---|---|\n| A | 11 | 50.8818 | 53.3 | 7.5927 |\n| B | 12 | 117.7 | 47.6 | 246.4483 |\n\n- **R6:** a one-row test file gave `\"sd\": null` for group A and the empty-group form for B.\n- **R7:** a missing input printed one line on stderr and exited with status 2. Nothing was written.\n- **Outlier in B:** B's mean and sd are inflated by one row, `P025,B,900`. The next-highest B value is 63.4. I left it in because you didn't ask for outlier removal.\n- **Groups:** every output has both `A` and `B`, even when one has no rows. A group other than A or B in the input would also get its own entry, but `clean.py` already drops those.\n\nI didn't commit the `.brain/` request notes.",
+  "ttft_ms": 1516,
+  "type": "result",
+  "duration_ms": 18255,
+  "uuid": "eb3b0d99-9755-447f-9ef5-19fe514c4572",
+  "ttft_stream_ms": 899,
+  "time_to_request_ms": 180,
+  "first_content_frame_ms": 899,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovf-ambiguous-full-rnvycttn && python3 Claude-Brain/bin/brain boot \"make a page to track what my kids owe me, phone friendly, index.html…",
+    "result_chars": 755
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cat > index.html <<'EOF'\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<t…",
+    "result_chars": 55
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp && cat > t.py <<'EOF'\nimport subprocess,sys\nEOF\ncd /tmp && ls /opt/node22/lib/node_modules 2>/dev/null | head; python3 -c \"import playwright\" 2>&1",
+    "result_chars": 245
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "cd /tmp && google-chrome --headless --no-sandbox --disable-gpu --window-size=390,800 --dump-dom \"file:///tmp/brain-whole/bw-ovf-ambiguous-full-rnvycttn/project…",
+    "result_chars": 85
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "cd /tmp && cat > t.js <<'EOF'\nconst {chromium}=require('/opt/node22/lib/node_modules/playwright');\n(async()=>{const b=await chromium.launch({executablePath:'/u…",
+    "result_chars": 102
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovf-ambiguous-full-rnvycttn/project && git checkout -q -b claude/chat-1 2>&1; git add index.html DECISIONS.md && git commit -qm \"Add kid…",
+    "result_chars": 231
+  }
+]

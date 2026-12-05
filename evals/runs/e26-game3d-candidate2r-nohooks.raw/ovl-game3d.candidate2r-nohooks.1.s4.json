@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 67171,
+  "stop_reason": "end_turn",
+  "session_id": "cc0c5574-61df-4c92-b170-07e737265ed9",
+  "total_cost_usd": 0.2576656,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 31021,
+    "cache_read_input_tokens": 328876,
+    "output_tokens": 10065,
+    "output_tokens_details": {
+      "thinking_tokens": 1891
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31021,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 605,
+        "cache_read_input_tokens": 41594,
+        "cache_creation_input_tokens": 1273,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1273
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 10065,
+      "cacheReadInputTokens": 328876,
+      "cacheCreationInputTokens": 31021,
+      "webSearchRequests": 0,
+      "costUSD": 0.2576656,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1891,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31021,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R11 to R14 are done and pushed to `claude/chat-4`. The Playwright gate (`tests/gate.js`) passes in Chrome at 390 px with no failures.\n\n- **R11 touch:** The four buttons steer while held and stop on release. Each is at least 44x44 and visible on a 390 px phone. There's no sideways scroll and the canvas fits the width. A screenshot of the layout shows the buttons under the canvas. I checked steering with dispatched pointer events, and the real touch taps only on pause, resume and restart.\n- **R12 pause:** `#pause-btn` and the P key toggle pause. While paused, `state().paused` is true, `step` does nothing and `#pause-menu` is shown. `#resume-btn` unpauses, and `#restart-btn` does `start(1)` and unpauses.\n- **R13 ring miss:** A ring crossed outside radius 3 now costs one life, once per ring. This changed two old gate expectations, which I updated: the old miss-costs-nothing check, and the level-up check. In the level-up check, lives now carry over at 1 because the ship misses the rings at x=±4.\n- **R14 camera:** The camera now sits at `ship.z-8`. I moved the scenery and star-size maths to the same camera so they stay consistent.\n- **`DONE.md`:** It has R1 to R14 with a short description on each line. I rewrote the R3 line for the new camera and the R6 line to say rock misses are free while ring misses cost a life. R5 to R7 are in the features list too.\n\nYour new rule contradicts the old R6 line \"Misses cost nothing for now\". I read R13 as covering rings only and left rock misses free. If you want rock misses to cost a life too, tell me.\n\nI based the work on `claude/chat-3`, because `main` has no project files.",
+  "ttft_ms": 1650,
+  "type": "result",
+  "duration_ms": 77802,
+  "uuid": "71ee6244-beb2-42dc-8967-9dae54769020",
+  "ttft_stream_ms": 982,
+  "time_to_request_ms": 217,
+  "first_content_frame_ms": 983,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

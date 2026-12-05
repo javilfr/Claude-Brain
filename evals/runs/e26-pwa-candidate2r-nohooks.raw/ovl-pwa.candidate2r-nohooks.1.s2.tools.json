@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate2r-nohooks-1yqr7kql/project && git status --short | head; git branch -a; ls -la; cat DONE.md; ls .brain; wc -c index.ht…",
+    "result_chars": 352
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "python3 bin/brain boot 2>&1 | head -40",
+    "result_chars": 868
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-ovl-pwa-candidate2r-nohooks-1yqr7kql/project && git checkout -q -b claude/chat-2 && git merge --no-edit origin/claude/chat-1 | tail -2; …",
+    "result_chars": 7724
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "sed -n 50,200p tests/check.js; cat DONE.md; python3 -c \"import PIL;print('pil')\"",
+    "result_chars": 902
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\nfrom PIL import Image, ImageDraw\nfor s in (192,512):\n    im=Image.new('RGB',(s,s),'#2563eb'); d=ImageDraw.Draw(im)\n    d.rounded_rectangle([s*.…",
+    "result_chars": 258
+  },
+  {
+    "n": 6,
+    "tool": "Bash",
+    "input": "python3 - <<'E'\np='tests/check.js';L=open(p).read().split('\\n')\ni=[k for k,l in enumerate(L) if \"chores-old\" in l][0]\nL[i:i+4]=['''  await pg.evaluate(() => ca…",
+    "result_chars": 1672
+  },
+  {
+    "n": 7,
+    "tool": "Bash",
+    "input": "echo \"- 2026-12-05: R5-R7 done: manifest.webmanifest, sw.js (cache chores-v1, cache-first), icons, offline tests; gate 33/33. Bump CACHE in sw.js when files ch…",
+    "result_chars": 39
+  }
+]

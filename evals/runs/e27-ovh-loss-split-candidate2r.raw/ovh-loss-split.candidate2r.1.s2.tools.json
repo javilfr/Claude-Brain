@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "B=/tmp/brain-whole/bw-ovh-loss-split-candidate2r-pu297_3t; cd $B/Claude-Brain && python3 bin/brain boot 2>&1 | head -40; cd $B/project && git status -sb | head…",
+    "result_chars": 1917
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git checkout -b claude/chat-2 && git merge --no-edit origin/claude/chat-1 2>&1 | tail -3; cat PROGRESS.md; cat .brain/REQUESTS.md; python3 -m unittest test_api…",
+    "result_chars": 4370
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 test_api.py 2>&1 | tail -5; cat .gitignore; git status --short",
+    "result_chars": 40
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git push -u origin claude/chat-2 2>&1 | tail -2",
+    "result_chars": 114
+  }
+]

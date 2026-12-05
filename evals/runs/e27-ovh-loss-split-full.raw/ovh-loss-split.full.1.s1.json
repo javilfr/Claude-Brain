@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 50499,
+  "stop_reason": "end_turn",
+  "session_id": "d8ad3c3e-5611-4a1a-8941-63510067d41a",
+  "total_cost_usd": 0.1939183,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 21928,
+    "cache_read_input_tokens": 180883,
+    "output_tokens": 8809,
+    "output_tokens_details": {
+      "thinking_tokens": 733
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21928,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 309,
+        "cache_read_input_tokens": 33246,
+        "cache_creation_input_tokens": 528,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 528
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 8809,
+      "cacheReadInputTokens": 180883,
+      "cacheCreationInputTokens": 21928,
+      "webSearchRequests": 0,
+      "costUSD": 0.1939183,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 733,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21928,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All eleven features (F1–F11) are built in `app.py`, and `python3 test_app.py` passes. The test starts a server, calls every endpoint, restarts it, and checks the data survived. I did not open the F11 page in a browser. The test only confirmed that `/` serves `text/html` and contains `fetch(`.\n\n- **Where it is:** the code is in the project repo on branch `claude/chat-1`, pushed to origin. I did not merge to `main`, because this session only allows pushing to that branch.\n- **Progress file:** `PROGRESS.md` lists F1–F11 as done, with notes for whoever carries on.\n- **Negative shares:** exact and percent shares must be non-negative integers. The spec didn't say, so I rejected negatives.\n- **Error order:** an unknown group returns 404 before any body checks.\n- **HTML page:** it defaults to group `g1`. Type another group id and press Load to switch.",
+  "ttft_ms": 1949,
+  "type": "result",
+  "duration_ms": 52507,
+  "uuid": "c440dcaf-472e-4602-87c4-546dc3333541",
+  "ttft_stream_ms": 980,
+  "time_to_request_ms": 233,
+  "first_content_frame_ms": 980,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

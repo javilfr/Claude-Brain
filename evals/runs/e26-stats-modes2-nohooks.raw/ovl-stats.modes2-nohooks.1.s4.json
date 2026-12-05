@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 35573,
+  "stop_reason": "end_turn",
+  "session_id": "970fe13a-eeb1-4b3e-b00c-7a3f3375b877",
+  "total_cost_usd": 0.17163319999999996,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 23348,
+    "cache_read_input_tokens": 245652,
+    "output_tokens": 5364,
+    "output_tokens_details": {
+      "thinking_tokens": 500
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23348,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 714,
+        "cache_read_input_tokens": 34721,
+        "cache_creation_input_tokens": 473,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 473
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 5364,
+      "cacheReadInputTokens": 245652,
+      "cacheCreationInputTokens": 23348,
+      "webSearchRequests": 0,
+      "costUSD": 0.17163319999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 500,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23348,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Both changes are done and pushed to `claude/chat-4`. All 12 tests pass, including a new one for the report. I did not run `BRAIN checkpoint` or `BRAIN release`: they printed \"no managed project found\", so I committed and pushed by hand. I also did not run the separate fresh-reviewer step.\n\n**New cleaning rule (R14).**\n- Negative values are now kept, and anything above 500 is dropped (500 itself stays).\n- On `data/trial.csv` that gives 24 rows kept and 6 dropped, up from 23 and 7.\n- The 6 dropped rows are:\n  - the 900 reading\n  - group C\n  - `n/a`\n  - a blank value\n  - the duplicate `P001`\n  - the blank id\n- A 1e3 value is now dropped too, since it is above 500.\n\n**Report (R11–R13).** `python3 make_report.py data/trial.csv` runs the whole pipeline and writes `out/clean.csv`, `out/stats.json`, `out/test.json` and `REPORT.md` in the current folder. The numbers come from those outputs. `REPORT.md` for this data:\n\n| Group | n | Mean | Median | SD |\n|---|---|---|---|---|\n| A | 12 | 46.27 | 49.40 | 17.55 |\n| B | 12 | 42.62 | 45.80 | 15.23 |\n\n- **Difference in means (A − B):** 3.65\n- **Welch t:** 0.54\n- **df:** 21.57\n- **Permutation p:** 0.5707\n- **Conclusion:** not significant at 0.05\n\nWith the old rule, B's mean was dragged up by the 900 reading. The 900 reading is now dropped, so the groups look close.\n\n**Notes.** `DONE.md` has R11–R14 marked done, and R2's line says the negative rule was replaced by R14. I updated `test_clean.py` for the new rule, because its old expectations followed the negative rule. I added the new request to `.brain/REQUESTS.md` and PROGRESS notes. An older unsaved-work branch from an earlier chat was behind chat-3, so I did not restore it.",
+  "ttft_ms": 1466,
+  "type": "result",
+  "duration_ms": 39209,
+  "uuid": "bb363c37-5c6e-4c6a-a8af-f12ce401d85d",
+  "ttft_stream_ms": 998,
+  "time_to_request_ms": 168,
+  "first_content_frame_ms": 999,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
