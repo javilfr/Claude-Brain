@@ -532,6 +532,8 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
             row["layout"], row["user_hooks"] = "tworepo", TWOREPO_ARMS[arm]
             row["hook_markers"] = hook_markers(t)
         if items is not None:  # the trial passes only when the grader and every item pass
+            row["brain_rev"] = subprocess.run(["git", "-C", str(brain_root), "rev-parse", "--short", "HEAD"],
+                                              capture_output=True, text=True).stdout.strip()
             row["items"], row["grader_passed"] = items, int(bool(passed))
             row["passed"] = int(bool(passed) and all(v["ok"] for v in items.values()))
         if len(sessions) > 1:
