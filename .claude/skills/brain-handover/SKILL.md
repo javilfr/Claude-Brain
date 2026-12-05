@@ -1,6 +1,6 @@
 ---
 name: brain-handover
-description: Leave everything saved and pushed so a new chat can continue, and give the one line to paste. Use for "Hand over", "New chat", "Get ready to continue in a new chat", "context is running low", "Stop after this", or in Spanish "Pasa a un chat nuevo", "Prepara el relevo".
+description: Save and hand over to a new chat.
 ---
 
 # Hand over

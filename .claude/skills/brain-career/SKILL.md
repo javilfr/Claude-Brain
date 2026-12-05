@@ -1,6 +1,6 @@
 ---
 name: brain-career
-description: Run a job search: target roles, find postings on every employer job system, rank what to do, tailor resumes and letters, outreach, interviews, offers. Use for "job search", "find me jobs", "tailor my resume", "prepare my interview", "negotiate", or "busca trabajo", "mi currículum".
+description: Jobs, resumes, interviews, offers.
 ---
 
 # Career: a job search, end to end

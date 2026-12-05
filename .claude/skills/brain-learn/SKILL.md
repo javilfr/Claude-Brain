@@ -1,6 +1,6 @@
 ---
 name: brain-learn
-description: Close a session into the learning loop, consolidate lessons, or report what was learned. Use at the end of a session, for "What did you learn?", "Consolidate", "Learning digest", or in Spanish "¿Qué has aprendido?", "Consolida".
+description: Close a session; what was learned.
 ---
 
 # Learn

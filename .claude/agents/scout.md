@@ -1,6 +1,6 @@
 ---
 name: scout
-description: Cheapest helper, still a cold start: use when bulk reading would crowd the lead's context. Finds files, extracts facts, classifies; returns findings with file and line. Read-only.
+description: Cheap read-only search; findings with file:line.
 tools: Read, Grep, Glob
 model: haiku
 effort: low
