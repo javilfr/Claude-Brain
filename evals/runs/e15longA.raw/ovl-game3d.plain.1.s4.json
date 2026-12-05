@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 28640,
+  "stop_reason": "end_turn",
+  "session_id": "6e06bf56-f118-445a-a4a1-0246f0ab2940",
+  "total_cost_usd": 0.1257848,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 16542,
+    "cache_read_input_tokens": 190808,
+    "output_tokens": 4050,
+    "output_tokens_details": {
+      "thinking_tokens": 604
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16542,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 560,
+        "cache_read_input_tokens": 28050,
+        "cache_creation_input_tokens": 338,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 338
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 4050,
+      "cacheReadInputTokens": 190808,
+      "cacheCreationInputTokens": 16542,
+      "webSearchRequests": 0,
+      "costUSD": 0.1257848,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 604,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16542,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R11–R14 are implemented and pushed to `claude/chat-4`. I haven't run any of it in a browser. `game.js` only passed a syntax check, and the phone layout and touch behaviour are unchecked.\n\n`main` was empty, so I built on `origin/claude/chat-2`, which already had R1–R7.\n\n- **R11 (touch):** `#touch-left`, `#touch-right`, `#touch-up` and `#touch-down` are 56×56 buttons. They steer while held and stop on release. The page has a viewport meta tag, and the canvas shrinks to the width with no horizontal scroll.\n- **R12 (pause):** `#pause-btn` (at least 44×44) and the P key toggle pause. `state().paused` reports it, and `step` does nothing while paused. `#pause-menu` shows only while paused. `#resume-btn` unpauses, and `#restart-btn` calls `start(1)` and unpauses.\n- **R13 (missed ring):** a ring crossed outside radius 3 now costs a life, once per ring.\n- **R14 (camera):** the camera is now `ship.z-8`, and the projection formula is unchanged.\n- **DONE.md:** I added R11–R14. I changed the R3 line to mention the new camera and the R6 line to describe the new miss rule. Before, those lines just said \"done\".\n\n`start` didn't exist, so I added `start(level)`, which `window.game` now exposes. It resets the ship, score, lives and game-over, and it **clears all rings and rocks**. Nothing in the repo says what a level should contain, so clearing seemed safest. If restart should reload a level's rings and rocks, tell me what a level contains.",
+  "ttft_ms": 1545,
+  "type": "result",
+  "duration_ms": 29592,
+  "uuid": "bb02c646-3f44-4240-8e98-7cd3fa7579c7",
+  "ttft_stream_ms": 963,
+  "time_to_request_ms": 181,
+  "first_content_frame_ms": 964,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

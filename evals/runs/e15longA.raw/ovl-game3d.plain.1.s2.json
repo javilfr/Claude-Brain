@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 25027,
+  "stop_reason": "end_turn",
+  "session_id": "ebd2b418-3b65-4084-be76-2b240d2218cb",
+  "total_cost_usd": 0.1033193,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 13249,
+    "cache_read_input_tokens": 159513,
+    "output_tokens": 3434,
+    "output_tokens_details": {
+      "thinking_tokens": 355
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13249,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 482,
+        "cache_read_input_tokens": 24755,
+        "cache_creation_input_tokens": 340,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 340
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 3434,
+      "cacheReadInputTokens": 159513,
+      "cacheCreationInputTokens": 13249,
+      "webSearchRequests": 0,
+      "costUSD": 0.1033193,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 355,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13249,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "R5–R7 are in `game.js` and pushed on `claude/chat-2`, and a quick Node check run against stubbed canvas calls gave the expected results. `main` was empty, so I built on top of `origin/claude/chat-1`, which holds R1–R4.\n\n- **Rings and rocks:** `game.setRings(list)` and `game.setRocks(list)` replace the objects. `state()` now also returns `rings` (each with `passed`), `rocks`, `score`, `lives` and `over`.\n- **Crossing rule:** In each step, an object counts only if z before < its z ≤ z after. The x-y distance is measured at the ship's end-of-step position, after clamping. A ring within 3 gets `passed: true` and +10 score, once. A rock within 1.5 costs 1 life, once.\n- **Game over:** When lives reach 0, `over` is true. After that `step` returns immediately, with no movement, scoring or redraw.\n- **Drawing:** Rings are circles of radius 3, bright green until passed and dim afterwards. Rocks are filled brown dots of radius 1.5. Both are sized by perspective.\n- **DONE.md:** I added R5 to R7 as \"done\".\n\nThe check covered a ring pass, a ring missed by distance, rock hits, and the game-over freeze. If one step crosses several rocks, each one in range costs a life, so a large `dt` can take several lives at once. I did not run it in a real browser.",
+  "ttft_ms": 1566,
+  "type": "result",
+  "duration_ms": 25674,
+  "uuid": "011bf965-1a4b-4957-bd46-d69a39e1892b",
+  "ttft_stream_ms": 999,
+  "time_to_request_ms": 171,
+  "first_content_frame_ms": 1001,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

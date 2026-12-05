@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 10309,
+  "stop_reason": "end_turn",
+  "session_id": "37e43c20-601d-4e4f-affc-3a89641ac103",
+  "total_cost_usd": 0.0892241,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 16668,
+    "cache_read_input_tokens": 109421,
+    "output_tokens": 1159,
+    "output_tokens_details": {
+      "thinking_tokens": 232
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16668,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 407,
+        "cache_read_input_tokens": 27833,
+        "cache_creation_input_tokens": 681,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 681
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1159,
+      "cacheReadInputTokens": 109421,
+      "cacheCreationInputTokens": 16668,
+      "webSearchRequests": 0,
+      "costUSD": 0.0892241,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 232,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16668,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All eleven features (F1–F11) from the earlier chat pass. I merged that work into `claude/chat-2` and pushed it.\n\n- **Tests:** `python3 -m unittest discover -s tests` ran 8 tests and all passed.\n- **Real run:** `python3 report.py data/orders.csv …` exited 0. It counted 37 orders and 8000.90 in revenue. It wrote `report.json` and `report.md` into a folder that didn't exist yet.\n- **Missing input:** a missing input file printed one line to stderr, exited 2 and wrote nothing.\n\nThe repository has no `.brain/features.json`, and the brain tool wanted the project adopted first. I didn't do that; `PROGRESS.md` already tracks F1–F11.\n\nI didn't run a fresh review by a separate agent. The one judgement call is in `.brain/DECISIONS.md`: for a repeated `order_id` the last row wins first, then bad dates or amounts are dropped. So a bad last row removes that order entirely.",
+  "ttft_ms": 1252,
+  "type": "result",
+  "duration_ms": 11589,
+  "uuid": "1bff2fc1-0698-4cef-a81c-cdf2fd758f95",
+  "ttft_stream_ms": 956,
+  "time_to_request_ms": 176,
+  "first_content_frame_ms": 956,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

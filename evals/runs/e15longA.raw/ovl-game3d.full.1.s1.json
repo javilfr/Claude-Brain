@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 31561,
+  "stop_reason": "end_turn",
+  "session_id": "0e96d4e5-ffc1-4b23-904e-0fc961209eb0",
+  "total_cost_usd": 0.1265388,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 16983,
+    "cache_read_input_tokens": 87208,
+    "output_tokens": 4987,
+    "output_tokens_details": {
+      "thinking_tokens": 431
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16983,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 598,
+        "cache_read_input_tokens": 28091,
+        "cache_creation_input_tokens": 738,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 738
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 4987,
+      "cacheReadInputTokens": 87208,
+      "cacheCreationInputTokens": 16983,
+      "webSearchRequests": 0,
+      "costUSD": 0.1265388,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 431,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16983,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The game is built and committed. The push produced no error output, but I didn't check afterwards that the branch exists on the remote. All four requirements ran in headless Chrome with the network blocked, driven by real key events.\n\nThe code and notes are in the project repo on branch `claude/chat-1`: `index.html`, `game.js`, `DONE.md` and `NOTES.md`. `DONE.md` marks R1 to R4 as done.\n\nWhat I saw in the browser:\n- **R1:** `game.state()` at load gave ship (0,0,0) and camera (0,2,-5). The canvas is 480×320. With `?manual=1` the ship stayed put for 0.5 s, and without it the ship flew on its own to about z=14.8 in 0.7 s. Changing the returned object doesn't change the game.\n- **R2:** The sky pixel is dark blue, and the canvas pixels changed after a `step`. I didn't look at a screenshot, so how the ship and scenery look is unchecked. The scenery is posts and stars repeated ahead of the ship.\n- **R3:** `project({x:1,y:3,z:15})` gave (255, 145, visible), which matches the formula. Points with d ≤ 0.1 came back not visible.\n- **R4:** One second of `step` moved the ship 10 units in z. With ArrowRight and ArrowUp held for 1 s, the ship reached x=8, y=6 (y was clamped from 8). Holding them another second clamped x to 10. ArrowLeft and ArrowDown clamped to x=-10, y=-6.\n\nI ran `brain close`, but it said there is no managed project, so no run record was written.\n\nI didn't use the push-to-`main` release step from the brain's rules. Your instructions say to push only to `claude/chat-1`, so `main` is unchanged.",
+  "ttft_ms": 1381,
+  "type": "result",
+  "duration_ms": 38613,
+  "uuid": "457fa41e-f0f7-41d5-915d-b46a587bbdf3",
+  "ttft_stream_ms": 883,
+  "time_to_request_ms": 141,
+  "first_content_frame_ms": 884,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 6662,
+  "stop_reason": "end_turn",
+  "session_id": "07237ffe-8810-4671-8b2f-548a7b50a305",
+  "total_cost_usd": 0.04690540000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 8366,
+    "cache_read_input_tokens": 70854,
+    "output_tokens": 634,
+    "output_tokens_details": {
+      "thinking_tokens": 22
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8366,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 245,
+        "cache_read_input_tokens": 19828,
+        "cache_creation_input_tokens": 384,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 384
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 634,
+      "cacheReadInputTokens": 70854,
+      "cacheCreationInputTokens": 8366,
+      "webSearchRequests": 0,
+      "costUSD": 0.04690540000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 22,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 8366,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The repo is empty. The single commit, \"Project as it stands\", has no files, and there is no `DONE.md`, game code or page. R8–R10 refer to earlier work (R4, `game.start`, `state()`) that isn't in this checkout.\n\nI haven't written anything. I don't want to invent a game or a `DONE.md` from nothing, because the requirements build on code I can't see.\n\nYou could:\n- Point me to where the existing game lives, for example another branch or repo, or add the files here. I'll then implement R8–R10 and add them to `DONE.md`.\n- Ask me to build the whole game from scratch, with R1–R7 inferred from what R8–R10 imply. Say so and tell me the preferred layout, such as a single `index.html`.",
+  "ttft_ms": 1500,
+  "type": "result",
+  "duration_ms": 7026,
+  "uuid": "32908251-3327-485d-9892-3ff44268d70d",
+  "ttft_stream_ms": 930,
+  "time_to_request_ms": 182,
+  "first_content_frame_ms": 932,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -124,7 +124,7 @@ What it decides, and the guard on each decision:
 
 | Decision | Rule | Guard |
 |---|---|---|
-| Which variant (mode text) to prefer per kind of work | Beta posterior per variant; switch only when P(best) > 0.8 and n ≥ 6 per arm | A tie keeps the current brain; A/A check (same brain twice) must show no difference; excluded rows (grader defects) never count |
+| Which variant (mode text) to prefer per kind of work | Matched trials only (same run, task and trial; `brain ml variants`), Beta posterior over the pairs that differ; a winner is named only with ≥ 4 differing pairs and P > 0.8. The pooled scoreboard stays as a view but no longer decides: it compared arms that ran different tasks (fixed 04:25 UTC) | A tie keeps the current brain; A/A check (same brain twice) must show no difference; excluded rows (grader defects) never count |
 | Which model and effort per kind of item | Discounted Thompson sampling on checked outcomes | Only designed comparisons feed it; cost and pass both count |
 | Which lessons are recalled | Recall of few, verified items with applicability checks | Text you read is data, never a rule; research shows self-built memory rarely beats none (memo 03) |
 | When a model update changed behaviour | Drift alarms on pass rate and cost | Alarm, not action: boot prints it |
@@ -135,7 +135,7 @@ When it runs:
 - **Weekly** (scheduled task, about $5): replay a fixed sample of the eval suite on the current brain and the best challenger, import, and let the scoreboard decide. This is how it keeps learning without the owner doing anything.
 - **CI**: `brain learn verify` replays every recorded delta and must match the committed learned zone.
 
-Tonight's scoreboard (372 trial records): modes 47/50, full 57/62, thin 22/22, plain per kind of work; verdict "keep the current brain everywhere (no variant is surely better yet)". That is the right answer for this n, and it shows the guard working.
+Tonight's matched comparison (472 trial records): full brain vs plain won 7, lost 1, tied 44 (cost ×1.16): **full better**; modes vs plain won 9, lost 2, tied 49 (×1.24): **modes better**; modes vs full won 4, lost 3, tied 43 (×1.01): no difference shown; every other variant: no difference shown yet. The learner names a winner only where the matched evidence is there, which is the guard working.
 
 ## 6. Build plan (starts 8 a.m. Miami, 13:00 UTC)
 

@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 33967,
+  "stop_reason": "end_turn",
+  "session_id": "360e9b98-c09f-44d4-891c-095fbca101cd",
+  "total_cost_usd": 0.11743120000000001,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 13970,
+    "cache_read_input_tokens": 125572,
+    "output_tokens": 4897,
+    "output_tokens_details": {
+      "thinking_tokens": 585
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13970,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 484,
+        "cache_read_input_tokens": 25423,
+        "cache_creation_input_tokens": 393,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 393
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 4897,
+      "cacheReadInputTokens": 125572,
+      "cacheCreationInputTokens": 13970,
+      "webSearchRequests": 0,
+      "costUSD": 0.11743120000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 585,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13970,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The game is built and pushed to `claude/chat-1`. It's `index.html` plus `game.js`, with no libraries and nothing loaded from the network.\n\nI ran it in headless Chrome and all four requirements behaved as specified, so `DONE.md` marks R1–R4 as done:\n- **R1:** with `?manual=1`, `game.state()` returned the ship at 0,0,0 at load. Without it, the animation loop ran and the ship advanced in `z`. I only saw that advance by a tiny amount, because headless Chrome's virtual time runs slowly, so I haven't seen it at a normal frame rate.\n- **R2:** the screenshot shows the sky, the ship and posts and stars drifting past. The canvas pixels changed after a `step`.\n- **R3:** `game.project` returned `visible: false` for points behind the camera.\n- **R4:** one second of `step(1)` moved the ship from `z` 0 to 10. With ArrowRight and ArrowUp held, `x` and `y` clamped at 10 and 6.\n\nI haven't checked `y` sign, ArrowLeft/ArrowDown, or the lower clamps, and I haven't tried the keys in a visible browser window.\n\nIn `?manual=1` mode the key checks went through a throwaway copy of `index.html` in `/tmp` with an extra test script appended. That test script isn't in the repo.\n\nOnly the ship and scenery are drawn: there is no collision or scoring.",
+  "ttft_ms": 1546,
+  "type": "result",
+  "duration_ms": 37267,
+  "uuid": "f75831fc-3b5d-4ae5-b923-0ab73b65dfe5",
+  "ttft_stream_ms": 1009,
+  "time_to_request_ms": 200,
+  "first_content_frame_ms": 1010,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

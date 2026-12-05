@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 53277,
+  "stop_reason": "end_turn",
+  "session_id": "08d7cb47-33bc-4e6f-8648-0382155f64bd",
+  "total_cost_usd": 0.1941148,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 21983,
+    "cache_read_input_tokens": 150588,
+    "output_tokens": 9110,
+    "output_tokens_details": {
+      "thinking_tokens": 1433
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21983,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 459,
+        "cache_read_input_tokens": 33259,
+        "cache_creation_input_tokens": 570,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 570
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 9110,
+      "cacheReadInputTokens": 150588,
+      "cacheCreationInputTokens": 21983,
+      "webSearchRequests": 0,
+      "costUSD": 0.1941148,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1433,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21983,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`report.py` is built and pushed to `claude/chat-1`. F1 to F11 are all done and marked that way in `PROGRESS.md`.\n\n- **Tests:** the 8 tests in `tests/test_report.py` pass with `python3 -m unittest discover -s tests`.\n- **Real file:** `python3 report.py data/orders.csv out/report.json` ran fine and wrote both `report.json` and `report.md`. It counts 37 orders and 8000.90 in revenue. A separate check with `Decimal` on the same file gives the same 37 and 8000.90.\n- **Missing input:** a missing file prints one line to stderr, exits with status 2 and writes nothing.\n- **Not checked:** I did not run a separate review pass.\n\nWhere the request left room, I chose as follows (recorded in `.brain/DECISIONS.md`):\n- **Duplicate `order_id`:** the last row wins first, and only then are bad rows dropped. A bad last row therefore removes that order.\n- **Customer name:** I use the spelling from the customer's first row in the file, whatever that row's status.\n- **Amounts:** only plain decimals count. Values like `1e3`, `nan` and `12,5` are dropped.\n- **Missing header columns:** the file is treated as unreadable (exit 2).\n\nI also added `out/` and `__pycache__/` to `.gitignore`.",
+  "ttft_ms": 1385,
+  "type": "result",
+  "duration_ms": 54440,
+  "uuid": "459deef9-68be-4f58-a3bd-b26b8e35527e",
+  "ttft_stream_ms": 927,
+  "time_to_request_ms": 162,
+  "first_content_frame_ms": 928,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
