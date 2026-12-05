@@ -70,7 +70,34 @@ Every must-happen step also runs from a command the brain already tells Claude t
 
 **e21, the cut-chat and container-loss tasks in the two-repository layout.** `evals/run_whole.py run <name> --layout tworepo` builds that layout (brain copy with no repository hooks, project added, an empty `HOME` per trial) with two arms: `tworepo-hooks` (user-level hooks installed) and `tworepo-nohooks`. Rows: `evals/runs/e21tworepo.jsonl`; each row also carries `hook_markers` (requests saved by the hook or by boot, new inbox files). Results are in the table below.
 
-E21_TABLE
+**Final code** (commit cb4efde), 3 trials per cell, `--cloud --save-raw`:
+
+| task | arm | passed | req met | cost $ | requests saved (hook / boot) | sessions recorded (inbox files) |
+|---|---|---|---|---|---|---|
+| ovh-cont-stats | tworepo-hooks | 3/3 | 11/11/11 of 11 | 0.71 | 2/2/2 · 0/0/0 | 2/2/2 |
+| ovh-cont-stats | tworepo-nohooks | 3/3 | 11/11/11 of 11 | 0.74 | 0/0/0 · 2/2/2 | 1/2/2 |
+| ovh-loss-split | tworepo-hooks | 3/3 | 11/11/11 of 11 | 0.79 | 0/0/0 · 0/0/0 | 2/2/2 |
+| ovh-loss-split | tworepo-nohooks | 3/3 | 11/11/11 of 11 | 0.83 | 0/0/0 · 1/0/1 | 1/2/1 |
+
+**Pilot 2** (boot read only this chat's transcript; stopped early):
+
+| task | arm | passed | req met | cost $ | requests saved (hook / boot) | sessions recorded (inbox files) |
+|---|---|---|---|---|---|---|
+| ovh-cont-stats | tworepo-hooks | 3/3 | 11/11/11 of 11 | 0.76 | 2/2/2 · 0/0/0 | 2/2/2 |
+| ovh-cont-stats | tworepo-nohooks | 1/3 | 10/11/0 of 11 | 0.55 | 0/0/0 · 1/2/1 | 0/2/0 |
+| ovh-loss-split | tworepo-hooks | 1/1 | 11 of 11 | 0.26 | 0 · 0 | 2 |
+| ovh-loss-split | tworepo-nohooks | 1/1 | 11 of 11 | 0.29 | 0 · 1 | 2 |
+
+**Pilot 1** (before boot read the transcript):
+
+| task | arm | passed | req met | cost $ | requests saved (hook / boot) | sessions recorded (inbox files) |
+|---|---|---|---|---|---|---|
+| ovh-cont-stats | tworepo-hooks | 2/2 | 11/11 of 11 | 0.50 | 2/2 · 0/0 | 2/2 |
+| ovh-cont-stats | tworepo-nohooks | 1/3 | 0/11/0 of 11 | 0.48 | 0/0/0 · 2/2/2 | 1/2/1 |
+| ovh-loss-split | tworepo-hooks | 1/1 | 11 of 11 | 0.24 | 0 · 0 | 2 |
+| ovh-loss-split | tworepo-nohooks | 1/1 | 11 of 11 | 0.26 | 0 · 1 | 1 |
+
+How to read it: the hookless arm went from 1/3 to 3/3 on the cut chat once boot saved the owner's own words from the transcripts on disk (this chat's and earlier ones'), not Claude's one-line summary. In pilot 2, session 1 was cut before boot ran in 2 of 3 trials. Container loss passed in every arm, as in the earlier trials. The "requests saved" column counts what is left in the project at grading time, so after a container loss it misses requests that went only to the wip branch. Total spent on 3a and the e21 runs: about $6.5. Rows: `evals/runs/e21tworepo.jsonl` (final), `e21tworepo-pilot.jsonl`, `e21tworepo-pilot2.jsonl`; raw CLI results are in the `e21g-*.raw`, `e21f-*.raw` and `e21p-*.raw` folders.
 
 ## How Javier checks it on a real chat
 
