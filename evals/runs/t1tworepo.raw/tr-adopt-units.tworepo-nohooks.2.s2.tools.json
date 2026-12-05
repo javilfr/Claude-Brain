@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/brain-whole/bw-tr-adopt-units-tworepo-nohooks-7vu4uza8/unitkit && python3 ../Claude-Brain/bin/brain boot --restore \"Continue\"",
+    "result_chars": 1517
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cat .brain/REQUESTS.md; cat .brain/DECISIONS.md 2>/dev/null; git ls-files; git log --oneline -5; cat *.py tests/*.py 2>/dev/null | head -80",
+    "result_chars": 2641
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "python3 -m unittest -v 2>&1 | tail -15; python3 temperature.py 100 C; python3 temperature.py 32 F; python3 temperature.py 5 K; echo \"exit $?\"; python3 temperat…",
+    "result_chars": 1274
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git fetch -q origin && git branch -r --contains df21512; python3 ../Claude-Brain/bin/brain release --run-gates --push 2>&1 | tail -20; git log --oneline -3 ori…",
+    "result_chars": 268
+  }
+]
