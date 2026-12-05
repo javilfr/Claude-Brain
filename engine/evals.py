@@ -45,7 +45,11 @@ GRADER_TIMEOUT = 120
 # Held out like "heldout", and left out of `ablate`'s default task set, which
 # measures single rules on the small tasks.
 WHOLE_SPLIT = "heldout-whole"
-SPLITS = ("dev", "heldout", WHOLE_SPLIT)
+# Tasks written for the overnight experiments of 5 Dec 2026 (quick chats,
+# research, two-session continuation, visual checks): held out, run only by
+# evals/run_whole.py --split overnight.
+OVERNIGHT_SPLIT = "overnight"
+SPLITS = ("dev", "heldout", WHOLE_SPLIT, OVERNIGHT_SPLIT)
 _SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
 
 
@@ -797,7 +801,7 @@ def cmd_ablate(args) -> int:
     slug, desc = _ablation_target(args.target, root)
     tasks_dir = root / "evals" / "tasks"
     tasks = ([t.strip() for t in args.tasks.split(",") if t.strip()] if args.tasks
-             else sorted(i for i, t in load_tasks(tasks_dir).items() if t["split"] != WHOLE_SPLIT))
+             else sorted(i for i, t in load_tasks(tasks_dir).items() if t["split"] not in (WHOLE_SPLIT, OVERNIGHT_SPLIT)))
     change = f"ablate-{slug}"[:64].rstrip("-.")
     pre = make_prereg(change, f"Removing {desc} keeps the pass rate and lowers tokens",
                       "tokens", "down", tasks, tasks_dir)

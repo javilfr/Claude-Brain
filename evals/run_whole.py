@@ -70,10 +70,13 @@ class WholeError(ValueError):
 
 
 # ---------------------------------------------------------------- tasks and order
-def whole_tasks(root: Path = BRAIN, ids: list[str] | None = None) -> list[dict]:
-    """The project-sized tasks (split heldout-whole), in the order asked or by id."""
+VARIANTS: dict[str, Path] = {}  # arm name -> overlay folder copied over a full brain copy
+
+
+def whole_tasks(root: Path = BRAIN, ids: list[str] | None = None, split: str | None = None) -> list[dict]:
+    """The project-sized tasks (split heldout-whole, or another split), in the order asked or by id."""
     allt = E.load_tasks(Path(root) / "evals" / "tasks")
-    whole = {i: t for i, t in allt.items() if t["split"] == E.WHOLE_SPLIT}
+    whole = {i: t for i, t in allt.items() if t["split"] == (split or E.WHOLE_SPLIT)}
     if not ids:
         return [whole[i] for i in sorted(whole)]
     unknown = [i for i in ids if i not in whole]
@@ -138,8 +141,8 @@ def _git(folder: Path, message: str) -> None:
 
 def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, git: bool = True) -> dict:
     """A fresh folder for one trial. Returns dir, project, cwd and add_dir."""
-    if arm not in ARMS:
-        raise WholeError(f"arm must be one of {', '.join(ARMS)}")
+    if arm not in ARMS and arm not in VARIANTS:
+        raise WholeError(f"arm must be one of {', '.join(ARMS + tuple(VARIANTS))}")
     work_dir = Path(work_dir)
     work_dir.mkdir(parents=True, exist_ok=True)
     trial = Path(tempfile.mkdtemp(prefix=f"bw-{task['id']}-{arm}-", dir=work_dir))
@@ -155,9 +158,22 @@ def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, 
     if git:
         _git(project, "Project as it stands")
     cwd, add_dir = project, None
-    if arm == "full":
+    if arm == "full" or arm in VARIANTS:
         brain = trial / BRAIN_DIR
         shutil.copytree(brain_root, brain, ignore=_brain_ignore(brain_root), symlinks=True)
+        if arm in VARIANTS:  # a variant brain: the overlay's files replace or add to the copy
+            overlay = VARIANTS[arm]
+            for f in sorted(overlay.rglob("*")):
+                if f.is_file() and f.name != "DELETE":
+                    c.write_text(brain / f.relative_to(overlay), f.read_text(encoding="utf-8"))
+            dele = overlay / "DELETE"
+            if dele.is_file():
+                for rel in dele.read_text(encoding="utf-8").split():
+                    target = brain / rel
+                    if target.is_dir():
+                        shutil.rmtree(target)
+                    elif target.exists():
+                        target.unlink()
         if git:
             _git(brain, "Brain snapshot for a whole-brain trial")
         cwd, add_dir = brain, project
@@ -335,9 +351,15 @@ def cmd_list(args) -> int:
 def cmd_run(args) -> int:
     root = Path(args.root)
     cfg = _cfg(args)
-    tasks = whole_tasks(root, [s.strip() for s in args.tasks.split(",") if s.strip()] if args.tasks else None)
+    for spec in getattr(args, "variant", None) or []:
+        name, _, folder = spec.partition("=")
+        if not name or not Path(folder).is_dir():
+            raise WholeError(f"--variant needs name=folder with an existing folder: {spec}")
+        VARIANTS[name] = Path(folder).resolve()
+    tasks = whole_tasks(root, [s.strip() for s in args.tasks.split(",") if s.strip()] if args.tasks else None,
+                        getattr(args, "split", None))
     arms = [a.strip() for a in args.arms.split(",") if a.strip()]
-    bad = [a for a in arms if a not in ARMS]
+    bad = [a for a in arms if a not in ARMS and a not in VARIANTS]
     if bad:
         raise WholeError(f"unknown arm(s) {', '.join(bad)}; arms are {', '.join(ARMS)}")
     work = check_work_dir(Path(args.work_dir) if args.work_dir else Path(tempfile.gettempdir()) / "brain-whole")
@@ -473,6 +495,9 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("run")
     s.add_argument("--tasks", help="comma-separated task ids (default: all eight)")
     s.add_argument("--arms", default=",".join(ARMS))
+    s.add_argument("--split", default=None, help="task split to draw from (default heldout-whole; overnight for the 5 Dec experiments)")
+    s.add_argument("--variant", action="append", default=[],
+                   help="name=folder: an extra arm that is the full brain with the folder's files laid over it (a DELETE file lists paths to remove)")
     s.add_argument("--trials", type=int, default=1)
     s.add_argument("--max-turns", dest="max_turns", type=int, help=f"default {DEFAULTS['max_turns']}")
     s.add_argument("--timeout-min", dest="timeout_min", type=float, help=f"default {DEFAULTS['timeout_min']:g}")
