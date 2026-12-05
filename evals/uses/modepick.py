@@ -111,16 +111,19 @@ def main(argv=None) -> int:
     ap.add_argument("--model", default="sonnet")
     ap.add_argument("--report-only", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--variant", default="candidate2", help="variant folder whose CLAUDE.md is the system prompt")
     a = ap.parse_args(argv)
     rows = [json.loads(l) for l in KINDS.read_text().splitlines() if l.strip()]
     rows = [r for r in rows if a.split == "all" or split_of(r["id"]) == a.split]
     if a.limit:
         rows = rows[:a.limit]
-    cache = load_cache()
-    system = VARIANT.read_text()
+    vdir = ROOT / "evals" / "variants" / a.variant
+    cache_path = CACHE if a.variant == "candidate2" else HERE / f"modepick_cache.{a.variant}.jsonl"
+    cache = load_cache(cache_path) if cache_path.exists() else {}
+    system = (vdir / "CLAUDE.md").read_text()
     spent = 0.0
     if not a.report_only:
-        with CACHE.open("a") as f:
+        with cache_path.open("a") as f:
             for r in rows:
                 if r["id"] in cache:
                     continue

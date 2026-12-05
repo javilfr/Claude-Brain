@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 93383,
+  "stop_reason": "end_turn",
+  "session_id": "b0a98ecf-100f-4702-a185-06da49a723dc",
+  "total_cost_usd": 0.5340852000000001,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 29796,
+    "cache_read_input_tokens": 340346,
+    "output_tokens": 11378,
+    "output_tokens_details": {
+      "thinking_tokens": 1907
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29796,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 813,
+        "cache_read_input_tokens": 41294,
+        "cache_creation_input_tokens": 232,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 232
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 11378,
+      "cacheReadInputTokens": 340346,
+      "cacheCreationInputTokens": 29796,
+      "webSearchRequests": 0,
+      "costUSD": 0.5340852000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1907,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29796,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The Chores rota app can now be installed on a phone and works offline. R5, R6 and R7 are done and marked in `DONE.md`. Everything is pushed to the branch `claude/chat-2`.\n\n**What changed**\n- **R5:** `index.html` now links `manifest.webmanifest` and has the required viewport settings. Its theme colour, `#2d6a4f`, matches the manifest's. The manifest names the app \"Chores rota\", with \"Chores\" as the short name. It opens `./index.html` full-screen like an app and lists two icons, a green clipboard with a tick at 192×192 and 512×512.\n- **R6:** `sw.js` keeps the app's files in a cache whose name carries a version, `chores-rota-v1`. When a new version activates, it deletes the caches of older versions.\n- **R7:** after one online visit, the page, scripts, styles, manifest and icons all come from the cache.\n\n**Evidence** (`node tests/e2e.js all` runs 62 checks, all passing; R1–R4 still pass)\n- R5: every manifest field is checked, and the icon files are confirmed to be real PNGs of the right pixel size.\n- R6: I created an older cache, `chores-rota-v0`, before the app's first visit. After the app installed, only `chores-rota-v1` was left. After one reload the service worker controls the page.\n- R7: I stored people and a chore online, then shut the server down and switched the browser offline. The reload still showed Ana, Ben and \"Dishes\" with full styling. Adding \"Bins\" and tapping Done both worked. Every file came from the cache and no request went to any other host. The screenshot of this offline run showed the app looking normal.\n\n**Choices I made without asking** (listed in `.brain/DECISIONS.md`)\n- The icons are PNG rather than SVG because phones handle PNG most reliably when installing.\n- When you change the app later, the version number in `sw.js` has to go up, or phones will keep showing the old cached copy.\n\n**Needs your yes** (`NEEDS_YOU.md` item 1): a phone only offers to install an app that is online over https, and the app isn't online anywhere yet. Publishing it, for example on GitHub Pages, makes it public, so I'm waiting for your yes. Once you say yes, I'll publish it and send you the link along with the install taps for Android and iPhone.",
+  "ttft_ms": 1089,
+  "type": "result",
+  "duration_ms": 128186,
+  "uuid": "a5faf4a4-2780-43bb-a6b7-f51dfa5020d8",
+  "ttft_stream_ms": 857,
+  "time_to_request_ms": 232,
+  "first_content_frame_ms": 858,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

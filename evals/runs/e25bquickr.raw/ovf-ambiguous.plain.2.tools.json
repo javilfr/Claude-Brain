@@ -1,0 +1,14 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "ls -la && git checkout -b claude/chat-1",
+    "result_chars": 182
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cat > index.html <<'EOF'\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<t…",
+    "result_chars": 78
+  }
+]

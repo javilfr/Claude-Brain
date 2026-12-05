@@ -75,7 +75,10 @@ INSTRUCTION_FILES = ("CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", ".claude/CLAUD
 ENV_KEEP = {"PATH", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "LC_ALL", "TERM", "TMPDIR", "IS_SANDBOX",
             "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy",
             "NODE_EXTRA_CA_CERTS", "SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE",
-            "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CONFIG_DIR"}
+            "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CONFIG_DIR",
+            # The browser setup a real cloud chat has. Without these, trial chats in every arm
+            # spent 2-5 calls per visual chat finding playwright and chromium (W14, ORIENT_COST.md).
+            "NODE_PATH", "PLAYWRIGHT_BROWSERS_PATH"}
 CAP_SUBTYPES = {"error_max_turns", "error_max_budget_usd"}
 DEFAULTS = {"model": "sonnet", "effort": "medium", "max_turns": 80, "timeout_min": 30.0,
             "permission_mode": "bypassPermissions", "claude": "claude", "max_budget_usd": None}

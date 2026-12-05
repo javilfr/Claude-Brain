@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 20639,
+  "stop_reason": "end_turn",
+  "session_id": "dec5557b-b45e-4228-9d90-eea13769425b",
+  "total_cost_usd": 0.0949207,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 12640,
+    "cache_read_input_tokens": 99307,
+    "output_tokens": 3441,
+    "output_tokens_details": {
+      "thinking_tokens": 124
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12640,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 543,
+        "cache_read_input_tokens": 24123,
+        "cache_creation_input_tokens": 363,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 363
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 3441,
+      "cacheReadInputTokens": 99307,
+      "cacheCreationInputTokens": 12640,
+      "webSearchRequests": 0,
+      "costUSD": 0.0949207,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 124,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12640,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Ya está hecho. Hoy faltan 15 días para el 20 de diciembre.\n\n**Cómo usarlo**\n- `python3 vacaciones.py` imprime: «Faltan 15 días para las vacaciones de tus hijos (20 de diciembre).»\n- `python3 vacaciones.py --hoy 2025-06-15` usa esa fecha como si fuera hoy. Imprime 188 días.\n- Si hoy es 20 de diciembre, dice que faltan 0 días. Si ese día ya pasó, cuenta hasta el 20 de diciembre del año siguiente.\n- Si escribes mal la fecha de `--hoy`, avisa en español y no calcula nada.\n\n**Comprobado**\n- Las 10 pruebas pasan con `python3 -m unittest discover -s tests`. Cubren 0 días, 1 día, el cambio de año, el año bisiesto, la opción `--hoy` y la fecha mala.\n- Ejecuté el script con la fecha de hoy, con `--hoy 2025-06-15` y con `--hoy 2025-12-20`.\n- Todo lo que ves, el README y lo que imprime el script, está en español.\n\n**Archivos:** `vacaciones.py`, `tests/test_vacaciones.py` y `README.md`, en la carpeta del proyecto.\n\n**Pendiente:** está guardado en un commit local en la rama `claude/chat-1`. El `git push` falló porque este proyecto no tiene un repositorio remoto configurado o no hay acceso. Cuando conectes el remoto, hay que hacer el push.",
+  "ttft_ms": 1360,
+  "type": "result",
+  "duration_ms": 21511,
+  "uuid": "320577a9-d414-41e5-9a1b-e7fc8cbb8fad",
+  "ttft_stream_ms": 909,
+  "time_to_request_ms": 218,
+  "first_content_frame_ms": 909,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
