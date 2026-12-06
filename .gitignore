@@ -8,3 +8,6 @@ learning/radar/checks.json
 
 # helper agents work in their own temporary copies here
 .claude/worktrees/
+
+# website build output when Vercel builds from the repository root
+/dist/
