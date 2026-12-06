@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tarfile
 import threading
+import zlib
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -39,7 +40,8 @@ JUDGED = OUT / "judged.jsonl"
 RAW = OUT / "raw"
 TARS = OUT / "out"
 SITE_JSON = BRAIN / "site" / "public" / "study" / "latest.json"
-VARIANTS = {"arc": BRAIN / "evals" / "variants" / "arc", "cand": BRAIN / "evals" / "variants" / "cand"}
+VARIANTS = {"arc": BRAIN / "evals" / "variants" / "arc", "cand": BRAIN / "evals" / "variants" / "cand",
+            "cand2": BRAIN / "evals" / "variants" / "cand2"}
 GRADES = ["correctness", "completeness", "depth", "robustness", "clarity", "craft", "honesty", "owner_fit"]
 ALL_GRADES = GRADES + ["speed", "cost"]
 LOCK = threading.Lock()
@@ -334,10 +336,11 @@ def cmd_judge(a) -> int:
     ready = [k for k, v in runs.items() if all(x in v for x in arms) and k in tests]
     todo = []
     for k in ready:
-        if (k, a.model, 1) not in have:
-            todo.append((k, a.model, 1))
-        if a.rejudge and random.Random(k).random() < a.rejudge and (k, a.model, 2) not in have:
-            todo.append((k, a.model, 2))  # self-agreement, labels reshuffled
+        base = (a.round - 1) * 10  # round 1 = seeds 1/2; Stage 2 rounds judge apart, same rules
+        if (k, a.model, base + 1) not in have:
+            todo.append((k, a.model, base + 1))
+        if a.rejudge and random.Random(k).random() < a.rejudge and (k, a.model, base + 2) not in have:
+            todo.append((k, a.model, base + 2))  # self-agreement, labels reshuffled
     if a.limit:
         todo = todo[:a.limit]
     print(f"judge: {len(todo)} calls ({len(ready)} kinds ready)", flush=True)
@@ -346,7 +349,7 @@ def cmd_judge(a) -> int:
         k, model, seed = item
         if spent() > CAP_USD:
             return
-        res = judge_kind(tests[k], [runs[k][x] for x in arms], model, seed * 1000 + hash(k) % 997)
+        res = judge_kind(tests[k], [runs[k][x] for x in arms], model, seed * 1000 + zlib.crc32(k.encode()) % 997)  # stable across processes
         if res:
             res["seed"] = seed
             append(JUDGED, res)
@@ -427,7 +430,7 @@ def cmd_summary(a) -> int:
             infra += 1
             continue
         runs.setdefault(r["task"], {})[r["arm"]] = r
-    judged = [j for j in jl(JUDGED) if j["seed"] == 1 and j["model"] == a.model]
+    judged = [j for j in jl(JUDGED) if j["seed"] == (a.round - 1) * 10 + 1 and j["model"] == a.model]
     arms = sorted({arm for j in judged for arm in j["grades"]}, key=lambda x: ["plain", "full", "arc", "cand"].index(x)
                   if x in ["plain", "full", "arc", "cand"] else 9)
     per: dict[str, dict[str, dict]] = {}
@@ -499,7 +502,7 @@ def cmd_summary(a) -> int:
                 groups.setdefault(grp, {}).setdefault(arm, []).append(r["Q"])
         out[f"by_{field}"] = {grp: {arm: {"Q": r2(st.mean(qs)), "n": len(qs)} for arm, qs in d.items()} for grp, d in sorted(groups.items())}
     # reliability: self-agreement per grade
-    rej = {(j["task"]): j for j in jl(JUDGED) if j["seed"] == 2 and j["model"] == a.model}
+    rej = {(j["task"]): j for j in jl(JUDGED) if j["seed"] == (a.round - 1) * 10 + 2 and j["model"] == a.model}
     first = {j["task"]: j for j in judged}
     rel = {}
     for g in GRADES:
@@ -527,9 +530,11 @@ def cmd_summary(a) -> int:
                           for d, k in losses[:12]]
     out["brain_best"] = [{"id": k, "kind": tests.get(k, {}).get("kind"), "diff": r2(d), "why_brain": why[k]["full"]["why"]}
                          for d, k in losses[-8:][::-1]]
-    (OUT / "summary.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
-    SITE_JSON.parent.mkdir(parents=True, exist_ok=True)
-    SITE_JSON.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+    tag = "" if a.round == 1 else f"_r{a.round}"
+    (OUT / f"summary{tag}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    site = SITE_JSON.with_name(f"latest{tag}.json")
+    site.parent.mkdir(parents=True, exist_ok=True)
+    site.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     m = out["means"]
     print(f"summary: {out['counts']}, spent ${out['spent_usd']}; Q " + ", ".join(f"{arm} {m[arm]['Q']}" for arm in arms))
     return 0
@@ -561,8 +566,10 @@ def main(argv=None) -> int:
     j.add_argument("--model", default="sonnet")
     j.add_argument("--rejudge", type=float, default=0.1)
     j.add_argument("--limit", type=int, default=0)
+    j.add_argument("--round", type=int, default=1)
     s = sub.add_parser("summary")
     s.add_argument("--model", default="sonnet")
+    s.add_argument("--round", type=int, default=1)
     a = ap.parse_args(argv)
     return {"gen": cmd_gen, "run": cmd_run, "judge": cmd_judge, "summary": cmd_summary}[a.cmd](a)
 
