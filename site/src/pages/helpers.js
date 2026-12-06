@@ -12,6 +12,7 @@ const AGENTS = [
 export default {
   id: "helpers",
   nav: "Helpers",
+  dish: "six agents and a department, reduced",
   title: "Helpers & HR",
   render: () => `
 ${pageHead(

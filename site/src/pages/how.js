@@ -21,6 +21,7 @@ const MODES = [
 export default {
   id: "how",
   nav: "How it works",
+  dish: "fifteen modes, served one at a time",
   title: "How it works",
   render: () => `
 ${pageHead(

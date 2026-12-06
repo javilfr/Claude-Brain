@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 const PORT = 4179;
-const ROUTES = ["", "how", "engine", "memory", "helpers", "evidence", "quality", "research", "decisions", "limits"];
+const ROUTES = ["", "how", "engine", "memory", "helpers", "evidence", "quality", "research", "decisions", "limits", "taller"];
 const srv = spawn("node", ["node_modules/vite/bin/vite.js", "preview", "--port", String(PORT), "--strictPort"], { stdio: "pipe" });
 await new Promise((r) => srv.stdout.on("data", (d) => String(d).includes(String(PORT)) && r()));
 const browser = await chromium.launch();
@@ -57,7 +57,7 @@ try {
     await page.close();
   }
   const shot = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
-  for (const r of ["", "evidence", "quality"]) {
+  for (const r of ["", "evidence", "taller"]) {
     await shot.goto(`http://localhost:${PORT}/#/${r}`);
     await shot.waitForTimeout(900);
     await shot.screenshot({ path: `${process.env.SHOT_DIR || "/tmp"}/site-${r || "home"}.png` });

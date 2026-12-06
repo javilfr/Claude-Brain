@@ -3,6 +3,7 @@ import { pageHead, sec, card, note, pairs, bars, table, next, verdict } from "..
 export default {
   id: "quality",
   nav: "Quality",
+  dish: "from a tie to a blind 6–0",
   title: "Quality programme",
   render: () => `
 ${pageHead(
@@ -22,10 +23,10 @@ ${sec(
     ${card("C · 20%", "Pairwise, both orders", `<p class="muted">The two outputs side by side, judged twice with positions swapped; only consistent verdicts count.</p>`)}
   </div>
   <div class="grid g4c" style="margin-top:16px">
-    <div class="card stat rv"><b class="grad">ρ = 1.0</b><span>ladder order recovered by A and A+B (0.9 for B alone)</span></div>
-    <div class="card stat rv"><b class="grad">α 0.86–0.98</b><span>Krippendorff's agreement per criterion; none dropped</span></div>
-    <div class="card stat rv"><b class="grad">0 flips</b><span>position flips on ladder pairs; 27 of 32 baseline pairs held across both orders</span></div>
-    <div class="card stat rv"><b class="grad">7.8 → 6.6</b><span>padding an answer lowered its rubric score: length is not rewarded</span></div>
+    <div class="card stat rv"><b>ρ = 1.0</b><span>ladder order recovered by A and A+B (0.9 for B alone)</span></div>
+    <div class="card stat rv"><b>α 0.86–0.98</b><span>Krippendorff's agreement per criterion; none dropped</span></div>
+    <div class="card stat rv"><b>0 flips</b><span>position flips on ladder pairs; 27 of 32 baseline pairs held across both orders</span></div>
+    <div class="card stat rv"><b>7.8 → 6.6</b><span>padding an answer lowered its rubric score: length is not rewarded</span></div>
   </div>
   ${note(`<b>The ladder test.</b> Each of the eight quality tasks has a five-step ladder of outputs of known, strictly falling quality. A measure that cannot put the ladder in order cannot be trusted to rank the arms. This one could, perfectly.`)}`
 )}

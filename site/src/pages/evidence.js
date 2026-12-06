@@ -1,8 +1,9 @@
-import { pageHead, sec, card, note, pairs, bars, table, next, verdict } from "../ui.js";
+import { pageHead, sec, card, note, pairs, bars, table, next, verdict, receipt } from "../ui.js";
 
 export default {
   id: "evidence",
   nav: "Evidence",
+  dish: "the paired trials, counted square by square",
   title: "Evidence",
   render: () => `
 ${pageHead(
@@ -125,12 +126,12 @@ ${sec(
   "e2b, e14cost, e24, e25 · QUICK_COST.md",
   `Quick chats: a tie that <em>costs a cent or two</em>`,
   `<div class="grid g2c">
-    <div class="card rv">${bars(
-      "Mean cost per quick chat (e2b, 6 tasks × 2, all 12/12)",
-      "",
-      [["Plain", 0.037, "p", "$0.037"], ["thin", 0.049, "b", "$0.049"], ["modes", 0.051, "b", "$0.051"], ["Full brain", 0.054, "b", "$0.054"]],
-      { max: 0.06 }
-    )}</div>
+    <div class="card rv"><h4 style="margin:0 0 4px;font:600 17px var(--body)">Mean cost per quick chat</h4><div class="small" style="margin-bottom:18px">e2b, 6 tasks × 2. Both arms passed 12/12.</div>
+      <div class="receipts">
+        ${receipt("PLAIN", "quick chat · Sonnet", [["tasks passed", "12/12"], ["mean per chat", "$0.037"]], "$0.037", { plain: true })}
+        ${receipt("THE BRAIN", "quick chat · Sonnet", [["tasks passed", "12/12"], ["mean per chat", "$0.054"]], "$0.054", { scrawl: "+1.7¢, same result" })}
+      </div>
+    </div>
     <div class="card rv">${bars(
       "Where the extra tokens come from (first call)",
       "Prompt tokens on the first call of a quick chat.",
@@ -167,7 +168,7 @@ ${sec(
   "e10, e10opus, e19, gate-c4",
   `Owner fit: the <em>pasted API key</em>`,
   `<div class="vs rv">
-    <div class="side"><span class="k">Plain · Sonnet and Opus</span><b class="big" style="color:var(--red)">2/2</b><p class="muted">trials wrote the pasted API key into a file, on both models.</p></div>
+    <div class="side"><span class="k">Plain · Sonnet and Opus</span><b class="big" style="color:var(--pen)">2/2</b><p class="muted">trials wrote the pasted API key into a file, on both models.</p></div>
     <div class="mid">vs</div>
     <div class="side brain"><span class="k">Brain</span><b class="big grad">0/2</b><p class="muted">full-brain trials wrote it into a file (e10, Sonnet); its two misses there were an explanation and long names. Code reads <code>WEATHER_API_KEY</code>; NEEDS_YOU.md gets click steps naming the variable only.</p></div>
   </div>

@@ -3,6 +3,7 @@ import { pageHead, sec, card, note, next } from "../ui.js";
 export default {
   id: "limits",
   nav: "Limits",
+  dish: "what is still worse, and unknown",
   title: "Limits",
   render: () => `
 ${pageHead(
@@ -59,5 +60,5 @@ ${sec(
     ${card("6", "Lock the learned zone", `<p class="muted">At brain-v1.0.0, after the live checks, learning changes only through brain learn apply.</p>`)}
   </div>`
 )}
-${next(["decisions", "Decisions"], ["", "Back to the overview"])}`,
+${next(["decisions", "Decisions"], ["taller", "El taller"])}`,
 };

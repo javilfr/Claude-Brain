@@ -45,6 +45,7 @@ const ADDONS = [
 export default {
   id: "engine",
   nav: "Engine",
+  dish: "thirty modules, with planted bugs",
   title: "The engine",
   render: () => `
 ${pageHead(

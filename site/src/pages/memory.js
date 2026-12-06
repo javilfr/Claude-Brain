@@ -3,6 +3,7 @@ import { pageHead, sec, card, note, bars, next, donut } from "../ui.js";
 export default {
   id: "memory",
   nav: "Memory",
+  dish: "lessons that must earn their place",
   title: "Memory & learning",
   render: () => `
 ${pageHead(
@@ -44,7 +45,7 @@ ${sec(
     <div class="rung rv"><b class="grad">candidate</b><p>Recorded with checked evidence. Not shown to sessions as a rule yet.</p></div>
     <div class="rung rv"><b class="grad">probation</b><p>It helped once: a passing session followed it, or a second note confirmed it.</p></div>
     <div class="rung rv"><b class="grad">active</b><p>Supported by at least 2 separate sessions, and the learning statistics do not rate it below neutral. A shared lesson also needs at least 2 different project origins, so one project's habits never become a rule for every project. Or: the owner stated it.</p></div>
-    <div class="rung rv"><b style="color:var(--amber)">demoted</b><p>Harmed at least 3 times and more often than it helped, or faded from disuse on a forgetting curve (90 days unused without statistics).</p></div>
+    <div class="rung rv"><b>demoted</b><p>Harmed at least 3 times and more often than it helped, or faded from disuse on a forgetting curve (90 days unused without statistics).</p></div>
     <div class="rung rv"><b style="color:var(--ink3)">retired</b><p>Demoted and unused for a further 180 days. Moved to memory/archive.jsonl. Nothing is ever deleted.</p></div>
   </div>
   ${note(`<b>Who decides whether a lesson helped?</b> Only results that do not depend on Claude's opinion: whether the gates of the session that followed it passed on the first try, and the owner's corrections. Claude reports which lessons it followed; it never says whether they helped. Two lessons that contradict each other are linked as a conflict, and neither moves up until the owner settles it.`)}`
