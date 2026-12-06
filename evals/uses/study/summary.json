@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06 05:20 UTC",
+ "updated": "2026-12-06 05:31 UTC",
  "counts": {
   "tests": 500,
-  "trials": 285,
-  "infra_errors": 0,
+  "trials": 528,
+  "infra_errors": 1,
   "judged": 60,
   "grades": 2400
  },
- "spent_usd": 50.25,
+ "spent_usd": 90.48,
  "cap_usd": 300.0,
  "arms": [
   "plain",
