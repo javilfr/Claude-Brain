@@ -46,5 +46,5 @@ ${sec(
   ).join("")}</div>
   ${note(`<b>A pattern worth noticing.</b> Three of the owner's calls (D-13 HR, D-14 keep going, D-17 job search) added scope. The evidence then narrowed one of them (D-15, D-18) without deleting it. The brain does what he asks, measures it, and tells him when it does not pay.`)}`
 )}
-${next(["research", "Research"], ["limits", "Limits"])}`,
+${next(["research", "Research"], ["limits", "What’s next"])}`,
 };

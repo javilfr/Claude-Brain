@@ -148,6 +148,12 @@ h3 { font: 600 19px/1.25 var(--body); margin-bottom: 8px; }
   animation: strike 0.5s 0.9s cubic-bezier(0.6, 0, 0.3, 1) forwards;
 }
 @keyframes strike { to { transform: rotate(-4deg) scaleX(1); } }
+.ring { position: relative; white-space: nowrap; }
+.ring::after {
+  content: ""; position: absolute; left: -7%; right: -7%; top: -2%; bottom: -10%;
+  border: 0.06em solid var(--pen); border-radius: 50% 46% 52% 44% / 58% 50% 54% 46%; transform: rotate(-3deg);
+  clip-path: inset(0 100% 0 0); animation: write 0.8s 0.9s cubic-bezier(0.6, 0, 0.3, 1) forwards; pointer-events: none;
+}
 .correction {
   font: 500 clamp(26px, 4vw, 42px)/1.15 var(--hand); color: var(--pen); margin: 14px 0 0 clamp(0px, 10vw, 220px);
   max-width: 760px; clip-path: inset(0 100% 0 0); animation: write 1.8s 1.4s steps(48, end) forwards;
@@ -404,6 +410,6 @@ details .body { padding: 0 0 14px; color: var(--ink2); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .strike::after { transform: rotate(-4deg) scaleX(1); }
-  .correction { clip-path: none; }
+  .correction, .ring::after { clip-path: none; }
   .tally i { opacity: 1; transform: none; }
 }

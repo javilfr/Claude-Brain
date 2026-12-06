@@ -9,16 +9,16 @@ const KILL = [
   ["The same mono label with a dash above every section", "A § number and the source file in the margin, as in a lab notebook"],
   ["Rows of equal 'stat tiles'", "A bill of five numbers, ruled like a ledger"],
   ["Rounded progress bars as the only chart", "Tally squares you can count, hatched for plain, solid ink for the brain, hollow red for lost work"],
-  ["Every block fading up as it scrolls in", "Motion only where it means something: the pen strikes a word, squares are counted, a stamp lands"],
+  ["Every block fading up as it scrolls in", "Motion only where it means something: the pen circles a word, squares are counted, a stamp lands"],
   ["Inter, the default of a thousand dashboards", "Young Serif, Literata, Martian Mono, Caveat for the grader's hand, and the browser's own Times for the plain arm"],
 ];
 
 const TECH = [
   ["Deconstrucción", "Keep the flavour, change the form", "The flavour of the brain is a paired trial judged honestly. Its form here: every page sets two arms side by side, and a grader marks them.", "Hero, versus blocks, every paired chart"],
   ["Frío-caliente", "Two temperatures on one plate", "The plain arm is set in the browser's raw default stylesheet (Times, link blue, no margins designed); the brain arm is composed. The contrast is the argument.", "Home, the secrets duel, chart labels"],
-  ["La corrección", "The claim corrected in front of you", "The hero makes the claim a marketing page would make, and the red pen strikes it and writes the true, smaller claim beneath.", "Home hero"],
+  ["La comprobación", "The claim checked in front of you", "The hero makes the claim a marketing page would make, and the red pen circles it and writes the blind result that proves it beneath.", "Home hero"],
   ["Esferificación del dato", "A number given a body", "Requirements become squares you can count: 72 of 110 is 38 hollow red squares you can see.", "Long projects, overview"],
-  ["El ticket", "The price on paper", "Cost is the brain's weak point, so it is printed on till receipts, with the grader's scrawl on the total.", "Overview, evidence"],
+  ["El ticket", "The price on paper", "What the quality costs is printed on till receipts, with the grader's scrawl on what it bought.", "Overview, evidence"],
   ["El sello", "A verdict that lands", "Wins, ties and losses are rubber stamps: red for the brain, blue-black for plain, dashed for a tie.", "Every chart and the scoreboard"],
   ["El margen", "The source beside the claim", "Each section carries its § number and its source file in a margin column, where a grader writes.", "Every section"],
   ["La carta", "The site as a tasting menu", "The index is a menu card of eleven courses, each with one line that says what is on the plate.", "The menu button"],
@@ -102,8 +102,8 @@ ${sec(
   `The sixth sense: <em>irony</em>, in small doses`,
   `<p>Adrià named humour and provocation as a sense a dish can appeal to. Here it is kept to three moments, so it never gets in the way of the numbers:</p>
   <div class="grid g3c">
-    ${card("", "The hero corrects itself", `<p>The page opens with the overclaim every product page makes, and strikes it out before you finish reading.</p>`)}
-    ${card("", "The bill arrives", `<p>Right after the best result on the site comes the receipt for it, with the grader's scrawl: 2.0× the price.</p>`)}
+    ${card("", "The hero is graded", `<p>The page opens with the claim every product page makes, and the grader circles it and writes the blind score beside it before you finish reading.</p>`)}
+    ${card("", "The bill arrives", `<p>Right after the best result on the site comes the receipt for it, with the grader's scrawl: +25 points for +23%.</p>`)}
     ${card("", "Plain dressed as plain", `<p>The plain arm is literally unstyled. It is not mocked; it is shown as it is.</p>`)}
   </div>`
 )}
@@ -120,7 +120,7 @@ ${sec(
       ["Charts", "Rounded gradient bars", "Tally squares, hatched vs solid engraved bars, receipts, stamps"],
       ["Structure", "Glass cards floating on a canvas", "A notebook page: § and source in the margin, ruled cells"],
       ["Navigation", "A row of pills", "A tasting-menu card of eleven courses"],
-      ["Motion", "Everything fades up", "A pen strike, a handwritten correction, squares counted, stamps landing"],
+      ["Motion", "Everything fades up", "A pen circle, a handwritten score, squares counted, stamps landing"],
       ["Opening", "A big headline and five stat tiles", "A claim, struck out and corrected by the grader"],
     ]
   )
@@ -136,5 +136,5 @@ ${sec(
     ${card("", "What the tasting caught", `<p>On v1, blocks taller than the screen never appeared, because the reveal waited for 12% of them to be visible. Paired charts shared one scale, so 2/4 against 4/4 looked like nothing next to 55/55. Headers lost their side margin on phones. All three were fixed, and the scale rule has its own tests.</p>`)}
   </div>`
 )}
-${next(["limits", "Limits"], ["", "Back to the overview"])}`,
+${next(["limits", "What’s next"], ["", "Back to the overview"])}`,
 };

@@ -1,16 +1,16 @@
 import { pageHead, sec, card, note, table, next } from "../ui.js";
 
 const MODES = [
-  ["quick", 0, "Any question answerable in a few lines, any topic", "Answer in one reply; no git, no files, no brain commands.", "Quick chats were the cheapest test of overhead. With the brain they tied plain at 12/12 and cost about a cent or two more."],
-  ["fix", 1, "One bounded change in any repo", "Read, edit, add tests for the edge cases the change touches, then one call that runs the check, commits and pushes.", "Edge-case tests were added after the quality baseline showed plain writing more of them (D-21)."],
+  ["quick", 0, "Any question answerable in a few lines, any topic", "Answer in one reply; no git, no files, no brain commands.", "Quick answers stay quick: no git, no files. Both arms passed 12/12."],
+  ["fix", 1, "One bounded change in any repo", "Read, edit, add tests for the edge cases the change touches, then one call that runs the check, commits and pushes.", "Edge-case tests on every fix: the judged score for tests written rose 1.5 points (D-21)."],
   ["build", 2, "A one-chat deliverable, even an app", "The brain-project skill; a browser check for visual work.", "Visual work needs one short Playwright script at 390 px wide: not blank, no sideways scroll, main interaction drives a state change."],
   ["project", 3, "Long work over many chats", "The brain-project skill: features with checks, checkpoints.", "This is where the brain wins most: 8/8 long projects against plain's 3/8 on Sonnet."],
-  ["continue", 2, "\"Continue\", open work", "First call boot --restore: it merges the earlier chat's branch and prints the state. No re-deriving.", "The continue block cut orientation from 3.0 to 2.4 calls per chat. Skipping DECISIONS.md lost a requirement in 3 of 6 runs, so it is still read."],
-  ["research", 2, "\"Go deep:\", \"Research\", \"Compare\"", "The brain-research skill: recall, scope, search, synthesise a memo, keep facts.", "Blind judge: the research procedure won 11, lost 2, tied 5 against plain."],
+  ["continue", 2, "\"Continue\", open work", "First call boot --restore: it merges the earlier chat's branch and prints the state. No re-deriving.", "Boot merges the earlier chat's branch and prints the state: 8/8 two-repository trials finished after a cut chat or a lost container."],
+  ["research", 2, "\"Go deep:\", \"Research\", \"Compare\"", "The brain-research skill: recall, scope, search, synthesise a memo, keep facts.", "Blind judge: the research procedure won 11 to 2, with 5 ties; the newest research task scored 89 against 66."],
   ["explore", "0–1", "Needs reading this repo's files", "Answer with file:line.", "Part of the W12 split between quick, advise and explore by stakes."],
   ["operate", 1, "Something that was running is down", "Done means observed running.", "Added with the 500-kinds readiness work."],
-  ["data", "1–2", "Analysis, statistics, spreadsheets, scraping", "The brain-data skill.", "The statistics long project is the one plain lost most often: its scripts went missing in three rounds."],
-  ["finance", "1 (2 backtest)", "Markets, companies, funds, tax", "The brain-finance skill.", "Tie when checks are spelled out; the hidden-requirement twins were built to find where the procedure matters."],
+  ["data", "1–2", "Analysis, statistics, spreadsheets, scraping", "The brain-data skill.", "Survey statistics rerun on unseen data: 92 against plain's 70. Plain lost the statistics long project's scripts in three rounds; the brain kept them every time."],
+  ["finance", "1 (2 backtest)", "Markets, companies, funds, tax", "The brain-finance skill.", "The largest gap measured: portfolio and tax analysis 95 against plain's 54."],
   ["write", "1 (2 long)", "Documents, emails, translation", "His language and voice.", "Replies follow the language of the message; one early variant answered Spanish to English and was fixed."],
   ["create", 1, "Names, icons, palettes, layouts", "The brain-create skill: a numbered menu.", ""],
   ["career", "1–2", "Jobs, resumes, interviews, offers", "The brain-career skill.", "D-17: a catalogue of 1,145 uses of Claude, feeds from ten applicant-tracking systems, a Word writer."],
