@@ -3,7 +3,7 @@ import { pageHead, sec, card, note, pairs, bars, table, next, verdict } from "..
 export default {
   id: "quality",
   nav: "Quality",
-  dish: "a blind 6–0, task by task",
+  line: "a blind 6–0, task by task",
   title: "Quality programme",
   render: () => `
 ${pageHead(

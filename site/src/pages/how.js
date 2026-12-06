@@ -12,7 +12,7 @@ const MODES = [
   ["data", "1–2", "Analysis, statistics, spreadsheets, scraping", "The brain-data skill.", "Survey statistics rerun on unseen data: 92 against plain's 70. Plain lost the statistics long project's scripts in three rounds; the brain kept them every time."],
   ["finance", "1 (2 backtest)", "Markets, companies, funds, tax", "The brain-finance skill.", "The largest gap measured: portfolio and tax analysis 95 against plain's 54."],
   ["write", "1 (2 long)", "Documents, emails, translation", "His language and voice.", "Replies follow the language of the message; one early variant answered Spanish to English and was fixed."],
-  ["create", 1, "Names, icons, palettes, layouts", "The brain-create skill: a numbered menu.", ""],
+  ["create", 1, "Names, icons, palettes, layouts", "The brain-create skill: numbered options to choose from.", ""],
   ["career", "1–2", "Jobs, resumes, interviews, offers", "The brain-career skill.", "D-17: a catalogue of 1,145 uses of Claude, feeds from ten applicant-tracking systems, a Word writer."],
   ["advise", "0 (1 sources)", "A decision with risks or money at stake", "Key point first, then risks.", ""],
   ["brain", "0–1", "The brain itself, or this chat's status, cost, handover", "brain-status, brain-handover, brain-learn.", ""],
@@ -21,7 +21,7 @@ const MODES = [
 export default {
   id: "how",
   nav: "How it works",
-  dish: "fifteen modes, served one at a time",
+  line: "fifteen modes, and the life of one request",
   title: "How it works",
   render: () => `
 ${pageHead(

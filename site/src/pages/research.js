@@ -65,7 +65,7 @@ const ROUNDS = [
 export default {
   id: "research",
   nav: "Research",
-  dish: "five rounds of reading",
+  line: "five rounds of reading, and what each changed",
   title: "Research",
   render: () => `
 ${pageHead(

@@ -1,7 +1,7 @@
-// HTML builders shared by every page. The visual grammar of the paired trial:
-//   plain arm  = the browser's default stylesheet, hatched marks
-//   brain arm  = composed type, solid ink
-//   grader     = the red pen: stamps, circles, corrections
+// HTML builders shared by every page. The visual grammar of "what persists":
+//   plain arm  = a ghost: outlined, light, condensed
+//   brain arm  = solid International Klein Blue
+//   lost work  = dashed squares that evaporate
 // Everything returns a string; main.js wires the motion.
 
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -9,23 +9,23 @@ export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "
 export const pageHead = (eyebrow, title, lead, toc = []) => `
 <div class="wrap ph">
   <span class="eyebrow">${eyebrow}</span>
-  <h1>${title}</h1>
+  <h1 class="settle rv">${title}</h1>
   <p class="lead">${lead}</p>
   ${toc.length ? `<div class="toc">${toc.map(([id, t]) => `<a href="#${id}" data-anchor>${t}</a>`).join("")}</div>` : ""}
 </div>`;
 
-// A section is a notebook page: § number and source in the margin, the argument in the body.
+// A section: a counter and its source, then a heading that settles from ghost to solid.
 export const sec = (id, eyebrow, title, body, intro = "") => `
 <section id="${id}"><div class="wrap">
-  <div><span class="eyebrow">${eyebrow}</span></div>
-  <div><h2 class="sec-h">${title}</h2>${intro ? `<p class="lead">${intro}</p>` : ""}${body}</div>
+  <header class="sh rv"><div class="sn"><span class="eyebrow">${eyebrow}</span></div><h2 class="sec-h settle">${title}</h2>${intro ? `<p class="lead">${intro}</p>` : ""}</header>
+  <div class="sb">${body}</div>
 </div></section>`;
 
 export const card = (k, title, body, cls = "") => `
 <div class="card ${cls} rv">${k ? `<span class="k">${k}</span>` : ""}${title ? `<h3>${title}</h3>` : ""}${body}</div>`;
 
 export const verdict = (v) => {
-  const map = { win: "Brain ahead", tie: "Tie", loss: "Plain ahead", info: "Finding" };
+  const map = { win: "Brain ahead", tie: "Level", loss: "Plain ahead", info: "Finding" };
   return `<span class="verdict ${v}">${map[v] || v}</span>`;
 };
 
@@ -80,7 +80,7 @@ export const pairs = (title, sub, groups, { max, fmt = (v) => v, labels = ["Plai
       ${g.note ? `<div class="small">${g.note}</div>` : ""}</div>`;
   };
   return `<div class="chart rv">${title ? `<h4>${title}</h4>` : ""}${sub ? `<div class="sub">${sub}</div>` : ""}
-  <div class="legend"><span><i class="p"></i>${labels[0]}</span><span><i class="b"></i>${labels[1]}</span><span style="color:var(--pen)">▢ dashed red = lost or missing</span></div>
+  <div class="legend"><span><i class="p"></i>${labels[0]}</span><span><i class="b"></i>${labels[1]}</span><span><i class="x"></i>lost or missing</span></div>
   ${groups.map(group).join("")}</div>`;
 };
 
@@ -95,18 +95,12 @@ export const stat = (value, label, count) =>
 
 // A count out of a total, drawn as squares you can count.
 export const frac = (n, total, label) => `
-<div class="frac rv"><b>${n}<span style="color:var(--ink3);font-size:.5em"> / ${total}</span></b>${tally(n, total, { lostMark: false })}<div class="muted">${label}</div></div>`;
-
-// A till receipt. lines: [label, amount]; scrawl: the grader's note on it.
-export const receipt = (title, sub, lines, total, { plain = false, scrawl = "" } = {}) => `
-<div class="receipt ${plain ? "plain" : ""} rv"><h5>${title}</h5><div class="rc-sub">${sub}</div>
-${lines.map(([l, a]) => `<div class="ln"><span>${l}</span><span>${a}</span></div>`).join("")}
-<div class="tot"><span>TOTAL</span><span>${total}</span></div>${scrawl ? `<span class="scrawl">${scrawl}</span>` : ""}</div>`;
+<div class="frac rv"><b>${n}<span style="color:var(--ghost);font-weight:200;font-size:.5em"> / ${total}</span></b>${tally(n, total, { lostMark: false })}<div class="muted">${label}</div></div>`;
 
 export const next = (prev, nxt) => `
 <div class="wrap"><div class="next">
-${prev ? `<a href="#/${prev[0]}"><small>← Previous course</small><b>${prev[1]}</b></a>` : ""}
-${nxt ? `<a class="r" href="#/${nxt[0]}"><small>Next course →</small><b>${nxt[1]}</b></a>` : ""}
+${prev ? `<a href="#/${prev[0]}"><small>← Previous chapter</small><b>${prev[1]}</b></a>` : ""}
+${nxt ? `<a class="r" href="#/${nxt[0]}"><small>Next chapter →</small><b>${nxt[1]}</b></a>` : ""}
 </div></div>`;
 
 // kept for pages that still call it: a fraction instead of a ring

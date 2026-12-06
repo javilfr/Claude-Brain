@@ -3,7 +3,7 @@ import { pageHead, sec, card, note, next } from "../ui.js";
 export default {
   id: "limits",
   nav: "What’s next",
-  dish: "the roadmap, and how to read the numbers",
+  line: "the roadmap, and how to read the numbers",
   title: "What’s next",
   render: () => `
 ${pageHead(
@@ -48,5 +48,5 @@ ${sec(
   ${note(`<b>Tasks.</b> Each task's spec names types and formats, and a second, differently written correct solution must pass its grader before the task is used.`)}
   ${note(`<b>One owner.</b> The brain is tuned for one person who works from a phone, in his languages, with his standing instructions.`)}`
 )}
-${next(["decisions", "Decisions"], ["taller", "El taller"])}`,
+${next(["decisions", "Decisions"], ["process", "The process"])}`,
 };

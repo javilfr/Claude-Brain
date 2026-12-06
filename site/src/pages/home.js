@@ -1,97 +1,224 @@
-import { sec, note, pairs, next, receipt } from "../ui.js";
+import { sec, next } from "../ui.js";
+
+// Split a word into letters so each can change weight on its own.
+const letters = (w) => [...w].map((c, i) => `<span class="ch" style="transition-delay:${i * 70}ms">${c}</span>`).join("");
+
+const LOG = [
+  ["boot", "merged claude/chat-3 into the project"],
+  ["read", ".brain/STATE.md · 4 features open"],
+  ["read", ".brain/DECISIONS.md · 12 decisions"],
+  ["save", "request saved before the first edit"],
+  ["build", "feature 9: CSV export"],
+  ["check", "tests 41 passed · browser 390 px ok"],
+  ["pass", "expert pass: 3 edge cases, 1 caveat"],
+  ["learn", "note: export needs a BOM for Excel"],
+  ["release", "gates green · merged into main"],
+  ["save", ".brain/STATE.md · 3 features open"],
+];
+
+const CHAPTERS = [
+  ["how", "How it works", "Fifteen modes, the life of one request, two repositories in one chat."],
+  ["engine", "The engine", "Thirty modules, thirty-seven commands, and the planted bugs their tests catch."],
+  ["memory", "Memory & learning", "How a lesson earns its place, and the limits on every change."],
+  ["helpers", "Helpers", "Six agents on four models, and a department cut back by evidence."],
+  ["evidence", "Evidence", "Long projects, lost containers, cut chats, research, secrets."],
+  ["quality", "Quality", "The latest results, task by task, judged blind."],
+  ["research", "Research", "Five rounds of reading, and what each one changed."],
+  ["decisions", "Decisions", "Twenty-one decisions, each with its reason."],
+  ["limits", "What’s next", "The roadmap, and how to read the numbers."],
+  ["process", "The process", "How this site was designed, and what it refused to copy."],
+];
+
+// A replay of the statistics project on Opus (e17): 15 requirements over 4 chats.
+// The final counts are measured (plain 5/15 with two false "done" claims, the brain 15/15);
+// which chat lost which requirement is illustrative.
+const CHATS = [
+  { build: [0, 1, 2, 3], plainKeeps: [0, 1, 2, 3], say: ["Chat 1 builds four requirements and pushes them to its own branch.", "The container is thrown away. Both arms kept chat 1's work."] },
+  { build: [4, 5, 6, 7], plainKeeps: [], say: ["Chat 2 starts in a brand-new container.", "Plain's chat 2 work never reached the next chat. The brain's boot merges every earlier branch first."] },
+  { build: [8, 9, 10, 11], plainKeeps: [8], say: ["Chat 3 starts from nothing again.", "Plain keeps one requirement. The brain carries all twelve forward."] },
+  { build: [12, 13, 14], plainKeeps: [], lies: [4, 5], say: ["Chat 4, the last one.", "Plain reports two lost requirements as done. The brain checks before it says done: 15 of 15."] },
+];
 
 export default {
   id: "",
   nav: "Overview",
-  dish: "a claim, checked in red ink",
+  line: "every chat forgets; the brain remembers",
   title: "",
   render: () => `
-<div class="wrap hero">
-  <div class="slip"><span><b>Ensayo emparejado</b> · a paired trial</span><span>arm A: plain Claude Code</span><span>arm B: the brain</span><span>grader: hidden checks + a blind judge</span><span>v0.11.0</span></div>
-  <h1 class="claim">The brain makes Claude&nbsp;Code <span class="ring">better</span>.</h1>
-  <p class="correction">Checked blind: 86.1 vs 64.0 on quality, 6 wins, 0 losses.</p>
-
-  <div class="hero-split">
-    <div class="raw">
-      <span class="arm-label">Arm A · plain</span>
-      <h3>A capable model, starting from nothing</h3>
-      <p>Plain Claude Code is good. But every cloud chat starts in a fresh container that is thrown away afterwards, with no memory of the last chat, no standing rules about the owner, and no habit of adding the tests and caveats an expert would add unasked.</p>
-      <p><a href="#/evidence">What the trials showed</a></p>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-l">
+      <div>
+        <div class="meta"><b>■</b> The Brain · v0.11 · live in main since 5 Dec 2026</div>
+        <h1 id="claim" aria-label="Every chat forgets. The brain remembers.">
+          <span class="l" aria-hidden="true">Every chat</span>
+          <span class="l fade" aria-hidden="true">${letters("forgets.")}</span>
+          <span class="l" aria-hidden="true">The brain</span>
+          <span class="l hold" aria-hidden="true">${letters("remembers.")}</span>
+        </h1>
+        <p class="lead">A repository that sits beside your project and makes Claude Code measurably better. It keeps the project's memory in files, takes an expert's pass before calling work done, and ships to <code>main</code> on a green gate.</p>
+        <div class="cta"><a class="btn primary" href="#/quality">The latest results</a><a class="btn" href="#/how">How it works</a></div>
+      </div>
+      <div class="figs">
+        <div><b data-count="86.1">86.1</b><span>quality score, judged blind; plain scored 64.0</span></div>
+        <div><b>6–0</b><span>blind side-by-side verdicts, 2 ties</span></div>
+        <div><b>87.7%</b><span>hidden requirements met; plain met 81.0%</span></div>
+        <div><b>8/8</b><span>cut chats and lost containers that still finished</span></div>
+      </div>
     </div>
-    <div>
-      <span class="arm-label">Arm B · the brain</span>
-      <h3 style="font:400 28px/1.1 var(--display);margin:0 0 10px">A repository that sits beside the project</h3>
-      <p class="muted">One short <code>CLAUDE.md</code>, nine skills, six helper agents and a 30-module engine. It sorts each request into one of fifteen modes, keeps the project's memory in files, takes an expert's pass before calling work done, ships to <code>main</code> on a green gate, and learns only what the evidence lets it learn. Every rule had to win a paired trial to stay.</p>
-      <div class="cta"><a class="btn primary" href="#/quality">The latest results</a><a class="btn" href="#/how">How it works</a><a class="btn" href="#/taller">How this page was made</a></div>
-    </div>
-  </div>
-
-  <div class="ticker">
-    <div><b data-count="86.1">86.1</b><span>blind quality score for the live brain, against plain's 64.0</span></div>
-    <div><b>6–0</b><span>blind side-by-side verdicts, with 2 ties and no losses</span></div>
-    <div><b>87.7%</b><span>hidden requirements met, against plain's 81.0%</span></div>
-    <div><b>8/8</b><span>two-repository trials where a cut chat or a lost container still finished</span></div>
-    <div><b data-count="926">926</b><span>engine tests passing at the last full run</span></div>
+    <aside class="beside" aria-label="What the brain keeps while one chat runs">
+      <span class="k">Beside the project · one chat</span>
+      <h2>What the brain keeps</h2>
+      <div class="log">${LOG.map(([k, t]) => `<div><span>${k.padEnd(8, " ")}</span>${t}</div>`).join("")}</div>
+      <div class="foot-k">The container ends. Everything above is already in git.</div>
+    </aside>
   </div>
 </div>
 
 ${sec(
-  "headline",
-  "D-21 · the brain live in main · 5 Dec 2026",
-  `Better on <em>every kind</em> of work it was tested on`,
-  `<div class="grid g2c">
-    <div class="card rv">${pairs(
-      "The live brain against plain, eight new quality tasks",
-      "Opus 5.5 at medium effort in both arms; a separate Opus judge graded every build blind.",
-      [
-        { name: "Quality score (0–100)", plain: 64.0, brain: 86.1, v: "win" },
-        { name: "Hidden requirements met", plain: 81.0, brain: 87.7, ps: "81.0%", bs: "87.7%", v: "win" },
-        { name: "Judged criteria (0–10)", plain: 7.3, brain: 7.9, max: 10, v: "win" },
-      ],
-      { max: 100 }
-    )}</div>
-    <div class="card rv">${pairs(
-      "Quality by kind of work",
-      "The tested build that went live (candidate6), quality 0–100, one build per arm and task.",
-      [
-        { name: "Finance: portfolio and tax", plain: 54, brain: 95, v: "win" },
-        { name: "Data and statistics", plain: 70, brain: 92, v: "win" },
-        { name: "Code refactor", plain: 67, brain: 90, v: "win" },
-        { name: "Research comparison", plain: 66, brain: 89, v: "win" },
-        { name: "Spanish memo", plain: 56, brain: 81, v: "win" },
-        { name: "Apps and sites", plain: 53, brain: 81, v: "win" },
-      ],
-      { max: 100 }
-    )}</div>
+  "container",
+  "e17 · statistics project · Opus · four chats",
+  `Four chats, one project. Watch <em>what survives</em>.`,
+  `<div class="sim rv" id="sim">
+    <div class="sim-head"><span class="chatno" id="sim-no">Ready</span><span class="chats" id="sim-chats"><i></i><i></i><i></i><i></i></span></div>
+    <div class="lane plain"><div class="lane-l">Plain Claude Code<small>the project alone</small></div><div class="cells">${"<i></i>".repeat(15)}</div><div class="lane-n"><span>0</span><small>of 15</small></div></div>
+    <div class="lane brain"><div class="lane-l">The brain<small>a repository beside the project</small></div><div class="cells">${"<i></i>".repeat(15)}</div><div class="lane-n"><span>0</span><small>of 15</small></div></div>
+    <div class="sim-log"><span id="sim-say" aria-live="polite">Each square is one hidden requirement. Between chats the container is thrown away; only what was saved survives.</span><button class="btn" id="sim-go">Replay</button></div>
   </div>
-  <div class="receipts" style="margin-top:30px">
-    ${receipt("PLAIN", "seven quality tasks · Opus", [["quality", "62.5 / 100"], ["blind wins", "0"], ["time per task", "74 s"]], "$2.65", { plain: true })}
-    ${receipt("THE BRAIN", "seven quality tasks · Opus", [["quality", "87.2 / 100"], ["blind wins", "7 of 7"], ["time per task", "89 s"]], "$3.27", { scrawl: "+25 points for +23%" })}
-  </div>
-  <p class="small">Receipts: candidate6's final round, the build that went live with two safety steps added. The live brain measured 1.36× plain's cost and lost no kind of work against the morning's brain.</p>
-  ${note(`<b>Why it wins.</b> Before calling anything done, the brain takes an expert's pass: the edge cases, tests, caveats and extras a senior specialist would add unasked, then replies result first. The judge's criteria show it: tests written +1.5, test quality +1.5, reproducibility +1.4, dates given +1.0. Around that sit the things plain cannot do alone: memory across chats, a request that survives a cut chat, a branch that survives a lost container, and one call to merge into <code>main</code>.`)}`
+  <p class="small" style="margin-top:12px">The final counts are measured: plain 5 of 15, with two false "done" claims; the brain 15 of 15. Which chat lost which requirement is illustrative. Over all long projects the brain finished 8/8 on Sonnet and 4/4 on Opus; plain finished 3/8 and 3/4.</p>`
 )}
 
+<div class="band ikb"><div class="wrap">
+  <div class="scrub">
+    <div>
+      <span class="eyebrow">Quality · the brain live in main · judged blind</span>
+      <div class="num" data-scrub="64,86.1" role="img" aria-label="Quality 86.1 against plain's 64.0">86.1</div>
+      <div class="num-l">Scroll: plain's 64.0 becomes the brain's 86.1</div>
+    </div>
+    <div class="rv">
+      <h2>Better on every kind of work it was tested on.</h2>
+      <p>Eight new tasks, both arms on Opus 5.5, and a separate judge that never saw which arm made what. Quality combines hidden requirements met, five judged criteria and a blind side-by-side.</p>
+      <div class="mini">
+        ${[
+          ["Finance: portfolio and tax", 54, 95],
+          ["Data and statistics", 70, 92],
+          ["Code refactor", 67, 90],
+          ["Research comparison", 66, 89],
+          ["Spanish memo", 56, 81],
+          ["Apps and sites", 53, 81],
+        ]
+          .map(([n, p, b]) => `<div><span>${n}</span><b>${p} → ${b}</b><span class="t"><s style="width:${p}%"></s><i class="bar-fill" data-w="${b}"></i></span></div>`)
+          .join("")}
+      </div>
+    </div>
+  </div>
+</div></div>
+
 ${sec(
-  "tour",
-  "the menu",
-  `Eleven courses, from the <em>idea</em> to the raw numbers`,
-  `<div class="grid g3c">
+  "why",
+  "D-21 · what changed, and why it works",
+  `Four reasons it <em>wins</em>`,
+  `<div class="why">
     ${[
-      ["how", "How it works", "The fifteen modes, the life of one request, and how two repositories work together in one chat."],
-      ["engine", "The engine", "30 modules and 37 commands, which ones a session really uses, and how many planted bugs their tests catch."],
-      ["memory", "Memory & learning", "How a lesson earns its place, why most never do, and the safety limits on every change."],
-      ["helpers", "Helpers & HR", "Six agents on four models, and the HR department that was built, tested and cut back."],
-      ["evidence", "Evidence", "The behaviour trials behind the live brain: long projects, lost containers, cut chats, research, secrets."],
-      ["quality", "Quality", "The latest results: how the measure was validated, task by task, and the changes that built the lead."],
-      ["research", "Research", "Five rounds of research memos and what each one changed."],
-      ["decisions", "Decisions", "All 21 decisions, with the reason and what reversing each would mean."],
-      ["limits", "What’s next", "The roadmap, and how to read the numbers on this site."],
-      ["taller", "El taller", "How this design was made: a creative audit, what it refused to copy, and its techniques."],
+      ["An expert's pass before done", "Edge cases, tests, caveats and the extras a senior specialist adds unasked; then the result first, short and plain. Judged scores for tests written rose 1.5 points, reproducibility 1.4."],
+      ["Memory in files, not in the chat", "State, decisions and open work live in <code>.brain/</code> inside the project, in git. A new chat reads them in one call instead of starting from nothing."],
+      ["Work that survives the container", "A script saves the request before the first edit; boot merges the last chat's branch. Cut chats and lost containers: 8 of 8 finished."],
+      ["One call to ship", "<code>brain release --run-gates --push</code> merges into <code>main</code> in any repository, only when the gates are green. Nobody is asked to tap anything."],
     ]
-      .map(([id, t, d], i) => `<a class="card rv" href="#/${id}"><span class="k">${String(i + 2).padStart(2, "0")} →</span><h3 style="font:400 26px/1.1 var(--display)">${t}</h3><p class="muted">${d}</p></a>`)
+      .map(([t, d], i) => `<div class="rv"><span class="n">${String(i + 1).padStart(2, "0")}</span><h3>${t}</h3><p>${d}</p></div>`)
       .join("")}
   </div>`
 )}
+
+${sec(
+  "anatomy",
+  "CLAUDE.md · .claude/ · engine/ · .brain/",
+  `The brain, <em>taken apart</em>`,
+  `<div class="explode">
+    <div class="iso" data-explode aria-hidden="true">
+      <div class="plane" style="--i:0">.brain/ in the project</div>
+      <div class="plane" style="--i:1">engine · 30 modules</div>
+      <div class="plane" style="--i:2">6 helper agents</div>
+      <div class="plane" style="--i:3">9 skills</div>
+      <div class="plane top" style="--i:4">CLAUDE.md</div>
+    </div>
+    <div class="parts">
+      <div><h3>CLAUDE.md</h3><p>One short page, always loaded: pick one of fifteen modes and a size, then the rules that hold in every mode.</p></div>
+      <div><h3>Nine skills</h3><p>Procedures loaded only when a mode needs them: project, research, data, finance, create, career, status, handover, learn.</p></div>
+      <div><h3>Six helper agents</h3><p>Builder, reviewer, researcher, scout, writer and red team, each on the cheapest model that does its job well.</p></div>
+      <div><h3>The engine</h3><p>Thirty Python modules and 926 tests: boot, save, gates, release, learning. Anything that must happen reliably is a script.</p></div>
+      <div><h3>The project's memory</h3><p><code>.brain/</code> inside each project: state, decisions, open work and what only the owner can do, all in git.</p></div>
+    </div>
+  </div>`
+)}
+
+${sec(
+  "chapters",
+  "the whole site",
+  `Ten chapters, from the <em>idea</em> to the raw numbers`,
+  `<div class="chapters">${CHAPTERS.map(([id, t, d]) => `<a class="rv" href="#/${id}"><b>${t}</b><span>${d}</span></a>`).join("")}</div>`
+)}
 ${next(null, ["how", "How it works"])}`,
+
+  mount(root) {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // technique 01 in the hero: "forgets" loses its weight, "remembers" gains it
+    const claim = root.querySelector("#claim");
+    setTimeout(() => claim.classList.add("go"), reduce ? 0 : 600);
+
+    // the log beside the project, one line at a time
+    root.querySelectorAll(".beside .log div").forEach((d, i) => setTimeout(() => d.classList.add("on"), reduce ? 0 : 1000 + i * 380));
+
+    // technique 02: the container replay
+    const sim = root.querySelector("#sim");
+    const plain = sim.querySelectorAll(".lane.plain .cells i");
+    const brain = sim.querySelectorAll(".lane.brain .cells i");
+    const [pn, bn] = sim.querySelectorAll(".lane-n span");
+    const lanes = sim.querySelectorAll(".lane");
+    const say = sim.querySelector("#sim-say");
+    const no = sim.querySelector("#sim-no");
+    const dots = sim.querySelectorAll("#sim-chats i");
+    let run = 0;
+    const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+    const count = () => {
+      pn.textContent = [...plain].filter((c) => c.classList.contains("k")).length;
+      bn.textContent = [...brain].filter((c) => c.classList.contains("k")).length;
+    };
+    const play = async () => {
+      const me = ++run;
+      [...plain, ...brain].forEach((c) => (c.className = ""));
+      dots.forEach((d) => (d.className = ""));
+      count();
+      for (const [k, chat] of CHATS.entries()) {
+        if (me !== run || !root.isConnected) return;
+        no.textContent = `Chat ${k + 1} of 4`;
+        dots.forEach((d, i) => (d.className = i < k ? "done" : i === k ? "on" : ""));
+        say.textContent = chat.say[0];
+        for (const i of chat.build) {
+          if (me !== run) return;
+          plain[i].className = "b";
+          brain[i].className = "b";
+          await wait(230);
+        }
+        await wait(500);
+        lanes.forEach((l) => { l.classList.remove("wipe"); void l.offsetWidth; l.classList.add("wipe"); });
+        await wait(450);
+        if (me !== run) return;
+        for (const i of chat.build) brain[i].className = "k";
+        for (const i of chat.build) plain[i].className = chat.plainKeeps.includes(i) ? "k" : "x";
+        (chat.lies || []).forEach((i) => (plain[i].className = "x lie"));
+        say.textContent = chat.say[1];
+        count();
+        await wait(1900);
+      }
+      if (me !== run) return;
+      no.textContent = "After four chats";
+      dots.forEach((d) => (d.className = "done"));
+    };
+    sim.querySelector("#sim-go").addEventListener("click", play);
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); play(); }
+    }, { threshold: 0.35 });
+    io.observe(sim);
+  },
 };

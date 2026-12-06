@@ -28,7 +28,7 @@ const D = [
 export default {
   id: "decisions",
   nav: "Decisions",
-  dish: "a day book of twenty-one choices",
+  line: "twenty-one decisions, with their reasons",
   title: "Decisions",
   render: () => `
 ${pageHead(

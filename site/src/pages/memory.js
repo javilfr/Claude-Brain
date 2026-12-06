@@ -3,7 +3,7 @@ import { pageHead, sec, card, note, bars, next, donut } from "../ui.js";
 export default {
   id: "memory",
   nav: "Memory",
-  dish: "lessons that must earn their place",
+  line: "lessons that must earn their place",
   title: "Memory & learning",
   render: () => `
 ${pageHead(

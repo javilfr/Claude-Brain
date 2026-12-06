@@ -3,7 +3,7 @@ import { pageHead, sec, card, note, pairs, bars, table, next, verdict } from "..
 export default {
   id: "evidence",
   nav: "Evidence",
-  dish: "the paired trials, counted square by square",
+  line: "the paired behaviour trials, square by square",
   title: "Evidence",
   render: () => `
 ${pageHead(

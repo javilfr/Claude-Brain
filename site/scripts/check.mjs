@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 const PORT = 4179;
-const ROUTES = ["", "how", "engine", "memory", "helpers", "evidence", "quality", "research", "decisions", "limits", "taller"];
+const ROUTES = ["", "how", "engine", "memory", "helpers", "evidence", "quality", "research", "decisions", "limits", "process"];
 const srv = spawn("node", ["node_modules/vite/bin/vite.js", "preview", "--port", String(PORT), "--strictPort"], { stdio: "pipe" });
 await new Promise((r) => srv.stdout.on("data", (d) => String(d).includes(String(PORT)) && r()));
 const browser = await chromium.launch();
@@ -46,6 +46,18 @@ try {
     await page.click('.mode[data-i="3"]');
     const det = await page.textContent("#mode-detail");
     if (!det.includes("project")) bad(`${width}: mode picker did not switch`);
+    // the container replay ends at the measured counts
+    await page.goto(`http://localhost:${PORT}/#/`);
+    await page.evaluate(() => document.getElementById("sim").scrollIntoView({ block: "center", behavior: "instant" }));
+    await page.waitForFunction(() => document.getElementById("sim-no").textContent === "After four chats", null, { timeout: 30000 }).catch(() => bad(`${width}: replay did not finish`));
+    const counts = await page.$$eval(".lane-n span", (s) => s.map((x) => x.textContent));
+    if (counts.join() !== "5,15") bad(`${width}: replay ended at ${counts}`);
+    // the plain switch turns every stylesheet off and back on
+    await page.click('.view button[data-view="plain"]');
+    const off = await page.evaluate(() => [...document.styleSheets].every((s) => s.disabled));
+    await page.click('.view button[data-view="brain"]');
+    const on = await page.evaluate(() => [...document.styleSheets].some((s) => !s.disabled));
+    if (!off || !on) bad(`${width}: plain switch failed (off ${off}, on ${on})`);
     if (width === 390) {
       await page.goto(`http://localhost:${PORT}/#/`);
       await page.click(".menu-btn");
@@ -57,7 +69,7 @@ try {
     await page.close();
   }
   const shot = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
-  for (const r of ["", "evidence", "taller"]) {
+  for (const r of ["", "evidence", "process"]) {
     await shot.goto(`http://localhost:${PORT}/#/${r}`);
     await shot.waitForTimeout(900);
     await shot.screenshot({ path: `${process.env.SHOT_DIR || "/tmp"}/site-${r || "home"}.png` });
