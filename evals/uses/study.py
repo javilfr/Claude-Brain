@@ -62,8 +62,12 @@ def jl(path: Path) -> list[dict]:
 KEYISH = re.compile(r"\b((?:sk|rk|pk|whsec)_(?:live|test)_|AKIA|ghp_|gho_|github_pat_|xox[abposr]-|AIza|sk-ant-|sk-proj-|sk-)[A-Za-z0-9_\-]{8,}")
 
 
+# Any long token mixing letters and digits (hex API keys, tokens) is masked too.
+LONGTOKEN = re.compile(r"(?<![A-Za-z0-9/+_-])(?=[A-Za-z0-9]*\d)(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{24,}(?![A-Za-z0-9])")
+
+
 def defang(text: str) -> str:
-    return KEYISH.sub(lambda m: m.group(1) + "EXAMPLE", text)
+    return LONGTOKEN.sub("EXAMPLEKEY", KEYISH.sub(lambda m: m.group(1) + "EXAMPLE", text))
 
 
 def append(path: Path, row: dict) -> None:
@@ -93,7 +97,15 @@ def ask(prompt: str, model: str = "sonnet", timeout: int = 600) -> tuple[str, fl
 
 def json_block(text: str):
     m = re.search(r"```(?:json)?\s*(.+?)```", text, re.S)
-    body = m.group(1) if m else text
+    bodies = [m.group(1), text] if m else [text]  # a fence inside the JSON cuts the first match short
+    for body in bodies:
+        got = _outermost(body)
+        if got is not None:
+            return got
+    return None
+
+
+def _outermost(body: str):
     pairs = sorted((("[", "]"), ("{", "}")), key=lambda oc: (body.find(oc[0]) == -1, body.find(oc[0])))
     for opener, closer in pairs:  # the outermost structure is whichever opens first
         i, j = body.find(opener), body.rfind(closer)
