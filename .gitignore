@@ -11,3 +11,7 @@ learning/radar/checks.json
 
 # website build output when Vercel builds from the repository root
 /dist/
+
+# study per-trial outputs: local scratch, results live in the jsonl files
+evals/uses/study/out/
+evals/uses/study/raw/
