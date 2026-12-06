@@ -11,12 +11,13 @@ while true; do
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01HyrAYUKvDtLVpUfnKvEfGF"
+    ok=failed
     for i in 1 2 3 4; do
       git fetch -q origin main && git merge -q --no-edit FETCH_HEAD && \
-      git push -q origin HEAD:main && git push -q origin HEAD:claude/zen-heisenberg-dcu68j && break
+      git push -q origin HEAD:main && git push -q origin HEAD:claude/zen-heisenberg-dcu68j && ok=pushed && break
       sleep $((i*15))
     done
-    echo "$(date -u +%FT%TZ) pushed" 
+    echo "$(date -u +%FT%TZ) $ok"
   fi
   sleep 1800
 done
