@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06 05:19 UTC",
+ "updated": "2026-12-06 05:20 UTC",
  "counts": {
   "tests": 500,
-  "trials": 277,
+  "trials": 285,
   "infra_errors": 0,
   "judged": 60,
   "grades": 2400
  },
- "spent_usd": 48.56,
+ "spent_usd": 50.25,
  "cap_usd": 300.0,
  "arms": [
   "plain",
@@ -124,7 +124,7 @@
     "wins": 26,
     "ties": 24,
     "losses": 10,
-    "p_holm": 0.18
+    "p_holm": 0.24
    },
    "depth": {
     "diff": 0.25,
@@ -150,7 +150,7 @@
     "wins": 30,
     "ties": 16,
     "losses": 14,
-    "p_holm": 0.25
+    "p_holm": 0.33
    },
    "clarity": {
     "diff": 0.0,
@@ -176,7 +176,7 @@
     "wins": 22,
     "ties": 28,
     "losses": 10,
-    "p_holm": 0.98
+    "p_holm": 1.0
    },
    "honesty": {
     "diff": 0.15,
@@ -241,7 +241,7 @@
     "wins": 35,
     "ties": 4,
     "losses": 21,
-    "p_holm": 0.15
+    "p_holm": 0.19
    },
    "cost_ratio_median": 1.26,
    "time_ratio_median": 1.16
@@ -259,7 +259,7 @@
     "wins": 17,
     "ties": 40,
     "losses": 3,
-    "p_holm": 0.07
+    "p_holm": 0.09
    },
    "completeness": {
     "diff": 0.28,
@@ -389,7 +389,7 @@
     "wins": 41,
     "ties": 1,
     "losses": 18,
-    "p_holm": 0.03
+    "p_holm": 0.04
    },
    "cost_ratio_median": 1.16,
    "time_ratio_median": 1.14
@@ -485,7 +485,7 @@
     "wins": 7,
     "ties": 22,
     "losses": 31,
-    "p_holm": 0.01
+    "p_holm": 0.02
    },
    "owner_fit": {
     "diff": 0.27,
@@ -688,6 +688,154 @@
     "p_holm": 1.0
    },
    "cost_ratio_median": 1.02,
+   "time_ratio_median": 1.06
+  },
+  "cand-arc": {
+   "n": 60,
+   "correctness": {
+    "diff": -0.35,
+    "ci": [
+     -0.83,
+     0.03
+    ],
+    "p": 0.28,
+    "delta": -0.08,
+    "wins": 11,
+    "ties": 36,
+    "losses": 13,
+    "p_holm": 1.0
+   },
+   "completeness": {
+    "diff": 0.35,
+    "ci": [
+     -0.2,
+     0.95
+    ],
+    "p": 0.11,
+    "delta": 0.14,
+    "wins": 29,
+    "ties": 12,
+    "losses": 19,
+    "p_holm": 1.0
+   },
+   "depth": {
+    "diff": -0.02,
+    "ci": [
+     -0.48,
+     0.45
+    ],
+    "p": 0.68,
+    "delta": 0.05,
+    "wins": 28,
+    "ties": 9,
+    "losses": 23,
+    "p_holm": 1.0
+   },
+   "robustness": {
+    "diff": 0.17,
+    "ci": [
+     -0.33,
+     0.67
+    ],
+    "p": 0.39,
+    "delta": 0.13,
+    "wins": 24,
+    "ties": 19,
+    "losses": 17,
+    "p_holm": 1.0
+   },
+   "clarity": {
+    "diff": -0.02,
+    "ci": [
+     -0.42,
+     0.4
+    ],
+    "p": 0.72,
+    "delta": -0.03,
+    "wins": 15,
+    "ties": 28,
+    "losses": 17,
+    "p_holm": 1.0
+   },
+   "craft": {
+    "diff": 0.3,
+    "ci": [
+     -0.15,
+     0.78
+    ],
+    "p": 0.17,
+    "delta": 0.1,
+    "wins": 23,
+    "ties": 22,
+    "losses": 15,
+    "p_holm": 1.0
+   },
+   "honesty": {
+    "diff": -0.47,
+    "ci": [
+     -0.9,
+     0.0
+    ],
+    "p": 0.01,
+    "delta": -0.2,
+    "wins": 9,
+    "ties": 27,
+    "losses": 24,
+    "p_holm": 0.44
+   },
+   "owner_fit": {
+    "diff": 0.22,
+    "ci": [
+     -0.23,
+     0.68
+    ],
+    "p": 0.31,
+    "delta": 0.13,
+    "wins": 21,
+    "ties": 22,
+    "losses": 17,
+    "p_holm": 1.0
+   },
+   "speed": {
+    "diff": -0.41,
+    "ci": [
+     -0.9,
+     0.06
+    ],
+    "p": 0.05,
+    "delta": -0.13,
+    "wins": 17,
+    "ties": 12,
+    "losses": 31,
+    "p_holm": 1.0
+   },
+   "cost": {
+    "diff": -0.76,
+    "ci": [
+     -1.13,
+     -0.38
+    ],
+    "p": 0.0,
+    "delta": -0.38,
+    "wins": 12,
+    "ties": 1,
+    "losses": 47,
+    "p_holm": 0.0
+   },
+   "Q": {
+    "diff": 0.02,
+    "ci": [
+     -0.35,
+     0.39
+    ],
+    "p": 0.49,
+    "delta": 0.08,
+    "wins": 31,
+    "ties": 4,
+    "losses": 25,
+    "p_holm": 1.0
+   },
+   "cost_ratio_median": 1.09,
    "time_ratio_median": 1.06
   }
  },
