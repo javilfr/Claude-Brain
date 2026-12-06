@@ -466,7 +466,8 @@ def cmd_summary(a) -> int:
     out["means"] = means
     # paired contrasts
     contrasts, ps = {}, {}
-    for x, y in (("full", "plain"), ("arc", "plain"), ("full", "arc"), ("cand", "full")):
+    for x, y in (("full", "plain"), ("arc", "plain"), ("full", "arc"), ("cand", "full"), ("cand", "arc"),
+                 ("cand2", "full"), ("cand2", "arc"), ("cand2", "cand")):  # cand2 pairs exist only in round 2
         if x not in arms or y not in arms:
             continue
         both = [v for v in per.values() if x in v and y in v]
