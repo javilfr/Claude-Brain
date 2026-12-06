@@ -14,7 +14,7 @@ document.getElementById("foot").innerHTML = `<div class="wrap">
   <p>The Brain, version 0.11.0. Every number on this site comes from the brain's own result files: trial rows in <code>evals/runs/</code>,
   the programme reports in <code>docs/plan/</code>, and the decision log <code>docs/DECISIONS.md</code>. Where a result rests on one trial,
   one model or a tiny sample, the page says so.</p>
-  <p>Set in Bodoni Moda, Literata and Martian Mono; the grader writes in Caveat; the plain arm is set in whatever your browser uses by default,
+  <p>Set in Young Serif, Literata and Martian Mono; the grader writes in Caveat; the plain arm is set in whatever your browser uses by default,
   because that is what plain means. How this design was made, and what it refused to copy: <a href="#/taller">El taller</a>.</p></div></div>`;
 
 menuBtn.addEventListener("click", () => {

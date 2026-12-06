@@ -4,13 +4,13 @@ const KILL = [
   ["A dark background with a violet-to-cyan gradient", "Newsprint, iron-gall ink, and one red: the grader's pen"],
   ["Frosted-glass cards with blur and round corners", "Index cards ruled with hairlines, square corners, sharing their borders"],
   ["An animated 'neural network' of particles behind everything", "Nothing behind the text but paper grain"],
-  ["Headline words filled with a gradient", "Emphasis set in Bodoni italic, in the red of the pen"],
+  ["Headline words filled with a gradient", "Emphasis in italic, in the red of the pen"],
   ["Glowing pill buttons", "Square typeset buttons that butt against each other like a printed form"],
   ["The same mono label with a dash above every section", "A § number and the source file in the margin, as in a lab notebook"],
   ["Rows of equal 'stat tiles'", "A bill of five numbers, ruled like a ledger"],
   ["Rounded progress bars as the only chart", "Tally squares you can count, hatched for plain, solid ink for the brain, hollow red for lost work"],
   ["Every block fading up as it scrolls in", "Motion only where it means something: the pen strikes a word, squares are counted, a stamp lands"],
-  ["Inter, the default of a thousand dashboards", "Bodoni Moda, Literata, Martian Mono, Caveat for the grader's hand, and the browser's own Times for the plain arm"],
+  ["Inter, the default of a thousand dashboards", "Young Serif, Literata, Martian Mono, Caveat for the grader's hand, and the browser's own Times for the plain arm"],
 ];
 
 const TECH = [
@@ -116,7 +116,7 @@ ${sec(
     ["Element", "v1, the copy", "v2, created"],
     [
       ["Palette", "Dark, violet → cyan gradients", "Newsprint and ink, one red"],
-      ["Type", "Inter, gradient headline words", "Bodoni Moda, Literata, Martian Mono, Caveat; Times for plain"],
+      ["Type", "Inter, gradient headline words", "Young Serif, Literata, Martian Mono, Caveat; Times for plain"],
       ["Charts", "Rounded gradient bars", "Tally squares, hatched vs solid engraved bars, receipts, stamps"],
       ["Structure", "Glass cards floating on a canvas", "A notebook page: § and source in the margin, ruled cells"],
       ["Navigation", "A row of pills", "A tasting-menu card of eleven courses"],
