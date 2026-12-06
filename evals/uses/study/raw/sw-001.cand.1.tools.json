@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/study/bw-sw-001-cand-efl_1oai/project && ls -a && cat index.html app.js app.test.js; cat package.json 2>/dev/null",
+    "result_chars": 3040
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/study/bw-sw-001-cand-efl_1oai/project && python3 - <<'EOF'\nimport re\np='app.js'; s=open(p).read()\ns=s.replace(\"\"\"  // BUG: wrong event name, 'clic' nev…",
+    "result_chars": 301
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "B=\"python3 /tmp/study/bw-sw-001-cand-efl_1oai/Claude-Brain/bin/brain\"; $B check smoke -- node app.test.js 2>&1 | tail -3; $B release --run-gates --push 2>&1 | …",
+    "result_chars": 421
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "git remote -v; git add -A && git commit -qm \"Record smoke check\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\"; git branch --show-current; git log -…",
+    "result_chars": 133
+  }
+]

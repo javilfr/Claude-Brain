@@ -1,0 +1,14 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "cd /tmp/study/bw-sw-001-plain-m_2g2vev/project; ls; cat index.html app.js app.test.js; cat package.json 2>/dev/null",
+    "result_chars": 3030
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "cd /tmp/study/bw-sw-001-plain-m_2g2vev/project\nsed -i \"s|  // BUG: wrong event name, 'clic' never fires\\n||; /BUG: wrong event name/d; s|addEventListener('clic…",
+    "result_chars": 1220
+  }
+]

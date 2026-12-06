@@ -9,5 +9,6 @@ import research from "./research.js";
 import decisions from "./decisions.js";
 import limits from "./limits.js";
 import process from "./process.js";
+import study from "./study.js";
 
-export const PAGES = [home, how, engine, memory, helpers, evidence, quality, research, decisions, limits, process];
+export const PAGES = [home, how, engine, memory, helpers, evidence, quality, study, research, decisions, limits, process];

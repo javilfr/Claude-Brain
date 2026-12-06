@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 const PORT = 4179;
-const ROUTES = ["", "how", "engine", "memory", "helpers", "evidence", "quality", "research", "decisions", "limits", "process"];
+const ROUTES = ["", "how", "engine", "memory", "helpers", "evidence", "quality", "study", "research", "decisions", "limits", "process"];
 const srv = spawn("node", ["node_modules/vite/bin/vite.js", "preview", "--port", String(PORT), "--strictPort"], { stdio: "pipe" });
 await new Promise((r) => srv.stdout.on("data", (d) => String(d).includes(String(PORT)) && r()));
 const browser = await chromium.launch();
