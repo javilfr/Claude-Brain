@@ -108,7 +108,7 @@ class Rehearsal(unittest.TestCase):
           "--class", "software", "--class", "testing", "--evidence", "gate:checks exit 1 then 0", "--signal", "gate-failed")
         recalled = b("recall", "check expected output", "--json").stdout
         self.assertLessEqual(len(json.loads(recalled)), 3, "recall shows three items at most by default")
-        self.assertTrue((self.proj / ".brain" / "log" / "recall.jsonl").is_file(), "recall writes its injection log")
+        self.assertFalse((self.proj / ".brain" / "log" / "recall.jsonl").exists(), "nothing is recorded that nobody reads")
         closed = b("close", "--outcome", "ok", "--class", "software.feature", "--tier", "2", "--risk", "standard",
                    "--est-tokens", "50000")
         self.assertIn("$", closed.stdout)
