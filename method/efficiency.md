@@ -1,12 +1,13 @@
 # Efficiency
 
-The evidence behind the cost rules in `CLAUDE.md` and brain-build. Read it when a cost decision is unclear.
+The evidence behind the cost rules in `CLAUDE.md`. Read it when a cost decision is unclear.
 
 ## Where the money goes
 
-Measured on a real session at list prices: cached re-reads were 91% of tokens but 7% of cost; cache writes 36% of cost; output, including thinking, 57%. One output token costs as much as about 200 cached-input tokens on Fable 5.2. So attack output first, then cache writes, then turns, then helpers. The unit that matters is cost per finished task: a cheap attempt that fails pays twice.
+Measured at list prices on 54 long sessions: writing the cache is 38% of the cost, re-reading the context 37%, output with thinking 24%. Every request carries the whole context again, so a small context and fewer turns come first, output second. `BRAIN ledger` prints both for this chat: its context now, and the share that is re-reading and writing. (A short session looks different: there output can be more than half.) The unit that matters is cost per finished task: a cheap attempt that fails pays twice.
 
 - Healthy sessions read about 80% or more of input from cache; lower means something broke it. Always-loaded text that changes mid-project (a date, a status line) rewrites the cache on every request.
+- A main chat's cache lasts one hour. Waking a chat of 150,000 to 200,000 tokens after that writes all of it again: $0.90 to $1.70 on Opus when measured, usually to read one message.
 - Each avoided turn saves a re-read and a wait, so independent read-only calls go out together.
 - Running cheap first and re-running only failures at higher effort solved about 97% of tasks at about $0.17 each, against 95.3% at $0.29 for everything at high: about 40% less for a higher pass rate. It works only when each item has a check that can fail.
 

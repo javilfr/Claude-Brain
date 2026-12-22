@@ -256,7 +256,7 @@ class RouteItemCommand(unittest.TestCase):
     def test_an_item_is_size_two_at_most_and_runs_as_the_owner_decided(self):
         got = self.run_route()
         self.assertLessEqual(got["tier"], 2)
-        self.assertEqual((got["role"], got["model"], got["effort"], got["explored"]), ("auxiliary", "opus", "high", False))
+        self.assertEqual((got["role"], got["model_id"], got["effort"], got["explored"]), ("auxiliary", "claude-opus-5-6", "high", False))
         self.assertIn("propensity", got)
         got = self.run_route(("request", "Is this fine?"))
         self.assertNotEqual(got["task_class"], "answer")

@@ -632,6 +632,9 @@ def cmd_ledger(args) -> int:
         if not c.is_managed(project):
             print(f"{project} is not a project the brain manages (no .brain/project.json); run: brain init {project}")
             return 1
+        if args.json:
+            print(json.dumps(project_records(project)[0], indent=2, sort_keys=True))
+            return 0
         print("\n".join(project_lines(project, c.read_json(c.BRAIN_ROOT / "memory" / "models.json", {}) or {})))
         return 0
     sid = args.session or c.session_id()

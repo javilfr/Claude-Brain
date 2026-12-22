@@ -680,15 +680,17 @@ def cmd_route(args) -> int:
         print(str(e))
         return 2
     sug = suggest(res["task_class"], role, res["family"], args.risk, res["tier"], args.check, seed=args.seed)
-    res.update(role=role, **sug)
+    # The full id: a family name alone leaves the version to whoever starts the chat.
+    model = ((c.read_json(c.BRAIN_ROOT / "memory" / "models.json", {}) or {}).get("default") or {}).get(sug["model"], sug["model"])
+    res.update(role=role, **sug, model_id=model)
     if args.json:
         print(json.dumps(res, ensure_ascii=False))
         return 0
     kind = f"exploration, p={sug['propensity']}" if sug["explored"] else "not an exploration"
-    print(f"size {TIER_NAMES[res['tier']]} | {res['family']} | {res['task_class']} | {role}: {sug['model']} {sug['effort']}")
+    print(f"size {TIER_NAMES[res['tier']]} | {res['family']} | {res['task_class']} | {role}: {model} {sug['effort']}")
     print(f"why: {res['reason']}; model basis: {sug['basis']}; {kind}")
     if args.item:
-        print(f"when it is accepted: brain learn outcome --class {res['task_class']} --model {sug['model']} "
+        print(f"when it is accepted: brain learn outcome --class {res['task_class']} --model {model} "
               f"--effort {sug['effort']}" + (f" --explored --propensity {sug['propensity']}" if sug["explored"] else "")
               + " --session <id> --item <name> --check --returned N")
     return 0
