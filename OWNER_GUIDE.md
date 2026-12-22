@@ -24,6 +24,7 @@ The brain is a repository you attach to a Claude Code chat next to your project.
 | **New project:** one sentence | It is set up and the work starts. |
 | **Continue** | The chat finds the newest work, wherever the last chat left it, and goes on until everything open is done. |
 | **Audit** (all of it, or one thing) | Everything is listed and looked at with fresh eyes; each fault is repaired everywhere it occurs, and it is looked at again until a round finds nothing. You get the numbers. |
+| **/goal** and what must be true at the end | The chat cannot stop early: after each turn a second, small model looks whether that is reached, and if not it goes on. For "do not stop until …". **/goal clear** ends it. |
 | **Quick:** a question | A direct answer. |
 | **Go deep:** a question | A researched answer with sources, kept as a memo. |
 | **From now on** … | It becomes a standing rule that every later chat has. To end one: "forget the rule about …". |

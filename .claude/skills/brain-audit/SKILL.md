@@ -26,7 +26,7 @@ He asks for this when he saw something wrong although every check was green. One
 
 ## 4. Again
 
-Look once more with new eyes and in another way, also at what the repairs changed, until a round finds nothing he would mind. That takes two or three rounds; say it when it took more.
+Look once more with new eyes and in another way, also at what the repairs changed, until a round finds nothing he would mind. That takes two or three rounds; say it when it took more. "Until perfect": tell him once that `/goal` and the finish line, typed by him, makes the app send you back until it is reached.
 
 ## 5. Report
 

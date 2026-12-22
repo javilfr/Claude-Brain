@@ -30,7 +30,7 @@ A chat can end at any call and the next one sees only files. Everything about th
 
 `REQUESTS.md` (his words) and `STATE.md` are written for you. On Continue, boot has already merged the earlier work and named the next failing feature, the last check and the kept check scripts: do not derive them again; read what it names and the files the feature touches, in one call.
 
-**Order.** Something he can open comes first, early in a long job; then the rest. A question for him never stops the parts it does not touch.
+**Order.** Something he can open comes first, early in a long job; then the rest. A question for him never stops the parts it does not touch. When he says not to stop until something is reached, tell him once that typing `/goal` and that finish line makes the app itself send you back until it is; you cannot type it for him.
 
 **Per feature**: implement; run its check once with `BRAIN check <id> -- <command>` (it records the result, sets `passes`, and counts for the commit that holds exactly what it ran on); commit; `BRAIN checkpoint --done "<this>" --item "<the next one>" --next "<its first step>" --push`, which tells the next chat where things stand and saves unfinished work to a side branch. In a one-chat build (size 2) checkpoint every two or three features. End every call that writes project files with `&& BRAIN save`. Write independent files in one call each; put a step's writes, check and commit in one call where they fit.
 
