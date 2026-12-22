@@ -1,31 +1,41 @@
 # Claude Brain
 
-A permanent repository that sits beside any project repository in a Claude Code chat and makes Claude build that project well, at low token cost. It holds method, helpers, scripts and memory; the project holds its own state, plan and output in a small `.brain/` folder. The brain never contains a project's content, and it changes itself only through its learning pipeline, as small tracked changes that can be reverted.
+A repository that sits beside a project in a Claude Code chat and holds how the owner wants long work done: how one main chat leads many others, how nothing gets lost between them, how work is checked, looked at and released, and what earlier projects taught. The project keeps its own state in a small `.brain/` folder. The brain is public and never holds a project's content.
 
-If you are the owner, start with **[OWNER_GUIDE.md](OWNER_GUIDE.md)**: how to start a chat, what to type, and the three files to read. The full design, with the research behind it, is in **[docs/MASTER_PLAN.md](docs/MASTER_PLAN.md)**.
+If you are the owner, read **[OWNER_GUIDE.md](OWNER_GUIDE.md)**. Why things are as they are: **[docs/DECISIONS.md](docs/DECISIONS.md)**.
 
-## Core path and add-ons
+## What a chat uses
 
-A working session uses a small core: `boot`, `checkpoint`, `resume`, `status`, `handover`, `req`, `run`, `gate`, `release`, `recall`, `close`, `learn note` and `doctor`, plus project setup (`detect`, `init`, `adopt`, `validate`, `migrate`). Helpers are the six agents in `.claude/agents/`, given a short brief (goal, files, acceptance command).
+`CLAUDE.md` (loaded in every chat) picks one of sixteen kinds of work; a skill loads only when its kind of work comes up. `python3 bin/brain <command>` does by script what must not depend on memory:
 
-Everything else is an add-on: installed, tested and working, but used only when the owner asks or a skill calls for it. These are `hr` (templates and wages), `ml` (model and effort suggestions), `radar` (news from official sources; it runs at boot only when `BRAIN_RADAR=1`), `route`, `plan` (parallel schedules for size-3 work), `map`, `timebox`, `budget`, `ablate`, `eval`, `jobs`, `lint` and `skill-audit`. They left the default path because the evidence did not support them: in the only fair comparison, briefs built on automatically chosen templates passed 6 of 8 tasks against 8 of 8 for plain briefs and used 80% more tokens; the model learner has 79 outcomes, nearly all on one model and effort, and expects no saving yet; and the radar used the network and wrote files into the brain at every boot. See D-18 in `docs/DECISIONS.md`.
+| Moment | Commands |
+|---|---|
+| A chat starts or was compacted | `boot`, `resume` |
+| While it works | `check`, `checkpoint`, `save`, `req`, `run`, `gate`, `lesson`, `lessons`, `recall` |
+| Other chats build parts | `chats` (`new`, `open`, `opened`, `wait`, `answer`, `pictures`, `merge`, `close`, `audit`) |
+| He says how he wants things from now on | `rule` |
+| Work is finished | `release`, `status`, `ledger`, `close`, `handover` |
+| What was learned | `learn` |
+| Setting a project up | `init`, `adopt`, `validate`, `migrate`, `detect` |
+
+Everything else is an add-on that runs only when he asks or a skill calls it: `hr` (helper templates and wages), `ml` and `route` (model suggestions), `plan` (parallel schedules), `radar` (news from official sources), `map`, `timebox`, `budget`, `ablate`, `eval`, `jobs`. They left the normal path because trials did not support them (D-18).
 
 ## Layout
 
 | Path | What it holds |
 |---|---|
-| `CLAUDE.md` | The short always-loaded core: request sizing, core rules, pointers |
-| `.claude/agents/` | Six helper agents (scout, researcher, builder, writer, reviewer, redteam), each with a set model and effort |
-| `.claude/skills/` | Eleven skills loaded on demand: start, new, plan, build, verify, research, create, handover, learn, status, and career (the job-search add-on) |
-| `.claude/hooks/`, `.claude/settings.json`, `.claude-plugin/` | Hooks and a plugin manifest. Repository hooks do not load in a two-repository cloud chat: install them at user level with `brain hooks install --user` (the cloud setup-script lines come from `brain hooks setup-script`); without them, boot and checkpoint do the must-happen steps (docs/TWO_REPOS.md) |
-| `bin/brain`, `engine/` | The command-line engine (Python standard library only) |
-| `method/` | The reasons behind the rules (models and prices, efficiency, quality), and `dod/` definitions of done, read on demand |
-| `playbooks/` | Practice per family of work (`.jsonl` items, with generated `.md` views) |
-| `hr/` | Add-on: the rack of 100 agent templates (`rack/*.jsonl`), their schema and writing guidelines. `brain hr hire` writes a brief with a model, effort, token wage and timebox when that record is wanted; it is not on the default path |
-| `contract/` | The versioned `.brain/` schema, project template and migrations |
-| `memory/`, `owner/`, `stats/`, `learning/` | The learned zone: rules, facts, model data and radar sources, the owner's standing instructions, the token ledger, the learning inbox and radar state |
-| `evals/`, `tests/` | Evaluation tasks, seeded defects, recall and routing sets, contract fixtures and unit tests |
-| `.github/workflows/ci.yml` | The check named **brain**: tests, self-test, lint, item and eval checks on every push and pull request |
-| `docs/` | The master plan, execution plan, engine spec, decisions, tickets and research reports |
+| `CLAUDE.md`, `.claude/rules/owner.md` | The text every chat loads, and his standing rules (written by `brain rule`) |
+| `.claude/skills/`, `.claude/agents/` | How each kind of work is done; six helpers with a set model and effort |
+| `.claude/hooks/` | Saving his messages and unfinished work. In a chat with two repositories they start with the `brain-project` skill ([docs/TWO_REPOS.md](docs/TWO_REPOS.md)) |
+| `contract/template/` | What a project gets: the block in its `CLAUDE.md`, the brief every auxiliary chat reads, the merge rules, a small hook |
+| `bin/brain`, `engine/` | The commands (Python standard library only) |
+| `kits/` | Tools a skill hands to a project: looking at pages, choosing among pictures, games, job search |
+| `method/` | The reasons: models and prices, efficiency, quality; `dod/` says when each kind of work is done |
+| `memory/`, `owner/`, `playbooks/`, `stats/`, `learning/` | What was learned. Written only by `brain learn` and `brain rule`; hand edits are caught by a replay |
+| `hr/`, `site/` | The helper templates; the public page about the brain |
+| `evals/`, `tests/` | Trials of the brain itself, and its tests |
+| `docs/` | Decisions, and the plans and research of each round (history, not instructions) |
 
-The learned zone (`memory/`, `owner/`, `stats/`, `playbooks/`, `learning/`) is written only by `bin/brain learn`. On every pull request CI runs `brain guard diff` and `brain learn verify`, which detect hand edits; until the learned zone is locked at version 1.0 the replay only warns, and the check blocks a merge only once the owner makes it required in the branch settings. Changes to everything else are engineering changes that need the owner's approval.
+## Changing the brain
+
+Work on a branch, run `python3 -m unittest` on the tests of what you touched and `python3 bin/brain lint`, then `python3 bin/brain release --run-gates --push`: it tests the result on top of the newest `main` and pushes it there. GitHub runs the whole suite again on every push. Text that every chat loads has a size limit (`brain budget`): add a sentence only for something that went wrong without it, and take one out.

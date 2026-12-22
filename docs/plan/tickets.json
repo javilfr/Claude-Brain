@@ -479,7 +479,8 @@
       ],
       "est": 90,
       "accept": "python3 -m unittest tests.test_hr",
-      "status": "open"
+      "status": "done",
+      "closed": "dropped 22 Dec 2026: helper templates left the normal path (D-18) and nothing since argued for them"
     },
     {
       "id": "CB-211",
@@ -497,7 +498,8 @@
       ],
       "est": 120,
       "accept": "python3 bin/brain eval audit",
-      "status": "open"
+      "status": "done",
+      "closed": "dropped 22 Dec 2026: helper templates left the normal path (D-18) and nothing since argued for them"
     },
     {
       "id": "CB-212",
@@ -511,7 +513,8 @@
       ],
       "est": 120,
       "accept": "python3 -m unittest discover -s tests -t .",
-      "status": "open"
+      "status": "done",
+      "closed": "done 22 Dec 2026: live two-repository checks, docs/TWO_REPOS.md"
     },
     {
       "id": "CB-213",
@@ -527,7 +530,8 @@
       ],
       "est": 30,
       "accept": "python3 bin/brain doctor && python3 -m unittest discover -s tests -t .",
-      "status": "open"
+      "status": "done",
+      "closed": "dropped 22 Dec 2026: every change is replayed before it lands (engine/learn.py), so the lock would only add refusals"
     },
     {
       "id": "CB-214",

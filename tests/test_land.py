@@ -275,6 +275,25 @@ class CollectTest(BrainRemote):
         self.assertEqual(code, 1)
         self.assertIn("consolidation not run, nothing changed", out)
 
+    def test_the_weekly_fold_happens_by_itself_and_not_before(self):
+        me = self.clone("me")
+        self.inbox(me, "me", note(LESSONS[0]), ledger("me", 100))
+        land.records(me)
+        self.assertIn("weekly fold of the lessons", learn.fold_when_due(me))
+        self.assertIn(LESSONS[0], [i["text"] for i in self.main_items()])
+        other = self.clone("other")
+        self.inbox(other, "other", note(LESSONS[1]))
+        with mock.patch.dict(os.environ, {"BRAIN_SESSION_ID": "other", "BRAIN_NOW": "2026-11-15T12:00:00Z"}):
+            land.records(other)
+            self.assertEqual(learn.fold_when_due(other), "", "five days after the last one")
+        with mock.patch.dict(os.environ, {"BRAIN_SESSION_ID": "other", "BRAIN_NOW": "2026-11-17T12:00:00Z"}):
+            self.assertIn("weekly fold", learn.fold_when_due(other))
+        self.assertIn(LESSONS[1], [i["text"] for i in self.main_items()])
+        lone = self.tmp / "lone"
+        lone.mkdir()
+        git(lone, "init", "-q")
+        self.assertEqual(learn.fold_when_due(lone), "", "a brain without a remote has nobody to share with")
+
     def test_two_folds_at_once_lose_nothing(self):
         for i in range(2):
             land.files(self.clone(f"r{i}"), {f"learning/inbox/2026-11-10-r{i}.jsonl": c.dump_jsonl([learn.with_id(note(LESSONS[i], f"r{i}"))])}, "r")

@@ -288,7 +288,7 @@ def brain_work_lines(root: Path) -> list[str]:
     done = {t.get("id") for t in tickets if t.get("status") == "done"}
     todo = [t for t in tickets if t.get("status") != "done"]
     if not todo:
-        return []
+        return ["to change the brain itself: read docs/NEXT_SESSION.md"] if (root / "docs" / "NEXT_SESSION.md").is_file() else []
     ready = [t for t in todo if all(d in done for d in t.get("deps", []) or [])]
     first = (ready or todo)[0]
     out = [f"brain work: {len(todo)} open ticket(s) in docs/plan/tickets.json · next: {first.get('id')} {c.clip(str(first.get('title', '')), 70)}"]

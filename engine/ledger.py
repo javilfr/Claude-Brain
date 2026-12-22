@@ -701,6 +701,9 @@ def close_push(project, brain_root=None) -> list[str]:
     try:
         msg = state.push_brain_records(brain_root)
         out.append(msg or "brain records: on main already, or this checkout has no remote")
+        fold = learn.fold_when_due(Path(brain_root or c.BRAIN_ROOT))
+        if fold:
+            out.append(fold)
     except Exception as e:  # pushing must never stop a session from closing
         out.append(f"brain records not pushed ({type(e).__name__})")
     if project is not None:

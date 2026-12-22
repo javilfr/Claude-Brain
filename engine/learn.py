@@ -28,9 +28,11 @@
 """
 from __future__ import annotations
 
+import argparse
 import contextlib
 import datetime as _dt
 import difflib
+import io
 import json
 import posixpath
 import re
@@ -1722,6 +1724,25 @@ def cmd_consolidate(args) -> int:
         print(f"NOT landed, nothing changed: {note}. The records are safe where they are; run it again: `BRAIN learn consolidate`")
         return 1
     return 0
+
+
+FOLD_DAYS = 7
+
+
+def fold_when_due(root: Path) -> str:
+    """The weekly fold, without anybody asking: the first chat that closes a
+    week after the last one runs it. One line, "" when it was not due. While
+    it waited to be asked for, 17 days went by without one."""
+    root = Path(root)
+    if not br.has_remote(root):
+        return ""
+    folds = [str(r.get("at", "")) for r in map(as_row, br.out(root, "show", f"{land.MAIN}:{MANIFEST}").splitlines()) if r.get("inbox_files")]
+    if folds and c.days_since(max(folds)[:10]) < FOLD_DAYS:
+        return ""
+    with contextlib.redirect_stdout(io.StringIO()) as told:
+        code = cmd_consolidate(argparse.Namespace(brain_root=str(root), dry_run=False))
+    lines = [l for l in told.getvalue().splitlines() if l and not l.startswith(("new: ", "not taken: ", "lead to confirm", "brain records"))]
+    return ("weekly fold of the lessons: " if code == 0 else "the weekly fold of the lessons did not work: ") + c.clip(" · ".join(lines), 420)
 
 
 def cmd_apply(args) -> int:

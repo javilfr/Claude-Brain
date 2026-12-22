@@ -199,7 +199,7 @@ class BrainWorkPins(Base):
         self.assertEqual(len(out), 2)
         self.assertTrue(out[1].startswith("handover: read docs/NEXT_SESSION.md first"))
         c.write_json(self.brain / "docs" / "plan" / "tickets.json", {"tickets": [{"id": "T1", "status": "done"}]})
-        self.assertEqual(detect.brain_work_lines(self.brain), [])
+        self.assertEqual(detect.brain_work_lines(self.brain), ["to change the brain itself: read docs/NEXT_SESSION.md"])
 
 
 class CommandPins(Base):
