@@ -107,10 +107,26 @@ def _stop_with_us() -> None:
             signal.signal(sig, end)
 
 
-def execute(command: str, cwd: Path, project: Path | None, limit: float, tail: int = 6, tick=None) -> dict:
+_QUOTED = re.compile(r"\\.|'[^']*'|\"(?:\\.|[^\"\\])*\"|`[^`]*`|\$\([^()]*\)", re.S)  # what stands in these is no part of the command line itself
+_SHOWS = re.compile(r"\s*(?:\w+=\S*\s+)*(?:[\w./\-]*/)?(?:tail|head|cat|tee|sed|cut|tr|sort|uniq|awk|column|fold|nl|wc|less)(?![\w./\-])")
+
+
+def _shown_through(command: str) -> tuple[bool, bool]:
+    """(a pipeline in it ends in a program that only shows, so that `npm test
+    | tail -20` passes whatever the tests say; it is the only pipeline and the
+    end of the command)."""
+    bare = re.sub(r"\|&?\s*", "|", _QUOTED.sub("_", command).replace("||", ";"))
+    parts = [p for p in re.split(r"&&|[;\n(){}]|(?<![<>])&(?!>)", bare) if p.strip()]
+    piped = [p for p in parts if "|" in p]
+    return any(_SHOWS.match(p.rpartition("|")[2]) for p in piped), piped == parts[-1:]
+
+
+def execute(command: str, cwd: Path, project: Path | None, limit: float, tail: int = 6, tick=None, proof: bool = True) -> dict:
     """Run a shell command with a time limit; save all output; return a short
     digest. ``tick(seconds, log)`` is called while it runs (gates: a gate gets
-    no keyboard either, so a question in it fails instead of waiting)."""
+    no keyboard either, so a question in it fails instead of waiting).
+    ``proof``: the result is recorded as one, so a failure must show also when
+    the command shortens its output with a pipe."""
     _stop_with_us()
     d = log_dir(project)
     d.mkdir(parents=True, exist_ok=True)
@@ -119,9 +135,10 @@ def execute(command: str, cwd: Path, project: Path | None, limit: float, tail: i
     start, timed_out = time.time(), False
     mark = f"{os.getpid()}-{log.stem}" if tick else ""
     env = {**os.environ, MARK: f"{os.environ.get(MARK, '')}/{mark}"} if tick else None  # a gate inside a gate carries both
+    strict, alone = _shown_through(command) if proof and shutil.which("bash") else (False, False)
     with open(log, "wb") as so, open(err, "wb") as se:
-        proc = subprocess.Popen(command, shell=True, cwd=str(cwd), stdout=so, stderr=se, start_new_session=True, env=env,
-                                stdin=subprocess.DEVNULL if tick else None)
+        proc = subprocess.Popen(["bash", "-o", "pipefail", "-c", command] if strict else command, shell=not strict, cwd=str(cwd), stdout=so, stderr=se,
+                                start_new_session=True, env=env, stdin=subprocess.DEVNULL if tick else None)
         _running[proc] = mark
         try:
             while True:
@@ -139,6 +156,10 @@ def execute(command: str, cwd: Path, project: Path | None, limit: float, tail: i
             if timed_out or tick or proc.poll() is None:  # a server a gate started must not outlive it
                 _stop(proc, mark)
             _running.pop(proc, None)
+    if strict and code == 141:  # the last program had enough and closed the pipe (`… | head -1`): no failure
+        if not alone:  # but what follows it has not run
+            return execute(command, cwd, project, max(1, limit - (time.time() - start)), tail, tick, proof=False)
+        code = 0
     secs = time.time() - start
     streams = [f.read_bytes().decode("utf-8", "replace").replace("\r\n", "\n") for f in (log, err)]
     err.unlink(missing_ok=True)
@@ -173,7 +194,7 @@ def failing_lines(out: str, tail: int = 6) -> list[str]:
 
 
 def run_filtered(command: str, cwd: Path, project: Path | None, tail: int = 6, timeout: float | None = None,
-                 default: float = DEFAULT_TIMEOUT) -> dict:
+                 default: float = DEFAULT_TIMEOUT, proof: bool = True) -> dict:
     """``execute`` with a learned limit, for commands that are not gates.
 
     Without an explicit ``timeout`` the command gets its timebox (engine/
@@ -181,7 +202,7 @@ def run_filtered(command: str, cwd: Path, project: Path | None, tail: int = 6, t
     doubled after each timeout in a row. Each run is folded back in."""
     from . import timebox
     key, box = timebox.for_command(command, project, default, explicit=timeout)
-    r = execute(command, cwd, project, box["limit"], tail)
+    r = execute(command, cwd, project, box["limit"], tail, proof=proof)
     # Only a success says how long the work takes; a quick failure would pull
     # the timebox down and kill the fixed run (a timeout is censored).
     if r["exit"] == 0 or r["timed_out"]:
@@ -891,14 +912,22 @@ def unrecord_release(project: Path, tested: str, sha: str) -> None:
 
 # ---------------------------------------------------------------- going back
 STAYS = (".brain", "NEEDS_YOU.md", "STATUS.md", "CLAUDE.md", ".claude", ".gitignore")  # his words, the records and how the chats work
-_NOT_BACK = [f":(top,exclude){f}" for f in STAYS]
+BRAIN_STAYS = (*(z.rstrip("/") for z in c.LEARNED_ZONE), ".claude/rules/owner.md", "NEEDS_YOU.md")  # in the brain CLAUDE.md, the skills and the hooks are the work: they belong to the engine
+UNRELEASED = 8  # so many pieces of unreleased work are named when he goes back
 BACK_TO = "Back-To"  # the line in the commit that says which version it brought back
+
+
+def _stays(project: Path) -> tuple[str, ...]:
+    return BRAIN_STAYS if br.is_brain(project) else STAYS
 
 
 def files_id(project: Path, commit: str) -> str:
     """The version of the project at a commit, without what stays when he
     goes back. Two commits with one id are the same version to him."""
-    return c.sha256_text("\0".join(l for l in br._names(br.out(project, "ls-tree", "-z", commit)) if l.partition("\t")[2] not in STAYS))
+    stays = _stays(project)
+    inside = tuple(f"{s}/" for s in stays)
+    rows = [(l, l.partition("\t")[2]) for l in br._names(br.out(project, "ls-tree", "-r", "-z", commit))]
+    return c.sha256_text("\0".join(l for l, f in rows if f not in stays and not f.startswith(inside)))
 
 
 def _only_begun(project: Path, commit: str) -> bool:
@@ -910,7 +939,7 @@ def _only_begun(project: Path, commit: str) -> bool:
 def go_back(project: Path, branch: str, to: str = "") -> int:
     """Bring the files back as an earlier release had them, in one new commit
     on this branch. Merges make ``git revert`` of a range fail, so the files
-    are taken from that commit; nothing is erased, and what is in ``STAYS``
+    are taken from that commit; nothing is erased, and what is in ``_stays``
     stays as it is now. Without ``to``: what the release branch held before
     the first release of the files it has today, so "go back" said again goes
     further back and never to the version he has just rejected. Where no
@@ -929,6 +958,7 @@ def go_back(project: Path, branch: str, to: str = "") -> int:
     if problem:
         say("not done: " + problem.replace(AGAIN, "BRAIN release --back" + (f" {to}" if to else "")))
         return 1
+    work = [":(top)", *(f":(top,exclude){f}" for f in _stays(project))]
     now = br.sha_of(project, f"origin/{branch}") or br.sha_of(project, branch) or head_commit(project)
     ids: dict[str, str] = {}
 
@@ -951,19 +981,33 @@ def go_back(project: Path, branch: str, to: str = "") -> int:
                 found.append((t, s))
         return found
     older, newer = versions(rows[at + 1:]), versions(rows[:max(at, 0)])
+    here = rows[at][2] if at >= 0 else {}
+    # What a "go back" replaced is newer than what it brought back, also when that is on record only since then.
+    last = rows[0][2] if rows and version(rows[0][1]) == version(now) else {}
+    gone = br.sha_of(project, str(last.get("was") or "")) if last.get("back") else ""
+    if gone and (here.get("back") or version(gone) not in {version(s) for _, s in older}):
+        entry = next(((t, s) for t, s, _ in rows if version(s) == version(gone)), (said.miami(br.out(project, "log", "-1", "--format=%cI", gone)), gone))
+        older, newer = ([x for x in part if version(x[1]) != version(gone)] for part in (older, newer))
+        newer = [entry, *newer]
+    else:
+        gone = ""
 
-    def others(but: str = "", words: str = "releases before that one") -> None:
+    def others(but: str = "", words: str = "other releases on record" if to else "releases before that one") -> None:
         """The other versions he may mean, each with the commit to pass."""
         for text, part in ((words, older), ("newer ones, for \"no, bring it back\"", newer)):
             part = [x for x in part if version(x[1]) != but][:5]
             if part:
                 say(f"{text} (`BRAIN release --back <commit>`):")
             for t, s in part:
-                say(f"  {s[:9]}  {t}  {c.clip(br.out(project, 'log', '-1', '--format=%s', s), 70)}")
+                say(f"  {s[:9]}  {t}  {c.clip(br.out(project, 'log', '-1', '--format=%s', s), 70)}" + (" (the one just taken back)" if gone and version(s) == version(gone) else ""))
 
     def day(sha: str) -> str:
         return next((t for t, s, _ in reversed(rows) if version(s) == version(sha)), said.miami(br.out(project, "log", "-1", "--format=%cI", sha)))
-    here = rows[at][2] if at >= 0 else {}
+
+    def named(sha: str) -> bool:
+        """The records say that this version was a release."""
+        held = (br.sha_of(project, str(r[k])) for k in ("commit", "was", "back") for _, _, r in rows if r.get(k))
+        return any(s and version(s) == version(sha) for s in held)
     if to:
         target = br.sha_of(project, to)
         if not target:
@@ -978,8 +1022,9 @@ def go_back(project: Path, branch: str, to: str = "") -> int:
     if not target:
         say(f"no record says what {branch} held before this version, so nothing was changed. Take the one he means by its day and pass it: `BRAIN release --back <commit>`")
         others(words="releases on record")
+        say("a line below can be a step in the middle of some chat's work, which nobody released like that")
         say(f"the last changes on {branch}, whoever made them:")
-        for l in br.out(project, "log", "-15", "--format=%h%x09%cI%x09%s", now, "--", ":(top)", *_NOT_BACK).splitlines():
+        for l in br.out(project, "log", "-15", "--format=%h%x09%cI%x09%s", now, "--", *work).splitlines():
             sha, when, subject = (l.split("\t", 2) + ["", ""])[:3]
             say(f"  {sha}  {said.miami(when)}  {c.clip(subject, 70)}")
         return 1
@@ -989,25 +1034,59 @@ def go_back(project: Path, branch: str, to: str = "") -> int:
             f"this branch already has the files of {when} ({short}); they are not released yet: `{AGAIN}`")
         others(version(target))
         return 0
-    was = head_commit(project)
-    files = [f for f in br._names(br.out(project, "diff", "--name-only", "-z", "HEAD", target, "--", ":(top)", *_NOT_BACK))]
-    r = br.run(project, "restore", f"--source={target}", "--staged", "--worktree", "--", ":(top)", *_NOT_BACK, timeout=300)
+    was, released = head_commit(project), named(target)
+    lost = _unreleased(project, now, target, work) if files_id(project, "HEAD") != version(now) else []
+    files = [f for f in br._names(br.out(project, "diff", "--name-only", "-z", "HEAD", target, "--", *work))]
+    r = br.run(project, "restore", f"--source={target}", "--staged", "--worktree", "--", *work, timeout=300)
     if r.returncode == 0:
-        r = br.run(project, "commit", "-q", "--no-verify", "-m", f"Back to the release of {when} ({short})", "-m", f"{BACK_TO}: {target}", env=br.identity_env(project))
+        subject = f"Back to the release of {when} ({short})" if released else f"Back to commit {short} of {when}"
+        r = br.run(project, "commit", "-q", "--no-verify", "-m", subject, "-m", f"{BACK_TO}: {target}", env=br.identity_env(project))
     if r.returncode != 0:
-        br.run(project, "restore", "--source=HEAD", "--staged", "--worktree", "--", ":(top)", *_NOT_BACK, timeout=300)
+        br.run(project, "restore", "--source=HEAD", "--staged", "--worktree", "--", *work, timeout=300)
         say(f"not done: {c.clip(r.stderr or r.stdout, 200)}")
         return 1
     _features_of(project, target)
+    what = f"as released on {when} ({short})" if released else \
+        f"as in commit {short} of {when}, which no release names: look at it closely, parts of other chats may be missing in it"
+    notes = Path(project) / ".brain" / "DECISIONS.md"
+    if lost and c.is_managed(project):  # the next chat has only this to find it by
+        have = c.read_text(notes)
+        names = "; ".join(l.replace("|", "/") for l in lost[-UNRELEASED:])
+        c.write_text(notes, have + ("" if have.endswith("\n") or not have else "\n") +
+                     f"| - | {c.today()} | Going back to the files of {when} ({short}) also put aside {len(lost)} piece(s) of work that were never released: {names} | "
+                     "to bring one back, once this is released: `git cherry-pick <commit>`, for a merge `git cherry-pick -m 1 <commit>` | open |\n")
     commit_records(project)
-    say(f"the files are again as released on {when} ({short}), {len(files)} changed: {_list(files)}. What was here before is commit {was[:7]}; "
+    say(f"the files are again {what}. {len(files)} changed: {_list(files)}. What was here before is commit {was[:7]}; "
         f"nothing is erased. Look at it, then `{AGAIN}`")
+    if lost:
+        say(f"{len(lost)} piece{'s' if len(lost) > 1 else ''} of work on this branch {'were' if len(lost) > 1 else 'was'} never released and "
+            f"{'are' if len(lost) > 1 else 'is'} out of sight now too, the oldest first" + (f" (the newest {UNRELEASED} of them)" if len(lost) > UNRELEASED else "") + ":")
+        for l in lost[-UNRELEASED:]:
+            say("  " + l.replace(" ", "  ", 1))
+        say("to bring one back, after this is released, `git cherry-pick <commit>`, or `git cherry-pick -m 1 <commit>` for a merge" +
+            (". The list is in .brain/DECISIONS.md too" if c.is_managed(project) else ""))
     then, today = (_gate_commands(orient.show(project, ref, ".brain/project.json")) for ref in (target, ""))
     if then and then != today:
         say(f"note: that version was released with other gates ({c.clip('; '.join(then), 160)}). When one of today's cannot run on it because its script came later, "
             "put the old command back in .brain/project.json and commit")
     others(version(target))
     return 0
+
+
+def _unreleased(project: Path, now: str, target: str, work: list[str]) -> list[str]:
+    """The work of this branch that is neither on the release branch nor in
+    the version that comes back, oldest first, as "id subject". A merged part
+    of another chat is one line; a merge of the release branch brings nothing
+    of its own."""
+    out = []
+    for l in br.out(project, "log", "--first-parent", "--reverse", "--format=%h%x09%P%x09%s", "--invert-grep", f"--grep=^{BACK_TO}: ",
+                    "HEAD", "--not", now, target).splitlines():
+        sha, parents, subject = (l.split("\t", 2) + ["", ""])[:3]
+        others = parents.split()[1:]
+        # Asked commit by commit: a log limited to some files leaves out a merge whose own start is released already.
+        if not any(br.contains(project, now, p) for p in others) and br.run(project, "diff", "--quiet", f"{sha}^", sha, "--", *work).returncode:
+            out.append(f"{sha} {c.clip(subject, 70)}" + (" (a merge)" if others else ""))
+    return out
 
 
 def _gate_commands(manifest: str | None) -> list[str]:
@@ -1069,7 +1148,7 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
             say(f"refusing to release: whether a live key would go out could not be looked at to the end ({e}). Nothing was pushed. Run `{AGAIN}` again")
             return True
         if keyed:
-            say(f"refusing to release: {_list(keyed)} would bring a live key along. Nothing was pushed. Take it out, commit, then `{AGAIN}`: the code reads a key from an "
+            say(f"refusing to release: {_list(keyed, 40)} would bring a live key along. Nothing was pushed. Take it out, commit, then `{AGAIN}`: the code reads a key from an "
                 "environment variable, and one that was written down counts as leaked, so he has to replace it where it comes from (NEEDS_YOU.md)"
                 + (". The commits named are only here yet: undo them with `git reset --soft <the commit before>` and commit again without the key" if any(" (commit " in k for k in keyed) else "")
                 + ". Only made up, for a test? Put it together from two parts in the test, or name the file in `release.harmless` of .brain/project.json")
@@ -1131,8 +1210,11 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
             light = rounds == ROUNDS and fine and fine == work and not both and not any(f.startswith(".brain/") for f in theirs)
             if not (fast_check(project) if light else prove(project, run)):
                 return 1, ""
-            how = ("gates green before the last merge of other files, which nothing but the fast check has tested" if light else "gates green") + \
-                ("" if kind == "brain" else unproved(project))
+            how = "gates green"
+            if light:
+                fast = (c.load_manifest(project).get("commands") or {}).get("check_fast")
+                how += " before the last merge of other files, which nothing " + ("but the fast check has tested" if fast else "has tested together")
+            how += ("" if kind == "brain" else unproved(project))
             if work_id(project) == now:
                 fine = now
             continue  # look at the release branch again: a gate takes time
@@ -1226,7 +1308,7 @@ def cmd_run(args) -> int:
     # when that is where we are; otherwise to a temporary folder.
     if project is not None and not args.project and project.resolve() not in (cwd, *cwd.parents):
         project = None
-    r = run_filtered(command, cwd, project, args.tail, args.timeout)
+    r = run_filtered(command, cwd, project, args.tail, args.timeout, proof=False)  # for looking around
     print_digest(command, r)
     return r["exit"]
 

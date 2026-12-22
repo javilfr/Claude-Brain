@@ -290,6 +290,16 @@ class OneTableThroughBothCopies(unittest.TestCase):
         self.assertFalse(c.find_secrets("Use the api key from the settings page"))
         self.assertTrue(c.find_secrets("api_key = " + "abcdefghijkl" * 2))
 
+    def test_stand_ins_for_a_password_in_his_languages_are_no_keys(self):
+        names = ("usuario", "clave", "contraseña", "contrasena", "Contraseña", "benutzer", "passwort", "Kennwort", "mypass", "mypassword", "my-password", "my_secret", "miclave", "mi-clave",
+                 "mi_contraseña", "micontrasena", "npg_" + "x" * 12, "npg_" + "X" * 12)
+        for name in names:
+            for text in (f"postgres://usuario:{name}@servidor/base", f"https://me:{name}@garden-one.net/ruta"):
+                self.assertFalse(c.secret_shapes(text), text)
+                self.assertEqual(self.hook.strip_secrets(text), text)
+        for real in ("mi" + "ami2024", "my" + "stery77", "mi" + "Kx81ppq", "my-" + "Kx81ppq", "mypass" + "8Kx81ppq20z", "clave" + "l55x", "npg_" + "xxxx" + made(12)):
+            self.assertTrue(c.secret_shapes(f"postgres://garden:{real}@db.garden-one.net/app"), real[:4])
+
     def test_files_that_hold_secrets_by_their_name(self):
         for name in (".env", ".env.local", ".envrc", ".dev.vars", "api/.dev.vars.production", "client_secret_12.json", "client_secrets.json", "secrets.toml", ".git-credentials"):
             self.assertTrue(branches.left_out(name), name)
