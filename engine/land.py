@@ -25,6 +25,9 @@ MAIN = "refs/remotes/origin/main"
 TRIES = 30
 WAIT = 0.4   # seconds; the wait before try n is random, up to n (at most 8) times this
 INBOX = "learning/inbox"
+# Seconds. A command of a chat ends after two minutes, and a close has more to do than this.
+FETCH_LIMIT = 40
+PUSH_LIMIT = 60
 
 
 def _commit(root: Path, base: str, files: dict[str, str | bytes], message: str) -> str:
@@ -68,7 +71,7 @@ def onto_main(root: Path, make, message: str) -> tuple[str, str]:
     for n in range(TRIES):
         if n:
             time.sleep(random.random() * min(n, 8) * WAIT)
-        got = br.run(root, "fetch", "-q", "origin", f"+refs/heads/main:{MAIN}", timeout=90)
+        got = br.run(root, "fetch", "-q", "origin", f"+refs/heads/main:{MAIN}", timeout=FETCH_LIMIT)
         if got.returncode != 0:
             offline += 1
             if offline == 3 or got.returncode == 124 or "couldn't find remote ref" in got.stderr:
@@ -84,7 +87,7 @@ def onto_main(root: Path, make, message: str) -> tuple[str, str]:
         made = _commit(root, base, files, message) if files else base
         if made == base:
             return "same", "already on main"
-        push = br.run(root, "push", "-q", "--no-verify", "origin", f"{made}:refs/heads/main", timeout=180)
+        push = br.run(root, "push", "-q", "--no-verify", "origin", f"{made}:refs/heads/main", timeout=PUSH_LIMIT)
         if push.returncode == 0:
             return "landed", "on main"
         seen, said = base, push.stderr
@@ -167,6 +170,29 @@ def _record_changes(root: Path, base: str, mine: dict[str, str]) -> dict[str, st
     return out
 
 
+def _through_the_gate(root: Path, names: list[str]) -> tuple[dict[str, str], list[str]]:
+    """The text of each file as it may become public, and what was taken out.
+    A command checks what it writes; this catches what came another way (an
+    import, an older engine, a hand). The file is changed too, because it is
+    pushed on this chat's own branch when ``main`` refuses."""
+    from . import learn, rules
+    projects = rules.project_names(root)
+    mine, held = {}, []
+    for n in names:
+        old = (root / n).read_text(encoding="utf-8", errors="replace")
+        new = []
+        for line in old.splitlines(keepends=True):
+            row = learn.as_row(line)
+            rec, found = learn.for_public(row, projects)
+            held += [rules.refusal(found)] if found else []
+            # The id is taken from the record as it was: a copy of it elsewhere still counts as the same.
+            new += [] if found else [line if rec == row else c.dump_jsonl([{**rec, "id": learn.with_id(row)["id"]}])]
+        mine[n] = "".join(new)
+        if mine[n] != old:
+            c.write_text(root / n, mine[n])
+    return mine, held
+
+
 def _hide(root: Path, landed: list[str], pending: list[str] = ()) -> None:
     """Records that are on ``main`` are nobody's unsaved work: keep them out
     of this checkout's ``git status`` (they stay on disk, for the next close).
@@ -191,7 +217,7 @@ def _keep_on_branch(root: Path, names: list[str]) -> str:
         made = br.run(root, "commit", "-q", "--no-verify", "-m", "learn: session records", "--", *names, env=br.identity_env(root))
         if made.returncode != 0:
             return "not committed: " + c.clip(made.stderr or made.stdout, 100)
-    push = br.run(root, "push", "-q", "--no-verify", "-u", "origin", branch, timeout=120)
+    push = br.run(root, "push", "-q", "--no-verify", "-u", "origin", branch, timeout=PUSH_LIMIT)
     return "" if push.returncode == 0 else c.clip(push.stderr, 120)
 
 
@@ -202,7 +228,7 @@ def records(root: Path) -> str:
     if not (root / ".git").exists() or not br.has_remote(root):
         return ""
     names = _record_files(root)
-    mine = {n: (root / n).read_text(encoding="utf-8", errors="replace") for n in names}
+    mine, held = _through_the_gate(root, names)
     keyed = [n for n in names if c.secret_shapes(mine[n])]
     for n in keyed:  # the repository is public
         del mine[n]
@@ -234,4 +260,6 @@ def records(root: Path) -> str:
                 f"brain records are not on main ({why}); saved on {br.current_branch(root)}, and `BRAIN learn collect` brings them in")
     if keyed:
         note += ("; " if note else "") + f"brain records PUSH FAILED: {br._list(keyed, 3)} may hold a key or password; take it out"
+    if held:
+        note += ("; " if note else "") + f"{len(held)} record(s) taken out: {held[0]}"
     return note

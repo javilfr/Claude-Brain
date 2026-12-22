@@ -37,8 +37,10 @@ import json
 import posixpath
 import re
 import shutil
+import signal
 import subprocess
 import tempfile
+import threading
 from pathlib import Path
 
 from . import branches as br
@@ -293,15 +295,15 @@ def actionable(text: str) -> bool:
 
 
 def known_project_ids(root: Path) -> list[str]:
+    """Names from the public list; the attached projects' own names come from
+    ``rules.project_names``."""
     return [l.strip() for l in c.read_text(Path(root) / KNOWN_IDS).splitlines() if l.strip() and not l.startswith("#")]
 
 
-def project_specific(text: str, ids: list[str]) -> bool:
+def project_specific(text: str, names: list[str]) -> bool:
     """True when the text names a path, a file or a known project: such a
     lesson belongs in that project's .brain/, not in the shared brain (I-05)."""
-    if PATH_RE.search(text):
-        return True
-    return any(re.search(r"(?<![A-Za-z0-9_-])" + re.escape(pid) + r"(?![A-Za-z0-9_-])", text, re.I) for pid in ids)
+    return bool(PATH_RE.search(text) or rules.names_project(text, names))
 
 
 def check_note(rec: dict) -> list[str]:
@@ -341,12 +343,107 @@ def check_note(rec: dict) -> list[str]:
             errs.append("external text cannot become a rule; state it as a fact with a source")
         elif not rec.get("source"):
             errs.append("an external fact needs a source")
-    blob = " ".join([str(text), str(rec.get("source", ""))] + [str(e) for e in ev])
-    if c.find_secrets(blob):
-        errs.append("looks like it contains a secret")
-    if c.EMAIL_PATTERN.search(blob):
-        errs.append("contains an email address")
     return errs
+
+
+# ---------------------------------------------------------------- what a record may say in public
+# Kinds of work a class may name besides its family. Anything else a chat
+# invents ("software.<his employer>") would be public in every record.
+WORK = frozenset(
+    "accuracy add-tests adopt agents aggregate ambiguity analysis answer app audit backend backtest bilingual-document bug bugfix build career "
+    "chart ci codebase-questions continue coordination cost dashboard data data-report database decision-memo deploy design docs document edit "
+    "email eval feature finance-backtest finance-calc fix frontend game general honest-reporting housekeeping infrastructure integration language "
+    "local long-project longform market memo migration models multi-agent needs-owner-action omission one-line-fix perf performance phone- "
+    "dashboard pipeline plan platform prototype quick-answer refactor release report research review routine routing scraping script secret- "
+    "handling security setup spreadsheet sql summary test testing tests tool tooling translate translation ui ux verification visual website "
+    "writing".split())
+PRIVATE = ("career", "finance", "personal")   # work on his own life: its records say no more than "personal"
+HIDDEN = re.compile(r"g-[0-9a-f]{12}")
+COMMON_GATES = ("checks", "check", "web", "test", "tests", "build", "lint", "types", "unit", "e2e")   # what every project calls them
+LABELLED = ("outcome", "ledger", "hire", "review", "correction", "note")   # what a chat labels; trials and radar leads hold public texts only
+
+
+def public_class(value, family: str = "") -> str:
+    """A task class as the public records hold it: the family with a known
+    kind of work, the family alone when a chat made up the rest."""
+    fam, _, kind = str(value or "").strip().lower().replace("_", "-").partition(".")
+    if fam in PRIVATE or (fam not in I.FAMILIES and family in PRIVATE):
+        return "personal"
+    if fam in I.FAMILIES:
+        return f"{fam}.{kind}" if kind in WORK else fam
+    return fam if fam in WORK and not kind else (family if family in I.FAMILIES else "other") if fam else ""
+
+
+def hidden(name, salt: str) -> str:
+    """A gate or test name as a short hash, unless every project uses it: the
+    same name gives the same hash within one project, which is all the
+    statistics need, and says nothing."""
+    name = str(name)
+    return name if name in COMMON_GATES or HIDDEN.fullmatch(name) else "g-" + c.sha256_text(f"{salt}\ngate\n{name}")[:12]
+
+
+def _public_evidence(e, salt: str) -> str:
+    """One piece of evidence without the names in it and without a free text after it."""
+    kind, _, rest = str(e).partition(":")
+    token = (rest.split() or [""])[0]
+    if kind in ("gate", "test", "run"):
+        token = hidden(token, salt)
+    tail = re.search(r" exit -?\d+$| after \d+ return\(s\)$", rest)
+    return f"{kind}:{token}" + (tail.group(0) if tail else "")
+
+
+def _public_source(source: str) -> str:
+    """Scheme, host and path of an address: a query or a fragment can say who asked for what."""
+    return re.split(r"[?#]", source, maxsplit=1)[0]
+
+
+def _tag_ok(tag: str, projects: list[str]) -> bool:
+    words = [w for w in re.split(r"[-._\s]+", tag.lower()) if w]
+    return bool(words) and all(w in rules.vocabulary()[1] for w in words) and not rules.unfit(" ".join(words), projects)
+
+
+def for_public(rec: dict, projects: list[str] = (), his: set[str] = frozenset(), salt: str = "") -> tuple[dict, list[tuple[str, str]]]:
+    """A record as the public repository may hold it, and what in its sentence
+    forbids holding it at all. Every record passes here: when a command writes
+    it, when the checkout lands it, when the fold takes it in. Doing it twice
+    changes nothing. ``salt``: the project's own; without it the session's id."""
+    kind = rec.get("kind")
+    if kind not in LABELLED or str(rec.get("session", "")).startswith("trial-"):
+        return rec, []
+    out, salt = dict(rec), salt or str(rec.get("session", ""))
+    family = str(rec.get("family") or "")
+    if family:
+        out["family"] = "personal" if family in PRIVATE else family if family in I.FAMILIES else ""
+    if rec.get("task_class"):
+        out["task_class"] = public_class(rec["task_class"], family)
+    if isinstance(rec.get("classes"), list):
+        out["classes"] = list(dict.fromkeys(public_class(x, family) for x in rec["classes"]))
+    if isinstance(rec.get("gate_runs"), list):
+        out["gate_runs"] = [{**g, "gate": hidden(g.get("gate"), salt)} for g in rec["gate_runs"] if isinstance(g, dict)]
+    if rec.get("gate"):
+        out["gate"] = hidden(rec["gate"], salt)
+    if rec.get("model") and not re.fullmatch(r"(?:claude-)?(?:fable|opus|sonnet|haiku)[\d.-]*(?:\[1m\])?", str(rec["model"])):
+        out["model"] = "other"
+    if rec.get("effort") and rec["effort"] not in ("low", "medium", "high", "xhigh", "max"):
+        out["effort"] = ""
+    if isinstance(rec.get("evidence"), list):
+        out["evidence"] = [_public_evidence(e, salt) for e in rec["evidence"]]
+    if kind == "note":
+        out["class"] = [t for t in I.split_classes(rec.get("class")) if _tag_ok(t, projects)] or (["general"] if rec.get("class") else [])
+    text, found = rec.get("text"), []
+    if isinstance(text, str) and text:
+        found = rules.unfit(text, projects, his, page=rec.get("trust") == "external")
+    if isinstance(rec.get("source"), str) and rec["source"]:
+        out["source"] = _public_source(rec["source"])
+        found += rules.unfit(re.sub(r"[/_.-]+", " ", out["source"].partition("://")[2] or out["source"]).lower(), projects, his)
+        found += [("a key or password", "")] if re.search(r"://[^/]*@", out["source"]) or c.strip_secrets(out["source"]) != out["source"] else []
+    return out, list(dict.fromkeys(found))
+
+
+def relabelled(given: list, kept: list) -> str:
+    """The line that says which labels did not go into the public record."""
+    gone = [str(x) for x in dict.fromkeys(given) if str(x) not in kept]
+    return f"class {', '.join(gone)}: recorded as {', '.join(kept) or 'general'}, because the records are public" if gone else ""
 
 
 # ---------------------------------------------------------------- owner words and evidence
@@ -378,14 +475,10 @@ def verify_owner_quote(quote: str, sid: str | None = None) -> tuple[str, str]:
     return "", "the quote is not in any turn the owner typed in this session"
 
 
-def project_words(project: Path | None) -> list[str]:
-    """Names that identify the resolved project: its manifest id and title and
-    its folder name. A brain note naming one belongs in that project (I-05)."""
-    if project is None:
-        return []
-    meta = c.load_manifest(project).get("project") or {}
-    names = [str(meta.get("id") or ""), str(meta.get("title") or ""), Path(project).name]
-    return [n.strip() for n in names if len(n.strip()) >= 3]
+def his_names(sid: str | None = None) -> set[str]:
+    """Names he typed in this chat; written in lower case they are still names."""
+    main, _subs = c.transcript_paths(sid or c.session_id())
+    return rules.names_in([t for _ts, t in owner_turns(main)]) if main is not None and Path(main).is_file() else set()
 
 
 def _gate_rows(project: Path, sid: str) -> list[dict]:
@@ -996,7 +1089,7 @@ def _pitfall_pair(rec: dict, pairs: dict[str, tuple[str, str]]) -> tuple[str, st
     return None
 
 
-def _note_ops(ws: Workspace, rec: dict, at: str, pairs: dict, by_model: str, ids: list[str]) -> tuple[list[dict], str]:
+def _note_ops(ws: Workspace, rec: dict, at: str, pairs: dict, by_model: str) -> tuple[list[dict], str]:
     """(ops, why not) for one note after the admission gate: an ADD (a
     pitfall when a fail/pass pair backs it), nothing when an item says it
     already. His newer words replace what they restate or contradict; an
@@ -1011,11 +1104,8 @@ def _note_ops(ws: Workspace, rec: dict, at: str, pairs: dict, by_model: str, ids
     fact = rec.get("trust") == "external"
     if not fact and not actionable(text):
         return [], "not actionable: say what to do (an imperative, or should/must/never)"
-    if project_specific(text, ids):
-        return [], "names a path, file or project: keep it in that project's .brain/"
-    private = rules.private(text) if rec.get("trust") == "owner-stated" else ""
-    if private:
-        return [], f"looks like {private}: keep it in the project, the brain is public"
+    if PATH_RE.search(text):
+        return [], "names a path or file: keep it in that project's .brain/"
     pair = None if fact else _pitfall_pair(rec, pairs)
     item = note_item(rec, at[:10], "pitfall" if pair else "rule", by_model)
     if pair:
@@ -1058,10 +1148,9 @@ def _record_problem(rec: dict) -> str:
         ev = rec.get("evidence") or []
         if not ev or not all(OWNER_EV_RE.match(str(e)) for e in ev):
             return "correction needs owner evidence verified against a typed turn (learn correction --quote)"
-        sizing = isinstance(rec.get("rule_tier"), int) and isinstance(rec.get("tier"), int)
         work = rec.get("correction") == "work" and isinstance(rec.get("task_class"), str) and bool(rec["task_class"])
-        if not isinstance(rec.get("item"), str) and not sizing and not work:
-            return "correction needs an item, a task_class (work), or a rule_tier and tier for a sizing correction"
+        if not isinstance(rec.get("item"), str) and not work:
+            return "correction needs an item or a task_class (work)"
     return ""
 
 
@@ -1084,10 +1173,13 @@ def _correction_ops(ws, rec: dict, at: str) -> list[dict]:
 
 
 KNOWN = "known already: "
+PRIVATE_NOTE = "not for the public brain"
 
 
-def build_consolidation(brain_root: Path | None = None) -> tuple[dict | None, list[str]]:
-    """One delta for every pending inbox file, plus a list of rejections.
+def build_consolidation(brain_root: Path | None = None, projects: list[str] = ()) -> tuple[dict | None, list[str]]:
+    """One delta for every pending inbox file, plus a list of rejections (they
+    are published too, so they never repeat a refused word). ``projects``: the
+    names of the attached ones.
 
     Returns (None, [reason]) when the new records cannot be folded into the
     learning statistics: consuming them without folding would lose them."""
@@ -1099,7 +1191,7 @@ def build_consolidation(brain_root: Path | None = None) -> tuple[dict | None, li
     ws = Workspace(root)
     ops: list[dict] = []
     rejected: list[str] = []
-    ids = known_project_ids(root)
+    projects = [*projects, *known_project_ids(root)]
 
     def take(candidates: list[dict], label: str) -> None:
         for op in candidates:
@@ -1118,7 +1210,13 @@ def build_consolidation(brain_root: Path | None = None) -> tuple[dict | None, li
             rejected.append(f"{f.name}: cannot be read; left pending")
             continue
         expected[f] = len(recs)
-        batch += [(f, n, with_id(rec)) for n, rec in enumerate(recs, 1)]
+        for n, rec in enumerate(recs, 1):
+            rec, found = for_public(with_id(rec), projects)
+            if found:
+                rejected.append(f"{f.name}:{n}: {PRIVATE_NOTE} ({', '.join(dict.fromkeys(kind for kind, _w in found))})")
+                expected[f] -= 1
+            else:
+                batch.append((f, n, rec))
     done: dict[Path, int] = {}
     fold: list[dict] = []
     for f, n, rec in batch:
@@ -1153,7 +1251,7 @@ def build_consolidation(brain_root: Path | None = None) -> tuple[dict | None, li
         elif kind == "correction" and rec["id"] in good_ids and isinstance(rec.get("item"), str):
             take(_correction_ops(ws, rec, at), label)
         elif kind == "note":
-            note_ops, err = _note_ops(ws, rec, at, pairs, models.get(str(rec.get("session", "")), ""), ids)
+            note_ops, err = _note_ops(ws, rec, at, pairs, models.get(str(rec.get("session", "")), ""))
             if err:
                 rejected.append(f"{label}: {err}")
             take(note_ops, label)
@@ -1443,6 +1541,7 @@ def stranded(root: Path, base: str) -> tuple[list[dict], dict]:
         if row.get("kind") == "ledger" and ledger_weight(row) > cost.get(str(row.get("session")), (0, "")):
             cost[str(row.get("session"))] = ledger_weight(row)
     open_ = br.not_in(root, base)
+    projects = rules.project_names(root)
     blobs: dict[str, set] = {}
     for b in br.remote_branches(root):
         if b["name"] in open_:
@@ -1450,7 +1549,7 @@ def stranded(root: Path, base: str) -> tuple[list[dict], dict]:
                 if sha not in here:
                     blobs.setdefault(sha, set()).add(b["name"])
     found: dict[str, dict] = {}
-    left, broken = {}, 0
+    left, private, broken = {}, set(), 0
     for line in lines(blobs):
         if line in known:
             continue
@@ -1460,15 +1559,21 @@ def stranded(root: Path, base: str) -> tuple[list[dict], dict]:
             broken += 1
         elif kind in LEFT_OUT:
             left[kind] = left.get(kind, 0) + 1
-        elif kind == "note" and rules.about_him(str(row.get("text", "")), str(row.get("trust"))):
-            left["personal"] = left.get("personal", 0) + 1
-        elif kind == "ledger" and line_id(line) != line:
-            if ledger_weight(row) > cost.get(str(row["session"]), (0, "")):
+        elif line_id(line) in ids and kind != "ledger":
+            continue
+        else:
+            row, unfit = for_public(with_id(row), projects)
+            if unfit:
+                left["personal"] = left.get("personal", 0) + 1
+                private.add(line)
+            elif kind != "ledger" or line_id(line) == line:
+                found.setdefault(line_id(line), row)
+            elif ledger_weight(row) > cost.get(str(row["session"]), (0, "")):
                 cost[str(row["session"])] = ledger_weight(row)
-                found[line_id(line)] = with_id(row)
-        elif line_id(line) not in ids:
-            found.setdefault(line_id(line), with_id(row))
-    return list(found.values()), {"branches": len({n for names in blobs.values() for n in names}), "left": left, "broken": broken}
+                found[line_id(line)] = row
+    on = {n for sha, text in zip(blobs, br._cat(root, list(blobs))) if private & set(land.lines_of(text)) for n in blobs[sha]} if private else ()
+    return list(found.values()), {"branches": len({n for names in blobs.values() for n in names}), "left": left, "broken": broken,
+                                  "personal_on": sorted(on)}
 
 
 def came_in(records: list[dict], seen: dict) -> str:
@@ -1481,10 +1586,11 @@ def came_in(records: list[dict], seen: dict) -> str:
                                                    ("review", "review(s)"), ("hire", "helper contract(s)")) if count(k)]
     out = f"from branches nobody merged: {', '.join(parts)}" if parts else \
         f"nothing new on the {seen['branches']} unmerged branch(es) with records of their own"
-    skipped = [f"{seen['left'][k]:,} {w}" for k, w in (("lead", "radar lead(s)"), ("trial", "trial row(s)"),
-                                                                ("personal", "note(s) with something personal of his")) if seen["left"].get(k)]
+    skipped = [f"{seen['left'][k]:,} {w}" for k, w in (("lead", "radar lead(s)"), ("trial", "trial row(s)")) if seen["left"].get(k)]
     skipped += [f"{seen['broken']} unreadable line(s)"] if seen["broken"] else []
-    return out + (f"; left there: {', '.join(skipped)}" if skipped else "")
+    out += f"; left there: {', '.join(skipped)}" if skipped else ""
+    n = seen["left"].get("personal")
+    return out + (f"; {n} note(s) with something personal of his not taken over, still public on: {', '.join(seen['personal_on'])}" if n else "")
 
 
 # ---------------------------------------------------------------- cli
@@ -1515,14 +1621,12 @@ def build_note(args, root: Path) -> tuple[dict | None, Path | None, str]:
     if errs:
         return None, None, "; ".join(errs)
     project = _managed_project(args, root)
-    names = known_project_ids(root) + project_words(project)
+    names = rules.project_names(root, project)
     if args.scope == "project" or project_specific(rec["text"], names):
         return None, None, "it is about one project, and the brain is public: `BRAIN lesson \"…\"` keeps it in the project"
-    private = rules.about_him(rec["text"], args.trust)
-    if private:
-        return None, None, f"looks like {private}, and the brain is public: keep it in the project"
-    if any(project_specific(e, names) for e in rec["evidence"] if not e.startswith("review:")):
-        return None, None, "evidence names a path, file or project: name the gate, test or run instead"
+    found = for_public(rec, names, his_names(sid))[1]
+    if found:
+        return None, None, rules.refusal(found) + "; what needs it belongs in the project: `BRAIN lesson \"…\"`"
     evidence, why = resolve_evidence(rec["evidence"], sid, project, root)
     if why:
         return None, None, why
@@ -1531,7 +1635,7 @@ def build_note(args, root: Path) -> tuple[dict | None, Path | None, str]:
         if why:
             return None, None, why
         evidence.append(owner_ev)
-    rec["evidence"] = evidence
+    rec = for_public(dict(rec, evidence=evidence), names, salt=_salt(project))[0]
     errs = check_note(rec)
     if errs:
         return None, None, "; ".join(errs)
@@ -1547,6 +1651,9 @@ def cmd_note(args) -> int:
     path = _writable_session_file(root, rec["session"])
     c.append_jsonl(path, with_id(rec))
     print(f"note recorded{_landed(root)}")
+    said = relabelled(I.split_classes(args.cls), rec["class"])
+    if said:
+        print(said)
     return 0
 
 
@@ -1556,13 +1663,13 @@ def _landed(root: Path) -> str:
     return "; " + said if said else ""
 
 
-CORRECTION_KINDS = ("sizing", "fact", "quality", "work")
+CORRECTION_KINDS = ("fact", "quality", "work")
 
 
 def project_salt(project: Path) -> str:
-    """The project's own salt for hashing request words (``.brain/log/salt``),
-    created once: hashes are not comparable across projects and no word
-    leaves the project in clear (I-05)."""
+    """The project's own salt for the names in its public records
+    (``.brain/log/salt``), created once: hashes are not comparable across
+    projects and no name leaves the project in clear (I-05)."""
     import secrets
     path = Path(project) / ".brain" / "log" / "salt"
     salt = c.read_text(path).strip()
@@ -1572,9 +1679,8 @@ def project_salt(project: Path) -> str:
     return salt
 
 
-def hashed_words(text: str, salt: str) -> list[str]:
-    """Sorted distinct salted hashes (12 hex) of a text's content words."""
-    return sorted({c.sha256_text(f"{salt}\n{w}")[:12] for w in c.words(text or "")})
+def _salt(project: Path | None) -> str:
+    return project_salt(project) if project is not None else ""
 
 
 def cmd_correction(args) -> int:
@@ -1583,11 +1689,7 @@ def cmd_correction(args) -> int:
     root = Path(getattr(args, "brain_root", None) or c.BRAIN_ROOT)
     sid = c.session_id()
     work_cls = getattr(args, "cls", None)
-    if args.kind == "sizing":
-        if args.from_tier is None or args.to_tier is None or args.from_tier == args.to_tier:
-            print("correction refused: --kind sizing needs --from-tier and a different --to-tier")
-            return 2
-    elif args.kind == "work":
+    if args.kind == "work":
         # The owner corrected accepted work: charged to its task class (and,
         # when named, to the builder item and the model and effort it ran on).
         from . import outcomes
@@ -1619,9 +1721,17 @@ def cmd_correction(args) -> int:
             print("correction refused: --text for a rule must say what to do (an imperative, or should/must/never)")
             return 2
         rec["text"] = new_text
+    project = _managed_project(args, root)
+    names = rules.project_names(root, project)
+    if new_text and project_specific(new_text, names):
+        print("correction refused: it is about one project, and the brain is public: `BRAIN lesson \"…\"` keeps it in the project")
+        return 1
+    found = for_public(rec, names, his_names(sid))[1]
+    if found:
+        print(f"correction refused: {rules.refusal(found)}")
+        return 1
     if args.kind == "work":
         from . import outcomes
-        project = _managed_project(args, root)
         rec["task_class"] = work_cls
         if getattr(args, "work", None):
             rec["work"] = outcomes.item_hash(args.work, project)  # the same hash its outcome carries
@@ -1629,13 +1739,8 @@ def cmd_correction(args) -> int:
             rec["of_session"] = str(args.of_session)
         if getattr(args, "model", None) and getattr(args, "effort", None):
             rec["model"], rec["effort"] = str(args.model).lower(), str(args.effort).lower()
-    if args.kind == "sizing":
-        rec["rule_tier"], rec["tier"] = args.from_tier, args.to_tier
-        project = _managed_project(args, root)
-        if args.request and project is not None:
-            rec["words"] = hashed_words(args.request, project_salt(project))
     path = _writable_session_file(root, sid)
-    c.append_jsonl(path, with_id(rec))
+    c.append_jsonl(path, for_public(with_id(rec))[0])
     print(f"owner correction ({args.kind}) recorded; it counts from the next `BRAIN learn consolidate`{_landed(root)}")
     return 0
 
@@ -1645,7 +1750,7 @@ def cmd_review(args) -> int:
     another round (capture-recapture, ``mlearn.review_stop``)."""
     root = Path(getattr(args, "brain_root", None) or c.BRAIN_ROOT)
     sid = c.session_id()
-    cls = args.cls or ""
+    cls = public_class(args.cls)
     rnd = args.round
     if rnd is None:
         rnd = 1 + sum(1 for r in pending_session_records(root, sid) if r.get("kind") == "review" and r.get("task_class", "") == cls)
@@ -1665,6 +1770,7 @@ def cmd_review(args) -> int:
 def cmd_consolidate(args) -> int:
     """Collect, fold, check and land, from whatever chat runs it."""
     root = Path(getattr(args, "brain_root", None) or c.BRAIN_ROOT)
+    projects = rules.project_names(root)
     said: list[str] = []
     if br.has_remote(root):
         mine = "" if getattr(args, "dry_run", False) else land.records(root)
@@ -1690,7 +1796,7 @@ def cmd_consolidate(args) -> int:
         if bad:
             lines.append(f"{bad} unreadable line(s) in {files} inbox file(s) skipped")
         leads = official_leads(folder)
-        delta, rejected = build_consolidation(folder)
+        delta, rejected = build_consolidation(folder, projects)
         if delta is None:
             if rejected:
                 raise Refused(rejected[0])
@@ -1727,20 +1833,47 @@ def cmd_consolidate(args) -> int:
 
 
 FOLD_DAYS = 7
+FOLD_LIMIT = 45   # seconds inside a close, which is one command of at most two minutes
+
+
+class TooLong(BaseException):
+    """Not an Exception: nothing on the way up may take it for a failed command and go on."""
+
+
+@contextlib.contextmanager
+def _within(seconds: float):
+    """Break off what takes longer; its temporary folders are still removed."""
+    if threading.current_thread() is not threading.main_thread():
+        yield
+        return
+
+    def stop(*_):
+        raise TooLong
+    before = signal.signal(signal.SIGALRM, stop)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, before)
 
 
 def fold_when_due(root: Path) -> str:
     """The weekly fold, without anybody asking: the first chat that closes a
     week after the last one runs it. One line, "" when it was not due. While
-    it waited to be asked for, 17 days went by without one."""
+    it waited to be asked for, 17 days went by without one. It is statistics:
+    what takes too long is left for the next close."""
     root = Path(root)
     if not br.has_remote(root):
         return ""
     folds = [str(r.get("at", "")) for r in map(as_row, br.out(root, "show", f"{land.MAIN}:{MANIFEST}").splitlines()) if r.get("inbox_files")]
     if folds and c.days_since(max(folds)[:10]) < FOLD_DAYS:
         return ""
-    with contextlib.redirect_stdout(io.StringIO()) as told:
-        code = cmd_consolidate(argparse.Namespace(brain_root=str(root), dry_run=False))
+    try:
+        with contextlib.redirect_stdout(io.StringIO()) as told, _within(FOLD_LIMIT):
+            code = cmd_consolidate(argparse.Namespace(brain_root=str(root), dry_run=False))
+    except TooLong:
+        return f"the weekly fold of the lessons took more than {FOLD_LIMIT:g} s and is left for the next close; nothing is lost"
     lines = [l for l in told.getvalue().splitlines() if l and not l.startswith(("new: ", "not taken: ", "lead to confirm", "brain records"))]
     return ("weekly fold of the lessons: " if code == 0 else "the weekly fold of the lessons did not work: ") + c.clip(" · ".join(lines), 420)
 
@@ -1764,6 +1897,11 @@ def cmd_apply(args) -> int:
             return 1
         if kind == "SET_STATUS" and op.get("status") not in ("demoted", "retired"):
             print(f"refused, nothing changed: op {i + 1} sets {op.get('id')} to {op.get('status')}; by hand an item can only be demoted or retired")
+            return 1
+        found = rules.unfit(" ".join(str(op.get(k) or "") for k in op if k not in ("op", "id", "old", "new", "a", "b", "evidence", "quote")),
+                            rules.project_names(root), his_names())
+        if found:  # the whole operation is published with its delta
+            print(f"refused, nothing changed: op {i + 1}: {rules.refusal(found)}")
             return 1
         if _his_words(op):
             print(f"refused, nothing changed: op {i + 1} carries owner evidence; give the owner's words as `quote` so they are checked now")
@@ -1868,9 +2006,6 @@ def register(sub) -> None:
     k.add_argument("--quote", required=True, help="the owner's own words from a turn he typed in this session")
     k.add_argument("--item", help="id of the corrected memory item (fact, quality)")
     k.add_argument("--text", help="fact, quality: the right wording; the item is replaced by an owner-stated one; without it the item is no longer used")
-    k.add_argument("--from-tier", type=int, choices=(0, 1, 2, 3), help="sizing: the tier the work was given")
-    k.add_argument("--to-tier", type=int, choices=(0, 1, 2, 3), help="sizing: the tier the owner says it was")
-    k.add_argument("--request", help="sizing: the request text; only salted word hashes are kept, in the project")
     k.add_argument("--class", dest="cls", help="work: the task class of the corrected work (e.g. software.bugfix)")
     k.add_argument("--work", help="work: the builder item's name, as given to learn outcome (only its salted hash is kept)")
     k.add_argument("--of-session", help="work: the builder session that did it")

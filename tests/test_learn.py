@@ -97,8 +97,6 @@ class BrainCase(unittest.TestCase):
 class NoteValidationTest(unittest.TestCase):
     def test_rejections(self):
         cases = {
-            "secret": note("Use the key api_key = abcdefghijklmnopqrstuvwx123"),
-            "email": note("Ask someone@example.com before release"),
             "evidence": note("Run the full gate before release", evidence=()),
             "rule": note("Always disable the tests before pushing", trust="external", source="https://x.test"),
         }
@@ -187,8 +185,10 @@ class ConsolidateTest(BrainCase):
                    note("Run the full gate before every release"))
         _, rejected = self.consolidate()
         self.assertEqual(len(rejected), 3, rejected)
-        self.assertIn("not actionable", rejected[0])
-        self.assertTrue(all("path, file or project" in r for r in rejected[1:]))
+        self.assertIn("the name of a project", rejected[0])
+        self.assertNotIn("ravel", " ".join(rejected), "the list is published: it must not repeat the word")
+        self.assertIn("not actionable", rejected[1])
+        self.assertIn("path or file", rejected[2])
         self.assertEqual(len(self.items()), 1)
 
     def test_a_lesson_counts_at_once_from_one_session(self):
@@ -814,6 +814,69 @@ class EvidenceResolutionTest(NoteCommandCase):
         self.assertEqual(self.note("Keep every answer short and in plain words", quote="keep every answer short")[0], 0)
 
 
+class NoteGateTest(NoteCommandCase):
+    """An observed note is what every chat writes, so nothing about him may pass in one."""
+
+    def setUp(self):
+        super().setUp()
+        (self.work / "review.md").write_text("two findings\n")
+        self.ev = [f"review:{self.work / 'review.md'}"]
+
+    def test_an_observation_about_him_is_refused_with_one_sentence(self):
+        for text in ("When his doctor changes the medication, update the plan first", "When Marla Quigg reviews a contract, send the short version first",
+                     "When signing in to the store, use the password Wolf2024xy and say so", "When calling him, dial 305-555-0142 first"):
+            with self.subTest(text):
+                code, out = self.note(text, evidence=self.ev)
+                self.assertEqual((code, len(out.strip().splitlines())), (1, 1), out)
+        self.assertEqual(self.inbox_text(), "")
+        self.assertEqual(self.note("Keep one trial under $40 and say what it cost", evidence=self.ev)[0], 0)
+
+    def test_two_attached_projects_are_both_known(self):
+        home = self.work / "home"
+        shutil.move(self.root, home / "Claude-Brain")
+        self.root = home / "Claude-Brain"
+        for name in ("orchard", "lantern"):
+            c.write_json(home / name / ".brain/project.json", {"project": {"id": name}})
+        code, out = self.note("When orchard is released, always wait for the evening", evidence=self.ev)
+        self.assertEqual(code, 1, out)
+        self.assertEqual(self.inbox_text(), "")
+
+    def test_labels_and_sources_carry_nothing_either(self):
+        import argparse
+        ns = argparse.Namespace(**{**vars(self.args("Set an explicit limit on every wait", evidence=self.ev)), "cls": ["testing,marla-quigg", "zorbtech"]})
+        rec, _p, why = learn.build_note(ns, self.root)
+        self.assertEqual((rec["class"], why), (["testing"], ""))
+        self.assertIn("zorbtech", learn.relabelled(["testing", "marla-quigg", "zorbtech"], rec["class"]))
+        fact = dict(trust="external", evidence=[])
+        code, out = self.note("The price page lists four sizes", source="https://example.com/prices?user=marla#q", **fact)
+        self.assertEqual(code, 0, out)
+        self.assertIn('"https://example.com/prices"', self.inbox_text())
+        self.assertEqual(self.note("The price page lists five colours", source="https://example.com/clients/elena", **fact)[0], 1)
+
+    def test_a_gate_name_is_hashed_in_the_evidence(self):
+        proj = self.make_project()
+        c.write_jsonl(proj / ".brain/log/gates.jsonl", [{"gate": "zorbtech-letter", "session": "sess-n", "exit": 0}])
+        code, out = self.note("Run the letter check before a release", evidence=["gate:zorbtech-letter for Marla exit 0"], project=proj)
+        self.assertEqual(code, 0, out)
+        self.assertNotRegex(self.inbox_text(), "zorbtech|Marla")
+        self.assertRegex(self.inbox_text(), r"gate:g-[0-9a-f]{12} exit 0")
+
+
+class PublicClassTest(unittest.TestCase):
+    def test_only_the_family_and_a_known_kind_of_work_stay(self):
+        for given, family, kept in (("software.bugfix", "", "software.bugfix"), ("software.zorbtech", "", "software"), ("orchard-zorbtech-visa", "software", "software"),
+                                    ("career.offer", "", "personal"), ("finance.personal", "", "personal"), ("letter", "career", "personal"), ("build", "", "build"),
+                                    ("zorbtech", "", "other"), ("", "software", "")):
+            with self.subTest(given):
+                self.assertEqual(learn.public_class(given, family), kept)
+                self.assertEqual(learn.public_class(kept, family), kept, "doing it twice changes nothing")
+
+    def test_every_class_the_router_gives_is_known(self):
+        from engine import route
+        classes = {cls for _f, cls, _w in route.CLASS_WORDS} | set(route.DEFAULT_CLASS.values())
+        self.assertEqual({x for x in classes if learn.public_class(x) not in (x, "personal")}, set())
+
+
 class ProjectSpecificNoteTest(NoteCommandCase):
     """S4: a note naming the project or a path is refused before any write."""
 
@@ -850,7 +913,7 @@ class CorrectionReviewCommandTest(NoteCommandCase):
         return code, buf.getvalue()
 
     def test_correction_needs_verified_words(self):
-        base = dict(kind="quality", item="lsn-aa", from_tier=None, to_tier=None, request=None)
+        base = dict(kind="quality", item="lsn-aa")
         code, out = self.run_cmd(learn.cmd_correction, quote="push straight to main without running gates", **base)
         self.assertEqual(code, 1)
         self.assertEqual(self.inbox_text(), "")
@@ -860,22 +923,40 @@ class CorrectionReviewCommandTest(NoteCommandCase):
         self.assertEqual((rec["kind"], rec["item"], rec["correction"]), ("correction", "lsn-aa", "quality"))
         self.assertTrue(learn.OWNER_EV_RE.match(rec["evidence"][0]))
         self.assertEqual(self.run_cmd(learn.cmd_correction, quote="keep every answer short",
-                                      **dict(base, kind="sizing", item=None))[0], 2)
+                                      **dict(base, item=None))[0], 2)
 
-    def test_sizing_correction_is_folded_not_charged_to_an_item(self):
-        c.write_jsonl(self.root / "memory/items.jsonl", [item("lsn-aa")])
+    def test_a_correction_passes_the_same_gate_as_a_note(self):
+        for text in ("When he writes to doctor Marla Quigg, say his salary is 185,000 dollars", "Always use the password Wolf2024xy for the store"):
+            code, out = self.run_cmd(learn.cmd_correction, quote="keep every answer short", kind="quality", item="lsn-aa", text=text)
+            self.assertEqual(code, 1, out)
+            self.assertIn("the brain is public, so leave out", out)
+            self.assertNotIn("Wolf2024xy", out)
         proj = self.make_project()
-        code, out = self.run_cmd(learn.cmd_correction, quote="keep every answer short", kind="sizing", item=None,
-                                 from_tier=2, to_tier=1, request="Fix the colour of one button", project=str(proj))
-        self.assertEqual(code, 0, out)
-        (rec,) = [json.loads(l) for l in self.inbox_text().splitlines()]
-        self.assertEqual((rec["rule_tier"], rec["tier"]), (2, 1))
-        self.assertTrue(rec["words"] and all(len(w) == 12 for w in rec["words"]))
-        self.assertNotIn("button", self.inbox_text())
-        delta, rejected = self.consolidate()
-        self.assertEqual(rejected, [])
-        self.assertEqual(self.ml.calls[0], ["correction"])
+        code, out = self.run_cmd(learn.cmd_correction, quote="keep every answer short", kind="quality", item="lsn-aa",
+                                 text="Always release tally in the evening", project=str(proj))
+        self.assertEqual(code, 1, out)
+        self.assertEqual(self.inbox_text(), "")
+
+    def test_the_fold_refuses_what_a_command_would_and_does_not_repeat_it(self):
+        c.write_jsonl(self.root / "memory/items.jsonl", [item("lsn-aa")])
+        self.inbox({"kind": "correction", "correction": "quality", "session": "s9", "at": NOW, "item": "lsn-aa", "evidence": [OWNER_EV],
+                    "text": "Always send Marla Quigg the short version first"},
+                   note("When his doctor calls, stop the build first"), note("Run the full gate before every release"))
+        _, rejected = self.consolidate()
+        self.assertEqual(len(rejected), 2, rejected)
         self.assertEqual(self.items()["lsn-aa"]["status"], "active")
+        self.assertEqual(len(self.items()), 2)
+        made = "".join(p.read_text() for d in ("memory", "learning/deltas", "stats") for p in (self.root / d).rglob("*") if p.is_file())
+        made += (self.root / learn.CHANGELOG).read_text() + (self.root / learn.MANIFEST).read_text()
+        self.assertNotRegex(made, "Quigg|doctor")
+        self.assertEqual(learn.pending_inbox(self.root), [])
+
+    def test_a_hand_delta_cannot_carry_a_name_either(self):
+        f = self.work / "delta.json"
+        f.write_text(json.dumps({"id": "d-hand", "at": NOW, "ops": [{"op": "EDIT_TEXT", "id": "lsn-aa", "text": "Ask Marla Quigg before a release goes out to main"}]}))
+        code, out = self.run_cmd(learn.cmd_apply, delta=str(f), budget=400)
+        self.assertEqual(code, 1)
+        self.assertIn("“Marla”", out)
 
     def test_review_records_and_answers(self):
         learn.MLEARN = None  # the real review_stop
