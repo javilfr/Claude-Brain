@@ -11,7 +11,7 @@ He reads this on his phone, standing somewhere. He wants to know what is done, w
 
 - `BRAIN status` writes `STATUS.md` from the project's state and prints the summary, with how many requirements pass their check (`.brain/features.json` names the others); `BRAIN chats` is the board of the auxiliary chats.
 - `BRAIN release --check-live` when `.brain/project.json` has `release.live_url`: whether the live address serves the latest release. It pushes nothing.
-- `BRAIN ledger` for this chat's use and cost and what fills it; `BRAIN ledger --project <path>` for the whole project. The share of the week he has used stands at the end of `BRAIN status`.
+- `BRAIN ledger` for this chat's use and cost and what fills it; `BRAIN ledger --project <path>` for the main chats of the project. The auxiliary chats are not in it: `get_session` with each one's id (`session:` on top of its brief) has its cost under `usage`; only when he asks what the whole project cost. The share of the week he has used stands at the end of `BRAIN status`.
 - "Check the brain": `BRAIN doctor`, its answer in one sentence; repair what it names.
 - Only when he asks about it: `BRAIN budget` (the brain's own size), `BRAIN ml report` (what it learned about models and cost), `BRAIN hr report` (helpers and wages).
 
