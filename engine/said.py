@@ -24,14 +24,18 @@ REQUESTS = ".brain/REQUESTS.md"
 LONG = 6000         # characters; a longer message gets its own file
 SHOWN = 1500        # and this much of it stays in the list
 TITLE = "# Requests, as he wrote them\n"
-HEADER = re.compile(r"^## (\d{4}-\d\d-\d\d \d\d:\d\d) UTC\b(.*)$", re.M)
-# Text that looks typed but was injected by the harness or by another agent.
-MACHINE = ("[SYSTEM NOTIFICATION", "Another Claude session sent a message", "<cross-session-message", "Stop hook feedback",
-           "[Subagent hand-back]", "<task-notification>", "<system-reminder", "<child-session-event", "<wake ", "<webhook-payload",
-           "This session is being continued from a previous conversation", "[Request interrupted by user", "Caveat: The messages below",
-           "You are an auxiliary chat of")
-_WRAPPED = re.compile(r"^\s*<(command-|local-command|bash-|user-memory)")
-_NOTICES = {"tool loaded.", "continue from where you left off."}
+# A heading of ours, or one a chat wrote by hand: "## 30. 2026-12-22 06:03 · main chat", also with a minute nobody knew ("00:0x").
+HEADER = re.compile(r"^## (?P<n>\d+\. )?(\d{4}-\d\d-\d\d \d\d:\d[\dx])(?= UTC\b| ·| \(|[ \t]*$)(.*)$", re.M)
+NOTE = re.compile(r"\s*\[\+\d+ pictures? or file\]\s*$|(?<= in \.brain/requests/)[\d-]{15}(?=-)")  # what may differ between two readings of one message
+# How a text begins that looks typed but was put in by Claude Code or by another chat. Only the beginning counts: he
+# may quote any of these. The same pattern stands in .brain/hooks/chat.py (a test compares them).
+MACHINE = re.compile(
+    r"\s*(?:(?:\[[^\]\n]{1,80}\][ \t]*)?<(?:wake|relay|system-reminder|system-note|task-notification|cross-session-message|agent-message"
+    r"|child-session-event|webhook-payload|routine-fire-payload|github-trigger-context|command-\w+|local-command-\w+|bash-\w+|user-memory-\w+)(?:[\s>]|$)"
+    r"|\[(?:SYSTEM NOTIFICATION|Subagent hand-back|Request interrupted by user)|Another Claude session sent a message\b[^\n]{0,40}:|Stop hook feedback:"
+    r"|This session is being continued from (?:a previous conversation|another machine)|Caveat: The messages below|You are an auxiliary chat of "
+    r"|Claude Code restarted (?:in the middle of your last turn|while this )|Continue from where you left off\. (?:Note: this session|This session moved)"
+    r"|(?:Tool loaded\.|Continue from where you left off\.)\s*$)")
 
 
 # ---------------------------------------------------------------- time
@@ -70,9 +74,14 @@ def _text_of(content) -> str | None:
     if not isinstance(content, list) or not content or not all(
             isinstance(b, dict) and b.get("type") in ("text", "image", "document") for b in content):
         return None
-    text = "\n".join(b["text"] for b in content if b.get("type") == "text" and isinstance(b.get("text"), str)).strip()
-    extra = sum(b.get("type") != "text" for b in content)
-    return text + (f"\n[+{extra} picture{'s' if extra > 1 else ''} or file]" if extra else "")
+    parts = [b["text"] for b in content if b.get("type") == "text" and isinstance(b.get("text"), str)]
+    # A frame of the program after his words is not his; one before them makes the whole a machine's.
+    text = "\n".join(p for i, p in enumerate(parts) if not (i and MACHINE.match(p))).strip()
+    return with_pictures(text, sum(b.get("type") != "text" for b in content))
+
+
+def with_pictures(text: str, n: int) -> str:
+    return text + (f"\n[+{n} picture{'s' if n > 1 else ''} or file]" if n else "")
 
 
 def turn_of(row: dict) -> tuple[str, str] | None:
@@ -96,7 +105,7 @@ def turn_of(row: dict) -> tuple[str, str] | None:
     if isinstance(origin, dict) and origin.get("kind") not in (None, "human"):
         return None
     text = _text_of(content)
-    if not text or not text.strip() or any(m in text for m in MACHINE) or _WRAPPED.match(text) or text.strip().lower() in _NOTICES:
+    if not text or not text.strip() or MACHINE.match(text):
         return None
     return str(when or "unknown"), text.strip()
 
@@ -132,17 +141,34 @@ def flat(text: str) -> str:
 
 
 def entries(text: str) -> list[tuple[str, str]]:
-    """(header, message) of each saved request, oldest first."""
-    marks = list(HEADER.finditer(text or ""))
-    return [(m.group(0)[3:].strip(), text[m.end():(marks[i + 1].start() if i + 1 < len(marks) else len(text))].strip())
-            for i, m in enumerate(marks)]
+    """(header, message) of each saved request, oldest first. The header
+    starts with the time. In a list kept by hand the message is the quoted
+    part of an entry; what stands around it are the chat's own notes."""
+    marks, rows = list(HEADER.finditer(text or "")), []
+    for i, m in enumerate(marks):
+        body = text[m.end():(marks[i + 1].start() if i + 1 < len(marks) else len(text))].strip()
+        quoted = re.findall(r"(?m)^> ?(.*)$", body) if m.group("n") else []
+        rows.append(((m.group(2) + m.group(3)).strip(), "\n".join(quoted).strip() or body))
+    return rows
 
 
 def _minutes(stamp: str) -> int | None:
     try:
-        return int(_dt.datetime.strptime(stamp[:16], "%Y-%m-%d %H:%M").replace(tzinfo=_dt.timezone.utc).timestamp() // 60)
+        return int(_dt.datetime.strptime(stamp[:16].replace("x", "0"), "%Y-%m-%d %H:%M").replace(tzinfo=_dt.timezone.utc).timestamp() // 60)
     except ValueError:
         return None
+
+
+def home(project: Path, text: str) -> Path:
+    """Where a message belongs when several managed projects lie side by side:
+    the one it names by its folder's name, when it names exactly one."""
+    project = Path(project)
+    flatten = lambda s: f" {' '.join(re.findall(r'[^\W_]+', s.lower()))} "
+    try:
+        named = [p for p in project.resolve().parent.iterdir() if flatten(p.name).strip() and flatten(p.name) in flatten(text) and c.is_managed(p)]
+    except OSError:
+        return project
+    return named[0] if len(named) == 1 and named[0] != project.resolve() and c.is_managed(project) else project
 
 
 def add(project: Path, messages: list[tuple[str, str]], who: str = "") -> int:
@@ -152,7 +178,8 @@ def add(project: Path, messages: list[tuple[str, str]], who: str = "") -> int:
     project = Path(project)
     path = project / REQUESTS
     old = c.read_text(path) or TITLE
-    have = [(_minutes(h), flat(b)) for h, b in entries(old)]
+    same = lambda body: flat(NOTE.sub("", body))
+    have = [(_minutes(h), same(b)) for h, b in entries(old)]
     new, n = "", 0
     for stamp, text in messages:
         d = parse_time(stamp) or c.now()
@@ -162,9 +189,9 @@ def add(project: Path, messages: list[tuple[str, str]], who: str = "") -> int:
             continue
         body = text
         if len(text) > LONG:
-            name = f".brain/requests/{d:%Y-%m-%d-%H%M}.md"
+            name = f".brain/requests/{d:%Y-%m-%d-%H%M}-{c.sha256_text(same(text))[:6]}.md"  # two in one minute are two files
             body = f"{text[:SHOWN].rstrip()} …\n\n[{len(text):,} characters; the whole text is in {name}]"
-        key = (int(d.timestamp() // 60), flat(body))
+        key = (int(d.timestamp() // 60), same(body))
         if any(b == key[1] and (m is None or abs(m - key[0]) <= 5) for m, b in have):
             continue
         if len(text) > LONG:
@@ -200,7 +227,10 @@ def sync(project: Path, sid: str | None = None) -> int:
         if not (Path(project) / REQUESTS).is_file():
             start = 0
         found, end = turns(main, start)
-        n = add(project, found) if found else 0
+        places: dict[Path, list] = {}
+        for t in found:
+            places.setdefault(home(project, t[1]), []).append(t)
+        n = sum(add(p, rows) for p, rows in places.items())
         c.write_json(mark, {"path": str(main), "offset": end})
         return n
     except Exception:
@@ -218,8 +248,8 @@ def recent(project: Path, n: int = 3, width: int = 220) -> list[str]:
     said = [r for r in rows if len(r[1].split()) >= 4] or rows
     out = []
     for h, b in reversed(said[-n:]):
-        d = parse_time(h[:16].replace(" ", "T"))
-        out.append(f"{miami(d)}: {c.clip(b, width)}")
+        d = parse_time(h[:16].replace(" ", "T").replace("x", "0"))
+        out.append(f"{'about ' if 'x' in h[:16] else ''}{miami(d)}: {c.clip(b, width)}")
     return out
 
 

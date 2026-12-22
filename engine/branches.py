@@ -583,7 +583,7 @@ def merge(project: Path, ref: str, message: str = "", ff: bool = True) -> tuple[
 
 # ---------------------------------------------------------------- snapshots
 HEAVY = {"node_modules", ".venv", "venv", "__pycache__", ".next", ".turbo", ".cache", ".pytest_cache", ".mypy_cache", ".gradle", "DerivedData"}
-SECRET_FILE = re.compile(r"^(\.env(\..+)?|.*\.(pem|p12|pfx|key|keystore|jks)|id_(rsa|dsa|ecdsa|ed25519)|.*credentials.*\.json|service[-_]?account.*\.json|\.netrc|\.npmrc\.local)$", re.I)
+SECRET_FILE = re.compile(r"^(\.env(rc|\..+)?|\.dev\.vars(\..+)?|.*\.(pem|p12|pfx|key|keystore|jks)|id_(rsa|dsa|ecdsa|ed25519)|.*credentials.*\.json|service[-_]?account.*\.json|client[-_]?secret.*\.json|secrets\.toml|\.netrc|\.pypirc|\.git-credentials|\.npmrc\.local)$", re.I)
 SAMPLE_FILE = re.compile(r"\.(example|sample|template|dist|test)$", re.I)
 BIG = 10 * 1024 * 1024
 
