@@ -1,48 +1,55 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { groupMax, bars, pairs, esc, isTally, tally } from "../src/ui.js";
+import { esc, squares, table } from "../src/ui.js";
+import { flow, CHATS, TOTAL, UNIT, features } from "../src/flow.js";
+import { fleetSection } from "../src/pages/fleet.js";
+import { FLEET } from "../src/data/fleet.js";
 
-test("groupMax reads the denominator of x/y labels", () => {
-  assert.equal(groupMax({ plain: 2, brain: 4, ps: "2/4", bs: "4/4" }, 55), 4);
-  assert.equal(groupMax({ plain: 72, brain: 110, ps: "72/110", bs: "110/110" }), 110);
-});
-test("groupMax uses 100 for percentages", () => {
-  assert.equal(groupMax({ plain: 81, brain: 87.7, ps: "81.0%", bs: "87.7%" }, 55), 100);
-});
-test("groupMax: explicit max wins", () => {
-  assert.equal(groupMax({ plain: 1, brain: 2, max: 10, ps: "1/3" }), 10);
-});
-test("groupMax: shared scale only when it fits the group", () => {
-  assert.equal(groupMax({ plain: 64, brain: 86.1 }, 100), 100);
-  assert.ok(Math.abs(groupMax({ plain: 1, brain: 1.36 }, 100) - 1.496) < 1e-9);
-  assert.ok(Math.abs(groupMax({ plain: 0.39, brain: 0.69, ps: "$0.39", bs: "$0.69" }, 55) - 0.759) < 1e-9);
-});
-test("bar widths stay within 1.5..100", () => {
-  const html = pairs("", "", [{ name: "x", plain: 0, brain: 500, ps: "$0", bs: "$500", max: 100 }]);
-  const ws = [...html.matchAll(/data-w="([\d.]+)"/g)].map((m) => +m[1]);
-  assert.deepEqual(ws, [1.5, 100]);
-  const b = bars("", "", [["a", 5], ["b", 10]]);
-  assert.deepEqual([...b.matchAll(/data-w="([\d.]+)"/g)].map((m) => +m[1]), [50, 100]);
-});
-test("esc escapes html", () => {
-  assert.equal(esc('<a href="x">&'), "&lt;a href=&quot;x&quot;&gt;&amp;");
+test("esc escapes html", () => assert.equal(esc('<a href="x">&'), "&lt;a href=&quot;x&quot;&gt;&amp;"));
+
+test("one square for each unit", () => {
+  const s = squares(3, 5);
+  assert.equal((s.match(/<i/g) || []).length, 5);
+  assert.equal((s.match(/class="on"/g) || []).length, 3);
 });
 
-test("small whole fractions are drawn as tallies, others as bars", () => {
-  assert.equal(isTally({ plain: 72, brain: 110, ps: "72/110", bs: "110/110" }), true);
-  assert.equal(isTally({ plain: 1, brain: 500, ps: "1/500", bs: "500/500" }), false); // too many to count
-  assert.equal(isTally({ plain: 81, brain: 87.7, ps: "81.0%", bs: "87.7%" }), false);
-  assert.equal(isTally({ plain: 0.39, brain: 0.69, ps: "$0.39", bs: "$0.69" }), false);
+test("a table names its rows and columns for a screen reader", () => {
+  const t = table(["", "A"], [["x", 1]]);
+  assert.match(t, /<th scope="row">x<\/th>/);
+  assert.match(t, /<th scope="col">A<\/th>/);
 });
-test("a tally has one square per unit, the lost ones marked", () => {
-  const t = tally(3, 5);
-  assert.equal((t.match(/<i /g) || []).length, 5);
-  assert.equal((t.match(/class="f"/g) || []).length, 3);
-  assert.equal((t.match(/class="x"/g) || []).length, 2);
-  assert.equal((tally(2, 4, { lostMark: false }).match(/class="x"/g) || []).length, 0);
+
+test("the drawing is to scale: the last number is the sum of the parts, and bands are as wide as they say", () => {
+  const svg = flow();
+  const main = [...svg.matchAll(/class="num"[^>]*>(\d+)</g)].map((m) => +m[1]);
+  assert.equal(main.at(-1), TOTAL);
+  const turns = [...svg.matchAll(/class="aux-turn" stroke-width="(\d+)"/g)].map((m) => +m[1]);
+  assert.deepEqual(turns, CHATS.map((c) => features(c) * UNIT));
+  assert.match(svg, new RegExp(`all ${TOTAL} features`));
 });
-test("a tally pair renders squares, not bars", () => {
-  const html = pairs("", "", [{ name: "x", plain: 2, brain: 4, ps: "2/4", bs: "4/4" }]);
-  assert.ok(!html.includes("bar-fill"));
-  assert.equal((html.match(/<i class="f"/g) || []).length, 6);
+
+const SAMPLE = {
+  date: "1 January 2027", items: 20,
+  arms: [{ name: "Older", scores: [12, 14, 13], cost: 7, minutes: 21 }, { name: "Newer", scores: [17, 18, 16], cost: 8.4, minutes: 24 }],
+  difference: { mean: 4, low: 1.9, high: 6.1 },
+  groups: [{ name: "Wishes <that> work", of: 9, means: [6.3, 8] }],
+  verdict: "The newer one is better.", notes: "",
+};
+test("the trial with several chats shows nothing without results", () => assert.equal(fleetSection({ results: null }), ""));
+test("the trial with several chats shows what the data file holds", () => {
+  const html = fleetSection({ results: SAMPLE });
+  assert.match(html, /The newer one is better\./);
+  assert.match(html, /left:85%/);
+  assert.match(html, /1\.20 times as much/);
+  assert.match(html, /Wishes &lt;that&gt; work/);
+  assert.equal((html.match(/<i style/g) || []).length, 6);
+});
+test("the results in the data file are complete", () => {
+  const r = FLEET.results;
+  if (!r) return;
+  assert.equal(r.arms.length, 2);
+  assert.equal(r.groups.reduce((n, g) => n + g.of, 0), r.items);
+  const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  assert.ok(Math.abs(mean(r.arms[1].scores) - mean(r.arms[0].scores) - r.difference.mean) < 0.06);
+  r.arms.forEach((a, i) => assert.ok(Math.abs(r.groups.reduce((n, g) => n + g.means[i], 0) - mean(a.scores)) < 0.4, a.name));
 });

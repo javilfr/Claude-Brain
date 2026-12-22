@@ -105,7 +105,7 @@ C1 and C3 are also tested on seeded-defect helper tasks (`evals/seeded_defects`)
   - no lead model in the trial loop: a script runs the trials (six at a time), the judge and the summaries;
   - the lead chat only checks in;
   - the judge reads digests, not whole sessions.
-- **Website:** a script rebuilds `site/public/study/latest.json` from the result files every 30 minutes and pushes it to `main`. The site's Study page reads that file, so no model call is needed to update it.
+- **Website:** the site had a Study page that a script kept up to date while the study ran. It went with the redesign of 22 December 2026; the figures that count are on the Evidence page.
 
 ## 8. Threats to validity
 

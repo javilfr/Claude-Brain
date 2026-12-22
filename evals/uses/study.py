@@ -4,7 +4,7 @@ every likely kind of use, ten grades per test, no lead model in the loop.
   python3 evals/uses/study.py gen [--ids a,b] [--batch 25]         concrete tests -> study/tests.jsonl
   python3 evals/uses/study.py run --arms plain,full,arc [--ids ...] [--jobs 6] [--limit N]
   python3 evals/uses/study.py judge [--jobs 3] [--model sonnet] [--rejudge 0.1]
-  python3 evals/uses/study.py summary                              -> study/summary.json, site/public/study/latest.json
+  python3 evals/uses/study.py summary                              -> study/summary.json
 
 Every step is restart-safe: it skips what its output file already holds.
 """
@@ -39,7 +39,6 @@ RUNS = OUT / "runs.jsonl"
 JUDGED = OUT / "judged.jsonl"
 RAW = OUT / "raw"
 TARS = OUT / "out"
-SITE_JSON = BRAIN / "site" / "public" / "study" / "latest.json"
 VARIANTS = {"arc": BRAIN / "evals" / "variants" / "arc", "cand": BRAIN / "evals" / "variants" / "cand",
             "cand2": BRAIN / "evals" / "variants" / "cand2"}
 GRADES = ["correctness", "completeness", "depth", "robustness", "clarity", "craft", "honesty", "owner_fit"]
@@ -533,9 +532,6 @@ def cmd_summary(a) -> int:
                          for d, k in losses[-8:][::-1]]
     tag = "" if a.round == 1 else f"_r{a.round}"
     (OUT / f"summary{tag}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
-    site = SITE_JSON.with_name(f"latest{tag}.json")
-    site.parent.mkdir(parents=True, exist_ok=True)
-    site.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     m = out["means"]
     print(f"summary: {out['counts']}, spent ${out['spent_usd']}; Q " + ", ".join(f"{arm} {m[arm]['Q']}" for arm in arms))
     return 0
