@@ -1,0 +1,519 @@
+#!/usr/bin/env node
+/* eslint-disable */
+// Photographs a page the way he sees it, one phone screen per picture, and lists the faults a machine can prove.
+//
+//   node proof.js <url | page.html | folder> [--out proof] [--steps steps.json] [--dark] [--wide] [--webp] [--ref source.jpg]...
+//
+//   folder    holding an index.html: served on a local port, as a built app needs. Holding only pictures: one numbered sheet of them.
+//   --dark    only the dark version. Without it: light, and dark too when the page has one.
+//             A dark version behind a button of the page, not behind the phone's setting, is reached with a step.
+//   --wide    also at 1440 x 900.
+//   --webp    the finished pictures as WebP under 400 kB each, small enough to push. Without it: PNG.
+//   --ref     a picture of the real thing, set first on the contact sheet. Repeat for more.
+//   --steps   a list of steps, done in order after the opening view. A step with a "name" is photographed, and all its screens with "all": true:
+//             [{"click": "text=Add", "name": "empty form"}, {"type": ["#title", "Tulip shell"], "press": "Enter", "name": "saved", "all": true}]
+//             Actions: goto (url), click (selector or [x, y]), type ([selector, text]), press (key), scroll (selector or pixels), wait (ms).
+//
+// Never one picture of a whole long page: a model reads a picture at 2,576 px at most, so ten screens in one come out with 5 px letters.
+// Exit code 0 when everything asked for was photographed, whatever the faults: this is a report, not a gate.
+process.env.PW_TEST_SCREENSHOT_NO_FONTS_READY = '1'; // a font that never arrives must not stop the picture
+const fs = require('fs');
+const path = require('path');
+const http = require('http');
+const { pathToFileURL } = require('url');
+const { inPage, measure } = require('./faults.js');
+
+const MAX_SCREENS = 12;
+const PICTURE = /\.(png|jpe?g|webp|svg|gif|avif)$/i;
+const MIME = {
+  html: 'text/html',
+  js: 'text/javascript',
+  mjs: 'text/javascript',
+  css: 'text/css',
+  json: 'application/json',
+  svg: 'image/svg+xml',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  webp: 'image/webp',
+  gif: 'image/gif',
+  avif: 'image/avif',
+  woff: 'font/woff',
+  woff2: 'font/woff2',
+  ttf: 'font/ttf',
+  wasm: 'application/wasm',
+  webmanifest: 'application/manifest+json',
+};
+const ACTIONS = ['goto', 'click', 'type', 'press', 'scroll', 'wait'];
+const mime = (f) => MIME[path.extname(f).slice(1).toLowerCase()] || 'application/octet-stream';
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const first = (e) => String((e && e.message) || e).split('\n')[0];
+const stop = (why) => {
+  throw new Error(why);
+};
+
+function options(argv) {
+  const o = { out: 'proof', refs: [] };
+  for (let i = 0; i < argv.length; i += 1) {
+    const a = argv[i];
+    if (a === '--dark' || a === '--wide' || a === '--webp') o[a.slice(2)] = true;
+    else if (a === '--out' || a === '--steps' || a === '--ref') {
+      const v = argv[(i += 1)] || stop(`${a} needs a value`);
+      if (a === '--ref') o.refs.push(v);
+      else o[a.slice(2)] = v;
+    } else if (a.startsWith('--')) stop(`unknown option ${a} (have --out, --steps, --dark, --wide, --webp, --ref)`);
+    else if (o.target) stop(`one page at a time: "${o.target}" and "${a}"`);
+    else o.target = a;
+  }
+  if (!o.target)
+    stop('usage: node proof.js <url | page.html | folder> [--out folder] [--steps steps.json] [--dark] [--wide] [--webp] [--ref picture]');
+  for (const r of o.refs) if (!fs.existsSync(r)) stop(`no such picture: ${r}`);
+  if (o.steps) {
+    try {
+      o.steps = JSON.parse(fs.readFileSync(o.steps, 'utf8'));
+    } catch (e) {
+      stop(`${o.steps}: ${first(e)}`);
+    }
+    if (!Array.isArray(o.steps)) stop('the steps file must hold a list: [{"click": "text=Add", "name": "form"}]');
+    o.steps.forEach((s, i) =>
+      Object.keys(s).forEach(
+        (k) =>
+          [...ACTIONS, 'name', 'all'].includes(k) ||
+          stop(`step ${i + 1}: unknown "${k}" (have ${ACTIONS.join(', ')}, name, all)`),
+      ),
+    );
+  } else o.steps = [];
+  return o;
+}
+
+// A built app opened from disk finds neither /assets nor its modules, so a folder is served.
+function serve(root) {
+  const server = http.createServer((req, res) => {
+    let name = req.url.split(/[?#]/)[0];
+    try {
+      name = decodeURIComponent(name);
+    } catch (e) {} // a stray % is part of the name
+    let f = path.join(root, path.normalize(name));
+    if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+    if (!fs.existsSync(f) && !path.extname(f)) f = path.join(root, 'index.html'); // a route of a one-page app
+    if (!f.startsWith(root) || !fs.existsSync(f)) {
+      res.writeHead(404);
+      res.end();
+      return;
+    }
+    res.writeHead(200, { 'content-type': mime(f) });
+    fs.createReadStream(f).pipe(res);
+  });
+  return new Promise((ok) => server.listen(0, '127.0.0.1', () => ok(server)));
+}
+
+const TITLES = {
+  sideways: 'the page scrolls sideways',
+  blank: 'nothing is drawn',
+  cut: 'text cut off or covered',
+  overlap: 'text over text',
+  contrast: 'too little contrast',
+  small: 'text under 11 px',
+  tap: 'tap target under 40 px',
+  image: 'image missing',
+  request: 'file that did not load',
+  font: 'font replaced',
+  console: 'error in the console',
+};
+
+async function within(ms, what, work) {
+  let t;
+  try {
+    return await Promise.race([
+      work,
+      new Promise((_, no) => {
+        t = setTimeout(() => no(new Error(what)), ms);
+      }),
+    ]);
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+async function shoot(page, file) {
+  try {
+    await page.screenshot({ path: file, timeout: 15000 });
+  } catch (e) {
+    // a page that paints without rest can starve the usual way
+    const c = await page.context().newCDPSession(page);
+    const r = await within(
+      20000,
+      'the page could not be photographed: it keeps the browser busy without a pause',
+      c.send('Page.captureScreenshot', { format: 'png' }),
+    );
+    fs.writeFileSync(file, Buffer.from(r.data, 'base64'));
+  }
+}
+
+// Runs in the browser: the same picture as WebP, as fine as 400 kB allow.
+async function pack(png) {
+  const i = new Image();
+  i.src = `data:image/png;base64,${png}`;
+  await i.decode();
+  const c = Object.assign(document.createElement('canvas'), { width: i.naturalWidth, height: i.naturalHeight });
+  c.getContext('2d').drawImage(i, 0, 0);
+  let made = '';
+  for (const quality of [0.86, 0.74, 0.6, 0.45, 0.3]) {
+    made = c.toDataURL('image/webp', quality).split(',')[1];
+    if (made.length * 0.75 < 400e3) break;
+  }
+  return made;
+}
+
+// Every tile on one sheet a model reads without shrinking it (2,576 px and 4,784 squares of 28 px); a second sheet only when the tiles would get too small.
+async function contact(browser, tiles, w, h, least, file) {
+  const fit = (n) => {
+    let best = { s: 0 };
+    for (let c = n; c > 0; c -= 1) {
+      const r = Math.ceil(n / c);
+      for (let s = 1; s > best.s; s -= 0.02) {
+        const W = Math.ceil(c * (w * s + 14) + 14);
+        const H = Math.ceil(r * (h * s + 40) + 14);
+        if (Math.max(W, H) <= 2576 && Math.ceil(W / 28) * Math.ceil(H / 28) <= 4784) {
+          best = { s, c, W, H };
+          break;
+        }
+      }
+    }
+    return best;
+  };
+  let per = tiles.length;
+  while (per > 1 && fit(per).s < least) per -= 1;
+  const made = [];
+  for (let i = 0; i < tiles.length; i += per) {
+    const part = tiles.slice(i, i + per);
+    const { s, c, W, H } = fit(per);
+    const tw = Math.floor(w * s);
+    const th = Math.floor(h * s);
+    const page = await browser.newPage({
+      viewport: {
+        width: Math.min(W, part.length * (tw + 14) + 14),
+        height: part.length < per ? Math.ceil(Math.ceil(part.length / c) * (th + 40) + 14) : H,
+      },
+    });
+    const html = path.join(path.dirname(file), '.sheet.html'); // beside the pictures: forty of them inside one page would fill the memory
+    fs.writeFileSync(
+      html,
+      `<!doctype html><meta charset="utf-8"><body style="margin:0;padding:7px 14px;background:#8c8c8c;display:grid;grid-template-columns:repeat(${Math.min(c, part.length)},${tw}px);gap:0 14px;font:600 17px/28px sans-serif;color:#000">${part.map((t) => `<div style="height:${th + 40}px;overflow:hidden;white-space:nowrap">${esc(t.label)}<br><img src="${esc(pathToFileURL(path.resolve(t.file)).href)}" style="max-width:${tw}px;max-height:${th}px"></div>`).join('')}`,
+    );
+    try {
+      await page.goto(pathToFileURL(path.resolve(html)).href);
+    } finally {
+      fs.rmSync(html, { force: true });
+    }
+    const bad = await page.evaluate(() =>
+      Promise.all(
+        [...document.images].map((x) =>
+          x.decode().then(
+            () => 0,
+            () => 1,
+          ),
+        ),
+      ),
+    );
+    const broken = part.filter((_, k) => bad[k]).map((t) => t.label);
+    if (broken.length) stop(`not a readable picture: ${broken.join(', ')}`);
+    const f = tiles.length > per ? file.replace(/\.png$/, `-${i / per + 1}.png`) : file;
+    await page.screenshot({ path: f });
+    await page.close();
+    made.push(f);
+  }
+  return made;
+}
+
+async function main() {
+  const o = options(process.argv.slice(2));
+  const isUrl = /^(https?|file|data|about):/.test(o.target);
+  let url = o.target;
+  let server;
+  let folder = false;
+  if (!isUrl) {
+    const f = path.resolve(o.target);
+    if (!fs.existsSync(f)) stop(`no such page: ${f}`);
+    folder = fs.statSync(f).isDirectory();
+    url = pathToFileURL(f).href;
+  }
+  let chromium;
+  try {
+    ({ chromium } = require('playwright'));
+  } catch (e) {
+    stop('Playwright is missing: npm install -g playwright, then npx playwright install chromium');
+  }
+  const pictures =
+    folder && !fs.existsSync(path.join(o.target, 'index.html'))
+      ? fs
+          .readdirSync(o.target)
+          .filter((x) => PICTURE.test(x) && !/^sheet(-\d+)?\.png$/.test(x))
+          .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+      : null;
+  if (pictures && !pictures.length) stop(`${o.target} holds neither an index.html nor a picture`);
+  fs.mkdirSync(o.out, { recursive: true });
+  const file = (n) => path.join(o.out, n);
+  if (!pictures)
+    for (const f of fs.readdirSync(o.out))
+      if (/^((phone|wide)(-dark)?-\d+(-.*)?|sheet-(phone|wide)(-\d+)?)\.(png|webp)$/.test(f)) fs.unlinkSync(file(f)); // an old picture beside new ones misleads
+  if (folder && !pictures) {
+    server = await serve(path.resolve(o.target));
+    url = `http://127.0.0.1:${server.address().port}/`;
+  }
+  const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] }); // WebGL without a graphics card
+  try {
+    if (pictures) {
+      const tiles = [
+        ...o.refs.map((r) => ({ file: r, label: `source: ${path.basename(r)}` })),
+        ...pictures.map((x, i) => ({ file: path.join(o.target, x), label: `${i + 1}  ${x.replace(PICTURE, '')}` })),
+      ];
+      for (const f of await contact(browser, tiles, 700, 700, 0.35, file('sheet.png')))
+        console.log(`${f}  ${pictures.length} pictures from ${o.target}`);
+      return 0;
+    }
+    const bench = await browser.newPage();
+    const faults = new Map();
+    const notes = new Set();
+    let habits = null;
+    const dots = [];
+    let failed = null;
+    const lines = [];
+    for (const kind of o.wide ? ['phone', 'wide'] : ['phone']) {
+      const phone = kind === 'phone';
+      const [vw, vh] = phone ? [390, 844] : [1440, 900];
+      const tiles = [];
+      let lightLook = null;
+      for (const theme of o.dark ? ['dark'] : ['light', 'dark']) {
+        const ctx = await browser.newContext({
+          viewport: { width: vw, height: vh },
+          deviceScaleFactor: phone ? 2 : 1,
+          isMobile: phone,
+          hasTouch: phone,
+          colorScheme: theme,
+          ignoreHTTPSErrors: true,
+        });
+        const page = await ctx.newPage();
+        page.setDefaultTimeout(5000);
+        await page.addInitScript(inPage);
+        const stem = `${kind}${theme === 'dark' ? '-dark' : ''}`;
+        let count = 0;
+        let photo = '';
+        const fault = (f, where = '') => {
+          const key = `${f.kind}|${f.who || ''}|${f.what}`;
+          if (!faults.has(key)) faults.set(key, { ...f, where });
+        };
+        const heard = [];
+        page.on('pageerror', (e) => heard.push({ kind: 'console', what: first(e).slice(0, 220) }));
+        page.on('console', (m) => {
+          if (m.type() === 'error' && !/^Failed to load resource/.test(m.text()))
+            heard.push({
+              kind: 'console',
+              what:
+                first(m.text()).slice(0, 220) +
+                (/^file:/.test(url) && /at 'file:/.test(m.text())
+                  ? ' (give the folder instead of the file: it is then served)'
+                  : ''),
+            });
+        });
+        page.on('requestfailed', (r) => {
+          const why = (r.failure() || {}).errorText || '';
+          if (!/ABORTED/.test(why))
+            heard.push({ kind: 'request', what: `${r.resourceType()} ${r.url().slice(0, 140)} (${why.replace('net::', '')})` });
+        });
+        page.on('response', (r) => {
+          if (r.status() >= 400 && !/favicon\.ico$/.test(r.url()))
+            heard.push({ kind: 'request', what: `${r.request().resourceType()} ${r.url().slice(0, 140)} (${r.status()})` });
+        });
+        const ask = (fn, arg) => within(25000, 'the page stopped answering: a script runs without end', page.evaluate(fn, arg));
+        const settle = async () => {
+          await page.waitForLoadState('domcontentloaded', { timeout: 15000 }).catch(() => {});
+          await ask((w) => {
+            window.__proof.width = w;
+          }, vw);
+          await ask(() => window.__proof.settle(8000));
+        };
+        const take = async (name, last, about) => {
+          count += 1;
+          photo = file(
+            `${stem}-${count}${
+              name
+                ? `-${name
+                    .toLowerCase()
+                    .replace(/[^\p{L}\p{N}]+/gu, '-')
+                    .replace(/^-|-$/g, '')
+                    .slice(0, 40)}`
+                : ''
+            }.png`,
+          );
+          await shoot(page, photo);
+          const shot = fs.readFileSync(photo).toString('base64');
+          const scan = await ask(([l, p]) => window.__proof.scan(l, p), [last, phone]);
+          let bare = null;
+          if (scan.boxes.length) {
+            await ask(() => window.__proof.hideText());
+            const f = file(`.${stem}-bare.png`);
+            try {
+              await shoot(page, f);
+              bare = fs.readFileSync(f).toString('base64');
+            } finally {
+              fs.rmSync(f, { force: true });
+              await ask(() => window.__proof.showText());
+            }
+          }
+          const seen = await bench.evaluate(measure, { shown: shot, bare, boxes: scan.boxes, k: scan.k });
+          const z = (vw * (phone ? 2 : 1)) / scan.k;
+          const base = path.basename(photo).replace(/png$/, o.webp ? 'webp' : 'png');
+          const whole = await ask(() => window.__proof.page()); // again in each state: an open form may be what is too wide
+          whole.faults.forEach((f) => fault(f, base));
+          whole.notes.forEach((n) => notes.add(n));
+          if (!habits) habits = whole.habits;
+          for (const f of [...scan.faults, ...seen.low]) fault(f, `${base} at ${Math.round(f.x * z)}, ${Math.round(f.y * z)}`);
+          if (seen.flat) fault({ kind: 'blank', what: 'the whole screen is one colour' }, base);
+          if (scan.art)
+            notes.add('a canvas fills most of the screen: what is drawn in it, words included, only your eye can judge');
+          if (scan.dots) dots.push(base);
+          tiles.push({ file: photo, label: path.basename(photo, '.png').replace(/-/g, ' ') });
+          lines.push([photo, about]);
+        };
+        const screens = async (name, about) => {
+          // from the top to the end, each screen starting where the last one ended
+          await ask(() => window.__proof.go(0));
+          await ask(() => window.__proof.settle(8000));
+          const from = lines.length;
+          let skipped = false;
+          for (let n = 1; ; n += 1) {
+            const w = await ask(() => window.__proof.where());
+            await take(name, w.end, about);
+            if (w.end) break;
+            const skip = n === MAX_SCREENS - 1 && w.y + w.step < w.far;
+            if (skip) {
+              skipped = true;
+              notes.add(
+                `long page: after its first ${n} screens only the last one was photographed; reach the others with a "scroll" step`,
+              );
+            }
+            await ask((y) => window.__proof.go(y), skip || n >= MAX_SCREENS ? 'end' : w.y + w.step);
+            await ask(() => window.__proof.settle(6000));
+            const now = await ask(() => window.__proof.where());
+            if (now.y <= w.y + 1 || n >= MAX_SCREENS) break;
+          }
+          const all = lines.slice(from);
+          all.forEach((l, i) => {
+            l[1] = `${about}${all.length > 1 ? `, screen ${i + 1} of ${all.length}${skipped ? ' photographed' : ''}` : ''}`;
+          });
+        };
+        try {
+          await page.goto(url, { waitUntil: 'commit', timeout: 30000 }).catch((e) => stop(`could not open ${url}: ${first(e)}`));
+          await page.waitForLoadState('load', { timeout: 8000 }).catch(() => {});
+          await settle();
+          const look = await ask(() => window.__proof.look());
+          if (theme === 'light') lightLook = look;
+          else if (!o.dark && look === lightLook) {
+            if (phone) notes.add('no dark version: the page looks the same when the phone is set to dark');
+            continue;
+          }
+          await screens('', theme);
+          if (o.steps.length) await ask(() => window.__proof.go(0));
+          for (const [i, s] of o.steps.entries()) {
+            try {
+              const at = (sel) => page.locator(sel).locator('visible=true').first();
+              for (const [k, v] of Object.entries(s)) {
+                if (k === 'goto') await page.goto(new URL(v, url).href, { waitUntil: 'commit', timeout: 30000 });
+                else if (k === 'click') {
+                  if (Array.isArray(v)) await page.mouse.click(...v);
+                  else await at(v).click();
+                } else if (k === 'type') await at(v[0]).fill(String(v[1]));
+                else if (k === 'press') await page.keyboard.press(v);
+                else if (k === 'scroll') {
+                  if (typeof v === 'number') await ask((y) => window.__proof.go(y), v);
+                  else await at(v).evaluate((e) => e.scrollIntoView({ block: 'start', inline: 'center', behavior: 'instant' }));
+                } else if (k === 'wait') await page.waitForTimeout(v);
+              }
+              await settle();
+              if (s.name) {
+                if (s.all) await screens(s.name, `${theme}, ${s.name}`);
+                else await take(s.name, false, `${theme}, ${s.name}`);
+              }
+            } catch (e) {
+              const f = file(`${stem}-${count + 1}-step-${i + 1}-failed.png`);
+              await shoot(page, f).catch(() => {});
+              stop(
+                `step ${i + 1} ${JSON.stringify(s)} failed: ${/Timeout/.test(e.message) ? 'nothing visible matches it, or something lies over it' : first(e)}. ${f} shows where it stood`,
+              );
+            }
+          }
+        } catch (e) {
+          failed = `${stem}: ${first(e)}`;
+        } finally {
+          heard.forEach((h) => fault(h));
+          await within(5000, '', ctx.close()).catch(() => {});
+        }
+        if (failed) break;
+      }
+      if (tiles.length + o.refs.length > 1) {
+        const refs = o.refs.map((r) => ({ file: r, label: `source: ${path.basename(r)}` }));
+        for (const f of await contact(browser, [...refs, ...tiles], vw, vh, phone ? 0.6 : 0.4, file(`sheet-${kind}.png`)))
+          lines.push([f, `all ${kind} pictures side by side`]);
+      }
+      if (failed) break;
+    }
+    if (o.webp)
+      for (const l of lines) {
+        const small = l[0].replace(/\.png$/, '.webp');
+        fs.writeFileSync(small, Buffer.from(await bench.evaluate(pack, fs.readFileSync(l[0]).toString('base64')), 'base64'));
+        fs.unlinkSync(l[0]);
+        l[0] = small;
+      }
+    const pad = Math.max(0, ...lines.map((l) => l[0].length));
+    for (const [f, about] of lines) console.log(`${f.padEnd(pad)}  ${about}`);
+    // the same missing file is heard on the network and seen in the page: once is enough
+    for (const [k, f] of faults)
+      if (
+        f.kind === 'request' &&
+        [...faults.values()].some((x) => x.kind === 'image' && f.what.includes(x.what.replace(/^[^:]*: /, '')))
+      )
+        faults.delete(k);
+    if (faults.size || !failed)
+      console.log(
+        faults.size
+          ? `\n${faults.size} fault${faults.size > 1 ? 's' : ''} a machine can prove:`
+          : '\nNo fault a machine can prove.',
+      );
+    for (const [kind, title] of Object.entries(TITLES)) {
+      const all = [...faults.values()].filter((f) => f.kind === kind);
+      if (!all.length) continue;
+      const groups = new Map();
+      for (const f of all) groups.set(f.who || f.what, [...(groups.get(f.who || f.what) || []), f]);
+      console.log(`${title} (${all.length})`);
+      [...groups.values()]
+        .slice(0, 8)
+        .forEach((g) =>
+          console.log(
+            `  ${g[0].what}${g[0].where ? `  [${g[0].where}]` : ''}${g.length > 1 ? `, and ${g.length - 1} more like it` : ''}`,
+          ),
+        );
+      if (groups.size > 8) console.log(`  and ${groups.size - 8} more kinds`);
+    }
+    if (dots.length) notes.add(`text ends in an ellipsis in ${dots.join(', ')}: is what is missing worth more room?`);
+    if (habits && habits.length) console.log(`\nHabits of generated pages, for your eye: ${habits.join(', ')}.`);
+    for (const n of notes) console.log(`Note: ${n}.`);
+    if (failed) {
+      console.error(`\nproof: stopped. ${failed}`);
+      return 1;
+    }
+    console.log('\nNow open each picture and look: nothing above says whether it is good.');
+    return 0;
+  } finally {
+    await within(8000, '', browser.close()).catch(() => {});
+    if (server) server.close();
+  }
+}
+
+main().then(
+  (code) => process.exit(code),
+  (e) => {
+    console.error(`proof: ${first(e)}`);
+    process.exit(1);
+  },
+);

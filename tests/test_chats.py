@@ -136,7 +136,8 @@ class Opening(Base):
         self.assertIn("A sheet from below", there)
         self.assertIn("session: session_01menu", there)
         d = self.child(f)  # everything a chat without the brain needs is in its clone
-        for need in (".brain/chats/README.md", ".brain/hooks/chat.py", ".brain/.gitattributes", ".claude/settings.json", "CLAUDE.md"):
+        for need in (".brain/chats/README.md", ".brain/hooks/chat.py", ".brain/look/proof.js", ".brain/look/faults.js", ".brain/.gitattributes",
+                     ".claude/settings.json", "CLAUDE.md"):
             self.assertTrue((d / need).is_file(), need)
         self.assertEqual(br.registered(d, "HEAD"), {"claude/garden-menu": "menu"})
 

@@ -1,6 +1,6 @@
 # Definition of done: Screen
 
-Read before reporting a user interface screen done.
+Read before reporting a user interface screen done. `node <brain>/kits/look/proof.js <page or folder> --wide --steps <file>` takes the pictures and lists the faults a machine can prove; the look itself is judged by opening them (skill `brain-create`).
 
 - [ ] Were screenshots captured at phone and desktop widths, light and dark, for every state the spec lists (empty, loading, error, long text)?
 - [ ] Are the screenshots newer than the last edit to the screen, and were they looked at?

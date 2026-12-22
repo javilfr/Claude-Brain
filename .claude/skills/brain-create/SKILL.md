@@ -1,32 +1,19 @@
 ---
 name: brain-create
-description: 'Names, icons, palettes, layouts: numbered menu.'
+description: Anything he will look at or call by name - screens, sites, apps, icons, game art, palettes, names. Load before the first CSS or drawing.
 ---
 
-# Create
+# Look and names
 
-Creative quality comes from real alternatives chosen well, not from asking for "creative" output; left alone, a model converges on its defaults. The outcome is one strong direction, built fully, or a short menu the owner picks from.
+What he rejects most is work that looks generated; what he asks for is far more detail in every part that still reads calmly. You draw plainly unless told otherwise, so: **make visuals look better.** A small change to a screen needs only steps 3 and 6. `LOOK` is `<brain>/kits/look`.
 
-## 1. Brief
+1. **Source.** Build each product on one real object from its subject (a road guide, a tide chart). A tool used in a hurry is built on its task: plain, fast. Take one or two pictures of the object (one search, then move on) and measure what you will reuse: proportions, line widths, colours, density. If a pasted spec prescribes a look, keep its functions and bans, and show him its opening screen beside yours.
+2. **Few decisions.** Draw three real versions of the opening screen, different in composition, main drawing, ground and typeface; take the best. Derive the rest from about ten values in one tokens file. Every mark carries a value, an identity or a construction fact; items differ because their data differ. One loud thing per screen, fine detail in low contrast (words stay readable).
+3. **Not by default:** cream ground, one italic or coloured word in a title, small spaced capitals, monospaced labels, 01/02/03, middle dots, arrows on links, identical rounded cards, gradients, near-black with one bright accent, emoji as icons, stamps, grain, fade-ups. Unless his words or the source ask.
+4. **Proof first.** Finish the opening screen, or one sample of a series, before the rest. `node LOOK/proof.js <page or folder> --ref <source picture>` photographs each screen and lists the faults a machine can prove. Open every picture and correct. For a whole product, a fresh `reviewer` then gets only the pictures, the source and his words. A likeness is laid over photographs, and should match them as well as they match each other. Failed twice: change the method, not the strokes.
+5. **His choice** decides icons, names, styles and first looks. Put ten numbered pictures (or his number) in a folder, `node LOOK/choose.js <folder> --title "..." --question "..." --out page.html`, look at it, publish it as an artifact: he swipes, compares and copies one line, "3, with the colours of 7". Names: five in the chat, numbered, the plainest first, one line each; plain words, never Latin or invented ones. Meanwhile work on; then redraw the chosen one properly, everywhere it is used.
+6. **Done:** every view looked at, 390 and 1440 px (`--wide`), light and dark, empty, full and failing (`--steps`); no word crosses a line, a shadow or an edge; pictures newer than the last edit. Send him the picture in the chat.
 
-In about 150 words: the audience, the one job or feeling the piece must achieve, hard constraints from the ledger, and the named defaults to avoid for this medium. Name them specifically (for a screen: system fonts, purple gradients on white, pill buttons everywhere, "01/02/03" labels; for prose: stock openers, rule-of-three padding, a closing summary that restates the body). "Avoid a generic look" only swaps one default for another. `BRAIN recall "<medium> defaults to avoid"` returns any defaults learned so far.
+An auxiliary chat gets `proof.js` through `BRAIN chats open` (`.brain/look/` in the project). Its brief names the object, the loud drawing, what must stay, and says "Make visuals look better."
 
-## 2. Diverge
-
-In one call, write five sketches of about 40 words each, each built on a different starting constraint: a different reference world, a different structural rule, a different stance toward the audience. Vary the constraint, not the adjectives. Include at least two you judge unusual.
-
-## 3. Choose
-
-Score the sketches against the brief without favouring your first idea (for a blind pick, give the sketches and the brief to a fresh scout): fits the brief, avoids the named defaults, distinct from the obvious answer, feasible. Pick one, optionally grafting one named element from the runner-up, and expand only that one.
-
-## When taste decides, the owner chooses
-
-For icons, names, palettes and layouts he wants a numbered menu, usually five, each an image with a one-line description. Show them as images he can open on his phone, kept out of git history: a published page or preview deploy if the session offers one, otherwise one downscaled set on a separate branch, linked in chat. Apply his choice everywhere it is used.
-
-## Facts stay fixed
-
-The creative pass changes form, framing, structure and visual language. It never changes facts, numbers, dates, names or legal content; those come from the facts file and sources.
-
-## Tell the owner
-
-The numbered options, or the chosen direction in two lines and where to see it.
+The look never changes facts or numbers.

@@ -132,7 +132,9 @@ def ensure_stub(project: Path, title: str, made: list[str]) -> None:
 CHATS_README = ".brain/chats/README.md"
 MERGE_RULES = ".brain/.gitattributes"
 CHAT_HOOK = ".brain/hooks/chat.py"
-KIT_FILES = (CHATS_README, MERGE_RULES, CHAT_HOOK, ".claude/settings.json", *STUB_PLACES)
+# The tool that photographs a page as his phone shows it, for chats that build screens.
+LOOK_TOOLS = {f".brain/look/{name}": c.BRAIN_ROOT / "kits" / "look" / name for name in ("proof.js", "faults.js")}
+KIT_FILES = (CHATS_README, MERGE_RULES, CHAT_HOOK, *LOOK_TOOLS, ".claude/settings.json", *STUB_PLACES)
 
 
 def _with_block(text: str, block: str) -> str:
@@ -158,8 +160,9 @@ def refresh_kit(project: Path) -> list[str]:
     readme = project / CHATS_README
     if readme.is_file():
         _update(readme, _with_block(c.read_text(readme), c.read_text(TEMPLATE / CHATS_README)), changed, project)
-    if (project / CHAT_HOOK).is_file():
-        _update(project / CHAT_HOOK, c.read_text(TEMPLATE / CHAT_HOOK), changed, project)
+    for rel, source in {CHAT_HOOK: TEMPLATE / CHAT_HOOK, **LOOK_TOOLS}.items():
+        if (project / rel).is_file():
+            _update(project / rel, c.read_text(source), changed, project)
     if not (project / MERGE_RULES).exists():
         _update(project / MERGE_RULES, c.read_text(TEMPLATE / MERGE_RULES), changed, project)
     return changed
@@ -188,14 +191,15 @@ def update_texts(project: Path) -> str:
 
 def ensure_kit(project: Path) -> list[str]:
     """Everything auxiliary chats need, which see only the project: the block
-    in CLAUDE.md, the common brief, the merge rules and the small hook that
-    keeps what he types there. Returns the files made or changed."""
+    in CLAUDE.md, the common brief, the merge rules, the small hook that
+    keeps what he types there and the tool that photographs a page. Returns
+    the files made or changed."""
     from . import hooks
     project, made = Path(project), []
     title = c.load_manifest(project).get("project", {}).get("title") or project.name
     ensure_stub(project, title, made)
-    for rel in (CHATS_README, CHAT_HOOK):
-        _create(project / rel, c.read_text(TEMPLATE / rel), made, project)
+    for rel, source in {CHATS_README: TEMPLATE / CHATS_README, CHAT_HOOK: TEMPLATE / CHAT_HOOK, **LOOK_TOOLS}.items():
+        _create(project / rel, c.read_text(source), made, project)
     if hooks.install_project(project):
         made.append(".claude/settings.json (two hooks added, the rest kept)")
     return made + [f for f in refresh_kit(project) if f not in made]

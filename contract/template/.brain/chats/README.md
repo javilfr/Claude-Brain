@@ -32,7 +32,9 @@ Push only to your own branch: never to `main`, never forced, no pull request. No
 
 ## Pictures
 
-For anything he will look at: one picture per screenful at phone width, light and dark, in `.brain/chats/<you>/` as WebP or JPEG under 400 kB. Open each one yourself at full size first and repair what you would be ashamed of. Push them as soon as the main thing stands, say in your report which version you would choose, and go on with it.
+For anything he will look at: **make visuals look better** than the plain first version you would hand in. He rejects what looks generated (cream ground, one coloured word in a title, small spaced capitals, identical rounded cards, gradients, emoji as icons) and what is thin; he wants detail in every part that still reads calmly.
+
+`node .brain/look/proof.js <page or folder> --out .brain/chats/<you> --webp` photographs every screenful at phone width, light and dark, and lists the faults a machine can prove; `--steps` reaches other states, `--wide` adds the desktop, `--ref <picture>` sets the real thing beside it. It judges nothing. Open each picture yourself at full size and repair what you would be ashamed of. Push them as soon as the main thing stands, say in your report which version you would choose, and go on with it.
 
 ## Your report: `.brain/chats/<you>.report.md`
 
