@@ -56,11 +56,14 @@ class BootPins(Base):
 
     def test_a_question_about_the_state_is_answered_before_the_long_checks(self):
         p = self.project("asked")
+        def last(request):
+            with mock.patch.object(c, "BRAIN_ROOT", self.brain):
+                return run(detect.cmd_boot, request=request, name=None, project=str(p), restore=True, take=None)[1].splitlines()
         for asked in ("Where are we", "Status?", "Continue. Get everything in place first, and before you build anything tell me where we are: what's finished and what isn't",
                       "how are we doing", "How far are we?", "give me an update", "Whats left?", "ok como vamos", "Continue and tell me what's still open"):
-            self.assertIn(detect.WHERE, self.boot(p, asked)[1], asked)
-        for work in ("Continue", "Fix the status bar color", "Add a page that shows what is left in the fridge", "New project: an app to know how far I ran"):
-            self.assertNotIn(detect.WHERE, self.boot(p, work), work)
+            self.assertEqual(last(asked)[-1], detect.WHERE, asked)   # the last thing read before it acts
+        for work in ("Continue", "Fix the status bar color", "Add a page that shows what is left in the fridge", "New project: an app to know how far I ran", None):
+            self.assertNotIn(detect.WHERE, last(work), work)
 
     def test_the_ways_he_may_ask_where_things_stand(self):
         for asked in ("Where does the project stand?", "I want to know where the project stands", "Where did we leave off", "How is the app going?", "How's the project going?",

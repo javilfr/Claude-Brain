@@ -105,6 +105,15 @@ While this was being finished he worked on, in a main chat that had started the 
 - **Preparing a chat could wait for ever.** The command read a text handed to it until its end, and in a call with several commands that end never comes. It looks for three seconds now.
 - **One old setting made every chat of a round dearer**, and the main chat had no way to hear of it. The command that opens chats names it now, in the moment before they are paid for.
 
+### And a fifth look, at those
+
+One reader with nothing but the change and the task to break it found twelve weak spots; its proofs were played again on the repaired version, and each has a test now. The four that mattered:
+
+- **One faulty version on `main` would have stopped every open main chat for good:** its brain no longer started, so it could not fetch the repair either. The new version is tried first; when it does not start, the chat stays with the one it has, says so, and takes the next good one.
+- **What a chat said first won over what it said last.** After an update a chat writes its notes into a second file, and the older account of the same thing was the one that counted: "half done" stayed although the work was released. The last word counts now.
+- **A page of the brain's could be renewed in the middle of a git operation**, a revert with a conflict for example, and git then no longer knew that anything was under way. Nothing of the brain's commits into such a moment any more, nor under a check that runs.
+- **The picture tool took words for faults:** a lesson that explains "undefined" could not pass. It tells a broken value from a word that is meant.
+
 ## 7. The live trial
 
 An invented long project, played by real chats: "Continue" with eight wishes, auxiliary chats started all at once, one of them cut off and its machine lost, another one's branch refused by the server, a changed wish in the middle, the main chat's machine lost too, and a new chat with nothing but "Continue." Twenty things are then checked in a fresh copy of `main`, in a real browser. How it is counted was written down before the first run: `evals/fleet/PREREG.md`.

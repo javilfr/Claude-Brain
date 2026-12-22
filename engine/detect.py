@@ -236,8 +236,6 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
     if found and mode in ("bootstrap", "adopt"):  # a fresh clone of a near-empty main is not a new project
         mode = "continue"
     lines.insert(0, (0, f"brain: {root.name} · mode: {mode}" + (f" · {MODE_HELP[mode]}" if MODE_HELP.get(mode) else "")))
-    if request and asks_where(request):
-        lines.insert(1, (0, WHERE))
     models = c.read_json(root / "memory" / "models.json", {}) or {}
     age = c.days_since(models.get("verified_on", ""))
     if age > int(models.get("recheck_days", 90)):
@@ -261,10 +259,12 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
     return within(lines, BOOT_LIMIT)
 
 
-# In a trial on 22 December one chat that was asked this ran the whole suite first and another waited for an installation:
-# he got the answer, which the records held, after 16 and 17 minutes.
-WHERE = ("if he asks here where things stand, tell him that first, within a few minutes, from these lines and the records they name, and say what is unchecked. "
-         "What takes long (installing, the whole suite, a build, pictures) runs in the background meanwhile; he gets its result when it is there")
+# In the trials of 22 December most chats that were asked this had read all they needed after a minute or two and then ran the
+# whole suite, or waited for an installation: he got the answer after 12 to 17 minutes. "Get everything in place first" and
+# "in the background meanwhile" were both read as "then wait for it", so this says when the turn ends. Printed last.
+WHERE = ("if he asks where things stand, your next message to him is that answer: from these lines and the records they name, a few minutes from now at the latest, "
+         "with what is unchecked named as unchecked. \"Get everything in place\" is done by what was restored above. Hold the answer back for no install, suite, build or picture: "
+         "if one is needed, start it in the background, say in the answer that it runs, and end your turn there. Its end wakes you, and he gets the result then")
 _IT = r"(?:it|we|you|things|this|that|everything|(?:the|my|our) (?:\w+ ){0,3}?\w+)"
 _ASKS_WHERE = re.compile(  # at the start of a sentence or of a part of one: "a page that shows what is left" asks for a page
     r"(?:^|[.,:;!?¿¡\n(]\s*|\b(?:hey|hi|me|us|know|and|but|say|so|ok|okay|of|with|please|then|first|y|dime|saber|cu[eé]ntame|dame)\s+)(?:"
@@ -507,7 +507,7 @@ def cmd_boot(args) -> int:
     for l in boot_lines(args.request, named=args.name, project=proj, restored=restored):
         print(l)
     # Last: its commit is not his work, and before the lines it made a check that is green on this code look old.
-    for l in fallbacks + (kit_lines(args.name, proj) if restored is not None else []):
+    for l in fallbacks + (kit_lines(args.name, proj) if restored is not None else []) + ([WHERE] if args.request and asks_where(args.request) else []):
         print(l)
     return 0
 
