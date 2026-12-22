@@ -7,12 +7,13 @@
 //
 // {
 //   date: "23 December 2026",
-//   items: 20,
-//   arms: [                       // the older brain first
+//   items: 17,                   // the points that decide; three more are shown apart
+//   arms: [                       // the older brain first; scores on the deciding points
 //     { name: "Brain of 5 December",  scores: [12, 14, 13], cost: 7.1, minutes: 21 },
 //     { name: "Brain of 22 December", scores: [17, 18, 16], cost: 7.9, minutes: 24 },
 //   ],                            // cost and minutes: means for one trial
-//   difference: { mean: 4.0, low: 1.9, high: 6.1 },   // 90% interval
+//   difference: { mean: 4.0, low: 1.9, high: 6.1 },   // 90% interval, deciding points
+//   built_in: { of: 3, means: [1.0, 3.0] },           // "won by construction" in the report
 //   groups: [                     // mean points, in the order of `arms`
 //     { name: "Wishes that work", of: 9, means: [6.3, 8.0] },
 //   ],
