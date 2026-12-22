@@ -59,7 +59,7 @@ def main() -> int:
         from engine import ledger
         main_path = Path(transcript)
         subdir = main_path.parent / main_path.stem / "subagents"
-        subs = sorted(subdir.glob("*.jsonl")) if subdir.is_dir() else []
+        subs = sorted(subdir.rglob("agent-*.jsonl")) if subdir.is_dir() else []  # workflow agents are deeper
         project = c.resolve_project(None, BRAIN)
         if project is not None and not c.is_managed(project):
             project = None

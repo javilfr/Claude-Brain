@@ -1,6 +1,6 @@
 ---
 name: brain-research
-description: Research with sources; "Go deep:", "Investiga".
+description: 'Research with sources; "Go deep:", "Investiga".'
 ---
 
 # Research
@@ -13,15 +13,15 @@ The outcome is an answer the owner can act on, with a source for every factual c
 
 ## 2. Scope the question
 
-Write the question as one sentence, what a useful answer looks like (a recommendation, a number, a yes or no with conditions), and how current it must be. Set a timebox before searching (the boot line gives one; for "Go deep", about 30 minutes, stop at 60): research expands to fill the time it is given. At the stop, write the memo with what is known and list the open questions. For a size-0 question answer directly; use the full method only for "Go deep" or when the answer will drive a build.
+Write the question as one sentence, what a useful answer looks like (a recommendation, a number, a yes or no with conditions), and how current it must be. Choose a time limit before searching (for "Go deep" about 30 minutes, 60 at most): research expands to fill the time it is given. At the limit write the memo with what is known and list the open questions. For a size-0 question answer directly; use the full method only for "Go deep" or when the answer will drive a build.
 
 ## 3. Search
 
-Split broad questions into independent sub-questions. Give each to a researcher agent only when the sub-questions are independent and each needs many pages; otherwise search yourself, sending independent searches together. Each brief carries the question, today's date, the memo path and the return format; the researcher agent holds the method. When you search yourself: official sources first, library, service and price facts from a current source, and for law the article or ruling behind each claim.
+Split a broad question into independent ones. A question that needs many pages goes to a researcher agent, all of them at once; the brief carries the question, why he asks, today's date, the memo path and the return format. The rest you search yourself, independent searches together. Official sources first; library, service and price facts from a current source; for law the article or ruling behind each claim. A claim the answer hangs on needs a second source that does not copy the first, or it is marked as resting on one.
 
 ## 4. Synthesise
 
-Write `research/<topic>.md`: the answer in the first five lines with a confidence level, the supporting findings with sources, contrary evidence, unknowns, and what was searched. Check the memo against `method/dod/research-memo.md`.
+Write `research/<topic>.md`: the answer in the first five lines with a confidence level, the supporting findings with sources, contrary evidence, unknowns, and what was searched. Then try to prove your answer wrong for five minutes: search for the strongest case against it, and say what you found. Check the memo against `method/dod/research-memo.md`.
 
 ## 5. Keep it
 

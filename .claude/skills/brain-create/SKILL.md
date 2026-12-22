@@ -1,6 +1,6 @@
 ---
 name: brain-create
-description: Names, icons, palettes, layouts: numbered menu.
+description: 'Names, icons, palettes, layouts: numbered menu.'
 ---
 
 # Create

@@ -1,0 +1,48 @@
+---
+name: brain-chats
+description: 'Split long work over auxiliary chats: brief, open, follow, answer, merge.'
+---
+
+# One main chat, many auxiliary chats
+
+You are the main chat. The others have only the project's repository: its `CLAUDE.md`, the common brief `.brain/chats/README.md` and their own brief. They do not know this conversation, the brain or each other. `BRAIN chats` is the board; every command below prints what comes next.
+
+## Divide
+
+- One chat per part that is independent, can be checked by itself and is worth an hour or more. As many chats as there are such parts. A smaller part goes to an agent inside this chat, a small one you do yourself.
+- Every file has one owner. What several parts need (shared code, package files, navigation, the design system) you build and push before they open, or keep; they send you the exact lines they need.
+- Settle here what decides the structure and the look, before anyone builds on it. If he must choose, show pictures (`brain-create`) and open meanwhile the chats that do not depend on the choice.
+- Before a batch read the week's use (`method/models.md`, "How many at once"). When it cannot carry the plan, open what he is waiting for first and tell him the figure.
+
+## Brief and open
+
+1. `BRAIN chats new "<part>" --paths "<folder>, <folder>" --check "<command>" <<'EOT'` with the brief on standard input (without it you get a form to fill in; `--simple` for a small, fully specified part). Write it for a good colleague who has never seen the project:
+   - **Goal**: what he will be able to do, and why he wants it, with his own words where he said them.
+   - **Read first**: the few files that matter, by path. A chat that reads everything has no room left to work.
+   - **Decided**: each decision with its reason, so nobody reopens it. For anything visible: the direction, its one real object, what to avoid, which pictures you want to see first.
+   - **Yours to decide**: everything else. Say it, or they ask.
+   - **Done when**: things a command or a picture can show.
+2. `BRAIN chats open`: refuses unfinished briefs and shared files, pushes, and prints one line of exact fields per chat. Call `create_session` with each line as printed, all in one step.
+3. `BRAIN chats opened <name>=<session id> …`
+
+## While they work
+
+- Do your own part. When nothing is left, run `BRAIN chats wait` as a background command: it costs nothing, and ends as soon as a chat has news. Add one `send_later` of 50 minutes in case this container stops. No other polling.
+- News, then `BRAIN chats`:
+  - **question**: `BRAIN chats answer <name> --text "…"`. The answer goes into the brief, where a working chat looks after each push. It prints the one message to send when the chat has already stopped; a message to a working chat only waits.
+  - **pictures**: `BRAIN chats pictures <name>`, open every one at full size, compare it with the brief and with the other parts, answer.
+  - **silent** or **blocked**: `list_sessions` with `children: true` shows `needs_action`. A question waiting for a tap can only be answered on his phone: tell him which chat and which button, and take that part over if it is urgent.
+- What he says here that changes a part goes into that brief the same way, at once.
+- Before each report to him read the board, and name the chats that are blocked.
+
+## Merge
+
+`BRAIN chats merge` takes every finished chat, one after another: its own files only, its check on the merged code, undone when that is red, his words and its decisions and lessons collected. Then:
+
+1. Do what stands under "For the main chat".
+2. Look at the result yourself, as he will, beside the other parts: do two of them look or behave alike by accident? Repair small things here; send larger ones back with `answer`.
+3. When the round is in, one full check and one release: `BRAIN release --run-gates --push`.
+
+## End
+
+`BRAIN chats audit` fails while any branch holds work nobody has explained. Merge it, or `BRAIN chats close <branch> --why "…"`. A project is not finished, and no new round opens, while it fails.

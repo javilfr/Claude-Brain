@@ -38,27 +38,31 @@ SILENT_MINUTES = 45                           # a working chat that has pushed n
 HANDLED = ("merged", "dropped")
 BRIEF = """## Goal
 
-<one or two sentences: what exists when this is finished, and for whom>
+<one or two sentences: what he will be able to do when this is finished, and why>
 
 ## What he said
 
 <his words this job must satisfy, copied from .brain/REQUESTS.md>
 
+## Read first
+
+<the few files that matter, by path>
+
 ## Decided
 
-<every choice of taste and structure, with its reason; it is not reopened>
-
-## Where to look
-
-<files, lines, sources>
+<every choice of structure and taste, with its reason; it is not reopened>
 
 ## Must keep working
 
 <what may not get lost>
 
+## Yours to decide
+
+<everything else that needs no question>
+
 ## Done when
 
-<checks that can be run or seen, one per line; the pictures to bring back>
+<checks that can be run or seen, one per line; the pictures wanted back>
 """
 
 
@@ -610,15 +614,17 @@ def cmd_answer(args) -> int:
     if not text:
         print("no answer given: pass --text \"…\" or write it on standard input")
         return 1
-    ch.answered = c.now_iso()
+    moved, me = ch.main, br.current_branch(project)
+    ch.answered, ch.main = c.now_iso(), me
     body = _FRONT.sub("", c.read_text(project / ch.file), count=1).rstrip()
     write(project, ch, f"{body}\n\n## Answer of {said.miami()}\n\n{c.strip_secrets(text)}\n")
     problem = _commit(project, [FOLDER], f"docs(brain): answer to {ch.name}")
     if problem:
         print(problem)
         return 1
-    print(f"written into {ch.file} and pushed. A working chat finds it after its next push. If it has stopped, wake it with one "
-          f"`send_message` to {ch.session or 'its session'}: \"New answer at the end of your brief: `git fetch -q origin {ch.main} && "
+    when = ("A working chat finds it after its next push. If it has stopped, wake it with" if moved in ("", me) else
+            f"This chat still looks for answers on {moved}, the branch of the main chat before you: tell it now with")
+    print(f"written into {ch.file} and pushed. {when} one `send_message` to {ch.session or 'its session'}: \"New answer at the end of your brief: `git fetch -q origin {ch.main} && "
           f"git show FETCH_HEAD:{ch.file} | tail -60`. Carry it out, then end as before.\"")
     return 0
 

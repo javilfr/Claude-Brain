@@ -1,6 +1,6 @@
 ---
 name: writer
-description: Starts cold: use for long or voice-sensitive prose (reports, articles, guides, chapters, translations), not short replies. Works in parts, measures word counts, matches the requested language.
+description: 'Starts cold: use for long or voice-sensitive prose (reports, articles, guides, chapters, translations), not short replies. Works in parts, measures word counts, matches the requested language.'
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: opus
 effort: medium

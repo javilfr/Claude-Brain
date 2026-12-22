@@ -201,6 +201,19 @@ class Following(Base):
             ch[0].answered = "2100-01-01T00:00:00Z"
             self.assertEqual(chats.standing(ch[0]), "working")
 
+    def test_a_new_main_chat_on_another_branch_tells_the_running_chats_where_answers_are(self):
+        self.opened()
+        _, out = self.brain("answer", "menu", "--text", "Right hand first.")
+        self.assertIn("A working chat finds it after its next push", out)
+        sh(self.p, "git", "checkout", "-q", "-b", "claude/lead-two")
+        _, out = self.brain("answer", "menu", "--text", "Both hands.")
+        self.assertIn("still looks for answers on claude/lead,", out)
+        self.assertIn("git fetch -q origin claude/lead-two", out)
+        there = sh(self.origin, "git", "show", "claude/lead-two:.brain/chats/menu.md")
+        self.assertIn("main: claude/lead-two", there)
+        _, out = self.brain("answer", "menu", "--text", "And the left one.")
+        self.assertIn("A working chat finds it after its next push", out)
+
     def test_waiting_returns_on_news_once_and_never_for_nothing(self):
         d = self.child(self.opened())
         out = "\n".join(chats.wait(self.p, 0))
@@ -333,6 +346,19 @@ class NothingLeftBehind(Base):
         self.assertIn("nothing was deleted", out)
         self.assertEqual(self.brain("audit")[0], 0)
         self.assertIn("claude/forgotten", sh(self.origin, "git", "branch"))
+
+
+    def test_the_handover_names_what_the_next_main_chat_takes_over(self):
+        from engine import state
+        self.opened()
+        d = self.base / "stray"
+        sh(self.base, "git", "clone", "-q", str(self.origin), str(d))
+        sh(d, "git", "checkout", "-q", "-b", "claude/forgotten")
+        self.push(d, {"found.txt": "good work\n"}, "A finished thing nobody merged")
+        br.fetch(self.p)
+        said_ = "\n".join(state.open_elsewhere(self.p))
+        self.assertIn("Auxiliary chats: opened menu", said_)
+        self.assertIn("claude/forgotten (A finished thing nobody merged)", said_)
 
 
 class TheProjectsOwnHook(Base):

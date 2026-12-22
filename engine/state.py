@@ -459,6 +459,19 @@ def repo_cleanliness(path: Path) -> list[str]:
     return problems
 
 
+def open_elsewhere(project: Path) -> list[str]:
+    """What the next main chat takes over besides this branch: auxiliary chats
+    and branches with work that nobody merged or explained."""
+    from . import chats
+    crew = chats.summary(project)
+    stray = chats.unexplained(project, chats.load(project))
+    out = [f"Auxiliary {crew}"] if crew else []
+    if stray:
+        out.append("Branches with work nobody has merged or explained: " + "; ".join(f"{b['name']} ({c.clip(b['subject'], 50)})" for b in stray[:6])
+                   + (f" and {len(stray) - 6} more" if len(stray) > 6 else "") + " → `BRAIN chats audit`")
+    return out
+
+
 def handover(project: Path, brain_root: Path | None = None) -> tuple[list[str], str]:
     """Write .brain/HANDOVER.md and return (problems, text). The note is what a
     fresh chat needs; the problems are what must be fixed before leaving."""
@@ -475,6 +488,7 @@ def handover(project: Path, brain_root: Path | None = None) -> tuple[list[str], 
         f"- Blockers: {st.get('blockers') or 'none'}", f"- Branch with the work: {branch or 'unknown'}",
         f"- Requirements: {rq['done']}/{rq['total']} done, {rq['open']} open", f"- Waiting on the owner: {len(needs)} item(s)",
     ]
+    lines += [f"- {l}" for l in open_elsewhere(project)]
     if st.get("notes"):
         lines += ["", "## Half-finished work and where it lives", "", st["notes"]]
     text = "\n".join(lines) + "\n"
@@ -573,7 +587,7 @@ def cmd_resume(args) -> int:
     said.sync(project)
     for l in resume_lines(project):
         print(l)
-    print("Read again what you were working from (your brief or .brain/PLAN.md, and .brain/DECISIONS.md) before the next edit.")
+    print("Before the next edit read again what you were working from: your brief or .brain/PLAN.md, and the decisions it rests on.")
     return 0
 
 
@@ -599,7 +613,9 @@ def cmd_handover(args) -> int:
         for p in problems:
             print(" -", p)
         return 1
-    print("ready: both repositories are committed and pushed; .brain/HANDOVER.md is written")
+    print("ready: both repositories are committed and pushed; .brain/HANDOVER.md is written. This chat merges and releases nothing any more")
+    for l in open_elsewhere(project):
+        print("the next chat takes over: " + l)
     print("paste in a new chat with both repositories attached:  Continue")
     return 0
 

@@ -6,7 +6,10 @@
   a chat given only "Continue." saw an empty project and stopped.
 - A chat whose context was just compacted gets the position from disk
   (``state.resume_lines``): a summary drops limits he stated and what the
-  other chats are doing (audit, 22 Dec).
+  other chats are doing (audit, 22 Dec). Chats with two repositories load no
+  repository hooks; there CLAUDE.md asks for `brain resume`, and a chat did it
+  by itself. The header of a skill cannot do it: Claude Code 2.1.354 registers
+  SessionStart and PreCompact from there but never runs them (tried 22 Dec).
 
 It also leaves a per-session marker (``engine.hookstate``) so `brain boot`
 can say whether hooks run in this chat. It never blocks and always exits 0.

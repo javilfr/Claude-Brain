@@ -1,28 +1,28 @@
 ---
 name: brain-status
-description: Project status and cost; "Estado".
+description: 'Project status and cost; "Estado".'
 ---
 
 # Status
 
-The owner reads this on his phone. He wants to know what is done, what is next, whether anything waits on him, and what the work has cost, in under 15 lines and plain words.
+He reads this on his phone, standing somewhere. He wants to know what is done, what is next, whether anything waits for him, and what it cost: under 15 lines, plain words.
 
 ## Sources
 
-- `BRAIN status` regenerates `STATUS.md` from `.brain/STATE.md` (the only checkpoint) and prints the summary.
-- `BRAIN ledger` gives this session's token use and list-price cost, by model and helper, and the share of input read from cache. Project totals come from `STATUS.md`.
-- `BRAIN release --check-live` when `release.live_url` is set in `.brain/project.json`: it says whether the live address serves the latest release. It pushes nothing.
+- `BRAIN status` writes `STATUS.md` from the project's state and prints the summary; `BRAIN chats` is the board of the auxiliary chats.
+- `BRAIN release --check-live` when `.brain/project.json` has `release.live_url`: whether the live address serves the latest release. It pushes nothing.
 - `BRAIN req list` if he asks how complete the work is against his request.
-- `BRAIN budget` only if he asks about the brain's own size; `BRAIN ml report` only if he asks what the brain has learned about routing or cost. For "HR report" or a question about helpers and wages: `BRAIN hr report`.
+- `BRAIN ledger` for this chat's use and cost and what fills it; `BRAIN ledger --project <path>` for the whole project. The share of the week he has used: `method/models.md`, "How many at once".
+- Only when he asks about it: `BRAIN budget` (the brain's own size), `BRAIN ml report` (what it learned about models and cost), `BRAIN hr report` (helpers and wages).
 
-Do not read the plan, decisions or logs to answer; the scripts already summarise them. Do not restate the same fact twice.
+The scripts have read the plan, the decisions and the logs; you need not.
 
-## Judgment
+## What comes first
 
-Put anything wrong first: a red gate, a live address serving an old version, a second chat holding the lease, a stale model-facts file, an item waiting on him.
+Anything wrong: a red check, a live address with an old version, a chat that is blocked or silent, finished work that nobody merged, a second main chat, a scheduled job that failed its last runs, an item in `NEEDS_YOU.md` that is no longer true (repair that one yourself).
 
-Cost is list-price equivalent: on his subscription he is not billed these dollars, and the real limit is his plan's usage window. Say so once if he asks about money. Give two cost lines: this session (tokens, list-price dollars, cache share) and the project to date.
+Cost is at list prices. On his plan he does not pay these dollars; what he uses up is the week's allowance, so that share is the number that matters to him. Say so once.
 
-## Shape of the reply
+## Shape
 
-A phone-screen shape: one-sentence state, done since the last status, next, waiting on you (the `NEEDS_YOU.md` item numbers, or "nothing"), cost. No headers beyond what fits on a phone screen.
+One sentence on where it stands; done since the last status; next; waiting for you (what to tap, or "nothing"); use and cost. No headings, nothing twice, times in Miami time.

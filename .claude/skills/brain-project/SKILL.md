@@ -1,28 +1,43 @@
 ---
 name: brain-project
-description: Build or continue a project: features with checks, checkpoints.
+description: 'Build or continue a project: plan, features with checks, checkpoints, proof.'
+hooks:
+  UserPromptSubmit:
+    - hooks:
+        - type: command
+          command: 'for b in "$CLAUDE_PROJECT_DIR" "$CLAUDE_PROJECT_DIR"/*; do [ -f "$b/bin/brain" ] && [ -f "$b/.claude/hooks/save_request.py" ] && exec python3 "$b/.claude/hooks/save_request.py"; done; exit 0'
+          timeout: 30
+  Stop:
+    - hooks:
+        - type: command
+          command: 'for b in "$CLAUDE_PROJECT_DIR" "$CLAUDE_PROJECT_DIR"/*; do [ -f "$b/bin/brain" ] && [ -f "$b/.claude/hooks/session_end.py" ] && exec python3 "$b/.claude/hooks/session_end.py"; done; exit 0'
+          timeout: 60
 ---
 
-# Long-project memory (Build and Continue)
+# Build or continue a project
 
-A chat can end at any moment and the next one sees only files. Everything about the project, `.brain/` included, lives in the project's repository (the folder `BRAIN boot` names beside the brain), never in the brain's.
+A chat can end at any call and the next one sees only files. Everything about the project, `.brain/` included, lives in the project's repository (the folder `BRAIN boot` names beside the brain), never in the brain's.
 
-**Start.** `BRAIN boot "<request>"` (Continue: `--restore`). If it says `bootstrap` (a new, empty repository), run `BRAIN init <folder> --title "<title>"`; if it says `adopt` (existing code, no `.brain/`), run `BRAIN adopt <folder>`: it only adds files and never edits the owner's. Both create `project.json`, `DECISIONS.md`, `PROGRESS.md` and `NEEDS_YOU.md`.
+**Start.** `BRAIN boot "<request>"` (Continue: `--restore`). If it says `bootstrap` (a new, empty repository), run `BRAIN init <folder> --title "<title>"`; if it says `adopt` (existing code, no `.brain/`), run `BRAIN adopt <folder>`: it adds files and edits none of the owner's.
 
-In the project's `.brain/`:
+**What is kept**, in the project's `.brain/`:
 
 - `features.json`: every requirement of the request as `{"id", "description", "check", "passes"}`, all false at first. Set `passes` true only right after its check ran and passed in this chat; never reword a feature to make it pass.
-- `PROGRESS.md`: one dated line per finished step; at the end of each chat, where things stand and what is next.
-- `DEAD_ENDS.md`: what failed and why.
+- `PLAN.md`, before any large build: one page he can read. The parts in order, who builds each (you, an agent, an auxiliary chat), what he can open first and when.
+- `DECISIONS.md`: each choice with its reason, one line. Earlier choices bind this chat. Once it is long, search it for the part you work on.
+- `PROGRESS.md`: one dated line per finished step; at the end of each chat, where things stand and what is next. `DEAD_ENDS.md`: what failed and why.
+- `BRAIN lesson "When …, do …, because …"` after a correction, a cause that took long to find, or lost work.
 
-On Continue, `BRAIN boot --restore` has already merged the earlier work and named the next failing feature, the last check and the kept check scripts: do not re-derive them; read `.brain/DECISIONS.md` (earlier choices bind this chat) and the files the feature touches, in one call.
+`REQUESTS.md` (his words) and `STATE.md` are written for you. On Continue, boot has already merged the earlier work and named the next failing feature, the last check and the kept check scripts: do not derive them again; read what it names and the files the feature touches, in one call.
 
-End every call that writes project files with `&& BRAIN save`: a chat can be cut at any call, hooks or not. Per feature: implement, run its check once with `BRAIN check <id> -- <command>` (records the result and sets `passes`), commit, `BRAIN checkpoint --push` (it also saves unfinished work to a side branch). Deployable work ends merged in `main` with `BRAIN release --run-gates --push`, which pushes only on a green gate and never forces. Never skip or disable a test to get green. Before the last message: update `PROGRESS.md`, then `BRAIN close --push` (it commits and pushes its records).
+**Order.** Something he can open comes first, early in a long job; then the rest. A question for him never stops the parts it does not touch.
 
-**One-chat build (size 2).** Check each feature as you go, but run `BRAIN checkpoint --push` only every two or three features, not after each one. Write independent files in one call each.
+**Per feature**: implement, run its check once with `BRAIN check <id> -- <command>` (records the result and sets `passes`), commit, `BRAIN checkpoint --push` (it also saves unfinished work to a side branch). In a one-chat build (size 2) checkpoint every two or three features. End every call that writes project files with `&& BRAIN save`. Write independent files in one call each; put a step's writes, check and commit in one call where they fit.
 
-**Visual work** (game, web page, phone screen): done needs a short Playwright script (installed: `require('playwright')`, `chromium.launch()`) that loads the page at 390 px wide, checks it is not blank and has no sideways scroll, and drives the main interaction and sees the state change. One script covers every visual feature and runs once at the end, plus once after a fix; keep it as a gate.
+**Checks run once.** The whole suite once at the end (`BRAIN check smoke -- <command>`), not after every step, and not at the start when boot says it passed on this code. A risky or hard-to-repeat change gets as many as it needs. What takes minutes runs in the background with a time limit while you go on; read the end of its log, and never wait in a `sleep` loop. Never skip or loosen a test to get green.
 
-**Checks run once.** The whole suite once at the end (`BRAIN check smoke -- <command>`), not after every step, and not at the start when boot says it passed on this code. No deliberate-break runs unless asked. Put a step's writes, check and commit in one call where they fit.
+**What he will look at.** Load `brain-create` before the first CSS or drawing. A script proves that it works; only looking proves that it is good. The script (Playwright is installed: `require('playwright')`, `chromium.launch()`) loads the page at 390 px wide, checks that it is not blank and has no sideways scroll, and drives the main interaction and sees the state change: one script for every visual feature, once at the end and once after a fix, kept as a gate.
 
-**Fresh review** only for a requirement no scripted check covers (wording, layout taste, a document): give the reviewer agent that requirement and the changed files; ask whether it is met. Scripted checks that map one to one to requirements are the review.
+**Fresh eyes.** His projects were green when he found the faults: tests share the blind spots of whoever wrote the code. So for large work, for anything whose wrong answer would cost him something, and for what he will judge by eye, give the finished thing once to the reviewer agent, with the requirements and the files or pictures and without your reasoning. Repair what it proves, look again at what changed. A small change whose check covers the requirement needs no review.
+
+**Finish.** Deployable work ends merged in `main` with `BRAIN release --run-gates --push`, which pushes only on a green gate and never forces. Then `PROGRESS.md`, and `BRAIN close --push` before the last message.

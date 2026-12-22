@@ -1,26 +1,27 @@
 ---
 name: brain-handover
-description: Save and hand over to a new chat.
+description: Save and hand over to a new chat; "stop after this".
 ---
 
 # Hand over
 
-The owner changes chats often, usually because context is running out, and the most repeated complaint in his history is losing the thread when that happens. Offer a handover yourself when the session is long and quality may start to drop, rather than waiting to be asked.
+His long projects keep one main chat for days, and a compaction is cheaper than a new chat as long as the state is in files. So do not hand over because the conversation is long: save, let it compact, `BRAIN resume`, go on. Hand over when he asks, when he wants another model, or when this chat is stuck or slow. When he asks for "the prompt", he gets the line at once; the saving follows.
 
-## Goal
+## Before the last message
 
-Nothing still running; the state checkpointed; the session closed; both repositories committed and pushed on their working branches; `BRAIN handover` reporting ready.
+Finish the current item if it is close; otherwise leave it resumable. Nothing may still be writing when the chat ends: wait for or stop each agent and background command. Auxiliary chats go on: they report to the project's branches, and the next main chat finds them there.
 
-If the current item is close to finished, finish it; otherwise stop starting new work and leave it resumable. Wait for or stop every helper and background command, because nothing may still be writing when the chat ends. Commit the work itself on the project's working branch; unfinished work is pushed as a branch, never kept only in a temporary folder.
+1. Commit the work on the project's branch; unfinished work too, never only in a temporary folder.
+2. `BRAIN checkpoint --item <current item> --next "<first step>" --note "<what is half finished and where it lives>" --push`. What he asked for and nobody has begun goes into the note.
+3. `BRAIN close --push`: records of this session, committed and pushed.
+4. `BRAIN handover`: checks both repositories, names what is open (auxiliary chats, branches without an explanation, things that wait for him), gives up this chat's right to merge, and prints the line to paste. Repair what it reports and run it again.
 
-Order matters here:
+From then on this chat does not merge or release. If he writes here again, answer him, and say in one sentence that the other chat now leads.
 
-1. `BRAIN checkpoint --item <current id> --note "<what is half finished and where it lives>" --push`.
-2. `BRAIN close --push`: it commits and pushes the records it wrote, in the brain and the project (brain-learn says where they go next).
-3. `BRAIN handover`. It writes `.brain/HANDOVER.md` and `STATUS.md`, commits and pushes the project's bookkeeping files itself, then checks both repositories and prints the line to paste. Fix what it reports and run it again; a repeat run passes once both are clean.
+## Taking over
 
-Ledger lines it counts as open go in the note, never into a claim of done.
+`BRAIN boot --restore "<his line>"`, then `BRAIN chats`: who is done, who asks, who waits for a tap. If boot says another main chat was active within the hour, ask it nothing and merge nothing until he has said which one leads; everything else can go on.
 
-## Tell the owner
+## Tell him
 
-Three lines at most: what is done, what the next chat will do first, and the line to paste, in a box he can copy. If anything could not be pushed, say so first.
+Three lines at most: what is done, what the next chat does first, and the line to paste, in a box he can copy. If anything could not be pushed, that comes first.
