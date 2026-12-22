@@ -5,3 +5,6 @@
 MODULES = ["detect", "contract", "state", "req", "gate", "budget", "items", "recall", "route",
            "schedule", "repomap", "ledger", "learn", "guard", "mlearn", "radar", "evals", "hr", "timebox", "jobs", "hooks", "lint", "doctor", "orient", "branches",
            "chats", "lessons", "rules", "week"]
+# The rest that commands use. All of it is loaded at the start: a command may run
+# for an hour, and `fresh` may put a newer version on the disk meanwhile.
+PARTS = ["land", "hookstate", "outcomes"]

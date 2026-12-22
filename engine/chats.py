@@ -404,6 +404,9 @@ def session_fields(project: Path, ch: Chat) -> dict:
 
 def _commit(project: Path, paths: list[str], message: str, push: bool = True) -> str:
     """Commit these files and push the main chat's branch; "" or the problem."""
+    half = br.under_way(project)
+    if half:
+        return f"not committed: {half} is half done here; finish it or end it, `git status` says how, then give this command again"
     br.run(project, "add", "--", *paths)
     if br.run(project, "diff", "--cached", "--quiet", "--", *paths).returncode:
         r = br.run(project, "commit", "-q", "--no-verify", "-m", message, "--", *paths, env=br.identity_env(project))

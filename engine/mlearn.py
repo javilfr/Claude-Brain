@@ -945,8 +945,8 @@ def fold(state: dict, records: list[dict], cfg: dict) -> dict:
         if not isinstance(r, dict) or r.get("kind") not in KIND_ORDER:
             continue
         rid = _rid(r)
-        if rid not in seen and rid not in todo:
-            todo[rid] = r
+        if rid not in seen and (rid not in todo or str(r.get("at", "")) > str(todo[rid].get("at", ""))):
+            todo[rid] = r  # said twice: the later account counts
     for rid, r in sorted(todo.items(), key=lambda kv: (str(kv[1].get("at", "")), KIND_ORDER[kv[1]["kind"]], kv[0])):
         _fold_one(st, cfg, rid, r)
         st["seen"].append(rid)

@@ -212,32 +212,52 @@ def consumed_inbox(root: Path) -> set[str]:
     return {f for row in manifest_rows(root) for f in row.get("inbox_files", [])}
 
 
+def _by_age(path: Path) -> tuple:
+    """Oldest first: the day a file was begun, then its number (`-n2` comes
+    after the file without one, which plain sorting puts last)."""
+    m = re.match(r"(.*?)(?:-n(\d+))?$", Path(path).stem)
+    return m[1][:10], m[1], int(m[2] or 1)
+
+
 def _session_files(root: Path, sid: str) -> list[Path]:
-    inbox = Path(root) / c.INBOX_DIR
-    s = safe_session(sid)
-    return sorted(set(inbox.glob(f"*-{s}.jsonl")) | set(inbox.glob(f"*-{s}-n*.jsonl")))
+    """One session's inbox files, oldest first (the radar keeps its own)."""
+    name = re.compile(rf"\d{{4}}-\d\d-\d\d-{re.escape(safe_session(sid))}(-n\d+)?")
+    return sorted((p for p in (Path(root) / c.INBOX_DIR).glob("*.jsonl") if name.fullmatch(p.stem)), key=_by_age)
+
+
+def newest(records: list[dict]) -> list[dict]:
+    """One record per id, the one written last. A chat that took in a newer
+    brain goes on in another file, and what it says there about the same thing
+    replaces what stands in the file before."""
+    best: dict[str, dict] = {}
+    for r in records:
+        i = with_id(r)["id"]
+        if i not in best or str(r.get("at", "")) >= str(best[i].get("at", "")):
+            best[i] = r
+    return list(best.values())
+
+
+def open_file(root: Path, files: list[Path], base: str) -> Path:
+    """The one of ``files`` (oldest first) that may still be written, or the
+    next name after them. A file that was consolidated is never rewritten, so
+    CI sees inbox additions only; one that came back from ``main`` (``fresh``)
+    stays as it is there, or this chat would leave a side branch."""
+    root = Path(root)
+    done = consumed_inbox(root) | (set(br._names(br.out(root, "ls-files", "-z", "--", f"{c.INBOX_DIR}/"))) if files and (root / ".git").exists() else set())
+    still = [f for f in files if f.relative_to(root).as_posix() not in done]
+    return still[-1] if still else root / c.INBOX_DIR / (f"{base}-n{len(files) + 1}.jsonl" if files else f"{base}.jsonl")
 
 
 def _writable_session_file(root: Path, sid: str) -> Path:
-    """The session's inbox file that is only here yet, or a new one. A file
-    that was consolidated is never rewritten, so CI sees inbox additions only;
-    one that came back from ``main`` (``fresh``) stays as it is there."""
-    files = _session_files(root, sid)
-    done = consumed_inbox(root) | (set(br._names(br.out(root, "ls-files", "-z", "--", f"{c.INBOX_DIR}/"))) if files and (Path(root) / ".git").exists() else set())
-    for f in files:
-        if f.relative_to(root).as_posix() not in done:
-            return f
-    base = f"{c.today()}-{safe_session(sid)}"
-    name = f"{base}.jsonl" if not files else f"{base}-n{len(files) + 1}.jsonl"
-    return Path(root) / c.INBOX_DIR / name
+    return open_file(root, _session_files(root, sid), f"{c.today()}-{safe_session(sid)}")
 
 
 def pending_session_records(root: Path, sid: str) -> list[dict]:
     """This session's records that have not been consolidated yet."""
     root = Path(root)
     consumed = consumed_inbox(root)
-    return [r for f in _session_files(root, sid) if f.relative_to(root).as_posix() not in consumed
-            for r in c.read_jsonl(f) if r.get("session") == sid]
+    return newest([r for f in _session_files(root, sid) if f.relative_to(root).as_posix() not in consumed
+                   for r in c.read_jsonl(f) if r.get("session") == sid])
 
 
 def replace_session_records(root: Path, sid: str, records: list[dict], kinds: tuple[str, ...]) -> Path:
@@ -255,7 +275,7 @@ def replace_session_records(root: Path, sid: str, records: list[dict], kinds: tu
 def pending_inbox(root: Path) -> list[Path]:
     root = Path(root)
     consumed = consumed_inbox(root)
-    return [p for p in sorted((root / c.INBOX_DIR).glob("*.jsonl")) if p.relative_to(root).as_posix() not in consumed]
+    return [p for p in sorted((root / c.INBOX_DIR).glob("*.jsonl"), key=_by_age) if p.relative_to(root).as_posix() not in consumed]
 
 
 def inbox_unreadable(root: Path) -> tuple[int, int]:
@@ -1230,6 +1250,7 @@ def build_consolidation(brain_root: Path | None = None, projects: list[str] = ()
             rejected.append(f"{f.name}:{n}: {problem}")
             continue
         fold.append(rec)
+    fold = newest(fold)
     outcomes = [r for r in fold if r["kind"] == "outcome"]
     if fold:
         op = {"op": "ML_FOLD", "records": fold}

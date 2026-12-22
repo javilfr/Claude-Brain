@@ -469,8 +469,11 @@ def _write_leads(root: Path, items: list[dict], when: dt.datetime) -> None:
     # One file per session: two sessions on one day each write their own, so
     # their branches merge without a conflict (red team 2026-11-11, finding 1).
     sid = re.sub(r"[^A-Za-z0-9_-]", "_", c.session_id())[:40]
-    path = root / "learning" / "inbox" / f"{when.strftime('%Y-%m-%d')}-radar-{sid}.jsonl"
-    have = {r.get("id") for r in c.read_jsonl(path)}
+    from . import learn
+    base = f"{when.strftime('%Y-%m-%d')}-radar-{sid}"
+    today = sorted((p for p in (root / c.INBOX_DIR).glob(f"{base}*.jsonl") if re.fullmatch(re.escape(base) + r"(-n\d+)?", p.stem)), key=learn._by_age)
+    path = learn.open_file(root, today, base)
+    have = {r.get("id") for f in today for r in c.read_jsonl(f)}
     at = when.strftime("%Y-%m-%dT%H:%M:%SZ")
     for it in items:
         if it["id"] in have:

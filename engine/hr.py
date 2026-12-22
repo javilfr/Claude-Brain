@@ -815,12 +815,10 @@ def settle(contract_path: Path, brain_root: Path | None = None, project: Path | 
                "band_minutes": contract.get("band_minutes"), "time_stop": contract.get("time_stop"),
                "actual_minutes": contract.get("actual_minutes"),
                "eval": bool(contract.get("eval"))}
-        from .learn import for_public
-        rec = for_public(rec)[0]
-        inbox = root / "learning" / "inbox" / f"{c.today()}-{c.session_id()}.jsonl"
-        have = {r.get("id") for r in c.read_jsonl(inbox)}
-        if rec["id"] not in have:  # settling twice records once
-            c.append_jsonl(inbox, rec)
+        from . import learn
+        rec, sid = learn.for_public(rec)[0], c.session_id()
+        if rec["id"] not in {r.get("id") for f in learn._session_files(root, sid) for r in c.read_jsonl(f)}:  # settling twice records once
+            c.append_jsonl(learn._writable_session_file(root, sid), rec)
     return contract
 
 

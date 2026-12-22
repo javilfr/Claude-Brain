@@ -727,16 +727,33 @@ MERGE = "a merge"
 MERGING = "a merge is being checked in this folder, and this would put it on the server before its check has passed"
 
 
-def running(project: Path) -> str:
-    """What works in this folder at the moment ("a release", "a merge"), or ""."""
-    path = _git_file(project, "brain-release.lock")
-    if not path.exists():
-        return ""
+CHECK_LOCK = "brain-check.lock"
+
+
+@contextlib.contextmanager
+def checking(project: Path):
+    """While a recorded check runs, nothing of the brain's rewrites the files
+    it looks at. Several checks may run at once, also beside a release."""
+    path = _git_file(project, CHECK_LOCK)
+    if not path.parent.is_dir():  # no git repository
+        yield
+        return
     with open(path, "a+", encoding="utf-8") as f:
-        try:
-            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except OSError:
-            return str((c.read_json(path, {}) or {}).get("what") or "a release")
+        fcntl.flock(f, fcntl.LOCK_SH)
+        yield
+
+
+def running(project: Path) -> str:
+    """What works in this folder at the moment ("a release", "a merge", "a check"), or ""."""
+    for name in ("brain-release.lock", CHECK_LOCK):
+        path = _git_file(project, name)
+        if not path.exists():
+            continue
+        with open(path, "a+", encoding="utf-8") as f:
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError:
+                return "a check" if name == CHECK_LOCK else str((c.read_json(path, {}) or {}).get("what") or "a release")
     return ""
 
 

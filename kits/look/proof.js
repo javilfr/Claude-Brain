@@ -157,7 +157,7 @@ const TITLES = {
   contrast: 'too little contrast',
   small: 'text under 11 px',
   tap: 'tap target under 40 px',
-  value: 'a value that went wrong',
+  value: 'a value that went wrong (unless the page is about code or maths)',
   image: 'image missing',
   request: 'file that did not load',
   font: 'font replaced',
@@ -607,7 +607,7 @@ async function main() {
     }
     if (unfinished.size)
       notes.add(
-        `reads as unfinished: ${[...unfinished].slice(0, 8).join(', ')}${unfinished.size > 8 ? ` and ${unfinished.size - 8} more` : ''}. Leave such a part out until it has content; only where he fills the app in himself is an empty state right`,
+        `reads as unfinished: ${[...unfinished].slice(0, 8).join(', ')}${unfinished.size > 8 ? ` and ${unfinished.size - 8} more` : ''}. Look at each: such a part is left out until it has content, unless it is a fact of its own (“artist unknown”) or he fills the app in himself`,
       );
     if (dots.length) notes.add(`text ends in an ellipsis in ${dots.join(', ')}: is what is missing worth more room?`);
     if (crossed.size) {

@@ -91,6 +91,21 @@ def current_branch(project: Path) -> str:
     return out(project, "symbolic-ref", "--short", "--quiet", "HEAD")
 
 
+HALF_DONE = {"MERGE_HEAD": "a merge", "CHERRY_PICK_HEAD": "a cherry-pick", "REVERT_HEAD": "a revert", "rebase-merge": "a rebase",
+             "rebase-apply": "a rebase or a patch series", "sequencer": "a series of cherry-picks or reverts", "SQUASH_MSG": "a squashed merge"}
+
+
+def under_way(project: Path) -> str:
+    """The git operation that stands half done in this folder, or "". A commit
+    of the brain in between would end it: after a revert with a conflict, git
+    then knows of nothing to go on with or to take back."""
+    folder = Path(out(project, "rev-parse", "--absolute-git-dir") or "/nowhere")
+    what = next((words for name, words in HALF_DONE.items() if (folder / name).exists()), "")
+    if what == HALF_DONE["SQUASH_MSG"] and run(project, "diff", "--cached", "--quiet").returncode == 0:
+        return ""  # nothing is staged any more: only its old message is left
+    return what
+
+
 def fetch(project: Path, timeout: float = 120) -> str:
     """Bring every branch of the remote up to date; "" or one line saying why not.
 

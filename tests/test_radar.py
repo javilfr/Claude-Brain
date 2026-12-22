@@ -5,6 +5,7 @@ import datetime as dt
 import io
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -370,6 +371,14 @@ class Limits(RadarCase):
         self.assertTrue(all("_score" not in r for r in leads))
         again = self.go(f, max_lines=2)
         self.assertEqual((again["new"], len(self.inbox())), ([], 7))
+        first = next((self.root / "learning/inbox").glob("*-radar-*.jsonl"))
+        was = first.read_text(encoding="utf-8")
+        for words in (("init", "-q"), ("add", "-f", "learning/inbox")):  # it is on main now: never written again
+            subprocess.run(["git", "-C", str(self.root), *words], check=True)
+        f.override[url_of("llms")] = self.llms_with(11)
+        self.go(f, max_lines=2)
+        self.assertEqual((first.read_text(encoding="utf-8"), len(self.inbox()), len({r["id"] for r in self.inbox()})), (was, 9, 9))
+        self.assertTrue(first.with_name(first.stem + "-n2.jsonl").is_file())
 
     def test_state_seen_list_is_bounded(self):
         write_config(self.root, only=["hn"], overrides={"hn": {"seen_cap": 5, "min_points": 0}})

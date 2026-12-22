@@ -198,11 +198,24 @@ class Look(unittest.TestCase):
         rows = "<h1>The shelf</h1><p>No photographs yet</p><p><b>Weight</b> <i>not recorded</i></p><p>0 visits</p><p>—</p><p>To be confirmed</p>"
         said = self.proof("unfinished", page(rows))[0].stdout
         self.assertIn("No fault a machine can prove", said, "an app he fills in himself may be empty: the eye decides")
-        self.assertRegex(said, r"Note: reads as unfinished: “No photographs yet”, “not recorded”, “0 visits”, “—”, “To be confirmed”\. Leave such a part out until it has content")
+        self.assertRegex(said, r"Note: reads as unfinished: “No photographs yet”, “not recorded”, “0 visits”, “—”, “To be confirmed”\. Look at each: such a part is left out until it has content, unless it is a fact of its own")
         rows = "<h1>The shelf</h1><p>Not known for its cooking, but for its view</p>"  # one that means something else: named, never a fault
         self.assertIn("No fault a machine can prove", self.proof("unfinished", page(rows))[0].stdout)
-        fine = "<h1>The shelf</h1><p>206 g, example</p><p>10 visits</p><p>Low water — high water</p><p>Yet another null hypothesis, noted in 2024</p><p>A banana from NaNo Island</p>"
+        fine = "<h1>The shelf</h1><p>206 g, example</p><p>10 visits</p><p>Low water — high water</p><p>Yet another null hypothesis, noted in 2024</p><p>A banana from NaNo Island</p>" \
+               "<p>Tomb of the Unknown Soldier</p><p>No places like home</p><button style='width:48px;height:48px'>-</button>"
         self.assertNotIn("reads as unfinished", self.proof("unfinished", page(fine))[0].stdout)
+
+    def test_a_broken_value_is_told_from_a_word_that_is_meant(self):
+        meant = "<h1>Lessons</h1><p>The slope of a vertical line is undefined.</p><p>In C this is undefined behaviour.</p><p>La división entre cero no está definida (undefined) en esta lección</p>" \
+                "<p>An object prints as [object Object]</p><p>The null hypothesis has 3 undefined terms</p><p><code>NaN</code></p><pre>typeof x === \"undefined\"</pre>"
+        said = self.proof("meant", page(meant))[0].stdout
+        self.assertIn("No fault a machine can prove", said)
+        self.assertIn("may be a value that went wrong: “The slope of a vertical line is u…” p", said)
+        for words, named in (("<p>NaNkm</p>", "“NaNkm” p"), ("<p>null m</p>", "“null m” p"), ("<p>€ NaN</p>", "“€ NaN” p"), ("<p>Total: undefined</p>", "“Total: undefined” p"),
+                             ("<p>undefined · 1951</p>", "“undefined · 1951” p"), ("<label>Weight <input value='NaN' style='height:48px'></label>", "“NaN” in input"),
+                             ("<img alt='undefined' width='60' height='60' src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E'>", "“undefined” in img")):
+            said = self.proof("broken", page("<h1>The shelf</h1>" + words))[0].stdout
+            self.assertRegex(said, r"a value that went wrong[^\n]*\n?[^\n]*" + re.escape(named), words)
 
     def test_a_line_through_a_word_is_named_for_the_eye(self):
         words = '<text x="20" y="60" font-size="22" fill="#222">Low water</text><text x="20" y="160" font-size="22" fill="#222">High water</text>'

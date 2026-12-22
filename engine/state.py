@@ -178,6 +178,9 @@ def commit_records(project: Path, message: str = "chore(brain): checkpoint") -> 
     books = [f for _, f in br.changed(project) if is_record(f)]
     if not books:
         return False, ""
+    half = br.under_way(project)
+    if half:
+        return False, f"{half} is half done here; finish it or end it, `git status` says how"
     spec = "\n".join(f":(literal){f}" for f in dict.fromkeys(books)) + "\n"
     added = br.run(project, "add", "-A", "--pathspec-from-file=-", text_in=spec)
     # No commit hooks: a hook that runs the project's whole suite has nothing to test here.

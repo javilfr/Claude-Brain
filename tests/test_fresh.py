@@ -69,11 +69,24 @@ class Fresh(unittest.TestCase):
         self.assertNotIn("Traceback", r.stderr)
         return r.stdout
 
+    def python(self, code: str, *args) -> str:
+        """A few lines run inside this chat's copy of the brain."""
+        r = subprocess.run([sys.executable, "-c", "import json, sys; sys.path.insert(0, sys.argv[1]); from engine import common as c, land, learn, ledger\n" + code,
+                            str(self.brain), *args], cwd=self.ws / "home", capture_output=True, text=True, env=self.env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return r.stdout.strip()
+
+    def close(self, **said) -> dict:
+        """The cost record that `brain close` and the end of a turn write, as the next one finds it."""
+        return json.loads(self.python("ledger.capture(c.BRAIN_ROOT, 'days', None, None, None, **json.loads(sys.argv[2]))\n"
+                                      "print(json.dumps([r for r in learn.pending_session_records(c.BRAIN_ROOT, 'days') if r['kind'] == 'ledger']))", json.dumps(said)))
+
     def records(self, lesson: str) -> None:
         """What a lesson noted in this chat leaves in its inbox file."""
-        code = ("import json, sys; sys.path.insert(0, sys.argv[1]); from engine import common as c, learn; "
-                "c.append_jsonl(learn._writable_session_file(c.BRAIN_ROOT, 'days'), learn.with_id(json.loads(sys.argv[2])))")
-        subprocess.run([sys.executable, "-c", code, str(self.brain), json.dumps(note(lesson))], check=True, env=self.env)
+        self.python("c.append_jsonl(learn._writable_session_file(c.BRAIN_ROOT, 'days'), learn.with_id(json.loads(sys.argv[2])))", json.dumps(note(lesson)))
+
+    def inbox(self) -> dict[str, str]:
+        return {p.name: p.read_text(encoding="utf-8") for p in (self.brain / "learning/inbox").glob("*.jsonl")}
 
     def on_main(self, change, message="better") -> str:
         """Another chat changes the brain and releases it."""
@@ -174,14 +187,85 @@ class Fresh(unittest.TestCase):
         self.assertNotIn("not pushed", self.brain_cmd("handover"), "the commits of main are nobody's unsaved work")
 
     def test_a_file_in_the_way_and_no_network_stop_nothing(self):
-        self.on_main(lambda b: (b / "engine/note.txt").write_text("theirs"))
-        (self.brain / "engine/note.txt").write_text("mine")
+        self.records("Pin library versions in the lockfile before a long build")
+        before, had = self.stands_on(), self.inbox()
+        self.on_main(lambda b: (b / "SOMETHING.txt").write_text("theirs"))
+        (self.brain / "SOMETHING.txt").write_text("mine")
         said = self.brain_cmd("resume")
-        self.assertIn("this copy of the brain stays at its version", said)
+        self.assertRegex(said, r"^note: this copy of the brain stays at its version of .+ ago: .*SOMETHING\.txt")
         self.assertIn("shells on claude/lead", said)
-        self.assertEqual((self.brain / "engine/note.txt").read_text(), "mine")
+        self.assertEqual((self.brain / "SOMETHING.txt").read_text(), "mine")
+        self.assertEqual((self.stands_on(), self.inbox()), (before, had), "what the chat recorded is still here too")
         self.remote.rename(self.ws / "gone.git")
         self.assertIn("shells on claude/lead", self.brain_cmd("resume"))
+
+    def test_a_new_part_of_the_brain_that_somebody_writes_here_counts_as_their_work(self):
+        self.on_main(self.better)
+        before = self.stands_on()
+        (self.brain / "engine/newthing.py").write_text("# hours of work\n")
+        self.assertIn("it has changes of its own (engine/newthing.py)", self.brain_cmd("resume"))
+        self.assertEqual(self.stands_on(), before)
+
+    def test_a_version_that_does_not_start_is_left_again_and_its_repair_is_taken(self):
+        """One faulty push to the brain's ``main`` would have ended every open main chat for good."""
+        self.records("Pin library versions in the lockfile before a long build")
+        before, had = self.stands_on(), self.inbox()
+        good = {n: (ROOT / n).read_text(encoding="utf-8") for n in ("engine/common.py", "engine/week.py", "bin/brain")}
+        for name, broken in (("engine/common.py", "def broken(:\n"), ("engine/week.py", "import a_module_nobody_has\n"), ("bin/brain", "raise SystemExit('no')\n")):
+            self.on_main(lambda b: [(b / n).write_text(broken if n == name else text, encoding="utf-8") for n, text in good.items()])
+            said = self.brain_cmd("resume")
+            self.assertRegex(said, r"^note: this copy of the brain stays at its version of .+ ago: the newest one does not start here \(.+\)", name)
+            self.assertIn("shells on claude/lead", said, "the command goes on with the program that works")
+            self.assertEqual((self.stands_on(), self.inbox(), git(self.brain, "status", "--porcelain", "--untracked-files=no")), (before, had, ""), name)
+        repaired = self.on_main(lambda b: [(b / n).write_text(text, encoding="utf-8") for n, text in good.items()])
+        self.assertIn("brought up to date (5 commits)", self.brain_cmd("resume"), "three broken ones, its repair and the note of this chat")
+        self.assertEqual(self.stands_on(), repaired)
+
+    def test_what_is_said_after_an_update_replaces_what_was_said_before_it(self):
+        for n, said in enumerate(({"tier": 3, "outcome": "one", "classes": ["software.fix"]}, {"tier": 2, "outcome": "two"}, {"tier": 3, "outcome": "three"})):
+            self.assertEqual([r["outcome"] for r in self.close(**said)], [said["outcome"]])
+            self.on_main(lambda b: (b / "engine/note.txt").write_text(str(n)))
+            self.assertIn("brought up to date", self.brain_cmd("resume"))
+        now = self.close()   # the end of a turn: it repeats nothing and keeps what was said last
+        self.assertEqual([(r["tier"], r["outcome"], r["classes"]) for r in now], [(3, "three", ["software.fix"])])
+        self.assertEqual(len(self.inbox()), 4, "a file that is on main is never written again")
+        rows = self.python("d, _ = learn.build_consolidation(c.BRAIN_ROOT); w = learn.Workspace(c.BRAIN_ROOT)\n"
+                           "[w.apply_op(o, d['at']) for o in d['ops']]\n"
+                           "print(json.dumps([json.loads(l) for f, t in w.text.items() if f.startswith('stats/ledger/') for l in t.splitlines()]))")
+        self.assertEqual([r["outcome"] for r in json.loads(rows) if r["session"] == "days"], ["three"])
+
+    def test_what_the_radar_has_seen_here_is_not_shown_again(self):
+        path = self.brain / "learning/radar/state.json"
+        state = json.loads(path.read_text(encoding="utf-8"))
+        name, other = sorted(state)[:2]
+        state[name]["seen"].append("seen-here")
+        state["only-here"] = {"hash": "h", "seen": ["x"]}
+        path.write_text(json.dumps(state), encoding="utf-8")
+        def theirs(b):
+            f = b / "learning/radar/state.json"
+            s = json.loads(f.read_text(encoding="utf-8"))
+            s[name]["seen"].append("seen-there")
+            s[other]["hash"] = "newer"
+            f.write_text(json.dumps(s), encoding="utf-8")
+        self.on_main(theirs)
+        self.assertIn("brought up to date", self.brain_cmd("resume"))
+        now = json.loads(path.read_text(encoding="utf-8"))
+        self.assertLessEqual({"seen-here", "seen-there"}, set(now[name]["seen"]))
+        self.assertEqual((now[other]["hash"], now["only-here"]["seen"]), ("newer", ["x"]))
+        path.write_text("not json at all", encoding="utf-8")   # a write cut off in the middle
+        self.on_main(self.better)
+        self.assertIn("brought up to date", self.brain_cmd("resume"))
+        self.assertIn(name, json.loads(path.read_text(encoding="utf-8")))
+
+    def test_every_page_that_changed_is_named(self):
+        def more(b):
+            for rel in ("method/dod/screen.md", ".claude/agents/reviewer.md", ".claude/hooks/README.md"):
+                p = b / rel
+                p.write_text((p.read_text(encoding="utf-8") if p.exists() else "") + "\nOne more line.\n", encoding="utf-8")
+        self.on_main(more)
+        said = self.brain_cmd("resume")
+        self.assertIn("also changed, read again what you work by: .claude/agents/reviewer.md, method/dod/screen.md\n", said)
+        self.assertNotIn("nothing you have read", said)
 
     def test_with_only_the_brain_attached_the_brain_is_the_work(self):
         self.on_main(self.better)

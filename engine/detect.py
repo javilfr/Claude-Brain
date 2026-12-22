@@ -263,15 +263,27 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
 
 # In a trial on 22 December one chat that was asked this ran the whole suite first and another waited for an installation:
 # he got the answer, which the records held, after 16 and 17 minutes.
-WHERE = ("he asks where things stand: tell him that first, within a few minutes, from the lines here and the records they name, and say what is unchecked. "
+WHERE = ("if he asks here where things stand, tell him that first, within a few minutes, from these lines and the records they name, and say what is unchecked. "
          "What takes long (installing, the whole suite, a build, pictures) runs in the background meanwhile; he gets its result when it is there")
-_ASKS_WHERE = re.compile(  # at the start of a sentence or a part of one: "a page that shows what is left" asks for a page
-    r"(?:^|[.,:;!?¿¡\n]\s*|\b(?:hey|hi|me|us|know|and|but|say|so|ok|okay|y|dime|saber)\s+)(?:"
-    r"where (?:are|do|did) (?:we|you|things)\b|where (?:we|you|things|it|everything|this) (?:are|is|stands?|stood)\b|where(?:'s|’s|s| is) (?:it|this|everything)\b"
-    r"|what(?:'s|’s|s| is| has been| did you| have you)? (?:\w+ )?(?:finished?|done|left|missing|still open|pending|remains)\b"
-    r"|how far (?:along |are |did |have )?(?:are )?(?:we|you|it|things)\b|how(?:'s|’s| is| are) (?:it|we|you|things|everything) (?:going|doing|coming)\b|catch me up\b|bring me up to speed\b|(?:give me )?an? update\b|update me\b"
-    r"|(?:give me |what(?:'s|’s|s| is) )?(?:the |a |project )?status(?: of (?:it|this|everything|the project))?\W*$"
-    r"|d[oó]nde (?:estamos|vamos|quedamos|qued[oó])\b|c[oó]mo (?:vamos|va|van|estamos)\b|qu[eé] (?:falta|queda|hay hecho|est[aá] hecho|llevamos)\b|(?:el )?estado(?: del proyecto)?\W*$)", re.I)
+_IT = r"(?:it|we|you|things|this|that|everything|(?:the|my|our) (?:\w+ ){0,3}?\w+)"
+_ASKS_WHERE = re.compile(  # at the start of a sentence or of a part of one: "a page that shows what is left" asks for a page
+    r"(?:^|[.,:;!?¿¡\n(]\s*|\b(?:hey|hi|me|us|know|and|but|say|so|ok|okay|of|with|please|then|first|y|dime|saber|cu[eé]ntame|dame)\s+)(?:"
+    # where are we, where does the project stand, where we left off
+    r"where (?:are|were) (?:we|you|things)\b|where (?:do|did|does) " + _IT + r" (?:stand|leave off|leave it|stop|get to)\b|where " + _IT + r" (?:are|is|stands?|stood|at|left off)\b"
+    r"|where(?:'s|’s|s| is) " + _IT + r"(?: at| now)?\W*(?:$|[.?!])"
+    # what is done, what did you do today, what still needs to be done, what is next
+    r"|what(?:'s|’s|s| is| are)? (?:has been |have you |did you |have we |did we |we |still )?(?:already |still |now )?(?:needs? to be |get |got |to )?(?:do|done|finished?|left|missing|open|pending|remains?|remaining|next)\b"
+    r"|what(?:'s|’s|s| is) the (?:progress|state|status|situation|plan now)\b"
+    # how far, how is it going, how much is left, are you done
+    r"|how far (?:along |are |is |did |have |has )?" + _IT + r"\b|how(?:'s|’s|s| is| are) " + _IT + r" (?:going|doing|coming(?: along)?|looking)\b(?! to\b)|how much (?:is |more )?(?:still )?(?:left|remains|to do)\b"
+    r"|(?:are (?:you|we)|is " + _IT + r"|did " + _IT + r") (?:all |already )?(?:done|finish|finished|ready|complete)(?: yet| already| now)?\W*(?:$|[.?!])"
+    # status, an update
+    r"|any (?:news|progress|updates?)\b|(?:catch|bring) me up\b|update me(?! \w)|(?:give me |send me |i want |i need |can (?:you|i) (?:give me|get|have) )(?:a |an |the )?(?:\w+ ){0,2}?(?:update|status|summary|state of play)\W*(?:$|[.?!,]| (?:of|on|about|please))"
+    r"|(?:(?:the |a |project |quick )*(?:status|progress|update|state of play)|summary of where \w+.*)(?: (?:of|on) .{1,40}| please| update| report)?\W*$"
+    # Spanish
+    r"|(?:por )?d[oó]nde (?:nos )?(?:estamos|vamos|vas|quedamos|qued[oó]\W*$|quedaste)\b|en qu[eé] (?:punto|fase|estado)\b|c[oó]mo (?:vamos|va|van|vas|sigue|est[aá]mos|est[aá] (?:todo|el|la))\b(?! a \w+(?:se|r)\b)"
+    r"|qu[eé] (?:tal va|nos falta|te falta|falta|queda|hay hecho|est[aá] hecho|se ha hecho|llevamos|has hecho|hiciste|hicimos|sigue)\b(?! (?:mejor|m[aá]s|en)\b)|cu[aá]nto (?:falta|queda)\b"
+    r"|(?:ya )?(?:terminaste|acabaste|terminamos|est[aá] (?:listo|lista|terminad[oa]|hecho))\b|ponme al d[ií]a\b|(?:alguna )?novedad(?:es)?\b|(?:el |un )?(?:resumen|estado|avance)(?: (?:del? |general).{0,40})?\W*$)", re.I)
 
 
 def asks_where(request: str) -> bool:

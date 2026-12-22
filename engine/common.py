@@ -15,6 +15,7 @@ import math
 import os
 import re
 import select
+import stat
 import sys
 import tempfile
 from pathlib import Path
@@ -317,16 +318,23 @@ def est_tokens(text: str) -> int:
     return int(math.ceil(len(text) / 4)) if text else 0
 
 
-def handed_over(wait: float = 3) -> str:
+def handed_over(wait: float = 3, pipe: float = 20) -> str:
     """The text a command was given with ``<<'EOF'`` or through a pipe, else "".
     In a call with several commands a chat's tool leaves a line open here that
-    never ends: `chats new` waited on it until the tool gave up."""
+    never ends: `chats new` waited on it until the tool gave up. Into a pipe
+    somebody is writing, so it gets longer; its end is waited for in no case."""
     try:
-        if sys.stdin is None or sys.stdin.isatty() or not select.select([sys.stdin], [], [], wait)[0]:
+        if sys.stdin is None or sys.stdin.isatty():
             return ""
+        line, got = sys.stdin.fileno(), []
+        while select.select([line], [], [], pipe if stat.S_ISFIFO(os.fstat(line).st_mode) else wait)[0]:
+            part = os.read(line, 1 << 16)
+            if not part:
+                break
+            got.append(part)
+        return b"".join(got).decode("utf-8", "replace").strip()
     except (OSError, ValueError):
-        pass  # not a real file (a test), or a system that cannot ask: read it
-    return sys.stdin.read().strip()
+        return sys.stdin.read().strip()  # not a real file (a test), or a system that cannot ask
 
 
 def clip(text: str, limit: int) -> str:

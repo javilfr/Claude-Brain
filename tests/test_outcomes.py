@@ -6,6 +6,7 @@ import argparse
 import io
 import json
 import shutil
+import subprocess
 from contextlib import redirect_stdout
 
 from engine import common as c
@@ -74,6 +75,20 @@ class OutcomeCommandTest(OutcomeCase):
         self.assertIn("2 checked task outcomes", mlearn.report(st, mlearn.config(self.root))[0])
         self.assertEqual(outcomes.record(again, self.root)[0], "kept")
         self.assertEqual(learn.pending_inbox(self.root), [])
+
+    def test_a_later_verdict_in_the_next_file_replaces_the_earlier_one(self):
+        """A chat that took in a newer brain goes on in a second inbox file (``fresh``)."""
+        first, _ = outcomes.build(fields(at="2026-12-21T10:00:00Z"), self.proj)
+        outcomes.record(first, self.root)
+        subprocess.run(["git", "-C", str(self.root), "init", "-q"], check=True)
+        subprocess.run(["git", "-C", str(self.root), "add", "-f", "learning/inbox"], check=True)
+        later, _ = outcomes.build(fields(accepted=False, at="2026-12-22T10:00:00Z"), self.proj)
+        self.assertEqual(outcomes.record(later, self.root)[0], "replaced")
+        files = learn.pending_inbox(self.root)
+        self.assertEqual([f.stem[-3:] for f in files][1], "-n2")
+        self.assertEqual([[r["passed"] for r in c.read_jsonl(f)] for f in files], [[True], [False]])
+        self.consolidate()
+        self.assertEqual(mlearn.load(self.root)["bandit"]["raw_g"]["opus/medium"], [0.0, 1.0], "one outcome, the one he gave last")
 
     def test_command_and_from_file(self):
         code, out = self.run_cmd(outcomes.cmd_outcome, from_file=None, session="session_01BuilderBBBB", item="QA1 item 5",

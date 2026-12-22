@@ -188,7 +188,7 @@ def record(rec: dict, brain_root: Path | None = None) -> tuple[str, str]:
     rows = c.read_jsonl(path)
     keep = [r for r in rows if r.get("id") != rec["id"]]
     c.write_jsonl(path, keep + [rec])
-    return ("replaced" if len(keep) != len(rows) else "added"), str(path)
+    return ("replaced" if rec["id"] in pending else "added"), str(path)
 
 
 # ---------------------------------------------------------------- import-log

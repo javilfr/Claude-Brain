@@ -3,6 +3,7 @@ import io
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -271,6 +272,15 @@ class Contracts(Base):
             self.assertNotIn(private, blob)
         hr.settle(cpath, brain_root=self.b, project=p, sub_paths=[mine])
         self.assertEqual(len(c.read_jsonl(inbox[0])), 1, "settling twice records once")
+        # The file came back from main with a newer brain: it stays as it is there, or this chat leaves a side branch.
+        subprocess.run(["git", "-C", str(self.b), "init", "-q"], check=True)
+        subprocess.run(["git", "-C", str(self.b), "add", "-f", "learning/inbox"], check=True)
+        hr.settle(cpath, brain_root=self.b, project=p, sub_paths=[mine])
+        self.assertEqual(list((self.b / "learning" / "inbox").glob("*.jsonl")), inbox, "still once")
+        con = hr.hire("Build the list screen for the phone", brain_root=self.b, project=p, check="true", family="software", task_class="software.ui")
+        hr.settle(p / ".brain" / "log" / "hr" / f"{con['id']}.json", brain_root=self.b, project=p, sub_paths=[self.helper_transcript(con["id"], 30000)])
+        self.assertEqual(len(c.read_jsonl(inbox[0])), 1)
+        self.assertEqual([len(c.read_jsonl(f)) for f in (self.b / "learning" / "inbox").glob("*-n2.jsonl")], [1])
 
     def test_a_plain_helper_with_a_command_check_gets_a_shell(self):
         # Found in CB-203: a data task with a check went to researcher, which has no Bash.

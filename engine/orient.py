@@ -328,7 +328,7 @@ def record_check(project: Path, check_id: str, command: str, result: dict, commi
     elif dirty:
         note += "; commit exactly these files and it counts for that commit" if row.get("files") and row["files"] == folder_id(project) else \
             "; ran on uncommitted changes, so the next chat will re-run it (commit first to avoid that)"
-    if commit and (project / ".git").exists():
+    if commit and (project / ".git").exists() and not br.under_way(project):
         paths = [p for p in (CHECKS, FEATURES) if (project / p).exists()]
         subprocess.run(["git", "-C", str(project), "add", "--", *paths], capture_output=True)
         subprocess.run(["git", "-C", str(project), "commit", "-q", "-m", f"check {check_id}: exit {result['exit']}", "--", *paths],
@@ -359,7 +359,7 @@ def check_project(explicit: str | None = None) -> Path | None:
 
 
 def cmd_check(args) -> int:
-    from .gate import folder_tree, run_filtered, print_digest
+    from .gate import checking, folder_tree, run_filtered, print_digest
     parts = list(args.cmd)
     # Options typed after the id land in the remainder (`check F1 --project P -- cmd`):
     # take them out, or they would become part of the command.
@@ -386,11 +386,12 @@ def cmd_check(args) -> int:
     managed = project if c.is_managed(project) else None
     cur = Path.cwd().resolve()
     where = cur if project.resolve() in (cur, *cur.parents) else project
-    tree = folder_tree(project)
-    r = run_filtered(command, where, managed, args.tail, args.timeout)
-    print_digest(command, r)
-    print("recorded in .brain/checks.jsonl" + record_check(project, args.id, command, r, commit=not args.no_commit, tree=tree,
-                                                           cwd="." if where.resolve() == project.resolve() else str(where)))
+    with checking(project):
+        tree = folder_tree(project)
+        r = run_filtered(command, where, managed, args.tail, args.timeout)
+        print_digest(command, r)
+        print("recorded in .brain/checks.jsonl" + record_check(project, args.id, command, r, commit=not args.no_commit, tree=tree,
+                                                               cwd="." if where.resolve() == project.resolve() else str(where)))
     return r["exit"]
 
 

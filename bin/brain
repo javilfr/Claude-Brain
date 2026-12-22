@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.dont_write_bytecode = True
 
-from engine import MODULES  # noqa: E402
+from engine import MODULES, PARTS  # noqa: E402
 
 
 def newest(args) -> list:
@@ -32,6 +32,11 @@ def main(argv=None) -> int:
             importlib.import_module(f"engine.{name}").register(sub)
         except Exception as e:
             broken.append(f"{name} ({type(e).__name__}: {str(e)[:60]})")
+    for name in PARTS:
+        try:
+            importlib.import_module(f"engine.{name}")
+        except Exception:
+            pass  # the command that needs it says so
     wanted = (argv if argv is not None else sys.argv[1:])[:1]
     if broken and wanted and any(b.split(" ")[0] in wanted[0] or wanted[0] in ("plan", "close", "learn", "map") for b in broken) and wanted[0] not in sub.choices:
         print(f"the '{wanted[0]}' command is unavailable: " + "; ".join(broken))

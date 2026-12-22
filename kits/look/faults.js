@@ -27,12 +27,26 @@ function inPage() {
     [
       '\\b(coming soon|under construction|work in progress|lorem ipsum|placeholder|tb[cd]|to be (confirmed|added|announced|determined|decided))\\b',
       '\\bnot (yet )?(recorded|known|added|confirmed|specified|built|written|noted)\\b|\\b(no|none|nothing)\\b[\\p{L} ]{0,24}\\byet\\b|\\bnothing (here|recorded)\\b',
-      '\\bstill (empty|missing)\\b|\\badd (your|the) first\\b|\\bsample (data|text)\\b|\\bunknown\\b|^untitled\\b',
-      '^(0|no) (entries|items|photos?|photographs?|pictures?|visits?|places?|records?|notes?|things?|pieces?)\\b|^[-–—]$',
+      '\\bstill (empty|missing)\\b|\\badd (your|the) first\\b|\\bsample (data|text)\\b|\\bunknown\\b(?! (soldier|warrior))|^untitled\\b',
+      '^(0|no) (entries|items|photos?|photographs?|pictures?|visits?|places?|records?|notes?|things?|pieces?)(?= *[^\\p{L} ]*$| (yet|here|recorded|added|so far)\\b)|^[-–—]$',
       '\\b(próximamente|aún no|todavía no|sin datos|desconocid[oa]|por confirmar)\\b',
     ].join('|'),
     'iu',
   );
+  // A value that went wrong. It is sure where it is the whole text, or stands at a unit, a currency, a colon or another
+  // separator; inside a sentence ("the slope of this line is undefined") it may be meant.
+  const GONE = '(?:undefined|NaN|null|Invalid Date|\\[object \\w+\\])';
+  const GONE_ALL = new RegExp(`^[^\\p{L}\\d]*${GONE}[^\\p{L}\\d]*$`, 'u');
+  const GONE_SURE = new RegExp(
+    [
+      GONE_ALL.source,
+      `(?<![\\p{L}\\d_.])${GONE} ?(?:[%°€$£¥]|(?:km|cm|mm|mi|ft|kg|lb|oz|ml|min|px|m|h|g)(?![\\p{L}\\d]))`,
+      `(?:[$€£¥] ?|\\d|\\d ?[/×] ?)${GONE}(?![\\p{L}\\d_])|(?<![\\p{L}\\d_.])${GONE} ?[/×] ?\\d`,
+      `[:·|,–—] ?${GONE} *(?:$|[·|,;)])|^${GONE} ?[·|,–—]`,
+    ].join('|'),
+    'u',
+  );
+  const GONE_MAYBE = /(?<![\p{L}\d_.])(?:undefined|NaN|Invalid Date)(?![\p{L}\d_])|\[object \w+\]/u;
   const view = () => {
     const v = window.visualViewport;
     return { w: v ? v.width : innerWidth, h: v ? v.height : innerHeight };
@@ -732,8 +746,14 @@ function inPage() {
     const unfinished = [];
     for (const { e } of S) {
       const own = [...e.childNodes].map((x) => (x.nodeType === 3 ? x.data : ' ')).join('').replace(/\s+/g, ' ').trim();
-      if (/(^|[^\p{L}\d_.])(undefined|NaN|Invalid Date)(?![\p{L}\d_])|\[object \w+\]/u.test(own)) faults.push({ kind: 'value', what: `${quote(own)} ${label(e)}` });
-      else if (UNFINISHED.test(own) && own.length < 120) unfinished.push(quote(own));
+      if (e.closest('code,pre,kbd,samp')) continue;
+      if (GONE_SURE.test(own)) faults.push({ kind: 'value', what: `${quote(own)} ${label(e)}` });
+      else if (GONE_MAYBE.test(own)) notes.push(`may be a value that went wrong: ${quote(own)} ${label(e)}`);
+      else if (UNFINISHED.test(own) && own.length < 120 && !(own.length === 1 && e.closest('button,[role=button]'))) unfinished.push(quote(own));
+    }
+    for (const e of document.querySelectorAll('input:not([type=hidden]),textarea,[alt],[aria-label],[placeholder],[title]')) {
+      const bad = [e.value, ...['alt', 'aria-label', 'placeholder', 'title'].map((a) => e.getAttribute(a))].find((v) => typeof v === 'string' && GONE_ALL.test(v));
+      if (bad && shown(e)) faults.push({ kind: 'value', what: `${quote(bad)} in ${label(e)}` });
     }
     const n = (f) => S.filter(f).length;
     const g = [document.body, document.documentElement].map((e) => rgba(cs(e).backgroundColor)).find((c) => c[3] > 0.5) || [

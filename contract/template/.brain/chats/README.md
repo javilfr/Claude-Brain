@@ -18,7 +18,7 @@ Only the `paths` on top of your brief, and `.brain/chats/<you>*`. Something you 
 - Commit and push to your own branch after every finished piece. Your container can disappear at any moment.
 - **Never wait.** A question goes into your report with the answer you would give, and you go on with that answer. After each push look for a reply at the end of your brief: `git fetch -q origin <main> && git show FETCH_HEAD:.brain/chats/<you>.md | tail -40`, where `<main>` is the `main:` line on top of it.
 - Nothing that works may get lost. Change the wording or selector of a test when the design changes it; never drop, skip or loosen a check.
-- Invent nothing about him or his things. What nobody knows is left out; where the page needs it, an example with the word "Example" on it. He wants nothing that reads as unfinished: no "yet", "unknown" or "0 photos", no empty part, no form he will not fill in.
+- Invent nothing about him or his things. What nobody knows is left out; where the page needs it, an example with the word "Example" on it, never about people, health, money or feelings. He wants nothing that reads as unfinished: no "yet", "unknown" or "0 photos", no empty part, no form he will not fill in. Only what he fills in himself may stand empty.
 - Long runs go in the background with a time limit; `tail` long output; no `sleep` loops.
 - After a compaction read your brief again and `git log --oneline -5`.
 

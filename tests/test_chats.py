@@ -5,14 +5,16 @@ import datetime as dt
 import io
 import json
 import os
+import socket
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
 
-from engine import branches as br, chats, common as c, contract, said
+from engine import branches as br, chats, common as c, contract, said, state
 
 ROOT = Path(__file__).resolve().parents[1]
 ENV = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid"}
@@ -120,15 +122,29 @@ class Base(unittest.TestCase):
 class Opening(Base):
     def test_a_line_left_open_does_not_hold_a_new_brief_up(self):
         # A chat's tool leaves one when a call holds several commands: the brief was waited for until the tool gave up.
-        near, far = os.pipe()
-        try:
+        near, far = socket.socketpair()
+        with near, far:
             got = subprocess.run([sys.executable, str(ROOT / "bin/brain"), "chats", "new", "menu", "--paths", "menu/", "--check", "true", "--project", str(self.p)],
                                  stdin=near, capture_output=True, text=True, timeout=60)
-        finally:
-            os.close(near)
-            os.close(far)
         self.assertEqual(got.returncode, 0, got.stderr)
         self.assertIn("still missing", got.stdout)
+
+    def test_a_text_is_taken_in_whole_however_it_is_handed_over(self):
+        read = [sys.executable, "-c", f"import sys; sys.path.insert(0, {str(ROOT)!r}); from engine import common as c; print(repr(c.handed_over(wait=.5, pipe=3)))"]
+        long = "Ñandú, 18 €\n" * 20000
+        self.assertEqual(subprocess.run(read, input=long.encode(), capture_output=True).stdout.decode().strip(), repr(long.strip()))
+        (self.base / "text").write_text(long, encoding="utf-8")
+        with open(self.base / "text", "rb") as f:
+            self.assertEqual(subprocess.run(read, stdin=f, capture_output=True).stdout.decode().strip(), repr(long.strip()))
+        self.assertEqual(subprocess.run(read, stdin=subprocess.DEVNULL, capture_output=True, text=True).stdout, "''\n")
+        slow = subprocess.Popen(read, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)  # its writer thinks for longer than an open line gets
+        time.sleep(1.5)
+        slow.stdin.write("late")
+        slow.stdin.flush()       # and never closes
+        self.assertEqual(slow.stdout.read(), "'late'\n")
+        slow.stdin.close()
+        slow.stdout.close()
+        slow.wait()
 
     def test_an_unfinished_brief_opens_no_chat_and_says_what_is_missing(self):
         code, out = self.brain("new", "Menu for one thumb")
@@ -885,8 +901,56 @@ class TheBrainsTextsInTheProject(Base):
         self.assertEqual(contract.update_texts(self.p), "")
         sh(self.p, "git", "checkout", "-q", "claude/lead")
         from engine import gate
-        with gate.only_one(self.p, "a release"):  # its check looks at this very folder
-            self.assertEqual(contract.update_texts(self.p), "")
+        for busy in (gate.only_one(self.p, "a release"), gate.checking(self.p)):  # it looks at this very folder
+            with busy:
+                self.assertEqual(contract.update_texts(self.p), "")
+        self.assertTrue(contract.update_texts(self.p))
+
+    def test_a_check_that_runs_is_known_and_does_not_stop_another(self):
+        from engine import gate
+        self.assertEqual(gate.running(self.p), "")
+        seen = f"import sys; sys.path.insert(0, {str(ROOT)!r}); from engine import gate; sys.exit(gate.running({str(self.p)!r}) != 'a check')"
+        (self.base / "seen.py").write_text(seen)
+        said_ = sh(self.p, sys.executable, str(ROOT / "bin" / "brain"), "check", "smoke", "--project", str(self.p), "--no-commit", "--", f"{sys.executable} {self.base / 'seen.py'}")
+        self.assertIn("recorded in .brain/checks.jsonl", said_)
+        self.assertEqual(gate.running(self.p), "")
+        with gate.checking(self.p), gate.checking(self.p):
+            self.assertEqual(gate.running(self.p), "a check")
+            with gate.only_one(self.p, "a release"):  # a release waits for no check, and says what it is
+                self.assertEqual(gate.running(self.p), "a release")
+
+    def test_no_commit_of_the_brains_ends_what_git_has_half_done(self):
+        """A revert with a conflict, a context that is compacted, `resume`: the
+        texts went into a commit, and git no longer knew of any revert."""
+        self.age()
+        f = self.p / "shared.css"
+        for text in ("one\n", "two\n", "three\n"):
+            f.write_text(text)
+            sh(self.p, "git", "add", "-A")
+            sh(self.p, "git", "commit", "-qm", text.strip())
+        two = sh(self.p, "git", "rev-parse", "HEAD~1")
+        patch = self.base / "one.patch"
+        patch.write_text(sh(self.p, "git", "format-patch", "-1", "--stdout", two) + "\n")
+        sh(self.p, "git", "branch", "side", "HEAD~2")
+        sh(self.p, "git", "checkout", "-q", "side")
+        f.write_text("side\n")
+        sh(self.p, "git", "commit", "-qam", "side")
+        sh(self.p, "git", "checkout", "-q", "claude/lead")
+        self.assertEqual(br.under_way(self.p), "")
+        for words, name, end in ((("revert", "--no-edit", two), "a revert", ("revert", "--abort")), (("cherry-pick", "side"), "a cherry-pick", ("cherry-pick", "--abort")),
+                                 (("merge", "side"), "a merge", ("merge", "--abort")), (("rebase", "side"), "a rebase", ("rebase", "--abort")),
+                                 (("am", "-q", str(patch)), "a rebase or a patch series", ("am", "--abort")), (("merge", "--squash", "side"), "a squashed merge", ("reset", "-q", "--hard"))):
+            sh(self.p, "git", *words, ok=False)
+            c.append_jsonl(self.p / ".brain" / "checks.jsonl", {"check": "smoke", "exit": 0})
+            before = sh(self.p, "git", "rev-parse", "HEAD")
+            self.assertEqual(br.under_way(self.p), name)
+            self.assertEqual(contract.update_texts(self.p), "", name)
+            self.assertIn(f"not pushed: could not commit the checkpoint ({name} is half done here", state.push_bookkeeping(self.p))
+            self.assertIn(f"not committed: {name} is half done here", chats._commit(self.p, [".brain/checks.jsonl"], "x"))
+            self.assertEqual((sh(self.p, "git", "rev-parse", "HEAD"), br.under_way(self.p)), (before, name))
+            sh(self.p, "git", "checkout", "-q", "HEAD", "--", ".brain")
+            sh(self.p, "git", *end)
+            self.assertEqual(br.under_way(self.p), "", name)
         self.assertTrue(contract.update_texts(self.p))
 
     def test_side_branches_do_not_build_a_site(self):
