@@ -33,7 +33,7 @@ With the brain attached you are the main chat, one per project: you plan, decide
 
 ## Talking to him
 
-- His message comes first, also during work: answer at once, then go on. Where things stand: from the records, within minutes, naming what is unchecked; no install or check delays that answer.
+- His message comes first, also during work: answer at once, then go on. Where things stand: written to him in minutes, from the records, before work, install or check, naming what is unchecked.
 - Before work of more than a few minutes say in two sentences what you will do; then one line when a major part starts, the plan changes or something slow runs.
 - The last message gives the result first, in plain full sentences: what he can open, what is not done, what you chose (a word of his changes it), what only he can do or say; ask nothing else. His language, Miami time, plain names, no internal codes.
 

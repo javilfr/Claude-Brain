@@ -261,10 +261,11 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
 
 # In the trials of 22 December most chats that were asked this had read all they needed after a minute or two and then ran the
 # whole suite, or waited for an installation: he got the answer after 12 to 17 minutes. "Get everything in place first" and
-# "in the background meanwhile" were both read as "then wait for it", so this says when the turn ends. One that was also asked
-# to go on knew the answer after half a minute, kept it to itself and worked 18 minutes. Printed last.
-WHERE = ("if he asks where things stand: read these lines and the records they name, a minute or two, and then write him the answer as a message, before any other call. "
-         "What you only think he never sees. Finished is only what a release, a check or his own word shows; what the records call empty, missing or unmeasured, and what nobody checked, is named as that. "
+# "in the background meanwhile" were both read as "then wait for it", so this says when the turn ends. Asked for the state and
+# then to go on, three chats of three knew the answer after half a minute and worked on without a word of it: so his words are
+# quoted here, last, and `unsaid` comes back to it.
+WHERE = ("he wrote \"{}\". If that asks how things stand, the next thing you write is the answer, as a message he can read: from these lines and the records they name, after a minute or two, "
+         "before any work. What you only think he never sees. Finished is only what a release, a check or his own word shows; what the records call empty, missing or unmeasured, and what nobody checked, is named as that. "
          "What only he can do stands in it as the steps themselves, not as the number of an item. \"Get everything in place\" is done by what was restored above. No install, suite, build or picture comes before the answer; "
          "one that is needed may run in the background meanwhile, and the answer says that it runs. After the message go on with the work in the same turn if he wants that too; if not, end your turn: "
          "the end of a background call wakes you, and he gets its result then")
@@ -289,9 +290,29 @@ _ASKS_WHERE = re.compile(  # at the start of a sentence or of a part of one: "a 
     r"|(?:ya )?(?:terminaste|acabaste|terminamos|est[aá] (?:listo|lista|terminad[oa]|hecho))\b|ponme al d[ií]a\b|(?:alguna )?novedad(?:es)?\b|(?:el |un )?(?:resumen|estado|avance)(?: (?:del? |general).{0,40})?\W*$)", re.I)
 
 
-def asks_where(request: str) -> bool:
-    """He wants to know how things stand, in a message short enough to be about that."""
-    return bool(len(request.split()) <= 60 and _ASKS_WHERE.search(request))
+def asked_where(request: str) -> str:
+    """His words from about where he asks how things stand, "" when he does not. Only in a message short enough to be about that."""
+    m = _ASKS_WHERE.search(request) if len(request.split()) <= 60 else None
+    return c.clip(" ".join(request[request.rfind(" ", 0, max(0, m.start() - 8)) + 1:].split()), 100) if m else ""
+
+
+def unsaid(words: list[str]) -> str:
+    """One line after a command of the brain while he waits for that answer: from a minute after he asked, once a minute, three times at most."""
+    from . import hookstate, said
+    if words[:1] in (["boot"], ["detect"], ["hook"]):
+        return ""
+    his = said.unanswered()
+    ask = asked_where(his[1]) if his else ""
+    if not ask:
+        return ""
+    mark, now = hookstate.state_dir() / f"{hookstate._safe(c.session_id())}.unsaid", c.now().timestamp()
+    seen = c.read_json(mark, {}) or {}
+    n = seen.get("n", 0) if seen.get("at") == his[0] else 0
+    asked = said.parse_time(his[0])
+    if n >= 3 or now - (seen.get("last", 0) if n else asked.timestamp() if asked else 0) < 60:
+        return ""
+    c.write_json(mark, {"at": his[0], "n": n + 1, "last": now})
+    return f"he wrote \"{ask}\" and has had no answer since. If that asks how things stand, write it now, as a message he can read, before the next call; then go on"
 
 
 OPEN_MARKS = ("next failing", "restored", "not here", "chats:", "next: ", "planned then: ", "NOT merged yet")
@@ -510,7 +531,7 @@ def cmd_boot(args) -> int:
     for l in boot_lines(args.request, named=args.name, project=proj, restored=restored):
         print(l)
     # Last: its commit is not his work, and before the lines it made a check that is green on this code look old.
-    for l in fallbacks + (kit_lines(args.name, proj) if restored is not None else []) + ([WHERE] if args.request and asks_where(args.request) else []):
+    for l in fallbacks + (kit_lines(args.name, proj) if restored is not None else []) + ([WHERE.format(ask)] if (ask := asked_where(args.request or "")) else []):
         print(l)
     return 0
 

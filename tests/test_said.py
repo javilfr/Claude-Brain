@@ -73,6 +73,44 @@ class ReadingTheTranscript(unittest.TestCase):
         self.assertEqual(said.turns(self.f.with_name("missing.jsonl"), 7), ([], 7))
 
 
+class StillUnanswered(unittest.TestCase):
+    """His last message, for as long as Claude has written him nothing worth calling an answer."""
+
+    def left(self, *rows):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t) / "chat.jsonl"
+            p.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+            with mock.patch.dict(os.environ, {"BRAIN_TRANSCRIPT": str(p)}):
+                return said.unanswered("s")
+
+    @staticmethod
+    def wrote(text, **more):
+        return {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": text}]}, **more}
+
+    def test_until_there_is_more_than_a_line(self):
+        ask = typed("First tell me where we are, then go on.")
+        self.assertEqual(self.left(ask)[1], "First tell me where we are, then go on.")
+        self.assertIsNotNone(self.left(ask, self.wrote("The check runs in the background while I photograph the screens.")))
+        self.assertIsNone(self.left(ask, self.wrote("The redesign is built. " * 30)))
+        # what only a helper wrote, or what Claude thought, he never sees
+        self.assertIsNotNone(self.left(ask, self.wrote("Seven defects. " * 60, isSidechain=True)))
+        self.assertIsNotNone(self.left(ask, {"type": "assistant", "message": {"content": [{"type": "thinking", "thinking": "The redesign is built. " * 30}]}}))
+        # a newer message of his waits again; a tool's answer is not a message of his
+        self.assertEqual(self.left(ask, self.wrote("The redesign is built. " * 30), queued("And the colours?"))[1], "And the colours?")
+        result = {"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "t", "content": "ok"}]}}
+        self.assertIsNone(self.left(ask, self.wrote("The redesign is built. " * 30), result))
+
+    def test_without_a_record_nothing_is_claimed(self):
+        self.assertIsNone(self.left())
+        with mock.patch.dict(os.environ, {"BRAIN_TRANSCRIPT": "/nowhere/chat.jsonl"}):
+            self.assertIsNone(said.unanswered("s"))
+
+    def test_a_long_chat_is_read_from_its_end(self):
+        with mock.patch.object(said, "TAIL", 2000):
+            old, ask = typed("Old question: where are we?"), typed("New question: where are we?", at="2026-12-22T05:00:00Z")
+            self.assertEqual(self.left(old, self.wrote("x" * 5000), ask)[1], "New question: where are we?")
+
+
 class TheProjectsList(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()

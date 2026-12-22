@@ -6,8 +6,11 @@ import io
 import json
 import os
 import subprocess
+import sys
+import tempfile
 import unittest
 from contextlib import redirect_stdout
+from pathlib import Path
 from unittest import mock
 
 from engine import common as c, detect, radar
@@ -61,9 +64,9 @@ class BootPins(Base):
                 return run(detect.cmd_boot, request=request, name=None, project=str(p), restore=True, take=None)[1].splitlines()
         for asked in ("Where are we", "Status?", "Continue. Get everything in place first, and before you build anything tell me where we are: what's finished and what isn't",
                       "how are we doing", "How far are we?", "give me an update", "Whats left?", "ok como vamos", "Continue and tell me what's still open"):
-            self.assertEqual(last(asked)[-1], detect.WHERE, asked)   # the last thing read before it acts
+            self.assertEqual(last(asked)[-1], detect.WHERE.format(detect.asked_where(asked)), asked)   # the last thing read before it acts
         for work in ("Continue", "Fix the status bar color", "Add a page that shows what is left in the fridge", "New project: an app to know how far I ran", None):
-            self.assertNotIn(detect.WHERE, last(work), work)
+            self.assertNotIn("If that asks how things stand", "\n".join(last(work)), work)
 
     def test_the_ways_he_may_ask_where_things_stand(self):
         for asked in ("Where does the project stand?", "I want to know where the project stands", "Where did we leave off", "How is the app going?", "How's the project going?",
@@ -71,13 +74,47 @@ class BootPins(Base):
                       "How much is left?", "Any progress?", "any news", "What did you do today?", "What have you done so far?", "What remains to be done?", "what's next?", "Catch me up",
                       "¿Dónde quedamos?", "¿Por dónde vamos?", "¿En qué punto estamos?", "¿Cuánto falta?", "¿Qué has hecho?", "¿Qué nos falta?", "¿Ya terminaste?", "¿Está listo?",
                       "Ponme al día", "Resumen del estado", "Hola, ¿cómo va el proyecto?", "estado", "¿Cómo va todo?"):
-            self.assertTrue(detect.asks_where(asked), asked)
+            self.assertTrue(detect.asked_where(asked), asked)
         for work in ("Start running", "I want where the cards are to look real", "the header should show what's missing", "Finish what is left and release", "Do what's left on the list",
                      "Add a page about what is missing in my collection", "Give me an update button on every card", "Update me the header to blue", "Continue and update me when it is ready",
                      "Change the order status", "Where did you put the button?", "Where is everything stored?", "How are things going to look on a phone? Fix the header",
                      "¿Qué queda mejor, azul o verde?", "Haz lo que falta", "¿Cómo van a verse las fotos en el móvil?", "Add the photos. Status: done",
                      "New project. " + "It keeps my plants and their water. " * 12 + "Where are we putting it?"):
-            self.assertFalse(detect.asks_where(work), work)
+            self.assertFalse(detect.asked_where(work), work)
+
+    def test_the_question_is_brought_back_until_it_is_answered(self):
+        import datetime as dt
+        from engine import hookstate, said
+        at = dt.datetime(2026, 12, 22, 18, 0, tzinfo=dt.timezone.utc)
+        ask = ("2026-12-22T18:00:00.000Z", "Continue. First tell me where we are, what's finished and what isn't, and then go on.")
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(hookstate, "state_dir", lambda: Path(t)):
+            def after(seconds, words=("save",), his=ask):
+                with mock.patch.object(detect.c, "now", lambda: at + dt.timedelta(seconds=seconds)), mock.patch.object(said, "unanswered", lambda *a: his):
+                    return detect.unsaid(list(words))
+            self.assertEqual(after(20), "")                       # it is still reading
+            self.assertIn("tell me where we are, what's finished", after(70))
+            self.assertEqual(after(80), "")                       # not at every call
+            self.assertEqual(after(400, ("boot", "--restore")), "")   # boot has its own line
+            self.assertTrue(after(140) and after(210))
+            self.assertEqual(after(900), "")                      # three times, then it is his chat's own affair
+            newer = ("2026-12-22T18:30:00.000Z", "How far are we?")
+            self.assertTrue(after(1900, his=newer))
+            self.assertEqual(after(2500, his=None), "")           # answered
+            self.assertEqual(after(2600, his=("2026-12-22T18:40:00.000Z", "Make the lighthouse red.")), "")
+
+    def test_the_reminder_reaches_a_chat_behind_a_pipe_and_leaves_the_result_alone(self):
+        with tempfile.TemporaryDirectory() as t:
+            chat = Path(t) / "chat.jsonl"
+            chat.write_text(json.dumps({"type": "user", "timestamp": "2026-12-22T18:00:00.000Z",
+                                        "message": {"role": "user", "content": "First tell me where we are, then go on."}}) + "\n", encoding="utf-8")
+            env = {**{k: v for k, v in os.environ.items() if k not in ("BRAIN_HANDS_OFF", "CLAUDE_CODE_SESSION_ID")}, "BRAIN_SESSION_ID": "asked",
+                   "BRAIN_TRANSCRIPT": str(chat), "BRAIN_HOOK_STATE": t, "BRAIN_NOW": "2026-12-22T18:05:00Z"}
+            call = lambda **more: subprocess.run([sys.executable, str(c.BRAIN_ROOT / "bin" / "brain"), "route", "make the lighthouse red"],
+                                                 capture_output=True, text=True, env={**env, **more}, timeout=60)
+            one, two = call(), call(BRAIN_HANDS_OFF="1")
+            self.assertEqual((one.returncode, one.stdout), (two.returncode, two.stdout))
+            self.assertIn("First tell me where we are", one.stderr)
+            self.assertEqual(two.stderr, "")
 
     def test_no_blockers_and_no_next_print_no_lines(self):
         p = self.project("beta")

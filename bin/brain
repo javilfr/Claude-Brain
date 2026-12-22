@@ -2,6 +2,7 @@
 """Claude Brain command line. Usage: brain <command> [options]. Standard library only."""
 import argparse
 import importlib
+import os
 import sys
 from pathlib import Path
 
@@ -19,6 +20,19 @@ def newest(args) -> list:
         return fresh.before(args, sys.argv[1:])
     except Exception as e:
         return [f"note: whether the brain has a newer version was not checked ({type(e).__name__})"]
+
+
+def waits(words) -> None:
+    """He asked how things stand and was told nothing yet. On the other channel, so that no pipe hides it and no program reads it as a result."""
+    if os.environ.get("BRAIN_HANDS_OFF"):  # the brain's own tests: the chat that runs them is not their subject
+        return
+    try:
+        from engine import detect
+        line = detect.unsaid(words)
+        if line:
+            print(line, file=sys.stderr)
+    except Exception:
+        pass
 
 
 def main(argv=None) -> int:
@@ -65,9 +79,12 @@ def main(argv=None) -> int:
         for line in newest(args):
             print(line)
     try:
-        return int(args.func(args) or 0)
+        code = int(args.func(args) or 0)
     except BrokenPipeError:
         return 0
+    if argv is None:
+        waits(sys.argv[1:])
+    return code
 
 
 if __name__ == "__main__":

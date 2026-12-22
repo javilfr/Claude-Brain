@@ -152,6 +152,37 @@ def turns(transcript: Path | str, start: int = 0) -> tuple[list[tuple[str, str]]
     return found, end
 
 
+LINE, TAIL = 350, 4_000_000  # characters of a note about the work in hand; bytes at the end of a long chat
+
+
+def unanswered(sid: str | None = None) -> tuple[str, str] | None:
+    """His last message, (time, text), while Claude has written him no more than a line since; None when it has, or nothing is known."""
+    main, _ = c.transcript_paths(sid)
+    try:
+        with open(main, "rb") as f:
+            f.seek(max(0, main.stat().st_size - TAIL))
+            rows = f.read().split(b"\n")
+    except (OSError, TypeError, AttributeError):
+        return None
+    last = None
+    for raw in rows:
+        his = b'"user"' in raw or b"queued_command" in raw
+        if not his and not (last and b'"assistant"' in raw and b'"text"' in raw):
+            continue
+        try:
+            row = json.loads(raw)
+        except ValueError:  # the first line, cut in the middle
+            continue
+        t = turn_of(row) if isinstance(row, dict) and his else None
+        if t:
+            last = t
+        elif isinstance(row, dict) and row.get("type") == "assistant" and not row.get("isSidechain"):
+            blocks = (row.get("message") or {}).get("content")
+            if isinstance(blocks, list) and sum(len(b.get("text") or "") for b in blocks if isinstance(b, dict) and b.get("type") == "text") > LINE:
+                last = None
+    return last
+
+
 # ---------------------------------------------------------------- the project's list
 def flat(text: str) -> str:
     return " ".join(str(text).split())
