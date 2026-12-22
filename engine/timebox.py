@@ -110,10 +110,11 @@ def allot(rec: dict | None, default: float, floor: float = 1.0, cap: float | Non
 
 # ---------------------------------------------------------------- store
 def store_path(project: Path | None) -> Path:
-    """Next to the run logs: inside the project when there is one, else the
-    temporary folder (the brain's own files change only through learn)."""
+    """In the folder of the run logs, which git ignores: written after every
+    command, so a tracked file left each release with an uncommitted change
+    and gave every merge of two chats a conflict."""
     from .gate import log_dir
-    return log_dir(project).parent / "timebox.json"
+    return log_dir(project) / "timebox.json"
 
 
 def load(path: Path) -> dict:

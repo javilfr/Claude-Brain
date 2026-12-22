@@ -79,7 +79,7 @@ class Commands(unittest.TestCase):
             self.assertEqual(r["timebox"], 3600)  # the first runs still had the default
             r = gate.run_filtered("true", proj, proj)
             self.assertEqual(r["timebox"], timebox.COMMAND_FLOOR)  # now the learned stop, at the floor
-            self.assertTrue((proj / ".brain" / "log" / "timebox.json").is_file())
+            self.assertTrue((proj / ".brain" / "log" / "run" / "timebox.json").is_file())  # git ignores that folder
 
     def test_failures_do_not_shorten_the_timebox(self):
         with tempfile.TemporaryDirectory() as d:

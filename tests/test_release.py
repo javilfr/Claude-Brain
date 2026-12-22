@@ -1,0 +1,536 @@
+"""`brain release`: the one command that brings finished work to main.
+
+Real repositories with a bare remote. A gate is a shell script outside the
+repository that notes each run in a file, so a wasted run shows as a line too
+many; to make main move in the middle of a run, the gate itself pushes from
+another chat's clone."""
+import argparse
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest import mock
+
+from engine import branches as br, common as c, contract, gate, state
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def sh(cwd, *cmd, ok=True):
+    r = subprocess.run([str(x) for x in cmd], cwd=str(cwd), capture_output=True, text=True)
+    if ok and r.returncode:
+        raise AssertionError(f"{cmd}: {r.stdout}{r.stderr}")
+    return r.stdout.strip()
+
+
+class World(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.ws = Path(self._tmp.name).resolve()
+        self._env = dict(os.environ)
+        for k in ("BRAIN_PROJECT", "CLAUDE_CODE_SESSION_ID", "BRAIN_SESSION_ID"):
+            os.environ.pop(k, None)
+        for k in ("AUTHOR", "COMMITTER"):
+            os.environ[f"GIT_{k}_NAME"], os.environ[f"GIT_{k}_EMAIL"] = "t", "t@example.invalid"
+        self.remote = self.ws / "remote.git"
+        sh(self.ws, "git", "init", "-q", "--bare", "-b", "main", self.remote)
+        self.runs = self.ws / "runs.txt"
+        self.script = self.ws / "gate.sh"
+        self.gate_does("")
+
+    def tearDown(self):
+        os.environ.clear()
+        os.environ.update(self._env)
+        self._tmp.cleanup()
+
+    def gate_does(self, body: str):
+        self.script.write_text(f"echo full >> {self.runs}\n{body}\n")
+
+    def ran(self) -> list[str]:
+        return self.runs.read_text().split() if self.runs.exists() else []
+
+    def project(self, fast=False, push=True, **gate_keys) -> Path:
+        """A managed project on a chat's branch, its first state on main."""
+        p = self.ws / "one"
+        p.mkdir()
+        sh(p, "git", "init", "-q", "-b", "main")
+        (p / "a.txt").write_text("1\n2\n3\n4\n5\n6\n7\n8\n9\n")
+        contract.init(p, "One", "software")
+        m = c.load_manifest(p)
+        m["gates"] = [{"id": "checks", "kind": "command", "command": f"sh {self.script}", **gate_keys}]
+        if fast:
+            m["commands"]["check_fast"] = f"echo fast >> {self.runs}"
+        c.write_json(p / ".brain" / "project.json", m)
+        sh(p, "git", "add", "-A")
+        sh(p, "git", "commit", "-qm", "start")
+        sh(p, "git", "remote", "add", "origin", self.remote)
+        if push:
+            sh(p, "git", "push", "-q", "origin", "main")
+        sh(p, "git", "switch", "-qc", "claude/one")
+        return p
+
+    def clone(self, name="other") -> Path:
+        p = self.ws / name
+        sh(self.ws, "git", "clone", "-q", self.remote, p)
+        sh(p, "git", "switch", "-qc", f"claude/{name}")
+        return p
+
+    def put(self, p: Path, files: dict, msg="work"):
+        for f, text in files.items():
+            (p / f).parent.mkdir(parents=True, exist_ok=True)
+            (p / f).write_text(text)
+        sh(p, "git", "add", "-A")
+        sh(p, "git", "commit", "-qm", msg)
+
+    def release(self, p, *extra, words=("--run-gates", "--push")):
+        ap = argparse.ArgumentParser()
+        gate.register(ap.add_subparsers())
+        args = ap.parse_args(["release", *(["--project", str(p)] if p else []), *words, *extra])
+        with redirect_stdout(io.StringIO()) as out:
+            code = args.func(args)
+        return code, out.getvalue()
+
+    def main(self) -> str:
+        return sh(self.remote, "git", "rev-parse", "-q", "--verify", "main", ok=False)
+
+    def on_main(self, path: str) -> str:
+        return sh(self.remote, "git", "show", f"main:{path}", ok=False)
+
+    def assertReleased(self, p, code, out):
+        """On main and on the chat's branch alike, with nothing left behind."""
+        self.assertEqual(code, 0, out)
+        self.assertIn("released", out)
+        head = sh(p, "git", "rev-parse", "HEAD")
+        self.assertEqual(self.main(), head, out)
+        me = sh(p, "git", "branch", "--show-current")
+        if me:
+            self.assertEqual(sh(self.remote, "git", "rev-parse", me), head)
+        self.assertEqual(sh(p, "git", "status", "--porcelain"), "")
+
+    def assertNotReleased(self, before, code, out):
+        self.assertNotEqual(code, 0, out)
+        self.assertEqual(self.main(), before, out)
+        self.assertNotIn("released ", out.replace("not released ", "").replace("NOT released ", ""))
+
+
+class Order(World):
+    def test_main_is_merged_before_the_gate_runs_and_one_push_takes_the_records_along(self):
+        p, o = self.project(), self.clone()
+        self.put(o, {"theirs.txt": "x\n"})
+        sh(o, "git", "push", "-q", "origin", "HEAD:main")
+        self.put(p, {"mine.txt": "y\n"})
+        self.gate_does("test -f theirs.txt")  # red unless main is already in
+        (p / ".brain" / "STATE.md").write_text((p / ".brain" / "STATE.md").read_text() + "\n")  # records are committed for the chat
+        code, out = self.release(p)
+        self.assertReleased(p, code, out)
+        self.assertEqual(self.ran(), ["full"])
+        self.assertIn('"exit": 0', self.on_main(".brain/log/gates.jsonl"))
+        self.assertEqual(len(self.on_main(".brain/log/releases.jsonl").splitlines()), 1)
+
+    def test_a_conflict_stops_before_the_gate_names_the_files_and_changes_nothing(self):
+        p, o = self.project(), self.clone()
+        self.put(o, {"a.txt": "theirs\n"})
+        sh(o, "git", "push", "-q", "origin", "HEAD:main")
+        self.put(p, {"a.txt": "mine\n"})
+        head, main = sh(p, "git", "rev-parse", "HEAD"), self.main()
+        code, out = self.release(p)
+        self.assertNotReleased(main, code, out)
+        self.assertIn("a.txt", out)
+        self.assertIn("git merge origin/main", out)
+        self.assertEqual(self.ran(), [])
+        self.assertEqual((sh(p, "git", "rev-parse", "HEAD"), sh(p, "git", "status", "--porcelain")), (head, ""))
+
+    def test_uncommitted_work_is_named_and_refused(self):
+        p = self.project()
+        (p / "half.txt").write_text("x")
+        code, out = self.release(p)
+        self.assertNotReleased(self.main(), code, out)
+        self.assertIn("half.txt", out)
+
+    def push_during_gate(self, o, files, times=1):
+        """The gate that, while it runs, lets another chat release something."""
+        lines = "".join(f"echo x$n >> {f}; " for f in files)
+        self.gate_does(f"n=$(wc -l < {self.runs}); if [ $n -le {times} ]; then cd {o}; {lines} git add -A; "
+                       "git commit -qm more; git push -q origin HEAD:main; fi")
+
+    def test_main_moved_during_the_gate_with_other_files_only_the_fast_check_runs_again(self):
+        p, o = self.project(fast=True), self.clone()
+        self.put(p, {"mine.txt": "y\n"})
+        self.push_during_gate(o, ["theirs.txt"])
+        code, out = self.release(p)
+        self.assertReleased(p, code, out)
+        self.assertEqual(self.ran(), ["full", "fast"])
+        self.assertEqual(self.on_main("theirs.txt"), "x1")
+
+    def test_without_a_fast_check_nothing_runs_again(self):
+        p, o = self.project(), self.clone()
+        self.put(p, {"mine.txt": "y\n"})
+        self.push_during_gate(o, ["theirs.txt"])
+        code, out = self.release(p)
+        self.assertReleased(p, code, out)
+        self.assertEqual(self.ran(), ["full"])
+
+    def test_main_moved_during_the_gate_in_a_file_changed_here_too_the_gate_runs_again(self):
+        p, o = self.project(fast=True), self.clone()
+        self.put(p, {"a.txt": "0\n" + (p / "a.txt").read_text()})  # the other chat adds at the end: a clean merge
+        self.push_during_gate(o, ["a.txt"])
+        code, out = self.release(p)
+        self.assertReleased(p, code, out)
+        self.assertEqual(self.ran(), ["full", "full"])
+
+    def test_a_changed_gate_on_main_is_run_even_when_no_file_overlaps(self):
+        p, o = self.project(fast=True), self.clone()
+        self.put(p, {"mine.txt": "y\n"})
+        m = c.load_manifest(o)
+        m["gates"][0]["command"] += " # stricter"
+        (self.ws / "stricter.json").write_text(json.dumps(m))
+        self.gate_does(f"[ $(wc -l < {self.runs}) = 1 ] || exit 0; cd {o}; cp {self.ws}/stricter.json .brain/project.json; "
+                       "git commit -qam gate; git push -q origin HEAD:main")
+        code, out = self.release(p)
+        self.assertReleased(p, code, out)
+        self.assertEqual(self.ran(), ["full", "full"])
+
+    def test_after_three_rounds_it_says_what_to_do(self):
+        p, o = self.project(), self.clone()
+        self.put(p, {"a.txt": "0\n" + (p / "a.txt").read_text()})
+        self.push_during_gate(o, ["a.txt"], times=99)
+        code, out = self.release(p)
+        self.assertEqual(code, 1)
+        self.assertEqual(self.ran(), ["full"] * 3)
+        self.assertIn("not released", out)
+        self.assertNotIn("0\n1", self.on_main("a.txt"))
+
+    def test_a_push_that_lost_the_race_starts_again_and_leaves_one_release_record(self):
+        p, o = self.project(), self.clone()
+        self.put(p, {"mine.txt": "y\n"})
+        hook = p / ".git" / "hooks" / "pre-push"  # another chat lands between the last look and the push
+        hook.write_text(f"#!/bin/sh\nunset GIT_DIR GIT_WORK_TREE\n[ -f {self.ws}/once ] && exit 0\ntouch {self.ws}/once\ncd {o}\n"
+                        "echo x > theirs.txt; git add -A; git commit -qm theirs; git push -q origin HEAD:main\n")
+        hook.chmod(0o755)
+        code, out = self.release(p)
+        self.assertReleased(p, code, out)
+        self.assertEqual(self.ran(), ["full"])
+        self.assertEqual(len(self.on_main(".brain/log/releases.jsonl").splitlines()), 1)
+        self.assertEqual(self.on_main("theirs.txt"), "x")
+
+    def test_commits_made_here_during_the_gate_are_gated_themselves(self):
+        p = self.project()
+        self.put(p, {"mine.txt": "y\n"})
+        self.gate_does(f"[ $(wc -l < {self.runs}) = 1 ] || exit 0; echo late > late.txt; git add -A; git commit -qm late")
+        code, out = self.release(p)
+        self.assertReleased(p, code, out)
+        self.assertEqual(self.ran(), ["full", "full"])
+        self.assertEqual([r["dirty"] for r in c.read_jsonl(gate.gates_path(p))], [True, False])
+
+    def test_two_chats_at_once_both_land_with_one_full_gate_each(self):
+        a = self.project(fast=True)
+        b = self.clone("two")
+        self.put(a, {"mine.txt": "a\n"})
+        self.put(b, {"other.txt": "b\n"})
+        meet = self.ws / "meet"   # each gate waits until the other one runs too
+        meet.mkdir()
+        self.gate_does(f"touch {meet}/$$; i=0; while [ $(ls {meet} | wc -l) -lt 2 ] && [ $i -lt 200 ]; do sleep 0.05; i=$((i+1)); done")
+        procs = [subprocess.Popen([sys.executable, str(ROOT / "bin" / "brain"), "release", "--project", str(p), "--run-gates", "--push"],
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for p in (a, b)]
+        outs = [x.communicate(timeout=60)[0] for x in procs]
+        self.assertEqual([x.returncode for x in procs], [0, 0], outs)
+        self.assertEqual((self.on_main("mine.txt"), self.on_main("other.txt")), ("a", "b"))
+        self.assertEqual(sorted(self.ran()), ["fast", "full", "full"])
+        self.assertEqual(len(self.on_main(".brain/log/releases.jsonl").splitlines()), 2)
+
+
+class Gates(World):
+    def test_a_gate_that_is_green_on_this_code_is_not_run_again(self):
+        p = self.project()
+        self.put(p, {"mine.txt": "y\n"})
+        gate.run_gates(p)
+        self.assertEqual(self.ran(), ["full"])
+        (p / "STATUS.md").write_text("later\n")  # records may change
+        sh(p, "git", "commit", "-qam", "records")
+        sh(p, "git", "reset", "-q", "--soft", "main")  # and so may the history
+        sh(p, "git", "commit", "-qm", "squashed")
+        code, out = self.release(p)
+        self.assertReleased(p, code, out)
+        self.assertEqual(self.ran(), ["full"])
+        self.assertIn("already green on this code", out)
+
+    def test_a_recorded_check_with_the_gates_command_counts_only_from_the_projects_folder(self):
+        p = self.project()
+        self.put(p, {"mine.txt": "y\n"})
+        row = {"at": c.now_iso(), "id": "smoke", "command": f"sh {self.script}", "exit": 0, "seconds": 3, "commit": sh(p, "git", "rev-parse", "HEAD"), "dirty": False}
+        c.append_jsonl(p / ".brain" / "checks.jsonl", row)
+        self.assertFalse(gate.green_at_head(p)[0])  # nobody knows where that ran
+        c.append_jsonl(p / ".brain" / "checks.jsonl", dict(row, cwd="."))
+        self.assertTrue(gate.green_at_head(p)[0])
+
+    def test_a_red_gate_shows_why_and_a_later_look_repeats_it(self):
+        p = self.project()
+        self.put(p, {"mine.txt": "y\n"})
+        main = self.main()
+        self.gate_does("echo 'ok 1 - handles an error'; seq 1 50; echo 'not ok 2 - the total is wrong'; seq 51 99; exit 7")
+        code, out = self.release(p)
+        self.assertNotReleased(main, code, out)
+        for word in ("exit 7", "the total is wrong", str(p / ".brain" / "log" / "run")):
+            self.assertIn(word, out)
+        self.assertNotIn("handles an error", out)
+        log = Path(out.split("full output: ")[1].split()[0])
+        self.assertIn("75", log.read_text().split())
+        self.assertEqual(sh(p, "git", "status", "--porcelain"), "")
+        code, out = self.release(p, words=("--push",))
+        self.assertNotReleased(main, code, out)
+        self.assertIn("the total is wrong", out)
+        self.assertEqual(self.ran(), ["full"])
+
+    def test_a_gate_over_its_own_limit_says_so_and_leaves_nothing_running(self):
+        p = self.project(timeout=0.5)
+        self.put(p, {"mine.txt": "y\n"})
+        self.gate_does(f"(sleep 30; echo late >> {self.runs}) & echo $! > {self.ws}/pid; wait")
+        start = time.time()
+        code, out = self.release(p)
+        self.assertLess(time.time() - start, 10)
+        self.assertNotReleased(self.main(), code, out)
+        self.assertIn("STOPPED by its time limit", out)
+        self.assertIn('"timeout"', out)
+        pid = int((self.ws / "pid").read_text())
+        self.assertFalse(Path(f"/proc/{pid}").exists() and "Z" not in Path(f"/proc/{pid}/stat").read_text().split(")")[1][:3])
+
+    def test_a_gates_limit_is_never_learned(self):
+        self.assertEqual(gate.gate_limit({"id": "x"}), 3600)
+        self.assertEqual(gate.gate_limit({"id": "x", "timeout": 7200}), 7200)
+        p = self.project()
+        self.put(p, {"mine.txt": "y\n"})
+        from engine import timebox
+        for _ in range(6):
+            timebox.observe(timebox.store_path(p), timebox.key_for("cmd", f"sh {self.script}"), 0.01)
+        with mock.patch.object(timebox, "COMMAND_FLOOR", 0.01), mock.patch.object(gate, "execute", wraps=gate.execute) as ex:
+            self.assertEqual(gate.run_gates(p)[0], 0)
+        self.assertEqual(ex.call_args[0][3], 3600)
+
+    def test_a_long_gate_is_announced_and_a_second_start_reports_the_first(self):
+        p = self.project()
+        self.put(p, {"mine.txt": "y\n"})
+        c.append_jsonl(gate.gates_path(p), {"gate": "checks", "command": f"sh {self.script}", "exit": 0, "seconds": 900, "at": "2026-01-01T00:00:00Z"})
+        self.gate_does(f"{sys.executable} {ROOT}/bin/brain release --project {p} --run-gates --push > {self.ws}/second.txt; echo $? >> {self.ws}/second.txt")
+        code, out = self.release(p)
+        self.assertReleased(p, code, out)
+        self.assertIn("start it in the background", out)
+        self.assertIn("last green run took 15 min", out)
+        second = (self.ws / "second.txt").read_text()
+        self.assertIn("already running here: a release", second)
+        self.assertIn("gate checks", second)
+        self.assertEqual(second.split()[-1], "3")
+        self.assertEqual(self.ran(), ["full"])
+
+
+class Remote(World):
+    def refuse_main(self, words):
+        hook = self.remote / "hooks" / "pre-receive"
+        hook.write_text(f"#!/bin/sh\nwhile read a b ref; do [ $ref = refs/heads/main ] && echo '{words}' >&2 && exit 1; done; exit 0\n")
+        hook.chmod(0o755)
+
+    def test_a_protected_main_gives_the_services_words_and_keeps_the_work_safe(self):
+        p = self.project()
+        self.put(p, {"mine.txt": "y\n"})
+        main = self.main()
+        self.refuse_main("error: GH006: Protected branch update failed for refs/heads/main.")
+        code, out = self.release(p)
+        self.assertNotReleased(main, code, out)
+        self.assertIn("GH006: Protected branch update failed", out)
+        self.assertIn("Settings, Rules", out)
+        self.assertEqual(sh(self.remote, "git", "show", "claude/one:mine.txt"), "y")
+        self.assertEqual(sh(p, "git", "status", "--porcelain"), "")
+        self.assertFalse((p / ".brain/log/releases.jsonl").read_text())  # no record of a release that was not
+        # allowed again: the gate is not repeated
+        (self.remote / "hooks" / "pre-receive").unlink()
+        self.assertReleased(p, *self.release(p))
+        self.assertEqual(self.ran(), ["full"])
+
+    def test_a_detached_head_is_released(self):
+        p = self.project()
+        sh(p, "git", "switch", "-q", "--detach")
+        self.put(p, {"mine.txt": "y\n"})
+        self.assertReleased(p, *self.release(p))
+
+    def test_the_first_release_to_an_empty_remote(self):
+        p = self.project(push=False)
+        self.assertEqual(self.main(), "")
+        self.assertReleased(p, *self.release(p))
+        self.assertEqual(self.ran(), ["full"])
+
+    def test_an_unreachable_remote_is_not_an_empty_one(self):
+        p = self.project()
+        self.put(p, {"mine.txt": "y\n"})
+        self.remote.rename(self.ws / "gone.git")
+        code, out = self.release(p)
+        self.assertEqual(code, 1)
+        self.assertIn("could not reach origin", out)
+        self.assertEqual(self.ran(), [])
+
+    def test_a_push_that_did_not_arrive_is_never_called_released(self):
+        p = self.project()
+        self.put(p, {"mine.txt": "y\n"})
+        main, real = self.main(), br.run
+
+        def lost(project, *a, **k):
+            return subprocess.CompletedProcess(a, 0, "", "") if a[:1] == ("push",) else real(project, *a, **k)
+        with mock.patch.object(br, "run", lost):
+            code, out = self.release(p)
+        self.assertNotReleased(main, code, out)
+        self.assertIn("NOT confirmed", out)
+
+    def test_nothing_new_is_said_and_only_records_need_no_gate(self):
+        p = self.project()
+        code, out = self.release(p)
+        self.assertEqual((code, "nothing to release" in out), (0, True), out)
+        (p / "STATUS.md").write_text("new\n")
+        code, out = self.release(p)
+        self.assertReleased(p, code, out)
+        self.assertEqual(self.ran(), [])
+        self.assertIn("only records", out)
+
+    def test_the_live_address_is_named_when_missing_and_set_by_one_command(self):
+        p = self.project()
+        self.put(p, {"mine.txt": "y\n"})
+        code, out = self.release(p)
+        self.assertReleased(p, code, out)
+        self.assertIn("release --live <address>", out)
+        with mock.patch.object(gate, "check_live", return_value=(True, "live address answered 200")) as asked:
+            code, out = self.release(p, "--live", "https://site.example/app", words=())
+        self.assertReleased(p, code, out)  # the setting itself is on main, without another gate run
+        self.assertEqual(self.ran(), ["full"])
+        self.assertEqual(asked.call_args[0][0], "https://site.example/app")
+        self.assertIn("which version it serves was not checked", out)
+        self.assertEqual(json.loads(self.on_main(".brain/project.json"))["release"]["live_url"], "https://site.example/app")
+        self.assertEqual(self.release(p, "--live", "site", words=())[0], 1)
+
+
+class OtherRepositories(World):
+    def plain(self) -> Path:
+        p = self.ws / "deep" / "plain"
+        p.mkdir(parents=True)
+        sh(p, "git", "init", "-q", "-b", "main")
+        self.put(p, {"a.txt": "1\n2\n3\n4\n5\n"}, "start")
+        sh(p, "git", "remote", "add", "origin", self.remote)
+        sh(p, "git", "push", "-q", "origin", "main")
+        sh(p, "git", "switch", "-qc", "claude/one")
+        return p
+
+    def test_a_plain_repository_takes_main_in_and_stops_only_where_files_overlap(self):
+        p, o = self.plain(), self.clone()
+        self.put(o, {"b.txt": "x\n"})
+        sh(o, "git", "push", "-q", "origin", "HEAD:main")
+        self.put(p, {"a.txt": "0\n1\n2\n3\n4\n5\n"})
+        code, out = self.release(p)
+        self.assertReleased(p, code, out)
+        self.assertIn("no brain gates", out)
+        self.assertFalse((p / ".brain").exists())
+        sh(o, "git", "pull", "-q", "origin", "main")
+        self.put(o, {"a.txt": "0\n1\n2\n3\n4\n5\n6\n"})
+        sh(o, "git", "push", "-q", "origin", "HEAD:main")
+        main = self.main()
+        self.put(p, {"a.txt": "zero\n1\n2\n3\n4\n5\n"})
+        code, out = self.release(p)
+        self.assertNotReleased(main, code, out)
+        self.assertIn("a.txt", out)
+        self.assertReleased(p, *self.release(p))
+
+    def brain(self) -> Path:
+        """A stand-in for the brain: its own commands and shards note each run."""
+        b = self.ws / "Claude-Brain"
+        b.mkdir()
+        sh(b, "git", "init", "-q", "-b", "main")
+        note = f"import sys\nopen({str(self.runs)!r}, 'a').write('-'.join(sys.argv[1:]) + '\\n')\n"
+        self.put(b, {"bin/brain": note, "engine/branches.py": "", "tests/shard.py": note, "learning/inbox/s.jsonl": "{}\n"}, "start")
+        sh(b, "git", "remote", "add", "origin", self.remote)
+        sh(b, "git", "push", "-q", "origin", "main")
+        sh(b, "git", "switch", "-qc", "claude/one")
+        self.put(b, {"engine/x.py": "x = 1\n"})
+        return b
+
+    def test_the_brain_releases_itself_with_its_own_gates(self):
+        b = self.brain()
+        (b / "learning/inbox/s.jsonl").write_text("{}\n{}\n")  # this chat's records
+        with mock.patch.object(c, "BRAIN_ROOT", b):
+            code, out = self.release(None, "--brain")
+            self.assertReleased(b, code, out)
+            self.assertEqual(sorted(self.ran()), ["0-4", "1-4", "2-4", "3-4", "doctor", "items-check", "lint"])
+            self.assertFalse((b / ".brain").exists())
+            # with no project attached the flag is not needed; the same code is not tested twice
+            self.put(b, {"learning/inbox/t.jsonl": "{}\n"}, "records")
+            with mock.patch.object(Path, "cwd", return_value=b), mock.patch.object(c, "sibling_dirs", return_value=[]):
+                code, out = self.release(None)
+            self.assertReleased(b, code, out)
+        self.assertEqual(len(self.ran()), 7)
+
+    def test_with_several_projects_beside_it_the_brain_is_not_released_by_mistake(self):
+        b = self.brain()
+        for n in ("p1", "p2"):
+            (self.ws / n).mkdir()
+            sh(self.ws / n, "git", "init", "-q")
+            contract.init(self.ws / n, n, "software")
+        main = self.main()
+        with mock.patch.object(c, "BRAIN_ROOT", b), mock.patch.object(Path, "cwd", return_value=b), \
+                mock.patch("engine.orient.check_project", return_value=None):
+            code, out = self.release(None)
+        self.assertNotReleased(main, code, out)
+        self.assertIn("--brain", out)
+        self.assertEqual(self.ran(), [])
+
+    def test_a_red_quick_gate_of_the_brain_spares_the_long_ones(self):
+        b = self.brain()
+        self.put(b, {"bin/brain": (b / "bin/brain").read_text() + "sys.exit(sys.argv[1] == 'lint')\n"})
+        with mock.patch.object(c, "BRAIN_ROOT", b):
+            code, out = self.release(None, "--brain")
+        self.assertNotReleased(self.main(), code, out)
+        self.assertEqual(self.ran(), ["doctor", "lint"])
+        self.assertIn("not run: items check, tests 1 of 4", out)
+
+
+class Checkpoint(World):
+    """state.push_bookkeeping: records reach the remote, work does not ride along."""
+
+    def test_a_changed_gate_command_is_not_committed_as_a_checkpoint(self):
+        p = self.project()
+        m = c.load_manifest(p)
+        m["gates"][0]["command"] = "true"
+        c.write_json(p / ".brain" / "project.json", m)
+        (p / "STATUS.md").write_text("new\n")
+        self.assertIn("checkpoint pushed to claude/one; 1 other uncommitted change(s)", state.push_bookkeeping(p))
+        self.assertEqual(sh(p, "git", "status", "--porcelain"), "M .brain/project.json")
+
+    def test_a_detached_head_is_named_and_the_work_is_saved(self):
+        p = self.project()
+        sh(p, "git", "switch", "-q", "--detach")
+        self.put(p, {"mine.txt": "y\n"})
+        note = state.push_bookkeeping(p)
+        self.assertIn("detached HEAD", note)
+        self.assertIn("snapshot", note)
+
+    def test_on_main_records_go_out_also_when_others_released_first(self):
+        p, o = self.project(), self.clone()
+        self.put(o, {"theirs.txt": "x\n"})
+        sh(o, "git", "push", "-q", "origin", "HEAD:main")
+        sh(p, "git", "switch", "-q", "main")
+        (p / "STATUS.md").write_text("new\n")
+        self.assertIn("checkpoint pushed to main", state.push_bookkeeping(p))
+        self.assertEqual((self.on_main("STATUS.md"), self.on_main("theirs.txt")), ("new", "x"))
+
+    def test_a_git_failure_is_not_read_as_nothing_unreleased(self):
+        p = self.project()
+        sh(p, "git", "switch", "-q", "main")
+        self.put(p, {"mine.txt": "y\n"})
+        sh(p, "git", "fetch", "-q")
+        self.assertIn("1 changed file(s) are not released", state.release_branch_block(p, "main"))
+        real = br.run
+        with mock.patch.object(br, "run", lambda q, *a, **k: subprocess.CompletedProcess(a, 124, "", "slow") if a[0] == "diff" else real(q, *a, **k)):
+            self.assertIn("could not say", state.release_branch_block(p, "main"))
+
+
+if __name__ == "__main__":
+    unittest.main()

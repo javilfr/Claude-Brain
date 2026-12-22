@@ -239,7 +239,7 @@ class HygieneTests(unittest.TestCase):
         self.assertIn("docs/NEXT_SESSION.md", blob)
 
     def test_bookkeeping_definition_is_shared_with_gates(self):
-        self.assertIs(gate.is_bookkeeping, state.is_bookkeeping)
+        self.assertIs(gate.record_test, state.record_test)
         self.assertTrue(state.is_bookkeeping(".brain/log/gates.jsonl"))
         self.assertFalse(state.is_bookkeeping("src/app.ts"))
 

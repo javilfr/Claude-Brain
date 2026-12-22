@@ -9,6 +9,7 @@ a generated view for reading.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from . import common as c
@@ -44,7 +45,49 @@ def load(project: Path) -> list[dict]:
         if not isinstance(row, dict) or not row.get("id"):
             raise LedgerError(f"requirements.jsonl line {n} is not a requirement (no id)")
         rows.append(row)
-    return rows
+    return join(rows)
+
+
+RANK = {"done": 2, "dropped": 1}  # what a chat settled wins over a line another chat still had open
+
+
+def _words(row: dict) -> str:
+    return " ".join(str(row.get("quote", "")).split()).lower()
+
+
+def _tag(text: str) -> str:
+    return c.sha256_text(text)[:3]
+
+
+def join(rows: list[dict]) -> list[dict]:
+    """One row per id. When two chats' ledgers are merged, every line of both
+    is kept, so an id can stand twice: as the same requirement in an older
+    and a newer state, or as two requirements that took the same number. The
+    first is joined (done wins, evidence of both). Of the second, one keeps
+    the id and the others get it with a tag made from their own words, so
+    every chat that reads the file arrives at the same ids."""
+    same_id: dict[str, dict[str, dict]] = {}
+    for r in rows:
+        words = same_id.setdefault(str(r["id"]), {})
+        old = words.get(_words(r))
+        if old is None or (str(r.get("added", "")) or "~") < (str(old.get("added", "")) or "~"):
+            words[_words(r)] = r
+    keeper = {rid: min(w, key=lambda q: (str(w[q].get("added", "")) or "~", _tag(q), q)) for rid, w in same_id.items()}
+    out: dict[str, dict] = {}
+    for r in rows:
+        rid, words = str(r["id"]), _words(r)
+        if words != keeper[rid]:
+            r = dict(r, id=f"{rid}-{_tag(words)}")
+        old = out.get(r["id"])
+        if old is None:
+            out[r["id"]] = r
+            continue
+        new_wins = RANK.get(r.get("status"), 0) >= RANK.get(old.get("status"), 0)
+        first, second = (r, old) if new_wins else (old, r)
+        both = {**second, **{k: v for k, v in first.items() if v not in ("", None, [])}}
+        evidence = {str(e): e for x in (old, r) for e in (x.get("evidence") or [])}
+        out[r["id"]] = {**both, "evidence": list(evidence.values())}
+    return list(out.values())
 
 
 def guarded(func):
@@ -76,13 +119,27 @@ def render(project: Path, rows: list[dict]) -> None:
 
 
 def next_id(rows: list[dict]) -> str:
-    nums = [int(r["id"][2:]) for r in rows if str(r.get("id", "")).startswith("R-") and r["id"][2:].isdigit()]
-    return f"R-{(max(nums) + 1 if nums else 1):03d}"
+    """The next number, with a short tag of this chat: two chats that both
+    add a line before either sees the other's must not take the same id."""
+    nums = [int(m.group(1)) for r in rows if (m := re.match(r"R-(\d+)(?:-|$)", str(r.get("id", ""))))]
+    chat = c.session_id()
+    return f"R-{(max(nums) + 1 if nums else 1):03d}" + ("" if chat == "local" else "-" + _tag(chat))
 
 
 def find(rows: list[dict], rid: str) -> dict | None:
-    rid = rid.upper()
-    return next((r for r in rows if r.get("id") == rid), None)
+    """The row with this id; the tag may be left out when only one has the number."""
+    hits = _hits(rows, rid)
+    return hits[0] if len(hits) == 1 else None
+
+
+def _hits(rows: list[dict], rid: str) -> list[dict]:
+    rid = rid.lower()
+    return [r for r in rows if str(r.get("id", "")).lower() == rid] or [r for r in rows if str(r.get("id", "")).lower().startswith(rid + "-")]
+
+
+def absent(rows: list[dict], rid: str) -> str:
+    hits = _hits(rows, rid)
+    return f"no requirement {rid}" + (": say which, " + " or ".join(r["id"] for r in hits[:5]) if hits else "")
 
 
 def problems(rows: list[dict]) -> list[str]:
@@ -134,7 +191,7 @@ def cmd_set(args) -> int:
     rows = load(project)
     r = find(rows, args.id)
     if not r:
-        print(f"no requirement {args.id}")
+        print(absent(rows, args.id))
         return 1
     if args.passes_when:
         r["passes_when"] = args.passes_when.strip()
@@ -152,7 +209,7 @@ def cmd_evidence(args) -> int:
     rows = load(project)
     r = find(rows, args.id)
     if not r:
-        print(f"no requirement {args.id}")
+        print(absent(rows, args.id))
         return 1
     for e in args.evidence:
         e = c.clip(e, 240)
@@ -179,7 +236,12 @@ def cmd_verify(args) -> int:
         return 1
     from .gate import run_filtered
     rows = load(project)
-    todo = [r for r in rows if r.get("status", "open") == "open" and (not args.id or r["id"] in args.id)]
+    unknown = [i for i in args.id if find(rows, i) is None]
+    if unknown:
+        print("; ".join(absent(rows, i) for i in unknown))
+        return 1
+    chosen = [find(rows, i)["id"] for i in args.id]
+    todo = [r for r in rows if r.get("status", "open") == "open" and (not chosen or r["id"] in chosen)]
     if not todo:
         print("no open requirement to verify")
         return 0
@@ -220,7 +282,7 @@ def cmd_drop(args) -> int:
     rows = load(project)
     r = find(rows, args.id)
     if not r:
-        print(f"no requirement {args.id}")
+        print(absent(rows, args.id))
         return 1
     r["status"], r["reason"] = "dropped", args.reason.strip()
     save(project, rows)

@@ -127,13 +127,41 @@ def release_branch_block(project: Path, branch: str) -> str:
     rel = c.load_manifest(project).get("release", {}) or {}
     if rel.get("rule") != "main-on-green" or branch != rel.get("branch", "main"):
         return ""
-    if not git(project, "rev-parse", "--verify", "--quiet", f"origin/{branch}"):
+    if not br.sha_of(project, f"origin/{branch}"):
         return f"this is the release branch ({branch}) and it has never been released: use `brain release`"
-    ahead = [l for l in git(project, "diff", "--name-only", f"origin/{branch}", "HEAD").splitlines() if l.strip()]
-    work = [f for f in ahead if not is_bookkeeping(f)]
+    # Three dots: only what this side changed, not what other chats released since.
+    r = br.run(project, "diff", "--name-only", "-z", "--no-renames", f"origin/{branch}...HEAD")
+    if r.returncode != 0:
+        return f"this is the release branch ({branch}) and git could not say what is unreleased ({c.clip(r.stderr, 80)}): use `brain release`"
+    work = [f for f in r.stdout.split("\0") if f and not is_bookkeeping(f)]
     if work:
         return f"this is the release branch ({branch}) and {len(work)} changed file(s) are not released yet (e.g. {work[0]}): use `brain release`, which pushes only on a green gate"
     return ""
+
+
+def record_test(project: Path):
+    """The function that tells a record of the work from the work, for this
+    repository: the contract's bookkeeping, and in the brain its inbox."""
+    brain = br.is_brain(project)
+    return lambda path: is_bookkeeping(path) or (brain and path.startswith(br.BRAIN_RECORDS))
+
+
+def commit_records(project: Path, message: str = "chore(brain): checkpoint") -> tuple[bool, str]:
+    """Commit the changed bookkeeping files and nothing else: (committed
+    something, problem). The manifest and the project's own tools are work:
+    a changed gate command never rides along under a checkpoint."""
+    is_record = record_test(project)
+    books = [f for _, f in br.changed(project) if is_record(f)]
+    if not books:
+        return False, ""
+    spec = "\n".join(f":(literal){f}" for f in dict.fromkeys(books)) + "\n"
+    added = br.run(project, "add", "-A", "--pathspec-from-file=-", text_in=spec)
+    # No commit hooks: a hook that runs the project's whole suite has nothing to test here.
+    made = br.run(project, "commit", "-q", "--no-verify", "-m", message, "--pathspec-from-file=-", text_in=spec,
+                  env=br.identity_env(project)) if added.returncode == 0 else added
+    if made.returncode != 0:
+        return False, c.clip(made.stderr or made.stdout, 160)
+    return True, ""
 
 
 def push_bookkeeping(project: Path) -> str:
@@ -143,21 +171,15 @@ def push_bookkeeping(project: Path) -> str:
     project = Path(project)
     if not (project / ".git").exists():
         return "not pushed: the project is not a git repository"
-    changed = [f for _, f in br.changed(project)]
-    others = [f for f in changed if not is_bookkeeping(f)]
-    books = [f for f in changed if is_bookkeeping(f)]
-    if books:
-        # only paths that exist or are tracked: git rejects a pathspec that matches nothing
-        paths = [p for p in (".brain", "STATUS.md", "NEEDS_YOU.md")
-                 if (project / p).exists() or git(project, "ls-files", "--", p)]
-        subprocess.run(["git", "-C", str(project), "add", "--", *paths], capture_output=True)
-        made = subprocess.run(["git", "-C", str(project), "commit", "-q", "-m", "chore(brain): checkpoint", "--", *paths], capture_output=True, text=True)
-        if made.returncode != 0:
-            return "not pushed: could not commit the checkpoint (" + c.clip(made.stderr or made.stdout, 100) + ")"
-    if not git(project, "remote"):
+    books, problem = commit_records(project)
+    if problem:
+        return "not pushed: could not commit the checkpoint (" + problem + ")"
+    others = [f for _, f in br.changed(project) if not is_bookkeeping(f)]
+    if not br.has_remote(project):
         return ("checkpoint committed; " if books else "") + "not pushed: the project has no remote"
-    branch = git(project, "rev-parse", "--abbrev-ref", "HEAD")
-    blocked = release_branch_block(project, branch)
+    branch = br.current_branch(project)
+    blocked = release_branch_block(project, branch) if branch else \
+        "no branch is checked out here (detached HEAD): `git switch -c <name>`, then checkpoint again"
     # Work that is not on the remote is lost when the container is reclaimed:
     # unreleased commits on the release branch, and uncommitted changes. A
     # snapshot of the whole working folder goes to a private side branch, so
@@ -166,9 +188,17 @@ def push_bookkeeping(project: Path) -> str:
     snap = f"; {snap}" if snap else ""
     if blocked:
         return "checkpoint committed; not pushed: " + blocked + snap
-    pushed = subprocess.run(["git", "-C", str(project), "push", "-q", "-u", "origin", branch], capture_output=True, text=True, timeout=120)
-    if pushed.returncode != 0:
-        return "checkpoint committed; PUSH FAILED: " + c.clip(pushed.stderr, 140) + snap
+    for again in (True, False):
+        pushed = br.run(project, "push", "-q", "-u", "origin", branch, timeout=180)
+        if pushed.returncode == 0:
+            break
+        # Another chat pushed this branch first: take its commits in, once.
+        theirs = again and not br.fetch(project) and br.sha_of(project, f"origin/{branch}")
+        if not theirs or br.contains(project, "HEAD", theirs):
+            return "checkpoint committed; PUSH FAILED: " + c.clip(pushed.stderr, 140) + snap
+        ok, why = br.merge(project, f"origin/{branch}")
+        if not ok:
+            return f"checkpoint committed; PUSH FAILED: origin/{branch} has other commits: {why}" + snap
     note = f"; {len(others)} other uncommitted change(s) left for their author" if others else ""
     return f"checkpoint pushed to {branch}{note}{snap}"
 
