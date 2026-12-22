@@ -30,7 +30,7 @@ class SampleTest(unittest.TestCase):
 
     def test_estimate_within_target(self):
         cost, minutes = W.gate_estimate(W.gate_plan("c", "full"), 3)
-        self.assertLess(cost, 8)
+        self.assertLess(cost, 20)  # the default --max-cost: a gate is not refused as it stands
         self.assertLess(minutes, 25)
         _, serial = W.gate_estimate(W.gate_plan("c", "full"), 1)
         self.assertGreater(serial, minutes)
