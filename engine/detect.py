@@ -261,7 +261,7 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
 
 # In the trials of 22 December most chats that were asked this had read all they needed after a minute or two and then ran the
 # whole suite, or waited for an installation: he got the answer after 12 to 17 minutes. Told to end the turn with the answer,
-# 12 of 12 did so after a minute or two. Asked to answer and then to go on, 7 of 16 kept the answer to themselves and worked
+# 12 of 12 did so after a minute or two. Asked to answer and then to go on, 9 of 18 kept the answer to themselves and worked
 # on, whatever this said about writing it first: what a chat has to say it says at the end of its turn. So the turn ends here
 # too, and a call in the background brings it back to the work. Printed last; `unsaid` comes back to it.
 WHERE = ("he wrote \"{}\". If that asks how things stand, the answer is the last message of this turn, a minute or two from now: read these lines and the records they name, "
