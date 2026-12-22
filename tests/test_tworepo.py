@@ -105,7 +105,7 @@ class Installer(Base):
         for script in SCRIPTS:
             self.assertTrue(any(str(ROOT / ".claude" / "hooks" / script) in x for x in cmds), script)
         self.assertEqual(d["hooks"]["PreToolUse"][0]["matcher"], "Edit|Write|MultiEdit")
-        self.assertTrue(all(Path(x.split()[1]).is_absolute() for x in cmds))
+        self.assertTrue(all(Path(x.split()[2]).is_absolute() for x in cmds))
 
     def test_install_is_idempotent_and_a_moved_brain_replaces_its_entries(self):
         f = self.settings({"hooks": {"Stop": [{"hooks": [{"type": "command", "command": "echo mine"}]}]}})
@@ -149,20 +149,29 @@ class Installer(Base):
         out = subprocess.run(brain + ["hooks", "uninstall", "--user"], capture_output=True, text=True, env=env)
         self.assertIn("removed 4", out.stdout)
         out = subprocess.run(brain + ["hooks", "setup-script"], capture_output=True, text=True, env=env)
-        self.assertIn("if [ -d Claude-Brain ]; then", out.stdout)
+        self.assertIn('python3 - "$PWD/Claude-Brain"', out.stdout)
         self.assertIn("|| true", out.stdout)
 
     def test_setup_script_lines_work_from_the_folder_holding_the_checkouts(self):
         holder = self.base / "checkouts"
         self.brain_copy(holder)
         script = hooks.setup_script()
-        for where, expect in ((holder, 4), (self.base / "empty", 0)):
+        # The service keeps the result for days, so a first chat without the
+        # brain must leave the same hooks; there they do nothing.
+        for where in (holder, self.base / "empty"):
             where.mkdir(exist_ok=True)
-            home = self.base / f"home-{where.name}"
-            p = subprocess.run(["bash", "-e", "-c", script], cwd=where, capture_output=True, text=True,
-                               env=dict(os.environ, HOME=str(home)))
-            self.assertEqual(p.returncode, 0, p.stderr)
-            self.assertEqual(len(hooks.installed(home / ".claude" / "settings.json")), expect)
+            f = self.base / f"home-{where.name}" / ".claude" / "settings.json"
+            if where == holder:  # the service has a hook of its own in this file
+                f.parent.mkdir(parents=True)
+                f.write_text(json.dumps({"hooks": {"Stop": [{"hooks": [{"type": "command", "command": "theirs"}]}]}}))
+            for _ in range(2):  # a second run changes nothing
+                p = subprocess.run(["bash", "-e", "-c", script], cwd=where, capture_output=True, text=True,
+                                   env=dict(os.environ, HOME=str(f.parent.parent)))
+                self.assertEqual((p.returncode, p.stderr), (0, ""))
+            self.assertEqual(len(hooks.installed(f)), 4)
+        for cmd in hooks.installed(f):
+            p = subprocess.run(["bash", "-c", cmd], input="{}", capture_output=True, text=True)
+            self.assertEqual((p.returncode, p.stdout, p.stderr), (0, "", ""), "a missing script must not block his message")
 
 
 class ForeignSessions(Base):

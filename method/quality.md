@@ -1,21 +1,12 @@
 # Quality
 
-Checks that run beat a model rereading its own work, reviewers need fresh context, and "double-check everything" lines make current models slower, not better. So quality lives in artefacts and scripts. This file holds the reasons; the procedures are in brain-plan, brain-verify and `method/dod/`.
+The reasons behind the checks in the skills. Definitions of done per kind of work are in `method/dod/`.
 
-## Requirements ledger
-
-At size 2 and above, every sentence the owner wrote becomes at least one line in `.brain/requirements.jsonl` (through `BRAIN req add`; `.brain/REQUIREMENTS.md` is generated from it): his exact words, a "passes when" written before work starts, and at the end a pointer to evidence (a gate log, a screenshot, a `path:line`, a source). Checking against his exact words, not the plan, catches plans that missed something. `BRAIN req check` fails while any line lacks evidence; nothing else calls it, so run it before reporting done and before a handover. An empty ledger passes, which is why every sentence must be entered.
-
-The claim-audit rule in `CLAUDE.md` nearly eliminated invented status reports in Anthropic's tests.
-
-## Review
-
-Review depth follows risk, not size: a one-line data migration at size 1 is high risk. One reviewer, not a panel. Criteria are yes/no "passes when" lines, not scores. The reviewer reports everything with evidence and an estimated severity and the lead filters afterwards, since a model told to report only serious issues holds back real ones. A reviewer always finds something, so stop when only style remains. The risk table is in brain-verify.
-
-## Creativity
-
-Where taste decides, real alternatives and a separate choice beat asking for "creative" output. The method is in brain-create.
-
-## What scripts catch, and what they do not
-
-Of 21 catalogued ways work is wrongly reported finished, the scripts catch a few: `release` treats a gate with no recorded exit code, or one recorded on an earlier commit, as not passed; `gate` flags added skip markers and TODO or not-implemented stubs in the diff; `req check` flags ledger lines without evidence. Nothing checks deleted tests, broken links, word counts or screenshot freshness yet, so those rest on the definitions of done and the reviewer.
+- **A claim needs something that ran.** "Done", "works" and "fixed" rest on a command, a picture or a source seen in this chat. `BRAIN check` records it; `release` treats a gate without a recorded exit code, or one recorded on an earlier commit, as not passed.
+- **Tests share the blind spots of their author.** In his projects releases were green when he, or a fresh reader, found wrong results and screens nobody had looked at: one independent review of 549 green tests found 86 faults, three of them critical. So large work, costly answers and everything he judges by eye get one reviewer with fresh eyes. A review after every small step costs much and finds little.
+- **A reviewer** gets the requirements and the finished thing, not the author's reasoning; reports everything with place, proof and how bad it is; repairs nothing. The lead makes each finding happen before repairing it, and stops when only style is left.
+- **Depth follows risk, not size.** One line that changes stored data deserves more care than a new page.
+- **A fault he reports is one of a class.** Look for its brothers, count them by script, bring the count to zero, keep the check (`brain-audit`).
+- **His exact words are the measure**, not the plan made from them: `.brain/REQUESTS.md` and `features.json`. With a ledger (`BRAIN req`), `BRAIN req check` fails while a line has no evidence.
+- **Taste** needs real alternatives and a separate choice, not the word "creative": `brain-create`.
+- **What no script checks yet**: deleted tests, screenshots older than the last change, broken links, invented facts. Those rest on the definitions of done and the reviewer.

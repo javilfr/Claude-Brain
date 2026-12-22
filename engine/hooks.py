@@ -43,8 +43,12 @@ def is_ours(hook: dict) -> bool:
     return isinstance(hook, dict) and TAG in str(hook.get("command", ""))
 
 
-def command_for(brain: Path, script: str) -> str:
-    return f"python3 {shlex.quote(str(Path(brain).resolve() / '.claude' / 'hooks' / script))} {TAG}"
+def command_for(brain: Path | str, script: str) -> str:
+    """The hook's command. It first looks whether the script is there: without
+    the brain Python would exit with 2, and Claude Code takes that as "block",
+    so a chat without the brain could not send a single message."""
+    path = shlex.quote(str(Path(brain) / ".claude" / "hooks" / script))
+    return f"test -f {path} || exit 0; python3 {path} {TAG}"
 
 
 def _load(path: Path) -> dict:
@@ -168,17 +172,34 @@ def install_project(project: Path) -> bool:
     return True
 
 
-SETUP_LINES = (
-    "# Claude Brain: install its hooks at user level, so they run in two-repository chats",
-    "# (repository hooks do not load there). Never fails the setup.",
-    "if [ -d Claude-Brain ]; then",
-    "  python3 Claude-Brain/bin/brain hooks install --user --brain \"$PWD/Claude-Brain\" || true",
-    "fi",
-)
+SETUP = """\
+# Claude Brain: its hooks at user level, so that they also run in chats with two
+# repositories. Never fails the setup; without the brain attached they do nothing.
+python3 - "$PWD/Claude-Brain" <<'PY' || true
+import json, os, sys
+hooks = {hooks}
+path = os.path.expanduser("~/.claude/settings.json")
+try:
+    data = json.load(open(path))
+except FileNotFoundError:
+    data = {{}}
+groups = data.setdefault("hooks", {{}})
+if "{tag}" not in json.dumps(groups):
+    for event, matcher, script, timeout in hooks:
+        f = "'" + sys.argv[1] + "/.claude/hooks/" + script + "'"
+        run = {{"type": "command", "command": f"test -f {{f}} || exit 0; python3 {{f}} {tag}", "timeout": timeout}}
+        groups.setdefault(event, []).append(dict({{"matcher": matcher}} if matcher else {{}}, hooks=[run]))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(data, open(path + ".new", "w"), indent=2)
+    os.replace(path + ".new", path)
+PY"""
 
 
 def setup_script() -> str:
-    return "\n".join(SETUP_LINES)
+    """The lines for a cloud environment's setup script. They need no brain on
+    disk: the service keeps the result of the first run for days, so a first
+    chat without the brain must not decide for all the later ones."""
+    return SETUP.format(hooks=json.dumps([list(h) for h in HOOKS]).replace("null", "None"), tag=TAG)
 
 
 # ---------------------------------------------------------------- cli

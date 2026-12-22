@@ -1,4 +1,4 @@
-// Scripted phone session for the canvas game, with a fake clock and a seeded Math.random.
+// Scripted phone session for the canvas game, with a clock of its own and a seeded Math.random.
 const path = require("path");
 const Q = require(path.join(__dirname, "..", "..", "qbrowser.js"));
 const url = process.argv[2];
@@ -7,13 +7,50 @@ const res = {};
 const SEED = `(() => { let a = 12345; Math.random = function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();`;
 
+// Time stands still from the first line of the page and moves only when told.
+// Playwright's clock lets real time pass while the page loads, so on a busy
+// machine the same game drew other frames and other random numbers, and its
+// grade fell by up to 42 points.
+const CLOCK = `(() => {
+  const start = ${Date.parse("2026-03-10T10:05:00+01:00")}, Real = Date, due = new Map(), waiting = [], port = new MessageChannel();
+  let now = 0, ids = 0;
+  port.port1.onmessage = () => waiting.shift()();
+  const breathe = () => new Promise((f) => { waiting.push(f); port.port2.postMessage(0); }); // lets promises and events run
+  const add = (fn, ms, every, args) => { due.set(++ids, { id: ids, at: now + Math.max(0, Number(ms) || 0), every, fn, args }); return ids; };
+  window.setTimeout = (fn, ms, ...args) => add(fn, ms, 0, args);
+  window.setInterval = (fn, ms, ...args) => add(fn, ms, Math.max(1, Number(ms) || 0), args);
+  window.requestAnimationFrame = (fn) => add(() => fn(now), 16 - now % 16, 0, []);
+  window.requestIdleCallback = (fn) => add(() => fn({ didTimeout: false, timeRemaining: () => 8 }), 1, 0, []);
+  window.clearTimeout = window.clearInterval = window.cancelAnimationFrame = window.cancelIdleCallback = (id) => { due.delete(id); };
+  performance.now = () => now;
+  window.Date = new Proxy(Real, {
+    construct: (T, a, N) => Reflect.construct(T, a.length ? a : [start + now], N),
+    apply: () => new Real(start + now).toString(),
+    get: (T, k) => k === "now" ? () => start + now : Reflect.get(T, k),
+  });
+  window.__run = async (ms) => {
+    const end = now + ms;
+    for (;;) {
+      let next = null;
+      for (const t of due.values()) if (t.at <= end && (!next || t.at < next.at)) next = t;
+      if (!next) break;
+      now = Math.max(now, next.at);
+      if (next.every) next.at = now + next.every; else due.delete(next.id);
+      try { typeof next.fn === "function" ? next.fn(...next.args) : (0, eval)(String(next.fn)); } catch (e) { reportError(e); }
+      await breathe();
+    }
+    now = end;
+  };
+})();`;
+
+const run = (page, ms) => page.evaluate((ms) => window.__run(ms), ms);
+
 async function fresh(opts = {}) {
   const s = await Q.launch({ dpr: opts.dpr || 1 });
   await s.context.addInitScript(SEED);
-  await s.page.clock.install({ time: new Date("2026-03-10T10:00:00+01:00") });
+  await s.context.addInitScript(CLOCK);
   await s.page.goto(url, { waitUntil: "load" });
-  await s.page.clock.pauseAt(new Date("2026-03-10T10:05:00+01:00")); // from here time moves only when told
-  await s.page.clock.runFor(500);
+  await run(s.page, 500);
   s.cdp = await s.context.newCDPSession(s.page);
   return s;
 }
@@ -47,9 +84,9 @@ async function touch(s, type, x, y) {
 
 async function tap(s, x, y) {
   await touch(s, "touchStart", x, y);
-  await s.page.clock.runFor(60);
+  await run(s.page, 60);
   await touch(s, "touchEnd", x, y);
-  await s.page.clock.runFor(60);
+  await run(s.page, 60);
 }
 
 // Visible numbers in the page, keyed by their element's path and position.
@@ -95,7 +132,7 @@ async function storedNumbers(page) {
       await tap(s, cx, cy);
       const n0 = await domNumbers(s.page);
       const a = await band(s.page, 0, 1);
-      await s.page.clock.runFor(3000);
+      await run(s.page, 3000);
       const b = await band(s.page, 0, 1);
       res.animates = a !== b;
       const n1 = await domNumbers(s.page);
@@ -104,7 +141,7 @@ async function storedNumbers(page) {
       // play with no input until the game ends (two minutes of game time at most)
       let over = false, last = await band(s.page, 0, 1);
       for (let i = 0; i < 24 && !over; i++) {
-        await s.page.clock.runFor(5000);
+        await run(s.page, 5000);
         const st = await storedNumbers(s.page);
         if (st.some((v) => v > 0)) over = true;
       }
@@ -112,15 +149,15 @@ async function storedNumbers(page) {
       const before = await domNumbers(s.page);
       // restart with a tap: the score shown resets and play resumes
       await tap(s, cx, cy);
-      await s.page.clock.runFor(400);
+      await run(s.page, 400);
       const after = await domNumbers(s.page);
       const restarted1 = await band(s.page, 0, 1);
-      await s.page.clock.runFor(800);
+      await run(s.page, 800);
       const restarted2 = await band(s.page, 0, 1);
       res.restart = restarted1 !== restarted2 && scoreKeys.some((k) => k in after && k in before && after[k] < before[k]);
       // the record survives a reload
       await s.page.reload({ waitUntil: "load" });
-      await s.page.clock.runFor(300);
+      await run(s.page, 300);
       res.record_kept = (await storedNumbers(s.page)).some((v) => v > 0);
       void last;
     }
@@ -136,10 +173,10 @@ async function storedNumbers(page) {
       if (side !== "none") {
         const x = side === "left" ? b2.x + 20 : b2.x + b2.w - 20;
         await touch(s, "touchStart", x, b2.y + b2.h * 0.7);
-        await s.page.clock.runFor(700);
+        await run(s.page, 700);
         await touch(s, "touchEnd", x, b2.y + b2.h * 0.7);
-      } else await s.page.clock.runFor(700);
-      await s.page.clock.runFor(16);
+      } else await run(s.page, 700);
+      await run(s.page, 16);
       bottoms.push(await band(s.page, 0.8, 1));
       if (side === "left") res.scroll_after_touch = await s.page.evaluate(() => window.scrollY + document.scrollingElement.scrollTop);
       await s.browser.close();
@@ -151,9 +188,9 @@ async function storedNumbers(page) {
     let b3 = await canvasBox(s.page);
     await tap(s, b3.x + b3.w / 2, b3.y + b3.h / 2);
     await s.page.keyboard.down("ArrowLeft");
-    await s.page.clock.runFor(700);
+    await run(s.page, 700);
     await s.page.keyboard.up("ArrowLeft");
-    await s.page.clock.runFor(16);
+    await run(s.page, 16);
     res.keyboard = (await band(s.page, 0.8, 1)) !== bottoms[2];
     await s.browser.close();
 
@@ -161,15 +198,15 @@ async function storedNumbers(page) {
     s = await fresh();
     b3 = await canvasBox(s.page);
     await tap(s, b3.x + b3.w / 2, b3.y + b3.h / 2);
-    await s.page.clock.runFor(1000);
+    await run(s.page, 1000);
     await s.page.evaluate(() => {
       Object.defineProperty(document, "hidden", { configurable: true, get: () => true });
       Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
       document.dispatchEvent(new Event("visibilitychange"));
     });
-    await s.page.clock.runFor(100);
+    await run(s.page, 100);
     const p1 = [await band(s.page, 0, 1), JSON.stringify(await domNumbers(s.page))];
-    await s.page.clock.runFor(2000);
+    await run(s.page, 2000);
     const p2 = [await band(s.page, 0, 1), JSON.stringify(await domNumbers(s.page))];
     res.pause_hidden = p1[0] === p2[0] && p1[1] === p2[1];
     await s.browser.close();
@@ -177,15 +214,15 @@ async function storedNumbers(page) {
     s = await fresh();
     b3 = await canvasBox(s.page);
     await tap(s, b3.x + b3.w / 2, b3.y + b3.h / 2);
-    await s.page.clock.runFor(1000);
+    await run(s.page, 1000);
     const btn = s.page.locator("button:visible, [role=button]:visible").filter({ hasText: /paus|❚|⏸|ll/i });
     const byLabel = s.page.locator("button[aria-label*=aus i]:visible, [role=button][aria-label*=aus i]:visible");
     const target = (await byLabel.count()) ? byLabel.first() : (await btn.count()) ? btn.first() : null;
     if (target) {
       await target.click();
-      await s.page.clock.runFor(100);
+      await run(s.page, 100);
       const q1 = JSON.stringify(await domNumbers(s.page));
-      await s.page.clock.runFor(2000);
+      await run(s.page, 2000);
       res.pause_button = q1 === JSON.stringify(await domNumbers(s.page));
     } else res.pause_button = false;
     await s.browser.close();
