@@ -7,8 +7,9 @@ pipeline. Four zones make that checkable (MASTER_PLAN 6.4, EXECUTION_PLAN 4.3):
 - state   ``learning/radar/``: bookkeeping a script rewrites in a working
   session (radar etags and seen ids); allowed like the inbox, but rewrites
   are fine and the manifest replay ignores it, because it is not memory;
-- learned ``memory/``, ``owner/``, ``stats/``, ``playbooks/``, ``learning/``:
-  written only by ``brain learn apply``;
+- learned ``memory/``, ``owner/``, ``stats/``, ``playbooks/``, ``learning/`` and
+  the page of his standing rules (``.claude/rules/owner.md``, loaded in every
+  chat): written only by ``brain learn`` and ``brain rule add``;
 - kernel  everything else (engine, method, CLAUDE.md) plus the hand-written
   files inside the learned directories (prices and roles, learning
   constants, radar sources, the promotion rules page): changes need the
@@ -29,6 +30,7 @@ from . import common as c
 KERNEL_FILES = ("memory/models.json", "memory/ml_config.json", "memory/radar_sources.json",
                 "learning/PROMOTION_RULES.md")
 STATE_DIRS = ("learning/radar/",)
+RULES_PAGE = ".claude/rules/owner.md"   # generated from owner/standing.jsonl by engine/rules.py
 
 
 def normalise_rel(relative_path: str) -> str | None:
@@ -56,7 +58,7 @@ def zone_of(relative_path: str) -> str:
         return "state"
     if rel in KERNEL_FILES:
         return "kernel"
-    if rel.startswith(c.LEARNED_ZONE):
+    if rel == RULES_PAGE or rel.startswith(c.LEARNED_ZONE):
         return "learned"
     return "kernel"
 
@@ -175,5 +177,5 @@ def register(sub) -> None:
     k.add_argument("--mode", choices=("work", "learn", "bootstrap"), default="work")
     k.set_defaults(func=cmd_path)
     d = s.add_parser("diff", help="CI: zones, secrets, project ids and learned-zone replay")
-    d.add_argument("--base", help="git ref (default origin/main, else HEAD)")
+    d.add_argument("--base", help="git ref (default: where this branch left origin/main)")
     d.set_defaults(func=cmd_diff)

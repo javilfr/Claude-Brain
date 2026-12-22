@@ -109,15 +109,20 @@ class RecallTest(unittest.TestCase):
         self.assertEqual(len(row["query_sha"]), 16)
         self.assertNotIn("Secret", json.dumps(row))
 
-    def test_candidates_excluded_probation_flagged(self):
+    def test_old_candidates_count_and_withdrawn_rows_do_not(self):
         self.write("memory/items.jsonl", [
-            item("rule-cand", "Cache entries expire.", status="candidate"),
-            item("rule-prob", "Cache keys include the code hash.", status="probation"),
-        ])
-        res = r.recall("cache", brain_root=self.root)
-        self.assertEqual([x["id"] for x in res], ["rule-prob"])
-        self.assertEqual(res[0]["status"], "probation")
-        self.assertIn("rule-cand", self.ids("cache", include_candidates=True))
+            item("rule-cand", "Cache entries expire.", status="candidate", helpful=0, sessions=1),
+            item("rule-gone", "Cache keys include the code hash.", status="demoted")])
+        self.assertEqual(self.ids("cache"), ["rule-cand"])
+
+    def test_a_projects_own_lessons_are_found_whatever_the_field_is_called(self):
+        proj = Path(self.tmp.name) / "proj"
+        self.write(str(proj / ".brain/project.json"), [{}])
+        self.write(str(proj / ".brain/memory/lessons.jsonl"), [
+            {"date": "2026-12-01", "lesson": "When a glacier tile is rebuilt, bake its moraine again."},
+            {"rule": "Fjord tiles need a moraine mask."}])
+        found = [x["text"] for x in r.recall("moraine", brain_root=self.root, project=proj, floor=0)]
+        self.assertEqual(len(found), 2, found)
 
     def test_defaults_are_three_items_in_300_tokens(self):
         rows = [item(f"rule-m{i}", f"Memory packing note {i}: " + " ".join(f"word{i}x{j}" for j in range(30)))

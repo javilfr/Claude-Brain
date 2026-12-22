@@ -237,27 +237,10 @@ def unrestored(project: Path) -> list[str]:
 
 
 def push_brain_records(brain_root: Path | None = None) -> str:
-    """Commit and push what this session recorded in the brain (inbox records
-    and the radar's state) on the brain's current branch. Only those paths:
-    a working session never commits anything else in the brain."""
-    root = Path(brain_root or c.BRAIN_ROOT)
-    if not (root / ".git").exists():
-        return ""
-    paths = [p for p in ("learning/inbox", "learning/radar") if (root / p).exists()]  # git rejects a pathspec that matches nothing
-    if not paths:
-        return ""
-    changed = [l for l in git(root, "status", "--porcelain", "--", *paths).splitlines() if l.strip()]
-    if not changed:
-        return ""
-    subprocess.run(["git", "-C", str(root), "add", "--", *paths], capture_output=True)
-    made = subprocess.run(["git", "-C", str(root), "commit", "-q", "-m", "learn: session records", "--", *paths], capture_output=True, text=True)
-    if made.returncode != 0:
-        return "brain records not committed (" + c.clip(made.stderr or made.stdout, 100) + ")"
-    if not git(root, "remote"):
-        return "brain records committed; no remote to push to"
-    branch = git(root, "rev-parse", "--abbrev-ref", "HEAD")
-    pushed = subprocess.run(["git", "-C", str(root), "push", "-q", "-u", "origin", branch], capture_output=True, text=True, timeout=120)
-    return f"brain records pushed to {branch}" if pushed.returncode == 0 else "brain records committed; PUSH FAILED: " + c.clip(pushed.stderr, 120)
+    """Land what this chat recorded in the brain (its own inbox files, nothing
+    else) on the brain's ``main``, whatever branch is checked out."""
+    from . import land
+    return land.records(Path(brain_root or c.BRAIN_ROOT))
 
 
 def last_gate(project: Path) -> str:
@@ -529,31 +512,26 @@ def cmd_checkpoint(args) -> int:
 
 
 def learned_zone_hand_edits(brain_root: Path | None = None) -> list[str]:
-    """Uncommitted or unpushed changes to the brain's learned zone that the
-    learning pipeline did not make: `brain learn verify` replays the recorded
-    deltas and these files do not match. The backstop for the PreToolUse guard,
-    which does not run where hooks do not load (two-repository chats)."""
+    """Changes to the brain's learned zone on this branch or in this folder
+    that the learning pipeline did not make: `brain learn verify` replays the
+    recorded deltas and these files do not match. The backstop for the
+    PreToolUse guard, which does not run where hooks do not load
+    (two-repository chats)."""
     from . import learn
     from .guard import zone_of
     root = Path(brain_root or c.BRAIN_ROOT)
     if not (root / ".git").exists():
         return []
-    upstream = git(root, "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
-    base = upstream or "HEAD"
+    base = learn.default_base(root)
     names = set(git(root, "diff", "--name-only", base, "--", *learn.ZONE_DIRS).splitlines())
     names |= set(git(root, "ls-files", "--others", "--exclude-standard", "--", *learn.ZONE_DIRS).splitlines())
     names = sorted(n for n in names if n and zone_of(n) == "learned")
-    if not names:
-        return []
-    ok, lines = learn.verify(root, base)
-    # While the zone is unlocked verify passes and lists mismatches as warnings.
-    mismatched = not ok or any(l.startswith("warning: ") for l in lines)
-    return names if mismatched else []
+    return names if names and not learn.verify(root, base, strict=True)[0] else []
 
 
 def learned_zone_refusal(brain_root: Path | None = None) -> str:
     """One line when the learned zone holds hand edits, else "". Checkpoints
-    never commit these files (only inbox records are committed); once the zone
+    never commit these files (only inbox records are landed); once the zone
     is locked the line starts with REFUSED and the checkpoint exits 1."""
     try:
         names = learned_zone_hand_edits(brain_root)
@@ -564,9 +542,9 @@ def learned_zone_refusal(brain_root: Path | None = None) -> str:
     from .guard import locked
     shown = ", ".join(names[:3]) + (f" (+{len(names) - 3})" if len(names) > 3 else "")
     word = "REFUSED" if locked(brain_root) else "WARNING"
-    return (f"{word}: hand edits to the brain's learned zone ({shown}) did not come through `brain learn`; "
-            f"they are not committed. Undo with `git -C {Path(brain_root or c.BRAIN_ROOT)} checkout -- <file>` "
-            "and record the lesson with `brain learn note`.")
+    return (f"{word}: hand edits to the brain's learned zone ({shown}) did not come through `brain learn` or `brain rule add`; "
+            f"they are not landed. Undo with `git -C {Path(brain_root or c.BRAIN_ROOT)} checkout -- <file>` "
+            "and record a lesson with `brain learn note`, a rule of his with `brain rule add`.")
 
 
 def cmd_resume(args) -> int:

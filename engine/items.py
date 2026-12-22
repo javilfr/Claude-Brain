@@ -3,7 +3,7 @@
 Files (JSONL, one item per line):
   brain:   memory/items.jsonl, memory/facts.jsonl, owner/standing.jsonl,
            owner/preferences.jsonl, playbooks/<family>.jsonl
-  project: .brain/memory/*.jsonl   (scope "project")
+  project: .brain/memory/*.jsonl   (engine/lessons.py: only the sentence is required)
 
 Optional fields (round2/01 sections 3.6, 3.7, 3.15):
   valid_from, valid_to  ISO dates; facts are bi-temporal, a superseded item
@@ -11,10 +11,11 @@ Optional fields (round2/01 sections 3.6, 3.7, 3.15):
   superseded_by         ids of the items that replaced this one;
   by_model              model that wrote the lesson, because memory written
                         by a stronger model can mislead a weaker one;
-  origins               distinct hashed project ids (or "brain") whose
-                        sessions noted or confirmed the lesson; ``projects``
-                        is their count. A shared lesson needs two origins to
-                        go active, so one project cannot make a global rule.
+  replaces              on a rule he stated (engine/rules.py): the ids of the
+                        items it takes the place of.
+Older rows also carry counters (``helpful``, ``sessions``, ``origins`` ...) and
+the status ``candidate`` or ``probation`` from a ladder no lesson ever climbed;
+they are read as active.
 A ``pitfall`` is a rule learned from a failure that was later fixed; like a
 rule it can never come from text that was merely read.
 """
@@ -35,7 +36,6 @@ FAMILIES = ("software", "data", "knowledge", "language", "operations", "career",
 MAX_TEXT = 400
 ID_RE = re.compile(r"^[a-z]{2,8}-[a-z0-9][a-z0-9-]{1,60}$")
 SCOPE_RE = re.compile(r"^(global|project|family:(%s))$" % "|".join(FAMILIES))
-ORIGIN_RE = re.compile(r"^(brain|[0-9a-f]{12})$")
 MODEL_RE = re.compile(r"^[a-z0-9][a-z0-9.\-]{1,60}$")
 
 # Prior (helpful, harmful) pseudo-counts by trust: what you stated starts strong.
@@ -43,8 +43,7 @@ PRIOR = {"owner-stated": (8, 0), "observed": (2, 1), "seed": (2, 1), "derived": 
          "sourced": (1, 1)}
 
 DEFAULTS = {
-    "class": [], "evidence": [], "provenance": "", "importance": 2, "helpful": 0, "harmful": 0,
-    "uses": 0, "sessions": 0, "projects": 0, "last_used": "", "status": "active",
+    "class": [], "evidence": [], "provenance": "", "importance": 2, "status": "active",
     "supersedes": [], "conflicts": [],
 }
 
@@ -73,9 +72,18 @@ def split_classes(value) -> list[str]:
     return out
 
 
+def text_of(row: dict) -> str:
+    """The sentence of a lesson, whatever field it was written in: chats
+    without the brain write them by hand."""
+    return next((" ".join(row[k].split()) for k in ("text", "lesson", "rule", "note", "what")
+                 if isinstance(row.get(k), str) and row[k].strip()), "")
+
+
 def normalise(item: dict) -> dict:
     out = dict(DEFAULTS)
     out.update({k: v for k, v in item.items() if not k.startswith("_")})
+    if out["status"] in ("candidate", "probation"):
+        out["status"] = "active"
     return out
 
 
@@ -107,13 +115,9 @@ def validate_item(item: dict) -> list[str]:
         errs.append(f"{iid}: status must be one of {STATUS}")
     if item.get("importance", 2) not in (1, 2, 3):
         errs.append(f"{iid}: importance must be 1, 2 or 3")
-    for k in ("class", "evidence", "supersedes", "conflicts", "superseded_by", "origins"):
+    for k in ("class", "evidence", "supersedes", "conflicts", "superseded_by", "replaces"):
         if not isinstance(item.get(k, []), list):
             errs.append(f"{iid}: {k} must be a list")
-    for k in ("helpful", "harmful", "uses", "sessions", "projects"):
-        v = item.get(k, 0)
-        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
-            errs.append(f"{iid}: {k} must be a non-negative integer")
     if not item.get("created"):
         errs.append(f"{iid}: created date missing")
     for k in ("valid_from", "valid_to"):
@@ -133,9 +137,6 @@ def validate_item(item: dict) -> list[str]:
     if item.get("type") != "fact" and not item.get("provenance") and not item.get("evidence"):
         errs.append(f"{iid}: needs evidence or provenance")
     blob = " ".join(str(item.get(k, "")) for k in ("text", "provenance", "source")) + " ".join(map(str, item.get("evidence", [])))
-    origins = item.get("origins", [])
-    if isinstance(origins, list) and not all(isinstance(o, str) and ORIGIN_RE.match(o) for o in origins):
-        errs.append(f"{iid}: origins must be 12-hex project hashes or \"brain\"")
     if c.find_secrets(blob):
         errs.append(f"{iid}: looks like it contains a secret")
     if c.EMAIL_PATTERN.search(blob):
@@ -157,14 +158,19 @@ def project_item_files(project: Path | None) -> list[Path]:
 
 
 def load_items(brain_root: Path | None = None, project: Path | None = None, include_inactive: bool = False) -> list[dict]:
-    """All items with ``_file`` and ``_confidence`` added. Demoted and retired
-    items are left out unless asked for."""
+    """All items with ``_file`` and ``_confidence`` added. Demoted, retired and
+    replaced items are left out unless asked for. A project's lesson written
+    by hand gets the few fields the search needs."""
     out = []
     root = Path(brain_root or c.BRAIN_ROOT)
-    for f in brain_item_files(root) + project_item_files(project):
-        for raw in c.read_jsonl(f):
+    files = [(f, c.read_jsonl(f)) for f in brain_item_files(root) + project_item_files(project)]
+    replaced = {str(i) for _, rows in files for r in rows if isinstance(r.get("replaces"), list) for i in r["replaces"]}
+    for f, rows in files:
+        for raw in rows:
             it = normalise(raw)
-            if not include_inactive and it["status"] in ("demoted", "retired"):
+            it["text"] = text_of(raw)
+            it.setdefault("id", "lesson-" + c.sha256_text(it["text"])[:8])
+            if not include_inactive and (it["status"] in ("demoted", "retired", "superseded") or it["id"] in replaced or not it["text"]):
                 continue
             try:
                 it["_file"] = str(f.relative_to(root))
@@ -184,6 +190,9 @@ def check_files(files: list[Path]) -> list[str]:
         if len(rows) != len(raw_lines):
             errs.append(f"{f.name}: {len(raw_lines) - len(rows)} line(s) are not valid JSON objects")
         for it in rows:
+            if f.parent.parent.name == ".brain" and not it.get("id"):  # a lesson written by hand
+                errs += [] if text_of(it) else [f"{f.name}: a line without a sentence: {c.clip(str(it), 60)}"]
+                continue
             errs += [f"{f.name}: {e}" for e in validate_item(normalise(it))]
             iid = it.get("id", "")
             if iid in seen:
@@ -195,7 +204,7 @@ def check_files(files: list[Path]) -> list[str]:
 def render_markdown(jsonl_path: Path, title: str | None = None) -> str:
     """Readable view of an item file, grouped by first class tag."""
     rows = [normalise(r) for r in c.read_jsonl(jsonl_path)]
-    rows = [r for r in rows if r["status"] in ("active", "probation")]
+    rows = [r for r in rows if r["status"] == "active"]
     groups: dict[str, list[dict]] = {}
     for r in rows:
         groups.setdefault((r["class"] or ["general"])[0], []).append(r)
@@ -204,8 +213,7 @@ def render_markdown(jsonl_path: Path, title: str | None = None) -> str:
     for g in sorted(groups):
         lines += [f"## {g.replace('-', ' ').capitalize()}", ""]
         for r in sorted(groups[g], key=lambda r: (-r["importance"], r["id"])):
-            flag = " (on probation)" if r["status"] == "probation" else ""
-            lines.append(f"- {r['text']}{flag} `{r['id']}`")
+            lines.append(f"- {r['text']} `{r['id']}`")
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 

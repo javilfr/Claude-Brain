@@ -162,9 +162,15 @@ class CloseTest(unittest.TestCase):
         self.assertIsNotNone(delta, rejected)
         ok, lines = learn.apply_delta(delta, self.brain)
         self.assertTrue(ok, lines)
-        r = self.capture()
-        self.assertTrue(r["skipped"])
-        self.assertEqual(len(list((self.brain / "learning" / "inbox").glob("*.jsonl"))), 1)
+        def state():
+            rows = [r for f in (self.brain / "stats" / "ledger").glob("*.jsonl") for r in c.read_jsonl(f)]
+            return len(rows), c.read_json(self.brain / learn.ML_STATE)["n"]
+        before = state()
+        self.capture()
+        delta, rejected = learn.build_consolidation(self.brain)
+        ok, lines = learn.apply_delta(delta, self.brain)
+        self.assertTrue(ok, lines)
+        self.assertEqual(state(), before)
 
     def test_close_without_project_still_records_ledger(self):
         r = ledger.capture(self.brain, "sess-1", MAIN, SUBS, None)
@@ -200,13 +206,14 @@ class CloseTest(unittest.TestCase):
             (d / "README.md").write_text("x\n")
             git(d, "add", "README.md"); git(d, "commit", "-q", "-m", "init")
             git(d, "remote", "add", "origin", str(remote))
+        git(self.brain, "push", "-q", "origin", "work:main")
         (self.proj / "app.py").write_text("work in progress\n")
         (self.brain / "CLAUDE.md").write_text("edited\n")
         code, out = self.close_cmd("--outcome", "ok", "--push")
         self.assertEqual(code, 0, out)
-        self.assertIn("brain records pushed to work", out)
+        self.assertIn("brain records on main", out)
         self.assertIn("project:", out)
-        self.assertIn("learning/inbox", git(self.tmp / "brain.git", "ls-tree", "-r", "--name-only", "work"))
+        self.assertIn("learning/inbox", git(self.tmp / "brain.git", "ls-tree", "-r", "--name-only", "main"))
         self.assertIn(".brain/", git(self.tmp / "secret-project-name.git", "ls-tree", "-r", "--name-only", "work"))
         self.assertIn("app.py", git(self.proj, "status", "--porcelain"))
         self.assertIn("CLAUDE.md", git(self.brain, "status", "--porcelain"))
