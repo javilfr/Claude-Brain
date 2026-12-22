@@ -232,7 +232,7 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
     return within(lines, BOOT_LIMIT)
 
 
-OPEN_MARKS = ("next failing", "restored", "not here", "chats:", "uncommitted:", "next: ")
+OPEN_MARKS = ("next failing", "restored", "not here", "chats:", "next: ")
 
 
 def is_continue(request: str) -> bool:
@@ -251,6 +251,8 @@ def open_work_lines(request: str, lines: list[str], proj: Path) -> list[str]:
     ideas list and edited his notes (T1 trial, 5 Dec): Continue means finish
     open work, not start new work."""
     if not is_continue(request) or any(m in l for l in lines for m in OPEN_MARKS):
+        return []
+    if any(not br.is_bookkeeping(f) for _, f in br.changed(proj)):
         return []
     feats = (proj / ".brain" / "features.json").is_file()
     if feats:

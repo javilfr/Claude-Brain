@@ -331,7 +331,7 @@ class EngineFixes(TwoRepoBase):
         self.assertFalse((brain / ".brain").exists())
 
     def test_restore_fills_an_unborn_main_from_the_earlier_chats_branch(self):
-        from engine import orient, state
+        from engine import branches
         holder = self.base / "u"
         holder.mkdir()
         origin = holder / "o.git"
@@ -345,8 +345,7 @@ class EngineFixes(TwoRepoBase):
         sh(w, "git", "push", "-q", "origin", "claude/chat-1")
         fresh = holder / "fresh"
         sh(holder, "git", "clone", "-q", str(origin), str(fresh))  # main does not exist: nothing checked out
-        self.assertEqual(len(state.chat_branches(fresh)), 1)
-        self.assertIn("restored: merged origin/claude/chat-1", orient.restore(fresh)[0])
+        self.assertIn("restored: claude/chat-1, 1 commit(s)", branches.restore(fresh)[0])
         self.assertEqual((fresh / "app.py").read_text(), "x = 1\n")
 
     def test_boot_restores_before_it_saves_the_request(self):
@@ -369,12 +368,12 @@ class EngineFixes(TwoRepoBase):
         shutil.rmtree(p)
         sh(holder, "git", "clone", "-q", str(origin), str(p))
         out = self.cli(brain, brain, "boot", "--restore", "Continue").stdout
-        self.assertIn("restored: merged origin/claude/chat-1", out)
+        self.assertIn("restored: claude/chat-1, 1 commit(s)", out)
         self.assertTrue((p / "feature.py").is_file())
         self.assertIn("Continue", (p / ".brain" / "REQUESTS.md").read_text())
 
     def test_a_snapshot_holding_only_bookkeeping_is_not_unsaved_work(self):
-        from engine import state
+        from engine import branches, state
         holder = self.base / "s"
         holder.mkdir()
         p, _ = self.project(holder, managed=True, remote=True)
@@ -384,11 +383,13 @@ class EngineFixes(TwoRepoBase):
         (p / "app.py").write_text("newer work\n")
         sh(p, "git", "add", "-A")
         sh(p, "git", "commit", "-qm", "work")
-        self.assertEqual(state.wip_snapshots(p), [])
+        branches.fetch(p)
+        self.assertEqual(state.unrestored(p), [])
         (p / "lost.py").write_text("real unsaved work\n")
         state.snapshot_to_wip(p, "sess-b")
         (p / "lost.py").unlink()
-        self.assertEqual(len(state.wip_snapshots(p)), 1)
+        branches.fetch(p)
+        self.assertEqual(len(state.unrestored(p)), 1)
 
     def test_init_of_a_new_project_ignores_caches(self):
         from engine import contract
