@@ -741,7 +741,7 @@ def prove(project: Path, run: bool) -> bool:
     parallel = [_last_green(project, g) for g in gates if g.get("parallel")]
     expected = sum(_last_green(project, g) for g in gates if not g.get("parallel")) + max(parallel, default=0)
     if expected > FOREGROUND:
-        say(f"this takes about {_mins(expected)}, longer than a chat's command may run in the foreground (10 min): start it in the background")
+        say(f"this takes about {_mins(expected)}, longer than a chat's command may run in the foreground (10 min): start it in the background with `timeout` 7200000")
     return _passed(project, gates, f"a gate is red on {head_commit(project)[:7]}")
 
 

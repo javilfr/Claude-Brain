@@ -1,3 +1,3 @@
 # Plan
 
-Not written yet. The plan is created from the requirements ledger (`.brain/requirements.jsonl`) when the first project-sized request arrives.
+Not written yet. It is written before the first large build: one page he can read, with the parts in order, who builds each, and what he can open first.

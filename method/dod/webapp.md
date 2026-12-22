@@ -1,6 +1,6 @@
 # Definition of done: Web app
 
-Read before reporting a web app finished. The scripted gate is `python3 kits/gates/gate.py webapp <project>`.
+Read before reporting a web app finished. The scripted gate is `python3 <brain>/kits/gates/gate.py webapp <project>`.
 
 - [ ] Does each feature have a test, and does the project's own test command (in `.brain/project.json`) pass?
 - [ ] Has a Playwright end-to-end run covered the main flows, not just the first page?

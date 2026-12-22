@@ -1,6 +1,6 @@
 # Definition of done: 3D game
 
-Read before reporting a browser game finished. The scripted gate is `python3 kits/gates/gate.py game3d <project>`.
+Read before reporting a browser game finished. The scripted gate is `python3 <brain>/kits/gates/gate.py game3d <project>`.
 
 - [ ] Does it load on a 390 px wide phone screen with no console errors?
 - [ ] Does the game loop run (a frame counter rises or the canvas changes over time)?

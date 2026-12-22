@@ -2,7 +2,7 @@
 
 Read before presenting a plan or strategy.
 
-- [ ] Does every ledger line map to a part of the plan?
+- [ ] Does every requirement map to a part of the plan?
 - [ ] Does each item or phase have an exit check that someone can observe?
 - [ ] Are assumptions listed and marked, each recorded in `.brain/DECISIONS.md`?
 - [ ] Is the plan sized to the request, with nothing built ahead of need?

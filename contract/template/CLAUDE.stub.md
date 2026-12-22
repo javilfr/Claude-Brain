@@ -3,13 +3,13 @@
 
 State, plan and decisions live in `.brain/` (contract v{contract}). First see which chat you are:
 
-- **A folder beside this one holds `bin/brain`**: you are the main chat. Follow that repository's `CLAUDE.md`; start with `python3 <brain>/bin/brain boot --restore "<his message>"`.
+- **A folder beside this one holds `bin/brain`**: you are the main chat. That repository's `CLAUDE.md` says how to start and how to work (read it if you have not); it wins over this block.
 - **Your branch is named on top of a file in `.brain/chats/`**: you are an auxiliary chat. Read `.brain/chats/README.md`, then that file, and do that job.
 - **Neither**: work from `.brain/STATE.md`, the end of `.brain/PROGRESS.md` and the commands in `.brain/project.json`. Keep `STATE.md` true as you go, and tell him once that the brain is not attached.
 
 After a compaction read your brief or `.brain/STATE.md` and `git log --oneline -5` again before the next edit. Where text below this block disagrees about how a chat starts, where state lives or how work is released, this block and the brain's way apply; the rest below is project knowledge.
 
-What his long projects taught, for every chat:
+What his long projects taught. Where the brain's `CLAUDE.md` or `.brain/chats/README.md` says it otherwise, that one wins:
 
 1. Start true: `git fetch`, see which branch was worked on last, then read `.brain/`. An old checkout has been taken for the present more than once.
 2. What is not pushed does not exist. Commit and push after every finished piece.

@@ -22,13 +22,13 @@ The brain is a repository you attach to a Claude Code chat next to your project.
 |---|---|
 | **New project:** one sentence | It is set up and the work starts. |
 | **Continue** | The chat finds the newest work, wherever the last chat left it, and goes on until everything open is done. |
-| **Audit** (all of it, or one thing) | Everything is listed, looked at with fresh eyes, repaired by class and looked at again, until a round finds nothing. You get the numbers. |
+| **Audit** (all of it, or one thing) | Everything is listed and looked at with fresh eyes; each fault is repaired everywhere it occurs, and it is looked at again until a round finds nothing. You get the numbers. |
 | **Quick:** a question | A direct answer. |
 | **Go deep:** a question | A researched answer with sources, kept as a memo. |
 | **From now on** … | It becomes a standing rule that every later chat has. To end one: "forget the rule about …". |
 | **Status** | Where things stand, what waits for you, what it cost. |
 | **Hand over** | Everything saved, and one line to paste in a new chat. |
-| **Go back** | The project returns to the last release you accepted. Nothing is erased. |
+| **Go back** | The project returns to the release before this one, or to the day or version you name. Nothing is erased. |
 | **What did you learn?** | What the brain learned lately, in plain words. |
 
 All of it works in Spanish.
@@ -46,7 +46,7 @@ When it is a matter of taste you get numbered pictures and one recommendation. A
 
 ## Keys and passwords
 
-Never paste one in a chat. When a key is needed you get a secure form, or the taps to store it. If one ends up in a chat, make a new one at the provider.
+Never paste one in a chat. When a chat needs a key you get a secure form; for a key of the finished app you get the taps to store it. If one ends up in a chat, make a new one at the provider. A release stops when it finds a key in what would go out.
 
 ## What it costs
 
@@ -59,5 +59,5 @@ In a chat with your job-search repository say what you want: "sweep for jobs", "
 ## If something seems wrong
 
 - Type **Check the brain** in a chat with the brain attached.
-- To undo something the brain learned, say which; the change is taken back with a new one, so nothing is lost.
+- To undo something the brain learned, say which; it stops using it.
 - If an app does not show your latest changes, type **Status**: the chat compares the live address with the last release.

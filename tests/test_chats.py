@@ -39,6 +39,7 @@ def sh(cwd, *cmd, ok=True):
     return r.stdout.strip()
 
 
+TAUGHT = next(l for l in c.read_text(contract.TEMPLATE / "CLAUDE.stub.md").splitlines() if l.startswith("What his long projects taught"))
 OLD = "This project is built with Claude Brain, contract v1. Its state, plan and decisions live in `.brain/`."  # from an earlier block
 
 
@@ -153,7 +154,7 @@ class Opening(Base):
     def test_the_kit_keeps_what_the_project_wrote_and_is_added_once(self):
         (self.p / ".claude").mkdir()
         (self.p / ".claude" / "settings.json").write_text(json.dumps({"env": {"A": "1"}, "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "mine"}]}]}}))
-        (self.p / "CLAUDE.md").write_text(c.read_text(self.p / "CLAUDE.md").replace("What his long projects taught, for every chat:", OLD) + "\n## Ours\nTabs, never spaces.\n")
+        (self.p / "CLAUDE.md").write_text(c.read_text(self.p / "CLAUDE.md").replace(TAUGHT, OLD) + "\n## Ours\nTabs, never spaces.\n")
         first = contract.ensure_kit(self.p)
         self.assertIn(".brain/chats/README.md", first)
         self.assertEqual(contract.ensure_kit(self.p), [])

@@ -5,7 +5,10 @@ description: Save and hand over to a new chat; "stop after this".
 
 # Hand over
 
-His long projects keep one main chat for days, and a compaction is cheaper than a new chat as long as the state is in files. So do not hand over because the conversation is long: save, let it compact, `BRAIN resume`, go on. Hand over when he asks, when he wants another model, or when this chat is stuck or slow. When he asks for "the prompt", he gets the line at once; the saving follows.
+His long projects keep one main chat for days, and a compaction is cheaper than a new chat as long as the state is in files. So do not hand over because the conversation is long: save, let it compact, `BRAIN resume`, go on. Hand over when he asks, when he wants another model, or when this chat is stuck or slow.
+
+- He asks for "the prompt": commit, `BRAIN checkpoint --push && BRAIN handover` (seconds), then the line, with "you can paste it now". The rest of the list below follows after that message.
+- He asks you to compact or to use less: save, then tell him in the same reply to type `/compact`, because a chat cannot do that itself; `/autocompact 400k` sets the limit once for all his chats.
 
 ## Before the last message
 
@@ -20,7 +23,7 @@ From then on this chat does not merge or release. If he writes here again, answe
 
 ## Taking over
 
-`BRAIN boot --restore "<his line>"`, then `BRAIN chats`: who is done, who asks, who waits for a tap. If boot says another main chat was active within the hour, ask it nothing and merge nothing until he has said which one leads; everything else can go on.
+`BRAIN boot --restore "<his line>"`, then `BRAIN chats`: who is done, who asks, who waits for a tap. If boot says another main chat was active within the hour: the chat he writes in now leads. Say so in one sentence, look once at the other's branch for work that is not here, and go on. Only when that branch gets a new commit after your boot are two chats at work: send the other one message (`send_message`: this chat now leads; push, then merge and release nothing more), and tell him.
 
 ## Tell him
 

@@ -26,6 +26,8 @@ Only the `paths` on top of your brief, and `.brain/chats/<you>*`. Something you 
 
 He may write in your chat at any time. That comes first: answer in one or two sentences, do it, and put his sentence word for word, with the time, under "He said" in your report.
 
+If only the main chat may do it (merge, release, another chat's folder): push what you have, write his order as the first line under "For the main chat", set `state: question` (`done` if your part is finished) and push. That wakes the main chat. Tell him in one sentence that it goes there, and do not do it yourself.
+
 ## What would stop you
 
 Push only to your own branch: never to `main`, never forced, no pull request. No messages to other chats, no new chats, no published pages. Each of these can leave you waiting for a tap on his phone. If a call is refused, do not repeat it, do not look for a way round it and do not ask another chat to do it: name it in your report and do the rest.

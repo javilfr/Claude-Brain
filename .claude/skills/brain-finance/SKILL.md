@@ -5,7 +5,7 @@ description: Markets, companies, funds, personal finance, tax.
 
 # Finance
 
-Definition of done: `method/dod/finance.md`. Checker: `python3 kits/finance/fincheck.py <output folder>`.
+Definition of done, with the checker's commands: `<brain>/method/dod/finance.md`.
 
 1. Dated primary sources (filings, central banks, statistics offices); cite each with its date.
 2. Every number comes from a saved script and data file in the project; rerun the script before reporting.

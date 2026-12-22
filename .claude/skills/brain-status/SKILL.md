@@ -9,10 +9,10 @@ He reads this on his phone, standing somewhere. He wants to know what is done, w
 
 ## Sources
 
-- `BRAIN status` writes `STATUS.md` from the project's state and prints the summary; `BRAIN chats` is the board of the auxiliary chats.
+- `BRAIN status` writes `STATUS.md` from the project's state and prints the summary, with how many requirements pass their check (`.brain/features.json` names the others); `BRAIN chats` is the board of the auxiliary chats.
 - `BRAIN release --check-live` when `.brain/project.json` has `release.live_url`: whether the live address serves the latest release. It pushes nothing.
-- `BRAIN req list` if he asks how complete the work is against his request.
 - `BRAIN ledger` for this chat's use and cost and what fills it; `BRAIN ledger --project <path>` for the whole project. The share of the week he has used: `method/models.md`, "How many at once".
+- "Check the brain": `BRAIN doctor`, its answer in one sentence; repair what it names.
 - Only when he asks about it: `BRAIN budget` (the brain's own size), `BRAIN ml report` (what it learned about models and cost), `BRAIN hr report` (helpers and wages).
 
 The scripts have read the plan, the decisions and the logs; you need not.

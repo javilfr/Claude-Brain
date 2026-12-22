@@ -11,7 +11,7 @@ Write a lesson in the moment, in one sentence, at three points: he corrects some
 - Useful in every project: `BRAIN learn note --text "<what to do and why>" --class <task class> --evidence gate:<id>` (or `test:`, `run:`, `review:<file>`: something this session did). The brain is public: no names of projects, people or files.
 - He corrected something the brain itself says: `BRAIN learn correction --kind fact|quality --item <id> --quote "<his words>" --text "<the right wording>"`.
 
-He states how he wants things from now on ("always", "never", "from now on"): in the same turn, `BRAIN rule add --quote "<his exact words>" --text "<the rule in one plain sentence>"`, with `--replaces <id>` when it changes an older one (`BRAIN rule list`). Every new chat then has it. A rule for one project only goes in its `.brain/DECISIONS.md`; anything about his life goes in neither.
+He states how he wants things from now on ("always", "never", "from now on"): in the same turn, `BRAIN rule add --quote "<his exact words>" --text "<the rule in one plain sentence>"`, with `--replaces <id>` when it changes an older one (`BRAIN rule list`). Every new chat then has it. When he takes one back ("forget the rule about …"): `BRAIN rule drop <id> --quote "<his exact words>"`. A rule for one project only, and an order with an end ("until Tuesday"), go in the project's `.brain/DECISIONS.md`; anything about his life goes in neither.
 
 ## Close (every session that changed files)
 

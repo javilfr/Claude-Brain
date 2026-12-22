@@ -1,6 +1,6 @@
 # Definition of done: Phone app (PWA)
 
-Read before reporting a phone app finished. The scripted gate is `python3 kits/gates/gate.py pwa <project>`.
+Read before reporting a phone app finished. The scripted gate is `python3 <brain>/kits/gates/gate.py pwa <project>`.
 
 - [ ] Does `manifest.json` have name, short_name, start_url, display and icons of 192 and 512 px that exist?
 - [ ] Does the service worker register?

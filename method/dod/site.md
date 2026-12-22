@@ -1,6 +1,6 @@
 # Definition of done: Website
 
-Read before reporting a website finished. The scripted gate is `python3 kits/gates/gate.py site <project>`.
+Read before reporting a website finished. The scripted gate is `python3 <brain>/kits/gates/gate.py site <project>`.
 
 - [ ] Is every page reachable and does every internal link resolve?
 - [ ] Does every image have alt text?

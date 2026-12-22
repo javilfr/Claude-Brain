@@ -1,6 +1,6 @@
 # Definition of done: Statistics
 
-Read before reporting a statistics project finished. The scripted gate is `python3 kits/gates/gate.py stats <project>`.
+Read before reporting a statistics project finished. The scripted gate is `python3 <brain>/kits/gates/gate.py stats <project>`.
 
 - [ ] Does one script run from the raw data to every file under `outputs/`?
 - [ ] Is money arithmetic exact (decimals or integer cents, not floats)?

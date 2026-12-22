@@ -12,7 +12,7 @@ You are the main chat. The others have only the project's repository: its `CLAUD
 - One chat per part that is independent, can be checked by itself and is worth an hour or more. As many chats as there are such parts. A smaller part goes to an agent inside this chat, a small one you do yourself.
 - Every file has one owner. What several parts need (shared code, package files, navigation, the design system) you build and push before they open, or keep; they send you the exact lines they need.
 - Settle here what decides the structure and the look, before anyone builds on it. If he must choose, show pictures (`brain-create`) and open meanwhile the chats that do not depend on the choice.
-- Before a batch read the week's use (`method/models.md`, "How many at once"). When it cannot carry the plan, open what he is waiting for first and tell him the figure.
+- Before a batch read the week's use (`method/models.md`, "How many at once"). When it cannot carry the plan, open what he is waiting for first and tell him the figure. Above 85% open nothing new, and book one `send_later` for five minutes after the reset, so that the work goes on by itself if the week runs out.
 
 ## Brief and open
 
@@ -27,22 +27,23 @@ You are the main chat. The others have only the project's repository: its `CLAUD
 
 ## While they work
 
-- Do your own part. When nothing is left, run `BRAIN chats wait` as a background command: it costs nothing, and ends as soon as a chat has news. Add one `send_later` of 50 minutes in case this container stops. No other polling.
+- Do your own part. When nothing is left, run `BRAIN chats wait` as a background command with `timeout` 3600000 (without it the machine stops it after 30 minutes): it costs nothing, and ends as soon as a chat has news. Add one `send_later` of 50 minutes in case this container stops. No other polling.
 - News, then `BRAIN chats`:
-  - **question**: `BRAIN chats answer <name> --text "…"`. The answer goes into the brief, where a working chat looks after each push. It prints the one message to send when the chat has already stopped; a message to a working chat only waits.
+  - **question**: `BRAIN chats answer <name> --text "…"`. The answer goes into the brief, where a working chat looks after each push. It prints the one message to send when the chat has already stopped; a message to a working chat only waits. If the answer is just yes, merge what is there with `BRAIN chats merge <name> --force`.
   - **pictures**: `BRAIN chats pictures <name>`, open every one at full size, compare it with the brief and with the other parts, answer.
   - **silent** or **blocked**: `list_sessions` with `children: true` shows `needs_action`. A question waiting for a tap can only be answered on his phone: tell him which chat and which button, and take that part over if it is urgent.
 - What he says here that changes a part goes into that brief the same way, at once.
+- He says stop: before finishing anything, stop your own background work and call `interrupt_session` for each chat he means. Then one line: what stopped, what is saved and where. Start nothing again until he says so.
 - Before each report to him read the board, and name the chats that are blocked.
 
 ## Merge
 
-`BRAIN chats merge` takes every finished chat, one after another: its own files only, its check on the merged code, undone when that is red, his words and its decisions and lessons collected. Then:
+`BRAIN chats merge` takes every finished chat, one after another: its own files only, its check on the merged code, undone when that is red, his words and its decisions and lessons collected. When the checks take minutes, run it in the background with `timeout` 7200000. Then:
 
-1. Do what stands under "For the main chat".
+1. Do what stands under "For the main chat", and run `BRAIN check <id> -- <its check>` for every feature the part finished that the merge did not name.
 2. Look at the result yourself, as he will, beside the other parts: do two of them look or behave alike by accident? Repair small things here; send larger ones back with `answer`.
 3. When the round is in, one full check and one release: `BRAIN release --run-gates --push`.
 
 ## End
 
-`BRAIN chats audit` fails while any branch holds work nobody has explained. Merge it, or `BRAIN chats close <branch> --why "…"`. A project is not finished, and no new round opens, while it fails.
+`BRAIN chats audit` fails while any branch holds work nobody has explained. Merge it, or `BRAIN chats close <branch> --why "…"`. A project is not finished while it fails. Before you open new chats, deal only with the lines that say `no brief`; chats that are still working never hold up new ones.
