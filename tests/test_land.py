@@ -23,6 +23,7 @@ from tests.test_learn import FakeML, item, note, outcome
 
 ENV = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid", "GIT_COMMITTER_NAME": "t",
        "GIT_COMMITTER_EMAIL": "t@example.invalid", "GIT_CONFIG_GLOBAL": os.devnull}
+ROOT = Path(__file__).resolve().parents[1]
 LESSONS = ["Run migrations twice to prove they are safe", "Pin library versions in the lockfile", "Screenshot phone layouts before review",
            "Keep build logs out of the conversation", "Write handover files before long work", "Check totals add up after every rerun"]
 
@@ -133,6 +134,25 @@ class LandTest(BrainRemote):
         self.assertIn("could not fetch main", note_)
         git(a, "remote", "remove", "origin")
         self.assertEqual(land.files(a, {"x.txt": "x\n"}, "x"), (False, ""))
+
+
+class NoTestTouchesTheRealBrain(BrainRemote):
+    def test_a_push_to_a_real_server_goes_nowhere(self):
+        a = self.clone("a")
+        for url in ("https://github.com/x/y", "http://127.0.0.1:9/x/y", "ssh://git@github.com/x/y", "git@github.com:x/y", "git://github.com/x/y"):
+            git(a, "remote", "set-url", "origin", url)
+            self.assertTrue(git(a, "remote", "get-url", "--push", "origin").startswith("file:///no-test-pushes/"), url)
+        self.assertNotEqual(subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=a, capture_output=True).returncode, 0)
+
+    def test_what_the_chat_that_runs_the_tests_recorded_stays_where_it_is(self):
+        self.assertEqual(os.environ.get("BRAIN_HANDS_OFF"), str(ROOT))
+        a = self.clone("a")
+        self.inbox(a, "me", ledger("me", 10))
+        before = git(self.remote, "rev-parse", "main")
+        with mock.patch.dict(os.environ, {"BRAIN_HANDS_OFF": str(a.resolve())}):
+            self.assertEqual(state.push_brain_records(a), "")
+        self.assertEqual((git(self.remote, "rev-parse", "main"), git(a, "log", "-1", "--format=%s")), (before, git(a, "log", "-1", "--format=%s", "origin/main")))
+        self.assertEqual(state.push_brain_records(a), "brain records on main (1 file)")
 
 
 class RecordsTest(BrainRemote):

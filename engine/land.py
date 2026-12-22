@@ -12,6 +12,7 @@ again after a short random wait. Of 12 chats at the same moment 6 landed with
 """
 from __future__ import annotations
 
+import os
 import random
 import re
 import tempfile
@@ -225,7 +226,7 @@ def records(root: Path) -> str:
     """Land the inbox files this checkout wrote on ``main``: one line for the
     chat, "" when there was nothing to land or no remote to land it on."""
     root = Path(root)
-    if not (root / ".git").exists() or not br.has_remote(root):
+    if not (root / ".git").exists() or not br.has_remote(root) or os.environ.get("BRAIN_HANDS_OFF") == str(root.resolve()):  # set by the tests
         return ""
     names = _record_files(root)
     mine, held = _through_the_gate(root, names)
