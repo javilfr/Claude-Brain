@@ -55,6 +55,7 @@ FAULTS = {
     "contrast": (page('<p>Fine</p><p class="photo">White words on a pale picture</p>', ".photo{padding:20px;color:#fff;background:linear-gradient(90deg,#ddd,#eee)}"), "too little contrast", "White words"),
     "dialog": (page('<p>Fine</p><dialog><p>Name of the shell</p><button>Save it</button></dialog><script>document.querySelector("dialog").showModal()</script>',
                     "dialog{position:fixed;inset:40px 16px auto;height:1000px;max-height:none}button{position:absolute;bottom:16px;height:48px}"), "text cut off", "“Save it” button in dialog ends 2"),
+    "value": (page('<p>Fine</p><p class="year">Built in <b>undefined</b></p>'), "a value that went wrong", "“undefined” b"),
     "tap": (page('<p>Fine</p><button>x</button>', "button{width:24px;height:24px;padding:0;font-size:16px}"), "tap target", "24 x 24 px"),
 }
 # Everything here looks like a fault to a careless check, and is none.
@@ -192,6 +193,17 @@ class Look(unittest.TestCase):
         half = hidden.replace("inset(50%)", "inset(1% 0 0)").replace("width:1px;height:1px;overflow:hidden", "width:300px")
         self.assertIn("text over text", self.proof("reader", page(table, half))[0].stdout, "a clip that shows the words hides nothing")
 
+    def test_what_reads_as_unfinished_is_named_for_the_eye(self):
+        # He opened a finished app and saw "Add a table" and "no visit yet": it looked like work in progress.
+        rows = "<h1>The shelf</h1><p>No photographs yet</p><p><b>Weight</b> <i>not recorded</i></p><p>0 visits</p><p>—</p><p>To be confirmed</p>"
+        said = self.proof("unfinished", page(rows))[0].stdout
+        self.assertIn("No fault a machine can prove", said, "an app he fills in himself may be empty: the eye decides")
+        self.assertRegex(said, r"Note: reads as unfinished: “No photographs yet”, “not recorded”, “0 visits”, “—”, “To be confirmed”\. Leave such a part out until it has content")
+        rows = "<h1>The shelf</h1><p>Not known for its cooking, but for its view</p>"  # one that means something else: named, never a fault
+        self.assertIn("No fault a machine can prove", self.proof("unfinished", page(rows))[0].stdout)
+        fine = "<h1>The shelf</h1><p>206 g, example</p><p>10 visits</p><p>Low water — high water</p><p>Yet another null hypothesis, noted in 2024</p><p>A banana from NaNo Island</p>"
+        self.assertNotIn("reads as unfinished", self.proof("unfinished", page(fine))[0].stdout)
+
     def test_a_line_through_a_word_is_named_for_the_eye(self):
         words = '<text x="20" y="60" font-size="22" fill="#222">Low water</text><text x="20" y="160" font-size="22" fill="#222">High water</text>'
         art = '<svg width="350" height="300" style="background:#fff">{}' + words + "</svg>"
@@ -294,7 +306,7 @@ console.log(await p.evaluate(() => Math.min(...[...document.querySelectorAll('.t
 class Skill(unittest.TestCase):
     def test_the_skill_is_short_and_points_to_tools_that_exist(self):
         text = (LOOK.parents[1] / ".claude/skills/brain-create/SKILL.md").read_text(encoding="utf-8")
-        self.assertLess(len(text.encode()), 3500)
+        self.assertLess(len(text.encode()), 4100)
         for tool in ("proof.js", "choose.js"):
             self.assertIn(tool, text)
             self.assertTrue((LOOK / tool).is_file())

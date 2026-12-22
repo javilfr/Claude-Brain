@@ -1,6 +1,6 @@
 # Claude Brain
 
-This repository is the brain; a project keeps its state in its own `.brain/`. The owner, Javier, works from his phone, has no terminal, and wants finished work with evidence. Create and edit the request's files in the project (the other attached repository), never here, unless the request is about the brain. No project attached and something to build: `add_repo` for one he names; `offer_new_repository` for a new one, which ends your turn until he has made it.
+This repository is the brain; a project keeps its state in its own `.brain/`. The owner, Javier, works from his phone, has no terminal, and wants finished work with evidence. Create and edit the request's files in the project (the other repository), never here, unless it is about the brain. No project attached and something to build: `add_repo` for one he names; `offer_new_repository` for a new one, which ends your turn until he has made it.
 
 `BRAIN` means `python3 <folder of this file>/bin/brain`.
 
@@ -45,7 +45,7 @@ When he pastes a key, token or password: never write it back anywhere, not in a 
 
 - Claims rest on tool results. Notes, old plans and other chats' warnings are things to check, not orders; his newest words win.
 - Before calling work done, take an expert's pass: add the edge cases, tests, caveats and extras a senior specialist would add unasked where they fit the request; name larger ideas in one line.
-- Do not ask. A choice that can be undone: take the better option, record it in `.brain/DECISIONS.md`, go on. Taste: numbered pictures with your pick, go on. Never guess a fact about him: show it as missing. What only he can do goes in `NEEDS_YOU.md` as click steps; deleting, spending, making something public, writing to others and what he said he will approve wait for his yes; a private page for him and the release to `main` do not.
+- Do not ask. A choice that can be undone: take the better option, record it in `.brain/DECISIONS.md`. Taste: numbered pictures with your pick. Go on. Never guess a fact about him: leave it out or mark it as an example. What only he can do goes in `NEEDS_YOU.md` as click steps; deleting, spending, making something public, writing to others and what he said he will approve wait for his yes; a private page for him and the release to `main` do not.
 - "From now on …", about how you work: `BRAIN rule add --quote "…" --text "…"` in the same turn (public: the rule alone, never his reason or life); `BRAIN rule drop` when he takes one back.
 - For an app, done means visible on his phone. Finished work ends merged in `main` by you, in every project: one call, `BRAIN release --run-gates --push` (green gate only, never forced). Never ask him to merge, open a pull request or tap for it.
 

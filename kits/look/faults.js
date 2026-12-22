@@ -22,6 +22,17 @@ function inPage() {
     const s = t.replace(/\s+/g, ' ').trim();
     return `“${s.length > 34 ? `${s.slice(0, 33)}…` : s}”`;
   };
+  // Words that say "not finished yet". A dash alone stands for a value nobody has.
+  const UNFINISHED = new RegExp(
+    [
+      '\\b(coming soon|under construction|work in progress|lorem ipsum|placeholder|tb[cd]|to be (confirmed|added|announced|determined|decided))\\b',
+      '\\bnot (yet )?(recorded|known|added|confirmed|specified|built|written|noted)\\b|\\b(no|none|nothing)\\b[\\p{L} ]{0,24}\\byet\\b|\\bnothing (here|recorded)\\b',
+      '\\bstill (empty|missing)\\b|\\badd (your|the) first\\b|\\bsample (data|text)\\b|\\bunknown\\b|^untitled\\b',
+      '^(0|no) (entries|items|photos?|photographs?|pictures?|visits?|places?|records?|notes?|things?|pieces?)\\b|^[-–—]$',
+      '\\b(próximamente|aún no|todavía no|sin datos|desconocid[oa]|por confirmar)\\b',
+    ].join('|'),
+    'iu',
+  );
   const view = () => {
     const v = window.visualViewport;
     return { w: v ? v.width : innerWidth, h: v ? v.height : innerHeight };
@@ -717,6 +728,13 @@ function inPage() {
         up: s.textTransform === 'uppercase' || (/[A-Z]{3}/.test(e.textContent) && e.textContent === e.textContent.toUpperCase()),
       };
     });
+    // What stands on the page instead of a value, and words that say "not finished". Only the words an element holds itself.
+    const unfinished = [];
+    for (const { e } of S) {
+      const own = [...e.childNodes].map((x) => (x.nodeType === 3 ? x.data : ' ')).join('').replace(/\s+/g, ' ').trim();
+      if (/(^|[^\p{L}\d_.])(undefined|NaN|Invalid Date)(?![\p{L}\d_])|\[object \w+\]/u.test(own)) faults.push({ kind: 'value', what: `${quote(own)} ${label(e)}` });
+      else if (UNFINISHED.test(own) && own.length < 120) unfinished.push(quote(own));
+    }
     const n = (f) => S.filter(f).length;
     const g = [document.body, document.documentElement].map((e) => rgba(cs(e).backgroundColor)).find((c) => c[3] > 0.5) || [
       255, 255, 255,
@@ -744,6 +762,7 @@ function inPage() {
     return {
       faults,
       notes,
+      unfinished,
       habits: Object.entries(habits)
         .filter((x) => x[1])
         .map(([k, v]) => (/ground/.test(k) ? k : `${v} ${k}`)),

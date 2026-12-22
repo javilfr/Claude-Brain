@@ -157,6 +157,7 @@ const TITLES = {
   contrast: 'too little contrast',
   small: 'text under 11 px',
   tap: 'tap target under 40 px',
+  value: 'a value that went wrong',
   image: 'image missing',
   request: 'file that did not load',
   font: 'font replaced',
@@ -314,6 +315,7 @@ async function main() {
     const faults = new Map();
     const notes = new Set();
     let habits = null;
+    const unfinished = new Set();
     const dots = [];
     const hasty = [];
     const crossed = new Map(); // words that something runs through -> the first picture that shows it
@@ -461,6 +463,7 @@ async function main() {
           const whole = await ask(() => window.__proof.page()); // again in each state: an open form may be what is too wide
           whole.faults.forEach((f) => fault(f, base));
           whole.notes.forEach((n) => notes.add(n));
+          whole.unfinished.forEach((t) => unfinished.add(t));
           if (!habits) habits = whole.habits;
           for (const f of [...scan.faults, ...seen.low]) fault(f, `${base} at ${Math.round(f.x * z)}, ${Math.round(f.y * z)}`);
           for (const t of seen.crossed) if (!crossed.has(t)) crossed.set(t, base);
@@ -602,6 +605,10 @@ async function main() {
         );
       if (groups.size > 8) console.log(`  and ${groups.size - 8} more kinds`);
     }
+    if (unfinished.size)
+      notes.add(
+        `reads as unfinished: ${[...unfinished].slice(0, 8).join(', ')}${unfinished.size > 8 ? ` and ${unfinished.size - 8} more` : ''}. Leave such a part out until it has content; only where he fills the app in himself is an empty state right`,
+      );
     if (dots.length) notes.add(`text ends in an ellipsis in ${dots.join(', ')}: is what is missing worth more room?`);
     if (crossed.size) {
       const words = [...crossed].map(([t, where]) => `${t} [${where}]`);
