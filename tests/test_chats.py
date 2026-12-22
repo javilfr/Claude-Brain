@@ -1,6 +1,7 @@
 """One main chat and its auxiliary chats, in the layout he really uses: each in
 its own container, sharing nothing but the project's repository."""
 import contextlib
+import datetime as dt
 import io
 import json
 import os
@@ -78,7 +79,7 @@ class Base(unittest.TestCase):
 
     def opened(self, name="menu", paths="menu/", check="test -f menu/index.html", body=BODY):
         code, out = self.brain("new", name, "--paths", paths, "--check", check, text=body)
-        self.assertEqual(code, 0, out)
+        self.assertEqual((code, "  complete: `BRAIN chats open " in out), (0, True), out)
         code, out = self.brain("open", name)
         self.assertEqual(code, 0, out)
         fields = json.loads(next(l for l in out.splitlines() if l.startswith("{")))
@@ -178,9 +179,10 @@ class Following(Base):
         self.assertEqual(self.stands(), "working")
         self.push(d, {".brain/chats/menu/open.webp": "x"})
         self.assertEqual(self.stands(), "pictures")
+        self.brain("answer", "menu", "--text", "The second one, darker.")
+        self.assertEqual(self.stands(), "working")
         with mock.patch.dict(os.environ, {"BRAIN_NOW": "2100-01-01T00:00:00Z"}):
-            self.brain("answer", "menu", "--text", "The second one, darker.")
-            self.assertEqual(self.stands(), "silent")  # answered long after its last push
+            self.assertEqual(self.stands(), "silent")  # long after its last push and the answer
         self.assertIn("## Answer of", sh(self.origin, "git", "show", "claude/lead:.brain/chats/menu.md"))
         self.push(d, {".brain/chats/menu.report.md": "state: done\nThe menu opens with one thumb.\n"})
         self.assertEqual(self.stands(), "done")
@@ -220,10 +222,78 @@ class Following(Base):
         out = "\n".join(chats.wait(self.p, 0))
         self.assertIn("no news; still working: menu", out)
         self.push(d, {"menu/index.html": "<nav>", ".brain/chats/menu.report.md": "state: question\nLeft or right hand first?\n"})
-        self.assertTrue(chats.wait(self.p, 10)[0].startswith("news from menu"))
-        self.assertIn("no chat is working: nothing to wait for", chats.wait(self.p, 10)[0])  # shown already, nobody else works
-        self.push(d, {".brain/chats/menu.report.md": "state: done\nBoth hands.\n"})
-        self.assertTrue(chats.wait(self.p, 10)[0].startswith("news from menu"))
+        self.assertTrue(chats.wait(self.p, 0)[0].startswith("news from menu"))
+        self.assertIn("no chat is working: nothing to wait for", chats.wait(self.p, 0.2)[0])  # shown already, nobody else works
+        self.brain("answer", "menu", "--text", "Both.")
+        with self.later(10):
+            self.push(d, {".brain/chats/menu.report.md": "state: working\nBoth hands.\n", ".brain/chats/menu/open.webp": "x"})
+            self.assertTrue(chats.wait(self.p, 0)[0].startswith("news from menu"))
+            self.assertIn("no news; still working: menu", chats.wait(self.p, 0)[0])  # its pictures were shown; it goes on meanwhile
+        with self.later(9000):
+            self.assertTrue(chats.wait(self.p, 0)[0].startswith("news from menu"))
+            self.assertIn("no news; still working: menu", chats.wait(self.p, 0)[0])  # silent for long, and said once
+        with self.later(20):
+            self.push(d, {".brain/chats/menu.report.md": "state: done\nBoth hands.\n"})
+            self.assertTrue(chats.wait(self.p, 0)[0].startswith("news from menu"))
+
+    def test_a_wait_that_the_machine_ends_says_what_it_knows(self):
+        import signal
+        was = signal.getsignal(signal.SIGTERM)
+        self.addCleanup(signal.signal, signal.SIGTERM, was)
+        self.opened()
+        with contextlib.redirect_stdout(io.StringIO()) as out, self.assertRaises(SystemExit) as end:
+            now = chats._say_when_stopped()
+            chats.wait(self.p, 0, now=now)
+            os.kill(os.getpid(), signal.SIGTERM)
+        self.assertEqual(end.exception.code, 0)
+        self.assertIn("still working: menu. Start it again in the background with `timeout` 3600000", out.getvalue())
+
+    def later(self, seconds):
+        """The clock of every container, moved on."""
+        t = c.now() + dt.timedelta(seconds=seconds)
+        return mock.patch.dict(os.environ, {"BRAIN_NOW": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "GIT_COMMITTER_DATE": f"{int(t.timestamp())} +0000"})
+
+    def test_work_that_is_sent_back_is_open_again_until_its_next_report(self):
+        d = self.child(self.opened())
+        self.push(d, {"menu/index.html": "<nav>", ".brain/chats/menu.report.md": "state: done\nAll of it.\n"})
+        with self.later(10):
+            _, out = self.brain("answer", "menu", "--text", "No: too small to read. As cards.")
+            self.assertIn("Set `state: working` in your report", out)
+            self.assertEqual(self.stands(), "working")
+            code, out = self.brain("merge")
+            self.assertEqual((code, "no chat is done" in out), (1, True), "the version he rejected is not merged by itself")
+            code, out = self.brain("merge", "menu")
+            self.assertEqual((code, "older than your last answer" in out), (1, True))
+            self.assertIn("still working: menu", chats.wait(self.p, 0)[0])
+        with self.later(20):
+            self.push(d, {"menu/index.html": "<ul>", ".brain/chats/menu.report.md": "state: done\nAs cards.\n"})
+            self.assertEqual(self.brain("merge")[0], 0)
+            self.assertEqual(self.brain("audit")[0], 0)
+        with self.later(30):  # and once more, after the merge
+            self.brain("answer", "menu", "--text", "The handle is gone, bring it back.")
+            self.assertEqual(self.stands(), "opened")
+            self.assertEqual(self.brain("audit")[0], 1)
+            code, out = self.brain("merge", "menu")
+            self.assertEqual((code, "nothing new since your answer" in out), (1, True))
+        with self.later(40):
+            self.push(d, {"menu/index.html": "<ul><i>", ".brain/chats/menu.report.md": "state: question\nLeft or right side?\n", ".brain/chats/menu/open.webp": "x"})
+            self.assertEqual(self.stands(), "question")
+            self.assertIn("1 new picture(s): `BRAIN chats pictures menu`", self.brain()[1])
+        with self.later(50):
+            self.push(d, {".brain/chats/menu.report.md": "state: done\nOn the right.\n"})
+            self.assertEqual(self.brain("merge")[0], 0)
+            self.assertEqual((self.p / "menu/index.html").read_text(), "<ul><i>")
+            self.assertEqual(self.brain("audit")[0], 0)
+
+    def test_what_he_starts_in_a_merged_chat_is_seen_before_it_is_done(self):
+        d = self.child(self.opened())
+        self.push(d, {"menu/index.html": "<nav>", ".brain/chats/menu.report.md": "state: done\nAll of it.\n"})
+        self.assertEqual(self.brain("merge")[0], 0)
+        self.push(d, {".brain/REQUESTS.md": "- a word\n"})
+        self.assertEqual(self.stands(), "merged")  # records alone open nothing
+        with self.later(10):
+            self.push(d, {"menu/index.html": "<nav><b>", ".brain/chats/menu.report.md": "state: question\nWhich blue?\n"})
+            self.assertEqual(self.stands(), "question")
 
     def test_pictures_are_copied_out_to_be_opened(self):
         d = self.child(self.opened())
@@ -261,7 +331,7 @@ shared.css needs `.sheet { z-index: 5 }`.
         code, out = self.brain("merge")
         self.assertEqual(code, 0, out)
         self.assertIn("menu: merged, `test -f menu/index.html` passes", out)
-        self.assertIn("for you: shared.css needs", out)
+        self.assertIn("  for you:\n    shared.css needs `.sheet { z-index: 5 }`.\n", out)
         self.assertTrue((self.p / "menu/index.html").is_file())
         self.assertIn("Make the handle wider", (self.p / said.REQUESTS).read_text())
         self.assertIn("in the chat menu", (self.p / said.REQUESTS).read_text())
@@ -288,6 +358,50 @@ shared.css needs `.sheet { z-index: 5 }`.
         code, out = self.brain("merge", "menu", "--keep")
         self.assertEqual(code, 1)
         self.assertTrue((self.p / "menu/index.html").exists())
+        self.assertIn("repair it here, commit, then `BRAIN chats merge menu` again", out)
+        code, out = self.brain("merge", "menu")  # nothing repaired: still red, and never called merged
+        self.assertEqual((code, "its check fails" in out, self.stands()), (1, True, "by hand"))
+        self.assertTrue((self.p / "menu/index.html").exists())
+
+    def test_after_a_conflict_the_rest_of_the_merge_is_done_all_the_same(self):
+        d = self.child(self.opened(paths="menu/, shared.css"))
+        self.push(d, {"menu/index.html": "<nav>", "shared.css": "theirs{}\n", ".brain/chats/menu.report.md": self.REPORT})
+        (self.p / "shared.css").write_text("ours{}\n")
+        sh(self.p, "git", "commit", "-qam", "ours")
+        code, out = self.brain("merge")
+        self.assertEqual((code, "conflicts in shared.css" in out), (1, True))
+        sh(self.p, "git", "merge", "-q", "origin/claude/garden-menu", ok=False)
+        (self.p / "shared.css").write_text("ours{} theirs{}\n")
+        sh(self.p, "git", "add", "-A")
+        sh(self.p, "git", "commit", "-qm", "both")
+        self.assertIn("menu: by hand", self.brain()[1])
+        code, out = self.brain("merge", "menu")
+        self.assertEqual(code, 0, out)
+        self.assertIn("`test -f menu/index.html` passes", out)
+        self.assertIn("for you:", out)
+        self.assertIn("The handle is 48 px wide", (self.p / ".brain/DECISIONS.md").read_text())
+        self.assertIn("lock the page behind it", (self.p / ".brain/memory/lessons.jsonl").read_text())
+        self.assertEqual(self.stands(), "merged")
+
+    def test_what_it_needs_from_the_main_chat_is_shown_in_whatever_order_it_wrote(self):
+        text = "state: done\n\n## Questions\n\nnone\n\n## For the main chat\n\n- In core/store.py add the line\n  `BEDS = 1`\n"
+        self.assertEqual(chats.asked(text, "x"), ["  for you:", "    - In core/store.py add the line", "      `BEDS = 1`"])
+        text = "## Questions\n- Which blue?\n## For the main chat\n<lines it needs>\n"
+        self.assertEqual(chats.asked(text, "x"), ["  it asks:", "    - Which blue?"])
+        many = chats.asked("## For the main chat\n" + "\n".join(f"- line {i}" for i in range(40)), "menu.report.md")
+        self.assertEqual((len(many), many[-1]), (22, "    … all of it: menu.report.md"))
+        for empty in ("none", "- None.", "Nichts", "no", "—", ""):
+            self.assertEqual(chats.asked(f"## Questions\n{empty}\n", "x"), [], empty)
+
+    def test_the_feature_with_the_same_check_is_finished_by_the_merge(self):
+        (self.p / ".brain/features.json").write_text(json.dumps([{"id": "F1", "check": "test -f menu/index.html", "passes": False}, {"id": "F2", "check": "true", "passes": False}]))
+        sh(self.p, "git", "add", "-A")
+        sh(self.p, "git", "commit", "-qm", "features")
+        d = self.child(self.opened())
+        self.push(d, {"menu/index.html": "<nav>", ".brain/chats/menu.report.md": "state: done\nAll.\n"})
+        self.assertIn("; feature F1 passes", self.brain("merge")[1])
+        self.assertEqual([f["passes"] for f in json.loads((self.p / ".brain/features.json").read_text())], [True, False])
+        self.assertEqual(sh(self.p, "git", "status", "--porcelain"), "")
 
     def test_what_is_not_done_or_not_its_own_is_not_merged_by_itself(self):
         d = self.child(self.opened())
@@ -315,12 +429,15 @@ shared.css needs `.sheet { z-index: 5 }`.
         self.assertEqual(text.count("Wider handle please"), 1)  # its hook and its report both kept it
         self.assertIn("Sort the list by name", text)
 
-    def test_a_chat_merged_with_plain_git_counts_as_merged(self):
+    def test_a_chat_merged_with_plain_git_is_not_forgotten(self):
         d = self.child(self.opened())
         self.push(d, {"menu/index.html": "<nav>", ".brain/chats/menu.report.md": "state: done\nAll.\n"})
         sh(self.p, "git", "fetch", "-q")
         sh(self.p, "git", "merge", "-q", "--squash", "origin/claude/garden-menu")
         sh(self.p, "git", "commit", "-qm", "menu, squashed")
+        self.assertEqual(self.stands(), "by hand")
+        self.assertEqual(self.brain("audit")[0], 1)
+        self.assertEqual(self.brain("merge", "menu")[0], 0)
         self.assertEqual(self.stands(), "merged")
         self.assertEqual(self.brain("audit")[0], 0)
 
@@ -334,6 +451,44 @@ shared.css needs `.sheet { z-index: 5 }`.
 
 
 class NothingLeftBehind(Base):
+    def other(self, name, branch, start="main"):
+        d = self.base / name
+        sh(self.base, "git", "clone", "-q", "-b", start, str(self.origin), str(d))
+        sh(d, "git", "checkout", "-q", "-b", branch)
+        return d
+
+    def test_what_an_earlier_main_chat_did_afterwards_is_named(self):
+        self.opened()
+        sh(self.p, "git", "push", "-q", "origin", "HEAD")
+        sh(self.p, "git", "checkout", "-q", "-b", "claude/lead-two")
+        d = self.base / "old"
+        sh(self.base, "git", "clone", "-q", "-b", "claude/lead", str(self.origin), str(d))
+        self.push(d, {"found.txt": "written in the old chat\n"}, "He went on writing there")
+        self.brain("close", "menu", "--why", "not needed")
+        code, out = self.brain("audit")
+        self.assertEqual(code, 1)
+        self.assertIn("an earlier main chat: claude/lead, 1 min ago, 1 file(s), \"He went on writing there\"", out)
+
+    def test_another_main_chats_auxiliary_chats_and_what_others_released_are_not_strays(self):
+        d = self.other("two", "claude/lead-two")
+        self.push(d, {".brain/chats/icons.md": "---\nbranch: claude/garden-icons\npaths: icons/\nstatus: open\n---\n\n# Icons\n", "two.txt": "2\n"})
+        self.push(self.other("icons", "claude/garden-icons", "claude/lead-two"), {"icons/a.svg": "<svg>\n"})
+        m = self.base / "released"
+        sh(self.base, "git", "clone", "-q", "-b", "main", str(self.origin), str(m))
+        self.push(m, {"new.txt": "1\n"}, "released by somebody")
+        _, out = self.brain()
+        self.assertIn("claude/garden-icons: an auxiliary chat of the main chat on claude/lead-two → leave it to that one", out)
+        self.assertIn("main has 1 commit(s) this branch lacks → `git merge origin/main`", out)
+        self.assertEqual(out.count("no brief:"), 1, out)  # the other main chat's own branch
+        self.assertEqual(self.brain("close", "main", "--why", "x")[0], 1)
+
+    def test_closing_a_branch_never_takes_the_brief_of_a_running_chat(self):
+        self.opened("photos", "photos/")
+        self.push(self.other("old", "claude/photos"), {"old.txt": "old try\n"})
+        self.assertEqual(self.brain("close", "claude/photos", "--why", "old try")[0], 0)
+        self.assertIn("session: session_01photos", (self.p / ".brain/chats/photos.md").read_text())
+        self.assertIn("status: dropped", (self.p / ".brain/chats/claude-photos.md").read_text())
+
     def test_a_branch_nobody_explains_is_named_until_it_is_merged_or_closed(self):
         d = self.base / "stray"
         sh(self.base, "git", "clone", "-q", str(self.origin), str(d))
@@ -428,6 +583,45 @@ class TheBrainsTextsInTheProject(Base):
         self.assertEqual(contract.update_texts(self.p), "")
         sh(self.p, "git", "checkout", "-q", "claude/lead")
         self.assertTrue(contract.update_texts(self.p))
+
+    def test_side_branches_do_not_build_a_site(self):
+        """A free Vercel account may create 100 deployments a day, one for every
+        pushed branch; the brain pushes one at the end of every turn."""
+        def rules(text):
+            return json.loads(text)["git"]["deploymentEnabled"]
+        wip, both = (contract.SIDE_BRANCHES,), (contract.SIDE_BRANCHES, contract.CHAT_BRANCHES)
+        mine = '{\n  "framework": "vite",\n  "git": {\n    "deploymentEnabled": {\n      "claude/**": false\n    }\n  },\n  "headers": [ { "source": "/(.*)" } ]\n}\n'
+        new = contract._without_builds(mine, both)
+        self.assertEqual(new, mine.replace('      "claude/**": false', '      "brain/**": false,\n      "claude/**": false'), "one line more, nothing else moved")
+        self.assertEqual(contract._without_builds(new, both), new)
+        for text in ('{}', '{"git": {}}', '{"git": {"deploymentEnabled": {}}}', '{"git":{"deploymentEnabled":{"main":true}},"cleanUrls":true}',
+                     '{\n  "cleanUrls": true\n}\n', '{"a": {"git": {"b": 1}}, "c": "}"}', '{"git": {"deploymentEnabled": {"*": false}}}'):
+            out = contract._without_builds(text, wip)
+            self.assertIs(rules(out)["brain/**"], False, text)
+            was = json.loads(text)
+            self.assertEqual({k: v for k, v in json.loads(out).items() if k != "git"}, {k: v for k, v in was.items() if k != "git"})
+            self.assertEqual({k: v for k, v in rules(out).items() if k != "brain/**"}, (was.get("git") or {}).get("deploymentEnabled", {}))
+        for text in ('{"git": {"deploymentEnabled": false}}', '{"git": {"deploymentEnabled": {"**": false}}}', '{"git": {"deploymentEnabled": {"brain/wip/**": false}}}',
+                     '{"git": {"deploymentEnabled": true}}', '{"git": 3}', '[]', '{ // a comment\n}', ''):
+            self.assertEqual(contract._without_builds(text, wip), text)
+
+    def test_the_rule_is_added_where_the_project_is_hosted(self):
+        self.assertEqual(contract.quiet_hosting(self.p, contract.SIDE_BRANCHES), [], "nothing says that it is hosted")
+        self.assertFalse((self.p / "vercel.json").exists())
+        (self.p / "web").mkdir()
+        (self.p / "web" / "vercel.json").write_text('{\n  "cleanUrls": true\n}\n')
+        sh(self.p, "git", "add", "-A")
+        sh(self.p, "git", "commit", "-qm", "hosted")
+        self.assertIn("web/vercel.json (the brain's side branches no longer build a site)", self.boot())
+        self.assertNotIn("vercel", sh(self.p, "git", "status", "--short"), "committed")
+        self.assertNotIn("no longer build", self.boot())
+        self.assertIn("web/vercel.json (branches of chats no longer build a preview)", contract.ensure_kit(self.p))
+        self.assertEqual(json.loads((self.p / "web" / "vercel.json").read_text()),
+                         {"cleanUrls": True, "git": {"deploymentEnabled": {"brain/**": False, "claude/**": False}}})
+        (self.p / "web" / "vercel.json").unlink()
+        (self.p / "NEEDS_YOU.md").write_text("Open https://garden-one.vercel.app and look.\n")
+        self.assertEqual(contract.quiet_hosting(self.p, contract.SIDE_BRANCHES), ["vercel.json"])
+        self.assertEqual(sorted(json.loads((self.p / "vercel.json").read_text())), ["$schema", "git"])
 
     def test_a_setting_that_compacts_too_early_is_named_once(self):
         from engine import detect

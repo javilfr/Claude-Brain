@@ -8,6 +8,7 @@ import argparse
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -17,7 +18,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
 
-from engine import branches as br, common as c, contract, gate, state
+from engine import branches as br, common as c, contract, gate, orient, state
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -269,6 +270,59 @@ class Gates(World):
         c.append_jsonl(p / ".brain" / "checks.jsonl", dict(row, cwd="."))
         self.assertTrue(gate.green_at_head(p)[0])
 
+    def check(self, p, *cmd):
+        ap = argparse.ArgumentParser()
+        orient.register(ap.add_subparsers())
+        args = ap.parse_args(["check", "smoke", "--project", str(p), "--", *cmd])
+        here = os.getcwd()
+        os.chdir(p)
+        try:
+            with redirect_stdout(io.StringIO()) as out:
+                args.func(args)
+        finally:
+            os.chdir(here)
+        return out.getvalue()
+
+    def test_a_check_before_the_commit_counts_for_exactly_the_files_it_tested(self):
+        p = self.project()
+        (p / "mine.txt").write_text("y\n")
+        (p / "a.txt").write_text("changed\n")
+        self.assertIn("commit exactly these files and it counts for that commit", self.check(p, "sh", str(self.script)))
+        self.assertFalse(gate.green_at_head(p)[0])  # not committed yet: what is committed was not tested
+        self.assertIn("re-run it once", orient.check_line(p, "", c.read_jsonl(p / orient.CHECKS)))
+        sh(p, "git", "add", "-A")
+        sh(p, "git", "commit", "-qm", "work")
+        self.assertIn("no need to re-run it", orient.check_line(p, "", c.read_jsonl(p / orient.CHECKS)))
+        code, out = self.release(p)
+        self.assertReleased(p, code, out)
+        self.assertEqual(self.ran(), ["full"])
+        # Only a part of what was tested is committed: that commit is untested.
+        (p / "mine.txt").write_text("z\n")
+        (p / "needed.txt").write_text("forgotten\n")
+        self.check(p, "sh", str(self.script))
+        sh(p, "git", "commit", "-qm", "half", "--", "mine.txt")
+        ok, why = gate.green_at_head(p)
+        self.assertFalse(ok)
+        self.assertIn("other files were committed afterwards", why[0])
+        # Files that change while it runs belong to no version.
+        self.gate_does(f"echo more >> {p}/needed.txt")
+        self.assertIn("commit first to avoid that", self.check(p, "sh", str(self.script)))
+        sh(p, "git", "add", "-A")
+        sh(p, "git", "commit", "-qm", "all")
+        self.assertFalse(gate.green_at_head(p)[0])
+        self.assertNotIn("brain-index-", " ".join(os.listdir(tempfile.gettempdir())))
+
+    def test_a_gate_run_before_the_commit_counts_too_but_not_with_installed_files_beside_it(self):
+        p = self.project()
+        (p / "mine.txt").write_text("y\n")
+        gate.run_gates(p)
+        sh(p, "git", "add", "-A")
+        sh(p, "git", "commit", "-qm", "work")
+        self.assertTrue(gate.green_at_head(p)[0])
+        (p / "node_modules" / "x").mkdir(parents=True)
+        (p / "node_modules" / "x" / "i.js").write_text("1\n")
+        self.assertEqual(gate.folder_id(p), "")
+
     def test_a_red_gate_shows_why_and_a_later_look_repeats_it(self):
         p = self.project()
         self.put(p, {"mine.txt": "y\n"})
@@ -419,6 +473,7 @@ class Remote(World):
         self.assertReleased(p, code, out)
         self.assertEqual(self.ran(), [])
         self.assertIn("only records", out)
+        self.assertEqual(self.on_main(".brain/log/releases.jsonl"), "")  # no version anybody would go back to
 
     def test_the_live_address_is_named_when_missing_and_set_by_one_command(self):
         p = self.project()
@@ -527,6 +582,66 @@ class OtherRepositories(World):
         self.assertIn("not run: items check, tests 1 of 4", out)
 
 
+class GoingBack(World):
+    def built(self):
+        """Two releases; the second one through a merge, as every auxiliary chat's work comes in."""
+        p = self.project()
+        feats = [{"id": "F1", "check": "true", "passes": True}, {"id": "F2", "check": "true", "passes": False}]
+        self.put(p, {"look.css": "calm\n", "gone.txt": "old\n", ".brain/features.json": json.dumps(feats)})
+        self.assertReleased(p, *self.release(p))
+        sh(p, "git", "switch", "-qc", "part")
+        sh(p, "git", "rm", "-q", "gone.txt")
+        self.put(p, {"look.css": "neon\n", "deep/extra.js": "x\n"})
+        sh(p, "git", "switch", "-q", "claude/one")
+        sh(p, "git", "merge", "-q", "--no-ff", "--no-edit", "part")
+        feats[1]["passes"] = True
+        self.put(p, {".brain/features.json": json.dumps(feats), ".brain/REQUESTS.md": "- his words\n", "NEEDS_YOU.md": "one thing\n"})
+        self.assertReleased(p, *self.release(p))
+        return p
+
+    def test_the_files_of_the_release_before_come_back_and_nothing_else_is_lost(self):
+        p = self.built()
+        was = sh(p, "git", "rev-parse", "HEAD")
+        code, out = self.release(p, "--back", words=())
+        self.assertEqual(code, 0, out)
+        self.assertIn("the files are again as released on", out)
+        self.assertEqual(((p / "look.css").read_text(), (p / "gone.txt").read_text(), (p / "deep").exists()), ("calm\n", "old\n", False))
+        self.assertEqual((p / ".brain/REQUESTS.md").read_text(), "- his words\n")
+        self.assertEqual((p / "NEEDS_YOU.md").read_text(), "one thing\n")
+        self.assertEqual([f["passes"] for f in json.loads((p / ".brain/features.json").read_text())], [True, False])
+        self.assertEqual(sh(p, "git", "status", "--porcelain"), "")
+        sh(p, "git", "merge-base", "--is-ancestor", was, "HEAD")
+        self.assertEqual(self.on_main("look.css"), "neon")  # not public before he or the gate had a look
+        self.assertIn("this branch already has the files", self.release(p, "--back", words=())[1])
+        self.assertReleased(p, *self.release(p))
+        self.assertEqual(self.on_main("look.css"), "calm")
+        code, out = self.release(p, "--back", words=())  # and "no, the other one"
+        self.assertEqual(((p / "look.css").read_text(), (p / "deep/extra.js").exists()), ("neon\n", True))
+
+    def test_a_named_commit_uncommitted_work_and_no_recorded_release(self):
+        p = self.built()
+        first = sh(p, "git", "rev-list", "--max-parents=0", "HEAD")
+        (p / "look.css").write_text("half done\n")
+        code, out = self.release(p, "--back", words=())
+        self.assertEqual((code, "uncommitted changes in look.css" in out), (1, True))
+        sh(p, "git", "checkout", "-q", "--", "look.css")
+        self.assertEqual(self.release(p, "--back", first, words=())[0], 0)
+        self.assertFalse((p / "look.css").exists())
+        self.assertEqual(self.release(p, "--back", "abc1234", words=())[0], 1)
+        (p / ".brain/log/releases.jsonl").unlink()
+        sh(p, "git", "commit", "-qam", "no records")
+        code, out = self.release(p, "--back", words=())
+        self.assertEqual(code, 1)
+        self.assertIn("no earlier release is recorded", out)
+        self.assertIn("pass it: `BRAIN release --back <commit>`", out)
+        self.assertRegex(out, r"\n  [0-9a-f]{7,}  \d+ \w+, \d+:\d\d [ap]m  work")
+        shutil.rmtree(p / ".brain")  # and in a repository that knows nothing of the brain
+        sh(p, "git", "commit", "-qam", "without the brain")
+        with mock.patch.dict(os.environ, {"BRAIN_PROJECT": str(p)}):
+            self.assertIn("no earlier release is recorded", self.release(None, "--back", words=())[1])
+        self.assertFalse((p / ".brain").exists())
+
+
 class Checkpoint(World):
     """state.push_bookkeeping: records reach the remote, work does not ride along."""
 
@@ -538,6 +653,25 @@ class Checkpoint(World):
         (p / "STATUS.md").write_text("new\n")
         self.assertIn("checkpoint pushed to claude/one; 1 other uncommitted change(s)", state.push_bookkeeping(p))
         self.assertEqual(sh(p, "git", "status", "--porcelain"), "M .brain/project.json")
+
+    def test_a_branch_without_anything_new_need_not_be_pushed_before_leaving(self):
+        p = self.project()
+        sh(p, "git", "fetch", "-q")
+        self.assertEqual(state.repo_cleanliness(p), [])
+        self.put(p, {"mine.txt": "y\n"})
+        self.assertEqual(state.repo_cleanliness(p), ["branch claude/one has never been pushed"])
+
+    def test_a_newer_main_chat_elsewhere_is_named_before_a_release(self):
+        p, o = self.project(), self.clone()
+        with mock.patch.dict(os.environ, {"BRAIN_SESSION_ID": "the-other", "BRAIN_NOW": "2030-01-01T10:00:00Z", "GIT_COMMITTER_DATE": "1893492000 +0000"}):
+            self.put(o, {"theirs.txt": "x\n"})
+            state.checkpoint(o, item="F3")
+            state.push_bookkeeping(o)
+        self.put(p, {"mine.txt": "y\n"})
+        with mock.patch.dict(os.environ, {"BRAIN_NOW": "2030-01-01T10:20:00Z"}):
+            code, out = self.release(p)
+        self.assertReleased(p, code, out)
+        self.assertIn("note: the newest main chat is on claude/other, 20 min ago, not here", out)
 
     def test_a_detached_head_is_named_and_the_work_is_saved(self):
         p = self.project()

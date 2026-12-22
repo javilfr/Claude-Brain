@@ -8,6 +8,7 @@ the second time, and no existing file is ever overwritten.
 from __future__ import annotations
 
 import importlib.util
+import json
 import re
 from pathlib import Path
 
@@ -149,9 +150,94 @@ def _update(path: Path, text: str, changed: list[str], root: Path) -> None:
         changed.append(str(path.relative_to(root)))
 
 
+# Vercel builds a site for every branch that is pushed unless vercel.json says
+# otherwise, and a free account may create 100 in a day; after that `main` does
+# not go online either (its documentation, 22 Dec 2026). The brain pushes a side
+# branch at the end of every turn, and auxiliary chats push after every piece.
+SIDE_BRANCHES = "brain/**"
+CHAT_BRANCHES = "claude/**"
+_HOSTED = re.compile(r"\.vercel\.app\b|\bvercel\.com/|\"@?vercel[\"/]", re.I)
+
+
+def hosting_files(project: Path) -> list[str]:
+    """Every vercel.json of the project, as paths from its root."""
+    from . import branches as br
+    named = br.out(project, "ls-files", "-co", "--exclude-standard", "--", "vercel.json", "*/vercel.json").splitlines()
+    return [f for f in named if (Path(project) / f).is_file()][:20]
+
+
+def _builds(rules, branch: str) -> bool:
+    """Does Vercel build this branch? ``*`` stays inside one part of a name,
+    ``**`` does not; one matching rule that says true is enough."""
+    if not isinstance(rules, dict):
+        return rules is not False
+    said = [v for k, v in rules.items()
+            if re.fullmatch("".join(".*" if p == "**" else "[^/]*" if p == "*" else re.escape(p) for p in re.split(r"(\*\*|\*)", k)), branch)]
+    return not said or any(v is not False for v in said)
+
+
+def _without_builds(text: str, globs: tuple[str, ...]) -> str:
+    """``text`` of a vercel.json with a rule that these branches do not build.
+    Only the rule is added; a file that cannot be read stays as it is."""
+    try:
+        data = json.loads(text)
+        git = data.get("git", {})
+        rules = git.get("deploymentEnabled", {})
+    except (ValueError, AttributeError):
+        return text
+    if not isinstance(rules, dict):
+        return text
+    new = [g for g in globs if _builds(rules, "brain/wip/a-1" if g == SIDE_BRANCHES else g.replace("**", "a-1"))]
+    if not new:
+        return text
+    want = {**data, "git": {**git, "deploymentEnabled": {**rules, **dict.fromkeys(new, False)}}}
+    for opening, pad in ((r'"deploymentEnabled"\s*:\s*\{', "      "), (r'"git"\s*:\s*\{', "    ")):
+        m = re.search(opening, text)
+        if not m:
+            continue
+        rest = text[m.end():]
+        gap = re.match(r"\s*", rest).group()
+        full = not rest[len(gap):].startswith("}")
+        lines = [f'"{g}": false' for g in new]
+        if pad == "    ":
+            lines = ['"deploymentEnabled": {' + ", ".join(lines) + "}"]
+        between = gap if full and gap else "\n" + pad
+        out = text[:m.end()] + ",".join(between + x for x in lines) + ("," if full else "\n" + pad[2:]) + (rest if full else rest[len(gap):])
+        try:
+            if json.loads(out) == want:
+                return out
+        except ValueError:
+            pass
+    head = text.rstrip()[:-1].rstrip()
+    out = head + ("" if head.endswith("{") else ",") + '\n  "git": {\n    "deploymentEnabled": {\n' \
+        + ",\n".join(f'      "{g}": false' for g in new) + "\n    }\n  }\n}\n"
+    try:
+        return out if json.loads(out) == want else json.dumps(want, indent=2, ensure_ascii=False) + "\n"
+    except ValueError:
+        return json.dumps(want, indent=2, ensure_ascii=False) + "\n"
+
+
+def quiet_hosting(project: Path, *globs: str) -> list[str]:
+    """See that these branches do not build a site; returns the files changed.
+    A project that names an address on Vercel and has no vercel.json gets one
+    that says only this."""
+    project, changed = Path(project), []
+    files = hosting_files(project)
+    if not files:
+        said = "\n".join(c.read_text(project / f)[:200000] for f in ("README.md", "NEEDS_YOU.md", "STATUS.md", "package.json", ".brain/DECISIONS.md"))
+        if not _HOSTED.search(said):
+            return []
+        c.write_text(project / "vercel.json", _without_builds('{\n  "$schema": "https://openapi.vercel.sh/vercel.json"\n}\n', globs))
+        return ["vercel.json"]
+    for f in files:
+        _update(project / f, _without_builds(c.read_text(project / f), globs), changed, project)
+    return changed
+
+
 def refresh_kit(project: Path) -> list[str]:
     """Bring the managed texts a project already has up to date; returns the
-    files changed. Nothing the project wrote itself is touched."""
+    files changed. Of what the project wrote itself only one thing is touched:
+    the rule in vercel.json that the brain's side branches do not build."""
     project, changed = Path(project), []
     title = c.load_manifest(project).get("project", {}).get("title") or project.name
     place = stub_place(project)
@@ -165,7 +251,7 @@ def refresh_kit(project: Path) -> list[str]:
             _update(project / rel, c.read_text(source), changed, project)
     if not (project / MERGE_RULES).exists():
         _update(project / MERGE_RULES, c.read_text(TEMPLATE / MERGE_RULES), changed, project)
-    return changed
+    return changed + quiet_hosting(project, SIDE_BRANCHES)
 
 
 def update_texts(project: Path) -> str:
@@ -180,13 +266,14 @@ def update_texts(project: Path) -> str:
     release = c.load_manifest(project).get("release", {}).get("branch") or "main"
     if not me or me == release or me in br.registered(project, "HEAD") or br.sha_of(project, "MERGE_HEAD"):
         return ""
-    if {f for _, f in br.changed(project)} & set(KIT_FILES):
+    if {f for _, f in br.changed(project)} & {*KIT_FILES, *hosting_files(project)}:
         return ""
     changed = refresh_kit(project)
     if not changed:
         return ""
     problem = chats._commit(project, changed, "chore(brain): the brain's texts in this project, up to date", push=False)
-    return "the brain's texts in this project were old and are now up to date: " + ", ".join(changed) + (f" ({problem})" if problem else "")
+    names = [f + " (the brain's side branches no longer build a site)" if f.endswith("vercel.json") else f for f in changed]
+    return "the brain's texts in this project were old and are now up to date: " + ", ".join(names) + (f" ({problem})" if problem else "")
 
 
 def ensure_kit(project: Path) -> list[str]:
@@ -202,7 +289,14 @@ def ensure_kit(project: Path) -> list[str]:
         _create(project / rel, c.read_text(source), made, project)
     if hooks.install_project(project):
         made.append(".claude/settings.json (two hooks added, the rest kept)")
-    return made + [f for f in refresh_kit(project) if f not in made]
+    made += [f for f in refresh_kit(project) if f not in made]
+    quiet = quiet_hosting(project, SIDE_BRANCHES, CHAT_BRANCHES)
+    return [f for f in made if f not in quiet] + [f + " (branches of chats no longer build a preview)" for f in quiet]
+
+
+def kit_files(project: Path) -> list[str]:
+    """What ``ensure_kit`` may have made or changed, to be committed."""
+    return [f for f in (*KIT_FILES, *hosting_files(project)) if (Path(project) / f).exists()]
 
 
 NEW_GITIGNORE = "__pycache__/\n*.pyc\nnode_modules/\n.DS_Store\n.env\n"
@@ -303,6 +397,21 @@ def adopt(project: Path, title: str | None = None, family: str | None = None) ->
                     "- **How:** reply \"slim the handbook\" and it will be moved, keeping only what must always be in view.\n"
                     "- **Meanwhile:** nothing was moved or deleted; the brain's rules apply where the two disagree.\n")
     return s, made
+
+
+def commit_new(project: Path, made: list[str]) -> str:
+    """Commit the files that ``init`` or ``adopt`` made, by name and nothing
+    else: a manifest that is only in the folder is missing in every fresh
+    copy, and there the running project looks like a new one. "" or the
+    problem."""
+    from . import branches as br
+    paths = [m for m in made if (Path(project) / m).exists()]
+    if not paths or not (Path(project) / ".git").exists():
+        return ""
+    br.run(project, "add", "--", *paths)
+    r = br.run(project, "commit", "-q", "--no-verify", "-m", "brain: set the project up (adds .brain/, changes no existing file)", "--", *paths,
+               env=br.identity_env(project))
+    return c.clip(r.stderr or r.stdout, 160) if r.returncode else ""
 
 
 # ---------------------------------------------------------------- validate / migrate
@@ -415,7 +524,9 @@ def cmd_init(args) -> int:
         over["languages"] = args.language
     made = init(project, args.title or project.name, args.family, over, new=not c.is_managed(project))
     errs = validate(project)
-    print(f"contract v{c.CONTRACT_VERSION} in {project.name}: " + (f"created {len(made)} file(s)" if made else "already complete, nothing changed"))
+    problem = commit_new(project, made)
+    print(f"contract v{c.CONTRACT_VERSION} in {project.name}: " + (f"created {len(made)} file(s)" + (f"; not committed: {problem}" if problem else ", committed")
+                                                                  if made else "already complete, nothing changed"))
     for e in errs:
         print(" -", e)
     return 1 if errs else 0
@@ -433,7 +544,9 @@ def cmd_adopt(args) -> int:
             print(f"  {k}: {v}")
         return 0
     s, made = adopt(project, args.title, args.family)
-    print(f"adopted {project.name}: family {c.load_manifest(project).get('family')}; added {len(made)} contract file(s); existing files untouched")
+    problem = commit_new(project, made)
+    print(f"adopted {project.name}: family {c.load_manifest(project).get('family')}; added {len(made)} contract file(s)"
+          + (f", not committed: {problem}" if problem else " and committed them") + "; existing files untouched")
     if s.get("old_handbook_bytes", 0) > OLD_HANDBOOK_LIMIT:
         print(f"  the existing CLAUDE.md is about {s['old_handbook_bytes'] // 4:,} tokens on every request: a 'Slim the old handbook' item was added to NEEDS_YOU.md")
     for k, v in s["commands"].items():

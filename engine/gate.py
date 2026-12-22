@@ -17,6 +17,7 @@ import json
 import os
 import re
 import shlex
+import shutil
 import signal
 import subprocess
 import tempfile
@@ -231,6 +232,25 @@ def work_id(project: Path, commit: str = "HEAD") -> str:
     return c.sha256_text("\0".join(rows))[:16]
 
 
+def folder_id(project: Path) -> str:
+    """``work_id`` of the files as they lie here, committed or not, "" when
+    unknown. A check tests these files: when they are committed afterwards as
+    they are, the commit has this id and the result counts for it."""
+    if not tree_dirty(project):
+        return work_id(project)
+    if any(br.left_out(f) for _, f in br.changed(project)):
+        return ""
+    with tempfile.TemporaryDirectory(prefix="brain-index-") as d:
+        index, own = Path(d) / "index", _git_file(project, "index")
+        if own.is_file():
+            shutil.copyfile(own, index)
+        env = {**os.environ, "GIT_INDEX_FILE": str(index)}
+        if br.run(project, "add", "-A", env=env).returncode != 0:
+            return ""
+        tree = br.run(project, "write-tree", env=env).stdout.strip()
+    return work_id(project, tree) if tree else ""
+
+
 def diff_detectors(project: Path, base: str | None = None) -> list[str]:
     """Cheap detectors for a false 'done': tests switched off or stubs added in
     the change being gated. Looks at the diff against the release branch."""
@@ -389,6 +409,8 @@ def run_gates(project: Path, only: str | None = None, gates: list[dict] | None =
         n = next((i for i, g in enumerate(todo) if not g.get("parallel")), len(todo)) or 1
         batch, todo = todo[:n], todo[n:]
         seen = {"commit": head_commit(project), "work": work_id(project), "dirty": tree_dirty(project)}
+        if seen["dirty"]:
+            seen["files"] = folder_id(project)
         if loud and any(g.get("command") for g in batch):
             last = max(_last_green(project, g) for g in batch)
             say(f"running {', '.join('gate ' + str(g.get('id')) for g in batch)}" + (f"; the last green run took {_mins(last)}" if last else ""))
@@ -400,10 +422,11 @@ def run_gates(project: Path, only: str | None = None, gates: list[dict] | None =
             with ThreadPoolExecutor(len(batch)) as pool:
                 done = list(pool.map(lambda g: _run_gate(project, g, seen, tick), batch))
         moved = work_id(project) != seen["work"]
+        mixed = moved or (seen["dirty"] and folder_id(project) != seen["files"])
         for rec in done:
             still.pop(rec["gate"], None)
-            if moved:  # it tested a mix of two versions, which proves neither
-                rec["dirty"] = True
+            if mixed:  # it tested a mix of two versions, which proves neither
+                rec.update(dirty=True, files="")
             worst = worst or rec["exit"] or 0
             results.append(rec)
             c.append_jsonl(gates_path(project), {k: v for k, v in rec.items() if not k.startswith("_")})
@@ -460,6 +483,8 @@ def proof(project: Path, commit: str = "HEAD") -> tuple[list[tuple[dict, dict]],
     ids: dict[str, str] = {}
 
     def on(r: dict) -> str:  # records from before the ``work`` field name a commit only
+        if r.get("dirty"):  # it ran first, and exactly these files were committed afterwards, or not
+            return str(r.get("files") or "")
         sha = str(r.get("commit") or "")
         if r.get("work") or not sha:
             return str(r.get("work") or "")
@@ -471,7 +496,7 @@ def proof(project: Path, commit: str = "HEAD") -> tuple[list[tuple[dict, dict]],
         if g.get("kind") != "command" or not (g.get("command") or "").strip():
             continue
         rows = _runs(project, g)[-40:]
-        here = [r for r in rows if not r.get("dirty") and r.get("command", g["command"]) == g["command"] and work and on(r) == work]
+        here = [r for r in rows if r.get("command", g["command"]) == g["command"] and work and on(r) == work]
         if here and here[-1].get("exit") == 0:
             green.append((g, here[-1]))
             continue
@@ -487,7 +512,7 @@ def proof(project: Path, commit: str = "HEAD") -> tuple[list[tuple[dict, dict]],
             why = f"{name} {how} on this code after {_mins(float(r.get('seconds') or 0))}, at {str(r.get('at'))[:16]}; log {r.get('log')}" \
                 + "".join("\n     " + l for l in r.get("shown") or [])
         elif rows[-1].get("dirty"):
-            why = f"{name} ran with uncommitted changes"
+            why = f"{name} ran with uncommitted changes, and other files were committed afterwards"
         else:
             why = f"{name} last ran on other code ({str(rows[-1].get('commit'))[:7]}, exit {rows[-1].get('exit')}); the work has changed since"
         open_.append((g, why))
@@ -727,11 +752,13 @@ def push_main(project: Path, sha: str, branch: str) -> tuple[str, str]:
     return "refused", c.clip(" | ".join(lines) or r.stderr, 500)
 
 
+RELEASES = ".brain/log/releases.jsonl"  # every version main has held: what "go back" chooses from
+
+
 def record_release(project: Path, branch: str, tested: str) -> str:
     """The records of a release, committed so that they go out with it."""
     from .state import write_status
-    c.append_jsonl(Path(project) / ".brain" / "log" / "releases.jsonl",
-                   {"at": c.now_iso(), "commit": tested, "branch": branch, "session": c.session_id()})
+    c.append_jsonl(Path(project) / RELEASES, {"at": c.now_iso(), "commit": tested, "branch": branch, "session": c.session_id()})
     write_status(project)
     return commit_records(project, f"chore(brain): release to {branch}")[1]
 
@@ -740,9 +767,84 @@ def unrecord_release(project: Path, tested: str, sha: str) -> None:
     """The push did not land: take the release row back, keep the gates'."""
     if sha != tested and br.sha_of(project, "HEAD") == sha:
         br.run(project, "reset", "-q", "--soft", tested)
-    path = Path(project) / ".brain" / "log" / "releases.jsonl"
+    path = Path(project) / RELEASES
     c.write_text(path, "".join(path.read_text(encoding="utf-8").splitlines(keepends=True)[:-1]))
     commit_records(project)
+
+
+# ---------------------------------------------------------------- going back
+_NOT_BACK = [":(top,exclude).brain", ":(top,exclude)NEEDS_YOU.md", ":(top,exclude)STATUS.md"]  # his words and the records stay
+
+
+def _same_files(project: Path, a: str, b: str) -> bool:
+    return br.run(project, "diff", "--quiet", a, b, "--", ":(top)", *_NOT_BACK).returncode == 0
+
+
+def go_back(project: Path, branch: str, to: str = "") -> int:
+    """Bring the files back as an earlier release had them, in one new commit
+    on this branch. Merges make ``git revert`` of a range fail, so the files
+    are taken from that commit; nothing is erased, and the records, his words
+    and the settings stay as they are now. Without ``to``: the newest release
+    whose files are not the ones on ``branch`` today."""
+    from . import orient, said
+    dirty = [f for _, f in br.changed(project) if not record_test(project)(f)]
+    if dirty:
+        say(f"refusing: uncommitted changes in {_list(dirty)}. Commit them first, so that nothing is lost")
+        return 1
+    br.fetch(project)
+    now = br.sha_of(project, f"origin/{branch}") or br.sha_of(project, branch) or head_commit(project)
+    rows, seen = [], set()
+    for r in reversed(c.read_jsonl(Path(project) / RELEASES)):
+        sha = br.sha_of(project, str(r.get("commit") or "")) if r.get("commit") else ""
+        tree = sha and work_id(project, sha)
+        if sha and tree not in seen:
+            seen.add(tree)
+            rows.append((said.miami(str(r.get("at"))), sha))
+    older = [(t, s) for t, s in rows if not _same_files(project, s, now)]
+    show = lambda t, s: f"  {s[:9]}  {t}  {c.clip(br.out(project, 'log', '-1', '--format=%s', s), 70)}"
+    if to:
+        target = br.sha_of(project, to)
+        if not target:
+            say(f"there is no commit {to} here")
+            return 1
+        when = next((t for t, s in rows if s == target), said.miami(br.out(project, "log", "-1", "--format=%cI", target)))
+    elif older:
+        when, target = older[0]
+    else:
+        say(f"no earlier release is recorded. Take the commit he means by its day and pass it: `BRAIN release --back <commit>`. The last changes on {branch}:")
+        for l in br.out(project, "log", "-15", "--format=%h%x09%cI%x09%s", now, "--", ":(top)", *_NOT_BACK).splitlines():
+            sha, at, subject = (l.split("\t", 2) + ["", ""])[:3]
+            say(f"  {sha}  {said.miami(at)}  {c.clip(subject, 70)}")
+        return 1
+    if _same_files(project, target, "HEAD"):
+        say(f"this branch already has the files of {when} ({target[:7]})")
+        return 0
+    was = head_commit(project)
+    files = [f for f in br._names(br.out(project, "diff", "--name-only", "-z", "HEAD", target, "--", ":(top)", *_NOT_BACK))]
+    r = br.run(project, "restore", f"--source={target}", "--staged", "--worktree", "--", ":(top)", *_NOT_BACK, timeout=300)
+    if r.returncode == 0:
+        r = br.run(project, "commit", "-q", "--no-verify", "-m", f"Back to the release of {when} ({target[:7]})", env=br.identity_env(project))
+    if r.returncode != 0:
+        br.run(project, "restore", "--source=HEAD", "--staged", "--worktree", "--", ":(top)", *_NOT_BACK, timeout=300)
+        say(f"not done: {c.clip(r.stderr or r.stdout, 200)}")
+        return 1
+    # What was built since is gone from the code: its features may not go on saying that they pass.
+    then = {str(f.get("id")) for f in orient.parse_features(orient.show(project, target, orient.FEATURES)) if f.get("passes") is True}
+    path = Path(project) / orient.FEATURES
+    data = c.read_json(path, None)
+    for f in (data.get("features", []) if isinstance(data, dict) else data if isinstance(data, list) else []):
+        if isinstance(f, dict) and f.get("passes") is True and str(f.get("id")) not in then:
+            f["passes"] = False
+            c.write_text(path, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    commit_records(project)
+    say(f"the files are again as released on {when} ({target[:7]}), {len(files)} changed: {_list(files)}. What was here before is commit {was[:7]}; "
+        f"nothing is erased. Look at it, then `{AGAIN}`")
+    rest = [x for x in older if x[1] != target][:5]
+    if rest:
+        say("other releases (`BRAIN release --back <commit>`):")
+        for t, s in rest:
+            say(show(t, s))
+    return 0
 
 
 def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project") -> tuple[int, str]:
@@ -825,7 +927,8 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
             return 0, ""
         if dirty:
             say(f"note: changed while this ran and not in this release: {_list(dirty)}")
-        problem = record_release(project, branch, tested) if kind == "project" else ""
+        books_only = how.startswith("only records")  # no version of its own: nobody goes back to it
+        problem = "" if kind != "project" else commit_records(project)[1] if books_only else record_release(project, branch, tested)
         if problem:
             say(f"refusing to release: its records could not be committed ({problem})")
             return 1, ""
@@ -839,7 +942,7 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
         if end == "unsure":
             say(f"NOT confirmed: {words}. Check with `git fetch origin {branch} && git log -1 origin/{branch}` before saying it is released")
             return 1, ""
-        if kind == "project":
+        if kind == "project" and not books_only:
             unrecord_release(project, tested, sha)
         if end == "moved":
             races += 1
@@ -948,22 +1051,30 @@ def adopt_for_release(explicit: str | None = None) -> Path | None:
         made = contract.init(p, p.name, "software", new=True)
     else:
         _, made = contract.adopt(p)
-    paths = [m for m in made if (p / m).exists()]
-    if paths:
-        br.run(p, "add", "--", *paths)
-        done = br.run(p, "commit", "-q", "--no-verify", "-m", "brain: adopt the project (adds .brain/, changes no existing file)",
-                      "--", *paths, env=br.identity_env(p))
-        if done.returncode != 0:
-            say(f"adopted {p.name}, but its files could not be committed: {c.clip(done.stderr or done.stdout, 160)}")
-            return p
-    say(f"adopted {p.name} first: added {len(paths)} file(s), changed none of the existing ones")
+    problem = contract.commit_new(p, made)
+    if problem:
+        say(f"adopted {p.name}, but its files could not be committed: {problem}")
+        return p
+    say(f"adopted {p.name} first: added {len(made)} file(s), changed none of the existing ones")
     return p
+
+
+def _who_leads(project: Path) -> None:
+    """A word when a newer main chat is at work on another branch: he moved
+    there, and this one may be the old chat. Nothing is lost either way."""
+    if br.fetch(project):
+        return
+    other = br.lead_line(project)
+    if other and other.source != "only open branch" and other.name not in ("", br.current_branch(project)):
+        say(f"note: the newest main chat is on {other.name}, {br.age(other.when)} ago, not here. If he moved there, let that one release")
 
 
 def _release(project: Path, branch: str, args, kind: str) -> tuple[int, str]:
     with only_one(project, "a release") as free:
         if not free:
             return 3, ""
+        if kind == "project" and args.push:
+            _who_leads(project)
         code, sha = land(project, branch, args.run_gates, args.push, kind)
         if kind == "project" and not sha:  # what the gates found is worth keeping when nothing was released
             commit_records(project)
@@ -974,6 +1085,13 @@ def cmd_release(args) -> int:
     brain = Path(c.BRAIN_ROOT).resolve()
     asked = args.project or os.environ.get("BRAIN_PROJECT") or ""
     found = c.resolve_project(args.project)
+    if getattr(args, "back", None) is not None:
+        from .orient import check_project
+        p = brain if args.brain else found or check_project(args.project)
+        if p is None or not (p / ".git").exists():
+            say("which project? Pass `--project <folder>`")
+            return 1
+        return go_back(p, (c.load_manifest(p).get("release") or {}).get("branch") or "main", args.back)
     if args.brain or found == brain:
         return _release(brain, "main", args, "brain")[0]
     if (found is None or not c.is_managed(found)) and not (args.check_live or args.live):
@@ -1052,6 +1170,7 @@ def register(sub) -> None:
     p.add_argument("--push", action="store_true", help="actually push (without it: report only)")
     p.add_argument("--run-gates", action="store_true", help="run the gates that are not green on this code yet")
     p.add_argument("--brain", action="store_true", help="release the brain itself, also when a project is attached")
+    p.add_argument("--back", nargs="?", const="", metavar="COMMIT", help="bring the files back as the release before had them (or as this commit has them), in one new commit")
     p.add_argument("--live", metavar="ADDRESS", help="set the address where the released work is served, and check it")
     p.add_argument("--check-live", action="store_true", help="only re-check the live address; push nothing")
     p.add_argument("--live-wait", type=float, default=None, help="seconds to wait for the live address; default: learned from earlier deployments (at most 120)")

@@ -469,7 +469,9 @@ def repo_cleanliness(path: Path) -> list[str]:
     branch = git(path, "rev-parse", "--abbrev-ref", "HEAD")
     upstream = git(path, "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
     if not upstream:
-        problems.append(f"branch {branch} has never been pushed" if branch and branch != "HEAD" else "no commit has been pushed yet")
+        alone = git(path, "rev-list", "--count", "HEAD", "--not", "--remotes")
+        if alone != "0":  # an empty branch, as every cloud chat starts with, holds nothing to push
+            problems.append(f"branch {branch} has never been pushed" if branch and branch != "HEAD" else "no commit has been pushed yet")
     else:
         ahead = git(path, "rev-list", "--count", f"{upstream}..HEAD")
         if ahead and ahead != "0":

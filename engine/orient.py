@@ -104,8 +104,13 @@ def check_line(project: Path, ref: str, checks: list[dict]) -> str:
     r = (smoke or checks)[-1]
     state = "PASS" if r.get("exit") == 0 else f"FAIL (exit {r.get('exit')})"
     line = f"last check: {r.get('id')} `{c.clip(str(r.get('command', '')), 90)}` {state} at {str(r.get('at', ''))[:16]}"
-    commit = str(r.get("commit") or "")
-    if commit:
+    commit, files = str(r.get("commit") or ""), str(r.get("files") or "")
+    if files:  # it ran before the commit: the code is the same when exactly those files were committed
+        from .gate import work_id
+        same = files == work_id(project, ref or "HEAD")
+        line += (" = the code you start from" + ("; no need to re-run it before starting" if r.get("exit") == 0 else "; fix this first")) if same \
+            else "; the code has changed since, re-run it once"
+    elif commit:
         line += f" on {commit[:7]}"
         # The check commits its own record, so the tip is one bookkeeping commit
         # past it: compare the non-bookkeeping files instead of the commit.
@@ -253,11 +258,13 @@ def orient_lines(project: Path) -> list[tuple[int, str]]:
 
 
 # ---------------------------------------------------------------- recording
-def record_check(project: Path, check_id: str, command: str, result: dict, commit: bool = True, cwd: str = "") -> str:
+def record_check(project: Path, check_id: str, command: str, result: dict, commit: bool = True, cwd: str = "", files: str = "") -> str:
     """Append the result to .brain/checks.jsonl, set the feature's passes flag,
     and commit both (only those files). Returns a one-line note. ``cwd`` is
     where it ran, "." for the project's own folder: a release counts such a
-    run of a gate's command as that gate's."""
+    run of a gate's command as that gate's. ``files``: ``gate.folder_id`` from
+    before it ran, for a check that comes before its commit."""
+    from .gate import folder_id
     project = Path(project)
     head = _commit(project, "")
     dirty = [l[3:] for l in git(project, "status", "--porcelain").splitlines()
@@ -265,6 +272,8 @@ def record_check(project: Path, check_id: str, command: str, result: dict, commi
     row = {"at": c.now_iso(), "id": check_id, "command": command, "exit": result["exit"],
            "seconds": round(result.get("seconds", 0), 1), "commit": head if not dirty else None,
            "dirty": bool(dirty), "summary": c.clip(" | ".join(result.get("shown", [])[-2:]), 200), **({"cwd": cwd} if cwd else {})}
+    if dirty and files and files == folder_id(project):  # nothing changed while it ran
+        row["files"] = files
     c.append_jsonl(project / CHECKS, row)
     note = ""
     feats_path = project / FEATURES
@@ -282,7 +291,8 @@ def record_check(project: Path, check_id: str, command: str, result: dict, commi
         else:
             note = f"; no feature {check_id} in {FEATURES}"
     if dirty:
-        note += "; ran on uncommitted changes, so the next chat will re-run it (commit first to avoid that)"
+        note += "; commit exactly these files and it counts for that commit" if row.get("files") else \
+            "; ran on uncommitted changes, so the next chat will re-run it (commit first to avoid that)"
     if commit and (project / ".git").exists():
         paths = [p for p in (CHECKS, FEATURES) if (project / p).exists()]
         subprocess.run(["git", "-C", str(project), "add", "--", *paths], capture_output=True)
@@ -314,7 +324,7 @@ def check_project(explicit: str | None = None) -> Path | None:
 
 
 def cmd_check(args) -> int:
-    from .gate import run_filtered, print_digest
+    from .gate import folder_id, run_filtered, print_digest
     parts = list(args.cmd)
     # Options typed after the id land in the remainder (`check F1 --project P -- cmd`):
     # take them out, or they would become part of the command.
@@ -341,9 +351,10 @@ def cmd_check(args) -> int:
     managed = project if c.is_managed(project) else None
     cur = Path.cwd().resolve()
     where = cur if project.resolve() in (cur, *cur.parents) else project
+    files = folder_id(project)
     r = run_filtered(command, where, managed, args.tail, args.timeout)
     print_digest(command, r)
-    print("recorded in .brain/checks.jsonl" + record_check(project, args.id, command, r, commit=not args.no_commit,
+    print("recorded in .brain/checks.jsonl" + record_check(project, args.id, command, r, commit=not args.no_commit, files=files,
                                                            cwd="." if where.resolve() == project.resolve() else str(where)))
     return r["exit"]
 

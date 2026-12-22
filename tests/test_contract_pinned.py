@@ -9,7 +9,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from engine import common as c, contract
+from engine import branches as br, common as c, contract
 from tests.test_core import Base, git_repo
 
 
@@ -104,6 +104,9 @@ class ContractPins(Base):
         self.assertIn(f"contract v{c.CONTRACT_VERSION} in fresh: created", out)
         m = c.load_manifest(d)
         self.assertEqual((m["release"]["rule"], m["languages"], m["family"]), ("pr", ["de"], "data"))
+        # a fresh copy of the repository must know the project: what init made is committed, his file is not
+        self.assertEqual(br.out(d, "status", "--porcelain"), "?? a.txt")
+        self.assertIn(".brain/project.json", br.out(d, "ls-files").splitlines())
         # a second run changes nothing and says so
         code, out = run(contract.cmd_init, path=str(d), force=False, release=None, language=None, title=None, family="software")
         self.assertEqual(code, 0)
@@ -129,6 +132,8 @@ class ContractPins(Base):
         self.assertEqual(code, 0, out)
         self.assertIn("adopted old: family software; added", out)
         self.assertIn("existing files untouched", out)
+        self.assertEqual(br.out(d, "status", "--porcelain"), "?? app.py")
+        self.assertIn(".brain/ext/README.md", br.out(d, "ls-files").splitlines())
         m = c.load_manifest(d)
         m["family"] = "cooking"
         c.write_json(d / ".brain" / "project.json", m)

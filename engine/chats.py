@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import re
+import signal
 import sys
 import tempfile
 import time
@@ -160,8 +161,8 @@ def look(project: Path, chats: list[Chat]) -> None:
         d = br.compare(project, head, ch.sha)
         ch.ahead, ch.files = 0 if d.kind == "merged" else d.commits, d.files if d.kind == "work" else []
         report = f"{FOLDER}/{ch.name}.report.md"
-        if ch.ahead == 0:  # nothing pushed yet, or somebody merged it with plain git
-            ch.state = "merged" if br.out(project, "ls-tree", "--name-only", head, report) else ""
+        if ch.ahead == 0:  # nothing pushed since, or somebody merged it with plain git
+            ch.state = "merged" if ch.sha != ch.merged and br.out(project, "ls-tree", "--name-only", head, report) else ""
             continue
         text = br.out(project, "show", f"{ch.sha}:{report}")
         m = _STATE.search(text)
@@ -176,39 +177,79 @@ def look(project: Path, chats: list[Chat]) -> None:
         ch.pictured = stamp(folder) if ch.pictures else 0
 
 
+def _time(iso: str) -> int:
+    t = said.parse_time(iso)
+    return int(t.timestamp()) if t else 0
+
+
 def standing(ch: Chat) -> str:
-    """planned · opened · working · silent · pictures · question · blocked · done · merged · dropped"""
-    if ch.status in HANDLED:
-        return "done" if ch.status == "merged" and ch.ahead and ch.files and ch.state == "done" else ch.status
+    """planned · opened · working · silent · pictures · question · blocked · done · by hand · merged · dropped
+
+    What the main chat said last counts: a chat that was sent back is at work
+    again, whatever its old report says, and so is one that pushed new files
+    after its merge. ``by hand``: its commits are in this branch, but its
+    check, decisions and lessons were never taken in."""
+    if ch.status == "dropped" or (ch.status == "merged" and not (ch.ahead and ch.files)):
+        return ch.status
     if ch.state == "merged":
-        return "merged"
+        return "by hand"
+    answered, now = _time(ch.answered), c.now().timestamp()
     if not ch.sha or (ch.ahead == 0 and not ch.state):
         if ch.status == "planned":
             return "planned"
-        t = said.parse_time(ch.opened)
-        return "silent" if t and (c.now() - t).total_seconds() > SILENT_MINUTES * 60 else "opened"
-    answered = said.parse_time(ch.answered)
-    answered = int(answered.timestamp()) if answered else 0
-    if ch.state == "done":
+        since = max(_time(ch.opened), answered)
+        return "silent" if since and now - since > SILENT_MINUTES * 60 else "opened"
+    if ch.state == "done" and ch.reported >= answered:
         return "done"
     if ch.state in ("question", "blocked") and ch.reported > answered:
         return ch.state
-    if ch.pictures and ch.pictured > answered:
-        return "pictures"
-    return "silent" if c.now().timestamp() - ch.when > SILENT_MINUTES * 60 else "working"
+    if now - max(ch.when, answered) > SILENT_MINUTES * 60:
+        return "silent"
+    return "pictures" if unseen(ch) else "working"
+
+
+def unseen(ch: Chat) -> int:
+    """How many pictures it holds since the main chat last answered."""
+    return len(ch.pictures) if ch.pictures and ch.pictured > _time(ch.answered) else 0
 
 
 _NEXT = {"done": "`BRAIN chats merge {n}`", "question": "`BRAIN chats answer {n}`", "blocked": "`BRAIN chats answer {n}`",
          "pictures": "look at them (`BRAIN chats pictures {n}`), then `BRAIN chats answer {n}`; it goes on meanwhile",
          "planned": "`BRAIN chats open {n}`",
+         "by hand": "`BRAIN chats merge {n}` runs its check and takes in its decisions and lessons",
          "silent": "look: `list_sessions` with children: true; a card he must tap goes in NEEDS_YOU.md with the chat's name"}
 
 
+def released_to(project: Path) -> str:
+    return c.load_manifest(project).get("release", {}).get("branch") or "main"
+
+
+def strays(project: Path, chats: list[Chat]) -> tuple[list[dict], list[str]]:
+    """(open branches with work that no brief names, lines about open
+    branches that are explained: what others released, and the auxiliary chats
+    of another main chat). A branch an earlier main chat worked on is named
+    like any other: he sometimes writes on there."""
+    known, main = {x.branch for x in chats} | {br.current_branch(project)}, released_to(project)
+    rows = br.others(project, skip=known)[0]
+    named: dict[str, list[str]] = {}  # a brief is also in the auxiliary chat's own branch, and in those of its siblings
+    for name in sorted(br.not_in(project, br.sha_of(project, "HEAD"))) if rows else []:
+        for branch in br.registered(project, f"origin/{name}"):
+            named.setdefault(branch, []).append(name)
+    lost, notes = [], []
+    for b in rows:
+        lead = next((n for n in named.get(b["name"], []) if n not in named), "")
+        if b["name"] == main:
+            notes.append(f"- {main} has {b['commits']} commit(s) this branch lacks → `git merge origin/{main}` (a release does it too)")
+        elif lead:
+            notes.append(f"- {b['name']}: an auxiliary chat of the main chat on {lead} → leave it to that one")
+        else:
+            lost.append({**b, "earlier": any(b["name"] == x.main for x in chats)})
+    return lost, notes
+
+
 def unexplained(project: Path, chats: list[Chat]) -> list[dict]:
-    """Open branches with work that no brief names: finished chats nobody
-    merged. The main chat's own line is not one of them."""
-    known = {x.branch for x in chats} | {br.current_branch(project)} | {x.main for x in chats}
-    return br.others(project, skip=known)[0]
+    """Open branches with work that nobody merged or explained."""
+    return strays(project, chats)[0]
 
 
 def board(project: Path, chats: list[Chat], everything: bool = False) -> list[str]:
@@ -224,15 +265,17 @@ def board(project: Path, chats: list[Chat], everything: bool = False) -> list[st
         s = stands[x.name]
         if s in HANDLED and not everything:
             continue
+        new = f" · {unseen(x)} new picture(s): `BRAIN chats pictures {x.name}`" if s in ("done", "question", "blocked", "silent") and unseen(x) else ""
         t = said.parse_time(x.opened)
         what = (f"pushed {br.age(x.when)} ago, {x.ahead} commit(s), {len(x.files)} file(s)" if x.sha and x.ahead else
                 f"opened {br.age(int(t.timestamp()))} ago, nothing pushed" if t and s not in HANDLED else x.why or "")
-        lines.append(f"- {x.name}: {s}" + (f" · {what}" if what else "") + (f" · \"{c.clip(x.line, 140)}\"" if x.line else "")
+        lines.append(f"- {x.name}: {s}" + (f" · {what}" if what else "") + (f" · \"{c.clip(x.line, 140)}\"" if x.line else "") + new
                      + (f" → {_NEXT[s].format(n=x.name)}" if s in _NEXT else ""))
-    for b in unexplained(project, chats)[:12]:
-        lines.append(f"- no brief: {b['name']}, {br.age(b['when'])} ago, {len(b['files'])} file(s), \"{c.clip(b['subject'], 60)}\" "
-                     f"→ merge it, or `BRAIN chats close {b['name']} --why \"…\"`")
-    return lines
+    lost, notes = strays(project, chats)
+    for b in lost[:12]:
+        lines.append(f"- {'an earlier main chat' if b['earlier'] else 'no brief'}: {b['name']}, {br.age(b['when'])} ago, {len(b['files'])} file(s), "
+                     f"\"{c.clip(b['subject'], 60)}\" → merge it, or `BRAIN chats close {b['name']} --why \"…\"`")
+    return lines + notes
 
 
 def summary(project: Path) -> str:
@@ -241,7 +284,7 @@ def summary(project: Path) -> str:
     if not chats:
         return ""
     look(project, chats)
-    order = ("done", "question", "blocked", "pictures", "silent", "working", "opened", "planned")
+    order = ("done", "question", "blocked", "by hand", "pictures", "silent", "working", "opened", "planned")
     parts = []
     for s in order:
         names = [x.name for x in chats if standing(x) == s]
@@ -265,7 +308,7 @@ def problems(project: Path, ch: Chat, chats: list[Chat]) -> list[str]:
         if not any(x.startswith(h.lower()) for x in heads):
             bad.append(f"no section \"{h}\"")
     for o in chats:
-        if o is ch or o.status in HANDLED:
+        if o.name == ch.name or o.status in HANDLED:
             continue
         both = [f"{a} and {b}" for a in ch.paths for b in o.paths if _within(a, [b]) or _within(b, [a])]
         if both:
@@ -326,13 +369,34 @@ _SAID_LINE = re.compile(r"^[-*]?\s*(?:\*\*)?(.{0,60}?)(?:\*\*)?\s*[:—-]\s*[\"�
 
 
 def section(text: str, *names: str) -> str:
-    """The body of the first heading that starts with one of ``names``."""
-    for m in re.finditer(r"^#{1,4} (.+)$", text or "", re.M):
-        if any(m.group(1).strip().lower().startswith(n.lower()) for n in names):
-            body = text[m.end():]
-            nxt = re.search(r"^#{1,4} ", body, re.M)
-            return body[:nxt.start() if nxt else None].strip()
+    """The body of the heading that starts with the first of ``names`` that has one."""
+    heads = list(re.finditer(r"^#{1,4} (.+)$", text or "", re.M))
+    for n in names:
+        for m in heads:
+            if m.group(1).strip().lower().startswith(n.lower()):
+                body = text[m.end():]
+                nxt = re.search(r"^#{1,4} ", body, re.M)
+                return body[:nxt.start() if nxt else None].strip()
     return ""
+
+
+_NOTHING = re.compile(r"[\W_]*(none|nothing|no|keine?|nichts|ninguna?|nada|n/?a)?[\W_]*", re.I)
+
+
+def asked(text: str, file: str) -> list[str]:
+    """What the report wants from the main chat, line by line as written: the
+    exact lines a part needs in shared files stand there."""
+    out = []
+    for words, name in (("for you", "For the main chat"), ("it asks", "Questions")):
+        body = section(text, name)
+        if body.startswith("<") or _NOTHING.fullmatch(body):
+            continue
+        rows = [l.rstrip() for l in body.splitlines() if l.strip()]
+        shown = rows[:20]
+        out += [f"  {words}:", *["    " + l[:300] for l in shown]]
+        if len(rows) > len(shown) or any(len(l) > 300 for l in shown):
+            out.append(f"    … all of it: {file}")
+    return out
 
 
 def collect(project: Path, ch: Chat, text: str) -> list[str]:
@@ -382,11 +446,16 @@ def merge_one(project: Path, ch: Chat, force: bool = False, keep: bool = False) 
     must pass on the result, and a red check leaves this branch as it was."""
     if not ch.sha:
         return False, [f"{ch.name}: nothing has been pushed to {ch.branch}"]
-    if ch.ahead == 0:
-        ch.status, ch.merged = "merged", ch.merged or ch.sha
+    here = standing(ch) == "by hand"  # merged after a conflict, or kept with a red check: the rest is still to do
+    if ch.ahead == 0 and not here:
+        if ch.answered > ch.opened and ch.sha == ch.merged:
+            return False, [f"{ch.name}: nothing new since your answer; what it had pushed before is in this branch"]
+        ch.status, ch.merged = "merged", ch.sha
         write(project, ch)
         return True, [f"{ch.name}: already in this branch"]
-    if ch.state != "done" and not force:
+    if not here and not force and ch.state == "done" and standing(ch) != "done":
+        return False, [f"{ch.name}: not merged, what it calls done is older than your last answer. Wait for its new report, or merge it as it is with --force"]
+    if not here and ch.state != "done" and not force:
         return False, [f"{ch.name}: not merged, its report says `{ch.state or 'nothing yet'}`. Wait for `done`, or merge it as it is with --force"]
     own = ch.paths + [f"{FOLDER}/{ch.name}"]
     beyond = [f for f in ch.files if not _within(f, own) and not f.startswith(f"{FOLDER}/{ch.name}.")]
@@ -401,9 +470,10 @@ def merge_one(project: Path, ch: Chat, force: bool = False, keep: bool = False) 
     if books:
         _commit(project, books, "chore(brain): records", push=False)
         before = br.sha_of(project, "HEAD")
-    ok, why = br.merge(project, f"origin/{ch.branch}", f"Merge {ch.name}: {ch.title}", ff=False)
+    ok, why = (True, "") if here else br.merge(project, f"origin/{ch.branch}", f"Merge {ch.name}: {ch.title}", ff=False)
     if not ok:
-        return False, [f"{ch.name}: not merged, {why}. Merge it by hand: `git merge origin/{ch.branch}`, then `BRAIN chats merge {ch.name}` records it"]
+        return False, [f"{ch.name}: not merged, {why}. Merge it by hand: `git merge origin/{ch.branch}`, settle them, commit, then "
+                       f"`BRAIN chats merge {ch.name}` again: it runs the check and takes in its decisions and lessons"]
     command = ch.check or c.load_manifest(project).get("commands", {}).get("check_fast", "")
     lines = []
     if command:
@@ -414,24 +484,32 @@ def merge_one(project: Path, ch: Chat, force: bool = False, keep: bool = False) 
                      *["  " + l for l in r.get("shown", [])[-12:]]]
             if r.get("log"):
                 lines.append(f"  whole log: {r['log']}")
-            if keep:
-                return False, lines + ["  the merge was kept (--keep): repair it here"]
+            if keep or here:
+                return False, lines + [f"  the merge is in this branch: repair it here, commit, then `BRAIN chats merge {ch.name}` again"]
             br.run(project, "reset", "-q", "--keep", before)
             undone = br.sha_of(project, "HEAD") == before
             return False, lines + ["  the merge was undone, this branch is as before. Repair it yourself after "
                                    f"`BRAIN chats merge {ch.name} --keep`, or send it back with `BRAIN chats answer {ch.name}`" if undone else
                                    "  the merge is still here: it could not be undone, look at `git status`"]
-        lines.append(f"{ch.name}: merged, `{c.clip(command, 80)}` passes ({r.get('seconds', 0):.0f} s)")
+        lines.append(f"{ch.name}: merged, `{c.clip(command, 80)}` passes ({r.get('seconds', 0):.0f} s)" + _passed(project, command, r))
     else:
         lines.append(f"{ch.name}: merged. No check ran: its brief names none and the project has no check_fast")
     text = c.read_text(project / FOLDER / f"{ch.name}.report.md")
-    lines += ["  " + l for l in collect(project, ch, text)]
-    asks = section(text, "For the main chat", "Questions", "For main")
-    if len(asks) > 10 and not asks.startswith("<"):
-        lines.append("  for you: " + c.clip(" ".join(asks.split()), 700))
+    lines += ["  " + l for l in collect(project, ch, text)] + asked(text, f"{FOLDER}/{ch.name}.report.md")
     ch.status, ch.merged = "merged", ch.sha
     write(project, ch)
     return True, lines
+
+
+def _passed(project: Path, command: str, result: dict) -> str:
+    """Features whose check is this very command are finished with it, or the
+    next chat would be told to build them."""
+    from . import orient
+    hits = [str(f.get("id")) for f in orient.parse_features(c.read_text(project / orient.FEATURES))
+            if str(f.get("check") or "").strip() == command.strip() and f.get("id")]
+    for i in hits:
+        orient.record_check(project, i, command, result, commit=False, cwd=".")
+    return f"; feature {', '.join(hits)} passes" if hits else ""
 
 
 # ---------------------------------------------------------------- waiting without cost
@@ -462,7 +540,21 @@ def seen(project: Path, chats: list[Chat]) -> None:
         pass
 
 
-def wait(project: Path, minutes: float, every: float = 60) -> list[str]:
+def _say_when_stopped() -> dict:
+    """The machine ends a background command after 30 minutes unless it was
+    started with a longer ``timeout``, and leaves it about a second: say what
+    is known, so that the main chat does not wake up to an empty answer."""
+    now = {"since": time.monotonic(), "names": []}
+
+    def stop(signum, _frame):
+        print(f"stopped from outside after {(time.monotonic() - now['since']) / 60:.0f} min, no news until then; still working: "
+              f"{', '.join(now['names']) or 'not looked yet'}. Start it again in the background with `timeout` 3600000", flush=True)
+        raise SystemExit(0)
+    signal.signal(signal.SIGTERM, stop)
+    return now
+
+
+def wait(project: Path, minutes: float, every: float = 60, now: dict | None = None) -> list[str]:
     """Return when a chat needs the main chat (done, question, blocked, new
     pictures, silent for long), or when the time is over. Costs nothing while
     it waits: run it in the background and work on, or end the turn."""
@@ -474,7 +566,9 @@ def wait(project: Path, minutes: float, every: float = 60) -> list[str]:
         chats = load(project)
         look(project, chats)
         new = {k for k, v in news(project, chats).items() if old.get(k) != v}
-        running = [x for x in chats if standing(x) in ("opened", "working")]
+        running = [x for x in chats if standing(x) in ("opened", "working", "pictures", "silent")]
+        if now is not None:
+            now["names"] = [x.name for x in running]
         if new or not running or time.monotonic() >= end:
             if new and not first:  # chats often finish together: one look at all of them
                 time.sleep(min(every, 30))
@@ -545,7 +639,7 @@ def cmd_new(args) -> int:
     write(project, ch, given if given.startswith("# ") else f"# {title}\n\n{given or BRIEF}")
     made = contract.ensure_kit(project)
     if made:
-        _commit(project, [f for f in contract.KIT_FILES if (project / f).exists()], "chore(brain): what auxiliary chats need", push=False)
+        _commit(project, contract.kit_files(project), "chore(brain): what auxiliary chats need", push=False)
         print("added for the auxiliary chats: " + ", ".join(made))
     bad = problems(project, ch, load(project))
     print(f"brief {f.relative_to(project)} · branch {ch.branch} · effort {ch.effort}")
@@ -574,7 +668,7 @@ def cmd_open(args) -> int:
         return 1
     from . import contract
     if contract.ensure_kit(project):
-        _commit(project, [f for f in contract.KIT_FILES if (project / f).exists()], "chore(brain): what auxiliary chats need", push=False)
+        _commit(project, contract.kit_files(project), "chore(brain): what auxiliary chats need", push=False)
     lessons.gather(project)  # those that chats wrote on branches of their own
     for x in picked:
         x.main = br.current_branch(project)
@@ -593,7 +687,7 @@ def cmd_open(args) -> int:
     for x in picked:
         print(json.dumps(session_fields(project, x), ensure_ascii=False))
     print("Then record them: `BRAIN chats opened " + " ".join(f"{x.name}=<session id>" for x in picked) + "`, "
-          "and wait in the background: `BRAIN chats wait`")
+          "and wait in the background, with `timeout` 3600000: `BRAIN chats wait`")
     return 0
 
 
@@ -629,6 +723,8 @@ def cmd_answer(args) -> int:
         return 1
     moved, me = ch.main, br.current_branch(project)
     ch.answered, ch.main = c.now_iso(), me
+    if ch.status in HANDLED:  # sent back: it is open again until its next report
+        ch.status, ch.why = "open", ""
     body = _FRONT.sub("", c.read_text(project / ch.file), count=1).rstrip()
     write(project, ch, f"{body}\n\n## Answer of {said.miami()}\n\n{c.strip_secrets(text)}\n")
     problem = _commit(project, [FOLDER], f"docs(brain): answer to {ch.name}")
@@ -638,7 +734,7 @@ def cmd_answer(args) -> int:
     when = ("A working chat finds it after its next push. If it has stopped, wake it with" if moved in ("", me) else
             f"This chat still looks for answers on {moved}, the branch of the main chat before you: tell it now with")
     print(f"written into {ch.file} and pushed. {when} one `send_message` to {ch.session or 'its session'}: \"New answer at the end of your brief: `git fetch -q origin {ch.main} && "
-          f"git show FETCH_HEAD:{ch.file} | tail -60`. Carry it out, then end as before.\"")
+          f"git show FETCH_HEAD:{ch.file} | tail -60`. Set `state: working` in your report and push it, carry the answer out, then end as before.\"")
     return 0
 
 
@@ -707,7 +803,7 @@ def cmd_wait(args) -> int:
     project = _project(args)
     if project is None:
         return 1
-    for l in wait(project, args.minutes, args.every):
+    for l in wait(project, args.minutes, args.every, _say_when_stopped()):
         print(l, flush=True)
     return 0
 
@@ -718,11 +814,16 @@ def cmd_close(args) -> int:
         return 1
     chats = load(project)
     ch = find(chats, args.name)
+    if args.name in (released_to(project), br.current_branch(project)):
+        print(f"{args.name} is not an auxiliary chat's branch: nothing closed")
+        return 1
     if ch is None:
-        if br.sha_of(project, f"refs/remotes/origin/{args.name}") == "":
+        there = lambda: br.sha_of(project, f"refs/remotes/origin/{args.name}")
+        if not there() and (br.fetch(project) or not there()):
             print(f"no brief and no branch called {args.name}")
             return 1
-        ch = Chat(slug(args.name.split("/", 1)[-1]), branch=args.name)
+        taken, short, whole = {x.name for x in chats} | {"readme"}, slug(args.name.split("/", 1)[-1]), slug(args.name.replace("/", "-"))
+        ch = Chat(next(n for n in (short, whole, *(f"{whole}-{i}" for i in range(2, 999))) if n not in taken), branch=args.name)
         body = f"# {ch.name}\n\nA branch without a brief, closed by the main chat."
     else:
         body = None
@@ -745,7 +846,7 @@ def cmd_audit(args) -> int:
     chats = load(project)
     look(project, chats)
     open_ = [x for x in chats if standing(x) not in HANDLED]
-    lost = unexplained(project, chats)
+    lost = unexplained(project, chats)  # not what others released, nor another main chat's auxiliary chats
     for l in board(project, chats)[1:]:
         print(l)
     if open_ or lost:
@@ -779,7 +880,7 @@ def register(sub) -> None:
     k = add("opened", cmd_opened, "record the session of each opened chat")
     k.add_argument("pairs", nargs="+", metavar="name=session")
     k = add("wait", cmd_wait, "wait at no cost until a chat needs you (run it in the background)")
-    k.add_argument("--minutes", type=float, default=50)
+    k.add_argument("--minutes", type=float, default=55, help="default 55: within the hour in which the main chat is still in the cache")
     k.add_argument("--every", type=float, default=60, help="seconds between two looks")
     k = add("answer", cmd_answer, "write an answer into a chat's brief and push it")
     k.add_argument("name")
