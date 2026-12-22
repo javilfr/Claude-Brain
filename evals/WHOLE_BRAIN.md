@@ -62,8 +62,8 @@ grader passes its reference solution and fails its null solution.
 From the brain folder, with the Claude Code CLI installed and signed in:
 
 ```
-python3 evals/run_whole.py check-layout --model sonnet --effort medium
-python3 evals/run_whole.py run whole-v1 --trials 3 --model sonnet --effort medium
+python3 evals/run_whole.py check-layout --model claude-sonnet-5-6 --effort medium
+python3 evals/run_whole.py run whole-v1 --trials 3 --model claude-sonnet-5-6 --effort medium
 python3 evals/run_whole.py report whole-v1 --prereg whole-brain-v1
 ```
 

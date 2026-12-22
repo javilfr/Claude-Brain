@@ -31,6 +31,8 @@ A skill's hooks: `UserPromptSubmit` and `Stop` run from the moment the skill is 
 ## What showed it
 
 - 22 December, live, with two repositories: three messages of a chat, one of them typed while it worked, were in the project's `.brain/REQUESTS.md` word for word, and `brain/wip/<session>` was pushed after each turn. After `/compact` the chat ran `brain resume` by itself, treated an older note as something to check, and went on with the right step.
-- 5 December: a chat cut in its first turns, and a container lost in the middle, continued correctly 3 of 3 times each, with and without hooks. `evals/tworepo_e2e.py` grades a whole two-repository job after its last chat; `tests/test_tworepo_e2e.py` plays it with scripted chats.
+- 5 December: a chat cut in its first turns, and a container lost in the middle, continued correctly 3 of 3 times each, with and without hooks. In those trials only the project was lost; the brain's copy and the transcripts stayed. Since 22 December a lost container in the trials takes them too, as in reality, so these figures are to be measured again before they are quoted. `evals/tworepo_e2e.py` grades a whole two-repository job after its last chat; `tests/test_tworepo_e2e.py` plays it with scripted chats.
+
+- `evals/fleet/` plays a whole long project: a main chat, auxiliary chats at once, a lost container, a refused branch, and a new chat that finishes. It grades what ends in `main`.
 
 A trap for trials: Claude Code does not load `CLAUDE.md` or `.claude/rules/` from a folder inside a session's scratchpad. Run live trials somewhere else and check that the text was loaded.
