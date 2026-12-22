@@ -24,9 +24,6 @@ Why this shape:
   seated first.
 - Facts whose ``valid_to`` has passed were superseded; they stay on disk as
   history and are never shown.
-- Every call from a managed project appends the ids shown and a hash of the
-  query to ``.brain/log/recall.jsonl``: the only way to see whether memory is
-  of use.
 """
 from __future__ import annotations
 
@@ -468,7 +465,7 @@ def select(query: str, pool: list[dict], k: int = DEFAULT_K, budget_tokens: int 
 def recall(query: str, family: str | None = None, k: int = DEFAULT_K, budget_tokens: int = DEFAULT_BUDGET,
            project: Path | str | None = None, brain_root: Path | str | None = None,
            floor: float | None = None) -> list[dict]:
-    """The best few memory items for a query, or none; logged when a project is given."""
+    """The best few memory items for a query, or none."""
     root = Path(brain_root or c.BRAIN_ROOT)
     proj = Path(project) if project else None
     project_files = {str(f) for f in it.project_item_files(proj)}
@@ -476,27 +473,7 @@ def recall(query: str, family: str | None = None, k: int = DEFAULT_K, budget_tok
     for item in it.load_items(root, proj):
         if _in_scope(item, family, item.get("_file") in project_files):
             pool.append(item)
-    result = select(query, pool, k, budget_tokens, floor_from_config(root) if floor is None else floor,
-                    item_multiplier(root))
-    if proj is not None:
-        _log(proj, query, result)
-    return result
-
-
-def _log(project: Path, query: str, result: list[dict]) -> None:
-    """The injection log: which items were shown for which query (as a hash).
-    Only in a managed project's .brain/log, never inside the brain."""
-    if not c.is_managed(project):
-        return
-    log = project.resolve() / ".brain" / "log" / "recall.jsonl"
-    if log.is_relative_to(c.BRAIN_ROOT.resolve()):
-        return
-    try:
-        c.append_jsonl(log, {"at": c.now_iso(), "session": c.session_id(),
-                             "query_sha": c.sha256_text(" ".join(query.split()).lower())[:16],
-                             "ids": [r["id"] for r in result]})
-    except OSError:
-        return
+    return select(query, pool, k, budget_tokens, floor_from_config(root) if floor is None else floor, item_multiplier(root))
 
 
 # ---------------------------------------------------------------- cli
