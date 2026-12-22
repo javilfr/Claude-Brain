@@ -343,7 +343,7 @@ class JudgeRunTest(Base):
 
 class RunWholeTest(Base):
     def test_defaults_are_the_owners_setup(self):
-        self.assertEqual((W.DEFAULTS["model"], W.DEFAULTS["effort"]), ("opus", "medium"))
+        self.assertEqual((W.DEFAULTS["model"], W.DEFAULTS["effort"]), ("claude-opus-5-6", "medium"))
 
     def test_quality_kept_out_of_brain_copy(self):
         self.assertIn("evals/quality", W.EXCLUDE_FROM_BRAIN)
