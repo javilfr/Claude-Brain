@@ -855,6 +855,11 @@ class GoingBack(World):
         self.assertEqual(((p / "look.css").read_text(), (p / "deep/extra.js").exists()), ("neon\n", True))
         self.assertEqual(self.passes(p), [True, True], "finished features that came back need no second proof")
 
+    def test_two_releases_within_one_second_keep_their_order(self):
+        """They do on a fast machine, and a sort that turns the order round leaves equal times as they were: the older one first."""
+        with mock.patch.dict(os.environ, {"BRAIN_NOW": "2026-12-22T10:41:00Z"}):
+            self.test_the_files_of_the_release_before_come_back_and_nothing_else_is_lost()
+
     def test_going_back_again_goes_further_back(self):
         p = self.built()
         self.put(p, {"look.css": "violet\n"})

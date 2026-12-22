@@ -937,7 +937,7 @@ def go_back(project: Path, branch: str, to: str = "") -> int:
             ids[sha] = files_id(project, sha)
         return ids[sha]
     rows = []  # newest first: (day and hour, commit, row)
-    for r in sorted(_rows(c.read_text(Path(project) / RELEASES)), key=lambda r: str(r.get("at")), reverse=True):
+    for _, _, r in sorted(((str(r.get("at")), i, r) for i, r in enumerate(_rows(c.read_text(Path(project) / RELEASES)))), key=lambda x: x[:2], reverse=True):
         sha = br.sha_of(project, str(r.get("commit") or "")) if r.get("commit") else ""
         if sha:
             rows.append((said.miami(str(r.get("at"))), sha, r))
