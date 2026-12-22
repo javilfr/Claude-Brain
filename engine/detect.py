@@ -261,58 +261,95 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
 
 # In the trials of 22 December most chats that were asked this had read all they needed after a minute or two and then ran the
 # whole suite, or waited for an installation: he got the answer after 12 to 17 minutes. Told to end the turn with the answer,
-# 12 of 12 did so after a minute or two. Asked to answer and then to go on, 9 of 18 kept the answer to themselves and worked
+# 12 of 12 did so after a minute or two. Asked to answer and then to go on, 9 of 18 had given none when they were stopped and worked
 # on, whatever this said about writing it first: what a chat has to say it says at the end of its turn. So the turn ends here
 # too, and a call in the background brings it back to the work. Printed last; `unsaid` comes back to it.
 WHERE = ("he wrote \"{}\". If that asks how things stand, the answer is the last message of this turn, a minute or two from now: read these lines and the records they name, "
-         "then write what is finished, what is not, what only he can do and what you do next. No install, check, build, picture, merge or skill comes before it. "
-         "If he also wants the work to go on, start its first step that runs by itself (an installation, the whole check; else `sleep 20`) with run_in_background just before you answer, and end the turn all the same: "
+         "then write what is finished, what is not, what only he can do and what you do next. No install, check, build, picture, merge or skill comes before it; `BRAIN status` may (records only: the cost, the week), and `BRAIN release --check-live` when he asks about an app that is online. "
+         "If he also wants the work to go on, start `sleep 20` with run_in_background just before you answer (the whole check instead, with `timeout` 7200000, only when no line above calls it green on this code), and end the turn all the same: "
          "its end wakes you, and you go on then without a word from him. Finished is only what a release, a check or his own word shows; what the records call empty, missing or unmeasured, and what nobody checked, is named as that. "
          "What only he can do stands there as the steps themselves, not as the number of an item. \"Get everything in place\" is done by what was restored above")
+# Words that may stand anywhere in such a question and say nothing about it: they are blanked before the search.
+_BESIDE = re.compile(r"\b(?:exactly|precisely|currently|presently|actually|really|honestly|roughly|briefly|quickly|basically|overall|right now|at the moment|at this (?:point|moment|time)|as of (?:now|today)"
+                     r"|exactamente|actualmente|realmente|brevemente|r[aá]pidamente|ahora mismo|ahorita|ahora|en este momento|por ahora|hasta ahora|hoy)\b", re.I)
 _IT = r"(?:it|we|you|things|this|that|everything|(?:the|my|our) (?:\w+ ){0,3}?\w+)"
-_ASKS_WHERE = re.compile(  # at the start of a sentence or of a part of one: "a page that shows what is left" asks for a page
-    r"(?:^|[.,:;!?¿¡\n(]\s*|\b(?:hey|hi|me|us|know|and|but|say|so|ok|okay|of|with|please|then|first|y|dime|saber|cu[eé]ntame|dame)\s+)(?:"
-    # where are we, where does the project stand, where we left off
-    r"where (?:are|were) (?:we|you|things)\b|where (?:do|did|does) " + _IT + r" (?:stand|leave off|leave it|stop|get to)\b|where " + _IT + r" (?:are|is|stands?|stood|at|left off)\b"
-    r"|where(?:'s|’s|s| is) " + _IT + r"(?: at| now)?\W*(?:$|[.?!])"
+_TELL = (r"(?:(?:tell|give|show|send) (?:me|us)|let (?:me|us) (?:know|have|see)|(?:want|need|like) to (?:know|see|hear|understand)|report|summari[sz]e|recap|explain|describe|outline|list|state|say|write down|sum up|go over|remind me|walk me through|update me on"
+         r"|dime|d[ií]game|dame|cu[eé]ntame|expl[ií]came|expl[ií]queme|explica|res[uú]meme|resume|inf[oó]rmame|mu[eé]strame|rep[oó]rtame|(?:quiero|necesito) (?:saber|ver|entender))")
+_NAMES = r"(?:(?:the|a|an|your|our|my|current|latest|present|actual|general|overall|real|whole|full|complete|quick|short|brief|small|little|clear|honest|project(?:'s)?|app(?:'s)?|work) )*"
+_NOW = r"(?:status|progress|state of play|state of things|state|situation|update|summary|recap|overview|rundown)"
+_ENDS = r"(?: (?:report|update|please|now|first|so far))*(?:\W*$| ?[.?!;)]| ?, ?(?:then|and|before|so|what|where|but)\b| (?:and|then|before|so)\b"
+_ASKS_WHERE = re.compile((  # at the start of a sentence or of a part of one: "a page that shows what is left" asks for a page
+    r"(?P<lead>^ ?|[.,:;!?¿¡\n(—–\]-] ?|\b(?:hey|hi|hello|hola|me|us|know|and|but|say|so|ok|okay|of|with|please|then|first|also|just|before|y|e|dime|saber|cu[eé]ntame|dame|primero|antes|luego|por favor|pero|que|" + _TELL + r")(?: (?:to )?(?:me|us|a m[ií]))? )(?:"
+    # where are we, where does the project stand, where we left off, where we're at
+    r"where (?:are|were|r) (?:we|you|things)\b|where (?:do|did|does) " + _IT + r" (?:stand|leave off|leave it|stop|get to)\b|where " + _IT + r" (?:are|is|stands?|stood|at|left off|got to)\b"
+    r"|where (?:we|you|things)(?:'re|re| have got| got| at)\b|(?:in |at )?(?:what|which) (?:stage|phase|state|point) (?:are|is) " + _IT + r"\b"
+    r"|where(?:'s|s| is) " + _IT + r"(?: at| now)?\W*(?:$|[.?!])"
     # what is done, what did you do today, what still needs to be done, what is next
-    r"|what(?:'s|’s|s| is| are)? (?:has been |have you |did you |have we |did we |we |still )?(?:already |still |now )?(?:needs? to be |get |got |to )?(?:do|done|finished?|left|missing|open|pending|remains?|remaining|next)\b"
-    r"|what(?:'s|’s|s| is) the (?:progress|state|status|situation|plan now)\b"
+    r"|what(?:'s|s| is| are)? (?:has been |have you |did you |have we |did we |we |you |still |been |got )?(?:already |still |now |not )?(?:needs? to be |get |got |to )?(?:do|done|finish|finished|built|achieved?|accomplish(?:ed)?|completed?|left|missing|open|pending|unfinished|incomplete|outstanding|working|ready|remains?|remaining|next)\b"
+    r"|what(?:'s|s| has)? been (?:done|finished|built|completed|happening|going on)\b|what (?:are|were|have) you (?:been )?(?:doing|working on|up to)\b|what(?:'s|s| is) (?:happening|going on|the latest)\W*(?:$|[.?!,])"
+    r"|what (?:you|we)(?:'ve| have) (?:got )?(?:done|finished|built)\b|did you (?:finish|complete|get) (?:everything|it all|all of it)\b|are we there\b|how much longer\b|what (?:do|have) (?:we|you) (?:have|got)(?: so far| ready| working)\b"
+    r"|what(?:'s|s| is) (?:the )?" + _NAMES + r"(?:status|progress|state|situation)\b|what(?:'s|s| is) the plan(?: now)?\W*(?:$|[.?!])"
     # how far, how is it going, how much is left, are you done
-    r"|how far (?:along |are |is |did |have |has )?" + _IT + r"\b|how(?:'s|’s|s| is| are) " + _IT + r" (?:going|doing|coming(?: along)?|looking)\b(?! to\b)|how much (?:is |more )?(?:still )?(?:left|remains|to do)\b"
-    r"|(?:are (?:you|we)|is " + _IT + r"|did " + _IT + r") (?:all |already )?(?:done|finish|finished|ready|complete)(?: yet| already| now)?\W*(?:$|[.?!])"
+    r"|how far (?:along )?(?:are |is |did |have |has )" + _IT + r"\b|how far (?:along )?(?:we|you|things|it)\b|how far along\b|how (?:close|near) are (?:we|you)\b|how(?:'s|s| is| are) " + _IT + r" (?:going|doing|coming(?: along)?|looking)\b(?! to\b)"
+    r"|how(?:'s|s| is) (?:progress|everything|it all)\W*(?:$|[.?!])|how much (?:is |more )?(?:still )?(?:left|remains|to do)\b|how much (?:progress )?(?:have|did) (?:we|you) (?:made?|done|got done|finish(?:ed)?|do)\b"
+    r"|(?:are (?:you|we)|is " + _IT + r"|did " + _IT + r") (?:all |already |almost |nearly )?(?:done|finish|finished|ready|complete)(?: yet| already| now)?\W*(?:$|[.?!])|(?:all |almost |everything )?(?:done|finished|ready)(?: yet)? ?\?"
     # status, an update
-    r"|any (?:news|progress|updates?)\b|(?:catch|bring) me up\b|update me(?! \w)|(?:give me |send me |i want |i need |can (?:you|i) (?:give me|get|have) )(?:a |an |the )?(?:\w+ ){0,2}?(?:update|status|summary|state of play)\W*(?:$|[.?!,]| (?:of|on|about|please))"
-    r"|(?:(?:the |a |project |quick )*(?:status|progress|update|state of play)|summary of where \w+.*)(?: (?:of|on) .{1,40}| please| update| report)?\W*$"
+    r"|any(?:thing)? (?:news?|progress|updates?)\b|(?:catch|bring|get) me up\b|fill me in\b|update me(?! \w)|(?:give me |send me |i want |i need |can (?:you|i) (?:give me|get|have) )(?:a |an |the )?(?:\w+ ){0,2}?(?:update|status|summary|recap|overview|rundown|state of play)(?:\W*$| ?[.?!,]| (?:of|on|about|please))"
+    r"|" + _NAMES + r"(?:(?:status|progress|update|state of play)|summary of where \w+.*)(?: (?:of|on) .{1,40}|(?: please| update| report)+)?\W*$|summary of where \w+.*\W*$"
+    r"|" + _NAMES + r"(?:status|progress|state of play|state of things)(?: (?:report|update))? first\b|" + _NAMES + r"(?:status|progress)(?: ?[.?!] (?!\w+:)| ?, ?then\b)"
     # Spanish
-    r"|(?:por )?d[oó]nde (?:nos )?(?:estamos|vamos|vas|quedamos|qued[oó]\W*$|quedaste)\b|en qu[eé] (?:punto|fase|estado)\b|c[oó]mo (?:vamos|va|van|vas|sigue|est[aá]mos|est[aá] (?:todo|el|la))\b(?! a \w+(?:se|r)\b)"
-    r"|qu[eé] (?:tal va|nos falta|te falta|falta|queda|hay hecho|est[aá] hecho|se ha hecho|llevamos|has hecho|hiciste|hicimos|sigue)\b(?! (?:mejor|m[aá]s|en)\b)|cu[aá]nto (?:falta|queda)\b"
-    r"|(?:ya )?(?:terminaste|acabaste|terminamos|est[aá] (?:listo|lista|terminad[oa]|hecho))\b|ponme al d[ií]a\b|(?:alguna )?novedad(?:es)?\b|(?:el |un )?(?:resumen|estado|avance)(?: (?:del? |general).{0,40})?\W*$)", re.I)
+    r"|(?:por |en |hasta )?d[oó]nde (?:nos )?(?:estamos|vamos|vas|andamos|quedamos|llegamos|llegaste|qued[oó]\W*$|quedaste)\b|(?:en )?(?:qu[eé]|cu[aá]l) (?:punto|fase|estado|etapa|vamos|quedamos|andamos)\b|c[oó]mo (?:vamos|va|van|vas|sigue|estamos|est[aá]mos|andamos|qued[oó] todo|est[aá] (?:todo|el|la))\b(?! a \w+(?:se|r)\b)"
+    r"|qu[eé] (?:tal va(?:mos)?|nos falta|te falta|falta|queda|hay (?:hecho|listo|pendiente)|(?:ya )?est[aá] (?:ya )?(?:hecho|listo|terminado|pendiente)|se (?:ha hecho|hizo)|tenemos|llevamos|llevas|has hecho|has terminado|hiciste|hicimos|sigue|est[aá]s haciendo|avances? (?:hay|tenemos|llevamos))\b(?! (?:mejor|m[aá]s|en)\b)|(?:cu[aá]nto|qu[eé] tanto) (?:nos |te )?(?:falta|queda)\b"
+    r"|qu[eé] tan(?:to)? (?:avanzad[oa]s?|hemos avanzado|avanzamos)\b|cu[aá]l es (?:el|la) (?:estado|situaci[oó]n|avance)\b|lo que (?:ya )?(?:falta|queda|est[aá] (?:hecho|listo|terminado|pendiente)|llevamos|has hecho|hiciste)\b"
+    r"|(?:ya )?(?:terminaste|acabaste|terminamos|est[aá] (?:todo )?(?:listo|lista|terminad[oa]|hecho))\b|ya (?:est[aá]|qued[oó]) ?\?|ponme al (?:d[ií]a|corriente|tanto)\b|(?:alguna )?novedad(?:es)?\b"
+    r"|(?:el |un )?(?:resumen|estado|avance)(?: (?:actual|del? |general).{0,40})?\W*$|(?:el |un )?(?:estado|avance)(?: actual)?(?: primero\b| ?, ?(?:luego|y|despu[eé]s)\b)"
+    # tell me the status, then go on: only behind a word that asks for it
+    r")|\b" + _TELL + r"(?: (?:to )?(?:me|us))? (?:" + _NAMES + _NOW + _ENDS + r"| (?:of|on|about) (?:where|what|how|it|this|that|things|everything|(?:the|our|my) (?:\w+ )?(?:project|app|work|site|game|website))\b)"
+    r"|(?:el |la |un |una )?(?:breve |corto |peque[nñ]o )?(?:estado|situaci[oó]n|avance|resumen|actualizaci[oó]n)(?: (?:actual|general|breve))?(?: (?:del?|de la) (?:proyecto|app|trabajo|todo|p[aá]gina|juego|d[oó]nde|lo))?(?: primero)?(?:\W*$| ?[.,;?!]| (?:y|antes|luego)\b))"
+    ).replace(" ?", r"\s*").replace(" ", r"\s+"), re.I)
+# "A page that shows me where we are" asks for the page. A question turned round ("where are we") or a new "and tell me" is one all the same.
+_THING = (r"\b(?:pages?|screens?|maps?|buttons?|banners?|cards?|widgets?|sections?|views?|dashboards?|headers?|footers?|tabs?|labels?|badges?|bars?|lines?|lists?|panels?|charts?|tables?|text|columns?|icons?|pop-?ups?|messages?|notifications?|emails?|reports?|apps?|sites?|websites?|games?|tools?"
+          r"|p[aá]ginas?|pantallas?|mapas?|bot[oó]n|botones|tarjetas?|secci[oó]n|secciones|vistas?|listas?|tablas?|mensajes?|correos?|barras?|juegos?|sitio)\b")
+_MADE = re.compile(_THING + r"(?: (?!(?:and|then|but|y|luego|pero)\b)\w+){0,4}? (?:that|which|where|to|with|for|so|show(?:s|ing)?|say(?:s|ing)?|tell(?:s|ing)?|que|para|con|donde|d[oó]nde)\b(?P<rest>[^.!?;\n]*)$", re.I)
+_AGAIN = re.compile(r"(?:,|\b(?:and|then|but|y|luego|pero)\b)\s*(?:(?:then|also|first|please|just|luego|primero|tambi[eé]n)\s+)*" + _TELL + r"\b|(?:,|\b(?:then|but|luego|pero))\s*$", re.I)
+_TURNED = re.compile(r"\b(?:where|what|how)\b.*\b(?:are|were|do|did|have) (?:we|you|things)\b|[¿?]", re.I)
 
 
 def asked_where(request: str) -> str:
-    """His words from about where he asks how things stand, "" when he does not. Only in a message short enough to be about that."""
-    m = _ASKS_WHERE.search(request) if len(request.split()) <= 60 else None
-    return c.clip(" ".join(request[request.rfind(" ", 0, max(0, m.start() - 8)) + 1:].split()), 100) if m else ""
+    """His words from about where he asks how things stand, "" when he does not. Only in a message short enough to be about that.
+    Without the note about pictures, and without a key or password: they are printed, and some of what is printed goes to a file."""
+    if len(request.split()) > 60 or len(request) > 4000:
+        return ""
+    text = re.sub(r"\[(?:\+\d+ pictures? or file|Image #\d+)\]", " ", c.strip_secrets(request)).replace("’", "'").rstrip()
+    plain = _BESIDE.sub(lambda m: " " * len(m.group()), text)
+    for m in _ASKS_WHERE.finditer(plain):
+        begins = m.start() if m["lead"] is None else m.end("lead")
+        made = _MADE.search(plain[:begins])
+        if made and not _AGAIN.search(made["rest"]) and not _TURNED.search(m.group()):
+            continue
+        begin = max([0, *(g.end() for g in re.finditer(r"\s+", text[:max(0, m.start() - 8)]))])
+        if m.end() - begin > 100 or m.start() - begin > 40 or "]" in text[begin:m.start()]:  # behind a long link, or in the note for a key
+            begin = m.start()
+        return c.clip(" ".join(text[begin:].split()).lstrip(".,:;!?)]—–- "), 100)
+    return ""
 
 
 def unsaid(words: list[str]) -> str:
-    """One line after a command of the brain while he waits for that answer: from a minute after he asked, once a minute, three times at most."""
+    """One line after a command of the brain, in the chat he writes in, while he waits for that answer: from a minute after he asked, once a minute, three times at most."""
     from . import hookstate, said
-    if words[:1] in (["boot"], ["detect"], ["hook"]):
+    if not words or words[:1] in (["boot"], ["detect"], ["hook"]):
         return ""
-    his = said.unanswered()
-    ask = asked_where(his[1]) if his else ""
+    at, ask = next(((when, ask) for when, text in reversed(said.waiting(words[0])) if (ask := asked_where(text))), ("", ""))
     if not ask:
         return ""
     mark, now = hookstate.state_dir() / f"{hookstate._safe(c.session_id())}.unsaid", c.now().timestamp()
     seen = c.read_json(mark, {}) or {}
-    n = seen.get("n", 0) if seen.get("at") == his[0] else 0
-    asked = said.parse_time(his[0])
+    n = seen.get("n", 0) if seen.get("at") == at else 0
+    asked = said.parse_time(at)
     if n >= 3 or now - (seen.get("last", 0) if n else asked.timestamp() if asked else 0) < 60:
         return ""
-    c.write_json(mark, {"at": his[0], "n": n + 1, "last": now})
-    return f"he wrote \"{ask}\" and has had no answer since. If that asks how things stand, end this turn with it now; a call you start in the background before that wakes you for the work"
+    c.write_json(mark, {"at": at, "n": n + 1, "last": now})
+    return f"he wrote \"{ask}\" and since then a line in passing is the most that was written to him. If that asks how things stand and is still open, end this turn with the answer now; a call you start in the background before that wakes you for the work"
 
 
 OPEN_MARKS = ("next failing", "restored", "not here", "chats:", "next: ", "planned then: ", "NOT merged yet")

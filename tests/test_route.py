@@ -55,6 +55,17 @@ class Classify(unittest.TestCase):
         self.assertEqual(route.classify("sigue", {})["tier"], 2)
         self.assertEqual(route.classify("start running", {"family": "knowledge"})["family"], "knowledge")
 
+    def test_a_message_that_begins_with_continue_is_sized_like_the_bare_word(self):
+        for more in ("Continue. Get everything in place first, tell me where we are, and then go on until everything is done.",
+                     "Sigue. Ponlo todo en su sitio, dime dónde estamos y luego termina todo lo que falta.",
+                     "Continúa y no pares hasta que todo lo que falta esté hecho de verdad", "Go on until all the open things are done and released"):
+            for size in (2, 3):
+                got = route.classify(more, {"tier": size})
+                self.assertEqual((got["tier"], got["task_class"]), (size, "resume"), more)
+        for other in ("The continue button is broken on the checkout page, please fix it today", "Continue button is broken on the checkout page, please fix it today",
+                      "Sigue fallando el login cuando entro con mi correo de la universidad"):
+            self.assertNotEqual(route.classify(other, {"tier": 3})["task_class"], "resume", other)
+
     def test_manifest_family_default(self):
         self.assertEqual(route.classify("make it shorter", {"family": "language"})["family"], "language")
 

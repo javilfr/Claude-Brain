@@ -105,5 +105,5 @@ Decided before it starts: `fleet-2` runs `new` alone, at the repaired version, t
 ## After the run `fleet-2` (22 December, three trials of `new` at `dc49eac`)
 
 - **A trial costs $4.92 and takes 12.5 minutes**, 1.47 times the older version's $3.35 and 8.7 minutes. In `fleet-1` it was 1.63 times. All three trials got every point.
-- **Where the extra $1.57 goes:** the auxiliary chats $0.80, with twice as many steps as before (they look at their pictures again after a correction, and one opened the exported file in a spreadsheet program), the first main chat $0.26, the second $0.32, the last $0.19.
+- **Where the extra $1.57 goes:** the auxiliary chats $0.80, with 1.7 times as many steps as before (they look at their pictures again after a correction, and one opened the exported file in a spreadsheet program), the first main chat $0.26, the second $0.32, the last $0.19.
 - **Seen afterwards, not counted:** "12,5" kilometres are saved as 12.5 by two of the three finished apps and as 125 by the third. Over both runs that is five of six for `new` and none of three for `now`.

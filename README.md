@@ -11,14 +11,15 @@ If you are the owner, read **[OWNER_GUIDE.md](OWNER_GUIDE.md)**. Why things are 
 | Moment | Commands |
 |---|---|
 | A chat starts or was compacted | `boot`, `resume` |
-| While it works | `check`, `checkpoint`, `save`, `req`, `run`, `gate`, `lesson`, `lessons`, `recall` |
-| Other chats build parts | `chats` (`new`, `open`, `opened`, `wait`, `answer`, `pictures`, `merge`, `close`, `audit`) |
+| While it works | `check`, `checkpoint`, `save`, `branches`, `req`, `run`, `gate`, `lesson`, `lessons`, `recall` |
+| Other chats build parts | `chats` (`new`, `open`, `opened`, `wait`, `answer`, `pictures`, `merge`, `close`, `audit`), `week` (what is left of the week's allowance) |
 | He says how he wants things from now on | `rule` |
 | Work is finished | `release`, `status`, `ledger`, `close`, `handover` |
 | What was learned | `learn` |
-| Setting a project up | `init`, `adopt`, `validate`, `migrate`, `detect` |
+| Setting a project up | `init`, `adopt`, `validate`, `migrate`, `detect`, `hooks` |
+| The brain itself is changed or checked | `doctor`, `lint`, `guard` |
 
-Everything else is an add-on that runs only when he asks or a skill calls it: `hr` (helper templates and wages), `ml` and `route` (model suggestions), `plan` (parallel schedules), `radar` (news from official sources), `map`, `timebox`, `budget`, `ablate`, `eval`, `jobs`. They left the normal path because trials did not support them (D-18).
+Everything else is an add-on that runs only when he asks or a skill calls it: `hr` (helper templates and wages), `ml` and `route` (model suggestions), `plan` (parallel schedules), `radar` (news from official sources), `map`, `timebox`, `budget`, `ablate`, `eval`, `jobs`, `items` (the form of what the memory holds), `skill-audit` (which skills a chat used). They left the normal path because trials did not support them (D-18).
 
 ## Layout
 

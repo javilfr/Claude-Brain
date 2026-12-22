@@ -114,6 +114,10 @@ TRIGGERS = [  # (kind, phrases, how many words may follow the phrase; None = any
     ("new", _vocab("adopt this repo, adopta este repo, adopta este repositorio"), None),
     ("setup", _vocab("set up, setup"), None),
 ]
+# A message that begins like this goes on with the work, however much follows ("Continue. First tell me where we are, …"),
+# unless the next word makes it something else: "Continue button is broken", "sigue sin funcionar", "sigue fallando".
+GO_ON = _vocab("continue, go on, keep going, carry on, sigue, continua, seguimos")
+NOT_GO_ON = re.compile(r"(?:buttons?|btn|link|page|screen|label|key|the|my|a|this|https?|sin|igual|mal|rot[oa]|en|\w+(?:ando|iendo|yendo))$")
 SETUP_OK = set("this the project repo repository it here now el este proyecto repositorio todo everything".split())
 
 WH_WORDS = set("what whats why how which who when where que por como cual cuales cuanto cuanta cuantos donde "
@@ -523,6 +527,10 @@ def _trigger(tokens: list[str]) -> tuple[str, list[str]] | None:
                     if max_rest is not None and len(rest) > max_rest:
                         continue
                     return kind, rest
+    for phrase in GO_ON:
+        rest = tokens[pos + len(phrase):]
+        if tokens[pos:pos + len(phrase)] == list(phrase) and not (rest and NOT_GO_ON.match(rest[0])):
+            return "resume", rest
     return None
 
 

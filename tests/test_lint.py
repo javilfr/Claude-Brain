@@ -124,6 +124,13 @@ class LintTests(unittest.TestCase):
         self.assertIn("trigger phrase for demo appeared 1 time(s)", lines)
 
 
+class TheReadme(unittest.TestCase):
+    def test_it_names_every_command(self):
+        """It says "everything else is …" after its table, so nothing may be missing."""
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertEqual([name for name in lint.command_tree() if f"`{name}`" not in text], [])
+
+
 class OldestPython(unittest.TestCase):
     """ENGINE_SPEC promises Python 3.10. Two f-strings that only 3.12 reads left 3.11 without `boot`, and `ast.parse(feature_version=…)` sees none."""
 

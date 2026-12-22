@@ -67,6 +67,9 @@ class BootPins(Base):
             self.assertEqual(last(asked)[-1], detect.WHERE.format(detect.asked_where(asked)), asked)   # the last thing read before it acts
         for work in ("Continue", "Fix the status bar color", "Add a page that shows what is left in the fridge", "New project: an app to know how far I ran", None):
             self.assertNotIn("If that asks how things stand", "\n".join(last(work)), work)
+        # A check that boot calls green is not named as the step to start; the cost his guide promises may be read.
+        for part in ("start `sleep 20` with run_in_background", "`timeout` 7200000, only when no line above calls it green", "`BRAIN status` may"):
+            self.assertIn(part, last("Where are we?")[-1])
 
     def test_the_ways_he_may_ask_where_things_stand(self):
         for asked in ("Where does the project stand?", "I want to know where the project stands", "Where did we leave off", "How is the app going?", "How's the project going?",
@@ -82,14 +85,48 @@ class BootPins(Base):
                      "New project. " + "It keeps my plants and their water. " * 12 + "Where are we putting it?"):
             self.assertFalse(detect.asked_where(work), work)
 
+    ASKED = """Where are we?|Where are we right now?|Where exactly are we?|where are we at|Tell me exactly where we are|Tell me where we currently are|Where we're at?|Tell me where we stand
+        What's the current status?|Current status|Current status?|What's the current status of the project?|Tell me the status first, then go on.|The status first, then go on|Status first please|Give me the status and then continue
+        Summarize where we are|Report where we are.|Explain to me where we are|Recap where we are|Tell me the current state of the app|Give me a quick recap|A quick status report please|I need a short overview of the project, then go on
+        What have you done so far?|What did you finish?|What's been done?|What has been done so far?|What's done and what's not?|Tell me what's done and what isn't|What is not done yet?|What is still missing?|List what is finished
+        How far along are we?|How far along is it?|How far have you got?|How much progress have we made?|How's progress?|How close are we?|What are you working on right now?|What stage are we at?|Bring me up to speed|What do we have so far?|All done?
+        Continue. Get everything in place first, then tell me exactly where we are and go on.|Continue. Tell me the status first, then go on.|Continue. Summarize where we are.|Continue. Report where we are. Then finish everything that is open.
+        Continue. Before you build anything, explain briefly where we are and what is left, and then go on until all of it is done.|Good morning! Continue with the app and let me know where things stand right now|Continue. First, where are we? Then make the header blue.
+        Continue with the page we started, get everything in place, and tell me where we are|The page that shows the trips is broken, and tell me where we are|Open the app that you built and tell me what's done
+        ¿Dónde estamos ahora mismo?|Dime exactamente dónde estamos|Explícame dónde estamos|Resúmeme dónde estamos|¿Cuál es el estado actual?|Estado actual|Primero el estado, luego sigue|Dime el estado primero y luego sigue|Dame un resumen del proyecto
+        ¿Qué has hecho hasta ahora?|¿Qué está hecho y qué no?|¿Qué está listo?|¿Qué está pendiente?|¿Qué tan avanzados estamos?|¿Cómo vamos ahora?|¿En qué etapa estamos?|¿Hasta dónde llegaste?|Dime lo que falta|¿Qué tenemos hasta ahora?|¿Cuánto nos falta?
+        Continúa. Ponlo todo en su sitio primero, dime exactamente dónde estamos y luego sigue.|Sigue. Antes de construir nada, resúmeme dónde estamos y qué falta, y sigue hasta que todo esté hecho.|Hola, continúa y dame el estado actual, luego termina todo"""
+    WORK = """Add a page that shows where we are in the trip|I want a page that shows me where we are on the map|Build a screen that tells me what is done and what is left|Make a dashboard with the current status of each order|Build a status page
+        Create a page to show how far along each project is|Make the status first on every card|Show the current status on the card|Add a progress bar to the header|The card should say what's still missing|Design a widget that lets me know where things stand
+        Add a button that says what's next|New project: an app that tells me how far I have walked|Rename the column to current status|Put a summary of the sales on the first page|Give me a status badge on every row|Write an email that tells them where we are with the order
+        Add a line that says where we left off reading|Continue with the login page|Continue. Make the button on the first page bigger and go on until all of it is done.|Fix the login and release it|Explain how the login works|Where did you put the password form?
+        Haz una página que muestre dónde estamos en el viaje|Crea una pantalla que me diga qué falta|Pon el estado de cada pedido en la tarjeta|Agrega una barra de avance|Quiero un botón para ver el resumen de ventas|Sigue con la página de inicio|Cambia el color del estado
+        Una tarjeta que diga cuánto falta para el viaje|Make the map show where the shops are|Send me an update button in the menu"""
+
+    def test_sixty_ordinary_wordings_are_recognised_and_a_page_with_a_status_is_not(self):
+        rows = lambda table: [x.strip() for l in table.splitlines() for x in l.split("|")]
+        self.assertGreaterEqual((len(rows(self.ASKED)) >= 60, len(rows(self.WORK)) >= 30), (True, True))
+        self.assertEqual([x for x in rows(self.ASKED) if not detect.asked_where(x)], [])
+        self.assertEqual([x for x in rows(self.WORK) if detect.asked_where(x)], [])
+
+    def test_the_quote_holds_the_question_and_no_secret(self):
+        self.assertTrue(detect.asked_where("Status?\n[+1 picture or file]"))
+        self.assertTrue(detect.asked_where("Status? [Image #1]"))
+        self.assertEqual(detect.asked_where("https://example.org/" + "a" * 120 + "\nWhere are we?"), "Where are we?")
+        self.assertEqual(detect.asked_where("Continue\nWhere\nare we?"), "Continue Where are we?")
+        quote = detect.asked_where("The password is Tiger99. Where are we?")
+        self.assertIn("Where are we?", quote)
+        self.assertNotIn("Tiger99", quote)
+        self.assertEqual(quote, "Where are we?")
+
     def test_the_question_is_brought_back_until_it_is_answered(self):
         import datetime as dt
         from engine import hookstate, said
         at = dt.datetime(2026, 12, 22, 18, 0, tzinfo=dt.timezone.utc)
         ask = ("2026-12-22T18:00:00.000Z", "Continue. First tell me where we are, what's finished and what isn't, and then go on.")
         with tempfile.TemporaryDirectory() as t, mock.patch.object(hookstate, "state_dir", lambda: Path(t)):
-            def after(seconds, words=("save",), his=ask):
-                with mock.patch.object(detect.c, "now", lambda: at + dt.timedelta(seconds=seconds)), mock.patch.object(said, "unanswered", lambda *a: his):
+            def after(seconds, words=("save",), his=(ask,)):
+                with mock.patch.object(detect.c, "now", lambda: at + dt.timedelta(seconds=seconds)), mock.patch.object(said, "waiting", lambda *a: his):
                     return detect.unsaid(list(words))
             self.assertEqual(after(20), "")                       # it is still reading
             self.assertIn("tell me where we are, what's finished", after(70))
@@ -98,15 +135,21 @@ class BootPins(Base):
             self.assertTrue(after(140) and after(210))
             self.assertEqual(after(900), "")                      # three times, then it is his chat's own affair
             newer = ("2026-12-22T18:30:00.000Z", "How far are we?")
-            self.assertTrue(after(1900, his=newer))
-            self.assertEqual(after(2500, his=None), "")           # answered
-            self.assertEqual(after(2600, his=("2026-12-22T18:40:00.000Z", "Make the lighthouse red.")), "")
+            self.assertTrue(after(1900, his=(ask, newer)))
+            self.assertEqual(after(2500, his=()), "")           # answered
+            self.assertEqual(after(2600, his=(("2026-12-22T18:40:00.000Z", "Make the lighthouse red."),)), "")
+            # what he adds meanwhile neither closes the question nor starts the count again
+            asked, more = ("2026-12-22T19:00:00.000Z", "Where are we?"), ("2026-12-22T19:03:00.000Z", "hello?")
+            self.assertIn("Where are we?", after(3800, his=(asked, more)))
+            self.assertEqual(after(3830, his=(asked, more)), "")
+            self.assertNotIn("no answer", after(3900, his=(asked, more)))   # he may have had a line
 
     def test_the_reminder_reaches_a_chat_behind_a_pipe_and_leaves_the_result_alone(self):
         with tempfile.TemporaryDirectory() as t:
             chat = Path(t) / "chat.jsonl"
             chat.write_text(json.dumps({"type": "user", "timestamp": "2026-12-22T18:00:00.000Z",
-                                        "message": {"role": "user", "content": "First tell me where we are, then go on."}}) + "\n", encoding="utf-8")
+                                        "message": {"role": "user", "content": "First tell me where we are, then go on."}}) + "\n"
+                            + json.dumps({"type": "assistant", "message": {"id": "m", "role": "assistant", "content": [{"type": "tool_use", "id": "t1", "name": "Bash", "input": {"command": "python3 /b/bin/brain route 'make the lighthouse red'"}}]}}) + "\n", encoding="utf-8")
             env = {**{k: v for k, v in os.environ.items() if k not in ("BRAIN_HANDS_OFF", "CLAUDE_CODE_SESSION_ID")}, "BRAIN_SESSION_ID": "asked",
                    "BRAIN_TRANSCRIPT": str(chat), "BRAIN_HOOK_STATE": t, "BRAIN_NOW": "2026-12-22T18:05:00Z"}
             call = lambda **more: subprocess.run([sys.executable, str(c.BRAIN_ROOT / "bin" / "brain"), "route", "make the lighthouse red"],
@@ -115,6 +158,13 @@ class BootPins(Base):
             self.assertEqual((one.returncode, one.stdout), (two.returncode, two.stdout))
             self.assertIn("First tell me where we are", one.stderr)
             self.assertEqual(two.stderr, "")
+            # the same command of a helper: the chat's own last call has its result, or is the one that started the helper
+            with chat.open("a", encoding="utf-8") as f:
+                f.write(json.dumps({"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "t1", "content": "ok"}]}}) + "\n"
+                        + json.dumps({"type": "assistant", "message": {"id": "n", "role": "assistant", "content": [{"type": "tool_use", "id": "t2", "name": "Agent", "input": {}}]}}) + "\n")
+            counted = (Path(t) / "asked.unsaid").read_text()
+            self.assertEqual(call(BRAIN_NOW="2026-12-22T18:20:00Z").stderr, "")
+            self.assertEqual((Path(t) / "asked.unsaid").read_text(), counted)
 
     def test_no_blockers_and_no_next_print_no_lines(self):
         p = self.project("beta")

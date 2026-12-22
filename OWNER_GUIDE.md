@@ -28,7 +28,7 @@ The brain is a repository you attach to a Claude Code chat next to your project.
 | **Quick:** a question | A direct answer. |
 | **Go deep:** a question | A researched answer with sources, kept as a memo. |
 | **From now on** … | It becomes a standing rule that every later chat has. The page with these rules is public, so say how you want the work done, not why. To end one: "forget the rule about …". |
-| **Status**, or **Where are we?** | Where things stand, what waits for you, what it cost. You get it from the records after about a minute. Did you also want the work to go on, the chat starts again by itself when its first check has ended; you need not write anything. |
+| **Status**, or **Where are we?** | Where things stand, what waits for you, what it cost. You get it from the records after about a minute. Did you also want the work to go on, the chat starts again by itself a moment later; you need not write anything. |
 | **Hand over** | Everything saved, and one line to paste in a new chat. |
 | **Go back** | The project returns to what was online before this version, or to the day or version you name. Say it again and it goes further back. Nothing is erased. |
 | **What did you learn?** | What the brain learned lately, in plain words. |

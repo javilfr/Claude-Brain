@@ -152,38 +152,86 @@ def turns(transcript: Path | str, start: int = 0) -> tuple[list[tuple[str, str]]
     return found, end
 
 
-LINE, TAIL = 350, 4_000_000  # characters of a note about the work in hand; bytes at the end of a long chat
+LINE, TAIL = 350, 80_000_000  # characters of a note about the work in hand; bytes at the end of a long chat (pictures stand inside it)
+_RESULT = re.compile(rb'"type":\s*"tool_result"')
 
 
-def unanswered(sid: str | None = None) -> tuple[str, str] | None:
-    """His last message, (time, text), while Claude has only written a line in passing since; None when it has written
-    more, or has ended a turn with words, and when nothing is known."""
+def _backwards(path: Path | str, most: int, block: int = 1 << 17):
+    """The lines at the end of a file, the last one first, without a line that ``most`` bytes cut in the middle."""
+    with open(path, "rb") as f:
+        at = f.seek(0, 2)
+        stop, rest = max(0, at - most), []  # the pieces of a line that is longer than a block, last piece first
+        while at > stop:
+            size = min(block, at - stop)
+            at -= size
+            f.seek(at)
+            first, *lines = f.read(size).split(b"\n")
+            if lines:
+                yield b"".join([lines.pop(), *reversed(rest)])
+                yield from reversed(lines)
+                rest = []
+            rest.append(first)
+        if not stop:
+            yield b"".join(reversed(rest))
+
+
+def _answered(raw: bytes) -> set[bytes]:
+    """The calls whose results stand in a row. Not parsed: a picture is a million characters."""
+    ids, at = set(), raw.find(b'"tool_use_id"')
+    while at >= 0:
+        ids.update(raw[at + 13:at + 200].split(b'"')[1:2])
+        at = raw.find(b'"tool_use_id"', at + 13)
+    return ids
+
+
+def waiting(command: str, sid: str | None = None) -> list[tuple[str, str]]:
+    """His messages, (time, text), oldest first, since Claude last wrote him more than a line in passing or ended a turn
+    with words. Empty too when the brain's ``command`` ("save") that asks is not one of this chat: a helper has the chat's id
+    in its shell, but its calls stand in a file of its own. A call of the chat stands here, after his message, names the
+    command and has no result yet; the chat may well run something else while a helper works."""
     main, _ = c.transcript_paths(sid)
+    his: list[tuple[str, str]] = []
+    results: set[bytes] = set()
+    names = re.compile(r"(?i)brain\b.*\b" + re.escape(command) + r"\b", re.S)
+    call, ours = None, False  # the message with the last Bash calls, and whether one of them is the one that asks
     try:
-        with open(main, "rb") as f:
-            f.seek(max(0, main.stat().st_size - TAIL))
-            rows = f.read().split(b"\n")
+        for raw in _backwards(main, TAIL):
+            if _RESULT.search(raw, 0, 4096):
+                if not ours:
+                    results |= _answered(raw)
+                continue
+            queued = b"queued_command" in raw
+            if not queued and b'"type":"attachment"' in raw:  # the program's own notes, some of them half a million characters
+                continue
+            claude = b'"assistant"' in raw and (b'"text"' in raw or (not ours and b'"Bash"' in raw))
+            if not claude and b'"user"' not in raw and not queued:
+                continue
+            try:
+                row = json.loads(raw)
+            except ValueError:  # half written
+                continue
+            if not isinstance(row, dict):
+                continue
+            t = turn_of(row)
+            if t:
+                if not ours:
+                    return []
+                his.append(t)
+            elif row.get("type") == "assistant" and not row.get("isSidechain"):
+                msg = row.get("message") if isinstance(row.get("message"), dict) else {}
+                blocks = [b for b in msg.get("content") or [] if isinstance(b, dict)] if isinstance(msg.get("content"), list) else []
+                bash = [b for b in blocks if b.get("type") == "tool_use" and b.get("name") == "Bash"]
+                if bash and not ours:
+                    if call and call[0] != msg.get("id"):
+                        return []
+                    call = (msg.get("id"),)
+                    ours = any(str(b.get("id")).encode() not in results and names.search(str(b.get("input"))) for b in bash)
+                wrote = sum(len(b["text"]) for b in blocks if b.get("type") == "text" and isinstance(b.get("text"), str))
+                if wrote > LINE or (wrote and msg.get("stop_reason") == "end_turn"):
+                    break
     except (OSError, TypeError, AttributeError):
-        return None
-    last = None
-    for raw in rows:
-        his = b'"user"' in raw or b"queued_command" in raw
-        if not his and not (last and b'"assistant"' in raw and b'"text"' in raw):
-            continue
-        try:
-            row = json.loads(raw)
-        except ValueError:  # the first line, cut in the middle
-            continue
-        t = turn_of(row) if isinstance(row, dict) and his else None
-        if t:
-            last = t
-        elif isinstance(row, dict) and row.get("type") == "assistant" and not row.get("isSidechain"):
-            msg = row.get("message") if isinstance(row.get("message"), dict) else {}
-            blocks = msg.get("content") if isinstance(msg.get("content"), list) else []
-            wrote = sum(len(b.get("text") or "") for b in blocks if isinstance(b, dict) and b.get("type") == "text")
-            if wrote > LINE or (wrote and msg.get("stop_reason") == "end_turn"):
-                last = None
-    return last
+        return []
+    return his[::-1] if ours else []
 
 
 # ---------------------------------------------------------------- the project's list

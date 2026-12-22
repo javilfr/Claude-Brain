@@ -74,14 +74,19 @@ class ReadingTheTranscript(unittest.TestCase):
 
 
 class StillUnanswered(unittest.TestCase):
-    """His last message, for as long as Claude has written him nothing worth calling an answer."""
+    """His messages, for as long as Claude has written him nothing worth calling an answer."""
+    RUNS = {"type": "assistant", "message": {"id": "now", "role": "assistant", "content": [{"type": "tool_use", "id": "t9", "name": "Bash", "input": {"command": "python3 /b/bin/brain save"}}]}}
+    DONE = {"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "t9", "content": "ok"}]}}
 
     def left(self, *rows):
+        return (self.all(*rows, self.RUNS) or [None])[-1]
+
+    def all(self, *rows):
         with tempfile.TemporaryDirectory() as t:
             p = Path(t) / "chat.jsonl"
             p.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
             with mock.patch.dict(os.environ, {"BRAIN_TRANSCRIPT": str(p)}):
-                return said.unanswered("s")
+                return said.waiting("save", "s")
 
     @staticmethod
     def wrote(text, **more):
@@ -107,12 +112,58 @@ class StillUnanswered(unittest.TestCase):
     def test_without_a_record_nothing_is_claimed(self):
         self.assertIsNone(self.left())
         with mock.patch.dict(os.environ, {"BRAIN_TRANSCRIPT": "/nowhere/chat.jsonl"}):
-            self.assertIsNone(said.unanswered("s"))
+            self.assertEqual(said.waiting("save", "s"), [])
 
     def test_a_long_chat_is_read_from_its_end(self):
         with mock.patch.object(said, "TAIL", 2000):
             old, ask = typed("Old question: where are we?"), typed("New question: where are we?", at="2026-12-22T05:00:00Z")
             self.assertEqual(self.left(old, self.wrote("x" * 5000), ask)[1], "New question: where are we?")
+
+    def test_all_he_wrote_since_the_last_answer_counts(self):
+        a, b, picture = typed("Where are we?"), queued("And make the header blue."), typed([{"type": "image", "source": {}}], at="2026-12-22T04:10:00Z")
+        said_ = lambda *rows: [t for _, t in self.all(*rows, self.RUNS)]
+        self.assertEqual(said_(typed("Old"), self.wrote("x" * 400), a, self.wrote("One moment."), b, picture), ["Where are we?", "And make the header blue.", "[+1 picture or file]"])
+
+    def test_only_a_command_of_the_chat_itself_is_told(self):
+        """A helper has the chat's id in its shell; its calls stand in a file of its own."""
+        ask = typed("Where are we?")
+        other = lambda name, i, m, run="npm test": {"type": "assistant", "message": {"id": m, "role": "assistant", "content": [{"type": "tool_use", "id": i, "name": name, "input": {"command": run}}]}}
+        self.assertEqual(len(self.all(ask, self.RUNS)), 1)
+        self.assertEqual(len(self.all(ask, other("Bash", "t8", "now", "$BRAIN save"), self.RUNS, self.DONE)), 1)      # two at once, one has ended
+        self.assertEqual(len(self.all(ask, other("Agent", "a1", "now"), self.RUNS)), 1)
+        for rows in ((ask,), (ask, self.RUNS, self.DONE), (ask, other("Agent", "a1", "x")), (ask, self.RUNS, self.DONE, other("Agent", "a1", "x")),
+                     (self.RUNS, ask, other("Agent", "a1", "x")), (ask, {**self.RUNS, "isSidechain": True}), (ask, other("Bash", "t8", "x")),  # the chat runs something else meanwhile
+                    
+                     (ask, other("Bash", "t8", "cut off"), self.RUNS, self.DONE, other("Agent", "a1", "x"))):
+            self.assertEqual(self.all(*rows), [], rows)
+
+    def test_pictures_after_his_message_do_not_hide_it_and_cost_no_time(self):
+        import time
+        look = {"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "p", "content": [
+            {"type": "image", "source": {"type": "base64", "data": "A" * 1_500_000}}]}]}}
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t) / "chat.jsonl"
+            with p.open("w", encoding="utf-8") as f:
+                for row in (typed("Where are we?"), *[look] * 45, self.RUNS):
+                    f.write(json.dumps(row) + "\n")
+            with mock.patch.dict(os.environ, {"BRAIN_TRANSCRIPT": str(p)}), mock.patch.object(said.json, "loads", side_effect=json.loads) as parsed:
+                took = []
+                for _ in range(3):
+                    at = time.perf_counter()
+                    self.assertEqual([m for _, m in said.waiting("save", "s")], ["Where are we?"])
+                    took.append(time.perf_counter() - at)
+                self.assertEqual(parsed.call_count, 6)     # his message and the call, never a picture
+        self.assertLess(min(took), 1.0)                    # 0.05 s on a quiet machine; the limit is for a busy one
+
+    def test_lines_are_read_backwards_whatever_the_block(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t) / "x"
+            for text in (b"", b"a", b"a\n", b"one\n\ntwo two two\nthree", b"\n\n", b"long" * 9 + b"\nb\n"):
+                p.write_bytes(text)
+                for block in (1, 2, 3, 5, 100):
+                    self.assertEqual(list(said._backwards(p, 1000, block)), text.split(b"\n")[::-1], (text, block))
+            p.write_bytes(b"first\nsecond\nthird")
+            self.assertEqual(list(said._backwards(p, 10, 4)), [b"third"])   # the one that is cut is left out
 
 
 class TheProjectsList(unittest.TestCase):

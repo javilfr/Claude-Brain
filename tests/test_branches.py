@@ -440,6 +440,38 @@ class TheRightBranch(Layout):
             self.assertIn(f"not merged: {left} (", line)
             self.assertEqual("newer than the work here" in line, newer, line)
 
+    def test_newer_compares_work_with_work(self):
+        """A checkpoint or a merge of main on top of old work is no newer work, and what is not committed here is work of now."""
+        for tip in ("checkpoint", "merge", "unsaved here"):
+            with self.subTest(tip=tip):
+                self.tearDown()
+                self.setUp()
+                side = self.clone("side", "claude/side")
+                self.put(side, {"side.js": "x\n"}, "side work")
+                lead = self.clone("lead", "claude/lead")
+                self.put(lead, {"lead.js": "x\n"}, "later work here")
+                self.push(lead)
+                if tip == "merge":
+                    seed = self.base / "seed" / "app"
+                    self.put(seed, {".brain/x.md": "1\n"}, "main")
+                    self.push(seed)
+                self.tick(600)
+                if tip == "checkpoint":
+                    self.state(side, "later", self.now())
+                elif tip == "merge":
+                    self.sh(side, "fetch", "-q")
+                    self.sh(side, "merge", "-q", "--no-ff", "-m", "Merge main", "origin/main")
+                else:
+                    self.put(side, {"side.js": "y\n"}, "newer than the last commit here")
+                self.push(side)
+                new = self.clone("new", "claude/new")
+                b.restore(new, take="claude/lead")
+                if tip == "unsaved here":
+                    self.assertIn("newer than the work here", b.open_lines(new)[0])
+                    (new / "lead.js").write_text("restored, not committed\n")
+                self.assertNotIn("newer than the work here", b.open_lines(new)[0])
+                self.assertIn("not merged: claude/side (", b.open_lines(new)[0])
+
     def test_an_old_branch_behind_a_newer_main_is_not_pulled_in(self):
         old = self.clone("old", "claude/old")
         self.put(old, {"old.js": "abandoned\n"}, "abandoned")
