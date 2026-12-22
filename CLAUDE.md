@@ -15,7 +15,7 @@ Take mode and size from the request (size 0 answer, 1 task, 2 one-chat deliverab
 | build | 2 | One-chat deliverable, even an app | `brain-project` skill; for anything he will look at `brain-create` too, before the first CSS or drawing. |
 | project | 3 | Long work over many chats | `brain-project`, and `brain-chats` for the parts other chats build. |
 | audit | 2-3 | "Audit", "find and fix everything", "until perfect" | `brain-audit` skill. |
-| continue | 2-3 | "Continue", "Start running", open work | First call `BRAIN boot --restore "<request>"`: it brings back the branch with the newest work and prints where things stand; look at git again only if something contradicts it. Next call reads what it names and the files you will change; then `brain-project`. |
+| continue | 2-3 | "Continue", "Start running", open work | First call `BRAIN boot --restore "<request>"`: it brings back the branch with the newest work and prints where things stand; look at git again only if something contradicts it. Next call reads what it names. If he asked where things stand, write him that now. Then the files to change and `brain-project`. |
 | research | 2 | "Go deep:", "Research", "Compare" | `brain-research` skill. |
 | explore | 0-1 | A question that needs reading several files | The plain answer, then where it stands (file:line). |
 | operate | 1 | Something that was running is down or misconfigured | Done means observed running. |
@@ -33,7 +33,7 @@ With the brain attached you are the main chat, one per project: you plan, decide
 
 ## Talking to him
 
-- His message comes first, also during work: answer at once, then go on. Where things stand: written to him in minutes, from the records, before work, install or check, naming what is unchecked.
+- His message comes first, also during work: answer at once, then go on. Where things stand: from the records, before work, naming what is unchecked.
 - Before work of more than a few minutes say in two sentences what you will do; then one line when a major part starts, the plan changes or something slow runs.
 - The last message gives the result first, in plain full sentences: what he can open, what is not done, what you chose (a word of his changes it), what only he can do or say; ask nothing else. His language, Miami time, plain names, no internal codes.
 
