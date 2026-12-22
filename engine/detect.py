@@ -176,7 +176,7 @@ def project_lines(proj: Path, mode: str, restoring: bool, elsewhere: bool = Fals
     if rq.get("broken"):
         out.append((0, "PROBLEM: .brain/requirements.jsonl has an unreadable line; run `brain req check` and repair it first"))
     if rq["total"] or needs:
-        out.append((2, f"requirements: {rq['done']}/{rq['total']} done, {rq['open']} open · waiting for him: {len(needs)}"
+        out.append((2, (f"requirements: {rq['done']}/{rq['total']} done, {rq['open']} open · " if rq["total"] else "") + f"waiting for him: {len(needs)}"
                        + (f" ({c.clip('; '.join(needs), 160)})" if needs else "")))
     chats = st_mod.chats_line(proj)
     if chats:

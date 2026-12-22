@@ -61,7 +61,7 @@ class BootPins(Base):
         self.assertFalse(any(l.startswith(("next:", "blockers:", "notes:")) for l in lines))
         self.assertFalse(any(l.startswith("requirements:") for l in lines), lines)  # nothing to count: no line
         c.write_text(p / "NEEDS_YOU.md", "# Needs you\n\n## 1. Connect Vercel\nsteps\n")
-        self.assertIn("requirements: 0/0 done, 0 open · waiting for him: 1 (1. Connect Vercel)", self.boot(p))
+        self.assertIn("waiting for him: 1 (1. Connect Vercel)", self.boot(p))
 
     def test_commits_made_after_the_state_file_are_named_so_a_stale_note_is_not_the_present(self):
         p = self.project("stale")

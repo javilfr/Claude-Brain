@@ -422,15 +422,24 @@ def _commit(project: Path, paths: list[str], message: str, push: bool = True) ->
 _SAID_LINE = re.compile(r"^[-*]?\s*(?:\*\*)?(.{0,60}?)(?:\*\*)?\s*[:—-]\s*[\"“](.+)[\"”]\s*$")
 
 
+_FENCED = re.compile(r"^[ \t]*(```|~~~).*?(?:^[ \t]*\1|\Z)", re.M | re.S)
+_PARTS = tuple(h.lower() for h in (*re.findall(r"^## (.+)$", BRIEF, re.M), "Works", "Left", "Questions", "He said", "Decisions", "Lessons", "For the main chat",
+                                   "Learned earlier", "Answer of"))  # the headings of a brief and of a report
+
+
 def section(text: str, *names: str) -> str:
-    """The body of the heading that starts with the first of ``names`` that has one."""
-    heads = list(re.finditer(r"^#{1,4} (.+)$", text or "", re.M))
+    """Everything under the heading that starts with the first of ``names``
+    that has one, its own sub-headings included. A line with # inside a code
+    block is no heading, and the title of the file ("# Goal and months") is
+    taken only when nothing below it has that name."""
+    text = text or ""
+    code = [m.span() for m in _FENCED.finditer(text)]
+    heads = [m for m in re.finditer(r"^(#{1,4}) (.+)$", text, re.M) if not any(a < m.start() < b for a, b in code)]
     for n in names:
-        for m in heads:
-            if m.group(1).strip().lower().startswith(n.lower()):
-                body = text[m.end():]
-                nxt = re.search(r"^#{1,4} ", body, re.M)
-                return body[:nxt.start() if nxt else None].strip()
+        same = [m for m in heads if m.group(2).strip().lower().startswith(n.lower())]
+        for m in sorted(same, key=lambda m: m.group(1) == "#"):
+            ends = (h.start() for h in heads if h.start() > m.start() and (len(h.group(1)) <= len(m.group(1)) or h.group(2).strip().lower().startswith(_PARTS)))
+            return text[m.end():next(ends, None)].strip()
     return ""
 
 
@@ -480,7 +489,7 @@ def collect(project: Path, ch: Chat, text: str) -> list[str]:
     n = said.add(project, [w for w in words if said.flat(w[1]) not in said.flat(c.read_text(project / said.REQUESTS))], who=f"in the chat {ch.name}")
     if n:
         out.append(f"{n} message(s) he typed there are now in {said.REQUESTS}")
-    decided = [l.strip(" -*") for l in section(text, "Decisions", "Decided").splitlines() if len(l.strip(" -*")) > 10 and not _empty(l.strip(" -*"))]
+    decided = [l.strip(" -*") for l in section(text, "Decisions", "Decided").splitlines() if len(l.strip(" -*")) > 10 and l[:1] != "#" and not _empty(l.strip(" -*"))]
     if decided:
         f = project / ".brain" / "DECISIONS.md"
         have = c.read_text(f)
@@ -490,7 +499,7 @@ def collect(project: Path, ch: Chat, text: str) -> list[str]:
                 fh.write(("" if have.endswith("\n") or not have else "\n")
                          + "".join(f"| - | {c.today()} | {d.replace('|', '/')} | chat {ch.name} | done |\n" for d in new))
             out.append(f"{len(new)} decision(s) added to .brain/DECISIONS.md")
-    learned = [l.strip(" -*") for l in section(text, "Lessons").splitlines() if len(l.strip(" -*")) > 15 and not _empty(l.strip(" -*"))]
+    learned = [l.strip(" -*") for l in section(text, "Lessons").splitlines() if len(l.strip(" -*")) > 15 and l[:1] != "#" and not _empty(l.strip(" -*"))]
     kept = sum(lessons.add(project, l, ch.paths, branch=ch.branch).startswith("lesson kept") for l in learned)
     if kept:
         out.append(f"{kept} lesson(s) kept in {lessons.FILE}")

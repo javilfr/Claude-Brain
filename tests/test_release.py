@@ -431,6 +431,10 @@ class Gates(World):
         self.put(p, {"mine.txt": "y\n"})
         self.gate_does(f"setsid sleep 60 > /dev/null 2>&1 & echo $! > {self.ws}/pid; sleep 0.2")  # poker's preview servers are started like this
         mine = subprocess.Popen(["sleep", "60"], start_new_session=True)
+        other = subprocess.Popen(["sleep", "60"], start_new_session=True, env={**os.environ, gate.MARK: "/9123-20261222-a"})  # a gate of another command
+        self.assertEqual((gate._marked("9123-20261222-a"), gate._marked("123-20261222-a")), ([other.pid], []))
+        other.kill()
+        other.wait()
         try:
             self.assertReleased(p, *self.release(p))
             alive = lambda pid: Path(f"/proc/{pid}").exists() and "Z" not in Path(f"/proc/{pid}/stat").read_text().split(")")[1][:3]

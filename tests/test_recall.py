@@ -15,6 +15,7 @@ from engine import recall as r
 
 ROOT = Path(__file__).resolve().parents[1]
 GOLDEN = ROOT / "evals" / "recall_golden.jsonl"
+POOL = ROOT / "tests" / "fixtures" / "recall_pool"   # the brain's memory of 22 Dec 2026, kept as it was
 
 
 def item(iid, text, **kw):
@@ -238,9 +239,11 @@ class RecallTest(unittest.TestCase):
 
 
 class GoldenRegressionTest(unittest.TestCase):
-    """Recall quality on the 60 labelled queries (40 dev, 20 held-out) over the
-    real brain's items, read only, through the full ranking and packing path
-    with k=5, a large budget and no floor.
+    """Recall quality on the 60 labelled queries (40 dev, 20 held-out) over a
+    frozen copy of the brain's items, through the full ranking and packing
+    path with k=5, a large budget and no floor. Frozen, because it measures
+    the search: read from the living memory it turned red on 22 Dec 2026
+    when six labelled rules were retired, and `main` could not be released.
 
     Measured when this test was written (2026-11-10, 141 items):
       dev      recall@5 0.758, MRR 0.854
@@ -259,7 +262,7 @@ class GoldenRegressionTest(unittest.TestCase):
         rec = mrr = 0.0
         for q in queries:
             got = [x["id"] for x in r.select(q["query"], pool, k=5, budget_tokens=10 ** 6, floor=0.0,
-                                             multiplier=r.item_multiplier(ROOT))][:5]
+                                             multiplier=r.item_multiplier(POOL))][:5]
             rel = set(q["relevant"])
             rec += len(rel & set(got)) / len(rel)
             mrr += next((1 / (i + 1) for i, x in enumerate(got) if x in rel), 0.0)
@@ -267,7 +270,7 @@ class GoldenRegressionTest(unittest.TestCase):
 
     def setUp(self):
         self.queries = c.read_jsonl(GOLDEN)
-        self.pool = it.load_items(ROOT)
+        self.pool = it.load_items(POOL)
         self.env = mock.patch.dict(os.environ, {"BRAIN_NOW": "2026-11-10T12:00:00Z"})
         self.env.start()
 

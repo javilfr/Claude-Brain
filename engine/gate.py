@@ -65,10 +65,10 @@ def _marked(mark: str) -> list[int]:
     """The processes that carry this gate's mark, also those that made
     themselves independent of it: two preview servers of a real gate held
     their ports for a quarter of an hour after it had been cut off."""
-    out = []
+    out, name = [], MARK.encode() + b"="
     for d in Path("/proc").glob("[0-9]*") if mark else []:
         with contextlib.suppress(OSError):
-            if any(v.startswith(MARK.encode() + b"=") and mark.encode() in v for v in (d / "environ").read_bytes().split(b"\0")):
+            if any(v.startswith(name) and mark.encode() in v[len(name):].split(b"/") for v in (d / "environ").read_bytes().split(b"\0")):
                 out.append(int(d.name))
     return out
 

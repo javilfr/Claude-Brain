@@ -199,6 +199,22 @@ class Opening(Base):
         _, out = self.brain("new", "four", "--paths", "four/", text=BODY)
         self.assertIn("complete: `BRAIN chats open four`", out)  # the project's own quick check is one
 
+    def test_a_section_is_all_that_stands_under_its_heading(self):
+        text = ("# Goal and months\n\n## Goal\n\n### For him\nA bar that fills.\n\n## Decided\n\n### Look\nA sheet.\n\n```sh\n# build it\nmake\n```\n\n### Data\nIn metres.\n\n"
+                "## Done when\n\n`true`\n")
+        self.assertEqual(chats.section(text, "Goal"), "### For him\nA bar that fills.")  # not the title, which begins with the same word
+        self.assertEqual(chats.section(text, "Decided"), "### Look\nA sheet.\n\n```sh\n# build it\nmake\n```\n\n### Data\nIn metres.")
+        self.assertEqual(chats.section("# Goal\nOne thumb.\n# Decided\nA sheet.\n", "Goal"), "One thumb.")
+        self.assertEqual(chats.section("## Decisions\n- Metres\n\n### Lessons\n- When cold, wait\n", "Decisions"), "- Metres")  # a neighbour written one level too deep
+        self.assertEqual(chats.section("## Goal\n\n## Decided\nA sheet.\n", "Goal"), "")
+        _, out = self.brain("new", "months", "--paths", "months/", "--check", "true", text=text)
+        self.assertIn("complete: `BRAIN chats open months`", out)
+        ch = chats.Chat("months", branch="claude/m", paths=["months/"])
+        chats.collect(self.p, ch, "state: done\n## Decisions\n### About the bars\n- Bars start at zero, because lengths are compared\n")
+        kept = c.read_text(self.p / ".brain" / "DECISIONS.md")
+        self.assertIn("Bars start at zero", kept)
+        self.assertNotIn("About the bars", kept)
+
     def test_the_model_and_effort_he_names_are_the_ones_the_chat_gets(self):
         code, out = self.brain("new", "menu", "--paths", "menu/", "--check", "true", "--effort", "xhigh", "--model", "fable", text=BODY)
         self.assertEqual(code, 0, out)
