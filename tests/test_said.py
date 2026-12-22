@@ -92,6 +92,10 @@ class StillUnanswered(unittest.TestCase):
         self.assertEqual(self.left(ask)[1], "First tell me where we are, then go on.")
         self.assertIsNotNone(self.left(ask, self.wrote("The check runs in the background while I photograph the screens.")))
         self.assertIsNone(self.left(ask, self.wrote("The redesign is built. " * 30)))
+        short = self.wrote("All of it is live, and nothing waits for you.")
+        self.assertIsNotNone(self.left(ask, short))              # in passing
+        short["message"]["stop_reason"] = "end_turn"
+        self.assertIsNone(self.left(ask, short))                 # the turn ended with it
         # what only a helper wrote, or what Claude thought, he never sees
         self.assertIsNotNone(self.left(ask, self.wrote("Seven defects. " * 60, isSidechain=True)))
         self.assertIsNotNone(self.left(ask, {"type": "assistant", "message": {"content": [{"type": "thinking", "thinking": "The redesign is built. " * 30}]}}))

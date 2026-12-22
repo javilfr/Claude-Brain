@@ -156,7 +156,8 @@ LINE, TAIL = 350, 4_000_000  # characters of a note about the work in hand; byte
 
 
 def unanswered(sid: str | None = None) -> tuple[str, str] | None:
-    """His last message, (time, text), while Claude has written him no more than a line since; None when it has, or nothing is known."""
+    """His last message, (time, text), while Claude has only written a line in passing since; None when it has written
+    more, or has ended a turn with words, and when nothing is known."""
     main, _ = c.transcript_paths(sid)
     try:
         with open(main, "rb") as f:
@@ -177,8 +178,10 @@ def unanswered(sid: str | None = None) -> tuple[str, str] | None:
         if t:
             last = t
         elif isinstance(row, dict) and row.get("type") == "assistant" and not row.get("isSidechain"):
-            blocks = (row.get("message") or {}).get("content")
-            if isinstance(blocks, list) and sum(len(b.get("text") or "") for b in blocks if isinstance(b, dict) and b.get("type") == "text") > LINE:
+            msg = row.get("message") if isinstance(row.get("message"), dict) else {}
+            blocks = msg.get("content") if isinstance(msg.get("content"), list) else []
+            wrote = sum(len(b.get("text") or "") for b in blocks if isinstance(b, dict) and b.get("type") == "text")
+            if wrote > LINE or (wrote and msg.get("stop_reason") == "end_turn"):
                 last = None
     return last
 
