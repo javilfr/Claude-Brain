@@ -23,7 +23,7 @@ A chat can end at any call and the next one sees only files. Everything about th
 **What is kept**, in the project's `.brain/`:
 
 - `features.json`: every requirement of the request as `{"id", "description", "check", "passes"}`, all false at first. Set `passes` true only right after its check ran and passed in this chat; never reword a feature to make it pass.
-- `PLAN.md`, before any large build: one page he can read. The parts in order, who builds each (you, an agent, an auxiliary chat), what he can open first and when.
+- `PLAN.md`, before any large build: one page he can read. The parts in order, who builds each (you, an agent, an auxiliary chat), what he can open first and when. He wants research before it: what the project already has, how the best of its kind do it, what is newer than you know. One `researcher` agent for each open question, all at once; keep their memos in the project and name them in the plan.
 - `DECISIONS.md`: each choice with its reason, one line. Earlier choices bind this chat. Once it is long, search it for the part you work on.
 - `PROGRESS.md`: one dated line per finished step; at the end of each chat, where things stand and what is next. `DEAD_ENDS.md`: what failed and why.
 - `BRAIN lesson "When …, do …, because …"` after a correction, a cause that took long to find, or lost work.
