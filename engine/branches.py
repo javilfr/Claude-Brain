@@ -92,25 +92,42 @@ def current_branch(project: Path) -> str:
 
 
 def fetch(project: Path, timeout: float = 120) -> str:
-    """Bring every branch of the remote up to date; "" or one line saying why not."""
+    """Bring every branch of the remote up to date; "" or one line saying why not.
+
+    A cloud clone is cut off after 50 commits. A branch merged before that
+    looks open then, and one command put a deleted app back from such a
+    branch. So the first call completes the history: all commits and folder
+    lists, but the contents of old files only when something reads them. On a
+    history of 1 GB that takes 3 seconds; the plain fetch took 45."""
     if not has_remote(project):
         return ""
-    r = run(project, "fetch", "-q", "--prune", "origin", "+refs/heads/*:refs/remotes/origin/*", timeout=timeout)
+    every = ("-q", "--prune", "origin", "+refs/heads/*:refs/remotes/origin/*")
+    if out(project, "rev-parse", "--is-shallow-repository") == "true" and \
+            run(project, "fetch", "--unshallow", "--filter=blob:none", *every, timeout=300).returncode == 0:
+        return ""
+    r = run(project, "fetch", *every, timeout=timeout)
     return "" if r.returncode == 0 else "could not reach the remote: " + c.clip(r.stderr, 120)
 
 
+def bring(project: Path, commits: list[str], paths: list[str]) -> None:
+    """Fetch what these commits hold at these paths, in one request. Without
+    it git asks the remote for each missing file on its own, a third of a
+    second each."""
+    if not commits or not paths or out(project, "config", "--get", "remote.origin.promisor") != "true":
+        return
+    asked = "\n".join([*dict.fromkeys(commits), "--", *dict.fromkeys(paths)]) + "\n"
+    rows = run(project, "rev-list", "--objects", "--missing=print", "--no-walk", "--sparse", "--stdin", text_in=asked).stdout
+    ids = "".join(x[1:] + "\n" for x in rows.splitlines() if x.startswith("?"))
+    if ids:
+        run(project, "-c", "fetch.negotiationAlgorithm=noop", "fetch", "-q", "origin", "--no-tags", "--no-write-fetch-head",
+            "--recurse-submodules=no", "--filter=blob:none", "--stdin", text_in=ids, timeout=120)
+
+
 def related(project: Path, a: str, b: str) -> bool:
-    """True when the two commits share history. A cloud clone can be cut off
-    after some commits; then the missing history is fetched first."""
-    if out(project, "merge-base", a, b):
-        return True
-    if out(project, "rev-parse", "--is-shallow-repository") != "true":
-        return False
-    for step in (["--deepen=300"], ["--deepen=3000"], ["--unshallow"]):
-        run(project, "fetch", "-q", *step, "origin", timeout=300)
-        if out(project, "merge-base", a, b):
-            return True
-    return False
+    """True when the two commits share history, completed first when it is cut off."""
+    if not out(project, "merge-base", a, b) and out(project, "rev-parse", "--is-shallow-repository") == "true":
+        fetch(project)
+    return bool(out(project, "merge-base", a, b))
 
 
 def changed(project: Path) -> list[tuple[str, str]]:
@@ -170,30 +187,38 @@ class Diff:
     conflicts: list[str] = field(default_factory=list)
 
 
-def compare(project: Path, base: str, ref: str) -> Diff:
-    """What ``ref`` would change in ``base``, by content."""
+def compare(project: Path, base: str, ref: str, exact: bool = True) -> Diff:
+    """What ``ref`` would change in ``base``, by content. ``exact`` tries the
+    merge, which also names the conflicts. Without it one file that only the
+    branch changed is enough to call it work: many branches are looked at
+    this way in a moment, since only file names are compared."""
+    def names(a: str, b: str) -> set[str]:
+        return set(_names(out(project, "diff", "--name-only", "-z", "--no-renames", a, b)))
+
+    brain = is_brain(project)
+
+    def work(files) -> list[str]:
+        return sorted(f for f in files if not is_bookkeeping(f) and not (brain and f.startswith(BRAIN_RECORDS)))
+
     if not base:
         files = _names(out(project, "ls-tree", "-r", "-z", "--name-only", ref))
-        work = [f for f in files if not is_bookkeeping(f)]
-        return Diff("work" if work else ("records" if files else "merged"), work, int(out(project, "rev-list", "--count", ref) or 0))
+        return Diff("work" if work(files) else ("records" if files else "merged"), work(files), int(out(project, "rev-list", "--count", ref) or 0))
     if contains(project, base, ref):
         return Diff()
     n = int(out(project, "rev-list", "--count", f"{base}..{ref}") or 0)
-    r = run(project, "merge-tree", "--write-tree", "--name-only", "-z", "--no-messages", base, ref, timeout=60)
-    parts = r.stdout.split("\0")
-    if r.returncode in (0, 1) and parts and re.fullmatch(r"[0-9a-f]{40,64}", parts[0].strip()):
-        conflicts = _names("\0".join(parts[1:]))
-        files = set(_names(out(project, "diff", "--name-only", "-z", f"{base}^{{tree}}", parts[0].strip()))) | set(conflicts)
-    else:  # an older git, or no shared history: files this branch changed that still differ
-        conflicts = []
-        mb = out(project, "merge-base", base, ref)
-        differ = set(_names(out(project, "diff", "--name-only", "-z", base, ref)))
-        files = differ & set(_names(out(project, "diff", "--name-only", "-z", mb, ref))) if mb else differ
+    shared = out(project, "merge-base", "--all", base, ref).split()  # several: each merged the other before, only a merge can tell
+    files, conflicts = names(base, ref), []
+    if shared:
+        files &= set().union(*(names(mb, ref) for mb in shared))
+        if exact or len(shared) > 1 or (work(files) and not set(work(files)) - names(shared[0], base)):
+            r = run(project, "merge-tree", "--write-tree", "--name-only", "-z", "--no-messages", base, ref, timeout=60)
+            parts = r.stdout.split("\0")
+            if r.returncode in (0, 1) and re.fullmatch(r"[0-9a-f]{40,64}", parts[0].strip()):  # else an older git: the names have to do
+                conflicts = _names("\0".join(parts[1:]))
+                files = names(f"{base}^{{tree}}", parts[0].strip()) | set(conflicts)
     if not files:
         return Diff("merged", [], n)
-    brain = is_brain(project)
-    work = sorted(f for f in files if not is_bookkeeping(f) and not (brain and f.startswith(BRAIN_RECORDS)))
-    return Diff("work" if work else "records", work, n, sorted(conflicts))
+    return Diff("work" if work(files) else "records", work(files), n, sorted(conflicts))
 
 
 # ---------------------------------------------------------------- lines of work
@@ -236,6 +261,7 @@ def _cat(project: Path, specs: list[str]) -> list[str | None]:
     """The text of many "<commit>:<path>" in one git process."""
     if not specs:
         return []
+    bring(project, [s.partition(":")[0] for s in specs if s[:1] != ":"], [s.partition(":")[2] for s in specs])
     try:
         p = subprocess.run(["git", "-C", str(project), "cat-file", "--batch"], input="\n".join(specs).encode() + b"\n",
                            capture_output=True, timeout=60)
@@ -267,7 +293,7 @@ def state_heads(project: Path, shas: list[str]) -> list[dict]:
     for text in _cat(project, [f"{s}:{STATE}" for s in shas]):
         head = (text or "").split("\n## ", 1)[0]
         rows.append({k: (m.group(1).strip() if (m := re.search(rf"^{k}:[ \t]*(.*)$", head, re.M)) else "")
-                     for k in ("updated", "branch", "session", "item")})
+                     for k in ("updated", "branch", "session", "item", "last_done", "next")})
     return rows
 
 
@@ -282,7 +308,7 @@ def snapshot_info(project: Path, sha: str) -> dict:
     ps = parents.split()
     return {"sha": sha, "when": int(when or 0), "previous": ps[0] if len(ps) == 2 else "",
             "head": t.get("Head", ps[-1] if ps else ""), "branch": t.get("Branch", ""), "folder": t.get("Folder", ""),
-            "state": t.get("State", ""), "new": "Head" in t}
+            "state": t.get("State", ""), "new": "Head" in t, "left": re.findall(r"^Brain-Left-Out: (.*)$", body, re.M)}
 
 
 def snapshot_changes(project: Path, info: dict) -> list[str]:
@@ -327,11 +353,11 @@ def wip_lines(project: Path, base: str) -> list[Line]:
             files = snapshot_changes(project, s)
             unpushed = not out(project, "for-each-ref", "--contains", h, "--count=1", "--format=x", "refs/remotes/origin/claude",
                                "refs/remotes/origin/main", "refs/remotes/origin/master") and not _on_real_branch(project, h)
-            work = unpushed and compare(project, base, h).kind == "work"
+            work = unpushed and compare(project, base, h, exact=False).kind == "work"
             fresh = _missing(project, base, s, [f for f in files if not is_bookkeeping(f)])
             if not work and not fresh:
                 continue
-            lines.append(Line(s["branch"], h, h, s["when"], "saved snapshot", s["sha"] if files else "", s["folder"], bool(work),
+            lines.append(Line(s["branch"], h, h, s["when"], "saved snapshot", s["sha"] if files or s["left"] else "", s["folder"], bool(work),
                               "." in ref.rsplit("/", 1)[-1]))
     return sorted(lines, key=lambda x: -x.when)
 
@@ -410,18 +436,48 @@ def registered(project: Path, *refs: str) -> dict[str, str]:
     return found
 
 
+_CHAT = "--format=%(trailers:key=Claude-Session,valueonly,separator=%x2C)"
+
+
+def _saved_on(project: Path) -> set[str]:
+    """Branches on which a chat with the brain took a snapshot (not from a helper's folder)."""
+    rows = out(project, "for-each-ref", "--format=%00%(refname:lstrip=-1)%0a%(contents:body)", f"refs/remotes/origin/{WIP_PREFIX}").split("\0")
+    return {m.group(1) for r in rows if "." not in r.partition("\n")[0] and (m := re.search(r"^Brain-Branch: (\S+)$", r, re.M))}
+
+
+def _session(project: Path, commit: str) -> str:
+    """The chat that made a commit. The brain's own commits do not say; then
+    it is the one named last before it on the same line."""
+    return next((x.strip() for x in out(project, "log", "--first-parent", "-20", _CHAT, commit).splitlines() if x.strip()), "") if commit else ""
+
+
+def _leads(project: Path, b: dict, state: dict, saved: set[str], head: str) -> bool:
+    """True when the chat of this branch has the brain: it wrote the state
+    file here, or saved a snapshot here. Any other chat's branch only carries
+    a copy of that file, so the chat that wrote the file is not the one that
+    works on the branch. Without this a new main chat merged the unfinished
+    branch of another chat, because it was the only open one."""
+    if state["branch"] or b["name"] in saved:
+        return state["branch"] == b["name"] or b["name"] in saved
+    works = _session(project, b["sha"])
+    if works:
+        return works == _session(project, out(project, "log", "-1", "--format=%H", b["sha"], "--", STATE))
+    return bool(out(project, "log", "-1", "--format=x", f"{head}..{b['sha']}" if head else b["sha"], "--", STATE))
+
+
 def lead_line(project: Path, sid: str | None = None) -> Line | None:
     """The main chat's line of work that this checkout lacks, or None.
 
     In order: this chat's own snapshot (a restarted machine); the newest state
     file among the branches, or the newest snapshot holding work, whichever
-    shows later life; with neither, the only open branch newer than this one."""
+    shows later life; with neither, the only open branch of a chat that has
+    the brain, or simply the only one in a project without a state file."""
     head = sha_of(project, "HEAD")
     branches = remote_branches(project)
     states = state_heads(project, [b["sha"] for b in branches])
     here = state_heads(project, [head])[0] if head else {"updated": "", "branch": ""}
     head_time = int(out(project, "log", "-1", "--format=%ct", "HEAD") or 0) if head else 0
-    names, open_names = {b["name"] for b in branches}, not_in(project, head)
+    names, open_names, saved = {b["name"] for b in branches}, not_in(project, head), _saved_on(project)
     children = registered(project, head, *[b["sha"] for b, s in zip(branches, states) if s["branch"] == b["name"]][:3])
 
     best: Line | None = None
@@ -432,13 +488,10 @@ def lead_line(project: Path, sid: str | None = None) -> Line | None:
     if dated:
         top = max(_unix(s["updated"]) for _, s in dated)
         tied = [(b, s) for b, s in dated if _unix(s["updated"]) == top]
-        if top == _unix(here["updated"]) or len(tied) > 1:
-            # Same date as this checkout or as each other: only a branch whose own
-            # commits touched the brain's files is a main chat's.
-            owned = [(b, s, int(out(project, "log", "-1", "--format=%ct", f"{head}..{b['sha']}" if head else b["sha"], "--",
-                                    ".brain") or 0)) for b, s in tied]
-            tied = [(b, s) for b, s, t in sorted(owned, key=lambda x: (x[1]["branch"] == x[0]["name"], x[2], x[0]["when"]), reverse=True)
-                    if t or s["branch"] == b["name"]]
+        if top == _unix(here["updated"]) or len(tied) > 1:  # copies of one state file: whose is it?
+            touched = lambda b: int(out(project, "log", "-1", "--format=%ct", f"{head}..{b['sha']}" if head else b["sha"], "--", ".brain") or 0)
+            tied = sorted(((b, s) for b, s in tied if _leads(project, b, s, saved, head)),
+                          key=lambda x: (x[1]["branch"] == x[0]["name"], touched(x[0]), x[0]["when"]), reverse=True)
         if tied:
             b, s = tied[0]
             best = Line(b["name"], b["ref"], b["sha"], max(b["when"], top), "state file")
@@ -462,8 +515,8 @@ def lead_line(project: Path, sid: str | None = None) -> Line | None:
     if best:
         return best
 
-    open_ = [b for b in branches if b["name"] in open_names - set(children) and (b["when"] >= head_time or contains(project, b["sha"], head))
-             and compare(project, head, b["sha"]).kind == "work"]
+    open_ = [b for b, s in zip(branches, states) if b["name"] in open_names - set(children) and (b["when"] >= head_time or contains(project, b["sha"], head))
+             and (not (here["updated"] or s["updated"]) or _leads(project, b, s, saved, head)) and compare(project, head, b["sha"], exact=False).kind == "work"]
     tops = [b for b in open_ if not any(o is not b and contains(project, o["sha"], b["sha"]) and o["sha"] != b["sha"] for o in open_)]
     if len({b["sha"] for b in tops}) == 1:
         b = tops[0]
@@ -471,9 +524,9 @@ def lead_line(project: Path, sid: str | None = None) -> Line | None:
     return None
 
 
-def others(project: Path, base: str = "HEAD", skip: set[str] | None = None, limit: int = 40) -> tuple[list[dict], int]:
+def others(project: Path, base: str = "HEAD", skip: set[str] | None = None, limit: int = 40, exact: bool = False) -> tuple[list[dict], int]:
     """Branches that hold work ``base`` lacks, newest first, and how many of
-    the remote's open branches were not looked at."""
+    the remote's open branches were not looked at. Conflicts only if ``exact``."""
     head = sha_of(project, base)
     rows, left = [], 0
     open_ = not_in(project, head) - (skip or set())
@@ -483,7 +536,7 @@ def others(project: Path, base: str = "HEAD", skip: set[str] | None = None, limi
         if len(rows) >= limit:
             left += 1
             continue
-        d = compare(project, head, b["sha"])
+        d = compare(project, head, b["sha"], exact)
         if d.kind == "work":
             rows.append({**b, "commits": d.commits, "files": d.files, "conflicts": d.conflicts})
     return rows, left
@@ -495,13 +548,13 @@ def _stage(project: Path, n: int, path: str) -> bytes:
     return p.stdout if p.returncode == 0 else b""
 
 
-def _union(project: Path, path: str) -> bytes:
+def _union(path: str, ours: bytes, base: bytes, theirs: bytes) -> bytes:
     """Both sides' lines of an append-only file, each once, in git's order."""
     with tempfile.TemporaryDirectory() as td:
         names = []
-        for n in (2, 1, 3):
+        for n, data in enumerate((ours, base, theirs)):
             f = Path(td) / str(n)
-            f.write_bytes(_stage(project, n, path))
+            f.write_bytes(data)
             names.append(str(f))
         subprocess.run(["git", "merge-file", "--union", "-q", *names], capture_output=True)
         text = Path(names[0]).read_bytes()
@@ -511,27 +564,50 @@ def _union(project: Path, path: str) -> bytes:
     return text
 
 
-def _features(project: Path, path: str) -> bytes | None:
-    """features.json of both sides joined by id; a feature that passes on one
-    side passes, since the merge holds that side's code. None when unreadable."""
+FEATURES = ".brain/features.json"
+
+
+def _features(*versions: bytes) -> bytes | None:
+    """The feature list as it was, here and there, joined by id. In each field
+    the side that changed it wins, so a requirement one chat set back to "not
+    passing" does not pass again through the other's copy; when both changed
+    ``passes``, or both wrote the same new id, it has to be checked again.
+    None when one of them is unreadable."""
     try:
-        ours, theirs = (json.loads(_stage(project, n, path) or b"[]") for n in (2, 3))
+        was, ours, theirs = (json.loads(v or b"[]") for v in versions)
     except ValueError:
         return None
-    a = ours.get("features", []) if isinstance(ours, dict) else ours
-    b = theirs.get("features", []) if isinstance(theirs, dict) else theirs
-    if not isinstance(a, list) or not isinstance(b, list):
+    lists = [x.get("features", []) if isinstance(x, dict) else x for x in (was, ours, theirs)]
+    if not all(isinstance(x, list) for x in lists):
         return None
-    by = {str(f.get("id")): f for f in a if isinstance(f, dict)}
-    for f in b:
-        if not isinstance(f, dict):
+    old, mine, new = ({str(f.get("id")): f for f in x if isinstance(f, dict)} for x in lists)
+    for i, f in new.items():
+        if i not in mine:
+            if i not in old:  # else it was taken out here
+                lists[1].append(f)
             continue
-        if str(f.get("id")) in by:
-            if f.get("passes") is True:
-                by[str(f.get("id"))]["passes"] = True
-        else:
-            a.append(f)
+        for k in {*f, *mine[i]}:
+            here, there, then = mine[i].get(k), f.get(k), old.get(i, {}).get(k)
+            if here == there:
+                continue
+            if i in old and here == then:
+                mine[i][k] = there
+            elif k == "passes" and (i not in old or there != then):
+                mine[i][k] = False
     return (json.dumps(ours, indent=2, ensure_ascii=False) + "\n").encode()
+
+
+def _join_features(project: Path, ours: str, theirs: str) -> None:
+    """After a merge: where git saw no conflict it joined the feature list line
+    by line, which can leave one feature in it twice."""
+    show = lambda commit: run(project, "show", f"{commit}:{FEATURES}").stdout.encode() if commit else b""
+    was, here, there = show(out(project, "merge-base", ours, theirs)), show(ours), show(theirs)
+    if not here or not there or was in (here, there):  # changed on one side at most
+        return
+    data, path = _features(was, here, there), Path(project) / FEATURES
+    if data and path.is_file() and path.read_bytes() != data:
+        path.write_bytes(data)
+        run(project, "commit", "-q", "--amend", "--no-edit", "--no-verify", "--", FEATURES, env=identity_env(project))
 
 
 def settle(project: Path) -> list[str]:
@@ -543,9 +619,9 @@ def settle(project: Path) -> list[str]:
         if not is_bookkeeping(path):
             left.append(path)
             continue
-        data = _features(project, path) if path == ".brain/features.json" else None
+        data = _features(*(_stage(project, n, path) for n in (1, 2, 3))) if path == FEATURES else None
         if data is None and UNION.match(path):
-            data = _union(project, path)
+            data = _union(path, *(_stage(project, n, path) for n in (2, 1, 3)))
         if data is None:  # one position, not two: the later state file's side wins
             pick = 3 if theirs_newer else 2
             data = _stage(project, pick, path) or _stage(project, 5 - pick, path)
@@ -568,6 +644,7 @@ def merge(project: Path, ref: str, message: str = "", ff: bool = True) -> tuple[
     env = identity_env(project)
     r = run(project, *args, timeout=300, env=env)
     if r.returncode == 0:
+        _join_features(project, head, ref)
         return True, "merged"
     if not sha_of(project, "MERGE_HEAD"):  # git refused before touching anything
         return False, c.clip((r.stderr or r.stdout).strip(), 200)
@@ -575,6 +652,7 @@ def merge(project: Path, ref: str, message: str = "", ff: bool = True) -> tuple[
     if not left:
         done = run(project, "commit", "-q", "--no-edit", "--no-verify", env=env, timeout=120)
         if done.returncode == 0:
+            _join_features(project, head, ref)
             return True, "merged (bookkeeping files joined by rule)"
         left = ["the merge could not be committed: " + c.clip(done.stderr or done.stdout, 120)]
     run(project, "merge", "--abort")
@@ -586,6 +664,7 @@ HEAVY = {"node_modules", ".venv", "venv", "__pycache__", ".next", ".turbo", ".ca
 SECRET_FILE = re.compile(r"^(\.env(\..+)?|.*\.(pem|p12|pfx|key|keystore|jks)|id_(rsa|dsa|ecdsa|ed25519)|.*credentials.*\.json|service[-_]?account.*\.json|\.netrc|\.npmrc\.local)$", re.I)
 SAMPLE_FILE = re.compile(r"\.(example|sample|template|dist|test)$", re.I)
 BIG = 10 * 1024 * 1024
+ALL = 40 * 1024 * 1024  # in one snapshot: code always fits, and a folder of pictures cannot hold up every message
 
 
 def left_out(path: str) -> str:
@@ -631,28 +710,52 @@ def _same_origin(project: Path, url: str) -> list[Path]:
     return found
 
 
+def _mb(size: int) -> str:
+    return f"{size / 1048576:.0f} MB"
+
+
 def _refused_files(project: Path, paths: list[tuple[str, str]]) -> dict[str, str]:
-    """{path: why} of the changed files that must not be pushed: secrets, by
-    name or by content, installed folders, and files over 10 MB."""
+    """{path: why} of the changed files that are not pushed: secrets, by name
+    or by content, installed folders, folders with a repository of their own,
+    files over 10 MB, and the largest ones when all of them are over 40 MB."""
     no: dict[str, str] = {}
+    sizes: list[tuple[int, str]] = []
     for code, path in paths:
         if "D" in code:
             continue
         why = left_out(path)
         f = Path(project) / path
         try:
-            if not why and f.is_file() and not f.is_symlink():
+            if not why and f.is_dir() and not f.is_symlink():  # git shows such a folder as one entry
+                why = OWN if (f / ".git").exists() else ""
+            elif not why and f.is_file() and not f.is_symlink():
                 size = f.stat().st_size
                 if size > BIG:
-                    why = f"{size // (1024 * 1024)} MB"
+                    why = _mb(size)
                 elif size < 1_000_000 and c.secret_shapes(f.read_text(encoding="utf-8", errors="ignore")):
                     before = out(project, "show", f"HEAD:{path}")
                     why = "" if before and c.secret_shapes(before) else "may hold a secret"
+                if not why:
+                    sizes.append((size, path))
         except OSError:
             why = why or "unreadable"
         if why:
             no[path] = why
+    total = 0
+    for size, path in sorted(sizes):
+        total += size
+        if total > ALL:
+            no[path] = f"{_mb(size)}, more than {_mb(ALL)} in all"
     return no
+
+
+OWN = "a repository of its own"
+QUIET = ("installed or generated", OWN)  # nobody misses these in a snapshot
+
+
+def _missed(refused: dict[str, str]) -> list[str]:
+    """The refused files somebody would miss, with the reason."""
+    return [f"{p} ({w})" for p, w in refused.items() if w not in QUIET]
 
 
 def snapshot(project: Path, sid: str | None = None) -> str:
@@ -661,20 +764,24 @@ def snapshot(project: Path, sid: str | None = None) -> str:
     Returns a short note, or "" when there was nothing to say.
 
     Each snapshot records the commit, branch and folder it was taken on, and
-    its parents are the previous snapshot and that commit, so commits no
-    branch has are saved with it. When everything is committed and pushed, one
-    last snapshot says so: the next chat then knows nothing is missing. The
-    message asks hosting services not to build it."""
+    the files it could not hold; its parents are the previous snapshot and
+    that commit, so commits no branch has are saved with it. When everything
+    is committed and pushed, one last snapshot says so: the next chat then
+    knows nothing is missing. The message asks hosting services not to build it."""
     project = Path(project)
     ref = wip_ref(sid, project)
     head = sha_of(project, "HEAD")
     paths = changed(project)
     refused = _refused_files(project, paths)
+    missed = _missed(refused)
     dirty = [p for _, p in paths if p not in refused]
     on_remote = bool(head) and _on_real_branch(project, head)
-    last = sha_of(project, f"refs/remotes/origin/{ref}") or sha_of(project, f"refs/heads/{ref}")
+    # Only what the remote has counts as saved: a push that was cut off leaves
+    # its commit here, and taking that for saved silenced every later save.
+    remote = has_remote(project)
+    last = sha_of(project, f"refs/remotes/origin/{ref}" if remote else f"refs/heads/{ref}")
     before = snapshot_info(project, last) if last else {}
-    clean = not dirty and (on_remote or not has_remote(project))
+    clean = not dirty and not missed and (on_remote or not remote)
     if clean and (not before or (before.get("state") == "clean" and before.get("head") == head)):
         return ""
     env = identity_env(project)
@@ -694,17 +801,19 @@ def snapshot(project: Path, sid: str | None = None) -> str:
             r = run(project, "add", "-A", "--pathspec-from-file=-", env=env, text_in=spec, timeout=120)
             if r.returncode != 0:
                 return "snapshot not saved (" + c.clip(r.stderr, 100) + ")"
-            for p in refused:  # a refused file keeps its committed version
-                run(project, "reset", "-q", "HEAD", "--", f":(literal){p}", env=env) if head else run(
-                    project, "rm", "-q", "--cached", "--ignore-unmatch", "--", f":(literal){p}", env=env)
+            if refused:  # a refused file keeps its committed version
+                run(project, *(["reset", "-q", "HEAD"] if head else ["rm", "-q", "-r", "--cached", "--ignore-unmatch"]), "--pathspec-from-file=-",
+                    env=env, text_in="".join(f":(literal){p}\n" for p in refused))
             tree = run(project, "write-tree", env=env).stdout.strip()
         if not tree:
             return "snapshot not saved (no tree)"
+        note = "NOT saved: " + ", ".join(missed[:3]) + (f" (+{len(missed) - 3})" if len(missed) > 3 else "") if missed else ""
         if last and before.get("head") == head and tree == out(project, "rev-parse", f"{last}^{{tree}}") and \
-                (before.get("state") == "clean") == clean:
-            return _refused_note(refused)
+                (before.get("state") == "clean") == clean and before.get("left", []) == missed[:40]:
+            return note
         body = (f"{MARK} [skip ci] ({c.now_iso()})\n\nBrain-Head: {head}\nBrain-Branch: {current_branch(project)}\n"
-                f"Brain-Folder: {project.resolve().name}\nBrain-State: {'clean' if clean else 'unsaved'}\n")
+                f"Brain-Folder: {project.resolve().name}\nBrain-State: {'clean' if clean else 'unsaved'}\n"
+                + "".join(f"Brain-Left-Out: {m}\n" for m in missed[:40]))
         for attempt in (1, 2):
             parents = [y for p in dict.fromkeys(x for x in (last, head) if x) for y in ("-p", p)]
             made = run(project, "commit-tree", tree, *parents, env=env, text_in=body)
@@ -712,8 +821,8 @@ def snapshot(project: Path, sid: str | None = None) -> str:
             if made.returncode != 0 or not commit:
                 return "snapshot not saved (" + c.clip(made.stderr, 80) + ")"
             run(project, "update-ref", f"refs/heads/{ref}", commit)
-            if not has_remote(project):
-                return f"work saved locally as {ref} (no remote)" + _refused_note(refused, "; ")
+            if not remote:
+                return f"work saved locally as {ref} (no remote)" + (f"; {note}" if note else "")
             pushed = run(project, "push", "-q", "--no-verify", "origin", f"{commit}:refs/heads/{ref}", timeout=180)
             if pushed.returncode == 0:
                 break
@@ -726,29 +835,30 @@ def snapshot(project: Path, sid: str | None = None) -> str:
     run(project, "update-ref", "-d", f"refs/heads/{ref}")
     if clean:
         return "everything is committed and pushed"
-    return f"unsaved work pushed as a snapshot to {ref}" + _refused_note(refused, "; ")
-
-
-def _refused_note(refused: dict[str, str], lead: str = "") -> str:
-    shown = {p: w for p, w in refused.items() if w != "installed or generated"}
-    if not shown:
-        return ""
-    names = ", ".join(f"{p} ({w})" for p, w in list(shown.items())[:3]) + (f" +{len(shown) - 3}" if len(shown) > 3 else "")
-    return f"{lead}left out: {names}"
+    if not dirty and on_remote:
+        return note
+    return f"unsaved work pushed as a snapshot to {ref}" + (f"; {note}" if note else "")
 
 
 def apply_unsaved(project: Path, info: dict) -> tuple[list[str], list[str]]:
     """Put a snapshot's uncommitted changes back into the working folder:
     (files restored, files left). A file is restored only when nobody changed
-    it since the snapshot was taken; the rest is named, never overwritten."""
+    it since the snapshot was taken; the lists only grow, his messages among
+    them, so both copies are joined; the rest is named, never overwritten."""
     files = [f for f in snapshot_changes(project, info)]
     done, left = [], []
     dirty = {p for _, p in changed(project)}
+    show = lambda commit, f: run(project, "show", f"{commit}:{f}").stdout.encode()
     for f in files:
         if _same_blob(project, "HEAD", info["sha"], f):
             continue
         if f in dirty or not _same_blob(project, "HEAD", info["head"], f):
-            left.append(f)
+            here = Path(project) / f
+            if UNION.match(f) and here.is_file():
+                here.write_bytes(_union(f, here.read_bytes(), show(info["head"], f), show(info["sha"], f)))
+                done.append(f)
+            else:
+                left.append(f)
             continue
         if out(project, "rev-parse", "--verify", "--quiet", f"{info['sha']}:{f}"):
             r = run(project, "restore", f"--source={info['sha']}", "--worktree", "--", f":(literal){f}")
@@ -776,17 +886,47 @@ def _list(files: list[str], n: int = 4) -> str:
     return ", ".join(files[:n]) + (f" (+{len(files) - n})" if len(files) > n else "")
 
 
+def position_of(project: Path, ref: str) -> str:
+    """The position in another branch's state file, in one line, or ""."""
+    st = state_heads(project, [ref])[0]
+    said = [f"{k}: {c.clip(st[f], 200)}" for k, f in (("item", "item"), ("last done", "last_done"), ("next", "next")) if st[f] and st[f] != "none"]
+    return f"where that work stands ({st['updated'][:16]}): " + " · ".join(said) if said else ""
+
+
+def _words_back(project: Path) -> list[str]:
+    """His messages that only a snapshot holds, from a chat that was cut off
+    before it committed them. They belong here whatever became of its work."""
+    from . import said
+    tips = [t for t in out(project, "for-each-ref", "--sort=committerdate", "--format=%(objectname)", f"refs/remotes/origin/{WIP_PREFIX}").split()
+            if snapshot_info(project, t).get("new")]
+    have, new = {said.flat(b) for _, b in said.entries(c.read_text(Path(project) / said.REQUESTS))}, []
+    for text in _cat(project, [f"{t}:{said.REQUESTS}" for t in tips]):
+        for head, body in said.entries(text or ""):
+            if said.flat(body) not in have:
+                have.add(said.flat(body))
+                new.append((head[:16].replace(" ", "T") + ":00Z", body))
+    n = said.add(project, sorted(new)) if new else 0
+    return [f"{n} message(s) of his came back that a cut-off chat had only in its snapshot"] if n else []
+
+
 def restore(project: Path, sid: str | None = None, take: str | None = None, fetched: bool = False) -> list[str]:
-    """Bring the main chat's line of work into the checked-out branch and say
-    in a few lines what was done. ``take`` names a branch or a snapshot to use
-    instead of the one found. Nothing is forced and nothing uncommitted is
-    overwritten."""
+    """Bring the main chat's line of work into the checked-out branch, and his
+    messages that never reached a branch, and say in a few lines what was
+    done. ``take`` names a branch or a snapshot to use instead of the one
+    found. Nothing is forced and nothing uncommitted is overwritten."""
     project = Path(project)
+    lines = _restore_line(project, sid, take, fetched)
+    return lines if current_branch(project) in registered(project, "HEAD") else lines + _words_back(project)
+
+
+def _restore_line(project: Path, sid: str | None, take: str | None, fetched: bool) -> list[str]:
     said = []
     if not fetched:
         problem = fetch(project)
         if problem:
             said.append(problem)
+        elif out(project, "rev-parse", "--is-shallow-repository") == "true":
+            said.append("the older history could not be fetched, so a branch merged long ago may look open here")
     me, head = current_branch(project), sha_of(project, "HEAD")
     own = sha_of(project, f"refs/remotes/origin/{me}") if me else ""
     if own and head and not contains(project, head, own) and not take:
@@ -816,18 +956,24 @@ def restore(project: Path, sid: str | None = None, take: str | None = None, fetc
         n = out(project, "rev-list", "--count", f"HEAD..{line.sha}") if head else out(project, "rev-list", "--count", line.sha)
         ok, why = merge(project, line.ref)
         if not ok:
-            return said + [f"NOT restored: {title} ({n} commits, {age(line.when)} ago): {why}. Merge it by hand: `git merge {line.ref}`"]
+            there = position_of(project, line.sha)
+            return said + [f"NOT restored: {title} ({n} commits, {age(line.when)} ago): {why}. Merge it by hand before anything else: `git merge {line.ref}`"
+                           + (f". Until then the files here are older; {there}" if there else "")]
         said.append(f"restored: {title}, {n} commit(s), last saved {age(line.when)} ago"
                     + (" (they were on no branch, only in a snapshot)" if line.unpushed else "")
                     + (f"; {why}" if "joined" in why else ""))
         if not line.unpushed and int(c.now().timestamp()) - line.when < RECENT_MINUTES * 60:
             said.append("its chat was active minutes ago: if that chat is still open, only one of the two may merge and release")
     if line.snapshot:
-        done, left = apply_unsaved(project, snapshot_info(project, line.snapshot))
+        info = snapshot_info(project, line.snapshot)
+        done, left = apply_unsaved(project, info)
         if done:
             said.append(f"restored unsaved changes, not committed yet: {_list(done)}")
         if left:
             said.append(f"older unsaved versions of {_list(left)} were left alone (the files changed since): `git diff HEAD {line.snapshot[:12]} -- <file>`")
+        lost = [m for m in info["left"] if not (project / m.rsplit(" (", 1)[0]).exists()]
+        if lost:
+            said.append(f"that chat had more files that were never saved and are gone with its machine: {_list(lost)}. Make them again or say so")
     return said
 
 
@@ -864,7 +1010,7 @@ def open_lines(project: Path, show: int = 4, skip: set[str] | None = None) -> li
         shown = "; ".join(f"{r['name']} ({age(r['when'])} ago, {len(r['files'])} files, \"{c.clip(r['subject'], 50)}\")" for r in rows[:show])
         more = len(rows) - show + left
         lines.append(f"open branches with work this one lacks, not merged: {shown}" + (f"; +{more} more: `BRAIN branches`" if more > 0 else "")
-                     + ". They may be other chats' unfinished work: merge one only when the request is about it")
+                     + f". They may be other chats' unfinished work: only when the request is about it `BRAIN boot --restore --take {rows[0]['name'] if len(rows) == 1 else '<branch>'}`")
     return lines
 
 
@@ -874,7 +1020,7 @@ def table(project: Path) -> list[str]:
     project = Path(project)
     head = sha_of(project, "HEAD")
     kids = registered(project, head)
-    rows, _ = others(project, limit=500)
+    rows, _ = others(project, limit=500, exact=True)
     all_ = remote_branches(project)
     lines = []
     for r in rows:

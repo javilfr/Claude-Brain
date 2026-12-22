@@ -71,7 +71,9 @@ class Layout(unittest.TestCase):
             f.write_text(text)
         self.tick()
         self.sh(repo, "add", "-A")
-        self.sh(repo, "commit", "-q", "-m", msg)
+        # As in his repositories: a chat signs its commits, the brain's own checkpoints name no chat.
+        chat = [] if msg.startswith("chore(brain)") else ["-m", f"Claude-Session: https://claude.ai/code/session_{Path(repo).parent.name}"]
+        self.sh(repo, "commit", "-q", "-m", msg, *chat)
         return self.sh(repo, "rev-parse", "HEAD")
 
     def state(self, repo, item, when, sid="s1", branch=None):
@@ -88,15 +90,40 @@ class Layout(unittest.TestCase):
 
 class TheRightBranch(Layout):
     def test_one_chat_after_another(self):
-        one = self.clone("one", "claude/one")
-        self.put(one, {"app.js": "v2\n"}, "feature")
-        self.push(one)
-        two = self.clone("two", "claude/two")
-        said = b.restore(two)
-        self.assertIn("restored: claude/one", said[0])
-        self.assertEqual((two / "app.js").read_text(), "v2\n")
-        self.assertEqual(b.restore(two), [])       # nothing left to do
-        self.assertEqual(b.open_lines(two), [])    # and nothing left to say
+        for proof in ("state file", "snapshot"):  # what shows that the chat before had the brain
+            with self.subTest(proof=proof):
+                self.tearDown()
+                self.setUp()
+                one = self.clone("one", "claude/one")
+                self.put(one, {"app.js": "v2\n"}, "feature")
+                if proof == "state file":
+                    self.state(one, "feature", "2026-12-21T10:00:00Z", branch="claude/one")
+                else:
+                    self.save(one, "s-one")
+                self.push(one)
+                two = self.clone("two", "claude/two")
+                said = b.restore(two)
+                self.assertIn("restored: claude/one", said[0])
+                self.assertEqual((two / "app.js").read_text(), "v2\n")
+                self.assertEqual(b.restore(two), [])       # nothing left to do
+                self.assertEqual(b.open_lines(two), [])    # and nothing left to say
+
+    def test_a_chat_without_the_brain_is_named_and_not_merged(self):
+        # The main chat released everything; he opened another chat by hand, and
+        # its half of a part is the only open branch of the project.
+        lead = self.clone("lead", "claude/lead")
+        self.put(lead, {"app.js": "v2\n"}, "feature")
+        self.state(lead, "feature", "2026-12-21T10:00:00Z")
+        self.push(lead)
+        self.sh(lead, "push", "-q", "origin", "HEAD:main")
+        hand = self.clone("hand", "claude/hand")
+        self.put(hand, {"editor.js": "half\n", ".brain/REQUESTS.md": "his words\n"}, "half of the editor")
+        self.push(hand)
+        new = self.clone("new", "claude/new")
+        self.assertEqual(b.restore(new), [])
+        self.assertFalse((new / "editor.js").exists(), "nobody has judged that work")
+        self.assertIn("`BRAIN boot --restore --take claude/hand`", b.open_lines(new)[0])
+        self.assertIn("restored: claude/hand", b.restore(new, take="claude/hand")[0])
 
     def fleet(self, field):
         """A main chat, three auxiliary chats cut from its branch, all newer."""
@@ -308,8 +335,75 @@ class UnsavedWork(Layout):
         saved = self.sh(one, "ls-tree", "-r", "--name-only", "origin/brain/wip/one").split()
         self.assertEqual(sorted(saved), [".brain/STATE.md", ".brain/project.json", ".env.example", "README.md", "app.js", "ok.js"])
         self.assertEqual(self.sh(one, "show", "origin/brain/wip/one:app.js"), "v1")   # its committed version
-        self.assertIn("left out:", note)
+        self.assertIn("NOT saved: ", note)
         self.assertIn("may hold a secret", note)
+
+    def test_what_could_not_be_saved_is_said_now_and_by_the_next_chat(self):
+        one = self.clone("one", "claude/one")
+        self.put(one, {"app.js": "v2\n"}, "feature")
+        self.push(one)
+        (one / "scan.bin").write_bytes(b"0" * (b.BIG + 1))
+        self.assertEqual(self.save(one, "one"), "NOT saved: scan.bin (10 MB)")   # and never "everything is committed and pushed"
+        self.assertEqual(self.save(one, "one"), "NOT saved: scan.bin (10 MB)")
+        (one / "app.js").write_text("v3\n")
+        self.assertIn("pushed as a snapshot", self.save(one, "one"))
+        two = self.clone("two", "claude/two")
+        said = "\n".join(b.restore(two))
+        self.assertEqual((two / "app.js").read_text(), "v3\n")
+        self.assertIn("never saved and are gone with its machine: scan.bin (10 MB)", said)
+
+    def test_a_folder_of_pictures_does_not_hold_up_the_save(self):
+        one = self.clone("one", "claude/one")
+        for i in range(8):
+            (one / f"p{i}.png").write_bytes(b"0" * (1000 + i))
+        (one / "code.js").write_text("new\n")
+        old, b.ALL = b.ALL, 5000
+        try:
+            note = self.save(one, "one")
+        finally:
+            b.ALL = old
+        saved = self.sh(one, "ls-tree", "-r", "--name-only", "origin/brain/wip/one").split()
+        self.assertIn("code.js", saved)                       # the smallest first: code always gets through
+        self.assertEqual([p for p in saved if p.endswith(".png")], ["p0.png", "p1.png", "p2.png", "p3.png"])
+        self.assertIn("p4.png (0 MB, more than", note)
+        self.assertIn("(+1)", note)
+
+    def test_an_interrupted_push_does_not_silence_the_next_save(self):
+        one = self.clone("one", "claude/one")
+        (one / "app.js").write_text("v2\n")
+        self.sh(one, "remote", "set-url", "--push", "origin", "/nowhere")
+        self.assertIn("NOT pushed", self.save(one, "one"))
+        self.sh(one, "config", "--unset", "remote.origin.pushurl")
+        self.assertIn("pushed as a snapshot", self.save(one, "one"))   # the same files, and now they are really there
+
+    def test_a_thousand_refused_files_are_one_question_to_git(self):
+        one = self.clone("one", "claude/one")
+        for i in range(60):
+            f = one / f"node_modules/m{i}/i.js"
+            f.parent.mkdir(parents=True)
+            f.write_text("x\n")
+        (one / "ok.js").write_text("1\n")
+        calls, real = [], b.run
+        b.run = lambda project, *a, **k: calls.append(a[0]) or real(project, *a, **k)
+        try:
+            self.save(one, "one")
+        finally:
+            b.run = real
+        self.assertEqual(calls.count("reset"), 1)
+        self.assertLess(len(calls), 40)
+
+    def test_his_messages_come_back_when_this_chat_already_has_some(self):
+        one = self.clone("one", "claude/one")
+        self.put(one, {"app.js": "v2\n"}, "feature")
+        self.push(one)
+        (one / ".brain/REQUESTS.md").write_text("# Requests\n\n## 2026-12-22 01:00 UTC\n\nthe gate must be oak\n")
+        self.save(one, "one")
+        two = self.clone("two", "claude/two")
+        (two / ".brain/REQUESTS.md").write_text("# Requests\n\n## 2026-12-22 09:00 UTC\n\nContinue\n")
+        b.restore(two)
+        words = (two / ".brain/REQUESTS.md").read_text()
+        self.assertIn("the gate must be oak", words)
+        self.assertIn("Continue", words)
 
     def test_a_restarted_machine_finds_its_own_work(self):
         one = self.clone("one", "claude/one")
@@ -335,16 +429,20 @@ class Merging(Layout):
 
     def test_bookkeeping_conflicts_are_joined_by_rule(self):
         feats = lambda *p: json.dumps([{"id": f"F{i + 1}", "passes": x} for i, x in enumerate(p)], indent=2) + "\n"
+        seed = self.base / "seed" / "app"
+        self.put(seed, {".brain/features.json": feats(False, False, True)}, "the list")
+        self.push(seed)
         n = self.two_sides(
-            {".brain/PROGRESS.md": "- ours\n", ".brain/checks.jsonl": "{\"id\": 1}\n{\"id\": 2}\n", ".brain/features.json": feats(True, False),
+            {".brain/PROGRESS.md": "- ours\n", ".brain/checks.jsonl": "{\"id\": 1}\n{\"id\": 2}\n", ".brain/features.json": feats(True, False, False, True),
              ".brain/STATE.md": STATE.format(item="ours", sid="x", when="2026-12-21T01:00:00Z", extra=""), "ours.js": "1\n"},
-            {".brain/PROGRESS.md": "- theirs\n", ".brain/checks.jsonl": "{\"id\": 1}\n{\"id\": 3}\n", ".brain/features.json": feats(False, True, False),
+            {".brain/PROGRESS.md": "- theirs\n", ".brain/checks.jsonl": "{\"id\": 1}\n{\"id\": 3}\n", ".brain/features.json": feats(False, True, True, False, False),
              ".brain/STATE.md": STATE.format(item="theirs", sid="y", when="2026-12-21T02:00:00Z", extra=""), "theirs.js": "1\n"})
         ok, why = b.merge(n, "origin/claude/a")
         self.assertTrue(ok, why)
         self.assertEqual(sorted((n / ".brain/PROGRESS.md").read_text().split("\n")[:2]), ["- ours", "- theirs"])
         self.assertEqual((n / ".brain/checks.jsonl").read_text().count("\n"), 3)     # the shared line once
-        self.assertEqual([f["passes"] for f in json.loads((n / ".brain/features.json").read_text())], [True, True, False])
+        # each side finished one; the third was set back here, and stays so; the fourth was judged differently by both
+        self.assertEqual([f["passes"] for f in json.loads((n / ".brain/features.json").read_text())], [True, True, False, False, False])
         self.assertIn("item: theirs", (n / ".brain/STATE.md").read_text())           # the later one
         self.assertTrue((n / "ours.js").exists() and (n / "theirs.js").exists())
         self.assertEqual(self.sh(n, "status", "--porcelain"), "")
@@ -355,6 +453,7 @@ class Merging(Layout):
         said = b.restore(n, take="claude/a")
         self.assertIn("NOT restored: claude/a", said[0])
         self.assertIn("conflicts in app.js", said[0])
+        self.assertIn("the files here are older; where that work stands (2026-12-20T10:00): item: start", said[0])
         self.assertEqual((self.sh(n, "rev-parse", "HEAD"), self.sh(n, "status", "--porcelain")), (head, ""))
 
     def test_changed_files_stop_the_merge_but_a_saved_request_does_not(self):
@@ -363,16 +462,17 @@ class Merging(Layout):
         self.push(a)
         n = self.clone("n", "claude/n")
         (n / "app.js").write_text("edited here\n")
-        self.assertIn("not restored: app.js changed here", b.restore(n)[0])
+        self.assertIn("not restored: app.js changed here", b.restore(n, take="claude/a")[0])
         self.assertEqual((n / "app.js").read_text(), "edited here\n")
         self.sh(n, "checkout", "--", "app.js")
         (n / ".brain/STATE.md").write_text("touched by boot\n")
-        self.assertIn("restored: claude/a", b.restore(n)[0])
+        self.assertIn("restored: claude/a", b.restore(n, take="claude/a")[0])
 
     def test_a_shallow_clone_and_an_unborn_main(self):
         a = self.clone("a", "claude/a")
         for i in range(6):
             self.put(a, {"a.js": f"{i}\n"}, f"step {i}")
+        self.state(a, "step 5", "2026-12-21T10:00:00Z", branch="claude/a")
         self.push(a)
         new = self.clone("new", "claude/new", depth=1)
         self.assertEqual(self.sh(new, "rev-parse", "--is-shallow-repository"), "true")
