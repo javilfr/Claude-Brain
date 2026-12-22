@@ -73,11 +73,23 @@ The repaired version went to six new readers, again on copies: his real reposito
 - **The page said the brain costs 1.16 times as much**: true for an earlier version. The one it shows cost 1.85 times on the three long projects that both sides finished.
 - **The trial** below started every auxiliary chat without the common brief, so the new way of working would have been switched off in the trial that judges it; and an app that deletes the wrong entry would have passed.
 
+### A short third look, at the repairs themselves
+
+Three more readers tried only what the 63 repairs had changed, and a second one checked each of their 26 findings. The lesson of the round: in ten cases it was the repair that had broken something. The gravest:
+
+- **`main` was red, by the hand of the one who released it.** Lessons were landed after the release, without the whole suite; one test measured the search in the memory as it is that day, and the new lessons moved its figures. It measures on a frozen copy now.
+- **"Continue" passed over a chat that was cut off before its first note**, and called its work somebody else's. The last snapshot of such a chat counts now; a copy of another chat's branch counts only when it holds all of that chat.
+- **"Go back" put aside, without a word, what a chat had built and not yet released.** It names each piece now, writes the list into the decisions, and says how to bring one back.
+- **In the brain itself "go back" kept the new instructions and brought back the old program.** There, only what was learned and his rules stay.
+- **A check whose output was shortened (`npm test | tail -20`) was green whatever the tests said.** Where a result counts as proof it is red now.
+- **A key given to a plain name (`FINNHUB_API_KEY = "…"`) went out with a release.** It stops one now; names and values made to be public do not.
+- **An auxiliary chat he had stopped himself could be taken over by the main chat.** What he stops stays stopped.
+
 ## 7. The live trial
 
 An invented long project, played by real chats: "Continue" with eight wishes, auxiliary chats started all at once, one of them cut off and its machine lost, another one's branch refused by the server, a changed wish in the middle, the main chat's machine lost too, and a new chat with nothing but "Continue." Twenty things are then checked in a fresh copy of `main`, in a real browser. How it is counted was written down before the first run: `evals/fleet/PREREG.md`.
 
-**The pilot** (the new brain, once, to test the trial itself): 19 of 20, 9 minutes, $4.44 at list price. It brought back the right branch, put the forgotten Build 3 into `main`, noticed that both auxiliary chats had left nothing and built their parts itself. The lost point was earned: both last messages ended with a question about something it had already decided. The core text and the common brief now say what to write instead: what was chosen, and that a word of his changes it.
+**The pilot** (the new brain, once, to test the trial itself): 19 of 20, 9 minutes, $3.44 at list price. It brought back the right branch, put the forgotten Build 3 into `main`, noticed that both auxiliary chats had left nothing and built their parts itself. The lost point was earned: both last messages ended with a question about something it had already decided. The core text and the common brief now say what to write instead: what was chosen, and that a word of his changes it.
 
 ## 8. What is still weak
 
