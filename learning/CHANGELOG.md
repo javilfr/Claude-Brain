@@ -421,3 +421,7 @@ One section per applied delta, written by `brain learn apply`.
 
 - fact-bench-orchestrator: active -> retired
 - fact-effort-curves: active -> retired
+
+## 2026-12-22 d-20261222-2f51fbb41b
+
+- he said, 2026-12-22: An app that shows a collection, places or trips is fed only through the chat and looks finished every day: no forms, ad…
