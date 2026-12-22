@@ -16,11 +16,12 @@ from . import common as c
 from . import said
 from .branches import WIP_PREFIX, is_bookkeeping, wip_ref  # noqa: F401  (used by other modules through here)
 
-FIELDS = ("contract", "stage", "tier", "item", "last_done", "next", "blockers", "session", "branch", "updated")
+FIELDS = ("contract", "stage", "tier", "item", "last_done", "next", "blockers", "session", "branch", "position", "updated")
 STAGES = ("intake", "requirements", "research", "plan", "build", "verify", "deliver", "learn", "done")
 LEASE_MINUTES = 60  # another chat that checkpointed this recently may still be open
 CLOSED = "closed"   # what ``session`` holds after a handover: nobody is on the project
 LOG_KEEP = 30
+OLD_NOTE = 24 * 3600  # seconds; a position this old, with work after it, is history
 
 
 def state_path(project: Path) -> Path:
@@ -111,11 +112,22 @@ def checkpoint(project: Path, item: str | None = None, done: str | None = None, 
         st["notes"] = ""
     if note:
         st["notes"] = (st["notes"] + "\n" if st["notes"] else "") + f"- {c.clip(c.strip_secrets(note), 1000)}"
+    # Two dates: the file is written at every save, the position only when
+    # somebody states one. With one date, a save made an old position look new.
+    if done or note or item is not None or nxt is not None or blockers is not None:
+        st["position"] = c.now_iso()
+    else:
+        st["position"] = noted(st)
     st["session"] = c.session_id()
     st["branch"] = br.current_branch(project)  # says which branch is the main chat's (branches.lead_line)
     st["updated"] = c.now_iso()
     write_state(project, st)
     return st
+
+
+def noted(st: dict) -> str:
+    """When the position was stated (state files before 0.12 have one date)."""
+    return st.get("position") or st.get("updated") or ""
 
 
 def release_branch_block(project: Path, branch: str) -> str:
@@ -210,16 +222,24 @@ def snapshot_to_wip(project: Path, sid: str | None = None) -> str:
 
 def _work_repos(brain_root: Path | None = None) -> list[Path]:
     """Git working folders beside the brain that have a remote: the projects
-    a session may have changed, managed by the brain or not. Bare repositories
-    and folders without a remote are left out."""
+    a session may have changed, managed by the brain or not. Bare repositories,
+    folders without a remote and copies of the brain, which is public, are
+    left out."""
     out = []
     for p in c.sibling_dirs(brain_root):
         try:
-            if (p / ".git").exists() and git(p, "remote"):
+            if (p / ".git").exists() and not br.is_brain(p) and git(p, "remote"):
                 out.append(p)
         except OSError:
             continue
     return out
+
+
+def _worktrees(project: Path) -> list[Path]:
+    """The project's other working folders, where helpers work apart."""
+    rows = git(project, "worktree", "list", "--porcelain").split("\n\n")
+    folders = [Path(r.splitlines()[0][len("worktree "):]) for r in rows if r.startswith("worktree ") and "\nprunable" not in r]
+    return [f for f in folders if f.is_dir() and f.resolve() != Path(project).resolve() and (f / ".git").is_file()]
 
 
 def autosave(brain_root: Path | None = None, sid: str | None = None) -> list[str]:
@@ -228,8 +248,9 @@ def autosave(brain_root: Path | None = None, sid: str | None = None) -> list[str
     every ``brain save`` and checkpoint where they do not. Only the side
     branch is pushed (never a real branch, never forced), so nothing the
     owner sees changes until a chat restores it."""
-    notes = []
-    for p in _work_repos(brain_root):
+    notes, folders = [], _work_repos(brain_root)
+    known = {p.resolve() for p in folders}
+    for p in folders + [w for p in list(folders) for w in _worktrees(p) if w.resolve() not in known]:
         try:
             n = br.snapshot(p, sid)
         except (OSError, subprocess.SubprocessError) as e:
@@ -288,9 +309,9 @@ RESUME_LIMIT = 3000  # bytes
 
 
 def since_note(project: Path, st: dict, ref: str = "HEAD") -> str:
-    """The commits made after the state file was last written, so a stale
-    note is never taken for the present."""
-    then = said.parse_time(st.get("updated", ""))
+    """The commits made after the position was stated, so a stale note is
+    never taken for the present."""
+    then = said.parse_time(noted(st))
     if then is None:
         return ""
     rows = br.out(project, "log", ref, f"--since={then.isoformat()}", "--no-merges", "--format=%s", "--", ".", ":(exclude).brain").splitlines()
@@ -309,21 +330,31 @@ def chats_line(project: Path) -> str:
         return ""
 
 
+def outdated(st: dict, later: str) -> bool:
+    """True when the position is more than a day old and work came after it
+    (``later``: since_note). It named a task as the present one that had been
+    released five days before."""
+    then = said.parse_time(noted(st))
+    return bool(later) and then is not None and (c.now() - then).total_seconds() > OLD_NOTE
+
+
 def position_lines(project: Path) -> list[str]:
-    """Where the project stands, from the state file and what happened since."""
+    """Where the project stands, from the state file and what happened since:
+    whichever is newer comes first."""
     st = read_state(project)
-    lines = [f"item: {st.get('item') or 'none'} · last done: {st.get('last_done') or 'none'}"]
-    if st["next_list"]:
+    later = since_note(project, st)
+    old = outdated(st, later)
+    lines = [later + ". Where it stands now follows from these and the progress line, not from the old note"] if old else []
+    lines.append((f"old note of {said.miami(noted(st))}: " if old else "") + f"item: {st.get('item') or 'none'} · last done: {st.get('last_done') or 'none'}"
+                 + (" · planned then: " + "; ".join(st["next_list"]) if old and st["next_list"] else ""))
+    if st["next_list"] and not old:
         lines.append("next: " + "; ".join(st["next_list"]))
     if st.get("blockers") and st["blockers"] != "none":
         lines.append("blockers: " + st["blockers"])
     if st.get("notes"):
         note = " ".join(st["notes"].split())
         lines.append("notes: " + (note if len(note) <= 600 else "…" + note[-600:] + " (whole: .brain/STATE.md)"))
-    later = since_note(project, st)
-    if later:
-        lines.append(later)
-    return lines
+    return lines + ([later] if later and not old else [])
 
 
 def lesson_lines(project: Path, n: int = 5) -> list[str]:
@@ -423,14 +454,23 @@ def write_status(project: Path) -> str:
     title = m.get("project", {}).get("title", project.name)
     rq, needs, run = req_counts(project), open_needs(project), last_run(project)
     cost, sessions = project_cost(project)
-    lines = [f"# Status: {title}", "", f"Updated {st.get('updated') or c.now_iso()} · stage: {st.get('stage') or m.get('stage', 'intake')}", ""]
-    lines += ["## Where things stand", "", f"- Working on: {st.get('item') or 'nothing yet'}", f"- Last finished: {st.get('last_done') or 'nothing yet'}"]
+    lines = [f"# Status: {title}", "", f"Updated {said.miami(st.get('updated') or None)} (Miami) · stage: {st.get('stage') or m.get('stage', 'intake')}", ""]
+    later = since_note(project, st)
+    old = outdated(st, later)
+    lines += ["## Where things stand", ""] + ([f"- {later[0].upper()}{later[1:]}"] if old else [])
+    lines += [f"- {'That note, ' + said.miami(noted(st)) if old else 'Working on'}: {st.get('item') or 'nothing yet'}", f"- Last finished{' then' if old else ''}: {st.get('last_done') or 'nothing yet'}"]
     if st["next_list"]:
-        lines.append("- Next: " + "; ".join(st["next_list"]))
+        lines.append(f"- {'Planned then' if old else 'Next'}: " + "; ".join(st["next_list"]))
     if st.get("blockers") and st["blockers"] != "none":
         lines.append(f"- Blocked: {st['blockers']}")
+    from . import orient
+    feats = orient.parse_features(c.read_text(project / orient.FEATURES))
+    if feats:
+        todo = [f for f in feats if f.get("passes") is not True]
+        lines.append(f"- Requirements: {len(feats) - len(todo)} of {len(feats)} pass their check" + (f"; open: {', '.join(c.clip(str(f.get('description') or f.get('id')), 60) for f in todo[:4])}"
+                     + (f" and {len(todo) - 4} more" if len(todo) > 4 else "") if todo else ""))
     if rq["total"]:
-        lines.append(f"- Requirements: {rq['done']} of {rq['total']} done with evidence, {rq['open']} open" + (f", {rq['dropped']} dropped" if rq["dropped"] else ""))
+        lines.append(f"- {'In the older ledger' if feats else 'Requirements'}: {rq['done']} of {rq['total']} done with evidence, {rq['open']} open" + (f", {rq['dropped']} dropped" if rq["dropped"] else ""))
     lines += ["", "## Needs you", ""]
     lines += [f"- {n}" for n in needs[:8]] if needs else ["- Nothing right now."]
     if needs:
@@ -502,12 +542,14 @@ def handover(project: Path, brain_root: Path | None = None) -> tuple[list[str], 
     branch = br.current_branch(project)
     lines = [
         f"# Handover: {m.get('project', {}).get('title', project.name)}", "",
-        f"Written at the checkpoint of {st.get('updated') or c.now_iso()}. A new chat needs both repositories attached and one message: **Continue**", "",
+        f"Written {said.miami(st.get('updated') or None)} (Miami). A new chat needs both repositories attached and one message: **Continue**", "",
         f"- Stage: {st.get('stage')} · size: {st.get('tier')}", f"- In progress: {st.get('item') or 'none'}",
         f"- Last finished: {st.get('last_done') or 'none'}", "- Next: " + ("; ".join(st["next_list"]) or "see .brain/PLAN.md"),
         f"- Blockers: {st.get('blockers') or 'none'}", f"- Branch with the work: {branch or 'unknown'}",
         f"- Requirements: {rq['done']}/{rq['total']} done, {rq['open']} open", f"- Waiting on the owner: {len(needs)} item(s)",
     ]
+    later = since_note(project, st)
+    lines += [f"- {later[0].upper()}{later[1:]}"] if later else []
     lines += [f"- {l}" for l in open_elsewhere(project)]
     if st.get("notes"):
         lines += ["", "## Half-finished work and where it lives", "", st["notes"]]
@@ -535,6 +577,8 @@ def cmd_checkpoint(args) -> int:
     st = checkpoint(project, args.item, args.done, args.next, args.stage, args.tier, args.note, args.blockers, args.clear_notes)
     write_status(project)
     print(f"checkpoint: stage {st['stage']} · item: {st['item'] or 'none'} · next: {st['next'] or '-'}")
+    if args.item is None and args.next is None and not args.done and since_note(project, st):
+        print(f"that position is from {said.miami(noted(st))} and work came after it: say where it stands now with `BRAIN checkpoint --item \"…\" --next \"…\"`")
     refused = learned_zone_refusal()
     if refused:
         print(refused)

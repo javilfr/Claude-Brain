@@ -110,6 +110,8 @@ def check_line(project: Path, ref: str, checks: list[dict]) -> str:
         same = files == work_id(project, ref or "HEAD")
         line += (" = the code you start from" + ("; no need to re-run it before starting" if r.get("exit") == 0 else "; fix this first")) if same \
             else "; the code has changed since, re-run it once"
+    elif r.get("changed"):
+        line += "; files changed while it ran, so it proves nothing: run it again"
     elif commit:
         line += f" on {commit[:7]}"
         # The check commits its own record, so the tip is one bookkeeping commit
@@ -258,22 +260,25 @@ def orient_lines(project: Path) -> list[tuple[int, str]]:
 
 
 # ---------------------------------------------------------------- recording
-def record_check(project: Path, check_id: str, command: str, result: dict, commit: bool = True, cwd: str = "", files: str = "") -> str:
+def record_check(project: Path, check_id: str, command: str, result: dict, commit: bool = True, cwd: str = "", tree: str = "") -> str:
     """Append the result to .brain/checks.jsonl, set the feature's passes flag,
     and commit both (only those files). Returns a one-line note. ``cwd`` is
     where it ran, "." for the project's own folder: a release counts such a
-    run of a gate's command as that gate's. ``files``: ``gate.folder_id`` from
-    before it ran, for a check that comes before its commit."""
-    from .gate import folder_id
+    run of a gate's command as that gate's. ``tree``: ``gate.folder_tree`` from
+    before it ran. It says which code was tested: a commit made while a check
+    ran in the background once went out as green."""
+    from .gate import folder_id, rewritten, work_id
     project = Path(project)
-    head = _commit(project, "")
-    dirty = [l[3:] for l in git(project, "status", "--porcelain").splitlines()
-             if l.strip() and not l[3:].startswith(".brain/") and l[3:] not in ("DONE.md",)]
+    changed = rewritten(project, tree) if tree else []
+    dirty = bool(changed) or any(l.strip() and not l[3:].startswith(".brain/") and l[3:] != "DONE.md"
+                                 for l in git(project, "status", "--porcelain").splitlines())
     row = {"at": c.now_iso(), "id": check_id, "command": command, "exit": result["exit"],
-           "seconds": round(result.get("seconds", 0), 1), "commit": head if not dirty else None,
-           "dirty": bool(dirty), "summary": c.clip(" | ".join(result.get("shown", [])[-2:]), 200), **({"cwd": cwd} if cwd else {})}
-    if dirty and files and files == folder_id(project):  # nothing changed while it ran
-        row["files"] = files
+           "seconds": round(result.get("seconds", 0), 1), "commit": None if dirty else _commit(project, ""),
+           "dirty": dirty, "summary": c.clip(" | ".join(result.get("shown", [])[-2:]), 200), **({"cwd": cwd} if cwd else {})}
+    if changed:
+        row["changed"] = changed[:8]
+    elif dirty and tree:
+        row["files"] = work_id(project, tree)
     c.append_jsonl(project / CHECKS, row)
     note = ""
     feats_path = project / FEATURES
@@ -285,13 +290,16 @@ def record_check(project: Path, check_id: str, command: str, result: dict, commi
         items = data.get("features", []) if isinstance(data, dict) else data
         hit = [f for f in (items or []) if isinstance(f, dict) and str(f.get("id")) == check_id]
         if hit:
-            hit[0]["passes"] = result["exit"] == 0
+            hit[0]["passes"] = result["exit"] == 0 and not changed
             feats_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             note = f"; {check_id} passes = {str(hit[0]['passes']).lower()} in {FEATURES}"
         else:
             note = f"; no feature {check_id} in {FEATURES}"
-    if dirty:
-        note += "; commit exactly these files and it counts for that commit" if row.get("files") else \
+    if changed:
+        note += (f"; {c.clip(', '.join(changed), 160)} changed while it ran, so it proves neither version: run it again. "
+                 "If the check writes that itself, its folder belongs in `paths.evidence` of .brain/project.json")
+    elif dirty:
+        note += "; commit exactly these files and it counts for that commit" if row.get("files") and row["files"] == folder_id(project) else \
             "; ran on uncommitted changes, so the next chat will re-run it (commit first to avoid that)"
     if commit and (project / ".git").exists():
         paths = [p for p in (CHECKS, FEATURES) if (project / p).exists()]
@@ -324,7 +332,7 @@ def check_project(explicit: str | None = None) -> Path | None:
 
 
 def cmd_check(args) -> int:
-    from .gate import folder_id, run_filtered, print_digest
+    from .gate import folder_tree, run_filtered, print_digest
     parts = list(args.cmd)
     # Options typed after the id land in the remainder (`check F1 --project P -- cmd`):
     # take them out, or they would become part of the command.
@@ -351,10 +359,10 @@ def cmd_check(args) -> int:
     managed = project if c.is_managed(project) else None
     cur = Path.cwd().resolve()
     where = cur if project.resolve() in (cur, *cur.parents) else project
-    files = folder_id(project)
+    tree = folder_tree(project)
     r = run_filtered(command, where, managed, args.tail, args.timeout)
     print_digest(command, r)
-    print("recorded in .brain/checks.jsonl" + record_check(project, args.id, command, r, commit=not args.no_commit, files=files,
+    print("recorded in .brain/checks.jsonl" + record_check(project, args.id, command, r, commit=not args.no_commit, tree=tree,
                                                            cwd="." if where.resolve() == project.resolve() else str(where)))
     return r["exit"]
 

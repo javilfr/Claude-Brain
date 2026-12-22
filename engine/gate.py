@@ -30,6 +30,7 @@ from pathlib import Path
 
 from . import branches as br
 from . import common as c
+from . import leaks
 from .state import commit_records, git, record_test
 
 ERROR_RE = re.compile(r"(error|fail(ed|ure)?|exception|traceback|assert|✗|✖|not ok|panic|fatal|cannot find|undefined)", re.I)
@@ -206,19 +207,31 @@ def tree_dirty(project: Path) -> bool:
     return any(not is_record(f) for _, f in br.changed(project))
 
 
+GENERATED = re.compile(r"(^|/)(next-env\.d\.ts|[^/]+\.tsbuildinfo)$")  # tools rewrite these at every build
+
+
+def aside_test(project: Path):
+    """The function that knows the files no gate needs to look at: records of
+    the work, its evidence (`paths.evidence`), what a build writes every time."""
+    kept = (c.load_manifest(project).get("paths") or {}).get("evidence") or []
+    kept = tuple(f"{str(k).strip('/')}/" for k in (kept if isinstance(kept, list) else [kept]) if str(k).strip("/"))
+    is_record = record_test(project)
+    return lambda path: is_record(path) or path.startswith(kept) or bool(GENERATED.search(path))
+
+
 def work_id(project: Path, commit: str = "HEAD") -> str:
     """The code at a commit as one short id, "" when git cannot say: every
-    file except the records of the work. The manifest counts without its live
-    address, which says where to look, not what is right. Two commits with
-    one id need the gates once, whatever their history."""
+    file a gate has to do with. The manifest counts without its live address,
+    which says where to look, not what is right. Two commits with one id need
+    the gates once, whatever their history."""
     r = br.run(project, "ls-tree", "-r", "-z", commit)
     if r.returncode != 0:
         return ""
-    is_record = record_test(project)
+    aside = aside_test(project)
     rows = []
     for row in r.stdout.split("\0"):
         path = row.partition("\t")[2]
-        if not path or is_record(path):
+        if not path or aside(path):
             continue
         if path == ".brain/project.json":
             try:
@@ -232,23 +245,46 @@ def work_id(project: Path, commit: str = "HEAD") -> str:
     return c.sha256_text("\0".join(rows))[:16]
 
 
-def folder_id(project: Path) -> str:
-    """``work_id`` of the files as they lie here, committed or not, "" when
-    unknown. A check tests these files: when they are committed afterwards as
-    they are, the commit has this id and the result counts for it."""
+def folder_tree(project: Path) -> str:
+    """The files as they lie here, committed or not, as one git tree, "" when
+    git cannot say. Not in it: what never gets committed, such as keys,
+    installed folders and very large files."""
     if not tree_dirty(project):
-        return work_id(project)
-    if any(br.left_out(f) for _, f in br.changed(project)):
-        return ""
+        return br.out(project, "rev-parse", "--verify", "--quiet", "HEAD^{tree}")
+    never = []
+    for code, f in br.changed(project):
+        path = Path(project) / f
+        if br.left_out(f) or (code == "??" and path.is_file() and path.stat().st_size > br.BIG):
+            never.append(f)
     with tempfile.TemporaryDirectory(prefix="brain-index-") as d:
         index, own = Path(d) / "index", _git_file(project, "index")
         if own.is_file():
             shutil.copyfile(own, index)
         env = {**os.environ, "GIT_INDEX_FILE": str(index)}
-        if br.run(project, "add", "-A", env=env).returncode != 0:
+        spec = "\n".join([".", *[f":(exclude,literal){f}" for f in never]]) + "\n"
+        if br.run(project, "add", "-A", "--pathspec-from-file=-", env=env, text_in=spec).returncode != 0:
             return ""
-        tree = br.run(project, "write-tree", env=env).stdout.strip()
+        return br.run(project, "write-tree", env=env).stdout.strip()
+
+
+def folder_id(project: Path) -> str:
+    """``work_id`` of the files as they lie here, "" when unknown. A check
+    tests these files: when they are committed afterwards as they are, the
+    commit has this id and the result counts for it."""
+    tree = folder_tree(project)
     return work_id(project, tree) if tree else ""
+
+
+def rewritten(project: Path, before: str) -> list[str]:
+    """Work files that are no longer as they were at ``before``, a
+    ``folder_tree`` from when a run started: the run saw a mix of the two.
+    What git does not track counts as the run's own output."""
+    after = folder_tree(project)
+    if not before or not after or before == after:
+        return []
+    aside, new = aside_test(project), {f for code, f in br.changed(project) if code == "??"}
+    r = br.run(project, "diff-tree", "-r", "-z", "--name-only", "--no-renames", before, after)
+    return [f for f in r.stdout.split("\0") if f and f not in new and not aside(f)]
 
 
 def diff_detectors(project: Path, base: str | None = None) -> list[str]:
@@ -405,12 +441,15 @@ def run_gates(project: Path, only: str | None = None, gates: list[dict] | None =
             say(f"still running after {_mins(time.time() - began)}: {', '.join(still)}")
 
     results, worst = [], 0
+    if loud and any(g.get("command") for g in todo):
+        say("until they end, change nothing in this folder: other work belongs in a folder of its own")
     while todo:
         n = next((i for i, g in enumerate(todo) if not g.get("parallel")), len(todo)) or 1
         batch, todo = todo[:n], todo[n:]
+        tree = folder_tree(project)
         seen = {"commit": head_commit(project), "work": work_id(project), "dirty": tree_dirty(project)}
         if seen["dirty"]:
-            seen["files"] = folder_id(project)
+            seen["files"] = work_id(project, tree) if tree else ""
         if loud and any(g.get("command") for g in batch):
             last = max(_last_green(project, g) for g in batch)
             say(f"running {', '.join('gate ' + str(g.get('id')) for g in batch)}" + (f"; the last green run took {_mins(last)}" if last else ""))
@@ -421,19 +460,18 @@ def run_gates(project: Path, only: str | None = None, gates: list[dict] | None =
             _stop_with_us()
             with ThreadPoolExecutor(len(batch)) as pool:
                 done = list(pool.map(lambda g: _run_gate(project, g, seen, tick), batch))
-        moved = work_id(project) != seen["work"]
-        mixed = moved or (seen["dirty"] and folder_id(project) != seen["files"])
+        changed = rewritten(project, tree)
         for rec in done:
             still.pop(rec["gate"], None)
-            if mixed:  # it tested a mix of two versions, which proves neither
-                rec.update(dirty=True, files="")
+            if changed:  # it tested a mix of two versions, which proves neither
+                rec.update(dirty=True, files="", changed=changed[:8])
             worst = worst or rec["exit"] or 0
             results.append(rec)
             c.append_jsonl(gates_path(project), {k: v for k, v in rec.items() if not k.startswith("_")})
             if loud:
                 print_gate(rec)
-        if moved and loud:
-            say("new commits were made here while the gates ran, so this run proves neither version")
+        if changed and loud:
+            say(f"changed here while the gates ran: {_list(changed)}. So this run proves neither version")
         if worst and stop:
             if todo:
                 say("not run: " + ", ".join(str(g.get("id")) for g in todo))
@@ -511,6 +549,8 @@ def proof(project: Path, commit: str = "HEAD") -> tuple[list[tuple[dict, dict]],
             how = "was stopped by its time limit" if r.get("exit") == 124 else f"failed (exit {r.get('exit')})"
             why = f"{name} {how} on this code after {_mins(float(r.get('seconds') or 0))}, at {str(r.get('at'))[:16]}; log {r.get('log')}" \
                 + "".join("\n     " + l for l in r.get("shown") or [])
+        elif rows[-1].get("changed"):
+            why = f"{name} last ran while files changed under it ({_list(rows[-1]['changed'], 3)}), so it proved neither version"
         elif rows[-1].get("dirty"):
             why = f"{name} ran with uncommitted changes, and other files were committed afterwards"
         else:
@@ -702,24 +742,42 @@ def prove(project: Path, run: bool) -> bool:
     expected = sum(_last_green(project, g) for g in gates if not g.get("parallel")) + max(parallel, default=0)
     if expected > FOREGROUND:
         say(f"this takes about {_mins(expected)}, longer than a chat's command may run in the foreground (10 min): start it in the background")
-    worst, _ = run_gates(project, gates=gates, stop=True, loud=True)
+    return _passed(project, gates, f"a gate is red on {head_commit(project)[:7]}")
+
+
+def _passed(project: Path, gates: list[dict], red: str) -> bool:
+    """Run them: True when all are green on files that stayed the same. A
+    version that was committed meanwhile is for the next round to prove."""
+    worst, results = run_gates(project, gates=gates, stop=True, loud=True)
     if worst:
-        say(f"refusing to release: a gate is red on {head_commit(project)[:7]}. Nothing was pushed. Fix it, commit, then `{AGAIN}`")
-    return not worst
+        say(f"refusing to release: {red}. Nothing was pushed. Fix it, commit, then `{AGAIN}`")
+        return False
+    now = {f for _, f in br.changed(project)}
+    half = sorted({f for r in results for f in r.get("changed") or [] if f in now})
+    if half:
+        say(f"refusing to release: {_list(half)} changed while the gates ran and is not committed, so they did not test what would go out. Nothing was pushed. "
+            f"Commit the change or put the file back, then `{AGAIN}`. A file that a gate itself writes belongs in .gitignore, or its folder in "
+            "`paths.evidence` of .brain/project.json")
+    return not half
+
+
+def unproved(project: Path) -> str:
+    """The gates no release can run by itself: they must not pass for green."""
+    rows = [f"{g.get('id')} ({'needs a person' if g.get('kind') != 'command' else 'has no command'})" for g in effective_gates(project)
+            if g.get("kind") != "command" or not (g.get("command") or "").strip()]
+    return f"; not run: {', '.join(rows)}" if rows else ""
 
 
 def fast_check(project: Path) -> bool:
-    """After a clean merge of files nobody changed here, on code whose gates
-    are green: the project's fast check, or nothing when it has none."""
+    """The last resort when main keeps moving: after a clean merge of files
+    nobody changed here, on code whose gates are green, the project's fast
+    check, or nothing when it has none."""
     cmd = str((c.load_manifest(project).get("commands") or {}).get("check_fast") or "").strip()
     if not cmd:
-        say("the gates passed on this branch and the merged files are other ones: not repeated (the project has no fast check)")
+        say("main moved each time the gates ran. They passed on this branch and the merged files are other ones: this time they do not run again")
         return True
-    say("the gates passed on this branch and the merged files are other ones: only the fast check runs")
-    worst, _ = run_gates(project, gates=[{"id": "check_fast", "kind": "command", "command": cmd}], loud=True)
-    if worst:
-        say(f"refusing to release: the fast check is red after merging main. Nothing was pushed. Fix it, commit, then `{AGAIN}`")
-    return not worst
+    say("main moved each time the gates ran. They passed on this branch and the merged files are other ones: this time only the fast check runs")
+    return _passed(project, [{"id": "check_fast", "kind": "command", "command": cmd}], "the fast check is red after merging main")
 
 
 RACE = re.compile(r"non-fast-forward|fetch first|cannot lock ref|failed to update ref|stale info", re.I)
@@ -736,7 +794,7 @@ REFUSALS = [
 
 def push_main(project: Path, sha: str, branch: str) -> tuple[str, str]:
     """Push one commit to the release branch and read it back: ("done" |
-    "moved" | "refused" | "unsure", words)."""
+    "moved" | "refused" | "hook" | "unsure", words)."""
     r = br.run(project, "push", "origin", f"{sha}:refs/heads/{branch}", timeout=900)
     problem = br.fetch(project)
     tip = br.sha_of(project, f"origin/{branch}")
@@ -748,11 +806,31 @@ def push_main(project: Path, sha: str, branch: str) -> tuple[str, str]:
         return "moved", ""
     if r.returncode == 0:
         return "unsure", f"the push was accepted, but origin/{branch} is at {tip[:7] or 'nothing'}"
+    if _git_file(project, "hooks/pre-push").is_file() and "rejected]" not in r.stderr and "remote:" not in r.stderr and "failed to push some refs" in r.stderr:
+        lines = [l for l in (r.stdout + r.stderr).splitlines() if l.strip() and not l.startswith("error: failed to push")]
+        return "hook", "\n".join("  " + l[:200] for l in failing_lines("\n".join(lines)))
     lines = [l.strip() for l in r.stderr.splitlines() if l.strip() and not re.match(r"\s*(To |error: failed to push|hint:)", l)]
     return "refused", c.clip(" | ".join(lines) or r.stderr, 500)
 
 
 RELEASES = ".brain/log/releases.jsonl"  # every version main has held: what "go back" chooses from
+
+
+def _released(project: Path, ref: str) -> list[str]:
+    """The rows of the releases that are on the release branch."""
+    r = br.run(project, "show", f"{ref}:{RELEASES}")
+    return [l for l in r.stdout.splitlines() if l.strip()] if r.returncode == 0 else []
+
+
+def drop_unreleased(project: Path, ref: str) -> None:
+    """A release that was cut off before its push left its row here: take it
+    out, or "go back" could choose a version that nobody ever had."""
+    path = Path(project) / RELEASES
+    if path.is_file():
+        rows, known = path.read_text(encoding="utf-8").splitlines(), set(_released(project, ref))
+        kept = [l for l in rows if l in known]
+        if len(kept) != len(rows):
+            c.write_text(path, "".join(l + "\n" for l in kept))
 
 
 def record_release(project: Path, branch: str, tested: str) -> str:
@@ -794,7 +872,8 @@ def go_back(project: Path, branch: str, to: str = "") -> int:
     br.fetch(project)
     now = br.sha_of(project, f"origin/{branch}") or br.sha_of(project, branch) or head_commit(project)
     rows, seen = [], set()
-    for r in reversed(c.read_jsonl(Path(project) / RELEASES)):
+    there = _released(project, f"origin/{branch}") if br.sha_of(project, f"origin/{branch}") else c.read_text(Path(project) / RELEASES).splitlines()
+    for r in reversed(orient.parse_checks("\n".join(there))):
         sha = br.sha_of(project, str(r.get("commit") or "")) if r.get("commit") else ""
         tree = sha and work_id(project, sha)
         if sha and tree not in seen:
@@ -851,10 +930,11 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
     """Bring this branch to the release branch: (exit code, commit pushed).
 
     In this order: the tree is clean, what others released is merged, the
-    gates prove the result, one push. When the release branch moved in the
-    meantime it starts again, with only the fast check when the others
-    changed other files. ``kind``: project (gates and records), brain
-    (gates), plain (a repository the brain does not manage: neither)."""
+    gates prove the result, nothing in it looks like a key, one push. When
+    the release branch moved in the meantime it starts again: two parts that
+    are each green can break each other without sharing a file. ``kind``:
+    project (gates and records), brain (gates), plain (a repository the brain
+    does not manage: neither)."""
     remote = br.has_remote(project)
     if not br.sha_of(project, "HEAD"):
         say("refusing: this repository has no commit yet")
@@ -866,7 +946,7 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
     # A repository without the brain has no records: its STATUS.md is its owner's.
     is_record = record_test(project) if kind != "plain" else (lambda f: f.startswith(".brain/"))
     fine, rounds, races = "", 0, 0  # fine: the code that may go out, as work_id
-    how, looked = "gates green", False
+    how, looked = "", False
     while True:
         status = br.run(project, "status", "--porcelain")
         if status.returncode != 0:
@@ -878,6 +958,8 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
             return 1, ""
         problem = br.fetch(project)
         behind = not br.contains(project, "HEAD", br.sha_of(project, ref) or "HEAD")
+        if kind == "project" and not looked and not problem:
+            drop_unreleased(project, ref)
         if kind != "plain" and (behind or not looked):  # git merges only into a clean folder; the records of the gates wait for the release's own
             trouble = commit_records(project)[1]
             if trouble:
@@ -914,10 +996,12 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
                 say(f"not released: the code changed again each of the {ROUNDS} times it was checked, so other chats are releasing now. "
                     f"Nothing was pushed and all their work is merged here. Let them finish, then `{AGAIN}`")
                 return 1, ""
-            rounds, how = rounds + 1, "gates green"
-            light = fine and fine == work and not both and not any(f.startswith(".brain/") for f in theirs)
+            rounds += 1
+            light = rounds == ROUNDS and fine and fine == work and not both and not any(f.startswith(".brain/") for f in theirs)
             if not (fast_check(project) if light else prove(project, run)):
                 return 1, ""
+            how = ("gates green before the last merge of other files, which nothing but the fast check has tested" if light else "gates green") + \
+                ("" if kind == "brain" else unproved(project))
             if work_id(project) == now:
                 fine = now
             continue  # look at the release branch again: a gate takes time
@@ -927,6 +1011,13 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
             return 0, ""
         if dirty:
             say(f"note: changed while this ran and not in this release: {_list(dirty)}")
+        keyed = leaks.found(project, tip, tested) if remote else []
+        if keyed:
+            say(f"refusing to release: {_list(keyed)} would bring a live key along. Nothing was pushed. Take it out, commit, then `{AGAIN}`: the code reads a key from an "
+                "environment variable, and one that was written down counts as leaked, so he has to replace it where it comes from (NEEDS_YOU.md)"
+                + (". The commits named are only here yet: undo them with `git reset --soft <the commit before>` and commit again without the key" if any(" (commit " in k for k in keyed) else "")
+                + ". Only made up, for a test? Name the file in `release.harmless` of .brain/project.json")
+            return 1, ""
         books_only = how.startswith("only records")  # no version of its own: nobody goes back to it
         problem = "" if kind != "project" else commit_records(project)[1] if books_only else record_release(project, branch, tested)
         if problem:
@@ -949,6 +1040,12 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
             if races < ROUNDS:
                 continue
             say(f"not released: another chat pushed to {branch} first, {ROUNDS} times. Nothing is lost; run `{AGAIN}` again")
+            return 1, ""
+        if end == "hook":  # it is the project's own guard, so nothing goes around it
+            say(f"NOT released: this project's own check before every push refused. It said:\n{words}\nFix what it names, commit, then `{AGAIN}`")
+            note = br.snapshot(project)
+            if note:
+                say(note)
             return 1, ""
         say(f"NOT released: the push to {branch} was refused. The service said: {words}")
         fix = next((t for p, t in REFUSALS if re.search(p, words, re.I)), "")
@@ -1041,8 +1138,9 @@ def adopt_for_release(explicit: str | None = None) -> Path | None:
         return None  # only the owner's project beside the brain; any other repository is released as it is
     if tree_dirty(p):
         return p  # refused by the release itself, before anything is added
-    if not br.fetch(p) and br.out(p, "cat-file", "-t", "origin/main:.brain/project.json"):
-        problem = take_main(p, "origin/main", "main")[0]  # another chat adopted it already
+    main = br.main_branch(p)
+    if not br.fetch(p) and br.out(p, "cat-file", "-t", f"origin/{main}:.brain/project.json"):
+        problem = take_main(p, f"origin/{main}", main)[0]  # another chat adopted it already
         if problem:
             say(problem)
         return p
@@ -1091,7 +1189,7 @@ def cmd_release(args) -> int:
         if p is None or not (p / ".git").exists():
             say("which project? Pass `--project <folder>`")
             return 1
-        return go_back(p, (c.load_manifest(p).get("release") or {}).get("branch") or "main", args.back)
+        return go_back(p, (c.load_manifest(p).get("release") or {}).get("branch") or br.main_branch(p), args.back)
     if args.brain or found == brain:
         return _release(brain, "main", args, "brain")[0]
     if (found is None or not c.is_managed(found)) and not (args.check_live or args.live):
@@ -1105,7 +1203,7 @@ def cmd_release(args) -> int:
         if adopted is None:
             top = git(found if found is not None else Path.cwd(), "rev-parse", "--show-toplevel")
             if top and Path(top).resolve() != brain and not c.is_managed(Path(top)):
-                return _release(Path(top), "main", args, "plain")[0]
+                return _release(Path(top), br.main_branch(Path(top)), args, "plain")[0]
             beside = [p.name for p in c.sibling_dirs() if (p / ".git").exists()]
             if not beside or asked in c.NO_PROJECT:
                 return _release(brain, "main", args, "brain")[0]

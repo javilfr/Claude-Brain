@@ -299,7 +299,7 @@ def kit_files(project: Path) -> list[str]:
     return [f for f in (*KIT_FILES, *hosting_files(project)) if (Path(project) / f).exists()]
 
 
-NEW_GITIGNORE = "__pycache__/\n*.pyc\nnode_modules/\n.DS_Store\n.env\n"
+NEW_GITIGNORE = "__pycache__/\n*.pyc\nnode_modules/\n.DS_Store\n.env*\n!.env.example\n"
 
 
 def init(project: Path, title: str, family: str, manifest_overrides: dict | None = None, new: bool = False) -> list[str]:
@@ -313,7 +313,9 @@ def init(project: Path, title: str, family: str, manifest_overrides: dict | None
         _create(project / ".gitignore", NEW_GITIGNORE, made, project)
     b = project / ".brain"
     if not (b / "project.json").exists():
+        from . import branches as br
         m = default_manifest(title, family)
+        m["release"]["branch"] = br.main_branch(project)
         for k, v in (manifest_overrides or {}).items():
             if isinstance(v, dict) and isinstance(m.get(k), dict):
                 m[k].update(v)

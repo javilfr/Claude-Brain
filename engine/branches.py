@@ -164,6 +164,15 @@ def is_bookkeeping(path: str) -> bool:
 BRAIN_RECORDS = ("learning/inbox/", "learning/radar/")  # in the brain's own repository
 
 
+def main_branch(project: Path) -> str:
+    """Where finished work goes when no manifest says it: main when the
+    remote has one, else the branch the remote opens with, else main."""
+    if sha_of(project, "refs/remotes/origin/main"):
+        return "main"
+    name = out(project, "symbolic-ref", "--short", "-q", "refs/remotes/origin/HEAD").removeprefix("origin/")
+    return name if name and not name.startswith(("claude/", "brain/")) and sha_of(project, f"refs/remotes/origin/{name}") else "main"
+
+
 def is_brain(project: Path) -> bool:
     return (Path(project) / "bin" / "brain").is_file() and (Path(project) / "engine" / "branches.py").is_file()
 

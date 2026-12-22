@@ -160,22 +160,33 @@ class Order(World):
         self.gate_does(f"n=$(wc -l < {self.runs}); if [ $n -le {times} ]; then cd {o}; {lines} git add -A; "
                        "git commit -qm more; git push -q origin HEAD:main; fi")
 
-    def test_main_moved_during_the_gate_with_other_files_only_the_fast_check_runs_again(self):
+    def test_main_moved_during_the_gate_so_the_gate_runs_on_both_together(self):
         p, o = self.project(fast=True), self.clone()
         self.put(p, {"mine.txt": "y\n"})
         self.push_during_gate(o, ["theirs.txt"])
         code, out = self.release(p)
         self.assertReleased(p, code, out)
-        self.assertEqual(self.ran(), ["full", "fast"])
+        self.assertEqual(self.ran(), ["full", "full"])
         self.assertEqual(self.on_main("theirs.txt"), "x1")
 
-    def test_without_a_fast_check_nothing_runs_again(self):
-        p, o = self.project(), self.clone()
+    def test_two_parts_that_break_each_other_without_sharing_a_file_do_not_go_out(self):
+        p, o = self.project(fast=True), self.clone()
+        self.put(p, {"lib.txt": "f takes two\n"})
+        self.gate_does(f"if [ $(wc -l < {self.runs}) = 1 ]; then cd {o}; echo 'calls f with one' > caller.txt; git add -A; git commit -qm c; "
+                       "git push -q origin HEAD:main; else [ ! -f caller.txt ]; fi")
+        code, out = self.release(p)
+        self.assertEqual(code, 1, out)
+        self.assertIn("refusing to release: a gate is red", out)
+        self.assertEqual(sh(self.ws, "git", "--git-dir", self.remote, "ls-tree", "--name-only", "main", "lib.txt"), "")
+
+    def test_when_main_keeps_moving_the_last_round_is_short_and_says_so(self):
+        p, o = self.project(fast=True), self.clone()
         self.put(p, {"mine.txt": "y\n"})
-        self.push_during_gate(o, ["theirs.txt"])
+        self.push_during_gate(o, ["theirs.txt"], times=2)
         code, out = self.release(p)
         self.assertReleased(p, code, out)
-        self.assertEqual(self.ran(), ["full"])
+        self.assertEqual(self.ran(), ["full", "full", "fast"])
+        self.assertIn("gates green before the last merge of other files, which nothing but the fast check has tested", out)
 
     def test_main_moved_during_the_gate_in_a_file_changed_here_too_the_gate_runs_again(self):
         p, o = self.project(fast=True), self.clone()
@@ -216,7 +227,7 @@ class Order(World):
         hook.chmod(0o755)
         code, out = self.release(p)
         self.assertReleased(p, code, out)
-        self.assertEqual(self.ran(), ["full"])
+        self.assertEqual(self.ran(), ["full", "full"])
         self.assertEqual(len(self.on_main(".brain/log/releases.jsonl").splitlines()), 1)
         self.assertEqual(self.on_main("theirs.txt"), "x")
 
@@ -229,7 +240,7 @@ class Order(World):
         self.assertEqual(self.ran(), ["full", "full"])
         self.assertEqual([r["dirty"] for r in c.read_jsonl(gate.gates_path(p))], [True, False])
 
-    def test_two_chats_at_once_both_land_with_one_full_gate_each(self):
+    def test_two_chats_at_once_both_land_and_the_second_is_tested_with_the_first(self):
         a = self.project(fast=True)
         b = self.clone("two")
         self.put(a, {"mine.txt": "a\n"})
@@ -242,7 +253,7 @@ class Order(World):
         outs = [x.communicate(timeout=60)[0] for x in procs]
         self.assertEqual([x.returncode for x in procs], [0, 0], outs)
         self.assertEqual((self.on_main("mine.txt"), self.on_main("other.txt")), ("a", "b"))
-        self.assertEqual(sorted(self.ran()), ["fast", "full", "full"])
+        self.assertEqual(self.ran(), ["full"] * 3)
         self.assertEqual(len(self.on_main(".brain/log/releases.jsonl").splitlines()), 2)
 
 
@@ -270,10 +281,10 @@ class Gates(World):
         c.append_jsonl(p / ".brain" / "checks.jsonl", dict(row, cwd="."))
         self.assertTrue(gate.green_at_head(p)[0])
 
-    def check(self, p, *cmd):
+    def check(self, p, *cmd, id="smoke"):
         ap = argparse.ArgumentParser()
         orient.register(ap.add_subparsers())
-        args = ap.parse_args(["check", "smoke", "--project", str(p), "--", *cmd])
+        args = ap.parse_args(["check", id, "--project", str(p), "--", *cmd])
         here = os.getcwd()
         os.chdir(p)
         try:
@@ -312,16 +323,60 @@ class Gates(World):
         self.assertFalse(gate.green_at_head(p)[0])
         self.assertNotIn("brain-index-", " ".join(os.listdir(tempfile.gettempdir())))
 
-    def test_a_gate_run_before_the_commit_counts_too_but_not_with_installed_files_beside_it(self):
+    def test_a_gate_run_before_the_commit_counts_too_also_with_installed_files_beside_it(self):
         p = self.project()
         (p / "mine.txt").write_text("y\n")
         gate.run_gates(p)
         sh(p, "git", "add", "-A")
         sh(p, "git", "commit", "-qm", "work")
         self.assertTrue(gate.green_at_head(p)[0])
-        (p / "node_modules" / "x").mkdir(parents=True)
-        (p / "node_modules" / "x" / "i.js").write_text("1\n")
-        self.assertEqual(gate.folder_id(p), "")
+        (p / ".gitignore").write_text("")
+        sh(p, "git", "add", "-A")
+        sh(p, "git", "commit", "-qm", "ignores nothing")
+        for f in ("node_modules/x/i.js", ".env"):  # never committed, so they do not change which code this is
+            (p / f).parent.mkdir(parents=True, exist_ok=True)
+            (p / f).write_text("1\n")
+        self.assertEqual(gate.folder_id(p), gate.work_id(p))
+
+    def test_a_file_edited_while_the_gate_runs_stops_the_release(self):
+        p = self.project()
+        self.put(p, {"app.txt": "BROKEN\n"})
+        self.gate_does(f"echo GOOD > {p}/app.txt; echo report > {p}/report.txt; grep -q GOOD {p}/app.txt")  # as if another helper did it
+        code, out = self.release(p)
+        self.assertNotReleased(self.main(), code, out)
+        self.assertIn("refusing to release: app.txt changed while the gates ran and is not committed", out)
+        self.assertNotIn("report.txt", out.split("refusing")[1])   # what a gate leaves behind is not an edit
+        self.assertIn("until they end, change nothing in this folder", out)
+        sh(p, "git", "checkout", "-q", "--", "app.txt")
+        (p / "report.txt").unlink()
+        self.gate_does("")
+        self.assertIn("so it proved neither version", self.release(p, words=("--push",))[1])  # that green run does not count later either
+        # Files that the gate itself writes, declared as such, are no edit.
+        m = c.load_manifest(p)
+        m["paths"]["evidence"] = ["docs/evidence/", "shots"]
+        c.write_json(p / ".brain" / "project.json", m)
+        self.put(p, {"shots/a.txt": "1\n", "tsconfig.tsbuildinfo": "1\n"})
+        self.gate_does(f"date +%N > {p}/shots/a.txt; date +%N > {p}/tsconfig.tsbuildinfo")
+        code, out = self.release(p)
+        self.assertEqual((code, self.main()), (0, sh(p, "git", "rev-parse", "HEAD")), out)
+        before = len(self.ran())
+        sh(p, "git", "commit", "-qam", "new pictures")
+        self.assertReleased(p, *self.release(p))
+        self.assertEqual(len(self.ran()), before)   # evidence needs no gate
+
+    def test_a_check_during_which_files_were_committed_proves_nothing(self):
+        p = self.project()
+        self.put(p, {"app.txt": "BROKEN\n", ".brain/features.json": json.dumps([{"id": "F1", "check": "x", "passes": False}])})
+        self.gate_does(f"cd {p}; echo GOOD > app.txt; git commit -qam fix")
+        said = self.check(p, "sh", str(self.script), id="F1")
+        self.assertIn("app.txt changed while it ran, so it proves neither version", said)
+        self.assertFalse(json.loads((p / ".brain/features.json").read_text())[0]["passes"])
+        self.assertIn("proves nothing: run it again", orient.check_line(p, "", c.read_jsonl(p / orient.CHECKS)))
+        # Committing exactly the files under test meanwhile changes nothing about what was tested.
+        (p / "app.txt").write_text("BETTER\n")
+        self.gate_does(f"cd {p}; git commit -qam better")
+        self.assertIn("F1 passes = true", self.check(p, "sh", str(self.script), id="F1"))
+        self.assertTrue(gate.green_at_head(p)[0])
 
     def test_a_red_gate_shows_why_and_a_later_look_repeats_it(self):
         p = self.project()
@@ -431,6 +486,67 @@ class Remote(World):
         self.assertReleased(p, *self.release(p))
         self.assertEqual(self.ran(), ["full"])
 
+    def test_the_projects_own_check_before_a_push_is_named_and_the_work_kept(self):
+        p = self.project()
+        self.put(p, {"mine.txt": "y\n"})
+        main, hook = self.main(), p / ".git" / "hooks" / "pre-push"
+        hook.write_text("#!/bin/sh\necho 'types: 2 errors in src/a.ts'\nexit 1\n")
+        hook.chmod(0o755)
+        code, out = self.release(p)
+        self.assertNotReleased(main, code, out)
+        self.assertIn("this project's own check before every push refused. It said:\n  types: 2 errors in src/a.ts", out)
+        self.assertIn("pushed as a snapshot", out)
+        self.assertFalse((p / ".brain/log/releases.jsonl").read_text())
+
+    def test_a_live_key_does_not_go_out_whether_in_the_files_or_only_in_a_commit(self):
+        key = "sk_" + "live_" + "a1B2c3D4e5F6g7H8i9J0k1L2"
+        p = self.project()
+        self.put(p, {"pay.js": f"const k = '{key}'\n", ".env.local": "NEXT_PUBLIC_URL=https://example.org\nMAIL_PASSWORD=Kx81-ppq-20z\n",
+                     ".env.example": "MAIL_PASSWORD=your-password\n", "ok.js": "const pub = 'AIza" + "SyA1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q'\n"})
+        code, out = self.release(p)
+        self.assertNotReleased(self.main(), code, out)
+        self.assertIn("refusing to release: .env.local, pay.js would bring a live key along", out)
+        self.assertNotIn(key, out)
+        self.assertNotIn("Kx81", out)
+        sh(p, "git", "rm", "-q", ".env.local")
+        self.put(p, {"pay.js": "const k = process.env.PAY_KEY\n"})
+        code, out = self.release(p)
+        self.assertNotReleased(self.main(), code, out)
+        self.assertRegex(out, r"pay\.js \(commit [0-9a-f]+\) would bring")      # taken out, and still in an earlier commit of this push
+        self.assertIn("git reset --soft", out)
+        sh(p, "git", "push", "-q", "origin", "HEAD:refs/heads/claude/elsewhere")  # on the remote already: holding it back helps nobody
+        self.assertReleased(p, *self.release(p))
+
+    def test_a_made_up_key_can_be_declared(self):
+        p = self.project()
+        m = c.load_manifest(p)
+        m["release"]["harmless"] = ["tests/pay.test.js"]
+        c.write_json(p / ".brain" / "project.json", m)
+        self.put(p, {"tests/pay.test.js": "sk_" + "live_" + "a1B2c3D4e5F6g7H8i9J0k1L2\n"})
+        self.assertReleased(p, *self.release(p))
+
+    def test_a_release_cut_off_before_its_push_leaves_no_version_to_go_back_to(self):
+        p = self.project()
+        self.put(p, {"look.css": "calm\n"})
+        self.assertReleased(p, *self.release(p))
+        self.put(p, {"look.css": "broken\n"})
+        gate.record_release(p, "main", sh(p, "git", "rev-parse", "HEAD"))   # and here the machine went away
+        self.put(p, {"look.css": "neon\n"})
+        self.assertReleased(p, *self.release(p))
+        self.assertEqual(len(self.on_main(".brain/log/releases.jsonl").splitlines()), 2)
+        self.assertEqual(self.release(p, "--back", words=())[0], 0)
+        self.assertEqual((p / "look.css").read_text(), "calm\n")
+
+    def test_a_gate_that_needs_a_person_never_passes_for_green(self):
+        p = self.project()
+        m = c.load_manifest(p)
+        m["gates"] += [{"id": "look", "kind": "manual"}, {"id": "e2e", "kind": "command", "command": ""}]
+        c.write_json(p / ".brain" / "project.json", m)
+        self.put(p, {"mine.txt": "y\n"})
+        code, out = self.release(p)
+        self.assertReleased(p, code, out)
+        self.assertIn("(gates green; not run: look (needs a person), e2e (has no command))", out)
+
     def test_a_detached_head_is_released(self):
         p = self.project()
         sh(p, "git", "switch", "-q", "--detach")
@@ -529,6 +645,24 @@ class OtherRepositories(World):
         self.assertReleased(p, *self.release(p))
         (p / "STATUS.md").write_text("the owner's own file\n")
         self.assertIn("STATUS.md", self.release(p)[1])  # named, not committed for him
+
+    def test_where_there_is_no_main_the_branch_the_remote_opens_with_is_used(self):
+        p = self.plain()
+        sh(p, "git", "push", "-q", "origin", "main:master")
+        sh(self.remote, "git", "symbolic-ref", "HEAD", "refs/heads/master")
+        sh(p, "git", "push", "-q", "origin", ":main")
+        sh(p, "git", "fetch", "-q", "--prune")
+        self.put(p, {"b.txt": "x\n"})
+        sh(p, "git", "symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/claude/other")  # what a cloud clone may say
+        self.assertEqual(br.main_branch(p), "main")
+        sh(p, "git", "symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/master")
+        self.assertEqual(br.main_branch(p), "master")
+        code, out = self.release(p)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(sh(self.remote, "git", "show", "master:b.txt"), "x")
+        self.assertEqual(self.main(), "")                      # and no second one is made
+        contract.adopt(p)
+        self.assertEqual(c.load_manifest(p)["release"]["branch"], "master")
 
     def brain(self) -> Path:
         """A stand-in for the brain: its own commands and shards note each run."""
@@ -630,6 +764,7 @@ class GoingBack(World):
         self.assertEqual(self.release(p, "--back", "abc1234", words=())[0], 1)
         (p / ".brain/log/releases.jsonl").unlink()
         sh(p, "git", "commit", "-qam", "no records")
+        sh(p, "git", "push", "-q", "origin", "HEAD:main")
         code, out = self.release(p, "--back", words=())
         self.assertEqual(code, 1)
         self.assertIn("no earlier release is recorded", out)

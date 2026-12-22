@@ -3,6 +3,7 @@
 Every test works in a temporary directory; nothing touches the real brain's
 learned zone or any real project.
 """
+import argparse
 import io
 import json
 import os
@@ -327,6 +328,61 @@ class StateTests(Base):
         text = state.write_status(p)
         self.assertLessEqual(len(text.splitlines()), 40)
         self.assertIn("Working on: B", text)
+
+    def test_a_save_does_not_make_an_old_position_look_new(self):
+        p = self.project()
+        os.environ["BRAIN_NOW"] = "2026-12-04T12:00:00Z"
+        state.checkpoint(p, item="Build 22: last proof", nxt=["offer Build 22"])
+        os.environ["GIT_COMMITTER_DATE"] = os.environ["GIT_AUTHOR_DATE"] = "2026-12-04T11:59:00Z"
+        commit_all(p, "the note")
+        (p / "game.txt").write_text("24\n")
+        os.environ["GIT_COMMITTER_DATE"] = os.environ["GIT_AUTHOR_DATE"] = "2026-12-05T12:00:00Z"
+        commit_all(p, "Build 24 offered")
+        self.assertIn("item: Build 22", state.position_lines(p)[0])        # a day old: still the present, the commits below it
+        self.assertIn("Build 24 offered", state.position_lines(p)[-1])
+        os.environ["BRAIN_NOW"] = "2026-12-22T12:00:00Z"
+        out = io.StringIO()
+        with redirect_stdout(out):
+            state.cmd_checkpoint(argparse.Namespace(project=str(p), item=None, done=None, next=None, stage=None, tier=None, note=None,
+                                                    blockers=None, clear_notes=False, push=False))
+        self.assertIn("that position is from 4 Dec, 7:00 am and work came after it", out.getvalue())
+        st = state.read_state(p)
+        self.assertEqual((st["updated"], st["position"]), ("2026-12-22T12:00:00Z", "2026-12-04T12:00:00Z"))
+        lines = state.position_lines(p)
+        self.assertIn("since that note (18 days ago), 1 commit(s): Build 24 offered", lines[0])   # what happened comes first
+        self.assertIn("old note of 4 Dec, 7:00 am: item: Build 22", lines[1])
+        self.assertNotIn("next: ", "\n".join(lines), "an old plan is not the next step")
+        page = (p / "STATUS.md").read_text()
+        self.assertNotIn("Working on", page)
+        self.assertIn("That note, 4 Dec, 7:00 am: Build 22: last proof", page)
+        state.checkpoint(p, item="Build 24: waits for his word")
+        self.assertIn("Working on: Build 24", state.write_status(p))
+
+    def test_the_status_page_counts_what_passes_its_check(self):
+        p = self.project()
+        c.write_json(p / ".brain" / "features.json", {"features": [{"id": "F1", "description": "walks", "passes": True},
+                                                                  {"id": "F2", "description": "a goal for the month", "passes": False}]})
+        self.assertIn("- Requirements: 1 of 2 pass their check; open: a goal for the month", state.write_status(p))
+
+    def test_helpers_folders_are_saved_and_a_copy_of_the_brain_is_not(self):
+        p, remote = self.project(), self.ws / "r.git"
+        commit_all(p)
+        sh(self.ws, "git", "init", "-q", "--bare", str(remote))
+        sh(p, "git", "remote", "add", "origin", str(remote))
+        sh(p, "git", "push", "-q", "-u", "origin", "work")
+        sh(p, "git", "worktree", "add", "-q", "-b", "wt/one", str(p / ".claude" / "worktrees" / "one"))
+        (p / ".claude" / "worktrees" / "one" / "part.txt").write_text("a helper's work\n")
+        copy = git_repo(self.ws / "Claude-Brain-2")
+        (copy / "bin").mkdir()
+        (copy / "engine").mkdir()
+        (copy / "bin" / "brain").write_text("")
+        (copy / "engine" / "branches.py").write_text("")
+        sh(copy, "git", "remote", "add", "origin", str(remote))
+        notes = state.autosave(self.brain, "s-1")
+        self.assertEqual(len(notes), 1, notes)
+        self.assertIn("one: unsaved work pushed", notes[0])
+        refs = sh(self.ws, "git", "--git-dir", str(remote), "for-each-ref", "--format=%(refname:short)").stdout.split()
+        self.assertEqual(sorted(refs), ["brain/wip/s-1.one", "work"])
 
     def test_open_needs_ignores_resolved_items(self):
         p = self.project()

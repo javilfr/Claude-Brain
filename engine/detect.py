@@ -149,12 +149,15 @@ def early_compaction(project: Path) -> str:
         digits = str(value or "").replace(",", "").replace("_", "")
         if digits.isdigit() and 0 < int(digits) < LATEST_COMPACTION:
             return (f"note: {key} = {value} in this project's .claude/settings.json makes its auxiliary chats compact too early, and each time "
-                    "they read everything again (measured: 20 to 36% of their cost). Take the line out")
+                    "they read everything again (measured: 20 to 36% of their cost). Take the line out; if .brain/DECISIONS.md says he asked for it, "
+                    "tell him this cost in one sentence and write the new decision there")
     return ""
 
 
-def project_lines(proj: Path, mode: str, restoring: bool) -> list[tuple[int, str]]:
-    """The managed project's position, truest first."""
+def project_lines(proj: Path, mode: str, restoring: bool, elsewhere: bool = False) -> list[tuple[int, str]]:
+    """The managed project's position, truest first. ``elsewhere``: the main
+    chat's branch could not be merged, so the position is the one over there
+    and this checkout's own would send the chat back to finished work."""
     m, st = c.load_manifest(proj), st_mod.read_state(proj)
     out = [(1, f"project: {proj.name} · {m.get('project', {}).get('title', '')} · family {m.get('family')} · contract v{m.get('contract')} · "
                f"stage {st.get('stage') or m.get('stage')}")]
@@ -163,7 +166,7 @@ def project_lines(proj: Path, mode: str, restoring: bool) -> list[tuple[int, str
     if me in kids:
         return out + [(0, f"this is the auxiliary chat {kids[me]}: its job is .brain/chats/{kids[me]}.md and its branch is {me}. "
                           "The main chat merges and releases")]
-    out += [(1, l) for l in st_mod.position_lines(proj)]
+    out += [] if elsewhere else [(1, l) for l in st_mod.position_lines(proj)]
     warn = st_mod.lease_warning(st)
     if warn and not restoring:  # the restore already says it in its own words
         out.append((1, "WARNING: " + warn))
@@ -191,11 +194,12 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
     d = detect(root, named, project)
     mode, proj = d["mode"], Path(d["project"]) if d.get("project") else None
     managed = bool(proj and c.is_managed(proj))
-    lines: list[tuple[int, str]] = [(0, c.clip(r, 420)) for r in restored]
+    elsewhere = [r for r in restored if r.startswith("NOT restored: ") and "where that work stands" in r]
+    lines: list[tuple[int, str]] = [(0, c.clip(r, 1100 if r in elsewhere else 420)) for r in restored]
     if managed and c.manifest_problem(proj):
         lines.append((0, f"project: {proj.name} · PROBLEM: {c.manifest_problem(proj)}"))
     elif managed and mode in ("work", "choose", "migrate"):
-        lines += project_lines(proj, mode, bool(restored))
+        lines += project_lines(proj, mode, bool(restored), bool(elsewhere))
         if d.get("others"):
             lines.append((1, "also attached: " + ", ".join(d["others"]) + " (using the most recently active)"))
     elif proj:
