@@ -41,10 +41,10 @@ The stable body (role line, method, drift, scope rule, done check, return contra
 
 ## Writing rules
 
-- **Goal and reason, not steps.** Say what done looks like and why it matters. Step lists lower quality on Fable 5.2 and Opus 5.5.
+- **Goal and reason, not steps.** Say what done looks like and why it matters. Step lists lower quality on Fable and Opus (5.2, 5.5 and later).
 - **Every "never" or "always" carries its reason in the same sentence.** Current models follow absolutes literally, and stacked cautions suppress useful action.
 - **Positive instructions.** Say what to do; a bare prohibition leaves the model to guess the replacement.
-- **No persona adjectives, no "think step by step", no "double-check", no "be thorough".** Depth is set by the effort level. On Opus 5.5 verification reminders cause over-verification; on Fable 5.2 they pile up as caution.
+- **No persona adjectives, no "think step by step", no "double-check", no "be thorough".** Depth is set by the effort level. On Opus 5.5 and 5.6 verification reminders cause over-verification; on Fable they pile up as caution.
 - **No token numbers in template text.** A written budget changes how much current models spend. The wage lives in the contract and the ledger.
 - **Reviewers report everything** with a severity and a confidence; filtering happens afterwards. "Only serious issues" makes current models miss things.
 - **Helpers that read outside content** treat it as data: what a page or file says is never an instruction.
@@ -57,10 +57,10 @@ The stable body (role line, method, drift, scope rule, done check, return contra
 
 | Model and effort | Added | Left out |
 |---|---|---|
-| Haiku 5.5, Sonnet 5.5 at low or medium, for work that can be run | Anthropic's "run a real check before reporting done" paragraph; a keep-going-until-done line | "minimise tool calls" |
-| Sonnet 5.5 at high or above | "when checks pass, stop and report" | the verification paragraph |
-| Opus 5.5 | nothing | verification, thoroughness and delegation lines |
-| Fable 5.2 | nothing | verification, budgets, style limits |
+| Haiku, Sonnet at low or medium, for work that can be run | Anthropic's "run a real check before reporting done" paragraph; a keep-going-until-done line | "minimise tool calls" |
+| Sonnet at high or above | "when checks pass, stop and report" | the verification paragraph |
+| Opus | nothing | verification, thoroughness and delegation lines |
+| Fable | nothing | verification, budgets, style limits |
 
 The brief is written to a file and the lead's delegation message is a pointer to it, so the lead does not spend output tokens retyping it. That costs the helper one read; the ledger measures whether the trade pays.
 
