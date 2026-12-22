@@ -180,6 +180,16 @@ class RecordsTest(BrainRemote):
         self.assertIn("PUSH FAILED", said)
         self.assertIn("they stay in this checkout: learning/inbox/2026-11-10-me.jsonl", said)
 
+    def test_a_landed_file_that_grew_and_failed_to_land_is_shown_as_unsaved(self):
+        a = self.clone("a")
+        self.inbox(a, "me", note(LESSONS[0]))
+        state.push_brain_records(a)
+        self.assertEqual(git(a, "status", "--porcelain"), "")
+        self.inbox(a, "me", note(LESSONS[0]), note(LESSONS[1]))
+        git(a, "remote", "set-url", "origin", str(self.tmp / "gone.git"))
+        state.push_brain_records(a)
+        self.assertIn("learning/", git(a, "status", "--porcelain"))
+
     def test_a_record_with_a_key_never_leaves(self):
         a = self.clone("a")
         self.inbox(a, "me", {"kind": "outcome", "at": "2026-11-10T12:00:00Z", "why": "ghp_" + "a1B2" * 9})
@@ -230,6 +240,14 @@ class CollectTest(BrainRemote):
         code, out = self.fold(here)
         self.assertEqual((code, git(self.remote, "rev-parse", "main")), (0, tip), "a second run changes nothing")
         self.assertIn("nothing new", out)
+
+    def test_what_he_said_about_his_life_is_not_carried_to_main(self):
+        his = {"trust": "owner-stated", "evidence": ["owner:turn@2026-11-10T10:00:00Z#0123456789ab"]}
+        self.pushed("one", note(LESSONS[0]), note("Always list local places first in his job search", **his))
+        code, out = self.fold(self.clone("here"))
+        self.assertEqual(code, 0, out)
+        self.assertIn("1 note(s) with something personal", out)
+        self.assertNotIn("job search", git(self.remote, "log", "-p", "main"))
 
     def test_dry_run_writes_nothing(self):
         self.pushed("one", note(LESSONS[0]))

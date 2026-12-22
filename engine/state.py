@@ -532,16 +532,18 @@ def learned_zone_hand_edits(brain_root: Path | None = None) -> list[str]:
 def learned_zone_refusal(brain_root: Path | None = None) -> str:
     """One line when the learned zone holds hand edits, else "". Checkpoints
     never commit these files (only inbox records are landed); once the zone
-    is locked the line starts with REFUSED and the checkpoint exits 1."""
+    is locked, and always for his standing rules, the line starts with REFUSED
+    and the checkpoint exits 1."""
     try:
         names = learned_zone_hand_edits(brain_root)
     except Exception:
         return ""
     if not names:
         return ""
+    from . import rules
     from .guard import locked
     shown = ", ".join(names[:3]) + (f" (+{len(names) - 3})" if len(names) > 3 else "")
-    word = "REFUSED" if locked(brain_root) else "WARNING"
+    word = "REFUSED" if locked(brain_root) or {rules.PAGE, rules.FILE} & set(names) else "WARNING"
     return (f"{word}: hand edits to the brain's learned zone ({shown}) did not come through `brain learn` or `brain rule add`; "
             f"they are not landed. Undo with `git -C {Path(brain_root or c.BRAIN_ROOT)} checkout -- <file>` "
             "and record a lesson with `brain learn note`, a rule of his with `brain rule add`.")

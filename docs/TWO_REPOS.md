@@ -61,8 +61,11 @@ Every must-happen step also runs from a command the brain already tells Claude t
 | Hooks on or off | `brain boot` prints `hooks: on (…)` or `hooks: off (two-repository chat?) — fallbacks on: checkpoint pushes, close records` | same |
 | Unclosed earlier session recorded | `brain boot` (open-session marker, now also for a new project; repaired from the transcript or recorded as a gap) | BootFallbacks, `tests/test_ledger.py` |
 | Unsaved work pushed to `brain/wip/<session>` | `brain checkpoint` (with or without `--push`), for every changed project beside the brain | CheckpointFallbacks, `tests/test_wip.py` |
-| Learned zone guarded | `brain checkpoint` lists hand edits to the learned zone that `brain learn verify` cannot replay: a WARNING now, REFUSED (exit 1) once the zone is locked; checkpoints only ever commit inbox records | LearnedZoneBackstop |
-| Session recorded | `brain close` (unchanged) | `tests/test_ledger.py` |
+| Learned zone guarded | `brain checkpoint` lists hand edits to the learned zone that `brain learn verify` cannot replay: a WARNING now, REFUSED (exit 1) once the zone is locked, and always for his standing rules; checkpoints only ever land inbox records | LearnedZoneBackstop, `tests/test_rules.py` |
+| Session recorded | `brain close` | `tests/test_ledger.py` |
+| Records on the brain's `main` | `brain checkpoint`, `brain close` and `brain handover`, whatever branch the brain checkout is on: one commit with only this chat's inbox files, pushed without force and rebuilt when another chat was faster (`engine/land.py`). When `main` refuses it, they go to the chat's own branch, where `brain learn collect` finds them | `tests/test_land.py` |
+| Lessons folded in | `brain learn consolidate`, from any chat, with a project attached or not, several at once | `tests/test_land.py` |
+| His standing rules in force | `.claude/rules/owner.md`, which loads with the brain's `CLAUDE.md`; `brain rule add` writes it on `main` | `tests/test_rules.py` |
 
 ## Proof by real trials (5 Dec, `claude -p`, Sonnet, medium effort)
 

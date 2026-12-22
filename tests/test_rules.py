@@ -113,6 +113,8 @@ class PageTest(RuleCase):
         self.assertEqual(state.learned_zone_hand_edits(b), [rules.PAGE])
         self.assertTrue(state.learned_zone_refusal(b).startswith("REFUSED"))
         self.assertEqual(guard.zone_of(rules.PAGE), "learned")
+        c.write_json(b / "VERSION.json", {"learned_zone_locked": False})
+        self.assertFalse(learn.verify(b)[0], "his rules are guarded even while the zone is not locked")
         page.write_text(rules.page(c.read_jsonl(b / rules.FILE)))
         self.assertEqual(state.learned_zone_hand_edits(b), [])
 

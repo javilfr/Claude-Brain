@@ -57,14 +57,6 @@ CONTAINED = 0.8           # share of the shorter text's words found in the other
 CONTAIN_MIN_WORDS = 4     # containment is meaningless for very short texts
 MAX_EDIT_RATIO = 0.3      # EDIT_TEXT may change at most this share of an item
 MIN_EDIT_CHARS = 40       # and may not leave fewer characters than this
-def project_origin(project: Path | None) -> str:
-    """The origin a ``used`` record carries: the first 12 hex characters
-    of the sha256 of the managed project's manifest id (never the id or name
-    itself, I-05), or "brain" when no managed project is attached."""
-    if project is None:
-        return "brain"
-    pid = str((c.load_manifest(project).get("project") or {}).get("id") or "").strip()
-    return c.sha256_text(pid or Path(project).name)[:12]
 TRUST_NOTE = ("observed", "owner-stated", "external", "sourced")
 SET_FIELDS = ("class", "trust")   # what SET_FIELD may change, each with its own validation
 CLASS_TAG_RE = re.compile(r"^[a-z0-9][a-z0-9.-]{0,40}$")
@@ -120,6 +112,16 @@ PATH_RE = re.compile(r"(?:^|[\s(\"'`])(?:\.{1,2}|~)?/[\w.-]+|\b[\w.-]+/[\w.-]+/[
 
 # Tests inject a stand-in for engine.mlearn here; None means import it lazily.
 MLEARN = None
+
+
+def project_origin(project: Path | None) -> str:
+    """The origin a ``used`` record carries: the first 12 hex characters
+    of the sha256 of the managed project's manifest id (never the id or name
+    itself, I-05), or "brain" when no managed project is attached."""
+    if project is None:
+        return "brain"
+    pid = str((c.load_manifest(project).get("project") or {}).get("id") or "").strip()
+    return c.sha256_text(pid or Path(project).name)[:12]
 
 
 def plain_path_problem(rel) -> str:
@@ -1327,7 +1329,8 @@ def _session_rewrite_ok(rel: str, head: bytes, base: bytes, handled: set[str]) -
 
 def verify(brain_root: Path | None = None, base: str | None = None, strict: bool = False) -> tuple[bool, list[str]]:
     """Replay the deltas added since ``base`` on the base files and compare.
-    ``strict`` fails on a mismatch even while the zone is not locked."""
+    ``strict`` fails on a mismatch even while the zone is not locked; a
+    mismatch in his standing rules always fails, for every chat obeys them."""
     root = Path(brain_root or c.BRAIN_ROOT)
     if _git(root, "rev-parse", "--git-dir")[0] != 0:
         return False, ["learn verify: not a git repository"]
@@ -1370,7 +1373,7 @@ def verify(brain_root: Path | None = None, base: str | None = None, strict: bool
     if not problems:
         return True, [f"learn verify: {len(new)} delta(s) replayed on {base}; learned zone matches"]
     locked = bool((c.read_json(root / "VERSION.json", {}) or {}).get("learned_zone_locked"))
-    if locked or strict:
+    if locked or strict or any(p.startswith((rules.PAGE, STANDING)) for p in problems):
         return False, [f"learn verify: {len(problems)} learned-zone file(s) do not match the deltas"] + problems[:12]
     return True, ["learn verify: bootstrap period (learned zone not locked); mismatches are warnings only"] + \
         [f"warning: {p}" for p in problems[:12]]
@@ -1465,6 +1468,8 @@ def stranded(root: Path, base: str) -> tuple[list[dict], dict]:
             broken += 1
         elif kind in LEFT_OUT:
             left[kind] = left.get(kind, 0) + 1
+        elif kind == "note" and row.get("trust") == "owner-stated" and rules.private(str(row.get("text", ""))):
+            left["personal"] = left.get("personal", 0) + 1
         elif kind == "ledger" and line_id(line) != line:
             if ledger_weight(row) > cost.get(str(row["session"]), (0, "")):
                 cost[str(row["session"])] = ledger_weight(row)
@@ -1484,7 +1489,8 @@ def came_in(records: list[dict], seen: dict) -> str:
                                                    ("review", "review(s)"), ("hire", "helper contract(s)")) if count(k)]
     out = f"from branches nobody merged: {', '.join(parts)}" if parts else \
         f"nothing new on the {seen['branches']} unmerged branch(es) with records of their own"
-    skipped = [f"{seen['left'][k]:,} {w}" for k, w in (("lead", "radar lead(s)"), ("trial", "trial row(s)")) if seen["left"].get(k)]
+    skipped = [f"{seen['left'][k]:,} {w}" for k, w in (("lead", "radar lead(s)"), ("trial", "trial row(s)"),
+                                                                ("personal", "note(s) with something personal of his")) if seen["left"].get(k)]
     skipped += [f"{seen['broken']} unreadable line(s)"] if seen["broken"] else []
     return out + (f"; left there: {', '.join(skipped)}" if skipped else "")
 
@@ -1698,7 +1704,7 @@ def cmd_consolidate(args) -> int:
                 raise Refused(rejected[0])
             lines.append("nothing to consolidate: no pending records on main")
             return False
-        ok, log = apply_delta(delta, folder) if not getattr(args, "dry_run", False) else (True, [f"dry run: {len(delta['ops'])} op(s), nothing written"])
+        ok, log = apply_delta(delta, folder) if not getattr(args, "dry_run", False) else (True, [])
         if not ok:
             raise Refused("; ".join(log[:3]))
         n: dict[str, int] = {}
@@ -1706,7 +1712,7 @@ def cmd_consolidate(args) -> int:
             n[op["op"]] = n.get(op["op"], 0) + 1
         known = sum(KNOWN in r for r in rejected)
         refused = [r for r in rejected if KNOWN not in r]
-        lines.append(f"{log[0].split(':')[0]}: {n.get('ADD', 0)} lesson(s) and fact(s) added, {n.get('SUPERSEDE', 0)} replaced, "
+        lines.append(f"{'dry run' if getattr(args, 'dry_run', False) else delta['id']}: {n.get('ADD', 0)} lesson(s) and fact(s) added, {n.get('SUPERSEDE', 0)} replaced, "
                      f"{known} known already, {len(refused)} not taken; {n.get('APPEND_STAT', 0)} session cost row(s); {n.get('MARK_INBOX', 0)} inbox file(s) done")
         lines.extend(f"new: {c.clip(op['item']['text'], 150)}" for op in delta["ops"] if op["op"] == "ADD" and n["ADD"] <= 6)
         lines.extend(f"not taken: {r}" for r in refused[:4])

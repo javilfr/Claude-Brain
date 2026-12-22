@@ -167,15 +167,17 @@ def _record_changes(root: Path, base: str, mine: dict[str, str]) -> dict[str, st
     return out
 
 
-def _hide(root: Path, names: list[str]) -> None:
+def _hide(root: Path, landed: list[str], pending: list[str] = ()) -> None:
     """Records that are on ``main`` are nobody's unsaved work: keep them out
-    of this checkout's ``git status`` (they stay on disk, for the next close)."""
+    of this checkout's ``git status`` (they stay on disk, for the next close).
+    Those that did not land are shown again."""
     path = Path(br.out(root, "rev-parse", "--git-path", "info/exclude"))
     path = path if path.is_absolute() else root / path
-    old = c.read_text(path)
-    new = [f"/{n}" for n in names if f"/{n}" not in old.splitlines()]
-    if new:
-        c.write_text(path, (old.rstrip("\n") + "\n" if old.strip() else "") + "\n".join(new) + "\n")
+    old = c.read_text(path).splitlines()
+    new = [x for x in old if x not in {f"/{n}" for n in pending}]
+    new += [f"/{n}" for n in landed if f"/{n}" not in new]
+    if new != old:
+        c.write_text(path, "\n".join(new) + "\n")
 
 
 def _keep_on_branch(root: Path, names: list[str]) -> str:
@@ -213,6 +215,8 @@ def records(root: Path) -> str:
             how, why = "refused", str(e)
         if how == "landed":
             note = f"brain records on main ({len(mine)} file{'s' if len(mine) > 1 else ''})"
+        elif how != "same":
+            _hide(root, [], list(mine))
     left = []
     if how in ("landed", "same"):
         tracked = set(br._names(br.out(root, "ls-files", "-z", "--", INBOX)))

@@ -16,8 +16,8 @@ Why this shape:
   SQLite lacks FTS5, a pure-Python port of the same tokenizer and formula
   gives the same scores (tests compare them on the labelled set).
 - Each hit is scored by relevance x confidence x recency x importance x the
-  multiplier ``mlearn.item_score``; owner-stated items always get the top multiplier, so learning never
-  ranks a lesson above what the owner said (I-08).
+  multiplier ``mlearn.item_score``; owner-stated items always get the top
+  multiplier, so learning never ranks a lesson above what the owner said (I-08).
 - The pack is chosen by greedy maximisation of a monotone submodular coverage
   objective, gain per token, under the token budget, so a near-duplicate of a
   packed item buys almost nothing. Matching owner standing instructions are
@@ -485,8 +485,7 @@ def recall(query: str, family: str | None = None, k: int = DEFAULT_K, budget_tok
 
 def _log(project: Path, query: str, result: list[dict]) -> None:
     """The injection log: which items were shown for which query (as a hash).
-    Only in a
-    managed project's .brain/log, never inside the brain."""
+    Only in a managed project's .brain/log, never inside the brain."""
     if not c.is_managed(project):
         return
     log = project.resolve() / ".brain" / "log" / "recall.jsonl"
