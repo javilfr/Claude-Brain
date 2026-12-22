@@ -371,11 +371,13 @@ def session_id() -> str:
 
 
 def transcript_paths(sid: str | None = None, home: Path | None = None) -> tuple[Path | None, list[Path]]:
-    """(main transcript, sub-agent transcripts) for a session, if on disk.
+    """(main transcript, helper transcripts) for a session, if on disk.
 
     Claude Code stores them under ~/.claude/projects/<cwd-slug>/<session>.jsonl
-    and <session>/subagents/agent-*.jsonl. ``BRAIN_TRANSCRIPT`` overrides the
-    main path (used by tests and by hooks that receive ``transcript_path``).
+    and <session>/subagents/agent-*.jsonl; agents of a workflow are deeper, in
+    subagents/workflows/<run>/, beside a journal that holds no usage.
+    ``BRAIN_TRANSCRIPT`` overrides the main path (used by tests and by hooks
+    that receive ``transcript_path``).
     """
     sid = sid or session_id()
     override = os.environ.get("BRAIN_TRANSCRIPT")
@@ -388,8 +390,22 @@ def transcript_paths(sid: str | None = None, home: Path | None = None) -> tuple[
     if main is not None:
         subdir = main.parent / main.stem / "subagents"
         if subdir.is_dir():
-            subs = sorted(subdir.glob("*.jsonl"))
+            subs = sorted(subdir.rglob("agent-*.jsonl"))
     return main, subs
+
+
+# ---------------------------------------------------------------- models
+def role(name: str, brain_root: Path | None = None) -> dict:
+    """{"model": full id, "effort": level} of a role in memory/models.json, the
+    one table that decides what a chat or a helper runs on. An unknown role is
+    an error: a silent default would start work on a model nobody chose."""
+    path = Path(brain_root or BRAIN_ROOT) / "memory" / "models.json"
+    cfg = read_json(path, {}) or {}
+    roles = cfg.get("roles") or {}
+    r = roles.get(name)
+    if not isinstance(r, dict) or not r.get("model") or not r.get("effort"):
+        raise ValueError(f"unknown role '{name}' ({path.name} has: {', '.join(roles) or 'no roles'})")
+    return {"model": (cfg.get("default") or {}).get(r["model"], r["model"]), "effort": r["effort"]}
 
 
 # ---------------------------------------------------------------- cli

@@ -13,7 +13,7 @@
     "round_digits": 6
   },
   "bandit": {
-    "_help": "Hierarchical discounted Beta-Bernoulli Thompson sampling (round2/03 sections 2.1-2.3). K_G and K_F are the capped pseudo-counts pulling class toward family toward global; gamma is the discount per update of an arm cell; n_cap bounds the discounted count; model_change_n is the effective count kept when an arm's model id changes; drift_gamma is the one-off extra discount a drift alarm applies to its class. min_outcomes and min_arms gate acting; near_best is delta; propensity_draws is the Monte-Carlo size.",
+    "_help": "Hierarchical discounted Beta-Bernoulli Thompson sampling (round2/03 sections 2.1-2.3). K_G and K_F are the capped pseudo-counts pulling class toward family toward global; gamma is the discount per update of an arm cell; n_cap bounds the discounted count; model_change_n is the effective count kept when an arm's model id changes; drift_gamma is the one-off extra discount a drift alarm applies to its class. min_outcomes and min_arms gate acting; near_best is delta; propensity_draws is the Monte-Carlo size. An arm names a family; memory/models.json says which full id that is today (default) and its price. effort_cost is the price of a finished task against medium, from the published FrontierCode 2.0 costs of the current large model (about $1.35 medium, $1.83 high, $3.12 xhigh, $12.68 max; low was not published and is an estimate).",
     "K_G": 4.0,
     "K_F": 6.0,
     "gamma": 0.97,
@@ -26,13 +26,13 @@
     "propensity_draws": 200,
     "cost_decay": 0.9,
     "score_rework_pass": 0.5,
-    "arms": [["haiku", "low"], ["sonnet", "low"], ["sonnet", "medium"], ["opus", "low"], ["opus", "medium"], ["opus", "high"], ["fable", "medium"], ["fable", "high"]],
-    "effort_cost": {"low": 0.6, "medium": 1.0, "high": 1.6, "max": 2.4},
+    "arms": [["sonnet", "medium"], ["opus", "medium"], ["opus", "high"], ["opus", "xhigh"]],
+    "effort_cost": {"low": 0.6, "medium": 1.0, "high": 1.4, "xhigh": 2.3, "max": 9.4},
     "token_mix": {"in": 0.95, "out": 0.05},
     "prior_tokens": 200000
   },
   "explore": {
-    "_help": "Safe exploration, invariant I-10. Cheaper arms are eligible only with a verifying check, risk in safe_risks and tier <= max_tier. At most max_rate of eligible tasks in the window explore, and wasted spend (failed explorations) stays under max_waste of window spend. exploit_margin and exploit_n decide when a cheaper arm counts as exploitation rather than exploration (10th-percentile pass rate within the margin of the baseline mean, with enough family evidence). The margin is 0.10, the owner tolerance of round2/03 section 2.6, not the 0.05 of section 2.4: with n_cap 40 the 10th percentile sits about 0.06 below the mean, so 0.05 made exploitation a coin flip even for an equally good arm (measured in tests/test_mlearn.py). Cold start: until min_arms arms have min_outcomes each, an eligible task may try an arm at most cold_max_steps (model ranks plus effort ranks) below its default, on a prior borrowed from the default's own pass rate, kept for at most a cold_rate share of draws so a delay before consolidation cannot raise the rate; the logged propensity includes that gate. Safety (always): risks in high_risks run on the first of high_risk_models when the role default is cheaper, and roles in never_low_roles or classes containing a never_low_class_words word never get low effort.",
+    "_help": "Safe exploration, invariant I-10. Cheaper arms are eligible only with a verifying check, risk in safe_risks and tier <= max_tier. At most max_rate of eligible tasks in the window explore, and wasted spend (failed explorations) stays under max_waste of window spend. exploit_margin and exploit_n decide when a cheaper arm counts as exploitation rather than exploration (10th-percentile pass rate within the margin of the baseline mean, with enough family evidence). The margin is 0.10, the owner tolerance of round2/03 section 2.6, not the 0.05 of section 2.4: with n_cap 40 the 10th percentile sits about 0.06 below the mean, so 0.05 made exploitation a coin flip even for an equally good arm (measured in tests/test_mlearn.py). Cold start: until min_arms arms have min_outcomes each, an eligible task may try an arm at most cold_max_steps (model ranks plus effort ranks) below its default, on a prior borrowed from the default's own pass rate, kept for at most a cold_rate share of draws so a delay before consolidation cannot raise the rate; the logged propensity includes that gate. Safety (always): a role marked fixed in memory/models.json never leaves its default; no arm runs below the effort of its role; risks in high_risks run on the first of high_risk_models when the role default is cheaper, and roles in never_low_roles or classes containing a never_low_class_words word never get low effort.",
     "safe_risks": ["trivial", "standard"],
     "max_tier": 2,
     "max_rate": 0.25,
@@ -45,7 +45,7 @@
     "cold_max_steps": 1,
     "cold_rate": 0.25,
     "high_risks": ["high", "one-way-door"],
-    "high_risk_models": ["opus", "fable"],
+    "high_risk_models": ["opus"],
     "never_low_roles": ["reviewer", "redteam"],
     "never_low_class_words": ["security", "review", "audit"]
   },

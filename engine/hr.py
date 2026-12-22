@@ -63,7 +63,7 @@ DEFAULT_CFG = {
     "novelty_min_trials": 3,
     "probation": {"min_trials": 5, "lcb_below": 0.35},
     "overrun_flag": 1.5,
-    "hire": {"min_material_tokens": 15000, "startup_tokens": 6000, "max_helpers": 4},
+    "hire": {"min_material_tokens": 15000, "startup_tokens": 6000},
 }
 
 # Patterns a template or brief must not contain (hr/GUIDELINES.md, "Writing rules").
@@ -458,11 +458,9 @@ def select(task: str, rack: list[dict], state: dict | None = None, hc: dict | No
 
 
 # ---------------------------------------------------------------- wage
-def out_price(model_alias: str, models_cfg: dict) -> float:
-    for mid, m in (models_cfg.get("models") or {}).items():
-        if m.get("alias") == model_alias or mid == model_alias:
-            return float(m.get("out", 20.0))
-    return float((models_cfg.get("fallback_price") or {}).get("out", 20.0))
+def out_price(model: str, models_cfg: dict) -> float:
+    from . import ledger
+    return float(ledger.rates_for(model, models_cfg).get("out", 20.0))
 
 
 def _quantile(xs: list[float], q: float) -> float:
@@ -679,8 +677,9 @@ def hire(task: str, brain_root: Path | None = None, project: Path | None = None,
     # The riskier of what the lead said and what this kind of work usually is.
     if t and t.get("risk") in RISKS and RISKS.index(t["risk"]) > RISKS.index(risk):
         risk = t["risk"]
-    default = (models_cfg.get("roles") or {}).get(role) or {"model": "sonnet", "effort": "medium"}
-    arm = {"model": default["model"], "effort": default["effort"], "explored": False, "propensity": 1.0, "basis": "role default"}
+    from . import ledger
+    default = c.role(role, root)
+    arm = {"model": ledger._alias(default["model"], models_cfg), "effort": default["effort"], "explored": False, "propensity": 1.0, "basis": "role default"}
     if mlearn is not None:
         try:
             arm = mlearn.suggest_arm(state, ml_cfg, task_class, family, role, risk, tier, bool(check), random.Random(seed))
@@ -755,7 +754,7 @@ def find_helper_usage(contract: dict, sub_paths: list[Path], models_cfg: dict) -
             cost += ledger.price(m["model"], m["usage"], models_cfg)
             out_tokens += m["usage"].get("out", 0)
             model = m["model"]
-        price_out = ledger.rates_for(model, models_cfg).get("out", 20.0) if model else 20.0
+        price_out = out_price(model, models_cfg)
         times = sorted(t for t in (ledger._parse_ts(s) for s in data["stamps"]) if t)
         minutes = round((times[-1] - times[0]).total_seconds() / 60, 1) if len(times) > 1 else None
         return {"minutes": minutes, "cost": round(cost, 4), "out_tokens": out_tokens, "actual_tokens": int(cost / price_out * 1e6), "model": model, "turns": len(data["messages"])}
@@ -885,11 +884,6 @@ def cmd_hire(args) -> int:
     if not go and not args.force:
         print(f"do not hire: {reason}")
         return 0
-    # The cap counts this session's own open contracts, with or without a
-    # project; another session's leftovers never block a hire.
-    if not args.dry_run and len(open_contracts(project, mine_only=True)) >= hc["hire"]["max_helpers"] and not args.force:
-        print(f"do not hire yet: {hc['hire']['max_helpers']} contracts of this session are open; settle one first (brain hr settle), or drop one (brain hr settle <id> --abandon)")
-        return 1
     # CB-203, pre-registered, n=8: briefs with the automatically chosen
     # template passed 6 of 8 against 8 of 8 for plain briefs and used 80% more
     # tokens (verdict: revert). So a plain brief is the default; the closest
@@ -1084,7 +1078,7 @@ def cmd_staff(args) -> int:
             tpl = suggested if hc.get("auto_template") else None  # plain by default (CB-203)
         fam = t.get("family") or "software"
         agent = (tpl or {}).get("base_agent") or ("builder" if fam == "software" or t.get("accept") else "researcher")
-        model = ((models_cfg.get("roles") or {}).get(ROLE_OF[agent]) or {}).get("model", "sonnet")
+        model = c.role(ROLE_OF[agent])["model"]
         pay = wage(t.get("size") or (tpl or {}).get("size") or "M", model, (tpl or {}).get("id"), state, hc, models_cfg)
         par = t["parallel"] if isinstance(t.get("parallel"), bool) else str(t.get("id")) in side_by_side
         go, _why = hire_or_not(t.get("material_tokens"), bool(t.get("accept")), par, hc)

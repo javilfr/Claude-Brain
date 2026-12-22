@@ -15,7 +15,7 @@ from unittest import mock
 from engine import mlearn, route
 
 EVAL = Path(__file__).resolve().parents[1] / "evals" / "routing.jsonl"
-CFG = {"roles": {"lead": {"model": "opus", "effort": "medium"}, "builder": {"model": "sonnet", "effort": "medium"}},
+CFG = {"roles": {"builder": {"model": "opus", "effort": "medium"}},
        "models": {"claude-sonnet-5-5": {"alias": "sonnet", "in": 2.0, "out": 10.0},
                   "claude-opus-5-5": {"alias": "opus", "in": 4.0, "out": 20.0}}}
 
@@ -135,7 +135,7 @@ class Suggest(unittest.TestCase):
         c_ = ml_cfg()
         c_["explore"]["cold_start"] = False  # the cold start is tested in tests/test_mlearn.py
         state = mlearn.fold(mlearn.empty_state(), outcomes("sonnet", 9) + outcomes("opus", 3), c_)
-        got = route.suggest("software.feature", "lead", "software", "standard", 1, True, state, c_, seed=1)
+        got = route.suggest("software.feature", "builder", "software", "standard", 1, True, state, c_, seed=1)
         self.assertEqual((got["model"], got["effort"], got["explored"]), ("opus", "medium", False))
         self.assertIn("role default", got["basis"])
         self.assertIn("12 pooled", got["basis"])
@@ -144,14 +144,14 @@ class Suggest(unittest.TestCase):
         c_ = ml_cfg()
         state = mlearn.fold(mlearn.empty_state(), outcomes("sonnet", 30) + outcomes("opus", 30, False, 100), c_)
         for seed in range(20):
-            got = route.suggest("software.feature", "lead", "software", "standard", 1, False, state, c_, seed=seed)
+            got = route.suggest("software.feature", "builder", "software", "standard", 1, False, state, c_, seed=seed)
             self.assertEqual(got["model"], "opus")
         self.assertIn("no verifying check", got["basis"])
 
     def test_learns_once_two_arms_have_outcomes(self):
         c_ = ml_cfg()
         state = mlearn.fold(mlearn.empty_state(), outcomes("sonnet", 30) + outcomes("opus", 30, False, 100), c_)
-        picks = [route.suggest("software.feature", "lead", "software", "standard", 1, True, state, c_, seed=k)
+        picks = [route.suggest("software.feature", "builder", "software", "standard", 1, True, state, c_, seed=k)
                  for k in range(40)]
         self.assertGreater(sum(p["model"] == "sonnet" for p in picks), 30)
         self.assertIn("Thompson on 60 outcomes over 2 arms", picks[0]["basis"])
@@ -159,8 +159,8 @@ class Suggest(unittest.TestCase):
     def test_reproducible_with_seed(self):
         c_ = ml_cfg()
         state = mlearn.fold(mlearn.empty_state(), outcomes("sonnet", 10) + outcomes("opus", 10, start=50), c_)
-        a = route.suggest("software.feature", "lead", "software", "standard", 1, True, state, c_, seed=42)
-        self.assertEqual(a, route.suggest("software.feature", "lead", "software", "standard", 1, True, state, c_, seed=42))
+        a = route.suggest("software.feature", "builder", "software", "standard", 1, True, state, c_, seed=42)
+        self.assertEqual(a, route.suggest("software.feature", "builder", "software", "standard", 1, True, state, c_, seed=42))
 
     def test_cli_two_lines_with_basis_and_exploration(self):
         parser = argparse.ArgumentParser()
@@ -239,7 +239,7 @@ if __name__ == "__main__":
 
 class RouteItemCommand(unittest.TestCase):
     """BR1 item 4: `brain route --item` sizes a bounded builder item, names the
-    draw and prints the outcome line the lead records on acceptance."""
+    draw and prints the outcome line the main chat records on acceptance."""
 
     def run_route(self, *extra):
         import argparse, io
@@ -253,10 +253,10 @@ class RouteItemCommand(unittest.TestCase):
             self.assertEqual(route.cmd_route(ns), 0)
         return json.loads(buf.getvalue())
 
-    def test_item_is_size_two_at_most_on_the_lead_role(self):
+    def test_an_item_is_size_two_at_most_and_runs_as_the_owner_decided(self):
         got = self.run_route()
         self.assertLessEqual(got["tier"], 2)
-        self.assertEqual(got["role"], "lead")
+        self.assertEqual((got["role"], got["model"], got["effort"], got["explored"]), ("auxiliary", "opus", "high", False))
         self.assertIn("propensity", got)
         got = self.run_route(("request", "Is this fine?"))
         self.assertNotEqual(got["task_class"], "answer")

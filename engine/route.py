@@ -573,7 +573,7 @@ def classify(request: str, manifest: dict | None = None) -> dict:
 
 
 # ---------------------------------------------------------------- suggest
-def suggest(task_class: str, role: str = "lead", family: str = "software", risk: str | None = "standard",
+def suggest(task_class: str, role: str = "auxiliary", family: str = "software", risk: str | None = "standard",
             tier: int | None = 1, has_check: bool = False, state: dict | None = None, cfg: dict | None = None,
             seed: int | None = None) -> dict:
     """{model, effort, explored, propensity, basis} for a role on a task.
@@ -661,12 +661,6 @@ def assign(tasks: list[dict] | None, budget: int | None) -> dict:
 
 
 # ---------------------------------------------------------------- cli
-def lead_role(result: dict) -> str:
-    """Deep lead for programmes and for a new project's architecture; the
-    ordinary lead otherwise."""
-    return "deep-lead" if result["tier"] == 3 else "lead"
-
-
 def cmd_route(args) -> int:
     proj = c.resolve_project(args.project)
     manifest = c.load_manifest(proj) if proj and c.is_managed(proj) else {}
@@ -675,11 +669,16 @@ def cmd_route(args) -> int:
         res["task_class"] = args.cls
     if args.item:
         # One bounded item of a larger plan, run by its own builder session:
-        # never more than size 2, and the session runs as a lead of its own.
+        # never more than size 2.
         res["tier"] = min(max(res["tier"], 1), 2)
         if res["task_class"] == "answer" and not args.cls:
             res["task_class"] = DEFAULT_CLASS.get(res["family"], "software.feature")
-    role = args.role or ("lead" if args.item else lead_role(res))
+    role = args.role or ("auxiliary" if args.item else "main")
+    try:
+        c.role(role)
+    except ValueError as e:
+        print(str(e))
+        return 2
     sug = suggest(res["task_class"], role, res["family"], args.risk, res["tier"], args.check, seed=args.seed)
     res.update(role=role, **sug)
     if args.json:
@@ -696,14 +695,14 @@ def cmd_route(args) -> int:
 
 
 def register(sub) -> None:
-    p = sub.add_parser("route", help="size a request and suggest the lead model and effort")
+    p = sub.add_parser("route", help="size a request and name the model and effort for it")
     p.add_argument("request")
     p.add_argument("--seed", type=int, help="seed for the Thompson draw (reproducible)")
     p.add_argument("--risk", choices=("trivial", "standard", "high", "one-way-door"), default="standard",
                    help="high (release, security, migration, data deletion) never tries a cheaper model")
     p.add_argument("--check", action="store_true", help="the task has a verifying check (needed to try a cheaper model)")
-    p.add_argument("--item", action="store_true", help="one bounded item for a builder session: size at most 2, role lead")
-    p.add_argument("--role", help="role whose default is the baseline (lead, builder, reviewer, ...)")
+    p.add_argument("--item", action="store_true", help="one bounded item for an auxiliary chat: size at most 2, role auxiliary")
+    p.add_argument("--role", help="role whose default is the baseline (main, auxiliary, builder, reviewer, ...)")
     p.add_argument("--class", dest="cls", help="task class, when the request's words do not say it (e.g. software.bugfix)")
     p.add_argument("--json", action="store_true")
     c.add_project_arg(p)

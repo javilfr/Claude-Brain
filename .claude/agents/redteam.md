@@ -2,8 +2,8 @@
 name: redteam
 description: The most expensive helper: use once, at a one-way step (deleting or migrating data, hard-to-undo architecture, spending money, publishing). Names failure modes and the evidence that would change the decision.
 tools: Read, Grep, Glob, Write
-model: fable
-effort: high
+model: opus
+effort: xhigh
 omitClaudeMd: true
 ---
 

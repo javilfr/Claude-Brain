@@ -107,16 +107,16 @@ def _ensure(state: dict) -> dict:
 
 # ---------------------------------------------------------------- arms and prices
 def _alias(model: str, cfg: dict) -> str:
-    """Short model name ('sonnet') from an id or alias; an unknown future id
-    like 'claude-sonnet-5-6' maps by its family word, so a version change keeps
-    the arm and triggers the model-change shrink instead of a new arm."""
+    """The family a model belongs to ('sonnet'), from an id, a dated or suffixed
+    id, or the family name itself. An id not in the table still maps by its
+    family word, so a version change keeps the arm and triggers the
+    model-change shrink instead of opening a second row for the same family."""
     m = str(model or "").strip().lower()
     table = cfg.get("models", {}).get("models", {})
     if m in table:
         return str(table[m].get("alias") or m)
-    if any(v.get("alias") == m for v in table.values()):
-        return m
-    hit = re.match(r"claude-([a-z]+)-", m)
+    m = m.split("[")[0]  # "[1m]" and the like say how it runs, not what it is
+    hit = re.search(r"claude-(?:\d+-)*([a-z]+)", m)
     return hit.group(1) if hit else m
 
 
@@ -131,18 +131,22 @@ def _split(arm: str) -> tuple[str, str]:
 
 def baseline(cfg: dict, role: str) -> tuple[str, str]:
     """The role default from memory/models.json: the safe arm, always allowed."""
-    roles = cfg.get("models", {}).get("roles", {})
-    d = roles.get(role) or roles.get("lead") or {"model": "opus", "effort": "medium"}
+    d = _role(cfg, role)
     return _alias(d["model"], cfg), str(d["effort"])
+
+
+def _role(cfg: dict, role: str) -> dict:
+    roles = cfg.get("models", {}).get("roles", {})
+    if role not in roles:
+        raise ValueError(f"unknown role '{role}' (memory/models.json has: {', '.join(roles) or 'no roles'})")
+    return roles[role]
 
 
 def _blended(model: str, cfg: dict) -> float:
     """Dollars per million tokens of a typical task's mix (mostly input)."""
     mix = cfg["bandit"]["token_mix"]
-    table = cfg.get("models", {}).get("models", {})
-    alias = _alias(model, cfg)
-    price = next((v for k, v in table.items() if alias in (k, v.get("alias"))), None)
-    price = price or cfg.get("models", {}).get("fallback_price", {"in": 4.0, "out": 20.0})
+    from . import ledger
+    price = ledger.rates_for(_alias(model, cfg), cfg.get("models", {})) or {"in": 4.0, "out": 20.0}
     return float(price.get("in", 0)) * mix["in"] + float(price.get("out", 0)) * mix["out"]
 
 
@@ -156,8 +160,8 @@ EFFORT_ORDER = ("low", "medium", "high", "xhigh", "max")
 
 
 def _never_low(cfg: dict, role: str, task_class: str | None) -> bool:
-    """Reviews and security work never run at low effort (method/models.md:
-    Opus at low scored 34 points lower than medium on a defect search)."""
+    """Reviews and security work never run at low effort: it misses defects
+    that medium finds (method/models.md)."""
     ex = cfg["explore"]
     cls = str(task_class or "").lower()
     return role in ex.get("never_low_roles", ()) or any(w in cls for w in ex.get("never_low_class_words", ()))
@@ -165,7 +169,7 @@ def _never_low(cfg: dict, role: str, task_class: str | None) -> bool:
 
 def risk_baseline(cfg: dict, role: str, risk: str | None, task_class: str | None = None) -> tuple[str, str]:
     """The role default, lifted where a safety rule demands: high-risk and
-    one-way-door work runs on Opus or better at the role's effort, and a
+    one-way-door work runs on a strong model at the role's effort, and a
     review or security task never at low effort."""
     model, effort = baseline(cfg, role)
     ex = cfg["explore"]
@@ -190,25 +194,29 @@ def safe_arms(cfg: dict, role: str, risk: str | None, tier: int | None, has_chec
     verifying check, its risk is trivial or standard, and its tier is at most
     2; otherwise the baseline alone (one-way doors and high risk therefore
     never explore). More expensive arms are never explored: escalation on a
-    failed check already covers them. A review or security task never gets a
-    low-effort arm."""
+    failed check already covers them. A role the owner fixed is never moved,
+    and no arm runs below the role's effort: a cheaper try saves on the model,
+    not on the care taken."""
     base = risk_baseline(cfg, role, risk, task_class)
     ex = cfg["explore"]
+    if _role(cfg, role).get("fixed"):
+        return [base]
     if not has_check or risk not in ex["safe_risks"] or not isinstance(tier, int) or tier > ex["max_tier"]:
         return [base]
     limit = _unit_price(base, cfg)
-    no_low = _never_low(cfg, role, task_class)
     cheaper = []
     for model, effort in cfg["bandit"]["arms"]:
         arm = (_alias(model, cfg), effort)
-        if no_low and effort == "low":
+        if EFFORT_ORDER.index(effort) < EFFORT_ORDER.index(base[1]):
             continue
         if arm != base and arm not in cheaper and _unit_price(arm, cfg) < limit:
             cheaper.append(arm)
     return [base] + cheaper
 
 
-def _why_baseline(cfg: dict, risk, tier, has_check) -> str:
+def _why_baseline(cfg: dict, role: str, risk, tier, has_check) -> str:
+    if _role(cfg, role).get("fixed"):
+        return "the owner's choice"
     if not has_check:
         return "no verifying check"
     if risk not in cfg["explore"]["safe_risks"]:
@@ -340,7 +348,7 @@ def suggest_arm(state: dict, cfg: dict, task_class: str, family: str, role: str,
 
     if arms == [base]:
         n = state["bandit"]["raw_g"].get(f"{base[0]}/{base[1]}", [0.0, 0.0])[1]
-        return answer(base, False, 1.0, f"role default only ({_why_baseline(cfg, risk, tier, has_check)}; "
+        return answer(base, False, 1.0, f"role default only ({_why_baseline(cfg, role, risk, tier, has_check)}; "
                                          f"{n:g} outcomes recorded on it)")
     bc, ex = cfg["bandit"], cfg["explore"]
     keys = [f"{m}/{e}" for m, e in arms]
@@ -1037,7 +1045,7 @@ def _label(n: float, cfg: dict, ess: float) -> str:
     return "HIGH"
 
 
-def class_choice(state: dict, cfg: dict, task_class: str, role: str = "lead") -> dict:
+def class_choice(state: dict, cfg: dict, task_class: str, role: str = "builder") -> dict:
     """What the router would pick for an eligible item of this class with no
     exploration, and the expected saving against the role default.
 

@@ -2,7 +2,7 @@
 name: researcher
 description: Cited answers from many pages; writes a memo.
 tools: Read, Grep, Glob, WebSearch, WebFetch, Write
-model: sonnet
+model: opus
 effort: medium
 omitClaudeMd: true
 ---
