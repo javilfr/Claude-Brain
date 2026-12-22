@@ -585,6 +585,31 @@ class Remote(World):
         got = leaks.found(p, tip, "HEAD")
         self.assertEqual(sorted(g.partition(" (commit ")[0] for g in got), sorted(set(secret) - {"bot/.dev.vars"}), "taken out again, and still in a commit that would go out")
 
+    def test_a_search_for_keys_that_did_not_finish_is_no_search(self):
+        """An empty answer of git, because it took too long, read as "no key"."""
+        from engine import branches as br, leaks
+        p = self.project()
+        self.put(p, {'odd "name".js': "1\n", "with space.js": "2\n", "é.js": "3\n"})
+        self.put(p, {'odd "name".js': "4\n", "with space.js": "5\n", "é.js": "6\n"})
+        other = self.ws / "part"
+        other.mkdir()
+        sh(other, "git", "init", "-q")
+        sh(other, "git", "commit", "-q", "--allow-empty", "-m", "x")
+        sh(p, "git", "update-index", "--add", "--cacheinfo", f"160000,{sh(other, 'git', 'rev-parse', 'HEAD')},linked")  # another repository inside: its files are not ours
+        (p / "linked").mkdir()
+        sh(p, "git", "commit", "-qm", "a linked one")
+        tip = sh(p, "git", "rev-parse", "origin/main")
+        self.assertEqual(leaks.found(p, tip, "HEAD"), [])
+        real = br.run
+        for slow in ("diff", "log", "cat-file", "ls-tree"):
+            late = lambda project, *a, **k: subprocess.CompletedProcess(a, 124, "", f"git {slow} took longer than 900 s") if slow in a else real(project, *a, **k)
+            with self.subTest(slow), mock.patch.object(br, "run", late), self.assertRaisesRegex(leaks.Unsure, "took longer"):
+                leaks.found(p, tip, "HEAD")
+        with mock.patch.object(leaks, "found", side_effect=leaks.Unsure("git diff took longer than 900 s")):
+            code, out = self.release(p)
+        self.assertNotReleased(self.main(), code, out)
+        self.assertIn("could not be looked at to the end (git diff took longer than 900 s). Nothing was pushed", out)
+
     def test_a_made_up_key_can_be_declared(self):
         p = self.project()
         m = c.load_manifest(p)

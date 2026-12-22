@@ -29,6 +29,24 @@ NOTHING = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"  # git's empty tree
 TEXT = 1_000_000  # bytes; keys stand in code, settings and data. In what is larger git looks for the plainest shapes only
 
 
+class Unsure(RuntimeError):
+    """The search did not get to its end, so nobody can say what would go out."""
+
+
+def _git(project: Path, *args: str, text_in: str | None = None) -> str:
+    r = br.run(project, *args, timeout=900, text_in=text_in)
+    if r.returncode:  # an empty answer here would read as "no key"
+        raise Unsure(c.clip(r.stderr.strip() or f"git {args[0]} ended with {r.returncode}", 200))
+    return r.stdout
+
+
+def _name(path: str) -> str:
+    """A path as it is: git writes one with a quote mark, a backslash or a tab in it between quotes."""
+    if not path.startswith('"'):
+        return path
+    return re.sub(r"\\([0-7]{3}|.)", lambda m: chr(int(m[1], 8)) if m[1].isdigit() else {"n": "\n", "t": "\t", "r": "\r"}.get(m[1], m[1]), path[1:-1])
+
+
 def _for_everybody(key: str) -> bool:
     """A shape that may stand in an app: Google's key for the browser, a key
     of a test mode, and a token made for all visitors, run out, or copied from
@@ -63,12 +81,17 @@ def _with_keys(project: Path, rows: list[tuple[str, str, str]]) -> list[str]:
     went out with a release that said it stops keys."""
     rows, out = [r for r in rows if "\n" not in r[1]], []
     br.bring(project, [r[1].partition(":")[0] for r in rows], [r[1].partition(":")[2] for r in rows])
-    sizes = br.run(project, "cat-file", "--batch-check=%(objectsize)", text_in="".join(r[1] + "\n" for r in rows), timeout=300).stdout.splitlines()
-    small = [r for r, size in zip(rows, sizes) if size.isdigit() and int(size) < TEXT]
-    for i in range(0, len(small), 400):
-        part = small[i:i + 400]
-        for (name, _, before), text in zip(part, br._cat(project, [r[1] for r in part])):
-            keys = keys_in(text) if text and "\0" not in text[:8000] else set()
+    sizes = _git(project, "cat-file", "--batch-check=%(objectsize)", text_in="".join(r[1] + "\n" for r in rows)).splitlines() if rows else []
+    gone = [r[0] for r, size in zip(rows, sizes) if not size.isdigit()]
+    if gone or len(sizes) != len(rows):
+        raise Unsure(f"{gone[0] if gone else 'a file'} could not be read from this copy of the repository")
+    small = [r for r, size in zip(rows, sizes) if int(size) < TEXT]
+    for i in range(0, len(small), 200):
+        part = small[i:i + 200]
+        for (name, _, before), text in zip(part, br._cat(project, [r[1] for r in part], timeout=600)):
+            if text is None:
+                raise Unsure(f"{name} could not be read in time")
+            keys = keys_in(text) if "\0" not in text[:8000] else set()
             if keys and keys - keys_in(br._cat(project, [before])[0] or "" if before else ""):
                 out.append(name)
     return out
@@ -78,35 +101,40 @@ def found(project: Path, tip: str, sha: str) -> list[str]:
     """The files through which ``sha`` would bring a key that is not on
     ``tip`` yet, then those of commits that are on no branch of the remote
     ("file (commit id)"): a key taken out again still goes out with them.
-    What another branch already carried out cannot be held back here."""
-    show = lambda ref, path: br.run(project, "show", f"{ref}:{path}").stdout if ref else ""
+    What another branch already carried out cannot be held back here. Raises
+    ``Unsure`` when git could not answer."""
+    show = lambda ref, path: _git(project, "show", f"{ref}:{path}")
+    before = lambda ref, path: br.run(project, "show", f"{ref}:{path}").stdout if ref else ""
     small = ("-c", "core.bigFileThreshold=3m", "-c", "core.quotepath=off")  # larger ones are pictures and models: git need not read them
-    names = lambda *how: br._names(br.out(project, *small, "diff", "--name-only", "-z", "--no-renames", "--diff-filter=d", *how, tip or NOTHING, sha))
+    plain = ("--no-renames", "--diff-filter=d", "--ignore-submodules=all")
+    names = lambda *how: br._names(_git(project, *small, "diff", "--name-only", "-z", *plain, *how, tip or NOTHING, sha))
     harmless = (c.load_manifest(project).get("release") or {}).get("harmless") or []
     harmless = {str(h) for h in (harmless if isinstance(harmless, list) else [harmless])}
     out = []
     for f in names():
         if KEY_FILE.search(f):
             out.append(f)
-        elif (ENV_FILE.search(f) or br.SECRET_FILE.match(f.rpartition("/")[2])) and not br.SAMPLE_FILE.search(f) and env_secrets(show(sha, f)) - env_secrets(show(tip, f)):
+        elif (ENV_FILE.search(f) or br.SECRET_FILE.match(f.rpartition("/")[2])) and not br.SAMPLE_FILE.search(f) and env_secrets(show(sha, f)) - env_secrets(before(tip, f)):
             out.append(f)
-    out += [f for f in names("-G", KEYS) if f not in out and keys_in(show(sha, f)) - keys_in(show(tip, f))]
+    out += [f for f in names("-G", KEYS) if f not in out and keys_in(show(sha, f)) - keys_in(before(tip, f))]
     out += [f for f in _with_keys(project, [(f, f"{sha}:{f}", f"{tip}:{f}" if tip else "") for f in names()]) if f not in out]
     # What stood in a commit on the way and is gone or changed by now; a file as it is at the end was read above.
-    now, rows, commit = {l.split()[2] for l in br.out(project, "ls-tree", "-r", sha).splitlines()}, [], ""
-    for l in br.out(project, *small, "log", "--format=@%H", "--raw", "--no-abbrev", "--no-renames", "--diff-filter=d", sha,
-                    "--not", "--exclude=origin/brain/*", "--remotes=origin").splitlines():
+    now, rows, commit = {l.split()[2] for l in _git(project, "ls-tree", "-r", sha).splitlines()}, [], ""
+    for l in _git(project, *small, "log", "--format=@%H", "--raw", "--no-abbrev", *plain, sha,
+                  "--not", "--exclude=origin/brain/*", "--remotes=origin").splitlines():
         if l.startswith("@"):
             commit = l[1:10]
         elif l.startswith(":") and l.split()[3] not in now:
-            path = l.partition("\t")[2]
+            path = _name(l.partition("\t")[2])
             rows.append((f"{path} (commit {commit})", f"{commit}:{path}", f"{commit}^:{path}"))
     out += [n for n in _with_keys(project, rows) if n.rpartition(" (commit ")[0] not in {*out, *harmless}]
     commit = ""
-    for row in br.out(project, *small, "log", "--format=@%H", "--name-only", "--no-renames", "-G", KEYS, sha,
-                      "--not", "--exclude=origin/brain/*", "--remotes=origin").splitlines():
+    for row in _git(project, *small, "log", "--format=@%H", "--name-only", *plain, "-G", KEYS, sha,
+                    "--not", "--exclude=origin/brain/*", "--remotes=origin").splitlines():
         if row.startswith("@"):
             commit = row[1:10]
-        elif row and row not in out and row not in harmless and f"{row} (commit {commit})" not in out and keys_in(show(commit, row)) - keys_in(show(f"{commit}^", row)):
+            continue
+        row = _name(row)
+        if row and row not in out and row not in harmless and f"{row} (commit {commit})" not in out and keys_in(show(commit, row)) - keys_in(before(f"{commit}^", row)):
             out.append(f"{row} (commit {commit})")
     return [f for f in out if f not in harmless]

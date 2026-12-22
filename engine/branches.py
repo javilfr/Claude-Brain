@@ -271,14 +271,14 @@ def remote_branches(project: Path) -> list[dict]:
     return rows
 
 
-def _cat(project: Path, specs: list[str]) -> list[str | None]:
+def _cat(project: Path, specs: list[str], timeout: float = 60) -> list[str | None]:
     """The text of many "<commit>:<path>" in one git process."""
     if not specs:
         return []
     bring(project, [s.partition(":")[0] for s in specs if s[:1] != ":"], [s.partition(":")[2] for s in specs])
     try:
         p = subprocess.run(["git", "-C", str(project), "cat-file", "--batch"], input="\n".join(specs).encode() + b"\n",
-                           capture_output=True, timeout=60)
+                           capture_output=True, timeout=timeout)
     except (OSError, subprocess.SubprocessError):
         return [None] * len(specs)
     data, texts = p.stdout, []

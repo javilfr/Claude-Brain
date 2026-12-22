@@ -1121,7 +1121,11 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
             return 0, ""
         if dirty:
             say(f"note: changed while this ran and not in this release: {_list(dirty)}")
-        keyed = leaks.found(project, tip, tested) if remote else []
+        try:
+            keyed = leaks.found(project, tip, tested) if remote else []
+        except leaks.Unsure as e:
+            say(f"refusing to release: whether a live key would go out could not be looked at to the end ({e}). Nothing was pushed. Run `{AGAIN}` again")
+            return 1, ""
         if keyed:
             say(f"refusing to release: {_list(keyed)} would bring a live key along. Nothing was pushed. Take it out, commit, then `{AGAIN}`: the code reads a key from an "
                 "environment variable, and one that was written down counts as leaked, so he has to replace it where it comes from (NEEDS_YOU.md)"

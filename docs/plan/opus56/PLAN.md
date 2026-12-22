@@ -1,6 +1,6 @@
 # The brain for long projects on Opus 5.6
 
-22 December 2026. The owner asked for a complete audit of the brain, for the use he makes of it most (long projects) and for the new model, and for everything it showed to be repaired. This page is the record: what was found, what was changed, what the trials showed, what is still weak. Why each choice was made stands in `docs/DECISIONS.md`, D-22 to D-41. The projects are private, so they have no names here.
+22 December 2026. The owner asked for a complete audit of the brain, for the use he makes of it most (long projects) and for the new model, and for everything it showed to be repaired. This page is the record: what was found, what was changed, what the trials showed, what is still weak. Why each choice was made stands in `docs/DECISIONS.md`, D-22 to D-42. The projects are private, so they have no names here.
 
 ## 1. How it was looked at
 
@@ -60,3 +60,15 @@ Seven readers who had built none of it got copies of the finished version and th
 - **The trial** below could have been won on three points the new version cannot lose, and refused correct solutions for their layout.
 - **The texts** contradicted each other on taking over, on asking, on where a key goes, and forbade the one look that makes a short answer about a project true.
 
+## 6. What six more then found
+
+The repaired version went to six new readers, again on copies: his real repositories, a long project from start to end, releases, what becomes public, the texts, the tools for looks and the trial. They proved 63 points, 13 of them serious. All 13 and the 34 in the middle were given to others who tried to refute them: every one held, and for 27 they found a better repair than the one proposed. All 63 are dealt with, each fault in the scripts with a test. The gravest:
+
+- **"Continue" on one real project brought back the older of two lead branches** and left out a whole finished build. A later main chat that had saved only his page counts now, and what others put on `main` meanwhile is taken in at the start.
+- **"Go back"** went back a month on two projects, because older releases had left no record; said twice, it brought back the version he had just rejected; and when this branch was behind `main`, the next release undid it without a word. Now each release writes down what it replaced, every "go back" goes one version further, and when nobody knows what was before, it changes nothing and shows the versions (D-35).
+- **A release let most kinds of live keys through** (mail, database, hosting), although the saving of unfinished work knew all of them. A file that appeared while the checks ran was not noticed either. Both stop a release now, and so does a search for keys that did not finish (D-34).
+- **What he typed in an auxiliary chat after its part was merged** never reached the main chat, and every command said that nothing was left. His words from every chat now arrive at the next look, and a chat he wrote in opens again (D-42).
+- **A commit made while a merge was being checked was thrown away** when that check was red. Now nothing is undone then, and the next merge waits.
+- **A day after any chat its correct note was called old**, and the next chat was told not to follow it.
+- **The page said the brain costs 1.16 times as much**: true for an earlier version. The one it shows cost 1.85 times on the three long projects that both sides finished.
+- **The trial** below started every auxiliary chat without the common brief, so the new way of working would have been switched off in the trial that judges it; and an app that deletes the wrong entry would have passed.
