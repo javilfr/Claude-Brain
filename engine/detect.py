@@ -329,7 +329,7 @@ def session_start_lines(root: Path, project: Path | None) -> list[str]:
             from . import ledger
             previous = ledger.mark_open(project)
             if previous:
-                out.append("earlier session was not closed: " + c.clip(ledger.repair_unclosed(project, previous), 150))
+                out.append("earlier session was not closed: " + c.clip(ledger.repair_unclosed(project, previous, root), 150))
         except Exception:
             pass
     # Official news about the models or Claude Code, at most once a day, and

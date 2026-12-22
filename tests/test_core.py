@@ -80,7 +80,8 @@ class ContractTests(Base):
         text = (p / "CLAUDE.md").read_text()
         self.assertLessEqual(len(text.encode()), contract.STUB_LIMIT)
         self.assertIn("bin/brain", text)
-        self.assertIn("Brain not attached", text)
+        self.assertIn("**Neither**: work from `.brain/STATE.md`", text)
+        self.assertIn("you are an auxiliary chat", text)
 
     def test_adopt_keeps_existing_files_and_claude_md(self):
         p = git_repo(self.ws / "legacy")
@@ -95,7 +96,7 @@ class ContractTests(Base):
             self.assertEqual((p / rel).read_bytes(), data, rel)
         new = {str(f.relative_to(p)) for f in p.rglob("*") if f.is_file() and ".git" not in f.parts} - set(before)
         self.assertTrue(all(n.startswith(".brain/") or n in ("NEEDS_YOU.md", "STATUS.md", ".claude/CLAUDE.md") for n in new), new)
-        self.assertIn("the brain's way applies", (p / ".claude" / "CLAUDE.md").read_text())
+        self.assertIn("the brain's way apply", (p / ".claude" / "CLAUDE.md").read_text())
         m = c.load_manifest(p)
         self.assertEqual(m["commands"]["check_full"], "npm run test && npm run build")
         self.assertEqual(contract.validate(p), [])
