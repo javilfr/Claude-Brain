@@ -34,6 +34,7 @@ from .state import commit_records, git, record_test
 ERROR_RE = re.compile(r"(error|fail(ed|ure)?|exception|traceback|assert|✗|✖|not ok|panic|fatal|cannot find|undefined)", re.I)
 # Lines that only look like a failure: a passing test about errors, "0 failed".
 PASS_RE = re.compile(r"^\s*(ok\b|✔|✓|PASS\b)|\.\.\. ok$|\b0 (errors?|fail(ed|ures?)?)\b|\bfail 0\b", re.I)
+TICK, PROGRESS = 5, 60  # seconds between two looks at a running gate, and between two lines about it
 MAX_LINES = 12  # lines of output shown for a failure; the rest stays in the log file
 # Marks that a change switched tests off instead of fixing them.
 SKIP_RE = re.compile(r"^\+.*(\.skip\(|\bxit\(|\bxdescribe\(|@unittest\.skip|@pytest\.mark\.skip|\.only\(|test\.todo\()")
@@ -104,7 +105,7 @@ def execute(command: str, cwd: Path, project: Path | None, limit: float, tail: i
             while True:
                 left = limit - (time.time() - start)
                 try:
-                    code = proc.wait(timeout=max(0, min(left, 5) if tick else left))
+                    code = proc.wait(timeout=max(0, min(left, TICK) if tick else left))
                     break
                 except subprocess.TimeoutExpired:
                     if time.time() - start >= limit:
@@ -379,7 +380,7 @@ def run_gates(project: Path, only: str | None = None, gates: list[dict] | None =
 
     def tick(gid, secs, log):
         still[gid] = secs
-        if loud and time.time() - spoke[0] >= 60:
+        if loud and time.time() - spoke[0] >= PROGRESS:
             spoke[0] = time.time()
             say(f"still running after {_mins(time.time() - began)}: {', '.join(still)}")
 
@@ -388,11 +389,10 @@ def run_gates(project: Path, only: str | None = None, gates: list[dict] | None =
         n = next((i for i, g in enumerate(todo) if not g.get("parallel")), len(todo)) or 1
         batch, todo = todo[:n], todo[n:]
         seen = {"commit": head_commit(project), "work": work_id(project), "dirty": tree_dirty(project)}
-        if loud:
-            for g in batch:
-                last = _last_green(project, g)
-                say(f"gate {g.get('id')}: running" + (f"; the last green run took {_mins(last)}" if last else ""))
-        _holding(project, f"gate {', '.join(str(g.get('id')) for g in batch)}, output in {log_dir(project)}")
+        if loud and any(g.get("command") for g in batch):
+            last = max(_last_green(project, g) for g in batch)
+            say(f"running {', '.join('gate ' + str(g.get('id')) for g in batch)}" + (f"; the last green run took {_mins(last)}" if last else ""))
+        _holding(f"gate {', '.join(str(g.get('id')) for g in batch)}, output in {log_dir(project)}")
         if len(batch) == 1:
             done = [_run_gate(project, batch[0], seen, tick)]
         else:
@@ -422,8 +422,12 @@ def print_gate(rec: dict) -> None:
     if rec["exit"] is None:
         say(f"gate {rec['gate']}: {rec['note']}")
         return
-    print_digest(rec["command"], rec["_digest"], f"gate {rec['gate']}: ")
-    if rec["_digest"]["timed_out"]:
+    r = rec["_digest"]
+    if r["exit"] == 0:
+        say(f"gate {rec['gate']}: ok in {_mins(r['seconds'])}" + (f" · {c.clip(r['shown'][-1], 100)}" if r["shown"] else ""))
+        return
+    print_digest(rec["command"], r, f"gate {rec['gate']}: ")
+    if r["timed_out"]:
         say(f"  the limit was {rec['_limit']:g} s; if the gate really needs longer, set its \"timeout\" (seconds) in .brain/project.json")
     if rec.get("env_only"):
         say("  only declared environment failures: " + "; ".join(f"{e['test']} ({e['reason']})" for e in rec["env_failures"]) +
@@ -431,7 +435,7 @@ def print_gate(rec: dict) -> None:
 
 
 def _mins(seconds: float) -> str:
-    return f"{seconds:.0f} s" if seconds < 90 else f"{seconds / 60:.0f} min"
+    return f"{seconds:.0f} s" if 1 <= seconds < 90 else f"{seconds:.1f} s" if seconds < 90 else f"{seconds / 60:.0f} min"
 
 
 # ---------------------------------------------------------------- what is proved
@@ -595,14 +599,14 @@ def only_one(project: Path, what: str):
             yield False
             return
         _held[:] = [f, {"what": what, "at": c.now_iso(), "pid": os.getpid()}]
-        _holding(project, "its start")
+        _holding("its start")
         try:
             yield True
         finally:
             _held.clear()
 
 
-def _holding(_project: Path, now: str) -> None:
+def _holding(now: str) -> None:
     """What the run that holds the lock is doing, for whoever asks."""
     if _held:
         f, info = _held
@@ -757,9 +761,10 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
         say("refusing to release: this project has no remote, so there is no place to release to")
         return 1, ""
     ref = f"origin/{branch}" if remote else f"refs/heads/{branch}"
-    is_record = record_test(project)
+    # A repository without the brain has no records: its STATUS.md is its owner's.
+    is_record = record_test(project) if kind != "plain" else (lambda f: f.startswith(".brain/"))
     fine, rounds, races = "", 0, 0  # fine: the code that may go out, as work_id
-    how = "gates green"
+    how, looked = "gates green", False
     while True:
         status = br.run(project, "status", "--porcelain")
         if status.returncode != 0:
@@ -769,11 +774,14 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
         if dirty and not rounds:
             say(f"refusing: uncommitted changes in {_list(dirty)}. Commit them (or add them to .gitignore), then `{AGAIN}`")
             return 1, ""
-        problem = commit_records(project)[1]
-        if problem:
-            say(f"refusing to release: the brain's records could not be committed ({problem})")
-            return 1, ""
         problem = br.fetch(project)
+        behind = not br.contains(project, "HEAD", br.sha_of(project, ref) or "HEAD")
+        if kind != "plain" and (behind or not looked):  # git merges only into a clean folder; the records of the gates wait for the release's own
+            trouble = commit_records(project)[1]
+            if trouble:
+                say(f"refusing to release: the brain's records could not be committed ({trouble})")
+                return 1, ""
+        looked = True
         if problem:
             say(f"refusing to release: could not reach origin, so what is on {branch} is unknown ({problem}). Nothing was pushed; try again later")
             return 1, ""
@@ -789,6 +797,9 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
             say("refusing to release: " + problem)
             return 1, ""
         now = work_id(project)
+        if not now:
+            say("refusing to release: git cannot list the files of this commit")
+            return 1, ""
         if kind == "plain":
             how = "not a managed project, so no brain gates"
             if both:
@@ -801,10 +812,9 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
                 say(f"not released: the code changed again each of the {ROUNDS} times it was checked, so other chats are releasing now. "
                     f"Nothing was pushed and all their work is merged here. Let them finish, then `{AGAIN}`")
                 return 1, ""
-            rounds += 1
+            rounds, how = rounds + 1, "gates green"
             light = fine and fine == work and not both and not any(f.startswith(".brain/") for f in theirs)
             if not (fast_check(project) if light else prove(project, run)):
-                commit_records(project)
                 return 1, ""
             if work_id(project) == now:
                 fine = now
@@ -952,19 +962,24 @@ def adopt_for_release(explicit: str | None = None) -> Path | None:
 
 def _release(project: Path, branch: str, args, kind: str) -> tuple[int, str]:
     with only_one(project, "a release") as free:
-        return land(project, branch, args.run_gates, args.push, kind) if free else (3, "")
+        if not free:
+            return 3, ""
+        code, sha = land(project, branch, args.run_gates, args.push, kind)
+        if kind == "project" and not sha:  # what the gates found is worth keeping when nothing was released
+            commit_records(project)
+        return code, sha
 
 
 def cmd_release(args) -> int:
     brain = Path(c.BRAIN_ROOT).resolve()
     asked = args.project or os.environ.get("BRAIN_PROJECT") or ""
-    found = None if args.brain or asked in c.NO_PROJECT else c.resolve_project(args.project)
-    if args.brain or asked in c.NO_PROJECT or (found and found == brain):
+    found = c.resolve_project(args.project)
+    if args.brain or found == brain:
         return _release(brain, "main", args, "brain")[0]
     if (found is None or not c.is_managed(found)) and not (args.check_live or args.live):
         # The owner's project beside the brain is adopted, so it keeps its state;
         # any other repository goes to main as it is, with no brain files.
-        adopted = adopt_for_release(args.project)
+        adopted = None if asked in c.NO_PROJECT else adopt_for_release(args.project)
         if adopted is not None and not c.is_managed(adopted):
             say(f"refusing: uncommitted changes in {_list([f for _, f in br.changed(adopted)])}. Commit them, then `{AGAIN}`" if tree_dirty(adopted)
                 else f"not released: {adopted.name} is not set up yet")
@@ -974,7 +989,7 @@ def cmd_release(args) -> int:
             if top and Path(top).resolve() != brain and not c.is_managed(Path(top)):
                 return _release(Path(top), "main", args, "plain")[0]
             beside = [p.name for p in c.sibling_dirs() if (p / ".git").exists()]
-            if not beside:
+            if not beside or asked in c.NO_PROJECT:
                 return _release(brain, "main", args, "brain")[0]
             if found is None:
                 say(f"which one? `--project <folder>` for one of {_list(beside)}, or `--brain` for a change of the brain itself")

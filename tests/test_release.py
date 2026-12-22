@@ -316,7 +316,7 @@ class Gates(World):
         p = self.project()
         self.put(p, {"mine.txt": "y\n"})
         c.append_jsonl(gate.gates_path(p), {"gate": "checks", "command": f"sh {self.script}", "exit": 0, "seconds": 900, "at": "2026-01-01T00:00:00Z"})
-        self.gate_does(f"{sys.executable} {ROOT}/bin/brain release --project {p} --run-gates --push > {self.ws}/second.txt; echo $? >> {self.ws}/second.txt")
+        self.gate_does(f"[ $(wc -l < {self.runs}) = 1 ] || exit 1; {sys.executable} {ROOT}/bin/brain release --project {p} --run-gates --push > {self.ws}/second.txt; echo $? >> {self.ws}/second.txt")
         code, out = self.release(p)
         self.assertReleased(p, code, out)
         self.assertIn("start it in the background", out)
@@ -326,6 +326,32 @@ class Gates(World):
         self.assertIn("gate checks", second)
         self.assertEqual(second.split()[-1], "3")
         self.assertEqual(self.ran(), ["full"])
+
+
+    def test_a_long_gate_says_now_and_then_that_it_still_runs(self):
+        p = self.project()
+        self.gate_does("sleep 0.5")
+        with mock.patch.object(gate, "TICK", 0.02), mock.patch.object(gate, "PROGRESS", 0.2), redirect_stdout(io.StringIO()) as out:
+            gate.run_gates(p, loud=True)
+        self.assertIn(out.getvalue().count("still running after"), (1, 2), out.getvalue())
+
+    def test_a_release_ended_from_outside_takes_its_gate_along_and_frees_the_folder(self):
+        p = self.project()
+        self.put(p, {"mine.txt": "y\n"})
+        self.gate_does(f"echo $$ > {self.ws}/pid; sleep 60")
+        proc = subprocess.Popen([sys.executable, str(ROOT / "bin" / "brain"), "release", "--project", str(p), "--run-gates", "--push"],
+                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        pid = self.ws / "pid"
+        for _ in range(400):
+            if pid.exists() and pid.read_text().strip():
+                break
+            time.sleep(0.02)
+        proc.terminate()
+        self.assertNotEqual(proc.wait(timeout=20), 0)
+        with self.assertRaises(ProcessLookupError):
+            os.killpg(int(pid.read_text()), 0)
+        self.gate_does("")
+        self.assertReleased(p, *self.release(p))
 
 
 class Remote(World):
@@ -409,6 +435,13 @@ class Remote(World):
         self.assertEqual(json.loads(self.on_main(".brain/project.json"))["release"]["live_url"], "https://site.example/app")
         self.assertEqual(self.release(p, "--live", "site", words=())[0], 1)
 
+    def test_when_git_cannot_list_the_files_nothing_goes_out(self):
+        p = self.project()
+        self.put(p, {"mine.txt": "y\n"})
+        main = self.main()
+        with mock.patch.object(gate, "work_id", return_value=""):
+            self.assertNotReleased(main, *self.release(p))
+
 
 class OtherRepositories(World):
     def plain(self) -> Path:
@@ -439,6 +472,8 @@ class OtherRepositories(World):
         self.assertNotReleased(main, code, out)
         self.assertIn("a.txt", out)
         self.assertReleased(p, *self.release(p))
+        (p / "STATUS.md").write_text("the owner's own file\n")
+        self.assertIn("STATUS.md", self.release(p)[1])  # named, not committed for him
 
     def brain(self) -> Path:
         """A stand-in for the brain: its own commands and shards note each run."""
