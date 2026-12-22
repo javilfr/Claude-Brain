@@ -268,6 +268,25 @@ class UnsavedWork(Layout):
         self.assertEqual(b.open_lines(new), [])
         self.assertEqual((new / "app.js").read_text(), "v3 by another chat\n")
 
+    def test_without_a_state_file_the_newest_commit_dates_the_checkout(self):
+        # The brain's own repository has no state file. 22 Dec: "Continue" there
+        # brought back 252 files a chat had left lying 16 days earlier.
+        seed = self.base / "seed" / "app"
+        self.sh(seed, "rm", "-q", "-r", ".brain")
+        self.put(seed, {"app.js": "v2\n"}, "no brain folder any more")
+        self.push(seed)
+        one = self.clone("one", "claude/one")
+        (one / "left_over.txt").write_text("from a trial\n")
+        self.save(one, "one")
+        new = self.clone("new", "claude/new")
+        self.assertIn("left_over.txt", "\n".join(b.restore(new)))  # nothing came after it: this is the newest work
+        self.put(seed, {"app.js": "v3\n"}, "days later")
+        self.push(seed)
+        later = self.clone("later", "claude/later")
+        self.assertEqual(b.restore(later), [])
+        self.assertFalse((later / "left_over.txt").exists())
+        self.assertIn("saved but not here", "\n".join(b.open_lines(later)))  # named, for him or the chat to decide
+
     def test_commits_that_were_never_pushed_are_found_and_restored(self):
         # Poker, 22 Dec: 54 commits of the main chat and its helpers' folders, no
         # branch pushed, all folders saved into one side branch, the older ones last.

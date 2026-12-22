@@ -523,7 +523,9 @@ def lead_line(project: Path, sid: str | None = None) -> Line | None:
         if best and contains(project, best.sha, w.sha) and not w.snapshot:
             continue
         ahead = w.unpushed and contains(project, w.sha, head)  # this checkout plus commits that reached no branch
-        if w.when > (best.when if best else 0) and (ahead or w.when >= max(_unix(here["updated"]), head_time if w.unpushed else 0)):
+        # how new is this checkout? its state file says; without one, its last commit
+        floor = max(_unix(here["updated"]), head_time if w.unpushed or not here["updated"] else 0)
+        if w.when > (best.when if best else 0) and (ahead or w.when >= floor):
             return w
         break
     if best:
