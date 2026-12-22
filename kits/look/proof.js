@@ -5,6 +5,7 @@
 //
 //   folder    holding an index.html: served on a local port, as a built app needs. Holding only pictures: one numbered sheet of them.
 //   --dark    only the dark version. Without it: light, and dark too when the page has one.
+//             A dark version behind a button of the page, not behind the phone's setting, is reached with a step.
 //   --wide    also at 1440 x 900.
 //   --ref     a picture of the real thing, set first on the contact sheet. Repeat for more.
 //   --steps   a list of steps, done in order after the opening view. A step with a "name" is photographed, and all its screens with "all": true:
@@ -86,7 +87,11 @@ function options(argv) {
 // A built app opened from disk finds neither /assets nor its modules, so a folder is served.
 function serve(root) {
   const server = http.createServer((req, res) => {
-    let f = path.join(root, path.normalize(decodeURIComponent(req.url.split(/[?#]/)[0])));
+    let name = req.url.split(/[?#]/)[0];
+    try {
+      name = decodeURIComponent(name);
+    } catch (e) {} // a stray % is part of the name
+    let f = path.join(root, path.normalize(name));
     if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
     if (!fs.existsSync(f) && !path.extname(f)) f = path.join(root, 'index.html'); // a route of a one-page app
     if (!f.startsWith(root) || !fs.existsSync(f)) {
@@ -226,7 +231,7 @@ async function main() {
     folder && !fs.existsSync(path.join(o.target, 'index.html'))
       ? fs
           .readdirSync(o.target)
-          .filter((x) => PICTURE.test(x))
+          .filter((x) => PICTURE.test(x) && !/^sheet(-\d+)?\.png$/.test(x))
           .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
       : null;
   if (pictures && !pictures.length) stop(`${o.target} holds neither an index.html nor a picture`);
@@ -253,7 +258,8 @@ async function main() {
     const bench = await browser.newPage();
     const faults = new Map();
     const notes = new Set();
-    let habits = [];
+    let habits = null;
+    const dots = [];
     let failed = null;
     const lines = [];
     for (const kind of o.wide ? ['phone', 'wide'] : ['phone']) {
@@ -341,11 +347,15 @@ async function main() {
           const seen = await bench.evaluate(measure, { shown: shot, bare, boxes: scan.boxes, k: scan.k });
           const z = (vw * (phone ? 2 : 1)) / scan.k;
           const base = path.basename(photo);
+          const whole = await ask(() => window.__proof.page()); // again in each state: an open form may be what is too wide
+          whole.faults.forEach((f) => fault(f, base));
+          whole.notes.forEach((n) => notes.add(n));
+          if (!habits) habits = whole.habits;
           for (const f of [...scan.faults, ...seen.low]) fault(f, `${base} at ${Math.round(f.x * z)}, ${Math.round(f.y * z)}`);
           if (seen.flat) fault({ kind: 'blank', what: 'the whole screen is one colour' }, base);
           if (scan.art)
             notes.add('a canvas fills most of the screen: what is drawn in it, words included, only your eye can judge');
-          if (scan.dots) notes.add(`${scan.dots} text(s) end in an ellipsis in ${base}: is what is missing worth more room?`);
+          if (scan.dots) dots.push(base);
           tiles.push({ file: photo, label: path.basename(photo, '.png').replace(/-/g, ' ') });
           lines.push([photo, about]);
         };
@@ -360,11 +370,12 @@ async function main() {
             await take(name, w.end, about);
             if (w.end) break;
             const skip = n === MAX_SCREENS - 1 && w.y + w.step < w.far;
-            if (skip) skipped = true;
-            if (skip)
+            if (skip) {
+              skipped = true;
               notes.add(
                 `long page: after its first ${n} screens only the last one was photographed; reach the others with a "scroll" step`,
               );
+            }
             await ask((y) => window.__proof.go(y), skip || n >= MAX_SCREENS ? 'end' : w.y + w.step);
             await ask(() => window.__proof.settle(6000));
             const now = await ask(() => window.__proof.where());
@@ -386,10 +397,6 @@ async function main() {
             continue;
           }
           await screens('', theme);
-          const whole = await ask(() => window.__proof.page());
-          whole.faults.forEach((f) => fault(f, phone ? '' : 'at 1440 px'));
-          whole.notes.forEach((n) => notes.add(n));
-          if (!habits.length) habits = whole.habits;
           if (o.steps.length) await ask(() => window.__proof.go(0));
           for (const [i, s] of o.steps.entries()) {
             try {
@@ -464,7 +471,8 @@ async function main() {
         );
       if (groups.size > 8) console.log(`  and ${groups.size - 8} more kinds`);
     }
-    if (habits.length) console.log(`\nHabits of generated pages, for your eye: ${habits.join(', ')}.`);
+    if (dots.length) notes.add(`text ends in an ellipsis in ${dots.join(', ')}: is what is missing worth more room?`);
+    if (habits && habits.length) console.log(`\nHabits of generated pages, for your eye: ${habits.join(', ')}.`);
     for (const n of notes) console.log(`Note: ${n}.`);
     if (failed) {
       console.error(`\nproof: stopped. ${failed}`);

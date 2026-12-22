@@ -60,8 +60,8 @@ function inPage() {
           (i) =>
             i.complete ||
             new Promise((r) => {
-              i.onload = r;
-              i.onerror = r;
+              i.addEventListener('load', r);
+              i.addEventListener('error', r);
             }),
         ),
       ]),
@@ -202,7 +202,8 @@ function inPage() {
         for (const t of document.elementsFromPoint(l.l + (l.r - l.l) * x, l.t + (l.b - l.t) * y)) {
           if (t === e || t.contains(e) || e.contains(t)) break;
           let floats = false;
-          for (let a = t; a && !a.contains(e); a = a.parentElement) floats = floats || /absolute|fixed|sticky/.test(cs(a).position);
+          for (let a = t; a && !a.contains(e); a = a.parentElement)
+            floats = floats || /absolute|fixed|sticky/.test(cs(a).position);
           if (floats) break;
           if (rgba(cs(t).backgroundColor)[3] > 0.5 && shown(t)) return t;
         }
@@ -543,7 +544,7 @@ function inPage() {
     };
   };
 
-  // Once per page: sideways scroll, fonts, and the habits of generated pages (counted, never a fault).
+  // The page as a whole, in each state that is photographed: sideways scroll, fonts, and the habits of generated pages (counted, never a fault).
   P.page = () => {
     const faults = [];
     const notes = [];
