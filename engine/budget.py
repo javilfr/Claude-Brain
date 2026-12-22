@@ -1,8 +1,9 @@
 """Enforce the size caps on always-loaded text.
 
-Every byte of ``CLAUDE.md`` and every agent and skill description is paid for
-on every request and by most helpers, in every project. The caps are checked
-here and in CI so the brain cannot quietly grow.
+Every byte of ``CLAUDE.md``, of the page of his standing rules and every agent
+and skill description is paid for on every request and by most helpers, in
+every project. The caps are checked here and in CI so the brain cannot quietly
+grow; the page of his rules has its own cap, where a rule is added (rules.py).
 """
 from __future__ import annotations
 
@@ -54,6 +55,8 @@ def check(brain_root: Path | None = None) -> tuple[list[str], dict]:
     info["stub_bytes"] = len(stub.encode())
     if info["stub_bytes"] > LIMITS["stub"]:
         errs.append(f"project stub is {info['stub_bytes']} bytes (limit {LIMITS['stub']})")
+    his = "".join(c.read_text(f) for f in sorted((root / ".claude" / "rules").glob("*.md")))
+    info["rules_bytes"], info["rules_tokens"] = len(his.encode()), c.est_tokens(his)
     models = c.read_json(root / "memory" / "models.json", {}) or {}
     runs_on = lambda r: f"{mlearn._alias(r.get('model'), {'models': models})} {r.get('effort')}"
     desc_chars = 0
@@ -86,13 +89,13 @@ def check(brain_root: Path | None = None) -> tuple[list[str], dict]:
             role = (models.get("roles") or {}).get(label)
             if role and runs_on(fm) != runs_on(role):
                 errs.append(f"agent {label} runs on {runs_on(fm)}, but memory/models.json gives that role {runs_on(role)}; make them agree")
-    info["always_loaded_tokens"] = c.est_tokens(claude) + c.est_tokens(stub) + desc_chars // 4
+    info["always_loaded_tokens"] = c.est_tokens(claude) + info["rules_tokens"] + c.est_tokens(stub) + desc_chars // 4
     return errs, info
 
 
 def cmd_budget(args) -> int:
     errs, info = check()
-    print(f"always-loaded: CLAUDE.md {info['claude_md_bytes']} B, project stub {info['stub_bytes']} B, "
+    print(f"always-loaded: CLAUDE.md {info['claude_md_bytes']} B, his rules {info['rules_bytes']} B, project stub {info['stub_bytes']} B, "
           f"{info['agents']} agents, {info['skills']} skills · about {info['always_loaded_tokens']} tokens in total")
     for e in errs:
         print(" -", e)

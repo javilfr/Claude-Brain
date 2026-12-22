@@ -785,7 +785,8 @@ class BudgetAndItemTests(Base):
         errs, info = budget.check(ROOT)
         self.assertEqual(errs, [])
         self.assertLessEqual(info["claude_md_bytes"], budget.LIMITS["claude_md"])
-        self.assertLessEqual(info["always_loaded_tokens"], 3200)
+        self.assertLessEqual(info["always_loaded_tokens"] - info["rules_tokens"], 3200)  # a rule he adds must not turn this red
+        self.assertGreater(info["rules_bytes"], 0)
 
     def test_budget_flags_long_descriptions_missing_models_and_volatile_text(self):
         b = self.brain
