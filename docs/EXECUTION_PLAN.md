@@ -1,5 +1,7 @@
 # Claude Brain — Execution Plan (for the executing agent)
 
+> **History.** The work plan of November 2026; every ticket is closed. How the brain works now: `README.md`; how it is changed: `docs/NEXT_SESSION.md`. Of this file the definitions of the learning statistics (4.1, 4.2) are still used by `engine/mlearn.py`.
+
 Audience: the Claude model building or changing this repository. Not owner-facing. The design rationale is in `docs/MASTER_PLAN.md`; this file is the operative spec. Where the two differ, this file wins. Ticket state lives in `docs/plan/tickets.json` (the only place a ticket's status is recorded).
 
 ## 0. How to execute

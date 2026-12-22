@@ -1,0 +1,49 @@
+# The brain for long projects on Opus 5.6
+
+22 December 2026. The owner asked for a complete audit of the brain, for the use he makes of it most (long projects) and for the new model, and for everything it showed to be repaired. This page is the record: what was found, what was changed, what the trials showed, what is still weak. Why each choice was made stands in `docs/DECISIONS.md`, D-22 to D-32. The projects are private, so they have no names here.
+
+## 1. How it was looked at
+
+- **The real work.** His newest six projects: every branch, the saved requests, and the transcripts of the chats this account can still read. One project alone had 35 chats in two days, another about a hundred in two weeks.
+- **His own words.** Every message that could still be read in the six projects and in chats about the brain, sorted by what it asks for.
+- **The engine.** Run on copies of the real repositories with all their branches, several chats at once, containers that vanish.
+- **The model.** About 45 official pages read on the day, prices and measurements included.
+- **The brain's own trials.** Recomputed from the raw rows.
+
+Twelve readers each took one side and wrote a memo. Each serious finding was made to happen in a copy before anything was changed. The finished version was then given to seven others who had not built it, to break it.
+
+## 2. What was wrong, by what it cost him
+
+| # | Found | What it did to a project | Now |
+|---|---|---|---|
+| 1 | The brain knew one chat at a time. He works with one main chat and ten to thirty others | 27 chats of one project ran without any of it. They overtook each other on `main`, stopped at approve-or-deny questions, missed messages for up to 40 minutes, and built one part twice | Main chat and auxiliary chats, with a brief, an owner for every folder, one merger and a list that cannot forget a branch: `brain chats`, the skill `brain-chats`, the common brief in every project (D-22) |
+| 2 | "Continue" merged the three newest branches, whoever owned them | Replayed: three abandoned branches instead of the right one, 308 commits missing; in another project two chats' unfinished work merged into the main chat | One branch comes back, chosen by record and content; the others are named (D-25) |
+| 3 | Unfinished work of several folders was saved to one place, the last one winning | The newest version of a redesign was hidden behind an older one, and the advice printed for it would have brought back the older | One place per folder; `boot --restore <ref>` brings back exactly what was saved, on top of what is newer |
+| 4 | What he typed after the first message was not saved | 1 of 14 messages in one project's list, 8 of 20 in another's, which was 99% pasted documents | His words are read from the transcript, also those typed while a chat works; pasted documents are kept beside them, other chats' texts are left out |
+| 5 | A version of the brain finished on 3 December, three of his standing rules and the records of 61 chats lay on side branches | He repeated himself; the brain's picture of what work costs rested on a tenth of it | What a chat learns, and the brain's own changes, go to `main` by themselves (D-26, D-27); his rules are one page every chat loads (D-28) |
+| 6 | Nothing said which model and effort a chat gets, and the memory recommended Fable | Chats went on working on Fable after he had chosen Opus 5.6; the helpers of a main chat at max all ran at max | Fixed roles, named each time a chat or helper is opened (D-23) |
+| 7 | Visual work was finished when the page was not blank | "Vibe coded" was his word for apps whose checks were all green | One method, tools that photograph and check every screen, his choice from numbered pictures (D-29) |
+| 8 | Checks were written by the author of the code | An independent reader found 86 faults behind 549 passing tests | One look by somebody who did not build it; audits as a kind of work of their own (D-30) |
+| 9 | The release ran the checks before looking at `main`, up to three times, with a learned time limit | 39 minutes lost once, a long check cut off once, released branches that looked unfinished for ever | One loop for every repository (D-26) |
+| 10 | Costs left out most helpers and used old prices | One chat was shown as $33 that had cost $89 at list price | Every helper is counted, prices of 22 December, one figure for a whole project |
+| 11 | After a compaction nothing told the chat to read its place again; one project had a setting that compacted at 184,000 tokens | Two chats spent 19% and 26% of their time compacting | `CLAUDE.md` says what to keep and what to run; the hook tells an auxiliary chat; boot names a setting that is too low |
+| 12 | "Without narrating the process", bans on looking at git, "be thorough" | Hours of silence on his phone; a chat not allowed to notice that a note was old | Reasons instead of bans; a plan in two sentences and one line at each major part, as the makers of Opus 5.6 advise |
+
+What worked and was kept: work ends in `main` without asking him; checks recorded with their exit code; features that turn true only after a passing check; decisions written down with their reason; the saving of unfinished work, which is the only reason some of it still exists; the short core text.
+
+## 3. What Opus 5.6 changed
+
+- It follows a goal with its reasons better than a list of steps, and takes a ban literally. The texts were rewritten from orders to reasons, and general orders to verify were removed where a check exists.
+- It keeps its work simple unless asked for more. So the visual method asks for detail by name, and lists the looks that give a page away as generated.
+- Its effort levels lie close together in quality and far apart in price: 55.7% to 57.6% on the hardest coding test, from about $1.35 to $12.68 a task. So max is for the chat that decides, high for those that build, medium for small and fully described parts.
+- Its context is large and compaction is cheap. A main chat stays, compacts and reads its place from the files; a handover is for when he wants one.
+
+## 4. What the brain does in a long project now
+
+1. **Start.** Boot says which project, which branch holds the work, what is next, what other chats left. His words are saved.
+2. **Plan.** One page he can read, with what he can open first.
+3. **Divide.** Parts that are independent become auxiliary chats; what several share is built first. `chats new`, `open`, `opened`.
+4. **While they work.** The main chat does its own part and waits for news without spending anything. A question goes into the chat's brief as an answer.
+5. **Merge.** Each part: only its own files, its check on the merged code, undone when red. Then a look at the whole.
+6. **Release.** One call.
+7. **End.** The list of branches must be empty or explained.

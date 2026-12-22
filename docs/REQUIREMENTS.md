@@ -1,5 +1,7 @@
 # Requirements trace
 
+> **History.** The first requests of 10 November 2026 and what answered them then. Later ones: `docs/DECISIONS.md`.
+
 Every clause of the owner's two requests (2026-11-10), the mechanism that answers it, and the evidence. Status: **met** (built and checked in the build session), **reframed** (cannot be delivered as worded; what was delivered instead), **live** (built, but only a live two-repo session can prove it; ticket in `docs/plan/tickets.json`).
 
 ## Request 1

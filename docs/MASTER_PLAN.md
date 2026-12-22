@@ -1,5 +1,7 @@
 # Claude Brain — Master Plan
 
+> **History.** The first plan, 10 November 2026, kept as it was written. How the brain works now: `README.md`; what changed since and why: `docs/DECISIONS.md`, from D-18 on.
+
 Version 1.0 · written 2026-11-10 · for Javier · built from ten independent analyst reports in `docs/research/`
 
 > **Later additions.** After this plan was written, a second research round (Hugging Face papers and community reports, ten more researchers) added a statistical learning module, an update radar, an evaluation system and an instruction lint. The operative spec for those, written for the executing agent, is `docs/EXECUTION_PLAN.md`; where the two differ, that file is current.

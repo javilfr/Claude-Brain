@@ -1,5 +1,7 @@
 # Build status
 
+> **History.** The state after the first build, 10 November 2026. Later results: `docs/plan/opus56/PLAN.md`.
+
 Where the brain stands after the build session of 2026-11-10. Ticket state is in `docs/plan/tickets.json`; this file is the evidence behind it.
 
 ## Done and checked in the build session
