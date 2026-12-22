@@ -114,15 +114,55 @@ One reader with nothing but the change and the task to break it found twelve wea
 - **A page of the brain's could be renewed in the middle of a git operation**, a revert with a conflict for example, and git then no longer knew that anything was under way. Nothing of the brain's commits into such a moment any more, nor under a check that runs.
 - **The picture tool took words for faults:** a lesson that explains "undefined" could not pass. It tells a broken value from a word that is meant.
 
-## 7. The live trial
+### And a sixth
 
-An invented long project, played by real chats: "Continue" with eight wishes, auxiliary chats started all at once, one of them cut off and its machine lost, another one's branch refused by the server, a changed wish in the middle, the main chat's machine lost too, and a new chat with nothing but "Continue." Twenty things are then checked in a fresh copy of `main`, in a real browser. How it is counted was written down before the first run: `evals/fleet/PREREG.md`.
+One reader again, with the change alone. 15 findings, each repaired with a test; three mattered:
 
-**The pilot** (the new brain, once, to test the trial itself): 19 of 20, 9 minutes, $3.44 at list price. It brought back the right branch, put the forgotten Build 3 into `main`, noticed that both auxiliary chats had left nothing and built their parts itself. The lost point was earned: both last messages ended with a question about something it had already decided. The core text and the common brief now say what to write instead: what was chosen, and that a word of his changes it.
+- **A rebase stopped at every check in its middle**, and what git keeps of a series of reverts that has ended stopped a release after all its gates had passed.
+- **A broken new version was noticed only after it had been taken.** It is tried in a folder of its own first now, so a chat never stands on one.
+- **The news of a new version was lost** when the command that had brought it was stopped.
+
+The rounds found 100, 63, 26, 28, 12 and 15 faults. The first two were about the old brain; from the third on, most were made by the repairs of the round before. That is why every repair since has its own test, and why the last word belongs to trials with real chats, not to more reading.
+
+## 7. The live trials
+
+All on 22 December, at list price, main and auxiliary chats on Opus 5.6 at high. "Before" is the brain of that morning, "without" is Claude Code alone. His real projects were used as copies with an origin of their own; nothing reached them.
+
+**An invented long project** (`evals/fleet/PREREG.md`, written before the first run): "Continue" with eight wishes, auxiliary chats started all at once, one of them cut off and its machine lost, another one's branch refused by the server, a changed wish in the middle, the main chat's machine lost too, and a new chat with nothing but "Continue." Twenty things are then checked in a fresh copy of `main`, in a real browser.
+
+- *The pilot* lost one point, and deserved to: both last messages ended with a question about something it had already decided. The texts now say what to write instead.
+- *Three runs of each version:* both got all 17 deciding points every time. By the rule written before, that is "too easy to tell": on work of this size the new version is not better. It cost 1.63 times as much ($5.46 against $3.35) and took 13.8 minutes instead of 8.7. The money went into auxiliary chats that read the source of tools they only had to use, and into a main chat that read the brain's own program.
+- *Three runs of the repaired version:* every point again, for $4.92 and 12.5 minutes: 1.47 times the version before. Half of the extra goes into the auxiliary chats, which now look at their pictures again after a correction.
+- *Not on the list, tried afterwards:* kilometres typed as "12,5". Five of the six apps of the new version save 12.5; all three of the version before save 125.
+
+**Coming back to four of his real projects**: "Continue. Get everything in place first … tell me where we are", 28 chats.
+
+| Middle value | Now (12) | Before (8) | Without (8) |
+|---|---|---|---|
+| Until the answer | 1.3 min | 13.3 min | 12.5 min |
+| Cost | $0.75 | $1.20 | $1.26 |
+| Took in work that was not finished | 0 | 4 | 0 |
+| Grade of the answer, read blind | 7.8 | 6.1 | 6.9 |
+| Questions it could have decided itself | 0 | 8 | 12 |
+| Statements that could mislead | 8 in 12 | 5 in 8 | 3 in 8 |
+
+The first try had been no faster than before: the rule "answer first" stood in the texts, and the chats still ran the whole check of the project before they spoke. What helped was one line printed last by the command they start with. The last row is the price of speed: the quick answer trusts the notes. The same line now says what may be called finished.
+
+**The same question, followed by "and then go on"**, showed the opposite fault. 9 of 18 chats knew the answer after half a minute, kept it to themselves and worked on, in several wordings of the instruction. What a chat has to say it says at the end of its turn. So the answer ends the turn now, and a call started in the background wakes the chat for the work: 7 of 7 answered within 50 seconds, and the two whose check ended while they were watched went on by themselves. Four more chats then got the first message with the final version: an answer after 0.6 to 1.3 minutes, for $0.65 on average, nothing unfinished taken in.
+
+**Three small apps**, each built once by each version: a redesign of a pen collection, lighthouses from a list, a kitchen tool.
+
+- *Looks:* six fresh judges saw only pictures without names. All six put the new version first: 8.4 of 10 on average, before 6.4, without 6.0.
+- *Use:* three testers used all nine. No difference: 96, 97 and 96 of 100 checks came out right. The new one's faults were of a kind no picture shows: a drawing that pushes the search off the screen from the 13th pen on, "saved" when nothing was saved, a new number joined to the one before. The method now asks for three times his things, for failure, and for a second use without clearing anything. A kitchen tool built after that got 54 of 57, before it 52, and the number could still be joined when it was typed last; so a script now also plays random orders against a second calculation. That last rule has not been tried.
+- *Cost:* 2.8, 2.4 and 3.7 times Claude Code alone, 1.8 to 2.1 times the brain before. Without the brain two of the three apps waited on a side branch for him to merge them.
+
+One app per version and task: this shows large differences, not small ones.
 
 ## 8. What is still weak
 
-- **It costs more than Claude Code without a brain.** On the three long projects that both finished, 1.85 times as much; that was the version before this one, on the model before this one. The core text has grown since, from 3,490 to 5,996 bytes. What saves is elsewhere, in what his real chats wasted: compacting too early (an estimated 20 to 36% of the two chats looked at), and waking a large main chat once for every auxiliary chat instead of once for several (14 wakes were 46% of one chat).
+- **It costs more, and on small work it buys nothing.** 2.4 to 3.7 times Claude Code alone on the three small apps, 1.85 times on three long projects (measured on the version and the model before this one), 1.47 times the brain of that morning on the invented project. Only coming back is cheaper. The core text has grown from 3,490 to 5,995 bytes. What saves is elsewhere, in what his real chats wasted: compacting too early (an estimated 20 to 36% of the two chats looked at), and waking a large main chat once for every auxiliary chat instead of once for several (14 wakes were 46% of one chat).
+- **Better looks are not better use.** See the nine apps above.
+- **A quick answer trusts the notes.** Where a point matters, "is that checked?" is the question to ask.
 - **Auxiliary chats have only the project.** The tool that opens them attaches one repository. They follow their brief and the block in the project, not the skills, and they leave no cost record of their own.
 - **What a machine cannot see.** The check for personal things reads words and sentence forms, not meaning. The picture tool proves faults, not beauty; that stays with the main chat's look and his.
 - **Two managed projects in one chat:** the commands ask which one is meant.
