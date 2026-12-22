@@ -56,7 +56,7 @@ def main() -> int:
         if not transcript or os.environ.get("BRAIN_NO_CAPTURE") == "1":
             return 0  # harness calls (evals, replays) are not working sessions
         from engine import common as c
-        from engine import ledger
+        from engine import land, ledger
         main_path = Path(transcript)
         subdir = main_path.parent / main_path.stem / "subagents"
         subs = sorted(subdir.rglob("agent-*.jsonl")) if subdir.is_dir() else []  # workflow agents are deeper
@@ -64,7 +64,10 @@ def main() -> int:
         if project is not None and not c.is_managed(project):
             project = None
         with contextlib.redirect_stdout(io.StringIO()):
-            ledger.capture(BRAIN, sid, main_path, subs, project)
+            made = ledger.capture(BRAIN, sid, main_path, subs, project)
+        # The next close lands this record. Until then it must not look like unsaved work: in a chat that has only
+        # the brain, the cloud's own Stop hook would send Claude round again after every answer.
+        land.hide(BRAIN, [Path(made["inbox"]).resolve().relative_to(BRAIN).as_posix()])
     except Exception:  # never block the session
         return 0
     return 0

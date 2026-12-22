@@ -48,6 +48,8 @@ def main() -> int:
         if not hookstate.once(sid, "UserPromptSubmit", prompt):
             return 0
         from engine import said, state
+        if said.from_a_timer(data):
+            return 0
         prompt = said.with_pictures(prompt, len(pictures) if isinstance(pictures, list) else 0)
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             state.push_later(state.save_request(BRAIN, prompt, sid, since=_chat_start(data), push=False), sid)

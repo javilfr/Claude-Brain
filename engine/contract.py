@@ -164,7 +164,7 @@ def add_stock() -> int:
 
 
 def own_lines(text: str) -> list[str]:
-    """Lines a project wrote into the managed block: a rule of Catnip's stood
+    """Lines a project wrote into the managed block: one of a real project stood
     there, and an update would have thrown it away without a word."""
     i, j = text.find(BEGIN), text.find(END)
     if i < 0 or j < i:

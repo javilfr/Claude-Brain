@@ -76,6 +76,7 @@ class Chat:
     branch: str = ""
     paths: list[str] = field(default_factory=list)
     check: str = ""
+    model: str = ""       # only when he named one; else the role's
     effort: str = "high"
     status: str = "planned"
     session: str = ""
@@ -83,6 +84,7 @@ class Chat:
     opened: str = ""
     answered: str = ""
     merged: str = ""      # the commit that was merged
+    closed: str = ""      # the commit its branch was at when it was closed
     why: str = ""
     # read from the branches
     sha: str = ""
@@ -94,6 +96,7 @@ class Chat:
     reported: int = 0
     pictures: list[str] = field(default_factory=list)
     pictured: int = 0
+    again: bool = False   # merged or closed, and after that it pushed work, or a report with something new for the main chat
 
     @property
     def file(self) -> str:
@@ -102,7 +105,7 @@ class Chat:
 
 # ---------------------------------------------------------------- the register
 _FRONT = re.compile(r"\A---\n(.*?)\n---\n?", re.S)
-_KEYS = ("branch", "paths", "check", "effort", "status", "session", "main", "opened", "answered", "merged", "why")
+_KEYS = ("branch", "paths", "check", "model", "effort", "status", "session", "main", "opened", "answered", "merged", "closed", "why")
 
 
 def parse(name: str, text: str) -> Chat:
@@ -157,7 +160,8 @@ def look(project: Path, chats: list[Chat]) -> None:
         if b is None:
             continue
         ch.sha, ch.when = b["sha"], b["when"]
-        if ch.status in HANDLED and (ch.sha == ch.merged or ch.status == "dropped"):
+        end = {"merged": ch.merged, "dropped": ch.closed}.get(ch.status, "")
+        if ch.status in HANDLED and (ch.sha == end or (ch.status == "dropped" and not end)):  # an older brief does not say where it was closed
             continue
         d = br.compare(project, head, ch.sha)
         ch.ahead, ch.files = 0 if d.kind == "merged" else d.commits, d.files if d.kind == "work" else []
@@ -168,6 +172,12 @@ def look(project: Path, chats: list[Chat]) -> None:
         text = br.out(project, "show", f"{ch.sha}:{report}")
         m = _STATE.search(text)
         ch.state = m.group(1).lower() if m else ""
+        if ch.status in HANDLED:
+            was = br.out(project, "show", f"{end}:{report}")
+            since = br._names(br.out(project, "diff", "--name-only", "-z", end, ch.sha)) if ch.status == "dropped" else ch.files
+            ch.again = _news_in(text) != _news_in(was) or any(not br.is_bookkeeping(f) for f in since)
+            if text == was:  # new files under the report from before: it is at work again
+                ch.state = "working"
         rest = [l.strip(" -*#") for l in (text[m.end():] if m else text).splitlines()]
         ch.line = next((l for l in rest if len(l) > 12), "")
         stamp = lambda path: int(br.out(project, "log", "-1", "--format=%ct", ch.sha, "--", path) or 0)
@@ -176,6 +186,14 @@ def look(project: Path, chats: list[Chat]) -> None:
         ch.pictures = [n for n in br._names(br.out(project, "ls-tree", "-r", "-z", "--name-only", ch.sha, folder))
                        if n.lower().endswith((".webp", ".png", ".jpg", ".jpeg", ".gif", ".html", ".mp4"))]
         ch.pictured = stamp(folder) if ch.pictures else 0
+
+
+def _news_in(report: str) -> tuple:
+    """What a report holds for the main chat: its state while it waits, and the
+    parts that are taken in or shown at a merge."""
+    m = _STATE.search(report or "")
+    waits = m.group(1).lower() if m and m.group(1).lower() in ("question", "blocked") else ""
+    return waits, *(section(report, n) for n in ("For the main chat", "Questions", "He said", "Decisions", "Lessons"))
 
 
 def _time(iso: str) -> int:
@@ -187,10 +205,11 @@ def standing(ch: Chat) -> str:
     """planned · opened · working · silent · pictures · question · blocked · done · by hand · merged · dropped
 
     What the main chat said last counts: a chat that was sent back is at work
-    again, whatever its old report says, and so is one that pushed new files
-    after its merge. ``by hand``: its commits are in this branch, but its
-    check, decisions and lessons were never taken in."""
-    if ch.status == "dropped" or (ch.status == "merged" and not (ch.ahead and ch.files)):
+    again, whatever its old report says. So is one that pushed new files or a
+    new report after it was merged or closed: he may have written there.
+    ``by hand``: its commits are in this branch, but its check, decisions and
+    lessons were never taken in."""
+    if ch.status in HANDLED and not ch.again:
         return ch.status
     if ch.state == "merged":
         return "by hand"
@@ -289,7 +308,10 @@ def board(project: Path, chats: list[Chat], everything: bool = False) -> list[st
         new = f" · {unseen(x)} new picture(s): `BRAIN chats pictures {x.name}`" if s in ("done", "question", "blocked", "silent") and unseen(x) else ""
         t = said.parse_time(x.opened)
         what = (f"pushed {br.age(x.when)} ago, {x.ahead} commit(s), {len(x.files)} file(s)" if x.sha and x.ahead else
+                "its commits are in this branch" if s == "by hand" else
                 f"opened {br.age(int(t.timestamp()))} ago, nothing pushed" if t and s not in HANDLED else x.why or "")
+        if x.status == "dropped" and x.again:
+            what += f", closed before: {x.why or 'no reason given'}"
         lines.append(f"- {x.name}: {s}" + (f" · {what}" if what else "") + (f" · \"{c.clip(x.line, 140)}\"" if x.line else "") + new
                      + (f" → {_NEXT[s].format(n=x.name)}" if s in _NEXT else ""))
     lost, notes = strays(project, chats)
@@ -304,10 +326,11 @@ def board(project: Path, chats: list[Chat], everything: bool = False) -> list[st
 
 def summary(project: Path) -> str:
     """One line for boot and resume, without fetching; "" when there is none."""
-    chats = [x for x in load(project) if x.status not in HANDLED]
+    chats = load(project)
+    look(project, chats)
+    chats = [x for x in chats if standing(x) not in HANDLED]
     if not chats:
         return ""
-    look(project, chats)
     order = ("done", "question", "blocked", "by hand", "pictures", "silent", "working", "opened", "planned")
     parts = []
     for s in order:
@@ -327,10 +350,14 @@ def problems(project: Path, ch: Chat, chats: list[Chat]) -> list[str]:
     left = [l.strip() for l in text.splitlines() if re.match(r"\s*<[^!/][^>]*>\s*$", l) and "://" not in l]
     if left:
         bad.append("not filled in: " + "; ".join(c.clip(l, 60) for l in left[:3]))
+    if not ch.check and not c.load_manifest(project).get("commands", {}).get("check_fast"):
+        bad.append("no `check`: name the command that proves its work")
     heads = [h.strip().lower() for h in re.findall(r"^#{2,3} (.+)$", text, re.M)]
     for h in HEADINGS:
         if not any(x.startswith(h.lower()) for x in heads):
             bad.append(f"no section \"{h}\"")
+        elif not section(text, h):
+            bad.append(f"nothing under \"{h}\"")
     for o in chats:
         if o.name == ch.name or o.status in HANDLED:
             continue
@@ -355,21 +382,28 @@ def web_address(project: Path) -> str:
     return f"https://github.com/{m.group(1)}/{m.group(2)}" if m and ("github" in url or "/git/" in url) else re.sub(r"//[^/@]*@", "//", url)
 
 
-def first_message(project: Path, ch: Chat) -> str:
+def first_message(project: Path, ch: Chat, goes_on: bool = False) -> str:
     title = c.load_manifest(project).get("project", {}).get("title") or project.name
     return (f"You are an auxiliary chat of {title}, on branch {ch.branch}. Read {FOLDER}/README.md, then {ch.file}, and do that job "
-            f"completely, without asking. Push after every finished piece, only to your own branch: the main chat merges. Keep "
+            f"completely, without asking. "
+            + (f"An earlier chat began this and is gone: its work is on your branch. Read its report and `git log --oneline -15` first, then "
+               f"your brief as it is now (`git fetch -q origin {ch.main} && git show FETCH_HEAD:{ch.file}`), and go on from there. " if goes_on else "")
+            + f"Push after every finished piece, only to your own branch: the main chat merges. Keep "
             f"{FOLDER}/{ch.name}.report.md true. When it says `state: done` and everything is pushed, stop.")
 
 
 def session_fields(project: Path, ch: Chat) -> dict:
     """The exact arguments of ``create_session``. Model and effort are always
-    named: left out, a chat runs at medium effort on whatever is the default."""
+    named: left out, a chat runs at medium effort on whatever is the default.
+    A branch that holds commits of its own belonged to a chat that is gone:
+    the new one starts from it, or it would build the part again and could not push."""
     who = c.role("auxiliary")
     title = c.load_manifest(project).get("project", {}).get("title") or project.name
-    return {"title": f"{title} · {ch.title}", "source_url": web_address(project), "source_revision": ch.main, "outcome_branch": ch.branch,
-            "model": who["model"], "effort": ch.effort or who["effort"], "permission_mode": "auto",
-            "tags": [slug(title)], "prompt": first_message(project, ch)}
+    there = br.sha_of(project, f"refs/remotes/origin/{ch.branch}")
+    goes_on = bool(there) and not br.contains(project, "HEAD", there)
+    return {"title": f"{title} · {ch.title}", "source_url": web_address(project), "source_revision": ch.branch if goes_on else ch.main,
+            "outcome_branch": ch.branch, "model": ch.model or who["model"], "effort": ch.effort or who["effort"], "permission_mode": "auto",
+            "tags": [slug(title)], "prompt": first_message(project, ch, goes_on)}
 
 
 def _commit(project: Path, paths: list[str], message: str, push: bool = True) -> str:
@@ -405,6 +439,13 @@ def section(text: str, *names: str) -> str:
 
 
 _NOTHING = re.compile(r"[\W_]*(none|nothing|no|keine?|nichts|ninguna?|nada|n/?a)?[\W_]*", re.I)
+_NOTHING_NEW = re.compile(r"[\W_]*(?:none|nothing|nichts|nada|ningun[ao]?|n/?a|(?:no|keine?) (?:new|further|other|more|additional|changes?|weiteren?|neuen?))\b", re.I)
+
+
+def _empty(line: str) -> bool:
+    """"None beyond the brief." says that there is nothing. "Nothing is saved
+    before he taps Done, because …" is a decision."""
+    return bool(_NOTHING.fullmatch(line) or (_NOTHING_NEW.match(line) and len(line) <= 80 and not re.search(r"\b(?:because|weil|porque|so that)\b", line, re.I)))
 
 
 def asked(text: str, file: str) -> list[str]:
@@ -430,13 +471,20 @@ def collect(project: Path, ch: Chat, text: str) -> list[str]:
     words = []
     for l in section(text, "He said", "Javier said", "The owner said").splitlines():
         m = _SAID_LINE.match(l.strip())
-        body = m.group(2) if m else l.strip(" -*\"“”")
-        if len(body) > 3 and not body.startswith("<"):
-            words.append((c.now_iso(), body))
+        when = said.by_hand(m.group(1) if m else l)
+        if m:
+            body = m.group(2)
+        elif when:  # no quotation marks, but the time he said it
+            body = re.sub(r"^.{0,40}?\b[ap]\.?m\.?\W*", "", l.strip(), flags=re.I).strip(" \"“”")
+        else:
+            body = re.sub(r"^[-*•\s]+", "", l)
+            body = body.strip("\"“” ") if body[:1] in "\"“" else ""
+        if len(body) > 3 and not body.startswith("<") and not (not m and _empty(body)):
+            words.append((when or c.now_iso(), body))
     n = said.add(project, [w for w in words if said.flat(w[1]) not in said.flat(c.read_text(project / said.REQUESTS))], who=f"in the chat {ch.name}")
     if n:
         out.append(f"{n} message(s) he typed there are now in {said.REQUESTS}")
-    decided = [l.strip(" -*") for l in section(text, "Decisions", "Decided").splitlines() if len(l.strip(" -*")) > 10]
+    decided = [l.strip(" -*") for l in section(text, "Decisions", "Decided").splitlines() if len(l.strip(" -*")) > 10 and not _empty(l.strip(" -*"))]
     if decided:
         f = project / ".brain" / "DECISIONS.md"
         have = c.read_text(f)
@@ -446,7 +494,7 @@ def collect(project: Path, ch: Chat, text: str) -> list[str]:
                 fh.write(("" if have.endswith("\n") or not have else "\n")
                          + "".join(f"| - | {c.today()} | {d.replace('|', '/')} | chat {ch.name} | done |\n" for d in new))
             out.append(f"{len(new)} decision(s) added to .brain/DECISIONS.md")
-    learned = [l.strip(" -*") for l in section(text, "Lessons").splitlines() if len(l.strip(" -*")) > 15]
+    learned = [l.strip(" -*") for l in section(text, "Lessons").splitlines() if len(l.strip(" -*")) > 15 and not _empty(l.strip(" -*"))]
     kept = sum(lessons.add(project, l, ch.paths, branch=ch.branch).startswith("lesson kept") for l in learned)
     if kept:
         out.append(f"{kept} lesson(s) kept in {lessons.FILE}")
@@ -483,20 +531,22 @@ def merge_one(project: Path, ch: Chat, force: bool = False, keep: bool = False) 
         return False, [f"{ch.name}: not merged, what it calls done is older than your last answer. Wait for its new report, or merge it as it is with --force"]
     if not here and ch.state != "done" and not force:
         return False, [f"{ch.name}: not merged, its report says `{ch.state or 'nothing yet'}`. Wait for `done`, or merge it as it is with --force"]
+    forced = " --force" if force else ""
     own = ch.paths + [f"{FOLDER}/{ch.name}"]
     beyond = [f for f in ch.files if not _within(f, own) and not f.startswith(f"{FOLDER}/{ch.name}.")]
     if beyond and not force:
         return False, [f"{ch.name}: not merged, it changed files that are not its own: {br._list(beyond, 6)}. "
                        f"Look: `git diff HEAD...origin/{ch.branch} -- <file>`; merge with --force if they are right"]
-    before = br.sha_of(project, "HEAD")
     dirty = [p for code, p in br.changed(project) if code != "??" and not br.is_bookkeeping(p)]
     if dirty:
         return False, [f"{ch.name}: not merged, uncommitted changes here: {br._list(dirty)}. Commit them first"]
     books = [p for code, p in br.changed(project) if code != "??"]
     if books:
         _commit(project, books, "chore(brain): records", push=False)
-        before = br.sha_of(project, "HEAD")
+    br.keep_new_lists(project, f"origin/{ch.branch}")
+    before = br.sha_of(project, "HEAD")
     ok, why = (True, "") if here else br.merge(project, f"origin/{ch.branch}", f"Merge {ch.name}: {ch.title}", ff=False)
+    merged = br.sha_of(project, "HEAD")
     if not ok:
         return False, [f"{ch.name}: not merged, {why}. Merge it by hand: `git merge origin/{ch.branch}`, settle them, commit, then "
                        f"`BRAIN chats merge {ch.name}` again: it runs the check and takes in its decisions and lessons"]
@@ -504,6 +554,7 @@ def merge_one(project: Path, ch: Chat, force: bool = False, keep: bool = False) 
     lines = []
     if command:
         from .gate import run_filtered
+        print(f"{ch.name}: its check runs now on the merged code; until this command ends, change nothing in this folder", flush=True)
         r = run_filtered(command, project, project if c.is_managed(project) else None, timeout=3600)
         if r["exit"]:
             lines = [f"{ch.name}: its check fails on the merged code (exit {r['exit']}, {r.get('seconds', 0):.0f} s): `{command}`",
@@ -512,10 +563,13 @@ def merge_one(project: Path, ch: Chat, force: bool = False, keep: bool = False) 
                 lines.append(f"  whole log: {r['log']}")
             if keep or here:
                 return False, lines + [f"  the merge is in this branch: repair it here, commit, then `BRAIN chats merge {ch.name}` again"]
+            if br.sha_of(project, "HEAD") != merged:  # going back now would throw that commit away
+                return False, lines + ["  not undone, because you committed on top of it meanwhile: repair it here, commit, then "
+                                       f"`BRAIN chats merge {ch.name}` again"]
             br.run(project, "reset", "-q", "--keep", before)
             undone = br.sha_of(project, "HEAD") == before
             return False, lines + ["  the merge was undone, this branch is as before. Repair it yourself after "
-                                   f"`BRAIN chats merge {ch.name} --keep`, or send it back with `BRAIN chats answer {ch.name}`" if undone else
+                                   f"`BRAIN chats merge {ch.name}{forced} --keep`, or send it back with `BRAIN chats answer {ch.name}`" if undone else
                                    "  the merge is still here: it could not be undone, look at `git status`"]
         lines.append(f"{ch.name}: merged, `{c.clip(command, 80)}` passes ({r.get('seconds', 0):.0f} s)" + _passed(project, command, r))
     else:
@@ -559,6 +613,16 @@ def news(project: Path, chats: list[Chat]) -> dict[str, str]:
     return out
 
 
+def typed_there(project: Path, chats: list[Chat]) -> list[str]:
+    """What he typed in the auxiliary chats since the last look, now also in
+    this project's list: his newest words bind every chat, not only the one he
+    typed them in, and not only after its merge."""
+    if br.current_branch(project) in {x.branch for x in chats}:
+        return []
+    got = br.take_words(project, [x.sha for x in chats])
+    return [f"- he wrote in the chat {x.name}: {c.clip(' '.join(words.split()), 400)}" for x in chats for _, words in got.get(x.sha, [])]
+
+
 def seen(project: Path, chats: list[Chat]) -> None:
     try:
         c.write_json(_seen_file(project), news(project, chats))
@@ -591,20 +655,23 @@ def wait(project: Path, minutes: float, every: float = 60, now: dict | None = No
         problem = br.fetch(project)
         chats = load(project)
         look(project, chats)
+        typed = typed_there(project, chats)
         new = {k for k, v in news(project, chats).items() if old.get(k) != v}
         running = [x for x in chats if standing(x) in ("opened", "working", "pictures", "silent")]
         if now is not None:
             now["names"] = [x.name for x in running]
-        if new or not running or time.monotonic() >= end:
+        if new or typed or not running or time.monotonic() >= end:
             if new and not first:  # chats often finish together: one look at all of them
                 time.sleep(min(every, 30))
                 br.fetch(project)
                 chats = load(project)
                 look(project, chats)
+                typed += typed_there(project, chats)
             seen(project, chats)
-            head = (f"news from {', '.join(sorted(new))}" if new else "no chat is working: nothing to wait for" if not running
+            head = (f"news from {', '.join(sorted(new))}" if new else "he wrote in another chat" if typed
+                    else "no chat is working: nothing to wait for" if not running
                     else f"{minutes:g} minutes passed, no news; still working: {', '.join(x.name for x in running)}")
-            return [head + (f" ({problem})" if problem else ""), *board(project, chats)]
+            return [head + (f" ({problem})" if problem else ""), *typed, *board(project, chats)]
         first = False
         time.sleep(max(1.0, min(every, end - time.monotonic())))
 
@@ -640,10 +707,17 @@ def cmd_board(args) -> int:
         print(f"WARNING: {problem}; what follows is from the last fetch")
     chats = load(project)
     look(project, chats)
-    for l in board(project, chats, args.all):
+    for l in typed_there(project, chats) + board(project, chats, args.all):
         print(l)
     seen(project, chats)
     return 0
+
+
+def as_headings(text: str) -> str:
+    """A brief written as a list of bold words ("- **Goal**: …") with a
+    heading for each of them."""
+    names = "|".join(re.escape(h) for h in re.findall(r"^## (.+)$", BRIEF, re.M))
+    return re.sub(rf"(?im)^\s{{0,3}}(?:[-*+]\s+)?\*\*({names})(?::\*\*|\*\*\s*:?)[ \t]*", lambda m: f"\n## {m.group(1)}\n\n", text).strip()
 
 
 def cmd_new(args) -> int:
@@ -656,11 +730,15 @@ def cmd_new(args) -> int:
     if f.exists():
         print(f"{f.relative_to(project)} exists already: edit it, or take another name")
         return 1
-    given = "" if sys.stdin.isatty() else sys.stdin.read().strip()
+    given = as_headings("" if sys.stdin.isatty() else sys.stdin.read().strip())
     pid = slug(c.load_manifest(project).get("project", {}).get("id") or project.name)
     who = c.role("auxiliary-simple" if args.simple else "auxiliary")
+    model = c.model_named(args.model) if args.model else ""
+    if args.model and not model:
+        print(f"no model called {args.model} in memory/models.json: nothing written")
+        return 1
     ch = Chat(name, branch=args.branch or f"claude/{pid}-{name}", paths=[p.strip() for p in (args.paths or "").split(",") if p.strip()],
-              check=args.check or "", effort=who["effort"], main=br.current_branch(project))
+              check=args.check or "", model=model, effort=args.effort or who["effort"], main=br.current_branch(project))
     title = args.title or name.replace("-", " ").capitalize()
     write(project, ch, given if given.startswith("# ") else f"# {title}\n\n{given or BRIEF}")
     made = contract.ensure_kit(project)
@@ -668,7 +746,7 @@ def cmd_new(args) -> int:
         _commit(project, contract.kit_files(project), "chore(brain): what auxiliary chats need", push=False)
         print("added for the auxiliary chats: " + ", ".join(made))
     bad = problems(project, ch, load(project))
-    print(f"brief {f.relative_to(project)} · branch {ch.branch} · effort {ch.effort}")
+    print(f"brief {f.relative_to(project)} · branch {ch.branch} · effort {ch.effort}" + (f" · model {ch.model}" if ch.model else ""))
     for b in bad:
         print("  still missing: " + b)
     if not bad:
@@ -695,6 +773,7 @@ def cmd_open(args) -> int:
     from . import contract
     if contract.ensure_kit(project):
         _commit(project, contract.kit_files(project), "chore(brain): what auxiliary chats need", push=False)
+    br.fetch(project)
     lessons.gather(project)  # those that chats wrote on branches of their own
     for x in picked:
         x.main = br.current_branch(project)
@@ -711,7 +790,7 @@ def cmd_open(args) -> int:
         print(f"note: uncommitted here and so not in the new chats: {br._list(loose)}")
     for l in week.lines(week.read()):
         print(l)
-    print("Call `create_session` once for each of these, with exactly these fields:")
+    print("Call `create_session` once for each of these, with exactly these fields (another model or effort only when he named it: `--model`, `--effort` of `chats new`, or on top of the brief):")
     for x in picked:
         print(json.dumps(session_fields(project, x), ensure_ascii=False))
     print("Then record them: `BRAIN chats opened " + " ".join(f"{x.name}=<session id>" for x in picked) + "`, "
@@ -847,14 +926,14 @@ def cmd_close(args) -> int:
     project = _project(args)
     if project is None:
         return 1
+    br.fetch(project)  # what it pushed until now is what is closed
     chats = load(project)
     ch = find(chats, args.name)
     if args.name in (released_to(project), br.current_branch(project)):
         print(f"{args.name} is not an auxiliary chat's branch: nothing closed")
         return 1
     if ch is None:
-        there = lambda: br.sha_of(project, f"refs/remotes/origin/{args.name}")
-        if not there() and (br.fetch(project) or not there()):
+        if not br.sha_of(project, f"refs/remotes/origin/{args.name}"):
             print(f"no brief and no branch called {args.name}")
             return 1
         taken, short, whole = {x.name for x in chats} | {"readme"}, slug(args.name.split("/", 1)[-1]), slug(args.name.replace("/", "-"))
@@ -862,7 +941,7 @@ def cmd_close(args) -> int:
         body = f"# {ch.name}\n\nA branch without a brief, closed by the main chat."
     else:
         body = None
-    ch.status, ch.why = "dropped", c.clip(args.why, 200)
+    ch.status, ch.why, ch.closed = "dropped", c.clip(args.why, 200), br.sha_of(project, f"refs/remotes/origin/{ch.branch}")
     write(project, ch, body)
     problem = _commit(project, [FOLDER], f"chore(brain): {ch.name} closed")
     print(problem or f"{ch.name} closed: {ch.why}. Its branch stays; nothing was deleted")
@@ -884,10 +963,13 @@ def cmd_audit(args) -> int:
     lost = unexplained(project, chats)  # not what others released, nor another main chat's auxiliary chats
     for l in board(project, chats)[1:]:
         print(l)
+    saved = br.saved_lines(project, show=6)
+    for l in saved:
+        print("- " + l)
     if open_ or lost:
         print(f"{len(open_)} chat(s) not finished, {len(lost)} branch(es) without a brief")
         return 1
-    print("every branch is merged or closed with a reason: nothing is left behind")
+    print("every branch is merged or closed with a reason" + ("; look at what only a snapshot holds (above)" if saved else ": nothing is left behind"))
     return 0
 
 
@@ -910,6 +992,8 @@ def register(sub) -> None:
     k.add_argument("--title")
     k.add_argument("--branch", help="default: claude/<project>-<name>")
     k.add_argument("--simple", action="store_true", help="fully specified, no judgement needed: medium effort")
+    k.add_argument("--effort", choices=("low", "medium", "high", "xhigh", "max"), help="only when he named one")
+    k.add_argument("--model", help="only when he named one, as he named it: fable, \"opus 5.5\"")
     k = add("open", cmd_open, "check and push the briefs, print the exact create_session fields")
     k.add_argument("names", nargs="*")
     k = add("opened", cmd_opened, "record the session of each opened chat")

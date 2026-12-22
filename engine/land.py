@@ -193,7 +193,7 @@ def _through_the_gate(root: Path, names: list[str]) -> tuple[dict[str, str], lis
     return mine, held
 
 
-def _hide(root: Path, landed: list[str], pending: list[str] = ()) -> None:
+def hide(root: Path, landed: list[str], pending: list[str] = ()) -> None:
     """Records that are on ``main`` are nobody's unsaved work: keep them out
     of this checkout's ``git status`` (they stay on disk, for the next close).
     Those that did not land are shown again."""
@@ -242,11 +242,11 @@ def records(root: Path) -> str:
         if how == "landed":
             note = f"brain records on main ({len(mine)} file{'s' if len(mine) > 1 else ''})"
         elif how != "same":
-            _hide(root, [], list(mine))
+            hide(root, [], list(mine))
     left = []
     if how in ("landed", "same"):
         tracked = set(br._names(br.out(root, "ls-files", "-z", "--", INBOX)))
-        _hide(root, [n for n in mine if n not in tracked])
+        hide(root, [n for n in mine if n not in tracked])
         # a file this branch already carries, and the radar's own bookkeeping
         left = br._names(br.out(root, "diff", "--name-only", "-z", "HEAD", "--", *sorted(set(mine) & tracked), "learning/radar"))
         left += br._names(br.out(root, "ls-files", "-z", "--others", "--exclude-standard", "--", "learning/radar"))

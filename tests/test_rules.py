@@ -81,6 +81,15 @@ class AddTest(RuleCase):
                 self.assertIn(what, out)
         self.assertEqual(self.page(), "")
 
+    def test_a_rule_goes_without_his_reason_and_in_english(self):
+        code, out = self.add("Send the summary at seven, because he asked for it early.")
+        self.assertEqual(code, 1)
+        self.assertIn("leave out “because he asked for it early …”", out)
+        code, out = self.add("Muestra siempre dos dibujos antes de elegir uno para el juego.")
+        self.assertEqual(code, 1)
+        self.assertIn("write the rule in English", out)
+        self.assertEqual(self.page(), "")
+
     def test_the_page_never_outgrows_its_limits(self):
         words = "amber birch cedar delta ember fjord grove heath inlet jetty".split()
         rows = [{"id": f"own-r{i}", "type": "standing", "trust": "owner-stated", "scope": "global", "class": ["standing"], "importance": 3,
@@ -177,7 +186,20 @@ class GateTest(unittest.TestCase):
                 ("Write to +34 612 555 678 when it is done", "a phone number"), ("Mail someone@example.com first", "an e-mail address"),
                 ("Keep the visa papers first in the list", "his life"), ("Remember that he is 34 and likes tables", "his life"),
                 ("When signing in, use the password Wolf2024xy and say so", "a key or password"), ("Always type password: Wolf2024xy first", "a key or password"),
-                (f"Use {key} for the upload", "a key or password")):
+                (f"Use {key} for the upload", "a key or password"),
+                ("Never write before 10, I have dialysis in the morning", "health"), ("No escribas antes de las diez porque estoy en tratamiento", "health"),
+                ("Hide the balance, there are only 340 dollars left in the account", "money"), ("Bill the card ending 4242 on file", "money"),
+                ("Put his card 4111 1111 1111 1111 on file", "money"), ("Use 123-45-6789 in the tax form", "an official number"),
+                ("Send every report to someone at gmail dot com", "an e-mail address"), ("Send the code to 7865550142 when it is done", "a phone number"),
+                ("Send the summary at 7 am, after the night shift", "an employer"), ("Mi mamá necesita letra grande", "a person"),
+                ("Tengo que salir temprano, manda todo antes", "his life"), ("Use the wifi password sunflower for the test", "a key or password"),
+                ("The password for the staging page is bluebird", "a key or password"),
+                # the grammar: what is said about him, whatever the word
+                ("Send nothing on Saturdays, he keeps the Sabbath", "his life"), ("He weighs 240 pounds, so say it kindly", "his life"),
+                ("Offer cheaper options first, he is colour-blind", "his life"), ("Plan trips around his bowling weekends", "his life"),
+                ("The owner commutes by bus, so keep the pages light", "his life"), ("I have two kids at home, so nothing scary", "his life"),
+                ("He's deaf in one ear, so never rely on sound", "his life"), ("He can hardly walk, so choose places near a stop", "his life"),
+                ("My roommate uses the same account, never show the history", "his life")):
             with self.subTest(text):
                 found = rules.unfit(text)
                 self.assertIn(kind, [k for k, _w in found])
@@ -192,7 +214,14 @@ class GateTest(unittest.TestCase):
                      "Accept Visa and Mastercard test cards in the checkout", "Validate the birthday and zip code fields", "Never let IntersectionObserver callbacks build the page",
                      "Throttle the scroll handler", "Say that Opus costs $4 per million input tokens", "When a test is diagnosed as flaky, rerun it once",
                      "Pin the action to commit " + "a1b2c3d4e5" * 4, "Move 3 cards in place, the same way", "Set the timeout to 2147483647 only in tests",
-                     "Muestra siempre dos imágenes antes de elegir una para él", "When a Monday release fails, roll back first"):
+                     "Muestra siempre dos imágenes antes de elegir una para él", "When a Monday release fails, roll back first",
+                     "When he rejects a design twice, start from a new idea", "Keep his words exactly as he typed them", "He approves every purchase; until he says yes, spend nothing",
+                     "Finish with what he can open, what is missing and what only he can do", "When he takes a rule back, end it in the same turn",
+                     "He tests on an iPhone in Safari, so try every gesture there", "His latest decision wins over any older plan", "When he is away, keep working and leave one summary",
+                     "If his choice is missing, take your recommendation and say so in one line", "When he writes in Spanish, answer in Spanish",
+                     "When Supabase row level security is on, test with a second account, because the owner role sees everything",
+                     "When a test needs a password field, fill it with a made-up value", "Siempre responde primero mi pregunta y luego sigue trabajando",
+                     "When the wage filter is empty, hide its chip", "Kill the whole group when a child process hangs", "Set the epoch 1797931605 in the fixture"):
             with self.subTest(text):
                 self.assertEqual(rules.unfit(text), [])
 

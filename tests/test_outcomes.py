@@ -150,6 +150,11 @@ class WorkCorrectionTest(OutcomeCase):
         self.assertEqual(st["owner"]["arm"], {"software.bugfix|opus/medium": 1})
         self.assertEqual(st["corrections"], 1)
 
+    def test_a_session_told_in_words_stays_out_of_the_public_record(self):
+        for told in ("garden trip with yuliet", "garden-trip-2024-yuliet", "sess_yuliet"):
+            self.assertEqual(self.correct(of_session=told)[0], 0)
+            self.assertNotIn("yuliet", self.inbox_text())
+
     def test_class_only_correction(self):
         code, out = self.correct(work=None, of_session=None, model=None, effort=None, cls="software.feature")
         self.assertEqual(code, 0, out)

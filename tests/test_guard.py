@@ -212,6 +212,14 @@ class HookTest(unittest.TestCase):
         self.assertEqual(rec["kind"], "ledger")
         self.assertIn("claude-opus-5-5", rec["models"])
 
+    def test_the_record_of_a_turn_does_not_look_like_unsaved_work(self):
+        # In a chat with only the brain, the cloud's own Stop hook sent Claude round again after every answer.
+        git = lambda *a: subprocess.run(["git", "-C", str(self.brain), "-c", "user.name=t", "-c", "user.email=t@t", *a], capture_output=True, text=True)
+        git("init", "-q"), git("add", "-A"), git("commit", "-qm", "brain")
+        run_hook(self.brain, "session_end.py", json.dumps({"session_id": "sess-of-one-turn", "transcript_path": str(FIX / "sess-1.jsonl")}))
+        self.assertEqual(len(list((self.brain / "learning/inbox").glob("*-sess-of-one-turn.jsonl"))), 1)
+        self.assertEqual(git("status", "--porcelain", "--untracked-files=all").stdout, "")
+
     def test_settings_register_both_hooks(self):
         s = json.loads((ROOT / ".claude" / "settings.json").read_text())
         pre = s["hooks"]["PreToolUse"][0]

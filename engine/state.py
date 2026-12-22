@@ -317,7 +317,9 @@ def since_note(project: Path, st: dict, ref: str = "HEAD") -> str:
     then = said.parse_time(noted(st))
     if then is None:
         return ""
-    rows = br.out(project, "log", ref, f"--since={then.isoformat()}", "--no-merges", "--format=%s", "--", ".", ":(exclude).brain").splitlines()
+    # the checkpoint's own commit holds the status page beside the note: that is no work done since
+    rows = br.out(project, "log", ref, f"--since={then.isoformat()}", "--no-merges", "--format=%s", "--", ":(top)",
+                  *(f":(top,exclude){f}" for f in (".brain", "STATUS.md", "NEEDS_YOU.md"))).splitlines()
     if not rows:
         return ""
     return (f"since that note ({br.age(int(then.timestamp()))} ago), {len(rows)} commit(s): "
@@ -529,6 +531,7 @@ def open_elsewhere(project: Path) -> list[str]:
     crew = chats.summary(project)
     stray = chats.unexplained(project, chats.load(project))
     out = [f"Auxiliary {crew}"] if crew else []
+    out += [l[0].upper() + l[1:] for l in br.saved_lines(project)]
     if stray:
         out.append("Branches with work nobody has merged or explained: " + "; ".join(f"{b['name']} ({c.clip(b['subject'], 50)})" for b in stray[:6])
                    + (f" and {len(stray) - 6} more" if len(stray) > 6 else "") + " → `BRAIN chats audit`")
@@ -542,6 +545,11 @@ def handover(project: Path, brain_root: Path | None = None) -> tuple[list[str], 
     release_lease(project)
     st, m = read_state(project), c.load_manifest(project)
     rq, needs = req_counts(project), open_needs(project)
+    from . import orient
+    feats = orient.parse_features(c.read_text(project / orient.FEATURES))
+    if feats:
+        good = sum(f.get("passes") is True for f in feats)
+        rq = {"done": good, "total": len(feats), "open": len(feats) - good}
     branch = br.current_branch(project)
     lines = [
         f"# Handover: {m.get('project', {}).get('title', project.name)}", "",
@@ -675,6 +683,7 @@ def cmd_handover(args) -> int:
     project = c.need_project(args)
     if not project:
         return 1
+    br.fetch(project)  # what other chats pushed meanwhile belongs in the note
     problems, _ = handover(project)
     if problems:
         print("not ready to hand over yet (the note was written; fix these, then run handover again):")

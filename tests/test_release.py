@@ -749,8 +749,27 @@ class GoingBack(World):
         self.assertIn("this branch already has the files", self.release(p, "--back", words=())[1])
         self.assertReleased(p, *self.release(p))
         self.assertEqual(self.on_main("look.css"), "calm")
-        code, out = self.release(p, "--back", words=())  # and "no, the other one"
+        code, out = self.release(p, "--back", words=())  # said again: never back to the version he has just rejected
+        self.assertEqual((code, (p / "look.css").read_text()), (1, "calm\n"), out)
+        self.assertIn("the oldest release on record", out)
+        self.assertIn("newer ones", out)
+        other = next(l.split()[0] for l in out.splitlines() if l.startswith("  "))
+        self.assertEqual(self.release(p, "--back", other, words=())[0], 0)  # "no, the other one"
         self.assertEqual(((p / "look.css").read_text(), (p / "deep/extra.js").exists()), ("neon\n", True))
+
+    def test_going_back_again_goes_further_back(self):
+        p = self.built()
+        self.put(p, {"look.css": "violet\n"})
+        self.assertReleased(p, *self.release(p))
+        for want in ("neon\n", "calm\n"):
+            code, out = self.release(p, "--back", words=())
+            self.assertEqual((code, (p / "look.css").read_text()), (0, want), out)
+            self.assertReleased(p, *self.release(p))
+        self.assertEqual(self.release(p, "--back", words=())[0], 1)
+        self.put(p, {"look.css": "calm, but warmer\n"})  # a new version: its "before" is the one he had gone back to
+        self.assertReleased(p, *self.release(p))
+        self.assertEqual(self.release(p, "--back", words=())[0], 0)
+        self.assertEqual((p / "look.css").read_text(), "calm\n")
 
     def test_a_named_commit_uncommitted_work_and_no_recorded_release(self):
         p = self.built()

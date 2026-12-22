@@ -207,6 +207,8 @@ class ForeignSessions(Base):
         p = self.run_hook(brain, "save_request.py", {"session_id": "local-1", "cwd": str(brain), "prompt": "Build me a thing"},
                           str(brain))  # the same message from a second registration: saved once
         self.assertEqual((proj / ".brain" / "REQUESTS.md").read_text().count("Build me a thing"), 1)
+        self.run_hook(brain, "save_request.py", {"session_id": "local-1", "cwd": str(brain), "prompt": "Check the chats again", "source": "loop_wakeup"}, str(brain))
+        self.assertNotIn("Check the chats", (proj / ".brain" / "REQUESTS.md").read_text())  # a timer, not him
         self.assertEqual(self.run_hook(brain, "session_start.py", {"session_id": "local-1", "cwd": str(holder)}, str(holder)).returncode, 0)
         self.assertEqual(hookstate.active("local-1"), ["UserPromptSubmit", "SessionStart"])
 

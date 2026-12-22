@@ -181,9 +181,11 @@ def days_since(date_str: str) -> int:
 
 # ---------------------------------------------------------------- files
 def read_text(path: Path | str, default: str = "") -> str:
+    """The text of a file. One damaged byte costs one character, not the file:
+    read as empty, a list would be written back with nothing in it but the new line."""
     try:
-        return Path(path).read_text(encoding="utf-8")
-    except (FileNotFoundError, IsADirectoryError, UnicodeDecodeError):
+        return Path(path).read_text(encoding="utf-8", errors="replace")
+    except (FileNotFoundError, IsADirectoryError):
         return default
 
 
@@ -193,7 +195,7 @@ def write_text(path: Path | str, text: str) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=str(p.parent), prefix=".tmp-")
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
+        with os.fdopen(fd, "w", encoding="utf-8", errors="replace") as f:  # half an emoji, cut by a paste, is no reason to write nothing
             f.write(text)
         os.replace(tmp, p)
     except BaseException:
@@ -272,7 +274,7 @@ def write_jsonl(path: Path | str, rows: Iterable[dict]) -> None:
 def append_jsonl(path: Path | str, row: dict) -> None:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with open(p, "a", encoding="utf-8") as f:
+    with open(p, "a", encoding="utf-8", errors="replace") as f:
         f.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
 
 
@@ -292,7 +294,7 @@ def iter_jsonl_stream(path: Path | str) -> Iterator[dict]:
 
 
 def sha256_text(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+    return hashlib.sha256(text.encode("utf-8", "replace")).hexdigest()
 
 
 def sha256_file(path: Path | str) -> str:
@@ -463,6 +465,15 @@ def role(name: str, brain_root: Path | None = None) -> dict:
     if not isinstance(r, dict) or not r.get("model") or not r.get("effort"):
         raise ValueError(f"unknown role '{name}' ({path.name} has: {', '.join(roles) or 'no roles'})")
     return {"model": (cfg.get("default") or {}).get(r["model"], r["model"]), "effort": r["effort"]}
+
+
+def model_named(name: str, brain_root: Path | None = None) -> str:
+    """The full id of a model he names: "fable", "Opus 5.5", "claude-opus-5-6".
+    "" when memory/models.json knows none of that name."""
+    cfg = read_json(Path(brain_root or BRAIN_ROOT) / "memory" / "models.json", {}) or {}
+    n = re.sub(r"[ ._]+", "-", str(name).strip().lower())
+    known = (cfg.get("default") or {}).get(n, n if n.startswith("claude-") else "claude-" + n)
+    return known if known in (cfg.get("models") or {}) else ""
 
 
 # ---------------------------------------------------------------- cli

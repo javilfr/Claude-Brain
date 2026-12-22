@@ -60,11 +60,10 @@ def read() -> dict | None:
             now = {"used": float(week["utilization"]), "resets": int(week["resetsAt"])}
         except (ValueError, KeyError, TypeError, AttributeError):
             continue
-    if now:
-        try:
-            c.write_json(kept, now)
-        except OSError:
-            pass
+    try:
+        c.write_json(kept, now)  # also when it could not be read: a service that hangs is asked once, not at every command
+    except OSError:
+        pass
     return now
 
 

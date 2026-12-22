@@ -577,6 +577,9 @@ def _union(path: str, ours: bytes, base: bytes, theirs: bytes) -> bytes:
     if path.endswith(".jsonl"):
         lines = [x for x in text.splitlines() if x.strip()]
         text = b"\n".join(dict.fromkeys(lines)) + (b"\n" if lines else b"")
+    elif path == ".brain/REQUESTS.md":  # both chats may have saved the same message
+        from . import said
+        text = said.joined(text.decode("utf-8", "replace")).encode()
     return text
 
 
@@ -647,6 +650,17 @@ def settle(project: Path) -> list[str]:
     return left
 
 
+def keep_new_lists(project: Path, ref: str) -> None:
+    """Commit the new files of ours, such as the list of his words, that
+    ``ref`` holds too: git refuses to merge over a file it does not know, and
+    his first message would keep the whole work of the last chat away."""
+    new = [p for code, p in changed(project) if code == "??" and is_bookkeeping(p)]
+    both = [p for p in new if run(project, "cat-file", "-e", f"{ref}:{p}").returncode == 0]
+    if both and sha_of(project, "HEAD"):
+        run(project, "add", "--", *both)
+        run(project, "commit", "-q", "--no-verify", "-m", "chore(brain): checkpoint", "--", *both, env=identity_env(project))
+
+
 def merge(project: Path, ref: str, message: str = "", ff: bool = True) -> tuple[bool, str]:
     """Merge ``ref`` into the checked-out branch: (done, one line). Conflicts
     in bookkeeping files are settled by rule. A conflict in the work itself
@@ -656,6 +670,8 @@ def merge(project: Path, ref: str, message: str = "", ff: bool = True) -> tuple[
         return True, "already in this branch"
     if head and not related(project, "HEAD", ref):
         return False, "shares no history with this branch"
+    keep_new_lists(project, ref)
+    head = sha_of(project, "HEAD")
     args = ["merge", "--no-edit", *([] if ff else ["--no-ff"]), *(["-m", message] if message else []), ref]
     env = identity_env(project)
     r = run(project, *args, timeout=300, env=env)
@@ -903,6 +919,39 @@ def position_of(project: Path, ref: str) -> str:
     return f"where that work stands ({st['updated'][:16]}): " + " · ".join(said) if said else ""
 
 
+def take_words(project: Path, tips: list[str]) -> dict[str, list[tuple[str, str]]]:
+    """His messages in the lists at these commits (branches of other chats)
+    that this project's list lacks, added to it as they stand there:
+    {commit: [(time, words)]}. They count from the moment he typed them, not
+    from the merge of that chat's work."""
+    from . import said
+    head, got = sha_of(project, "HEAD"), {}
+    for tip in dict.fromkeys(t for t in tips if t):
+        base = out(project, "merge-base", head, tip) if head else ""
+        if base == tip:
+            continue
+        there, then = _cat(project, [f"{tip}:{said.REQUESTS}", f"{base or tip}:{said.REQUESTS}"])
+        new = said.take(project, there, then if base else "") if there else []
+        for path in re.findall(r"the whole text is in (\.brain/requests/[\w.-]+\.md)\]", "\n".join(b for _, b in new)):
+            whole = run(project, "show", f"{tip}:{path}")
+            if whole.returncode == 0 and not (Path(project) / path).exists():
+                c.write_text(Path(project) / path, whole.stdout)
+        if new:
+            got[tip] = new
+    return got
+
+
+def saved_lines(project: Path, head: str = "", show: int = 2) -> list[str]:
+    """Work of other chats that only a snapshot holds, one line each."""
+    lines = []
+    for w in wip_lines(project, head or sha_of(project, "HEAD"))[:show]:
+        what = "commits on no branch" if w.unpushed else "uncommitted changes"
+        lines.append(f"saved but not here: {what} from {w.name or 'an earlier chat'}, {age(w.when)} ago"
+                     + (f", folder {w.folder}" if w.folder else "") + f". Look: `git diff HEAD...{(w.snapshot or w.sha)[:12]} --stat`; "
+                     f"bring in: `BRAIN boot --restore --take {(w.snapshot or w.sha)[:12]}`")
+    return lines
+
+
 def _words_back(project: Path) -> list[str]:
     """His messages that only a snapshot holds, from a chat that was cut off
     before it committed them. They belong here whatever became of its work."""
@@ -916,7 +965,9 @@ def _words_back(project: Path) -> list[str]:
                 have.add(said.same(body))
                 new.append((head[:16].replace(" ", "T").replace("x", "0") + ":00Z", body))
     n = said.add(project, sorted(new)) if new else 0
-    return [f"{n} message(s) of his came back that a cut-off chat had only in its snapshot"] if n else []
+    typed = sum(len(w) for w in take_words(project, [sha_of(project, f"refs/remotes/origin/{b}") for b in registered(project, "HEAD")]).values())
+    return ([f"{n} message(s) of his came back that a cut-off chat had only in its snapshot"] if n else []) \
+        + ([f"{typed} message(s) he typed in auxiliary chats are now in {said.REQUESTS}"] if typed else [])
 
 
 def restore(project: Path, sid: str | None = None, take: str | None = None, fetched: bool = False) -> list[str]:
@@ -1008,12 +1059,7 @@ def open_lines(project: Path, show: int = 4, skip: set[str] | None = None) -> li
     project = Path(project)
     head = sha_of(project, "HEAD")
     kids = registered(project, head)
-    lines = []
-    for w in wip_lines(project, head)[:2]:
-        what = "commits on no branch" if w.unpushed else "uncommitted changes"
-        lines.append(f"saved but not here: {what} from {w.name or 'an earlier chat'}, {age(w.when)} ago"
-                     + (f", folder {w.folder}" if w.folder else "") + f". Look: `git diff HEAD...{(w.snapshot or w.sha)[:12]} --stat`; "
-                     f"bring in: `BRAIN boot --restore --take {(w.snapshot or w.sha)[:12]}`")
+    lines = saved_lines(project, head)
     me = current_branch(project)
     rows, left = others(project, skip={me, *kids, *(skip or set())})
     if rows:

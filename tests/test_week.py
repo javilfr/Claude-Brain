@@ -33,9 +33,14 @@ class Week(unittest.TestCase):
             self.assertEqual(ask.call_count, 2)
 
     def test_what_cannot_be_read_is_not_guessed(self):
+        kept = Path(self.tmp.name) / "week.json"
         for stream in ("", "garbage", json.dumps({"type": "rate_limit_event", "rate_limit_info": {"status": "allowed"}}), json.dumps([1])):
-            with mock.patch.object(week, "ask", return_value=stream):
+            kept.unlink(missing_ok=True)
+            with mock.patch.object(week, "ask", return_value=stream) as ask:
                 self.assertIsNone(week.read(), stream)
+                self.assertIsNone(week.read())
+                self.assertEqual(ask.call_count, 1, "a service that hangs is asked once in five minutes")
+        kept.unlink()
         self.assertEqual(week.lines(None), [])
         with mock.patch.object(week.shutil, "which", return_value=None):
             self.assertEqual(week.ask(), "")

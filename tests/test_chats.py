@@ -182,6 +182,47 @@ class Opening(Base):
             (self.p / ".brain/look" / name).unlink()
         self.assertEqual(sorted(contract.refresh_kit(self.p)), [".brain/look/faults.js", ".brain/look/package.json"])
 
+    def test_a_brief_as_the_skill_lists_it_is_taken_and_an_empty_one_is_not(self):
+        listed = "- **Goal**: A menu for one thumb.\n- **Decided**: a sheet from below,\n  because of the thumb\n- **Done when**: `true`\n"
+        code, out = self.brain("new", "one", "--paths", "one/", "--check", "true", text=listed)
+        self.assertEqual((code, "complete: `BRAIN chats open one`" in out), (0, True), out)
+        self.assertEqual(chats.section(c.read_text(self.p / ".brain/chats/one.md"), "Decided"), "a sheet from below,\n  because of the thumb")
+        _, out = self.brain("new", "two", "--paths", "two/", "--check", "true", text="## Goal\n\n## Decided\n\n## Done when\n")
+        for name in ("Goal", "Decided", "Done when"):
+            self.assertIn(f'still missing: nothing under "{name}"', out)
+        _, out = self.brain("new", "three", "--paths", "three/", text=BODY)
+        self.assertIn("still missing: no `check`", out)
+        manifest = self.p / ".brain/project.json"
+        data = json.loads(manifest.read_text())
+        data.setdefault("commands", {})["check_fast"] = "true"
+        manifest.write_text(json.dumps(data))
+        _, out = self.brain("new", "four", "--paths", "four/", text=BODY)
+        self.assertIn("complete: `BRAIN chats open four`", out)  # the project's own quick check is one
+
+    def test_the_model_and_effort_he_names_are_the_ones_the_chat_gets(self):
+        code, out = self.brain("new", "menu", "--paths", "menu/", "--check", "true", "--effort", "xhigh", "--model", "fable", text=BODY)
+        self.assertEqual(code, 0, out)
+        self.assertIn("effort xhigh", out)
+        _, out = self.brain("open", "menu")
+        fields = json.loads(next(l for l in out.splitlines() if l.startswith("{")))
+        self.assertEqual((fields["effort"], fields["model"]), ("xhigh", c.model_named("fable")))
+        self.assertTrue(fields["model"].startswith("claude-fable-"))
+        code, out = self.brain("new", "list", "--paths", "list/", "--check", "true", "--model", "gigant", text=BODY)
+        self.assertEqual((code, "no model called gigant" in out), (1, True), out)
+        self.assertFalse((self.p / ".brain/chats/list.md").exists())
+
+    def test_a_chat_that_died_is_opened_again_where_it_stopped(self):
+        d = self.child(self.opened())
+        self.push(d, {"menu/index.html": "<nav>", ".brain/chats/menu.report.md": "state: working\nThe sheet opens.\n"})
+        _, out = self.brain("open", "menu")
+        fields = json.loads(next(l for l in out.splitlines() if l.startswith("{")))
+        self.assertEqual((fields["source_revision"], fields["outcome_branch"]), ("claude/garden-menu", "claude/garden-menu"))
+        self.assertIn("An earlier chat began this", fields["prompt"])
+        again = self.base / "again"
+        sh(self.base, "git", "clone", "-q", "-b", fields["source_revision"], str(self.origin), str(again))
+        self.push(again, {"menu/list.html": "<ul>"})  # neither lost nor refused
+        self.assertTrue((again / "menu/index.html").is_file())
+
     def test_an_auxiliary_chat_cannot_open_or_merge(self):
         d = self.child(self.opened())
         self.p = d
@@ -313,6 +354,68 @@ class Following(Base):
             self.push(d, {"menu/index.html": "<nav><b>", ".brain/chats/menu.report.md": "state: question\nWhich blue?\n"})
             self.assertEqual(self.stands(), "question")
 
+    def test_what_he_types_in_a_merged_chat_reaches_the_main_chat(self):
+        d = self.child(self.opened())
+        self.push(d, {"menu/index.html": "<nav>", ".brain/chats/menu.report.md": "state: done\nAll of it.\n"})
+        self.assertEqual(self.brain("merge")[0], 0)
+        with self.later(10):  # an order only the main chat may carry out, as the common brief says to pass it on
+            said.add(d, [("2026-12-22T05:00:00Z", "Release the shop now, and never green buttons")], who="in the chat on claude/garden-menu")
+            self.push(d, {".brain/chats/menu.report.md": "state: question\nAll of it.\n\n## For the main chat\n\n- He says: release the shop now.\n"})
+            self.assertEqual(self.stands(), "question")
+            self.assertIn("chats: question menu", chats.summary(self.p))
+            head = chats.wait(self.p, 0)
+            self.assertTrue(head[0].startswith("news from menu"), head)
+            self.assertIn("he wrote in the chat menu: Release the shop now, and never green buttons", "\n".join(head))
+            text = (self.p / said.REQUESTS).read_text()
+            self.assertEqual(text.count("never green buttons"), 1)
+            self.assertEqual(self.brain("audit")[0], 1)
+            self.brain("answer", "menu", "--text", "It is out.")
+        with self.later(20):  # words alone, without a new report: nothing is open, the words arrive all the same
+            said.add(d, [("2026-12-22T05:10:00Z", "And the fence white")], who="in the chat on claude/garden-menu")
+            self.push(d, {".brain/chats/menu.report.md": "state: done\nAll of it.\n"})
+            _, out = self.brain()
+            self.assertIn("he wrote in the chat menu: And the fence white", out)
+            code, out = self.brain("merge")
+            self.assertEqual(code, 0, out)
+            text = (self.p / said.REQUESTS).read_text()
+            self.assertEqual((text.count("And the fence white"), text.count("never green buttons")), (1, 1))
+            self.assertNotIn("he wrote in the chat", self.brain()[1])  # said once
+
+    def test_words_the_main_chat_took_out_do_not_come_back_from_a_branch(self):
+        said.add(self.p, [("2026-12-22T04:00:00Z", "The gate code is on the fridge, forget I said it")])
+        sh(self.p, "git", "add", "-A")
+        sh(self.p, "git", "commit", "-qm", "his message")
+        d = self.child(self.opened())
+        self.push(d, {"menu/index.html": "<nav>"})
+        (self.p / said.REQUESTS).write_text(said.TITLE)
+        self.brain()
+        self.assertNotIn("fridge", (self.p / said.REQUESTS).read_text())
+
+    def test_work_pushed_after_a_chat_was_closed_is_named(self):
+        d = self.child(self.opened())
+        self.push(d, {"menu/index.html": "<nav>", ".brain/chats/menu.report.md": "state: working\nHalf of it.\n"})
+        self.assertEqual(self.brain("close", "menu", "--why", "he prefers a list")[0], 0)
+        self.assertEqual((self.stands(), self.brain("audit")[0]), ("dropped", 0))
+        with self.later(10):
+            self.push(d, {"menu/index.html": "<nav><b>", ".brain/chats/menu.report.md": "state: done\nHe wants it after all.\n"})
+            self.assertEqual((self.stands(), self.brain("audit")[0]), ("done", 1))
+            self.assertIn("closed before: he prefers a list", self.brain()[1])
+            self.assertEqual(self.brain("merge")[0], 0)
+        self.assertEqual((self.stands(), self.brain("audit")[0]), ("merged", 0))
+
+    def test_what_a_chat_finished_after_its_merge_is_in_every_line_about_chats(self):
+        from engine import state
+        d = self.child(self.opened())
+        self.push(d, {"menu/index.html": "<nav>", ".brain/chats/menu.report.md": "state: done\nAll of it.\n"})
+        self.assertEqual(self.brain("merge")[0], 0)
+        self.assertEqual(chats.summary(self.p), "")
+        with self.later(10):
+            self.push(d, {"menu/index.html": "<nav><b>", ".brain/chats/menu.report.md": "state: done\nBold too.\n"})
+        br.fetch(self.p)
+        self.assertIn("chats: done menu", chats.summary(self.p))
+        self.assertIn("chats: done menu", "\n".join(state.resume_lines(self.p)))
+        self.assertIn("Auxiliary chats: done menu", "\n".join(state.open_elsewhere(self.p)))
+
     def test_pictures_are_copied_out_to_be_opened(self):
         d = self.child(self.opened())
         (d / ".brain/chats/menu").mkdir()
@@ -380,6 +483,44 @@ shared.css needs `.sheet { z-index: 5 }`.
         code, out = self.brain("merge", "menu")  # nothing repaired: still red, and never called merged
         self.assertEqual((code, "its check fails" in out, self.stands()), (1, True, "by hand"))
         self.assertTrue((self.p / "menu/index.html").exists())
+
+    def test_what_the_main_chat_commits_while_a_check_runs_is_never_thrown_away(self):
+        d = self.child(self.opened(check="echo mine > mine.md; git add mine.md; git commit -qm 'my own small commit'; exit 1"))
+        self.push(d, {"menu/index.html": "", ".brain/chats/menu.report.md": "state: done\nAll of it.\n"})
+        code, out = self.brain("merge", "menu")
+        self.assertEqual(code, 1)
+        self.assertTrue((self.p / "mine.md").is_file())
+        self.assertIn("change nothing in this folder", out)
+        self.assertIn("not undone, because you committed on top of it", out)
+        self.assertNotIn("the merge was undone", out)
+        self.assertEqual(self.stands(), "by hand")
+        self.assertIn("its commits are in this branch", self.brain()[1])
+
+    def test_the_way_back_after_a_forced_merge_is_the_same_command(self):
+        d = self.child(self.opened(check="exit 3"))
+        self.push(d, {"menu/index.html": "", ".brain/chats/menu.report.md": "state: working\nHalf of it.\n"})
+        code, out = self.brain("merge", "menu", "--force")
+        self.assertEqual((code, "`BRAIN chats merge menu --force --keep`" in out), (1, True), out)
+
+    def test_nothing_said_and_nothing_decided_are_not_recorded_as_if_they_were(self):
+        d = self.child(self.opened())
+        (self.p / ".brain/DECISIONS.md").write_text("# Decisions\n")
+        report = ("state: done\nAll of it.\n\n## He said\n\n- (nothing typed in this chat)\n- None.\n- 21 Dec, 11:52 pm: \"No green, please\"\n"
+                  "- 22 Dec, 1:20 am: The handle wider\n\n## Decisions\n\n- None beyond the brief.\n- No tab bar: the sheet holds everything.\n"
+                  "- Nothing is saved before he taps Done, because he tries things out.\n\n## Lessons\n\n- Nothing new so far.\n- No further ones.\n")
+        self.push(d, {"menu/index.html": "<nav>", ".brain/chats/menu.report.md": report})
+        with mock.patch.dict(os.environ, {"BRAIN_NOW": "2026-12-22T09:00:00Z"}):
+            code, out = self.brain("merge")
+        self.assertEqual(code, 0, out)
+        self.assertIn("2 message(s) he typed there", out)
+        self.assertIn("2 decision(s) added", out)
+        self.assertNotIn("lesson(s) kept", out)
+        words = said.entries((self.p / said.REQUESTS).read_text())
+        self.assertEqual([(h[:16], b) for h, b in words], [("2026-12-22 04:52", "No green, please"), ("2026-12-22 06:20", "The handle wider")])
+        text = (self.p / ".brain/DECISIONS.md").read_text()
+        self.assertIn("No tab bar", text)
+        self.assertIn("Nothing is saved before", text)
+        self.assertNotIn("None beyond", text)
 
     def test_after_a_conflict_the_rest_of_the_merge_is_done_all_the_same(self):
         d = self.child(self.opened(paths="menu/, shared.css"))
@@ -550,6 +691,19 @@ class NothingLeftBehind(Base):
         self.assertIn("claude/forgotten", sh(self.origin, "git", "branch"))
 
 
+    def test_unsaved_work_of_another_main_chat_is_named_by_the_audit_and_the_handover(self):
+        from engine import state
+        other = self.base / "containers" / "other"
+        sh(self.base, "git", "clone", "-q", str(self.origin), str(other))
+        sh(other, "git", "checkout", "-q", "-b", "claude/lead-three")
+        (other / "important.js").write_text("not committed\n")
+        br.snapshot(other, "chat-three")
+        code, out = self.brain("audit")
+        self.assertEqual(code, 0)
+        self.assertIn("saved but not here", out)
+        self.assertNotIn("nothing is left behind", out)
+        self.assertIn("Saved but not here", "\n".join(state.open_elsewhere(self.p)))
+
     def test_a_new_chat_gets_the_lessons_other_chats_wrote_on_their_branches(self):
         d = self.base / "older"
         sh(self.base, "git", "clone", "-q", str(self.origin), str(d))
@@ -714,6 +868,16 @@ class TheProjectsOwnHook(Base):
         self.assertEqual(self.run_hook(d, hook_event_name="SessionStart", source="startup"), "")
         self.assertIn("your brief `.brain/chats/menu.md`", self.run_hook(d, hook_event_name="SessionStart", source="compact"))
         self.assertEqual(self.run_hook(d, nonsense=1), "")
+
+    def test_a_damaged_list_and_a_timer(self):
+        d = self.child(self.opened())
+        self.say(d, "Make the handle wider please")
+        with open(d / said.REQUESTS, "ab") as f:
+            f.write(b"\xe9\n")
+        self.say(d, "And paint it green")
+        self.say(d, "Check the other chats", source="schedule_wakeup")
+        text = (d / said.REQUESTS).read_text()
+        self.assertEqual([w.split("\n")[0] for _, w in said.entries(text)], ["Make the handle wider please", "And paint it green"])
 
     def say(self, d, prompt, **more):
         self.run_hook(d, hook_event_name="UserPromptSubmit", prompt=prompt, **more)

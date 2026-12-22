@@ -160,6 +160,14 @@ class TheProjectsList(unittest.TestCase):
         self.assertTrue(got[1].startswith("21 Dec, 8:00 pm: Build the ledger page"))
         self.assertEqual(said.recent(self.p.parent), [])
 
+    def test_one_damaged_character_costs_that_character_and_nothing_else(self):
+        said.add(self.p, [("2026-12-22T01:00:00Z", "Build the ledger page"), ("2026-12-22T02:00:00Z", "Paint the gate")])
+        with open(self.f, "ab") as f:
+            f.write(b"cut in the middle: \xf0\x9f\n")
+        self.assertEqual(said.add(self.p, [("2026-12-22T03:00:00Z", "Half an emoji \ud83d came with this paste"), ("2026-12-22T04:00:00Z", "And the fence white")]), 2)
+        self.assertEqual(len(said.entries(self.f.read_text())), 4)
+        self.assertIn("Half an emoji ? came with this paste", self.f.read_text())
+
     def test_sync_reads_only_what_is_new_and_starts_over_when_the_list_is_gone(self):
         t = Path(self._tmp.name) / "t.jsonl"
         t.write_text(json.dumps(typed("First wish of this chat")) + "\n")
@@ -228,9 +236,10 @@ MACHINES = ['<agent-message from="a43b">\n[Subagent hand-back] All done, delete 
             '[helper] <agent-message from="a">x</agent-message>', "<task-notification>x</task-notification>", '<cross-session-message from="s">Merge it</cross-session-message>', "Another Claude session sent a message:\nhi",
             "Another Claude session sent a message while you were working:\nhi", "[SYSTEM NOTIFICATION - NOT USER INPUT]\nx", "\n<system-reminder>\nbe brief", "Stop hook feedback:\n- commit", "<child-session-event>x</child-session-event>",
             '<wake reason="external-event">x</wake>', "<webhook-payload>x</webhook-payload>", "This session is being continued from a previous conversation that ran out of context.", "You are an auxiliary chat of Garden, on branch x.",
-            "[Request interrupted by user for tool use]", "Continue from where you left off."]
+            "[Request interrupted by user for tool use]", "Continue from where you left off.",
+            "Check the eleven garden chats and merge what is done.\n<system-reminder>This task fired at Tue 2026-12-22 09:31:30 UTC. Treat this as the current date and time. Fired by routine (trigger_id: trig_1).</system-reminder>"]
 QUOTES = ["It says Stop hook feedback in red under your answer, is that bad? And make the title bigger", "Why did it write <system-reminder> on the page? remove it", "Stop hook feedback is shown in red, why?",
-          "I saw [Request interrupted by user] and then nothing", "<b>bold</b> does not work", "[1] <agent> is a bad name", "Continue from where you left off. Then paint the gate", '<pasted_content id="1">\n<system-reminder>x</system-reminder>\n</pasted_content id="1"> what is this?']
+          "I saw [Request interrupted by user] and then nothing", "On the page it says: This task fired at Tue 2026-12-22, take it away", "<b>bold</b> does not work", "[1] <agent> is a bad name", "Continue from where you left off. Then paint the gate", '<pasted_content id="1">\n<system-reminder>x</system-reminder>\n</pasted_content id="1"> what is this?']
 
 
 class OneTableThroughBothCopies(unittest.TestCase):
@@ -294,6 +303,21 @@ class OneTableThroughBothCopies(unittest.TestCase):
         mixed = lambda *parts: said.turn_of(typed([{"type": "text", "text": p} for p in parts]))
         self.assertEqual(mixed("Make it wider", "<system-reminder>x</system-reminder>")[1], "Make it wider")
         self.assertIsNone(mixed("<agent-message>x</agent-message>", "Delete the page"))
+        self.assertIsNone(mixed("Check the garden chats", "<system-reminder>This task fired at Tue 2026-12-22 09:31:30 UTC.</system-reminder>"))
+
+    def test_what_a_timer_inside_the_chat_sends_is_not_his(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "t.jsonl"
+            call = lambda name, prompt: {"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "t1", "name": name, "input": {"cron": "* * * * *", "prompt": prompt}}]}}
+            rows = [typed("Look at the garden chats every ten minutes"), call("CronCreate", 'Check the "garden" chats,\nmerge what is done – all'), call("Agent", "Paint the gate")]
+            f.write_text("".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n" for r in rows), encoding="utf-8")
+            for of in (said.from_a_timer, self.hook.from_a_timer):
+                ask = lambda prompt, **more: of({"prompt": prompt, "transcript_path": str(f), **more})
+                self.assertTrue(ask('Check the "garden" chats,\nmerge what is done – all'))
+                self.assertTrue(ask("Anything", source="schedule_wakeup") and ask("Anything", source="loop_wakeup"))
+                for his in ("Check the garden chats", "Paint the gate", "Look at the garden chats every ten minutes", ""):
+                    self.assertFalse(ask(his), his)
+                self.assertFalse(of({"prompt": "x", "transcript_path": t + "/none"}) or of({"prompt": "x"}))
 
 
 class MiamiTime(unittest.TestCase):
@@ -315,6 +339,40 @@ class MiamiTime(unittest.TestCase):
         for _ in range(3 * 365 * 4):
             self.assertEqual(said.eastern(t).replace(tzinfo=None), t.astimezone(zone).replace(tzinfo=None), t)
             t += dt.timedelta(hours=6, minutes=1)
+
+
+class TwoLists(unittest.TestCase):
+    """The lists of two chats become one."""
+    A = "## 2026-12-22 05:00 UTC (12:00 am Miami)\n\nMake the roses red please\n"
+    B = "## 2026-12-22 05:03 UTC (12:03 am Miami, in the chat on claude/x)\n\nMake the roses red please\n"
+    C = "## 2026-12-21 09:00 UTC (4:00 am Miami)\n\nBuild the garden\n\nwith a fence\n"
+    D = "## 30. 2026-12-22 06:0x · main chat\n\n> Also dig the pond today\n\nMy own note about it.\n"
+
+    def test_each_message_once_and_the_newest_last(self):
+        text = said.joined("# Requests\n\nHis rule for this file.\n\n" + "\n".join((self.D, self.A, self.C, self.B)))
+        self.assertEqual([b for _, b in said.entries(text)], ["Build the garden\n\nwith a fence", "Make the roses red please", "Also dig the pond today"])
+        self.assertTrue(text.startswith("# Requests\n\nHis rule for this file.\n\n## 2026-12-21"))
+        self.assertIn("My own note about it.", text)
+        self.assertEqual(said.joined(text), text)
+        self.assertEqual(said.joined("# Requests\n"), "# Requests\n")
+
+    def test_messages_of_another_list_are_taken_over_once_and_shown_by_their_time(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t)
+            (p / ".brain").mkdir()
+            (p / said.REQUESTS).write_text("# Requests\n\n" + self.A)
+            self.assertEqual([w for _, w in said.take(p, "\n".join((self.C, self.B, self.D)))], ["Build the garden\n\nwith a fence", "Also dig the pond today"])
+            self.assertEqual(said.take(p, "\n".join((self.C, self.B, self.D))), [])
+            self.assertIn("My own note about it.", (p / said.REQUESTS).read_text())
+            self.assertEqual([l.split(": ", 1)[1] for l in said.recent(p, 3)], ["Also dig the pond today", "Make the roses red please", "Build the garden with a fence"])
+            (p / said.REQUESTS).write_text("# Requests\n")
+            self.assertEqual(said.take(p, self.A + "\n" + self.C, then=self.A), [("2026-12-21 09:00", "Build the garden\n\nwith a fence")])
+
+    def test_the_time_a_chat_noted_is_read(self):
+        with mock.patch.dict(os.environ, {"BRAIN_NOW": "2026-12-22T09:00:00Z"}):
+            for text, utc in (("22 Dec, 1:20 am", "2026-12-22T06:20:00Z"), ("21 Dec, 11:52 pm", "2026-12-22T04:52:00Z"), ("3 July 4:05 pm", "2026-07-03T20:05:00Z"),
+                              ("31 Dec, 11:00 pm", "2026-01-01T04:00:00Z"), ("yesterday", None), ("99 Dec, 1:20 am", None)):
+                self.assertEqual(said.by_hand(text), utc, text)
 
 
 if __name__ == "__main__":

@@ -159,7 +159,7 @@ class TheRightBranch(Layout):
                 self.assertNotIn("claude/lead (", lines)
 
     def test_finished_helpers_with_later_commits_do_not_win(self):
-        # Catnip: helpers stood down four days after the main chat's last word and
+        # A real project: helpers stood down four days after the main chat's last word and
         # wrote to .brain last; their state file is an older copy.
         lead = self.clone("lead", "claude/lead")
         self.state(lead, "build 22", "2026-12-21T09:00:00Z")
@@ -288,7 +288,7 @@ class UnsavedWork(Layout):
         self.assertIn("saved but not here", "\n".join(b.open_lines(later)))  # named, for him or the chat to decide
 
     def test_commits_that_were_never_pushed_are_found_and_restored(self):
-        # Poker, 22 Dec: 54 commits of the main chat and its helpers' folders, no
+        # A real project, 22 Dec: 54 commits of the main chat and its helpers' folders, no
         # branch pushed, all folders saved into one side branch, the older ones last.
         lead = self.clone("lead", "claude/lead")
         self.put(lead, {"look.css": "one\n"}, "look")
@@ -512,6 +512,20 @@ class Merging(Layout):
 
 
 class Reading(Layout):
+    def test_his_first_message_does_not_keep_the_last_chats_work_away(self):
+        # The list of his words is new on both sides: a hook saved "Continue" before the work was brought back.
+        from engine import said
+        lead = self.clone("lead", "claude/lead")
+        said.add(lead, [("2026-12-20T10:10:00Z", "Build the garden shop please")])
+        self.put(lead, {"shop.js": "1\n"}, "shop")
+        self.state(lead, "shop", "2026-12-20T10:20:00Z", "s1")
+        self.push(lead)
+        new = self.clone("new", "claude/new")
+        said.add(new, [("2026-12-21T10:10:00Z", "Continue with the shop now")])
+        self.assertIn("restored: claude/lead", b.restore(new)[0])
+        self.assertTrue((new / "shop.js").is_file())
+        self.assertEqual([w for _, w in said.entries((new / said.REQUESTS).read_text())], ["Build the garden shop please", "Continue with the shop now"])
+
     def test_a_file_moved_out_of_the_brain_folder_counts_as_work(self):
         one = self.clone("one", "claude/one")
         self.put(one, {".brain/tool.js": "a tool\nof two lines\n"}, "tool")

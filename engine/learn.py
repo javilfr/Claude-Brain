@@ -428,6 +428,8 @@ def for_public(rec: dict, projects: list[str] = (), his: set[str] = frozenset(),
         out["effort"] = ""
     if isinstance(rec.get("evidence"), list):
         out["evidence"] = [_public_evidence(e, salt) for e in rec["evidence"]]
+    if "of_session" in rec and not re.fullmatch(r"(?:session|cse)_\w{8,40}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", str(rec["of_session"])):
+        out.pop("of_session")  # a session told in words names what it was about
     if kind == "note":
         out["class"] = [t for t in I.split_classes(rec.get("class")) if _tag_ok(t, projects)] or (["general"] if rec.get("class") else [])
     text, found = rec.get("text"), []

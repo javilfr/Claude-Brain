@@ -384,6 +384,27 @@ class StateTests(Base):
         refs = sh(self.ws, "git", "--git-dir", str(remote), "for-each-ref", "--format=%(refname:short)").stdout.split()
         self.assertEqual(sorted(refs), ["brain/wip/s-1.one", "work"])
 
+    def test_the_checkpoints_own_commit_does_not_make_its_position_old(self):
+        p = self.project()
+        os.environ["GIT_COMMITTER_DATE"] = os.environ["GIT_AUTHOR_DATE"] = "2026-12-04T11:00:00Z"
+        commit_all(p)
+        os.environ["BRAIN_NOW"] = "2026-12-04T12:00:00Z"
+        state.checkpoint(p, item="search with filters", nxt=["merge search"])
+        state.write_status(p)
+        (p / "NEEDS_YOU.md").write_text("# Needs you\n\n## 1. Connect Vercel\n")
+        os.environ["GIT_COMMITTER_DATE"] = os.environ["GIT_AUTHOR_DATE"] = "2026-12-04T12:01:00Z"
+        commit_all(p, "chore(brain): checkpoint")
+        os.environ["BRAIN_NOW"] = "2026-12-06T12:00:00Z"  # two days later, and nothing has happened
+        self.assertEqual(state.since_note(p, state.read_state(p)), "")
+        self.assertEqual(state.position_lines(p)[:2], ["item: search with filters · last done: none", "next: merge search"])
+        self.assertIn("Working on: search with filters", state.write_status(p))
+
+    def test_the_handover_counts_the_features(self):
+        p = self.project()
+        (p / ".brain/features.json").write_text('[{"id": "F1", "check": "true", "passes": true}, {"id": "F2", "check": "true", "passes": false}]')
+        commit_all(p)
+        self.assertIn("Requirements: 1/2 done, 1 open", state.handover(p, brain_root=self.brain)[1])
+
     def test_open_needs_ignores_resolved_items(self):
         p = self.project()
         (p / "NEEDS_YOU.md").write_text("# Needs you\n\n## 1. Connect Vercel\nsteps\n\n## 2. Pick a colour\nRESOLVED: blue\n")

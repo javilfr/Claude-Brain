@@ -22,14 +22,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 REQUESTS = ROOT / ".brain" / "REQUESTS.md"
 # How a text begins that looks typed but was put in by Claude Code or by another chat. Only the beginning counts: he
-# may quote any of these. The same pattern stands in the brain, engine/said.py (a test compares them).
+# may quote any of these. One shows at its end alone: what a schedule sends. The same pattern stands in the brain,
+# engine/said.py (a test compares them).
 MACHINE = re.compile(
     r"\s*(?:(?:\[[^\]\n]{1,80}\][ \t]*)?<(?:wake|relay|system-reminder|system-note|task-notification|cross-session-message|agent-message"
     r"|child-session-event|webhook-payload|routine-fire-payload|github-trigger-context|command-\w+|local-command-\w+|bash-\w+|user-memory-\w+)(?:[\s>]|$)"
     r"|\[(?:SYSTEM NOTIFICATION|Subagent hand-back|Request interrupted by user)|Another Claude session sent a message\b[^\n]{0,40}:|Stop hook feedback:"
     r"|This session is being continued from (?:a previous conversation|another machine)|Caveat: The messages below|You are an auxiliary chat of "
     r"|Claude Code restarted (?:in the middle of your last turn|while this )|Continue from where you left off\. (?:Note: this session|This session moved)"
-    r"|(?:Tool loaded\.|Continue from where you left off\.)\s*$)")
+    r"|(?:Tool loaded\.|Continue from where you left off\.)\s*$|(?s:.*?)<system-reminder>\s*This task fired at )")
 
 
 # ---- what no file may hold: the same lines in engine/common.py and in .brain/hooks/chat.py, which runs without the brain (a test compares them)
@@ -160,6 +161,18 @@ def git(*args, seconds=3):
     return out.strip() if p.returncode == 0 else None
 
 
+def from_a_timer(data):
+    """What a timer inside the chat sends is not his: newer versions name it, else the same words stand in the call that set it."""
+    if data.get("source") in ("loop_wakeup", "schedule_wakeup"):
+        return True
+    words = b'"prompt":' + json.dumps(str(data.get("prompt") or ""), ensure_ascii=False).encode("utf-8", "replace")
+    try:
+        with open(data["transcript_path"], "rb") as f:
+            return any(words in l and (b'"name":"CronCreate"' in l or b'"name":"ScheduleWakeup"' in l) for l in f)
+    except (KeyError, TypeError, OSError):
+        return False
+
+
 def keep(prompt, pictures=0):
     if MACHINE.match(prompt):
         return
@@ -169,7 +182,7 @@ def keep(prompt, pictures=0):
     if not text.strip():
         return
     now = dt.datetime.now(dt.timezone.utc)
-    old = REQUESTS.read_text(encoding="utf-8") if REQUESTS.is_file() else "# Requests, as he wrote them\n"
+    old = REQUESTS.read_text(encoding="utf-8", errors="replace") if REQUESTS.is_file() else "# Requests, as he wrote them\n"
     REQUESTS.parent.mkdir(exist_ok=True)
     if len(text) > 6000:  # the whole of it in a file of its own, the beginning in the list
         whole = f".brain/requests/{now:%Y-%m-%d-%H%M}-{hashlib.sha256(text.encode('utf-8', 'replace')).hexdigest()[:6]}.md"
@@ -215,7 +228,7 @@ def commit(branch):
 def remind():
     me, brief = git("branch", "--show-current") or "", ""
     for f in sorted((ROOT / ".brain" / "chats").glob("*.md")):
-        if me and re.search(rf"(?m)^branch:\s*{re.escape(me)}\s*$", f.read_text(encoding="utf-8")[:1000]):
+        if me and re.search(rf"(?m)^branch:\s*{re.escape(me)}\s*$", f.read_text(encoding="utf-8", errors="replace")[:1000]):
             brief = str(f.relative_to(ROOT))
     print("Your context was just compacted. Before the next edit read again: "
           + (f"`.brain/chats/README.md`, your brief `{brief}` and your report." if brief else "`.brain/STATE.md` and the end of `.brain/REQUESTS.md`.")
@@ -226,7 +239,7 @@ def main():
     try:
         data = json.loads(sys.stdin.read() or "{}")
         event = data.get("hook_event_name")
-        if event == "UserPromptSubmit":
+        if event == "UserPromptSubmit" and not from_a_timer(data):
             pictures = data.get("attachments")
             keep(str(data.get("prompt") or ""), len(pictures) if isinstance(pictures, list) else 0)
         elif event == "SessionStart" and data.get("source") == "compact":

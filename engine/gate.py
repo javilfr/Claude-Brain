@@ -862,8 +862,9 @@ def go_back(project: Path, branch: str, to: str = "") -> int:
     """Bring the files back as an earlier release had them, in one new commit
     on this branch. Merges make ``git revert`` of a range fail, so the files
     are taken from that commit; nothing is erased, and the records, his words
-    and the settings stay as they are now. Without ``to``: the newest release
-    whose files are not the ones on ``branch`` today."""
+    and the settings stay as they are now. Without ``to``: the release before
+    the first one that had the files ``branch`` has today, so "go back" said
+    again goes further back and never to the version he has just rejected."""
     from . import orient, said
     dirty = [f for _, f in br.changed(project) if not record_test(project)(f)]
     if dirty:
@@ -871,24 +872,44 @@ def go_back(project: Path, branch: str, to: str = "") -> int:
         return 1
     br.fetch(project)
     now = br.sha_of(project, f"origin/{branch}") or br.sha_of(project, branch) or head_commit(project)
-    rows, seen = [], set()
+    rows = []
     there = _released(project, f"origin/{branch}") if br.sha_of(project, f"origin/{branch}") else c.read_text(Path(project) / RELEASES).splitlines()
     for r in reversed(orient.parse_checks("\n".join(there))):
         sha = br.sha_of(project, str(r.get("commit") or "")) if r.get("commit") else ""
-        tree = sha and work_id(project, sha)
-        if sha and tree not in seen:
-            seen.add(tree)
-            rows.append((said.miami(str(r.get("at"))), sha))
-    older = [(t, s) for t, s in rows if not _same_files(project, s, now)]
-    show = lambda t, s: f"  {s[:9]}  {t}  {c.clip(br.out(project, 'log', '-1', '--format=%s', s), 70)}"
+        if sha:
+            rows.append((said.miami(str(r.get("at"))), sha, _same_files(project, sha, now)))
+    at = max((i for i, r in enumerate(rows) if r[2]), default=-1)
+
+    def versions(part: list) -> list[tuple[str, str]]:
+        found, seen = [], set()
+        for t, s, same in part:
+            tree = work_id(project, s)
+            if not same and tree not in seen:
+                seen.add(tree)
+                found.append((t, s))
+        return found
+    older, newer = versions(rows[at + 1:]), versions(rows[:max(at, 0)])
+
+    def others(but: str = "") -> None:
+        """The other versions he may mean, each with the commit to pass."""
+        for words, part in (("releases before that one", older), ("newer ones, for \"no, bring it back\"", newer)):
+            part = [x for x in part if x[1] != but][:5]
+            if part:
+                say(f"{words} (`BRAIN release --back <commit>`):")
+            for t, s in part:
+                say(f"  {s[:9]}  {t}  {c.clip(br.out(project, 'log', '-1', '--format=%s', s), 70)}")
     if to:
         target = br.sha_of(project, to)
         if not target:
             say(f"there is no commit {to} here")
             return 1
-        when = next((t for t, s in rows if s == target), said.miami(br.out(project, "log", "-1", "--format=%cI", target)))
+        when = next((t for t, s, _ in rows if s == target), said.miami(br.out(project, "log", "-1", "--format=%cI", target)))
     elif older:
         when, target = older[0]
+    elif newer:
+        say(f"what is on {branch} now is the oldest release on record: there is none before it")
+        others()
+        return 1
     else:
         say(f"no earlier release is recorded. Take the commit he means by its day and pass it: `BRAIN release --back <commit>`. The last changes on {branch}:")
         for l in br.out(project, "log", "-15", "--format=%h%x09%cI%x09%s", now, "--", ":(top)", *_NOT_BACK).splitlines():
@@ -896,7 +917,8 @@ def go_back(project: Path, branch: str, to: str = "") -> int:
             say(f"  {sha}  {said.miami(at)}  {c.clip(subject, 70)}")
         return 1
     if _same_files(project, target, "HEAD"):
-        say(f"this branch already has the files of {when} ({target[:7]})")
+        say(f"this branch already has the files of {when} ({target[:7]}); they are not released yet: `{AGAIN}`")
+        others(target)
         return 0
     was = head_commit(project)
     files = [f for f in br._names(br.out(project, "diff", "--name-only", "-z", "HEAD", target, "--", ":(top)", *_NOT_BACK))]
@@ -918,11 +940,7 @@ def go_back(project: Path, branch: str, to: str = "") -> int:
     commit_records(project)
     say(f"the files are again as released on {when} ({target[:7]}), {len(files)} changed: {_list(files)}. What was here before is commit {was[:7]}; "
         f"nothing is erased. Look at it, then `{AGAIN}`")
-    rest = [x for x in older if x[1] != target][:5]
-    if rest:
-        say("other releases (`BRAIN release --back <commit>`):")
-        for t, s in rest:
-            say(show(t, s))
+    others(target)
     return 0
 
 

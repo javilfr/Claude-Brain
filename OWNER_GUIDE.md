@@ -27,7 +27,7 @@ The brain is a repository you attach to a Claude Code chat next to your project.
 | **/goal** and what must be true at the end | The chat cannot stop early: after each turn a second, small model looks whether that is reached, and if not it goes on. For "do not stop until …". **/goal clear** ends it. |
 | **Quick:** a question | A direct answer. |
 | **Go deep:** a question | A researched answer with sources, kept as a memo. |
-| **From now on** … | It becomes a standing rule that every later chat has. To end one: "forget the rule about …". |
+| **From now on** … | It becomes a standing rule that every later chat has. The page with these rules is public, so say how you want the work done, not why. To end one: "forget the rule about …". |
 | **Status** | Where things stand, what waits for you, what it cost. |
 | **Hand over** | Everything saved, and one line to paste in a new chat. |
 | **Go back** | The project returns to the release before this one, or to the day or version you name. Nothing is erased. |
