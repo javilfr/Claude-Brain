@@ -40,6 +40,6 @@ A chat can end at any call and the next one sees only files. Everything about th
 
 **Fresh eyes.** His projects were green when he found the faults: tests share the blind spots of whoever wrote the code. So for large work, for anything whose wrong answer would cost him something, and for what he will judge by eye, give the finished thing once to the reviewer agent, with the requirements and the files or pictures and without your reasoning. Repair what it proves, look again at what changed. A small change whose check covers the requirement needs no review.
 
-**Finish.** Deployable work ends merged in `main` with `BRAIN release --run-gates --push`, which pushes only on a green gate and never forces. Then `PROGRESS.md`, and `BRAIN close --push` before the last message.
+**Finish.** Deployable work ends merged in `main` with `BRAIN release --run-gates --push`. It takes in what others put on `main`, runs only the gates this code has not passed, pushes without forcing and reads `main` back: do not fetch, merge or run the suite yourself first. When it says it needs longer than ten minutes, start it in the background; when it says one is already running, wait for that one. Then `PROGRESS.md`, and `BRAIN close --push` before the last message.
 
 **"Go back".** Bring the project back to the last release he accepted (`.brain/log/releases.jsonl`) with revert commits, then release as usual. Never rewrite history.

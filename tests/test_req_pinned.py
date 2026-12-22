@@ -46,6 +46,42 @@ class ReqPins(Base):
         self.assertEqual(req.next_id([]), "R-001")
         self.assertEqual(req.next_id([{"id": "R-099"}]), "R-100")
 
+    def test_a_chats_new_ids_carry_its_tag_and_the_tag_may_be_left_out(self):
+        os.environ["BRAIN_SESSION_ID"] = "chat-one"
+        first = brain("req", "add", "--quote", "q", "--passes-when", "w")[1].split()[0]
+        os.environ["BRAIN_SESSION_ID"] = "chat-two"
+        self.assertRegex(first, r"^R-001-[0-9a-f]{3}$")
+        self.assertNotEqual(req.next_id([]), first)
+        self.assertRegex(req.next_id([{"id": first}]), r"^R-002-")
+        self.assertEqual(brain("req", "evidence", "r-001", "e", "--done")[0], 0)
+        self.assertEqual(req.load(self.p)[0]["status"], "done")
+        self.assertIn("say which, R-1-a or R-1-b", req.absent([{"id": "R-1-a"}, {"id": "R-1-b"}], "R-1"))
+        self.assertIsNone(req.find([{"id": "R-1-a"}, {"id": "R-1-b"}], "R-1"))
+
+    def test_two_chats_ledgers_merged_into_one_file_load_the_same_in_any_order(self):
+        """What a union merge leaves: one line open and done, and two
+        requirements that took the same number."""
+        lines = [{"id": "R-001", "quote": "shared", "status": "open", "evidence": ["seen"], "added": "2026-01-01"},
+                 {"id": "R-001", "quote": "shared", "status": "done", "passes_when": "w", "evidence": ["log 1"], "added": "2026-01-01"},
+                 {"id": "R-002", "quote": "from chat a", "passes_when": "a", "status": "open", "evidence": [], "added": "2026-01-02"},
+                 {"id": "R-002", "quote": "from chat b", "passes_when": "b", "status": "done", "evidence": ["b"], "added": "2026-01-02"}]
+        f = self.p / ".brain" / "requirements.jsonl"
+        seen = []
+        for order in (lines, lines[::-1]):
+            f.write_text(c.dump_jsonl(order))
+            self.assertEqual(brain("req", "check")[0], 1)
+            rows = {r["quote"]: r for r in req.load(self.p)}
+            self.assertEqual(len(rows), 3)
+            self.assertEqual((rows["shared"]["status"], sorted(rows["shared"]["evidence"]), rows["shared"]["passes_when"]), ("done", ["log 1", "seen"], "w"))
+            self.assertEqual((rows["from chat a"]["status"], rows["from chat b"]["status"]), ("open", "done"))
+            seen.append({q: r["id"] for q, r in rows.items()})
+        self.assertEqual(seen[0], seen[1])
+        self.assertEqual(len(set(seen[0].values())), 3)
+        # saved once under the new id, then merged again with a chat that still has the old line
+        req.save(self.p, req.load(self.p))
+        f.write_text(f.read_text() + c.dump_jsonl(lines[2:]))
+        self.assertEqual({r["quote"]: r["id"] for r in req.load(self.p)}, seen[0])
+
     def test_implied_lines_keep_their_assumption_apart(self):
         brain("req", "add", "--quote", "needs a login", "--implied", "--assumption", " owner said users ")
         row = self.rows()["R-001"]

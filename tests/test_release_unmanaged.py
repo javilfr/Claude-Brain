@@ -48,7 +48,7 @@ class ReleaseUnmanaged(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertEqual(sh(bare, "git", "rev-parse", "main"), sh(self.repo, "git", "rev-parse", "HEAD"))
 
-    def test_refuses_dirty_tree_and_diverged_main(self):
+    def test_refuses_a_dirty_tree_and_takes_a_diverged_main_in(self):
         (self.repo / "a.txt").write_text("dirty\n")
         self.assertEqual(release(self.repo, "--push").returncode, 1)
         sh(self.repo, "git", "checkout", "-q", "--", "a.txt")
@@ -56,12 +56,12 @@ class ReleaseUnmanaged(unittest.TestCase):
         (self.repo / "b.txt").write_text("x\n")
         sh(self.repo, "git", "add", "-A")
         sh(self.repo, "git", "commit", "-qm", "other")
-        main = sh(self.repo, "git", "rev-parse", "main")
         sh(self.repo, "git", "checkout", "-q", "claude/chat-1")
         r = release(self.repo, "--push")
-        self.assertEqual(r.returncode, 1)
-        self.assertIn("lacks", r.stdout)
-        self.assertEqual(sh(self.repo, "git", "rev-parse", "main"), main)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("on this machine only", r.stdout)
+        self.assertEqual(sh(self.repo, "git", "show", "main:a.txt"), "2")
+        self.assertEqual(sh(self.repo, "git", "show", "main:b.txt"), "x")
 
     def test_without_push_only_reports(self):
         before = sh(self.repo, "git", "rev-parse", "main")

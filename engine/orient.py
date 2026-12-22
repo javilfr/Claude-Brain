@@ -253,16 +253,18 @@ def orient_lines(project: Path) -> list[tuple[int, str]]:
 
 
 # ---------------------------------------------------------------- recording
-def record_check(project: Path, check_id: str, command: str, result: dict, commit: bool = True) -> str:
+def record_check(project: Path, check_id: str, command: str, result: dict, commit: bool = True, cwd: str = "") -> str:
     """Append the result to .brain/checks.jsonl, set the feature's passes flag,
-    and commit both (only those files). Returns a one-line note."""
+    and commit both (only those files). Returns a one-line note. ``cwd`` is
+    where it ran, "." for the project's own folder: a release counts such a
+    run of a gate's command as that gate's."""
     project = Path(project)
     head = _commit(project, "")
     dirty = [l[3:] for l in git(project, "status", "--porcelain").splitlines()
              if l.strip() and not l[3:].startswith(".brain/") and l[3:] not in ("DONE.md",)]
     row = {"at": c.now_iso(), "id": check_id, "command": command, "exit": result["exit"],
            "seconds": round(result.get("seconds", 0), 1), "commit": head if not dirty else None,
-           "dirty": bool(dirty), "summary": c.clip(" | ".join(result.get("shown", [])[-2:]), 200)}
+           "dirty": bool(dirty), "summary": c.clip(" | ".join(result.get("shown", [])[-2:]), 200), **({"cwd": cwd} if cwd else {})}
     c.append_jsonl(project / CHECKS, row)
     note = ""
     feats_path = project / FEATURES
@@ -341,7 +343,8 @@ def cmd_check(args) -> int:
     where = cur if project.resolve() in (cur, *cur.parents) else project
     r = run_filtered(command, where, managed, args.tail, args.timeout)
     print_digest(command, r)
-    print("recorded in .brain/checks.jsonl" + record_check(project, args.id, command, r, commit=not args.no_commit))
+    print("recorded in .brain/checks.jsonl" + record_check(project, args.id, command, r, commit=not args.no_commit,
+                                                           cwd="." if where.resolve() == project.resolve() else str(where)))
     return r["exit"]
 
 
