@@ -1,0 +1,722 @@
+// What proof.js runs inside the page: where to scroll, when it has settled, and the faults a machine can prove there.
+// `inPage` is handed to the browser as text, so it uses nothing from outside itself. `measure` runs in a blank page of our own.
+// A fault is reported only when it is sure; what is hidden, rotated, decorative (aria-hidden) or disabled is left to the eye.
+function inPage() {
+  if (window.__proof) return;
+  const P = (window.__proof = {});
+  const cs = (e) => getComputedStyle(e);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const shown = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  const pen = () =>
+    P.pen ||
+    (P.pen = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', {
+      willReadFrequently: true,
+    }));
+  const label = (e) => {
+    const c = typeof e.className === 'string' ? e.className.trim().split(/\s+/).filter(Boolean).slice(0, 2) : [];
+    return (e.tagName.toLowerCase() + (e.id ? `#${e.id}` : c.map((x) => `.${x}`).join(''))).slice(0, 48);
+  };
+  const quote = (t) => {
+    const s = t.replace(/\s+/g, ' ').trim();
+    return `“${s.length > 34 ? `${s.slice(0, 33)}…` : s}”`;
+  };
+  const view = () => {
+    const v = window.visualViewport;
+    return { w: v ? v.width : innerWidth, h: v ? v.height : innerHeight };
+  };
+  const colours = {};
+  const rgba = (c) => {
+    if (!colours[c]) {
+      const p = pen();
+      p.clearRect(0, 0, 1, 1);
+      p.fillStyle = '#000';
+      p.fillStyle = c;
+      p.fillRect(0, 0, 1, 1);
+      const d = p.getImageData(0, 0, 1, 1).data;
+      colours[c] = [d[0], d[1], d[2], d[3] / 255];
+    }
+    return colours[c];
+  };
+  const sheet = (css) => {
+    const s = new CSSStyleSheet();
+    s.replaceSync(css);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, s];
+    return () => {
+      document.adoptedStyleSheets = document.adoptedStyleSheets.filter((x) => x !== s);
+    };
+  };
+
+  P.settle = async (cap) => {
+    // a page may never go idle, so every wait has an end
+    const v = view();
+    const seen = [...document.images].filter((i) => {
+      const r = i.getBoundingClientRect();
+      return r.bottom > 0 && r.top < v.h && r.right > 0 && r.left < v.w && r.width > 0;
+    });
+    await Promise.race([
+      Promise.all([
+        document.fonts.ready,
+        ...seen.map(
+          (i) =>
+            i.complete ||
+            new Promise((r) => {
+              i.onload = r;
+              i.onerror = r;
+            }),
+        ),
+      ]),
+      wait(cap),
+    ]);
+    await wait(200); // a reveal on scroll starts a moment after the scroll
+    const moving = document
+      .getAnimations()
+      .filter((a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().endTime < 3000);
+    await Promise.race([Promise.all(moving.map((a) => a.finished.catch(() => 0))), wait(1500)]);
+    await wait(80);
+  };
+
+  // What scrolls: the page itself, or the largest inner part that does.
+  P.main = () => {
+    const v = view();
+    const root = document.scrollingElement || document.documentElement;
+    let best = root;
+    let far = root.scrollHeight - innerHeight;
+    if (
+      /hidden|clip/.test(cs(document.documentElement).overflowY) ||
+      (cs(document.documentElement).overflowY === 'visible' && document.body && /hidden|clip/.test(cs(document.body).overflowY))
+    )
+      far = 0;
+    for (const e of document.querySelectorAll('body *')) {
+      const more = e.scrollHeight - e.clientHeight;
+      if (more <= far + 4 || !/auto|scroll/.test(cs(e).overflowY)) continue;
+      const r = e.getBoundingClientRect();
+      const w = Math.min(r.right, v.w) - Math.max(r.left, 0);
+      const h = Math.min(r.bottom, v.h) - Math.max(r.top, 0);
+      if (w > 0 && h > 0 && w * h > 0.35 * v.w * v.h && shown(e)) {
+        best = e;
+        far = more;
+      }
+    }
+    return { e: best, root: best === root, far: Math.max(0, far) };
+  };
+  // Bars that stay while the page scrolls cover part of every screen.
+  const bars = () => {
+    const v = view();
+    let top = 0;
+    let bottom = v.h;
+    let low = null;
+    for (const e of document.querySelectorAll('body *')) {
+      if (!/fixed|sticky/.test(cs(e).position)) continue;
+      const r = e.getBoundingClientRect();
+      if (r.width < 0.6 * v.w || r.height > 0.35 * v.h || r.height < 8 || !shown(e)) continue;
+      if (r.top > -2 && r.top < 24) top = Math.max(top, r.bottom);
+      else if (r.bottom < v.h + 2 && r.bottom > v.h - 24 && r.top < bottom) {
+        bottom = r.top;
+        low = e;
+      }
+    }
+    return { top, bottom, low };
+  };
+  P.go = (y) => {
+    const m = P.main();
+    const o = { top: y === 'end' ? m.far + 9 : y, behavior: 'instant' };
+    if (m.root) window.scrollTo(o);
+    else m.e.scrollTo(o);
+  };
+  P.where = () => {
+    const m = P.main();
+    const b = bars();
+    const v = view();
+    const r = m.root ? { top: 0, bottom: v.h } : m.e.getBoundingClientRect();
+    const y = m.root ? window.scrollY : m.e.scrollTop;
+    const h = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
+    return { y, far: m.far, step: Math.max(h - 16, (r.bottom - r.top) / 2), end: y >= m.far - 2 };
+  };
+  P.look = () =>
+    [...document.querySelectorAll('html,body,body *')]
+      .slice(0, 1500)
+      .map((e) => {
+        const s = cs(e);
+        return s.color + s.backgroundColor + s.backgroundImage.slice(0, 80) + s.fill;
+      })
+      .join('|');
+
+  // Boxes that hide what sticks out of them. An absolute element escapes the boxes that are not its own container.
+  const clippers = (e) => {
+    const out = [];
+    let need = null;
+    for (let a = e; a && a !== document.body && a !== document.documentElement; a = a.parentElement) {
+      const s = cs(a);
+      const holds = s.transform !== 'none' || s.filter !== 'none' || (need === 'absolute' && s.position !== 'static');
+      if (need && !holds) continue;
+      need = null;
+      if (s.display !== 'inline' && (s.overflowX !== 'visible' || s.overflowY !== 'visible'))
+        out.push({
+          a,
+          x: s.overflowX,
+          y: s.overflowY,
+          dots: s.textOverflow === 'ellipsis' || (s.webkitLineClamp && s.webkitLineClamp !== 'none'),
+        });
+      if (s.position === 'absolute' || s.position === 'fixed') need = s.position;
+    }
+    return out;
+  };
+  const turned = (e) => {
+    if (cs(e).writingMode !== 'horizontal-tb') return true;
+    if (e.ownerSVGElement) {
+      const m = e.getScreenCTM();
+      if (m && (Math.abs(m.b) > 0.01 || Math.abs(m.c) > 0.01)) return true;
+    }
+    for (let a = e; a; a = a.parentElement) {
+      const t = cs(a).transform;
+      if (t !== 'none') {
+        const m = new DOMMatrix(t);
+        if (Math.abs(m.b) > 0.01 || Math.abs(m.c) > 0.01 || !m.is2D) return true;
+      }
+    }
+    return false;
+  };
+  const solid = (e) => {
+    const s = cs(e);
+    let o = 1;
+    for (let a = e; a; a = a.parentElement) o *= +cs(a).opacity;
+    return (
+      o > 0.3 && (rgba(s.backgroundColor)[3] * o > 0.05 || s.backgroundImage !== 'none' || /^(IMG|VIDEO|IFRAME)$/.test(e.tagName))
+    );
+  };
+  // Is something else painted over element e at this point? null when the point cannot be asked.
+  const covered = (e, x, y) => {
+    const s = document.elementsFromPoint(x, y);
+    if (!s.length) return null;
+    for (const t of s) {
+      if (t === e || t.contains(e) || e.contains(t)) return false;
+      if (solid(t)) return true;
+    }
+    return false;
+  };
+
+  // Text partly under something that merely stands beside it in the page. Menus, bars and dialogs lie over text on purpose.
+  const under = (e, l) => {
+    for (const y of [0.15, 0.5, 0.85])
+      for (const x of [0.1, 0.5, 0.9])
+        for (const t of document.elementsFromPoint(l.l + (l.r - l.l) * x, l.t + (l.b - l.t) * y)) {
+          if (t === e || t.contains(e) || e.contains(t)) break;
+          let floats = false;
+          for (let a = t; a && !a.contains(e); a = a.parentElement) floats = floats || /absolute|fixed|sticky/.test(cs(a).position);
+          if (floats) break;
+          if (rgba(cs(t).backgroundColor)[3] > 0.5 && shown(t)) return t;
+        }
+    return null;
+  };
+
+  // Every visible piece of text on this screen, with the box of its ink rather than of its line.
+  const texts = () => {
+    const v = view();
+    const found = [];
+    const p = pen();
+    const inkOf = (s, t) => {
+      p.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+      return p.measureText(s.textTransform === 'uppercase' ? t.toUpperCase() : t);
+    };
+    const add = (e, text, rects, s, field) => {
+      if (/icon|symbols|awesome/i.test(s.fontFamily)) return; // the "text" of an icon font is a drawing
+      const m = inkOf(s, text);
+      const full = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
+      const z = parseFloat(s.fontSize);
+      const skew = turned(e);
+      let cut = null;
+      let dots = false;
+      const lines = [];
+      let scale = 1;
+      const clip = clippers(e).map((c) => {
+        const r = c.a.getBoundingClientRect();
+        return {
+          ...c,
+          l: r.left + c.a.clientLeft,
+          t: r.top + c.a.clientTop,
+          r: r.right - c.a.clientLeft,
+          b: r.bottom - c.a.clientTop,
+        };
+      });
+      if (clip.some((c) => c.r - c.l < 3 || c.b - c.t < 3)) return; // kept for screen readers only
+      for (const r of rects) {
+        if (r.width < 1 || r.height < 1) continue;
+        const k = !skew && full ? r.height / full : 1;
+        if (Math.abs(k - 1) > 0.08) scale = k;
+        const b =
+          field || skew
+            ? { l: r.left, t: r.top, r: r.right, b: r.bottom }
+            : {
+                l: r.left,
+                r: r.right,
+                t: r.top + (m.fontBoundingBoxAscent - m.actualBoundingBoxAscent) * k,
+                b: r.bottom - (m.fontBoundingBoxDescent - m.actualBoundingBoxDescent) * k,
+              };
+        let side = null;
+        for (const c of clip) {
+          const over = [
+            ['left', c.l - b.l, c.x],
+            ['right', b.r - c.r, c.x],
+            ['top', c.t - b.t, c.y],
+            ['bottom', b.b - c.b, c.y],
+          ].filter((o) => o[1] > 2 && /hidden|clip/.test(o[2]));
+          b.l = Math.max(b.l, c.l);
+          b.r = Math.min(b.r, c.r);
+          b.t = Math.max(b.t, c.t);
+          b.b = Math.min(b.b, c.b);
+          if (b.r - b.l < 2 || b.b - b.t < 2) {
+            side = null;
+            break;
+          }
+          if (over.length && c.dots) dots = true;
+          else if (over.length && !side) side = `${over[0][0]} side cut by ${label(c.a)}`;
+        }
+        if (b.r - b.l < 2 || b.b - b.t < 2 || b.b < 1 || b.t > v.h - 1 || b.r < 1 || b.l > v.w - 1) continue;
+        if (!side && b.r > v.w + 2 && !P.sideways()) side = 'right side cut by the edge of the screen';
+        else if (!side && b.l < -2) side = 'left side cut by the edge of the screen';
+        if (side && !skew) cut = cut || side;
+        lines.push({ l: Math.max(0, b.l), t: Math.max(0, b.t), r: Math.min(v.w, b.r), b: Math.min(v.h, b.b) });
+      }
+      if (!lines.length) return;
+      let o = 1;
+      for (let a = e; a; a = a.parentElement) o *= +cs(a).opacity;
+      const ink = e.ownerSVGElement ? s.fill : s.webkitTextFillColor || s.color;
+      const c = /^url|none/.test(ink) ? null : rgba(ink);
+      found.push({
+        e,
+        text,
+        lines,
+        cut,
+        dots,
+        skew,
+        z: z * scale,
+        bold: +s.fontWeight >= 700,
+        colour: c && c[3] ? [c[0], c[1], c[2], c[3] * o] : null,
+        family: s.fontFamily,
+        quiet: !!e.closest('[aria-hidden=true]'),
+        off: !!e.closest(':disabled,[aria-disabled=true],[inert]'),
+      });
+    };
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const e = n.parentElement;
+      if (!n.data.trim() || !e || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE|DESC|OPTION|TEXTAREA)$/i.test(e.tagName) || !shown(e))
+        continue;
+      const g = document.createRange();
+      g.selectNodeContents(n);
+      add(e, n.data.trim(), [...g.getClientRects()], cs(e));
+    }
+    for (const e of document.querySelectorAll('input,textarea,select')) {
+      const hint = !e.value;
+      const t = e.tagName === 'SELECT' ? (e.selectedOptions[0] || {}).text : e.value || e.placeholder;
+      if (!t || !shown(e) || /^(checkbox|radio|range|color|file|hidden|image)$/.test(e.type)) continue;
+      const s = cs(e);
+      const r = e.getBoundingClientRect();
+      const l = r.left + parseFloat(s.paddingLeft) + e.clientLeft;
+      const right = r.right - parseFloat(s.paddingRight) - e.clientLeft;
+      const wide = inkOf(s, t).width;
+      const before = found.length;
+      const mid = (r.top + r.bottom) / 2;
+      const half = Math.min(r.height / 2, parseFloat(s.fontSize) * 0.6);
+      add(
+        e,
+        t,
+        [
+          {
+            left: l,
+            right: Math.min(right, l + wide),
+            top: mid - half,
+            bottom: mid + half,
+            width: Math.min(right - l, wide),
+            height: half * 2,
+          },
+        ],
+        hint && e.placeholder && e.tagName !== 'SELECT' ? { ...plain(s), webkitTextFillColor: cs(e, '::placeholder').color } : s,
+        true,
+      );
+      if (
+        found.length > before &&
+        e.tagName !== 'TEXTAREA' &&
+        wide > right - l + 3 &&
+        (hint || e.tagName === 'SELECT' || e.readOnly)
+      )
+        found[before].cut = 'does not fit its field';
+    }
+    return found;
+  };
+  const plain = (s) => ({
+    fontStyle: s.fontStyle,
+    fontWeight: s.fontWeight,
+    fontSize: s.fontSize,
+    fontFamily: s.fontFamily,
+    textTransform: s.textTransform,
+  });
+
+  P.sideways = () => {
+    const h = cs(document.documentElement).overflowX;
+    const b = document.body ? cs(document.body).overflowX : 'visible';
+    const locked = /hidden|clip/.test(h) || (h === 'visible' && /hidden|clip/.test(b));
+    return locked ? 0 : Math.max(0, document.documentElement.scrollWidth - P.width);
+  };
+  const wider = () => {
+    // the outermost element that sticks out though its parent does not, then down while a child is what makes it wide
+    const out = [];
+    const X = window.scrollX;
+    const past = (e) => e.getBoundingClientRect().right + X > P.width + 1;
+    for (const e of document.querySelectorAll('body *')) {
+      if (
+        !past(e) ||
+        (e.parentElement !== document.body && past(e.parentElement)) ||
+        !shown(e) ||
+        cs(e).position === 'fixed' ||
+        clippers(e.parentElement).some((c) => c.x !== 'visible')
+      )
+        continue;
+      let d = e;
+      for (let c = d; c;) {
+        c = [...d.children].find((k) => {
+          if (!past(k) || !k.style) return false;
+          const old = k.style.cssText;
+          k.style.setProperty('display', 'none', 'important');
+          const freed = !past(d);
+          k.style.cssText = old;
+          return freed;
+        });
+        if (c) d = c;
+      }
+      const r = d.getBoundingClientRect();
+      out.push(`${label(d)} is ${Math.round(r.width)} px wide and ends at ${Math.round(r.right + X)} of ${P.width}`);
+      if (out.length === 2) break;
+    }
+    return out;
+  };
+
+  const taps = () => {
+    const v = view();
+    const out = [];
+    const list = new Set(
+      document.querySelectorAll(
+        'button,a[href],input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab],[role=switch],[role=checkbox],[role=radio],[role=link],[onclick]',
+      ),
+    );
+    for (const e of document.querySelectorAll('body *'))
+      if (cs(e).cursor === 'pointer' && cs(e.parentElement).cursor !== 'pointer') list.add(e);
+    for (const e of list) {
+      if (
+        !shown(e) ||
+        e.matches(':disabled') ||
+        [...list].some((o) => o !== e && o.contains(e) && !o.matches('body,main,section'))
+      )
+        continue;
+      const s = cs(e);
+      const r = e.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2 || r.left < 0 || r.top < 0 || r.right > v.w || r.bottom > v.h) continue;
+      if (
+        s.display === 'inline' &&
+        e.parentElement.textContent.trim().length > e.textContent.trim().length + 2 &&
+        e.tagName === 'A'
+      )
+        continue; // a link inside a sentence
+      if (r.width >= 40 && r.height >= 40) continue;
+      if (
+        clippers(e.parentElement).some((c) => {
+          const b = c.a.getBoundingClientRect();
+          return b.left > r.left + 1 || b.right < r.right - 1 || b.top > r.top + 1 || b.bottom < r.bottom - 1;
+        })
+      )
+        continue;
+      const x = (r.left + r.right) / 2;
+      const y = (r.top + r.bottom) / 2;
+      const own = (t) =>
+        t &&
+        (e.contains(t) ||
+          (t.closest('label') && (t.closest('label').control === e || t.closest('label').contains(e))) ||
+          (e.tagName === 'LABEL' && t === e.control));
+      if (!own(document.elementFromPoint(x, y))) continue; // covered now
+      const reach = (dx, dy) => {
+        let n = 0;
+        while (n < 22 && own(document.elementFromPoint(x + dx * (n + 1), y + dy * (n + 1)))) n += 1;
+        return n;
+      };
+      const w = Math.max(r.width, reach(-1, 0) + reach(1, 0) + 1);
+      const h = Math.max(r.height, reach(0, -1) + reach(0, 1) + 1); // the area that answers, padding of a ::after included
+      if (Math.min(w, h) < 39.5)
+        out.push({
+          kind: 'tap',
+          who: label(e),
+          what: `${quote(e.innerText || e.getAttribute('aria-label') || e.value || e.title || '')} ${label(e)}: ${Math.round(w)} x ${Math.round(h)} px`,
+          x: r.left,
+          y: r.top,
+        });
+    }
+    return out;
+  };
+
+  // The faults of what is on the screen now, and the boxes whose contrast is measured on the pictures.
+  P.scan = (last, phone) => {
+    const v = view();
+    const faults = [];
+    const say = (kind, e, what, b) => faults.push({ kind, who: label(e), what, x: b.l, y: b.t });
+    if (phone) faults.push(...taps());
+    const undo = sheet('*{pointer-events:auto!important}');
+    const T = texts();
+    const L = [];
+    try {
+      const bar = last ? bars() : {};
+      for (const t of T) {
+        const b = t.lines[0];
+        const q = quote(t.text);
+        if (t.cut && covered(t.e, (b.l + b.r) / 2, (b.t + b.b) / 2) !== true) say('cut', t.e, `${q} ${t.cut}`, b);
+        const hid = !t.skew && !t.quiet && t.lines.map((l) => [l, under(t.e, l)]).find((x) => x[1]);
+        if (hid) say('cut', t.e, `${q} is partly under ${label(hid[1])}`, hid[0]);
+        if (t.z < 10.9 && !t.quiet) say('small', t.e, `${q} is ${+t.z.toFixed(1)} px`, b);
+        if (bar.low && solid(bar.low) && !bar.low.contains(t.e)) {
+          const u = t.lines.find((l) => l.b - bar.bottom > 3 && l.t < v.h - 2);
+          let fixed = false;
+          for (let a = t.e; a; a = a.parentElement) fixed = fixed || cs(a).position === 'fixed';
+          if (u && !fixed && covered(t.e, (u.l + u.r) / 2, Math.min(u.b, v.h) - 1))
+            say('cut', t.e, `${q} stays under ${label(bar.low)} with the page scrolled to its end`, u);
+        }
+        if (!t.skew) for (const l of t.lines) L.push({ ...l, of: t });
+      }
+      for (let i = 0; i < Math.min(L.length, 700); i += 1)
+        for (let j = i + 1; j < Math.min(L.length, 700); j += 1) {
+          const a = L[i];
+          const b = L[j];
+          if (a.of === b.of || a.of.text === b.of.text) continue;
+          const x0 = Math.max(a.l, b.l);
+          const x1 = Math.min(a.r, b.r);
+          const y0 = Math.max(a.t, b.t);
+          const y1 = Math.min(a.b, b.b);
+          if (x1 - x0 < 3 || y1 - y0 < 0.25 * Math.min(a.b - a.t, b.b - b.t)) continue;
+          const x = (x0 + x1) / 2;
+          const y = (y0 + y1) / 2;
+          if (covered(a.of.e, x, y) !== false || covered(b.of.e, x, y) !== false) continue;
+          say('overlap', a.of.e, `${quote(a.of.text)} and ${quote(b.of.text)}`, { l: x0, t: y0 });
+        }
+      for (const e of document.images)
+        if (e.getAttribute('src') && shown(e)) {
+          const r = e.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < v.h && !(e.complete && e.naturalWidth))
+            say('image', e, `${e.complete ? 'did not load' : 'still loading'}: ${(e.currentSrc || e.src).slice(0, 120)}`, {
+              l: r.left,
+              t: r.top,
+            });
+        }
+      const boxes = T.filter((t) => !t.quiet && !t.off).map((t) => {
+        const b = t.lines[0];
+        const x = (b.l + b.r) / 2;
+        const y = (b.t + b.b) / 2;
+        let veil = false;
+        for (const u of document.elementsFromPoint(x, y)) {
+          if (u === t.e || u.contains(t.e) || t.e.contains(u)) break;
+          const r = u.getBoundingClientRect();
+          if (solid(u) && r.width * r.height > 0.9 * v.w * v.h) veil = true;
+        }
+        return {
+          b,
+          colour: t.colour,
+          need: t.z >= 24 || (t.z >= 18.6 && t.bold) ? 3 : 4.5,
+          text: quote(t.text),
+          hidden: veil || covered(t.e, x, y) !== false,
+        };
+      });
+      const art = [...document.querySelectorAll('canvas')].some((c) => {
+        const r = c.getBoundingClientRect();
+        return r.width * r.height > 0.5 * v.w * v.h;
+      });
+      return { faults, boxes, art, k: v.w, dots: T.filter((t) => t.dots).length };
+    } finally {
+      undo();
+    }
+  };
+  P.hideText = () => {
+    const still = sheet('*,*::before,*::after{transition:none!important}');
+    const hide = sheet(
+      '*,*::before,*::after,::placeholder{color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke-color:transparent!important;text-decoration-color:transparent!important;text-shadow:none!important;caret-color:transparent!important}text,tspan,textPath{fill:transparent!important;stroke:transparent!important}',
+    );
+    P.showText = () => {
+      hide();
+      void document.body.offsetWidth;
+      cs(document.body).color;
+      still();
+    };
+  };
+
+  // Once per page: sideways scroll, fonts, and the habits of generated pages (counted, never a fault).
+  P.page = () => {
+    const faults = [];
+    const notes = [];
+    const by = P.sideways();
+    const real = document.documentElement.clientWidth;
+    if (real > P.width + 1)
+      faults.push({
+        kind: 'sideways',
+        what: `the page has no <meta name="viewport" content="width=device-width">: a phone lays it out ${real} px wide and shrinks it`,
+      });
+    else if (by > 1)
+      faults.push({
+        kind: 'sideways',
+        what: `${by} px${wider()
+          .map((w) => `; ${w}`)
+          .join('')}`,
+      });
+    const known =
+      /^(system-ui|-apple-system|blinkmacsystemfont|ui-.*|serif|sans-serif|monospace|cursive|fantasy|emoji|math|inherit|sf .*|new york|segoe ui.*|helvetica.*|arial.*|georgia|times.*|palatino.*|iowan old style|charter|avenir.*|futura|didot|bodoni.*|menlo|monaco|consolas|courier.*|verdana|tahoma|trebuchet ms|roboto.*|gill sans.*|optima|baskerville|hoefler text|cochin|american typewriter|rockwell|copperplate|cambria|constantia|book antiqua|impact|marker felt|snell roundhand|apple color emoji|noto color emoji|noto sans.*|noto serif.*)$/i;
+    const norm = (f) => f.trim().replace(/^["']|["']$/g, '');
+    const p = pen();
+    const wide = (f) => {
+      p.font = `40px ${f}`;
+      return p.measureText('mWil0Qg&fi').width;
+    };
+    const here = (f) => ['monospace', 'serif', 'sans-serif'].some((g) => wide(`"${f}",${g}`) !== wide(g));
+    const seen = new Map();
+    const T = [...document.querySelectorAll('body *')].filter(
+      (e) => shown(e) && [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()),
+    );
+    for (const e of T) {
+      const f = norm(cs(e).fontFamily.split(',')[0]);
+      if (!seen.has(f)) seen.set(f, e);
+    }
+    for (const [f, e] of seen) {
+      const own = [...document.fonts].filter((x) => norm(x.family).toLowerCase() === f.toLowerCase());
+      const at = `${quote(e.textContent)} ${label(e)}`;
+      if (own.length) {
+        if (own.some((x) => x.status === 'loaded')) continue;
+        const bad = own.find((x) => x.status !== 'unloaded');
+        if (bad)
+          faults.push({
+            kind: 'font',
+            what: `"${f}" ${bad.status === 'error' ? 'did not load' : 'is still loading'}: a substitute shows in ${at}`,
+          });
+      } else if (known.test(f)) {
+        if (!here(f) && !/^(-apple-system|blink|ui-|system-ui)/i.test(f))
+          notes.push(`"${f}" is not on this machine: the pictures show a substitute`);
+      } else
+        faults.push({
+          kind: 'font',
+          what: `"${f}" is asked for by ${at}, but the page brings no such font${here(f) ? ': it is only on this machine, a phone shows a substitute' : ': a substitute shows'}`,
+        });
+    }
+    const S = T.map((e) => {
+      const s = cs(e);
+      return {
+        e,
+        t: e.textContent.trim(),
+        z: parseFloat(s.fontSize),
+        f: s.fontFamily.split(',')[0],
+        ls: parseFloat(s.letterSpacing) || 0,
+        up: s.textTransform === 'uppercase' || (/[A-Z]{3}/.test(e.textContent) && e.textContent === e.textContent.toUpperCase()),
+      };
+    });
+    const n = (f) => S.filter(f).length;
+    const g = [document.body, document.documentElement].map((e) => rgba(cs(e).backgroundColor)).find((c) => c[3] > 0.5) || [
+      255, 255, 255,
+    ];
+    const habits = {
+      'small spaced capitals': n((t) => t.up && t.ls >= 0.04 * t.z && t.z <= 14),
+      'monospaced texts': n((t) => /mono|courier|code/i.test(t.f)),
+      '01/02/03 labels': n((t) => /^0\d$|^\w+ 0\d\b/.test(t.t)),
+      'middle dots': n((t) => /\S · \S/.test(t.t)),
+      'arrows on links': n((t) => t.e.closest('a,button') && /\S\s*[→↗›]$/.test(t.t)),
+      'one odd word in a heading': [...document.querySelectorAll('h1,h2')].filter((h) =>
+        [...h.querySelectorAll('em,i,b,span,strong')].some((x) => {
+          const w = x.textContent.trim();
+          return (
+            w &&
+            w !== h.textContent.trim() &&
+            w.split(/\s+/).length < 4 &&
+            (cs(x).color !== cs(h).color || cs(x).fontStyle !== cs(h).fontStyle)
+          );
+        }),
+      ).length,
+      'cream ground': +(g[0] > 232 && g[0] - g[2] >= 6 && g[0] - g[2] < 40),
+      'near-black ground': +(Math.max(g[0], g[1], g[2]) < 28),
+    };
+    return {
+      faults,
+      notes,
+      habits: Object.entries(habits)
+        .filter((x) => x[1])
+        .map(([k, v]) => (/ground/.test(k) ? k : `${v} ${k}`)),
+    };
+  };
+}
+
+// In a blank page of our own: contrast of each text against what is really painted behind it (photo, gradient, canvas).
+async function measure({ shown, bare, boxes, k }) {
+  const pixels = async (b64) => {
+    const i = new Image();
+    i.src = `data:image/png;base64,${b64}`;
+    await i.decode();
+    const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height });
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.drawImage(i, 0, 0);
+    return x.getImageData(0, 0, i.width, i.height);
+  };
+  const A = await pixels(shown);
+  const B = bare ? await pixels(bare) : null;
+  let flat = true;
+  for (let i = 0; i < A.data.length && flat; i += 28)
+    for (let c = 0; c < 3; c += 1) if (Math.abs(A.data[i + c] - A.data[c]) > 6) flat = false;
+  const lum = (r, g, b) =>
+    [r, g, b]
+      .map((v) => {
+        const s = v / 255;
+        return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+      })
+      .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => {
+    const x = lum(...a);
+    const y = lum(...b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  };
+  const hex = (c) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
+  const z = A.width / k;
+  const low = [];
+  if (B)
+    for (const t of boxes) {
+      const x0 = Math.max(0, Math.round(t.b.l * z));
+      const x1 = Math.min(A.width, Math.round(t.b.r * z));
+      const y0 = Math.max(0, Math.round(t.b.t * z));
+      const y1 = Math.min(A.height, Math.round(t.b.b * z));
+      const seen = [];
+      const told = [];
+      let n = 0;
+      const step = Math.max(1, Math.floor((x1 - x0) / 400));
+      for (let y = y0; y < y1; y += 1)
+        for (let x = x0; x < x1; x += step) {
+          const i = (y * A.width + x) * 4;
+          const a = [A.data[i], A.data[i + 1], A.data[i + 2]];
+          const b = [B.data[i], B.data[i + 1], B.data[i + 2]];
+          n += 1;
+          if (Math.max(...a.map((v, c) => Math.abs(v - b[c]))) > 12) seen.push([ratio(a, b), a, b]);
+          if (t.colour && n % 7 === 0)
+            told.push([
+              ratio(
+                b.map((v, c) => v + (t.colour[c] - v) * t.colour[3]),
+                b,
+              ),
+              b.map((v, c) => v + (t.colour[c] - v) * t.colour[3]),
+              b,
+            ]);
+        }
+      if (n < 20 || t.hidden) continue; // something lies over it, so its colour is not what he sees
+      seen.sort((a, b) => a[0] - b[0]);
+      told.sort((a, b) => a[0] - b[0]); // what was painted is the truth, but thin strokes are paler than their colour: the better of the two counts
+      const best = [seen[Math.floor(seen.length * 0.95)], told[Math.floor(told.length / 4)]]
+        .filter(Boolean)
+        .sort((a, b) => b[0] - a[0])[0];
+      if (best && best[0] < t.need - 0.05)
+        low.push({
+          kind: 'contrast',
+          who: `${hex(best[1])} on ${hex(best[2])}`,
+          what: `${t.text} ${best[0].toFixed(1)}, needs ${t.need} (${hex(best[1])} on ${hex(best[2])})`,
+          x: t.b.l,
+          y: t.b.t,
+        });
+    }
+  return { flat, low };
+}
+
+module.exports = { inPage, measure };
