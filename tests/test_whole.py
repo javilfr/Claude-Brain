@@ -272,11 +272,11 @@ class Shipped(unittest.TestCase):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             code = W.main(["run", "x", "--tasks", "whole-garden-guide", "--dry-run", "--no-git",
-                           "--work-dir", str(tmp), "--model", "haiku"])
+                           "--work-dir", str(tmp), "--model", "claude-haiku-5-5"])
         out = buf.getvalue().splitlines()
         self.assertEqual(code, 0)
         self.assertEqual(sum(1 for line in out if line.startswith("cd ")), 3)
-        self.assertEqual(buf.getvalue().count("--model haiku"), 3)
+        self.assertEqual(buf.getvalue().count("--model claude-haiku-5-5"), 3)
         self.assertEqual(len(list(tmp.iterdir())), 3)
         self.assertFalse((BRAIN / "evals" / "runs" / "x.jsonl").exists())
 

@@ -7,6 +7,11 @@ Tiers:
 - **1 Replay**: the deterministic modules run on recorded artefacts (`recall_golden.jsonl`, `routing.jsonl`, `fixtures/`). Free; shows instructions are followed, not that they help.
 - **2 Live paired benchmark**: both arms run the tasks in `tasks/`, `brain eval grade` scores each produced folder, `brain eval record` logs the trial in `runs/<run>.jsonl`, `brain eval compare` gives the verdict.
 
+Long projects: `fleet/` plays one main chat with auxiliary chats at once, lost containers and
+merges, and grades twenty outcomes on `main` (`fleet/PREREG.md`; `python3 evals/fleet/run.py --help`).
+Use it for a change to how chats continue, share work or release; the gate below for always-loaded
+text that touches short chats.
+
 Whole-brain test (plain Claude Code vs the brain's CLAUDE.md vs the whole brain, on eight project-sized `heldout-whole` tasks): `WHOLE_BRAIN.md`, run with `run_whole.py`.
 
 Other parts: `brain eval audit` (every grader passes its reference and fails its null solution), `brain ablate` (does an always-loaded rule earn its place), `seeded_defects/` with `brain eval defects score` (reviewer catch rate).
@@ -27,14 +32,15 @@ laid out as a variant under `evals/variants/<name>/` and gated against the brain
 
 ```
 python3 evals/run_whole.py gate --candidate <variant> --dry-run   # sample, cost and time estimate
-python3 evals/run_whole.py gate --candidate <variant>             # live: Sonnet, --cloud, 3 trials at once
+python3 evals/run_whole.py gate --candidate <variant>             # live: --cloud, 3 trials at once
 ```
 
 The sample is fixed (`GATE_SAMPLE` in `run_whole.py`): 18 tasks, one trial per arm, 36 trials,
 grouped by kind of work: long (container loss, cut chat), owner-fit (4), quick (4),
 research (3), ovu (3), finance (2). `--baseline` defaults to `full`; `--jobs N` sets how many
 trials run at once; `--run` names the run file (default `gate-<variant>-<time>`). The
-estimate (about $6.50 and under 10 minutes with 3 jobs) comes from the 5 Dec Sonnet medians, padded ×1.5.
+estimate (about $15 at list price and 15 minutes with 3 jobs) comes from the two Opus gates of
+5 Dec; a gate above `--max-cost` (default 20) is refused. Models are named by full id.
 
 How to read the verdict table: one line per kind with passes/counted trials for each arm.
 `tie` and `won` pass; `LOST` (the candidate passed fewer) fails; `INCOMPLETE` means a task
@@ -42,4 +48,5 @@ has no counted trial in an arm. An infra error (proxy, timeout, CLI crash) is re
 never counted as a pass or a fail. The last lines give each arm's cost and the ratio. The
 command exits 0 on `GATE PASS` and 2 on `GATE FAIL`: merge only on 0. The sample is small,
 so a pass shows no regression large enough to see, not an improvement; a fail is a reason
-to look at the lost kind's rows in `evals/runs/<run>.jsonl` before deciding.
+to look at the lost kind's rows in `evals/runs/<run>.jsonl` before deciding. The same brain
+in both arms fails about one gate in five.

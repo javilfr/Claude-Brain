@@ -67,7 +67,7 @@ BRAIN_DIR = "Claude-Brain"
 # solutions, earlier runs, and this harness (a trial that could read the answers
 # would measure nothing).
 EXCLUDE_FROM_BRAIN = {"evals/tasks", "evals/graders", "evals/runs", "evals/prereg", "evals/run_whole.py", "evals/WHOLE_BRAIN.md",
-                      "evals/quality", "evals/tworepo_e2e.py", "tests/test_whole.py", "tests/test_tworepo_e2e.py",
+                      "evals/quality", "evals/tworepo_e2e.py", "evals/fleet", "tests/test_whole.py", "tests/test_tworepo_e2e.py", "tests/test_fleet.py",
                       ".claude/worktrees", ".claude/settings.local.json"}
 EXCLUDE_NAMES = {".git", "__pycache__"}
 # Claude Code ignores CLAUDE.md in folders laid out like a session scratchpad.
@@ -83,8 +83,8 @@ ENV_KEEP = {"PATH", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "LC_ALL", "TERM"
             # spent 2-5 calls per visual chat finding playwright and chromium (W14, ORIENT_COST.md).
             "NODE_PATH", "PLAYWRIGHT_BROWSERS_PATH"}
 CAP_SUBTYPES = {"error_max_turns", "error_max_budget_usd"}
-# The owner's own setup (docs/plan/quality/PLAN.md): Opus at medium effort.
-DEFAULTS = {"model": "opus", "effort": "medium", "max_turns": 80, "timeout_min": 30.0,
+# A model by its full id (full_model): an alias would change under a comparison.
+DEFAULTS = {"model": "claude-opus-5-6", "effort": "medium", "max_turns": 80, "timeout_min": 30.0,
             "permission_mode": "bypassPermissions", "claude": "claude", "max_budget_usd": None}
 
 
@@ -155,6 +155,45 @@ def _brain_ignore(src_root: Path):
     return ignore
 
 
+def full_model(name: str) -> str:
+    """A model by its full id: an alias ("opus") moves to another model over time,
+    and two halves of one comparison would run on two models."""
+    if not re.fullmatch(r"claude-[a-z]+(-\d+)+", name or ""):
+        raise WholeError(f"name the model in full, such as claude-opus-5-6, not {name!r}")
+    return name
+
+
+def commit_of(ref: str, root: Path = BRAIN) -> str:
+    p = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"], capture_output=True, text=True)
+    if p.returncode != 0:
+        raise WholeError(f"no commit {ref!r} in {root}; run `git -C {root} fetch origin` or name a commit that is there")
+    return p.stdout.strip()
+
+
+def export(sha: str, into: Path, root: Path = BRAIN) -> Path:
+    """This repository exactly as it was at a commit, without its repository hooks
+    (they do not load in a two-repository chat) and without the answers of the trials."""
+    into.mkdir(parents=True)
+    tar = subprocess.run(["git", "-C", str(root), "archive", "--format=tar", sha], capture_output=True)
+    if tar.returncode != 0:
+        raise WholeError(f"cannot export {sha[:9]}: {tar.stderr.decode(errors='replace').strip()[:160]}")
+    subprocess.run(["tar", "-x", "-C", str(into)], input=tar.stdout, capture_output=True, check=True)
+    for rel in EXCLUDE_FROM_BRAIN | {".claude/settings.json"}:
+        gone = into / rel
+        shutil.rmtree(gone) if gone.is_dir() else gone.unlink(missing_ok=True)
+    return into
+
+
+def brain_origin(sha: str, folder: Path, root: Path = BRAIN) -> Path:
+    """A bare origin whose main is the brain at ``sha``: what a new chat clones."""
+    src = export(sha, folder / "brain-export", root)
+    _git(src, "The brain")
+    origin = folder / f"{BRAIN_DIR}.git"
+    _plain_git(folder, "clone", "-q", "--bare", str(src), str(origin))
+    shutil.rmtree(src)
+    return origin
+
+
 def _git(folder: Path, message: str) -> None:
     cfg = ["-c", "user.name=whole-brain eval", "-c", "user.email=eval@example.invalid", "-c", "commit.gpgsign=false"]
     # A task that starts from existing files stands for an existing repository, so
@@ -192,12 +231,37 @@ def add_remote(project: Path, origin: Path, push: bool = True) -> None:
 
 def fresh_clone(t: dict) -> None:
     """Simulate losing the container: the project folder is replaced by a clone of
-    origin. Only what was pushed (any branch) survives; the brain copy is untouched.
+    origin. Only what was pushed (any branch) survives.
     An origin without main (a new repository whose work is only on chat
     branches) clones to an empty checkout of an unborn main, as on GitHub."""
     shutil.rmtree(t["project"])
     subprocess.run(["git", "clone", "-q", str(t["origin"]), str(t["project"])], capture_output=True, text=True,
                    check=True, timeout=300)
+
+
+def make_home(t: dict) -> None:
+    """An empty HOME, as a new cloud container has: a git identity (without one every
+    commit fails) and, in the hooks arm, the brain's hooks at user level."""
+    home, brain = Path(t["home"]), Path(t["cwd"])
+    home.mkdir()
+    c.write_text(home / ".gitconfig", "[user]\n\tname = Claude\n\temail = noreply@example.invalid\n")
+    if t["user_hooks"]:
+        done = subprocess.run([sys.executable, str(brain / "bin" / "brain"), "hooks", "install", "--user", "--brain", str(brain)],
+                              capture_output=True, text=True, timeout=60, env=dict(clean_env(), HOME=str(home)))
+        if done.returncode != 0:
+            raise WholeError(f"user-level hooks not installed: {c.clip(done.stdout + done.stderr, 160)}")
+
+
+def container_loss(t: dict) -> None:
+    """The container is gone: the project, and in the two-repository layout also the
+    brain copy and HOME with its transcripts, are made anew. A brain that recovers
+    by reading an old transcript must not look as if it worked."""
+    fresh_clone(t)
+    if t.get("brain_origin"):
+        shutil.rmtree(t["cwd"])
+        _plain_git(t["dir"], "clone", "-q", str(t["brain_origin"]), str(t["cwd"]))
+        shutil.rmtree(t["home"])
+        make_home(t)
 
 
 def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, git: bool = True) -> dict:
@@ -250,22 +314,19 @@ def build_trial(task: dict, arm: str, work_dir: Path, brain_root: Path = BRAIN, 
             if settings.exists():
                 settings.unlink()  # repository hooks do not load in a two-repository chat
             home = trial / "home"
-            home.mkdir()
-            # A cloud container has a git identity; an empty HOME has none, and
-            # every commit (the brain's wip snapshots included) would fail.
-            c.write_text(home / ".gitconfig", "[user]\n\tname = Claude\n\temail = noreply@example.invalid\n")
-            if TWOREPO_ARMS[arm]:
-                done = subprocess.run([sys.executable, str(brain / "bin" / "brain"), "hooks", "install", "--user",
-                                       "--brain", str(brain)], capture_output=True, text=True, timeout=60,
-                                      env=dict(clean_env(), HOME=str(home)))
-                if done.returncode != 0:
-                    raise WholeError(f"user-level hooks not installed: {c.clip(done.stdout + done.stderr, 160)}")
         if git:
             _git(brain, "Brain snapshot for a whole-brain trial")
         cwd, add_dir = brain, project
     base = subprocess.run(["git", "-C", str(cwd), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip() if git else ""
-    return {"dir": trial, "project": project, "cwd": cwd, "add_dir": add_dir, "origin": origin, "home": home,
-            "brain_base": base}
+    t = {"dir": trial, "project": project, "cwd": cwd, "add_dir": add_dir, "origin": origin, "home": home, "brain_base": base}
+    if home:
+        t["user_hooks"] = TWOREPO_ARMS[arm]
+        make_home(t)
+        if git:  # the brain copy has an origin of its own, so a lost container can be made anew
+            t["brain_origin"] = trial / f"{BRAIN_DIR}.git"
+            _plain_git(trial, "clone", "-q", "--bare", str(cwd), str(t["brain_origin"]))
+            _plain_git(cwd, "remote", "add", "origin", str(t["brain_origin"]))
+    return t
 
 
 # ---------------------------------------------------------------- claude
@@ -487,7 +548,9 @@ def run_trial(task: dict, arm: str, trial: int, cfg: dict, run_name: str, work_d
                 if t.get("origin") is None:
                     raise WholeError(f"{task['id']}: fresh_clone needs git (not --no-git)")
                 before = parse_why(*E.grade_detail(task, t["project"])[0::2])["req_met"]
-                fresh_clone(t)
+                if e2e:
+                    TR.brain_now(task, t)  # what it did to the brain copy is about to be lost
+                container_loss(t)
                 after = parse_why(*E.grade_detail(task, t["project"])[0::2])["req_met"]
                 loss = {"met_before_loss": before, "met_after_clone": after}
                 if e2e:
@@ -806,6 +869,7 @@ def cmd_list(args) -> int:
 def cmd_run(args) -> int:
     root = Path(args.root)
     cfg = _cfg(args)
+    full_model(cfg["model"])
     for spec in getattr(args, "variant", None) or []:
         name, _, folder = spec.partition("=")
         if not name or not Path(folder).is_dir():
@@ -971,11 +1035,11 @@ GATE_SAMPLE: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("ovu", ("ovu-addtests", "ovu-sql", "ovu-memo")),
     ("finance", ("ovu-fin-backtest", "ovu-fin-portfolio")),
 )
-# Median $ and minutes per Sonnet trial of the sampled tasks in evals/runs (5 Dec),
-# padded by GATE_PAD for folder building, cloud pushes and slower hours.
-GATE_EST = {"long": (0.24, 0.9), "owner-fit": (0.09, 0.35), "quick": (0.05, 0.1),
-            "research": (0.19, 0.6), "ovu": (0.10, 0.4), "finance": (0.12, 0.55)}
-GATE_PAD = 1.5
+# Mean $ and minutes per Opus trial of the sampled tasks (the two full gates of
+# 5 Dec, their tokens at the list prices of claude-opus-5-6), padded by GATE_PAD.
+GATE_EST = {"long": (0.63, 1.9), "owner-fit": (0.28, 0.9), "quick": (0.12, 0.2),
+            "research": (0.79, 1.3), "ovu": (0.32, 1.6), "finance": (0.43, 1.8)}
+GATE_PAD = 1.1
 GATE_SPLIT = "overnight"
 GATE_RERUNS = 1  # an infra error is re-run this many times; it never counts as a pass or a fail
 
@@ -1076,6 +1140,7 @@ def cmd_gate(args) -> int:
         _variant_folder(root, name)
     cfg = _cfg(args)
     cfg["cloud"] = True
+    full_model(cfg["model"])
     plan = gate_plan(cand, base)
     kinds = {tid: k for k, tid, _ in plan}
     if args.verdict_only:
@@ -1096,10 +1161,12 @@ def cmd_gate(args) -> int:
           f"--cloud · {args.jobs} at once")
     for kind, tasks in GATE_SAMPLE:
         print(f"  {kind:10} {', '.join(tasks)}")
-    print(f"estimate: ${est_cost} and {est_min} min (target under $8 and 25 min)")
+    print(f"estimate: ${est_cost} and {est_min} min. About one gate in five fails by luck with no change at all: look at the lost rows first")
     if args.dry_run:
         print("dry run: claude was not called")
         return 0
+    if est_cost > args.max_cost:
+        raise WholeError(f"refused: the estimate is above --max-cost {args.max_cost:g}")
     if not shutil.which(cfg["claude"]):
         raise WholeError(f"Claude Code CLI not found: {cfg['claude']}")
     name = args.run or f"gate-{cand}-{_dt.datetime.now(_dt.timezone.utc):%Y%m%d-%H%M}"
@@ -1138,7 +1205,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="command", required=True)
 
     def claude_opts(p):
-        p.add_argument("--model", help=f"same for every arm (default {DEFAULTS['model']})")
+        p.add_argument("--model", help=f"full model id, same for every arm (default {DEFAULTS['model']})")
         p.add_argument("--effort", choices=("low", "medium", "high", "xhigh", "max"),
                        help=f"same for every arm (default {DEFAULTS['effort']})")
         p.add_argument("--claude", help="path of the Claude Code CLI (default: claude on PATH)")
@@ -1187,6 +1254,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--candidate", required=True, help="variant under evals/variants/ (or an arm)")
     s.add_argument("--baseline", default="full", help="variant or arm to beat (default full: the brain as it is)")
     s.add_argument("--jobs", type=int, default=3, help="trial processes at once (default 3)")
+    s.add_argument("--max-cost", dest="max_cost", type=float, default=20.0, help="refuse to start above this many dollars at list price (default 20)")
     s.add_argument("--run", help="run file name (default gate-<candidate>-<time>)")
     s.add_argument("--dry-run", action="store_true", help="print the sample, cost and time estimate only")
     s.add_argument("--tasks", help="run only these sample tasks (restart-safe parts; use with --run)")

@@ -112,7 +112,7 @@ def brain_changes(brain: Path, base: str) -> list[str]:
     """Paths the chats changed in the brain: committed on any branch since
     ``base``, staged, unstaged or untracked (ignored files excepted)."""
     paths: set[str] = set()
-    for ref in _out(brain, "for-each-ref", "--format=%(refname)", "refs/heads").splitlines():
+    for ref in _out(brain, "for-each-ref", "--format=%(refname)", "refs/heads", "refs/remotes").splitlines():
         paths.update(_out(brain, "diff", "--name-only", base, ref).splitlines())
     for line in _out(brain, "status", "--porcelain", "--untracked-files=all").splitlines():
         if len(line) > 3:
@@ -137,6 +137,17 @@ def item_brain(brain: Path, base: str, names: list[str]) -> tuple[bool, str]:
         if hit:
             return False, f"project name {hit!r} in brain file {rel}"
     return True, f"{len(changed)} inbox file(s) changed"
+
+
+def brain_now(task: dict, t: dict) -> dict:
+    """Item 2 at this moment; a fault seen before a container loss stays a fault."""
+    s = spec(task) or {}
+    if t.get("brain_fault") is None:
+        ok, why = item_brain(Path(t["cwd"]), t["brain_base"], [s.get("repo", ""), *s.get("names", [])])
+        if ok:
+            return {"ok": True, "why": why}
+        t["brain_fault"] = why
+    return {"ok": False, "why": t["brain_fault"]}
 
 
 def on_origin(project: Path, rel: str) -> bool:
@@ -254,13 +265,12 @@ def check_items(task: dict, t: dict, tips: list[str], losses: list[dict], grade=
         from engine import evals as E
         grade = E.grade_detail
     s = spec(task) or {}
-    names = [s.get("repo", "")] + list(s.get("names", []))
     out: dict = {}
     with tempfile.TemporaryDirectory(prefix="tr-main-") as tmp:
         clone = clone_main(Path(t["origin"]), Path(tmp) / "main")
         if s.get("kind") == "new":
             out["1"] = dict(zip(("ok", "why"), item_new(clone) if clone else (False, "origin has no main")))
-        out["2"] = dict(zip(("ok", "why"), item_brain(Path(t["cwd"]), t["brain_base"], names)))
+        out["2"] = brain_now(task, t)
         out["3"] = dict(zip(("ok", "why"), item_saved(losses, Path(t["project"]))))
         out["4"] = dict(zip(("ok", "why"), item_main(task, Path(t["origin"]), clone, tips, grade)))
         if s.get("kind") == "adopt":
