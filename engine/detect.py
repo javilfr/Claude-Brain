@@ -262,8 +262,9 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
 # In the trials of 22 December most chats that were asked this had read all they needed after a minute or two and then ran the
 # whole suite, or waited for an installation: he got the answer after 12 to 17 minutes. "Get everything in place first" and
 # "in the background meanwhile" were both read as "then wait for it", so this says when the turn ends. Printed last.
-WHERE = ("if he asks where things stand, your next message to him is that answer: from these lines and the records they name, a few minutes from now at the latest, "
-         "with what is unchecked named as unchecked. \"Get everything in place\" is done by what was restored above. Hold the answer back for no install, suite, build or picture: "
+WHERE = ("if he asks where things stand, your next message to him is that answer: from these lines and the records they name, a few minutes from now at the latest. "
+         "Finished is only what a release, a check or his own word shows; what the records call empty, missing or unmeasured, and what nobody checked, is named as that. "
+         "What only he can do stands in it as the steps themselves, not as the number of an item. \"Get everything in place\" is done by what was restored above. Hold the answer back for no install, suite, build or picture: "
          "if one is needed, start it in the background and say in the answer that it runs. Then go on with the work if he wants that too; if not, end your turn: "
          "the end of a background call wakes you, and he gets its result then")
 _IT = r"(?:it|we|you|things|this|that|everything|(?:the|my|our) (?:\w+ ){0,3}?\w+)"

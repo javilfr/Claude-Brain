@@ -427,6 +427,19 @@ class TheRightBranch(Layout):
         self.assertTrue((new / "a.js").exists() and not (new / "b.js").exists())
         self.assertIn("no branch or snapshot called nope", b.restore(new, take="nope")[-1])
 
+    def test_a_side_branch_with_later_work_is_called_newer(self):
+        for n in ("a", "b"):
+            r = self.clone(n, f"claude/{n}")
+            self.put(r, {f"{n}.js": "x\n"}, f"work {n}")
+            self.push(r)
+        for take, left, newer in (("claude/a", "claude/b", True), ("claude/b", "claude/a", False)):
+            new = self.clone("on-" + take[-1], "claude/new-" + take[-1])
+            b.restore(new, take=take)
+            self.state(new, "later bookkeeping", self.now())  # and a checkpoint of the brain is no newer work
+            line = b.open_lines(new)[0]
+            self.assertIn(f"not merged: {left} (", line)
+            self.assertEqual("newer than the work here" in line, newer, line)
+
     def test_an_old_branch_behind_a_newer_main_is_not_pulled_in(self):
         old = self.clone("old", "claude/old")
         self.put(old, {"old.js": "abandoned\n"}, "abandoned")

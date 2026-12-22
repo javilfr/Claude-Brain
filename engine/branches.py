@@ -1266,7 +1266,10 @@ def open_lines(project: Path, show: int = 4, skip: set[str] | None = None) -> li
         r = rows.pop(0)
         first += [] if taken_in(project, head, r["sha"]) else [r]
     if first:
-        shown = "; ".join(f"{r['name']} ({age(r['when'])} ago, {len(r['files'])} files, \"{c.clip(r['subject'], 50)}\")" for r in first)
+        # Asked where things stand, three chats of 22 December said "nothing since 5 December": this list held a branch of the 8th.
+        mine = int(out(project, "log", "-1", "--no-merges", "--format=%ct", "HEAD", "--", ".", ":(exclude).brain") or 0)
+        newer = lambda r: ", newer than the work here" if 0 < mine < r["when"] else ""
+        shown = "; ".join(f"{r['name']} ({age(r['when'])} ago{newer(r)}, {len(r['files'])} files, \"{c.clip(r['subject'], 50)}\")" for r in first)
         more = len(rows) + left
         lines.append(f"open branches with work this one lacks, not merged: {shown}" + (f"; +{more} more: `BRAIN branches`" if more > 0 else "")
                      + f". They may be other chats' unfinished work: only when the request is about it `BRAIN boot --restore --take {first[0]['name'] if len(first) == 1 and not more else '<branch>'}`")
