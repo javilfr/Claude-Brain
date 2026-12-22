@@ -34,6 +34,58 @@ SECRET_PATTERNS = [
     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
     re.compile(r"(?i)\b(api[_-]?key|secret|password|token)\b\s*[:=]\s*['\"]?[A-Za-z0-9_\-/+]{20,}"),
 ]
+# Shapes that are keys whatever stands around them. One list for every writer:
+# the snapshots, the saved requests, the ledger of requirements and the lessons.
+SECRET_SHAPES = [
+    re.compile(r"\b(?:sk|pk|rk)-(?=[A-Za-z0-9_\-]*\d)[A-Za-z0-9_\-]{8,}"),
+    re.compile(r"\b(?:wk|sk|pk|rk|whsec|re)_(?:live|test|prod)?_?[A-Za-z0-9]{16,}\b"),
+    re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr|github_pat|glpat|vcp|vck|vca|vci|sbp|npm|dop_v1|hf|xai|gsk|pplx)[_\-][A-Za-z0-9_\-]{10,}"),
+    re.compile(r"\bxox[abeprs]-[A-Za-z0-9\-]{10,}"),
+    re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"),
+    re.compile(r"\bAIza[0-9A-Za-z_\-]{30,}"),
+    re.compile(r"\beyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{5,}"),
+    re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|\Z)"),
+    re.compile(r"\b[a-z][a-z0-9+.\-]*://[^\s/:@]+:[^\s/@]{3,}@"),  # user:password@host
+]
+# Long random strings: a key without a known shape. Not used on files, where
+# hashes and lock files are full of them.
+_RANDOM = [
+    re.compile(r"\b[0-9a-fA-F]{32,}\b"),
+    re.compile(r"(?<![A-Za-z0-9+/=_\-])(?=[A-Za-z0-9+/_\-]*\d)(?=[A-Za-z0-9+/_\-]*[A-Za-z])[A-Za-z0-9+/_\-]{40,}={0,2}"),
+]
+_SAID = re.compile(
+    r"(?i)(?<!\[)\b((?:pass(?:word|code|phrase|wd)?|contrase\u00f1a|clave|secret|token|api[ _-]?key|pin(?: code)?|auth code)\b"
+    r"[^\n.:=]{0,24}?(?:\bis\b|\bes\b|:|=|->|\u2192)\s*)"
+    r"(?:[\"'`\u201c]([^\"'`\u201d\n]{4,80})[\"'`\u201d]|([^\s\"'`\u201c\u201d,;]{4,}))")
+_NOT_A_SECRET = frozenset(
+    "about after again already also always blank both checked correct displayed done empty entered fine for from gone good hashed "
+    "hidden incorrect invalid just kept left like missing must needed never none not now null only optional over read removed "
+    "required right saved sent set shown still stored that the there this too true false typed under unset used valid visible what "
+    "when where which with without working wrong yours necesaria necesario correcta incorrecta para que una".split())
+
+
+def secret_shapes(text: str) -> bool:
+    """True when text holds something with the shape of a key or token."""
+    return any(p.search(text or "") for p in SECRET_SHAPES)
+
+
+def strip_secrets(text: str) -> str:
+    """Replace keys, tokens and passwords said in a sentence with
+    ``[secret removed]``. Every file the brain writes his words to uses this."""
+    for pat in (*SECRET_SHAPES, *_RANDOM):
+        text = pat.sub("[secret removed]", text)
+
+    def said(m: re.Match) -> str:
+        if m.group(2):  # in quotes: the whole of it
+            return m.group(0) if m.group(2).startswith("[secret") else m.group(1) + "[secret removed]"
+        value = m.group(3).rstrip(".!?)")
+        plain = value.lower() in _NOT_A_SECRET or value.startswith(("[secret", "process.env", "os.environ", "$"))
+        # "the secret to good design is patience": only a password may be a plain word
+        word = value.isalpha() and not re.match(r"(?i)pass|contrase|clave", m.group(1))
+        return m.group(0) if plain or word else m.group(1) + "[secret removed]" + m.group(3)[len(value):]
+    return _SAID.sub(said, text)
+
+
 EMAIL_PATTERN = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 

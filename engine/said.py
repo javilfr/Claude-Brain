@@ -1,0 +1,239 @@
+"""What the owner said, word for word, kept in the project.
+
+A long project is steered by messages sent hours apart, many of them while the
+chat is still working. The audit of 22 Dec 2026 found one of fourteen on the
+project's main branch: only the chat's start was saved, and a message typed
+while Claude works is stored in the transcript in another form that nothing
+read. ``sync`` reads the chat's own transcript from where it last stopped and
+appends every new message to ``.brain/REQUESTS.md``. Every brain command that
+touches a project calls it, so no hook and no rule to remember is needed.
+
+Kept out: machine messages (other chats, tool notices, summaries), keys and
+passwords, and the body of a very long paste, which goes to a file of its own.
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import json
+import re
+from pathlib import Path
+
+from . import common as c
+
+REQUESTS = ".brain/REQUESTS.md"
+LONG = 6000         # characters; a longer message gets its own file
+SHOWN = 1500        # and this much of it stays in the list
+TITLE = "# Requests, as he wrote them\n"
+HEADER = re.compile(r"^## (\d{4}-\d\d-\d\d \d\d:\d\d) UTC\b(.*)$", re.M)
+# Text that looks typed but was injected by the harness or by another agent.
+MACHINE = ("[SYSTEM NOTIFICATION", "Another Claude session sent a message", "<cross-session-message", "Stop hook feedback",
+           "[Subagent hand-back]", "<task-notification>", "<system-reminder", "<child-session-event", "<wake ", "<webhook-payload",
+           "This session is being continued from a previous conversation", "[Request interrupted by user", "Caveat: The messages below")
+_WRAPPED = re.compile(r"^\s*<(command-|local-command|bash-|user-memory)")
+_NOTICES = {"tool loaded.", "continue from where you left off."}
+
+
+# ---------------------------------------------------------------- time
+def eastern(when: _dt.datetime) -> _dt.datetime:
+    """The same moment on a clock in Miami. The rule is written out because a
+    small container may have no time-zone files."""
+    when = when.astimezone(_dt.timezone.utc)
+    first = lambda month: _dt.datetime(when.year, month, 1, tzinfo=_dt.timezone.utc)
+    sunday = lambda d, n: d + _dt.timedelta(days=(6 - d.weekday()) % 7 + 7 * (n - 1))
+    summer = sunday(first(3), 2) + _dt.timedelta(hours=7) <= when < sunday(first(11), 1) + _dt.timedelta(hours=6)
+    return when.astimezone(_dt.timezone(_dt.timedelta(hours=-4 if summer else -5)))
+
+
+def parse_time(stamp: str) -> _dt.datetime | None:
+    try:
+        d = _dt.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=_dt.timezone.utc)
+
+
+def miami(stamp: str | _dt.datetime | None = None) -> str:
+    """"21 Dec, 6:52 pm" in Miami time, the only time shown to him."""
+    d = stamp if isinstance(stamp, _dt.datetime) else (parse_time(stamp) if stamp else c.now())
+    if d is None:
+        return str(stamp)
+    d = eastern(d)
+    return f"{d.day} {d:%b}, {d.hour % 12 or 12}:{d:%M} {'am' if d.hour < 12 else 'pm'}"
+
+
+# ---------------------------------------------------------------- reading a transcript
+def _text_of(content) -> str | None:
+    """The typed text of a message, or None when it is a tool's answer."""
+    if isinstance(content, str):
+        return content
+    if not isinstance(content, list) or not content or not all(
+            isinstance(b, dict) and b.get("type") in ("text", "image", "document") for b in content):
+        return None
+    text = "\n".join(b["text"] for b in content if b.get("type") == "text" and isinstance(b.get("text"), str)).strip()
+    extra = sum(b.get("type") != "text" for b in content)
+    return text + (f"\n[+{extra} picture{'s' if extra > 1 else ''} or file]" if extra else "")
+
+
+def turn_of(row: dict) -> tuple[str, str] | None:
+    """(time, text) when a transcript row is a message the owner typed: at the
+    prompt (a ``user`` row) or while Claude was working (a queued message,
+    stored as an attachment)."""
+    if row.get("isSidechain") or row.get("isMeta") or row.get("isCompactSummary"):
+        return None
+    if row.get("type") == "attachment":
+        a = row.get("attachment") if isinstance(row.get("attachment"), dict) else {}
+        if a.get("type") != "queued_command" or a.get("isMeta") or a.get("commandMode") not in (None, "prompt"):
+            return None
+        origin, content, when = a.get("origin"), a.get("prompt"), a.get("timestamp") or row.get("timestamp")
+    elif row.get("type") == "user":
+        msg = row.get("message") if isinstance(row.get("message"), dict) else {}
+        if msg.get("role", "user") != "user":
+            return None
+        origin, content, when = row.get("origin"), msg.get("content"), row.get("timestamp")
+    else:
+        return None
+    if isinstance(origin, dict) and origin.get("kind") not in (None, "human"):
+        return None
+    text = _text_of(content)
+    if not text or not text.strip() or any(m in text for m in MACHINE) or _WRAPPED.match(text) or text.strip().lower() in _NOTICES:
+        return None
+    return str(when or "unknown"), text.strip()
+
+
+def turns(transcript: Path | str, start: int = 0) -> tuple[list[tuple[str, str]], int]:
+    """His messages in a transcript from byte ``start`` on, and where to go on
+    next time. A half-written last line is left for the next reading."""
+    found, end = [], start
+    try:
+        with open(transcript, "rb") as f:
+            f.seek(start)
+            for raw in f:
+                if not raw.endswith(b"\n"):
+                    break
+                end += len(raw)
+                if b'"user"' not in raw and b"queued_command" not in raw:
+                    continue
+                try:
+                    row = json.loads(raw)
+                except ValueError:
+                    continue
+                t = turn_of(row) if isinstance(row, dict) else None
+                if t and t not in found[-3:]:
+                    found.append(t)
+    except OSError:
+        return [], start
+    return found, end
+
+
+# ---------------------------------------------------------------- the project's list
+def _flat(text: str) -> str:
+    return " ".join(str(text).split())
+
+
+def entries(text: str) -> list[tuple[str, str]]:
+    """(header, message) of each saved request, oldest first."""
+    marks = list(HEADER.finditer(text or ""))
+    return [(m.group(0)[3:].strip(), text[m.end():(marks[i + 1].start() if i + 1 < len(marks) else len(text))].strip())
+            for i, m in enumerate(marks)]
+
+
+def _minutes(stamp: str) -> int | None:
+    try:
+        return int(_dt.datetime.strptime(stamp[:16], "%Y-%m-%d %H:%M").replace(tzinfo=_dt.timezone.utc).timestamp() // 60)
+    except ValueError:
+        return None
+
+
+def add(project: Path, messages: list[tuple[str, str]], who: str = "") -> int:
+    """Append messages that are not in the list yet; returns how many. The
+    same words within five minutes are one message seen twice (a hook and a
+    command both save it); the same words later are a new one."""
+    project = Path(project)
+    path = project / REQUESTS
+    old = c.read_text(path) or TITLE
+    have = [(_minutes(h), _flat(b)) for h, b in entries(old)]
+    new, n = "", 0
+    for stamp, text in messages:
+        d = parse_time(stamp) or c.now()
+        d = d.astimezone(_dt.timezone.utc)
+        text = c.strip_secrets(text.strip())
+        if not text:
+            continue
+        body = text
+        if len(text) > LONG:
+            name = f".brain/requests/{d:%Y-%m-%d-%H%M}.md"
+            body = f"{text[:SHOWN].rstrip()} …\n\n[{len(text):,} characters; the whole text is in {name}]"
+        key = (int(d.timestamp() // 60), _flat(body))
+        if any(b == key[1] and (m is None or abs(m - key[0]) <= 5) for m, b in have):
+            continue
+        if len(text) > LONG:
+            c.write_text(project / name, text + "\n")
+        have.append(key)
+        e = eastern(d)
+        head = f"## {d:%Y-%m-%d %H:%M} UTC ({e.hour % 12 or 12}:{e:%M} {'am' if e.hour < 12 else 'pm'} Miami{', ' + who if who else ''})"
+        # a pasted heading that looks like one of ours would split the entry
+        new += f"\n{head}\n\n" + HEADER.sub(lambda m: " " + m.group(0), body) + "\n"
+        n += 1
+    if n:
+        c.write_text(path, old.rstrip("\n") + "\n" + new)
+    return n
+
+
+def _mark(sid: str, project: Path) -> Path:
+    from . import hookstate
+    return hookstate.state_dir() / f"{hookstate._safe(sid)}.{c.sha256_text(str(Path(project).resolve()))[:10]}.said"
+
+
+def sync(project: Path, sid: str | None = None) -> int:
+    """Save this chat's new messages to the project; returns how many. Quiet
+    and quick: it starts where the last call stopped. Never raises."""
+    try:
+        sid = sid or c.session_id()
+        main, _ = c.transcript_paths(sid)
+        if main is None or not main.is_file():
+            return 0
+        mark = _mark(sid, project)
+        at = c.read_json(mark, {}) or {}
+        size = main.stat().st_size
+        start = at.get("offset", 0) if at.get("path") == str(main) and at.get("offset", 0) <= size else 0
+        if not (Path(project) / REQUESTS).is_file():
+            start = 0
+        found, end = turns(main, start)
+        n = add(project, found) if found else 0
+        c.write_json(mark, {"path": str(main), "offset": end})
+        return n
+    except Exception:
+        return 0
+
+
+_PASTE = re.compile(r"<pasted_content[^>]*>(.*?)(?:</pasted_content[^>]*>|\Z)", re.S)
+
+
+def recent(project: Path, n: int = 3, width: int = 220) -> list[str]:
+    """His last few messages, newest first, one line each. A bare "Continue"
+    is left out: the message it continues is the one that matters."""
+    own = lambda b: _flat(_PASTE.sub(lambda m: f"[pasted text, {len(m.group(1)):,} characters]", b))
+    rows = [(h, own(b)) for h, b in entries(c.read_text(Path(project) / REQUESTS)) if b.strip()]
+    said = [r for r in rows if len(r[1].split()) >= 4] or rows
+    out = []
+    for h, b in reversed(said[-n:]):
+        d = parse_time(h[:16].replace(" ", "T"))
+        out.append(f"{miami(d)}: {c.clip(b, width)}")
+    return out
+
+
+def earlier_chats(sid: str, hours: float = 24) -> list[Path]:
+    """Transcripts of other chats in this folder that are still on disk: a
+    chat cut in its first turns never ran a brain command."""
+    import time
+    main, _ = c.transcript_paths(sid)
+    if main is None or not main.parent.is_dir():
+        return []
+    files = []
+    for f in main.parent.glob("*.jsonl"):
+        try:
+            if f != main and f.stat().st_mtime >= time.time() - hours * 3600:
+                files.append(f)
+        except OSError:
+            continue
+    return sorted(files, key=lambda f: f.stat().st_mtime)

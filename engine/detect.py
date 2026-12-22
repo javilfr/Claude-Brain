@@ -2,17 +2,21 @@
 
 ``boot`` replaces the start-of-session reading list. An earlier setup spent an
 estimated 35,000-50,000 tokens reading six documents before doing anything;
-this prints about fifteen lines.
+this prints about twenty lines, the ones that change what the chat does first:
+earlier work that is not here yet, the position, what happened since it was
+written, his last messages, the other chats.
 """
 from __future__ import annotations
 
 import os
 from pathlib import Path
 
+from . import branches as br
 from . import common as c
+from . import said
 from . import state as st_mod
 
-BOOT_LIMIT = 1500  # bytes
+BOOT_LIMIT = 3000  # bytes; over it, the least useful lines go first
 
 
 def classify(path: Path) -> str:
@@ -99,142 +103,136 @@ MODE_HELP = {
     "stale-brain": "project uses a newer contract than this brain: write nothing to .brain/; tell the owner the brain needs updating",
     "choose": "several projects attached: use the one the owner named",
     "work": "",
+    "continue": "an earlier chat's work was found and is described below",
 }
 
 
-def restore_all(root: Path | None = None, named: str | None = None, project: str | None = None) -> list[str]:
-    """Merge the earlier chats' branches into every project boot orients.
-    Runs before boot writes anything (the saved request), so a fresh clone's
-    clean tree is not blocked by boot's own new file."""
+def restore_all(root: Path | None = None, named: str | None = None, project: str | None = None, take: str | None = None) -> list[str]:
+    """Bring the main chat's work into every project boot orients, or into the
+    brain itself when only the brain is attached. Runs before boot writes
+    anything (the saved messages), so a fresh clone's clean tree stays clean."""
     root = Path(root or c.BRAIN_ROOT)
     d = detect(root, named, project)
     proj = Path(d["project"]) if d.get("project") else None
+    targets = orient_targets(root, proj, d["mode"]) or ([root] if d["mode"] == "brain-only" and (root / ".git").exists() else [])
     out: list[str] = []
-    for target in orient_targets(root, proj, d["mode"]):
+    for target in targets:
         try:
-            from . import orient
-            out += orient.restore(target)
+            out += br.restore(target, take=take)
         except Exception as e:
             out.append(f"restore failed in {target.name}: {type(e).__name__}")
     return out
 
 
+def within(lines: list[tuple[int, str]], limit: int) -> list[str]:
+    """The lines in their order, without the least useful ones (highest rank,
+    last first) when they do not fit. Rank 0 always stays."""
+    kept = [(r, l) for r, l in lines if l]
+    size = lambda: sum(len(l.encode()) + 1 for _, l in kept)
+    while size() > limit and any(r for r, _ in kept):
+        worst = max(r for r, _ in kept)
+        kept.pop(max(i for i, (r, _) in enumerate(kept) if r == worst))
+    return [l for _, l in kept]
+
+
+def project_lines(proj: Path, mode: str, restoring: bool) -> list[tuple[int, str]]:
+    """The managed project's position, truest first."""
+    m, st = c.load_manifest(proj), st_mod.read_state(proj)
+    out = [(1, f"project: {proj.name} · {m.get('project', {}).get('title', '')} · family {m.get('family')} · contract v{m.get('contract')} · "
+               f"stage {st.get('stage') or m.get('stage')}")]
+    me = br.current_branch(proj)
+    kids = br.registered(proj, "HEAD")
+    if me in kids:
+        return out + [(0, f"this is the auxiliary chat {kids[me]}: its job is .brain/chats/{kids[me]}.md and its branch is {me}. "
+                          "The main chat merges and releases")]
+    out += [(1, l) for l in st_mod.position_lines(proj)]
+    warn = st_mod.lease_warning(st)
+    if warn and not restoring:  # the restore already says it in its own words
+        out.append((1, "WARNING: " + warn))
+    rq, needs = st_mod.req_counts(proj), st_mod.open_needs(proj)
+    if rq.get("broken"):
+        out.append((0, "PROBLEM: .brain/requirements.jsonl has an unreadable line; run `brain req check` and repair it first"))
+    if rq["total"] or needs:
+        out.append((2, f"requirements: {rq['done']}/{rq['total']} done, {rq['open']} open · waiting for him: {len(needs)}"
+                       + (f" ({c.clip('; '.join(needs), 160)})" if needs else "")))
+    chats = st_mod.chats_line(proj)
+    if chats:
+        out.append((1, chats))
+    return out
+
+
 def boot_lines(request: str | None = None, brain_root: Path | None = None, named: str | None = None, project: str | None = None,
-               restore: bool = False, restored: list[str] | None = None) -> list[str]:
-    """``restore`` merges the earlier chats' branches first; ``restored`` is
-    what a caller's own restore_all() already did."""
+               restore: bool = False, restored: list[str] | None = None, take: str | None = None) -> list[str]:
+    """``restore`` brings in the main chat's work first; ``restored`` is what a
+    caller's own restore_all() already did."""
     root = Path(brain_root or c.BRAIN_ROOT)
+    did = restore or restored is not None
     restored = list(restored or [])
-    if restore:  # bring in the earlier chats' branches before reading the state
-        restored += restore_all(root, named, project)
+    if restore:
+        restored += restore_all(root, named, project, take)
     d = detect(root, named, project)
-    mode = d["mode"]
-    lines = [f"brain: {root.name} · mode: {mode}" + (f" · {MODE_HELP[mode]}" if MODE_HELP.get(mode) else "")]
-    proj = Path(d["project"]) if d.get("project") else None
-    lines += [c.clip(r, 240) for r in restored]
-    family = None
-    if proj and c.is_managed(proj) and c.manifest_problem(proj):
-        lines.append(f"project: {proj.name} · PROBLEM: {c.manifest_problem(proj)}")
-    elif proj and mode in ("work", "choose", "migrate") and c.is_managed(proj):
-        m, st = c.load_manifest(proj), st_mod.read_state(proj)
-        family = m.get("family")
-        lines.append(f"project: {proj.name} · {m.get('project', {}).get('title', '')} · family {family} · contract v{m.get('contract')} · stage {st.get('stage') or m.get('stage')}")
-        lines.append(f"item: {st.get('item') or 'none'} · last done: {st.get('last_done') or 'none'}")
-        if st["next_list"]:
-            lines.append("next: " + "; ".join(st["next_list"]))
-        if st.get("blockers") and st["blockers"] != "none":
-            lines.append(f"blockers: {st['blockers']}")
-        if st.get("notes"):
-            lines.append("notes: " + c.clip(st["notes"], 220))
-        rq, needs = st_mod.req_counts(proj), st_mod.open_needs(proj)
-        rel = m.get("release", {}).get("rule", "none")
-        if rq.get("broken"):
-            lines.append("PROBLEM: .brain/requirements.jsonl has an unreadable line; run `brain req check` and repair it first")
-        lines.append(f"requirements: {rq['done']}/{rq['total']} done, {rq['open']} open · needs owner: {len(needs)} · release: {rel}")
-        warn = st_mod.lease_warning(st)
-        if warn:
-            lines.append("WARNING: " + warn)
+    mode, proj = d["mode"], Path(d["project"]) if d.get("project") else None
+    managed = bool(proj and c.is_managed(proj))
+    lines: list[tuple[int, str]] = [(0, c.clip(r, 420)) for r in restored]
+    if managed and c.manifest_problem(proj):
+        lines.append((0, f"project: {proj.name} · PROBLEM: {c.manifest_problem(proj)}"))
+    elif managed and mode in ("work", "choose", "migrate"):
+        lines += project_lines(proj, mode, bool(restored))
         if d.get("others"):
-            lines.append("also attached: " + ", ".join(d["others"]) + " (using the most recently active)")
+            lines.append((1, "also attached: " + ", ".join(d["others"]) + " (using the most recently active)"))
     elif proj:
-        lines.append(f"project folder: {proj.name}")
-    # The continue block: where the work stands, read once by script, so a
-    # long project's next chat need not rediscover it (ORIENT_COST.md).
-    oriented: set[str] = set()
+        lines.append((1, f"project folder: {proj.name}"))
+    elif d.get("others"):
+        lines.append((0, "attached: " + ", ".join(d["others"])))
+    found = bool(restored)
     for target in orient_targets(root, proj, mode):
+        try:
+            if not did:
+                br.fetch(target, timeout=40)
+            away = br.open_lines(target) if did else st_mod.unrestored(target)
+            found = found or any("not here" in l for l in away)
+            lines += [(0 if "not here" in l else 2, c.clip(l, 560)) for l in away]
+        except Exception:
+            pass
         try:
             from . import orient
             block = orient.orient_lines(target)
         except Exception:
             block = []
-        if block:
-            oriented.add(str(target.resolve()))
-            lines += [c.clip(l, 240) for l in block]
-    if (oriented or restored) and mode in ("bootstrap", "adopt"):
-        # A fresh clone of a near-empty main is not a new project when an
-        # earlier chat's branch holds the work.
-        lines[0] = f"brain: {root.name} · mode: continue · earlier chats' work found: follow the continue block"
-    if proj:
+        found = found or bool(block)
+        lines += block
         try:
-            last = st_mod.last_request(proj)
-            if last:
-                lines.append("last request: " + last)
+            lines += [(1 if i == 0 else 2, f"he wrote {m}") for i, m in enumerate(said.recent(target, 3))]
+            lines += [(2, l) for l in st_mod.lesson_lines(target, 3)]
         except Exception:
             pass
-    elif d.get("others"):
-        lines.append("attached: " + ", ".join(d["others"]))
+    if found and mode in ("bootstrap", "adopt"):  # a fresh clone of a near-empty main is not a new project
+        mode = "continue"
+    lines.insert(0, (0, f"brain: {root.name} · mode: {mode}" + (f" · {MODE_HELP[mode]}" if MODE_HELP.get(mode) else "")))
     models = c.read_json(root / "memory" / "models.json", {}) or {}
     age = c.days_since(models.get("verified_on", ""))
     if age > int(models.get("recheck_days", 90)):
-        lines.append(f"note: model facts were verified {age} days ago; re-check memory/models.json before relying on prices or model names")
+        lines.append((3, f"note: model facts were verified {age} days ago; re-check memory/models.json before relying on prices or model names"))
     if mode == "brain-only":
-        lines += brain_work_lines(root)
-    managed = proj if proj and c.is_managed(proj) and mode in ("work", "choose") else None
-    lines += session_start_lines(root, managed, skip_branches=bool(managed and str(managed.resolve()) in oriented))
-    if managed is None:  # a new or unmanaged project: its saved work must still be found (no hooks in two-repo chats)
-        try:
-            from .state import restore_hints
-            lines += [c.clip(h, 400) for h in restore_hints(root, skip=oriented)]
-        except Exception:
-            pass
-    if request and proj is not None:  # before routing and recall, so the byte budget never cuts it
-        lines += open_work_lines(request, lines, proj)
-    if request:
+        lines += [(1, l) for l in brain_work_lines(root)]
+        if not did and (root / ".git").exists():
+            br.fetch(root, timeout=40)
+        lines += [(2, c.clip(l, 560)) for l in (br.open_lines(root) if (root / ".git").exists() else [])]
+    lines += [(4, l) for l in session_start_lines(root, proj if managed and mode in ("work", "choose") else None)]
+    if request and proj is not None:
+        lines += [(1, l) for l in open_work_lines(request, [l for _, l in lines], proj)]
+    if request and not is_continue(request):
         try:
             from . import route
-            r = route.classify(request, c.load_manifest(proj) if proj and c.is_managed(proj) else None)
+            r = route.classify(request, c.load_manifest(proj) if managed else None)
             names = {0: "0 answer", 1: "1 small task", 2: "2 project", 3: "3 programme"}
-            lines.append(f"size: {names.get(r['tier'], r['tier'])} · {r.get('family') or family or '-'} · {r.get('task_class', '-')} · {c.clip(r.get('reason', ''), 90)}")
-            family = family or r.get("family")
-            tier = r["tier"]
-            from . import timebox
-            box = timebox.for_size(tier, r.get("task_class", ""), r.get("family") or family or "")
-            if box:
-                lines.append(f"timebox: aim for {box['target']:g} min, stop at {box['stop']:g} min ({box['basis']}); "
-                             "at the stop, deliver what is there or re-size and say why")
-            elif tier in (2, 3):
-                lines.append("timebox: give each plan item a target in minutes; twice it is its stop")
+            lines.append((3, f"size: {names.get(r['tier'], r['tier'])} · {r.get('family') or '-'} · {r.get('task_class', '-')} · {c.clip(r.get('reason', ''), 90)}"))
         except Exception:  # routing is optional at boot; never block orientation
-            tier = None
-        if tier != 0:
-            try:
-                from . import recall
-                hits = recall.recall(request, family=family, k=3, budget_tokens=260, project=proj if proj and c.is_managed(proj) else None, brain_root=root)
-                for h in hits:
-                    lines.append(f"recall [{h['id']}] {c.clip(h['text'], 170)}")
-            except Exception:
-                pass
-    # Keep within the byte budget: orientation must stay cheap.
-    out, size = [], 0
-    for l in lines:
-        size += len(l.encode()) + 1
-        if size > BOOT_LIMIT:
-            break
-        out.append(l)
-    return out
+            pass
+    return within(lines, BOOT_LIMIT)
 
 
-OPEN_MARKS = ("next failing", "bring in", "restored:", "NOT restored", "not restored", "from an earlier chat", "unsaved work", "Unsaved work")
+OPEN_MARKS = ("next failing", "restored:", "NOT restored", "not restored", "not here", "chats:", "uncommitted:", "next: ")
 
 
 def is_continue(request: str) -> bool:
@@ -320,7 +318,7 @@ def orient_targets(root: Path, proj: Path | None, mode: str) -> list[Path]:
     return [p for p in cands if p is not None and (p / ".git").exists()][:2]
 
 
-def session_start_lines(root: Path, project: Path | None, skip_branches: bool = False) -> list[str]:
+def session_start_lines(root: Path, project: Path | None) -> list[str]:
     """Extra orientation that depends on optional modules. Every part is
     guarded: a failure here must never cost the session its start."""
     out: list[str] = []
@@ -332,24 +330,6 @@ def session_start_lines(root: Path, project: Path | None, skip_branches: bool = 
                 out.append("earlier session was not closed: " + c.clip(ledger.repair_unclosed(project, previous), 150))
         except Exception:
             pass
-    if project is not None:
-        try:  # work an earlier session saved but never committed or released
-            from .state import wip_snapshots, chat_branches
-            for b in ([] if skip_branches else chat_branches(project)):
-                out.append(c.clip(f"work from an earlier chat on branch {b}; see it with `git log --oneline HEAD..{b.split(' ')[0]}`, "
-                                  f"bring it in with `git merge {b.split(' ')[0]}`", 300))
-            snaps = wip_snapshots(project)
-            if snaps:
-                out.append(c.clip("unsaved work from an earlier session: " + ", ".join(snaps)
-                                  + "; compare with `git diff HEAD <ref> --stat`, restore with `git checkout <ref> -- .`", 300))
-        except Exception:
-            pass
-    try:  # a model update or a bad lesson shows up as a shift in the numbers
-        from . import mlearn
-        cfg = c.read_json(root / "memory" / "ml_config.json", {}) or {}
-        out += [c.clip("alarm: " + a, 180) for a in mlearn.alarms(mlearn.load(root), cfg)[:2]]
-    except Exception:
-        pass
     # Official news about the models or Claude Code, at most once a day, and
     # only when asked for: the radar uses the network and writes radar state
     # and an inbox file into the brain, which dirtied the brain repository in
@@ -376,9 +356,6 @@ def cmd_detect(args) -> int:
     return 0
 
 
-HOOKS_OFF = "hooks: off (two-repository chat?) — fallbacks on: checkpoint pushes, close records"
-
-
 def save_rule(root: Path | None = None) -> str:
     """The one rule that keeps a cut chat's work: each call that writes files
     saves them. Hooks do not cover it: the Stop hook runs at the end of a
@@ -386,11 +363,11 @@ def save_rule(root: Path | None = None) -> str:
     never gets there (T1 trials, 5 Dec: lost in both arms)."""
     brain = Path(root or c.BRAIN_ROOT) / "bin" / "brain"
     return (f"A chat can be cut at any call: end every call that writes project files with "
-            f"`&& python3 {brain} save` (pushes them to a side branch)")
+            f"`&& python3 {brain} save` (it pushes them to a side branch and keeps his messages)")
 
 
-def hooks_off_line(root: Path | None = None) -> str:
-    return HOOKS_OFF + ". " + save_rule(root)
+def hooks_line(on: list[str], root: Path | None = None) -> str:
+    return ("hooks: on (" + ", ".join(on) + "). " if on else "hooks: off, as in every chat with two repositories. ") + save_rule(root)
 
 
 def _chat_start(sid: str) -> float | None:
@@ -405,64 +382,34 @@ def _chat_start(sid: str) -> float | None:
     return None
 
 
-EARLIER_CHAT_HOURS = 24
-
-
-def owner_messages(sid: str, last: int = 5) -> list[str]:
-    """The last few messages the owner typed, oldest first: this chat's, and
-    before them those of earlier chats in the same folder whose transcripts
-    are still on disk (changed in the last day). A chat cut in its first turns
-    never ran boot, so the next chat recovers its request from its transcript
-    (e21, 5 Dec: the hookless arm lost the request in 2 of 3 cut chats)."""
-    try:
-        import time
-        from . import learn
-        main, _ = c.transcript_paths(sid)
-        if main is None:
-            return []
-        files = []
-        if main.parent.is_dir():
-            cutoff = time.time() - EARLIER_CHAT_HOURS * 3600
-            files = sorted((f for f in main.parent.glob("*.jsonl") if f != main and f.stat().st_mtime >= cutoff),
-                           key=lambda f: f.stat().st_mtime)
-        if main.is_file():
-            files.append(main)
-        msgs = [t.strip() for f in files for _ts, t in learn.owner_turns(f) if t.strip()]
-        return msgs[-last:]
-    except Exception:
-        return []
-
-
 def boot_fallbacks(request: str | None, root: Path | None = None, sid: str | None = None) -> list[str]:
-    """What the hooks would have done, done by boot when they did not run.
-
-    Two-repository chats load no repository hooks, so boot itself: says
-    whether hooks ran in this chat; saves the request to the project's
-    `.brain/REQUESTS.md` and pushes the wip branch (unless the request hook
-    already saved this session's message); and marks a new project's session
-    open, repairing an earlier one that never ran `close`. Never raises."""
+    """What boot does itself because two-repository chats load no repository
+    hooks: saves every message he has sent (this chat's, and those of a chat
+    in the same folder that was cut before it ran any command), pushes them,
+    and marks a new project's session open. Never raises."""
     from . import hookstate
     root = Path(root or c.BRAIN_ROOT)
     sid = sid or c.session_id()
-    out: list[str] = []
-    on = hookstate.active(sid)
-    out.append("hooks: on (" + ", ".join(on) + "). " + save_rule(root) if on else hooks_off_line(root))
+    out: list[str] = [hooks_line(hookstate.active(sid), root)]
     since = _chat_start(sid)
-    if (request or owner_messages(sid)) and "UserPromptSubmit" not in on:
-        try:
-            # The owner's own words from this chat's transcript, when it is on
-            # disk: the text Claude passes to boot is often a one-line summary,
-            # and a summary is not enough to continue a cut chat (e21 pilot,
-            # 5 Dec: 1/3 with the summary). The argument is the fallback.
-            msgs = owner_messages(sid)
-            done: list = []
-            for text in msgs or [request]:
-                done += [p for p in st_mod.save_request(root, text, sid, since=since, via="boot") if p not in done]
-            if done:
-                out.append("request saved: " + ", ".join(f"{p.name}/.brain/REQUESTS.md" for p in done)
-                           + " (and the wip branch pushed where a remote exists)")
-        except Exception as e:
-            out.append(f"request not saved ({type(e).__name__})")
+    try:
+        targets = st_mod._request_targets(root, since)
+        done = []
+        for p in targets:
+            # A chat cut in its first turns never ran a command, so the next
+            # chat recovers its request from its transcript (e21, 5 Dec: the
+            # hookless arm lost the request in 2 of 3 cut chats).
+            n = sum(said.add(p, said.turns(f)[0]) for f in said.earlier_chats(sid)) + said.sync(p, sid)
+            main, _ = c.transcript_paths(sid)
+            if not n and request and not (main and main.is_file()) and not hookstate.active(sid):
+                n = said.add(p, [(c.now_iso(), request)])
+            if n:
+                done.append(p)
+                br.snapshot(p, sid)
+        if done:
+            out.append("his messages saved: " + ", ".join(f"{p.name}/{said.REQUESTS}" for p in done))
+    except Exception as e:
+        out.append(f"his messages were not saved ({type(e).__name__})")
     try:  # managed projects are handled in session_start_lines; new ones here
         from . import ledger
         for p in st_mod._request_targets(root, since):
@@ -477,11 +424,11 @@ def boot_fallbacks(request: str | None, root: Path | None = None, sid: str | Non
 
 
 def cmd_boot(args) -> int:
-    proj = getattr(args, "project", None)
-    # Restore first: the request boot saves below is a new file that would
+    proj, take = getattr(args, "project", None), getattr(args, "take", None)
+    # Restore first: the messages boot saves below are a new file that would
     # block merging an earlier chat's branch that holds the same file.
-    restored = restore_all(named=args.name, project=proj) if getattr(args, "restore", False) else []
-    fallbacks = boot_fallbacks(args.request)  # before the lines, so "last request:" below shows what it saved
+    restored = restore_all(named=args.name, project=proj, take=take) if getattr(args, "restore", False) or take else None
+    fallbacks = boot_fallbacks(args.request)  # before the lines, so "he wrote" below shows what it saved
     for l in boot_lines(args.request, named=args.name, project=proj, restored=restored):
         print(l)
     for l in fallbacks:
@@ -499,5 +446,6 @@ def register(sub) -> None:
     p.add_argument("request", nargs="?", help="the owner's request, to size it and recall relevant memory")
     p.add_argument("--name")
     p.add_argument("--project", help="project path (default: BRAIN_PROJECT, the current repository, then the folders beside the brain)")
-    p.add_argument("--restore", action="store_true", help="first merge the earlier chats' branches into the checked-out branch (clean tree only, never forced)")
+    p.add_argument("--restore", action="store_true", help="first bring the main chat's work into the checked-out branch (never forced)")
+    p.add_argument("--take", help="with --restore: the branch or snapshot to bring in, instead of the one boot finds")
     p.set_defaults(func=cmd_boot)

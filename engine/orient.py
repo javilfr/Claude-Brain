@@ -3,11 +3,10 @@
 The overnight long-project runs (RESULTS.md §7-§9) showed the brain paying
 about twice plain Claude Code's cost per project on Opus. The extra turns at
 the start of every chat went to rediscovering facts a script can read in a
-second: which earlier chat branch holds the work, which feature is next, did
-the checks pass last time, which files were touched last. This module reads
-them once, from the newest saved work (the earlier chat's branch when the
-checked-out branch lacks it), so the model can trust the block instead of
-re-deriving it from `git log`, the progress notes and a re-read of every file.
+second: which feature is next, did the checks pass last time, which files were
+touched last. This module reads them once from the checked-out branch, after
+``branches.restore`` has brought the main chat's work into it. It never reads
+another branch: a helper's feature list once stood in for the project's own.
 
 It also records check results: ``brain check <id> -- <command>`` runs a
 feature's check (or the smoke check), appends the result to the committed
@@ -70,22 +69,6 @@ def parse_checks(text: str | None) -> list[dict]:
     return out
 
 
-def source_ref(project: Path, branches: list[str]) -> tuple[str, list[str]]:
-    """The ref holding the newest work and the merge commands that bring it in.
-    ``branches`` are chat_branches() lines ("origin/x (date, n commit(s) ...)"),
-    newest first. Branches already contained in the newest one need no merge."""
-    refs = [b.split(" ")[0] for b in branches]
-    if not refs:
-        return "", []
-    newest, merges = refs[0], [refs[0]]
-    for r in refs[1:]:
-        inside = subprocess.run(["git", "-C", str(project), "merge-base", "--is-ancestor", r, newest],
-                                capture_output=True).returncode == 0
-        if not inside:
-            merges.append(r)
-    return newest, merges
-
-
 def last_touched(project: Path, ref: str, n: int = 6) -> str:
     """Files changed by the newest non-bookkeeping commits at the ref."""
     log = git(project, "log", "-5", "--name-only", "--format=@%h %s", ref or "HEAD")
@@ -133,35 +116,6 @@ def check_line(project: Path, ref: str, checks: list[dict]) -> str:
         elif git(project, "cat-file", "-t", commit):
             line += f"; {len(code)} file(s) changed since, re-run it once"
     return line
-
-
-def restore(project: Path, branches: list[str] | None = None, fetch: bool = True) -> list[str]:
-    """Merge the earlier chats' branches into the checked-out branch, so the
-    chat starts from the newest work in the same call that orients it. Only
-    on a clean working tree, never forced; a conflict is aborted and said."""
-    from .state import chat_branches
-    project = Path(project)
-    if branches is None:
-        branches = chat_branches(project, fetch=fetch)
-    _, merges = source_ref(project, branches)
-    if not merges:
-        return []
-    # New untracked files (a request note the chat wrote first, e26) do not
-    # block: git itself refuses, before touching anything, a merge that would
-    # overwrite one. Changed tracked files do, since aborting a conflicted
-    # merge over them could lose them.
-    changed = [l for l in git(project, "status", "--porcelain").splitlines() if l.strip() and not l.startswith("??")]
-    if changed:
-        return [f"not restored: uncommitted changes in {project.name}; commit them, then merge {', '.join(merges)}"]
-    out = []
-    for m in merges:
-        p = subprocess.run(["git", "-C", str(project), "merge", "--no-edit", m], capture_output=True, text=True)
-        if p.returncode == 0:
-            out.append(f"restored: merged {m} into {git(project, 'rev-parse', '--abbrev-ref', 'HEAD') or 'HEAD'}")
-        else:
-            subprocess.run(["git", "-C", str(project), "merge", "--abort"], capture_output=True)
-            out.append(f"NOT restored: merging {m} conflicts; merge it by hand: `git -C {shlex.quote(str(project))} merge {m}`")
-    return out
 
 
 def file_list(project: Path, n: int = 14) -> str:
@@ -245,30 +199,24 @@ def playwright_dir() -> str | None:
     return None
 
 
-def orient_lines(project: Path, branches: list[str] | None = None, fetch: bool = True) -> list[str]:
-    """The continue block for one project: at most eight lines, or [] when the
-    project holds no features, checks or chat branches (nothing to continue)."""
-    from .state import chat_branches
+SMALL = 40  # files; above this a list of names says little
+
+
+def orient_lines(project: Path) -> list[tuple[int, str]]:
+    """The continue block for one project as (rank, line), read from the
+    checked-out files; [] when there is nothing to continue. Rank 1 lines
+    survive a tight byte budget longest."""
     project = Path(project)
-    if branches is None:
-        branches = chat_branches(project, fetch=fetch)
-    ref, merges = source_ref(project, branches)
-    features = parse_features(show(project, ref, FEATURES))
-    checks = parse_checks(show(project, ref, CHECKS))
-    progress = show(project, ref, PROGRESS)
-    done_md = done_summary(show(project, ref, "DONE.md"))
-    if not (features or checks or merges or progress or done_md):
+    features = parse_features(show(project, "", FEATURES))
+    checks = parse_checks(show(project, "", CHECKS))
+    progress = show(project, "", PROGRESS)
+    done_md = done_summary(show(project, "", "DONE.md"))
+    if not (features or checks or progress or done_md):
         return []
-    current = git(project, "rev-parse", "--abbrev-ref", "HEAD") or "HEAD"
-    p = shlex.quote(str(project))
-    out = [f"continue {project.name} (on {current}; trust this block, do not re-derive it from git log, notes or a re-read of every file):"]
-    for m in merges:
-        out.append(f"  1. bring in the earlier chat's work first: `git -C {p} merge --no-edit {m}`")
-    where = f" at {ref}" if ref else ""
+    out: list[tuple[int, str]] = []
     if features:
-        done = [f for f in features if f.get("passes") is True]
         todo = [f for f in features if f.get("passes") is not True]
-        line = f"  features{where}: {len(done)}/{len(features)} pass"
+        line = f"features: {len(features) - len(todo)}/{len(features)} pass"
         if todo:
             f = todo[0]
             line += f" · next failing: {f.get('id')} {c.clip(str(f.get('description', '')), 110)}"
@@ -278,30 +226,30 @@ def orient_lines(project: Path, branches: list[str] | None = None, fetch: bool =
                 line += f" · then {', '.join(str(x.get('id')) for x in todo[1:6])}"
         else:
             line += " · all pass: only the new request's features remain"
-        out.append(line)
-    elif not done_md:
-        out.append(f"  features{where}: no {FEATURES} yet")
+        out.append((1, line))
     if done_md:
-        out.append(f"  {done_md}")
+        out.append((1, done_md))
     if checks or features:
-        out.append("  " + check_line(project, ref, checks))
-    tools = check_tools(project) if not ref else ""
+        out.append((1, check_line(project, "", checks)))
+    from . import branches as br
+    dirty = [f for _, f in br.changed(project)]
+    here = br.current_branch(project) or "no branch"
+    out.append((2, f"working tree: {'clean' if not dirty else 'uncommitted: ' + ', '.join(dirty[:4]) + (f' (+{len(dirty) - 4})' if len(dirty) > 4 else '')} on {here}"))
+    tools = check_tools(project)
     if tools:
-        out.append("  " + tools)
-    dirty = git(project, "status", "--porcelain")
-    out.append(f"  working tree: {'uncommitted changes' if dirty else 'clean'} on {current}; nothing else to verify before you start")
-    if not ref:
-        files = file_list(project)
-        if files:
-            out.append(f"  files (lines): {files}")
-    touched = last_touched(project, ref)
+        out.append((3, tools))
+    names = git(project, "ls-files").splitlines()
+    files = file_list(project) if len(names) <= SMALL else ""
+    if files:
+        out.append((3, f"files (lines): {files}"))
+    touched = last_touched(project, "")
     if touched:
-        out.append(f"  last touched{where}: {touched}")
+        out.append((3, f"last touched: {touched}"))
     if progress:
         tail = [l.strip() for l in progress.splitlines() if l.strip() and not l.startswith("#")]
         if tail:
-            out.append("  progress: " + c.clip(tail[-1], 200))
-    return [c.clip(l, 400) for l in out]
+            out.append((2, "progress: " + c.clip(tail[-1], 240)))
+    return [(r, c.clip(l, 400)) for r, l in out]
 
 
 # ---------------------------------------------------------------- recording

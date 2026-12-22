@@ -1,0 +1,415 @@
+"""Which branch holds what, on the layouts the owner's projects really had.
+
+Every layout here was found in one of his repositories by the audit of 22 Dec
+2026. The brain's first restore merged the three newest branches it saw, and
+its restore hint for unsaved work put old files over newer ones; both are
+replayed below."""
+import json
+import os
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from engine import branches as b
+
+ENV = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+STATE = "# State\n\nitem: {item}\nsession: {sid}\nupdated: {when}\n{extra}\n\n## Notes\n\n\n## Log\n\n- x\n"
+
+
+class Layout(unittest.TestCase):
+    """A remote and as many containers (clones) as a test needs. Commit times
+    move forward a minute per commit, so "newest" means the same every run."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self._tmp.name)
+        self.remote = self.base / "app.git"
+        self.clock = 1_798_000_000
+        self.old = {k: os.environ.get(k) for k in ("CLAUDE_CODE_SESSION_ID", "BRAIN_SESSION_ID", "BRAIN_NOW", "GIT_AUTHOR_DATE",
+                                                   "GIT_COMMITTER_DATE", *ENV)}
+        os.environ.pop("CLAUDE_CODE_SESSION_ID", None)
+        os.environ.update(ENV)
+        self.sh(self.base, "init", "-q", "--bare", "-b", "main", str(self.remote))
+        seed = self.clone("seed")
+        self.sh(seed, "checkout", "-q", "-B", "main")
+        self.put(seed, {"app.js": "v1\n", "README.md": "app\n", ".brain/project.json": "{\"contract\": 1}\n"}, "start")
+        self.state(seed, "start", "2026-12-20T10:00:00Z", "s0")
+        self.push(seed)
+
+    def tearDown(self):
+        for k, v in self.old.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        self._tmp.cleanup()
+
+    # -- helpers
+    def tick(self, minutes=1):
+        self.clock += 60 * minutes
+        os.environ["GIT_AUTHOR_DATE"] = os.environ["GIT_COMMITTER_DATE"] = f"{self.clock} +0000"
+
+    def sh(self, cwd, *a):
+        r = subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, f"git {' '.join(a)}: {r.stderr}")
+        return r.stdout.strip()
+
+    def clone(self, name, branch=None, frm=None, depth=None):
+        """A new container: a fresh clone, on its own branch."""
+        d = self.base / name / "app"
+        d.parent.mkdir()
+        self.sh(self.base, "clone", "-q", *(["--depth", str(depth), "--no-single-branch"] if depth else []), f"file://{self.remote}", str(d))
+        if branch:
+            self.sh(d, "checkout", "-q", "-B", branch, *([frm] if frm else []))
+        return d
+
+    def put(self, repo, files, msg):
+        for path, text in files.items():
+            f = Path(repo) / path
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(text)
+        self.tick()
+        self.sh(repo, "add", "-A")
+        self.sh(repo, "commit", "-q", "-m", msg)
+        return self.sh(repo, "rev-parse", "HEAD")
+
+    def state(self, repo, item, when, sid="s1", branch=None):
+        extra = f"branch: {branch}" if branch else ""
+        return self.put(repo, {".brain/STATE.md": STATE.format(item=item, sid=sid, when=when, extra=extra)}, "chore(brain): checkpoint")
+
+    def push(self, repo):
+        self.sh(repo, "push", "-q", "-u", "origin", self.sh(repo, "branch", "--show-current"))
+
+    def save(self, repo, sid):
+        self.tick()
+        return b.snapshot(repo, sid)
+
+
+class TheRightBranch(Layout):
+    def test_one_chat_after_another(self):
+        one = self.clone("one", "claude/one")
+        self.put(one, {"app.js": "v2\n"}, "feature")
+        self.push(one)
+        two = self.clone("two", "claude/two")
+        said = b.restore(two)
+        self.assertIn("restored: claude/one", said[0])
+        self.assertEqual((two / "app.js").read_text(), "v2\n")
+        self.assertEqual(b.restore(two), [])       # nothing left to do
+        self.assertEqual(b.open_lines(two), [])    # and nothing left to say
+
+    def fleet(self, field):
+        """A main chat, three auxiliary chats cut from its branch, all newer."""
+        lead = self.clone("lead", "claude/lead")
+        self.put(lead, {"plan.md": "the plan\n"}, "plan")
+        self.state(lead, "judging the chats", "2026-12-21T10:00:00Z", branch="claude/lead" if field else None)
+        self.push(lead)
+        for n in ("geology", "plants", "hub"):
+            k = self.clone(n, f"claude/col-{n}", "origin/claude/lead")
+            self.put(k, {f"apps/{n}/index.js": "half built\n"}, f"{n}: half built, do not ship")
+            self.push(k)
+        self.put(lead, {"plan.md": "the plan, second round\n", ".brain/DECISIONS.md": "- 1\n"}, "round two")
+        self.push(lead)
+        for n in ("geology", "plants", "hub"):   # every auxiliary chat pushes after the main chat
+            k = self.base / n / "app"
+            self.put(k, {f"apps/{n}/index.js": "still half built\n"}, f"{n}: more")
+            self.push(k)
+
+    def test_main_chat_is_restored_and_its_helpers_are_only_named(self):
+        for field in (True, False):  # with the branch recorded in the state file, and as older projects have it
+            with self.subTest(recorded=field):
+                self.tearDown()
+                self.setUp()
+                self.fleet(field)
+                new = self.clone("new", "claude/new")
+                said = b.restore(new)
+                self.assertIn("restored: claude/lead", said[0])
+                self.assertEqual((new / "plan.md").read_text(), "the plan, second round\n")
+                self.assertFalse((new / "apps").exists(), "a helper's unfinished work was merged")
+                lines = "\n".join(b.open_lines(new))
+                for n in ("geology", "plants", "hub"):
+                    self.assertIn(f"claude/col-{n}", lines)
+                self.assertNotIn("claude/lead (", lines)
+
+    def test_finished_helpers_with_later_commits_do_not_win(self):
+        # Catnip: helpers stood down four days after the main chat's last word and
+        # wrote to .brain last; their state file is an older copy.
+        lead = self.clone("lead", "claude/lead")
+        self.state(lead, "build 22", "2026-12-21T09:00:00Z")
+        self.push(lead)
+        k = self.clone("af1", "claude/af1", "origin/claude/lead")
+        self.put(lead, {"game.js": "build 24\n"}, "build 24")
+        self.state(lead, "build 24", "2026-12-21T12:00:00Z")
+        self.push(lead)
+        self.tick(6000)
+        self.put(k, {".brain/streams/af1.md": "stands down\n", "animals.js": "x\n"}, "stands down")
+        self.push(k)
+        line = b.lead_line(self.clone("new", "claude/new"))
+        self.assertEqual((line.name, line.source), ("claude/lead", "state file"))
+
+    def test_registered_auxiliary_chats_are_never_a_line_of_their_own(self):
+        seed = self.base / "seed" / "app"
+        self.put(seed, {".brain/chats/hall.md": "---\nbranch: claude/app-hall\nstatus: open\n---\n# Hall\n",
+                        ".brain/chats/README.md": "rules\n"}, "brief")
+        self.push(seed)
+        k = self.clone("hall", "claude/app-hall")
+        self.put(k, {"hall.js": "half\n"}, "half")
+        self.push(k)
+        new = self.clone("new", "claude/new")
+        self.assertIsNone(b.lead_line(new))
+        self.assertEqual(b.restore(new), [])
+        self.assertEqual(b.registered(new, "HEAD"), {"claude/app-hall": "hall"})
+        self.assertIn("auxiliary chat hall", "\n".join(b.table(new)))
+
+    def test_two_open_branches_and_no_record_merges_neither(self):
+        for n in ("a", "b"):
+            r = self.clone(n, f"claude/{n}")
+            self.put(r, {f"{n}.js": "x\n"}, f"work {n}")
+            self.push(r)
+        new = self.clone("new", "claude/new")
+        self.assertEqual(b.restore(new), [])
+        lines = "\n".join(b.open_lines(new))
+        self.assertIn("claude/a", lines)
+        self.assertIn("claude/b", lines)
+        self.assertIn("restored: claude/a", b.restore(new, take="claude/a")[0])  # named by the request
+        self.assertTrue((new / "a.js").exists() and not (new / "b.js").exists())
+        self.assertIn("no branch or snapshot called nope", b.restore(new, take="nope")[-1])
+
+    def test_an_old_branch_behind_a_newer_main_is_not_pulled_in(self):
+        old = self.clone("old", "claude/old")
+        self.put(old, {"old.js": "abandoned\n"}, "abandoned")
+        self.push(old)
+        seed = self.base / "seed" / "app"
+        self.put(seed, {"app.js": "v9\n"}, "main moved on")
+        self.push(seed)
+        new = self.clone("new", "claude/new")
+        self.assertEqual(b.restore(new), [])
+        self.assertIn("claude/old", b.open_lines(new)[0])
+
+
+class MergedByContent(Layout):
+    def test_squashed_picked_and_bookkeeping_only_branches_say_nothing(self):
+        for n in ("squash", "pick", "books"):
+            r = self.clone(n, f"claude/{n}")
+            self.put(r, {".brain/log/releases.jsonl": "{}\n"} if n == "books" else {f"{n}.js": "x\n"}, n)
+            self.push(r)
+        seed = self.base / "seed" / "app"
+        self.sh(seed, "fetch", "-q")
+        self.tick()
+        self.sh(seed, "merge", "-q", "--squash", "origin/claude/squash")
+        self.sh(seed, "commit", "-q", "-m", "squashed")
+        self.sh(seed, "cherry-pick", "origin/claude/pick")
+        self.push(seed)
+        new = self.clone("new", "claude/new")
+        self.assertEqual(b.compare(new, "HEAD", "origin/claude/squash").kind, "merged")
+        self.assertEqual(b.compare(new, "HEAD", "origin/claude/pick").kind, "merged")
+        self.assertEqual(b.compare(new, "HEAD", "origin/claude/books").kind, "records")
+        self.assertEqual(b.open_lines(new), [])
+        self.assertIn("nothing is missing", b.table(new)[-1])
+
+
+class UnsavedWork(Layout):
+    def test_unsaved_changes_come_back_uncommitted_on_the_newest_commit(self):
+        one = self.clone("one", "claude/one")
+        self.put(one, {"app.js": "v2\n"}, "feature")
+        self.push(one)
+        (one / "app.js").write_text("v3 half done\n")
+        (one / "new.js").write_text("untracked\n")
+        (one / "README.md").unlink()
+        self.assertIn("snapshot", self.save(one, "one"))
+        self.assertEqual(self.sh(one, "status", "--porcelain").splitlines(), ["D README.md", " M app.js", "?? new.js"])  # untouched
+        two = self.clone("two", "claude/two")
+        said = b.restore(two)
+        self.assertIn("restored: claude/one", said[0])
+        self.assertIn("restored unsaved changes, not committed yet", "\n".join(said))
+        self.assertEqual((two / "app.js").read_text(), "v3 half done\n")
+        self.assertTrue((two / "new.js").exists() and not (two / "README.md").exists())
+
+    def test_an_older_snapshot_never_overwrites_newer_work(self):
+        one = self.clone("one", "claude/one")
+        (one / "app.js").write_text("v1 edited\n")
+        self.save(one, "one")
+        self.put(one, {"app.js": "v2 committed\n"}, "v2")
+        self.push(one)
+        self.sh(one, "push", "-q", "origin", "HEAD:main")   # released, and no later save said so
+        other = self.clone("other", "claude/other")
+        self.put(other, {"app.js": "v3 by another chat\n"}, "v3")
+        self.push(other)
+        self.sh(other, "push", "-q", "origin", "HEAD:main")
+        new = self.clone("new", "claude/new")
+        self.assertEqual(b.restore(new), [])
+        self.assertEqual(b.open_lines(new), [])
+        self.assertEqual((new / "app.js").read_text(), "v3 by another chat\n")
+
+    def test_commits_that_were_never_pushed_are_found_and_restored(self):
+        # Poker, 22 Dec: 54 commits of the main chat and its helpers' folders, no
+        # branch pushed, all folders saved into one side branch, the older ones last.
+        lead = self.clone("lead", "claude/lead")
+        self.put(lead, {"look.css": "one\n"}, "look")
+        base = self.sh(lead, "rev-parse", "HEAD")
+        chain = None
+        self.put(lead, {"look.css": "two\n"}, "look, second")
+        top = self.sh(lead, "rev-parse", "HEAD")
+        for head in (top, base):   # the old way: one ref, last folder wins
+            self.tick()
+            tree = self.sh(lead, "rev-parse", f"{head}^{{tree}}")
+            parents = [y for p in (chain, head) if p for y in ("-p", p)]
+            chain = self.sh(lead, "commit-tree", tree, *parents, "-m", f"{b.MARK} (2026-12-22T04:14:46Z)")
+        self.sh(lead, "push", "-q", "origin", f"{chain}:refs/heads/brain/wip/old-chat")
+        new = self.clone("new", "claude/new")
+        line = b.lead_line(new)
+        self.assertEqual((line.sha, line.unpushed), (top, True))
+        said = b.restore(new)
+        self.assertIn("on no branch, only in a snapshot", said[0])
+        self.assertEqual((new / "look.css").read_text(), "two\n")
+
+    def test_each_working_folder_has_its_own_side_branch(self):
+        lead = self.clone("lead", "claude/lead")
+        self.put(lead, {"a.js": "a\n"}, "a")
+        self.push(lead)
+        self.sh(lead, "worktree", "add", "-q", "-b", "wt/engine", str(lead.parent / "wt-engine"), "HEAD")
+        (lead.parent / "wt-engine" / "engine.js").write_text("helper's work\n")
+        (lead / "a.js").write_text("main chat's edit\n")
+        self.save(lead, "s-1")
+        self.save(lead.parent / "wt-engine", "s-1")
+        refs = self.sh(self.base, "--git-dir", str(self.remote), "for-each-ref", "--format=%(refname:short)", "refs/heads/brain").split()
+        self.assertEqual(sorted(refs), ["brain/wip/s-1", "brain/wip/s-1.wt-engine"])
+        new = self.clone("new", "claude/new")
+        said = "\n".join(b.restore(new))
+        self.assertIn("a.js", said)
+        self.assertEqual((new / "a.js").read_text(), "main chat's edit\n")
+        self.assertFalse((new / "engine.js").exists())
+        self.assertIn("folder wt-engine", "\n".join(b.open_lines(new)))
+
+    def test_a_last_save_says_that_everything_is_pushed(self):
+        one = self.clone("one", "claude/one")
+        (one / "app.js").write_text("v2\n")
+        self.assertIn("pushed as a snapshot", self.save(one, "one"))
+        self.assertEqual(self.save(one, "one"), "")          # nothing new to push
+        self.put(one, {"app.js": "v2\n"}, "v2")
+        self.assertIn("pushed as a snapshot", self.save(one, "one"))  # the commit is on no branch yet
+        self.push(one)
+        self.assertEqual(self.save(one, "one"), "everything is committed and pushed")
+        self.assertEqual(self.save(one, "one"), "")
+        info = b.snapshot_info(one, "refs/remotes/origin/brain/wip/one")
+        self.assertEqual((info["state"], info["branch"], info["folder"]), ("clean", "claude/one", "app"))
+        self.assertIn("[skip ci]", self.sh(one, "log", "-1", "--format=%s", "origin/brain/wip/one"))
+
+    def test_secrets_installed_folders_and_big_files_stay_out(self):
+        one = self.clone("one", "claude/one")
+        key = "sk-ant-" + "api03-" + "a1b2c3d4e5f6g7h8"
+        for path, text in {".env": "A=1\n", ".env.example": "A=\n", "cert.pem": "x\n", "node_modules/x/i.js": "x\n", "ok.js": "1\n",
+                           "notes.txt": f"the key {key}\n", "app.js": f"const k = '{key}'\n"}.items():
+            (one / path).parent.mkdir(parents=True, exist_ok=True)
+            (one / path).write_text(text)
+        (one / "video.bin").write_bytes(b"0" * (b.BIG + 1))
+        os.symlink("/tmp", one / "venv")
+        note = self.save(one, "one")
+        saved = self.sh(one, "ls-tree", "-r", "--name-only", "origin/brain/wip/one").split()
+        self.assertEqual(sorted(saved), [".brain/STATE.md", ".brain/project.json", ".env.example", "README.md", "app.js", "ok.js"])
+        self.assertEqual(self.sh(one, "show", "origin/brain/wip/one:app.js"), "v1")   # its committed version
+        self.assertIn("left out:", note)
+        self.assertIn("may hold a secret", note)
+
+    def test_a_restarted_machine_finds_its_own_work(self):
+        one = self.clone("one", "claude/one")
+        self.put(one, {"mine.js": "x\n"}, "mine, not pushed")
+        self.save(one, "same-chat")
+        lead = self.clone("lead", "claude/lead")
+        self.state(lead, "the main chat", "2026-12-22T10:00:00Z", branch="claude/lead")
+        self.push(lead)
+        back = self.clone("back", "claude/one")
+        self.assertEqual(b.lead_line(back, "same-chat").name, "claude/one")
+        self.assertIn("claude/one", b.restore(back, "same-chat")[0])
+
+
+class Merging(Layout):
+    def two_sides(self, ours, theirs):
+        a = self.clone("a", "claude/a")
+        self.put(a, theirs, "theirs")
+        self.push(a)
+        n = self.clone("n", "claude/n")
+        self.put(n, ours, "ours")
+        self.sh(n, "fetch", "-q")
+        return n
+
+    def test_bookkeeping_conflicts_are_joined_by_rule(self):
+        feats = lambda *p: json.dumps([{"id": f"F{i + 1}", "passes": x} for i, x in enumerate(p)], indent=2) + "\n"
+        n = self.two_sides(
+            {".brain/PROGRESS.md": "- ours\n", ".brain/checks.jsonl": "{\"id\": 1}\n{\"id\": 2}\n", ".brain/features.json": feats(True, False),
+             ".brain/STATE.md": STATE.format(item="ours", sid="x", when="2026-12-21T01:00:00Z", extra=""), "ours.js": "1\n"},
+            {".brain/PROGRESS.md": "- theirs\n", ".brain/checks.jsonl": "{\"id\": 1}\n{\"id\": 3}\n", ".brain/features.json": feats(False, True, False),
+             ".brain/STATE.md": STATE.format(item="theirs", sid="y", when="2026-12-21T02:00:00Z", extra=""), "theirs.js": "1\n"})
+        ok, why = b.merge(n, "origin/claude/a")
+        self.assertTrue(ok, why)
+        self.assertEqual(sorted((n / ".brain/PROGRESS.md").read_text().split("\n")[:2]), ["- ours", "- theirs"])
+        self.assertEqual((n / ".brain/checks.jsonl").read_text().count("\n"), 3)     # the shared line once
+        self.assertEqual([f["passes"] for f in json.loads((n / ".brain/features.json").read_text())], [True, True, False])
+        self.assertIn("item: theirs", (n / ".brain/STATE.md").read_text())           # the later one
+        self.assertTrue((n / "ours.js").exists() and (n / "theirs.js").exists())
+        self.assertEqual(self.sh(n, "status", "--porcelain"), "")
+
+    def test_a_conflict_in_the_work_is_undone_and_named(self):
+        n = self.two_sides({"app.js": "ours\n", ".brain/PROGRESS.md": "- ours\n"}, {"app.js": "theirs\n", ".brain/PROGRESS.md": "- theirs\n"})
+        head = self.sh(n, "rev-parse", "HEAD")
+        said = b.restore(n, take="claude/a")
+        self.assertIn("NOT restored: claude/a", said[0])
+        self.assertIn("conflicts in app.js", said[0])
+        self.assertEqual((self.sh(n, "rev-parse", "HEAD"), self.sh(n, "status", "--porcelain")), (head, ""))
+
+    def test_changed_files_stop_the_merge_but_a_saved_request_does_not(self):
+        a = self.clone("a", "claude/a")
+        self.put(a, {"a.js": "x\n", ".brain/REQUESTS.md": "# Requests\n\nold\n"}, "work")
+        self.push(a)
+        n = self.clone("n", "claude/n")
+        (n / "app.js").write_text("edited here\n")
+        self.assertIn("not restored: app.js changed here", b.restore(n)[0])
+        self.assertEqual((n / "app.js").read_text(), "edited here\n")
+        self.sh(n, "checkout", "--", "app.js")
+        (n / ".brain/STATE.md").write_text("touched by boot\n")
+        self.assertIn("restored: claude/a", b.restore(n)[0])
+
+    def test_a_shallow_clone_and_an_unborn_main(self):
+        a = self.clone("a", "claude/a")
+        for i in range(6):
+            self.put(a, {"a.js": f"{i}\n"}, f"step {i}")
+        self.push(a)
+        new = self.clone("new", "claude/new", depth=1)
+        self.assertEqual(self.sh(new, "rev-parse", "--is-shallow-repository"), "true")
+        self.assertIn("restored: claude/a", b.restore(new)[0])
+        self.assertEqual((new / "a.js").read_text(), "5\n")
+        # a repository whose main does not exist yet
+        empty = self.base / "empty.git"
+        self.sh(self.base, "init", "-q", "--bare", "-b", "main", str(empty))
+        first = self.base / "first"
+        self.sh(self.base, "clone", "-q", str(empty), str(first))
+        self.sh(first, "checkout", "-q", "-b", "claude/first")
+        self.put(first, {"index.html": "<p>\n"}, "app")
+        self.sh(first, "push", "-q", "origin", "claude/first")
+        fresh = self.base / "fresh"
+        self.sh(self.base, "clone", "-q", str(empty), str(fresh))
+        self.assertIn("restored: claude/first", b.restore(fresh)[0])
+        self.assertTrue((fresh / "index.html").exists())
+
+
+class Reading(Layout):
+    def test_a_file_moved_out_of_the_brain_folder_counts_as_work(self):
+        one = self.clone("one", "claude/one")
+        self.put(one, {".brain/tool.js": "a tool\nof two lines\n"}, "tool")
+        self.sh(one, "mv", ".brain/tool.js", "tool.js")
+        self.assertIn("tool.js", [p for _, p in b.changed(one)])
+        self.assertTrue(any(not b.is_bookkeeping(p) for _, p in b.changed(one)))
+
+    def test_a_failed_git_command_is_not_an_empty_answer(self):
+        self.assertNotEqual(b.run(self.base, "status").returncode, 0)
+        self.assertEqual(b.run(self.base / "seed" / "app", "log", timeout=0.00001).returncode, 124)
+        self.assertIn("could not reach the remote", self.unreachable())
+
+    def unreachable(self):
+        one = self.clone("one", "claude/one")
+        self.sh(one, "remote", "set-url", "origin", str(self.base / "gone.git"))
+        return b.fetch(one)
+
+
+if __name__ == "__main__":
+    unittest.main()
