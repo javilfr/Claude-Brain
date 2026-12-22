@@ -43,6 +43,9 @@ _PERSONAL = [
     ("a phone number", re.compile(r"(?<![\w.-])\+?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}(?![\w-])")),
     ("an e-mail address", c.EMAIL_PATTERN),
 ]
+# What a chat wrote about its own work speaks of money and employers for other
+# reasons (costs, method); only these say something about him.
+_LIFE = re.compile(r"\b(?:relocat\w*|hourly|visas?|citizen\w*|birthday|years old)\b|\bB\.\s?[AS]\.", re.I)
 _NAME = re.compile(r"[^\W\d_][\w'’-]*")
 
 
@@ -102,6 +105,14 @@ def _public_words(root: Path) -> set[str]:
 def private(text: str) -> str:
     """Which personal fact a sentence seems to hold, as "kind (“word”)"."""
     return next((f"{kind} (“{m.group(0).strip()}”)" for kind, pat in _PERSONAL if (m := pat.search(text))), "")
+
+
+def about_him(text: str, trust: str) -> str:
+    """What in a recorded lesson is about his life and stays off the public
+    main: in his own words any personal fact, in a chat's words the few
+    things that can only be about him."""
+    m = _LIFE.search(text)
+    return (private(text) if trust == "owner-stated" else "") or (f"his life (“{m.group(0)}”)" if m else "")
 
 
 def personal(text: str, root: Path, project_names: list[str] = ()) -> str:

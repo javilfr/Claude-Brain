@@ -1460,7 +1460,7 @@ def stranded(root: Path, base: str) -> tuple[list[dict], dict]:
             broken += 1
         elif kind in LEFT_OUT:
             left[kind] = left.get(kind, 0) + 1
-        elif kind == "note" and row.get("trust") == "owner-stated" and rules.private(str(row.get("text", ""))):
+        elif kind == "note" and rules.about_him(str(row.get("text", "")), str(row.get("trust"))):
             left["personal"] = left.get("personal", 0) + 1
         elif kind == "ledger" and line_id(line) != line:
             if ledger_weight(row) > cost.get(str(row["session"]), (0, "")):
@@ -1518,7 +1518,7 @@ def build_note(args, root: Path) -> tuple[dict | None, Path | None, str]:
     names = known_project_ids(root) + project_words(project)
     if args.scope == "project" or project_specific(rec["text"], names):
         return None, None, "it is about one project, and the brain is public: `BRAIN lesson \"…\"` keeps it in the project"
-    private = rules.private(rec["text"]) if args.trust == "owner-stated" else ""
+    private = rules.about_him(rec["text"], args.trust)
     if private:
         return None, None, f"looks like {private}, and the brain is public: keep it in the project"
     if any(project_specific(e, names) for e in rec["evidence"] if not e.startswith("review:")):

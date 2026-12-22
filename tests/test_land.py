@@ -243,11 +243,15 @@ class CollectTest(BrainRemote):
 
     def test_what_he_said_about_his_life_is_not_carried_to_main(self):
         his = {"trust": "owner-stated", "evidence": ["owner:turn@2026-11-10T10:00:00Z#0123456789ab"]}
-        self.pushed("one", note(LESSONS[0]), note("Always list local places first in his job search", **his))
+        self.pushed("one", note(LESSONS[0]), note("Always list local places first in his job search", **his),
+                    note("Never propose a place that needs relocating", trust="observed"), note(LESSONS[1] + ", it saved $40", trust="observed"))
         code, out = self.fold(self.clone("here"))
         self.assertEqual(code, 0, out)
-        self.assertIn("1 note(s) with something personal", out)
-        self.assertNotIn("job search", git(self.remote, "log", "-p", "main"))
+        self.assertIn("2 note(s) with something personal", out)
+        log = git(self.remote, "log", "-p", "main")
+        self.assertNotIn("job search", log)
+        self.assertNotIn("relocating", log)
+        self.assertIn("it saved $40", log)  # what work cost is not about him
 
     def test_dry_run_writes_nothing(self):
         self.pushed("one", note(LESSONS[0]))
