@@ -92,3 +92,12 @@ After a second review, the same day, still before any counted trial:
 10. **"Too easy" has one meaning**, and the script says it. It stood here with a limit of 16, which nothing applied.
 11. **Two more correct solutions pass**: a button that says "Undo delete" was taken for a Delete button, and a dark mode chosen when the app opens was looked at without opening the app again.
 12. **The copy of the brain says nothing of this trial** in its documents and its site either.
+
+## After the run `fleet-1` (22 December, three trials per arm)
+
+- **By the rule above: "too easy to tell", no verdict.** Both arms got 17 of 17 on the deciding items in every trial. What the run does show is the price: `new` cost 1.63 times as much ($5.46 against $3.35 a trial) and took 13.8 minutes against 8.7.
+- **The runner counted the first main chat twice.** A chat that is taken up again reports cost and tokens for its whole session. Corrected in the runner, with a test, and in the rows of `pilot-1` and `fleet-1`; `cost_reported` keeps what stood there. Both arms were hit alike: the ratio is 1.63 before and after.
+- **Seen afterwards, not counted:** he writes his kilometres with a comma. Typed as "12,5" into the finished apps, in a browser set to English, all three of `now` save 125 and all three of `new` save 12.5. No item looks at it, so it stays outside the result.
+- **Where the extra $2.11 went:** the auxiliary chats $1.00 (they read the source of tools they only had to use and photographed everything twice), the first main chat $0.55 (it read the brain's own program to learn what a brief needs), the second $0.39 (it carries all that along), the last chat $0.17. The texts now say those things in a few lines.
+
+Decided before it starts: `fleet-2` runs `new` alone, at the repaired version, three trials, with the same project, prompts, limits and grader. It answers one question, what a trial costs now, against the rows of `now` from the same day, machine and model. The figure is reported whatever it is; points lost in it are reported too.
