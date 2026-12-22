@@ -39,7 +39,7 @@ KEYS = [re.compile(p) for p in (
         r"(?:gh[opusr]|vc[aikpr]|npm|hf|gsk|ntn|r8|napi|lin_(?:api|oauth)|sbp(?:_v0)?|do[op]_v1|shp(?:at|ca|pa|ss)|cf(?:ut|at|ast|k)|[wsr]k|re)_"
         rf"{_REAL}(?:{_DIGIT}{{20,}}|[A-Za-z]{{30,}})[\w\-]*",
         rf"[wsr]k_(?:live|test|prod)_{_REAL}{_DIGIT}{{8,}}", rf"re_[A-Za-z0-9]{{6,12}}_{_REAL}{_CODE}{{18,}}",
-        rf"npg_{_CODE}{{12,}}", r"pk_\d{5,}_[A-Z0-9]{20,}",
+        rf"npg_(?!(?i:x+)\b){_CODE}{{12,}}", r"pk_\d{5,}_[A-Z0-9]{20,}",
         r"(?:github_pat_|sb_secret_|figd_|dckr_[op]at_|gls?[ac]_|sntry[su]_|whsec_|gl(?:pat|dt|rt|ft|soat|oas|agent|ptt|cbt|imt)-|GOCSPX-|hvs\.|AQ\.)"
         rf"{_REAL}(?=[\w\-]*[A-Z\d])[\w\-]{{20,}}[\w+/\-]*=*",
         r"pypi-AgE[\w\-]{40,}", rf"tvly-(?:dev-|prod-)?{_DIGIT}{{20,}}", rf"(?:xai|pplx)-{_DIGIT}{{40,}}", r"fc-[0-9a-f]{32}\b",
@@ -50,9 +50,10 @@ KEYS = [re.compile(p) for p in (
         r"\d{8,10}:AA[\w\-]{32,}", r"SG\.(?=[\w\-.]*\d)[\w\-]{16,}\.[\w\-]{20,}", r"[MNO][\w\-]{22,27}\.[\w\-]{6}\.(?=[\w\-]*\d)[\w\-]{27,}")) + ")",
     r"(?:hooks\.slack\.com/(?:services|workflows|triggers)|discord(?:app)?\.com/api/webhooks/\d+)/(?!\S*(?i:xxxx|your))[\w+/\-]{20,}",
     r"-----BEGIN [A-Z ]*PRIVATE KEY(?: BLOCK)?-----[\s\S]{0,200}?[A-Za-z0-9+/]{40,}[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY(?: BLOCK)?-----|\Z)",
-    # user:password@host, but not the usual stand-ins and not a database on the same machine
+    # user:password@host, but not the usual stand-ins, in his languages too, and not a database on the same machine
     r"\b[a-z][a-z0-9+.\-]{0,20}://[^\s/:@\"'`<>{}]*:"
-    r"(?!(?i:pass(?:word|wd)?|pw|pwd|secret|postgres|mysql|root|admin|guest|redis|default|user|test|example|change-?me|x+|\*+|\.+|your[\w\-]*)@)"
+    r"(?!(?i:pass(?:word|wd)?|pw|pwd|secret|postgres|mysql|root|admin|guest|redis|default|user|test|example|change-?me|(?:npg_)?x+|\*+|\.+|your[\w\-]*|"
+    r"my[_\-]?(?:pass(?:word|wd)?|secret)|(?:mi[_\-]?)?(?:clave|contrase[\u00f1n]a)|usuario|benutzer|passwort|kennwort)@)"
     r"(?!\$[A-Za-z_({]|%[^0-9A-F]|[\[(*])[^\s/@\"'`<>{}?]{3,}@"
     r"(?!localhost|127\.|0\.0\.0\.0|\[::1|host\.docker\.internal|(?:db|database|postgres(?:ql)?|mysql|mariadb|mongo(?:db)?|redis|rabbitmq|cache)(?![\w.\-])|[\w.\-]*example\.)",
 )]

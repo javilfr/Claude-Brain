@@ -6,4 +6,4 @@
 4. **Look at it**, then `BRAIN release --run-gates --push`. For an app, the live address shows the old version before you say so.
 5. One line in `.brain/DECISIONS.md`: what was taken back and why, so that nobody builds it again.
 
-Data the newer version has changed (a database, saved entries of users) does not go back with the files: that waits for his yes in `NEEDS_YOU.md`.
+Data the newer version has changed (a database, saved entries of users) does not go back with the files: that waits for his yes in `NEEDS_YOU.md`. Where a scheduled job writes data into the repository, take back only the files of the change (step 3), not the whole version, or everything the job collected since goes too.

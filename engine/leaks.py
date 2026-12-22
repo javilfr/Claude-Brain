@@ -24,6 +24,9 @@ _LINE = re.compile(r"^[ \t]*(?:export[ \t]+)?([A-Z][A-Z0-9_]*)[ \t]*=[ \t]*[\"']
 _PRIVATE = re.compile(r"KEY|SECRET|TOKEN|PASS|PWD|CREDENTIAL")
 _PUBLIC = re.compile(r"^(NEXT_|NUXT_|EXPO_)?PUBLIC_|^(VITE|REACT_APP)_|PUBLIC_KEY|PUBLISHABLE|ANON_KEY")
 _LOGIN = re.compile(r"://[^/@\s:]*:[^/@\s]+@(?!localhost|127\.)")  # a database address with its password
+# Settings that no one can use: a number, an address without a password, a host, a database on the same machine.
+_SETTING = re.compile(r"\d+|(\d+\.){3}\d+(:\d+)?|postgres|[a-z][a-z0-9+.\-]*://[\w.\-]+(:\d+)?(/[\w./~%\-]*)?|localhost(:\d+)?|([a-z0-9\-]+\.)+[a-z]{2,}(:\d+)?|"
+                      r"[a-z][a-z0-9+.\-]*://[^/@\s]*@(localhost|127\.0\.0\.1|host\.docker\.internal|db|database|postgres|mysql|mariadb|mongo|redis|cache)([:/]\S*)?")
 _BLANK = re.compile(r"your|change|example|placeholder|xxx|dummy|test|<|\$\{|\.\.\.", re.I)
 NOTHING = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"  # git's empty tree
 TEXT = 1_000_000  # bytes; keys stand in code, settings and data. In what is larger git looks for the plainest shapes only
@@ -47,31 +50,51 @@ def _name(path: str) -> str:
     return re.sub(r"\\([0-7]{3}|.)", lambda m: chr(int(m[1], 8)) if m[1].isdigit() else {"n": "\n", "t": "\t", "r": "\r"}.get(m[1], m[1]), path[1:-1])
 
 
+def _says(token: str) -> dict:
+    """What a token says of itself, {} when it is none."""
+    try:
+        part = token.split(".")[1] if token.startswith("eyJ") else ""
+        says = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)))
+    except (ValueError, IndexError):
+        return {}
+    return says if isinstance(says, dict) else {}
+
+
 def _for_everybody(key: str) -> bool:
     """A shape that may stand in an app: Google's key for the browser, a key
-    of a test mode, and a token made for all visitors, run out, or copied from
-    a manual."""
-    if key.startswith("AIza") or re.match(r"[wsr]k_test_", key):
+    of a test mode, one made to be public, and a token made for all visitors,
+    run out, or copied from a manual or from Supabase's own local database."""
+    if key.startswith("AIza") or re.match(r"[pwsr]k_test_|pk_live_|sb_publishable_|phc_", key):
         return True
-    if not key.startswith("eyJ"):
+    if not key.startswith("eyJ") or "." not in key:
         return False
-    part = key.split(".")[1]
-    try:
-        says = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)))
-    except ValueError:
-        return True  # no token at all
-    ends = says.get("exp") if isinstance(says, dict) else 0
-    return not isinstance(says, dict) or says.get("role") == "anon" or str(says.get("sub")) == "1234567890" or \
+    says = _says(key)
+    ends = says.get("exp")
+    return not says or says.get("role") == "anon" or says.get("iss") == "supabase-demo" or str(says.get("sub")) == "1234567890" or \
         (isinstance(ends, (int, float)) and ends < c.now().timestamp())
 
 
+def _given(text: str) -> set[str]:
+    """Keys without a shape of their own, told by the name they are given to:
+    FINNHUB_API_KEY = "…". A name or a value that is public by design is none."""
+    out = set()
+    for m in c._ASSIGNED.finditer(text):
+        name, value = re.split(r"[:=]", m.group(0), maxsplit=1)
+        name = re.search(r"[\w\-]*\Z", text[max(0, m.start() - 80):m.start()]).group(0) + name.strip().removeprefix("export").strip(" \t\"'")
+        value = value.strip(" \t\n\"'")
+        if not _PUBLIC.search(name) and not _BLANK.search(value) and not _for_everybody(value):
+            out.add(value)
+    return out
+
+
 def keys_in(text: str) -> set[str]:
-    return {m.group(0) for m in _KEY.finditer(text) if "EXAMPLE" not in m.group(0)} | \
+    return {m.group(0) for m in _KEY.finditer(text) if "EXAMPLE" not in m.group(0)} | _given(text) | \
         {m.group(0) for p in c.KEYS for m in p.finditer(text) if not _for_everybody(m.group(0))}
 
 
 def env_secrets(text: str) -> set[str]:
-    return {v for n, v in _LINE.findall(text) if not _BLANK.search(v) and not _PUBLIC.search(n) and (_PRIVATE.search(n) or _LOGIN.search(v))}
+    return {v for n, v in _LINE.findall(text) if not _BLANK.search(v) and not _SETTING.fullmatch(v) and _says(v).get("iss") != "supabase-demo"
+            and not _PUBLIC.search(n) and (_PRIVATE.search(n) or _LOGIN.search(v))}
 
 
 def _with_keys(project: Path, rows: list[tuple[str, str, str]]) -> list[str]:
@@ -106,7 +129,7 @@ def found(project: Path, tip: str, sha: str) -> list[str]:
     show = lambda ref, path: _git(project, "show", f"{ref}:{path}")
     before = lambda ref, path: br.run(project, "show", f"{ref}:{path}").stdout if ref else ""
     small = ("-c", "core.bigFileThreshold=3m", "-c", "core.quotepath=off")  # larger ones are pictures and models: git need not read them
-    plain = ("--no-renames", "--diff-filter=d", "--ignore-submodules=all")
+    plain = ("-M100%", "--diff-filter=dr", "--ignore-submodules=all")  # a file that was only moved brings nothing new
     names = lambda *how: br._names(_git(project, *small, "diff", "--name-only", "-z", *plain, *how, tip or NOTHING, sha))
     harmless = (c.load_manifest(project).get("release") or {}).get("harmless") or []
     harmless = {str(h) for h in (harmless if isinstance(harmless, list) else [harmless])}
