@@ -26,64 +26,125 @@ LEARNED_ZONE = ("memory/", "owner/", "stats/", "playbooks/", "learning/")
 # Inside the learned zone, sessions may only append here.
 INBOX_DIR = "learning/inbox/"
 
-SECRET_PATTERNS = [
-    re.compile(r"sk-[A-Za-z0-9_-]{16,}"),
-    re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"),
-    re.compile(r"AKIA[0-9A-Z]{16}"),
-    re.compile(r"xox[baprs]-[A-Za-z0-9-]{10,}"),
-    re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
-    re.compile(r"(?i)\b(api[_-]?key|secret|password|token)\b\s*[:=]\s*['\"]?[A-Za-z0-9_\-/+]{20,}"),
-]
-# Shapes that are keys whatever stands around them. One list for every writer:
-# the snapshots, the saved requests, the ledger of requirements and the lessons.
-SECRET_SHAPES = [
-    re.compile(r"\b(?:sk|pk|rk)-(?=[A-Za-z0-9_\-]*\d)[A-Za-z0-9_\-]{8,}"),
-    re.compile(r"\b(?:wk|sk|pk|rk|whsec|re)_(?:(?:live|test|prod)_[A-Za-z0-9]{8,}|[A-Za-z0-9]{16,})\b"),
-    re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr|github_pat|glpat|vcp|vck|vca|vci|sbp|npm|dop_v1|hf|xai|gsk|pplx)[_\-][A-Za-z0-9_\-]{10,}"),
-    re.compile(r"\bxox[abeprs]-[A-Za-z0-9\-]{10,}"),
-    re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"),
-    re.compile(r"\bAIza[0-9A-Za-z_\-]{30,}"),
-    re.compile(r"\beyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{5,}"),
-    re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|\Z)"),
-    re.compile(r"\b[a-z][a-z0-9+.\-]*://[^\s/:@]+:[^\s/@]{3,}@"),  # user:password@host
-]
-# Long random strings: a key without a known shape. Not used on files, where
-# hashes and lock files are full of them.
-_RANDOM = [
-    re.compile(r"\b[0-9a-fA-F]{32,}\b"),
-    re.compile(r"(?<![A-Za-z0-9+/=_\-])(?=[A-Za-z0-9+/_\-]*\d)(?=[A-Za-z0-9+/_\-]*[A-Za-z])[A-Za-z0-9+/_\-]{40,}={0,2}"),
-]
+# ---- what no file may hold: the same lines in engine/common.py and in .brain/hooks/chat.py, which runs without the brain (a test compares them)
+GONE = "[secret removed]"
+_REAL = r"(?![\w/\-]*(?i:your|example|xxxx|placeholder|change-?me))"  # "sk-ant-your-key-here" is no key
+_DIGIT, _CODE = r"(?=[A-Za-z]*\d)[A-Za-z0-9]", r"(?=[a-z]*[A-Z\d])[A-Za-z0-9]"  # letters and digits, with at least one digit (or capital)
+# Keys that show by their shape, whatever stands around them. A name is not a key: `npm_package_version`,
+# `sk-circle10`, `npm-run-all2`. A key made to be public (pk_live_, sb_publishable_) is none either.
+KEYS = [re.compile(p) for p in (
+    r"(?:\b|(?<=\\[nrt]))(?:" + "|".join((  # at the start of a word, also after a line break written as \n
+        rf"[sr]k-(?:ant|proj|or|svcacct|admin|lf)-{_REAL}[\w\-]{{16,}}",
+        rf"sk-{_REAL}(?:{_DIGIT}{{16,}}|[A-Za-z]{{24,}})",
+        r"(?:gh[opusr]|vc[aikpr]|npm|hf|gsk|ntn|r8|napi|lin_(?:api|oauth)|sbp(?:_v0)?|do[op]_v1|shp(?:at|ca|pa|ss)|cf(?:ut|at|ast|k)|[wsr]k|re)_"
+        rf"{_REAL}(?:{_DIGIT}{{20,}}|[A-Za-z]{{30,}})[\w\-]*",
+        rf"[wsr]k_(?:live|test|prod)_{_REAL}{_DIGIT}{{8,}}", rf"re_[A-Za-z0-9]{{6,12}}_{_REAL}{_CODE}{{18,}}",
+        rf"npg_{_CODE}{{12,}}", r"pk_\d{5,}_[A-Z0-9]{20,}",
+        r"(?:github_pat_|sb_secret_|figd_|dckr_[op]at_|gls?[ac]_|sntry[su]_|whsec_|gl(?:pat|dt|rt|ft|soat|oas|agent|ptt|cbt|imt)-|GOCSPX-|hvs\.|AQ\.)"
+        rf"{_REAL}(?=[\w\-]*[A-Z\d])[\w\-]{{20,}}[\w+/\-]*=*",
+        r"pypi-AgE[\w\-]{40,}", rf"tvly-(?:dev-|prod-)?{_DIGIT}{{20,}}", rf"(?:xai|pplx)-{_DIGIT}{{40,}}", r"fc-[0-9a-f]{32}\b",
+        r"AGE-SECRET-KEY-1[A-Z0-9]{50,}", r"fm[12]_[\w+/=\-]{40,}", r"SK[0-9a-f]{32}\b", r"dapi[0-9a-f]{32}\b",
+        r"xox[a-z]-(?=[\w\-]*\d)[\w\-]{10,}", r"xapp-\d-[\w\-]{20,}",
+        r"A[KS]IA(?![0-9A-Z]*EXAMPLE)[0-9A-Z]{16}\b", r"AIza[\w\-]{30,}", r"ya29\.[\w\-]{30,}", r"(?<![+/=])1//0[\w\-]{40,}",
+        r"eyJ[\w\-]{10,}\.[\w\-]{10,}\.[\w\-]{5,}", r"sk\.eyJ[\w\-]{20,}[\w\-.]*", r"pat[A-Za-z0-9]{14}\.[0-9a-f]{64}",
+        r"\d{8,10}:AA[\w\-]{32,}", r"SG\.(?=[\w\-.]*\d)[\w\-]{16,}\.[\w\-]{20,}", r"[MNO][\w\-]{22,27}\.[\w\-]{6}\.(?=[\w\-]*\d)[\w\-]{27,}")) + ")",
+    r"(?:hooks\.slack\.com/(?:services|workflows|triggers)|discord(?:app)?\.com/api/webhooks/\d+)/(?!\S*(?i:xxxx|your))[\w+/\-]{20,}",
+    r"-----BEGIN [A-Z ]*PRIVATE KEY(?: BLOCK)?-----[\s\S]{0,200}?[A-Za-z0-9+/]{40,}[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY(?: BLOCK)?-----|\Z)",
+    # user:password@host, but not the usual stand-ins and not a database on the same machine
+    r"\b[a-z][a-z0-9+.\-]{0,20}://[^\s/:@\"'`<>{}]*:"
+    r"(?!(?i:pass(?:word|wd)?|pw|pwd|secret|postgres|mysql|root|admin|guest|redis|default|user|test|example|change-?me|x+|\*+|\.+|your[\w\-]*)@)"
+    r"(?!\$[A-Za-z_({]|%[^0-9A-F]|[\[(*])[^\s/@\"'`<>{}?]{3,}@"
+    r"(?!localhost|127\.|0\.0\.0\.0|\[::1|host\.docker\.internal|(?:db|database|postgres(?:ql)?|mysql|mariadb|mongo(?:db)?|redis|rabbitmq|cache)(?![\w.\-])|[\w.\-]*example\.)",
+)]
+_LINK = re.compile(r"(?i)[a-z][a-z0-9+.\-]*://|www\.|(?:[\w\-]+\.)+[a-z]{2,}/")
+_IN_LINK = re.compile(r"(?i)([?&#](?:[\w\-]*(?:token|secret|passw|signature|auth)[\w\-]*|[\w\-]*key)=)[^&#\s]{8,}")
 _SAID = re.compile(
-    r"(?i)(?<!\[)\b((?:pass(?:word|code|phrase|wd)?|contrase\u00f1a|clave|secret|token|api[ _-]?key|pin(?: code)?|auth code)\b"
-    r"[^\n.:=]{0,24}?(?:\bis\b|\bes\b|:|=|->|\u2192)\s*)"
+    r"(?i)(?<![\[\w])((?:[\w\-]{0,40}[_\-])?(pass(?:word|code|phrase|wd)|contrase[\u00f1n]a|clave|pin(?: code)?|auth code|(?:api|access|secret|private)[ _\-]?key|secret|token|key|pass)\b)"
+    r"((?:(?!pass|contrase|clave|secret|token|key\b|pin\b)[^\n.,;:=|`\"]){0,24}?)(\bis\b|\bes\b|:|=|->|\u2192|\s[\u2014\u2013\-](?=\s))(\s*)"
     r"(?:[\"'`\u201c]([^\"'`\u201d\n]{4,80})[\"'`\u201d]|([^\s\"'`\u201c\u201d,;]{4,}))")
-_NOT_A_SECRET = frozenset(
-    "about after again already also always blank both checked correct displayed done empty entered fine for from gone good hashed "
-    "hidden incorrect invalid just kept left like missing must needed never none not now null only optional over read removed "
-    "required right saved sent set shown still stored that the there this too true false typed under unset used valid visible what "
-    "when where which with without working wrong yours necesaria necesario correcta incorrecta para que una".split())
+# "the password page is…", "the token count is…": about a screen or a number, not the word itself
+_ABOUT = re.compile(r"(?i)\b(page|field|box|label|title|button|screen|form|input|message|error|hint|icon|text|count|limit|length|size|budget|price|cost|usage|rule|check)s?\b")
+_PLAIN = frozenset(
+    "about after again already also always blank both broken checked correct different displayed done easy empty enough entered fine for from gone good "
+    "hashed here hidden incorrect insecure invalid just kept left like long missing must needed never none not nothing now null only optional over "
+    "read removed required right safe same saved sent set short shown simple somewhere still stored strong that the there this too true false typed "
+    "under unknown unset used useless valid visible weak what when where which with without working wrong yours falta igual larga corta mala "
+    "necesaria necesario correcta incorrecta para que una".split())
+
+
+def _density(s):
+    """How often the kind of character changes inside a word: about 0.1 in names, 0.45 in random text."""
+    return (len(re.findall(r"[A-Z]?[a-z]+|[A-Z]+|\d+", s)) - len(re.findall(r"[A-Za-z0-9]+", s))) / max(1, sum(ch.isalnum() for ch in s))
+
+
+def _random(m):
+    """One piece of text without spaces: is it a long random string, so a key without a known shape? A link, a
+    path, a file name and a git commit (40 hexadecimal digits) are not; what a link carries as key= is."""
+    word = m.group(0)
+    if _LINK.match(word):
+        return _IN_LINK.sub(r"\1" + GONE, word)
+    if re.search(r"\.[a-z][a-z0-9]{0,4}$", word) or (word[0] in "/~." and len(word) != 40):
+        return word
+
+    def one(r):
+        s = re.sub(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", "", r.group(0))
+        if re.fullmatch(r"[0-9a-f]{40}", s) or not re.search(r"\d", s) or not re.search(r"[A-Za-z]", s):
+            return r.group(0)
+        sure = re.fullmatch(r"[0-9a-fA-F]{32,}", s) or (len(s) >= 40 and _density(s) >= 0.25) or (
+            s == word.strip(".:!?*") and s.isalnum() and re.search("[a-z]", s) and re.search("[A-Z]", s) and _density(s) >= 0.33)
+        return GONE if sure else r.group(0)
+    return re.sub(r"[A-Za-z0-9+/_\-]{20,}={0,2}", one, word)
+
+
+def _said(m):
+    """A password or key told in a sentence: "the password is Tiger", `DB_PASSWORD=…`."""
+    kind, middle, sep = m.group(2).lower(), m.group(3), m.group(4).strip().lower()
+    quoted = m.group(6) is not None
+    value = m.group(6) if quoted else m.group(7).rstrip(".:!?)*")
+    after = m.string[m.end():]
+    if _ABOUT.search(middle) or value.lower() in _PLAIN or re.match(r"\[secret|process\.env|os\.environ|import\.meta|\$|https?:|~?/|\.\.?/|[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+$", value):
+        return m.group(0)
+    digit = re.search(r"\d", value)
+    if kind.startswith(("pin", "auth")):
+        yes = re.fullmatch(r"\d[\d\-]{2,9}", value)
+    elif kind.startswith(("passw", "passc", "passp", "contrase", "clave")):
+        ends = re.match(r"\s*(?:$|[.,;!?)\n]|(?:and|but|for|y|pero|para)\b)", after) or m.group(0)[-1] in ".!?)"
+        yes = re.search(r"\w", value) if not value.isalpha() else (
+            quoted or (value != value.lower() and sep in ("is", "es")) or (ends and not value.endswith("ed")))
+    elif " " in value or not digit:
+        yes = len(value) >= 16 and " " not in value and _density(value) >= 0.33
+    elif re.fullmatch(r"[\d.,%:/\-]+", value) or ("/" in value and len(value) < 20) or (kind == "pass" and middle):
+        yes = False
+    elif kind == "key":
+        yes = len(value) >= 16 and _density(value) >= 0.25
+    else:  # "the token is space-4" names a step of a scale
+        yes = kind not in ("token", "pass") or not re.fullmatch(r"[a-z]+(?:[\-_.][a-z]+)*[\-_.]?\d{1,3}[a-z%]{0,2}", value)
+    if not yes:
+        return m.group(0)
+    whole = m.group(0)
+    return whole[:m.start(6) - 1 - m.start()] + GONE if quoted else whole[:m.start(7) - m.start()] + GONE + m.group(7)[len(value):]
+
+
+def strip_secrets(text):
+    """The text without keys, tokens and passwords; everything else word for word."""
+    for p in KEYS:
+        text = p.sub(GONE, text)
+    return _SAID.sub(_said, re.sub(r"[^\s\"'`<>()\[\]{},;|]+", _random, text))
+# ---- end of the same lines
+
+
+# A long random string in a file, given to a name that says what it is: FINNHUB_API_KEY=…, apiKey: "…".
+_ASSIGNED = re.compile(
+    r"(?i:(?<!page)(?<!csrf)(?:api[_-]?key|secret|token|passw(?:or)?d|access[_-]?key)[\"']?\s*[:=]\s*[\"'](?=[^\"'\s]*\d)(?=[^\"'\s]*[a-z])[A-Za-z0-9+/_]{24,}={0,2}[\"'])"
+    r"|(?m:^)[ \t]*(?:export[ \t]+)?[A-Z0-9_]*(?:KEY|SECRET|TOKEN|PASSWORD)[ \t]*=[ \t]*(?=\S*\d)(?=\S*[A-Za-z])[A-Za-z0-9+/_]{16,}={0,2}[ \t]*(?m:$)")
+# For what is written into the brain itself, which is public, a suspicion is enough.
+_LOOSE = re.compile(r"(?i)\b(api[_-]?key|secret|password|token)\b\s*[:=]\s*['\"]?[A-Za-z0-9_\-/+]{20,}")
 
 
 def secret_shapes(text: str) -> bool:
-    """True when text holds something with the shape of a key or token."""
-    return any(p.search(text or "") for p in SECRET_SHAPES)
-
-
-def strip_secrets(text: str) -> str:
-    """Replace keys, tokens and passwords said in a sentence with
-    ``[secret removed]``. Every file the brain writes his words to uses this."""
-    for pat in (*SECRET_SHAPES, *_RANDOM):
-        text = pat.sub("[secret removed]", text)
-
-    def said(m: re.Match) -> str:
-        if m.group(2):  # in quotes: the whole of it
-            return m.group(0) if m.group(2).startswith("[secret") else m.group(1) + "[secret removed]"
-        value = m.group(3).rstrip(".!?)")
-        plain = value.lower() in _NOT_A_SECRET or value.startswith(("[secret", "process.env", "os.environ", "$"))
-        # "the secret to good design is patience": only a password may be a plain word
-        word = value.isalpha() and not re.match(r"(?i)pass|contrase|clave", m.group(1))
-        return m.group(0) if plain or word else m.group(1) + "[secret removed]" + m.group(3)[len(value):]
-    return _SAID.sub(said, text)
+    """True when a file holds a key. A false alarm keeps the whole file out of
+    a snapshot, so names, stand-ins and local databases are not keys."""
+    return any(p.search(text or "") for p in (*KEYS, _ASSIGNED))
 
 
 EMAIL_PATTERN = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -270,12 +331,9 @@ def words(text: str) -> list[str]:
 
 
 def find_secrets(text: str) -> list[str]:
-    """Names of secret patterns found in text (never the secret itself)."""
-    hits = []
-    for i, pat in enumerate(SECRET_PATTERNS):
-        if pat.search(text or ""):
-            hits.append(f"secret-pattern-{i}")
-    return hits
+    """Kinds of secret found in text (never the secret itself)."""
+    kinds = ("a key", "a webhook address", "a private key", "a password in an address", "a long random value", "a value given to a key, secret, password or token")
+    return [k for k, p in zip(kinds, (*KEYS, _ASSIGNED, _LOOSE), strict=True) if p.search(text or "")]
 
 
 # ---------------------------------------------------------------- projects

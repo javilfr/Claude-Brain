@@ -702,20 +702,104 @@ class TheProjectsOwnHook(Base):
         self.assertIn("your brief `.brain/chats/menu.md`", self.run_hook(d, hook_event_name="SessionStart", source="compact"))
         self.assertEqual(self.run_hook(d, nonsense=1), "")
 
-    def test_it_removes_the_same_secrets_as_the_engine(self):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("chat_hook", ROOT / "contract/template/.brain/hooks/chat.py")
-        hook = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(hook)
-        for text in ("use sk-ant-abcdefghijklmnop123456 now", "vcp_abcdefghij1234567890", "AIzaSyA1234567890abcdefghijklmnopqrstuv", "wk_live_ABC123def456",
-                     "postgres://me:pa55word@host/db", "a1b2c3d4" * 6, "the password is hunter2222", 'my api key: "zz-top-1234"', "ghp_abcdefghijklmnop1234"):
-            self.assertIn("[secret removed]", hook.clean(text), text)
-            self.assertIn("[secret removed]", c.strip_secrets(text), text)
-        for text in ("Build a site for my-company-website please", "the secret to good design is patience", "sort the tokens by name"):
-            self.assertEqual(hook.clean(text), text)
-            self.assertEqual(c.strip_secrets(text), text)
-        moment = "2026-07-04T16:05:00Z"
-        self.assertEqual(hook.miami(said.parse_time(moment)), "12:05 pm")
+    def say(self, d, prompt, **more):
+        self.run_hook(d, hook_event_name="UserPromptSubmit", prompt=prompt, **more)
+
+    def on_the_server(self, branch, want, seconds=20):
+        """The push runs on its own: wait until the server has it."""
+        import time
+        for _ in range(seconds * 20):
+            if sh(self.origin, "git", "rev-parse", "-q", "--verify", f"refs/heads/{branch}", ok=False) == want:
+                return True
+            time.sleep(0.05)
+        return False
+
+    def test_his_words_leave_a_clean_and_pushed_branch(self):
+        d = self.child(self.opened())
+        start = sh(d, "git", "rev-parse", "HEAD")
+        self.say(d, "How is it going, is the part nearly done?")
+        self.assertEqual(sh(d, "git", "status", "--porcelain"), "")
+        self.assertEqual(sh(d, "git", "diff", "--name-only", start, "HEAD"), said.REQUESTS)
+        self.assertEqual(sh(d, "git", "log", "-1", "--format=%s"), "chore(brain): his message [skip ci]")   # pushed alone
+        self.assertTrue(self.on_the_server("claude/garden-menu", sh(d, "git", "rev-parse", "HEAD")))
+        self.say(d, "Read this: " + "word " * 3000 + "END-OF-HIS-WORDS", attachments=[{"type": "image"}])
+        self.say(d, "Read this: " + "word " * 3000 + "ANOTHER-END")
+        self.assertEqual(sh(d, "git", "status", "--porcelain"), "")
+        whole = [f.read_text() for f in (d / ".brain/requests").iterdir()]
+        self.assertEqual((len(whole), sum("END-OF-HIS-WORDS" in w for w in whole)), (2, 1))
+        self.assertLess(len((d / said.REQUESTS).read_text()), 5000)
+        self.assertEqual(len(said.entries((d / said.REQUESTS).read_text())), 3)
+        self.assertTrue(self.on_the_server("claude/garden-menu", sh(d, "git", "rev-parse", "HEAD")))
+        self.say(d, "Like this one", attachments=[{"type": "image"}, {"type": "image"}])
+        self.assertIn("Like this one\n[+2 pictures or file]\n", (d / said.REQUESTS).read_text())
+        self.on_the_server("claude/garden-menu", sh(d, "git", "rev-parse", "HEAD"))
+
+    def test_the_chats_own_half_made_commit_is_left_as_it_is(self):
+        d = self.child(self.opened())
+        (d / "menu/new.html").write_text("staged\n")
+        sh(d, "git", "add", "menu/new.html")
+        (d / "menu/new.html").write_text("staged, then changed\n")
+        (d / "shared.css").write_text("b{}\n")
+        self.say(d, "Make the handle wider")
+        self.assertEqual(sh(d, "git", "show", "--name-only", "--format=", "HEAD"), said.REQUESTS)
+        self.assertEqual(sh(d, "git", "status", "--porcelain").splitlines(), ["AM menu/new.html", " M shared.css"])
+        self.assertEqual(sh(d, "git", "show", ":menu/new.html"), "staged")
+        self.assertTrue(self.on_the_server("claude/garden-menu", sh(d, "git", "rev-parse", "HEAD")))
+        sh(d, "git", "commit", "-qam", "own work, not pushed yet")
+        self.say(d, "And rounder")
+        self.assertEqual(sh(d, "git", "log", "-1", "--format=%s"), "chore(brain): his message")   # it goes out with work that has to be tested
+        self.assertEqual(sh(d, "git", "status", "--porcelain"), "")
+        self.assertFalse(self.on_the_server("claude/garden-menu", sh(d, "git", "rev-parse", "HEAD"), 1), "its own commits are its own to push")
+
+    def test_his_words_are_not_committed_where_that_would_disturb(self):
+        d = self.child(self.opened())
+        me = "claude/garden-menu"
+        self.push(d, {"shared.css": "mine{}\n"}, "mine")
+        sh(d, "git", "checkout", "-q", "-b", "claude/other", "HEAD~1")
+        self.push(d, {"shared.css": "theirs{}\n"}, "theirs")
+        sh(d, "git", "checkout", "-q", me)
+
+        def held(why):
+            before = sh(d, "git", "rev-parse", "HEAD"), sh(d, "git", "ls-files", "-s")
+            self.say(d, f"Words during {why}")
+            self.assertIn(f"Words during {why}", (d / said.REQUESTS).read_text())
+            self.assertEqual((sh(d, "git", "rev-parse", "HEAD"), sh(d, "git", "ls-files", "-s")), before, why)
+            (d / said.REQUESTS).unlink()
+
+        for why, start, stop in (("merge", ["merge", "claude/other"], ["merge", "--abort"]), ("cherry-pick", ["cherry-pick", "claude/other"], ["cherry-pick", "--abort"]),
+                                 ("rebase", ["rebase", "claude/other"], ["rebase", "--abort"]), ("revert", ["revert", "--no-commit", "HEAD"], ["revert", "--abort"]),
+                                 ("squash", ["merge", "--squash", "claude/behind"], ["reset", "-q", "--hard"])):
+            if why == "squash":
+                sh(d, "git", "checkout", "-q", "-B", "claude/behind", "origin/claude/lead")
+                self.push(d, {"b.txt": "b\n"}, "b")
+                sh(d, "git", "checkout", "-q", "-B", "claude/squash", "HEAD~1")
+            sh(d, "git", *start, ok=False)
+            held(why)
+            sh(d, "git", *stop)
+        sh(d, "git", "checkout", "-q", me)
+        (d / ".git/index.lock").write_text("")  # git is at work
+        self.say(d, "Words during another git command")
+        self.assertTrue((d / ".git/index.lock").exists())
+        (d / ".git/index.lock").unlink()
+        self.assertIn("another git command", (d / said.REQUESTS).read_text())
+        self.assertNotIn("his message", sh(d, "git", "log", "--format=%s"))
+        self.say(d, "And after it")  # the words that waited go along
+        self.assertEqual(sh(d, "git", "status", "--porcelain"), "")
+        self.assertIn("another git command", sh(d, "git", "show", f"HEAD:{said.REQUESTS}"))
+        self.on_the_server(me, sh(d, "git", "rev-parse", "HEAD"))
+        for why, branch in (("main", ["-B", "main", "origin/claude/lead"]), ("no branch", ["--detach", "origin/claude/lead"])):
+            sh(d, "git", "checkout", "-q", *branch)
+            held(why)
+
+    def test_a_project_without_a_server_or_without_git_keeps_his_words(self):
+        d = self.child(self.opened())
+        sh(d, "git", "remote", "remove", "origin")
+        self.say(d, "Words without a server")
+        self.assertIn("Words without a server", sh(d, "git", "show", f"HEAD:{said.REQUESTS}"))
+        import shutil
+        shutil.rmtree(d / ".git")
+        self.say(d, "Words without git")
+        self.assertIn("in the chat on no branch)\n\nWords without git", (d / said.REQUESTS).read_text())
 
 
 if __name__ == "__main__":

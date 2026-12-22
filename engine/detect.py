@@ -406,11 +406,12 @@ def _chat_start(sid: str) -> float | None:
     return None
 
 
-def boot_fallbacks(request: str | None, root: Path | None = None, sid: str | None = None) -> list[str]:
+def boot_fallbacks(request: str | None, root: Path | None = None, sid: str | None = None, cut: bool = False) -> list[str]:
     """What boot does itself because two-repository chats load no repository
     hooks: saves every message he has sent (this chat's, and those of a chat
     in the same folder that was cut before it ran any command), pushes them,
-    and marks a new project's session open. Never raises."""
+    and marks a new project's session open. ``cut``: boot has ended the push
+    of the message hook, so the snapshot is made here. Never raises."""
     from . import hookstate
     root = Path(root or c.BRAIN_ROOT)
     sid = sid or c.session_id()
@@ -429,6 +430,7 @@ def boot_fallbacks(request: str | None, root: Path | None = None, sid: str | Non
                 n = said.add(p, [(c.now_iso(), request)])
             if n:
                 done.append(p)
+            if n or cut:
                 br.snapshot(p, sid)
         if done:
             out.append("his messages saved: " + ", ".join(f"{p.name}/{said.REQUESTS}" for p in done))
@@ -460,11 +462,12 @@ def kit_lines(name: str | None, project: str | None) -> list[str]:
 
 def cmd_boot(args) -> int:
     proj, take = getattr(args, "project", None), getattr(args, "take", None)
+    cut = st_mod.stop_push()  # it must not photograph a folder that is half restored
     # Restore first: the messages boot saves below are a new file that would
     # block merging an earlier chat's branch that holds the same file.
     restored = restore_all(named=args.name, project=proj, take=take) if getattr(args, "restore", False) or take else None
     fallbacks = kit_lines(args.name, proj) if restored is not None else []
-    fallbacks += boot_fallbacks(args.request)  # before the lines, so "he wrote" below shows what it saved
+    fallbacks += boot_fallbacks(args.request, cut=cut)  # before the lines, so "he wrote" below shows what it saved
     for l in boot_lines(args.request, named=args.name, project=proj, restored=restored):
         print(l)
     for l in fallbacks:

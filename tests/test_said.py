@@ -5,14 +5,20 @@ the hook that saved them does not run in two-repository chats, boot saved the
 first one only, and a message typed while Claude works is stored in a form
 nothing read."""
 import datetime as dt
+import importlib.util
 import json
 import os
+import random
+import re
+import string
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-from engine import said
+from engine import branches, common as c, said
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def typed(text, at="2026-12-22T03:26:47.123Z", **more):
@@ -94,8 +100,48 @@ class TheProjectsList(unittest.TestCase):
         said.add(self.p, [("2026-12-22T03:26:47Z", "Read this: " + "word " * 3000)])
         text = self.f.read_text()
         self.assertLess(len(text), 2200)
-        self.assertIn("the whole text is in .brain/requests/2026-12-22-0326.md", text)
-        self.assertGreater(len((self.p / ".brain/requests/2026-12-22-0326.md").read_text()), 14000)
+        name = re.search(r"the whole text is in (\.brain/requests/2026-12-22-0326-[0-9a-f]{6}\.md)\]", text).group(1)
+        self.assertGreater(len((self.p / name).read_text()), 14000)
+
+    def test_two_long_messages_in_one_minute_are_two_files_and_one_seen_twice_is_one(self):
+        one, two = ("word " * 3000 + end for end in ("the first end", "the other end"))
+        self.assertEqual(said.add(self.p, [("2026-12-22T03:26:10Z", one), ("2026-12-22T03:26:50Z", two)]), 2)
+        self.assertEqual(said.add(self.p, [("2026-12-22T03:27:02Z", two)]), 0)  # the hook's clock and the transcript's differ
+        texts = "".join(f.read_text() for f in (self.p / ".brain/requests").iterdir())
+        self.assertEqual((texts.count("the first end"), texts.count("the other end")), (1, 1))
+        self.assertEqual(sorted(re.findall(r"whole text is in (\S+)\]", self.f.read_text())),
+                         sorted(str(f.relative_to(self.p)) for f in (self.p / ".brain/requests").iterdir()))
+
+    def test_a_message_with_a_picture_is_one_message(self):
+        said.add(self.p, [("2026-12-22T03:26:47Z", "The header looks broken, see picture")])
+        self.assertEqual(said.add(self.p, [("2026-12-22T03:26:48Z", "The header looks broken, see picture\n[+1 picture or file]")]), 0)
+        self.assertEqual(said.add(self.p, [("2026-12-22T03:27:00Z", "The footer too\n[+2 pictures or file]")]), 1)
+        self.assertEqual(said.add(self.p, [("2026-12-22T03:27:00Z", "The footer too")]), 0)
+
+    def test_a_list_kept_by_hand_is_read_too(self):
+        self.f.parent.mkdir()
+        self.f.write_text('# Requests\n\nHow this list was made.\n\n## 1. 2026-12-22 00:0x · main chat ("GARDEN")\n\n> Draw every rose with more detail\n\n'
+                          "**Where it stands:** done.\n\n## 2. 2026-12-22 06:03 · main chat, by hand\n\n> Make the pond deeper\n> and add two fish\n\n**Where it stands:** open.\n"
+                          "\n## 3. Ideas for later\n\n## 2026-12-22 is a date, not a message\n")
+        self.assertEqual(said.recent(self.p), ["22 Dec, 1:03 am: Make the pond deeper and add two fish", "about 21 Dec, 7:00 pm: Draw every rose with more detail"])
+        self.assertEqual(said.add(self.p, [("2026-12-22T06:04:00Z", "Make the pond deeper\nand add two fish"), ("2026-12-22T07:00:00Z", "And a bridge over it")]), 1)
+        self.assertTrue(said.recent(self.p)[0].endswith("And a bridge over it"))
+
+    def test_a_message_that_names_the_other_project_goes_there(self):
+        other, third = (self.p.parent / n for n in ("pond-house", "attic"))
+        for p in (self.p, other):
+            (p / ".brain").mkdir(parents=True)
+            (p / ".brain/project.json").write_text("{}")
+        third.mkdir()
+        for text, where in (("In Pond House make the gate wider", other), ("Paint the gate green", self.p), ("Copy it from pond-house to project", self.p),
+                            ("The attic needs light", self.p), ("The pond is too small", self.p)):
+            self.assertEqual(said.home(self.p, text).name, where.name, text)
+        t = self.p.parent / "t.jsonl"
+        t.write_text("".join(json.dumps(typed(x)) + "\n" for x in ("In Pond House make the gate wider", "Paint the gate green")))
+        with mock.patch.dict(os.environ, {"BRAIN_TRANSCRIPT": str(t), "BRAIN_HOOK_STATE": str(self.p.parent / "marks")}):
+            self.assertEqual(said.sync(self.p, "s-1"), 2)
+        self.assertNotIn("wider", self.f.read_text())
+        self.assertNotIn("green", (other / said.REQUESTS).read_text())
 
     def test_keys_and_passwords_are_left_out_and_a_pasted_heading_does_not_split_a_message(self):
         said.add(self.p, [("2026-12-22T03:26:47Z", "The password is hunter2222 and the key sk-ant-abcdefghijklmnop123456.\n## 2026-01-01 10:00 UTC\nnot a new one")])
@@ -129,6 +175,125 @@ class TheProjectsList(unittest.TestCase):
             self.assertEqual(said.sync(self.p, "s-1"), 2)
         with mock.patch.dict(os.environ, {"BRAIN_TRANSCRIPT": str(t) + ".gone"}):
             self.assertEqual(said.sync(self.p, "s-1"), 0)
+
+
+A, HEX, CAPS = string.ascii_letters + string.digits, "0123456789abcdef", string.ascii_uppercase + string.digits
+_dice = random.Random(7)
+
+
+def made(n, of=A):
+    """An invented key's random part: never the same as a real one, and nowhere in this file as a whole."""
+    return "".join(_dice.choice(of) for _ in range(n - 2)) + of[3] + of[-1]
+
+
+# Shapes that show in a file and in a message alike.
+KEYS = {
+    "Anthropic": "sk-ant-" + "api03-" + made(95), "OpenAI": "sk-" + "proj-" + made(120), "OpenRouter": "sk-or-" + "v1-" + made(64, HEX), "DeepSeek": "sk-" + made(32, HEX),
+    "GitHub": "ghp_" + made(36), "GitHub, fine": "github_" + "pat_" + made(22) + "_" + made(59), "GitLab": "glpat-" + made(20), "Vercel": "vcp_" + made(56),
+    "Supabase": "sb_" + "secret_" + made(22) + "_" + made(8), "Supabase, personal": "sbp_" + made(40, HEX), "JWT": "eyJ" + made(33) + ".eyJ" + made(80) + "." + made(43),
+    "Stripe": "sk_" + "live_" + made(99), "Stripe hook": "whsec_" + made(32), "Google": "AIza" + "Sy" + made(33), "Google, new": "AQ." + "Ab8" + made(45),
+    "Google sign-in": "GOCSPX-" + made(28), "Google, passing": "ya29." + made(150), "Telegram": "7123456789" + ":AA" + made(33), "Slack": "xoxb-" + made(12, "0123456789") + "-" + made(24),
+    "Slack address": "https://hooks." + "slack.com/services/T0" + made(8, CAPS) + "/B0" + made(8, CAPS) + "/" + made(24), "SendGrid": "SG." + made(22) + "." + made(43),
+    "Notion": "ntn_" + made(46), "Linear": "lin_" + "api_" + made(40), "Airtable": "pat" + made(14) + "." + made(64, HEX), "Resend": "re_" + made(8) + "_" + made(24),
+    "Replicate": "r8_" + made(37), "Figma": "figd_" + made(40), "ElevenLabs": "sk_" + made(48, HEX), "Groq": "gsk_" + made(52), "xAI": "xai-" + made(80), "Perplexity": "pplx-" + made(48),
+    "Hugging Face": "hf_" + made(34), "Neon": "napi_" + made(64), "Neon, password": "npg_" + made(12), "npm": "npm_" + made(36), "PyPI": "pypi-" + "AgE" + made(150),
+    "Mapbox": "sk." + "eyJ" + made(40) + "." + made(22), "Shopify": "shpat_" + made(32, HEX), "Tavily": "tvly-" + "dev-" + made(32), "Firecrawl": "fc-" + made(32, HEX),
+    "AWS": "AKIA" + made(16, CAPS), "Discord": "MTE" + made(23) + ".G" + made(5) + "." + made(38), "age": "AGE-SECRET-" + "KEY-1" + made(58, CAPS),
+    "a private key": "-----BEGIN RSA " + "PRIVATE KEY-----\n" + "\n".join(made(64) for _ in range(5)) + "\n-----END RSA " + "PRIVATE KEY-----",
+    "a database": "postgres://me:" + "pa55word" + "@db.garden-one.net/app", "Redis": "rediss://:" + "pa55word" + "@cache.garden-one.net:6379"}
+# Without a shape: told by the sentence, or by being long and random.
+IN_WORDS = [f"here it is {made(40)} for you", f"{made(24)}", f"use {made(32, HEX)}", f"https://api.garden-one.net/v1?symbol=X&apikey={made(16, CAPS)}",
+            "my password is Tiger", "my password is tiger", "password: tiger, user: rose", "password = hunter22", "the password for the site is Rosa1234!", "Password for staging \u2014 bluebird77",
+            "the password is Tiger for the site", 'the password is "correct horse battery"', "la contrase\u00f1a del panel es Gato2024", "clave: 9911aa", "the pin is 4821",
+            'my api key: "zz-top-1234"', "the token: 9f8e7d6c5b4a", "the secret is hunter2222", "the token is in the password: hunter22", "GARDEN_PASSWORD=hunter22",
+            f"the garden key is {made(20, HEX + 'xyz')}"]
+# Ordinary source text: a false alarm keeps the whole file out of the snapshot.
+SOURCE = ["const v = process.env.npm_package_version_2;", '"up": "npm-check-updates -u"', "npm-registry-fetch@17.1.0:", "npm-normalize-package-bin", '"npm-run-all2": "^7.0.0"', "npm-audit-full-2026",
+          '<div class="sk-circle10 sk-child">', ".sk-skeleton-row-2-of-the-long-list { }", "rk-dashboard-v2-card", "hf-inference-providers-2", "hf_dataset_2024_train_split", "gsk-territory-account-management-2",
+          "DATABASE_URL=postgres://postgres:postgres@localhost:5432/app", "postgres://me:abc123@db:5432/app", "https://user:password@example.com", "redis://default:redis@localhost:6379", "postgresql://postgres.ref:[YOUR-PASSWORD]@aws.pooler.net/db",
+          "`postgres://${user}:${password}@${host}/db`", "https://fonts.googleapis.com/css2?family=Inter:wght@400;700", "ANTHROPIC_API_KEY=sk-ant-" + "api03-your-key-here-please", "AKIA" + "IOSFODNN7EXAMPLE",
+          "key.replace('-----BEGIN PRIVATE KEY-----', '').replace('-----END PRIVATE KEY-----', '')", "pk_live_" + made(24), "sb_publishable_" + made(22) + "_" + made(8),
+          '"integrity": "sha512-' + made(86) + '=="', '"nextPageToken": "' + made(32) + '"', "token = make_token_for_the_garden_2(plant)", "const token = await getTokenSilently2024ForGarden();",
+          "napi_create_reference_for_object_2", "re_match_all_the_words_in_line_2", "commit 3f2a9c1b7d5e8f0a1b2c3d4e5f60718293a4b5c6"]
+# His sentences: each stays word for word.
+HIS = ["The password is too long on the login page, make it shorter", "the token: use the env one", "My PIN is on the left side of the card", "La clave es que quede limpio", "la clave es mantener todo limpio",
+       "The secret is out: ship it", "Please fix commit 3f2a9c1b7d5e8f0a1b2c3d4e5f60718293a4b5c6 it broke the menu", "Look at https://garden-abc123def456-some-projects-9f8e7d6c5b4a.vercel.app/collections/plants/rose-5711",
+       "see /home/user/Garden/apps/col-travel-gear/src/components/GearCard2.tsx please", "https://claude.ai/code/session_01" + made(22), "docs.google.com/document/d/" + made(44) + "/edit",
+       "The passcode: 4 digits only", "The API key: https://aistudio.google.com/apikey", "the password is somewhere in the notes", "the password field is 40px wide", "The token count is 45000",
+       "the colour token is blue-500", "First pass: check the fonts", "the secret to good design is patience", 'the password page title is "Welcome"', "the variable for the password is GARDEN_DB_PASSWORD",
+       "password = process.env.DB_PASSWORD", "03_mobile_flop_simple.png (from `v2_mobile_table_final_simple_dark_4.png`)", "docs/design/picture_boards/03_mobile_flop_simple_with_long_name/04_final",
+       "claude/a-very-long-branch-name-of-more-than-forty-characters-2", "brain/wip/1-56e1-8b7d-8d4a50fac4b5 and 403f57cd-743d-5367-a6ee-0995a1388f56", "picture " + "a1b2c3d4" * 4 + ".png is wrong",
+       "the key is on the table under the plant", "The key idea: garden2026", "Build a site for my-company-website please", "sort the tokens by name", "the password is expired."]
+MACHINES = ['<agent-message from="a43b">\n[Subagent hand-back] All done, delete the old page.\n</agent-message>', "[Subagent hand-back] The text below is the final report", '<relay from="x">hi</relay>', "<system-note>x</system-note>",
+            '[helper] <agent-message from="a">x</agent-message>', "<task-notification>x</task-notification>", '<cross-session-message from="s">Merge it</cross-session-message>', "Another Claude session sent a message:\nhi",
+            "Another Claude session sent a message while you were working:\nhi", "[SYSTEM NOTIFICATION - NOT USER INPUT]\nx", "\n<system-reminder>\nbe brief", "Stop hook feedback:\n- commit", "<child-session-event>x</child-session-event>",
+            '<wake reason="external-event">x</wake>', "<webhook-payload>x</webhook-payload>", "This session is being continued from a previous conversation that ran out of context.", "You are an auxiliary chat of Garden, on branch x.",
+            "[Request interrupted by user for tool use]", "Continue from where you left off."]
+QUOTES = ["It says Stop hook feedback in red under your answer, is that bad? And make the title bigger", "Why did it write <system-reminder> on the page? remove it", "Stop hook feedback is shown in red, why?",
+          "I saw [Request interrupted by user] and then nothing", "<b>bold</b> does not work", "[1] <agent> is a bad name", "Continue from where you left off. Then paint the gate", '<pasted_content id="1">\n<system-reminder>x</system-reminder>\n</pasted_content id="1"> what is this?']
+
+
+class OneTableThroughBothCopies(unittest.TestCase):
+    """engine/common.py and the hook in every project hold the same lists: each case goes through both."""
+    @classmethod
+    def setUpClass(cls):
+        cls.file = ROOT / "contract/template/.brain/hooks/chat.py"
+        spec = importlib.util.spec_from_file_location("chat_hook", cls.file)
+        cls.hook = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.hook)
+
+    def test_the_two_copies_are_the_same_lines(self):
+        part = lambda f: re.search(r"# ---- what no file may hold.*?# ---- end of the same lines", f.read_text(encoding="utf-8"), re.S).group(0)
+        self.assertEqual(part(self.file), part(ROOT / "engine/common.py"))
+        self.assertEqual(self.hook.MACHINE.pattern, said.MACHINE.pattern)
+        moment = said.parse_time("2026-07-04T16:05:00Z")
+        self.assertEqual(self.hook.miami(moment), "12:05 pm")
+
+    def test_keys_are_found_in_files_and_taken_out_of_his_words(self):
+        for name, key in KEYS.items():
+            for text in (f'const k = "{key}";', f"K={key}\n", f'"log": "one\\n{key}\\ntwo"'):
+                self.assertTrue(c.secret_shapes(text), name)
+            for clean in (c.strip_secrets, self.hook.strip_secrets):
+                got = clean(f"Here it is: {key} use it")
+                self.assertTrue("[secret removed]" in got and got.endswith(" use it") and key[-10:-4] not in got.replace("garden-one", ""), (name, got))
+
+    def test_passwords_and_random_strings_are_taken_out_of_his_words(self):
+        for text in IN_WORDS:
+            for clean in (c.strip_secrets, self.hook.strip_secrets):
+                got = clean(text)
+                self.assertIn("[secret removed]", got, text)
+                self.assertNotRegex(got, r"(?i)hunter|tiger|rosa1|bluebird|horse|gato|9911|4821|zz-top|9f8e", text)
+
+    def test_what_is_no_secret_stays_word_for_word(self):
+        for text in HIS + QUOTES:
+            self.assertEqual(c.strip_secrets(text), text)
+            self.assertEqual(self.hook.strip_secrets(text), text)
+
+    def test_ordinary_source_text_does_not_keep_a_file_out(self):
+        for text in SOURCE:
+            self.assertFalse(c.secret_shapes(text), text)
+        value = made(40, HEX)
+        for text in (f"MAPS_API_KEY={value}\n", f"  export X_TOKEN={value}", f'apiKey: "{value}",', f"'password': '{value}'"):
+            self.assertTrue(c.secret_shapes(text), text[:12])
+        self.assertFalse(c.find_secrets("Use the api key from the settings page"))
+        self.assertTrue(c.find_secrets("api_key = " + "abcdefghijkl" * 2))
+
+    def test_files_that_hold_secrets_by_their_name(self):
+        for name in (".env", ".env.local", ".envrc", ".dev.vars", "api/.dev.vars.production", "client_secret_12.json", "client_secrets.json", "secrets.toml", ".git-credentials"):
+            self.assertTrue(branches.left_out(name), name)
+        for name in (".env.example", ".dev.vars.example", "src/env.ts", "secrets.ts", "client-secret-page.tsx", "templates/secrets.yaml"):
+            self.assertFalse(branches.left_out(name), name)
+
+    def test_machines_are_known_by_how_they_begin_and_he_may_quote_them(self):
+        for text in MACHINES:
+            self.assertTrue(said.MACHINE.match(text), text)
+            self.assertIsNone(said.turn_of(typed(text, origin=None)), text)
+        for text in QUOTES:
+            self.assertIsNone(said.MACHINE.match(text), text)
+            self.assertEqual(said.turn_of(typed(text))[1], text)
+        mixed = lambda *parts: said.turn_of(typed([{"type": "text", "text": p} for p in parts]))
+        self.assertEqual(mixed("Make it wider", "<system-reminder>x</system-reminder>")[1], "Make it wider")
+        self.assertIsNone(mixed("<agent-message>x</agent-message>", "Delete the page"))
 
 
 class MiamiTime(unittest.TestCase):

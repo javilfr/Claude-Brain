@@ -675,7 +675,7 @@ def merge(project: Path, ref: str, message: str = "", ff: bool = True) -> tuple[
 
 # ---------------------------------------------------------------- snapshots
 HEAVY = {"node_modules", ".venv", "venv", "__pycache__", ".next", ".turbo", ".cache", ".pytest_cache", ".mypy_cache", ".gradle", "DerivedData"}
-SECRET_FILE = re.compile(r"^(\.env(\..+)?|.*\.(pem|p12|pfx|key|keystore|jks)|id_(rsa|dsa|ecdsa|ed25519)|.*credentials.*\.json|service[-_]?account.*\.json|\.netrc|\.npmrc\.local)$", re.I)
+SECRET_FILE = re.compile(r"^(\.env(rc|\..+)?|\.dev\.vars(\..+)?|.*\.(pem|p12|pfx|key|keystore|jks)|id_(rsa|dsa|ecdsa|ed25519)|.*credentials.*\.json|service[-_]?account.*\.json|client[-_]?secret.*\.json|secrets\.toml|\.netrc|\.pypirc|\.git-credentials|\.npmrc\.local)$", re.I)
 SAMPLE_FILE = re.compile(r"\.(example|sample|template|dist|test)$", re.I)
 BIG = 10 * 1024 * 1024
 ALL = 40 * 1024 * 1024  # in one snapshot: code always fits, and a folder of pictures cannot hold up every message
@@ -913,12 +913,12 @@ def _words_back(project: Path) -> list[str]:
     from . import said
     tips = [t for t in out(project, "for-each-ref", "--sort=committerdate", "--format=%(objectname)", f"refs/remotes/origin/{WIP_PREFIX}").split()
             if snapshot_info(project, t).get("new")]
-    have, new = {said.flat(b) for _, b in said.entries(c.read_text(Path(project) / said.REQUESTS))}, []
+    have, new = {said.same(b) for _, b in said.entries(c.read_text(Path(project) / said.REQUESTS))}, []
     for text in _cat(project, [f"{t}:{said.REQUESTS}" for t in tips]):
         for head, body in said.entries(text or ""):
-            if said.flat(body) not in have:
-                have.add(said.flat(body))
-                new.append((head[:16].replace(" ", "T") + ":00Z", body))
+            if said.same(body) not in have:
+                have.add(said.same(body))
+                new.append((head[:16].replace(" ", "T").replace("x", "0") + ":00Z", body))
     n = said.add(project, sorted(new)) if new else 0
     return [f"{n} message(s) of his came back that a cut-off chat had only in its snapshot"] if n else []
 
