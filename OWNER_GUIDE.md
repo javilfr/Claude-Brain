@@ -12,7 +12,7 @@ The brain is a repository you attach to a Claude Code chat next to your project.
 
 - You talk to the **main chat**. It plans, decides, judges how things look, merges and releases. It opens the **auxiliary chats** it needs, each with its own part, on Opus 5.6 high, and brings their work together.
 - You can open any auxiliary chat and type there. It does what you say, and your words arrive in the main chat too.
-- When the main chat gets full it compacts and reads its place again from the project's files. You need not do anything, and there is no reason to start a new one unless you want to.
+- When the main chat gets full it compacts and reads its place again from the project's files. It also takes in what is new in the brain, then and each time you type **Continue**. You need not do anything, and there is no reason to start a new one unless you want to.
 - If a chat waits for "Approve or deny", the main chat tells you which one and what to tap. This should become rare: auxiliary chats no longer do the things that caused it.
 - If you do start a second main chat, tell the first one, or type **Hand over** in it. Only one may merge.
 - **Projects**, a test feature of Claude Code, look similar: one conversation that starts threads. Good for a stream of small separate tasks; attach the brain and your project to it. For large work keep a main chat: the conversation of a Project cannot be set to effort max, and nobody there judges how the parts fit together.
@@ -28,7 +28,7 @@ The brain is a repository you attach to a Claude Code chat next to your project.
 | **Quick:** a question | A direct answer. |
 | **Go deep:** a question | A researched answer with sources, kept as a memo. |
 | **From now on** … | It becomes a standing rule that every later chat has. The page with these rules is public, so say how you want the work done, not why. To end one: "forget the rule about …". |
-| **Status** | Where things stand, what waits for you, what it cost. |
+| **Status**, or **Where are we?** | Where things stand, what waits for you, what it cost. You get it from the records within minutes; long checks come after it. |
 | **Hand over** | Everything saved, and one line to paste in a new chat. |
 | **Go back** | The project returns to what was online before this version, or to the day or version you name. Say it again and it goes further back. Nothing is erased. |
 | **What did you learn?** | What the brain learned lately, in plain words. |
