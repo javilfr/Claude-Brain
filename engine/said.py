@@ -185,7 +185,7 @@ def home(project: Path, text: str) -> Path:
     """Where a message belongs when several managed projects lie side by side:
     the one it names by its folder's name, when it names exactly one."""
     project = Path(project)
-    flatten = lambda s: f" {' '.join(re.findall(r'[^\W_]+', s.lower()))} "
+    flatten = lambda s: " " + " ".join(re.findall(r"[^\W_]+", s.lower())) + " "
     named = [p for p in c.folders_in(project.resolve().parent) if flatten(p.name).strip() and flatten(p.name) in flatten(text) and c.is_managed(p)]
     return named[0] if len(named) == 1 and named[0] != project.resolve() and c.is_managed(project) else project
 

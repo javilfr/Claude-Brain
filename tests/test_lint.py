@@ -124,5 +124,34 @@ class LintTests(unittest.TestCase):
         self.assertIn("trigger phrase for demo appeared 1 time(s)", lines)
 
 
+class OldestPython(unittest.TestCase):
+    """ENGINE_SPEC promises Python 3.10. Two f-strings that only 3.12 reads left 3.11 without `boot`, and `ast.parse(feature_version=…)` sees none."""
+
+    @staticmethod
+    def newer(source):
+        import io
+        import re
+        import tokenize
+        bad, inside = [], []
+        for t in tokenize.generate_tokens(io.StringIO(source).readline):
+            around = inside[:-1] if t.type in (tokenize.FSTRING_MIDDLE, tokenize.FSTRING_END) else inside
+            if around and ("\\" in t.string or any(q in t.string for q in around) or (t.type in (tokenize.NL, tokenize.COMMENT) and len(around[-1]) == 1)):
+                bad.append(t.start[0])
+            if t.type == tokenize.FSTRING_START:
+                inside.append(re.sub(r"^[a-zA-Z]+", "", t.string))
+            elif t.type == tokenize.FSTRING_END:
+                inside.pop()
+        return sorted(set(bad))
+
+    @unittest.skipIf(sys.version_info < (3, 12), "an older Python refuses such a file by itself")
+    def test_no_file_needs_a_newer_python_than_promised(self):
+        for bad in ("f\"{x[\"a\"]}\"", "f'{\"\\n\".join(x)}'", "f\"{f'{x[\"a\"]}'}\"", "f'{\nx}'"):
+            self.assertEqual(self.newer(bad + "\n"), [bad.count("\n") and 1 or 1], bad)
+        self.assertEqual(self.newer("f\"{x['a']}\\n\" + f'{len(\"b\")}' + f\"\"\"{\nx['c']}\"\"\"\n"), [])
+        files = [ROOT / "bin/brain", *(p for d in ("engine", ".claude/hooks", "contract/template", "evals", "tests") for p in (ROOT / d).rglob("*.py"))]
+        self.assertGreater(len(files), 60)
+        self.assertEqual({str(p.relative_to(ROOT)): lines for p in files if (lines := self.newer(p.read_text(encoding="utf-8")))}, {})
+
+
 if __name__ == "__main__":
     unittest.main()

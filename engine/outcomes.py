@@ -451,7 +451,7 @@ def cmd_import_log(args) -> int:
           f"{len(r['skipped'])} session(s) already had outcomes")
     for rec in r["records"][:8]:
         print(f"  {rec['session'][:12]} {rec['task_class']} {rec.get('model')}/{rec.get('effort', '?')}: "
-              f"{'passed' if rec['passed'] else 'red'}{'' if rec['first_pass'] else f' after {rec['rework']} red run(s)'}")
+              f"{'passed' if rec['passed'] else 'red'}{'' if rec['first_pass'] else ' after ' + str(rec['rework']) + ' red run(s)'}")
     return 0
 
 

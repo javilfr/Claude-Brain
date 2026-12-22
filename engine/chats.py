@@ -432,6 +432,12 @@ _PARTS = tuple(h.lower() for h in (*re.findall(r"^## (.+)$", BRIEF, re.M), "Work
                                    "Learned earlier", "Answer of"))  # the headings of a brief and of a report
 
 
+def _part(heading: str) -> bool:
+    """A heading of the brief or the report itself, not one that only begins with the same word ("Left menu", "Works offline")."""
+    h = heading.strip().rstrip(":").lower()
+    return h in _PARTS or h.startswith("answer of")
+
+
 def section(text: str, *names: str) -> str:
     """Everything under the heading that starts with the first of ``names``
     that has one, its own sub-headings included. A line with # inside a code
@@ -443,7 +449,7 @@ def section(text: str, *names: str) -> str:
     for n in names:
         same = [m for m in heads if m.group(2).strip().lower().startswith(n.lower())]
         for m in sorted(same, key=lambda m: m.group(1) == "#"):
-            ends = (h.start() for h in heads if h.start() > m.start() and (len(h.group(1)) <= len(m.group(1)) or h.group(2).strip().lower().startswith(_PARTS)))
+            ends = (h.start() for h in heads if h.start() > m.start() and (len(h.group(1)) <= len(m.group(1)) or _part(h.group(2))))
             return text[m.end():next(ends, None)].strip()
     return ""
 

@@ -230,6 +230,19 @@ def compare(project: Path, base: str, ref: str, exact: bool = True) -> Diff:
     return Diff("work" if work(files) else "records", work(files), n, sorted(conflicts))
 
 
+def taken_in(project: Path, base: str, ref: str) -> bool:
+    """True when every work file of ``ref`` stood in ``base`` exactly like that
+    at some time since the two parted: it was squashed in by hand and main
+    changed the same file again. A merge calls that a conflict, although
+    nothing is missing."""
+    files, start = compare(project, base, ref).files, out(project, "merge-base", base, ref)
+    if not files or not start:
+        return False
+    raw = _names(out(project, "log", "--raw", "-z", "--no-abbrev", "--no-renames", "--format=", f"{start}..{base}", "--", *files))
+    was, there = {(row.split()[3], path) for row, path in zip(raw[::2], raw[1::2])}, _blobs(project, ref)
+    return all((there.get(f, "0" * 40), f) in was for f in files)
+
+
 # ---------------------------------------------------------------- lines of work
 @dataclass
 class Line:
@@ -318,11 +331,11 @@ def snapshot_info(project: Path, sha: str) -> dict:
     parents, when, body = (raw.split("\0", 2) + ["", ""])[:3]
     if not body.startswith(MARK):
         return {}
-    t = dict(re.findall(r"^Brain-(Head|Branch|Folder|State): (.*)$", body, re.M))
+    t = dict(re.findall(r"^Brain-(Head|Branch|Folder|State|Merging): (.*)$", body, re.M))
     ps = parents.split()
     return {"sha": sha, "when": int(when or 0), "previous": ps[0] if len(ps) == 2 else "",
             "head": t.get("Head", ps[-1] if ps else ""), "branch": t.get("Branch", ""), "folder": t.get("Folder", ""),
-            "state": t.get("State", ""), "new": "Head" in t, "left": re.findall(r"^Brain-Left-Out: (.*)$", body, re.M)}
+            "state": t.get("State", ""), "merging": t.get("Merging", ""), "new": "Head" in t, "left": re.findall(r"^Brain-Left-Out: (.*)$", body, re.M)}
 
 
 def snapshot_changes(project: Path, info: dict) -> list[str]:
@@ -498,19 +511,28 @@ def lead_line(project: Path, sid: str | None = None) -> Line | None:
     open_names, saved = not_in(project, head), _saved_on(project)
     children = registered(project, head, *[b["sha"] for b, s in zip(branches, states) if b["name"] in (s["branch"], *saved)][:5])
     tips = {b["name"]: b["sha"] for b in branches}
+    mains = [(b, s) for b, s in zip(branches, states) if s["updated"] and b["name"] in open_names - set(children)]
+    noted = [(_unix(s["updated"]), b) for b, s in mains if s["branch"] == b["name"] and _unix(s["updated"]) >= _unix(here["updated"])]
+    newest = max(noted, key=lambda x: x[0])[1] if noted else None  # the open branch with the newest note of its own
+
+    def went_on(b: dict) -> bool:
+        """Its chat has the brain, wrote no note yet, and took the newest line over, or tried to and named it."""
+        return b["name"] in saved and (newest is None or compare(project, b["sha"], newest["sha"], exact=False).kind != "work" or
+                                       f'"{newest["name"]}"' in out(project, "show", f"{b['sha']}:{UNMERGED}"))
 
     def life(b: dict, s: dict) -> int:
-        """When its main chat last showed itself, by a note or a save. A branch that carries the state file of another
-        one is a line of its own only when a chat with the brain went on from there and was cut off before its first
-        note. Cut from anywhere else it is a smaller task beside the main chat, however late it was saved."""
-        copy = s["branch"] in tips and s["branch"] != b["name"]
-        if copy and not (b["name"] in saved and contains(project, b["sha"], tips[s["branch"]])):
-            return 0
-        return max(_unix(s["updated"]), saved.get(b["name"], 0))
+        """When its main chat last showed itself, by a note or a save. A branch without a note of its own carries the
+        one of the branch it was cut from, or one from before notes named their branch. Its save counts only when its
+        chat went on from the newest line and was cut off before its first note. Cut from anywhere else it is a smaller
+        task beside the main chat, however late it was saved."""
+        if s["branch"] == b["name"] or went_on(b):
+            return max(_unix(s["updated"]), saved.get(b["name"], 0))
+        return 0 if s["branch"] in tips else _unix(s["updated"])
 
     best: Line | None = None
-    dated = [(b, s, life(b, s)) for b, s in zip(branches, states) if s["updated"] and b["name"] in open_names - set(children)]
-    dated = [x for x in dated if x[2] and x[2] >= _unix(here["updated"])]
+    dated = [(b, s, when) for b, s in mains if (when := life(b, s)) and when >= _unix(here["updated"])]
+    # A line that another one went on from is over, also when he asks its old chat something and that chat saves his message.
+    dated = [x for x in dated if x[2] == _unix(x[1]["updated"]) or not any(o["sha"] != x[0]["sha"] and contains(project, o["sha"], x[0]["sha"]) for o, *_ in dated)]
     if dated:
         top = max(x[2] for x in dated)
         tied = [(b, s) for b, s, when in dated if when == top]
@@ -893,6 +915,7 @@ def snapshot(project: Path, sid: str | None = None) -> str:
             return note
         body = (f"{MARK} [skip ci] ({c.now_iso()})\n\nBrain-Head: {head}\nBrain-Branch: {current_branch(project)}\n"
                 f"Brain-Folder: {project.resolve().name}\nBrain-State: {'clean' if clean else 'unsaved'}\n"
+                + (f"Brain-Merging: {merging}\n" if (merging := sha_of(project, "MERGE_HEAD")) else "")
                 + "".join(f"Brain-Left-Out: {m}\n" for m in missed[:40]))
         for attempt in (1, 2):
             parents = [y for p in dict.fromkeys(x for x in (last, head) if x) for y in ("-p", p)]
@@ -1037,7 +1060,7 @@ def restore(project: Path, sid: str | None = None, take: str | None = None, fetc
 
 
 def release_branch(project: Path) -> str:
-    return (c.load_manifest(project).get("release") or {}).get("branch") or "main"
+    return (c.load_manifest(project).get("release") or {}).get("branch") or main_branch(project)
 
 
 def behind(project: Path) -> tuple[str, int]:
@@ -1125,12 +1148,14 @@ def _restore_line(project: Path, sid: str | None, take: str | None, fetched: boo
         _keep_books(project)
         n = out(project, "rev-list", "--count", f"HEAD..{line.sha}") if head else out(project, "rev-list", "--count", line.sha)
         ok, why = merge(project, line.ref)
+        if not ok and head and taken_in(project, head, line.sha):
+            return said
         if not ok:
             there = position_of(project, line.sha)
             if line.name and head:
                 _remember_unmerged(project, line.name, why)
             return said + [f"NOT restored: {title} ({n} commits, {age(line.when)} ago): {why}. Merge it by hand before anything else: `git merge {line.ref}`"
-                           + (f". Until then the files here are older; {there}" if there else "")]
+                           + (f". Until then its changes are missing here; {there}" if there else "")]
         said.append(f"restored: {title}, {n} commit(s), last saved {age(line.when)} ago"
                     + (" (they were on no branch, only in a snapshot)" if line.unpushed else "")
                     + (f"; {why}" if "joined" in why else ""))
@@ -1141,6 +1166,9 @@ def _restore_line(project: Path, sid: str | None, take: str | None, fetched: boo
         done, left = apply_unsaved(project, info)
         if done:
             said.append(f"restored unsaved changes, not committed yet: {_list(done)}")
+        if done and info["merging"] and not contains(project, sha_of(project, "HEAD"), info["merging"]):
+            said.append(f"that chat was cut off in the middle of `git merge {info['merging'][:12]}`: these changes are that merge, half done, and may hold conflict marks "
+                        "(<<<<<<<). Put them away with `git stash -u`, merge again, and take from the stash what it had settled")
         if left:
             said.append(f"older unsaved versions of {_list(left)} were left alone (the files changed since): `git diff HEAD {line.snapshot[:12]} -- <file>`")
         lost = [m for m in info["left"] if not (project / m.rsplit(" (", 1)[0]).exists()]

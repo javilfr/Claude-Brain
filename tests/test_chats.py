@@ -546,6 +546,17 @@ shared.css needs `.sheet { z-index: 5 }`.
         self.assertNotIn("menu/index.html", sh(self.origin, "git", "ls-tree", "-r", "--name-only", "claude/lead"), "red, and on the server")
         self.assertEqual(self.brain("answer", "boats", "--text", "red")[0], 0)
 
+    def test_a_decision_under_a_heading_that_begins_like_a_part_of_the_report_is_kept(self):
+        d = self.child(self.opened())
+        report = ("state: done\nAll of it.\n\n## Decisions\n\n### The bars\n\n- Bars start at zero, because lengths are compared\n\n### Left menu\n\n"
+                  "- The menu stays closed on the phone, because it hides the map\n\n### Works offline\n\n- The map is stored, because the trail has no signal\n\n"
+                  "### Lessons\n\n- When a map is stored, limit it to the trail, because the phone fills up\n")
+        self.push(d, {"menu/index.html": "<nav>", ".brain/chats/menu.report.md": report})
+        code, out = self.brain("merge")
+        self.assertEqual((code, "3 decision(s) added" in out), (0, True), out)
+        text = (self.p / ".brain/DECISIONS.md").read_text()
+        self.assertEqual([w in text for w in ("Bars start at zero", "stays closed on the phone", "the trail has no signal", "limit it to the trail")], [True, True, True, False])
+
     def test_the_way_back_after_a_forced_merge_is_the_same_command(self):
         d = self.child(self.opened(check="exit 3"))
         self.push(d, {"menu/index.html": "", ".brain/chats/menu.report.md": "state: working\nHalf of it.\n"})

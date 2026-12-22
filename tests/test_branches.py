@@ -142,6 +142,8 @@ class TheRightBranch(Layout):
         self.save(one, "s-one")
         two = self.clone("two", "claude/two")
         self.assertIn("restored: claude/one", b.restore(two)[0])
+        self.put(one, {".brain/PROGRESS.md": "- closed\n"}, "chore(brain): closed")  # the chat before ends minutes after this one began
+        self.push(one)
         self.put(two, {"b.js": "first half\n"}, "first half")
         self.push(two)
         self.assertEqual(self.save(two, "s-two"), "everything is committed and pushed")
@@ -193,6 +195,49 @@ class TheRightBranch(Layout):
         new = self.clone("new", "claude/new")
         self.assertIn("restored: claude/lead", b.restore(new)[0])
         self.assertIn("claude/fix", b.open_lines(new)[0], "what it lacks is named")
+
+    def test_nor_does_it_because_of_the_note_that_main_carries(self):
+        # Main holds the note of the chat before, whose branch is released, or one from before notes named their branch (all four projects).
+        for branch in ("claude/old", None):
+            with self.subTest(branch=branch):
+                self.tearDown()
+                self.setUp()
+                old = self.clone("old", "claude/old")
+                self.put(old, {"app.js": "v2\n"}, "part one")
+                self.state(old, "part one", self.now(), branch=branch)
+                self.push(old)
+                self.sh(old, "push", "-q", "origin", "HEAD:main")
+                lead, fix = self.clone("lead", "claude/lead"), self.clone("fix", "claude/fix")
+                self.put(lead, {"big.js": "half\n"}, "the big thing")
+                self.state(lead, "the big thing", self.now(), branch="claude/lead")
+                self.push(lead)
+                self.save(lead, "s-lead")
+                self.put(fix, {"typo.js": "x\n"}, "a typo")
+                self.push(fix)
+                self.save(fix, "s-fix")
+                new = self.clone("new", "claude/new")
+                self.assertIn("restored: claude/lead", b.restore(new)[0])
+                self.assertTrue((new / "big.js").exists())
+                self.assertIn("claude/fix", b.open_lines(new)[0])
+
+    def test_a_question_to_the_chat_before_does_not_bring_its_branch_back(self):
+        old = self.clone("old", "claude/old")
+        self.put(old, {"app.js": "v2\n"}, "part one")
+        self.state(old, "part one", self.now(), branch="claude/old")
+        self.push(old)
+        lead = self.clone("lead", "claude/lead")
+        self.assertIn("restored: claude/old", b.restore(lead)[0])
+        self.put(lead, {"big.js": "half\n"}, "the big thing")
+        self.state(lead, "the big thing", self.now(), branch="claude/lead")
+        self.push(lead)
+        self.save(lead, "s-lead")
+        self.tick(60)
+        (old / ".brain/REQUESTS.md").write_text("# Requests\n\n## 2026-12-22 01:00 UTC\n\nWhat did you do about the menu?\n")
+        self.save(old, "s-old")
+        new = self.clone("new", "claude/new")
+        self.assertIn("restored: claude/lead", b.restore(new)[0])
+        self.assertTrue((new / "big.js").exists())
+        self.assertIn("about the menu", (new / ".brain/REQUESTS.md").read_text())
 
     def test_an_auxiliary_chat_with_the_brain_is_no_main_chat(self):
         lead = self.clone("lead", "claude/lead")
@@ -332,7 +377,64 @@ class MergedByContent(Layout):
         self.assertIn("nothing is missing", b.table(new)[-1])
 
 
+    def test_a_branch_squashed_by_hand_is_not_missing_when_main_changed_its_file_again(self):
+        one = self.clone("one", "claude/one")
+        self.put(one, {"app.js": "v2\n", "new.js": "x\n"}, "part one")
+        self.state(one, "part one", self.now(), branch="claude/one")
+        self.push(one)
+        seed = self.base / "seed" / "app"
+        self.sh(seed, "fetch", "-q")
+        self.sh(seed, "merge", "-q", "--squash", "origin/claude/one")
+        self.tick()
+        self.sh(seed, "commit", "-q", "-m", "Squash PR 1")
+        self.put(seed, {"app.js": "v3\n"}, "the night's data")
+        self.push(seed)
+        new = self.clone("new", "claude/new")
+        self.assertEqual(b.restore(new), [])
+        self.assertEqual((new / "app.js").read_text(), "v3\n")
+        self.put(one, {"app.js": "v2, better\n"}, "worked on after the squash")  # this one is missing, and said to be
+        self.state(one, "part two", self.now(), branch="claude/one")
+        self.push(one)
+        later = self.clone("later", "claude/later")
+        self.assertIn("NOT restored: claude/one", b.restore(later)[0])
+
+
 class UnsavedWork(Layout):
+    def test_a_chat_cut_off_in_the_middle_of_a_merge_says_so(self):
+        hall, one = self.clone("hall", "claude/hall"), self.clone("one", "claude/one")
+        self.put(hall, {"app.js": "hall side\n", "hall.js": "x\n"}, "the hall")
+        self.push(hall)
+        self.put(one, {"app.js": "v2\n"}, "part one")
+        self.state(one, "merge the hall", self.now(), branch="claude/one")
+        self.push(one)
+        self.sh(one, "fetch", "-q")
+        self.assertNotEqual(subprocess.run(["git", "merge", "--no-edit", "origin/claude/hall"], cwd=one, capture_output=True).returncode, 0)
+        self.assertIn("unsaved work pushed", self.save(one, "s-one"))
+        said = "\n".join(b.restore(self.clone("two", "claude/two")))
+        half = self.sh(hall, "rev-parse", "HEAD")[:12]
+        self.assertIn(f"that chat was cut off in the middle of `git merge {half}`: these changes are that merge, half done", said)
+        (one / "app.js").write_text("both\n")
+        self.sh(one, "add", "-A")
+        self.sh(one, "commit", "-q", "--no-edit")
+        self.push(one)
+        (one / "next.js").write_text("half\n")
+        self.save(one, "s-one")
+        said = "\n".join(b.restore(self.clone("three", "claude/three")))
+        self.assertIn("restored unsaved changes, not committed yet: next.js", said)
+        self.assertNotIn("in the middle of", said)
+
+    def test_a_chat_that_only_answers_leaves_no_trace_where_the_release_branch_has_another_name(self):
+        self.sh(self.base / "seed" / "app", "push", "-q", "origin", "main:master")
+        self.sh(self.remote, "symbolic-ref", "HEAD", "refs/heads/master")
+        self.sh(self.remote, "branch", "-q", "-D", "main")
+        q = self.clone("q", "claude/q")
+        (q / ".brain/project.json").unlink()
+        self.sh(q, "rm", "-q", "--cached", ".brain/project.json")
+        self.sh(q, "commit", "-q", "-m", "no manifest")
+        self.sh(q, "push", "-q", "origin", "HEAD:master")
+        self.assertEqual(self.save(q, "s-q"), "")
+        self.assertEqual(self.sh(self.remote, "for-each-ref", "--format=%(refname:lstrip=2)"), "master")
+
     def test_unsaved_changes_come_back_uncommitted_on_the_newest_commit(self):
         one = self.clone("one", "claude/one")
         self.put(one, {"app.js": "v2\n"}, "feature")
@@ -592,7 +694,7 @@ class Merging(Layout):
         said = b.restore(n, take="claude/a")
         self.assertIn("NOT restored: claude/a", said[0])
         self.assertIn("conflicts in app.js", said[0])
-        self.assertIn("the files here are older; where that work stands (2026-12-20T10:00): item: start", said[0])
+        self.assertIn("its changes are missing here; where that work stands (2026-12-20T10:00): item: start", said[0])
         self.assertEqual((self.sh(n, "diff", "--name-only", head, "HEAD"), self.sh(n, "status", "--porcelain")), (b.UNMERGED, ""))
 
     def test_the_warning_of_a_failed_merge_outlives_the_chat_that_got_it(self):

@@ -194,7 +194,7 @@ def build(run_paths, quality_paths, title, findings=None, labels=None):
                 reqs = (q or {}).get("requirements")
                 missed = [k for k, v in reqs.items() if not v] if isinstance(reqs, dict) else failed_reqs(r.get("why", ""))
                 out.append(f"<tr><td>{LABEL[a]} #{r.get('trial', 1)}</td><td class='n'>{fmt(score_of(r, q))}</td>"
-                           f"<td class='n'>{f"{r['req_met']}/{r['req_total']}" if r.get('req_total') else fmt(req_pct(r), 0, suf='%')}</td><td>{esc(', '.join(missed) or 'none')}</td>"
+                           f"<td class='n'>{str(r['req_met']) + '/' + str(r['req_total']) if r.get('req_total') else fmt(req_pct(r), 0, suf='%')}</td><td>{esc(', '.join(missed) or 'none')}</td>"
                            f"<td class='n'>{fmt(minutes(r), 1)}</td><td class='n'>{r.get('turns', '–')}</td>"
                            f"<td class='n'>{td.get('in', 0):,} / {td.get('out', 0):,} / {td.get('cache_read', 0):,} / {td.get('cache_write', 0):,}</td>"
                            f"<td class='n'>{fmt(r.get('cost_usd'), 2, pre='$')}</td></tr>")
