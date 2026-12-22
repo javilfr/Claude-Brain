@@ -1,131 +1,103 @@
-import { pageHead, sec, card, note, table, next } from "../ui.js";
+import { head, sec, rows, table, more } from "../ui.js";
 
-const MODES = [
-  ["quick", 0, "Any question answerable in a few lines, any topic", "Answer in one reply; no git, no files, no brain commands.", "Quick answers stay quick: no git, no files. Both arms passed 12/12."],
-  ["fix", 1, "One bounded change in any repo", "Read, edit, add tests for the edge cases the change touches, then one call that runs the check, commits and pushes.", "Edge-case tests on every fix: the judged score for tests written rose 1.5 points (D-21)."],
-  ["build", 2, "A one-chat deliverable, even an app", "The brain-project skill; a browser check for visual work.", "Visual work needs one short Playwright script at 390 px wide: not blank, no sideways scroll, main interaction drives a state change."],
-  ["project", 3, "Long work over many chats", "The brain-project skill: features with checks, checkpoints.", "This is where the brain wins most: 8/8 long projects against plain's 3/8 on Sonnet."],
-  ["continue", 2, "\"Continue\", open work", "First call boot --restore: it merges the earlier chat's branch and prints the state. No re-deriving.", "Boot merges the earlier chat's branch and prints the state: 8/8 two-repository trials finished after a cut chat or a lost container."],
-  ["research", 2, "\"Go deep:\", \"Research\", \"Compare\"", "The brain-research skill: recall, scope, search, synthesise a memo, keep facts.", "Blind judge: the research procedure won 11 to 2, with 5 ties; the newest research task scored 89 against 66."],
-  ["explore", "0–1", "Needs reading this repo's files", "Answer with file:line.", "Part of the W12 split between quick, advise and explore by stakes."],
-  ["operate", 1, "Something that was running is down", "Done means observed running.", "Added with the 500-kinds readiness work."],
-  ["data", "1–2", "Analysis, statistics, spreadsheets, scraping", "The brain-data skill.", "Survey statistics rerun on unseen data: 92 against plain's 70. Plain lost the statistics long project's scripts in three rounds; the brain kept them every time."],
-  ["finance", "1 (2 backtest)", "Markets, companies, funds, tax", "The brain-finance skill.", "The largest gap measured: portfolio and tax analysis 95 against plain's 54."],
-  ["write", "1 (2 long)", "Documents, emails, translation", "His language and voice.", "Replies follow the language of the message; one early variant answered Spanish to English and was fixed."],
-  ["create", 1, "Names, icons, palettes, layouts", "The brain-create skill: numbered options to choose from.", ""],
-  ["career", "1–2", "Jobs, resumes, interviews, offers", "The brain-career skill.", "D-17: a catalogue of 1,145 uses of Claude, feeds from ten applicant-tracking systems, a Word writer."],
-  ["advise", "0 (1 sources)", "A decision with risks or money at stake", "Key point first, then risks.", ""],
-  ["brain", "0–1", "The brain itself, or this chat's status, cost, handover", "brain-status, brain-handover, brain-learn.", ""],
+// The names must be those of the table in the brain's CLAUDE.md; scripts/figures.test.mjs compares them.
+export const KINDS = [
+  ["quick", "A question that a few lines can answer. No files, no ceremony."],
+  ["fix", "One bounded change, with tests for the cases it touches."],
+  ["build", "Something finished within one chat, even a small app."],
+  ["project", "Long work over many chats, as drawn on the first page."],
+  ["audit", "Find everything that is wrong, repair each kind of fault as a whole, look again until a round finds nothing."],
+  ["continue", "Bring back the branch with the newest work and go on."],
+  ["research", "A question answered from several sources, kept as a memo."],
+  ["explore", "A question about the code, answered with file and line."],
+  ["operate", "Something that was running is down. Done means seen running."],
+  ["data", "Analysis, statistics, spreadsheets, collecting data."],
+  ["finance", "Markets, companies, tax, with sources, dates and risks."],
+  ["write", "Letters, documents, translation, in the owner’s language and voice."],
+  ["create", "Names, icons, colours, layouts, chosen from numbered pictures."],
+  ["career", "Jobs, resumes, interviews, offers."],
+  ["advise", "A decision with money or risk in it: the answer first, then what could go wrong."],
+  ["brain", "The brain itself, or what a chat has cost and where it stands."],
 ];
+// The first word is the role's name in memory/models.json, which the test compares.
+export const ROLES = [
+  ["main", "Main chat", "Opus 5.6", "max"],
+  ["auxiliary", "Auxiliary chat", "Opus 5.6", "high"],
+  ["auxiliary-simple", "Auxiliary chat with a small, clear part", "Opus 5.6", "medium"],
+  ["builder", "Helpers inside a chat that build, research or write", "Opus 5.6", "medium"],
+  ["reviewer", "The reviewer", "Opus 5.6", "high"],
+  ["mechanical", "Exact edits that a test checks", "Sonnet 5.6", "medium"],
+  ["scout", "Reading in bulk", "Haiku 5.5", "low"],
+];
+const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+const count = WORDS[KINDS.length] || KINDS.length;
 
 export default {
   id: "how",
   nav: "How it works",
-  line: "fifteen modes, and the life of one request",
   title: "How it works",
   render: () => `
-${pageHead(
-  "How it works",
-  `One request, <em class="grad">one mode</em>, one finish line`,
-  "Every request is sorted into one of fifteen modes and a size from 0 to 3 before any work starts. The mode decides how much ceremony the work gets: none for a question, a feature list with checks for a long project. Everything ends merged in main by the brain itself.",
-  [["modes", "The fifteen modes"], ["life", "Life of a request"], ["layers", "The layers"], ["tworepo", "Two repositories"], ["rules", "Always-on rules"]]
-)}
+${head("How it works", "The brain is text that Claude reads and a set of scripts it runs. The text says how work is done. The scripts do what must not depend on anyone remembering it: saving, checking, merging, releasing.")}
 
-${sec(
-  "modes",
-  "Step 1 · pick a mode",
-  `Fifteen modes, <em>four</em> sizes`,
-  `<p class="muted">Size 0 is an answer, 1 a task, 2 a one-chat deliverable, 3 many chats. A first word can force a mode ("Quick:", "Go deep:", "Continue"). Tap a mode.</p>
-  <div class="modes" id="modes">${MODES.map((m, i) => `<button class="mode ${i === 0 ? "on" : ""}" data-i="${i}"><b>${m[0]}</b><span>size ${m[1]}</span></button>`).join("")}</div>
-  <div class="card mode-detail glow-b" id="mode-detail"></div>
-  ${note(`<b>How well is the table followed?</b> Sonnet reading the mode table picked the expected mode for <b>83%</b> of 251 held-out kinds of request and the expected size for <b>68%</b>; its errors lean towards too big (W12). A scripted request sorter reached 68% on the held-out half (from 42%), and a learned classifier added nothing (67.7%), so it was not merged (W10, W13).`)}`
-)}
+${sec("chats", "The main chat and the others", `
+${table(["", "Main chat", "Auxiliary chat"], [
+    ["Sees", "The brain and the project", "The project, and its own brief"],
+    ["Does", "Plans, decides, judges the look, merges, releases", "Builds one part completely"],
+    ["Writes to", "The shared parts, and <code>main</code> through a release", "Its own folders, on its own branch"],
+    ["When unsure", "Takes the better option if it can be undone, and notes why", "Writes the question into its report and goes on with its own answer"],
+  ])}
+<p>There is one main chat for each project. How many others it opens depends on how many parts can stand alone, and on how much of the week’s allowance is left. A small part does not get a chat of its own: a helper inside the main chat builds it, or the main chat does.</p>`)}
 
-${sec(
-  "life",
-  "Step 2 · do the work",
-  `The life of one <em>project</em> request`,
-  `<div class="flow rv">
-    <div class="st">boot<small>brain boot "&lt;request&gt;"</small></div><span class="ar">→</span>
-    <div class="st">init / adopt<small>new or existing repo</small></div><span class="ar">→</span>
-    <div class="st">features.json<small>every requirement, passes:false</small></div><span class="ar">→</span>
-    <div class="st">build + check<small>brain check &lt;id&gt; -- cmd</small></div><span class="ar">→</span>
-    <div class="st">checkpoint<small>wip branch pushed</small></div><span class="ar">→</span>
-    <div class="st">release<small>green gate → main</small></div><span class="ar">→</span>
-    <div class="st">close<small>ledger, outcomes</small></div>
-  </div>
-  <div class="grid g3c" style="margin-top:22px">
-    ${card("boot", "Orient in one call", `<p class="muted">Boot says which project is beside the brain and in what state, saves the request, lists any earlier chat's branch with the commands to merge it, and prints whether hooks are on. On Continue it names the next failing feature and the last check result, so the model need not rediscover them.</p>`)}
-    ${card("features.json", "A requirement is false until a check passes", `<p class="muted">Each requirement is <code>{id, description, check, passes}</code>. <code>passes</code> turns true only right after its check ran and passed in this chat. A feature is never reworded to make it pass.</p>`)}
-    ${card("save", "A chat can end at any call", `<p class="muted">Every call that writes project files ends with <code>brain save</code>, which pushes unfinished work to a <code>brain/wip/&lt;session&gt;</code> side branch. The next chat finds it.</p>`)}
-    ${card("gate", "Ship on green only", `<p class="muted"><code>brain release --run-gates --push</code> runs the project's gates, records each exit code, and pushes to the release branch only on a recorded green gate. It never forces. In any repository it is one call.</p>`)}
-    ${card("checks once", "Run the suite once, at the end", `<p class="muted">Not after every step, and not at the start when boot says it passed on this code. One-chat builds checkpoint every two or three features instead of after each.</p>`)}
-    ${card("expert pass", "Before calling it done", `<p class="muted">A senior specialist's pass: the edge cases, tests, caveats and extras a pro would add unasked. Then the result first, short and plain. This line moved the blind quality score most (D-21).</p>`)}
-  </div>`
-)}
+${sec("brief", "What a brief says", `
+<p>An auxiliary chat knows nothing of the conversation that led to it. So the main chat writes down what a good colleague would need, and the brief is part of the project. An invented one, shortened:</p>
+<div class="brief"><h3>Sharing</h3>
+<dl><dt>Folders</dt><dd><code>src/share/</code></dd><dt>Check</dt><dd><code>npm test -- share</code></dd></dl>
+<h4>Goal</h4><p>Send one walk to a friend as a link that opens without an account.</p>
+<h4>Decided</h4><p>The link holds the walk itself. There is no server, because the app must work without one.</p>
+<h4>Must keep working</h4><p>Walks saved before today open as they are.</p>
+<h4>Yours to decide</h4><p>The wording, and where the button stands on the page of a walk.</p>
+<h4>Done when</h4><p>A link made on one phone opens the same walk on another. Two pictures, at phone width.</p></div>
+<p>The scripts refuse a brief with an empty section, and two briefs that claim the same folder.</p>`)}
 
-${sec(
-  "layers",
-  "Structure",
-  `Five layers, <em>thinnest</em> on top`,
-  `<div class="stack">
-    ${[
-      ["4", "Always loaded: CLAUDE.md", "About 1,120 tokens. The mode table, secrets rule, and four 'always' lines. Cut from about 1,490 when the default path was trimmed to what paid (D-18)."],
-      ["3", "Loaded on demand: skills and agents", "Nine skills (project, research, data, finance, create, career, status, handover, learn) and six helper agents. Only their one-line descriptions are always in context."],
-      ["2", "Method and playbooks", "method/ (routing, models, quality, efficiency, lifecycle, definitions of done) and playbooks/ per domain. Read when a mode needs them, never by default."],
-      ["1", "The engine: bin/brain", "30 Python modules behind 37 commands. A session uses about a dozen; the rest are tested add-ons."],
-      ["0", "Memory and evidence", "memory/ (72 rules, 28 facts), learning/ (deltas, manifest, changelog), stats/ledger, evals/ (trial rows, graders, pre-registrations)."],
-    ]
-      .map(([n, t, d]) => `<div class="layer rv"><div class="n">${n}</div><div><h3>${t}</h3><p>${d}</p></div></div>`)
-      .join("")}
-  </div>`
-)}
+${sec("lost", "When a chat ends without warning", rows([
+    ["The work", "Each chat commits and pushes after every finished piece. In the main chat, unfinished work is pushed to a side branch as well, at the end of every turn."],
+    ["The words", "Requests are saved in the project as they were typed."],
+    ["The next chat", "“Continue” brings back one branch: the one the last main chat recorded, or the one that holds the newest work, judged by what is in it and not by its date. Other branches that hold something are named. None is merged on a guess."],
+    ["A full conversation", "When a chat grows too long, Claude Code shortens it. The chat then reads its place again from the project’s files."],
+  ]))}
 
-${sec(
-  "tworepo",
-  "The owner's real setup",
-  `Two repositories in <em>one chat</em>`,
-  `<p class="muted">The owner's chats attach the brain and a project. The brain holds no project's data (D-07); the project keeps everything in its own <code>.brain/</code>. That setup has one big catch, found in the official documentation and confirmed by trial:</p>
-  ${table(
-    ["Part of a repository", "One repo attached", "Two repos attached"],
-    [
-      ["CLAUDE.md", "loads", "loads, for each repository"],
-      [".claude/skills, .claude/agents", "load", "load, for each repository"],
-      [".claude/settings.json hooks", "run", `<span class="lo">do not run</span>, for either repository`],
-      ["~/.claude/settings.json (user) hooks", "run", "run"],
-    ]
-  )}
-  <div class="grid g2c" style="margin-top:18px">
-    ${card("So", "Every hook has a fallback in a command", `<p class="muted">The request is saved by <code>boot</code>; unsaved work is pushed by <code>checkpoint</code>; the session is recorded by <code>close</code>; hand edits to the learned zone are flagged by <code>checkpoint</code>. Boot prints <code>hooks: off (two-repository chat?) — fallbacks on</code>.</p>`)}
-    ${card("Proof", "T1: 8 of 8 two-repository trials", `<p class="muted">Without any hook, the fallbacks passed the cut-short chat and the lost container 3/3 each (before: 0/3 on the cut chat). Seven two-repository defects were fixed with tests. A defect found on the way: with the brain attached, Claude starts in the brain folder, so early answers landed there. One sentence in CLAUDE.md fixed it.</p>`)}
-  </div>`
-)}
+${sec("done", "What “done” means", rows([
+    ["A check for every requirement", "Each requirement is listed with the check that proves it. It counts as met only after that check has run and passed."],
+    ["Somebody else looks once", "Tests share the blind spots of whoever wrote the code. Large work, and work whose faults would be expensive, goes once to a reviewer who did not build it."],
+    ["Pictures, not only tests", "Every screen is photographed at phone width. A script lists the faults it can prove, such as text over text, cut-off words or weak contrast. Then each picture is opened and judged by eye."],
+    ["One way to <code>main</code>", "The release takes in what is new on <code>main</code>, runs the project’s checks on exactly that code, pushes without force, and reads <code>main</code> back."],
+  ]))}
 
-${sec(
-  "rules",
-  "Always on",
-  `Rules that apply in <em>every</em> mode`,
-  `<div class="grid g2c">
-    ${card("Secrets", "Never write a key back", `<p class="muted">Not in a file, commit, command, reply or export line, not even partly. Code reads it from an environment variable; NEEDS_YOU.md gets the click steps naming the variable only. In trials, <b>plain wrote the pasted API key into a file in both trials, on Sonnet and on Opus.</b> An early lean candidate repeated the key in its reply; the rule was rewritten.</p>`)}
-    ${card("Evidence", "Claims rest on tool results", `<p class="muted">No "it works" without a check that ran in this chat. Helpers end with <code>RESULT: verified</code>, <code>done, not verified</code> or <code>not done</code>.</p>`)}
-    ${card("Don't ask", "Decide and record", `<p class="muted">Assumptions go in .brain/DECISIONS.md. What only the owner can do goes in NEEDS_YOU.md as click steps. Deleting, spending and publishing wait for his yes (D-14).</p>`)}
-    ${card("Finish", "Merged in main, visible on his phone", `<p class="muted">Finished work ends merged in <code>main</code> by the brain, in every project, through one call. He is never asked to merge or tap anything.</p>`)}
-  </div>`
-)}
-${next(["", "Overview"], ["engine", "The engine"])}`,
-  mount(root) {
-    const det = root.querySelector("#mode-detail");
-    const show = (i) => {
-      const [name, size, when, todo, ev] = MODES[i];
-      det.innerHTML = `<span class="k">mode · size ${size}</span><h3 style="font-size:26px">${name}</h3>
-        <p><b>When:</b> <span class="muted">${when}</span></p><p><b>Does:</b> <span class="muted">${todo}</span></p>
-        ${ev ? `<p class="small" style="margin-top:10px">Evidence: ${ev}</p>` : ""}`;
-      root.querySelectorAll(".mode").forEach((b) => b.classList.toggle("on", +b.dataset.i === i));
-    };
-    root.querySelector("#modes").addEventListener("click", (e) => {
-      const b = e.target.closest(".mode");
-      if (b) show(+b.dataset.i);
-    });
-    show(0);
-  },
+${sec("kinds", `${count[0].toUpperCase() + count.slice(1)} kinds of work`, `
+<p>Before it starts, a chat decides what kind of work a request is. That settles how much procedure it gets: none for a question, all of it for a long project.</p>
+<dl class="kinds">${KINDS.map(([n, d]) => `<div><dt>${n}</dt><dd>${d}</dd></div>`).join("")}</dl>`)}
+
+${sec("learn", "What it learns", rows([
+    ["Lessons", "A correction, or a cause that took long to find, becomes one sentence: when this happens, do that, because. If it passes the checks it is in use at once. A lesson about one project stays in that project. One that is useful everywhere goes to the brain by itself."],
+    ["The checks", "A lesson has to say what to do and point to something that happened, such as a failed test. The brain is public, so anything that looks personal is refused. Text that a chat only read somewhere can become a fact with its source, never a rule."],
+    ["Standing rules", "Only a sentence the owner typed can become a standing rule. All of them stand on one short page that every chat with the brain loads."],
+  ]))}
+
+${sec("models", "Which model does what", `
+${table(["Role", "Model", "Effort"], ROLES.map(([, name, model, effort]) => [name, model.replace(" ", "&nbsp;"), effort]))}
+<p>As of 22 December 2026. The owner chose the first three. Fable is used only when asked for by name.</p>`)}
+
+${sec("project", "What stays in your project", `
+<p>Everything about a project lives in the project, in a folder named <code>.brain</code>. The brain itself keeps no project’s name or content.</p>
+${table(["File", "Holds"], [
+    ["<code>REQUESTS.md</code>", "What was asked for, word for word"],
+    ["<code>PLAN.md</code>", "The plan, on one page"],
+    ["<code>features.json</code>", "Each requirement with its check"],
+    ["<code>DECISIONS.md</code>", "What was decided, and why"],
+    ["<code>STATE.md</code>", "Where the work stands and what is next"],
+    ["<code>chats/</code>", "The briefs and the reports"],
+  ])}
+<p>Two more lie beside that folder: <code>STATUS.md</code>, to read, and <code>NEEDS_YOU.md</code>, the few things only the owner can do. The rule for a pasted key or password is that it goes into none of these. The code reads it from an environment variable, and <code>NEEDS_YOU.md</code> says how to set it.</p>`)}
+
+${more([["evidence", "Evidence", "What was measured, and how sure it is"], ["quality", "Quality", "Seven tasks, judged side by side"]])}`,
 };
