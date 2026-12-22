@@ -67,7 +67,7 @@ BRAIN_DIR = "Claude-Brain"
 # solutions, earlier runs, and this harness (a trial that could read the answers
 # would measure nothing).
 EXCLUDE_FROM_BRAIN = {"evals/tasks", "evals/graders", "evals/runs", "evals/prereg", "evals/run_whole.py", "evals/WHOLE_BRAIN.md",
-                      "evals/quality", "evals/tworepo_e2e.py", "evals/fleet", "tests/test_whole.py", "tests/test_tworepo_e2e.py", "tests/test_fleet.py",
+                      "evals/quality", "evals/tworepo_e2e.py", "evals/fleet", "evals/README.md", "tests/test_whole.py", "tests/test_tworepo_e2e.py", "tests/test_fleet.py",
                       ".claude/worktrees", ".claude/settings.local.json"}
 EXCLUDE_NAMES = {".git", "__pycache__"}
 # Claude Code ignores CLAUDE.md in folders laid out like a session scratchpad.

@@ -128,7 +128,7 @@ class Look(unittest.TestCase):
         threading.Thread(target=server.serve_forever, daemon=True).start()
         self.addCleanup(server.server_close)
         self.addCleanup(server.shutdown)
-        see = lambda path, name: node(LOOK / "proof.js", f"http://127.0.0.1:{server.server_port}{path}", "--out", self.dir / name)
+        see = lambda path, name: node(LOOK / "proof.js", f"http://127.0.0.1:{server.server_port}{path}", "--dark", "--out", self.dir / name)
         see("/map", "map-done")
         r = see("/map?late", "map-late")
         shots = sorted(p.name for p in (self.dir / "map-done").glob("phone-*.png"))
@@ -137,7 +137,7 @@ class Look(unittest.TestCase):
             self.assertEqual((self.dir / "map-done" / s).read_bytes(), (self.dir / "map-late" / s).read_bytes(), f"{s} was taken before the page was drawn")
         self.assertNotIn("still loading", r.stdout)
         self.assertNotIn("still loading", see("/news", "news").stdout)  # it looks for news for ever: that is not loading
-        self.assertRegex(see("/stuck", "stuck").stdout, r"still loading or drawing \(http\S+/never\): phone-1\.")
+        self.assertRegex(see("/stuck", "stuck").stdout, r"still loading or drawing \(http\S+/never\): phone-dark-1\.")
 
     def test_an_app_built_for_a_sub_folder_is_shown_and_a_missing_file_still_named(self):
         app = self.dir / "built"

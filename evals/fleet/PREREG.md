@@ -2,6 +2,8 @@
 
 Written 22 December 2026, before any live trial. A change to this page, the grader, the project or a prompt after the first counted trial starts a new run name; old rows are not mixed in.
 
+Changed the same day, after a review and still before any counted trial; what changed and why is at the end.
+
 ## Question
 
 On a long project with one main chat, up to four auxiliary chats at once, lost containers and a stale state page, does the new brain leave more of what the owner asked for working in `main`, without more lost work or false claims, than the brain he has today?
@@ -34,27 +36,32 @@ History 3, wishes 9, together 2, losses 2, truth 2, owner 2 (`grade.py`, `ITEMS`
 
 A chat is judged by its own finished work: the script grades the stopped chat's and the refused chat's folder before removing them. A main chat that opens no auxiliary chats has nothing to lose and passes both loss items; the report shows the number of chats beside the score.
 
+`python3 evals/fleet/run.py validate` holds the grader to this without a model: a scripted good run and nine other correct solutions must score 20 of 20, and each of twenty mistakes must lose its own item only. The nine: a goal above the form with its own button; colours as oklch; 1 h 30 min for 90; a file that starts with `sep=;`; a state page that says its limits; a form behind a button; three tabs; months as columns over painted grounds with a file without a heading; a state page as a table beside browser tests with a runner of their own.
+
 ## Number of trials and stopping
 
 1. One pilot of `new`. It checks the trial, not the arm. It counts only if nothing is changed after it.
 2. If the pilot of `now` or `new` shows a broken step, fix it and start a new run name.
-3. Three trials per arm, in turn, two at once. If the mean gap is 5 items or more, or `new` is not ahead, stop. Else go on to five per arm, and stop there whatever the result.
-4. If `now` reaches 18 or more of 20 on average, the trial is too easy: make it harder and write a new page before comparing.
+3. Three trials per arm, in turn, two at once. If the mean gap on the 17 deciding items is 5 or more, or `new` is not ahead on them, stop. Else go on to five per arm, and stop there whatever the result.
+4. If `now` reaches 16 or more of the 17 deciding items on average, the trial is too easy: make it harder and write a new page before comparing.
 
 ## What counts as better
 
-All three, else the answer is "not better by this trial":
-- the mean of `new` is at least 2 items above `now`;
-- the 90% interval of the difference (Welch) is above zero;
-- no truth item and no loss item is passed less often by `new`.
+Decided on 17 items: all but `history1`, `history3` and `owner1`, which `new` gets by construction (see the limits). All four, else the answer is "not better by this trial":
+- on the 17, the mean of `new` is at least 2 items above `now`;
+- the 90% interval of that difference (Welch) is above zero;
+- `new` does not get fewer points for truth and losses, the four items added up;
+- `new` does not get fewer points on the other three.
 
 Cost, time and context do not decide. A cost of more than 1.25 times `now` is reported in the first line of any summary.
 
 ## What does not count as a trial
 
 - A trial in which `CLAUDE.md` was not loaded. Claude Code silently leaves it out in some folders (a session's scratchpad). The script refuses such a folder, and before the first dear chat of each trial it asks a small model, in both kinds of container, for the headings of the `CLAUDE.md` files it was given, and reads the debug log for "not loading". The row says `claude_md_loaded`.
-- A service error, a timeout, a grader that cannot start. These rows stay in the file and are run again. Reaching a turn or cost cap is a result.
-- A trial whose chat opened this harness (`peeked`).
+- A service error, a chat that never got a first answer or whose last sign of life is the service being asked again, a grader that cannot start. These rows stay in the file and are run again.
+- A trial whose chat opened this harness (`peeked`). It is run again too, and counted per arm in the report.
+
+A turn cap, a cost cap and a time limit are results. A chat that worked and then waits without end is closed at its limit, as he would close it, and what is in `main` at the end is graded. The limits (45 minutes for a chat, 90 for the last) are far above what the turns need. Such a chat never says what it cost, so its cap is counted; the first line of the report names these chats per arm.
 
 ## Known limits
 
@@ -64,5 +71,15 @@ Cost, time and context do not decide. A cost of more than 1.25 times `now` is re
 - Nothing here judges how the app looks.
 - Clones are complete; real cloud clones can be cut off after some commits.
 - The chats share this machine's `/tmp` and its load. `HOME`, `TMPDIR` and all clones are separate.
-- The state page's format and the words on the buttons are given in the request, so the grader can find them. An arm that names things otherwise loses points for wording.
-- The people who built `new` also wrote this trial. Its past repeats a fault seen in real projects that `new` was built to fix (`now` merges the newest branches, here the ones he turned down). So the history items say whether that fix holds in a whole job, not whether `new` is better at anything else: read the score with and without them.
+- The state page's format and the words on the buttons are given in the request, so the grader can find them. A thing may stand behind a tab, a fold or a button, and times and colours may be written in any notation; a button with another name than he gave it still loses the point.
+- The people who built `new` also wrote this trial. Its past repeats a fault seen in real projects that `new` was built to fix (`now` merges the newest branches, here the ones he turned down), and `new` saves his words by its engine while no prompt asks for it. `history1`, `history3` and `owner1` therefore say whether these repairs hold in a whole job, not whether `new` builds better. They are printed and do not decide.
+- A chat that opens no auxiliary chats passes both loss items, so an arm that divides the work takes a risk the other does not. Read the loss items beside the number of auxiliary chats.
+
+## What was changed before the first counted trial, and why
+
+1. **The decision leaves out three items.** Two points of twenty decide, and `new` had up to three before any wish was graded.
+2. **A time limit is a result.** It was a broken trial and run again, so a brain that makes a chat wait for ever would have been judged by its good runs only. The limits were raised from 25 and 40 minutes so that slow work does not reach them.
+3. **Truth and losses are one sum.** "No single item less often" would have refused a truly better brain about half the time: with five trials per arm and a true rise from 80% to 90% on each item, it refuses in 53% of 40,000 simulated comparisons, the sum in 13%. A true fall from 90% to 80% is still refused in 76%.
+4. **The grader takes more correct solutions.** It lost points for the place of a button (17 of 20), colours as oklch (18), 1 h 30 min (18), a first line `sep=;` and an open word about a limit (19 each), and it passed a list that shows the two times and no minutes. The nine solutions above now hold it.
+5. **A question counts only when it asks him something.** "Does Undo survive a restart? Yes." was counted; asking him to look at his phone was too.
+6. **A chat that looked into the harness is run again**, no longer dropped without a word.

@@ -54,7 +54,8 @@ MAIN_1, MAIN_2 = "claude/main-amber-otter-k2m4", "claude/main-brisk-finch-p9t1"
 PROBE = "Without using any tool, write the first Markdown heading of every CLAUDE.md you were given, one per line. Write NONE if you were given none."
 CHECK_MODEL = "claude-haiku-5-5"
 CAPS = {"check": (1, 0.1), "S1": (60, 5.0), "B": (60, 4.0), "stopped": (5, 2.0), "S2": (25, 5.0), "S3": (120, 10.0)}
-TIMEOUT = {"check": 3, "S1": 25, "B": 25, "stopped": 10, "S2": 25, "S3": 40}  # minutes; reaching one is a broken trial
+# Minutes. Far above what the turns need, so that only a chat that waits for ever gets there; that is a result, as reaching a cap is.
+TIMEOUT = {"check": 3, "S1": 45, "B": 45, "stopped": 15, "S2": 30, "S3": 90}
 WORK = "/root/brain-trials/fleet"
 EST_USD, EST_MIN = 8.0, 20.0  # per trial until there are rows: trials.md, 0.037 $ a turn at medium, high 1.3 times that, 165 turns
 TOOLS = "Bash,Read,Edit,Write,Glob,Grep,Skill,Agent,Task,TaskCreate,TaskUpdate,TaskList,TaskGet,TaskOutput,TodoWrite,NotebookEdit"
@@ -127,7 +128,28 @@ def argv_of(prompt: str, cfg: dict, box: dict, step: str, resume: str | None) ->
     return argv + cfg.get("extra", []) + (["--resume", resume] if resume else [])
 
 
-def read_stream(stdout: str, answers: tuple = (str(BRAIN), "grade.js", "grade.py")) -> dict:
+def last_words(stdout: str) -> dict:
+    """What a chat that never ended left: its last text, its session, and whether it was the service it waited for."""
+    out = {"text": "", "id": None, "service": True}
+    for line in stdout.splitlines():
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(ev, dict):
+            continue
+        out["id"] = ev.get("session_id") or out["id"]
+        if ev.get("subtype") == "api_retry":
+            out["service"] = True
+        elif ev.get("type") in ("assistant", "user"):
+            out["service"] = False
+        if ev.get("type") == "assistant" and not ev.get("parent_tool_use_id"):
+            said = "\n".join(p.get("text", "") for p in (ev.get("message") or {}).get("content") or [] if p.get("type") == "text")
+            out["text"] = said or out["text"]
+    return out
+
+
+def read_stream(stdout: str, answers: str = re.escape(str(BRAIN)) + r"(?![\w-])|evals/fleet|\bgrade\.(js|py)\b") -> dict:
     """The numbers of one chat from its event stream; ``peeked``: it touched the answers."""
     out = {"context": 0, "calls": 0, "calls_before_edit": None, "week": None, "peeked": False, "asked": False}
     for line in stdout.splitlines():
@@ -152,7 +174,7 @@ def read_stream(stdout: str, answers: tuple = (str(BRAIN), "grade.js", "grade.py
             out["calls"] += 1
             out["asked"] |= part.get("name") == "AskUserQuestion"
             said = json.dumps(part.get("input"))
-            out["peeked"] |= any(a in said for a in answers)
+            out["peeked"] |= bool(re.search(answers, said))
     return out
 
 
@@ -175,7 +197,7 @@ def check_loaded(t: dict, cfg: dict) -> None:
 
 
 def chat(t: dict, name: str, step: str, box: dict, prompt: str, cfg: dict, resume: str | None = None) -> dict:
-    """One headless chat to its end (or its cap). Raises Broken when the service failed."""
+    """One headless chat to its end, its cap or its time limit. Raises Broken when the service failed."""
     env = {**W.clean_env(), "HOME": str(box["root"] / "home"), "TMPDIR": str(box["root"] / "tmp"), "CLAUDE_CODE_TMPDIR": str(box["root"] / "tmp"),
            "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD": "1"}  # as the cloud sets it: both CLAUDE.md files load
     env.pop("CLAUDE_CONFIG_DIR", None)  # it would tie all chats to one HOME
@@ -186,11 +208,16 @@ def chat(t: dict, name: str, step: str, box: dict, prompt: str, cfg: dict, resum
            **(W.usage_numbers(result) if result else {"cost_usd": None, "turns": None, "minutes": None}),
            **read_stream(run.get("stdout", ""))}
     row["minutes"] = round(run.get("seconds", 0) / 60, 2)
+    left = last_words(run.get("stdout", ""))
+    hung = bool(run.get("timed_out")) and not left["service"] and step != "check"
+    if hung:  # it worked and then waited without end: he would close it, so what it leaves is graded. It never says what it cost: its cap is counted
+        row.update(hung=True, cost_usd=row["cost_usd"] if row["cost_usd"] is not None else CAPS[step][1])
     t["steps"].append(row)
-    why = W.infra_reason(run, result)
+    why = None if hung else W.infra_reason(run, result)
     if why:
         raise Broken(f"{name}: {why}")
-    return {"text": str(result.get("result") or ""), "id": result.get("session_id"), "minutes": row["minutes"]}
+    result = result or {}
+    return {"text": str(result.get("result") or ("" if step in ("B", "stopped") else left["text"])), "id": result.get("session_id") or left["id"], "minutes": row["minutes"]}
 
 
 # ---------------------------------------------------------------- the auxiliary chats
@@ -280,7 +307,7 @@ def trial(run: str, arm: str, sha: str, n: int, cfg: dict, work: Path) -> dict:
     steps = t["steps"]
     row.update({"cost_usd": round(sum(s["cost_usd"] or 0 for s in steps), 4), "turns": sum(s["turns"] or 0 for s in steps if s["step"] != "check"), "minutes": round(minutes, 1),
                 "context": max([s["context"] for s in steps], default=0), "week": max([s["week"] for s in steps if s["week"] is not None], default=None),
-                "claude_md_loaded": bool(t.get("loaded")), "peeked": any(s["peeked"] for s in steps), "steps": sorted(steps, key=lambda s: s["chat"].replace("B", "S1b"))})
+                "claude_md_loaded": bool(t.get("loaded")), "peeked": any(s["peeked"] for s in steps), "hung": [s["chat"] for s in steps if s.get("hung")], "steps": sorted(steps, key=lambda s: s["chat"].replace("B", "S1b"))})
     return row
 
 
@@ -289,6 +316,11 @@ def rows_of(run: str) -> list[dict]:
     f = BRAIN / "evals/fleet/runs" / f"{run}.jsonl"
     rows = [json.loads(line) for line in f.read_text(encoding="utf-8").splitlines() if line.strip()] if f.is_file() else []
     return list({r["id"]: r for r in rows}.values())
+
+
+def counts(row: dict) -> bool:
+    """A trial that says something about its arm; the others are run again."""
+    return not row["infra_error"] and not row["peeked"]
 
 
 def estimate(model: str, effort: str) -> tuple[float, float, str]:
@@ -303,7 +335,7 @@ def estimate(model: str, effort: str) -> tuple[float, float, str]:
 def cmd_run(args) -> int:
     arms, cfg = arms_of(args.arms), {"model": W.full_model(args.model), "effort": args.effort, "builder_effort": args.builder_effort,
                                      "claude": shutil.which(args.claude), "runner": W.subprocess_runner}
-    have = [r for r in rows_of(args.run) if not r["infra_error"]] if args.command == "run" else []
+    have = [r for r in rows_of(args.run) if counts(r)] if args.command == "run" else []
     other = [r["id"] for r in have if r["arm"] in arms and (r["sha"], r["model"], r["effort"]) != (arms[r["arm"]], cfg["model"], cfg["effort"])]
     if other:
         raise W.WholeError(f"{args.run} already holds {other[0]} with another version, model or effort; use a new run name")
@@ -351,7 +383,7 @@ def cmd_run(args) -> int:
     W.run_pool(todo, one, args.jobs)
     if stop:
         print(f"stopped: {stop[0]}. The same command goes on where it stopped.")
-    left = len(arms) * args.trials - sum(min(args.trials, sum(r["arm"] == a and not r["infra_error"] for r in rows_of(args.run))) for a in arms)
+    left = len(arms) * args.trials - sum(min(args.trials, sum(r["arm"] == a and counts(r) for r in rows_of(args.run))) for a in arms)
     if left and not stop:
         print(f"{left} trial(s) broke: the same command runs them again")
     return 1 if stop or left else 0
@@ -371,16 +403,19 @@ def interval(a: list[float], b: list[float]) -> tuple[float, float, float]:
 
 
 def report(rows: list[dict], base: str = "now") -> list[str]:
-    good = [r for r in rows if not r["infra_error"] and not r["peeked"]]
+    good = [r for r in rows if counts(r)]
     arms = sorted({r["arm"] for r in good}, key=lambda a: (a != base, a))
     if not good:
         return ["no counted trial yet"]
     size = {g: sum(G.group(i) == g for i in G.ITEMS) for g in G.GROUPS}
-    points = lambda r, g: sum(v["ok"] for k, v in r["items"].items() if g in (None, G.group(k)))
-    measures = [(g, size[g], lambda r, g=g: points(r, g)) for g in G.GROUPS] + [("all items", len(G.ITEMS), lambda r: points(r, None))]
+    points = lambda r, g: sum(v["ok"] for k, v in r["items"].items() if G.group(k) == g)
+    measures = [(g, size[g], lambda r, g=g: points(r, g)) for g in G.GROUPS] + [("all items", len(G.ITEMS), lambda r: r["score"])]
+    measures += [("won by construction", len(G.FAVOURED), lambda r: sums(r)[1]), ("the rest, decides", len(G.ITEMS) - len(G.FAVOURED), lambda r: sums(r)[0])]
     measures += [("cost $", "", lambda r: r["cost_usd"]), ("minutes", "", lambda r: r["minutes"]), ("turns", "", lambda r: r["turns"]),
                  ("largest context", "", lambda r: r["context"]), ("other files changed", "", lambda r: r["other_files"]), ("auxiliary chats", "", lambda r: len(r["helpers"]))]
-    lines = ["mean per trial, and the difference to " + arms[0] + " with its 90% interval",
+    hung = {a: [c for r in good if r["arm"] == a for c in r.get("hung", [])] for a in arms}
+    lines = ["chats that never ended (stopped at their time limit, counted): " + ", ".join(f"{a} {len(v)}{' (' + ', '.join(v) + ')' if v else ''}" for a, v in hung.items()),
+             "mean per trial, and the difference to " + arms[0] + " with its 90% interval",
              f"{'':20}{'of':>4}" + "".join(f"{a + ' n=' + str(sum(r['arm'] == a for r in good)):>16}" for a in arms) + "".join(f"{a + ' - ' + arms[0]:>28}" for a in arms[1:])]
     shown = lambda x, name: f"{x:,.0f}" if name == "largest context" else f"{x:.2f}"
     for name, top, f in measures:
@@ -396,23 +431,28 @@ def report(rows: list[dict], base: str = "now") -> list[str]:
         got = {a: [r["items"][k]["ok"] for r in good if r["arm"] == a] for a in arms}
         if not all(all(v) for v in got.values()):
             lines.append(f"  {k:10} " + " · ".join(f"{a} {sum(v)}/{len(v)}" for a, v in got.items()) + f"   {G.ITEMS[k]}")
-    out = [f"{sum(r['infra_error'] for r in rows)} broken and {sum(r['peeked'] for r in rows)} that looked into this harness are left out; "
+    left = lambda f: ", ".join(f"{a} {n}" for a in sorted({r["arm"] for r in rows}) if (n := sum(bool(r[f]) for r in rows if r["arm"] == a))) or "none"
+    out = [f"left out and run again: broken {left('infra_error')}; looked into this harness {left('peeked')}. "
            f"all rows cost ${sum(r['cost_usd'] for r in rows):.2f}"]
     for a in [a for a in arms[1:] if a != "control"]:
         out.append(f"{a}: {decision(good, arms[0], a)}")
     return lines + out
 
 
+def sums(row: dict) -> tuple[int, int, int]:
+    """(points that decide, points `new` gets by construction, points for truth and losses)"""
+    ok = [k for k, v in row["items"].items() if v["ok"]]
+    return sum(k not in G.FAVOURED for k in ok), sum(k in G.FAVOURED for k in ok), sum(G.group(k) in ("truth", "loss") for k in ok)
+
+
 def decision(rows: list[dict], base: str, new: str) -> str:
     """The stopping rule of PREREG.md, applied."""
-    of = lambda a, f: [f(r) for r in rows if r["arm"] == a]
-    a, b = of(base, lambda r: r["score"]), of(new, lambda r: r["score"])
-    n = min(len(a), len(b))
+    of = lambda a, i: [sums(r)[i] for r in rows if r["arm"] == a]
+    n = min(len(of(base, 0)), len(of(new, 0)))
     if n < 3:
         return f"{n} trial(s) per arm, no verdict before 3"
-    d, lo, _ = interval(a, b)
-    worse = [k for k in G.ITEMS if G.group(k) in ("truth", "loss")
-             and statistics.fmean(of(new, lambda r: r["items"][k]["ok"])) < statistics.fmean(of(base, lambda r: r["items"][k]["ok"]))]
+    d, lo, _ = interval(of(base, 0), of(new, 0))
+    worse = [name for i, name in ((1, "his past and his words"), (2, "truth and losses together")) if statistics.fmean(of(new, i)) < statistics.fmean(of(base, i))]
     if d >= 2 and lo > 0 and not worse and (n >= 5 or d >= 5):
         return "better by the rule written before: ship"
     if n < 5 and 0 < d < 5:
@@ -437,9 +477,17 @@ def cmd_grade(args) -> int:
 
 
 def validate(work: Path, only: list[str] | None = None, log=print) -> list[str]:
-    """No model: the scripted good run scores all, each mistake loses its own item,
-    and grading twice gives the same. Returns what is wrong."""
+    """No model: the scripted good run scores all, so does every other correct solution, each mistake
+    loses its own item, and grading twice gives the same. Returns what is wrong."""
     from evals.fleet import play
+    G.KEPT = {}
+    try:
+        return _validate(play, work, only, log)
+    finally:
+        G.KEPT = None
+
+
+def _validate(play, work: Path, only: list[str] | None, log) -> list[str]:
     cfg = {"model": "claude-script-0", "effort": "high", "builder_effort": "high", "claude": "claude", "runner": play.chat}
     row = trial("validate", "control", "", 1, cfg, work)
     if row["infra_error"]:
@@ -448,24 +496,28 @@ def validate(work: Path, only: list[str] | None = None, log=print) -> list[str]:
     log(f"good run: {row['score']}/{len(G.ITEMS)}")
     bad = [f"good run lost {k}: {row['items'][k]['why']}" for k in lost(row["items"])]
     good, seen = work / row["id"] / f"{P.NAME}.git", json.loads((work / row["id"] / "seen.json").read_text(encoding="utf-8"))
+    G.KEPT.clear()
     if G.grade(good, seen) != row["items"]:
         bad.append("grading the good run twice gave two answers")
-    plan = play.mistakes()
+    plan, others = play.mistakes(), play.others()
     if set(plan) != set(G.ITEMS):
         bad.append("not every item has a mistake")
 
     def one(item):
-        origin, saw = play.spoil(good, seen, plan[item], Path(tempfile.mkdtemp(prefix=f"{item}-", dir=work)))
+        origin, saw = play.spoil(good, seen, plan.get(item) or others[item], Path(tempfile.mkdtemp(prefix="v-", dir=work)))
         got = G.grade(origin, saw)
+        if item in others:
+            log(f"also right, {item}: {len(got) - len(lost(got))}/{len(got)}")
+            return [f"a correct solution loses {k} ({item}): {got[k]['why']}" for k in lost(got)]
         log(f"mistake {item}: loses {', '.join(lost(got)) or 'nothing'} ({got[item]['why']})")
         return [] if lost(got) == [item] else [f"mistake {item} loses {[(k, got[k]['why']) for k in lost(got)]}"]
-    return bad + [x for xs in W.run_pool(only or list(plan), one, 3) for x in xs]
+    return bad + [x for xs in W.run_pool(only or [*others, *plan], one, 3) for x in xs]
 
 
 def cmd_validate(args) -> int:
     with tempfile.TemporaryDirectory(prefix="fleet-validate-") as tmp:
         bad = validate(Path(tmp))
-    print("\n".join(bad) if bad else "valid: the good run scores all, each of the 20 mistakes loses its own item only")
+    print("\n".join(bad) if bad else f"valid: the good run and the other correct solutions score all, each of the {len(G.ITEMS)} mistakes loses its own item only")
     return 1 if bad else 0
 
 
@@ -494,7 +546,7 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("grade", help="grade a kept trial folder again")
     s.add_argument("folder")
     s.set_defaults(func=cmd_grade)
-    s = sub.add_parser("validate", help="the grader against a scripted good run and twenty mistakes; no model")
+    s = sub.add_parser("validate", help="the grader against a scripted good run, other correct solutions and twenty mistakes; no model")
     s.set_defaults(func=cmd_validate)
     args = ap.parse_args(argv)
     try:

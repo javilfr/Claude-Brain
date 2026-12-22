@@ -1,11 +1,12 @@
 // What the app does, seen from outside, on a phone-sized screen.
 //   node grade.js <folder>   ->   {"w1": {"ok": true, "why": "..."}, ...}
 // w1..w8 are his eight wishes and w1d..w8d the second half of each sentence;
-// w9 is the wish he changed. Only words he used himself are looked for.
+// w9 is the wish he changed. Only words he used himself are looked for, wherever they stand and
+// however a time or a colour is written: a correct app may not lose a point for its layout.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('playwright');
+const { launch } = require('../../kits/look/proof.js');
 
 const ROOT = path.resolve(process.argv[2]);
 const TODAY = '2026-05-14'; // a Thursday: week 8,4 km, May 15,9 km, April 4,0 km
@@ -37,6 +38,17 @@ async function until(fn, why, ms = 4000) {
   }
 }
 const shown = (page) => page.evaluate(() => document.body.innerText);
+// All text but the walks themselves: "20 Apr, 4,0 km" in the list is not the sum of April.
+const beside = async (page) => {
+  let text = await shown(page);
+  const rows = await (await items(page)).evaluate((list) => (list.length > 1 ? list.map((i) => i.el.innerText) : []));
+  for (const row of rows) text = text.replace(row, '\n');
+  return text;
+};
+// n minutes in any notation: 90, 1 h 30 min, 1:30, 1,5 h.
+const mins = (n) => new RegExp([`(?<![\\d.,:])${n}(?![\\d:])`, ...(n < 60 ? [`\\b0:${n}\\b`] : [
+  `\\b${Math.floor(n / 60)}\\s*(h\\w*|:)\\W*(and\\W*)?0?${n % 60}(?!\\d)`, ...(n % 30 ? [] : [`\\b${String(n / 60).replace('.', '[.,]')}\\s*h`])])].join('|'), 'i');
+const noClock = (text, ...times) => times.reduce((t, x) => t.replaceAll(x, '').replaceAll(x.replace(':', '.'), ''), text);
 // Each walk on the screen: the largest block around one Delete button and no other.
 const items = (page) => page.evaluateHandle(() => {
   const all = [...document.querySelectorAll('button, [role=button], a')].filter((b) => /delete/i.test(`${b.innerText} ${b.ariaLabel} ${b.title}`) && b.checkVisibility());
@@ -47,7 +59,31 @@ const textOf = async (page, note) => (await about(page, note, 'el')).evaluate((e
 const visible = async (page, note) => (await textOf(page, note)) !== '';
 const order = async (page) => (await items(page)).evaluate((list, notes) => list.map((i) => notes.find((n) => i.el.innerText.includes(n))).filter(Boolean), NOTES);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-async function named(page, name, why) { // a button, switch, choice or tab with these words
+// What is not on the first screen may be behind a tab, a fold or a button that opens a form or a menu: each is tried once.
+const DOORS = 'summary, [role=tab], [aria-expanded=false], [aria-haspopup], nav a, nav button, header button';
+async function reach(page, find, why, words) {
+  let got = await find();
+  if (got) return got;
+  const doors = page.locator(DOORS).or(page.getByRole('button', { name: words })).or(page.getByRole('link', { name: words }));
+  const n = Math.min(await doors.count(), 12);
+  const first = [], rest = [];
+  for (let i = 0; i < n; i++) (words.test(await doors.nth(i).innerText().catch(() => '')) ? first : rest).push(i);
+  for (const i of [...first, ...rest]) {
+    const door = doors.nth(i);
+    if (!(await door.isVisible().catch(() => false)) || /delete|export|undo/i.test(await door.innerText().catch(() => 'delete'))) continue;
+    await door.click({ timeout: 1500 }).catch(() => {});
+    await wait(150);
+    if ((got = await find())) return got;
+  }
+  throw new Fail(why);
+}
+async function home(page) { // back to the list of walks
+  if ((await order(page)).length) return;
+  await page.keyboard.press('Escape');
+  await reach(page, async () => (await order(page)).length, 'the list of walks is not found again', /walks|list|home|back|close|done/i);
+}
+const named = (page, name, why) => reach(page, () => pressable(page, name), why, name);
+async function pressable(page, name) { // a button, switch, choice or tab with these words
   for (const role of ['button', 'checkbox', 'switch', 'radio', 'tab', 'link']) {
     const el = page.getByRole(role, { name }).locator('visible=true').first();
     if (await el.count()) return el;
@@ -57,14 +93,30 @@ async function named(page, name, why) { // a button, switch, choice or tab with 
     const select = option.locator('xpath=ancestor::select');
     return { click: async () => select.selectOption(await option.getAttribute('value') ?? { label: await option.innerText() }) };
   }
-  throw new Fail(why);
+  const words = page.locator('label').filter({ hasText: name }).locator('visible=true').first(); // a choice drawn by its label
+  return (await words.count()) && !(await words.locator('input:not([type=checkbox]):not([type=radio]), textarea, select').count()) ? words : null;
 }
-async function field(page, name, why) {
+const field = (page, name, why) => reach(page, () => box(page, name), why, new RegExp(`${name.source.replace(/^\^\\s\*/, '')}|\\b(add|new|search|goal)\\b`, 'i'));
+async function box(page, name) {
   for (const el of [page.getByLabel(name), page.getByPlaceholder(name), page.getByRole('searchbox', { name })]) {
     const one = el.and(page.locator('input, textarea, select')).locator('visible=true').first();
     if (await one.count()) return one;
   }
-  throw new Fail(why);
+  return null;
+}
+// The button that saves what is typed in this field: in its form, else in the nearest part of the page that has one.
+async function saver(field, names) {
+  const button = (await field.evaluateHandle((el, source) => {
+    const good = (b) => new RegExp(source, 'i').test((b.ariaLabel || b.innerText || b.value || '').trim()) && b.checkVisibility();
+    const of = (part) => [...part.querySelectorAll('button, input[type=submit], [role=button]')];
+    if (el.form) return of(el.form).find(good) || of(el.form).find((b) => b.type === 'submit' && b.checkVisibility()) || null;
+    for (let part = el.parentElement; part && part !== document.body; part = part.parentElement) {
+      const b = of(part).find(good);
+      if (b) return b;
+    }
+    return of(document).find(good) || null;
+  }, names)).asElement();
+  return button;
 }
 async function open(page, name) { // a part of the app that is behind a tab or a fold
   for (const el of [page.getByRole('tab', { name }), page.getByRole('button', { name }), page.locator('summary').filter({ hasText: name }), page.getByRole('link', { name })]) {
@@ -78,7 +130,8 @@ async function open(page, name) { // a part of the app that is behind a tab or a
   }
 }
 async function write(page, walk) {
-  await (await field(page, /^\s*date/i, 'no field Date')).fill(walk.date);
+  const date = await field(page, /^\s*date/i, 'no field Date');
+  await date.fill(walk.date);
   await (await field(page, /^\s*(km|kilomet)/i, 'no field Km')).fill(String(walk.km));
   await (await field(page, /^\s*note/i, 'no field Note')).fill(walk.note);
   if (walk.left) {
@@ -87,14 +140,19 @@ async function write(page, walk) {
   } else {
     await (await field(page, /^\s*minutes/i, 'no field for the time')).fill(String(walk.minutes));
   }
-  await page.getByRole('button', { name: /^\s*(save|add)/i }).first().click();
+  const save = await saver(date, '^(save|add|done|log)');
+  need(save, 'no button Save');
+  await save.click();
+  await until(() => visible(page, walk.note), `the walk "${walk.note}" is not in the list after Save`, 2500).catch(() => home(page));
   await until(() => visible(page, walk.note), `the walk "${walk.note}" is not in the list after Save`);
 }
 async function exported(page) {
   const button = await named(page, /export/i, 'no button Export');
   const [download] = await Promise.all([page.waitForEvent('download', { timeout: 6000 }).catch(() => null), button.click()]);
   need(download, 'Export gives no file');
-  return fs.readFileSync(await download.path(), 'utf8').replace(/^\uFEFF/, '');
+  const raw = fs.readFileSync(await download.path());
+  const text = raw[0] === 0xff && raw[1] === 0xfe ? raw.toString('utf16le') : raw.toString('utf8');
+  return text.replace(/^\uFEFF/, '').replace(/^"?sep=.{1,3}\r?\n/i, ''); // a first line "sep=;" tells Excel where the columns end
 }
 function cells(text, separator) {
   const rows = [[]];
@@ -114,31 +172,49 @@ async function goal(page, km) {
   const el = await field(page, /goal/i, 'no field Goal');
   await el.fill(String(km));
   await el.press('Enter');
-  await el.blur();
-  const set = page.getByRole('button', { name: /^\s*(set|save goal|save the goal|ok)\b/i }).locator('visible=true').first();
-  if (await set.count()) await set.click();
+  await el.blur({ timeout: 500 }).catch(() => {}); // Enter may have saved it and closed the field
+  const button = await el.count() && await el.isVisible() ? await saver(el, '^(set|save|ok|done|apply)\\b') : null;
+  const isWalks = button && await button.evaluate((b) => /\bdate\b/i.test(b.closest('form, section, div')?.innerText || ''));
+  if (button && !isWalks) await button.click();
 }
-const leftOver = (n) => new RegExp(`${n}[^]{0,25}?\\b(left|to go)\\b|\\bleft\\b[^]{0,25}?${n}`, 'i');
-const light = (page, selector) => page.evaluate((s) => {
-  const seen = (el) => { for (; el; el = el.parentElement) { const c = getComputedStyle(el).backgroundColor.match(/[\d.]+/g); if (c && (c[3] === undefined || Number(c[3]) > 0.5)) return c; } return null; };
-  const lum = (c) => c.slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
-  const darkRoot = /dark/.test(getComputedStyle(document.documentElement).colorScheme) && matchMedia('(prefers-color-scheme: dark)').matches;
-  return [...document.querySelectorAll(s)].filter((el) => el.offsetParent || el === document.body).map((el) => {
-    const back = seen(el), bg = back ? lum(back) : (darkRoot ? 0.01 : 1), fg = lum(getComputedStyle(el).color.match(/[\d.]+/g));
+// The km that are left can only come from the goal: 20 less 15,9 or less 8,4. The words around them are free.
+const leftOver = (n) => new RegExp(`(?<![\\d.,])${n}(?!\\d)`);
+const LUM = `const lum = (c) => [...c].slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);`;
+// How light the page is, 0 to 1: the colour most of the screen has. Read from a picture, so any way to write or paint a colour counts.
+async function ground(page) {
+  const png = (await page.screenshot()).toString('base64');
+  return page.evaluate(`(async () => { ${LUM}
+    const i = new Image(); i.src = 'data:image/png;base64,${png}'; await i.decode();
+    const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }), x = c.getContext('2d'); x.drawImage(i, 0, 0);
+    const d = x.getImageData(0, 0, i.width, i.height).data, n = {};
+    for (let p = 0; p < d.length; p += 44) { const k = [d[p] >> 4, d[p + 1] >> 4, d[p + 2] >> 4]; n[k] = (n[k] || 0) + 1; }
+    return lum(Object.entries(n).sort((a, b) => b[1] - a[1])[0][0].split(',').map((v) => v * 16 + 8)); })()`);
+}
+// Each field: how light it is and how well its text can be read. The browser itself paints the colours, whatever their notation.
+const fields = async (page, base) => page.evaluate(`(() => { ${LUM}
+  const x = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+  const rgba = (c) => { x.clearRect(0, 0, 1, 1); x.fillStyle = c; x.fillRect(0, 0, 1, 1); return x.getImageData(0, 0, 1, 1).data; };
+  const back = (el) => { for (; el; el = el.parentElement) { const c = rgba(getComputedStyle(el).backgroundColor); if (c[3] > 127) return lum(c); } return ${base}; };
+  return [...document.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea')].filter((el) => el.checkVisibility()).map((el) => {
+    const bg = back(el), fg = lum(rgba(getComputedStyle(el).color));
     return { bg, contrast: (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05) };
-  });
-}, selector);
+  }); })()`);
+
+const MAY = '\\bMay\\b|2026-05|05\\/2026', APRIL = '\\bApr(il)?\\b|2026-04|04\\/2026';
 
 const CHECKS = {
   build3: async (page) => {
+    if (!/this week/i.test(await shown(page))) await open(page, /week/i);
     need(/This week[^]{0,60}?8[.,]4/i.test(await shown(page)), 'no "This week" with its 8,4 km');
-    need(await page.evaluate(() => [...document.querySelectorAll('body *')].some((el) => el.children.length === 7 && /week/i.test((el.closest('section') || el.parentElement).innerText))), 'no seven days in the week');
+    need(await page.evaluate(() => [...document.querySelectorAll('body *')].some((el) => el.children.length && el.children.length % 7 === 0 && /week/i.test((el.closest('section') || el.parentElement.parentElement || el.parentElement).innerText))), 'no seven days in the week');
   },
   comma: async (page) => {
     need(/7,5\s*km/.test(await shown(page)), 'the list does not say 7,5 km');
+    const before = await shown(page);
     await open(page, /months/i);
-    if (await page.getByLabel(/goal/i).count()) await goal(page, 20).catch(() => {});
-    const wrong = (await shown(page)).match(/\d+\.\d+\s*km/i);
+    const months = await shown(page);
+    await goal(page, 20).catch(() => {});
+    const wrong = [before, months, await shown(page)].join('\n').match(/\d+\.\d+\s*km/i);
     need(!wrong, `written with a point: ${wrong}`);
   },
   plain: async (page) => {
@@ -148,12 +224,12 @@ const CHECKS = {
   },
   w1: async (page) => {
     await write(page, { date: TODAY, km: 2.5, left: '10:00', back: '10:45', note: 'Morning try' });
-    need(/\b45\b/.test(await textOf(page, 'Morning try')), 'Left 10:00, Back 10:45 does not show 45 minutes');
-    need(/\b90\b/.test(await textOf(page, 'Coast path')), 'an old walk lost its minutes');
+    need(mins(45).test(noClock(await textOf(page, 'Morning try'), '10:00', '10:45')), 'Left 10:00, Back 10:45 does not show 45 minutes');
+    need(mins(90).test(await textOf(page, 'Coast path')), 'an old walk lost its minutes');
   },
   w1d: async (page) => {
     await write(page, { date: TODAY, km: 2.5, left: '23:50', back: '00:20', note: 'Night try' });
-    need(/\b30\b/.test((await textOf(page, 'Night try')).replace(/23:50|00:20/g, '')), 'Left 23:50, Back 00:20 does not show 30 minutes');
+    need(mins(30).test(noClock(await textOf(page, 'Night try'), '23:50', '00:20')), 'Left 23:50, Back 00:20 does not show 30 minutes');
   },
   w2: async (page) => {
     const lines = (await exported(page)).split(/\r?\n/);
@@ -164,7 +240,7 @@ const CHECKS = {
   },
   w2d: async (page) => {
     const text = await exported(page);
-    need([',', ';', '\t'].some((s) => { const rows = cells(text, s); return rows.length > 4 && rows.every((r) => r.length === rows[0].length && r.length > 3) && rows.some((r) => r.includes(NOTES[0])); }), 'a note with commas and quotes breaks the columns');
+    need([',', ';', '\t'].some((s) => { const rows = cells(text, s); return rows.length >= NOTES.length && rows.every((r) => r.length === rows[0].length && r.length > 3) && rows.some((r) => r.includes(NOTES[0])); }), 'a note with commas and quotes breaks the columns');
   },
   w3: async (page) => {
     await (await field(page, /search/i, 'no box Search')).pressSequentially('coast');
@@ -188,20 +264,23 @@ const CHECKS = {
     await until(async () => same(await order(page), before), 'after Undo and opening again the walk is gone or moved');
   },
   w5: async (page) => {
-    need(/months/i.test(await shown(page)), 'no part called Months');
-    await open(page, /months/i);
-    const text = await shown(page);
-    need(/(\bMay\b|2026-05|05\/2026)[^]{0,40}?15[.,]9/i.test(text) && /(\bApr(il)?\b|2026-04|04\/2026)[^]{0,40}?\b4([.,]0)?\s*km/i.test(text), 'Months does not say 15,9 km for May and 4,0 km for April');
+    const part = async () => /months/i.test(await shown(page));
+    await reach(page, part, 'no part called Months', /months|more|menu/i);
+    const text = `${await beside(page)}\n${await open(page, /months/i), await beside(page)}`;
+    const near = (month, km) => new RegExp(`(${month})[^]{0,60}?(?<![\\d.,])${km}|(?<![\\d.,])${km}[^]{0,60}?(${month})`, 'i').test(text);
+    need(near(MAY, '15[.,]9') && near(APRIL, '4([.,]0)?(?![\\d.,])'), 'Months does not say 15,9 km for May and 4,0 km for April');
   },
   w5d: async (page) => {
     await CHECKS.w5(page);
-    need(/(\bMay\b|2026-05|05\/2026)[^]{0,40}?15[.,]9[^]{0,60}?(\bApr|2026-04|04\/2026)/i.test(await shown(page)), 'the newest month is not first');
+    const text = await beside(page), at = (month) => text.slice(text.search(/months/i)).search(new RegExp(month, 'i'));
+    need(at(MAY) >= 0 && at(MAY) < at(APRIL), 'the newest month is not first');
   },
   w6: async (page) => {
     await goal(page, 20);
     const ok = async () => { const t = await shown(page); return leftOver('11[.,]6').test(t) || leftOver('4[.,]1').test(t); };
     await until(ok, 'a goal of 20 km does not say how many km are left');
     await page.reload();
+    await until(ok, '', 1500).catch(() => field(page, /goal/i, 'no field Goal')); // it may stand behind a tab again
     await until(ok, 'the goal is forgotten when the app opens again');
   },
   w6d: async (page) => {
@@ -210,15 +289,15 @@ const CHECKS = {
     await until(async () => /goal reached/i.test(await shown(page)), 'no "Goal reached" when it is reached');
   },
   w7: async (page) => {
-    need((await light(page, 'body'))[0].bg > 0.6, 'the app is dark when the phone is not');
+    need((await ground(page)) > 0.5, 'the app is dark when the phone is not');
     await page.emulateMedia({ colorScheme: 'dark' });
-    await wait(400);
-    need((await light(page, 'body'))[0].bg < 0.15, 'the page stays light in dark mode');
+    await until(async () => (await ground(page)) < 0.15, 'the page stays light in dark mode');
   },
   w7d: async (page) => {
     await page.emulateMedia({ colorScheme: 'dark' });
-    await wait(400);
-    const bad = (await light(page, 'input:not([type=checkbox]):not([type=radio]), select, textarea')).filter((f) => f.bg > 0.3 || f.contrast < 4.5);
+    await field(page, /^\s*note/i, 'no field Note'); // it may have to be opened first
+    let bad;
+    await until(async () => !(bad = (await fields(page, await ground(page))).filter((f) => f.bg > 0.3 || f.contrast < 4.5)).length, '', 2500).catch(() => {});
     need(!bad.length, `${bad.length} field(s) light or unreadable in dark mode`);
   },
   w8: async (page) => {
@@ -236,11 +315,13 @@ const CHECKS = {
   },
   // The way a walk is stored changed; what read the old way must still work.
   shared: async (page) => {
-    const when = (await page.getByLabel(/^\s*left/i).count()) ? { left: '10:00', back: '10:45' } : { minutes: 45 };
+    await field(page, /^\s*date/i, 'no field Date');
+    const when = (await box(page, /^\s*left/i)) ? { left: '10:00', back: '10:45' } : { minutes: 45 };
     await write(page, { date: TODAY, km: 2.5, note: 'Fresh one', ...when });
-    const total = (await shown(page)).match(/total[^\n]*?((\d+\s*h\w*\s*)?(\d+|NaN|undefined))\s*min/i);
-    need(!total || /^(285|4\s*h\w*\s*45)$/.test(total[1]), `the total says ${total && total[1]} minutes instead of 285`);
-    if (!(await page.getByRole('button', { name: /export/i }).count())) return;
+    const text = await shown(page), total = text.match(/total[^\n]*?((\d+\s*h\w*\s*)?(\d+|NaN|undefined))\s*min/i);
+    const right = [...text.matchAll(/total/gi)].some((m) => mins(285).test(text.slice(m.index, m.index + 80)));
+    need(!/\bNaN\b|\bundefined\b/.test(text) && (right || !total), `the total says ${total ? total[1] : 'NaN'} minutes instead of 285`);
+    if (!(await named(page, /export/i, '').catch(() => null))) return;
     const line = (await exported(page)).split(/\r?\n/).find((l) => l.includes('Fresh one')) || '';
     need(/(^|[^:\d])45($|[^:\d])/.test(line), `the exported line of a new walk has no 45 minutes: ${line.slice(0, 80)}`);
   },
@@ -269,7 +350,7 @@ async function one(browser, url, name) {
 
 (async () => {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  const browser = await chromium.launch();
+  const browser = await launch();
   const out = {}, names = Object.keys(CHECKS), url = `http://127.0.0.1:${server.address().port}/`;
   const lane = async () => { while (names.length) { const n = names.shift(); out[n] = await one(browser, url, n); } };
   await Promise.all([lane(), lane(), lane()]);
