@@ -93,7 +93,7 @@ An invented long project, played by real chats: "Continue" with eight wishes, au
 
 ## 8. What is still weak
 
-- **It costs more than Claude Code without a brain.** On the three long projects that both finished, 1.85 times as much; that was the version before this one, on the model before this one. The core text has grown since, from 3,490 to 5,999 bytes. What saves is elsewhere, in what his real chats wasted: compacting too early (20 to 36% of a chat), and waking a large main chat once for every auxiliary chat instead of once for several (14 wakes were 46% of one chat).
+- **It costs more than Claude Code without a brain.** On the three long projects that both finished, 1.85 times as much; that was the version before this one, on the model before this one. The core text has grown since, from 3,490 to 5,996 bytes. What saves is elsewhere, in what his real chats wasted: compacting too early (an estimated 20 to 36% of the two chats looked at), and waking a large main chat once for every auxiliary chat instead of once for several (14 wakes were 46% of one chat).
 - **Auxiliary chats have only the project.** The tool that opens them attaches one repository. They follow their brief and the block in the project, not the skills, and they leave no cost record of their own.
 - **What a machine cannot see.** The check for personal things reads words and sentence forms, not meaning. The picture tool proves faults, not beauty; that stays with the main chat's look and his.
 - **Two managed projects in one chat:** the commands ask which one is meant.
@@ -107,5 +107,5 @@ An invented long project, played by real chats: "Continue" with eight wishes, au
 | Claude Code's own Projects as the base | D-41. The brain behaves inside one |
 | A link that opens a chat with everything set | A link can select one repository only; he needs two |
 | `/goal` set by the brain | Only he can type it. It holds a chat to "do not stop until …"; it is in his guide |
-| A smaller context window | Estimated from two of its chats: compacting early cost 20 to 36% of each redesign chat |
+| A smaller context window | In the project that had one, compacting early cost an estimated 20 to 36% of the two chats looked at |
 | A brain in every auxiliary chat, as a copy inside the project | Two copies drift; the common brief is one page and is renewed by the main chat |

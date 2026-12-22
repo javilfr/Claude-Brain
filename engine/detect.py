@@ -143,8 +143,9 @@ LATEST_COMPACTION = 400_000   # tokens; what Claude Code uses by itself for the 
 
 def early_compaction(project: Path) -> str:
     """A project setting that makes its chats compact far too early. One
-    project had 250,000: its chats compacted every four to five minutes, read
-    the same files again each time and spent 20 to 36% of their cost on it."""
+    project had 250,000: its chats compacted every four to five minutes and read
+    the same files again each time, an estimated 20 to 36% of the cost of the
+    two that were looked at."""
     settings = c.read_json(Path(project) / ".claude" / "settings.json", {}) or {}
     env = settings.get("env") if isinstance(settings.get("env"), dict) else {}
     for key, value in (("CLAUDE_CODE_AUTO_COMPACT_WINDOW", env.get("CLAUDE_CODE_AUTO_COMPACT_WINDOW")), ("autoCompactWindow", settings.get("autoCompactWindow"))):
