@@ -7,8 +7,11 @@ from this file.
 """
 from __future__ import annotations
 
+import os
 import re
+import signal
 import subprocess
+import sys
 from pathlib import Path
 
 from . import branches as br
@@ -716,11 +719,12 @@ def save_request(brain_root: Path | None, prompt: str, sid: str | None = None, s
     """Add one message to `.brain/REQUESTS.md` of each target project and push
     its snapshot where a remote exists. Returns the projects written."""
     done = []
-    if not str(prompt or "").strip() or any(m in prompt for m in said.MACHINE):
+    prompt = str(prompt or "")
+    if not prompt.strip() or said.MACHINE.match(prompt):
         return done
-    for p in _request_targets(brain_root, since):
+    for p in dict.fromkeys(said.home(p, prompt) for p in _request_targets(brain_root, since)):
         try:
-            if said.add(p, [(when or c.now_iso(), str(prompt))]):
+            if said.add(p, [(when or c.now_iso(), prompt)]):
                 done.append(p)
                 if push and git(p, "remote"):
                     snapshot_to_wip(p, sid)
@@ -729,10 +733,47 @@ def save_request(brain_root: Path | None, prompt: str, sid: str | None = None, s
     return done
 
 
+def _push_note(sid: str | None) -> Path:
+    from . import hookstate
+    return hookstate.state_dir() / f"{hookstate._safe(sid or c.session_id())}.pushing"
+
+
+def push_later(projects: list[Path], sid: str | None = None) -> None:
+    """Push the snapshots of these projects from a process of its own, so that
+    he does not wait for the network. It leaves git's index alone: the chat is
+    about to use it."""
+    projects = [str(p) for p in projects if git(p, "remote")]
+    if not projects:
+        return
+    stop_push(sid)
+    code = "import sys; sys.path.insert(0, sys.argv[1]); from pathlib import Path; from engine import branches\nfor p in sys.argv[3:]: branches.snapshot(Path(p), sys.argv[2])"
+    child = subprocess.Popen([sys.executable, "-B", "-c", code, str(Path(__file__).resolve().parents[1]), str(sid or c.session_id()), *projects],
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True,
+                             env=dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0"))
+    c.write_text(_push_note(sid), str(child.pid))
+
+
+def stop_push(sid: str | None = None) -> None:
+    """End a push that is still waiting for the network before a newer
+    snapshot is made: finishing later, it would lay the older state on top.
+    What git has already sent stays, and the next snapshot builds on it."""
+    note = _push_note(sid)
+    pid = c.read_text(note).strip()
+    if pid.isdigit():
+        try:
+            if b"branches.snapshot" in Path(f"/proc/{pid}/cmdline").read_bytes():
+                os.kill(int(pid), signal.SIGTERM)
+        except OSError:
+            pass
+    if pid:
+        note.unlink(missing_ok=True)
+
+
 def save_words(brain_root: Path | None = None, sid: str | None = None, since: float | None = None) -> list[Path]:
     """Every message he has sent in this chat so far, added to the project it
-    is about. Called by each command that touches a project."""
+    is about. Called by each command that saves the work, before it does."""
     try:
+        stop_push(sid)
         return [p for p in _request_targets(brain_root, since) if said.sync(p, sid)]
     except Exception:
         return []

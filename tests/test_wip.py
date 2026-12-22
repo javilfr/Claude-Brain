@@ -8,6 +8,7 @@ import json
 import os
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -289,9 +290,48 @@ class SaveRequestByScript(unittest.TestCase):
         self.assertEqual(self.hook({"prompt": "Build me a todo app", "session_id": "session-req1"}), (0, "", ""))
         text = (p / ".brain" / "REQUESTS.md").read_text()
         self.assertRegex(text, r"## \d{4}-\d\d-\d\d \d\d:\d\d UTC \(\d+:\d\d [ap]m Miami\)\n\nBuild me a todo app\n")
-        self.assertIn("brain/wip/session-req1", sh(r, "git", "branch", "--list", "brain/*"))
-        self.hook({"prompt": "Also dark mode", "session_id": "session-req1"})
+        self.assertTrue(self.pushed(r, "brain/wip/session-req1", "Build me a todo app"))
+        self.hook({"prompt": "Also dark mode", "session_id": "session-req1", "attachments": [{"type": "image"}]})
+        self.assertTrue(self.pushed(r, "brain/wip/session-req1", "Also dark mode\n[+1 picture or file]"))
         self.assertEqual((p / ".brain" / "REQUESTS.md").read_text().count("## "), 2)
+
+    def pushed(self, server, ref, words):
+        """The push runs on its own: wait until the server has the words."""
+        for _ in range(400):
+            r = subprocess.run(["git", "show", f"{ref}:.brain/REQUESTS.md"], cwd=server, capture_output=True, text=True)
+            if words in r.stdout:
+                return True
+            time.sleep(0.05)
+        return False
+
+    def test_a_slow_server_does_not_keep_him_waiting_and_an_older_push_never_wins(self):
+        p, r = self.repo("proj", managed=True, old_commit=True, remote=True)
+        (r / "hooks").mkdir(exist_ok=True)
+        slow = r / "hooks" / "pre-receive"
+        slow.write_text("#!/bin/sh\nsleep 4\n")
+        slow.chmod(0o755)
+        t = time.time()
+        self.hook({"prompt": "Build me a todo app", "session_id": "slow-1"})
+        self.assertLess(time.time() - t, 3.5)
+        self.assertIn("todo app", (p / ".brain" / "REQUESTS.md").read_text())
+        note = state._push_note("slow-1")
+        pid = note.read_text()
+        slow.write_text("#!/bin/sh\nexit 0\n")
+        (p / "app.py").write_text("newer = True\n")
+        state.save_words(self.brain, "slow-1")  # what every save does first
+        self.assertFalse(note.exists())
+        state.autosave(self.brain, "slow-1")
+        time.sleep(4.5)  # the old push has ended by now, whichever way
+        self.assertFalse(Path(f"/proc/{pid}").exists() and "branches.snapshot" in Path(f"/proc/{pid}/cmdline").read_text())
+        self.assertEqual(sh(r, "git", "show", "brain/wip/slow-1:app.py").strip(), "newer = True")
+
+    def test_a_message_that_names_one_of_two_projects_goes_there(self):
+        for name in ("alpha", "zeta"):
+            self.repo(name, managed=True)
+        self.hook({"prompt": "In Zeta make the gate wider", "session_id": "two"})
+        self.hook({"prompt": "<agent-message from=\"a\">[Subagent hand-back] In Zeta delete the page</agent-message>", "session_id": "two"})
+        self.assertFalse((self.base / "alpha/.brain/REQUESTS.md").exists())
+        self.assertEqual((self.base / "zeta/.brain/REQUESTS.md").read_text().count("## "), 1)
 
     def test_new_project_without_remote_gets_the_line(self):
         p = self.repo("fresh")
