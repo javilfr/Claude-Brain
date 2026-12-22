@@ -118,7 +118,7 @@ def _shown_through(command: str) -> tuple[bool, bool]:
     """(a pipeline in it ends in a program that only shows, so that `npm test
     | tail -20` passes whatever the tests say; it is the only pipeline and the
     end of the command)."""
-    bare = re.sub(r"\|&?\s*", "|", _QUOTED.sub("_", command).replace("||", ";"))
+    bare = re.sub(r"\|&?\s*", "|", _QUOTED.sub("_", command.replace("\\\n", " ")).replace("||", ";"))
     parts = [p for p in re.split(r"&&|[;\n(){}]|(?<![<>])&(?!>)", bare) if p.strip()]
     piped = [p for p in parts if "|" in p]
     return any(_SHOWS.match(p.rpartition("|")[2]) for p in piped), piped == parts[-1:]
@@ -159,7 +159,8 @@ def execute(command: str, cwd: Path, project: Path | None, limit: float, tail: i
             if timed_out or tick or proc.poll() is None:  # a server a gate started must not outlive it
                 _stop(proc, mark)
             _running.pop(proc, None)
-    if strict and code == 141:  # the last program had enough and closed the pipe (`… | head -1`): no failure
+    # The last program had enough and closed the pipe (`… | head -1`), which Python says in words: no failure.
+    if strict and (code == 141 or code in (1, 120) and b"BrokenPipeError" in err.read_bytes()):
         if not alone:  # but what follows it has not run
             return execute(command, cwd, project, max(1, limit - (time.time() - start)), tail, tick, proof=False)
         code = 0
@@ -916,7 +917,8 @@ def record_release(project: Path, branch: str, tested: str, was: str) -> str:
     from .state import write_status
     back = br.out(project, "log", "-1", f"--format=%(trailers:key={BACK_TO},valueonly)", f"--grep=^{BACK_TO}: ", f"{was}..{tested}" if was else tested)
     c.append_jsonl(Path(project) / RELEASES, {"at": c.now_iso(), "commit": tested, "was": was, "branch": branch, "session": c.session_id(),
-                                              **({"back": back} if back and files_id(project, back) == files_id(project, tested) else {})})
+                                              # Taken back is only what main held last; a "go back" that he cancelled before its release is none.
+                                              **({"back": back} if back and was and br.contains(project, was, back) and files_id(project, back) != files_id(project, was) else {})})
     write_status(project)
     return commit_records(project, f"chore(brain): release to {branch}")[1]
 
@@ -1003,12 +1005,14 @@ def go_back(project: Path, branch: str, to: str = "") -> int:
     older, newer = versions(rows[at + 1:]), versions(rows[:max(at, 0)])
     here = rows[at][2] if at >= 0 else {}
     # What a "go back" replaced is newer than what it brought back, also when that is on record only since then.
-    last = rows[0][2] if rows and version(rows[0][1]) == version(now) else {}
+    last = rows[0][2] if rows else {}
     gone = br.sha_of(project, str(last.get("was") or "")) if last.get("back") else ""
-    if gone and (here.get("back") or version(gone) not in {version(s) for _, s in older}):
+    if gone and version(gone) != version(now) and (at < 0 or here.get("back") or version(gone) not in {version(s) for _, s in older}):
         entry = next(((t, s) for t, s, _ in rows if version(s) == version(gone)), (said.miami(br.out(project, "log", "-1", "--format=%cI", gone)), gone))
-        older, newer = ([x for x in part if version(x[1]) != version(gone)] for part in (older, newer))
-        newer = [entry, *newer]
+        kept = str(last["back"])  # what came after it went with it: another chat may have released on top of the version he rejected
+        undone = {version(s) for _, s, _ in rows if br.contains(project, gone, s) and not br.contains(project, kept, s)} | {version(gone)}
+        newer = [entry, *(x for x in older if version(x[1]) in undone - {version(gone)}), *(x for x in newer if version(x[1]) != version(gone))]
+        older = [x for x in older if version(x[1]) not in undone]
     else:
         gone = ""
 
@@ -1060,11 +1064,14 @@ def go_back(project: Path, branch: str, to: str = "") -> int:
     r = br.run(project, "restore", f"--source={target}", "--staged", "--worktree", "--", *work, timeout=300)
     if r.returncode == 0:
         subject = f"Back to the release of {when} ({short})" if released else f"Back to commit {short} of {when}"
-        r = br.run(project, "commit", "-q", "--no-verify", "-m", subject, "-m", f"{BACK_TO}: {target}", env=br.identity_env(project))
+        # From here on the brain runs its older command, which may know less about what has to stay.
+        body = ["-m", f"To bring the newer version back: `git revert --no-edit` with this commit, then `{AGAIN}` with `--brain`. The older `--back` can erase rules he gave since."] * br.is_brain(project)
+        r = br.run(project, "commit", "-q", "--no-verify", "-m", subject, *body, "-m", f"{BACK_TO}: {target}", env=br.identity_env(project))
     if r.returncode != 0:
         br.run(project, "restore", "--source=HEAD", "--staged", "--worktree", "--", *work, timeout=300)
         say(f"not done: {c.clip(r.stderr or r.stdout, 200)}")
         return 1
+    made = head_commit(project)
     _features_of(project, target)
     what = f"as released on {when} ({short})" if released else \
         f"as in commit {short} of {when}, which no release names: look at it closely, parts of other chats may be missing in it"
@@ -1080,11 +1087,14 @@ def go_back(project: Path, branch: str, to: str = "") -> int:
         f"nothing is erased. Look at it, then `{AGAIN}`")
     if lost:
         say(f"{len(lost)} piece{'s' if len(lost) > 1 else ''} of work on this branch {'were' if len(lost) > 1 else 'was'} never released and "
-            f"{'are' if len(lost) > 1 else 'is'} out of sight now too, the oldest first" + (f" (the newest {UNRELEASED} of them)" if len(lost) > UNRELEASED else "") + ":")
+            f"{'are' if len(lost) > 1 else 'is'} out of sight now too, the oldest first" + (f" (the newest {UNRELEASED} of them; all: `git log --first-parent --oneline {now[:9]}..{was[:9]}`)" if len(lost) > UNRELEASED else "") + ":")
         for l in lost[-UNRELEASED:]:
             say("  " + l.replace(" ", "  ", 1))
         say("to bring one back, after this is released, `git cherry-pick <commit>`, or `git cherry-pick -m 1 <commit>` for a merge" +
-            (". The list is in .brain/DECISIONS.md too" if c.is_managed(project) else ""))
+            (". The list is in .brain/DECISIONS.md too. A conflict in the records alone (.brain, STATUS.md, NEEDS_YOU.md) is none of the work: "
+             "`git checkout --ours -- <those files>`, `git add` them, `git -c core.editor=true cherry-pick --continue`" if c.is_managed(project) else ""))
+    if br.is_brain(project):
+        say(f"to bring the newer version back later: `git revert --no-edit {made[:9]}`, then `{AGAIN}`, not `BRAIN release --back`. That is the older command now, and it can erase rules he gave since")
     then, today = (_gate_commands(orient.show(project, ref, ".brain/project.json")) for ref in (target, ""))
     if then and then != today:
         say(f"note: that version was released with other gates ({c.clip('; '.join(then), 160)}). When one of today's cannot run on it because its script came later, "
@@ -1409,10 +1419,10 @@ def _release(project: Path, branch: str, args, kind: str) -> tuple[int, str]:
 
 def cmd_release(args) -> int:
     global _for_brain
-    _for_brain = bool(args.brain)
     brain = Path(c.BRAIN_ROOT).resolve()
     asked = args.project or os.environ.get("BRAIN_PROJECT") or ""
     found = c.resolve_project(args.project)
+    _for_brain = bool(args.brain) or found == brain
     if getattr(args, "back", None) is not None:
         from .orient import check_project
         p = brain if args.brain else found or check_project(args.project)

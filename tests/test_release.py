@@ -8,6 +8,7 @@ import argparse
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -479,10 +480,10 @@ class Gates(World):
         red = f"sh {self.script} 2>&1 | tail -20"
         run = lambda command, **k: gate.execute(command, self.ws, None, 30, **k)["exit"]
         for command in (red, f"cd . && {red}", f"(sh {self.script} | tee log.txt)", f"FOO='a | b' sh {self.script} |\n  LC_ALL=C /usr/bin/sort", f"sh {self.script} |& cat",
-                        f"sh {self.script} | head -5 && echo done", "yes | head -1 && false"):
+                        f"sh {self.script} | head -5 && echo done", f"sh {self.script} 2>&1 | \\\n  tail -1", "yes | head -1 && false"):
             self.assertNotEqual(run(command), 0, command)
         # As before: a reader that had enough, what a search or a script decides at the end, a "|" in quotes, "||", and a count whose first part finds nothing.
-        for command in ("yes | head -1", "cd . && yes | head -1", "yes | grep -q y", "yes | grep -q y && echo done | cat", "false || echo 'x | tail'", "echo 'false | tail -1' > note.txt",
+        for command in ("yes | head -1", "cd . && yes | head -1", f"{sys.executable} -c 'for i in range(200000): print(i)' | head -3", "yes | grep -q y", "yes | grep -q y && echo done | cat", "false || echo 'x | tail'", "echo 'false | tail -1' > note.txt",
                         "n=$(grep -c nothing /dev/null | wc -l) && test $n -eq 1", 'test "$(grep nothing /dev/null | wc -l)" -eq 0', "false | true", "false | grep -c . | grep -q 0", r"echo a\| tail"):
             self.assertEqual(run(command), 0, command)
         self.assertEqual(run("mkdir once && yes | head -1"), 0, "not run a second time")
@@ -708,7 +709,8 @@ class Remote(World):
         sh(p, "git", "rm", "-q", "over.txt")  # moved on the way, gone by now
         sh(p, "git", "commit", "-qm", "without it")
         self.assertEqual(leaks.found(p, tip, "HEAD"), [])
-        secret = {".env.production": "DATABASE_URL=postgres://garden:" + "Kx81ppq20z@ep-one-2.aws.neon.tech/x\n", "a/.env": "MAIL_PASSWORD=Kx81-ppq-20z\n",
+        secret = {"c/.env": "SMTP_PASSWORD=blue.horse.lamp\n", "d/.env": "ADMIN_PASSWORD=48151623\n",  # a password can look like a host or a number
+                  ".env.production": "DATABASE_URL=postgres://garden:" + "Kx81ppq20z@ep-one-2.aws.neon.tech/x\n", "a/.env": "MAIL_PASSWORD=Kx81-ppq-20z\n",
                   "b/.env": "FEED_KEY_URL=https://api.garden.org/v1?apikey=" + made(20) + "\n", "globe.js": f"const t = '{token(jti='a1', id=7, iat=1700000000)}'\n",
                   "changed.txt": KEYS["Groq"] + "\n"}
         self.put(p, secret)
@@ -931,6 +933,8 @@ class OtherRepositories(World):
         self.assertEqual(done, 0, out)
         self.assertIn("`BRAIN release --brain --run-gates --push`", out, "a project may be attached: without the word it would be released instead")
         self.assertNotIn("BRAIN release --run-gates", out)
+        made = re.search(r"to bring the newer version back later: `git revert --no-edit (\w+)`, then `BRAIN release --brain --run-gates --push`", out)
+        self.assertIn("git revert --no-edit", sh(b, "git", "log", "-1", "--format=%b", made.group(1)))
         self.assertEqual({f: (b / f).read_text() for f in code}, code)
         self.assertEqual({f: (b / f).read_text() for f in kept}, kept)
         self.assertEqual(((b / "engine/x.py").read_text(), (b / ".claude/skills/b").exists(), (b / ".brain").exists()), ("x = 1\n", False, False))
@@ -1183,7 +1187,9 @@ class GoingBack(World):
         for i in range(10):
             self.put(p, {f"n{i}.txt": "x\n"}, f"piece {i}")
         out = self.back(p)[1]
-        self.assertIn("10 pieces of work on this branch were never released and are out of sight now too, the oldest first (the newest 8 of them):\n", out)
+        self.assertIn("10 pieces of work on this branch were never released and are out of sight now too, the oldest first (the newest 8 of them; all: `git log ", out)
+        every = re.search(r"all: `git (log --first-parent --oneline \S+)`\):\n", out).group(1)
+        self.assertEqual([l.split(" ", 1)[1] for l in sh(p, "git", *every.split()).splitlines() if " piece " in l], [f"piece {i}" for i in range(9, -1, -1)])
         self.assertEqual([i for i in range(10) if f"  piece {i}\n" in out], list(range(2, 10)))
         out = self.back(p, sh(p, "git", "rev-list", "--max-parents=0", "HEAD"))[1]  # further back before that was released
         self.assertIn("10 pieces of work", out)
@@ -1245,6 +1251,72 @@ class GoingBack(World):
         self.assertReleased(p, *self.release(p))
         out = self.back(p, "HEAD")[1]
         self.assertRegex(out, r"newer ones[^\n]*\n  [0-9a-f]{9}  [^\n]*the day's data \(the one just taken back\)\n  [0-9a-f]{9}  [^\n]*  work\n")
+
+    def test_a_going_back_he_cancelled_leaves_no_trace_in_the_next_one(self):
+        p = self.built()
+        self.put(p, {"menu.txt": "m\n"}, "the menu")
+        here = sh(p, "git", "rev-parse", "--short=9", "HEAD")
+        self.assertEqual((self.back(p)[0], self.back(p, here)[0]), (0, 0))  # "go back", and before it is released "no, bring it back"
+        self.assertReleased(p, *self.release(p))
+        self.assertEqual((self.on_main("look.css"), self.on_main("menu.txt")), ("neon", "m"))
+        code, out = self.back(p)
+        self.assertEqual((code, (p / "look.css").read_text(), (p / "menu.txt").exists()), (0, "neon\n", False), out)
+        self.assertNotIn("just taken back", out)
+
+    def rejected(self, meanwhile):
+        """He took "violet" back, something else came before the release, and he says "further back": violet never comes by itself."""
+        p = self.built()
+        self.put(p, {"look.css": "violet\n"}, "violet")
+        self.assertReleased(p, *self.release(p))
+        self.put(p, {"menu.txt": "m\n"}, "the menu")
+        menu = sh(p, "git", "rev-parse", "HEAD")
+        self.assertEqual(self.back(p)[0], 0)
+        meanwhile(p, menu)
+        self.assertEqual(self.on_main("look.css"), "neon")
+        code, out = self.back(p)
+        self.assertNotEqual((p / "look.css").read_text(), "violet\n", out)
+        self.assertRegex(out, r"newer ones[^\n]*\n  [0-9a-f]{9}  [^\n]*  \w+ \(the one just taken back\)\n")
+        self.assertIn("violet", out.partition("newer ones")[2].partition("a line below")[0])
+        self.assertNotIn("violet", out.partition("releases on record")[2].partition("newer ones")[0])
+
+    def test_a_piece_brought_back_before_the_release_does_not_bring_the_rejected_version(self):
+        def pick(p, menu):
+            sh(p, "git", "cherry-pick", menu)
+            self.assertReleased(p, *self.release(p))
+        self.rejected(pick)
+
+    def test_nor_does_what_another_chat_released_in_between(self):
+        def other(p, _):
+            o = self.clone()
+            self.put(o, {"theirs.txt": "x\n"})
+            sh(o, "git", "push", "-q", "origin", "HEAD:main")
+            self.assertReleased(p, *self.release(p))
+        self.rejected(other)
+
+    def test_nor_what_a_job_wrote_after_the_release(self):
+        def job(p, _):
+            self.assertReleased(p, *self.release(p))
+            j = self.clone("job")
+            self.put(j, {"data.json": "monday\n"}, "the day's data")
+            sh(j, "git", "push", "-q", "origin", "HEAD:main")
+        self.rejected(job)
+
+    def test_a_piece_whose_commit_also_wrote_the_records_comes_back_as_advised(self):
+        p = self.built()
+        for i in (1, 2):
+            self.put(p, {f"n{i}.txt": "x\n", "NEEDS_YOU.md": f"{i} thing(s)\n"}, f"piece {i}")
+        first = sh(p, "git", "rev-parse", "HEAD^")
+        self.assertIn("`git checkout --ours -- <those files>`, `git add` them, `git -c core.editor=true cherry-pick --continue`", self.back(p)[1])
+        self.assertReleased(p, *self.release(p))
+        sh(p, "git", "cherry-pick", first, ok=False)
+        self.assertEqual(sh(p, "git", "diff", "--name-only", "--diff-filter=U"), "NEEDS_YOU.md")
+        sh(p, "git", "checkout", "--ours", "--", "NEEDS_YOU.md")
+        sh(p, "git", "add", "NEEDS_YOU.md")
+        with mock.patch.dict(os.environ, {"GIT_EDITOR": "false"}):
+            sh(p, "git", "-c", "core.editor=true", "cherry-pick", "--continue", ok=False)
+            os.environ.pop("GIT_EDITOR")
+            sh(p, "git", "-c", "core.editor=true", "cherry-pick", "--continue", ok=False)
+        self.assertEqual(((p / "n1.txt").exists(), (p / "NEEDS_YOU.md").read_text(), sh(p, "git", "status", "--porcelain")), (True, "2 thing(s)\n", ""))
 
     def test_two_versions_that_do_not_merge_are_named(self):
         p, o = self.project(), self.clone()

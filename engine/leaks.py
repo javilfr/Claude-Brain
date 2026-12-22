@@ -27,6 +27,8 @@ _LOGIN = re.compile(r"://[^/@\s:]*:[^/@\s]+@(?!localhost|127\.)")  # a database 
 # Settings that no one can use: a number, an address without a password, a host, a database on the same machine.
 _SETTING = re.compile(r"\d+|(\d+\.){3}\d+(:\d+)?|postgres|[a-z][a-z0-9+.\-]*://[\w.\-]+(:\d+)?(/[\w./~%\-]*)?|localhost(:\d+)?|([a-z0-9\-]+\.)+[a-z]{2,}(:\d+)?|"
                       r"[a-z][a-z0-9+.\-]*://[^/@\s]*@(localhost|127\.0\.0\.1|host\.docker\.internal|db|database|postgres|mysql|mariadb|mongo|redis|cache)([:/]\S*)?")
+# But a password can look like a number or a host.
+_SECRET_NAME, _ANY_WORD = re.compile(r"(KEY|SECRET|TOKEN|PASS|PASSWORD|PWD)\Z"), re.compile(r"\d+|([a-z0-9\-]+\.)+[a-z]{2,}")
 _BLANK = re.compile(r"your|change|example|placeholder|xxx|dummy|test|<|\$\{|\.\.\.", re.I)
 NOTHING = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"  # git's empty tree
 TEXT = 1_000_000  # bytes; keys stand in code, settings and data. In what is larger git looks for the plainest shapes only
@@ -93,7 +95,8 @@ def keys_in(text: str) -> set[str]:
 
 
 def env_secrets(text: str) -> set[str]:
-    return {v for n, v in _LINE.findall(text) if not _BLANK.search(v) and not _SETTING.fullmatch(v) and _says(v).get("iss") != "supabase-demo"
+    setting = lambda n, v: _SETTING.fullmatch(v) and not (_SECRET_NAME.search(n) and _ANY_WORD.fullmatch(v))
+    return {v for n, v in _LINE.findall(text) if not _BLANK.search(v) and not setting(n, v) and _says(v).get("iss") != "supabase-demo"
             and not _PUBLIC.search(n) and (_PRIVATE.search(n) or _LOGIN.search(v))}
 
 
