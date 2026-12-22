@@ -264,7 +264,8 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
 # "in the background meanwhile" were both read as "then wait for it", so this says when the turn ends. Printed last.
 WHERE = ("if he asks where things stand, your next message to him is that answer: from these lines and the records they name, a few minutes from now at the latest, "
          "with what is unchecked named as unchecked. \"Get everything in place\" is done by what was restored above. Hold the answer back for no install, suite, build or picture: "
-         "if one is needed, start it in the background, say in the answer that it runs, and end your turn there. Its end wakes you, and he gets the result then")
+         "if one is needed, start it in the background and say in the answer that it runs. Then go on with the work if he wants that too; if not, end your turn: "
+         "the end of a background call wakes you, and he gets its result then")
 _IT = r"(?:it|we|you|things|this|that|everything|(?:the|my|our) (?:\w+ ){0,3}?\w+)"
 _ASKS_WHERE = re.compile(  # at the start of a sentence or of a part of one: "a page that shows what is left" asks for a page
     r"(?:^|[.,:;!?¿¡\n(]\s*|\b(?:hey|hi|me|us|know|and|but|say|so|ok|okay|of|with|please|then|first|y|dime|saber|cu[eé]ntame|dame)\s+)(?:"
