@@ -596,6 +596,58 @@ class UnsavedWork(Layout):
         self.assertEqual((two / "app.js").read_text(), "v3 half done\n")
         self.assertTrue((two / "new.js").exists() and not (two / "README.md").exists())
 
+    # On 22 December a copy of a project whose files had never arrived was saved as 2,599 deletions,
+    # on the branch its main chat works on. The next "Continue" would have deleted the project's files.
+    def many(self, name="many"):
+        q = self.clone(name, f"claude/{name}")
+        self.put(q, {f"src/{i}.js": f"{i}\n" for i in range(40)}, "forty files")
+        self.push(q)
+        return q
+
+    def test_a_folder_that_was_never_filled_is_not_saved_as_deleted(self):
+        one = self.many()
+        for f in (one / "src").iterdir():
+            f.unlink()
+        (one / "app.js").write_text("a real change\n")
+        said = self.save(one, "s-one")
+        self.assertIn("40 files, most of this project, are missing in the folder app: not saved as deleted", said)
+        self.assertIn("unsaved work pushed as a snapshot", said)
+        two = self.clone("two", "claude/two")
+        self.assertIn("restored unsaved changes, not committed yet: app.js", "\n".join(b.restore(two)))
+        self.assertEqual(((two / "app.js").read_text(), len(list((two / "src").iterdir()))), ("a real change\n", 40))
+        # nothing else changed: it is said, and nothing goes to the server
+        three = self.clone("three", "claude/three", "origin/claude/many")
+        self.sh(three, "rm", "-q", "-r", "--cached", ".")
+        for f in [p for p in three.rglob("*") if p.is_file() and ".git/" not in str(p)]:
+            f.unlink()
+        self.assertIn("are missing in the folder app", self.save(three, "s-three"))
+        self.assertNotIn("s-three", self.sh(self.remote, "for-each-ref", "--format=%(refname)"))
+
+    def test_a_snapshot_of_an_empty_folder_deletes_nothing(self):
+        one = self.many()  # as an earlier version of the brain saved it
+        head = self.sh(one, "rev-parse", "HEAD")
+        (one / "app.js").write_text("a real change\n")
+        self.sh(one, "rm", "-q", "-r", "src")
+        self.sh(one, "add", "app.js")
+        self.tick()
+        body = f"{b.MARK} [skip ci] ({self.now()})\n\nBrain-Head: {head}\nBrain-Branch: claude/many\nBrain-Folder: app\nBrain-State: unsaved\n"
+        made = self.sh(one, "commit-tree", self.sh(one, "write-tree"), "-p", head, "-m", body)
+        self.sh(one, "push", "-q", "origin", f"{made}:refs/heads/brain/wip/old")
+        two = self.clone("two", "claude/two")
+        said = "\n".join(b.restore(two))
+        self.assertIn("restored unsaved changes, not committed yet: app.js", said)
+        self.assertIn("40 files, most of the project, were missing in that chat's folder: they were not deleted here", said)
+        self.assertEqual(len(list((two / "src").iterdir())), 40)
+
+    def test_a_project_moved_into_another_folder_is_work(self):
+        one = self.many()
+        (one / "web").mkdir()
+        self.sh(one, "mv", "src", "web/src")
+        self.assertEqual(self.save(one, "s-one"), "unsaved work pushed as a snapshot to brain/wip/s-one")
+        two = self.clone("two", "claude/two")
+        b.restore(two)
+        self.assertTrue((two / "web/src/7.js").exists() and not (two / "src/7.js").exists())
+
     def test_an_older_snapshot_never_overwrites_newer_work(self):
         one = self.clone("one", "claude/one")
         (one / "app.js").write_text("v1 edited\n")

@@ -377,8 +377,24 @@ def snapshot_changes(project: Path, info: dict) -> list[str]:
     """Files whose saved content differs from the commit the snapshot was taken on."""
     if not info.get("head") or info.get("state") == "clean":
         return []
-    names = _names(out(project, "diff", "--name-only", "-z", "--no-renames", info["head"], info["sha"]))
-    return [n for n in names if not left_out(n)]
+    parts = _names(out(project, "diff", "--name-status", "-z", "--no-renames", info["head"], info["sha"]))
+    rows = [(kind, name) for kind, name in zip(parts[::2], parts[1::2]) if not left_out(name)]
+    gone = [n for kind, n in rows if kind == "D"]
+    if swept(project, info["head"], len(gone), sum(kind == "A" for kind, _ in rows)):
+        info["swept"] = len(gone)
+        rows = [r for r in rows if r[0] != "D"]
+    return [n for _, n in rows]
+
+
+def swept(project: Path, commit: str, gone: int, new: int) -> bool:
+    """Most of a project's files gone at once and nothing in their place: that
+    is no chat's work, but a folder that was never filled (a clone without its
+    files) or was cleared away. Such a folder was once saved as 2,599
+    deletions, which the next chat to continue would have carried out."""
+    if not gone or new * 2 >= gone:  # a folder moved as a whole is work
+        return False
+    total = len(_names(out(project, "ls-tree", "-r", "-z", "--name-only", commit)))
+    return gone >= total or (gone >= 20 and gone * 2 > total)
 
 
 def wip_lines(project: Path, base: str) -> list[Line]:
@@ -883,7 +899,8 @@ def _refused_files(project: Path, paths: list[tuple[str, str]]) -> dict[str, str
 
 
 OWN = "a repository of its own"
-QUIET = ("installed or generated", OWN)  # nobody misses these in a snapshot
+GONE = "missing with most of the project"
+QUIET = ("installed or generated", OWN, GONE)  # nobody misses these in a snapshot
 
 
 def _missed(refused: dict[str, str]) -> list[str]:
@@ -931,7 +948,12 @@ def snapshot(project: Path, sid: str | None = None) -> str:
     head = sha_of(project, "HEAD")
     paths = changed(project)
     refused = _refused_files(project, paths)
+    gone = [p for code, p in paths if "D" in code]
+    empty = bool(head) and swept(project, head, len(gone), sum(code == "??" or code[0] == "A" for code, _ in paths))
+    if empty:
+        refused.update(dict.fromkeys(gone, GONE))
     missed = _missed(refused)
+    told = f"{len(gone)} files, most of this project, are missing in the folder {project.resolve().name}: not saved as deleted (`git checkout HEAD -- .` brings them back)" if empty else ""
     dirty = [p for _, p in paths if p not in refused]
     on_remote = bool(head) and _on_real_branch(project, head)
     # Only what the remote has counts as saved: a push that was cut off leaves
@@ -942,7 +964,7 @@ def snapshot(project: Path, sid: str | None = None) -> str:
     clean = not dirty and not missed and (on_remote or not remote)
     released = not remote or contains(project, sha_of(project, f"refs/remotes/origin/{release_branch(project)}"), head)
     if clean and (released if not before else before.get("state") == "clean" and before.get("head") == head):
-        return ""
+        return told
     env = identity_env(project)
     with tempfile.TemporaryDirectory() as td:
         index = Path(td) / "index"
@@ -967,6 +989,7 @@ def snapshot(project: Path, sid: str | None = None) -> str:
         if not tree:
             return "snapshot not saved (no tree)"
         note = "NOT saved: " + ", ".join(missed[:3]) + (f" (+{len(missed) - 3})" if len(missed) > 3 else "") if missed else ""
+        note = "; ".join(filter(None, (note, told)))
         if last and before.get("head") == head and tree == out(project, "rev-parse", f"{last}^{{tree}}") and \
                 (before.get("state") == "clean") == clean and before.get("left", []) == missed[:40]:
             return note
@@ -994,7 +1017,7 @@ def snapshot(project: Path, sid: str | None = None) -> str:
     run(project, "update-ref", f"refs/remotes/origin/{ref}", commit)
     run(project, "update-ref", "-d", f"refs/heads/{ref}")
     if clean:
-        return "everything is committed and pushed"
+        return told or "everything is committed and pushed"
     if not dirty and on_remote:
         return note
     return f"unsaved work pushed as a snapshot to {ref}" + (f"; {note}" if note else "")
@@ -1223,6 +1246,8 @@ def _restore_line(project: Path, sid: str | None, take: str | None, fetched: boo
         done, left = apply_unsaved(project, info)
         if done:
             said.append(f"restored unsaved changes, not committed yet: {_list(done)}")
+        if info.get("swept"):
+            said.append(f"{info['swept']} files, most of the project, were missing in that chat's folder: they were not deleted here")
         if done and info["merging"] and not contains(project, sha_of(project, "HEAD"), info["merging"]):
             said.append(f"that chat was cut off in the middle of `git merge {info['merging'][:12]}`: these changes are that merge, half done, and may hold conflict marks "
                         "(<<<<<<<). Put them away with `git stash push -u -- . ':!.brain'` (his words stay), merge again, and take from the stash what it had settled")
