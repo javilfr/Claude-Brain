@@ -362,20 +362,19 @@ def is_empty_repo(path: Path) -> bool:
     return all(n in allowed for n in names)
 
 
+def folders_in(parent: Path) -> list[Path]:
+    """The folders inside this one that can be looked into. One that cannot
+    (a temporary folder of another user) is no project, and only asking
+    whether it has a `.git` would end the command with an error."""
+    try:
+        return sorted(p for p in Path(parent).iterdir() if os.access(p, os.R_OK | os.X_OK) and p.is_dir())
+    except OSError:
+        return []
+
+
 def sibling_dirs(brain_root: Path | None = None) -> list[Path]:
     root = Path(brain_root or BRAIN_ROOT)
-    out = []
-    try:
-        entries = sorted(root.parent.iterdir())
-    except OSError:
-        return out
-    for p in entries:
-        try:
-            if p.is_dir() and p.resolve() != root.resolve() and not p.name.startswith("."):
-                out.append(p)
-        except OSError:  # one unreadable entry must not hide the others
-            continue
-    return out
+    return [p for p in folders_in(root.parent) if p.resolve() != root.resolve() and not p.name.startswith(".")]
 
 
 NO_PROJECT = ("none", "-")

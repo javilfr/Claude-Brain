@@ -11,6 +11,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from engine import branches, detect, said, state
 
@@ -208,24 +209,37 @@ class AutosaveByScript(unittest.TestCase):
 
 
 class UnreadableNeighbour(unittest.TestCase):
-    """CI found it: a folder beside the brain that cannot be read made
-    is_managed raise, which broke consolidation and the Stop hook."""
+    """CI found it twice: only asking whether a folder of another user holds a
+    `.git` raises, which broke consolidation, the Stop hook and every lesson."""
 
     def test_an_unreadable_folder_beside_the_brain_is_skipped(self):
+        from engine import branches, rules, said
         from engine import common as c
         with tempfile.TemporaryDirectory() as td:
             base = Path(td)
-            (base / "Claude-Brain").mkdir()
-            locked = base / "locked"
-            (locked / ".brain").mkdir(parents=True)
+            brain, near, locked = base / "Claude-Brain", base / "near", base / "locked"
+            brain.mkdir()
+            for p in (near, locked):
+                p.mkdir()
+                sh(p, "git", "init", "-q")
+                sh(p, "git", "remote", "add", "origin", "https://example.com/near.git")
             locked.chmod(0)
+            real = os.access  # root may read everything: then the answer another user would get is given for it
+            allowed = mock.patch.object(c.os, "access", lambda p, *a, **k: Path(p) != locked and real(p, *a, **k))
             try:
-                if os.access(locked, os.R_OK):  # running as root: permissions are not enforced
-                    self.skipTest("permissions not enforced for this user")
-                self.assertFalse(c.is_managed(locked))
-                self.assertEqual(state._work_repos(base / "Claude-Brain"), [])
+                with allowed:
+                    self.assertEqual(c.sibling_dirs(brain), [near])
+                    self.assertEqual(state._work_repos(brain), [near])
+                    self.assertEqual(branches._same_origin(near, "https://example.com/near.git"), [near])
+                    self.assertEqual(said.home(near, "in locked, please"), near)
+                    rules.project_names(brain, near)
+                    self.assertFalse(c.is_managed(locked))
             finally:
                 locked.chmod(0o755)
+
+    def test_neighbours_are_looked_for_in_one_place(self):
+        root = Path(__file__).resolve().parents[1]
+        self.assertEqual([p.name for p in sorted((root / "engine").glob("*.py")) if "parent.iterdir()" in p.read_text(encoding="utf-8")], [])
 
 
 class SaveRequestByScript(unittest.TestCase):

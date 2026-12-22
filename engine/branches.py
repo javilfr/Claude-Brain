@@ -714,14 +714,8 @@ def wip_ref(sid: str | None = None, project: Path | None = None) -> str:
 
 def _same_origin(project: Path, url: str) -> list[Path]:
     """Folders beside this one (itself included) with the same remote."""
-    found = []
-    try:
-        for p in Path(project).resolve().parent.iterdir():
-            if (p / ".git").exists() and out(p, "config", "--get", "remote.origin.url") == url:
-                found.append(p)
-    except OSError:
-        pass
-    return found
+    return [p for p in c.folders_in(Path(project).resolve().parent)
+            if (p / ".git").exists() and out(p, "config", "--get", "remote.origin.url") == url]
 
 
 def _mb(size: int) -> str:
