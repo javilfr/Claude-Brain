@@ -364,3 +364,21 @@ One section per applied delta, written by `brain learn apply`.
 - not taken: 2026-12-22-collected-72f66755a2.jsonl:635: not actionable: say what to do (an imperative, or should/must/never)
 - not taken: 2026-12-22-collected-72f66755a2.jsonl:692: not actionable: say what to do (an imperative, or should/must/never)
 - not taken: 2026-12-22-collected-72f66755a2.jsonl:696: not actionable: say what to do (an imperative, or should/must/never)
+
+## 2026-12-22 d-20261222-b84c349ec9
+
+- he said, 2026-12-22: What a GitHub Actions run would do, do yourself in the chat. Never start, repeat or cancel a run; one that a normal pus… (replaces lsn-owner-starts-every-github-actions-run-hi-27f807)
+- he said, 2026-12-22: Long projects: one main chat on Opus 5.6 at max plans, decides and merges, and stays: it compacts instead of handing ov… (replaces lsn-should-recommend-fable-lead-chat-when-pr-02b697, lsn-run-project-large-scope-lead-chat-builde-c3715a, lsn-run-trials-compare-brain-plain-his-real-a5eed0, own-clean-handover)
+- he said, 2026-12-22: Everything he will look at: far more detail in every part, calm as a whole, each area with a look of its own, true to t…
+- own-sample-first: text edited
+- pref-answers-in-chat: text edited
+- rule-escalate-on-failure: active -> retired
+- rule-helper-cap: active -> retired
+- rule-security-to-opus: active -> retired
+- lsn-before-giving-finished-builder-chat-new-30cd7d: candidate -> retired
+- lsn-always-run-merge-round-brain-stream-trai-416e60: active -> retired
+- lsn-always-give-integration-branch-chat-runs-830f6d: active -> retired
+- lsn-write-every-time-briefs-logs-promised-ti-b573eb: active -> retired
+- lsn-when-project-whole-test-suite-outgrows-b-4324a8: active -> retired
+- lsn-brain-close-counted-helpers-cost-session-986226: active -> retired
+- fact-cloud-threads-claude-code-project-load-e-236cca: active -> retired

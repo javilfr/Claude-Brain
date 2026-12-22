@@ -1,0 +1,175 @@
+{
+  "at": "2026-12-22T11:36:52Z",
+  "id": "d-20261222-b84c349ec9",
+  "ops": [
+    {
+      "op": "RULE",
+      "row": {
+        "class": [
+          "standing"
+        ],
+        "created": "2026-12-22",
+        "evidence": [
+          "owner:turn@2026-12-21T19:58:41Z#e639efff7779",
+          "owner:turn@2026-11-26T04:37:06Z#49151e7020ed"
+        ],
+        "id": "own-what-github-actions-run-would-do-do-your-fefec4",
+        "importance": 3,
+        "quote_sha256": "e639efff7779b58b76b6adc87266109ab41419d9a41f8f4a267ee17127ddc734",
+        "replaces": [
+          "lsn-owner-starts-every-github-actions-run-hi-27f807"
+        ],
+        "scope": "global",
+        "status": "active",
+        "text": "What a GitHub Actions run would do, do yourself in the chat. Never start, repeat or cancel a run; one that a normal push sets off is fine. If one is truly needed, prepare everything, say it is ready and give him the exact clicks.",
+        "trust": "owner-stated",
+        "type": "standing"
+      }
+    },
+    {
+      "op": "RULE",
+      "row": {
+        "class": [
+          "standing"
+        ],
+        "created": "2026-12-22",
+        "evidence": [
+          "owner:turn@2026-12-21T23:56:06Z#bc8b71068f82",
+          "owner:turn@2026-12-22T03:14:55Z#526e9e39ad5f",
+          "owner:turn@2026-12-22T03:26:00Z#ee8744aa35e9"
+        ],
+        "id": "own-long-projects-one-main-chat-opus-56-max-381488",
+        "importance": 3,
+        "quote_sha256": "bc8b71068f824908e6eadf69c17ba3337c4bd3d5de270701dd6c2533a7448863",
+        "replaces": [
+          "lsn-should-recommend-fable-lead-chat-when-pr-02b697",
+          "lsn-run-project-large-scope-lead-chat-builde-c3715a",
+          "lsn-run-trials-compare-brain-plain-his-real-a5eed0",
+          "own-clean-handover"
+        ],
+        "scope": "global",
+        "status": "active",
+        "text": "Long projects: one main chat on Opus 5.6 at max plans, decides and merges, and stays: it compacts instead of handing over. The other chats run on Opus 5.6 at high, medium for simple parts, as many in parallel as the work divides into. Fable only when he names it.",
+        "trust": "owner-stated",
+        "type": "standing"
+      }
+    },
+    {
+      "op": "RULE",
+      "row": {
+        "class": [
+          "standing"
+        ],
+        "created": "2026-12-22",
+        "evidence": [
+          "owner:turn@2026-12-21T23:59:48Z#84293adc73db"
+        ],
+        "id": "own-everything-he-look-far-more-detail-every-2fce4d",
+        "importance": 3,
+        "quote_sha256": "84293adc73db9492bd0b5f7d095a35e32d53371be5fb523b619cea9717d7bdb6",
+        "replaces": [],
+        "scope": "global",
+        "status": "active",
+        "text": "Everything he will look at: far more detail in every part, calm as a whole, each area with a look of its own, true to the real thing it shows, and never the generated look.",
+        "trust": "owner-stated",
+        "type": "standing"
+      }
+    },
+    {
+      "evidence": [
+        "owner:turn@2026-12-22T05:12:17.528Z#91820a1790c9"
+      ],
+      "id": "own-sample-first",
+      "op": "EDIT_TEXT",
+      "text": "Before an expensive or full run, make a small sample he can judge (one lesson, one voice, one page), show it, and go on with everything it does not decide."
+    },
+    {
+      "evidence": [
+        "owner:turn@2026-12-22T05:12:17.528Z#91820a1790c9"
+      ],
+      "id": "pref-answers-in-chat",
+      "op": "EDIT_TEXT",
+      "text": "He answers questions in chat and rarely fills in questionnaire files. Ask only what is truly his to decide, in chat, each with a default."
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "rule-escalate-on-failure",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "rule-helper-cap",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "rule-security-to-opus",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "lsn-before-giving-finished-builder-chat-new-30cd7d",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "lsn-always-run-merge-round-brain-stream-trai-416e60",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "lsn-always-give-integration-branch-chat-runs-830f6d",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "lsn-write-every-time-briefs-logs-promised-ti-b573eb",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "lsn-when-project-whole-test-suite-outgrows-b-4324a8",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "lsn-brain-close-counted-helpers-cost-session-986226",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "fact-cloud-threads-claude-code-project-load-e-236cca",
+      "op": "SET_STATUS",
+      "status": "retired"
+    }
+  ]
+}
