@@ -303,6 +303,15 @@
         height: calc(100% + 10px);
         stroke-width: 3.5;
       }
+      .name,
+      .cap h2,
+      .cap p {
+        overflow-wrap: break-word;
+        max-width: 100%;
+      }
+      .cap > div {
+        min-width: 0;
+      }
       .all .name {
         line-height: 1.15;
         font-size: 16px;
@@ -562,6 +571,13 @@
         }
       }
       @media (max-width: 759px) {
+        /* the line is on the page of each one: here the pictures need the room */
+        .two .cap p {
+          display: none;
+        }
+        .two .cap {
+          min-height: 56px;
+        }
         .wide .two {
           grid-template-columns: 1fr;
           grid-template-rows: 1fr 1fr;

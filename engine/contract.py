@@ -134,7 +134,8 @@ CHATS_README = ".brain/chats/README.md"
 MERGE_RULES = ".brain/.gitattributes"
 CHAT_HOOK = ".brain/hooks/chat.py"
 # The tool that photographs a page as his phone shows it, for chats that build screens.
-LOOK_TOOLS = {f".brain/look/{name}": c.BRAIN_ROOT / "kits" / "look" / name for name in ("proof.js", "faults.js")}
+# Its package.json says that it is CommonJS, whatever the project's own says of its files.
+LOOK_TOOLS = {f".brain/look/{name}": c.BRAIN_ROOT / "kits" / "look" / name for name in ("proof.js", "faults.js", "package.json")}
 KIT_FILES = (CHATS_README, MERGE_RULES, CHAT_HOOK, *LOOK_TOOLS, ".claude/settings.json", *STUB_PLACES)
 
 

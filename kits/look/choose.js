@@ -6,6 +6,7 @@
 // Pictures are scaled so that the page stays under 12 MB, small enough to publish and to open on a phone.
 const fs = require('fs');
 const path = require('path');
+const { launch } = require('./proof.js');
 
 const LIMIT = 11.4e6; // letters of pictures in the page; the template itself is under 0.1 MB
 const TYPES = {
@@ -88,15 +89,9 @@ async function main(argv) {
   const stray = Object.keys(words).filter((n) => !options.has(+n));
   if (stray.length) stop(`options.json speaks of ${stray.join(', ')}, but no picture has that number`);
 
-  let chromium;
-  try {
-    ({ chromium } = require('playwright'));
-  } catch (e) {
-    stop('Playwright is missing: npm install -g playwright, then npx playwright install chromium');
-  }
   const page = fs.readFileSync(path.join(__dirname, 'choose.html'), 'utf8');
   const block = /(<script type="application\/json" id="data">)[\s\S]*?(<\/script>)/;
-  const browser = await chromium.launch();
+  const browser = await launch();
   let html;
   try {
     const tab = await browser.newPage();

@@ -6,7 +6,8 @@ function inPage() {
   if (window.__proof) return;
   const P = (window.__proof = {});
   const cs = (e) => getComputedStyle(e);
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const later = window.setTimeout;
+  const wait = (ms) => new Promise((r) => later(r, ms));
   const shown = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
   const pen = () =>
     P.pen ||
@@ -47,6 +48,64 @@ function inPage() {
     };
   };
 
+  // Canvases drawn on since the last question. A map draws in bursts while its data arrives; one that draws for 40 questions
+  // without a pause is an animation, and nobody waits for the end of that.
+  const drew = new Set();
+  const moving = new WeakSet();
+  let runs = new Map();
+  for (const [kind, ways] of [
+    ['CanvasRenderingContext2D', 'fill stroke fillRect clearRect strokeRect fillText strokeText drawImage putImageData'],
+    ['WebGLRenderingContext', 'drawArrays drawElements'],
+    ['WebGL2RenderingContext', 'drawArrays drawElements drawArraysInstanced drawElementsInstanced'],
+    ['ImageBitmapRenderingContext', 'transferFromImageBitmap'],
+    ['GPUCanvasContext', 'getCurrentTexture'],
+  ])
+    for (const way of window[kind] ? ways.split(' ') : []) {
+      const real = window[kind].prototype[way];
+      window[kind].prototype[way] = function (...a) {
+        drew.add(this.canvas);
+        return real.apply(this, a);
+      };
+    }
+  P.drawn = () => {
+    const v = view();
+    const now = new Map();
+    for (const c of drew) {
+      if (!c.isConnected) continue;
+      const r = c.getBoundingClientRect();
+      if (r.width * r.height < 2000 || r.bottom < 0 || r.top > v.h || r.right < 0 || r.left > v.w) continue;
+      now.set(c, (runs.get(c) || 0) + 1);
+      if (now.get(c) > 40) moving.add(c);
+    }
+    drew.clear();
+    runs = now;
+    return [...now.keys()].some((c) => !moving.has(c));
+  };
+
+  // What the page has planned for the next 3 seconds, in ms from now: a map that draws its route 2.5 s after it came into view looks
+  // finished until then. The same plan is waited for three times at most: a carousel makes a new one after each picture.
+  const plans = new Map();
+  const waited = new Map();
+  const cancel = window.clearTimeout;
+  window.setTimeout = (what, ms = 0, ...a) => {
+    if (typeof what !== 'function' || !(ms > 300 && ms <= 3000)) return later(what, ms, ...a);
+    const id = later(() => {
+      plans.delete(id);
+      what(...a);
+    }, ms);
+    plans.set(id, { due: performance.now() + ms, code: ms + String(what) });
+    return id;
+  };
+  window.clearTimeout = (id) => {
+    plans.delete(id);
+    cancel(id);
+  };
+  P.planned = () => {
+    const fresh = [...plans.values()].filter((p) => (waited.get(p.code) || 0) < 3);
+    for (const code of new Set(fresh.map((p) => p.code))) waited.set(code, (waited.get(code) || 0) + 1);
+    return Math.max(0, ...fresh.map((p) => p.due - performance.now()));
+  };
+
   P.settle = async (cap) => {
     // a page may never go idle, so every wait has an end
     const v = view();
@@ -68,7 +127,6 @@ function inPage() {
       ]),
       wait(cap),
     ]);
-    await wait(200); // a reveal on scroll starts a moment after the scroll
     const moving = document
       .getAnimations()
       .filter((a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().endTime < 3000);
@@ -302,11 +360,11 @@ function inPage() {
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
       const e = n.parentElement;
-      if (!n.data.trim() || !e || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE|DESC|OPTION|TEXTAREA)$/i.test(e.tagName) || !shown(e))
-        continue;
+      if (!n.data.trim() || !e || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE|DESC|OPTION|TEXTAREA)$/i.test(e.tagName)) continue;
       const g = document.createRange();
       g.selectNodeContents(n);
-      add(e, n.data.trim(), [...g.getClientRects()], cs(e));
+      const rects = [...g.getClientRects()];
+      if (rects.some((r) => r.bottom > -9 && r.top < v.h + 9) && shown(e)) add(e, n.data.trim(), rects, cs(e)); // a list of thousands is mostly off the screen
     }
     for (const e of document.querySelectorAll('input,textarea,select')) {
       const hint = !e.value;
@@ -401,18 +459,22 @@ function inPage() {
         'button,a[href],input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab],[role=switch],[role=checkbox],[role=radio],[role=link],[onclick]',
       ),
     );
-    for (const e of document.querySelectorAll('body *'))
-      if (cs(e).cursor === 'pointer' && cs(e.parentElement).cursor !== 'pointer') list.add(e);
-    for (const e of list) {
-      if (
-        !shown(e) ||
-        e.matches(':disabled') ||
-        [...list].some((o) => o !== e && o.contains(e) && !o.matches('body,main,section'))
-      )
-        continue;
-      const s = cs(e);
+    for (const e of document.querySelectorAll('body *')) {
       const r = e.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < v.h && cs(e).cursor === 'pointer' && cs(e.parentElement).cursor !== 'pointer') list.add(e);
+    }
+    const inside = (e) => {
+      for (let a = e.parentElement; a; a = a.parentElement) if (list.has(a) && !a.matches('body,main,section')) return true;
+      return false;
+    };
+    for (const e of list) {
+      const own = e.getBoundingClientRect();
+      if (own.bottom < 0 || own.top > v.h) continue;
+      const tight = (b) => Math.min(b.width, b.height);
+      const r = [e, ...(e.labels || [])].map((x) => x.getBoundingClientRect()).sort((a, b) => tight(b) - tight(a))[0]; // its label answers a tap too
       if (r.width < 2 || r.height < 2 || r.left < 0 || r.top < 0 || r.right > v.w || r.bottom > v.h) continue;
+      if (!shown(e) || e.matches(':disabled') || inside(e)) continue;
+      const s = cs(e);
       if (
         s.display === 'inline' &&
         e.parentElement.textContent.trim().length > e.textContent.trim().length + 2 &&
@@ -429,15 +491,15 @@ function inPage() {
         continue;
       const x = (r.left + r.right) / 2;
       const y = (r.top + r.bottom) / 2;
-      const own = (t) =>
+      const answers = (t) =>
         t &&
         (e.contains(t) ||
           (t.closest('label') && (t.closest('label').control === e || t.closest('label').contains(e))) ||
           (e.tagName === 'LABEL' && t === e.control));
-      if (!own(document.elementFromPoint(x, y))) continue; // covered now
+      if (!answers(document.elementFromPoint(x, y))) continue; // covered now
       const reach = (dx, dy) => {
         let n = 0;
-        while (n < 22 && own(document.elementFromPoint(x + dx * (n + 1), y + dy * (n + 1)))) n += 1;
+        while (n < 22 && answers(document.elementFromPoint(x + dx * (n + 1), y + dy * (n + 1)))) n += 1;
         return n;
       };
       const w = Math.max(r.width, reach(-1, 0) + reach(1, 0) + 1);
@@ -454,12 +516,42 @@ function inPage() {
     return out;
   };
 
+  // A dialog taller than the phone that nothing scrolls: he sees the form and never reaches its button.
+  // Only modal ones, and none that is pushed down: a sheet that hangs below the screen is pulled up by hand.
+  const lost = () => {
+    const v = view();
+    const out = [];
+    for (const d of document.querySelectorAll('dialog, [aria-modal=true]')) {
+      const t = cs(d).transform;
+      if (!shown(d) || (d.tagName === 'DIALOG' && !d.matches(':modal, [aria-modal=true]')) || (t !== 'none' && new DOMMatrix(t).f > 2)) continue;
+      const reached = (e) => {
+        for (let a = e; a && a !== document.documentElement; a = a.parentElement) {
+          if (a !== e && /auto|scroll/.test(cs(a).overflowY) && a.scrollHeight > a.clientHeight + 1) return true;
+          if (cs(a).position === 'fixed') return false;
+        }
+        const m = P.main();
+        return m.root && m.far > 0;
+      };
+      const past = [...d.querySelectorAll('button,a[href],input,select,textarea,[role=button],p,h1,h2,h3,li,label')].filter((e) => {
+        const r = e.getBoundingClientRect();
+        return r.width > 2 && r.height > 2 && (r.bottom > v.h + 4 || r.top < -4) && shown(e) && !reached(e);
+      });
+      const e = past.filter((x) => x.matches('button,a,input,select,textarea,[role=button]')).pop() || past.pop();
+      if (!e) continue;
+      const r = e.getBoundingClientRect();
+      const name = quote(e.innerText || e.getAttribute('aria-label') || e.value || e.placeholder || '');
+      out.push([e, `${name} ${label(e)} in ${label(d)} ${r.bottom > v.h ? `ends ${Math.round(r.bottom - v.h)} px below` : `starts ${Math.round(-r.top)} px above`} the screen, and the dialog does not scroll`, { l: Math.max(0, r.left), t: Math.min(Math.max(0, r.top), v.h) }]);
+    }
+    return out;
+  };
+
   // The faults of what is on the screen now, and the boxes whose contrast is measured on the pictures.
   P.scan = (last, phone) => {
     const v = view();
     const faults = [];
     const say = (kind, e, what, b) => faults.push({ kind, who: label(e), what, x: b.l, y: b.t });
     if (phone) faults.push(...taps());
+    for (const [e, what, b] of lost()) say('cut', e, what, b);
     const undo = sheet('*{pointer-events:auto!important}');
     const T = texts();
     const L = [];
@@ -549,6 +641,8 @@ function inPage() {
   P.page = () => {
     const faults = [];
     const notes = [];
+    if ([...document.querySelectorAll('body *')].some((e) => (e.shadowRoot || e.tagName === 'IFRAME') && shown(e) && e.getBoundingClientRect().height > 8))
+      notes.push('what is inside a frame or a web component is in the pictures, but was not checked for faults');
     const by = P.sideways();
     const real = document.documentElement.clientWidth;
     if (real > P.width + 1)
