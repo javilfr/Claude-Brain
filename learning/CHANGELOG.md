@@ -394,3 +394,30 @@ One section per applied delta, written by `brain learn apply`.
 - lsn-past-about-200-000-tokens-context-finish-b5b2fe: active -> retired
 - lsn-when-lead-merges-moves-helper-output-fil-59fcd1: active -> retired
 - fact-haiku-55-priced-five-times-higher-prompt-005b7b: active -> retired
+
+## 2026-12-22 d-20261222-abe9ef2250
+
+- fact-prices: text edited
+- fact-default-effort: text edited
+- rule-land-before-limit: text edited
+- rule-review-rounds: text edited
+- lsn-run-long-command-background-explicit-tim-200836: text edited
+- own-numbered-menu: text edited
+- own-decide-and-record: text edited
+- rule-lease: active -> retired
+- lsn-keep-lead-large-project-lean-decides-mer-d47284: active -> retired
+
+## 2026-12-22 d-20261222-3cab08ea2e
+
+- lsn-before-opening-another-parallel-chat-say-b91e60: active -> retired
+- lsn-when-several-chats-build-parallel-only-l-d32c2e: active -> retired
+
+## 2026-12-22 d-20261222-e374e6c425
+
+- fact-bench-coding: active -> retired
+- fact-bench-escalation: active -> retired
+
+## 2026-12-22 d-20261222-4a71e1c683
+
+- fact-bench-orchestrator: active -> retired
+- fact-effort-curves: active -> retired

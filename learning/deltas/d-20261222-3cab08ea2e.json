@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-22T12:40:58Z",
+  "id": "d-20261222-3cab08ea2e",
+  "ops": [
+    {
+      "evidence": [
+        "third look of 22 December 2026: it contradicts how the brain works now, or speaks of the model before"
+      ],
+      "id": "lsn-before-opening-another-parallel-chat-say-b91e60",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "third look of 22 December 2026: it contradicts how the brain works now, or speaks of the model before"
+      ],
+      "id": "lsn-when-several-chats-build-parallel-only-l-d32c2e",
+      "op": "SET_STATUS",
+      "status": "retired"
+    }
+  ]
+}

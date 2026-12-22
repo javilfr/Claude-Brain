@@ -1,0 +1,78 @@
+{
+  "at": "2026-12-22T12:40:58Z",
+  "id": "d-20261222-abe9ef2250",
+  "ops": [
+    {
+      "evidence": [
+        "https://platform.claude.com/docs/en/about-claude/pricing"
+      ],
+      "id": "fact-prices",
+      "op": "EDIT_TEXT",
+      "text": "List prices per million tokens, input/output: Fable 5.2 $8/$40, Opus 5.6 $4/$20, Sonnet 5.6 $2/$10, Haiku 5.5 $0.10/$0.50 (Haiku alone costs more above a 100K-token prompt). Cache reads: $0.20, $0.20, $0.10, $0.01."
+    },
+    {
+      "evidence": [
+        "https://platform.claude.com/docs/en/build-with-claude/effort"
+      ],
+      "id": "fact-default-effort",
+      "op": "EDIT_TEXT",
+      "text": "Claude Code's default effort is medium for Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5. The API defaults differ (high for Fable 5.2 only). Thinking cannot be turned off on Fable 5.2, Opus 5.6 or Sonnet 5.6."
+    },
+    {
+      "evidence": [
+        "third look of 22 December 2026: it contradicts how the brain works now, or speaks of the model before"
+      ],
+      "id": "rule-land-before-limit",
+      "op": "EDIT_TEXT",
+      "text": "When a session nears its limits, save and push what is open, so nothing is left half-written, then compact and go on."
+    },
+    {
+      "evidence": [
+        "third look of 22 December 2026: it contradicts how the brain works now, or speaks of the model before"
+      ],
+      "id": "rule-review-rounds",
+      "op": "EDIT_TEXT",
+      "text": "One review round for large or risky work, a second only to confirm blocking fixes, never more than three; a small checked change needs none. A reviewer always finds something, so stop when only style remains."
+    },
+    {
+      "evidence": [
+        "third look of 22 December 2026: it contradicts how the brain works now, or speaks of the model before"
+      ],
+      "id": "lsn-run-long-command-background-explicit-tim-200836",
+      "op": "EDIT_TEXT",
+      "text": "Run a long command in the background with an explicit time limit and go on, its end wakes the chat; without one it is stopped after thirty minutes, the default limit. Split anything longer than two hours into parts that can resume."
+    },
+    {
+      "evidence": [
+        "owner:turn@2026-12-22T05:12:17.528Z#91820a1790c9"
+      ],
+      "id": "own-numbered-menu",
+      "op": "EDIT_TEXT",
+      "text": "When taste decides (icons, names, palettes, layouts), give a numbered menu, ten options with images or five names, and one recommendation, and let him pick; work goes on meanwhile. Then apply the choice everywhere it is used."
+    },
+    {
+      "evidence": [
+        "owner:turn@2026-12-22T05:12:17.528Z#91820a1790c9"
+      ],
+      "id": "own-decide-and-record",
+      "op": "EDIT_TEXT",
+      "text": "Do not stop to ask. Decide using research, record the assumption where he can overturn it, and keep going until all the work is done; stop only when he says so or everything left waits on him. Ask only for what is his: money, deleting, publishing, facts about himself."
+    },
+    {
+      "evidence": [
+        "third look of 22 December 2026: it contradicts how the brain works now, or speaks of the model before"
+      ],
+      "id": "rule-lease",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "third look of 22 December 2026: it contradicts how the brain works now, or speaks of the model before"
+      ],
+      "id": "lsn-keep-lead-large-project-lean-decides-mer-d47284",
+      "op": "SET_STATUS",
+      "status": "retired"
+    }
+  ]
+}

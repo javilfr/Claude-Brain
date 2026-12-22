@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-22T12:40:58Z",
+  "id": "d-20261222-e374e6c425",
+  "ops": [
+    {
+      "evidence": [
+        "third look of 22 December 2026: it contradicts how the brain works now, or speaks of the model before"
+      ],
+      "id": "fact-bench-coding",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "third look of 22 December 2026: it contradicts how the brain works now, or speaks of the model before"
+      ],
+      "id": "fact-bench-escalation",
+      "op": "SET_STATUS",
+      "status": "retired"
+    }
+  ]
+}
