@@ -144,7 +144,7 @@ class TheProjectsList(unittest.TestCase):
         self.assertNotIn("green", (other / said.REQUESTS).read_text())
 
     def test_keys_and_passwords_are_left_out_and_a_pasted_heading_does_not_split_a_message(self):
-        said.add(self.p, [("2026-12-22T03:26:47Z", "The password is hunter2222 and the key sk-ant-abcdefghijklmnop123456.\n## 2026-01-01 10:00 UTC\nnot a new one")])
+        said.add(self.p, [("2026-12-22T03:26:47Z", "The password is hunter2222 and the key sk-""ant-abcdefghijklmnop123456.\n## 2026-01-01 10:00 UTC\nnot a new one")])
         text = self.f.read_text()
         for leak in ("hunter2222", "abcdefghijklmnop"):
             self.assertNotIn(leak, text)

@@ -1039,8 +1039,8 @@ def _features_of(project: Path, target: str) -> None:
 def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project") -> tuple[int, str]:
     """Bring this branch to the release branch: (exit code, commit pushed).
 
-    In this order: the tree is clean, what others released is merged, the
-    gates prove the result, nothing in it looks like a key, one push. When
+    In this order: the tree is clean, what others released is merged, nothing
+    in it looks like a key, the gates prove the result, one push. When
     the release branch moved in the meantime it starts again: two parts that
     are each green can break each other without sharing a file. ``kind``:
     project (gates and records), brain (gates), plain (a repository the brain
@@ -1056,7 +1056,26 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
     # A repository without the brain has no records: its STATUS.md is its owner's.
     is_record = record_test(project) if kind != "plain" else (lambda f: f.startswith(".brain/"))
     fine, rounds, races = "", 0, 0  # fine: the code that may go out, as work_id
-    how, looked = "", False
+    how, looked, searched = "", False, ("", "")
+
+    def key_goes_out(sha: str, tip: str) -> bool:
+        """Says why not when this commit would bring a live key, or when nobody can tell."""
+        nonlocal searched
+        if not remote or searched == (sha, tip):
+            return False
+        try:
+            keyed = leaks.found(project, tip, sha)
+        except leaks.Unsure as e:
+            say(f"refusing to release: whether a live key would go out could not be looked at to the end ({e}). Nothing was pushed. Run `{AGAIN}` again")
+            return True
+        if keyed:
+            say(f"refusing to release: {_list(keyed)} would bring a live key along. Nothing was pushed. Take it out, commit, then `{AGAIN}`: the code reads a key from an "
+                "environment variable, and one that was written down counts as leaked, so he has to replace it where it comes from (NEEDS_YOU.md)"
+                + (". The commits named are only here yet: undo them with `git reset --soft <the commit before>` and commit again without the key" if any(" (commit " in k for k in keyed) else "")
+                + ". Only made up, for a test? Put it together from two parts in the test, or name the file in `release.harmless` of .brain/project.json")
+            return True
+        searched = (sha, tip)
+        return False
     while True:
         status = br.run(project, "status", "--porcelain")
         if status.returncode != 0:
@@ -1106,6 +1125,8 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
                 say(f"not released: the code changed again each of the {ROUNDS} times it was checked, so other chats are releasing now. "
                     f"Nothing was pushed and all their work is merged here. Let them finish, then `{AGAIN}`")
                 return 1, ""
+            if key_goes_out(br.sha_of(project, "HEAD"), tip):  # before the gates: they can take half an hour
+                return 1, ""
             rounds += 1
             light = rounds == ROUNDS and fine and fine == work and not both and not any(f.startswith(".brain/") for f in theirs)
             if not (fast_check(project) if light else prove(project, run)):
@@ -1121,16 +1142,7 @@ def land(project: Path, branch: str, run: bool, push: bool, kind: str = "project
             return 0, ""
         if dirty:
             say(f"note: changed while this ran and not in this release: {_list(dirty)}")
-        try:
-            keyed = leaks.found(project, tip, tested) if remote else []
-        except leaks.Unsure as e:
-            say(f"refusing to release: whether a live key would go out could not be looked at to the end ({e}). Nothing was pushed. Run `{AGAIN}` again")
-            return 1, ""
-        if keyed:
-            say(f"refusing to release: {_list(keyed)} would bring a live key along. Nothing was pushed. Take it out, commit, then `{AGAIN}`: the code reads a key from an "
-                "environment variable, and one that was written down counts as leaked, so he has to replace it where it comes from (NEEDS_YOU.md)"
-                + (". The commits named are only here yet: undo them with `git reset --soft <the commit before>` and commit again without the key" if any(" (commit " in k for k in keyed) else "")
-                + ". Only made up, for a test? Name the file in `release.harmless` of .brain/project.json")
+        if key_goes_out(tested, tip):
             return 1, ""
         books_only = how.startswith("only records")  # no version of its own: nobody goes back to it
         problem = "" if kind != "project" else commit_records(project)[1] if books_only else record_release(project, branch, tested, tip)

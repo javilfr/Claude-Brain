@@ -551,8 +551,10 @@ class Remote(World):
         p = self.project()
         self.put(p, {"pay.js": f"const k = '{key}'\n", ".env.local": "NEXT_PUBLIC_URL=https://example.org\nMAIL_PASSWORD=Kx81-ppq-20z\n",
                      ".env.example": "MAIL_PASSWORD=your-password\n", "ok.js": "const pub = 'AIza" + "SyA1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q'\n"})
+        ran = self.ran()
         code, out = self.release(p)
         self.assertNotReleased(self.main(), code, out)
+        self.assertEqual(self.ran(), ran, "known before the gates, which can take half an hour")
         self.assertIn("refusing to release: .env.local, pay.js would bring a live key along", out)
         self.assertNotIn(key, out)
         self.assertNotIn("Kx81", out)
@@ -573,7 +575,7 @@ class Remote(World):
         p = self.project()
         tip = sh(p, "git", "rev-parse", "HEAD")
         secret = {f"k{i}.ts": f"const key = '{k}';\n" for i, (name, k) in enumerate(KEYS.items()) if not name.startswith(("Google", "JWT")) or name == "Google, new"}
-        secret |= {"role.ts": token(iss="supabase", role="service_role", exp=4102444800), "db.py": "URL = 'postgresql://garden:Kx81ppq20z@ep-one-2.aws.neon.tech/x'\n",
+        secret |= {"role.ts": token(iss="supabase", role="service_role", exp=4102444800), "db.py": "URL = 'postgresql://garden:" + "Kx81ppq20z@ep-one-2.aws.neon.tech/x'\n",
                    "bot/.dev.vars": "MAIL_TOKEN=Kx81-ppq-20z\n"}
         public = {"map.js": "AIza" + "Sy" + made(33), "anon.ts": token(iss="supabase", role="anon", exp=4102444800), "old.ts": token(role="service_role", exp=1600000000),
                   "manual.ts": token(sub="1234567890", name="John Doe"), "test.ts": "sk_" + "test_" + made(24), "pub.ts": "pk_" + "live_" + made(24), "eyj.txt": "eyJ" + made(33) + ".eyJ" + made(80) + "." + made(43),
@@ -807,6 +809,21 @@ class OtherRepositories(World):
         self.assertNotReleased(self.main(), code, out)
         self.assertEqual(self.ran(), ["doctor", "lint"])
         self.assertIn("not run: items check, tests 1 of 4", out)
+
+
+class TheBrainItself(unittest.TestCase):
+    def test_no_file_of_the_brain_holds_what_its_own_release_would_refuse(self):
+        """Two made-up keys in the tests were found at the end of a release, after twelve minutes of gates.
+        The ones named here are on main since November: a trial about a pasted key, and three tests."""
+        from engine import leaks
+        root = Path(__file__).resolve().parents[1]
+        names = br._names(subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True, text=True).stdout) or \
+            [f.relative_to(root).as_posix() for d in ("engine", "tests", "contract", "docs") for f in (root / d).rglob("*") if f.is_file()]
+        texts = {n: (root / n).read_bytes() for n in names if (root / n).is_file()}
+        self.assertGreater(len(texts), 100)
+        known = {"evals/uses/study/tests.jsonl", "tests/test_owner_fit.py", "tests/test_tworepo.py", "tests/test_wip.py"}
+        self.assertEqual([n for n, t in texts.items() if "ovf-secret" not in n and n not in known and len(t) < leaks.TEXT and b"\0" not in t[:8000]
+                          and leaks.keys_in(t.decode("utf-8", "replace"))], [])
 
 
 class GoingBack(World):
