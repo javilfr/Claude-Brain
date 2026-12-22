@@ -32,7 +32,7 @@ def cfg(**over):
 
 
 def two_arm_cfg(**over):
-    """Lead role (opus/medium baseline) with one cheaper arm, sonnet/medium."""
+    """Builder role (opus/medium baseline) with one cheaper arm, sonnet/medium."""
     out = cfg(**over)
     out["bandit"]["arms"] = [["sonnet", "medium"]]
     return out
@@ -67,7 +67,7 @@ def simulate(seed, c_, p_cheap, p_base, steps, change_at=None, p_after=None):
     r = random.Random(1000 + seed)
     picks = []
     for i in range(steps):
-        s = m.suggest_arm(st, c_, CLS, FAM, "lead", "standard", 1, True, r)
+        s = m.suggest_arm(st, c_, CLS, FAM, "builder", "standard", 1, True, r)
         pc = p_after if change_at is not None and i >= change_at else p_cheap
         ok = r.random() < (pc if s["model"] == "sonnet" else p_base)
         st = m.fold(st, [rec.outcome(s["model"], ok, explored=s["explored"], propensity=s["propensity"])], c_)
@@ -173,13 +173,13 @@ class StateAndFold(unittest.TestCase):
 class Bandit(unittest.TestCase):
     def test_I10_safe_arms_only_baseline_when_unsafe(self):
         c_ = cfg()
-        base = m.baseline(c_, "lead")
-        self.assertGreater(len(m.safe_arms(c_, "lead", "standard", 2, True)), 1)
+        base = m.baseline(c_, "builder")
+        self.assertGreater(len(m.safe_arms(c_, "builder", "standard", 2, True)), 1)
         for risk, tier, check in (("standard", 1, False), ("high", 1, True), ("standard", 3, True),
                                   (None, 1, True), ("standard", None, True)):
             with self.subTest(risk=risk, tier=tier, check=check):
-                self.assertEqual(m.safe_arms(c_, "lead", risk, tier, check), [base])
-        for arm in m.safe_arms(c_, "lead", "trivial", 0, True)[1:]:
+                self.assertEqual(m.safe_arms(c_, "builder", risk, tier, check), [base])
+        for arm in m.safe_arms(c_, "builder", "trivial", 0, True)[1:]:
             self.assertLess(m._unit_price(arm, c_), m._unit_price(base, c_), "only cheaper arms are explored")
 
     def test_I10_suggest_never_leaves_baseline_when_unsafe(self):
@@ -187,11 +187,11 @@ class Bandit(unittest.TestCase):
         c_ = two_arm_cfg()
         st, _ = seeded_state(c_, p_cheap=1.0, p_base=0.5, n=30)
         r = random.Random(5)
-        self.assertIn("sonnet", {m.suggest_arm(st, c_, CLS, FAM, "lead", "standard", 1, True, r)["model"]
+        self.assertIn("sonnet", {m.suggest_arm(st, c_, CLS, FAM, "builder", "standard", 1, True, r)["model"]
                                  for _ in range(30)})
         for risk, tier, check in (("standard", 1, False), ("high", 1, True), ("standard", 3, True)):
             for _ in range(40):
-                s = m.suggest_arm(st, c_, CLS, FAM, "lead", risk, tier, check, r)
+                s = m.suggest_arm(st, c_, CLS, FAM, "builder", risk, tier, check, r)
                 self.assertEqual((s["model"], s["effort"]), ("opus", "medium"))
                 self.assertFalse(s["explored"])
                 self.assertEqual(s["propensity"], 1.0)
@@ -213,7 +213,7 @@ class Bandit(unittest.TestCase):
         st = m.fold(st, [rec.outcome("sonnet", False, explored=True, tokens=5_000_000)], c_)
         self.assertFalse(m._budget_ok(st, c_))
         r = random.Random(1)
-        self.assertFalse(any(m.suggest_arm(st, c_, CLS, FAM, "lead", "standard", 1, True, r)["explored"]
+        self.assertFalse(any(m.suggest_arm(st, c_, CLS, FAM, "builder", "standard", 1, True, r)["explored"]
                              for _ in range(50)))
 
     def test_I16_fewer_than_8_outcomes_on_two_arms_returns_default(self):
@@ -221,24 +221,24 @@ class Bandit(unittest.TestCase):
         c_["explore"]["cold_start"] = False  # the gate itself; the cold start is tested in ColdStart
         st, _ = seeded_state(c_, p_cheap=1.0, p_base=0.2, n=7)
         for seed in range(30):
-            s = m.suggest_arm(st, c_, CLS, FAM, "lead", "standard", 1, True, random.Random(seed))
+            s = m.suggest_arm(st, c_, CLS, FAM, "builder", "standard", 1, True, random.Random(seed))
             self.assertEqual((s["model"], s["effort"], s["explored"]), ("opus", "medium", False))
         self.assertIn("role default", s["basis"])
         self.assertIn("0 of 2 safe arms have 8+ outcomes", s["basis"])
         rec = Rec("extra")
         one_ready = m.fold(st, [rec.outcome("opus", False) for _ in range(20)], c_)
-        s = m.suggest_arm(one_ready, c_, CLS, FAM, "lead", "standard", 1, True, random.Random(0))
+        s = m.suggest_arm(one_ready, c_, CLS, FAM, "builder", "standard", 1, True, random.Random(0))
         self.assertIn("1 of 2 safe arms", s["basis"])
         self.assertEqual(s["model"], "opus")
         st8, _ = seeded_state(c_, p_cheap=1.0, p_base=0.2, n=8)
-        s = m.suggest_arm(st8, c_, CLS, FAM, "lead", "standard", 1, True, random.Random(0))
+        s = m.suggest_arm(st8, c_, CLS, FAM, "builder", "standard", 1, True, random.Random(0))
         self.assertIn("Thompson on 16 outcomes over 2 arms", s["basis"])
 
     def test_I13_same_seed_same_choice(self):
         c_ = two_arm_cfg()
         st, _ = seeded_state(c_)
-        a = [m.suggest_arm(st, c_, CLS, FAM, "lead", "standard", 1, True, random.Random(k)) for k in range(20)]
-        b = [m.suggest_arm(st, c_, CLS, FAM, "lead", "standard", 1, True, random.Random(k)) for k in range(20)]
+        a = [m.suggest_arm(st, c_, CLS, FAM, "builder", "standard", 1, True, random.Random(k)) for k in range(20)]
+        b = [m.suggest_arm(st, c_, CLS, FAM, "builder", "standard", 1, True, random.Random(k)) for k in range(20)]
         self.assertEqual(a, b)
 
     def test_converges_to_cheaper_arm_when_pass_rates_equal(self):
@@ -295,9 +295,9 @@ class Bandit(unittest.TestCase):
     def test_propensities_sum_to_one(self):
         c_ = two_arm_cfg()
         st, _ = seeded_state(c_, p_cheap=0.9, p_base=0.9, n=12)
-        probs = m.arm_probabilities(st, c_, CLS, FAM, "lead", "standard", 1, True, random.Random(4), draws=300)
+        probs = m.arm_probabilities(st, c_, CLS, FAM, "builder", "standard", 1, True, random.Random(4), draws=300)
         self.assertAlmostEqual(sum(probs.values()), 1.0, places=9)
-        s = m.suggest_arm(st, c_, CLS, FAM, "lead", "standard", 1, True, random.Random(9))
+        s = m.suggest_arm(st, c_, CLS, FAM, "builder", "standard", 1, True, random.Random(9))
         self.assertAlmostEqual(s["propensity"], probs[f"{s['model']}/{s['effort']}"], delta=0.15)
         self.assertGreater(s["propensity"], 0)
 
@@ -660,12 +660,12 @@ class ColdStart(unittest.TestCase):
     never where the safety rules forbid it."""
 
     def setUp(self):
-        self.c_ = cfg()  # the real arms: haiku/low .. fable/high
+        self.c_ = cfg()  # the real arms
         rec = Rec("base")
         self.st = m.fold(m.empty_state(), [rec.outcome("opus", True) for _ in range(40)], self.c_)
 
     def picks(self, n=400, **kw):
-        args = dict(task_class=CLS, family=FAM, role="lead", risk="standard", tier=2, has_check=True)
+        args = dict(task_class=CLS, family=FAM, role="builder", risk="standard", tier=2, has_check=True)
         args.update(kw)
         r = random.Random(7)
         return [m.suggest_arm(self.st, self.c_, args["task_class"], args["family"], args["role"], args["risk"],
@@ -674,7 +674,7 @@ class ColdStart(unittest.TestCase):
     def test_tries_only_one_step_down_at_a_bounded_rate(self):
         got = self.picks()
         arms = {f"{s['model']}/{s['effort']}" for s in got}
-        self.assertLessEqual(arms, {"opus/medium", "opus/low", "sonnet/medium"})
+        self.assertEqual(arms, {"opus/medium", "sonnet/medium"})
         share = sum(s["explored"] for s in got) / len(got)
         self.assertGreater(share, 0.05)
         self.assertLessEqual(share, self.c_["explore"]["cold_rate"] + 0.05)
@@ -683,7 +683,7 @@ class ColdStart(unittest.TestCase):
         self.assertTrue(0 < ex["propensity"] <= self.c_["explore"]["cold_rate"] + 0.05)
 
     def test_propensity_matches_the_choice_frequency(self):
-        probs = m.arm_probabilities(self.st, self.c_, CLS, FAM, "lead", "standard", 2, True, random.Random(3), draws=600)
+        probs = m.arm_probabilities(self.st, self.c_, CLS, FAM, "builder", "standard", 2, True, random.Random(3), draws=600)
         got = self.picks(n=1)[0]
         self.assertAlmostEqual(got["propensity"], probs[f"{got['model']}/{got['effort']}"], delta=0.1)
 
@@ -696,8 +696,8 @@ class ColdStart(unittest.TestCase):
             self.assertNotEqual(s["effort"], "low")
 
     def test_high_risk_runs_on_opus_even_for_a_cheaper_role(self):
-        self.assertEqual(m.risk_baseline(self.c_, "builder", "high"), ("opus", "medium"))
-        self.assertEqual(m.risk_baseline(self.c_, "builder", "standard"), ("sonnet", "medium"))
+        self.assertEqual(m.risk_baseline(self.c_, "mechanical", "high"), ("opus", "medium"))
+        self.assertEqual(m.risk_baseline(self.c_, "mechanical", "standard"), ("sonnet", "medium"))
         self.assertEqual(m.risk_baseline(self.c_, "scout", "standard", "code.review"), ("haiku", "medium"))
 
     def test_the_rate_cap_counts_outcomes_without_a_cost(self):
@@ -707,7 +707,7 @@ class ColdStart(unittest.TestCase):
         st = m.fold(m.empty_state(), rows, self.c_)
         self.assertEqual(len(st["window"]), 16)
         self.assertFalse(m._budget_ok(st, self.c_))  # 6 of 16 explored: over 25 %
-        s = m.suggest_arm(st, self.c_, CLS, FAM, "lead", "standard", 2, True, random.Random(0))
+        s = m.suggest_arm(st, self.c_, CLS, FAM, "builder", "standard", 2, True, random.Random(0))
         self.assertFalse(s["explored"])
         self.assertIn("cap reached", s["basis"])
 

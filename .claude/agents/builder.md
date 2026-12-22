@@ -2,7 +2,7 @@
 name: builder
 description: One bounded item with named files and an acceptance command.
 tools: Read, Grep, Glob, Edit, Write, Bash
-model: sonnet
+model: opus
 effort: medium
 omitClaudeMd: true
 ---

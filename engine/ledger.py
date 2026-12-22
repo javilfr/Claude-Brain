@@ -10,7 +10,14 @@ repeated too, so each id is counted once (the copy with the largest
 
 Pricing comes from ``memory/models.json`` (US dollars per million tokens).
 ``output_tokens`` already includes thinking tokens, so thinking is reported
-as a share of output and never added on top.
+as a share of output and never added on top. A model missing from that table
+is named beside a figure marked as an estimate. The request that writes a
+compaction summary leaves no usage in the transcript, so a compacted chat
+cost a little more than any figure here.
+
+The whole project is the sum of the run records ``close`` writes in the
+project's own ``.brain/log/`` (one file per session, so chats never collide
+and git merges them); ``project_records`` reads them, unmerged branches too.
 
 ``close`` relies on the model remembering to run it, which it does not
 always do (round2/05). So boot marks the session open
@@ -26,7 +33,8 @@ import re
 from pathlib import Path
 
 from . import common as c
-from . import learn
+from . import branches as br
+from . import learn, mlearn
 
 COUNTERS = ("in", "cache_write", "cache_read", "out", "thinking")
 BIG_TOOL_RESULT_TOKENS = 5000
@@ -70,7 +78,7 @@ def read_transcript(path: Path | str) -> dict:
     messages: dict[str, dict] = {}
     stamps: list[str] = []
     efforts: dict[str, int] = {}
-    big = 0
+    big = compactions = 0
     for row in c.iter_jsonl_stream(path):
         ts = row.get("timestamp")
         if isinstance(ts, str) and ts:
@@ -89,34 +97,64 @@ def read_transcript(path: Path | str) -> dict:
             eff = row.get("effort")
             if isinstance(eff, str) and eff:
                 efforts[eff] = efforts.get(eff, 0) + 1
+        elif kind == "system" and row.get("subtype") == "compact_boundary":
+            compactions += 1
         elif kind == "user" and isinstance(msg.get("content"), list):
             for block in msg["content"]:
                 if isinstance(block, dict) and block.get("type") == "tool_result":
                     if c.est_tokens(_tool_result_text(block)) > BIG_TOOL_RESULT_TOKENS:
                         big += 1
     effort = max(sorted(efforts), key=lambda e: efforts[e]) if efforts else ""
-    return {"messages": list(messages.values()), "stamps": stamps, "effort": effort, "big_tool_results": big}
+    return {"messages": list(messages.values()), "stamps": stamps, "effort": effort,
+            "big_tool_results": big, "compactions": compactions}
 
 
 # ---------------------------------------------------------------- pricing
-def rates_for(model: str, models_cfg: dict) -> dict:
-    """Per-million prices for a model id or alias; unknown models use the fallback."""
+# What may follow a known id: a date, "[1m]", "@…", "-v1:0". Another short
+# number is another version, not a form of this one.
+SUFFIX = r"(?!\d)(?!-\d{1,3}(?!\d))"
+
+
+def _row(model: str, models_cfg: dict) -> dict | None:
+    """The price row of an id, of a dated or suffixed form of one, or of a
+    family's current model when only the family is named; None when unknown."""
     models = (models_cfg or {}).get("models", {})
-    if model in models:
-        return models[model]
-    for mid, m in models.items():
-        if m.get("alias") == model or model.startswith(mid):
-            return m
-    return (models_cfg or {}).get("fallback_price", {})
+    mid = model if model in models else (models_cfg or {}).get("default", {}).get(model)
+    if mid in models:
+        return models[mid]
+    return next((m for k, m in models.items() if m.get("alias") == model or re.search(re.escape(k) + SUFFIX, model)), None)
+
+
+def rates_for(model: str, models_cfg: dict) -> dict:
+    """Per-million prices for a model id or family. For an unknown id this is
+    only an estimate (its family's current price, else the fallback):
+    ``summarise`` lists such ids under ``unpriced``."""
+    return (_row(model, models_cfg) or _row(_alias(model, models_cfg), models_cfg)
+            or (models_cfg or {}).get("fallback_price", {}))
+
+
+def _prompt(u: dict) -> int:
+    """The size of one request's prompt, which is the context it carried."""
+    return u["in"] + u["cache_write"] + u["cache_read"]
+
+
+def price_parts(model: str, u: dict, models_cfg: dict) -> dict:
+    """Dollars of one request, split into fresh input, cache writing,
+    re-reading from cache, and output."""
+    r = rates_for(model, models_cfg)
+    long = r.get("long_prompt")
+    if long and _prompt(u) > long["over"]:
+        r = long
+    w5 = r.get("cache_write_5m", r.get("cache_write", 0.0))
+    w1 = r.get("cache_write_1h", w5)
+    return {"in": u["in"] * r.get("in", 0.0) / 1e6,
+            "write": (u["cache_write_5m"] * w5 + u["cache_write_1h"] * w1) / 1e6,
+            "reread": u["cache_read"] * r.get("cache_read", 0.0) / 1e6,
+            "out": u["out"] * r.get("out", 0.0) / 1e6}
 
 
 def price(model: str, u: dict, models_cfg: dict) -> float:
-    r = rates_for(model, models_cfg)
-    w5 = r.get("cache_write_5m", r.get("cache_write", 0.0))
-    w1 = r.get("cache_write_1h", w5)
-    cost = (u["in"] * r.get("in", 0.0) + u["cache_write_5m"] * w5 + u["cache_write_1h"] * w1
-            + u["cache_read"] * r.get("cache_read", 0.0) + u["out"] * r.get("out", 0.0)) / 1_000_000
-    return cost
+    return sum(price_parts(model, u, models_cfg).values())
 
 
 def _empty() -> dict:
@@ -144,12 +182,16 @@ def _parse_ts(ts: str) -> _dt.datetime | None:
 
 def summarise(main_path, sub_paths, models_cfg: dict) -> dict:
     """Priced totals for one session: per model, main versus helpers, cache
-    share of the main conversation, oversized tool results, and wall time."""
+    share of the main conversation, oversized tool results, wall time, and
+    what fills the main conversation (``context_*``, ``compactions``,
+    ``main_parts``)."""
     per_model: dict[str, dict] = {}
     main_acc, help_acc = _empty(), _empty()
     stamps: list[str] = []
     main_models: dict[str, int] = {}
-    main = read_transcript(main_path) if main_path else {"messages": [], "stamps": [], "effort": "", "big_tool_results": 0}
+    main = (read_transcript(main_path) if main_path
+            else {"messages": [], "stamps": [], "effort": "", "big_tool_results": 0, "compactions": 0})
+    parts = dict.fromkeys(("in", "write", "reread", "out"), 0.0)
     helpers = 0
     sources = [(main, True)] + [(read_transcript(p), False) for p in sub_paths or []]
     for data, is_main in sources:
@@ -161,6 +203,8 @@ def summarise(main_path, sub_paths, models_cfg: dict) -> dict:
             _add(per_model.setdefault(m["model"], _empty()), m["usage"], cost)
             _add(main_acc if is_main else help_acc, m["usage"], cost)
             if is_main:
+                for k, v in price_parts(m["model"], m["usage"], models_cfg).items():
+                    parts[k] += v
                 main_models[m["model"]] = main_models.get(m["model"], 0) + 1
     totals = _empty()
     for acc in (main_acc, help_acc):
@@ -182,6 +226,11 @@ def summarise(main_path, sub_paths, models_cfg: dict) -> dict:
         "helpers": helpers,
         "helper_cost_share": round(help_acc["cost"] / totals["cost"], 4) if totals["cost"] else 0.0,
         "big_tool_results": main["big_tool_results"],
+        "unpriced": sorted(m for m in per_model if _row(m, models_cfg) is None),
+        "context_now": _prompt(main["messages"][-1]["usage"]) + main["messages"][-1]["usage"]["out"] if main["messages"] else 0,
+        "context_max": max((_prompt(m["usage"]) for m in main["messages"]), default=0),
+        "compactions": main["compactions"],
+        "main_parts": {k: round(v, 6) for k, v in parts.items()},
         "main_model": max(sorted(main_models), key=lambda m: main_models[m]) if main_models else "",
         "main_effort": main["effort"],
         "first": first,
@@ -203,13 +252,29 @@ def _tokens(acc: dict) -> int:
     return acc["in"] + acc["cache_write"] + acc["cache_read"] + acc["out"]
 
 
+def _money(cost: float, unpriced: list[str]) -> str:
+    """A dollar figure, marked when it rests on a price nobody looked up."""
+    return f"${cost:.2f}" + (f" (an estimate; price unknown: {', '.join(unpriced)}; add it to memory/models.json)" if unpriced else "")
+
+
+def filling_line(s: dict) -> str:
+    """What this chat's own conversation carries: the line that says whether
+    to go on here or to hand over."""
+    own = s["main"]["cost"] or 1.0
+    n = s["compactions"]
+    return (f"this chat: {s['main']['messages']} requests, context now {_k(s['context_now'])} (largest {_k(s['context_max'])}), "
+            f"compacted {n} time{'' if n == 1 else 's'}; of its own cost {s['main_parts']['reread'] / own:.0%} is re-reading "
+            f"the context and {s['main_parts']['write'] / own:.0%} writing it to the cache")
+
+
 def format_summary(sid: str, s: dict) -> list[str]:
     lines = [f"session {sid[:12]}: {s['wall_minutes']} min, {s['helpers']} helper(s), main model {s['main_model'] or 'none'}"]
     for model, m in list(s["models"].items())[:6]:
         lines.append(f"  {model}: in {_k(m['in'])}, cache write {_k(m['cache_write'])}, cache read {_k(m['cache_read'])}, "
                      f"out {_k(m['out'])} (thinking {_k(m['thinking'])}), ${m['cost']:.2f}")
     t = s["totals"]
-    lines.append(f"total: {_k(_tokens(t))} tokens, ${t['cost']:.2f}; helpers {s['helper_cost_share']:.0%} of cost")
+    lines.append(f"total: {_k(_tokens(t))} tokens, {_money(t['cost'], s['unpriced'])}; helpers {s['helper_cost_share']:.0%} of cost")
+    lines.append(filling_line(s))
     lines.append(f"main conversation read from cache: {s['cache_read_share']:.0%} (target 80% or more)")
     lines.append(f"tool results over {BIG_TOOL_RESULT_TOKENS} tokens in main: {s['big_tool_results']}")
     return lines
@@ -248,8 +313,8 @@ def _model_rows(s: dict) -> dict:
 
 
 def _alias(model: str, models_cfg: dict) -> str:
-    """The short name the routing tables use ('opus'), or the id itself."""
-    return str(rates_for(model, models_cfg).get("alias") or model) if model else ""
+    """The family name the statistics use ('opus'), or the id itself."""
+    return mlearn._alias(model, {"models": models_cfg or {}})
 
 
 def _command_gates(project: Path) -> set[str]:
@@ -319,6 +384,22 @@ def _outcomes(sid: str, at: str, family: str, classes: list[str], tier, s: dict,
     return out
 
 
+USAGE = ("model", "models", "totals", "helpers", "cache_read_share", "wall_minutes", "context_max", "compactions", "unpriced")
+
+
+def _recorded(rec: dict) -> int:
+    """Tokens a run record or ledger row accounts for."""
+    return sum(_tokens({k: int(m.get(k) or 0) for k in COUNTERS}) for m in (rec.get("models") or {}).values())
+
+
+def _keep_fuller(new: dict, old: dict) -> None:
+    """A chat that goes on in a fresh container can have lost part of its
+    transcript; closing it again must not shrink what is already recorded."""
+    if _recorded(old) > _recorded(new):
+        new.update({k: old[k] for k in USAGE if k in old})
+        new.pop("usage", None)
+
+
 def capture(brain_root: Path | None = None, sid: str | None = None, main_path=None, sub_paths=None,
             project: Path | None = None, outcome: str = "", classes: list[str] | None = None,
             tier: int | None = None, note: str = "", models_cfg: dict | None = None,
@@ -364,9 +445,12 @@ def capture(brain_root: Path | None = None, sid: str | None = None, main_path=No
         record = {"session": sid, "at": at, "tier": tier, "classes": classes, "outcome": outcome,
                   "note": note, "models": _model_rows(s), "totals": s["totals"], "helpers": s["helpers"],
                   "cache_read_share": s["cache_read_share"], "wall_minutes": s["wall_minutes"],
+                  "context_max": s["context_max"], "compactions": s["compactions"], "unpriced": s["unpriced"],
                   "gates": [{k: g[k] for k in ("gate", "exit_code", "at")} for g in gates]}
         if not usage_known:
             record["usage"] = "unknown"
+        if existing:
+            _keep_fuller(record, c.read_json(path, {}) or {})
         c.write_json(path, record)
         result["run_record"] = str(path)
 
@@ -376,6 +460,7 @@ def capture(brain_root: Path | None = None, sid: str | None = None, main_path=No
                 "helpers": s["helpers"], "cache_read_share": s["cache_read_share"], "wall_minutes": s["wall_minutes"]}]
     if not usage_known:
         records[0].update(models={}, cache_read_share=None, wall_minutes=None, usage="unknown")
+    _keep_fuller(records[0], prev_ledger)
     if classes and gates:
         per_class = []
         for cls in classes:
@@ -405,6 +490,81 @@ def capture(brain_root: Path | None = None, sid: str | None = None, main_path=No
         except (ImportError, AttributeError):
             pass
     return result
+
+
+# ---------------------------------------------------------------- the whole project
+RUN_FILE = re.compile(r"^\d{4}-\d{2}-\d{2}-.+\.json$")
+
+
+def project_records(project: Path) -> tuple[list[dict], set[str], str]:
+    """(run records, sessions found only on unmerged branches, problem).
+
+    One record per session, the fullest when a session left several (closed on
+    two days, or on two branches). Branches are read as last fetched."""
+    project = Path(project)
+    here = [c.read_json(f, {}) for f in sorted((project / ".brain" / "log").glob("*.json")) if RUN_FILE.match(f.name)]
+    blobs: dict[str, None] = {}
+    problem, branches = "", []
+    if (project / ".git").exists():
+        branches = br.remote_branches(project)
+        if br.run(project, "for-each-ref", "--count=1").returncode:
+            problem = "git could not list the branches"
+    for b in branches:
+        r = br.run(project, "ls-tree", "-r", b["sha"], "--", ".brain/log/")
+        if r.returncode:
+            problem = f"branch {b['name']} could not be read"
+        for line in r.stdout.splitlines():
+            meta, _, name = line.partition("\t")
+            if RUN_FILE.match(name.rsplit("/", 1)[-1]):
+                blobs[meta.split()[2]] = None
+    there = []
+    for text in br._cat(project, list(blobs)):
+        try:
+            there.append(json.loads(text or ""))
+        except json.JSONDecodeError:
+            problem = "a run record on a branch could not be read"
+    best: dict[str, dict] = {}
+    for rec in here + there:
+        sid = str(rec.get("session") or "") if isinstance(rec, dict) else ""
+        if sid and (sid not in best or _recorded(rec) > _recorded(best[sid])):
+            best[sid] = rec
+    on_disk = {str(r.get("session")) for r in here if isinstance(r, dict)}
+    return list(best.values()), set(best) - on_disk, problem
+
+
+def project_lines(project: Path, models_cfg: dict) -> list[str]:
+    recs, elsewhere, problem = project_records(project)
+    if not recs:
+        return ["no session has been recorded in this project yet (`brain close` records one)"] + ([f"problem: {problem}"] if problem else [])
+    total, families = _empty(), {}
+    unpriced: set[str] = set()
+    for r in recs:
+        unpriced |= set(r.get("unpriced") or [])
+        for model, m in (r.get("models") or {}).items():
+            row = {k: int(m.get(k) or 0) for k in COUNTERS}
+            cost = float(m.get("cost") or 0.0)
+            _add(total, row, cost)
+            fam = _alias(model, models_cfg)
+            families[fam] = families.get(fam, 0.0) + cost
+    cost = lambda r: sum(float(m.get("cost") or 0.0) for m in (r.get("models") or {}).values())
+    blank = sum(1 for r in recs if not _recorded(r))
+    more = [f"{len(elsewhere)} only on branches not merged here"] * bool(elsewhere) + [f"{blank} without token counts"] * bool(blank)
+    lines = [f"sessions recorded: {len(recs)}" + (f" ({', '.join(more)})" if more else "")
+             + "; chats that ran without the brain are not among them",
+             f"total: {_money(total['cost'], sorted(unpriced))} at list prices, which are not his bill: "
+             + ", ".join(f"{f} ${v:.2f}" for f, v in sorted(families.items(), key=lambda x: -x[1])),
+             f"tokens: {_k(_tokens(total))} (in {_k(total['in'])}, cache write {_k(total['cache_write'])}, "
+             f"cache read {_k(total['cache_read'])}, out {_k(total['out'])})"]
+    sized = [r for r in recs if r.get("context_max")]
+    if sized:
+        top = max(sized, key=lambda r: r["context_max"])
+        lines.append(f"largest context: {_k(top['context_max'])} in session {str(top['session'])[:12]}"
+                     + (f" (known for {len(sized)} of {len(recs)})" if len(sized) < len(recs) else ""))
+    lines.append("dearest sessions:")
+    for r in sorted(recs, key=cost, reverse=True)[:5]:
+        about = c.clip(str(r.get("note") or ", ".join(r.get("classes") or [])), 60)
+        lines.append(f"  {str(r.get('at'))[:10]} {str(r['session'])[:12]}: ${cost(r):.2f}, {r.get('helpers', 0)} helper(s)" + (f", {about}" if about else ""))
+    return lines + ([f"problem: {problem}; the total may be too low"] if problem else [])
 
 
 # ---------------------------------------------------------------- unclosed sessions
@@ -467,6 +627,16 @@ def repair_unclosed(project: Path, previous_marker: dict, brain_root: Path | Non
 
 # ---------------------------------------------------------------- cli
 def cmd_ledger(args) -> int:
+    if args.project:
+        project = Path(args.project).expanduser().resolve()
+        if not c.is_managed(project):
+            print(f"{project} is not a project the brain manages (no .brain/project.json); run: brain init {project}")
+            return 1
+        if args.json:
+            print(json.dumps(project_records(project)[0], indent=2, sort_keys=True))
+            return 0
+        print("\n".join(project_lines(project, c.read_json(c.BRAIN_ROOT / "memory" / "models.json", {}) or {})))
+        return 0
     sid = args.session or c.session_id()
     main, subs = c.transcript_paths(sid)
     if main is None or not main.is_file():
@@ -530,7 +700,7 @@ def cmd_close(args) -> int:
     else:
         print(f"tokens: {_k(_tokens(t))} (in {_k(t['in'])}, cache write {_k(t['cache_write'])}, "
               f"cache read {_k(t['cache_read'])}, out {_k(t['out'])})")
-        print(f"cost: ${t['cost']:.2f}; helpers {s['helpers']} ({s['helper_cost_share']:.0%} of cost)")
+        print(f"cost: {_money(t['cost'], s['unpriced'])}; helpers {s['helpers']} ({s['helper_cost_share']:.0%} of cost)")
         print(f"main conversation read from cache: {s['cache_read_share']:.0%}")
         est = declared.get("est_minutes")
         if s.get("wall_minutes") and est:
@@ -575,8 +745,9 @@ def close_push(project, brain_root=None) -> list[str]:
 
 
 def register(sub) -> None:
-    p = sub.add_parser("ledger", help="real token use and cost of a session")
+    p = sub.add_parser("ledger", help="real token use and cost of this session, or of a whole project")
     p.add_argument("--session", help="session id (default: this session)")
+    p.add_argument("--project", help="the whole project instead: every session recorded in this folder")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_ledger)
 

@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 
 from . import common as c
+from . import mlearn
 from .contract import STUB_LIMIT
 
 LIMITS = {"claude_md": 6000, "stub": STUB_LIMIT, "description": 300, "agents": 6, "skills": 12, "skill_lines": 500}
@@ -53,6 +54,8 @@ def check(brain_root: Path | None = None) -> tuple[list[str], dict]:
     info["stub_bytes"] = len(stub.encode())
     if info["stub_bytes"] > LIMITS["stub"]:
         errs.append(f"project stub is {info['stub_bytes']} bytes (limit {LIMITS['stub']})")
+    models = c.read_json(root / "memory" / "models.json", {}) or {}
+    runs_on = lambda r: f"{mlearn._alias(r.get('model'), {'models': models})} {r.get('effort')}"
     desc_chars = 0
     agents = sorted((root / ".claude" / "agents").glob("*.md"))
     skills = sorted((root / ".claude" / "skills").glob("*/SKILL.md"))
@@ -80,6 +83,9 @@ def check(brain_root: Path | None = None) -> tuple[list[str], dict]:
             for need in ("model", "effort", "tools"):
                 if not fm.get(need):
                     errs.append(f"agent {label}: '{need}' must be set explicitly (an unset model inherits the lead's)")
+            role = (models.get("roles") or {}).get(label)
+            if role and runs_on(fm) != runs_on(role):
+                errs.append(f"agent {label} runs on {runs_on(fm)}, but memory/models.json gives that role {runs_on(role)}; make them agree")
     info["always_loaded_tokens"] = c.est_tokens(claude) + c.est_tokens(stub) + desc_chars // 4
     return errs, info
 

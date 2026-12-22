@@ -252,7 +252,7 @@ class Contracts(Base):
         p = self.project()
         con = hr.hire("Build the settings screen for the phone", brain_root=self.b, project=p, check="true", family="software", task_class="software.ui")
         self.assertEqual(con["template"], "phone-ui-builder")
-        self.assertEqual((con["base_agent"], con["model"], con["effort"]), ("builder", "sonnet", "medium"))
+        self.assertEqual((con["base_agent"], con["model"], con["effort"]), ("builder", "opus", "medium"))
         self.assertTrue(Path(con["brief"]).is_file())
         cpath = p / ".brain" / "log" / "hr" / f"{con['id']}.json"
         other = self.helper_transcript("h-00000000-ffffff", 999999)
@@ -473,26 +473,6 @@ class ReviewFindings(Base):
             self.assertEqual(code, 0, out)
             self.assertIn("dry run", out)
 
-    def test_cap_counts_this_sessions_contracts_with_or_without_a_project(self):
-        """S1: the four-helper cap applies with no project; other sessions' leftovers do not block."""
-        os.environ["TMPDIR"] = str(Path(self._tmp.name) / "tmp")
-        Path(os.environ["TMPDIR"]).mkdir()
-        import tempfile as _t
-        _t.tempdir = None
-        try:
-            os.environ["BRAIN_SESSION_ID"] = "crashed-session"
-            for i in range(4):
-                self.run_cli("hr", "hire", f"Build screen number {i} for the phone layout", "--check", "true", "--parallel")
-            os.environ["BRAIN_SESSION_ID"] = "sess-hr"
-            codes = [self.run_cli("hr", "hire", f"Build another screen {i} for the phone layout", "--check", "true", "--parallel")[0] for i in range(5)]
-            self.assertEqual(codes[:4], [0, 0, 0, 0])
-            self.assertEqual(codes[4], 1)
-            code, out = self.run_cli("hr", "hire", "Build one more screen for the phone layout", "--check", "true", "--parallel", "--dry-run")
-            self.assertEqual(code, 0)
-            self.assertIn("dry run", out)
-        finally:
-            _t.tempdir = None
-
     def test_an_early_settle_leaves_the_contract_open_for_a_later_one(self):
         """S2: settling before the helper's transcript exists must not lose the hire."""
         p = self.project()
@@ -603,10 +583,10 @@ class ReviewFindings(Base):
     def test_config_overlay_and_ratio_window(self):
         cfgfile = self.b / "memory" / "ml_config.json"
         data = c.read_json(cfgfile)
-        data["hr"] = {"bands": {"M": 77000}, "hire": {"max_helpers": 2}}
+        data["hr"] = {"bands": {"M": 77000}, "hire": {"startup_tokens": 2}}
         c.write_json(cfgfile, data)
         hc = hr.cfg_of(self.b)
-        self.assertEqual((hc["bands"]["M"], hc["bands"]["S"], hc["hire"]["max_helpers"]), (77000, 20000, 2))
+        self.assertEqual((hc["bands"]["M"], hc["bands"]["S"], hc["hire"]["startup_tokens"]), (77000, 20000, 2))
         state = {}
         for i in range(50):
             hr.fold_hire(state, {"hr": {}}, {"template": "t", "size": "M", "band_tokens": 1000, "actual_tokens": 1000})

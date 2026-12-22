@@ -242,7 +242,7 @@ def transcript_report(main: Path | None, subs: list[Path]) -> list[str]:
         f"whole-file re-reads of a file already read: {repeats} (target 0; read a range, or search)",
         f"read-only calls made one at a time in a row: {single_reads} (send independent reads together)",
         f"models used by the main conversation: {len(models)} (target 1; a switch re-reads everything uncached)",
-        f"helpers started: {len(subs)} (each starts cold; at most four at once)",
+        f"helpers started: {len(subs)} (each starts cold)",
     ]
     try:
         from . import ledger

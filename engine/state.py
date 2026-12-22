@@ -386,19 +386,16 @@ def req_counts(project: Path) -> dict:
 
 
 def last_run(project: Path) -> dict:
-    logs = sorted((Path(project) / ".brain" / "log").glob("*-*.json"))
+    logs = sorted((Path(project) / ".brain" / "log").glob("[0-9]*-*.json"))  # not open-session.json
     return c.read_json(logs[-1], {}) if logs else {}
 
 
 def project_cost(project: Path) -> tuple[float, int]:
-    total, n = 0.0, 0
-    for f in (Path(project) / ".brain" / "log").glob("*-*.json"):
-        rec = c.read_json(f, {}) or {}
-        cost = (rec.get("totals") or {}).get("cost")
-        if isinstance(cost, (int, float)):
-            total += cost
-            n += 1
-    return total, n
+    """(list price, sessions) of every session recorded for the project."""
+    from . import ledger
+    costs = [(r.get("totals") or {}).get("cost") for r in ledger.project_records(project)[0]]
+    costs = [x for x in costs if isinstance(x, (int, float))]
+    return sum(costs), len(costs)
 
 
 def write_status(project: Path) -> str:
