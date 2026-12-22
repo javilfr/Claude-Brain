@@ -889,6 +889,8 @@ class OtherRepositories(World):
         with mock.patch.object(c, "BRAIN_ROOT", b):
             done, out = self.release(None, "--brain", "--back", old, words=())
         self.assertEqual(done, 0, out)
+        self.assertIn("`BRAIN release --brain --run-gates --push`", out, "a project may be attached: without the word it would be released instead")
+        self.assertNotIn("BRAIN release --run-gates", out)
         self.assertEqual({f: (b / f).read_text() for f in code}, code)
         self.assertEqual({f: (b / f).read_text() for f in kept}, kept)
         self.assertEqual(((b / "engine/x.py").read_text(), (b / ".claude/skills/b").exists(), (b / ".brain").exists()), ("x = 1\n", False, False))

@@ -43,9 +43,12 @@ SKIP_RE = re.compile(r"^\+.*(\.skip\(|\bxit\(|\bxdescribe\(|@unittest\.skip|@pyt
 STUB_RE = re.compile(r"^\+.*\b(TODO|FIXME|XXX)\b|^\+.*raise NotImplementedError")
 
 
+_for_brain = False  # `release --brain`: with a project attached, the commands it prints must name the brain too
+
+
 def say(text: str) -> None:
     """Printed at once: a release in the background is read while it runs."""
-    print(text, flush=True)
+    print(text.replace("BRAIN release", "BRAIN release --brain") if _for_brain else text, flush=True)
 
 
 def log_dir(project: Path | None) -> Path:
@@ -1388,6 +1391,8 @@ def _release(project: Path, branch: str, args, kind: str) -> tuple[int, str]:
 
 
 def cmd_release(args) -> int:
+    global _for_brain
+    _for_brain = bool(args.brain)
     brain = Path(c.BRAIN_ROOT).resolve()
     asked = args.project or os.environ.get("BRAIN_PROJECT") or ""
     found = c.resolve_project(args.project)
