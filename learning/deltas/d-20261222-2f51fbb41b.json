@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-22T14:25:00Z",
+  "id": "d-20261222-2f51fbb41b",
+  "ops": [
+    {
+      "op": "RULE",
+      "row": {
+        "class": [
+          "standing"
+        ],
+        "created": "2026-12-22",
+        "evidence": [
+          "owner:turn@2026-12-22T13:50:00Z#e74ad573b299",
+          "owner:turn@2026-12-22T13:50:00Z#7813086761f3"
+        ],
+        "id": "own-app-shows-collection-places-trips-fed-on-add0ad",
+        "importance": 3,
+        "quote_sha256": "e74ad573b2993ac6260ac43edaf8cd4400e2110830a256028538e600332e0ca7",
+        "replaces": [],
+        "scope": "global",
+        "status": "active",
+        "text": "An app that shows a collection, places or trips is fed only through the chat and looks finished every day: no forms, add buttons, settings or backup, and nothing that reads as empty or unfinished. What he has not confirmed is left out or marked as an example until he confirms it.",
+        "trust": "owner-stated",
+        "type": "standing"
+      }
+    }
+  ]
+}
