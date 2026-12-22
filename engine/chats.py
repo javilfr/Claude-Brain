@@ -199,7 +199,7 @@ def standing(ch: Chat) -> str:
             return "planned"
         since = max(_time(ch.opened), answered)
         return "silent" if since and now - since > SILENT_MINUTES * 60 else "opened"
-    if ch.state == "done" and ch.reported >= answered:
+    if ch.state == "done" and ch.reported > answered:
         return "done"
     if ch.state in ("question", "blocked") and ch.reported > answered:
         return ch.state
@@ -241,10 +241,30 @@ def strays(project: Path, chats: list[Chat]) -> tuple[list[dict], list[str]]:
         if b["name"] == main:
             notes.append(f"- {main} has {b['commits']} commit(s) this branch lacks → `git merge origin/{main}` (a release does it too)")
         elif lead:
-            notes.append(f"- {b['name']}: an auxiliary chat of the main chat on {lead} → leave it to that one")
+            when = br.when_of(project, f"origin/{lead}")
+            alive = c.now().timestamp() - when < 24 * 3600
+            notes.append(f"- {b['name']}: an auxiliary chat of the main chat on {lead}, which last pushed {br.age(when)} ago → "
+                         + ("leave it to that one" if alive else f"that chat seems over: bring its line in first (`BRAIN boot --restore --take {lead}`), then this one shows up here with its brief"))
         else:
             lost.append({**b, "earlier": any(b["name"] == x.main for x in chats)})
+    where = _named_in(project, [b["name"] for b in lost])
+    for b in lost:
+        b["named"] = where.get(b["name"], "")
     return lost, notes
+
+
+def _named_in(project: Path, branches: list[str]) -> dict[str, str]:
+    """{branch: "file:line"} where the project's own notes speak of it: older
+    projects explained a branch in a document, not in a brief."""
+    out: dict[str, str] = {}
+    if not branches:
+        return out
+    for row in br.out(project, "grep", "-n", "-I", "-F", *(x for b in branches for x in ("-e", b)), "--", "*.md").splitlines():
+        file, line, text = (row.split(":", 2) + ["", ""])[:3]
+        for b in branches:
+            if b not in out and re.search(re.escape(b) + r"(?![\w/-])", text):
+                out[b] = f"{file}:{line}"
+    return out
 
 
 def unexplained(project: Path, chats: list[Chat]) -> list[dict]:
@@ -274,7 +294,10 @@ def board(project: Path, chats: list[Chat], everything: bool = False) -> list[st
     lost, notes = strays(project, chats)
     for b in lost[:12]:
         lines.append(f"- {'an earlier main chat' if b['earlier'] else 'no brief'}: {b['name']}, {br.age(b['when'])} ago, {len(b['files'])} file(s), "
-                     f"\"{c.clip(b['subject'], 60)}\" → merge it, or `BRAIN chats close {b['name']} --why \"…\"`")
+                     f"\"{c.clip(b['subject'], 60)}\" → " + (f"read {b['named']}, which names it" if b["named"] else "look why it is open")
+                     + f"; then merge it, or `BRAIN chats close {b['name']} --why \"…\"`")
+    if len(lost) > 12:
+        lines.append(f"- and {len(lost) - 12} more without a brief: " + ", ".join(b["name"] for b in lost[12:30]) + (" …" if len(lost) > 30 else ""))
     return lines + notes
 
 
@@ -448,6 +471,8 @@ def merge_one(project: Path, ch: Chat, force: bool = False, keep: bool = False) 
         return False, [f"{ch.name}: nothing has been pushed to {ch.branch}"]
     here = standing(ch) == "by hand"  # merged after a conflict, or kept with a red check: the rest is still to do
     if ch.ahead == 0 and not here:
+        if ch.sha != ch.merged and (ch.status == "planned" or ch.when <= _time(ch.opened)):
+            return False, [f"{ch.name}: nothing pushed yet, its branch is still where it began"]
         if ch.answered > ch.opened and ch.sha == ch.merged:
             return False, [f"{ch.name}: nothing new since your answer; what it had pushed before is in this branch"]
         ch.status, ch.merged = "merged", ch.sha
@@ -721,6 +746,9 @@ def cmd_answer(args) -> int:
     if not text:
         print("no answer given: pass --text \"…\" or write it on standard input")
         return 1
+    br.fetch(project)
+    look(project, picked)
+    was = standing(ch)
     moved, me = ch.main, br.current_branch(project)
     ch.answered, ch.main = c.now_iso(), me
     if ch.status in HANDLED:  # sent back: it is open again until its next report
@@ -735,6 +763,8 @@ def cmd_answer(args) -> int:
             f"This chat still looks for answers on {moved}, the branch of the main chat before you: tell it now with")
     print(f"written into {ch.file} and pushed. {when} one `send_message` to {ch.session or 'its session'}: \"New answer at the end of your brief: `git fetch -q origin {ch.main} && "
           f"git show FETCH_HEAD:{ch.file} | tail -60`. Set `state: working` in your report and push it, carry the answer out, then end as before.\"")
+    if was == "done":
+        print(f"its report said `done`: from now on it counts as at work, until it reports again. If you only approved it, merge it as it is: `BRAIN chats merge {ch.name} --force`")
     return 0
 
 

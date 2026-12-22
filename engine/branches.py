@@ -253,6 +253,11 @@ def _unix(iso: str) -> int:
     return int((d if d.tzinfo else d.replace(tzinfo=_dt.timezone.utc)).timestamp())
 
 
+def when_of(project: Path, ref: str) -> int:
+    """When its newest commit was made (unix), 0 when there is none."""
+    return int(out(project, "log", "-1", "--format=%ct", ref) or 0)
+
+
 def remote_branches(project: Path) -> list[dict]:
     """The remote's branches without the snapshot side branches, newest first."""
     fmt = "%(refname)%09%(objectname)%09%(committerdate:unix)%09%(contents:subject)"
@@ -485,7 +490,7 @@ def lead_line(project: Path, sid: str | None = None) -> Line | None:
     branches = remote_branches(project)
     states = state_heads(project, [b["sha"] for b in branches])
     here = state_heads(project, [head])[0] if head else {"updated": "", "branch": ""}
-    head_time = int(out(project, "log", "-1", "--format=%ct", "HEAD") or 0) if head else 0
+    head_time = when_of(project, "HEAD") if head else 0
     names, open_names, saved = {b["name"] for b in branches}, not_in(project, head), _saved_on(project)
     children = registered(project, head, *[b["sha"] for b, s in zip(branches, states) if s["branch"] == b["name"]][:3])
 
@@ -997,7 +1002,7 @@ def _named(project: Path, take: str) -> Line | None:
                 if contains(project, sha, w.snapshot or w.sha):
                     return w
             return Line(info["branch"], info["head"], info["head"], info["when"], "saved snapshot", sha, info["folder"])
-        return Line(take, ref, sha, int(out(project, "log", "-1", "--format=%ct", sha) or 0), "named")
+        return Line(take, ref, sha, when_of(project, sha), "named")
     return None
 
 

@@ -39,6 +39,9 @@ def sh(cwd, *cmd, ok=True):
     return r.stdout.strip()
 
 
+OLD = "This project is built with Claude Brain, contract v1. Its state, plan and decisions live in `.brain/`."  # from an earlier block
+
+
 class Base(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
@@ -101,6 +104,11 @@ class Base(unittest.TestCase):
         sh(d, "git", "commit", "-qm", message)
         sh(d, "git", "push", "-q", "origin", "HEAD")
 
+    def later(self, seconds):
+        """The clock of every container, moved on."""
+        t = c.now() + dt.timedelta(seconds=seconds)
+        return mock.patch.dict(os.environ, {"BRAIN_NOW": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "GIT_COMMITTER_DATE": f"{int(t.timestamp())} +0000"})
+
     def stands(self, name="menu"):
         br.fetch(self.p)
         all_ = chats.load(self.p)
@@ -145,7 +153,7 @@ class Opening(Base):
     def test_the_kit_keeps_what_the_project_wrote_and_is_added_once(self):
         (self.p / ".claude").mkdir()
         (self.p / ".claude" / "settings.json").write_text(json.dumps({"env": {"A": "1"}, "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "mine"}]}]}}))
-        (self.p / "CLAUDE.md").write_text(c.read_text(self.p / "CLAUDE.md").replace("What his long projects taught", "An older text") + "\n## Ours\nTabs, never spaces.\n")
+        (self.p / "CLAUDE.md").write_text(c.read_text(self.p / "CLAUDE.md").replace("What his long projects taught, for every chat:", OLD) + "\n## Ours\nTabs, never spaces.\n")
         first = contract.ensure_kit(self.p)
         self.assertIn(".brain/chats/README.md", first)
         self.assertEqual(contract.ensure_kit(self.p), [])
@@ -155,7 +163,7 @@ class Opening(Base):
         self.assertEqual(sorted(s["hooks"]), ["SessionStart", "Stop", "UserPromptSubmit"])
         text = (self.p / "CLAUDE.md").read_text()
         self.assertIn("What his long projects taught", text)
-        self.assertNotIn("An older text", text)
+        self.assertNotIn(OLD, text)
         self.assertTrue(text.endswith("## Ours\nTabs, never spaces.\n"))
         with open(self.p / ".brain/chats/README.md", "a") as f:
             f.write("\n## Fonts\nOnly ours.\n")
@@ -184,7 +192,8 @@ class Following(Base):
         with mock.patch.dict(os.environ, {"BRAIN_NOW": "2100-01-01T00:00:00Z"}):
             self.assertEqual(self.stands(), "silent")  # long after its last push and the answer
         self.assertIn("## Answer of", sh(self.origin, "git", "show", "claude/lead:.brain/chats/menu.md"))
-        self.push(d, {".brain/chats/menu.report.md": "state: done\nThe menu opens with one thumb.\n"})
+        with self.later(10):
+            self.push(d, {".brain/chats/menu.report.md": "state: done\nThe menu opens with one thumb.\n"})
         self.assertEqual(self.stands(), "done")
         _, out = self.brain()
         self.assertIn('- menu: done · pushed 1 min ago, 3 commit(s), 1 file(s) · "The menu opens with one thumb." → `BRAIN chats merge menu`', out)
@@ -248,17 +257,13 @@ class Following(Base):
         self.assertEqual(end.exception.code, 0)
         self.assertIn("still working: menu. Start it again in the background with `timeout` 3600000", out.getvalue())
 
-    def later(self, seconds):
-        """The clock of every container, moved on."""
-        t = c.now() + dt.timedelta(seconds=seconds)
-        return mock.patch.dict(os.environ, {"BRAIN_NOW": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "GIT_COMMITTER_DATE": f"{int(t.timestamp())} +0000"})
-
     def test_work_that_is_sent_back_is_open_again_until_its_next_report(self):
         d = self.child(self.opened())
         self.push(d, {"menu/index.html": "<nav>", ".brain/chats/menu.report.md": "state: done\nAll of it.\n"})
         with self.later(10):
             _, out = self.brain("answer", "menu", "--text", "No: too small to read. As cards.")
             self.assertIn("Set `state: working` in your report", out)
+            self.assertIn("If you only approved it, merge it as it is: `BRAIN chats merge menu --force`", out)
             self.assertEqual(self.stands(), "working")
             code, out = self.brain("merge")
             self.assertEqual((code, "no chat is done" in out), (1, True), "the version he rejected is not merged by itself")
@@ -477,10 +482,38 @@ class NothingLeftBehind(Base):
         sh(self.base, "git", "clone", "-q", "-b", "main", str(self.origin), str(m))
         self.push(m, {"new.txt": "1\n"}, "released by somebody")
         _, out = self.brain()
-        self.assertIn("claude/garden-icons: an auxiliary chat of the main chat on claude/lead-two → leave it to that one", out)
+        self.assertIn("claude/garden-icons: an auxiliary chat of the main chat on claude/lead-two, which last pushed 1 min ago → leave it to that one", out)
         self.assertIn("main has 1 commit(s) this branch lacks → `git merge origin/main`", out)
         self.assertEqual(out.count("no brief:"), 1, out)  # the other main chat's own branch
         self.assertEqual(self.brain("close", "main", "--why", "x")[0], 1)
+        with self.later(3 * 24 * 3600):  # that main chat is over: its people's work may not be hidden by it
+            self.assertIn("last pushed 3 days ago → that chat seems over: bring its line in first (`BRAIN boot --restore --take claude/lead-two`)", self.brain()[1])
+
+    def test_a_chat_that_pushed_nothing_is_never_called_merged(self):
+        d = self.child(self.opened())
+        sh(d, "git", "push", "-q", "origin", "HEAD")   # its branch exists, still where it began
+        with self.later(5):
+            code, out = self.brain("merge", "menu")
+        self.assertEqual((code, "nothing pushed yet, its branch is still where it began" in out), (1, True), out)
+        self.assertIn(self.stands(), ("opened", "working"))
+
+    def test_what_the_project_wrote_about_a_branch_is_pointed_to_and_none_is_left_out(self):
+        (self.p / "docs").mkdir()
+        (self.p / "docs" / "CHATS.md").write_text("# Chats\n\nclaude/s-10: its rules were carried over, the app it changes is gone\n")
+        sh(self.p, "git", "add", "-A")
+        sh(self.p, "git", "commit", "-qm", "docs")
+        d = self.base / "many"
+        sh(self.base, "git", "clone", "-q", str(self.origin), str(d))
+        for i in range(1, 15):
+            sh(d, "git", "checkout", "-q", "-b", f"claude/s-{i}", "origin/main")
+            (d / f"f{i}.txt").write_text("x\n")
+            sh(d, "git", "add", "-A")
+            sh(d, "git", "commit", "-qm", f"part {i}")
+        sh(d, "git", "push", "-q", "origin", "--all")
+        _, out = self.brain()
+        self.assertIn('"part 10" → read docs/CHATS.md:3, which names it; then merge it, or', out)
+        self.assertEqual(out.count("look why it is open"), 11)     # claude/s-1 is not the claude/s-10 of the document
+        self.assertIn("and 2 more without a brief: claude/s-", out)
 
     def test_closing_a_branch_never_takes_the_brief_of_a_running_chat(self):
         self.opened("photos", "photos/")
@@ -552,12 +585,12 @@ class TheBrainsTextsInTheProject(Base):
             (d / "memory" / "models.json").write_text((ROOT / "memory" / "models.json").read_text())
         return d
 
-    def age(self):
+    def age(self, inside=""):
         f = self.p / "CLAUDE.md"
         text = f.read_text()
         self.assertIn(contract.BEGIN, text)
         i, j = text.index(contract.BEGIN), text.index(contract.END)
-        f.write_text("# His own notes\n\n" + text[:i] + contract.BEGIN + "\nold words\n" + text[j:] + "\nHis last line.\n")
+        f.write_text("# His own notes\n\n" + text[:i] + contract.BEGIN + "\n" + OLD + "\n" + inside + text[j:] + "\nHis last line.\n")
         sh(self.p, "git", "commit", "-qam", "old block")
         return f
 
@@ -566,11 +599,26 @@ class TheBrainsTextsInTheProject(Base):
         (self.p / "shared.css").write_text("half done\n")
         self.assertIn("are now up to date: CLAUDE.md", self.boot())
         text = f.read_text()
-        self.assertNotIn("old words", text)
+        self.assertNotIn(OLD, text)
         self.assertTrue(text.startswith("# His own notes") and text.rstrip().endswith("His last line."))
         self.assertEqual(sh(self.p, "git", "show", "--name-only", "--format=%s", "HEAD").split("\n")[-1], "CLAUDE.md")
         self.assertIn("shared.css", sh(self.p, "git", "status", "--short"), "somebody's unfinished work is not committed with it")
         self.assertNotIn("are now up to date", self.boot())
+
+    def test_a_rule_the_project_wrote_into_the_block_is_kept_below_it_and_named(self):
+        f = self.age('- **Two accounts.** If he says "continue account 2", read TWO.md first.\n')
+        said = self.boot()
+        self.assertIn("1 line(s) of the project's own stood inside the block and are kept directly below it: \"- **Two accounts.**", said)
+        text = f.read_text()
+        self.assertEqual(text.count("Two accounts."), 1)
+        self.assertGreater(text.index("Two accounts."), text.index(contract.END))
+        self.assertNotIn(OLD, text)
+        self.assertEqual(contract.refresh_kit(self.p), [])   # and it stays there
+
+    def test_the_list_of_the_brains_own_lines_is_complete(self):
+        for name in ("CLAUDE.stub.md", contract.CHATS_README):
+            text = c.read_text(contract.TEMPLATE / name)
+            self.assertEqual(contract.own_lines(text), [], "a line of the block is new: run `python3 -c 'from engine import contract; contract.add_stock()'`")
 
     def test_nothing_is_touched_in_an_auxiliary_chat_on_main_or_while_somebody_edits_them(self):
         f = self.age()

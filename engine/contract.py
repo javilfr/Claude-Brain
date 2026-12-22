@@ -138,10 +138,49 @@ LOOK_TOOLS = {f".brain/look/{name}": c.BRAIN_ROOT / "kits" / "look" / name for n
 KIT_FILES = (CHATS_README, MERGE_RULES, CHAT_HOOK, *LOOK_TOOLS, ".claude/settings.json", *STUB_PLACES)
 
 
-def _with_block(text: str, block: str) -> str:
-    """``text`` with its managed block replaced by ``block``."""
+STOCK = c.BRAIN_ROOT / "contract" / "stock_lines.txt"  # one short hash for every line a managed block ever had
+
+
+def _line_id(line: str) -> str:
+    return c.sha256_text(re.sub(r"contract v\d+", "contract v{contract}", line.strip()))[:12]
+
+
+def stock_lines() -> set[str]:
+    return set(c.read_text(STOCK).split())
+
+
+def add_stock() -> int:
+    """Take the lines of today's blocks into the list: run it after a change
+    of their text (a test says when), so that later brains know them as ours."""
+    have, new = stock_lines(), []
+    for f in ("CLAUDE.stub.md", CHATS_README):
+        for l in c.read_text(TEMPLATE / f).splitlines():
+            if l.strip() and _line_id(l) not in have:
+                have.add(_line_id(l))
+                new.append(_line_id(l))
+    c.write_text(STOCK, c.read_text(STOCK) + "".join(n + "\n" for n in new))
+    return len(new)
+
+
+def own_lines(text: str) -> list[str]:
+    """Lines a project wrote into the managed block: a rule of Catnip's stood
+    there, and an update would have thrown it away without a word."""
     i, j = text.find(BEGIN), text.find(END)
-    return text if i < 0 or j < i else text[:i] + block.strip() + text[j + len(END):]
+    if i < 0 or j < i:
+        return []
+    rows, stock = text[i:j].splitlines()[1:], stock_lines()
+    title = next((l for l in rows if l.startswith("# ")), "")
+    return [l for l in rows if l.strip() and l != title and _line_id(l) not in stock]
+
+
+def _with_block(text: str, block: str) -> str:
+    """``text`` with its managed block replaced by ``block``; what the project
+    itself wrote in there stands directly below it from now on."""
+    i, j = text.find(BEGIN), text.find(END)
+    if i < 0 or j < i:
+        return text
+    own = own_lines(text)
+    return text[:i] + block.strip() + ("\n\n" + "\n".join(own) if own else "") + text[j + len(END):]
 
 
 def _update(path: Path, text: str, changed: list[str], root: Path) -> None:
@@ -268,12 +307,15 @@ def update_texts(project: Path) -> str:
         return ""
     if {f for _, f in br.changed(project)} & {*KIT_FILES, *hosting_files(project)}:
         return ""
+    place = stub_place(project)
+    own = own_lines(c.read_text(place)) if place else []
     changed = refresh_kit(project)
     if not changed:
         return ""
     problem = chats._commit(project, changed, "chore(brain): the brain's texts in this project, up to date", push=False)
     names = [f + " (the brain's side branches no longer build a site)" if f.endswith("vercel.json") else f for f in changed]
-    return "the brain's texts in this project were old and are now up to date: " + ", ".join(names) + (f" ({problem})" if problem else "")
+    return "the brain's texts in this project were old and are now up to date: " + ", ".join(names) + (f" ({problem})" if problem else "") + \
+        (f". {len(own)} line(s) of the project's own stood inside the block and are kept directly below it: \"{c.clip(own[0], 90)}\"" if own else "")
 
 
 def ensure_kit(project: Path) -> list[str]:
