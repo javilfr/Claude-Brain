@@ -257,6 +257,25 @@ def _without_builds(text: str, globs: tuple[str, ...]) -> str:
         return json.dumps(want, indent=2, ensure_ascii=False) + "\n"
 
 
+def names_vercel(project: Path) -> bool:
+    said = "\n".join(c.read_text(Path(project) / f)[:200000] for f in ("README.md", "NEEDS_YOU.md", "STATUS.md", "package.json", ".brain/DECISIONS.md", ".brain/project.json"))
+    return bool(_HOSTED.search(said))
+
+
+def loud_hosting(project: Path) -> str:
+    """Where the rule cannot be written, one sentence that says what to add.
+    Vercel takes no vercel.json beside a vercel.ts, and it reads the file in
+    the folder of the app, which only its own settings name."""
+    from . import branches as br
+    project = Path(project)
+    code = br.out(project, "ls-files", "--", *(f":(glob)**/vercel.{x}" for x in ("ts", "mts", "js", "mjs", "cjs"))).splitlines()
+    apps = [] if (project / "package.json").is_file() or (project / "index.html").is_file() else br.out(project, "ls-files", "--", ":(glob)*/**/package.json").splitlines()
+    if hosting_files(project) or not (code or apps) or not names_vercel(project):
+        return ""
+    where = code[0] if code else "a vercel.json in the app's folder"
+    return f"Vercel builds a site from every save here: add `git.deploymentEnabled` with \"{SIDE_BRANCHES}\" and \"{CHAT_BRANCHES}\" set to false in {where}"
+
+
 def quiet_hosting(project: Path, *globs: str) -> list[str]:
     """See that these branches do not build a site; returns the files changed.
     A project that names an address on Vercel and has no vercel.json gets one
@@ -264,8 +283,7 @@ def quiet_hosting(project: Path, *globs: str) -> list[str]:
     project, changed = Path(project), []
     files = hosting_files(project)
     if not files:
-        said = "\n".join(c.read_text(project / f)[:200000] for f in ("README.md", "NEEDS_YOU.md", "STATUS.md", "package.json", ".brain/DECISIONS.md"))
-        if not _HOSTED.search(said):
+        if not names_vercel(project) or loud_hosting(project):
             return []
         c.write_text(project / "vercel.json", _without_builds('{\n  "$schema": "https://openapi.vercel.sh/vercel.json"\n}\n', globs))
         return ["vercel.json"]
@@ -304,7 +322,7 @@ def update_texts(project: Path) -> str:
     from . import branches as br, chats
     project = Path(project)
     me = br.current_branch(project)
-    release = c.load_manifest(project).get("release", {}).get("branch") or "main"
+    release = br.release_branch(project)
     if not me or me == release or me in br.registered(project, "HEAD") or br.sha_of(project, "MERGE_HEAD"):
         return ""
     if {f for _, f in br.changed(project)} & {*KIT_FILES, *hosting_files(project)}:
@@ -317,6 +335,7 @@ def update_texts(project: Path) -> str:
     problem = chats._commit(project, changed, "chore(brain): the brain's texts in this project, up to date", push=False)
     names = [f + " (the brain's side branches no longer build a site)" if f.endswith("vercel.json") else f for f in changed]
     return "the brain's texts in this project were old and are now up to date: " + ", ".join(names) + (f" ({problem})" if problem else "") + \
+        ". Before the next release run the project's own check and renew what it makes from these files" + \
         (f". {len(own)} line(s) of the project's own stood inside the block and are kept directly below it: \"{c.clip(own[0], 90)}\"" if own else "")
 
 

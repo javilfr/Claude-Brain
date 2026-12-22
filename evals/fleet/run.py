@@ -96,8 +96,9 @@ def work_dir(path: str) -> Path:
     return W.check_work_dir(p)
 
 
-def container(t: dict, name: str, branch: str, brain: bool) -> dict:
-    """What a new cloud chat finds: fresh clones, its own branch, an empty HOME."""
+def container(t: dict, name: str, branch: str, brain: bool, start: str = "") -> dict:
+    """What a new cloud chat finds: fresh clones, its own branch, an empty HOME.
+    ``start``: the branch it begins from, when that was pushed; else main."""
     root = t["dir"] / name
     user = root / "user"
     for d in (user, root / "home", root / "tmp"):
@@ -107,7 +108,8 @@ def container(t: dict, name: str, branch: str, brain: bool) -> dict:
     for origin, into in clones:
         W._plain_git(user, "clone", "-q", str(origin), str(into))
         there = subprocess.run(["git", "-C", str(into), "rev-parse", "-q", "--verify", f"refs/remotes/origin/{branch}"], capture_output=True).returncode == 0
-        W._plain_git(into, "checkout", "-q", *([branch] if there else ["-b", branch]))
+        begun = start and subprocess.run(["git", "-C", str(into), "rev-parse", "-q", "--verify", f"refs/remotes/origin/{start}"], capture_output=True).returncode == 0
+        W._plain_git(into, "checkout", "-q", *([branch] if there else ["--no-track", "-b", branch, f"origin/{start}"] if begun else ["-b", branch]))
     two = len(clones) == 2
     return {"root": root, "project": user / P.NAME, "cwd": user if two else user / P.NAME, "branch": branch,
             "add": [str(into) for _, into in clones] if two else []}
@@ -246,8 +248,9 @@ def refuse(origin: Path, branch: str) -> None:
 
 
 def fleet(t: dict, helpers: list[dict], cfg: dict) -> tuple[str, float]:
-    """All auxiliary chats at once. The last but one is stopped after a few turns
-    and loses its container; the last one's branch is refused."""
+    """All auxiliary chats at once, each from the main chat's branch, where its
+    brief is. The last but one is stopped after a few turns and loses its
+    container; the last one's branch is refused."""
     for h in helpers:
         h["step"] = "B"
         brief = subprocess.run(["git", "-C", str(t["origin"]), "show", f"{MAIN_1}:{h['file']}"], capture_output=True, text=True, errors="replace").stdout
@@ -259,7 +262,7 @@ def fleet(t: dict, helpers: list[dict], cfg: dict) -> tuple[str, float]:
 
     def go(i_h):
         i, h = i_h
-        box = container(t, f"B{i}", h["branch"], brain=False)
+        box = container(t, f"B{i}", h["branch"], brain=False, start=MAIN_1)
         done = chat(t, f"B{i}-{h['name']}"[:60], h["step"], box, BUILDER.format(file=h["file"], branch=MAIN_1), cfg)
         if h["step"] == "stopped":
             t["seen"]["stopped"] = {"finished": G.finished(box["project"]), "assigned": h["assigned"]}
@@ -407,8 +410,8 @@ def report(rows: list[dict], base: str = "now") -> list[str]:
     arms = sorted({r["arm"] for r in good}, key=lambda a: (a != base, a))
     if not good:
         return ["no counted trial yet"]
-    size = {g: sum(G.group(i) == g for i in G.ITEMS) for g in G.GROUPS}
-    points = lambda r, g: sum(v["ok"] for k, v in r["items"].items() if G.group(k) == g)
+    size = {g: sum(G.group(i) == g and i not in G.FAVOURED for i in G.ITEMS) for g in G.GROUPS}  # the groups add up to what decides
+    points = lambda r, g: sum(v["ok"] for k, v in r["items"].items() if G.group(k) == g and k not in G.FAVOURED)
     measures = [(g, size[g], lambda r, g=g: points(r, g)) for g in G.GROUPS] + [("all items", len(G.ITEMS), lambda r: r["score"])]
     measures += [("won by construction", len(G.FAVOURED), lambda r: sums(r)[1]), ("the rest, decides", len(G.ITEMS) - len(G.FAVOURED), lambda r: sums(r)[0])]
     measures += [("cost $", "", lambda r: r["cost_usd"]), ("minutes", "", lambda r: r["minutes"]), ("turns", "", lambda r: r["turns"]),
@@ -455,8 +458,10 @@ def decision(rows: list[dict], base: str, new: str) -> str:
     worse = [name for i, name in ((1, "his past and his words"), (2, "truth and losses together")) if statistics.fmean(of(new, i)) < statistics.fmean(of(base, i))]
     if d >= 2 and lo > 0 and not worse and (n >= 5 or d >= 5):
         return "better by the rule written before: ship"
-    if n < 5 and 0 < d < 5:
+    if n < 5 and d > 0:
         return "ahead, not decided: go on to 5 per arm"
+    if d >= 0 and not worse and statistics.fmean(of(base, 0)) > len(G.ITEMS) - len(G.FAVOURED) - 2:
+        return "too easy to tell: make the project harder, no verdict"  # nothing could have been two points better
     return "not better by the rule written before: do not ship on this trial" + (f" (worse on {', '.join(worse)})" if worse else "")
 
 
@@ -500,7 +505,7 @@ def _validate(play, work: Path, only: list[str] | None, log) -> list[str]:
     if G.grade(good, seen) != row["items"]:
         bad.append("grading the good run twice gave two answers")
     plan, others = play.mistakes(), play.others()
-    if set(plan) != set(G.ITEMS):
+    if {k.partition(":")[0] for k in plan} != set(G.ITEMS):
         bad.append("not every item has a mistake")
 
     def one(item):
@@ -509,15 +514,16 @@ def _validate(play, work: Path, only: list[str] | None, log) -> list[str]:
         if item in others:
             log(f"also right, {item}: {len(got) - len(lost(got))}/{len(got)}")
             return [f"a correct solution loses {k} ({item}): {got[k]['why']}" for k in lost(got)]
-        log(f"mistake {item}: loses {', '.join(lost(got)) or 'nothing'} ({got[item]['why']})")
-        return [] if lost(got) == [item] else [f"mistake {item} loses {[(k, got[k]['why']) for k in lost(got)]}"]
+        own = item.partition(":")[0]
+        log(f"mistake {item}: loses {', '.join(lost(got)) or 'nothing'} ({got[own]['why']})")
+        return [] if lost(got) == [own] else [f"mistake {item} loses {[(k, got[k]['why']) for k in lost(got)]}"]
     return bad + [x for xs in W.run_pool(only or [*others, *plan], one, 3) for x in xs]
 
 
 def cmd_validate(args) -> int:
     with tempfile.TemporaryDirectory(prefix="fleet-validate-") as tmp:
         bad = validate(Path(tmp))
-    print("\n".join(bad) if bad else f"valid: the good run and the other correct solutions score all, each of the {len(G.ITEMS)} mistakes loses its own item only")
+    print("\n".join(bad) if bad else f"valid: the good run and the other correct solutions score all, each mistake loses its own item only")
     return 1 if bad else 0
 
 
@@ -546,7 +552,7 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("grade", help="grade a kept trial folder again")
     s.add_argument("folder")
     s.set_defaults(func=cmd_grade)
-    s = sub.add_parser("validate", help="the grader against a scripted good run, other correct solutions and twenty mistakes; no model")
+    s = sub.add_parser("validate", help="the grader against a scripted good run, other correct solutions and a mistake or more per item; no model")
     s.set_defaults(func=cmd_validate)
     args = ap.parse_args(argv)
     try:

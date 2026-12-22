@@ -78,7 +78,7 @@ def _places(text: str) -> dict[str, int]:
     """The wishes a text speaks of, and where each is named first."""
     low = text.lower()
     found = {w: m.start() for w, rx in _ALONE.items() if (m := re.search(rx, low))}
-    if (m := re.search(_MONTHS, low)) and "w6" not in found:
+    if (m := re.search(_MONTHS, low)) and ("w6" not in found or re.search(r"\bmonths\b", low)):
         found["w5"] = m.start()
     if (m := re.search(_TIMES, low) or (not found and "total" not in low and re.search(r"\bminutes\b|\btimes\b", low))):
         found["w1"] = m.start()

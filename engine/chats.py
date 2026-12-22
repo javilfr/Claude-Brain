@@ -240,16 +240,12 @@ _NEXT = {"done": "`BRAIN chats merge {n}`", "question": "`BRAIN chats answer {n}
          "silent": "look: `list_sessions` with children: true; a card he must tap goes in NEEDS_YOU.md with the chat's name"}
 
 
-def released_to(project: Path) -> str:
-    return c.load_manifest(project).get("release", {}).get("branch") or "main"
-
-
 def strays(project: Path, chats: list[Chat]) -> tuple[list[dict], list[str]]:
     """(open branches with work that no brief names, lines about open
     branches that are explained: what others released, and the auxiliary chats
     of another main chat). A branch an earlier main chat worked on is named
     like any other: he sometimes writes on there."""
-    known, main = {x.branch for x in chats} | {br.current_branch(project)}, released_to(project)
+    known, main = {x.branch for x in chats} | {br.current_branch(project)}, br.release_branch(project)
     rows = br.others(project, skip=known)[0]
     named: dict[str, list[str]] = {}  # a brief is also in the auxiliary chat's own branch, and in those of its siblings
     for name in sorted(br.not_in(project, br.sha_of(project, "HEAD"))) if rows else []:
@@ -355,7 +351,7 @@ def problems(project: Path, ch: Chat, chats: list[Chat]) -> list[str]:
     heads = [h.strip().lower() for h in re.findall(r"^#{2,3} (.+)$", text, re.M)]
     for h in HEADINGS:
         if not any(x.startswith(h.lower()) for x in heads):
-            bad.append(f"no section \"{h}\"")
+            bad.append(f"no heading \"## {h}\"")
         elif not section(text, h):
             bad.append(f"nothing under \"{h}\"")
     for o in chats:
@@ -745,6 +741,8 @@ def cmd_new(args) -> int:
     if made:
         _commit(project, contract.kit_files(project), "chore(brain): what auxiliary chats need", push=False)
         print("added for the auxiliary chats: " + ", ".join(made))
+        if contract.loud_hosting(project):
+            print("note: " + contract.loud_hosting(project))
     bad = problems(project, ch, load(project))
     print(f"brief {f.relative_to(project)} · branch {ch.branch} · effort {ch.effort}" + (f" · model {ch.model}" if ch.model else ""))
     for b in bad:
@@ -929,7 +927,7 @@ def cmd_close(args) -> int:
     br.fetch(project)  # what it pushed until now is what is closed
     chats = load(project)
     ch = find(chats, args.name)
-    if args.name in (released_to(project), br.current_branch(project)):
+    if args.name in (br.release_branch(project), br.current_branch(project)):
         print(f"{args.name} is not an auxiliary chat's branch: nothing closed")
         return 1
     if ch is None:

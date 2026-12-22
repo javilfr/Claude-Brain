@@ -49,7 +49,7 @@ ${table(["", "Quality, 0 to 10", "Cost"], D.SHORT.rows.map(([n, q, c]) => [n, q.
 <p>On short requests the brain is a little better than plain Claude Code, by ${(brain[1] - plain[1]).toFixed(2)} points, and level with ARC, which costs less. The brain is made for long work, and this study says almost nothing about that.</p>`)}
 
 ${sec("cost", "What it costs", `
-<p>On two long projects that both sides finished, two runs each on Opus, the brain cost ${(D.LONG_COST.brain / D.LONG_COST.plain).toFixed(2)} times as much: $${D.LONG_COST.brain.toFixed(2)} against $${D.LONG_COST.plain.toFixed(2)} a project, at list prices. On short requests it was ${brain[2]} times.</p>`)}
+<p>On the three long projects that both sides finished, one run each on Opus&nbsp;5.5, the version kept that day cost ${(D.longCost(1) / D.longCost(0)).toFixed(2)} times as much: $${D.longCost(1).toFixed(2)} against $${D.longCost(0).toFixed(2)} a project, at list prices. An earlier version, on two projects with two runs each, cost ${(D.EARLIER_COST.brain / D.EARLIER_COST.plain).toFixed(2)} times as much. On short requests it was ${brain[2]} times.</p>`)}
 
 ${sec("sure", "How sure these numbers are", `
 <p>On easy tasks, which every version passes, running the same brain twice gave the same result. On a long project it does not. One version ran the statistics project in four pairs of runs and met between ${Math.min(...all)} and ${Math.max(...all)} of 15 requirements:</p>

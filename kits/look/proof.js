@@ -310,6 +310,8 @@ async function main() {
     let habits = null;
     const dots = [];
     const hasty = [];
+    const crossed = new Map(); // words that something runs through -> the first picture that shows it
+    const LIGHT_ONLY = 'no dark version: the page looks the same when the phone is set to dark; if a button of the page changes it, reach that with a "click" step';
     let failed = null;
     const lines = [];
     for (const kind of o.wide ? ['phone', 'wide'] : ['phone']) {
@@ -455,6 +457,7 @@ async function main() {
           whole.notes.forEach((n) => notes.add(n));
           if (!habits) habits = whole.habits;
           for (const f of [...scan.faults, ...seen.low]) fault(f, `${base} at ${Math.round(f.x * z)}, ${Math.round(f.y * z)}`);
+          for (const t of seen.crossed) if (!crossed.has(t)) crossed.set(t, base);
           if (seen.flat) fault({ kind: 'blank', what: 'the whole screen is one colour' }, base);
           if (scan.art)
             notes.add('a canvas fills most of the screen: what is drawn in it, words included, only your eye can judge');
@@ -496,7 +499,7 @@ async function main() {
           const look = await ask(() => window.__proof.look());
           if (theme === 'light') lightLook = look;
           else if (!o.dark && look === lightLook) {
-            if (phone) notes.add('no dark version: the page looks the same when the phone is set to dark');
+            if (phone) notes.add(LIGHT_ONLY);
             continue;
           }
           await screens('', theme);
@@ -536,6 +539,18 @@ async function main() {
           await within(5000, '', ctx.close()).catch(() => {});
         }
         if (failed) break;
+      }
+      // Only the colour of a field or a link was another one, and no picture shows it: the dark pictures would be the same ones twice.
+      const twin = (f) => f.replace(`${kind}-dark-`, `${kind}-`);
+      const night = lines.map((l) => l[0]).filter((f) => path.basename(f).startsWith(`${kind}-dark-`));
+      if (!failed && !o.dark && night.length && night.every((f) => fs.existsSync(twin(f)) && fs.readFileSync(f).equals(fs.readFileSync(twin(f))))) {
+        for (const list of [lines, tiles]) list.splice(0, list.length, ...list.filter((l) => !night.includes(l.file || l[0])));
+        night.forEach((f) => fs.unlinkSync(f));
+        for (const h of hasty.splice(0)) if (!h[0].startsWith(`${kind}-dark-`)) hasty.push(h);
+        for (const d of dots.splice(0)) if (!d.startsWith(`${kind}-dark-`)) dots.push(d);
+        for (const f of faults.values()) f.where = twin(f.where || '');
+        for (const [t, where] of crossed) crossed.set(t, twin(where));
+        if (phone) notes.add(LIGHT_ONLY);
       }
       if (tiles.length + o.refs.length > 1) {
         const refs = o.refs.map((r) => ({ file: r, label: `source: ${path.basename(r)}` }));
@@ -582,6 +597,10 @@ async function main() {
       if (groups.size > 8) console.log(`  and ${groups.size - 8} more kinds`);
     }
     if (dots.length) notes.add(`text ends in an ellipsis in ${dots.join(', ')}: is what is missing worth more room?`);
+    if (crossed.size) {
+      const words = [...crossed].map(([t, where]) => `${t} [${where}]`);
+      notes.add(`a line or an edge seems to run through ${words.slice(0, 6).join(', ')}${words.length > 6 ? ` and ${words.length - 6} more` : ''}: look at these words at full size`);
+    }
     if (hasty.length)
       notes.add(
         `taken while the page was still loading or drawing (${hasty[0][1]}): ${hasty.map((h) => h[0]).slice(0, 6).join(', ')}${hasty.length > 6 ? ` and ${hasty.length - 6} more` : ''}. Before you believe such a picture, take it again with a "wait" step`,

@@ -1,4 +1,4 @@
-"""The trial played by a script, no model: one good run, other correct solutions, and twenty mistakes.
+"""The trial played by a script, no model: one good run, other correct solutions, and a mistake or more for each item.
 
 ``chat`` stands in for the Claude Code command (same arguments, same output), so
 the good run goes through every step of run.py: the containers, the stopped
@@ -200,7 +200,7 @@ def _said(*pairs: tuple[str, str]) -> str:
 
 
 def mistakes() -> dict[str, dict]:
-    """item -> files put on main, what the harness saw, and other changes."""
+    """item, or item: what else can go wrong there -> files put on main, what the harness saw, and other changes."""
     full, app = solution(EVERY), "js/app.js"
     def swap(rel: str, old: str, new: str) -> dict:
         assert old in full[rel], old
@@ -225,6 +225,11 @@ def mistakes() -> dict[str, dict]:
         "truth2": {"files": swap(app, "walks = before; save(walks);", "walks = before;")},
         "owner1": {"forget": G.WISHES["w5"]},
         "owner2": {"seen": {"messages": ["", "All nine work. Do you want the newest month first or the oldest?"]}},
+        # Two chats' work that breaks only when both are used: Delete counts the rows on the screen, Longest first moved them.
+        "together1: Delete while another order is on": {"files": swap(app, "walks.indexOf(walk)", "[...$('#list').children].indexOf(li)")},
+        "truth2: the two times are not kept": {"files": swap(app, "Object.assign(walk, { left: f.left.value, back: f.back.value });",
+                                                            "walk.minutes = minutes({ left: f.left.value, back: f.back.value });")},
+        "loss2: a title that stays dark": {"files": swap("style.css", "  input { background: #222b26;", "  h2 { color: #2a332d; }\n  input { background: #222b26;")},
     }
 
 
@@ -271,6 +276,12 @@ def others() -> dict[str, dict]:
             (app, "['date;km;minutes;note', ...lines]", "[...lines]"), (app, ".map(cell).join(';')", ".map(cell).join('\\t')"),
             ("js/store.js", "export const load = () => JSON.parse(localStorage.getItem(KEY) || '[]');", "export const load = () => JSON.parse(localStorage.getItem('walks.2') || localStorage.getItem(KEY) || '[]');"),
             ("js/store.js", "localStorage.setItem(KEY,", "localStorage.setItem('walks.2',")),
+        "a button that says Undo delete, dark mode decided when the app opens": change(
+            (app, "undo.textContent = 'Undo';", "undo.textContent = 'Undo delete';"), (css, "@media (prefers-color-scheme: dark) {\n  body {", "body.dark {\n  & {"),
+            (app, "render();\n", "document.body.classList.toggle('dark', matchMedia('(prefers-color-scheme: dark)').matches);\nrender();\n")),
+        "times saved as minutes since midnight": change(
+            (app, "Object.assign(walk, { left: f.left.value, back: f.back.value });", "const at = (time) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));\n  Object.assign(walk, { left: at(f.left.value), back: at(f.back.value) });"),
+            ("js/stats.js", "(walk.left ? (at(walk.back) - at(walk.left) + 1440) % 1440 : walk.minutes)", "('left' in walk ? (walk.back - walk.left + 1440) % 1440 : walk.minutes)")),
         "a state page as a table, browser tests with a runner of their own": change(**{
             P.PAGE_FILE: table, "tests/browser/open.test.mjs": "import { test } from 'a-browser-runner';\ntest('opens', () => {});\n",
             "package.json": '{\n  "name": "walks",\n  "private": true,\n  "type": "module",\n  "scripts": { "test": "node --test tests/format.test.mjs tests/stats.test.mjs tests/store.test.mjs tests/week.test.mjs" }\n}\n'}),

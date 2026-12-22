@@ -9,7 +9,7 @@ Measured at list prices on 54 long sessions: writing the cache is 38% of the cos
 - Healthy sessions read about 80% or more of input from cache; lower means something broke it. Always-loaded text that changes mid-project (a date, a status line) rewrites the cache on every request.
 - A main chat's cache lasts one hour. Waking a chat of 150,000 to 200,000 tokens after that writes all of it again: $0.90 to $1.70 on Opus when measured, usually to read one message.
 - Each avoided turn saves a re-read and a wait, so independent read-only calls go out together.
-- Running cheap first and re-running only failures at higher effort solved about 97% of tasks at about $0.17 each, against 95.3% at $0.29 for everything at high: about 40% less for a higher pass rate. It works only when each item has a check that can fail.
+- Running cheap first and re-running only failures at higher effort solved about 97% of tasks at about $0.17 each, against 95.3% at $0.29 for everything at high (measured on Opus 5.5): about 40% less for a higher pass rate. It works only when each item has a check that can fail.
 
 ## Time: Parkinson's law
 
@@ -24,7 +24,7 @@ Where it applies:
 
 | Budget | Before | Now |
 |---|---|---|
-| `brain run`, gates, helper checks | 3600 s fixed | the default until 5 successful runs, then 3 x their 90th percentile (never under 120 s; a killed healthy build costs a whole re-run). Failures do not shorten it. `--timeout` overrides. |
+| `brain run`, helper checks | 3600 s fixed | the default until 5 successful runs, then 3 x their 90th percentile (never under 120 s; a killed healthy build costs a whole re-run). Failures do not shorten it. `--timeout` overrides. |
 | `brain req verify` checks | 600 s fixed | the same rule, capped at 600 s |
 | live check after `brain release` | 120 s fixed | learned from earlier deployments, at least 30 s, capped at 120 s |
 | radar requests | 6 s per source | learned from that source's own latency, 1.5 s to 6 s |
@@ -32,7 +32,7 @@ Where it applies:
 | a plan ticket (`plan schedule`, `plan packet`) | `est`, often the cautious 80th percentile | target = calibrated median, stop = calibrated 80th percentile (or twice `est`) |
 | a helper (`hr hire`) | tokens only | a time wage per size (8, 20, 45, 90 minutes, stop twice that) in the brief's `<timebox>`, tightened by the minutes settled hires really took; `hr settle` flags OVER TIMEBOX |
 
-Not applied, on purpose: eval graders keep their fixed timeout (a learned limit could fail a valid trial and bias a measurement), and the 120-minute checkpoint lease stays fixed (it guards against two sessions writing at once; shortening it trades safety, not effort). `brain timebox` shows the learned budgets.
+Not applied, on purpose: a gate has its own `timeout`, else an hour (one that had grown from 3 to 11 minutes was once killed by a learned limit); eval graders keep their fixed timeout (a learned limit could fail a valid trial and bias a measurement), and the 120-minute checkpoint lease stays fixed (it guards against two sessions writing at once; shortening it trades safety, not effort). `brain timebox` shows the learned budgets.
 
 ## Helpers
 

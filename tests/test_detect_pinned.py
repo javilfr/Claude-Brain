@@ -120,6 +120,16 @@ class BootPins(Base):
         self.assertLessEqual(sum(len(l.encode()) + 1 for l in lines), detect.BOOT_LIMIT)
         self.assertGreaterEqual(len(lines), 2)
 
+    def test_what_does_not_fit_is_counted(self):
+        lines = [(0, "a" * 40), (2, "b" * 40), (1, "c" * 40), (2, "d" * 40), (0, "")]
+        self.assertEqual(detect.within(lines, 164), ["a" * 40, "b" * 40, "c" * 40, "d" * 40])
+        note = "2 more line(s) did not fit here: `BRAIN branches` and `BRAIN resume` have them"
+        self.assertEqual(detect.within(lines, 163), ["a" * 40, "c" * 40, note])
+        big = [(r, f"{i} " + "x" * 200) for i, r in enumerate((0, 1, 2, 1, 2, 3))]
+        got = detect.within(big, 700)
+        self.assertEqual([l[:6] for l in got], ["0 xxxx", "1 xxxx", "3 xxxx", "3 more"])
+        self.assertLessEqual(sum(len(l) + 1 for l in got), 700)
+
     def test_model_facts_note_appears_only_when_stale(self):
         p = self.project("theta")
         self.assertFalse(any(l.startswith("note: model facts") for l in self.boot(p)))

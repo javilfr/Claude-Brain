@@ -127,13 +127,15 @@ def restore_all(root: Path | None = None, named: str | None = None, project: str
 
 def within(lines: list[tuple[int, str]], limit: int) -> list[str]:
     """The lines in their order, without the least useful ones (highest rank,
-    last first) when they do not fit. Rank 0 always stays."""
+    last first) when they do not fit, and a last line that says how many those
+    were. Rank 0 always stays."""
     kept = [(r, l) for r, l in lines if l]
-    size = lambda: sum(len(l.encode()) + 1 for _, l in kept)
-    while size() > limit and any(r for r, _ in kept):
+    size, whole = lambda: sum(len(l.encode()) + 1 for _, l in kept), len(kept)
+    left = lambda: f"{whole - len(kept)} more line(s) did not fit here: `BRAIN branches` and `BRAIN resume` have them"
+    while size() + (len(left()) + 1 if len(kept) < whole else 0) > limit and any(r for r, _ in kept):
         worst = max(r for r, _ in kept)
         kept.pop(max(i for i, (r, _) in enumerate(kept) if r == worst))
-    return [l for _, l in kept]
+    return [l for _, l in kept] + ([left()] if len(kept) < whole else [])
 
 
 LATEST_COMPACTION = 400_000   # tokens; what Claude Code uses by itself for the large models
@@ -213,7 +215,7 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
                 br.fetch(target, timeout=40)
             away = br.open_lines(target) if did else st_mod.unrestored(target)
             found = found or any("not here" in l for l in away)
-            lines += [(0 if "not here" in l else 2, c.clip(l, 560)) for l in away]
+            lines += [(0 if "not here" in l or l.startswith("NOT merged yet") else 1, c.clip(l, 560)) for l in away]
         except Exception:
             pass
         try:
@@ -254,7 +256,7 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
     return within(lines, BOOT_LIMIT)
 
 
-OPEN_MARKS = ("next failing", "restored", "not here", "chats:", "next: ")
+OPEN_MARKS = ("next failing", "restored", "not here", "chats:", "next: ", "planned then: ", "NOT merged yet")
 
 
 def is_continue(request: str) -> bool:

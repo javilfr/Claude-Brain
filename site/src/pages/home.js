@@ -1,7 +1,7 @@
 import { sec, rows, more } from "../ui.js";
 import { flow, TOTAL } from "../flow.js";
 import { fourChats } from "./parts.js";
-import { LONG_COST } from "../data/measured.js";
+import { FOUR_CHATS, longCost } from "../data/measured.js";
 
 const crop = (view) => `<span class="crop">${flow({ view, cls: "bare" })}</span>`;
 const STEPS = [
@@ -35,7 +35,7 @@ ${sec("you", "What it is like to use", rows([
 ]))}
 
 ${sec("measured", "One project, measured", `${fourChats()}
-<p>On the long projects that both could finish, the brain cost ${(LONG_COST.brain / LONG_COST.plain).toFixed(2)} times as much as plain Claude Code.</p>`)}
+<p>That project cost $${FOUR_CHATS.cost.brain.toFixed(2)} with the brain and $${FOUR_CHATS.cost.plain.toFixed(2)} without. On three other long projects, which both finished, the brain cost ${(longCost(1) / longCost(0)).toFixed(2)} times as much.</p>`)}
 
 ${more([["how", "How it works", "The brief, the merge, the sixteen kinds of work, what stays in your project"], ["evidence", "Evidence", "What was measured, and how sure it is"], ["quality", "Quality", "Seven tasks, judged side by side"]])}`,
 };

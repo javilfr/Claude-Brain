@@ -26,7 +26,9 @@ Only the `paths` on top of your brief, and `.brain/chats/<you>*`. Something you 
 
 He may write in your chat at any time. That comes first: answer in one or two sentences, do it, and put his sentence word for word, with the time, under "He said" in your report.
 
-If only the main chat may do it (merge, release, another chat's folder): push what you have, write his order as the first line under "For the main chat", set `state: question` (`done` if your part is finished) and push. That wakes the main chat. Tell him in one sentence that it goes there, and do not do it yourself.
+If only the main chat may do it (merge, release, another chat's folder): push what you have, write his order as the first line under "For the main chat", set `state: question` (`done` if your part is finished) and push. That wakes the main chat while it waits for you. Tell him in one sentence that it goes there, and that he can type the same words in the main chat if nothing happens; do not do it yourself.
+
+He tells you to stop: push what you have, set `state: blocked` with his words as the reason, and stop.
 
 ## What would stop you
 

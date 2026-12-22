@@ -278,10 +278,12 @@ def restore_hints(brain_root: Path | None = None, skip: set[str] | None = None) 
 
 def unrestored(project: Path) -> list[str]:
     """What this checkout lacks: the main chat's line first, with the one
-    command that brings it in, then unsaved work and other open branches."""
+    command that brings it in, then what others released, unsaved work and
+    other open branches."""
     line = br.lead_line(project)
     if line is None:
-        return br.open_lines(project)
+        main, n = br.behind(project)
+        return ([f"{main} has {n} commit(s) that are not here: `BRAIN boot --restore` takes them in"] if n else []) + br.open_lines(project)
     what = "" if br.contains(project, "HEAD", line.sha) else \
         f"{br.out(project, 'rev-list', '--count', f'HEAD..{line.sha}') or 'its'} commit(s)"
     what += (" and " if what and line.snapshot else "") + ("unsaved changes" if line.snapshot else "")
@@ -317,9 +319,10 @@ def since_note(project: Path, st: dict, ref: str = "HEAD") -> str:
     then = said.parse_time(noted(st))
     if then is None:
         return ""
-    # the checkpoint's own commit holds the status page beside the note: that is no work done since
-    rows = br.out(project, "log", ref, f"--since={then.isoformat()}", "--no-merges", "--format=%s", "--", ":(top)",
-                  *(f":(top,exclude){f}" for f in (".brain", "STATUS.md", "NEEDS_YOU.md"))).splitlines()
+    # Neither what came with the note in the same second nor the brain's own commits (the
+    # checkpoint, the texts of a new version) are work done since.
+    rows = br.out(project, "log", ref, f"--since={int(then.timestamp()) + 1}", "--no-merges", "--invert-grep", "--grep=^chore(brain)", "--format=%s", "--", ":(top)",
+                  ":(top,exclude).brain", ":(top,exclude)STATUS.md").splitlines()
     if not rows:
         return ""
     return (f"since that note ({br.age(int(then.timestamp()))} ago), {len(rows)} commit(s): "
@@ -385,6 +388,7 @@ def resume_lines(project: Path) -> list[str]:
     chats = chats_line(project)
     if chats:
         lines.append(chats)
+    lines += br.unmerged_lines(project)
     lines += [f"he wrote {m}" for m in said.recent(project, 3, 260)]
     from . import req
     try:
@@ -472,8 +476,10 @@ def write_status(project: Path) -> str:
     feats = orient.parse_features(c.read_text(project / orient.FEATURES))
     if feats:
         todo = [f for f in feats if f.get("passes") is not True]
+        behind = orient.list_behind(project) if todo else 0
         lines.append(f"- Requirements: {len(feats) - len(todo)} of {len(feats)} pass their check" + (f"; open: {', '.join(c.clip(str(f.get('description') or f.get('id')), 60) for f in todo[:4])}"
-                     + (f" and {len(todo) - 4} more" if len(todo) > 4 else "") if todo else ""))
+                     + (f" and {len(todo) - 4} more" if len(todo) > 4 else "") if todo else "")
+                     + (f". Nobody has gone through this list for {behind} changes, so some of the open ones may be finished" if behind else ""))
     if rq["total"]:
         lines.append(f"- {'In the older ledger' if feats else 'Requirements'}: {rq['done']} of {rq['total']} done with evidence, {rq['open']} open" + (f", {rq['dropped']} dropped" if rq["dropped"] else ""))
     lines += ["", "## Needs you", ""]

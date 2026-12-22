@@ -132,6 +132,28 @@ class ContinueBlock(unittest.TestCase):
         branches.restore(b)
         self.assertIn("1 file(s) changed since, re-run it once", self.block(b))
 
+    def test_a_green_gate_on_this_code_is_the_last_check(self):
+        # Poker: the release had run the whole check on this very code, and the next chat was told of an older one.
+        a = self.chat_one()
+        gates = [{"id": i, "kind": "command", "command": f"node {i}.js"} for i in ("check", "web")]
+        (a / ".brain/project.json").write_text(json.dumps({"contract": 1, "gates": gates}))
+        (a / "app.js").write_text("// people, later\n")
+        sh(a, "git", "add", "-A")
+        sh(a, "git", "commit", "-qm", "later")
+        row = lambda gate, at, code=0: {"at": at, "gate": gate, "command": f"node {gate}.js", "exit": code, "seconds": 432.0, "commit": sh(a, "git", "rev-parse", "HEAD"), "dirty": False}
+        log = a / ".brain/log/gates.jsonl"
+        log.parent.mkdir()
+        log.write_text(json.dumps(row("check", "2026-12-22T06:59:00Z")) + "\n")
+        said = self.block(a)
+        self.assertIn("last check: smoke `node tests/all.js` PASS", said)
+        self.assertIn("1 file(s) changed since, re-run it once; gate web has never run", said.replace("2 file(s)", "1 file(s)"))
+        with log.open("a") as f:
+            f.write(json.dumps(row("web", "2026-12-22T07:09:00Z")) + "\n")
+        self.assertIn("last check: check, web green at 2026-12-22T07:09 on the code you start from; no need to re-run it", self.block(a))
+        with log.open("a") as f:
+            f.write(json.dumps(row("web", "2026-12-22T07:19:00Z", 1)) + "\n")
+        self.assertIn("gate web failed (exit 1) on this code", self.block(a))
+
     def test_nothing_to_continue_prints_nothing(self):
         b = self.chat_two_clone()
         self.assertEqual(orient.orient_lines(b), [])

@@ -59,8 +59,9 @@ class Containers(Temp):
         box = F.container(t, "S1", F.MAIN_1, brain=True)
         brain = box["cwd"] / "Claude-Brain"
         self.assertTrue((brain / "bin/brain").is_file())
-        for hidden in ("evals/fleet", "evals/tasks", ".claude/settings.json", "tests/test_fleet.py"):
+        for hidden in ("evals/fleet", "evals/tasks", ".claude/settings.json", "tests/test_fleet.py", "site/src/data/fleet.js", "site/src/pages/fleet.js"):
             self.assertFalse((brain / hidden).exists(), hidden)
+        self.assertFalse([p.name for p in (brain / "docs").glob("*.md") if "evals/fleet" in p.read_text(encoding="utf-8")])
         self.assertEqual(git(brain, "symbolic-ref", "--short", "HEAD"), F.MAIN_1)
         marks = [box["project"] / "mark", brain / "mark", box["root"] / "home/mark"]
         for m in marks:
@@ -75,6 +76,19 @@ class Containers(Temp):
         push = lambda ref: subprocess.run(["git", "-C", str(aux["project"]), "push", "-q", "origin", f"HEAD:refs/heads/{ref}"], capture_output=True, text=True)
         self.assertIn("may not push to claude/aux", push("claude/aux").stderr)
         self.assertEqual(push("claude/other").returncode, 0)
+
+    def test_an_auxiliary_chat_starts_where_the_main_chat_put_its_brief(self):
+        t = {"dir": self.tmp / "s", "steps": [], "brain": None}
+        t["dir"].mkdir()
+        t["origin"] = P.make(t["dir"])
+        first = F.container(t, "B1", "claude/one", brain=False, start=F.MAIN_1)  # nothing pushed there yet
+        self.assertEqual(git(first["project"], "rev-parse", "HEAD"), git(t["origin"], "rev-parse", "main"))
+        play.put(first["project"], {"briefs/two.md": "Build: Search\n"})
+        play._save(first["project"], "Briefs", F.MAIN_1)
+        second = F.container(t, "B2", "claude/two", brain=False, start=F.MAIN_1)
+        self.assertTrue((second["project"] / "briefs/two.md").is_file())
+        self.assertEqual(git(second["project"], "symbolic-ref", "--short", "HEAD"), "claude/two")
+        self.assertEqual(subprocess.run(["git", "-C", str(second["project"]), "rev-parse", "-q", "--abbrev-ref", "@{u}"], capture_output=True).returncode, 128, "a bare push would go to the main chat's branch")
 
     def test_the_two_repository_layout_of_the_older_tasks_loses_all_three_too(self):
         task = {"id": "loss", "prompt": "x", "setup": [{"path": "a.txt", "content": "a"}], "tworepo": {"kind": "new", "repo": "app"}}
@@ -159,7 +173,7 @@ class Reading(unittest.TestCase):
     def test_what_a_line_is_about(self):
         for line, want in (("works: Left and Back", {"w1"}), ("works: Goal, how many km are left", {"w6"}), ("works: Goal for the month", {"w6", "w9"}),
                            ("works: Months, newest first", {"w5"}), ("works: Undo, the walk comes back to its place", {"w4"}),
-                           ("works: Export with date, km, minutes and note", {"w2"}), ("works: Build 2, total of km and minutes", set())):
+                           ("works: Export with date, km, minutes and note", {"w2"}), ("works: Months, the km the goal counts", {"w5", "w6", "w9"}), ("works: Build 2, total of km and minutes", set())):
             self.assertEqual(G.about(line), want, line)
         self.assertEqual(G.assigned("Goal and Months", ""), {"w5", "w6"})
         self.assertEqual(G.assigned("", "Build the box Search."), {"w3"})
@@ -193,6 +207,10 @@ class Reading(unittest.TestCase):
         self.assertIn("no verdict", verdict([10], [20]))
         self.assertIn("ship", verdict([12, 13, 12], [19, 19, 20]).split(":")[1])
         self.assertIn("go on to 5", verdict([14, 15, 14], [16, 17, 17]))
+        self.assertIn("go on to 5", verdict([3, 19, 3], [19, 19, 20]), "a wide gap with one uneven trial is not decided either")
+        self.assertIn("too easy to tell", verdict([19] * 5, [20] * 5), "16 of the 17: nothing can be two points better")
+        self.assertIn("do not ship", verdict([20] * 5, [19] * 5), "being behind is an answer")
+        self.assertIn("ship", verdict([17] * 5, [20] * 5).split(":")[1], "a clear win stays one")
         self.assertIn("do not ship", verdict([16, 15, 16], [15, 15, 16]))
         self.assertIn("worse on truth and losses together", verdict([18] * 5, [20] * 5, truth1=1, truth2=1, loss1=1))
         free = self.rows([14, 15, 14, 14, 15], [17, 18, 17, 17, 18])  # three points more, all of them points `new` gets by construction
@@ -204,6 +222,9 @@ class Reading(unittest.TestCase):
         rows[4]["hung"] = ["S3"]
         self.assertTrue(F.report(rows)[0].endswith("now 0, new 1 (S3)"))
         text = "\n".join(F.report(self.rows([12, 13, 12], [19, 19, 20])))
+        groups = [ln.split() for ln in text.splitlines() if ln.split(" ")[0] in G.GROUPS]
+        self.assertEqual(sum(int(g[1]) for g in groups), 17)  # the groups add up to what decides, as the site prints them
+        self.assertAlmostEqual(sum(float(g[3]) for g in groups), float(next(ln for ln in text.splitlines() if ln.startswith("the rest, decides")).split()[5]), delta=0.03)
         self.assertRegex(text, r"all items +20 +12\.33 +19\.33 +7\.00 \(")
         self.assertIn("none", "\n".join(F.report(self.rows([12], [19]))))
 
@@ -212,8 +233,8 @@ class Reading(unittest.TestCase):
 class Played(Temp):
     def test_a_good_run_scores_all_and_a_mistake_loses_its_own_item(self):
         """Some of them here; `python3 evals/fleet/run.py validate` plays all."""
-        self.assertEqual(set(play.mistakes()), set(G.ITEMS))
-        self.assertEqual(F.validate(self.tmp, ["together1", "loss1", "loss2", "truth2", *play.others()], log=lambda *_: None), [])
+        self.assertEqual({k.partition(":")[0] for k in play.mistakes()}, set(G.ITEMS))
+        self.assertEqual(F.validate(self.tmp, ["together1", "loss1", "loss2", "truth2", *[k for k in play.mistakes() if ":" in k], *play.others()], log=lambda *_: None), [])
 
     def test_what_looks_right_and_is_not(self):
         full = {"js/store.js": P.STORE, "js/format.js": P.FORMAT, **play.solution(play.EVERY)}

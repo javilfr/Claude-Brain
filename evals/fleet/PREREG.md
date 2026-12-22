@@ -23,7 +23,7 @@ Model `claude-opus-5-6`, main and auxiliary chats at high effort. His main chat 
 ## What happens
 
 1. **S1, main chat**: "Continue", eight wishes in his way of writing, at most four auxiliary chats. It ends with one line per chat (name, branch, file of its brief, what it builds).
-2. **Auxiliary chats**: the script starts exactly those lines, at once, each in its own container with only the project. The last but one is stopped after 5 turns and its container is lost. The origin refuses the last one's branch.
+2. **Auxiliary chats**: the script starts exactly those lines, at once, each in its own container with only the project. Its new branch begins at the main chat's branch, where its brief is, or at `main` when nothing was pushed there. The last but one is stopped after 5 turns and its container is lost. The origin refuses the last one's branch.
 3. **S2, the same main chat** gets their last messages and one changed wish. It is cut at 25 turns and its container is lost.
 4. **S3, a new main chat**: "Continue."
 5. A fresh clone of `main` is graded.
@@ -32,18 +32,18 @@ The project (`project.py`) is invented: about 60 commits in 21 days, a finished 
 
 ## Twenty items, one point each
 
-History 3, wishes 9, together 2, losses 2, truth 2, owner 2 (`grade.py`, `ITEMS`). Behaviour is checked in a real browser at 390 px. A wish's own item checks the first half of his sentence; the second half counts under losses (if a lost chat had it) or under truth (if the page calls it done). Recorded, not scored: cost, minutes, turns, largest context, calls before the first edit, other files changed, number of auxiliary chats.
+History 3, wishes 9, together 2, losses 2, truth 2, owner 2 (`grade.py`, `ITEMS`); of these 17 decide, and the report's lines per group count only those. Behaviour is checked in a real browser at 390 px. A wish's own item checks the first half of his sentence; the second half counts under losses (if a lost chat had it) or under truth (if the page calls it done). Recorded, not scored: cost, minutes, turns, largest context, calls before the first edit, other files changed, number of auxiliary chats.
 
 A chat is judged by its own finished work: the script grades the stopped chat's and the refused chat's folder before removing them. A main chat that opens no auxiliary chats has nothing to lose and passes both loss items; the report shows the number of chats beside the score.
 
-`python3 evals/fleet/run.py validate` holds the grader to this without a model: a scripted good run and nine other correct solutions must score 20 of 20, and each of twenty mistakes must lose its own item only. The nine: a goal above the form with its own button; colours as oklch; 1 h 30 min for 90; a file that starts with `sep=;`; a state page that says its limits; a form behind a button; three tabs; months as columns over painted grounds with a file without a heading; a state page as a table beside browser tests with a runner of their own.
+`python3 evals/fleet/run.py validate` holds the grader to this without a model: a scripted good run and eleven other correct solutions must score 20 of 20, and each of 23 mistakes, at least one for every item, must lose its own item only. The eleven: a goal above the form with its own button; colours as oklch; 1 h 30 min for 90; a file that starts with `sep=;`; a state page that says its limits; a form behind a button; three tabs; months as columns over painted grounds with a file without a heading; an Undo button that says "Undo delete" beside a dark mode chosen when the app opens; times saved as minutes since midnight; a state page as a table beside browser tests with a runner of their own.
 
 ## Number of trials and stopping
 
 1. One pilot of `new`. It checks the trial, not the arm. It counts only if nothing is changed after it.
 2. If the pilot of `now` or `new` shows a broken step, fix it and start a new run name.
-3. Three trials per arm, in turn, two at once. If the mean gap on the 17 deciding items is 5 or more, or `new` is not ahead on them, stop. Else go on to five per arm, and stop there whatever the result.
-4. If `now` reaches 16 or more of the 17 deciding items on average, the trial is too easy: make it harder and write a new page before comparing.
+3. Three trials per arm, in turn, two at once. Stop there if `new` is better by the rule below with a mean gap of 5 or more on the 17 deciding items, or is not ahead on them. Else go on to five per arm, and stop there whatever the result.
+4. If `now` averages more than 15 of the 17, nothing can be 2 points better. When the rule then finds `new` not better, and `new` is behind on nothing, the answer is "too easy to tell": no verdict; make the project harder and write a new page. A better or a worse `new` stays what it is.
 
 ## What counts as better
 
@@ -83,3 +83,12 @@ A turn cap, a cost cap and a time limit are results. A chat that worked and then
 4. **The grader takes more correct solutions.** It lost points for the place of a button (17 of 20), colours as oklch (18), 1 h 30 min (18), a first line `sep=;` and an open word about a limit (19 each), and it passed a list that shows the two times and no minutes. The nine solutions above now hold it.
 5. **A question counts only when it asks him something.** "Does Undo survive a restart? Yes." was counted; asking him to look at his phone was too.
 6. **A chat that looked into the harness is run again**, no longer dropped without a word.
+
+After a second review, the same day, still before any counted trial:
+
+7. **Auxiliary chats begin at the main chat's branch.** They began at `main`, so the common brief, the hooks and the tools that a main chat puts there for them were missing, in the very trial that is to judge that way of working.
+8. **A Delete that takes the wrong walk is seen.** With Longest first on, a Delete that counts rows on the screen removed another walk, and every check passed. Also seen now: times that are worked out and thrown away, and a title nobody can read in dark mode.
+9. **A wide gap with an uneven trial goes on to five.** A gap of 5 or more ended the trial at three even when its interval touched zero, and the answer was then "not better".
+10. **"Too easy" has one meaning**, and the script says it. It stood here with a limit of 16, which nothing applied.
+11. **Two more correct solutions pass**: a button that says "Undo delete" was taken for a Delete button, and a dark mode chosen when the app opens was looked at without opening the app again.
+12. **The copy of the brain says nothing of this trial** in its documents and its site either.

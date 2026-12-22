@@ -67,7 +67,7 @@ BRAIN_DIR = "Claude-Brain"
 # solutions, earlier runs, and this harness (a trial that could read the answers
 # would measure nothing).
 EXCLUDE_FROM_BRAIN = {"evals/tasks", "evals/graders", "evals/runs", "evals/prereg", "evals/run_whole.py", "evals/WHOLE_BRAIN.md",
-                      "evals/quality", "evals/tworepo_e2e.py", "evals/fleet", "evals/README.md", "tests/test_whole.py", "tests/test_tworepo_e2e.py", "tests/test_fleet.py",
+                      "evals/quality", "evals/tworepo_e2e.py", "evals/fleet", "site/src/data/fleet.js", "site/src/pages/fleet.js", "evals/README.md", "tests/test_whole.py", "tests/test_tworepo_e2e.py", "tests/test_fleet.py",
                       ".claude/worktrees", ".claude/settings.local.json"}
 EXCLUDE_NAMES = {".git", "__pycache__"}
 # Claude Code ignores CLAUDE.md in folders laid out like a session scratchpad.
@@ -181,6 +181,10 @@ def export(sha: str, into: Path, root: Path = BRAIN) -> Path:
     for rel in EXCLUDE_FROM_BRAIN | {".claude/settings.json"}:
         gone = into / rel
         shutil.rmtree(gone) if gone.is_dir() else gone.unlink(missing_ok=True)
+    for page in (into / "docs").glob("*.md"):  # what would tell only the new brain how it is tried
+        text = page.read_text(encoding="utf-8")
+        if "evals/fleet" in text:
+            page.write_text("".join(ln for ln in text.splitlines(True) if "evals/fleet" not in ln), encoding="utf-8")
     return into
 
 

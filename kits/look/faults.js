@@ -269,6 +269,16 @@ function inPage() {
     return null;
   };
 
+  // Kept for screen readers only by a clip of nothing. A table needs it: it ignores a width of 1 px. "inset(50% 0 0)" shows a half and is none.
+  const clipped = (e) => {
+    for (let a = e; a; a = a.parentElement) {
+      const s = cs(a);
+      if (/^inset\((50|100)%\)/.test(s.clipPath)) return true;
+      if (/^rect\([01]px,? [01]px,? [01]px,? [01]px\)/.test(s.clip) && /absolute|fixed/.test(s.position)) return true;
+    }
+    return false;
+  };
+
   // Every visible piece of text on this screen, with the box of its ink rather than of its line.
   const texts = () => {
     const v = view();
@@ -280,6 +290,7 @@ function inPage() {
     };
     const add = (e, text, rects, s, field) => {
       if (/icon|symbols|awesome/i.test(s.fontFamily)) return; // the "text" of an icon font is a drawing
+      if (clipped(e)) return;
       const m = inkOf(s, text);
       const full = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
       const z = parseFloat(s.fontSize);
@@ -610,6 +621,7 @@ function inPage() {
         return {
           b,
           colour: t.colour,
+          skew: t.skew,
           need: t.z >= 24 || (t.z >= 18.6 && t.bold) ? 3 : 4.5,
           text: quote(t.text),
           hidden: veil || covered(t.e, x, y) !== false,
@@ -769,7 +781,30 @@ async function measure({ shown, bare, boxes, k }) {
   };
   const hex = (c) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
   const z = A.width / k;
+  // The picture without its words shows what lies behind them: one ground, and across it a thin part in another colour.
+  const crosses = (x0, x1, y0, y1) => {
+    const tone = {};
+    let all = 0;
+    for (let y = y0; y < y1; y += 2)
+      for (let x = x0; x < x1; x += 2) {
+        const i = (y * A.width + x) * 4;
+        const at = [0, 1, 2].map((c) => B.data[i + c] >> 5).join();
+        if (!tone[at]) tone[at] = [0, [0, 1, 2].map((c) => B.data[i + c])];
+        tone[at][0] += 1;
+        all += 1;
+      }
+    const [most, ground] = Object.values(tone).sort((a, b) => b[0] - a[0])[0] || [0, null];
+    if (most < all / 2) return false; // a picture or a pattern: only the eye can judge that
+    let other = 0;
+    for (let y = y0; y < y1; y += 2)
+      for (let x = x0; x < x1; x += 2) {
+        const i = (y * A.width + x) * 4;
+        if (ratio([B.data[i], B.data[i + 1], B.data[i + 2]], ground) > 2) other += 1;
+      }
+    return other > 0.04 * all;
+  };
   const low = [];
+  const crossed = [];
   if (B)
     for (const t of boxes) {
       const x0 = Math.max(0, Math.round(t.b.l * z));
@@ -798,6 +833,7 @@ async function measure({ shown, bare, boxes, k }) {
             ]);
         }
       if (n < 20 || t.hidden) continue; // something lies over it, so its colour is not what he sees
+      if (!t.skew && crosses(x0, x1, y0, y1)) crossed.push(t.text);
       seen.sort((a, b) => a[0] - b[0]);
       told.sort((a, b) => a[0] - b[0]); // what was painted is the truth, but thin strokes are paler than their colour: the better of the two counts
       const best = [seen[Math.floor(seen.length * 0.95)], told[Math.floor(told.length / 4)]]
@@ -812,7 +848,7 @@ async function measure({ shown, bare, boxes, k }) {
           y: t.b.t,
         });
     }
-  return { flat, low };
+  return { flat, low, crossed };
 }
 
 module.exports = { inPage, measure };

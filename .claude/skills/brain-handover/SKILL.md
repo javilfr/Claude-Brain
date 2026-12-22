@@ -1,14 +1,14 @@
 ---
 name: brain-handover
-description: Save and hand over to a new chat; "stop after this".
+description: Save and hand over to a new chat, or make this one smaller; "give me the prompt", "compact", "use less", "stop after this".
 ---
 
 # Hand over
 
-His long projects keep one main chat for days, and a compaction is cheaper than a new chat as long as the state is in files. So do not hand over because the conversation is long: save, let it compact, `BRAIN resume`, go on. Hand over when he asks, when he wants another model, or when this chat is stuck or slow.
+His long projects keep one main chat for days, and it loses nothing in a compaction as long as the state is in files. So do not hand over because the conversation is long: save, let it compact, `BRAIN resume`, go on. Hand over when he asks, when he wants another model, or when this chat is stuck or slow.
 
 - He asks for "the prompt": commit, `BRAIN checkpoint --push && BRAIN handover` (seconds), then the line, with "you can paste it now". The rest of the list below follows after that message.
-- He asks you to compact or to use less: save, then tell him in the same reply to type `/compact`, because a chat cannot do that itself; `/autocompact 400k` sets the limit once for all his chats.
+- He asks you to compact or to use less: save, then tell him in the same reply to type `/compact`, because a chat cannot do that itself. Set no smaller window, in a file or for him: the default (400k) is what the makers recommend, and one of 250,000 ate 20 to 36% of what a project's chats cost. Then read less: search long files, look at one overview picture first, `tail` long output.
 
 ## Before the last message
 

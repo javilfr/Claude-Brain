@@ -467,16 +467,18 @@ def _session(project: Path, commit: str) -> str:
 
 def _leads(project: Path, b: dict, state: dict, saved: set[str], head: str) -> bool:
     """True when the chat of this branch has the brain: it wrote the state
-    file here, or saved a snapshot here. Any other chat's branch only carries
-    a copy of that file, so the chat that wrote the file is not the one that
-    works on the branch. Without this a new main chat merged the unfinished
-    branch of another chat, because it was the only open one."""
+    file or his page here, or saved a snapshot here. Any other chat's branch
+    only carries a copy of those files, so the chat that wrote them is not the
+    one that works on the branch. Without this a new main chat merged the
+    unfinished branch of another chat, because it was the only open one. His
+    page counts too: one main chat of a real project kept only that up to
+    date, and "Continue" brought back the branch of the chat before it."""
     if state["branch"] or b["name"] in saved:
         return state["branch"] == b["name"] or b["name"] in saved
     works = _session(project, b["sha"])
     if works:
-        return works == _session(project, out(project, "log", "-1", "--format=%H", b["sha"], "--", STATE))
-    return bool(out(project, "log", "-1", "--format=x", f"{head}..{b['sha']}" if head else b["sha"], "--", STATE))
+        return works == _session(project, out(project, "log", "-1", "--format=%H", b["sha"], "--", STATE, "NEEDS_YOU.md"))
+    return bool(out(project, "log", "-1", "--format=x", f"{head}..{b['sha']}" if head else b["sha"], "--", STATE, "NEEDS_YOU.md"))
 
 
 def lead_line(project: Path, sid: str | None = None) -> Line | None:
@@ -503,7 +505,7 @@ def lead_line(project: Path, sid: str | None = None) -> Line | None:
         top = max(_unix(s["updated"]) for _, s in dated)
         tied = [(b, s) for b, s in dated if _unix(s["updated"]) == top]
         if top == _unix(here["updated"]) or len(tied) > 1:  # copies of one state file: whose is it?
-            touched = lambda b: int(out(project, "log", "-1", "--format=%ct", f"{head}..{b['sha']}" if head else b["sha"], "--", ".brain") or 0)
+            touched = lambda b: int(out(project, "log", "-1", "--format=%ct", f"{head}..{b['sha']}" if head else b["sha"], "--", ".brain", "NEEDS_YOU.md") or 0)
             tied = sorted(((b, s) for b, s in tied if _leads(project, b, s, saved, head)),
                           key=lambda x: (x[1]["branch"] == x[0]["name"], touched(x[0]), x[0]["when"]), reverse=True)
         if tied:
@@ -650,15 +652,29 @@ def settle(project: Path) -> list[str]:
     return left
 
 
+def _commit_books(project: Path, files: list[str]) -> None:
+    if files and sha_of(project, "HEAD"):
+        run(project, "add", "--", *files)
+        run(project, "commit", "-q", "--no-verify", "-m", "chore(brain): checkpoint", "--", *files, env=identity_env(project))
+
+
 def keep_new_lists(project: Path, ref: str) -> None:
     """Commit the new files of ours, such as the list of his words, that
     ``ref`` holds too: git refuses to merge over a file it does not know, and
     his first message would keep the whole work of the last chat away."""
     new = [p for code, p in changed(project) if code == "??" and is_bookkeeping(p)]
-    both = [p for p in new if run(project, "cat-file", "-e", f"{ref}:{p}").returncode == 0]
-    if both and sha_of(project, "HEAD"):
-        run(project, "add", "--", *both)
-        run(project, "commit", "-q", "--no-verify", "-m", "chore(brain): checkpoint", "--", *both, env=identity_env(project))
+    _commit_books(project, [p for p in new if run(project, "cat-file", "-e", f"{ref}:{p}").returncode == 0])
+
+
+def _keep_books(project: Path) -> None:
+    """Commit the changed records: a request saved a moment ago must not stop
+    a merge."""
+    _commit_books(project, [p for code, p in changed(project) if code != "??" and is_bookkeeping(p)])
+
+
+def _unsaved(project: Path) -> list[str]:
+    """Changed files that are work, not records; new files do not count."""
+    return [p for code, p in changed(project) if code != "??" and not is_bookkeeping(p)]
 
 
 def merge(project: Path, ref: str, message: str = "", ff: bool = True) -> tuple[bool, str]:
@@ -977,7 +993,64 @@ def restore(project: Path, sid: str | None = None, take: str | None = None, fetc
     found. Nothing is forced and nothing uncommitted is overwritten."""
     project = Path(project)
     lines = _restore_line(project, sid, take, fetched)
-    return lines if current_branch(project) in registered(project, "HEAD") else lines + _words_back(project)
+    if current_branch(project) in registered(project, "HEAD"):
+        return lines
+    return lines + ([] if any(l.startswith(("NOT restored", "not restored")) for l in lines) else _take_in(project)) + _words_back(project)
+
+
+def release_branch(project: Path) -> str:
+    return (c.load_manifest(project).get("release") or {}).get("branch") or "main"
+
+
+def behind(project: Path) -> tuple[str, int]:
+    """(the release branch, how many commits it holds that are not here)."""
+    main = release_branch(project)
+    tip, head = sha_of(project, f"refs/remotes/origin/{main}"), sha_of(project, "HEAD")
+    if not tip or not head or contains(project, head, tip):
+        return main, 0
+    return main, int(out(project, "rev-list", "--count", f"{head}..{tip}") or 0)
+
+
+def _take_in(project: Path) -> list[str]:
+    """Bring in what others put on the release branch: a scheduled job, or a
+    chat without the brain. A chat that was left open overnight worked on with
+    the files of the day before and was told to leave the new ones alone."""
+    main, n = behind(project)
+    if not n:
+        return []
+    half = _unsaved(project)
+    if half:
+        return [f"{main} has {n} commit(s) that are not in this folder, and {_list(half)} changed here and not committed: commit, then `git merge origin/{main}`"]
+    _keep_books(project)
+    ok, why = merge(project, f"origin/{main}")
+    return [f"took in {n} commit(s) that others put on {main}" if ok else
+            f"{main} has {n} commit(s) that do not merge here by themselves: {why}. Merge them by hand before you build on those files: `git merge origin/{main}`"]
+
+
+UNMERGED = ".brain/log/unmerged.jsonl"  # earlier work that did not merge at a start: named until it is in
+
+
+def _remember_unmerged(project: Path, branch: str, why: str) -> None:
+    """The warning of this start must outlive the chat. After the first
+    checkpoint this chat's own position is the newer one, and the earlier
+    work was offered from then on as some other chat's draft."""
+    if any(r.get("branch") == branch for r in c.read_jsonl(Path(project) / UNMERGED)):
+        return
+    c.append_jsonl(Path(project) / UNMERGED, {"at": c.now_iso(), "branch": branch, "why": c.clip(why, 200)})
+    _commit_books(project, [UNMERGED])
+
+
+def unmerged_lines(project: Path) -> list[str]:
+    """Earlier work that a start could not merge and that is still open."""
+    head = sha_of(project, "HEAD")
+    kids, lines = registered(project, head), []
+    for r in c.read_jsonl(Path(project) / UNMERGED):
+        name = str(r.get("branch") or "")
+        tip = sha_of(project, f"refs/remotes/origin/{name}") if name else ""
+        if tip and name not in kids and compare(project, head, tip, exact=False).kind == "work":
+            lines.append(f"NOT merged yet: {name}, the main chat's earlier work ({age(when_of(project, tip))} old; {r.get('why')}). It is his and nobody else brings it in: "
+                         f"`git merge origin/{name}` before you build on those files, or `BRAIN chats close {name} --why \"…\"` when it is no longer wanted")
+    return lines
 
 
 def _restore_line(project: Path, sid: str | None, take: str | None, fetched: bool) -> list[str]:
@@ -1002,22 +1075,21 @@ def _restore_line(project: Path, sid: str | None, take: str | None, fetched: boo
         return said  # an auxiliary chat works on its own branch only
     else:
         line = lead_line(project, sid)
-    if line is None:
+    if line is None or (head and not take and line.name == release_branch(project)):  # what is released comes in by _take_in
         return said
-    work_dirty = [p for code, p in changed(project) if code != "??" and not is_bookkeeping(p)]
+    work_dirty = _unsaved(project)
     title = line.name or f"work of an earlier chat ({line.sha[:9]})"
     if work_dirty and not contains(project, sha_of(project, "HEAD"), line.sha):
         return said + [f"not restored: {_list(work_dirty)} changed here and not committed; commit, then `BRAIN boot --restore`"]
     head = sha_of(project, "HEAD")
     if not (head and contains(project, head, line.sha)):
-        books = [p for code, p in changed(project) if code != "??" and is_bookkeeping(p)]
-        if books:  # a request saved a moment ago must not stop the merge
-            run(project, "add", "--", *books)
-            run(project, "commit", "-q", "--no-verify", "-m", "chore(brain): checkpoint", "--", *books, env=identity_env(project))
+        _keep_books(project)
         n = out(project, "rev-list", "--count", f"HEAD..{line.sha}") if head else out(project, "rev-list", "--count", line.sha)
         ok, why = merge(project, line.ref)
         if not ok:
             there = position_of(project, line.sha)
+            if line.name and head:
+                _remember_unmerged(project, line.name, why)
             return said + [f"NOT restored: {title} ({n} commits, {age(line.when)} ago): {why}. Merge it by hand before anything else: `git merge {line.ref}`"
                            + (f". Until then the files here are older; {there}" if there else "")]
         said.append(f"restored: {title}, {n} commit(s), last saved {age(line.when)} ago"
@@ -1059,9 +1131,9 @@ def open_lines(project: Path, show: int = 4, skip: set[str] | None = None) -> li
     project = Path(project)
     head = sha_of(project, "HEAD")
     kids = registered(project, head)
-    lines = saved_lines(project, head)
-    me = current_branch(project)
-    rows, left = others(project, skip={me, *kids, *(skip or set())})
+    lines = unmerged_lines(project) + saved_lines(project, head)
+    me, named = current_branch(project), {str(r.get("branch")) for r in c.read_jsonl(project / UNMERGED)}
+    rows, left = others(project, skip={me, release_branch(project), *kids, *named, *(skip or set())})
     if rows:
         shown = "; ".join(f"{r['name']} ({age(r['when'])} ago, {len(r['files'])} files, \"{c.clip(r['subject'], 50)}\")" for r in rows[:show])
         more = len(rows) - show + left

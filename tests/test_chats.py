@@ -837,6 +837,19 @@ class TheBrainsTextsInTheProject(Base):
         (self.p / "NEEDS_YOU.md").write_text("Open https://garden-one.vercel.app and look.\n")
         self.assertEqual(contract.quiet_hosting(self.p, contract.SIDE_BRANCHES), ["vercel.json"])
         self.assertEqual(sorted(json.loads((self.p / "vercel.json").read_text())), ["$schema", "git"])
+        (self.p / "vercel.json").unlink()
+        (self.p / "NEEDS_YOU.md").unlink()
+        m = json.loads((self.p / ".brain/project.json").read_text())
+        (self.p / ".brain/project.json").write_text(json.dumps({**m, "release": {**m.get("release", {}), "live_url": "https://garden-one.vercel.app"}}))
+        self.assertEqual(contract.quiet_hosting(self.p, contract.SIDE_BRANCHES), ["vercel.json"], "the address the brain itself was told")
+        (self.p / "vercel.json").unlink()
+        for file, where in (("web/package.json", "a vercel.json in the app's folder"), ("vercel.ts", "vercel.ts")):  # two files that Vercel would not take together
+            (self.p / file).write_text("{}\n")
+            sh(self.p, "git", "add", "-A")
+            self.assertEqual(contract.quiet_hosting(self.p, contract.SIDE_BRANCHES), [], file)
+            self.assertIn(f"set to false in {where}", contract.loud_hosting(self.p))
+            sh(self.p, "git", "rm", "-q", "--cached", file)
+            (self.p / file).unlink()
 
     def test_a_setting_that_compacts_too_early_is_named_once(self):
         from engine import detect

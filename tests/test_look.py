@@ -183,6 +183,35 @@ class Look(unittest.TestCase):
         self.assertEqual({size(s) for s in shots}, {(780, 1688)})
         self.assertLessEqual(max(size(out / "sheet-phone.png")), 2576)
 
+    def test_a_table_kept_for_screen_readers_is_no_text_over_text(self):
+        table = "<div class='chart'><p>Thirty days at the table</p><table class='sr'><tr><th>Day</th><td>Won 120 on the river</td></tr></table></div>"
+        hidden = ".chart{position:relative;height:300px}.sr{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}"
+        self.assertIn("No fault a machine can prove", self.proof("reader", page(table, hidden))[0].stdout)
+        old = hidden.replace("clip-path:inset(50%)", "clip:rect(0,0,0,0)")
+        self.assertIn("No fault a machine can prove", self.proof("reader", page(table, old))[0].stdout)
+        half = hidden.replace("inset(50%)", "inset(1% 0 0)").replace("width:1px;height:1px;overflow:hidden", "width:300px")
+        self.assertIn("text over text", self.proof("reader", page(table, half))[0].stdout, "a clip that shows the words hides nothing")
+
+    def test_a_line_through_a_word_is_named_for_the_eye(self):
+        words = '<text x="20" y="60" font-size="22" fill="#222">Low water</text><text x="20" y="160" font-size="22" fill="#222">High water</text>'
+        art = '<svg width="350" height="300" style="background:#fff">{}' + words + "</svg>"
+        crossed = self.proof("line", page(art.format('<path d="M0 53H350M0 200H350" stroke="#114" stroke-width="2"/>')))[0].stdout
+        self.assertRegex(crossed, r"Note: a line or an edge seems to run through “Low water” \[phone-1\.png\]: look")
+        self.assertNotIn("“High water”", crossed)
+        self.assertIn("No fault a machine can prove", crossed, "a drawing may mean it so: the eye decides")
+        for free in ('<path d="M0 90H350" stroke="#114" stroke-width="2"/>', '<rect width="350" height="100" fill="#cde"/>', '<path d="M0 53H350" stroke="#eee" stroke-width="2"/>'):
+            self.assertNotIn("seems to run through", self.proof("line", page(art.format(free)))[0].stdout, free)
+
+    def test_the_same_pictures_are_not_given_twice_for_the_dark(self):
+        """The colour of a hidden button is another one in the dark, and nothing on the page is."""
+        html = page('<h1>Always light</h1><p class="photo">White words</p><button hidden>More</button>', ":root{color-scheme:light dark}.photo{color:#fff;background:#eee}")
+        r, out = self.proof("same", html)
+        self.assertIn("Note: no dark version: the page looks the same when the phone is set to dark", r.stdout)
+        self.assertEqual([p.name for p in out.iterdir()], ["phone-1.png"])
+        self.assertNotIn("dark-1", r.stdout)
+        below = page('<h1>Always light</h1><div style="height:1200px"></div><p class="b">The end</p>', ":root{color-scheme:light dark}.b{background:light-dark(#fff,#223);color:light-dark(#222,#eee);padding:40px}")
+        self.assertIn("phone-dark-1.png", {p.name for p in self.proof("below", below)[1].iterdir()}, "one screen that changes is a dark version")
+
     def test_steps_in_light_and_dark_on_a_page_that_never_rests(self):
         steps = self.dir / "steps.json"
         steps.write_text(json.dumps([{"click": "text=Open the note", "name": "note open"}, {"type": ["#t", "Tulip"], "name": "typed"}]))

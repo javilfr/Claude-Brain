@@ -95,9 +95,33 @@ def _commit(project: Path, ref: str) -> str:
     return git(project, "rev-parse", "--verify", "--quiet", ref or "HEAD")
 
 
+LIST_BEHIND = 20  # commits; below it, the list of features is simply the one in use
+
+
+def list_behind(project: Path) -> int:
+    """How many commits of work came after the list of features was last
+    changed, 0 when they are few. In a real project 17 of 38 stood as failing
+    208 commits after they had been built, released and shown to him."""
+    last = git(project, "log", "-1", "--format=%H", "--", FEATURES)
+    n = int(git(project, "rev-list", "--count", "--no-merges", f"{last}..HEAD", "--", ":(top)", ":(top,exclude).brain", ":(top,exclude)STATUS.md", ":(top,exclude)NEEDS_YOU.md") or 0) if last else 0
+    return n if n >= LIST_BEHIND else 0
+
+
 def check_line(project: Path, ref: str, checks: list[dict]) -> str:
-    """The last smoke or whole-suite check, else the last check of any kind,
-    and whether it ran on the code the chat will start from."""
+    """Whether the code the chat starts from is proven. The gates say it when
+    they have run on this very code, by a release or by hand; else the last
+    smoke or whole-suite check, or the last check of any kind, and what the
+    gates still miss."""
+    from .gate import proof
+    green, open_ = proof(project, ref or "HEAD")
+    if green and not open_:
+        return ("last check: " + ", ".join(str(g.get("id")) for g, _ in green) + f" green at {max(str(r.get('at')) for _, r in green)[:16]} on the code you start from; "
+                "no need to re-run it before starting")
+    missing = "; " + "; ".join(why.split("\n")[0] for _, why in open_[:3]) if open_ and any(g.get("source") != "project check" for g, _ in open_) else ""
+    return _last_check(project, ref, checks) + missing
+
+
+def _last_check(project: Path, ref: str, checks: list[dict]) -> str:
     if not checks:
         return "last check: none recorded (record one with `BRAIN check smoke -- <command>`)"
     smoke = [r for r in checks if str(r.get("id", "")).lower() in SMOKE_IDS]
@@ -226,6 +250,8 @@ def orient_lines(project: Path) -> list[tuple[int, str]]:
         line = f"features: {len(features) - len(todo)}/{len(features)} pass"
         if todo:
             f = todo[0]
+            behind = list_behind(project)
+            line += f" (this list is {behind} commits behind the code: run a feature's check before you build it)" if behind else ""
             line += f" · next failing: {f.get('id')} {c.clip(str(f.get('description', '')), 110)}"
             if f.get("check"):
                 line += f" · check: {c.clip(str(f['check']), 90)}"
@@ -267,11 +293,12 @@ def record_check(project: Path, check_id: str, command: str, result: dict, commi
     run of a gate's command as that gate's. ``tree``: ``gate.folder_tree`` from
     before it ran. It says which code was tested: a commit made while a check
     ran in the background once went out as green."""
-    from .gate import folder_id, rewritten, work_id
+    from . import branches as br
+    from .gate import folder_id, record_test, rewritten, work_id
     project = Path(project)
-    changed = rewritten(project, tree) if tree else []
-    dirty = bool(changed) or any(l.strip() and not l[3:].startswith(".brain/") and l[3:] != "DONE.md"
-                                 for l in git(project, "status", "--porcelain").splitlines())
+    changed, is_record = rewritten(project, tree) if tree else [], record_test(project)
+    # The project's own tools and its manifest lie in .brain/ too, and they are work: a check must not prove a commit without them.
+    dirty = bool(changed) or any(not is_record(f) and f != "DONE.md" for _, f in br.changed(project))
     row = {"at": c.now_iso(), "id": check_id, "command": command, "exit": result["exit"],
            "seconds": round(result.get("seconds", 0), 1), "commit": None if dirty else _commit(project, ""),
            "dirty": dirty, "summary": c.clip(" | ".join(result.get("shown", [])[-2:]), 200), **({"cwd": cwd} if cwd else {})}

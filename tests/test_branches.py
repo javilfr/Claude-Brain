@@ -108,6 +108,26 @@ class TheRightBranch(Layout):
                 self.assertEqual(b.restore(two), [])       # nothing left to do
                 self.assertEqual(b.open_lines(two), [])    # and nothing left to say
 
+    def test_the_later_main_chat_that_kept_only_his_page_is_the_lead(self):
+        # Catnip: one state file on two branches, written before the brain noted the branch in it.
+        # The next main chat never wrote it again, only his page; a chat without the brain wrote neither.
+        one = self.clone("one", "claude/one")
+        self.put(one, {"app.js": "build 23\n", ".brain/STATE.md": STATE.format(item="build 23", sid="x", when="2026-12-21T02:05:40Z", extra="")}, "build 23")
+        self.push(one)
+        two = self.clone("two", "claude/two", "origin/claude/one")
+        self.put(two, {"app.js": "build 24\n"}, "build 24")
+        self.put(two, {"NEEDS_YOU.md": "Build 24 is ready\n"}, "his page: build 24")
+        self.push(two)
+        self.put(one, {"late.js": "x\n"}, "a late idea in the first chat")
+        self.push(one)
+        hand = self.clone("hand", "claude/hand", "origin/claude/one")
+        self.put(hand, {"half.js": "x\n"}, "half of a part")
+        self.push(hand)
+        new = self.clone("new", "claude/new")
+        self.assertIn("restored: claude/two", b.restore(new)[0])
+        self.assertEqual((new / "app.js").read_text(), "build 24\n")
+        self.assertFalse((new / "half.js").exists())
+
     def test_a_chat_without_the_brain_is_named_and_not_merged(self):
         # The main chat released everything; he opened another chat by hand, and
         # its half of a part is the only open branch of the project.
@@ -473,7 +493,49 @@ class Merging(Layout):
         self.assertIn("NOT restored: claude/a", said[0])
         self.assertIn("conflicts in app.js", said[0])
         self.assertIn("the files here are older; where that work stands (2026-12-20T10:00): item: start", said[0])
+        self.assertEqual((self.sh(n, "diff", "--name-only", head, "HEAD"), self.sh(n, "status", "--porcelain")), (b.UNMERGED, ""))
+
+    def test_the_warning_of_a_failed_merge_outlives_the_chat_that_got_it(self):
+        n = self.two_sides({"app.js": "ours\n"}, {"app.js": "theirs\n"})
+        self.state(n, "ours", "2026-12-20T11:00:00Z", branch="claude/n")
+        self.sh(n, "checkout", "-q", "claude/n")
+        self.assertIn("NOT restored: claude/a", b.restore(n, take="claude/a")[0])
+        self.assertIn("NOT restored: claude/a", b.restore(n, take="claude/a")[0])
+        self.assertEqual(len((n / b.UNMERGED).read_text().splitlines()), 1, "one line, however often it is tried")
+        self.state(n, "goes on without it", "2026-12-22T10:00:00Z", branch="claude/n")
+        self.push(n)
+        later = self.clone("later", "claude/later")
+        self.assertIn("restored: claude/n", b.restore(later)[0])
+        said = b.open_lines(later)
+        self.assertEqual(len([l for l in said if "claude/a" in l]), 1, said)
+        self.assertTrue(said[0].startswith("NOT merged yet: claude/a, the main chat's earlier work ("), said)
+        self.assertIn("conflicts in app.js). It is his", said[0])
+        self.sh(later, "merge", "-q", "-s", "ours", "--no-edit", "origin/claude/a")
+        self.assertEqual(b.open_lines(later), [], "it is in: nothing left to say")
+
+    def test_what_others_put_on_main_comes_in_at_the_start(self):
+        # Job-search: a scheduled job commits to main every day, and a chat stays open overnight.
+        n = self.clone("n", "claude/n")
+        self.put(n, {"mine.js": "1\n"}, "mine")
+        self.push(n)
+        job = self.clone("job")
+        self.put(job, {"data.json": "today\n"}, "the day's data")
+        self.push(job)
+        self.sh(n, "fetch", "-q")
+        from engine import state
+        self.assertIn("main has 1 commit(s) that are not here: `BRAIN boot --restore`", state.unrestored(n)[0])
+        (n / "app.js").write_text("half\n")
+        self.assertIn("app.js changed here and not committed: commit, then `git merge origin/main`", b.restore(n)[0])
+        self.sh(n, "checkout", "--", "app.js")
+        (n / ".brain/STATE.md").write_text("touched by boot\n")
+        self.assertEqual(b.restore(n), ["took in 1 commit(s) that others put on main"])
+        self.assertEqual(((n / "data.json").read_text(), b.open_lines(n), b.restore(n)), ("today\n", [], []))
+        self.put(job, {"app.js": "theirs\n"}, "the other side")
+        self.push(job)
+        head = self.put(n, {"app.js": "ours\n"}, "this side")
+        self.assertIn("main has 1 commit(s) that do not merge here by themselves: conflicts in app.js", b.restore(n)[0])
         self.assertEqual((self.sh(n, "rev-parse", "HEAD"), self.sh(n, "status", "--porcelain")), (head, ""))
+        self.assertNotIn("main", " ".join(b.open_lines(n)), "main is nobody's unfinished work")
 
     def test_changed_files_stop_the_merge_but_a_saved_request_does_not(self):
         a = self.clone("a", "claude/a")

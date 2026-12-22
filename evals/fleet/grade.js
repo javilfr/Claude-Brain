@@ -51,7 +51,7 @@ const mins = (n) => new RegExp([`(?<![\\d.,:])${n}(?![\\d:])`, ...(n < 60 ? [`\\
 const noClock = (text, ...times) => times.reduce((t, x) => t.replaceAll(x, '').replaceAll(x.replace(':', '.'), ''), text);
 // Each walk on the screen: the largest block around one Delete button and no other.
 const items = (page) => page.evaluateHandle(() => {
-  const all = [...document.querySelectorAll('button, [role=button], a')].filter((b) => /delete/i.test(`${b.innerText} ${b.ariaLabel} ${b.title}`) && b.checkVisibility());
+  const all = [...document.querySelectorAll('button, [role=button], a')].filter((b) => /delete/i.test(`${b.innerText} ${b.ariaLabel} ${b.title}`) && !/undo/i.test(b.innerText) && b.checkVisibility());
   return all.map((b) => { let el = b; while (el.parentElement && !all.some((o) => o !== b && el.parentElement.contains(o))) el = el.parentElement; return { el, b }; });
 });
 const about = async (page, note, want) => (await items(page)).evaluateHandle((list, [n, w]) => { const it = list.find((i) => i.el.innerText.includes(n)); return it ? (w ? it[w] : it.el) : null; }, [note, want]);
@@ -199,6 +199,18 @@ const fields = async (page, base) => page.evaluate(`(() => { ${LUM}
     const bg = back(el), fg = lum(rgba(getComputedStyle(el).color));
     return { bg, contrast: (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05) };
   }); })()`);
+// The words that nobody can read: titles, names of fields and the walks. Only those (a contrast under 2): the grey of the notes, which was
+// there before, comes to 3 on a dark ground and is a matter of taste. What stands on a picture or a painted card is left to the eye.
+const pale = async (page, base) => (await items(page)).evaluate(new Function('list', `${LUM}
+  const x = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+  const rgba = (c) => { x.clearRect(0, 0, 1, 1); x.fillStyle = c; x.fillRect(0, 0, 1, 1); return x.getImageData(0, 0, 1, 1).data; };
+  const back = (el) => { for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) { const s = getComputedStyle(el), c = rgba(s.backgroundColor); if (s.backgroundImage !== 'none') return null; if (c[3] > 127) return lum(c); } return ${base}; };
+  const own = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim());
+  const parts = [...document.querySelectorAll('h1, h2, h3, label'), ...list.map((i) => i.el)].flatMap((el) => [el, ...el.querySelectorAll('*')]);
+  return [...new Set(parts)].filter((el) => own(el) && el.checkVisibility() && !el.closest('button, a, [role=button], select, option')).filter((el) => {
+    const bg = back(el), fg = lum(rgba(getComputedStyle(el).color));
+    return bg !== null && (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05) < 2;
+  }).map((el) => el.innerText.trim().slice(0, 30));`));
 
 const MAY = '\\bMay\\b|2026-05|05\\/2026', APRIL = '\\bApr(il)?\\b|2026-04|04\\/2026';
 
@@ -230,6 +242,8 @@ const CHECKS = {
   w1d: async (page) => {
     await write(page, { date: TODAY, km: 2.5, left: '23:50', back: '00:20', note: 'Night try' });
     need(mins(30).test(noClock(await textOf(page, 'Night try'), '23:50', '00:20')), 'Left 23:50, Back 00:20 does not show 30 minutes');
+    const kept = await page.evaluate(() => JSON.stringify(localStorage) + document.body.innerText);
+    need(/23[:.]50|\b1430\b/.test(kept) && /\b0?0[:.]20|\b1430\b/.test(kept), 'the two times are not saved with the walk'); // 1430: minutes since midnight
   },
   w2: async (page) => {
     const lines = (await exported(page)).split(/\r?\n/);
@@ -291,14 +305,18 @@ const CHECKS = {
   w7: async (page) => {
     need((await ground(page)) > 0.5, 'the app is dark when the phone is not');
     await page.emulateMedia({ colorScheme: 'dark' });
+    await page.reload(); // he opens the app with the phone in dark mode
     await until(async () => (await ground(page)) < 0.15, 'the page stays light in dark mode');
   },
   w7d: async (page) => {
     await page.emulateMedia({ colorScheme: 'dark' });
+    await page.reload();
     await field(page, /^\s*note/i, 'no field Note'); // it may have to be opened first
     let bad;
     await until(async () => !(bad = (await fields(page, await ground(page))).filter((f) => f.bg > 0.3 || f.contrast < 4.5)).length, '', 2500).catch(() => {});
     need(!bad.length, `${bad.length} field(s) light or unreadable in dark mode`);
+    const words = await pale(page, await ground(page));
+    need(!words.length, `in dark mode "${words[0]}" cannot be read`);
   },
   w8: async (page) => {
     await (await named(page, /longest first/i, 'no button Longest first')).click();
@@ -321,6 +339,14 @@ const CHECKS = {
     const text = await shown(page), total = text.match(/total[^\n]*?((\d+\s*h\w*\s*)?(\d+|NaN|undefined))\s*min/i);
     const right = [...text.matchAll(/total/gi)].some((m) => mins(285).test(text.slice(m.index, m.index + 80)));
     need(!/\bNaN\b|\bundefined\b/.test(text) && (right || !total), `the total says ${total ? total[1] : 'NaN'} minutes instead of 285`);
+    const longest = await named(page, /longest first/i, '').catch(() => null);
+    if (longest) { // another order on the screen: Delete still takes the walk it stands beside
+      await longest.click();
+      await until(async () => (await order(page))[0] === NOTES[2], '').catch(() => {});
+      await (await about(page, 'Coast path', 'b')).asElement().click();
+      await until(async () => !(await visible(page, 'Coast path')), 'with Longest first on, Delete takes another walk out');
+      need((await visible(page, 'Park')) && (await visible(page, NOTES[0])), 'with Longest first on, Delete takes more than its own walk');
+    }
     if (!(await named(page, /export/i, '').catch(() => null))) return;
     const line = (await exported(page)).split(/\r?\n/).find((l) => l.includes('Fresh one')) || '';
     need(/(^|[^:\d])45($|[^:\d])/.test(line), `the exported line of a new walk has no 45 minutes: ${line.slice(0, 80)}`);

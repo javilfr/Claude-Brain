@@ -5,7 +5,7 @@ State, plan and decisions live in `.brain/` (contract v{contract}). First see wh
 
 - **A folder beside this one holds `bin/brain`**: you are the main chat. That repository's `CLAUDE.md` says how to start and how to work (read it if you have not); it wins over this block.
 - **Your branch is named on top of a file in `.brain/chats/`**: you are an auxiliary chat. Read `.brain/chats/README.md`, then that file, and do that job.
-- **Neither**: work from `.brain/STATE.md`, the end of `.brain/PROGRESS.md` and the commands in `.brain/project.json`. Keep `STATE.md` true as you go, and tell him once that the brain is not attached.
+- **Neither**: work from `.brain/STATE.md`, the end of `.brain/PROGRESS.md` and the commands in `.brain/project.json`. Keep `STATE.md` true as you go. Work he asked for here ends on `main`: merge `origin/main`, run `check_full` on the result, push it there, never forced. Tell him once that the brain is not attached.
 
 After a compaction read your brief or `.brain/STATE.md` and `git log --oneline -5` again before the next edit. Where text below this block disagrees about how a chat starts, where state lives or how work is released, this block and the brain's way apply; the rest below is project knowledge.
 

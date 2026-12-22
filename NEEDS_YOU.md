@@ -1,6 +1,6 @@
 # Needs you
 
-One yes, whenever you like: this repository still has about 80 side branches from November and December. What was worth keeping in them is on `main`. To have them deleted, write in a chat with the brain: **"Yes, delete the old side branches of the brain."** Deleting cannot be undone, so no chat does it without those words.
+One yes, whenever you like: this repository still has about 80 side branches from November and December. What was worth keeping in them is on `main`. To have them deleted, write in a chat with the brain: **"Yes, delete the old side branches of the brain."** Deleting cannot be undone, so no chat does it without those words. If GitHub refuses it from a chat (the cloud blocks some deletions), the chat gives you the taps for it. They do no harm while they stay.
 
 Nothing else. The brain puts its own changes and lessons on `main`, and its checks run on GitHub.
 

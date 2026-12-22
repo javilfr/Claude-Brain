@@ -5,7 +5,7 @@ The brain is a repository you attach to a Claude Code chat next to your project.
 ## Start a chat
 
 1. Open Claude Code on your phone and start a session with two repositories: **Claude-Brain** and your project. For a new project make an empty private repository on GitHub first.
-2. Pick the model once and keep it: Claude Opus 5.6. For the main chat of a long project choose effort **max**; for everyday work **high** or **medium** is as good and uses far less of your week.
+2. Pick the model once and keep it: Claude Opus 5.6. For the main chat of a long project choose effort **max**, or type `/effort max`; for everyday work **high** or **medium** is as good and uses far less of your week.
 3. Say what you want in your own words, or use a phrase below.
 
 ## A long project has one main chat
@@ -30,7 +30,7 @@ The brain is a repository you attach to a Claude Code chat next to your project.
 | **From now on** … | It becomes a standing rule that every later chat has. The page with these rules is public, so say how you want the work done, not why. To end one: "forget the rule about …". |
 | **Status** | Where things stand, what waits for you, what it cost. |
 | **Hand over** | Everything saved, and one line to paste in a new chat. |
-| **Go back** | The project returns to the release before this one, or to the day or version you name. Nothing is erased. |
+| **Go back** | The project returns to what was online before this version, or to the day or version you name. Say it again and it goes further back. Nothing is erased. |
 | **What did you learn?** | What the brain learned lately, in plain words. |
 
 All of it works in Spanish.

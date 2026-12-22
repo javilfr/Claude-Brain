@@ -55,10 +55,19 @@ test("four chats: what each chat ended with", () => {
 });
 
 test("costs of long projects, and who the judge preferred", () => {
+  const raw = ["e17longopus", "e20longopus"].flatMap(runs).filter(valid);
+  const at = (task, arm) => raw.find((r) => r.task === task && r.arm === arm);
+  const finished = [...new Set(raw.map((r) => r.task))].filter((x) => at(x, "plain").passed && at(x, "modes2-nohooks").passed);
+  assert.deepEqual(Object.keys(D.LONG_COST).sort(), finished.sort(), "every project that both finished, and no other");
+  for (const [task, [plain, brain]] of Object.entries(D.LONG_COST))
+    assert.deepEqual([at(task, "plain").cost_usd, at(task, "modes2-nohooks").cost_usd], [plain, brain], task);
+  assert.equal((D.longCost(1) / D.longCost(0)).toFixed(2), "1.85");
+  for (const [side, arm] of [["plain", "plain"], ["brain", "modes2-nohooks"]])
+    assert.equal(D.FOUR_CHATS.cost[side].toFixed(2), at("ovl-stats", arm).cost_usd.toFixed(2));
   const t = JSON.parse(read("docs/plan/quality/baseline.table.json"));
   const cost = (arm) => (t["ovl-stats"][arm].process.cost_usd + t["ovl-pwa"][arm].process.cost_usd) / 2;
-  assert.ok(Math.abs(cost("plain") - D.LONG_COST.plain) < 0.001 && Math.abs(cost("full") - D.LONG_COST.brain) < 0.001);
-  assert.equal((D.LONG_COST.brain / D.LONG_COST.plain).toFixed(2), "1.16");
+  assert.ok(Math.abs(cost("plain") - D.EARLIER_COST.plain) < 0.001 && Math.abs(cost("full") - D.EARLIER_COST.brain) < 0.001);
+  assert.equal((D.EARLIER_COST.brain / D.EARLIER_COST.plain).toFixed(2), "1.16");
   const pairs = lines("docs/plan/quality/qb-r3.quality.jsonl").filter((r) => r.arm === "plain" && r.task.startsWith("ovl-"));
   assert.deepEqual([pairs.filter((r) => r.pairwise.full === 100).length, pairs.length], [3, 4]);
 });

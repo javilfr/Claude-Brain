@@ -36,9 +36,15 @@ export const LONG = [
 // end of each of four chats, and how many a fresh copy of `main` held between them.
 export const FOUR_CHATS = { of: 15, fresh: 2, plain: [4, 3, 8, 5], brain: [4, 6, 9, 15], falseDone: 2, cost: { plain: 0.93, brain: 2.88 } };
 
-// docs/plan/quality/baseline.table.json: the two long projects that both
-// finished, two trials each, Opus 5.5.
-export const LONG_COST = { plain: (1.139 + 1.699) / 2, brain: (1.492 + 1.807) / 2 };
+// evals/runs/e17longopus and e20longopus: the three long projects that plain
+// Claude Code and the version kept that day both finished, one run each, Opus
+// 5.5. The fourth, FOUR_CHATS above, only the brain finished.
+export const LONG_COST = { "ovl-game3d": [1.9114, 3.4025], "ovl-pwa": [1.7152, 3.1901], "ovl-site": [1.8593, 3.5756] };
+export const longCost = (i) => mean(Object.values(LONG_COST).map((p) => p[i]));
+
+// docs/plan/quality/baseline.table.json: an earlier version, two long projects
+// that both finished, two trials each, Opus 5.5.
+export const EARLIER_COST = { plain: (1.139 + 1.699) / 2, brain: (1.492 + 1.807) / 2 };
 
 // tasks ovh-loss-split and ovh-loss-stats: the project folder is replaced
 // between two chats. Every run on Sonnet; "page" is the version with only the

@@ -341,14 +341,14 @@ class Gates(World):
     def test_a_file_edited_while_the_gate_runs_stops_the_release(self):
         p = self.project()
         self.put(p, {"app.txt": "BROKEN\n"})
-        self.gate_does(f"echo GOOD > {p}/app.txt; echo report > {p}/report.txt; grep -q GOOD {p}/app.txt")  # as if another helper did it
+        self.gate_does(f"echo GOOD > {p}/app.txt; mkdir -p {p}/out; echo report > {p}/out/report.txt; grep -q GOOD {p}/app.txt")  # as if another helper did it
         code, out = self.release(p)
         self.assertNotReleased(self.main(), code, out)
-        self.assertIn("refusing to release: app.txt changed while the gates ran and is not committed", out)
-        self.assertNotIn("report.txt", out.split("refusing")[1])   # what a gate leaves behind is not an edit
+        self.assertIn("refusing to release: app.txt changed or appeared while the gates ran and is not committed", out)
+        self.assertNotIn("out/report.txt", out.split("refusing")[1])   # what a gate leaves behind is not an edit
         self.assertIn("until they end, change nothing in this folder", out)
         sh(p, "git", "checkout", "-q", "--", "app.txt")
-        (p / "report.txt").unlink()
+        shutil.rmtree(p / "out")
         self.gate_does("")
         self.assertIn("so it proved neither version", self.release(p, words=("--push",))[1])  # that green run does not count later either
         # Files that the gate itself writes, declared as such, are no edit.
@@ -395,6 +395,54 @@ class Gates(World):
         self.assertNotReleased(main, code, out)
         self.assertIn("the total is wrong", out)
         self.assertEqual(self.ran(), ["full"])
+
+    def test_a_file_that_appears_while_the_gate_runs_stops_the_release(self):
+        p = self.project()
+        self.put(p, {"src/app.py": "import part\n"})
+        self.gate_does(f"echo 1 > {p}/src/part.py; mkdir -p {p}/report; echo ok > {p}/report/a.html; test -f {p}/src/part.py")
+        code, out = self.release(p)
+        self.assertNotReleased(self.main(), code, out)
+        self.assertIn("refusing to release: src/part.py changed or appeared while the gates ran and is not committed", out)
+        self.assertNotIn("report", out.split("refusing")[1], "a folder of its own is what a gate leaves behind")
+        shutil.rmtree(p / "report")
+        (p / "src/part.py").unlink()
+        self.assertIn("so it proved neither version", self.release(p, words=("--push",))[1])
+        self.gate_does(f"git init -q {p}/sandbox; echo changed > {p}/src/app.py")  # a repository inside this one hid every other change
+        code, out = self.release(p, words=("--run-gates", "--push"))
+        self.assertNotReleased(self.main(), code, out)
+        self.assertIn("src/app.py changed or appeared while the gates ran", out)
+
+    def test_a_check_that_ran_with_another_tool_of_the_project_proves_nothing(self):
+        p = self.project()
+        m = c.load_manifest(p)
+        m["gates"][0]["command"] = "sh .brain/ext/check.sh"
+        self.put(p, {".brain/project.json": json.dumps(m), ".brain/ext/check.sh": "exit 1\n", "app.txt": "1\n"})
+        (p / ".brain/ext/check.sh").write_text("exit 0\n")
+        tree = gate.folder_tree(p)
+        orient.record_check(p, "smoke", "sh .brain/ext/check.sh", {"exit": 0, "seconds": 1}, tree=tree, cwd=".")
+        sh(p, "git", "checkout", "-q", "--", ".brain/ext/check.sh")
+        code, out = self.release(p)
+        self.assertNotReleased(self.main(), code, out)
+        self.assertIn("a gate is red", out)
+
+    @unittest.skipUnless(Path("/proc/self/environ").exists(), "needs /proc")
+    def test_a_server_that_a_gate_started_apart_ends_with_the_gate(self):
+        p = self.project()
+        self.put(p, {"mine.txt": "y\n"})
+        self.gate_does(f"setsid sleep 60 > /dev/null 2>&1 & echo $! > {self.ws}/pid; sleep 0.2")  # poker's preview servers are started like this
+        mine = subprocess.Popen(["sleep", "60"], start_new_session=True)
+        try:
+            self.assertReleased(p, *self.release(p))
+            alive = lambda pid: Path(f"/proc/{pid}").exists() and "Z" not in Path(f"/proc/{pid}/stat").read_text().split(")")[1][:3]
+            for _ in range(100):
+                if not alive(int((self.ws / "pid").read_text())):
+                    break
+                time.sleep(0.02)
+            self.assertFalse(alive(int((self.ws / "pid").read_text())))
+            self.assertTrue(alive(mine.pid), "nothing else is touched")
+        finally:
+            mine.kill()
+            mine.wait()
 
     def test_a_gate_over_its_own_limit_says_so_and_leaves_nothing_running(self):
         p = self.project(timeout=0.5)
@@ -517,6 +565,26 @@ class Remote(World):
         sh(p, "git", "push", "-q", "origin", "HEAD:refs/heads/claude/elsewhere")  # on the remote already: holding it back helps nobody
         self.assertReleased(p, *self.release(p))
 
+    def test_a_release_knows_every_key_that_the_save_of_unfinished_work_knows(self):
+        import base64
+        from engine import leaks
+        from tests.test_said import KEYS, made
+        token = lambda **says: "eyJ" + "hbGciOiJIUzI1NiJ9" + "." + base64.urlsafe_b64encode(json.dumps(says, separators=(",", ":")).encode()).decode().rstrip("=") + "." + made(43)
+        p = self.project()
+        tip = sh(p, "git", "rev-parse", "HEAD")
+        secret = {f"k{i}.ts": f"const key = '{k}';\n" for i, (name, k) in enumerate(KEYS.items()) if not name.startswith(("Google", "JWT")) or name == "Google, new"}
+        secret |= {"role.ts": token(iss="supabase", role="service_role", exp=4102444800), "db.py": "URL = 'postgresql://garden:Kx81ppq20z@ep-one-2.aws.neon.tech/x'\n",
+                   "bot/.dev.vars": "MAIL_TOKEN=Kx81-ppq-20z\n"}
+        public = {"map.js": "AIza" + "Sy" + made(33), "anon.ts": token(iss="supabase", role="anon", exp=4102444800), "old.ts": token(role="service_role", exp=1600000000),
+                  "manual.ts": token(sub="1234567890", name="John Doe"), "test.ts": "sk_" + "test_" + made(24), "pub.ts": "pk_" + "live_" + made(24), "eyj.txt": "eyJ" + made(33) + ".eyJ" + made(80) + "." + made(43),
+                  "readme.md": "postgres://user:password@localhost/x", "photo.bin": "\0" + KEYS["GitHub"], ".dev.vars.example": "MAIL_TOKEN=Kx81-ppq-20z\n"}
+        self.put(p, {**secret, **public})
+        self.assertEqual(sorted(leaks.found(p, tip, "HEAD")), sorted(secret))
+        sh(p, "git", "rm", "-q", "role.ts")
+        self.put(p, {f: "gone\n" for f in secret if f != "role.ts"})
+        got = leaks.found(p, tip, "HEAD")
+        self.assertEqual(sorted(g.partition(" (commit ")[0] for g in got), sorted(set(secret) - {"bot/.dev.vars"}), "taken out again, and still in a commit that would go out")
+
     def test_a_made_up_key_can_be_declared(self):
         p = self.project()
         m = c.load_manifest(p)
@@ -530,7 +598,7 @@ class Remote(World):
         self.put(p, {"look.css": "calm\n"})
         self.assertReleased(p, *self.release(p))
         self.put(p, {"look.css": "broken\n"})
-        gate.record_release(p, "main", sh(p, "git", "rev-parse", "HEAD"))   # and here the machine went away
+        gate.record_release(p, "main", sh(p, "git", "rev-parse", "HEAD"), "")   # and here the machine went away
         self.put(p, {"look.css": "neon\n"})
         self.assertReleased(p, *self.release(p))
         self.assertEqual(len(self.on_main(".brain/log/releases.jsonl").splitlines()), 2)
@@ -733,67 +801,163 @@ class GoingBack(World):
         self.assertReleased(p, *self.release(p))
         return p
 
+    def back(self, p, *to):
+        return self.release(p, "--back", *to, words=())
+
+    def passes(self, p):
+        return [f["passes"] for f in json.loads((p / ".brain/features.json").read_text())]
+
     def test_the_files_of_the_release_before_come_back_and_nothing_else_is_lost(self):
         p = self.built()
         was = sh(p, "git", "rev-parse", "HEAD")
-        code, out = self.release(p, "--back", words=())
+        code, out = self.back(p)
         self.assertEqual(code, 0, out)
         self.assertIn("the files are again as released on", out)
         self.assertEqual(((p / "look.css").read_text(), (p / "gone.txt").read_text(), (p / "deep").exists()), ("calm\n", "old\n", False))
         self.assertEqual((p / ".brain/REQUESTS.md").read_text(), "- his words\n")
         self.assertEqual((p / "NEEDS_YOU.md").read_text(), "one thing\n")
-        self.assertEqual([f["passes"] for f in json.loads((p / ".brain/features.json").read_text())], [True, False])
+        self.assertEqual(self.passes(p), [True, False])
         self.assertEqual(sh(p, "git", "status", "--porcelain"), "")
         sh(p, "git", "merge-base", "--is-ancestor", was, "HEAD")
         self.assertEqual(self.on_main("look.css"), "neon")  # not public before he or the gate had a look
-        self.assertIn("this branch already has the files", self.release(p, "--back", words=())[1])
+        self.assertIn("they are not released yet", self.back(p)[1])
         self.assertReleased(p, *self.release(p))
         self.assertEqual(self.on_main("look.css"), "calm")
-        code, out = self.release(p, "--back", words=())  # said again: never back to the version he has just rejected
-        self.assertEqual((code, (p / "look.css").read_text()), (1, "calm\n"), out)
-        self.assertIn("the oldest release on record", out)
-        self.assertIn("newer ones", out)
-        other = next(l.split()[0] for l in out.splitlines() if l.startswith("  "))
-        self.assertEqual(self.release(p, "--back", other, words=())[0], 0)  # "no, the other one"
+        code, out = self.back(p)  # said again: further back, never to the version he has just rejected
+        self.assertEqual((code, (p / "look.css").exists(), (p / "a.txt").exists()), (0, False, True), out)
+        newer = [l.split()[0] for l in out.partition("newer ones")[2].splitlines() if l.startswith("  ")]
+        self.assertEqual(self.back(p, newer[0])[0], 0)  # "no, bring it back"
         self.assertEqual(((p / "look.css").read_text(), (p / "deep/extra.js").exists()), ("neon\n", True))
+        self.assertEqual(self.passes(p), [True, True], "finished features that came back need no second proof")
 
     def test_going_back_again_goes_further_back(self):
         p = self.built()
         self.put(p, {"look.css": "violet\n"})
         self.assertReleased(p, *self.release(p))
         for want in ("neon\n", "calm\n"):
-            code, out = self.release(p, "--back", words=())
+            code, out = self.back(p)
             self.assertEqual((code, (p / "look.css").read_text()), (0, want), out)
             self.assertReleased(p, *self.release(p))
-        self.assertEqual(self.release(p, "--back", words=())[0], 1)
         self.put(p, {"look.css": "calm, but warmer\n"})  # a new version: its "before" is the one he had gone back to
         self.assertReleased(p, *self.release(p))
-        self.assertEqual(self.release(p, "--back", words=())[0], 0)
+        self.assertEqual(self.back(p)[0], 0)
         self.assertEqual((p / "look.css").read_text(), "calm\n")
+
+    def test_what_another_chat_released_is_taken_back_too(self):
+        # This chat is behind main and one commit ahead. The release that followed merged main, and the bad version with it.
+        p = self.project()
+        self.put(p, {"a.txt": "good\n"})
+        self.assertReleased(p, *self.release(p))
+        o = self.clone()
+        self.put(o, {"a.txt": "BAD\n"})
+        self.assertReleased(o, *self.release(o))
+        self.put(p, {"note.txt": "mine, not released\n"})
+        (p / ".brain/REQUESTS.md").write_text("- his words of a minute ago\n")
+        code, out = self.back(p)
+        self.assertEqual((code, (p / "a.txt").read_text()), (0, "good\n"), out)
+        self.assertReleased(p, *self.release(p))
+        self.assertEqual((self.on_main("a.txt"), self.on_main(".brain/REQUESTS.md")), ("good", "- his words of a minute ago"))
+        self.assertIn("main has the files of", self.back(p, sh(p, "git", "rev-parse", "HEAD"))[1])
+
+    def test_nothing_is_chosen_where_no_record_says_what_was_there_before(self):
+        # Job-search and Catnip: the release before on record was a month of work ago.
+        p = self.built()
+        job = self.clone("job")
+        self.put(job, {"data.json": "monday\n"}, "the day's data")
+        sh(job, "git", "push", "-q", "origin", "HEAD:main")
+        code, out = self.back(p)
+        self.assertEqual((code, (p / "look.css").read_text()), (1, "neon\n"), out)
+        self.assertIn("no record says what main held before this version, so nothing was changed", out)
+        self.assertRegex(out, r"releases on record[^\n]*\n  [0-9a-f]{9}  \d+ \w+, \d+:\d\d [ap]m  work\n  [0-9a-f]{9}")
+        self.assertRegex(out, r"whoever made them:\n  [0-9a-f]{7,}  \d+ \w+, \d+:\d\d [ap]m  the day's data")
+        self.put(p, {"look.css": "violet\n"})  # a release on top of it knows what it replaced
+        self.assertReleased(p, *self.release(p))
+        self.assertEqual(self.back(p)[0], 0)
+        self.assertEqual(((p / "look.css").read_text(), (p / "data.json").read_text()), ("neon\n", "monday\n"))
+        self.assertReleased(p, *self.release(p))
+        self.assertEqual(self.back(p)[0], 1, "before that version nobody knows")
+        rows = p / ".brain/log/releases.jsonl"  # rows of earlier versions do not say what they replaced
+        rows.write_text("".join(json.dumps({k: v for k, v in json.loads(l).items() if k not in ("was", "back")}) + "\n" for l in rows.read_text().splitlines()))
+        sh(p, "git", "commit", "-qam", "chore(brain): x")
+        sh(p, "git", "push", "-q", "origin", "HEAD:main")
+        self.assertIn("releases on record", self.back(p)[1])
+
+    def test_the_first_release_has_none_before_it(self):
+        p = self.project()
+        sh(p, "git", "rm", "-q", "a.txt")
+        self.put(p, {"README.md": "a new project\n"})
+        sh(p, "git", "push", "-q", "origin", "HEAD:main")
+        self.put(p, {"app.js": "1\n"})
+        self.assertReleased(p, *self.release(p))
+        code, out = self.back(p)
+        self.assertEqual((code, (p / "app.js").exists()), (1, True), out)
+        self.assertIn("what is on main now is the first release: there is none before it", out)
+
+    def test_his_rules_and_the_way_the_chats_work_stay(self):
+        p = self.project()
+        self.put(p, {"look.css": "calm\n", ".gitignore": "x/\n"})
+        self.assertReleased(p, *self.release(p))
+        m = c.load_manifest(p)
+        m["gates"][0]["command"] = "sh check.sh"
+        rules = (p / "CLAUDE.md").read_text() + "\nHis rule: never neon\n"
+        self.put(p, {"look.css": "neon\n", "CLAUDE.md": rules, ".claude/settings.json": "{}\n", ".gitignore": "x/\nbuild/\n", "check.sh": "mkdir -p build; echo 1 > build/o\n",
+                     ".brain/project.json": json.dumps(m)})
+        self.assertReleased(p, *self.release(p))
+        code, out = self.back(p)
+        self.assertEqual((code, (p / "look.css").read_text(), (p / "check.sh").exists()), (0, "calm\n", False), out)
+        self.assertEqual(((p / "CLAUDE.md").read_text(), (p / ".claude/settings.json").read_text(), (p / ".gitignore").read_text()), (rules, "{}\n", "x/\nbuild/\n"))
+        self.assertIn(f"note: that version was released with other gates (sh {self.script})", out)
+
+    def test_a_row_written_after_the_push_is_kept(self):
+        # Poker: the version he uses today writes the row when main is already pushed, so it stands on the chat's branch only.
+        p = self.built()
+        rows = p / ".brain/log/releases.jsonl"
+        both = rows.read_text().splitlines()
+        rows.write_text(both[0] + "\n")
+        sh(p, "git", "commit", "-qam", "as main has it")
+        sh(p, "git", "push", "-q", "origin", "HEAD:main")
+        rows.write_text("\n".join(both) + "\n" + json.dumps({"at": "2026-12-22T10:00:00Z", "commit": "0" * 40, "was": "", "branch": "main"}) + "\n")
+        self.put(p, {"look.css": "violet\n"})
+        self.assertReleased(p, *self.release(p))
+        self.assertEqual([json.loads(l)["commit"][:7] for l in rows.read_text().splitlines()][:2], [json.loads(l)["commit"][:7] for l in both])
+        self.assertEqual(len(rows.read_text().splitlines()), 3, "one that never went out is dropped")
+        self.assertEqual(self.back(p)[0], 0)
+        self.assertEqual((p / "look.css").read_text(), "neon\n")
 
     def test_a_named_commit_uncommitted_work_and_no_recorded_release(self):
         p = self.built()
         first = sh(p, "git", "rev-list", "--max-parents=0", "HEAD")
         (p / "look.css").write_text("half done\n")
-        code, out = self.release(p, "--back", words=())
+        code, out = self.back(p)
         self.assertEqual((code, "uncommitted changes in look.css" in out), (1, True))
         sh(p, "git", "checkout", "-q", "--", "look.css")
-        self.assertEqual(self.release(p, "--back", first, words=())[0], 0)
+        self.assertEqual(self.back(p, first)[0], 0)
         self.assertFalse((p / "look.css").exists())
-        self.assertEqual(self.release(p, "--back", "abc1234", words=())[0], 1)
+        self.assertEqual(self.back(p, "abc1234")[0], 1)
         (p / ".brain/log/releases.jsonl").unlink()
         sh(p, "git", "commit", "-qam", "no records")
         sh(p, "git", "push", "-q", "origin", "HEAD:main")
-        code, out = self.release(p, "--back", words=())
+        code, out = self.back(p)
         self.assertEqual(code, 1)
-        self.assertIn("no earlier release is recorded", out)
-        self.assertIn("pass it: `BRAIN release --back <commit>`", out)
+        self.assertIn("no record says what main held before", out)
+        self.assertNotIn("releases on record", out)
         self.assertRegex(out, r"\n  [0-9a-f]{7,}  \d+ \w+, \d+:\d\d [ap]m  work")
         shutil.rmtree(p / ".brain")  # and in a repository that knows nothing of the brain
         sh(p, "git", "commit", "-qam", "without the brain")
         with mock.patch.dict(os.environ, {"BRAIN_PROJECT": str(p)}):
-            self.assertIn("no earlier release is recorded", self.release(None, "--back", words=())[1])
+            self.assertIn("no record says what main held before", self.release(None, "--back", words=())[1])
         self.assertFalse((p / ".brain").exists())
+
+    def test_two_versions_that_do_not_merge_are_named(self):
+        p, o = self.project(), self.clone()
+        self.put(o, {"a.txt": "theirs\n"})
+        self.assertReleased(o, *self.release(o))
+        self.put(p, {"a.txt": "ours\n"})
+        code, out = self.back(p)
+        self.assertEqual(code, 1)
+        self.assertIn("not done: main has", out)
+        self.assertIn("commit, then `BRAIN release --back`", out)
+        self.assertEqual(((p / "a.txt").read_text(), sh(p, "git", "status", "--porcelain")), ("ours\n", ""))
 
 
 class Checkpoint(World):

@@ -362,7 +362,18 @@ class StateTests(Base):
         p = self.project()
         c.write_json(p / ".brain" / "features.json", {"features": [{"id": "F1", "description": "walks", "passes": True},
                                                                   {"id": "F2", "description": "a goal for the month", "passes": False}]})
-        self.assertIn("- Requirements: 1 of 2 pass their check; open: a goal for the month", state.write_status(p))
+        self.assertIn("- Requirements: 1 of 2 pass their check; open: a goal for the month\n", state.write_status(p))
+        commit_all(p, "the list")
+        for i in range(20):  # built, released and shown, and nobody touched the list
+            (p / "app.js").write_text(f"{i}\n")
+            (p / ".brain/PROGRESS.md").write_text(f"{i}\n")
+            commit_all(p, f"step {i}")
+        from engine import orient
+        self.assertIn("1/2 pass (this list is 20 commits behind the code: run a feature's check before you build it) · next failing: F2", orient.orient_lines(p)[0][1])
+        self.assertIn("open: a goal for the month. Nobody has gone through this list for 20 changes, so some of the open ones may be finished", state.write_status(p))
+        c.write_json(p / ".brain" / "features.json", {"features": [{"id": "F2", "description": "a goal for the month", "passes": False}]})
+        commit_all(p, "gone through")
+        self.assertIn("features: 0/1 pass · next failing", orient.orient_lines(p)[0][1])
 
     def test_helpers_folders_are_saved_and_a_copy_of_the_brain_is_not(self):
         p, remote = self.project(), self.ws / "r.git"
@@ -398,6 +409,23 @@ class StateTests(Base):
         self.assertEqual(state.since_note(p, state.read_state(p)), "")
         self.assertEqual(state.position_lines(p)[:2], ["item: search with filters · last done: none", "next: merge search"])
         self.assertIn("Working on: search with filters", state.write_status(p))
+        os.environ["GIT_COMMITTER_DATE"] = os.environ["GIT_AUTHOR_DATE"] = "2026-12-04T12:00:00Z"  # committed in the second of the note
+        (p / "search.js").write_text("1\n")
+        commit_all(p, "search")
+        os.environ["GIT_COMMITTER_DATE"] = os.environ["GIT_AUTHOR_DATE"] = "2026-12-05T12:00:00Z"
+        (p / "CLAUDE.md").write_text("texts of a new version\n")
+        commit_all(p, "chore(brain): the brain's texts in this project, up to date")
+        self.assertEqual(state.since_note(p, state.read_state(p)), "")
+        (p / "NEEDS_YOU.md").write_text("# Needs you\n\n## 1. Build 24 is ready\n")
+        commit_all(p, "NEEDS_YOU: Build 24 is ready")  # written by the chat itself: news
+        self.assertIn("1 commit(s): NEEDS_YOU: Build 24 is ready", state.since_note(p, state.read_state(p)))
+
+    def test_an_old_plan_is_still_open_work(self):
+        from engine import detect
+        p = self.project()
+        commit_all(p)
+        for lines, said in ((["old note of 4 Dec: item: x · planned then: the drill screen"], []), (["NOT merged yet: claude/a, …"], []), (["item: none"], ["open work"])):
+            self.assertEqual([l[:9] for l in detect.open_work_lines("Continue", lines, p)], said, lines)
 
     def test_the_handover_counts_the_features(self):
         p = self.project()

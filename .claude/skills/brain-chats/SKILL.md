@@ -16,7 +16,7 @@ You are the main chat. The others have only the project's repository: its `CLAUD
 
 ## Brief and open
 
-1. `BRAIN chats new "<part>" --paths "<folder>, <folder>" --check "<command>" <<'EOT'` with the brief on standard input (without it you get a form to fill in; `--simple` for a small, fully specified part). Write it for a good colleague who has never seen the project:
+1. `BRAIN chats new "<part>" --paths "<folder>, <folder>" --check "<command>" <<'EOT'` with the brief on standard input (without it you get a form to fill in). `--simple` for a small, fully specified part; `--effort` and `--model` only when he named one. Write it for a good colleague who has never seen the project, each part under its own heading (`## Goal` …):
    - **Goal**: what he will be able to do, and why he wants it, with his own words where he said them.
    - **Read first**: the few files that matter, by path. A chat that reads everything has no room left to work. It has none of your skills: what one of them says that matters for this part (`brain-data`, `brain-career`), write into the brief.
    - **Decided**: each decision with its reason, so nobody reopens it. For anything visible: the direction, its one real object, what to avoid, which pictures you want to see first.
@@ -31,14 +31,15 @@ You are the main chat. The others have only the project's repository: its `CLAUD
 - News, then `BRAIN chats`:
   - **question**: `BRAIN chats answer <name> --text "…"`. The answer goes into the brief, where a working chat looks after each push. It prints the one message to send when the chat has already stopped; a message to a working chat only waits. If the answer is just yes, merge what is there with `BRAIN chats merge <name> --force`.
   - **pictures**: `BRAIN chats pictures <name>`, open every one at full size, compare it with the brief and with the other parts, answer.
-  - **silent** or **blocked**: `list_sessions` with `children: true` shows `needs_action`. A question waiting for a tap can only be answered on his phone: tell him which chat and which button, and take that part over if it is urgent.
+  - **silent** or **blocked**: `list_sessions` with `children: true` shows `needs_action`. A question waiting for a tap can only be answered on his phone: tell him which chat and which button, and take that part over if it is urgent. A chat that died: `BRAIN chats open <name>` again, and the new one goes on from what it pushed.
+  - **he wrote in a chat**: the board and `wait` bring his words. They count as if he had typed them here.
 - What he says here that changes a part goes into that brief the same way, at once.
 - He says stop: before finishing anything, stop your own background work and call `interrupt_session` for each chat he means. Then one line: what stopped, what is saved and where. Start nothing again until he says so.
 - Before each report to him read the board, and name the chats that are blocked.
 
 ## Merge
 
-`BRAIN chats merge` takes every finished chat, one after another: its own files only, its check on the merged code, undone when that is red, his words and its decisions and lessons collected. When the checks take minutes, run it in the background with `timeout` 7200000. Then:
+`BRAIN chats merge` takes every finished chat, one after another: its own files only, its check on the merged code, undone when that is red, his words and its decisions and lessons collected. When the checks take minutes, run it in the background with `timeout` 7200000, and until it ends change nothing in this folder. Then:
 
 1. Do what stands under "For the main chat", and run `BRAIN check <id> -- <its check>` for every feature the part finished that the merge did not name.
 2. Look at the result yourself, as he will, beside the other parts: do two of them look or behave alike by accident? Repair small things here; send larger ones back with `answer`.
