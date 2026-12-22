@@ -116,9 +116,6 @@ MANUAL_OPS = ("EDIT_TEXT", "SET_STATUS", "SUPERSEDE", "MOVE_SCOPE", "SET_FIELD",
 OWNER_GUARD_FROM = "2026-11-11T01:15:00Z"
 OWNER_EV_RE = re.compile(r"^owner:turn@[0-9A-Za-z:.+-]{1,40}#[0-9a-f]{12}$")
 MIN_QUOTE = 12
-# Turns that look typed but were injected by the harness or another agent.
-NOT_OWNER_MARKERS = ("[SYSTEM NOTIFICATION", "Another Claude session sent a message", "Stop hook feedback",
-                     "[Subagent hand-back]", "<task-notification>", "<system-reminder")
 NEGATIVE_RE = re.compile(r"\b(never|don't|do not|must not|should not|shouldn't|avoid|no longer|cannot|can't|stop)\b", re.I)
 # Words that carry polarity are removed before comparing meaning, so that
 # "always X" and "never X" are recognised as the same subject.
@@ -371,29 +368,10 @@ def norm_quote(text: str) -> str:
 
 
 def owner_turns(transcript: Path | str) -> list[tuple[str, str]]:
-    """(timestamp, text) of every turn the owner typed in a transcript: a
-    ``user`` row whose content is a string or text blocks, not a tool result,
-    not flagged ``isMeta`` or ``isSidechain``, and without a marker of text
-    the harness or another agent injected."""
-    out = []
-    for row in c.iter_jsonl_stream(transcript):
-        if row.get("type") != "user" or row.get("isMeta") or row.get("isSidechain"):
-            continue
-        msg = row.get("message") if isinstance(row.get("message"), dict) else {}
-        if msg.get("role", "user") != "user":
-            continue
-        content = msg.get("content")
-        if isinstance(content, str):
-            text = content
-        elif isinstance(content, list) and content and all(
-                isinstance(b, dict) and b.get("type") in ("text", "image") for b in content):
-            text = "\n".join(b["text"] for b in content if b.get("type") == "text" and isinstance(b.get("text"), str))
-        else:
-            continue
-        if not text or any(m in text for m in NOT_OWNER_MARKERS):
-            continue
-        out.append((str(row.get("timestamp") or "unknown"), text))
-    return out
+    """(timestamp, text) of every message the owner typed in a transcript, at
+    the prompt or while Claude was working (``said.turns``)."""
+    from . import said
+    return said.turns(transcript)[0]
 
 
 def verify_owner_quote(quote: str, sid: str | None = None) -> tuple[str, str]:

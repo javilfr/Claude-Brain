@@ -232,7 +232,7 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
     return within(lines, BOOT_LIMIT)
 
 
-OPEN_MARKS = ("next failing", "restored:", "NOT restored", "not restored", "not here", "chats:", "uncommitted:", "next: ")
+OPEN_MARKS = ("next failing", "restored", "not here", "chats:", "uncommitted:", "next: ")
 
 
 def is_continue(request: str) -> bool:

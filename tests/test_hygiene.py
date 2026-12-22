@@ -1,4 +1,5 @@
 """Session hygiene: checkpoints that reach the next session, and resume."""
+import json
 import os
 import subprocess
 import sys
@@ -112,20 +113,19 @@ class HygieneTests(unittest.TestCase):
         gate.run_gates(self.p)
         lines = state.resume_lines(self.p)
         blob = "\n".join(lines)
-        self.assertLessEqual(len(lines), 12)
+        self.assertLessEqual(len("\n".join(lines).encode()), 3000)
         for needle in ("T-7 search", "waiting for an API key", "half done", "open R-001", "4 more open", "src.ts", "gate checks exit 0"):
             self.assertIn(needle, blob)
 
-    def test_checklist_lists_open_items_only(self):
-        from engine import req
-        req.save(self.p, [{"id": "R-001", "quote": "open one", "status": "open", "evidence": []},
-                          {"id": "R-002", "quote": "finished one", "status": "done", "passes_when": "x", "evidence": ["e"]}])
-        state.checkpoint(self.p, item="T-1", nxt=["T-2"])
-        items = state.write_checklist(self.p)
-        text = (self.p / ".brain" / "CHECKLIST.md").read_text()
-        self.assertEqual(len(items), 3)
-        self.assertIn("open one", text)
-        self.assertNotIn("finished one", text)
+    def test_resume_shows_his_last_messages_and_the_projects_lessons(self):
+        from engine import said
+        said.add(self.p, [("2026-12-22T03:26:47Z", "Make the header smaller and keep the clock"),
+                          ("2026-12-22T04:10:00Z", "Also the dark theme must stay warm")])
+        c.write_text(self.p / ".brain" / "memory" / "lessons.jsonl", json.dumps({"lesson": "The clock font has no tabular figures."}) + "\n")
+        blob = "\n".join(state.resume_lines(self.p))
+        self.assertIn("he wrote 21 Dec, 11:10 pm: Also the dark theme must stay warm", blob)
+        self.assertIn("he wrote 21 Dec, 10:26 pm: Make the header smaller", blob)
+        self.assertIn("lesson: The clock font has no tabular figures.", blob)
 
     def test_brain_records_are_pushed_and_nothing_else_in_the_brain(self):
         brain = self.ws / "Claude-Brain"

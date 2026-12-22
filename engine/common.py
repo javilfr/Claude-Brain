@@ -38,7 +38,7 @@ SECRET_PATTERNS = [
 # the snapshots, the saved requests, the ledger of requirements and the lessons.
 SECRET_SHAPES = [
     re.compile(r"\b(?:sk|pk|rk)-(?=[A-Za-z0-9_\-]*\d)[A-Za-z0-9_\-]{8,}"),
-    re.compile(r"\b(?:wk|sk|pk|rk|whsec|re)_(?:live|test|prod)?_?[A-Za-z0-9]{16,}\b"),
+    re.compile(r"\b(?:wk|sk|pk|rk|whsec|re)_(?:(?:live|test|prod)_[A-Za-z0-9]{8,}|[A-Za-z0-9]{16,})\b"),
     re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr|github_pat|glpat|vcp|vck|vca|vci|sbp|npm|dop_v1|hf|xai|gsk|pplx)[_\-][A-Za-z0-9_\-]{10,}"),
     re.compile(r"\bxox[abeprs]-[A-Za-z0-9\-]{10,}"),
     re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"),

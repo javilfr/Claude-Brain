@@ -5,6 +5,7 @@ import datetime as dt
 import io
 import json
 import os
+import subprocess
 import unittest
 from contextlib import redirect_stdout
 from unittest import mock
@@ -51,14 +52,38 @@ class BootPins(Base):
         self.assertEqual(lines[3], "next: step one; step two")
         self.assertEqual(lines[4], "blockers: waiting on keys")
         self.assertEqual(lines[5], "notes: - remember the odd case")
-        self.assertEqual(lines[6], "requirements: 1/2 done, 1 open · needs owner: 0 · release: main-on-green")
+        self.assertEqual(lines[6], "requirements: 1/2 done, 1 open · waiting for him: 0")
 
     def test_no_blockers_and_no_next_print_no_lines(self):
         p = self.project("beta")
         lines = self.boot(p)
         self.assertEqual(lines[2], "item: none · last done: none")
         self.assertFalse(any(l.startswith(("next:", "blockers:", "notes:")) for l in lines))
-        self.assertEqual(lines[3], "requirements: 0/0 done, 0 open · needs owner: 0 · release: main-on-green")
+        self.assertFalse(any(l.startswith("requirements:") for l in lines), lines)  # nothing to count: no line
+        c.write_text(p / "NEEDS_YOU.md", "# Needs you\n\n## 1. Connect Vercel\nsteps\n")
+        self.assertIn("requirements: 0/0 done, 0 open · waiting for him: 1 (1. Connect Vercel)", self.boot(p))
+
+    def test_commits_made_after_the_state_file_are_named_so_a_stale_note_is_not_the_present(self):
+        p = self.project("stale")
+        self.set_state(p, item="old item", updated="2026-01-01T00:00:00Z")
+        (p / "new.py").write_text("x = 1\n")
+        for cmd in (["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "Add the new screen"]):
+            subprocess.run(["git", "-C", str(p), *cmd], check=True, capture_output=True)
+        line = [l for l in self.boot(p) if l.startswith("since that note")]
+        self.assertEqual(len(line), 1)
+        self.assertIn("1 commit(s): Add the new screen", line[0])
+
+    def test_an_auxiliary_chat_gets_its_own_job_not_the_main_chats(self):
+        p = self.project("many")
+        self.set_state(p, item="the main chat's item")
+        (p / ".brain" / "chats").mkdir()
+        (p / ".brain" / "chats" / "menu.md").write_text("---\nbranch: claude/many-menu\n---\n# Menu\n")
+        for cmd in (["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "brief"],
+                    ["checkout", "-q", "-b", "claude/many-menu"]):
+            subprocess.run(["git", "-C", str(p), *cmd], check=True, capture_output=True)
+        blob = "\n".join(self.boot(p))
+        self.assertIn("this is the auxiliary chat menu: its job is .brain/chats/menu.md", blob)
+        self.assertNotIn("the main chat's item", blob)
 
     def test_an_unreadable_ledger_is_called_out_at_boot(self):
         p = self.project("gamma")
@@ -66,61 +91,27 @@ class BootPins(Base):
         self.assertTrue(any(l.startswith("PROBLEM: .brain/requirements.jsonl has an unreadable line") for l in self.boot(p)))
 
     def test_brain_only_with_a_request_still_gets_a_size_line(self):
-        with mock.patch("engine.route.classify", return_value=routed(1, "software", "software.fix")) as m, \
-                mock.patch("engine.timebox.for_size", return_value={"target": 5, "stop": 10, "basis": "prior"}), \
-                mock.patch("engine.recall.recall", return_value=[]):
+        with mock.patch("engine.route.classify", return_value=routed(1, "software", "software.fix")):
             lines = detect.boot_lines("fix the typo", brain_root=self.brain, project="none")
-        m.assert_called_once_with("fix the typo", None)
         self.assertEqual(lines[0].split(" · ")[1], "mode: brain-only")
         self.assertIn("size: 1 small task · software · software.fix · because", lines)
-        self.assertIn("timebox: aim for 5 min, stop at 10 min (prior); at the stop, deliver what is there or re-size and say why", lines)
 
-    def test_timebox_line_for_big_sizes_asks_for_plan_targets(self):
-        p = self.project("delta")
-        for tier, name in ((2, "2 project"), (3, "3 programme")):
-            with mock.patch("engine.route.classify", return_value=routed(tier, "software")), \
-                    mock.patch("engine.timebox.for_size", return_value=None), \
-                    mock.patch("engine.recall.recall", return_value=[]):
-                lines = self.boot(p, "build it")
-            self.assertTrue(any(l.startswith(f"size: {name} ") for l in lines), lines)
-            self.assertIn("timebox: give each plan item a target in minutes; twice it is its stop", lines)
-        for tier in (0, 1, 4):
-            with mock.patch("engine.route.classify", return_value=routed(tier, "software")), \
-                    mock.patch("engine.timebox.for_size", return_value=None), \
-                    mock.patch("engine.recall.recall", return_value=[]):
-                lines = self.boot(p, "x")
-            self.assertFalse(any(l.startswith("timebox:") for l in lines), (tier, lines))
-
-    def test_timebox_uses_the_routed_family_else_the_projects(self):
-        p = self.project("eps", "data")
-        seen = []
-
-        def box(tier, task_class, family):
-            seen.append(family)
-            return {"target": 1, "stop": 2, "basis": family}
-        with mock.patch("engine.route.classify", return_value=routed(1, None)), \
-                mock.patch("engine.timebox.for_size", side_effect=box), mock.patch("engine.recall.recall", return_value=[]):
-            lines = self.boot(p, "x")
-        self.assertEqual(seen, ["data"])
-        self.assertIn("size: 1 small task · data · x.y · because", lines)
-        with mock.patch("engine.route.classify", return_value=routed(1, "language")), \
-                mock.patch("engine.timebox.for_size", side_effect=box), mock.patch("engine.recall.recall", return_value=[]):
-            self.boot(p, "x")
-        self.assertEqual(seen, ["data", "language"])
-
-    def test_recall_lines_appear_for_every_size_but_answers(self):
+    def test_boot_adds_no_time_boxes_and_no_recalled_lessons(self):
+        """Owner, 5 Dec: "keep going"; the audit of 22 Dec found both lines
+        useless or harmful on his real messages. `brain recall` stays a command."""
         p = self.project("zeta")
-        hit = [{"id": "L-1", "text": "t" * 300}]
-        for tier, shown in ((0, False), (1, True), (2, True)):
-            with mock.patch("engine.route.classify", return_value=routed(tier)), \
-                    mock.patch("engine.timebox.for_size", return_value=None), \
-                    mock.patch("engine.recall.recall", return_value=hit) as rec:
-                lines = self.boot(p, "x")
-            got = [l for l in lines if l.startswith("recall [L-1] ")]
-            self.assertEqual(bool(got), shown, tier)
-            self.assertEqual(rec.called, shown, tier)
-            if shown:
-                self.assertEqual(got[0], "recall [L-1] " + "t" * 169 + "…")
+        for tier in (0, 1, 2, 3):
+            with mock.patch("engine.route.classify", return_value=routed(tier, "software")):
+                lines = self.boot(p, "build it")
+            self.assertFalse(any(l.startswith(("timebox:", "recall [")) for l in lines), lines)
+
+    def test_the_projects_own_lessons_are_shown_whatever_field_they_were_written_in(self):
+        p = self.project("less")
+        c.write_text(p / ".brain" / "memory" / "lessons.jsonl", "\n".join(json.dumps(r) for r in (
+            {"lesson": "Run the build before the browser checks."}, {"text": "The feed changes its name on Sundays."},
+            {"text": "Retired one.", "status": "retired"})) + "\n")
+        got = [l for l in self.boot(p) if l.startswith("lesson: ")]
+        self.assertEqual(got, ["lesson: The feed changes its name on Sundays.", "lesson: Run the build before the browser checks."])
 
     def test_boot_stays_within_the_byte_budget(self):
         p = self.project("long")
@@ -194,20 +185,6 @@ class RadarDuePins(Base):
         with mock.patch.dict(os.environ, {"BRAIN_RADAR": ""}), mock.patch("engine.radar.due_lines", return_value=["x"]) as due:
             self.assertEqual([l for l in detect.session_start_lines(self.brain, None) if l.startswith("news")], [])
         due.assert_not_called()
-
-    def test_unsaved_work_line_lists_the_snapshots_and_is_clipped(self):
-        p = self.project("wip")
-        refs = [f"origin/wip/session-{i:03d}" for i in range(40)]
-        with mock.patch("engine.state.wip_snapshots", return_value=refs):
-            lines = detect.session_start_lines(self.brain, p)
-        got = [l for l in lines if l.startswith("unsaved work from an earlier session: ")]
-        self.assertEqual(len(got), 1)
-        self.assertEqual(len(got[0]), 300)
-        with mock.patch("engine.state.wip_snapshots", return_value=["origin/wip/a"]):
-            lines = detect.session_start_lines(self.brain, p)
-        self.assertIn("unsaved work from an earlier session: origin/wip/a; compare with `git diff HEAD <ref> --stat`, restore with `git checkout <ref> -- .`", lines)
-        with mock.patch("engine.state.wip_snapshots", return_value=[]):
-            self.assertFalse(any("unsaved work" in l for l in detect.session_start_lines(self.brain, p)))
 
 
 class BrainWorkPins(Base):

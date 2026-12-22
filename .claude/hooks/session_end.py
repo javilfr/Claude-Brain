@@ -49,6 +49,7 @@ def main() -> int:
         try:
             from engine import state
             with contextlib.redirect_stdout(io.StringIO()):
+                state.save_words(BRAIN, sid)  # what he typed while this turn was running
                 state.autosave(BRAIN, sid)
         except Exception:  # saving must never block the session or the capture
             pass

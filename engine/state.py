@@ -76,6 +76,14 @@ def lease_warning(st: dict) -> str:
             + ": if he moved from it to this one, carry on; if both are open, only one may merge and release")
 
 
+def release_lease(project: Path) -> None:
+    """This chat is leaving: the next one must not be told to stay away."""
+    st = read_state(project)
+    if st.get("session") == c.session_id() and state_path(project).is_file():
+        text = c.read_text(state_path(project))
+        c.write_text(state_path(project), re.sub(r"(?m)^session: .*$", f"session: {CLOSED}", text, count=1))
+
+
 def checkpoint(project: Path, item: str | None = None, done: str | None = None, nxt: list[str] | None = None,
                stage: str | None = None, tier: int | None = None, note: str | None = None,
                blockers: str | None = None, clear_notes: bool = False) -> dict:
@@ -458,9 +466,10 @@ def handover(project: Path, brain_root: Path | None = None) -> tuple[list[str], 
     """Write .brain/HANDOVER.md and return (problems, text). The note is what a
     fresh chat needs; the problems are what must be fixed before leaving."""
     project = Path(project)
+    release_lease(project)
     st, m = read_state(project), c.load_manifest(project)
     rq, needs = req_counts(project), open_needs(project)
-    branch = git(project, "rev-parse", "--abbrev-ref", "HEAD")
+    branch = br.current_branch(project)
     lines = [
         f"# Handover: {m.get('project', {}).get('title', project.name)}", "",
         f"Written at the checkpoint of {st.get('updated') or c.now_iso()}. A new chat needs both repositories attached and one message: **Continue**", "",

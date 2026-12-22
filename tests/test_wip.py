@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from engine import state, detect
+from engine import branches, detect, said, state
 
 ENV = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
 
@@ -66,17 +66,18 @@ class WipSnapshot(unittest.TestCase):
         self.assertNotIn("v2", sh(self.base, "git", "--git-dir", str(self.remote), "show", "main:app.py"))
         # a new container: fresh clone, another session
         b = self.base / "b"
-        sh(self.base, "git", "clone", "-q", str(self.remote), str(b))
+        sh(self.base, "git", "clone", "-q", "-b", "main", str(self.remote), str(b))
         os.environ["BRAIN_SESSION_ID"] = "session-two"
-        snaps = state.wip_snapshots(b)
-        self.assertEqual(len(snaps), 1)
-        self.assertIn("brain/wip/session-one", snaps[0])
-        ref = snaps[0].split(" ")[0]
-        sh(b, "git", "checkout", ref, "--", ".")
+        told = state.unrestored(b)
+        self.assertIn("earlier work is not here yet", told[0])
+        self.assertIn("unsaved changes", told[0])
+        self.assertIn("BRAIN boot --restore", told[0])
+        lines = branches.restore(b)
+        self.assertTrue(any(l.startswith("restored") for l in lines), lines)
         self.assertIn("half done", (b / "app.py").read_text())
         self.assertTrue((b / "new_module.py").is_file())
-        lines = detect.session_start_lines(Path("."), b)
-        self.assertTrue(any("unsaved work from an earlier session" in l for l in lines))
+        self.assertEqual(sh(b, "git", "log", "-1", "--format=%s"), "unreleased")  # its commit came along, as a commit
+        self.assertEqual(state.unrestored(b), [])   # nothing is announced twice
 
     def test_committed_but_unreleased_work_on_main_is_saved(self):
         os.environ["BRAIN_SESSION_ID"] = "session-one"
@@ -86,10 +87,12 @@ class WipSnapshot(unittest.TestCase):
         self.assertIn("not pushed: this is the release branch", note)
         self.assertIn("snapshot", note)
         b = self.base / "b"
-        sh(self.base, "git", "clone", "-q", str(self.remote), str(b))
+        sh(self.base, "git", "clone", "-q", "-b", "main", str(self.remote), str(b))
         os.environ["BRAIN_SESSION_ID"] = "session-two"
-        ref = state.wip_snapshots(b)[0].split(" ")[0]
-        self.assertIn("gate still red", sh(b, "git", "show", f"{ref}:app.py"))
+        self.assertIn("1 commit(s)", state.unrestored(b)[0])
+        branches.restore(b)
+        self.assertIn("gate still red", (b / "app.py").read_text())
+        self.assertEqual(sh(b, "git", "log", "-1", "--format=%s"), "v2")
 
     def test_a_second_checkpoint_is_a_fast_forward_and_nothing_to_save_is_quiet(self):
         os.environ["BRAIN_SESSION_ID"] = "session-one"
@@ -97,13 +100,14 @@ class WipSnapshot(unittest.TestCase):
         self.assertIn("snapshot", state.snapshot_to_wip(self.a))
         (self.a / "app.py").write_text("print('step 2')\n")
         self.assertIn("snapshot", state.snapshot_to_wip(self.a))  # a plain push: it would fail if not a fast-forward
+        self.assertEqual(state.snapshot_to_wip(self.a), "")       # nothing new: nothing pushed
         sh(self.a, "git", "checkout", "--", "app.py")
+        self.assertIn("everything is committed and pushed", state.snapshot_to_wip(self.a))
         self.assertEqual(state.snapshot_to_wip(self.a), "")
-        # once the work is committed and in HEAD, the snapshot is no longer reported
         b = self.base / "b"
-        sh(self.base, "git", "clone", "-q", str(self.remote), str(b))
+        sh(self.base, "git", "clone", "-q", "-b", "main", str(self.remote), str(b))
         os.environ["BRAIN_SESSION_ID"] = "session-two"
-        self.assertEqual(len(state.wip_snapshots(b)), 1)
+        self.assertEqual(state.unrestored(b), [])  # undone work never comes back
 
 
 if __name__ == "__main__":
@@ -149,24 +153,19 @@ class AutosaveByScript(unittest.TestCase):
         # the container is lost: the next chat starts from a fresh clone
         import shutil
         shutil.rmtree(self.proj)
-        sh(self.base, "git", "clone", "-q", str(self.remote), str(self.proj))
+        sh(self.base, "git", "clone", "-q", "-b", "main", str(self.remote), str(self.proj))
         self.assertFalse((self.proj / "app.py").exists())
         os.environ["BRAIN_SESSION_ID"] = "session-bbb"
         try:
             hints = state.restore_hints(self.brain)
+            self.assertEqual(len(hints), 1, hints)
+            self.assertIn("project: earlier work is not here yet", hints[0])
+            # boot says the same, so a chat whose hooks did not load (two repositories) is told too
+            self.assertIn("earlier work is not here yet", "\n".join(detect.boot_lines(None, brain_root=self.brain)))
+            lines = detect.boot_lines("Continue", brain_root=self.brain, restore=True)
         finally:
             os.environ.pop("BRAIN_SESSION_ID", None)
-        # The bare origin's HEAD names a branch that does not exist, so the clone
-        # checked out nothing: main itself is named too (an unborn branch lacks it).
-        self.assertEqual(len(hints), 2, hints)
-        self.assertIn("origin/main", hints[0])
-        hints = [h for h in hints if "brain/wip/session-aaa" in h]
-        self.assertEqual(len(hints), 1, hints)
-        # boot says the same, so a chat whose hooks did not load (two repositories) is told too
-        boot = "\n".join(detect.boot_lines(None, brain_root=self.brain))
-        self.assertIn("brain/wip/session-aaa", boot)
-        ref = hints[0].split("checkout ")[1].split(" ")[0]
-        sh(self.proj, "git", "checkout", ref, "--", ".")
+        self.assertIn("restored unsaved changes, not committed yet: app.py", "\n".join(lines))
         self.assertEqual((self.proj / "app.py").read_text(), "print('built in chat one')\n")
 
     def test_work_pushed_to_an_earlier_chat_branch_is_found(self):
@@ -182,12 +181,11 @@ class AutosaveByScript(unittest.TestCase):
         sh(self.base, "git", "clone", "-q", str(self.remote), str(self.proj))
         hints = state.restore_hints(self.brain)
         self.assertEqual(len(hints), 1, hints)
-        self.assertIn("origin/claude/chat-1", hints[0])
-        self.assertIn("1 commit(s) not in main", hints[0])
+        self.assertIn("claude/chat-1, 1 commit(s)", hints[0])
         self.assertIn("claude/chat-1", "\n".join(detect.boot_lines(None, brain_root=self.brain)))
-        sh(self.proj, "git", "merge", "-q", "origin/claude/chat-1")
+        branches.restore(self.proj)
         self.assertTrue((self.proj / "app.py").exists())
-        self.assertEqual(state.restore_hints(self.brain), [])   # merged: nothing left to say
+        self.assertEqual(state.restore_hints(self.brain), [])   # restored: nothing left to say
 
     def test_nothing_to_save_is_quiet_and_pushes_nothing(self):
         self.assertEqual(state.autosave(self.brain, "session-ccc"), [])
@@ -290,7 +288,7 @@ class SaveRequestByScript(unittest.TestCase):
         p, r = self.repo("proj", managed=True, old_commit=True, remote=True)
         self.assertEqual(self.hook({"prompt": "Build me a todo app", "session_id": "session-req1"}), (0, "", ""))
         text = (p / ".brain" / "REQUESTS.md").read_text()
-        self.assertRegex(text, r"## \d{4}-\d\d-\d\d \d\d:\d\d UTC\n\nBuild me a todo app\n")
+        self.assertRegex(text, r"## \d{4}-\d\d-\d\d \d\d:\d\d UTC \(\d+:\d\d [ap]m Miami\)\n\nBuild me a todo app\n")
         self.assertIn("brain/wip/session-req1", sh(r, "git", "branch", "--list", "brain/*"))
         self.hook({"prompt": "Also dark mode", "session_id": "session-req1"})
         self.assertEqual((p / ".brain" / "REQUESTS.md").read_text().count("## "), 2)
@@ -341,7 +339,7 @@ class SaveRequestByScript(unittest.TestCase):
             boot = "\n".join(detect.boot_lines(None, brain_root=self.brain))
         finally:
             os.environ.pop("BRAIN_PROJECT") if old is None else os.environ.__setitem__("BRAIN_PROJECT", old)
-        line = [l for l in boot.splitlines() if l.startswith("last request: ")]
-        self.assertEqual(len(line), 1, boot)
-        self.assertIn("Second ask", line[0])
-        self.assertLess(len(line[0]), 200)
+        line = [l for l in boot.splitlines() if l.startswith("he wrote ")]
+        self.assertEqual(len(line), 2, boot)
+        self.assertIn("Second ask", line[0])   # newest first
+        self.assertLess(len(line[0]), 260)

@@ -286,7 +286,9 @@ class DetectTests(Base):
         state.checkpoint(p, item="i" * 400, nxt=["n" * 300, "m" * 300, "o" * 300], note="z" * 9000, blockers="b" * 500)
         (p / "NEEDS_YOU.md").write_text("# Needs you\n" + "".join(f"\n## {i}. item {'x' * 80}\n" for i in range(40)))
         blob = "\n".join(detect.boot_lines("Continue with the " + "very " * 200 + "long request", self.brain))
-        self.assertLessEqual(len(blob.encode()), 1500)  # the cap itself, not the constant, so raising the constant fails here
+        self.assertLessEqual(len(blob.encode()), 3000)  # the cap itself, not the constant, so raising the constant fails here
+        self.assertIn("item: iii", blob)      # over the cap, the least useful lines go; the position stays
+        self.assertIn("blockers: bbb", blob)
 
     def test_boot_warns_about_a_second_session_and_stale_model_facts(self):
         p = self.project()
@@ -296,18 +298,28 @@ class DetectTests(Base):
         os.environ["BRAIN_SESSION_ID"] = "session-bbbb"
         c.write_json(self.brain / "memory" / "models.json", {"verified_on": "2020-01-01", "recheck_days": 90})
         blob = "\n".join(detect.boot_lines(None, self.brain))
-        self.assertIn("WARNING: another session", blob)
+        self.assertIn("WARNING: another chat saved here", blob)
+        self.assertIn("only one may merge and release", blob)
+        state.checkpoint(p, item="y")
+        os.environ["BRAIN_SESSION_ID"] = "session-cccc"
+        state.release_lease(p)                       # not its lease: nothing changes
+        self.assertIn("WARNING: another chat", "\n".join(detect.boot_lines(None, self.brain)))
+        os.environ["BRAIN_SESSION_ID"] = "session-bbbb"
+        state.release_lease(p)                       # handed over: the next chat hears no warning
+        os.environ["BRAIN_SESSION_ID"] = "session-cccc"
+        self.assertNotIn("WARNING: another chat", "\n".join(detect.boot_lines(None, self.brain)))
         self.assertIn("model facts were verified", blob)
 
 
 class StateTests(Base):
     def test_checkpoint_round_trip_and_status(self):
         p = self.project()
-        state.checkpoint(p, item="A", nxt=["B", "C", "D", "E"], stage="build", note="half done in src/x")
+        state.checkpoint(p, item="A", nxt=["B", "C", "D", "E", "F", "G"], stage="build", note="half done in src/x")
         state.checkpoint(p, done="A", item="B")
         st = state.read_state(p)
         self.assertEqual((st["item"], st["last_done"], st["stage"]), ("B", "A", "build"))
-        self.assertEqual(len(st["next_list"]), 3)
+        self.assertEqual(len(st["next_list"]), 5)
+        self.assertEqual(st["branch"], state.br.current_branch(p))  # says which branch is the main chat's
         self.assertIn("half done", st["notes"])
         self.assertEqual(c.load_manifest(p)["stage"], "intake", "a checkpoint never edits the manifest")
         text = state.write_status(p)

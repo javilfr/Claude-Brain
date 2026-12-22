@@ -220,11 +220,10 @@ class BootFallbacks(Base):
     def test_hooks_off_line_and_request_saved_by_boot(self):
         proj, r = self.project(self.holder, managed=True, remote=True, old=True)
         lines = detect.boot_fallbacks("New project: a todo app", self.brain, "sess-boot-1")
-        self.assertTrue(lines[0].startswith(detect.HOOKS_OFF), lines[0])
+        self.assertTrue(lines[0].startswith("hooks: off, as in every chat with two repositories."), lines[0])
         self.assertIn("bin/brain save`", lines[0])
-        self.assertIn("hooks: off (two-repository chat?)", lines[0])
         text = (proj / ".brain" / "REQUESTS.md").read_text()
-        self.assertRegex(text, r"## \d{4}-\d\d-\d\d \d\d:\d\d UTC · via boot\n\nNew project: a todo app\n")
+        self.assertRegex(text, r"## \d{4}-\d\d-\d\d \d\d:\d\d UTC \(\d+:\d\d [ap]m Miami\)\n\nNew project: a todo app\n")
         self.assertIn("brain/wip/sess-boot-1", sh(r, "git", "branch", "--list", "brain/*"))
         detect.boot_fallbacks("New project: a todo app", self.brain, "sess-boot-1")  # a second boot: not saved twice
         self.assertEqual((proj / ".brain" / "REQUESTS.md").read_text().count("a todo app"), 1)
@@ -241,7 +240,7 @@ class BootFallbacks(Base):
         text = (proj / ".brain" / "REQUESTS.md").read_text()
         self.assertIn("Build the full report: F1 to F11 as specified, with tests", text)
         self.assertNotIn("Build report F1-F11", text)  # Claude's summary is only the fallback
-        self.assertTrue(any(l.startswith("request saved") for l in lines))
+        self.assertTrue(any(l.startswith("his messages saved: ") for l in lines), lines)
         state.save_request(self.brain, "Continue.", "s2", push=False)
         self.assertIn("Build the full report", state.last_request(proj))  # "Continue." does not hide it
 
@@ -280,7 +279,7 @@ class BootFallbacks(Base):
         p = subprocess.run([sys.executable, str(self.brain / "bin" / "brain"), "boot", "Quick: hi"], capture_output=True, text=True,
                            env=dict(os.environ, CLAUDE_CODE_SESSION_ID="sess-boot-cli"), cwd=self.base, timeout=120)
         self.assertEqual(p.returncode, 0, p.stderr)
-        self.assertIn(detect.HOOKS_OFF, p.stdout)
+        self.assertIn("hooks: off, as in every chat with two repositories.", p.stdout)
 
     def test_unclosed_session_of_a_new_project_is_repaired_at_the_next_boot(self):
         proj, _ = self.project(self.holder)  # new: its first commit was made just now

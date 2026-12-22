@@ -372,7 +372,19 @@ def _missing(project: Path, base: str, snap: dict, files: list[str]) -> list[str
                 moved += 1
                 continue
         left.append(f)
-    return [] if new and moved * 2 >= new else left
+    if new and moved * 2 >= new:
+        return []
+    if left and base == sha_of(project, "HEAD"):  # already back in the working folder, not committed yet
+        disk = _on_disk(project, left)
+        left = [f for f in left if disk.get(f) != saved.get(f)]
+    return left
+
+
+def _on_disk(project: Path, paths: list[str]) -> dict[str, str]:
+    """{path: content id} of files as they are in the working folder."""
+    there = [p for p in paths if (Path(project) / p).is_file() and "\n" not in p]
+    ids = run(project, "hash-object", "--stdin-paths", text_in="".join(p + "\n" for p in there)).stdout.split() if there else []
+    return dict(zip(there, ids)) if len(ids) == len(there) else {}
 
 
 def _same_blob(project: Path, a: str, b: str, path: str) -> bool:
@@ -443,13 +455,14 @@ def lead_line(project: Path, sid: str | None = None) -> Line | None:
             return w if contains(project, w.sha, best.sha) else best
         if best and contains(project, best.sha, w.sha) and not w.snapshot:
             continue
-        if w.when > (best.when if best else 0) and w.when > max(_unix(here["updated"]), head_time if w.unpushed else 0):
+        ahead = w.unpushed and contains(project, w.sha, head)  # this checkout plus commits that reached no branch
+        if w.when > (best.when if best else 0) and (ahead or w.when > max(_unix(here["updated"]), head_time if w.unpushed else 0)):
             return w
         break
     if best:
         return best
 
-    open_ = [b for b in branches if b["name"] in open_names - set(children) and b["when"] > head_time
+    open_ = [b for b in branches if b["name"] in open_names - set(children) and (b["when"] >= head_time or contains(project, b["sha"], head))
              and compare(project, head, b["sha"]).kind == "work"]
     tops = [b for b in open_ if not any(o is not b and contains(project, o["sha"], b["sha"]) and o["sha"] != b["sha"] for o in open_)]
     if len({b["sha"] for b in tops}) == 1:

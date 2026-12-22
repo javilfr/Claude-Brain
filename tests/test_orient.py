@@ -1,10 +1,10 @@
 """Boot's continue block (W14, ORIENT_COST.md).
 
 A long project's next chat used to spend its first turns rediscovering where
-the work stood: which earlier chat branch holds it, which feature is next, did
-the checks pass, which files were touched. Boot now prints that in one block,
-read from the earlier chat's branch, and `brain check` records each check once
-so the next chat need not run it again."""
+the work stood: which feature is next, did the checks pass, which files were
+touched. Boot brings the main chat's work in (tests/test_branches.py) and
+prints that in one block, read from the checked-out files only, and `brain
+check` records each check once so the next chat need not run it again."""
 import io
 import json
 import os
@@ -14,7 +14,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from engine import detect, orient
+from engine import branches, detect, orient
 
 ENV = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
 
@@ -89,14 +89,15 @@ class ContinueBlock(unittest.TestCase):
         sh(b, "git", "checkout", "-q", "-b", "claude/chat-2")
         return b
 
-    def test_block_names_merge_next_feature_check_and_files_from_the_earlier_branch(self):
+    def block(self, project):
+        return "\n".join(l for _, l in orient.orient_lines(project))
+
+    def test_block_names_next_feature_check_and_files_once_the_work_is_here(self):
         self.chat_one()
         b = self.chat_two_clone()
-        block = orient.orient_lines(b)
-        blob = "\n".join(block)
-        self.assertIn("trust this block", block[0])
-        self.assertIn("git -C", blob)
-        self.assertIn("merge --no-edit origin/claude/chat-1", blob)
+        self.assertEqual(self.block(b), "")  # another branch's list is never shown as this project's
+        branches.restore(b)
+        blob = self.block(b)
         self.assertIn("1/3 pass", blob)
         self.assertIn("next failing: R2 chores handed out in turn", blob)
         self.assertIn("check: node tests/r2.js", blob)
@@ -106,34 +107,30 @@ class ContinueBlock(unittest.TestCase):
         self.assertIn("app.js", blob)
         self.assertIn("index.html", blob)
         self.assertIn("progress: - chat 1: R1 built and checked; next R2", blob)
-        # The merge command it prints works and brings the files in.
-        cmd = next(l for l in block if "merge --no-edit" in l).split("`")[1]
-        subprocess.run(cmd, shell=True, check=True, capture_output=True, env=dict(os.environ, **ENV))
-        self.assertTrue((b / "app.js").is_file())
-        # After the merge: no merge line, same features, read from the working tree.
-        after = "\n".join(orient.orient_lines(b))
-        self.assertNotIn("merge --no-edit", after)
-        self.assertIn("next failing: R2", after)
+        self.assertIn("working tree: clean on claude/chat-2", blob)
 
-    def test_boot_prints_the_block_once_and_within_its_cap(self):
+    def test_boot_without_restore_names_the_one_command_that_brings_the_work_in(self):
         self.chat_one()
         self.chat_two_clone()
         lines = detect.boot_lines("Continue", self.brain)
         blob = "\n".join(lines)
-        self.assertLessEqual(len(blob.encode()), 1500)
-        self.assertEqual(sum("merge" in l and "claude/chat-1" in l for l in lines), 1, blob)  # not repeated by restore hints
-        self.assertIn("next failing: R2", blob)
-        self.assertIn("last check: smoke", blob)
+        self.assertLessEqual(len(blob.encode()), 3000)
+        self.assertEqual(sum("claude/chat-1" in l for l in lines), 1, blob)
+        self.assertIn("earlier work is not here yet: claude/chat-1", lines[1] + lines[2])
+        self.assertIn("BRAIN boot --restore", blob)
+        self.assertNotIn("next failing", blob)
 
     def test_failed_or_stale_check_is_said(self):
         a = self.chat_one(smoke_exit=1)
         b = self.chat_two_clone()
-        self.assertIn("FAIL (exit 1)", "\n".join(orient.orient_lines(b)))
-        self.assertIn("fix this first", "\n".join(orient.orient_lines(b)))
+        branches.restore(b)
+        self.assertIn("FAIL (exit 1)", self.block(b))
+        self.assertIn("fix this first", self.block(b))
         (a / "app.js").write_text("// people, changed after the check\n")
         sh(a, "git", "commit", "-qam", "change after check")
         sh(a, "git", "push", "-q", "origin", "claude/chat-1")
-        self.assertIn("1 file(s) changed since, re-run it once", "\n".join(orient.orient_lines(b)))
+        branches.restore(b)
+        self.assertIn("1 file(s) changed since, re-run it once", self.block(b))
 
     def test_nothing_to_continue_prints_nothing(self):
         b = self.chat_two_clone()
@@ -166,20 +163,19 @@ class ContinueBlock(unittest.TestCase):
             self.assertEqual(orient.cmd_check(A()), 3)
         feats = json.loads((a / ".brain" / "features.json").read_text())
         self.assertFalse(next(f for f in feats if f["id"] == "R3")["passes"])
-        self.assertIn("next failing: R3", "\n".join(orient.orient_lines(a, branches=[])))
+        self.assertIn("next failing: R3", self.block(a))
 
     def test_boot_restore_merges_the_earlier_chat_and_lists_files_in_one_call(self):
         self.chat_one()
         b = self.chat_two_clone()
         lines = detect.boot_lines("Continue", self.brain, restore=True)
         blob = "\n".join(lines)
-        self.assertIn("restored: merged origin/claude/chat-1 into claude/chat-2", blob)
+        self.assertIn("restored: claude/chat-1, 2 commit(s)", blob)
         self.assertIn("mode: continue", lines[0])
         self.assertTrue((b / "app.js").is_file())
-        self.assertNotIn("merge --no-edit", blob)
         self.assertIn("files (lines): README.md(1) app.js(1) index.html(1)", blob)
         self.assertIn("next failing: R2", blob)
-        self.assertLessEqual(len(blob.encode()), 1500)
+        self.assertLessEqual(len(blob.encode()), 3000)
         # A second boot has nothing left to restore.
         self.assertNotIn("restored:", "\n".join(detect.boot_lines("Continue", self.brain, restore=True)))
 
@@ -187,17 +183,18 @@ class ContinueBlock(unittest.TestCase):
         self.chat_one()
         b = self.chat_two_clone()
         (b / "README.md").write_text("local edit\n")
-        got = orient.restore(b)
-        self.assertIn("not restored: uncommitted changes", got[0])
+        got = branches.restore(b)
+        self.assertIn("not restored: README.md changed here and not committed", got[-1])
         self.assertFalse((b / "app.js").exists())
         sh(b, "git", "commit", "-qam", "conflicting edit")
         a = self.other / "chat1"
         (a / "README.md").write_text("their edit\n")
         sh(a, "git", "commit", "-qam", "their edit")
         sh(a, "git", "push", "-q", "origin", "claude/chat-1")
-        got = orient.restore(b)
-        self.assertIn("NOT restored: merging origin/claude/chat-1 conflicts", got[0])
-        self.assertEqual(sh(b, "git", "status", "--porcelain"), "")  # the merge was aborted, nothing half-done
+        got = branches.restore(b)
+        self.assertIn("NOT restored: claude/chat-1", got[-1])
+        self.assertIn("README.md", got[-1])  # the file that conflicts is named
+        self.assertEqual(sh(b, "git", "status", "--porcelain"), "")  # the merge was undone, nothing half-done
 
     def test_done_file_and_kept_checks_stand_in_when_there_is_no_features_file(self):
         b = self.chat_two_clone()
@@ -206,7 +203,7 @@ class ContinueBlock(unittest.TestCase):
         (b / "tests" / "browser-check.js").write_text("// check\n")
         sh(b, "git", "add", "-A")
         sh(b, "git", "commit", "-qm", "work")
-        blob = "\n".join(orient.orient_lines(b, branches=[]))
+        blob = self.block(b)
         self.assertIn("DONE.md: 3 done (R1-R3), not done: R4", blob)
         self.assertIn("kept checks: tests/browser-check.js", blob)
         self.assertIn("working tree: clean on claude/chat-2", blob)
@@ -233,8 +230,8 @@ class ContinueBlock(unittest.TestCase):
         b = self.chat_two_clone()
         (b / ".brain").mkdir()
         (b / ".brain" / "REQUESTS.md").write_text("# Requests\n\ncontact page\n")
-        got = orient.restore(b)
-        self.assertIn("restored: merged origin/claude/chat-1", got[0])
+        got = branches.restore(b)
+        self.assertIn("restored: claude/chat-1", got[0])
         self.assertTrue((b / "app.js").is_file())
         self.assertTrue((b / ".brain" / "REQUESTS.md").is_file())   # the chat's own note is kept
 
