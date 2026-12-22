@@ -219,12 +219,13 @@ def _session_files(root: Path, sid: str) -> list[Path]:
 
 
 def _writable_session_file(root: Path, sid: str) -> Path:
-    """The session's inbox file that has not been consolidated yet, or a new
-    one: a consolidated file is never rewritten, so CI sees inbox additions only."""
-    consumed = consumed_inbox(root)
+    """The session's inbox file that is only here yet, or a new one. A file
+    that was consolidated is never rewritten, so CI sees inbox additions only;
+    one that came back from ``main`` (``fresh``) stays as it is there."""
     files = _session_files(root, sid)
+    done = consumed_inbox(root) | (set(br._names(br.out(root, "ls-files", "-z", "--", f"{c.INBOX_DIR}/"))) if files and (Path(root) / ".git").exists() else set())
     for f in files:
-        if f.relative_to(root).as_posix() not in consumed:
+        if f.relative_to(root).as_posix() not in done:
             return f
     base = f"{c.today()}-{safe_session(sid)}"
     name = f"{base}.jsonl" if not files else f"{base}-n{len(files) + 1}.jsonl"

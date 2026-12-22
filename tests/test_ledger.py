@@ -208,7 +208,7 @@ class CloseTest(unittest.TestCase):
         (self.brain / "CLAUDE.md").write_text("edited\n")
         code, out = self.close_cmd("--outcome", "ok", "--push")
         self.assertEqual(code, 0, out)
-        self.assertIn("brain records on main", out)
+        self.assertIn("recorded in the brain", out)
         self.assertIn("project:", out)
         self.assertIn("learning/inbox", git(self.tmp / "brain.git", "ls-tree", "-r", "--name-only", "main"))
         self.assertIn(".brain/", git(self.tmp / "secret-project-name.git", "ls-tree", "-r", "--name-only", "work"))
@@ -228,10 +228,10 @@ class CloseTest(unittest.TestCase):
         self.assertEqual(out.count("brain records"), 1)
 
     def test_a_fold_that_breaks_does_not_say_the_records_are_lost(self):
-        with mock.patch.object(state, "push_brain_records", lambda _r: "brain records on main (1 file)"), \
+        with mock.patch.object(state, "push_brain_records", lambda _r: "recorded in the brain (1 file)"), \
                 mock.patch.object(learn, "fold_when_due", mock.Mock(side_effect=KeyError("x"))):
             said = list(ledger._save_records(self.brain))
-        self.assertEqual(said[0], "brain records on main (1 file)")
+        self.assertEqual(said[0], "recorded in the brain (1 file)")
         self.assertIn("the weekly fold of the lessons did not run (KeyError)", said[1])
 
     def test_a_made_up_class_and_a_gate_name_stay_in_the_project(self):

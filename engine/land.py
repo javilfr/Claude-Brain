@@ -241,7 +241,7 @@ def records(root: Path) -> str:
         except OSError as e:
             how, why = "refused", str(e)
         if how == "landed":
-            note = f"brain records on main ({len(mine)} file{'s' if len(mine) > 1 else ''})"
+            note = f"recorded in the brain ({len(mine)} file{'s' if len(mine) > 1 else ''})"
         elif how != "same":
             hide(root, [], list(mine))
     left = []

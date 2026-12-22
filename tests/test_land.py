@@ -152,7 +152,7 @@ class NoTestTouchesTheRealBrain(BrainRemote):
         with mock.patch.dict(os.environ, {"BRAIN_HANDS_OFF": str(a.resolve())}):
             self.assertEqual(state.push_brain_records(a), "")
         self.assertEqual((git(self.remote, "rev-parse", "main"), git(a, "log", "-1", "--format=%s")), (before, git(a, "log", "-1", "--format=%s", "origin/main")))
-        self.assertEqual(state.push_brain_records(a), "brain records on main (1 file)")
+        self.assertEqual(state.push_brain_records(a), "recorded in the brain (1 file)")
 
 
 class RecordsTest(BrainRemote):
@@ -160,7 +160,7 @@ class RecordsTest(BrainRemote):
         a = self.clone("a")
         self.inbox(a, "me", ledger("me", 10))
         c.write_text(a / "CLAUDE.md", "edited\n")
-        self.assertEqual(state.push_brain_records(a), "brain records on main (1 file)")
+        self.assertEqual(state.push_brain_records(a), "recorded in the brain (1 file)")
         self.assertIn('"in": 10', self.on_main("learning/inbox/2026-11-10-me.jsonl"))
         self.assertEqual(self.on_main("CLAUDE.md"), "kernel\n")
         self.assertEqual(git(a, "status", "--porcelain"), "M CLAUDE.md")
@@ -223,7 +223,7 @@ class RecordsTest(BrainRemote):
         self.inbox(a, "me", note("When Marla Quigg calls, stop the build first"), note(LESSONS[0]),
                    outcome("me", "career.offer", family="career", gate_runs=[{"gate": "zorbtech-letter", "exit": 0}], evidence=["gate:zorbtech-letter exit 0"]))
         said = state.push_brain_records(a)
-        self.assertIn("brain records on main (1 file)", said)
+        self.assertIn("recorded in the brain (1 file)", said)
         self.assertIn("1 record(s) taken out", said)
         landed = self.on_main("learning/inbox/2026-11-10-me.jsonl")
         self.assertIn(LESSONS[0], landed)
@@ -243,7 +243,7 @@ class RecordsTest(BrainRemote):
             said[i] = land.records(roots[i])
         ts = [threading.Thread(target=close, args=(i,)) for i in range(len(roots))]
         [t.start() for t in ts], [t.join() for t in ts]
-        self.assertEqual(set(said), {"brain records on main (1 file)"})
+        self.assertEqual(set(said), {"recorded in the brain (1 file)"})
         names = git(self.remote, "ls-tree", "-r", "--name-only", "main", "learning/inbox/").split()
         self.assertEqual(names, [f"learning/inbox/2026-11-10-s{i}.jsonl" for i in range(6)])
 

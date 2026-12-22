@@ -22,7 +22,6 @@ from __future__ import annotations
 import json
 import re
 import signal
-import sys
 import tempfile
 import time
 from dataclasses import dataclass, field
@@ -756,7 +755,7 @@ def cmd_new(args) -> int:
     if f.exists():
         print(f"{f.relative_to(project)} exists already: edit it, or take another name")
         return 1
-    given = as_headings("" if sys.stdin.isatty() else sys.stdin.read().strip())
+    given = as_headings(c.handed_over())
     pid = slug(c.load_manifest(project).get("project", {}).get("id") or project.name)
     who = c.role("auxiliary-simple" if args.simple else "auxiliary")
     model = c.model_named(args.model) if args.model else ""
@@ -816,7 +815,8 @@ def cmd_open(args) -> int:
         return 1
     if loose:
         print(f"note: uncommitted here and so not in the new chats: {br._list(loose)}")
-    for l in week.lines(week.read()):
+    from .detect import early_compaction
+    for l in week.lines(week.read()) + [n for n in [early_compaction(project)] if n]:
         print(l)
     print("Call `create_session` once for each of these, with exactly these fields (another model or effort only when he named it: `--model`, `--effort` of `chats new`, or on top of the brief):")
     for x in picked:
@@ -852,7 +852,7 @@ def cmd_answer(args) -> int:
     if picked is None:
         return 1
     ch = picked[0]
-    text = args.text or ("" if sys.stdin.isatty() else sys.stdin.read().strip())
+    text = args.text or c.handed_over()
     if not text:
         print("no answer given: pass --text \"…\" or write it on standard input")
         return 1

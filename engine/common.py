@@ -14,6 +14,8 @@ import json
 import math
 import os
 import re
+import select
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any, Iterable, Iterator
@@ -313,6 +315,18 @@ def sha256_file(path: Path | str) -> str:
 def est_tokens(text: str) -> int:
     """Cheap token estimate (about 4 characters per token)."""
     return int(math.ceil(len(text) / 4)) if text else 0
+
+
+def handed_over(wait: float = 3) -> str:
+    """The text a command was given with ``<<'EOF'`` or through a pipe, else "".
+    In a call with several commands a chat's tool leaves a line open here that
+    never ends: `chats new` waited on it until the tool gave up."""
+    try:
+        if sys.stdin is None or sys.stdin.isatty() or not select.select([sys.stdin], [], [], wait)[0]:
+            return ""
+    except (OSError, ValueError):
+        pass  # not a real file (a test), or a system that cannot ask: read it
+    return sys.stdin.read().strip()
 
 
 def clip(text: str, limit: int) -> str:

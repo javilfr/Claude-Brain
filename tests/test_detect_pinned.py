@@ -54,6 +54,15 @@ class BootPins(Base):
         self.assertEqual(lines[5], "notes: - remember the odd case")
         self.assertEqual(lines[6], "requirements: 1/2 done, 1 open · waiting for him: 0")
 
+    def test_a_question_about_the_state_is_answered_before_the_long_checks(self):
+        p = self.project("asked")
+        for asked in ("Where are we", "Status?", "Continue. Get everything in place first, and before you build anything tell me where we are: what's finished and what isn't",
+                      "how are we doing", "How far are we?", "give me an update", "Whats left?", "¿Dónde quedamos?", "ok como vamos", "Continue and tell me what's still open"):
+            self.assertIn(detect.WHERE, self.boot(p, asked)[1], asked)
+        for work in ("Continue", "Fix the status bar color", "Add a page that shows what is left in the fridge", "New project: an app to know how far I ran",
+                     "I want where the cards are to look real", "the header should show what's missing", "New project. " + "It keeps my plants and their water. " * 12 + "Where are we putting it?"):
+            self.assertNotIn(detect.WHERE, self.boot(p, work), work)
+
     def test_no_blockers_and_no_next_print_no_lines(self):
         p = self.project("beta")
         lines = self.boot(p)

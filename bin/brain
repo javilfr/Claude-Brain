@@ -12,6 +12,15 @@ sys.dont_write_bytecode = True
 from engine import MODULES  # noqa: E402
 
 
+def newest(args) -> list:
+    """What a chat that has been open for a while must know first. Being out of date must never stop a command."""
+    try:
+        from engine import fresh
+        return fresh.before(args, sys.argv[1:])
+    except Exception as e:
+        return [f"note: whether the brain has a newer version was not checked ({type(e).__name__})"]
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="brain", description="Claude Brain engine")
     sub = parser.add_subparsers(dest="command")
@@ -47,6 +56,9 @@ def main(argv=None) -> int:
         return 2
     if broken and args.command == "doctor":
         print("modules that failed to load: " + "; ".join(broken))
+    if argv is None:
+        for line in newest(args):
+            print(line)
     try:
         return int(args.func(args) or 0)
     except BrokenPipeError:

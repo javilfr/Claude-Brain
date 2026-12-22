@@ -9,6 +9,7 @@ written, his last messages, the other chats.
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 from . import branches as br
@@ -235,6 +236,8 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
     if found and mode in ("bootstrap", "adopt"):  # a fresh clone of a near-empty main is not a new project
         mode = "continue"
     lines.insert(0, (0, f"brain: {root.name} · mode: {mode}" + (f" · {MODE_HELP[mode]}" if MODE_HELP.get(mode) else "")))
+    if request and asks_where(request):
+        lines.insert(1, (0, WHERE))
     models = c.read_json(root / "memory" / "models.json", {}) or {}
     age = c.days_since(models.get("verified_on", ""))
     if age > int(models.get("recheck_days", 90)):
@@ -256,6 +259,23 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
         except Exception:  # routing is optional at boot; never block orientation
             pass
     return within(lines, BOOT_LIMIT)
+
+
+# A chat that was asked this ran the whole suite first, and he waited 16 minutes for an answer that the records held (trial, 22 December).
+WHERE = ("he asks where things stand: tell him that first, within a few minutes, from the lines here and the records they name, and say what is unchecked. "
+         "A long check (the whole suite, a build, pictures) runs in the background meanwhile; he gets its result when it is there")
+_ASKS_WHERE = re.compile(  # at the start of a sentence or a part of one: "a page that shows what is left" asks for a page
+    r"(?:^|[.,:;!?¿¡\n]\s*|\b(?:hey|hi|me|us|know|and|but|say|so|ok|okay|y|dime|saber)\s+)(?:"
+    r"where (?:are|do|did) (?:we|you|things)\b|where (?:we|you|things|it|everything|this) (?:are|is|stands?|stood)\b|where(?:'s|’s|s| is) (?:it|this|everything)\b"
+    r"|what(?:'s|’s|s| is| has been| did you| have you)? (?:\w+ )?(?:finished?|done|left|missing|still open|pending|remains)\b"
+    r"|how far (?:along |are |did |have )?(?:are )?(?:we|you|it|things)\b|how(?:'s|’s| is| are) (?:it|we|you|things|everything) (?:going|doing|coming)\b|catch me up\b|bring me up to speed\b|(?:give me )?an? update\b|update me\b"
+    r"|(?:give me |what(?:'s|’s|s| is) )?(?:the |a |project )?status(?: of (?:it|this|everything|the project))?\W*$"
+    r"|d[oó]nde (?:estamos|vamos|quedamos|qued[oó])\b|c[oó]mo (?:vamos|va|van|estamos)\b|qu[eé] (?:falta|queda|hay hecho|est[aá] hecho|llevamos)\b|(?:el )?estado(?: del proyecto)?\W*$)", re.I)
+
+
+def asks_where(request: str) -> bool:
+    """He wants to know how things stand, in a message short enough to be about that."""
+    return bool(len(request.split()) <= 60 and _ASKS_WHERE.search(request))
 
 
 OPEN_MARKS = ("next failing", "restored", "not here", "chats:", "next: ", "planned then: ", "NOT merged yet")

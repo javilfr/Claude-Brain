@@ -144,7 +144,7 @@ class HygieneTests(unittest.TestCase):
         (brain / "learning" / "inbox").mkdir(parents=True)
         (brain / "learning" / "inbox" / "2026-11-10-s.jsonl").write_text('{"kind": "ledger"}\n')
         (brain / "CLAUDE.md").write_text("kernel edited by hand\n")
-        self.assertIn("brain records on main (1 file)", state.push_brain_records(brain))
+        self.assertIn("recorded in the brain (1 file)", state.push_brain_records(brain))
         self.assertIn("ledger", sh(bremote, "git", "show", "main:learning/inbox/2026-11-10-s.jsonl").stdout)
         self.assertEqual(sh(bremote, "git", "show", "main:CLAUDE.md").stdout, "kernel\n")
         self.assertEqual(sh(brain, "git", "status", "--porcelain").stdout, " M CLAUDE.md\n")

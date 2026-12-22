@@ -22,6 +22,7 @@ A skill's hooks: `UserPromptSubmit` and `Stop` run from the moment the skill is 
 | Unfinished work is pushed to `brain/wip/<session>` | every turn once `brain-project` is in use; `save` after each call that writes; `checkpoint` | the service itself makes the chat commit and push at the end of a turn |
 | Earlier work is found and brought back | `boot --restore` | not needed: it starts from the main chat's branch |
 | After a compaction it goes on from the files | `CLAUDE.md` is read again and says `BRAIN resume` first | the project's hook reminds it of its brief |
+| A newer brain and new standing rules reach a chat that stays open for days | `boot`, `resume` and `chats open` first bring its copy up to `main` and say what to read again (`engine/fresh.py`) | not needed: it lives for hours |
 | Costs and lessons are recorded | `close --push`; `boot` repairs a chat that was cut | its report, collected by `chats merge` |
 
 ## Hooks at user level (optional)

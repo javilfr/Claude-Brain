@@ -419,7 +419,7 @@ def add(root: Path, quote: str, text: str, replaces: list[str], sid: str | None 
         told.extend(f"near it, still in force: {r['id']}: {c.clip(r['text'], 110)} (if the new one takes its place: the same command with --replaces {r['id']})"
                     for r in near[:2] if r["id"] not in mine["replaces"] and learn.jaccard(text, r["text"]) >= 0.25)
         return True
-    return _landed(root, work, told, "rule: he said so", "every new chat with the brain has it",
+    return _landed(root, work, told, "rule: he said so", "new chats with the brain have it, open ones after their next compaction",
                    "until then follow the rule and keep it in the project's .brain/DECISIONS.md")
 
 
@@ -458,7 +458,7 @@ def drop(root: Path, iid: str, quote: str, sid: str | None = None) -> tuple[int,
             raise learn.Refused("\n".join(lines))
         told[:] = [f"dropped {iid}: {row['text']}"]
         return True
-    return _landed(root, work, told, "rule: he took it back", "no new chat with the brain gets it any more", "until then do not follow it")
+    return _landed(root, work, told, "rule: he took it back", "new chats no longer get it, open ones drop it after their next compaction", "until then do not follow it")
 
 
 # ---------------------------------------------------------------- cli

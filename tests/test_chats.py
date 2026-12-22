@@ -118,6 +118,18 @@ class Base(unittest.TestCase):
 
 
 class Opening(Base):
+    def test_a_line_left_open_does_not_hold_a_new_brief_up(self):
+        # A chat's tool leaves one when a call holds several commands: the brief was waited for until the tool gave up.
+        near, far = os.pipe()
+        try:
+            got = subprocess.run([sys.executable, str(ROOT / "bin/brain"), "chats", "new", "menu", "--paths", "menu/", "--check", "true", "--project", str(self.p)],
+                                 stdin=near, capture_output=True, text=True, timeout=60)
+        finally:
+            os.close(near)
+            os.close(far)
+        self.assertEqual(got.returncode, 0, got.stderr)
+        self.assertIn("still missing", got.stdout)
+
     def test_an_unfinished_brief_opens_no_chat_and_says_what_is_missing(self):
         code, out = self.brain("new", "Menu for one thumb")
         self.assertEqual(code, 0)
@@ -161,6 +173,17 @@ class Opening(Base):
         code, out = self.brain("open", "sheet")
         self.assertEqual(code, 1)
         self.assertIn("same files as menu (menu/sheet.js and menu/)", out)
+
+    def test_a_setting_that_makes_the_new_chats_dear_is_named_before_they_open(self):
+        self.assertNotIn("compact too early", self.brain_text("menu"))
+        (self.p / ".claude").mkdir(exist_ok=True)
+        settings = c.read_json(self.p / ".claude/settings.json", {}) or {}
+        c.write_json(self.p / ".claude/settings.json", {**settings, "env": {"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "250000"}})
+        self.assertIn("CLAUDE_CODE_AUTO_COMPACT_WINDOW = 250000", self.brain_text("shop", "shop/"))
+
+    def brain_text(self, name, paths="menu/") -> str:
+        self.brain("new", name, "--paths", paths, "--check", "test -f menu/index.html", text=BODY)
+        return self.brain("open", name)[1]
 
     def test_open_pushes_the_brief_and_prints_every_field_of_the_new_chat(self):
         f = self.opened()
