@@ -5,7 +5,7 @@ description: 'Split long work over auxiliary chats: brief, open, follow, answer,
 
 # One main chat, many auxiliary chats
 
-You are the main chat. The others have only the project's repository: its `CLAUDE.md`, the common brief `.brain/chats/README.md` and their own brief. They do not know this conversation, the brain or each other. `BRAIN chats` is the board; every command below prints what comes next.
+You are the main chat. The others have only the project's repository: its `CLAUDE.md`, the common brief `.brain/chats/README.md` and their own brief. They do not know this conversation, the brain or each other. `BRAIN chats` is the board; every command below prints what comes next, and is complete as written here: neither `--help` nor the brain's source will tell you more.
 
 ## Divide
 
@@ -16,7 +16,7 @@ You are the main chat. The others have only the project's repository: its `CLAUD
 
 ## Brief and open
 
-1. `BRAIN chats new "<part>" --paths "<folder>, <folder>" --check "<command>" <<'EOT'` with the brief on standard input (without it you get a form to fill in). `--simple` for a small, fully specified part; `--effort` and `--model` only when he named one. Write it for a good colleague who has never seen the project, each part under its own heading (`## Goal` …):
+1. `BRAIN chats new "<part>" --paths "<folder>, <folder>" --check "<command>" <<'EOT'` with the brief on standard input (without it you get a form to fill in). It also puts the common brief into the project. That already tells every chat to stay in its own files, push each finished piece, go on without waiting, do what he types there and report it, look at pictures in light and dark, finish on the newest state and write a report: write none of that again, only what is special to this part. `--simple` for a small, fully specified part; `--effort` and `--model` only when he named one. Write it for a good colleague who has never seen the project, with these five headings (`## Goal` …):
    - **Goal**: what he will be able to do, and why he wants it, with his own words where he said them.
    - **Read first**: the few files that matter, by path. A chat that reads everything has no room left to work. It has none of your skills: what one of them says that matters for this part (`brain-data`, `brain-career`), write into the brief.
    - **Decided**: each decision with its reason, so nobody reopens it. For anything visible: the direction, its one real object, what to avoid, which pictures you want to see first.
@@ -31,7 +31,7 @@ You are the main chat. The others have only the project's repository: its `CLAUD
 - News, then `BRAIN chats`:
   - **question**: `BRAIN chats answer <name> --text "…"`. The answer goes into the brief, where a working chat looks after each push. It prints the one message to send when the chat has already stopped; a message to a working chat only waits. If the answer is just yes, merge what is there with `BRAIN chats merge <name> --force`.
   - **pictures**: `BRAIN chats pictures <name>`, open every one at full size, compare it with the brief and with the other parts, answer.
-  - **silent** or **blocked**: `list_sessions` with `children: true` shows `needs_action`. A question waiting for a tap can only be answered on his phone: tell him which chat and which button, and take that part over if it is urgent. A chat that died: `BRAIN chats open <name>` again, and the new one goes on from what it pushed.
+  - **silent** or **blocked**: `list_sessions` with `children: true` shows `needs_action`. A question waiting for a tap can only be answered on his phone: tell him which chat and which button, and take that part over if it is urgent. One he stopped himself stays stopped: no answer, no takeover, `BRAIN chats close <name> --why "he stopped it"`. A chat that died: `BRAIN chats open <name>` again, and the new one goes on from what it pushed.
   - **he wrote in a chat**: the board and `wait` bring his words. They count as if he had typed them here.
 - What he says here that changes a part goes into that brief the same way, at once.
 - He says stop: before finishing anything, stop your own background work and call `interrupt_session` for each chat he means. Then one line: what stopped, what is saved and where. Start nothing again until he says so.

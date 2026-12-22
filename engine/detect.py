@@ -151,7 +151,7 @@ def early_compaction(project: Path) -> str:
         digits = str(value or "").replace(",", "").replace("_", "")
         if digits.isdigit() and 0 < int(digits) < LATEST_COMPACTION:
             return (f"note: {key} = {value} in this project's .claude/settings.json makes its auxiliary chats compact too early, and each time "
-                    "they read everything again (measured: 20 to 36% of their cost). Take the line out; if .brain/DECISIONS.md says he asked for it, "
+                    "they read everything again (estimated from two of them: 20 to 36% of their cost). Take the line out; if .brain/DECISIONS.md says he asked for it, "
                     "tell him this cost in one sentence and write the new decision there")
     return ""
 
@@ -468,11 +468,11 @@ def cmd_boot(args) -> int:
     # Restore first: the messages boot saves below are a new file that would
     # block merging an earlier chat's branch that holds the same file.
     restored = restore_all(named=args.name, project=proj, take=take) if getattr(args, "restore", False) or take else None
-    fallbacks = kit_lines(args.name, proj) if restored is not None else []
-    fallbacks += boot_fallbacks(args.request, cut=cut)  # before the lines, so "he wrote" below shows what it saved
+    fallbacks = boot_fallbacks(args.request, cut=cut)  # before the lines, so "he wrote" below shows what it saved
     for l in boot_lines(args.request, named=args.name, project=proj, restored=restored):
         print(l)
-    for l in fallbacks:
+    # Last: its commit is not his work, and before the lines it made a check that is green on this code look old.
+    for l in fallbacks + (kit_lines(args.name, proj) if restored is not None else []):
         print(l)
     return 0
 

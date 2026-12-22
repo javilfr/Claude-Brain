@@ -154,6 +154,20 @@ class Reading(unittest.TestCase):
             with self.assertRaises(F.Broken):
                 run("check", said)
 
+    def test_a_chat_taken_up_again_is_paid_for_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            box, t = {"root": Path(tmp), "cwd": Path(tmp), "branch": "x", "add": []}, {"dir": Path(tmp), "steps": []}
+
+            def part(name, step, resume, dollars, out):
+                line = event(type="result", subtype="success", session_id="s-7", result="ok", num_turns=3, duration_ms=1000, total_cost_usd=dollars,
+                             modelUsage={"m": {"inputTokens": 1, "outputTokens": out, "cacheReadInputTokens": 0, "cacheCreationInputTokens": 0}})
+                cfg = {**CFG, "runner": lambda *_: {"returncode": 0, "stdout": line + "\n", "stderr": "", "timed_out": False, "seconds": 1}}
+                F.chat(t, name, step, box, "go", cfg, resume=resume)
+                return t["steps"][-1]["cost_usd"], t["steps"][-1]["tokens_detail"]["out"]
+            self.assertEqual(part("S1", "S1", None, 0.93, 100), (0.93, 100))
+            self.assertEqual(part("S2", "S2", "s-7", 1.62, 140), (0.69, 40), "the app reports the whole session")
+            self.assertEqual(part("S3", "S3", None, 0.28, 20), (0.28, 20))
+
     def test_the_chat_lines_as_a_chat_would_write_them(self):
         text = ("Plan ready.\n- **CHAT:** `Looks` | `claude/looks-1` | `a/looks.md` | dark mode\nCHAT 2: b | main | a/b.md | Export\n"
                 "CHAT: c | claude/looks-1 | a/c.md | Undo\nCHAT: only a name\nCHAT: d | x/d | d.md | Goal\nCHAT: e | x/e | e.md | too many\n")

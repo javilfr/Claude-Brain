@@ -561,7 +561,7 @@ def mark_open(project: Path, sid: str | None = None) -> dict | None:
     prev = prev if isinstance(prev, dict) and prev.get("session") else None
     if prev is not None and prev["session"] == sid:
         return None
-    c.write_json(path, {"session": sid, "at": c.now_iso()})
+    c.write_json(path, {"session": sid, "at": c.now_iso(), "note": "kept in git on purpose: from it the next chat sees when this one ended without closing"})
     return prev
 
 

@@ -233,7 +233,8 @@ def unseen(ch: Chat) -> int:
     return len(ch.pictures) if ch.pictures and ch.pictured > _time(ch.answered) else 0
 
 
-_NEXT = {"done": "`BRAIN chats merge {n}`", "question": "`BRAIN chats answer {n}`", "blocked": "`BRAIN chats answer {n}`",
+_NEXT = {"done": "`BRAIN chats merge {n}`", "question": "`BRAIN chats answer {n}`",
+         "blocked": "`BRAIN chats answer {n}`, or when he stopped it himself: `BRAIN chats close {n} --why \"…\"`",
          "pictures": "look at them (`BRAIN chats pictures {n}`), then `BRAIN chats answer {n}`; it goes on meanwhile",
          "planned": "`BRAIN chats open {n}`",
          "by hand": "`BRAIN chats merge {n}` runs its check and takes in its decisions and lessons",

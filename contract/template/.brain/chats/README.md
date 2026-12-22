@@ -7,7 +7,7 @@ You are one of several chats on this project, each in its own container. The **m
 
 1. Your brief, all of it. What stands under "Decided" is not reopened: build it as decided. If you see something better once it exists, build that beside it and show both.
 2. The files it names, then the code you will change and its tests.
-3. Search `.brain/DECISIONS.md` and `.brain/memory/lessons.jsonl` for your part. Do not read them whole.
+3. Search `.brain/DECISIONS.md` and `.brain/memory/lessons.jsonl` for your part. Do not read them whole; the rest of `.brain/` is the main chat's and you do not need it. `.brain/REQUESTS.md` grows by itself when he types here: commit it with your work.
 
 ## What is yours
 
@@ -38,11 +38,11 @@ Push only to your own branch: never to `main`, never forced, no pull request. No
 
 For anything he will look at: **make visuals look better** than the plain first version you would hand in. He rejects what looks generated (cream ground, one coloured word in a title, small spaced capitals, identical rounded cards, gradients, emoji as icons) and what is thin; he wants detail in every part that still reads calmly.
 
-`node .brain/look/proof.js <page or folder> --out .brain/chats/<you> --webp` photographs every screenful at phone width, light and dark, and lists the faults a machine can prove. Use it instead of a script of your own; you need not read its source, this is all of it: `--wide` adds the desktop, `--ref <picture>` sets the real thing beside it, `--steps <file>` reaches other states, for example `[{"click": "text=Add", "name": "form"}, {"type": ["#title", "Shell"], "press": "Enter", "name": "saved"}]`. It judges nothing. Open each picture yourself at full size and repair what you would be ashamed of. Push them as soon as the main thing stands, say in your report which version you would choose, and go on with it.
+`node .brain/look/proof.js <page or folder> --out .brain/chats/<you> --webp` photographs every screenful at phone width, light and dark, and lists the faults a machine can prove. Use it instead of a script of your own; you need not read its source, this is all of it: `--wide` adds the desktop, `--ref <picture>` sets the real thing beside it, `--steps <file>` reaches other states, for example `[{"click": "text=Add", "name": "form"}, {"type": ["#title", "Shell"], "press": "Enter", "name": "saved"}]`. Your check then needs no pictures of its own. The tool judges nothing: open each picture yourself at full size and repair what you would be ashamed of. Push them as soon as the main thing stands, say in your report which version you would choose, and go on with it.
 
 ## Your report: `.brain/chats/<you>.report.md`
 
-Push it with your first piece and keep it true. At most 40 lines:
+Push it with your first piece and keep it true. As short as it can be, at most 40 lines:
 
     state: working            (or: question, blocked, done)
     One sentence: what stands now.
@@ -58,7 +58,7 @@ Push it with your first piece and keep it true. At most 40 lines:
 ## Finished
 
 1. Merge the main chat's branch into yours and run the `check` on top of your brief on the result.
-2. Read your whole diff once as a hostile reviewer. For large or visual work let one fresh agent look, told only the goal and the files, and deal with what it finds.
+2. Read your whole diff once as a hostile reviewer. For work of many files let one fresh agent look, told only the goal and the files, and deal with what it finds; a smaller part needs none.
 3. Write `state: done` only when the check passed on what you push. Push, and see that the branch on the server is your commit.
 4. Last message, for him, at most eight plain lines: what it is now, what he can do that he could not, what you chose (a word of his changes it), what only he can do. No question: yours stand in the report, for the main chat. Then stop.
 <!-- brain:end -->

@@ -95,5 +95,5 @@ An invented long project, played by real chats: "Continue" with eight wishes, au
 | Claude Code's own Projects as the base | D-41. The brain behaves inside one |
 | A link that opens a chat with everything set | A link can select one repository only; he needs two |
 | `/goal` set by the brain | Only he can type it. It holds a chat to "do not stop until …"; it is in his guide |
-| A smaller context window | Measured: compacting early cost 20 to 36% of each redesign chat |
+| A smaller context window | Estimated from two of its chats: compacting early cost 20 to 36% of each redesign chat |
 | A brain in every auxiliary chat, as a copy inside the project | Two copies drift; the common brief is one page and is renewed by the main chat |

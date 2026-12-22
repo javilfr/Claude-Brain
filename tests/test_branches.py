@@ -4,6 +4,7 @@ Every layout here was found in one of his repositories by the audit of 22 Dec
 2026. The brain's first restore merged the three newest branches it saw, and
 its restore hint for unsaved work put old files over newer ones; both are
 replayed below."""
+import datetime as dt
 import json
 import os
 import subprocess
@@ -49,6 +50,10 @@ class Layout(unittest.TestCase):
     def tick(self, minutes=1):
         self.clock += 60 * minutes
         os.environ["GIT_AUTHOR_DATE"] = os.environ["GIT_COMMITTER_DATE"] = f"{self.clock} +0000"
+
+    def now(self):
+        """The time of the last commit here, as a state file writes it."""
+        return dt.datetime.fromtimestamp(self.clock, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     def sh(self, cwd, *a):
         r = subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True)
@@ -127,6 +132,78 @@ class TheRightBranch(Layout):
         self.assertIn("restored: claude/two", b.restore(new)[0])
         self.assertEqual((new / "app.js").read_text(), "build 24\n")
         self.assertFalse((new / "half.js").exists())
+
+    def test_a_chat_cut_off_before_its_first_note_is_the_one_to_go_on_with(self):
+        # The day a chat ends at its limit is the day it has no time for a note. Its commits are pushed, its last save says so.
+        one = self.clone("one", "claude/one")
+        self.put(one, {"app.js": "v2\n"}, "feature")
+        self.state(one, "feature", self.now(), branch="claude/one")
+        self.push(one)
+        self.save(one, "s-one")
+        two = self.clone("two", "claude/two")
+        self.assertIn("restored: claude/one", b.restore(two)[0])
+        self.put(two, {"b.js": "first half\n"}, "first half")
+        self.push(two)
+        self.assertEqual(self.save(two, "s-two"), "everything is committed and pushed")
+        self.put(two, {"b.js": "both halves\n"}, "second half")
+        self.push(two)
+        self.save(two, "s-two")
+        three = self.clone("three", "claude/three")
+        self.assertIn("restored: claude/two", b.restore(three)[0])
+        self.assertEqual(((three / "app.js").read_text(), (three / "b.js").read_text(), b.open_lines(three)), ("v2\n", "both halves\n", []))
+
+    def test_the_same_when_the_work_before_it_could_not_be_merged(self):
+        # Job-search: work of ten days ago conflicts with main, every chat since starts from main.
+        old = self.clone("old", "claude/old")
+        self.put(old, {"app.js": "old side\n"}, "ten resumes")
+        self.state(old, "resumes", self.now(), branch="claude/old")
+        self.push(old)
+        seed = self.base / "seed" / "app"
+        self.tick(60 * 24 * 10)
+        self.put(seed, {"app.js": "main went on\n"}, "the day's data")
+        self.push(seed)
+        g = self.clone("g", "claude/g")
+        self.assertIn("NOT restored: claude/old", b.restore(g)[0])
+        self.put(g, {"interview.md": "both halves\n"}, "interview page")
+        self.push(g)
+        self.save(g, "s-g")
+        h = self.clone("h", "claude/h")
+        self.assertIn("restored: claude/g", b.restore(h)[0])
+        self.assertTrue((h / "interview.md").exists())
+        self.assertTrue(b.open_lines(h)[0].startswith("NOT merged yet: claude/old"), b.open_lines(h))
+
+    def test_a_smaller_task_beside_the_main_chat_does_not_take_its_place(self):
+        # Two chats with the brain at once: only the main chat writes notes, the other one saves a few minutes later.
+        lead = self.clone("lead", "claude/lead")
+        self.put(lead, {"plan.md": "the plan\n"}, "plan")
+        self.state(lead, "round one", self.now(), branch="claude/lead")
+        self.push(lead)
+        self.sh(lead, "push", "-q", "origin", "HEAD:main")
+        fix = self.clone("fix", "claude/fix")
+        self.put(lead, {"plan.md": "round two\n"}, "round two")
+        self.push(lead)
+        self.save(lead, "s-lead")
+        self.put(fix, {"typo.js": "x\n"}, "a typo")
+        self.push(fix)
+        self.save(fix, "s-fix")
+        self.tick(90)
+        self.put(fix, {"typo.js": "y\n"}, "another typo")
+        self.push(fix)
+        self.save(fix, "s-fix")
+        new = self.clone("new", "claude/new")
+        self.assertIn("restored: claude/lead", b.restore(new)[0])
+        self.assertIn("claude/fix", b.open_lines(new)[0], "what it lacks is named")
+
+    def test_an_auxiliary_chat_with_the_brain_is_no_main_chat(self):
+        lead = self.clone("lead", "claude/lead")
+        self.put(lead, {".brain/chats/hall.md": "---\nbranch: claude/app-hall\nstatus: open\n---\n# Hall\n"}, "brief")
+        self.push(lead)
+        self.save(lead, "s-lead")  # no note yet
+        k = self.clone("hall", "claude/app-hall", "origin/claude/lead")
+        self.put(k, {"hall.js": "half\n"}, "half")
+        self.push(k)
+        self.save(k, "s-hall")
+        self.assertEqual(b.lead_line(self.clone("new", "claude/new")).name, "claude/lead")
 
     def test_a_chat_without_the_brain_is_named_and_not_merged(self):
         # The main chat released everything; he opened another chat by hand, and
@@ -329,6 +406,24 @@ class UnsavedWork(Layout):
         self.assertIn("on no branch, only in a snapshot", said[0])
         self.assertEqual((new / "look.css").read_text(), "two\n")
 
+    def test_a_scheduled_job_on_main_does_not_hide_commits_that_were_never_pushed(self):
+        # Job-search: a chat committed, was saved and cut off before its push; at noon the daily job committed to main.
+        one = self.clone("one", "claude/one")
+        self.state(one, "the new list", self.now(), branch="claude/one")
+        self.put(one, {"half.md": "half\n"}, "half of the list")
+        self.assertIn("pushed as a snapshot", self.save(one, "s-one"))
+        job = self.clone("job")
+        self.put(job, {"sweep.txt": "today\n"}, "Job sweep")
+        self.push(job)
+        new = self.clone("new", "claude/new")
+        self.assertIn("restored: claude/one", b.restore(new)[0])
+        self.assertTrue((new / "half.md").exists() and (new / "sweep.txt").exists())
+        self.state(job, "released since", self.now(), branch="claude/other")  # a chat wrote its records on main after that save
+        self.push(job)
+        later = self.clone("later", "claude/later")
+        self.assertEqual(b.restore(later), [])
+        self.assertIn("saved but not here", b.open_lines(later)[0])
+
     def test_each_working_folder_has_its_own_side_branch(self):
         lead = self.clone("lead", "claude/lead")
         self.put(lead, {"a.js": "a\n"}, "a")
@@ -360,6 +455,11 @@ class UnsavedWork(Layout):
         info = b.snapshot_info(one, "refs/remotes/origin/brain/wip/one")
         self.assertEqual((info["state"], info["branch"], info["folder"]), ("clean", "claude/one", "app"))
         self.assertIn("[skip ci]", self.sh(one, "log", "-1", "--format=%s", "origin/brain/wip/one"))
+        tidy = self.clone("tidy", "claude/tidy")  # always pushes before it stops: the next chat has to know that it had the brain
+        self.assertEqual(self.save(tidy, "tidy"), "", "nothing but what is released: no trace")
+        self.put(tidy, {"app.js": "v3\n"}, "v3")
+        self.push(tidy)
+        self.assertEqual(self.save(tidy, "tidy"), "everything is committed and pushed")
 
     def test_secrets_installed_folders_and_big_files_stay_out(self):
         one = self.clone("one", "claude/one")
@@ -510,8 +610,21 @@ class Merging(Layout):
         self.assertEqual(len([l for l in said if "claude/a" in l]), 1, said)
         self.assertTrue(said[0].startswith("NOT merged yet: claude/a, the main chat's earlier work ("), said)
         self.assertIn("conflicts in app.js). It is his", said[0])
+        hall = self.clone("hall", "claude/app-hall", "origin/claude/n")  # a chat of the main chat, with the brain beside it
+        self.put(hall, {".brain/chats/hall.md": "---\nbranch: claude/app-hall\nstatus: open\n---\n# Hall\n"}, "brief")
+        self.assertEqual([l for l in b.open_lines(hall) if "claude/a" in l], [], "the main chat merges it, nobody else")
         self.sh(later, "merge", "-q", "-s", "ours", "--no-edit", "origin/claude/a")
         self.assertEqual(b.open_lines(later), [], "it is in: nothing left to say")
+
+    def test_what_came_to_main_comes_in_although_earlier_work_did_not_merge(self):
+        n = self.two_sides({"app.js": "ours\n"}, {"app.js": "theirs\n"})
+        self.sh(n, "checkout", "-q", "claude/n")
+        job = self.clone("job")
+        self.put(job, {"data.json": "today\n"}, "the day's data")
+        self.push(job)
+        said = b.restore(n, take="claude/a")
+        self.assertIn("NOT restored: claude/a", said[0])
+        self.assertIn("took in 1 commit(s) that others put on main", said)
 
     def test_what_others_put_on_main_comes_in_at_the_start(self):
         # Job-search: a scheduled job commits to main every day, and a chat stays open overnight.

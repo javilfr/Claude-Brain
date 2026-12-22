@@ -453,10 +453,11 @@ def registered(project: Path, *refs: str) -> dict[str, str]:
 _CHAT = "--format=%(trailers:key=Claude-Session,valueonly,separator=%x2C)"
 
 
-def _saved_on(project: Path) -> set[str]:
-    """Branches on which a chat with the brain took a snapshot (not from a helper's folder)."""
-    rows = out(project, "for-each-ref", "--format=%00%(refname:lstrip=-1)%0a%(contents:body)", f"refs/remotes/origin/{WIP_PREFIX}").split("\0")
-    return {m.group(1) for r in rows if "." not in r.partition("\n")[0] and (m := re.search(r"^Brain-Branch: (\S+)$", r, re.M))}
+def _saved_on(project: Path) -> dict[str, int]:
+    """{branch: when} of the last snapshot a chat with the brain took on it (not from a helper's folder)."""
+    rows = out(project, "for-each-ref", "--sort=committerdate", "--format=%00%(refname:lstrip=-1) %(committerdate:unix)%0a%(contents:body)",
+               f"refs/remotes/origin/{WIP_PREFIX}").split("\0")
+    return {m.group(1): int(r.split(None, 2)[1]) for r in rows if "." not in r.partition(" ")[0] and (m := re.search(r"^Brain-Branch: (\S+)$", r, re.M))}
 
 
 def _session(project: Path, commit: str) -> str:
@@ -465,7 +466,7 @@ def _session(project: Path, commit: str) -> str:
     return next((x.strip() for x in out(project, "log", "--first-parent", "-20", _CHAT, commit).splitlines() if x.strip()), "") if commit else ""
 
 
-def _leads(project: Path, b: dict, state: dict, saved: set[str], head: str) -> bool:
+def _leads(project: Path, b: dict, state: dict, saved: dict[str, int], head: str) -> bool:
     """True when the chat of this branch has the brain: it wrote the state
     file or his page here, or saved a snapshot here. Any other chat's branch
     only carries a copy of those files, so the chat that wrote them is not the
@@ -484,26 +485,35 @@ def _leads(project: Path, b: dict, state: dict, saved: set[str], head: str) -> b
 def lead_line(project: Path, sid: str | None = None) -> Line | None:
     """The main chat's line of work that this checkout lacks, or None.
 
-    In order: this chat's own snapshot (a restarted machine); the newest state
-    file among the branches, or the newest snapshot holding work, whichever
-    shows later life; with neither, the only open branch of a chat that has
-    the brain, or simply the only one in a project without a state file."""
+    In order: this chat's own snapshot (a restarted machine); the branch where
+    a main chat showed itself last, by its state file or a save, or the newest
+    snapshot holding work, whichever is later; with neither, the only open
+    branch of a chat that has the brain, or simply the only one in a project
+    without a state file."""
     head = sha_of(project, "HEAD")
     branches = remote_branches(project)
     states = state_heads(project, [b["sha"] for b in branches])
     here = state_heads(project, [head])[0] if head else {"updated": "", "branch": ""}
     head_time = when_of(project, "HEAD") if head else 0
-    names, open_names, saved = {b["name"] for b in branches}, not_in(project, head), _saved_on(project)
-    children = registered(project, head, *[b["sha"] for b, s in zip(branches, states) if s["branch"] == b["name"]][:3])
+    open_names, saved = not_in(project, head), _saved_on(project)
+    children = registered(project, head, *[b["sha"] for b, s in zip(branches, states) if b["name"] in (s["branch"], *saved)][:5])
+    tips = {b["name"]: b["sha"] for b in branches}
+
+    def life(b: dict, s: dict) -> int:
+        """When its main chat last showed itself, by a note or a save. A branch that carries the state file of another
+        one is a line of its own only when a chat with the brain went on from there and was cut off before its first
+        note. Cut from anywhere else it is a smaller task beside the main chat, however late it was saved."""
+        copy = s["branch"] in tips and s["branch"] != b["name"]
+        if copy and not (b["name"] in saved and contains(project, b["sha"], tips[s["branch"]])):
+            return 0
+        return max(_unix(s["updated"]), saved.get(b["name"], 0))
 
     best: Line | None = None
-    dated = [(b, s) for b, s in zip(branches, states) if s["updated"] and b["name"] not in children
-             # a branch cut from the main chat's carries a copy of its state file: not a line of its own
-             and (not s["branch"] or s["branch"] == b["name"] or s["branch"] not in names)
-             and _unix(s["updated"]) >= _unix(here["updated"]) and b["name"] in open_names]
+    dated = [(b, s, life(b, s)) for b, s in zip(branches, states) if s["updated"] and b["name"] in open_names - set(children)]
+    dated = [x for x in dated if x[2] and x[2] >= _unix(here["updated"])]
     if dated:
-        top = max(_unix(s["updated"]) for _, s in dated)
-        tied = [(b, s) for b, s in dated if _unix(s["updated"]) == top]
+        top = max(x[2] for x in dated)
+        tied = [(b, s) for b, s, when in dated if when == top]
         if top == _unix(here["updated"]) or len(tied) > 1:  # copies of one state file: whose is it?
             touched = lambda b: int(out(project, "log", "-1", "--format=%ct", f"{head}..{b['sha']}" if head else b["sha"], "--", ".brain", "NEEDS_YOU.md") or 0)
             tied = sorted(((b, s) for b, s in tied if _leads(project, b, s, saved, head)),
@@ -525,8 +535,10 @@ def lead_line(project: Path, sid: str | None = None) -> Line | None:
         if best and contains(project, best.sha, w.sha) and not w.snapshot:
             continue
         ahead = w.unpushed and contains(project, w.sha, head)  # this checkout plus commits that reached no branch
-        # how new is this checkout? its state file says; without one, its last commit
-        floor = max(_unix(here["updated"]), head_time if w.unpushed or not here["updated"] else 0)
+        # How new is this checkout? Its state file says, or the last records a chat wrote; the commit of a scheduled job says nothing.
+        # Without a state file: its last commit.
+        records = int(out(project, "log", "-1", "--format=%ct", "HEAD", "--", ".brain", "NEEDS_YOU.md") or 0) if w.unpushed and here["updated"] else 0
+        floor = max(_unix(here["updated"]), records) if here["updated"] else head_time
         if w.when > (best.when if best else 0) and (ahead or w.when >= floor):
             return w
         break
@@ -809,7 +821,9 @@ def snapshot(project: Path, sid: str | None = None) -> str:
     the files it could not hold; its parents are the previous snapshot and
     that commit, so commits no branch has are saved with it. When everything
     is committed and pushed, one last snapshot says so: the next chat then
-    knows nothing is missing. The message asks hosting services not to build it."""
+    knows that nothing is missing, and that a chat with the brain worked on
+    this branch. Only a chat that has nothing beyond what is released leaves
+    no trace. The message asks hosting services not to build it."""
     project = Path(project)
     ref = wip_ref(sid, project)
     head = sha_of(project, "HEAD")
@@ -824,7 +838,8 @@ def snapshot(project: Path, sid: str | None = None) -> str:
     last = sha_of(project, f"refs/remotes/origin/{ref}" if remote else f"refs/heads/{ref}")
     before = snapshot_info(project, last) if last else {}
     clean = not dirty and not missed and (on_remote or not remote)
-    if clean and (not before or (before.get("state") == "clean" and before.get("head") == head)):
+    released = not remote or contains(project, sha_of(project, f"refs/remotes/origin/{release_branch(project)}"), head)
+    if clean and (released if not before else before.get("state") == "clean" and before.get("head") == head):
         return ""
     env = identity_env(project)
     with tempfile.TemporaryDirectory() as td:
@@ -995,7 +1010,7 @@ def restore(project: Path, sid: str | None = None, take: str | None = None, fetc
     lines = _restore_line(project, sid, take, fetched)
     if current_branch(project) in registered(project, "HEAD"):
         return lines
-    return lines + ([] if any(l.startswith(("NOT restored", "not restored")) for l in lines) else _take_in(project)) + _words_back(project)
+    return lines + ([] if any(l.startswith("not restored") for l in lines) else _take_in(project)) + _words_back(project)
 
 
 def release_branch(project: Path) -> str:
@@ -1044,7 +1059,7 @@ def unmerged_lines(project: Path) -> list[str]:
     """Earlier work that a start could not merge and that is still open."""
     head = sha_of(project, "HEAD")
     kids, lines = registered(project, head), []
-    for r in c.read_jsonl(Path(project) / UNMERGED):
+    for r in c.read_jsonl(Path(project) / UNMERGED) if current_branch(project) not in kids else []:  # an auxiliary chat merges nothing
         name = str(r.get("branch") or "")
         tip = sha_of(project, f"refs/remotes/origin/{name}") if name else ""
         if tip and name not in kids and compare(project, head, tip, exact=False).kind == "work":

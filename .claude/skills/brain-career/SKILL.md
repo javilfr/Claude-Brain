@@ -9,7 +9,7 @@ The outcome is offers the person wants, sooner: interviews at employers that fit
 
 ## 1. The project
 
-Personal data never goes in the brain. Work in the person's job-search repository. If it lacks the kit, `BRAIN jobs init <repo>` installs it: `profile.json`, `documents/`, `data/`, `tracker.jsonl`, `tools/jobfeeds.py`, `tools/mddocx.py`, `tools/check.py` (the gate) and a daily GitHub Action. With no repository attached, add a `NEEDS_YOU.md` step to create an empty private one, build the kit in a local folder, and send the key files.
+Personal data never goes in the brain. Work in the person's job-search repository. If it lacks the kit, `BRAIN jobs init <repo>` installs it: `profile.json`, `documents/`, `data/`, `tracker.jsonl`, `tools/jobfeeds.py`, `tools/mddocx.py`, `tools/check.py` (the gate) and a daily GitHub Action. With no repository attached: `add_repo` for his job-search one, or `offer_new_repository`.
 
 Fill `profile.json` from what the person said: tags (from `kits/jobsearch/taxonomy.json`), target role families with title keywords and weights, roles to avoid, places, pay floor, years asked at most, plus and minus keywords. Record each guess in `.brain/DECISIONS.md`.
 

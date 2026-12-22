@@ -4,7 +4,7 @@ The brain is a repository you attach to a Claude Code chat next to your project.
 
 ## Start a chat
 
-1. Open Claude Code on your phone and start a session with two repositories: **Claude-Brain** and your project. For a new project make an empty private repository on GitHub first.
+1. Open Claude Code on your phone and start a session with two repositories: **Claude-Brain** and your project. For a new project attach only Claude-Brain and say what you want: the chat offers you the new repository, and one tap makes it.
 2. Pick the model once and keep it: Claude Opus 5.6. For the main chat of a long project choose effort **max**, or type `/effort max`; for everyday work **high** or **medium** is as good and uses far less of your week.
 3. Say what you want in your own words, or use a phrase below.
 

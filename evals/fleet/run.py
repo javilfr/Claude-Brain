@@ -198,6 +198,17 @@ def check_loaded(t: dict, cfg: dict) -> None:
     t["loaded"] = True
 
 
+def only_this_part(used: dict, before: dict | None) -> dict:
+    """What a chat that was taken up again cost since then: the app reports cost
+    and tokens for the whole session, so its first part would count twice."""
+    if not before or used.get("cost_usd") is None or before.get("cost_usd") is None or used["cost_usd"] < before["cost_usd"]:
+        return {}
+    detail = {k: v - before["tokens_detail"].get(k, 0) for k, v in used["tokens_detail"].items()}
+    if min(detail.values()) < 0:  # the tokens were counted for this part alone
+        detail = used["tokens_detail"]
+    return {"cost_usd": round(used["cost_usd"] - before["cost_usd"], 4), "tokens": sum(detail.values()), "tokens_detail": detail}
+
+
 def chat(t: dict, name: str, step: str, box: dict, prompt: str, cfg: dict, resume: str | None = None) -> dict:
     """One headless chat to its end, its cap or its time limit. Raises Broken when the service failed."""
     env = {**W.clean_env(), "HOME": str(box["root"] / "home"), "TMPDIR": str(box["root"] / "tmp"), "CLAUDE_CODE_TMPDIR": str(box["root"] / "tmp"),
@@ -206,9 +217,12 @@ def chat(t: dict, name: str, step: str, box: dict, prompt: str, cfg: dict, resum
     run = cfg["runner"](argv_of(prompt, cfg, box, step, resume), box["cwd"], env, TIMEOUT[step] * 60)
     c.write_text(t["dir"] / f"{name}.stream.jsonl", run.get("stdout", ""))
     result = W.parse_result(run.get("stdout", ""))
-    row = {"chat": name, "step": step, "subtype": (result or {}).get("subtype"),
-           **(W.usage_numbers(result) if result else {"cost_usd": None, "turns": None, "minutes": None}),
-           **read_stream(run.get("stdout", ""))}
+    used = W.usage_numbers(result) if result else {"cost_usd": None, "turns": None, "minutes": None}
+    row = {"chat": name, "step": step, "subtype": (result or {}).get("subtype"), **used, **read_stream(run.get("stdout", ""))}
+    if result:
+        sessions = t.setdefault("sessions", {})
+        row.update(only_this_part(used, sessions.get(resume) if resume else None))
+        sessions[result.get("session_id")] = used
     row["minutes"] = round(run.get("seconds", 0) / 60, 2)
     left = last_words(run.get("stdout", ""))
     hung = bool(run.get("timed_out")) and not left["service"] and step != "check"

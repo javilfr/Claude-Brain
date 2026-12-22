@@ -390,10 +390,9 @@ class StateTests(Base):
         (copy / "engine" / "branches.py").write_text("")
         sh(copy, "git", "remote", "add", "origin", str(remote))
         notes = state.autosave(self.brain, "s-1")
-        self.assertEqual(len(notes), 1, notes)
-        self.assertIn("one: unsaved work pushed", notes[0])
+        self.assertEqual([n.partition(" pushed")[0] for n in notes], ["proj: everything is committed and", "one: unsaved work"], notes)
         refs = sh(self.ws, "git", "--git-dir", str(remote), "for-each-ref", "--format=%(refname:short)").stdout.split()
-        self.assertEqual(sorted(refs), ["brain/wip/s-1.one", "work"])
+        self.assertEqual(sorted(refs), ["brain/wip/s-1.one", "brain/wip/s-1.proj", "work"], "the copy of the brain is never saved")
 
     def test_the_checkpoints_own_commit_does_not_make_its_position_old(self):
         p = self.project()
