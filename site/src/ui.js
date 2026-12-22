@@ -1,111 +1,20 @@
-// HTML builders shared by every page. The visual grammar of "what persists":
-//   plain arm  = a ghost: outlined, light, condensed
-//   brain arm  = solid International Klein Blue
-//   lost work  = dashed squares that evaporate
-// Everything returns a string; main.js wires the motion.
-
+// The few HTML builders the pages share. Each returns a string.
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-export const pageHead = (eyebrow, title, lead, toc = []) => `
-<div class="wrap ph">
-  <span class="eyebrow">${eyebrow}</span>
-  <h1 class="settle rv">${title}</h1>
-  <p class="lead">${lead}</p>
-  ${toc.length ? `<div class="toc">${toc.map(([id, t]) => `<a href="#${id}" data-anchor>${t}</a>`).join("")}</div>` : ""}
-</div>`;
+export const head = (title, lead) => `<header class="wrap head"><h1>${title}</h1><p class="lead">${lead}</p></header>`;
 
-// A section: a counter and its source, then a heading that settles from ghost to solid.
-export const sec = (id, eyebrow, title, body, intro = "") => `
-<section id="${id}"><div class="wrap">
-  <header class="sh rv"><div class="sn"><span class="eyebrow">${eyebrow}</span></div><h2 class="sec-h settle">${title}</h2>${intro ? `<p class="lead">${intro}</p>` : ""}</header>
-  <div class="sb">${body}</div>
-</div></section>`;
+// A section: the heading at the side on a wide screen, above on a phone.
+export const sec = (id, title, body) => `<section id="${id}" class="wrap sec"><h2>${title}</h2><div class="body">${body}</div></section>`;
 
-export const card = (k, title, body, cls = "") => `
-<div class="card ${cls} rv">${k ? `<span class="k">${k}</span>` : ""}${title ? `<h3>${title}</h3>` : ""}${body}</div>`;
+export const rows = (items) => `<dl class="rows">${items.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>`;
 
-export const verdict = (v) => {
-  const map = { win: "Brain ahead", tie: "Level", loss: "Plain ahead", info: "Finding" };
-  return `<span class="verdict ${v}">${map[v] || v}</span>`;
-};
+export const table = (cols, data, { num = [], caption = "" } = {}) => `<table>${caption ? `<caption>${caption}</caption>` : ""}
+<thead><tr>${cols.map((h, i) => `<th scope="col"${num.includes(i) ? ' class="num"' : ""}>${h}</th>`).join("")}</tr></thead>
+<tbody>${data.map((r) => `<tr>${r.map((c, i) => (i ? `<td${num.includes(i) ? ' class="num"' : ""}>${c}</td>` : `<th scope="row">${c}</th>`)).join("")}</tr>`).join("")}</tbody></table>`;
 
-// rows: [label, value, cls, shown]; plain rows use class "p" (hatched)
-export const bars = (title, sub, rows, { max, fmt = (v) => v } = {}) => {
-  const m = max ?? Math.max(...rows.map((r) => r[1]));
-  return `<div class="chart rv">${title ? `<h4>${title}</h4>` : ""}${sub ? `<div class="sub">${sub}</div>` : ""}
-  ${rows
-    .map(
-      ([l, v, c = "b", shown]) => `<div class="bar-row"><div class="lbl">${l}</div>
-      <div class="bar-track"><div class="bar-fill ${c}" data-w="${Math.min(100, Math.max(1.5, (v / m) * 100))}"></div></div>
-      <div class="bar-val">${shown ?? fmt(v)}</div></div>`
-    )
-    .join("")}</div>`;
-};
+// One square for each unit, so that a count can be counted.
+export const squares = (n, of) => `<span class="sq" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i${i < n ? ' class="on"' : ""}></i>`).join("")}</span>`;
 
-// Each group gets its own scale, because groups mix counts, percentages and dollars:
-// an explicit g.max, else the denominator of an "x/y" label, else 100 for percentages,
-// else the shared max when it fits the group, else the group's own largest value.
-export const groupMax = (g, shared) => {
-  const den = `${g.bs ?? ""} ${g.ps ?? ""}`.match(/\/\s*(\d+(?:\.\d+)?)/);
-  if (g.max) return g.max;
-  if (den) return parseFloat(den[1]);
-  if (/%/.test(`${g.bs ?? ""}${g.ps ?? ""}`)) return 100;
-  const top = Math.max(g.plain, g.brain);
-  if (shared && top <= shared && top > shared / 3) return shared;
-  return top * 1.1;
-};
+export const counts = (items) => `<div class="counts">${items.map(([name, n, of, cls = ""]) => `<div class="${cls}"><span class="name">${name}</span>${squares(n, of)}<b>${n} of ${of}</b></div>`).join("")}</div>`;
 
-// A whole-number fraction small enough to count gets one square per unit (a tally);
-// anything else is drawn as an engraved bar.
-export const isTally = (g) => {
-  const den = `${g.bs ?? ""} ${g.ps ?? ""}`.match(/\/\s*(\d+)\b/);
-  return !!den && +den[1] <= 120 && Number.isInteger(g.plain) && Number.isInteger(g.brain);
-};
-
-export const tally = (n, total, { lostMark = true } = {}) =>
-  `<div class="tally" aria-hidden="true">${Array.from({ length: total }, (_, i) => `<i class="${i < n ? "f" : lostMark ? "x" : ""}" style="transition-delay:${Math.min(i * 12, 900)}ms"></i>`).join("")}</div>`;
-
-export const pairs = (title, sub, groups, { max, fmt = (v) => v, labels = ["Plain", "Brain"] } = {}) => {
-  const barRow = (lab, v, m, c, shown, arm) => `<div class="bar-row ${arm}"><div class="lbl">${lab}</div>
-    <div class="bar-track"><div class="bar-fill ${c}" data-w="${Math.min(100, Math.max(1.5, (v / m) * 100))}"></div></div>
-    <div class="bar-val">${shown ?? fmt(v)}</div></div>`;
-  const tallyRow = (lab, v, total, shown, arm) => `<div class="tally-row ${arm}"><div class="lbl">${lab}</div>
-    ${tally(v, total)}<div class="tally-val ${v < total ? "lost" : ""}">${shown ?? `${v}/${total}`}</div></div>`;
-  const group = (g) => {
-    const m = groupMax(g, max);
-    const inner = isTally(g)
-      ? tallyRow(labels[0], g.plain, m, g.ps, "plain") + tallyRow(labels[1], g.brain, m, g.bs, "brain")
-      : barRow(labels[0], g.plain, m, "p", g.ps, "plain") + barRow(labels[1], g.brain, m, "b", g.bs, "brain");
-    return `<div class="pair"><div class="name"><span>${g.name}</span>${g.v ? verdict(g.v) : ""}</div>${inner}
-      ${g.note ? `<div class="small">${g.note}</div>` : ""}</div>`;
-  };
-  return `<div class="chart rv">${title ? `<h4>${title}</h4>` : ""}${sub ? `<div class="sub">${sub}</div>` : ""}
-  <div class="legend"><span><i class="p"></i>${labels[0]}</span><span><i class="b"></i>${labels[1]}</span><span><i class="x"></i>lost or missing</span></div>
-  ${groups.map(group).join("")}</div>`;
-};
-
-export const table = (head, rows, { num = [] } = {}) => `
-<div class="tbl-wrap rv"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
-<tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td class="${num.includes(i) ? "num" : ""}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-
-export const note = (html, cls = "") => `<div class="note ${cls} rv">${html}</div>`;
-
-export const stat = (value, label, count) =>
-  `<div class="card stat rv"><b ${count != null ? `data-count="${count}"` : ""}>${value}</b><span>${label}</span></div>`;
-
-// A count out of a total, drawn as squares you can count.
-export const frac = (n, total, label) => `
-<div class="frac rv"><b>${n}<span style="color:var(--ghost);font-weight:200;font-size:.5em"> / ${total}</span></b>${tally(n, total, { lostMark: false })}<div class="muted">${label}</div></div>`;
-
-export const next = (prev, nxt) => `
-<div class="wrap"><div class="next">
-${prev ? `<a href="#/${prev[0]}"><small>← Previous chapter</small><b>${prev[1]}</b></a>` : ""}
-${nxt ? `<a class="r" href="#/${nxt[0]}"><small>Next chapter →</small><b>${nxt[1]}</b></a>` : ""}
-</div></div>`;
-
-// kept for pages that still call it: a fraction instead of a ring
-export const donut = (pct, label, big) => {
-  const m = String(label).match(/of the (\d+)/);
-  const total = m ? +m[1] : 100;
-  return frac(+big, total, label);
-};
+export const more = (links) => `<nav class="wrap more" aria-label="Read on">${links.map(([href, t, d]) => `<a href="#/${href}"><b>${t}</b><span>${d}</span></a>`).join("")}</nav>`;
