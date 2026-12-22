@@ -91,7 +91,7 @@ class Rehearsal(unittest.TestCase):
         refused = b("release", "--push", ok=False)
         self.assertEqual(refused.returncode, 1)
         self.assertIn("refusing", refused.stdout)
-        self.assertNotEqual(run(self.remote, "git", "rev-parse", "--verify", "-q", "main").returncode, 0)
+        self.assertEqual(run(self.remote, "git", "ls-tree", "-r", "--name-only", "main").stdout, "", "main is there from the start, and still empty")
 
         (self.proj / "greet.sh").write_text('echo "Hello $1"\n')
         self.commit("fix greeting")

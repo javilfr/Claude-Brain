@@ -303,7 +303,8 @@ class UnclosedSessionTest(unittest.TestCase):
         self.assertEqual(self.marker()["session"], "a")
         self.assertIsNone(ledger.mark_open(self.proj, "a"))  # same session booting again
         prev = ledger.mark_open(self.proj, "b")
-        self.assertEqual(prev, {"session": "a", "at": "2026-11-10T11:00:00Z"})
+        self.assertEqual((prev["session"], prev["at"]), ("a", "2026-11-10T11:00:00Z"))
+        self.assertIn("kept in git on purpose", prev["note"], "a chat that finds the file does not take it for rubbish")
         self.assertEqual(self.marker()["session"], "b")
 
     def test_capture_clears_only_its_own_marker(self):

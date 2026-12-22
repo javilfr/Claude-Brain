@@ -1,6 +1,6 @@
 # The brain for long projects on Opus 5.6
 
-22 December 2026. The owner asked for a complete audit of the brain, for the use he makes of it most (long projects) and for the new model, and for everything it showed to be repaired. This page is the record: what was found, what was changed, what the trials showed, what is still weak. Why each choice was made stands in `docs/DECISIONS.md`, D-22 to D-42. The projects are private, so they have no names here.
+22 December 2026. The owner asked for a complete audit of the brain, for the use he makes of it most (long projects) and for the new model, and for everything it showed to be repaired. This page is the record: what was found, what was changed, what the trials showed, what is still weak. Why each choice was made stands in `docs/DECISIONS.md`, D-22 to D-46. The projects are private, so they have no names here.
 
 ## 1. How it was looked at
 
@@ -84,6 +84,17 @@ Three more readers tried only what the 63 repairs had changed, and a second one 
 - **A check whose output was shortened (`npm test | tail -20`) was green whatever the tests said.** Where a result counts as proof it is red now.
 - **A key given to a plain name (`FINNHUB_API_KEY = "…"`) went out with a release.** It stops one now; names and values made to be public do not.
 - **An auxiliary chat he had stopped himself could be taken over by the main chat.** What he stops stays stopped.
+
+### And a fourth, at what the third had changed
+
+One reader played a new project from its first message to its release with nothing but the texts, one attacked the releases, one the choice of the branch; a second pair of eyes checked them. 28 findings, and again it was mostly the repairs that had broken something. All are repaired, each with a test:
+
+- **The first day of a new project.** The first thing its repository received was a side branch with a copy of his first message, which GitHub then takes for the main one; and opening an auxiliary chat from `main` put code online that nobody had checked. `main` comes first now, a chat that stands on it is told to leave it, and nothing goes online with a brief (D-44).
+- **"Continue" left the newest work aside** when a small correction in another chat was saved later, or when he had asked an old chat a question. The rule "every save counts" was one round old. The branch with the newest note leads now, and what he asked an old chat for later comes on top or is named with its command (D-45).
+- **"Go back", taken back again before the release,** put a false label on the next one, and "further back" could bring the rejected version live when something else had come in between.
+- **In the brain, "no, bring the newer one back"** ran the older command, which erased a rule he had given in between. It prints the exact way now.
+- **"Where are we?" took 23 minutes.** In the trial on real projects both versions of the brain ran the whole check of the project before they answered. The answer comes first now (D-43).
+- **A test wrote one line on the public `main`,** and a trial chat without the brain found the brain on the same machine. Neither can reach it any more (D-46).
 
 ## 7. The live trial
 

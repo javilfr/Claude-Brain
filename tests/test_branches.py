@@ -7,6 +7,7 @@ replayed below."""
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import tempfile
 import unittest
@@ -198,8 +199,8 @@ class TheRightBranch(Layout):
 
     def test_nor_does_it_because_of_the_note_that_main_carries(self):
         # Main holds the note of the chat before, whose branch is released, or one from before notes named their branch (all four projects).
-        for branch in ("claude/old", None):
-            with self.subTest(branch=branch):
+        for branch, how in (("claude/old", "pushed"), (None, "pushed"), ("claude/old", "committed"), ("claude/old", "begun")):
+            with self.subTest(branch=branch, how=how):
                 self.tearDown()
                 self.setUp()
                 old = self.clone("old", "claude/old")
@@ -212,32 +213,114 @@ class TheRightBranch(Layout):
                 self.state(lead, "the big thing", self.now(), branch="claude/lead")
                 self.push(lead)
                 self.save(lead, "s-lead")
-                self.put(fix, {"typo.js": "x\n"}, "a typo")
-                self.push(fix)
+                if how == "begun":
+                    (fix / "typo.js").write_text("x\n")
+                else:
+                    self.put(fix, {"typo.js": "x\n"}, "a typo")
+                if how == "pushed":
+                    self.push(fix)
                 self.save(fix, "s-fix")
                 new = self.clone("new", "claude/new")
                 self.assertIn("restored: claude/lead", b.restore(new)[0])
-                self.assertTrue((new / "big.js").exists())
-                self.assertIn("claude/fix", b.open_lines(new)[0])
+                self.assertEqual(((new / "big.js").exists(), (new / "typo.js").exists()), (True, False))
+                self.assertIn("claude/fix", b.open_lines(new)[0], "what it lacks is named")
+                self.sh(lead, "fetch", "-q")
+                self.assertIsNone(b.lead_line(lead), "nor is the lead told at its release that another chat leads")
+                self.assertEqual(b.restore(lead), [], "or given the typo when it starts again on a new machine")
+                self.assertIn("claude/fix", b.open_lines(lead)[0])
 
-    def test_a_question_to_the_chat_before_does_not_bring_its_branch_back(self):
+    def test_an_old_line_that_was_never_merged_does_not_hide_a_chat_cut_off_before_its_first_note(self):
+        old = self.clone("old", "claude/ancient")
+        self.put(old, {"idea.js": "x\n"}, "an idea nobody merged")
+        self.state(old, "an idea", self.now(), branch="claude/ancient")
+        self.push(old)
+        self.save(old, "s-ancient")
+        self.tick(60 * 24)
+        rel = self.clone("rel", "claude/rel")
+        self.put(rel, {"app.js": "v2\n"}, "part one")
+        self.state(rel, "part one", self.now(), branch="claude/rel")
+        self.push(rel)
+        self.sh(rel, "push", "-q", "origin", "HEAD:main")
+        cut = self.clone("cut", "claude/cut")
+        self.put(cut, {"five.js": "five hours\n"}, "five hours of work")
+        self.push(cut)
+        self.save(cut, "s-cut")
+        seed = self.base / "seed" / "app"
+        self.sh(seed, "pull", "-q", "origin", "main")
+        self.tick()
+        self.put(seed, {"data.json": "{}\n"}, "the night's data")
+        self.push(seed)
+        new = self.clone("new", "claude/new")
+        self.assertIn("restored: claude/cut", b.restore(new)[0])
+        self.assertTrue((new / "five.js").exists())
+        self.assertIn("claude/ancient", b.open_lines(new)[0])
+
+    def taken_over(self, note=True):
+        """An old main chat and the one that went on from it, with or without a note of its own yet."""
         old = self.clone("old", "claude/old")
         self.put(old, {"app.js": "v2\n"}, "part one")
         self.state(old, "part one", self.now(), branch="claude/old")
         self.push(old)
         lead = self.clone("lead", "claude/lead")
         self.assertIn("restored: claude/old", b.restore(lead)[0])
-        self.put(lead, {"big.js": "half\n"}, "the big thing")
-        self.state(lead, "the big thing", self.now(), branch="claude/lead")
+        self.put(lead, {"big.js": "half\n", "app.js": "v3\n"}, "the big thing")
+        if note:
+            self.state(lead, "the big thing", self.now(), branch="claude/lead")
         self.push(lead)
         self.save(lead, "s-lead")
         self.tick(60)
-        (old / ".brain/REQUESTS.md").write_text("# Requests\n\n## 2026-12-22 01:00 UTC\n\nWhat did you do about the menu?\n")
+        return old, lead
+
+    def test_a_question_to_the_chat_before_does_not_bring_its_branch_back(self):
+        for note in (True, False):
+            with self.subTest(note=note):
+                self.tearDown()
+                self.setUp()
+                old, _ = self.taken_over(note)
+                (old / ".brain/REQUESTS.md").write_text("# Requests\n\n## 2026-12-22 01:00 UTC\n\nWhat did you do about the menu?\n")
+                self.save(old, "s-old")
+                new = self.clone("new", "claude/new")
+                self.assertIn("restored: claude/lead", b.restore(new)[0])
+                self.assertEqual((new / "app.js").read_text(), "v3\n")
+                self.assertIn("about the menu", (new / ".brain/REQUESTS.md").read_text())
+
+    def test_a_change_the_chat_before_had_half_done_comes_on_top_of_the_newest_work(self):
+        old, lead = self.taken_over()
+        for f in ("late.js", "app.js"):  # he asked the old chat for something, and it was cut off before the commit
+            (old / f).write_text("asked for late\n")
+        self.save(old, "s-old")
+        new = self.clone("new", "claude/new")
+        said = b.restore(new)
+        self.assertIn("restored: claude/lead", said[0])
+        self.assertIn("restored unsaved changes, not committed yet: late.js", said)
+        self.assertIn("older unsaved versions of app.js were left alone", "\n".join(said))
+        self.assertEqual([(new / f).read_text() for f in ("big.js", "app.js", "late.js")], ["half\n", "v3\n", "asked for late\n"])
+        said = b.restore(lead)  # and the same when the chat that leads goes on itself
+        self.assertEqual(said[0], "restored unsaved changes, not committed yet: late.js")
+        self.assertEqual([(lead / f).read_text() for f in ("big.js", "app.js", "late.js")], ["half\n", "v3\n", "asked for late\n"])
+
+    def test_what_the_chat_before_committed_later_is_named_beside_the_newest_line(self):
+        old, lead = self.taken_over()
+        self.put(old, {"late.js": "asked for late\n"}, "a late wish")
+        self.push(old)
         self.save(old, "s-old")
         new = self.clone("new", "claude/new")
         self.assertIn("restored: claude/lead", b.restore(new)[0])
-        self.assertTrue((new / "big.js").exists())
-        self.assertIn("about the menu", (new / ".brain/REQUESTS.md").read_text())
+        self.assertEqual(((new / "big.js").exists(), (new / "late.js").exists()), (True, False))
+        self.assertIn("claude/old went on after this line had taken its work in: 1 commit(s) are missing here, the last 1 min ago (\"a late wish\")", b.open_lines(new)[0])
+        self.assertEqual(b.restore(lead), [])  # the same when the chat that leads goes on itself
+        self.assertIsNone(b.lead_line(lead))
+        self.assertIn("claude/old went on after this line had taken its work in", b.open_lines(lead)[0])
+        (old / "more.js").write_text("x\n")  # and it is cut off in the next one: still beside the newest line, and named
+        self.save(old, "s-old")
+        later = self.clone("later", "claude/later")
+        self.assertIn("restored: claude/lead", b.restore(later)[0])
+        self.assertIn("claude/old", "\n".join(b.open_lines(later)))
+        self.state(old, "goes on here", self.now(), branch="claude/old")  # with a new note it is the main chat again
+        self.push(old)
+        last = self.clone("last", "claude/last")
+        self.assertIn("restored: claude/old", b.restore(last)[0])
+        self.assertIn("not merged: claude/lead (", "\n".join(b.open_lines(last)))
 
     def test_an_auxiliary_chat_with_the_brain_is_no_main_chat(self):
         lead = self.clone("lead", "claude/lead")
@@ -390,8 +473,16 @@ class MergedByContent(Layout):
         self.put(seed, {"app.js": "v3\n"}, "the night's data")
         self.push(seed)
         new = self.clone("new", "claude/new")
-        self.assertEqual(b.restore(new), [])
+        for said in (b.restore(new), b.restore(new, take="claude/one")):
+            self.assertEqual(said, ["nothing to bring in from claude/one: its files stood here as it left them, and some were changed again since"])
         self.assertEqual((new / "app.js").read_text(), "v3\n")
+        self.assertEqual(b.open_lines(new), [])
+        self.assertIn("nothing is missing", b.table(new)[-1])
+        nxt = self.clone("nxt", "claude/nxt")  # the chat after the squash, cut off before its first note
+        self.put(nxt, {"b.js": "x\n"}, "part two")
+        self.push(nxt)
+        self.save(nxt, "s-nxt")
+        self.assertIn("restored: claude/nxt", b.restore(new)[0])
         self.put(one, {"app.js": "v2, better\n"}, "worked on after the squash")  # this one is missing, and said to be
         self.state(one, "part two", self.now(), branch="claude/one")
         self.push(one)
@@ -413,6 +504,15 @@ class UnsavedWork(Layout):
         said = "\n".join(b.restore(self.clone("two", "claude/two")))
         half = self.sh(hall, "rev-parse", "HEAD")[:12]
         self.assertIn(f"that chat was cut off in the middle of `git merge {half}`: these changes are that merge, half done", said)
+        two = self.base / "two" / "app"
+        (two / ".brain/REQUESTS.md").write_text("# Requests\n\n## 2026-12-22 01:00 UTC\n\nContinue\n")  # what he wrote to start this chat
+        away = re.search(r"Put them away with `(git stash [^`]+)`", said).group(1)
+        self.assertEqual(subprocess.run(away, shell=True, cwd=two, capture_output=True).returncode, 0)
+        self.assertEqual(((two / "app.js").read_text(), (two / "hall.js").exists()), ("v2\n", False))
+        self.assertIn("Continue", (two / ".brain/REQUESTS.md").read_text(), "his message stays where it is")
+        again = subprocess.run(["git", "merge", "--no-edit", half], cwd=two, capture_output=True, text=True)
+        self.assertIn("CONFLICT (content): Merge conflict in app.js", again.stdout)
+        self.assertIn("<<<<<<<", self.sh(two, "show", "stash@{0}:app.js"), "and what was settled is in the stash")
         (one / "app.js").write_text("both\n")
         self.sh(one, "add", "-A")
         self.sh(one, "commit", "-q", "--no-edit")

@@ -230,12 +230,17 @@ def compare(project: Path, base: str, ref: str, exact: bool = True) -> Diff:
     return Diff("work" if work(files) else "records", work(files), n, sorted(conflicts))
 
 
-def taken_in(project: Path, base: str, ref: str) -> bool:
+def lacks(project: Path, base: str, ref: str) -> bool:
+    """True when ``ref`` holds work that ``base`` never had."""
+    return compare(project, base, ref, exact=False).kind == "work" and not taken_in(project, base, ref)
+
+
+def taken_in(project: Path, base: str, ref: str, files: list[str] | None = None) -> bool:
     """True when every work file of ``ref`` stood in ``base`` exactly like that
     at some time since the two parted: it was squashed in by hand and main
     changed the same file again. A merge calls that a conflict, although
     nothing is missing."""
-    files, start = compare(project, base, ref).files, out(project, "merge-base", base, ref)
+    files, start = compare(project, base, ref).files if files is None else files, out(project, "merge-base", base, ref)
     if not files or not start:
         return False
     raw = _names(out(project, "log", "--raw", "-z", "--no-abbrev", "--no-renames", "--format=", f"{start}..{base}", "--", *files))
@@ -495,6 +500,11 @@ def _leads(project: Path, b: dict, state: dict, saved: dict[str, int], head: str
     return bool(out(project, "log", "-1", "--format=x", f"{head}..{b['sha']}" if head else b["sha"], "--", STATE, "NEEDS_YOU.md"))
 
 
+def _noted(project: Path, name: str, sha: str, state: dict) -> str:
+    """The commit in which the chat of this branch last wrote where it stands, "" when it never did."""
+    return out(project, "log", "-1", "--format=%H", sha, "--", STATE) if state["branch"] == name else ""
+
+
 def lead_line(project: Path, sid: str | None = None) -> Line | None:
     """The main chat's line of work that this checkout lacks, or None.
 
@@ -502,7 +512,15 @@ def lead_line(project: Path, sid: str | None = None) -> Line | None:
     a main chat showed itself last, by its state file or a save, or the newest
     snapshot holding work, whichever is later; with neither, the only open
     branch of a chat that has the brain, or simply the only one in a project
-    without a state file."""
+    without a state file.
+
+    The line with the newest note leads; that can be this very checkout, when
+    the chat that leads releases or starts again. A save is a sign of life
+    only from a chat that has that line's work. One beside it, cut from
+    anywhere else, does a smaller task, however late it saves. And a branch
+    that another one went on from is over until its chat writes a new note: he
+    does ask old chats for small things, and the newest work must not
+    disappear for that."""
     head = sha_of(project, "HEAD")
     branches = remote_branches(project)
     states = state_heads(project, [b["sha"] for b in branches])
@@ -511,28 +529,30 @@ def lead_line(project: Path, sid: str | None = None) -> Line | None:
     open_names, saved = not_in(project, head), _saved_on(project)
     children = registered(project, head, *[b["sha"] for b, s in zip(branches, states) if b["name"] in (s["branch"], *saved)][:5])
     tips = {b["name"]: b["sha"] for b in branches}
-    mains = [(b, s) for b, s in zip(branches, states) if s["updated"] and b["name"] in open_names - set(children)]
-    noted = [(_unix(s["updated"]), b) for b, s in mains if s["branch"] == b["name"] and _unix(s["updated"]) >= _unix(here["updated"])]
-    newest = max(noted, key=lambda x: x[0])[1] if noted else None  # the open branch with the newest note of its own
+    me, released = current_branch(project), sha_of(project, f"refs/remotes/origin/{release_branch(project)}")
+    own = bool(me and here["branch"] == me and not contains(project, released, head))  # this chat has a line of its own, not released yet
+    taken = not_in(project, released) - {me} if own else set()  # and these it may have gone on from
+    mains = [(b, s) for b, s in zip(branches, states) if s["updated"] and b["name"] in (open_names | taken) - set(children)]
+    noted = [(_unix(s["updated"]), b["sha"], b["name"]) for b, s in mains if s["branch"] == b["name"] and _unix(s["updated"]) >= _unix(here["updated"])]
+    _, newest, named = max(noted + [(_unix(here["updated"]), head, me)] * own, default=(0, "", ""))
 
-    def went_on(b: dict) -> bool:
-        """Its chat has the brain, wrote no note yet, and took the newest line over, or tried to and named it."""
-        return b["name"] in saved and (newest is None or compare(project, b["sha"], newest["sha"], exact=False).kind != "work" or
-                                       f'"{newest["name"]}"' in out(project, "show", f"{b['sha']}:{UNMERGED}"))
+    def follows(sha: str) -> bool:
+        """This commit has the work of the newest line, or its chat could not merge that and named it."""
+        return not newest or f'"{named}"' in out(project, "show", f"{sha}:{UNMERGED}") or not lacks(project, sha, newest)
 
     def life(b: dict, s: dict) -> int:
-        """When its main chat last showed itself, by a note or a save. A branch without a note of its own carries the
-        one of the branch it was cut from, or one from before notes named their branch. Its save counts only when its
-        chat went on from the newest line and was cut off before its first note. Cut from anywhere else it is a smaller
-        task beside the main chat, however late it was saved."""
-        if s["branch"] == b["name"] or went_on(b):
+        """When its main chat last showed itself. Without a note of its own a branch carries the one of the branch it
+        was cut from, or one from before notes named their branch."""
+        if s["branch"] == b["name"] or (b["name"] in saved and follows(b["sha"])):
             return max(_unix(s["updated"]), saved.get(b["name"], 0))
         return 0 if s["branch"] in tips else _unix(s["updated"])
 
     best: Line | None = None
     dated = [(b, s, when) for b, s in mains if (when := life(b, s)) and when >= _unix(here["updated"])]
-    # A line that another one went on from is over, also when he asks its old chat something and that chat saves his message.
-    dated = [x for x in dated if x[2] == _unix(x[1]["updated"]) or not any(o["sha"] != x[0]["sha"] and contains(project, o["sha"], x[0]["sha"]) for o, *_ in dated)]
+    heads = {b["sha"] for b, *_ in dated} | ({head} if own else set())
+    over = {b["name"] for b, s, when in dated if when != _unix(s["updated"]) and (upto := _noted(project, b["name"], b["sha"], s) or b["sha"])
+            and any(contains(project, o, upto) for o in heads - {b["sha"]})}
+    dated = [x for x in dated if x[0]["name"] not in over]
     if dated:
         top = max(x[2] for x in dated)
         tied = [(b, s) for b, s, when in dated if when == top]
@@ -556,6 +576,12 @@ def lead_line(project: Path, sid: str | None = None) -> Line | None:
             return w if contains(project, w.sha, best.sha) else best
         if best and contains(project, best.sha, w.sha) and not w.snapshot:
             continue
+        if w.name not in over and not follows(w.sha):
+            continue
+        if best and w.snapshot and w.when > best.when and contains(project, best.sha, w.sha):  # begun on a commit that the newest line holds
+            return Line(best.name, best.ref, best.sha, w.when, best.source, w.snapshot, w.folder)
+        if w.name in over and (best or not contains(project, head, w.sha)):
+            continue
         ahead = w.unpushed and contains(project, w.sha, head)  # this checkout plus commits that reached no branch
         # How new is this checkout? Its state file says, or the last records a chat wrote; the commit of a scheduled job says nothing.
         # Without a state file: its last commit.
@@ -568,7 +594,7 @@ def lead_line(project: Path, sid: str | None = None) -> Line | None:
         return best
 
     open_ = [b for b, s in zip(branches, states) if b["name"] in open_names - set(children) and (b["when"] >= head_time or contains(project, b["sha"], head))
-             and (not (here["updated"] or s["updated"]) or _leads(project, b, s, saved, head)) and compare(project, head, b["sha"], exact=False).kind == "work"]
+             and (not (here["updated"] or s["updated"]) or _leads(project, b, s, saved, head)) and follows(b["sha"]) and lacks(project, head, b["sha"])]
     tops = [b for b in open_ if not any(o is not b and contains(project, o["sha"], b["sha"]) and o["sha"] != b["sha"] for o in open_)]
     if len({b["sha"] for b in tops}) == 1:
         b = tops[0]
@@ -578,7 +604,8 @@ def lead_line(project: Path, sid: str | None = None) -> Line | None:
 
 def others(project: Path, base: str = "HEAD", skip: set[str] | None = None, limit: int = 40, exact: bool = False) -> tuple[list[dict], int]:
     """Branches that hold work ``base`` lacks, newest first, and how many of
-    the remote's open branches were not looked at. Conflicts only if ``exact``."""
+    the remote's open branches were not looked at. Only if ``exact``: the
+    conflicts, and without what was squashed in by hand and changed since."""
     head = sha_of(project, base)
     rows, left = [], 0
     open_ = not_in(project, head) - (skip or set())
@@ -589,7 +616,7 @@ def others(project: Path, base: str = "HEAD", skip: set[str] | None = None, limi
             left += 1
             continue
         d = compare(project, head, b["sha"], exact)
-        if d.kind == "work":
+        if d.kind == "work" and not (exact and taken_in(project, head, b["sha"], d.files)):
             rows.append({**b, "commits": d.commits, "files": d.files, "conflicts": d.conflicts})
     return rows, left
 
@@ -1108,7 +1135,7 @@ def unmerged_lines(project: Path) -> list[str]:
     for r in c.read_jsonl(Path(project) / UNMERGED) if current_branch(project) not in kids else []:  # an auxiliary chat merges nothing
         name = str(r.get("branch") or "")
         tip = sha_of(project, f"refs/remotes/origin/{name}") if name else ""
-        if tip and name not in kids and compare(project, head, tip, exact=False).kind == "work":
+        if tip and name not in kids and lacks(project, head, tip):
             lines.append(f"NOT merged yet: {name}, the main chat's earlier work ({age(when_of(project, tip))} old; {r.get('why')}). It is his and nobody else brings it in: "
                          f"`git merge origin/{name}` before you build on those files, or `BRAIN chats close {name} --why \"…\"` when it is no longer wanted")
     return lines
@@ -1149,7 +1176,7 @@ def _restore_line(project: Path, sid: str | None, take: str | None, fetched: boo
         n = out(project, "rev-list", "--count", f"HEAD..{line.sha}") if head else out(project, "rev-list", "--count", line.sha)
         ok, why = merge(project, line.ref)
         if not ok and head and taken_in(project, head, line.sha):
-            return said
+            return said + [f"nothing to bring in from {title}: its files stood here as it left them, and some were changed again since"]
         if not ok:
             there = position_of(project, line.sha)
             if line.name and head:
@@ -1168,7 +1195,7 @@ def _restore_line(project: Path, sid: str | None, take: str | None, fetched: boo
             said.append(f"restored unsaved changes, not committed yet: {_list(done)}")
         if done and info["merging"] and not contains(project, sha_of(project, "HEAD"), info["merging"]):
             said.append(f"that chat was cut off in the middle of `git merge {info['merging'][:12]}`: these changes are that merge, half done, and may hold conflict marks "
-                        "(<<<<<<<). Put them away with `git stash -u`, merge again, and take from the stash what it had settled")
+                        "(<<<<<<<). Put them away with `git stash push -u -- . ':!.brain'` (his words stay), merge again, and take from the stash what it had settled")
         if left:
             said.append(f"older unsaved versions of {_list(left)} were left alone (the files changed since): `git diff HEAD {line.snapshot[:12]} -- <file>`")
         lost = [m for m in info["left"] if not (project / m.rsplit(" (", 1)[0]).exists()]
@@ -1201,11 +1228,18 @@ def open_lines(project: Path, show: int = 4, skip: set[str] | None = None) -> li
     lines = unmerged_lines(project) + saved_lines(project, head)
     me, named = current_branch(project), {str(r.get("branch")) for r in c.read_jsonl(project / UNMERGED)}
     rows, left = others(project, skip={me, release_branch(project), *kids, *named, *(skip or set())})
-    if rows:
-        shown = "; ".join(f"{r['name']} ({age(r['when'])} ago, {len(r['files'])} files, \"{c.clip(r['subject'], 50)}\")" for r in rows[:show])
-        more = len(rows) - show + left
+    went_on = [r for r, s in zip(rows, state_heads(project, [r["sha"] for r in rows])) if (n := _noted(project, r["name"], r["sha"], s)) and contains(project, head, n)]
+    lines += [f"{r['name']} went on after this line had taken its work in: {r['commits']} commit(s) are missing here, the last {age(r['when'])} ago "
+              f"(\"{c.clip(r['subject'], 50)}\"). He asked that chat for them: merge them before you build on (`git merge origin/{r['name']}`), or say why not" for r in went_on]
+    rows, first = [r for r in rows if r not in went_on], []
+    while rows and len(first) < show:  # squashed in by hand and changed again since: not missing. Only what is shown is looked at that closely
+        r = rows.pop(0)
+        first += [] if taken_in(project, head, r["sha"]) else [r]
+    if first:
+        shown = "; ".join(f"{r['name']} ({age(r['when'])} ago, {len(r['files'])} files, \"{c.clip(r['subject'], 50)}\")" for r in first)
+        more = len(rows) + left
         lines.append(f"open branches with work this one lacks, not merged: {shown}" + (f"; +{more} more: `BRAIN branches`" if more > 0 else "")
-                     + f". They may be other chats' unfinished work: only when the request is about it `BRAIN boot --restore --take {rows[0]['name'] if len(rows) == 1 else '<branch>'}`")
+                     + f". They may be other chats' unfinished work: only when the request is about it `BRAIN boot --restore --take {first[0]['name'] if len(first) == 1 and not more else '<branch>'}`")
     return lines
 
 
