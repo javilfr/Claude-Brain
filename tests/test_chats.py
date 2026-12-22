@@ -377,6 +377,67 @@ class NothingLeftBehind(Base):
         self.assertIn("claude/forgotten (A finished thing nobody merged)", said_)
 
 
+class TheBrainsTextsInTheProject(Base):
+    """A project keeps the block, the common brief and the hook of the brain it
+    was set up with; its auxiliary chats read only those."""
+
+    def boot(self):
+        import argparse
+        from engine import detect
+        with contextlib.redirect_stdout(io.StringIO()) as out, mock.patch.object(c, "BRAIN_ROOT", self.brain_dir()):
+            detect.cmd_boot(argparse.Namespace(request="Continue", name=None, project=str(self.p), restore=True, take=None))
+        return out.getvalue()
+
+    def brain_dir(self):
+        d = self.base / "work" / "Claude-Brain"
+        if not d.exists():
+            (d / "memory").mkdir(parents=True)
+            (d / "VERSION.json").write_text((ROOT / "VERSION.json").read_text())
+            (d / "memory" / "models.json").write_text((ROOT / "memory" / "models.json").read_text())
+        return d
+
+    def age(self):
+        f = self.p / "CLAUDE.md"
+        text = f.read_text()
+        self.assertIn(contract.BEGIN, text)
+        i, j = text.index(contract.BEGIN), text.index(contract.END)
+        f.write_text("# His own notes\n\n" + text[:i] + contract.BEGIN + "\nold words\n" + text[j:] + "\nHis last line.\n")
+        sh(self.p, "git", "commit", "-qam", "old block")
+        return f
+
+    def test_a_main_chat_brings_them_up_to_date_and_keeps_his_own_lines(self):
+        f = self.age()
+        (self.p / "shared.css").write_text("half done\n")
+        self.assertIn("are now up to date: CLAUDE.md", self.boot())
+        text = f.read_text()
+        self.assertNotIn("old words", text)
+        self.assertTrue(text.startswith("# His own notes") and text.rstrip().endswith("His last line."))
+        self.assertEqual(sh(self.p, "git", "show", "--name-only", "--format=%s", "HEAD").split("\n")[-1], "CLAUDE.md")
+        self.assertIn("shared.css", sh(self.p, "git", "status", "--short"), "somebody's unfinished work is not committed with it")
+        self.assertNotIn("are now up to date", self.boot())
+
+    def test_nothing_is_touched_in_an_auxiliary_chat_on_main_or_while_somebody_edits_them(self):
+        f = self.age()
+        sh(self.p, "git", "push", "-q", "origin", "HEAD:main", "HEAD")
+        f.write_text(f.read_text() + "typing\n")
+        self.assertEqual(contract.update_texts(self.p), "")
+        sh(self.p, "git", "checkout", "-q", "--", "CLAUDE.md")
+        sh(self.p, "git", "checkout", "-q", "main")
+        sh(self.p, "git", "reset", "-q", "--hard", "claude/lead")
+        self.assertEqual(contract.update_texts(self.p), "")
+        sh(self.p, "git", "checkout", "-q", "claude/lead")
+        self.assertTrue(contract.update_texts(self.p))
+
+    def test_a_setting_that_compacts_too_early_is_named_once(self):
+        from engine import detect
+        f = self.p / ".claude" / "settings.json"
+        f.parent.mkdir(exist_ok=True)
+        for text, said_ in (('{"env": {"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "250000"}}', True), ('{"autoCompactWindow": 200000}', True),
+                            ('{"env": {"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000"}}', False), ('{"env": []}', False), ("{broken", False), ("{}", False)):
+            f.write_text(text)
+            self.assertEqual("compact too early" in detect.early_compaction(self.p), said_, text)
+
+
 class TheProjectsOwnHook(Base):
     def run_hook(self, d, **payload):
         r = subprocess.run([sys.executable, str(d / ".brain/hooks/chat.py")], input=json.dumps(payload), capture_output=True, text=True, cwd=d)

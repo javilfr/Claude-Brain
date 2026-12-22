@@ -13,6 +13,7 @@ from pathlib import Path
 
 from . import branches as br
 from . import common as c
+from . import contract
 from . import said
 from . import state as st_mod
 
@@ -135,6 +136,23 @@ def within(lines: list[tuple[int, str]], limit: int) -> list[str]:
     return [l for _, l in kept]
 
 
+LATEST_COMPACTION = 400_000   # tokens; what Claude Code uses by itself for the large models
+
+
+def early_compaction(project: Path) -> str:
+    """A project setting that makes its chats compact far too early. One
+    project had 250,000: its chats compacted every four to five minutes, read
+    the same files again each time and spent 20 to 36% of their cost on it."""
+    settings = c.read_json(Path(project) / ".claude" / "settings.json", {}) or {}
+    env = settings.get("env") if isinstance(settings.get("env"), dict) else {}
+    for key, value in (("CLAUDE_CODE_AUTO_COMPACT_WINDOW", env.get("CLAUDE_CODE_AUTO_COMPACT_WINDOW")), ("autoCompactWindow", settings.get("autoCompactWindow"))):
+        digits = str(value or "").replace(",", "").replace("_", "")
+        if digits.isdigit() and 0 < int(digits) < LATEST_COMPACTION:
+            return (f"note: {key} = {value} in this project's .claude/settings.json makes its auxiliary chats compact too early, and each time "
+                    "they read everything again (measured: 20 to 36% of their cost). Take the line out")
+    return ""
+
+
 def project_lines(proj: Path, mode: str, restoring: bool) -> list[tuple[int, str]]:
     """The managed project's position, truest first."""
     m, st = c.load_manifest(proj), st_mod.read_state(proj)
@@ -158,7 +176,7 @@ def project_lines(proj: Path, mode: str, restoring: bool) -> list[tuple[int, str
     chats = st_mod.chats_line(proj)
     if chats:
         out.append((1, chats))
-    return out
+    return out + [(2, early_compaction(proj))]
 
 
 def boot_lines(request: str | None = None, brain_root: Path | None = None, named: str | None = None, project: str | None = None,
@@ -425,12 +443,24 @@ def boot_fallbacks(request: str | None, root: Path | None = None, sid: str | Non
     return out
 
 
+def kit_lines(name: str | None, project: str | None) -> list[str]:
+    """Bring the brain's own texts in the project up to date; never raises."""
+    try:
+        d = detect(c.BRAIN_ROOT, name, project)
+        proj = Path(d["project"]) if d.get("project") and d["mode"] == "work" else None
+        line = contract.update_texts(proj) if proj and c.is_managed(proj) else ""
+    except Exception as e:
+        line = f"the brain's texts in this project were not checked ({type(e).__name__})"
+    return [line] if line else []
+
+
 def cmd_boot(args) -> int:
     proj, take = getattr(args, "project", None), getattr(args, "take", None)
     # Restore first: the messages boot saves below are a new file that would
     # block merging an earlier chat's branch that holds the same file.
     restored = restore_all(named=args.name, project=proj, take=take) if getattr(args, "restore", False) or take else None
-    fallbacks = boot_fallbacks(args.request)  # before the lines, so "he wrote" below shows what it saved
+    fallbacks = kit_lines(args.name, proj) if restored is not None else []
+    fallbacks += boot_fallbacks(args.request)  # before the lines, so "he wrote" below shows what it saved
     for l in boot_lines(args.request, named=args.name, project=proj, restored=restored):
         print(l)
     for l in fallbacks:

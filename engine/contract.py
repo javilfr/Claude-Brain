@@ -165,6 +165,27 @@ def refresh_kit(project: Path) -> list[str]:
     return changed
 
 
+def update_texts(project: Path) -> str:
+    """At the start of a main chat: ``refresh_kit``, and a commit of just
+    those files, so that the chats it opens read what this brain says. One
+    line, or "" when nothing was old or it is not this chat's to do: an
+    auxiliary chat, the release branch, an unfinished merge, or files that
+    somebody is editing."""
+    from . import branches as br, chats
+    project = Path(project)
+    me = br.current_branch(project)
+    release = c.load_manifest(project).get("release", {}).get("branch") or "main"
+    if not me or me == release or me in br.registered(project, "HEAD") or br.sha_of(project, "MERGE_HEAD"):
+        return ""
+    if {f for _, f in br.changed(project)} & set(KIT_FILES):
+        return ""
+    changed = refresh_kit(project)
+    if not changed:
+        return ""
+    problem = chats._commit(project, changed, "chore(brain): the brain's texts in this project, up to date", push=False)
+    return "the brain's texts in this project were old and are now up to date: " + ", ".join(changed) + (f" ({problem})" if problem else "")
+
+
 def ensure_kit(project: Path) -> list[str]:
     """Everything auxiliary chats need, which see only the project: the block
     in CLAUDE.md, the common brief, the merge rules and the small hook that
