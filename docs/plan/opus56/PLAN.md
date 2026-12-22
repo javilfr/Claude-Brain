@@ -72,3 +72,28 @@ The repaired version went to six new readers, again on copies: his real reposito
 - **A day after any chat its correct note was called old**, and the next chat was told not to follow it.
 - **The page said the brain costs 1.16 times as much**: true for an earlier version. The one it shows cost 1.85 times on the three long projects that both sides finished.
 - **The trial** below started every auxiliary chat without the common brief, so the new way of working would have been switched off in the trial that judges it; and an app that deletes the wrong entry would have passed.
+
+## 7. The live trial
+
+An invented long project, played by real chats: "Continue" with eight wishes, auxiliary chats started all at once, one of them cut off and its machine lost, another one's branch refused by the server, a changed wish in the middle, the main chat's machine lost too, and a new chat with nothing but "Continue." Twenty things are then checked in a fresh copy of `main`, in a real browser. How it is counted was written down before the first run: `evals/fleet/PREREG.md`.
+
+**The pilot** (the new brain, once, to test the trial itself): 19 of 20, 9 minutes, $4.44 at list price. It brought back the right branch, put the forgotten Build 3 into `main`, noticed that both auxiliary chats had left nothing and built their parts itself. The lost point was earned: both last messages ended with a question about something it had already decided. The core text and the common brief now say what to write instead: what was chosen, and that a word of his changes it.
+
+## 8. What is still weak
+
+- **It costs more than Claude Code without a brain.** On the three long projects that both finished, 1.85 times as much; that was the version before this one, on the model before this one. The core text has grown since, from 3,490 to 5,999 bytes. What saves is elsewhere, in what his real chats wasted: compacting too early (20 to 36% of a chat), and waking a large main chat once for every auxiliary chat instead of once for several (14 wakes were 46% of one chat).
+- **Auxiliary chats have only the project.** The tool that opens them attaches one repository. They follow their brief and the block in the project, not the skills, and they leave no cost record of their own.
+- **What a machine cannot see.** The check for personal things reads words and sentence forms, not meaning. The picture tool proves faults, not beauty; that stays with the main chat's look and his.
+- **Two managed projects in one chat:** the commands ask which one is meant.
+- **Deleting branches on GitHub** may be refused to a chat. Then he gets the taps.
+- **A file changed during a check and put back exactly** is not noticed; a key in a commit that another branch already carried out cannot be held back.
+
+## 9. Left out on purpose
+
+| Not done | Why |
+|---|---|
+| Claude Code's own Projects as the base | D-41. The brain behaves inside one |
+| A link that opens a chat with everything set | A link can select one repository only; he needs two |
+| `/goal` set by the brain | Only he can type it. It holds a chat to "do not stop until …"; it is in his guide |
+| A smaller context window | Measured: compacting early cost 20 to 36% of each redesign chat |
+| A brain in every auxiliary chat, as a copy inside the project | Two copies drift; the common brief is one page and is renewed by the main chat |

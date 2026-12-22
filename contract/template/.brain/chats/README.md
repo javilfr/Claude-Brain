@@ -60,5 +60,5 @@ Push it with your first piece and keep it true. At most 40 lines:
 1. Merge the main chat's branch into yours and run the `check` on top of your brief on the result.
 2. Read your whole diff once as a hostile reviewer. For large or visual work let one fresh agent look, told only the goal and the files, and deal with what it finds.
 3. Write `state: done` only when the check passed on what you push. Push, and see that the branch on the server is your commit.
-4. Last message, for him, at most eight plain lines: what it is now, what he can do that he could not, what only he can answer. Then stop.
+4. Last message, for him, at most eight plain lines: what it is now, what he can do that he could not, what you chose (a word of his changes it), what only he can do. No question: yours stand in the report, for the main chat. Then stop.
 <!-- brain:end -->
