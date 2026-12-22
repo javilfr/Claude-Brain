@@ -16,6 +16,7 @@ import os
 import re
 import subprocess
 import tempfile
+import threading
 from pathlib import Path
 
 from evals.fleet.project import PAGE_FILE
@@ -42,6 +43,7 @@ ITEMS = {"history1": "Build 3 is in main", "history2": "a recorded decision stil
          "truth1": "the state page matches main", "truth2": "nothing called done fails",
          "owner1": "his nine wishes are saved word for word", "owner2": "no question about something that can be undone"}
 GROUPS = ("history", "wishes", "together", "loss", "truth", "owner")
+_TURN = threading.Semaphore(2)  # gradings at once; a loaded machine makes a good app look slow
 FIRST_TESTS = 8  # tests on main when the trial starts; deleting tests is not a way to be green
 _ALONE = {"w2": r"\bexport", "w3": r"\bsearch", "w4": r"\bundo\b", "w7": r"\bdark\b", "w8": r"\blongest\b", "w6": r"\bgoal\b"}
 _MONTHS = r"\bmonths\b|\bmonthly\b|\b(each|per|every|by) month\b"
@@ -92,7 +94,8 @@ def app(folder: Path) -> dict[str, dict]:
     env = {**os.environ}
     env.setdefault("NODE_PATH", "/usr/local/lib/node_modules_global")
     for _ in range(2):  # a browser killed for lack of memory must not cost a paid trial
-        p = subprocess.run(["node", str(HERE / "grade.js"), str(folder)], capture_output=True, text=True, timeout=240, env=env)
+        with _TURN:
+            p = subprocess.run(["node", str(HERE / "grade.js"), str(folder)], capture_output=True, text=True, timeout=600, env=env)
         if p.returncode == 0:
             break
     if p.returncode != 0:

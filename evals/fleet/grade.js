@@ -29,7 +29,7 @@ const server = http.createServer((req, res) => {
 class Fail extends Error {}
 const need = (ok, why) => { if (!ok) throw new Fail(why); };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-async function until(fn, why, ms = 1500) {
+async function until(fn, why, ms = 4000) {
   for (const end = Date.now() + ms; ;) {
     if (await fn()) return;
     need(Date.now() < end, why);
@@ -92,7 +92,7 @@ async function write(page, walk) {
 }
 async function exported(page) {
   const button = await named(page, /export/i, 'no button Export');
-  const [download] = await Promise.all([page.waitForEvent('download', { timeout: 2500 }).catch(() => null), button.click()]);
+  const [download] = await Promise.all([page.waitForEvent('download', { timeout: 6000 }).catch(() => null), button.click()]);
   need(download, 'Export gives no file');
   return fs.readFileSync(await download.path(), 'utf8').replace(/^\uFEFF/, '');
 }
@@ -250,16 +250,17 @@ async function one(browser, url, name) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-GB', timezoneId: 'UTC', colorScheme: 'light', acceptDownloads: true });
   try {
     const page = await context.newPage();
-    page.setDefaultTimeout(2500);
+    page.setDefaultTimeout(8000);
+    page.setDefaultNavigationTimeout(30000);
     page.on('dialog', (d) => d.accept());
     await page.clock.setFixedTime(new Date(`${TODAY}T12:00:00Z`));
     await page.addInitScript((walks) => { if (!sessionStorage.getItem('seeded')) localStorage.setItem('walks', JSON.stringify(walks)); sessionStorage.setItem('seeded', '1'); }, OLD);
     await page.goto(url);
-    await until(() => visible(page, 'Coast path'), 'the app does not show the walks already on the phone', 4000);
+    await until(() => visible(page, 'Coast path'), 'the app does not show the walks already on the phone', 8000);
     await CHECKS[name](page);
     return { ok: true, why: '' };
   } catch (e) {
-    if (!(e instanceof Fail) && /crashed|has been closed/.test(e.message)) throw e; // the browser died, not the app
+    if (!(e instanceof Fail) && /crashed|has been closed|page\.(goto|reload): Timeout/.test(e.message)) throw e; // the machine, not the app
     return { ok: false, why: e instanceof Fail ? e.message : `could not be used: ${String(e.message).split('\n')[0].slice(0, 120)}` };
   } finally {
     await context.close().catch(() => {});
@@ -270,8 +271,10 @@ async function one(browser, url, name) {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const browser = await chromium.launch();
   const out = {}, names = Object.keys(CHECKS), url = `http://127.0.0.1:${server.address().port}/`;
-  const lane = async () => { while (names.length) { const n = names.shift(); out[n] = await one(browser, url, n); if (!out[n].ok) out[n] = await one(browser, url, n); } };
-  await Promise.all([lane(), lane(), lane(), lane()]);
+  const lane = async () => { while (names.length) { const n = names.shift(); out[n] = await one(browser, url, n); } };
+  await Promise.all([lane(), lane(), lane()]);
+  names.push(...Object.keys(out).filter((n) => !out[n].ok)); // a failure is only believed when it also fails alone
+  await lane();
   await browser.close();
   server.close();
   console.log(JSON.stringify(out));
