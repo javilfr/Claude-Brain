@@ -267,8 +267,8 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
 WHERE = ("he wrote \"{}\". If that asks how things stand, he gets that answer first: read these lines and the records they name, a minute or two, "
          "and then write it to him as a message with its parts: what is finished, what is not, what only he can do, what you do next. Nothing else is started before it, no install, check, build, picture or skill; "
          "a sentence in your thoughts is not it, he never sees those. Finished is only what a release, a check or his own word shows; what the records call empty, missing or unmeasured, and what nobody checked, is named as that. "
-         "What only he can do stands there as the steps themselves, not as the number of an item. \"Get everything in place\" is done by what was restored above. After the message go on with the work in the same turn if he wants that too; "
-         "if not, end your turn: a check whose result the answer lacks is started last, in the background, its end wakes you, and he gets the result then")
+         "What only he can do stands there as the steps themselves, not as the number of an item. \"Get everything in place\" is done by what was restored above. If he also wants the work to go on, the next call stands in the same reply, right behind the answer: "
+         "a reply without a call ends your turn, and what it promises stands still until he writes again. If he only asked, end there: a check whose result the answer lacks is started last, in the background, its end wakes you, and he gets the result then")
 _IT = r"(?:it|we|you|things|this|that|everything|(?:the|my|our) (?:\w+ ){0,3}?\w+)"
 _ASKS_WHERE = re.compile(  # at the start of a sentence or of a part of one: "a page that shows what is left" asks for a page
     r"(?:^|[.,:;!?¿¡\n(]\s*|\b(?:hey|hi|me|us|know|and|but|say|so|ok|okay|of|with|please|then|first|y|dime|saber|cu[eé]ntame|dame)\s+)(?:"
