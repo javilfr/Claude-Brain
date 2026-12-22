@@ -2,40 +2,86 @@
   "alarms": [],
   "bandit": {
     "c": {
-      "knowledge.research": {
+      "knowledge.design": {
         "opus/high": [
-          3.823573,
-          3.823573
-        ],
+          1.0,
+          1.0
+        ]
+      },
+      "knowledge.edit": {
         "opus/medium": [
           1.0,
+          1.0
+        ]
+      },
+      "knowledge.research": {
+        "opus/high": [
+          7.13552,
+          9.489953
+        ],
+        "opus/medium": [
+          2.9109,
+          2.9109
+        ]
+      },
+      "operations.coordination": {
+        "opus/medium": [
+          1.0,
+          1.0
+        ]
+      },
+      "personal": {
+        "fable/max": [
+          0.0,
           1.0
         ]
       },
       "software.bugfix": {
+        "opus/high": [
+          11.31927,
+          14.646243
+        ],
         "opus/medium": [
-          12.937406,
-          14.068291
+          20.081075,
+          21.133722
+        ]
+      },
+      "software.data": {
+        "opus/high": [
+          1.0,
+          1.0
         ]
       },
       "software.feature": {
         "opus/high": [
-          1.0,
-          1.0
+          15.056242,
+          23.171399
         ],
         "opus/medium": [
-          22.165876,
-          24.606935
+          26.001201,
+          28.868418
+        ]
+      },
+      "software.fix": {
+        "opus/medium": [
+          4.708866,
+          4.708866
         ]
       },
       "software.perf": {
         "opus/high": [
-          1.0,
-          1.0
+          4.826318,
+          7.208555
         ],
         "opus/medium": [
-          3.823573,
-          3.823573
+          4.0976,
+          5.5676
+        ]
+      },
+      "software.performance": {
+        "opus/high": [
+          4.708866,
+          4.708866
         ]
       },
       "software.release": {
@@ -43,71 +89,145 @@
           5.5676,
           5.5676
         ]
+      },
+      "software.test": {
+        "opus/medium": [
+          1.97,
+          1.97
+        ]
       }
     },
     "cost": {
-      "c": {},
-      "f": {},
-      "g": {}
+      "c": {
+        "personal": {
+          "fable/max": 87.546285
+        }
+      },
+      "f": {
+        "knowledge": {
+          "fable/max": 87.546285
+        }
+      },
+      "g": {
+        "fable/max": 87.546285
+      }
     },
     "f": {
+      "knowledge": {
+        "fable/max": [
+          0.0,
+          1.0
+        ]
+      },
       "software": {
         "opus/high": [
-          5.5676,
-          5.5676
+          24.226287,
+          30.75283
         ],
         "opus/medium": [
-          27.476278,
-          29.725759
+          30.459166,
+          32.546646
         ]
       }
     },
     "g": {
+      "fable/max": [
+        0.0,
+        1.0
+      ],
       "opus/high": [
-        5.5676,
-        5.5676
+        24.226287,
+        30.75283
       ],
       "opus/medium": [
-        27.476278,
-        29.725759
+        30.459166,
+        32.546646
       ]
     },
-    "ids": {},
+    "ids": {
+      "fable/max": "claude-fable-5-2"
+    },
     "raw_c": {
-      "knowledge.research": {
+      "knowledge.design": {
         "opus/high": [
-          4.0,
-          4.0
-        ],
+          1.0,
+          1.0
+        ]
+      },
+      "knowledge.edit": {
         "opus/medium": [
           1.0,
+          1.0
+        ]
+      },
+      "knowledge.research": {
+        "opus/high": [
+          8.5,
+          11.0
+        ],
+        "opus/medium": [
+          3.0,
+          3.0
+        ]
+      },
+      "operations.coordination": {
+        "opus/medium": [
+          1.0,
+          1.0
+        ]
+      },
+      "personal": {
+        "fable/max": [
+          0.0,
           1.0
         ]
       },
       "software.bugfix": {
+        "opus/high": [
+          14.0,
+          19.0
+        ],
         "opus/medium": [
-          16.5,
-          18.0
+          31.0,
+          33.0
+        ]
+      },
+      "software.data": {
+        "opus/high": [
+          1.0,
+          1.0
         ]
       },
       "software.feature": {
         "opus/high": [
-          1.0,
-          1.0
+          24.0,
+          39.0
         ],
         "opus/medium": [
-          40.0,
-          44.0
+          60.0,
+          66.0
+        ]
+      },
+      "software.fix": {
+        "opus/medium": [
+          5.0,
+          5.0
         ]
       },
       "software.perf": {
         "opus/high": [
-          1.0,
-          1.0
+          5.5,
+          8.0
         ],
         "opus/medium": [
-          4.0,
-          4.0
+          4.5,
+          6.0
+        ]
+      },
+      "software.performance": {
+        "opus/high": [
+          5.0,
+          5.0
         ]
       },
       "software.release": {
@@ -115,25 +235,43 @@
           6.0,
           6.0
         ]
+      },
+      "software.test": {
+        "opus/medium": [
+          2.0,
+          2.0
+        ]
       }
     },
     "raw_g": {
+      "fable/max": [
+        0.0,
+        1.0
+      ],
       "opus/high": [
-        6.0,
-        6.0
+        59.0,
+        84.0
       ],
       "opus/medium": [
-        67.5,
-        73.0
+        113.5,
+        123.0
       ]
     }
   },
   "baseline": {
-    "knowledge.research": 0.763804,
-    "software.bugfix": 0.878479,
-    "software.feature": 0.919268,
-    "software.perf": 0.763804,
-    "software.release": 0.787424
+    "knowledge.design": 0.64,
+    "knowledge.edit": 0.64,
+    "knowledge.research": 0.719213,
+    "operations.coordination": 0.64,
+    "personal": 0.54,
+    "software.bugfix": 0.963196,
+    "software.data": 0.64,
+    "software.feature": 0.896057,
+    "software.fix": 0.763804,
+    "software.perf": 0.620191,
+    "software.performance": 0.763804,
+    "software.release": 0.787424,
+    "software.test": 0.676
   },
   "calib": {
     "c": {},
@@ -141,11 +279,19 @@
     "g": {}
   },
   "classes": {
+    "knowledge.design": "software",
+    "knowledge.edit": "software",
     "knowledge.research": "software",
+    "operations.coordination": "software",
+    "personal": "knowledge",
     "software.bugfix": "software",
+    "software.data": "software",
     "software.feature": "software",
+    "software.fix": "software",
     "software.perf": "software",
-    "software.release": "software"
+    "software.performance": "software",
+    "software.release": "software",
+    "software.test": "software"
   },
   "corrections": 6,
   "credit": {
@@ -163,6 +309,44 @@
     ]
   },
   "drift": {
+    "knowledge.design": {
+      "cu": 0.0,
+      "ew": 0.0,
+      "k": 0,
+      "mu0": 0.0,
+      "open": false,
+      "p0": 0.0,
+      "ph": [
+        0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ref": [],
+      "ref_fail": [],
+      "sig": [],
+      "sigma0": 1.0,
+      "total": 1
+    },
+    "knowledge.edit": {
+      "cu": 0.0,
+      "ew": 0.0,
+      "k": 0,
+      "mu0": 0.0,
+      "open": false,
+      "p0": 0.0,
+      "ph": [
+        0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ref": [],
+      "ref_fail": [],
+      "sig": [],
+      "sigma0": 1.0,
+      "total": 1
+    },
     "knowledge.research": {
       "cu": 0.0,
       "ew": 0.0,
@@ -180,7 +364,49 @@
       "ref_fail": [],
       "sig": [],
       "sigma0": 1.0,
-      "total": 5
+      "total": 14
+    },
+    "operations.coordination": {
+      "cu": 0.0,
+      "ew": 0.0,
+      "k": 0,
+      "mu0": 0.0,
+      "open": false,
+      "p0": 0.0,
+      "ph": [
+        0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ref": [],
+      "ref_fail": [],
+      "sig": [],
+      "sigma0": 1.0,
+      "total": 1
+    },
+    "personal": {
+      "cu": 0.0,
+      "ew": 0.0,
+      "k": 0,
+      "mu0": 0.0,
+      "open": false,
+      "p0": 0.0,
+      "ph": [
+        0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ref": [
+        19.428207
+      ],
+      "ref_fail": [
+        0
+      ],
+      "sig": [],
+      "sigma0": 1.0,
+      "total": 1
     },
     "software.bugfix": {
       "cu": 0.0,
@@ -199,9 +425,9 @@
       "ref_fail": [],
       "sig": [],
       "sigma0": 1.0,
-      "total": 18
+      "total": 52
     },
-    "software.feature": {
+    "software.data": {
       "cu": 0.0,
       "ew": 0.0,
       "k": 0,
@@ -218,9 +444,78 @@
       "ref_fail": [],
       "sig": [],
       "sigma0": 1.0,
-      "total": 45
+      "total": 1
+    },
+    "software.feature": {
+      "cu": 0.0,
+      "ew": 0.0,
+      "k": 0,
+      "mu0": 0.0,
+      "open": false,
+      "p0": 0.0,
+      "ph": [
+        0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ref": [
+        19.039593,
+        17.647539,
+        18.296333,
+        18.833909,
+        18.402857
+      ],
+      "ref_fail": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "sig": [],
+      "sigma0": 1.0,
+      "total": 110
+    },
+    "software.fix": {
+      "cu": 0.0,
+      "ew": 0.0,
+      "k": 0,
+      "mu0": 0.0,
+      "open": false,
+      "p0": 0.0,
+      "ph": [
+        0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ref": [],
+      "ref_fail": [],
+      "sig": [],
+      "sigma0": 1.0,
+      "total": 5
     },
     "software.perf": {
+      "cu": 0.0,
+      "ew": 0.0,
+      "k": 0,
+      "mu0": 0.0,
+      "open": false,
+      "p0": 0.0,
+      "ph": [
+        0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ref": [],
+      "ref_fail": [],
+      "sig": [],
+      "sigma0": 1.0,
+      "total": 14
+    },
+    "software.performance": {
       "cu": 0.0,
       "ew": 0.0,
       "k": 0,
@@ -257,177 +552,505 @@
       "sig": [],
       "sigma0": 1.0,
       "total": 6
+    },
+    "software.test": {
+      "cu": 0.0,
+      "ew": 0.0,
+      "k": 0,
+      "mu0": 0.0,
+      "open": false,
+      "p0": 0.0,
+      "ph": [
+        0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ref": [],
+      "ref_fail": [],
+      "sig": [],
+      "sigma0": 1.0,
+      "total": 2
     }
   },
-  "gates": {},
+  "gates": {
+    "check": {
+      "fs": [
+        0,
+        0
+      ],
+      "last": [
+        "330428459f6f",
+        true
+      ]
+    },
+    "checks": {
+      "fs": [
+        0,
+        3
+      ],
+      "last": [
+        null,
+        true
+      ]
+    },
+    "web": {
+      "fs": [
+        1,
+        1
+      ],
+      "last": [
+        "330428459f6f",
+        true
+      ]
+    }
+  },
   "hr": {
+    "eval_skipped": 18,
     "g": {
       "_all": [
-        23.928801,
-        1.193863,
-        46
+        30.761156,
+        2.572143,
+        452
       ],
       "_none": [
-        22.533106,
+        30.758615,
+        2.574563,
+        403
+      ],
+      "build": [
+        2.9109,
         0.0,
-        37
+        3
+      ],
+      "data": [
+        1.0,
+        0.0,
+        1
       ],
       "discovery": [
+        7.992298,
+        0.0,
+        9
+      ],
+      "language": [
+        2.9109,
+        0.912673,
+        4
+      ],
+      "planning": [
+        6.349821,
+        0.858734,
+        8
+      ],
+      "quality-ops": [
         1.97,
         0.0,
         2
       ],
-      "language": [
-        1.0,
-        0.97,
-        2
+      "review": [
+        9.489953,
+        0.0,
+        11
       ],
-      "planning": [
-        2.853573,
-        0.97,
-        4
-      ],
-      "quality-ops": [
+      "support": [
         1.0,
         0.0,
         1
+      ],
+      "writing": [
+        6.121591,
+        2.630938,
+        10
       ]
     },
     "mratios": {
       "_all": [
-        0.0489,
-        0.1067,
-        0.1667,
-        0.2044
+        0.41,
+        0.4256,
+        0.4656,
+        0.4967,
+        0.1444,
+        0.2333,
+        0.3533,
+        0.2756,
+        0.1778,
+        0.22,
+        0.3222,
+        0.43,
+        0.5289,
+        0.5011,
+        0.4611,
+        0.4311,
+        0.5456,
+        0.1,
+        0.11,
+        0.4811,
+        0.4244,
+        0.4511,
+        0.6611,
+        0.6056,
+        0.67,
+        0.96,
+        0.6522,
+        0.5022,
+        0.235,
+        0.505
       ],
       "s:L": [
-        0.0489,
-        0.1067,
-        0.1667,
-        0.2044
+        1.34,
+        0.9733,
+        0.8356,
+        0.3733,
+        5.2622,
+        0.3644,
+        5.4756,
+        0.8422,
+        0.2,
+        6.0556,
+        0.88,
+        1.7267,
+        0.2711,
+        0.1556,
+        10.5578,
+        2.0489,
+        1.1044,
+        0.1444,
+        0.16,
+        0.1289,
+        0.1222,
+        0.1511,
+        0.1178,
+        0.1444,
+        0.2333,
+        0.3533,
+        0.2756,
+        0.1778,
+        0.22,
+        0.4244
+      ],
+      "s:M": [
+        0.385,
+        0.415,
+        0.37,
+        0.805,
+        1.53,
+        1.945,
+        3.095,
+        0.9,
+        0.55,
+        1.025,
+        0.205,
+        0.38,
+        0.53,
+        0.995,
+        0.835,
+        0.915,
+        0.71,
+        0.58,
+        0.635,
+        0.555,
+        0.19,
+        0.17,
+        0.58,
+        11.185,
+        0.17,
+        0.1,
+        0.11,
+        0.96,
+        0.235,
+        0.505
+      ],
+      "s:S": [
+        0.1625
+      ],
+      "s:XL": [
+        0.5211,
+        1.1233,
+        0.3222,
+        0.3778,
+        0.3067,
+        0.32,
+        0.6478,
+        1.2244,
+        1.3456,
+        1.4489,
+        4.5889,
+        0.8367,
+        0.41,
+        0.4256,
+        0.4656,
+        0.4967,
+        0.3222,
+        0.43,
+        0.5289,
+        0.5011,
+        0.4611,
+        0.4311,
+        0.5456,
+        0.4811,
+        0.4511,
+        0.6611,
+        0.6056,
+        0.67,
+        0.6522,
+        0.5022
       ],
       "t:_plain": [
-        0.0489,
-        0.1067,
-        0.1667,
-        0.2044
+        0.41,
+        0.4256,
+        0.4656,
+        0.4967,
+        0.1444,
+        0.2333,
+        0.3533,
+        0.2756,
+        0.1778,
+        0.22,
+        0.3222,
+        0.43,
+        0.5289,
+        0.5011,
+        0.4611,
+        0.4311,
+        0.5456,
+        0.1,
+        0.11,
+        0.4811,
+        0.4244,
+        0.4511,
+        0.6611,
+        0.6056,
+        0.67,
+        0.96,
+        0.6522,
+        0.5022,
+        0.235,
+        0.505
+      ],
+      "t:document-producer": [
+        0.0711,
+        0.05
+      ],
+      "t:fact-checker": [
+        0.385,
+        0.415,
+        0.37
       ]
     },
     "ratios": {
       "_all": [
-        0.0281,
-        0.3915,
-        0.0434,
-        0.0431,
-        0.036,
-        0.0368,
-        0.036,
-        0.0353,
-        0.071,
-        0.0394,
-        0.0362,
-        0.3308,
-        0.0398,
-        0.0287,
-        0.0408,
-        0.1156,
-        0.0293,
-        0.0426,
-        0.0441,
-        0.036,
-        0.068,
-        0.1894,
-        0.0246,
-        0.0244,
-        0.033,
-        0.4467,
-        0.1636,
-        0.2628,
-        0.4126,
-        0.5002
+        1.0347,
+        1.0412,
+        1.0516,
+        1.3063,
+        0.4833,
+        0.9797,
+        1.1984,
+        0.8536,
+        0.7922,
+        0.6781,
+        0.9804,
+        0.9179,
+        1.3299,
+        1.1864,
+        1.1522,
+        0.9599,
+        1.2878,
+        0.4083,
+        0.3069,
+        1.1025,
+        1.2908,
+        1.2659,
+        1.4637,
+        1.3088,
+        1.6187,
+        1.2085,
+        1.418,
+        1.4475,
+        0.9159,
+        0.6879
       ],
       "s:L": [
-        0.2712,
-        0.41,
-        1.1014,
-        0.3915,
-        0.4467,
-        0.1636,
-        0.2628,
-        0.4126,
-        0.5002
+        4.4241,
+        3.0291,
+        2.6854,
+        1.5116,
+        2.1915,
+        1.1946,
+        2.2355,
+        1.9458,
+        0.6103,
+        2.2499,
+        1.6703,
+        3.4115,
+        1.0997,
+        0.5184,
+        15.0418,
+        2.5702,
+        1.7103,
+        0.6153,
+        0.8595,
+        0.5608,
+        0.2444,
+        0.3349,
+        0.2368,
+        0.4833,
+        0.9797,
+        1.1984,
+        0.8536,
+        0.7922,
+        0.6781,
+        1.2908
       ],
       "s:M": [
-        0.0426,
-        0.0375,
-        0.0365,
-        0.0406,
-        0.0401,
-        0.0278,
-        0.0292,
-        0.0276,
-        0.0281,
-        0.0434,
-        0.0431,
-        0.036,
-        0.0368,
-        0.036,
-        0.0353,
-        0.071,
-        0.0394,
-        0.0362,
-        0.0398,
-        0.0287,
-        0.0408,
-        0.1156,
-        0.0293,
-        0.0426,
-        0.0441,
-        0.036,
-        0.068,
-        0.0246,
-        0.0244,
-        0.033
+        1.4806,
+        1.9032,
+        1.6737,
+        3.3941,
+        5.3015,
+        5.6635,
+        8.4081,
+        2.6389,
+        1.4004,
+        2.6263,
+        1.3208,
+        1.1307,
+        2.4575,
+        3.9905,
+        3.121,
+        3.6576,
+        3.4855,
+        2.2371,
+        3.7361,
+        2.3167,
+        1.5927,
+        0.7613,
+        0.663,
+        3.6327,
+        0.9693,
+        0.4083,
+        0.3069,
+        1.2085,
+        0.9159,
+        0.6879
       ],
       "s:S": [
-        0.1908,
-        0.3308,
-        0.1894
+        0.261,
+        0.157,
+        0.25,
+        0.1899,
+        0.2811,
+        0.1285,
+        0.1225,
+        0.1403,
+        0.2942,
+        0.0921,
+        0.1552,
+        0.1245,
+        0.1202,
+        0.1475,
+        0.1213,
+        0.247,
+        0.1062,
+        0.1157,
+        0.1431,
+        0.0974,
+        0.1293,
+        0.1178,
+        0.1208,
+        0.0989,
+        0.1128,
+        0.2147,
+        0.2415,
+        0.9678,
+        4.3383,
+        1.2213
+      ],
+      "s:XL": [
+        1.2801,
+        1.9707,
+        0.787,
+        0.5976,
+        0.6569,
+        0.7481,
+        1.3581,
+        2.9016,
+        2.0718,
+        2.809,
+        5.3625,
+        0.6152,
+        1.0347,
+        1.0412,
+        1.0516,
+        1.3063,
+        0.9804,
+        0.9179,
+        1.3299,
+        1.1864,
+        1.1522,
+        0.9599,
+        1.2878,
+        1.1025,
+        1.2659,
+        1.4637,
+        1.3088,
+        1.6187,
+        1.418,
+        1.4475
       ],
       "t:_plain": [
-        0.0426,
-        0.0375,
-        0.0365,
-        0.0406,
-        0.0401,
-        0.0278,
-        0.0292,
-        0.0276,
-        0.0281,
-        0.3915,
-        0.0434,
-        0.0431,
-        0.036,
-        0.0368,
-        0.036,
-        0.0353,
-        0.0394,
-        0.0362,
-        0.0398,
-        0.0287,
-        0.0293,
-        0.0441,
-        0.036,
-        0.0246,
-        0.0244,
-        0.033,
-        0.1636,
-        0.2628,
-        0.4126,
-        0.5002
+        1.0347,
+        1.0412,
+        1.0516,
+        1.3063,
+        0.4833,
+        0.9797,
+        1.1984,
+        0.8536,
+        0.7922,
+        0.6781,
+        0.9804,
+        0.9179,
+        1.3299,
+        1.1864,
+        1.1522,
+        0.9599,
+        1.2878,
+        0.4083,
+        0.3069,
+        1.1025,
+        1.2908,
+        1.2659,
+        1.4637,
+        1.3088,
+        1.6187,
+        1.2085,
+        1.418,
+        1.4475,
+        0.9159,
+        0.6879
+      ],
+      "t:agent-spec-writer": [
+        1.0052
       ],
       "t:back-translation-checker": [
         0.3308
+      ],
+      "t:bug-reproducer": [
+        0.1552
+      ],
+      "t:canonical-facts-keeper": [
+        0.247
+      ],
+      "t:claude-product-answerer": [
+        0.9678,
+        4.3383
+      ],
+      "t:cli-script-builder": [
+        0.2942,
+        0.1475,
+        0.2415
       ],
       "t:code-reviewer": [
         0.41
@@ -439,11 +1062,39 @@
         0.068
       ],
       "t:deep-researcher": [
-        0.4467
+        0.4467,
+        0.1135
+      ],
+      "t:document-producer": [
+        0.2379,
+        0.2479
+      ],
+      "t:es-en-translator": [
+        0.2811
+      ],
+      "t:es-original-writer": [
+        0.3831
+      ],
+      "t:eval-regression-runner": [
+        1.1052
+      ],
+      "t:exploratory-analyst": [
+        0.25
+      ],
+      "t:fact-checker": [
+        1.4806,
+        1.9032,
+        1.6737
+      ],
+      "t:requirements-extractor": [
+        0.1403,
+        0.1062
       ],
       "t:rubric-mapper": [
         1.1014,
-        0.1156
+        0.1156,
+        0.7214,
+        3.0161
       ],
       "t:source-harvester": [
         0.071
@@ -453,16 +1104,46 @@
         0.0426
       ]
     },
-    "settled": 47,
+    "settled": 411,
     "t": {
       "_plain": [
-        22.533106,
+        30.758615,
+        2.574563,
+        403
+      ],
+      "agent-spec-writer": [
+        1.0,
         0.0,
-        37
+        1
       ],
       "back-translation-checker": [
         0.0,
         1.0,
+        1
+      ],
+      "bug-reproducer": [
+        1.0,
+        0.0,
+        1
+      ],
+      "canonical-facts-keeper": [
+        1.0,
+        0.0,
+        1
+      ],
+      "claude-product-answerer": [
+        1.97,
+        0.0,
+        2
+      ],
+      "cli-script-builder": [
+        2.9109,
+        0.0,
+        3
+      ],
+      "code-reviewer": [
+        1.0,
+        0.0,
         1
       ],
       "copy-editor": [
@@ -476,14 +1157,54 @@
         1
       ],
       "deep-researcher": [
+        5.5676,
+        0.0,
+        6
+      ],
+      "document-producer": [
+        3.769634,
+        2.630938,
+        7
+      ],
+      "es-en-translator": [
         1.0,
         0.0,
         1
       ],
-      "rubric-mapper": [
-        0.97,
+      "es-original-writer": [
         1.0,
+        0.0,
+        1
+      ],
+      "eval-regression-runner": [
+        1.0,
+        0.0,
+        1
+      ],
+      "exploratory-analyst": [
+        1.0,
+        0.0,
+        1
+      ],
+      "fact-checker": [
+        8.752529,
+        0.0,
+        10
+      ],
+      "long-form-drafter": [
+        1.0,
+        0.0,
+        1
+      ],
+      "requirements-extractor": [
+        1.97,
+        0.0,
         2
+      ],
+      "rubric-mapper": [
+        2.882673,
+        0.9409,
+        4
       ],
       "source-harvester": [
         1.0,
@@ -499,70 +1220,6 @@
   },
   "last_at": "2026-12-05T19:34:40Z",
   "log": [
-    [
-      "8c2c42392b428a76",
-      "software.feature",
-      "software",
-      "opus/medium",
-      1.0,
-      1.0
-    ],
-    [
-      "177b690e2817f065",
-      "software.feature",
-      "software",
-      "opus/medium",
-      1.0,
-      1.0
-    ],
-    [
-      "020fe4b0c95caee5",
-      "software.feature",
-      "software",
-      "opus/medium",
-      1.0,
-      1.0
-    ],
-    [
-      "33d49ab9bbdccacd",
-      "software.feature",
-      "software",
-      "opus/medium",
-      1.0,
-      1.0
-    ],
-    [
-      "fc441bd89516c12c",
-      "software.feature",
-      "software",
-      "opus/medium",
-      1.0,
-      1.0
-    ],
-    [
-      "37e3ce37dd2a33cb",
-      "software.feature",
-      "software",
-      "opus/medium",
-      1.0,
-      1.0
-    ],
-    [
-      "3dc875328f8fb0db",
-      "software.feature",
-      "software",
-      "opus/medium",
-      1.0,
-      1.0
-    ],
-    [
-      "f0446d13e188f6e1",
-      "software.feature",
-      "software",
-      "opus/medium",
-      1.0,
-      1.0
-    ],
     [
       "c2333fb062434855",
       "software.bugfix",
@@ -1130,9 +1787,1041 @@
       "opus/medium",
       1.0,
       1.0
+    ],
+    [
+      "6cf5ecebe373e880",
+      "personal",
+      "knowledge",
+      "fable/max",
+      0.0,
+      1.0
+    ],
+    [
+      "3183cad887b466bf",
+      "software.feature",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "551f313118ea018a",
+      "knowledge.research",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "7210b2db8febc8f0",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "c93daa63321dc0f5",
+      "software.perf",
+      "software",
+      "opus/medium",
+      0.0,
+      1.0
+    ],
+    [
+      "9ec58b8d71b9e287",
+      "software.perf",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "14fd6a5d4a02385a",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "451490cb909be38f",
+      "software.perf",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "240663af769384f1",
+      "knowledge.research",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "566a1255f3260893",
+      "software.feature",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "b5c61170330b50db",
+      "software.perf",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "c1f1d0eba1794982",
+      "software.feature",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "50b926fb7fdd19f4",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "ce244c5b1df4b0ad",
+      "software.bugfix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "b1bd22a1d3536c18",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "c74409c603d7a9f4",
+      "software.perf",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "0fa4cc0c69a92787",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "ad065b9ad3448285",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "fda2c69e5cacb6c6",
+      "software.perf",
+      "software",
+      "opus/medium",
+      0.5,
+      1.0
+    ],
+    [
+      "4e01337445c762e3",
+      "software.bugfix",
+      "software",
+      "opus/medium",
+      0.5,
+      1.0
+    ],
+    [
+      "ff4c383fb0716bfc",
+      "knowledge.research",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "587fc1928a0a41ff",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "d7b1399dde0ad824",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "49e538e2c4d143f6",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "366541a16821d576",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "e191fd444a89f1e3",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "bf6e79ab04bb8be8",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "a59e9f31dad6e218",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "2df282ec1409ac51",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "7eef21b82478bcc2",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "339c0bb3b0120dd9",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "1e0cde795780dbf3",
+      "software.perf",
+      "software",
+      "opus/high",
+      0.0,
+      1.0
+    ],
+    [
+      "084cf8b58ceb4742",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "43d1f2575ca2b20f",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "2d06725f46735795",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "5da2603d1ff92763",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "ae1000523e0ebe2c",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "f7ef1efd612b8f0a",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.0,
+      1.0
+    ],
+    [
+      "2ff5a7b9bf6c5911",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "33e7defc9a9ca567",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "d819d8ed6f15e610",
+      "knowledge.research",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "a010468b6abf71df",
+      "knowledge.research",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "6866b2de2e47a667",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "73e9d6b2891ad0ad",
+      "knowledge.research",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "e988b9179751d2e3",
+      "software.perf",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "ecb3acfe2e8252e3",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "30570d0a0db90d65",
+      "knowledge.research",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "029ab28ae0fc90e5",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "2f4d612ea8f52957",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "9d68986c80ac482b",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.0,
+      1.0
+    ],
+    [
+      "57dd14ff600215a2",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "7a29c616b54b9b81",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "cc1f5e19551f851f",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "4f5dad906852307f",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "965f4adbad53097f",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.0,
+      1.0
+    ],
+    [
+      "dc5c9fddd1130a65",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.0,
+      1.0
+    ],
+    [
+      "f2f05008970239d6",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "6b16741efbecbfe4",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "0b90eb33688f84cb",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "f294b659ad72e669",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "f7daa58bca880df1",
+      "software.feature",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "10446a0f6720f65f",
+      "software.perf",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "9531d6f5b1429c68",
+      "software.bugfix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "c11161a7f1a0e3c7",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "c54b20824c2ae83f",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "621748387ac819e8",
+      "operations.coordination",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "f4911161e7194285",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "4649baf2589b6d35",
+      "software.bugfix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "5eabfc225babe2d0",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "1148e9aa53b17139",
+      "knowledge.research",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "d85edaef6ddebeed",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "69d037e7d178ae0a",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "905302dde3c43a27",
+      "software.feature",
+      "software",
+      "opus/medium",
+      0.5,
+      1.0
+    ],
+    [
+      "ba15fe7ca3ee7662",
+      "software.bugfix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "ce8b31e8f884841c",
+      "software.feature",
+      "software",
+      "opus/medium",
+      0.5,
+      1.0
+    ],
+    [
+      "ee5484f839cb7f18",
+      "software.test",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "0bce10ce592cd792",
+      "software.bugfix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "1470b89e590de07c",
+      "software.bugfix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "a7fcf1659a71b5f7",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "c2aadca6659a8d75",
+      "software.feature",
+      "software",
+      "opus/medium",
+      0.5,
+      1.0
+    ],
+    [
+      "ce614298908dbde3",
+      "software.test",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "56ae55b412da32b6",
+      "software.bugfix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "2b4bbfa50fa67563",
+      "software.bugfix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "5542b25230ee9667",
+      "software.bugfix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "13b8c934621f41ed",
+      "software.bugfix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "2f4f0cb3629df7c1",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "9a7f3b0a501c97cc",
+      "knowledge.research",
+      "software",
+      "opus/high",
+      0.5,
+      1.0
+    ],
+    [
+      "e124f9b257dddb42",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "2333b7fab9f9bad0",
+      "software.bugfix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "7fba1d8751e40684",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "9c003dad1a0d03de",
+      "software.bugfix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "273aaf3e708f70f3",
+      "knowledge.edit",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "5dc40904d3900efe",
+      "software.bugfix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "a7fa3184b7385aa5",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "1a42cad3860f3e76",
+      "knowledge.design",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "534a7a65cbff7a94",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "a82b235e883c311d",
+      "software.feature",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "06e57eea573d0971",
+      "software.feature",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "40fc50b3822220c5",
+      "software.feature",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "deb151eb92ad0b39",
+      "software.performance",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "b50e111b519edcc8",
+      "software.feature",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "2a38c3ecd57b3cde",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "350127658f46612d",
+      "software.data",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "96825f781090af2b",
+      "software.feature",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "c31d4fb24f1b1f80",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "3f33904c2c3e9351",
+      "software.feature",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "48c6bea8f5d70043",
+      "software.feature",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "c1522c0cade73b8b",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "c219603f986d32e8",
+      "software.feature",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "e377abbce42b40f2",
+      "software.performance",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "937472411bac4f9d",
+      "software.feature",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "9f178b18b4017d29",
+      "software.performance",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "c34f7c483965a78b",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "5fda660ae178a384",
+      "software.performance",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "ab258defcf77d74e",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "f4f9895c32f1891d",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "db434952e9d4b688",
+      "software.performance",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "fdc9fcbcde25c9c7",
+      "software.bugfix",
+      "software",
+      "opus/high",
+      1.0,
+      1.0
+    ],
+    [
+      "47b5e6b7745ba940",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "67ca9e9db83f746f",
+      "software.bugfix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "c0a76f9a6b17c94c",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "d329da5f87e57a64",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "5680cea93fce47e1",
+      "software.feature",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "ddc4c748349029a7",
+      "software.feature",
+      "software",
+      "opus/medium",
+      0.5,
+      1.0
+    ],
+    [
+      "685c4f760bc2897c",
+      "software.fix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "817d69f26b968403",
+      "software.fix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "f2d069cea9bfbd38",
+      "software.fix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "e03088fd76fc104d",
+      "software.fix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
+    ],
+    [
+      "d5200a7ad9d76da9",
+      "software.fix",
+      "software",
+      "opus/medium",
+      1.0,
+      1.0
     ]
   ],
-  "n": 1271,
+  "n": 1834,
   "owner": {
     "arm": {
       "software.bugfix|opus/medium": 2,
@@ -1149,14 +2838,164 @@
       "corrected": true,
       "followed": []
     },
+    "41245540-8a36-523f-a8f3-28c475755be3": {
+      "adv": [
+        [
+          1.0,
+          0.891146
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
     "77d2f8c2-f748-5229-9c86-283c6b88df44": {
       "adv": [],
       "corrected": true,
       "followed": []
     },
+    "837acef2-1dc7-583e-888f-4f0c9456db1d": {
+      "adv": [
+        [
+          1.0,
+          0.919268
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "c151660a-2c59-5f31-a015-fa23aea172ca": {
+      "adv": [
+        [
+          0.0,
+          0.6
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "c5c09a2d-67b3-5690-bac1-653bb9a2bd8d": {
+      "adv": [
+        [
+          1.0,
+          0.927341
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "c8754971-3205-55e4-adf0-37e4f082c0d6": {
+      "adv": [
+        [
+          0.0,
+          0.902032
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "e8da813d-8f03-537d-a22c-fab583114109": {
+      "adv": [
+        [
+          0.5,
+          0.934607
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
     "ff8de8e8-e1c4-50a3-ad64-4cbdb00549f9": {
       "adv": [],
       "corrected": true,
+      "followed": []
+    },
+    "session_0146yTQR3fS41w74iKBciXyy": {
+      "adv": [
+        [
+          0.5,
+          0.827813
+        ],
+        [
+          0.5,
+          0.795032
+        ],
+        [
+          0.5,
+          0.578662
+        ],
+        [
+          0.5,
+          0.765529
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQRDHseApdxzBjtoyeM": {
+      "adv": [
+        [
+          0.5,
+          0.640294
+        ],
+        [
+          0.5,
+          0.429369
+        ],
+        [
+          0.5,
+          0.633546
+        ],
+        [
+          1.0,
+          0.626265
+        ],
+        [
+          1.0,
+          0.492789
+        ],
+        [
+          1.0,
+          0.6
+        ],
+        [
+          1.0,
+          0.894446
+        ],
+        [
+          1.0,
+          0.905001
+        ],
+        [
+          1.0,
+          0.764202
+        ],
+        [
+          1.0,
+          0.828103
+        ],
+        [
+          1.0,
+          0.898497
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQRKD4qz7F2SvDUieqQ": {
+      "adv": [
+        [
+          1.0,
+          0.715078
+        ],
+        [
+          0.5,
+          0.680447
+        ],
+        [
+          1.0,
+          0.64
+        ]
+      ],
+      "corrected": false,
       "followed": []
     },
     "session_0146yTQRUuxzMCKZPsRJyARb": {
@@ -1196,6 +3035,28 @@
         [
           1.0,
           0.6
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQRzwVb1CRL6QQadsr2": {
+      "adv": [
+        [
+          1.0,
+          0.763804
+        ],
+        [
+          1.0,
+          0.687424
+        ],
+        [
+          1.0,
+          0.718681
+        ],
+        [
+          0.5,
+          0.840631
         ]
       ],
       "corrected": false,
@@ -1255,6 +3116,24 @@
       "corrected": false,
       "followed": []
     },
+    "session_0146yTQS6jVwJbonbkrkKDDH": {
+      "adv": [
+        [
+          0.5,
+          0.738976
+        ],
+        [
+          0.5,
+          0.557344
+        ],
+        [
+          0.0,
+          0.447903
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
     "session_0146yTQS8mnYhGK9JR2n1Eya": {
       "adv": [
         [
@@ -1268,6 +3147,26 @@
         [
           1.0,
           0.910298
+        ],
+        [
+          1.0,
+          0.830646
+        ],
+        [
+          1.0,
+          0.876541
+        ],
+        [
+          1.0,
+          0.899998
+        ],
+        [
+          0.5,
+          0.744919
+        ],
+        [
+          0.0,
+          0.720427
         ]
       ],
       "corrected": false,
@@ -1282,6 +3181,32 @@
         [
           1.0,
           0.73756
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQSGT9oUZzrirupvbFb": {
+      "adv": [
+        [
+          0.5,
+          0.696162
+        ],
+        [
+          1.0,
+          0.821244
+        ],
+        [
+          1.0,
+          0.676546
+        ],
+        [
+          1.0,
+          0.855207
+        ],
+        [
+          1.0,
+          0.882718
         ]
       ],
       "corrected": false,
@@ -1321,11 +3246,91 @@
       "corrected": false,
       "followed": []
     },
+    "session_0146yTQSPsPaf3Zo3vKKxLC2": {
+      "adv": [
+        [
+          1.0,
+          0.6
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
     "session_0146yTQSc8qLr3fdkv4sHRv9": {
       "adv": [
         [
           1.0,
           0.73756
+        ],
+        [
+          1.0,
+          0.811829
+        ],
+        [
+          0.5,
+          0.878479
+        ],
+        [
+          1.0,
+          0.787424
+        ],
+        [
+          1.0,
+          0.847581
+        ],
+        [
+          1.0,
+          0.746813
+        ],
+        [
+          1.0,
+          0.862823
+        ],
+        [
+          0.5,
+          0.772132
+        ],
+        [
+          1.0,
+          0.888887
+        ],
+        [
+          0.5,
+          0.909998
+        ],
+        [
+          0.5,
+          0.71383
+        ],
+        [
+          0.0,
+          0.642958
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQSdZtqFZbYRVN788Gc": {
+      "adv": [
+        [
+          1.0,
+          0.930746
+        ],
+        [
+          1.0,
+          0.64
+        ],
+        [
+          1.0,
+          0.943904
+        ],
+        [
+          1.0,
+          0.949514
+        ],
+        [
+          1.0,
+          0.917782
         ]
       ],
       "corrected": false,
@@ -1365,6 +3370,124 @@
       "corrected": false,
       "followed": []
     },
+    "session_0146yTQT8SEa2K7yCGS7G5QP": {
+      "adv": [
+        [
+          0.5,
+          0.563716
+        ],
+        [
+          0.5,
+          0.496804
+        ],
+        [
+          0.5,
+          0.421521
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQTC13cndEnrHsGLJn4": {
+      "adv": [
+        [
+          1.0,
+          0.787782
+        ],
+        [
+          1.0,
+          0.809004
+        ],
+        [
+          1.0,
+          0.6
+        ],
+        [
+          1.0,
+          0.6
+        ],
+        [
+          1.0,
+          0.7084
+        ],
+        [
+          1.0,
+          0.908647
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQThJuziQ4DJZma6JAz": {
+      "adv": [
+        [
+          0.5,
+          0.496449
+        ],
+        [
+          1.0,
+          0.754792
+        ],
+        [
+          1.0,
+          0.708891
+        ],
+        [
+          1.0,
+          0.6
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQTuxuiFHKWoBWkHFcR": {
+      "adv": [
+        [
+          1.0,
+          0.779313
+        ],
+        [
+          1.0,
+          0.738002
+        ],
+        [
+          1.0,
+          0.869687
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQTwSy1aqPwPRNsAB1U": {
+      "adv": [
+        [
+          1.0,
+          0.845293
+        ],
+        [
+          1.0,
+          0.923051
+        ],
+        [
+          1.0,
+          0.874687
+        ],
+        [
+          1.0,
+          0.676
+        ],
+        [
+          1.0,
+          0.954563
+        ],
+        [
+          1.0,
+          0.959106
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
     "session_0146yTQTx1wPnMmmZd5Nt94u": {
       "adv": [
         [
@@ -1386,6 +3509,20 @@
         [
           1.0,
           0.6
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQU4AmweUBe79ww4mod": {
+      "adv": [
+        [
+          1.0,
+          0.727547
+        ],
+        [
+          1.0,
+          0.914501
         ]
       ],
       "corrected": false,
@@ -1416,6 +3553,144 @@
         [
           1.0,
           0.864977
+        ],
+        [
+          0.0,
+          0.763804
+        ],
+        [
+          1.0,
+          0.806568
+        ],
+        [
+          0.5,
+          0.825911
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQUEbb7p1D6jWvu3BwR": {
+      "adv": [
+        [
+          0.5,
+          0.570796
+        ],
+        [
+          0.0,
+          0.55161
+        ],
+        [
+          0.5,
+          0.497124
+        ],
+        [
+          0.5,
+          0.497411
+        ],
+        [
+          0.5,
+          0.403113
+        ],
+        [
+          1.0,
+          0.436432
+        ],
+        [
+          1.0,
+          0.663638
+        ],
+        [
+          1.0,
+          0.662403
+        ],
+        [
+          1.0,
+          0.839119
+        ],
+        [
+          1.0,
+          0.860764
+        ],
+        [
+          1.0,
+          0.887219
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQUPqDSRp7NJvAdfq5a": {
+      "adv": [
+        [
+          0.0,
+          0.49767
+        ],
+        [
+          0.5,
+          0.412802
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQUSQkDcR2BkG4rkzjJ": {
+      "adv": [
+        [
+          0.5,
+          0.868998
+        ],
+        [
+          0.5,
+          0.832099
+        ],
+        [
+          0.5,
+          0.798889
+        ],
+        [
+          0.5,
+          0.769
+        ],
+        [
+          0.5,
+          0.7421
+        ],
+        [
+          0.5,
+          0.71789
+        ],
+        [
+          0.5,
+          0.692447
+        ],
+        [
+          0.5,
+          0.673203
+        ],
+        [
+          0.5,
+          0.655882
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQUiZ67iMB3Ap2cJbby": {
+      "adv": [
+        [
+          0.5,
+          0.74357
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQUxQXbcifSUTVK4Vcy": {
+      "adv": [
+        [
+          1.0,
+          0.6
         ]
       ],
       "corrected": false,
@@ -1442,6 +3717,98 @@
         [
           1.0,
           0.887028
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQVCEF8yQY91ZZWfENm": {
+      "adv": [
+        [
+          1.0,
+          0.54351
+        ],
+        [
+          1.0,
+          0.589159
+        ],
+        [
+          1.0,
+          0.667219
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQVDTfDZmAQE17cyV9s": {
+      "adv": [
+        [
+          1.0,
+          0.808681
+        ],
+        [
+          0.5,
+          0.79332
+        ],
+        [
+          0.5,
+          0.763988
+        ],
+        [
+          0.5,
+          0.696101
+        ],
+        [
+          0.5,
+          0.737589
+        ],
+        [
+          0.5,
+          0.676491
+        ],
+        [
+          0.5,
+          0.658842
+        ],
+        [
+          0.5,
+          0.648384
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQVDf49kmYgykFnc85t": {
+      "adv": [
+        [
+          1.0,
+          0.630243
+        ],
+        [
+          1.0,
+          0.801382
+        ],
+        [
+          1.0,
+          0.937671
+        ],
+        [
+          1.0,
+          0.73756
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_0146yTQVEf6MP1qusZiEZY7o": {
+      "adv": [
+        [
+          0.5,
+          0.700497
+        ],
+        [
+          1.0,
+          0.697274
         ]
       ],
       "corrected": false,
@@ -1534,6 +3901,68 @@
         [
           1.0,
           0.7084
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_01HyrAYV8G31utrwJkbPKx2c": {
+      "adv": [
+        [
+          1.0,
+          0.933404
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_01HyrAYVBp6pmRpcpBrmYGVg": {
+      "adv": [
+        [
+          1.0,
+          0.6
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_01HyrAYXh1KNNvCwfvAA84uM": {
+      "adv": [
+        [
+          1.0,
+          0.64
+        ],
+        [
+          1.0,
+          0.7084
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_01HyrAYYCxPiuxWvLbj95hvr": {
+      "adv": [
+        [
+          1.0,
+          0.676
+        ]
+      ],
+      "corrected": false,
+      "followed": []
+    },
+    "session_01HyrAYYMGTLAxa1ZRvkYpB2": {
+      "adv": [
+        [
+          1.0,
+          0.926004
+        ],
+        [
+          0.5,
+          0.940063
+        ],
+        [
+          1.0,
+          0.73756
         ]
       ],
       "corrected": false,
@@ -2860,7 +5289,570 @@
     "55abe6133aa21ec6",
     "6a0bc0da781af240",
     "3c5aa06b0cdfc51e",
-    "be5105701b9cbbf1"
+    "be5105701b9cbbf1",
+    "638c8bbc7804a42f",
+    "784f27dbd37e524a",
+    "ffe417124b4c46f4",
+    "0a6c882a8ab9a5f5",
+    "e668941fb9c2f89c",
+    "bf8b8bbc8678cdae",
+    "d934da3ca3ef0adc",
+    "75ba335dbd6f9db6",
+    "bc86772e781e03b0",
+    "2535478052e55293",
+    "6777df1268ba56fe",
+    "8eb56db017cb6747",
+    "9397d635976fcb97",
+    "84928bd8f345dd7a",
+    "b16082d7cd576801",
+    "a6ca7efc02ebae96",
+    "02693fb22b44c768",
+    "a282abc25aa49a26",
+    "c3c16aa79c9290a3",
+    "8a2f553b2d336593",
+    "994fca58f33f3cd6",
+    "4751fe070e1d951e",
+    "f2ea3f469219aa12",
+    "ec03b8f2735bf5eb",
+    "ea78a5add873fab1",
+    "485ab824c5a385c1",
+    "e47007821ef407e0",
+    "646e830aa434eecc",
+    "0f9611c9dc5d9457",
+    "6a5c983a35535ee2",
+    "e82faf1d45261d93",
+    "cdd767e1cfbe1ada",
+    "a063743113ce4dd7",
+    "6663324637d285d4",
+    "01e92bf8b740f941",
+    "a5a19d0aaa769117",
+    "ab788f5d5b477f53",
+    "3d996069520a8099",
+    "b084e721ff5d8cde",
+    "f65e0cd0086535a6",
+    "db0634fe772001c1",
+    "c5dd6b0718a76668",
+    "eda79c4a07d3d166",
+    "61c5c54518ce57a6",
+    "5b58d9fab519a8b6",
+    "111df37ec6cc8bd4",
+    "3c5e036188aab60f",
+    "fbd44ea3e9d68344",
+    "d9f37c148791f529",
+    "8f6a735ebee75c39",
+    "97b86169162033f2",
+    "f33c797cd6c5f5a9",
+    "dfa53c86bea3d9d1",
+    "aaaa2fb9a3706fc6",
+    "f7991f7824e0d418",
+    "f4977ef797f0182d",
+    "4404504ccd89f11c",
+    "11f79dd78186d983",
+    "360573a5703591e4",
+    "91ca6765f025c9be",
+    "eb4dabcb5595b699",
+    "80e166fe3cb2e0db",
+    "cdd5a0d8f452c8df",
+    "e86b412e616bc13b",
+    "9eb9b8fde7088bcd",
+    "c45e7b57b8a4c2e7",
+    "d467796a9b3361f7",
+    "2c9b9e9cfe2ecf8a",
+    "51bc9ad54481ec8f",
+    "78496cafbf8112fc",
+    "d9f47086db91cc68",
+    "8b17ce9741f91edd",
+    "c2aa3a14e1a4eb34",
+    "c8e6e8594c515b63",
+    "d135afd7bb3687b4",
+    "f80d9befe5525333",
+    "fe48ad94a54f04a9",
+    "089802a06ebfd065",
+    "3f571d47c69a6c71",
+    "3b4cda5627d687d7",
+    "40adaf9d280b5959",
+    "9447f2d052550633",
+    "ad0eefdf5de163c9",
+    "9d207b3e3d401d2b",
+    "c1e8efed9d304bbf",
+    "066aca746a0f2462",
+    "5253b86c9cae70ce",
+    "c1d62fe6ab4fcff7",
+    "e9832550b6c52529",
+    "ce310603b95f1d33",
+    "56d3fd1473a1cd88",
+    "18c34c543a15e017",
+    "4e8d42d0ae47b95a",
+    "e5f668f601aeaf7b",
+    "a63ed64b0d92072c",
+    "b0e66994573e4a9e",
+    "ffde0021190bd0ac",
+    "9b1f4ac97a993c94",
+    "5ad6dc17d3cce7bb",
+    "aa702e7b88b9fc09",
+    "59eee458e585cb92",
+    "56941b9f95ee5f64",
+    "e0661a9b20be11a7",
+    "55dcd2ce96b61005",
+    "1e89bc31c78931bc",
+    "212b4f57cc0e1534",
+    "111a30f0c5692e42",
+    "b632692fcc15ae86",
+    "f11f182026157c6a",
+    "5a9e756addff567c",
+    "714c4aee2b41cf43",
+    "ed063ac88c649815",
+    "c58222f00e547f01",
+    "c98637366f54b09f",
+    "71a6bc67319039ed",
+    "7a0c588cf982f818",
+    "21fad07bd360029c",
+    "f3a2c37dc5dfac6d",
+    "a3de54b89007a64c",
+    "da133972359ddeca",
+    "e829c91b3978f308",
+    "c1b9e8b18802274c",
+    "fbaf678386db4ce8",
+    "6c33749c0ecb0654",
+    "9fcc14c3980e2fc1",
+    "cf82f2c6b88ca25d",
+    "98de554ed49bd862",
+    "42d4439b47047a56",
+    "ef688187b4596ba4",
+    "24b49948787e6684",
+    "4bb41426fcecc2ca",
+    "4e7e0b36f8c6cdc1",
+    "591d10decacb6853",
+    "66cdaaf635a78dd3",
+    "69d77cc5a4f3a495",
+    "70ee90c2c22ae335",
+    "b88217048db5c072",
+    "6ce3c02ce3d462a6",
+    "79e956d794507d11",
+    "c4487225560d56b5",
+    "256f9cf8657f6d6a",
+    "2ffd2987e68a57d1",
+    "344ef80b3329b025",
+    "3ba5133a73f9335f",
+    "632b856a5f4ee8c2",
+    "b5ac92c9610272e2",
+    "23f477bf018d83cf",
+    "4ae7a307822f8daa",
+    "69c3582917b94c94",
+    "9f1966e8e1285364",
+    "aafb57e6b4390468",
+    "faec013a944020c6",
+    "0a7cddbb0fb661ca",
+    "11eb301009b0c902",
+    "27f2b4c734449de0",
+    "6c11f2288f695db1",
+    "7887bc6560fa0707",
+    "33c0606f98d687ec",
+    "894962f688521907",
+    "007c844ce1960570",
+    "39ee0570dfb50218",
+    "61eeefcd1da9d76b",
+    "c22816050d8936d2",
+    "ebf767a34e975b92",
+    "eb6f35621b01a241",
+    "ee8e812f82bdb5be",
+    "3d1346adb7974498",
+    "b47781147b285e55",
+    "b7eb4b14a7504c6e",
+    "1bddd4e2755605cd",
+    "8bc0573ab1bf98b4",
+    "cfc785b4ab5677aa",
+    "d7ad5d1bc4b94ac5",
+    "1cc6d805fb2522f7",
+    "3f798f4e6d5398fe",
+    "650e8dda3a873a67",
+    "324f63d70e6ba2f5",
+    "48421732b39d2150",
+    "5a6b8c5238dddd13",
+    "7db0a2e5ade56795",
+    "a2d9b65601135fc4",
+    "cca763bd87ab6a39",
+    "f58df6556ccbe1f3",
+    "0db9e7de29028162",
+    "23c5416969d9db29",
+    "4d1b98b3a95b530f",
+    "7a99ddaaf986d530",
+    "84e5a6fed5e1f6aa",
+    "8e7d4bb3a32adaf5",
+    "97d141326bcca6b4",
+    "98792ba8395e8dc8",
+    "a4ee8d921f692f33",
+    "b7598e27cdd2bea3",
+    "cd6286519429a537",
+    "fd7572fe7d3f85b9",
+    "0add7b5b2439f9c0",
+    "d115db4f1de2320c",
+    "560ba3829d71c31f",
+    "063896e27a9d293c",
+    "770e3d9ac4fb1bb0",
+    "cec9d8f024572556",
+    "ce54e6af90a1bb20",
+    "100e7130c443eb9d",
+    "92c13c45118e109f",
+    "80f20750f51a001e",
+    "5531b245df54c0c2",
+    "5bc9dbd92099467c",
+    "9d881b7b2fc06f04",
+    "6b2818f0e74fe7c1",
+    "2c09c9a1c8f7a2f9",
+    "548c4c231fb0c47c",
+    "c4137566d11adbc7",
+    "037f093cbe30c987",
+    "0574e276c67482bd",
+    "28899fe5006fec8c",
+    "fac660bbd3ea209b",
+    "43b22649aaaf0157",
+    "5ea4006697e9b77e",
+    "0758a9cc1562206d",
+    "284f93cceb54ac00",
+    "4e372e6eafc96b57",
+    "a9746c771d29d0e8",
+    "5f0e8be2ba2bd52b",
+    "8c02086d43b9f842",
+    "b384bfc0e871c3cd",
+    "d439165d1daecaac",
+    "f46641620e14c3f2",
+    "0a94c7db915d8944",
+    "080a80a3d0dfd653",
+    "a19ffcb2e4518f77",
+    "596b769b77cfb86e",
+    "4f6998e5e024c93c",
+    "96653ac396e2d585",
+    "4d29506437fa689c",
+    "a8ee9a37f5403ce0",
+    "600f140fcb704cfe",
+    "75d237d6ef081bb2",
+    "1151ae9db328b4b8",
+    "d4c906806d96f460",
+    "ccab0c86f97cd644",
+    "dd7950607feb4d2e",
+    "e2678cd068ff97cc",
+    "809d68e8d5940469",
+    "d5153b10aac2b84f",
+    "97460de3c2792167",
+    "fa0c65da2f70a89c",
+    "05b368b99e100f72",
+    "801be3dd79bf8799",
+    "cc9635edac28698f",
+    "db16f4a05e5656c6",
+    "b7d0662ea22ec7a4",
+    "de7ad983b89a753b",
+    "e76e9a0241957c56",
+    "0bdc626d4542a23c",
+    "2b4868d7142ed95c",
+    "978ac450efb1f8dc",
+    "ade1fbb759853d76",
+    "e88fae0ea674d362",
+    "611287b10269acd7",
+    "3051a8d97a5014f6",
+    "5b365d67eeff01de",
+    "891abc5d86b73f5e",
+    "1ba989ce2b80b14a",
+    "4125092ce2d1c5ff",
+    "6dabd1dac2782315",
+    "71979a9fcd22b82c",
+    "700b6a84ce2e9133",
+    "7d41d090e969f73b",
+    "6cf5ecebe373e880",
+    "4b6827b8cbed41db",
+    "7d8f15976648738b",
+    "a628cb0a5008fd9a",
+    "cd172e60ef580950",
+    "9d942633a7062bbb",
+    "2c05da614934c735",
+    "efc1b3d719dd83c4",
+    "6f6b56627257c37a",
+    "8a611974f2d8b268",
+    "ae1ea0561b043a76",
+    "fc63aec4e9b9b33a",
+    "ccb6b44784e2a4cc",
+    "5b4358c818d4c680",
+    "091d10caad966802",
+    "6601565f1c1f5f70",
+    "52c5086c43079eae",
+    "337c14ee76b80737",
+    "4590a1664307c6ef",
+    "f98f63a603648e0e",
+    "562915a0e5915bee",
+    "b50e620510a4aab5",
+    "182ad6d3ce8a0a9c",
+    "b403f27b9925ec18",
+    "d678116caa800012",
+    "073799405137a58c",
+    "2e64ed3217e19172",
+    "e555b9bf9fc6b8b4",
+    "5b937c2e5afa16fd",
+    "70ccf27b80368b39",
+    "0f4e479ed3626b30",
+    "42e30222b3499bfa",
+    "3f98b4bfe9de4822",
+    "0547cc42c533d5bd",
+    "44cb7946a0cc03d7",
+    "a2df2d4369f32f31",
+    "2dc6d52f94f3156e",
+    "6411caaab04d7f5f",
+    "3e71acbaab3fde34",
+    "4d597938d0cb1b6b",
+    "16a8e4149d7970b2",
+    "7bec51ce2093d18e",
+    "a851664566b5c68d",
+    "6fbbe8817ec36d27",
+    "167d6923255177d8",
+    "292e0d038c88eeef",
+    "47dfc47b995c2248",
+    "63b6b502bfff4235",
+    "a2c270458fa2993e",
+    "6ecfe6a987ddb0f2",
+    "2e7d8e685aa3dd08",
+    "a9d5dee7d9974dba",
+    "0242caec3c660ed9",
+    "d0ad0bf34fc0448e",
+    "9fe50f9b0bafc29f",
+    "d277300970ffb053",
+    "602b8d42bc5cbb8f",
+    "dccec9da9a193b65",
+    "afee856a74d4c5ee",
+    "ad3baf4e8f9cf755",
+    "c70bd8d43e9cc669",
+    "006c927ff89caa38",
+    "043505403b6935db",
+    "3c6dae8098fbcdd9",
+    "653df249ea5dba78",
+    "944bfd076308fb16",
+    "784079d438cb543b",
+    "ca728269d4d0db42",
+    "949942ad083e11bd",
+    "bf8f42a0101c9f8f",
+    "8e6c453f5a48b054",
+    "53cf1bf5fc713210",
+    "574d6adce484f709",
+    "db8ef30229724e1b",
+    "7b7638c19e43d026",
+    "65a373409bdb0daa",
+    "a10abe01e5cb6fb6",
+    "5e5e093ba92d99ac",
+    "b67c53d958259c69",
+    "f6980196705e04a5",
+    "7a0f1d27e989d017",
+    "95862e41ac5d67d4",
+    "8ea3ca9ec61b35b0",
+    "bba2eb4b3c181f91",
+    "8bc4034eba8320fb",
+    "84c35994e7d71bae",
+    "1d06177cffcfbeec",
+    "2daa0ad37b840df9",
+    "854bcc484003f85a",
+    "f20c37d40cd1bd27",
+    "a78fdab653fe8a93",
+    "52d634f6fd25a1e2",
+    "d087815dd04dcd8b",
+    "2200bf27d5b3f1d5",
+    "68a68077baf90321",
+    "ec78f75164cb0c95",
+    "a34cc4716fbcb130",
+    "cee539f8b96e0d98",
+    "68366bc716a9bd8a",
+    "f77e463156dacb6b",
+    "b3e75896c983026a",
+    "510451a6d043420b",
+    "13f5c5a451e0c806",
+    "12ed1ddc274bd7fe",
+    "8b23a03308b66ebb",
+    "cf4574c91fd32617",
+    "97c72fad34b5fb67",
+    "10c801c36710c1e0",
+    "2e9549920c73851f",
+    "63a4085f51bdc736",
+    "9d9c174dea77f8fc",
+    "6586017e44d85fd5",
+    "eec966ada5b31cc0",
+    "8b636065277bd115",
+    "5a992fec037587db",
+    "dd0426f52ad25ab5",
+    "bbc0a566fdc0b5de",
+    "4a212712243972db",
+    "34d5486d2577f7ab",
+    "676729abaf4cac3c",
+    "fee0628233546f6a",
+    "1590e40de8b2bef3",
+    "be1d3a92ff0193ec",
+    "6a5a84c5b5b000f2",
+    "9f8bf18b1ab70efa",
+    "bda1ac1bcc891821",
+    "a8bcde75be4fd509",
+    "3183cad887b466bf",
+    "551f313118ea018a",
+    "7210b2db8febc8f0",
+    "c93daa63321dc0f5",
+    "9ec58b8d71b9e287",
+    "14fd6a5d4a02385a",
+    "451490cb909be38f",
+    "240663af769384f1",
+    "566a1255f3260893",
+    "b5c61170330b50db",
+    "c1f1d0eba1794982",
+    "50b926fb7fdd19f4",
+    "ce244c5b1df4b0ad",
+    "b1bd22a1d3536c18",
+    "c74409c603d7a9f4",
+    "0fa4cc0c69a92787",
+    "ad065b9ad3448285",
+    "fda2c69e5cacb6c6",
+    "4e01337445c762e3",
+    "ff4c383fb0716bfc",
+    "587fc1928a0a41ff",
+    "d7b1399dde0ad824",
+    "49e538e2c4d143f6",
+    "366541a16821d576",
+    "e191fd444a89f1e3",
+    "bf6e79ab04bb8be8",
+    "a59e9f31dad6e218",
+    "2df282ec1409ac51",
+    "7eef21b82478bcc2",
+    "339c0bb3b0120dd9",
+    "1e0cde795780dbf3",
+    "084cf8b58ceb4742",
+    "43d1f2575ca2b20f",
+    "2d06725f46735795",
+    "5da2603d1ff92763",
+    "ae1000523e0ebe2c",
+    "f7ef1efd612b8f0a",
+    "2ff5a7b9bf6c5911",
+    "33e7defc9a9ca567",
+    "d819d8ed6f15e610",
+    "a010468b6abf71df",
+    "6866b2de2e47a667",
+    "73e9d6b2891ad0ad",
+    "e988b9179751d2e3",
+    "ecb3acfe2e8252e3",
+    "30570d0a0db90d65",
+    "029ab28ae0fc90e5",
+    "2f4d612ea8f52957",
+    "9d68986c80ac482b",
+    "57dd14ff600215a2",
+    "7a29c616b54b9b81",
+    "cc1f5e19551f851f",
+    "4f5dad906852307f",
+    "965f4adbad53097f",
+    "dc5c9fddd1130a65",
+    "f2f05008970239d6",
+    "6b16741efbecbfe4",
+    "0b90eb33688f84cb",
+    "f294b659ad72e669",
+    "f7daa58bca880df1",
+    "10446a0f6720f65f",
+    "9531d6f5b1429c68",
+    "c11161a7f1a0e3c7",
+    "c54b20824c2ae83f",
+    "621748387ac819e8",
+    "f4911161e7194285",
+    "4649baf2589b6d35",
+    "5eabfc225babe2d0",
+    "1148e9aa53b17139",
+    "1a0be67f1e3cab15",
+    "d85edaef6ddebeed",
+    "69d037e7d178ae0a",
+    "905302dde3c43a27",
+    "ba15fe7ca3ee7662",
+    "ce8b31e8f884841c",
+    "ee5484f839cb7f18",
+    "0bce10ce592cd792",
+    "1470b89e590de07c",
+    "a7fcf1659a71b5f7",
+    "c2aadca6659a8d75",
+    "ce614298908dbde3",
+    "56ae55b412da32b6",
+    "2b4bbfa50fa67563",
+    "5542b25230ee9667",
+    "13b8c934621f41ed",
+    "2f4f0cb3629df7c1",
+    "9a7f3b0a501c97cc",
+    "b06a2cd7529cbabb",
+    "6eac540dd5b8a93c",
+    "e124f9b257dddb42",
+    "2333b7fab9f9bad0",
+    "7fba1d8751e40684",
+    "9c003dad1a0d03de",
+    "273aaf3e708f70f3",
+    "5dc40904d3900efe",
+    "a7fa3184b7385aa5",
+    "1a42cad3860f3e76",
+    "534a7a65cbff7a94",
+    "a82b235e883c311d",
+    "06e57eea573d0971",
+    "40fc50b3822220c5",
+    "deb151eb92ad0b39",
+    "91a360ba58d83d6c",
+    "b50e111b519edcc8",
+    "2a38c3ecd57b3cde",
+    "350127658f46612d",
+    "96825f781090af2b",
+    "c31d4fb24f1b1f80",
+    "3f33904c2c3e9351",
+    "48c6bea8f5d70043",
+    "c1522c0cade73b8b",
+    "c219603f986d32e8",
+    "e377abbce42b40f2",
+    "937472411bac4f9d",
+    "9f178b18b4017d29",
+    "c34f7c483965a78b",
+    "5fda660ae178a384",
+    "ab258defcf77d74e",
+    "f4f9895c32f1891d",
+    "db434952e9d4b688",
+    "fdc9fcbcde25c9c7",
+    "47b5e6b7745ba940",
+    "67ca9e9db83f746f",
+    "c0a76f9a6b17c94c",
+    "d329da5f87e57a64",
+    "015efcd462a00ecd",
+    "5b99fab997a93e5b",
+    "d580926d6d0e5afd",
+    "d3cb0c39c62cb265",
+    "918bf1fa35e5fb71",
+    "5ef00d98cff29474",
+    "c0fc95eced7b3bf7",
+    "db5f83c28f16e74f",
+    "780b9a6d8991bcf4",
+    "3f67c3664673588f",
+    "1d5dec4620b6761b",
+    "5ab39feafe76a0f2",
+    "5680cea93fce47e1",
+    "ddc4c748349029a7",
+    "01b904e18a019772",
+    "99e7e110b4f149be",
+    "a198f330149ed293",
+    "be85a633862ae37b",
+    "815456e41fb49edc",
+    "b2cd002f3d79f3f5",
+    "7c73d128e29054a8",
+    "801562f84ce9c257",
+    "01e385708ccacbf0",
+    "6fe57216fb675219",
+    "38fdbef791e74deb",
+    "253ed39c117d7285",
+    "2b4c5aabb611ec7b",
+    "6e3cc5c9da1d35ea",
+    "3515aed80ccfc262",
+    "685c4f760bc2897c",
+    "d8a15eef073c4ffd",
+    "af93dc7d8cd6353f",
+    "38371b4fa305feea",
+    "2d8068040fe3ef0d",
+    "f57a714c2884ad15",
+    "817d69f26b968403",
+    "f2d069cea9bfbd38",
+    "c2ec7f6044cf7534",
+    "901f6a2bed0eec1d",
+    "aaf16fccba0de3b9",
+    "e03088fd76fc104d",
+    "d5200a7ad9d76da9",
+    "795d82b73e0d1272"
   ],
   "sizing": {
     "counts": {},
@@ -7096,7 +10088,91 @@
       0.0
     ],
     [
+      0,
+      0,
+      0.0,
+      0.0
+    ],
+    [
       1,
+      0,
+      0.0,
+      0.0
+    ],
+    [
+      1,
+      0,
+      0.0,
+      0.0
+    ],
+    [
+      1,
+      0,
+      0.0,
+      0.0
+    ],
+    [
+      1,
+      0,
+      0.0,
+      0.0
+    ],
+    [
+      1,
+      0,
+      0.0,
+      0.0
+    ],
+    [
+      1,
+      0,
+      0.0,
+      0.0
+    ],
+    [
+      1,
+      0,
+      0.0,
+      0.0
+    ],
+    [
+      1,
+      0,
+      0.0,
+      0.0
+    ],
+    [
+      1,
+      0,
+      0.0,
+      0.0
+    ],
+    [
+      1,
+      0,
+      0.0,
+      0.0
+    ],
+    [
+      1,
+      0,
+      0.0,
+      0.0
+    ],
+    [
+      1,
+      0,
+      0.0,
+      0.0
+    ],
+    [
+      1,
+      0,
+      0.0,
+      0.0
+    ],
+    [
+      0,
       0,
       0.0,
       0.0
@@ -7210,151 +10286,67 @@
       0.0
     ],
     [
-      1,
+      0,
       0,
       0.0,
       0.0
     ],
     [
-      1,
+      0,
       0,
       0.0,
       0.0
     ],
     [
-      1,
+      0,
       0,
       0.0,
       0.0
     ],
     [
-      1,
+      0,
       0,
       0.0,
       0.0
     ],
     [
-      1,
+      0,
       0,
       0.0,
       0.0
     ],
     [
-      1,
+      0,
       0,
       0.0,
       0.0
     ],
     [
-      1,
+      0,
       0,
       0.0,
       0.0
     ],
     [
-      1,
+      0,
       0,
       0.0,
       0.0
     ],
     [
-      1,
+      0,
       0,
       0.0,
       0.0
     ],
     [
-      1,
+      0,
       0,
       0.0,
       0.0
     ],
     [
-      1,
       0,
-      0.0,
-      0.0
-    ],
-    [
-      1,
-      0,
-      0.0,
-      0.0
-    ],
-    [
-      1,
-      0,
-      0.0,
-      0.0
-    ],
-    [
-      1,
-      0,
-      0.0,
-      0.0
-    ],
-    [
-      1,
-      0,
-      0.0,
-      0.0
-    ],
-    [
-      1,
-      0,
-      0.0,
-      0.0
-    ],
-    [
-      1,
-      0,
-      0.0,
-      0.0
-    ],
-    [
-      1,
-      0,
-      0.0,
-      0.0
-    ],
-    [
-      1,
-      0,
-      0.0,
-      0.0
-    ],
-    [
-      1,
-      0,
-      0.0,
-      0.0
-    ],
-    [
-      1,
-      0,
-      0.0,
-      0.0
-    ],
-    [
-      1,
-      0,
-      0.0,
-      0.0
-    ],
-    [
-      1,
-      0,
-      0.0,
-      0.0
-    ],
-    [
-      1,
-      0,
-      0.0,
-      0.0
-    ],
-    [
-      1,
       0,
       0.0,
       0.0
