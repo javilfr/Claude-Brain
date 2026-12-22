@@ -348,6 +348,22 @@ class NothingLeftBehind(Base):
         self.assertIn("claude/forgotten", sh(self.origin, "git", "branch"))
 
 
+    def test_a_new_chat_gets_the_lessons_other_chats_wrote_on_their_branches(self):
+        d = self.base / "older"
+        sh(self.base, "git", "clone", "-q", str(self.origin), str(d))
+        sh(d, "git", "checkout", "-q", "-b", "claude/older")
+        rows = [{"lesson": "When the menu folder changes, rebuild the icons, because the build does not", "paths": ["menu/"]},
+                {"text": "The weather service needs a pause of one second between calls"}]
+        self.push(d, {".brain/memory/lessons.jsonl": "".join(json.dumps(r) + "\n" for r in rows)}, "Lessons")
+        br.fetch(self.p)
+        self.brain("new", "menu", "--paths", "menu/", "--check", "true", text=BODY)
+        code, out = self.brain("open", "menu")
+        self.assertIn("menu: 1 lesson(s) of this project added to the brief", out)
+        brief = sh(self.p, "git", "show", "origin/claude/lead:.brain/chats/menu.md")
+        self.assertIn("## Learned earlier\n\n- When the menu folder changes, rebuild the icons", brief)
+        self.assertNotIn("weather", brief)
+        self.assertIn("weather", sh(self.p, "git", "show", "origin/claude/lead:.brain/memory/lessons.jsonl"), "every lesson is kept")
+
     def test_the_handover_names_what_the_next_main_chat_takes_over(self):
         from engine import state
         self.opened()

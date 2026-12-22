@@ -109,8 +109,6 @@ class Rehearsal(unittest.TestCase):
         recalled = b("recall", "check expected output", "--json").stdout
         self.assertLessEqual(len(json.loads(recalled)), 3, "recall shows three items at most by default")
         self.assertTrue((self.proj / ".brain" / "log" / "recall.jsonl").is_file(), "recall writes its injection log")
-        refused = b("close", "--used", "lsn-x:maybe", ok=False)
-        self.assertEqual(refused.returncode, 2)
         closed = b("close", "--outcome", "ok", "--class", "software.feature", "--tier", "2", "--risk", "standard",
                    "--est-tokens", "50000")
         self.assertIn("$", closed.stdout)
@@ -125,14 +123,7 @@ class Rehearsal(unittest.TestCase):
         status = (self.proj / "STATUS.md").read_text()
         self.assertIn("Last session", status)
 
-        import re as _re
-        def candidates():
-            return int(_re.search(r"items: (\d+) candidate", b("learn", "status").stdout).group(1))
-        before = candidates()  # the copied brain may already hold candidates of its own
-        refused = b("learn", "consolidate", ok=False)  # single writer: a project session does not consolidate
-        self.assertEqual(refused.returncode, 1)
-        self.assertIn("a project is attached", refused.stdout)
-        b("learn", "consolidate", "--force")  # the rehearsal plays both roles in one checkout
+        b("learn", "consolidate")  # a chat with a project attached does it too
         items = (self.brain / "memory" / "items.jsonl").read_text()
         self.assertIn("exact expected output string", items)
         self.assertFalse((self.brain / "stats" / "routing.json").exists())
@@ -144,8 +135,8 @@ class Rehearsal(unittest.TestCase):
                          (True, False, True, 50000))
         self.assertTrue(list((self.brain / "stats" / "ledger").glob("*.jsonl")))
         self.assertTrue((self.brain / "learning" / "manifest.jsonl").read_text().strip())
-        self.assertEqual(candidates(), before + 1, "the session's lesson became exactly one new candidate")
-        second = b("learn", "consolidate", "--force").stdout
+        self.assertEqual(items.count("exact expected output string"), 1, "the session's lesson became one item")
+        b("learn", "consolidate")
         self.assertEqual((self.brain / "memory" / "items.jsonl").read_text(), items, "consolidating twice must change nothing")
         b("learn", "digest")
         b("handover", ok=False)  # the copied brain is not a git repository; the note must still be written

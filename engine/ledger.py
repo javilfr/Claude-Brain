@@ -283,7 +283,6 @@ def format_summary(sid: str, s: dict) -> list[str]:
 # ---------------------------------------------------------------- close
 OPEN_MARKER = "open-session.json"
 RISKS = ("trivial", "standard", "high", "one-way-door")   # contract/v1.schema.json
-USED_RE = re.compile(r"^(?P<item>[a-z]{2,8}-[a-z0-9][a-z0-9-]{1,60}):(?P<followed>[01])$")
 # What close may declare about an outcome; a later capture of the same
 # session (the Stop hook, a second close) keeps these unless given again.
 DECLARED = ("risk", "est_tokens", "est_minutes", "explored", "propensity", "words", "rule_tier")
@@ -321,17 +320,6 @@ def _command_gates(project: Path) -> set[str]:
     """Ids of the project's gates that run a real command: only those verify."""
     return {str(g.get("id")) for g in c.load_manifest(project).get("gates", []) or []
             if isinstance(g, dict) and g.get("kind") == "command" and str(g.get("command") or "").strip()}
-
-
-def parse_used(values: list[str] | None) -> tuple[list[tuple[str, bool]], str]:
-    """``ID:0|1`` pairs from ``--used``; the second value is an error line."""
-    out = []
-    for v in values or []:
-        m = USED_RE.match(str(v).strip())
-        if not m:
-            return [], f"--used {v!r}: expected ITEM-ID:1 (followed) or ITEM-ID:0 (shown, not followed)"
-        out.append((m["item"], m["followed"] == "1"))
-    return out, ""
 
 
 def _outcomes(sid: str, at: str, family: str, classes: list[str], tier, s: dict, gates: list[dict],
@@ -403,14 +391,13 @@ def _keep_fuller(new: dict, old: dict) -> None:
 def capture(brain_root: Path | None = None, sid: str | None = None, main_path=None, sub_paths=None,
             project: Path | None = None, outcome: str = "", classes: list[str] | None = None,
             tier: int | None = None, note: str = "", models_cfg: dict | None = None,
-            used: list[tuple[str, bool]] | None = None, declared: dict | None = None) -> dict:
+            declared: dict | None = None) -> dict:
     """Write the run record and inbox records for one session. Safe to call
     again: both are keyed by session id and replaced, never duplicated.
 
     What only ``close`` knows (classes, tier, outcome, ``declared`` outcome
     fields such as risk and estimates) is kept from this session's earlier
-    records when a later call (the Stop hook) does not repeat it; ``used``
-    records are replaced only when ``used`` is given. ``declared`` may hold
+    records when a later call (the Stop hook) does not repeat it. ``declared`` may hold
     risk, model, effort, est_tokens, est_minutes, explored, propensity and
     has_check; anything absent comes from the transcript and the manifest."""
     root = Path(brain_root or c.BRAIN_ROOT)
@@ -428,7 +415,7 @@ def capture(brain_root: Path | None = None, sid: str | None = None, main_path=No
     outcome = outcome or str(prev_ledger.get("outcome") or "")
     declared = {k: v for k, v in (declared or {}).items() if v is not None}
     at = c.now_iso()
-    result = {"session": sid, "summary": s, "run_record": "", "inbox": "", "inbox_records": 0, "skipped": "",
+    result = {"session": sid, "summary": s, "run_record": "", "inbox": "", "inbox_records": 0,
               "usage": "known" if usage_known else "unknown"}
 
     family = ""
@@ -468,20 +455,8 @@ def capture(brain_root: Path | None = None, sid: str | None = None, main_path=No
             per_class.append({**{k: v for k, v in keep.items() if v is not None}, **declared})
         # Classes share one session, so the declared fields of the first class stand for all.
         records += _outcomes(sid, at, family, classes, tier, s, gates, command_gates, per_class[0], cfg, usage_known)
-    kinds: tuple[str, ...] = ("ledger", "outcome")
-    if used is not None:
-        kinds += ("used",)
-        # The origin (hashed project id, or "brain") lets a shared lesson
-        # followed in several projects earn the origins promotion needs.
-        origin = learn.project_origin(project if project is not None and c.is_managed(project) else None)
-        records += [{"kind": "used", "session": sid, "at": at, "item": item, "followed": followed, "origin": origin}
-                    for item, followed in used]
-    written = learn.replace_session_records(root, sid, records, kinds=kinds)
-    if written is None:
-        result["skipped"] = "this session's ledger was already consolidated"
-    else:
-        result["inbox"] = str(written)
-        result["inbox_records"] = len(records)
+    result["inbox"] = str(learn.replace_session_records(root, sid, records, kinds=("ledger", "outcome")))
+    result["inbox_records"] = len(records)
     if project is not None and c.is_managed(project):
         clear_open(project, sid)
         try:
@@ -612,16 +587,12 @@ def repair_unclosed(project: Path, previous_marker: dict, brain_root: Path | Non
         return ""
     main, subs = c.transcript_paths(sid)
     if main is not None and main.is_file():
-        r = capture(root, sid, main, subs, project)
-        if r["skipped"]:
-            return f"earlier session {sid[:12]} was not closed; its ledger was already consolidated"
+        capture(root, sid, main, subs, project)
         return f"earlier session {sid[:12]} was not closed; recorded it from its transcript"
     family = str(c.load_manifest(project).get("family", "")) if c.is_managed(project) else ""
     rec = {"kind": "ledger", "session": sid, "at": c.now_iso(), "family": family, "unrecorded": True,
            "started": str(previous_marker.get("at", "")), "models": {}}
-    written = learn.replace_session_records(root, sid, [rec], kinds=("ledger",))
-    if written is None:
-        return f"earlier session {sid[:12]} was not closed; its ledger was already consolidated"
+    learn.replace_session_records(root, sid, [rec], kinds=("ledger",))
     return f"earlier session {sid[:12]} was not closed and its transcript is gone; recorded the gap"
 
 
@@ -652,10 +623,6 @@ def cmd_ledger(args) -> int:
 
 def cmd_close(args) -> int:
     sid = args.session or c.session_id()
-    used, err = parse_used(args.used)
-    if err:
-        print(err)
-        return 2
     for name in ("est_tokens", "est_minutes"):
         if getattr(args, name) is not None and getattr(args, name) < 0:
             print(f"--{name.replace('_', '-')} must not be negative")
@@ -688,8 +655,7 @@ def cmd_close(args) -> int:
         declared["rule_tier"] = int(route.classify(args.request, c.load_manifest(project))["tier"])
     r = capture(brain_root=getattr(args, "brain_root", None), sid=sid, main_path=main if known else None,
                 sub_paths=subs if known else [], project=project, outcome=args.outcome or "",
-                classes=args.cls, tier=args.tier, note=args.note or "",
-                used=used if args.used else None, declared=declared)
+                classes=args.cls, tier=args.tier, note=args.note or "", declared=declared)
     if args.json:
         print(json.dumps(r, indent=2, sort_keys=True))
         return 0
@@ -711,7 +677,7 @@ def cmd_close(args) -> int:
         if (sib / ".brain" / "log" / "open-session.json").is_file():
             clear_open(sib, sid)
     print(f"run record: {r['run_record'] or 'none (no managed project)'}")
-    print(f"inbox: {r['skipped'] or str(r['inbox_records']) + ' record(s) in ' + Path(r['inbox']).name}")
+    print(f"inbox: {r['inbox_records']} record(s) in {Path(r['inbox']).name}")
     try:  # helpers hired this session are settled here, so no wage goes unrecorded
         from . import hr
         line = hr.settle_open(project, brain_root=getattr(args, "brain_root", None), sub_paths=subs if known else [])
@@ -726,14 +692,15 @@ def cmd_close(args) -> int:
 
 
 def close_push(project, brain_root=None) -> list[str]:
-    """Commit and push the session's records so the chat need not spend turns on
-    it: the brain's learning inbox (only that) and the project's bookkeeping
-    (`.brain/`, STATUS.md, NEEDS_YOU.md; the project's own work is left alone)."""
+    """Save the session's records so the chat need not spend turns on it: its
+    inbox files on the brain's `main`, and the project's bookkeeping on its
+    branch (`.brain/`, STATUS.md, NEEDS_YOU.md; the project's own work is left
+    alone)."""
     from . import state
     out = []
     try:
         msg = state.push_brain_records(brain_root)
-        out.append(msg or "brain records: nothing new to commit")
+        out.append(msg or "brain records: on main already, or this checkout has no remote")
     except Exception as e:  # pushing must never stop a session from closing
         out.append(f"brain records not pushed ({type(e).__name__})")
     if project is not None:
@@ -751,17 +718,13 @@ def register(sub) -> None:
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_ledger)
 
-    k = sub.add_parser("close", help="end-of-session capture: run record, ledger, outcomes, items used")
+    k = sub.add_parser("close", help="end-of-session capture: run record, cost and outcomes")
     c.add_project_arg(k)
     k.add_argument("--session", help="session id (default: this session)")
     k.add_argument("--outcome", choices=("ok", "partial", "failed"))
     k.add_argument("--class", dest="cls", action="append", default=[], help="task class (repeatable)")
     k.add_argument("--tier", type=int, choices=(0, 1, 2, 3))
     k.add_argument("--note", help="short note for the project's run record")
-    # Whether an item helped is never accepted here: mlearn derives it from
-    # the gate outcomes (I-07). Only whether it was followed is declared.
-    k.add_argument("--used", action="append", metavar="ID:FOLLOWED",
-                   help="a recalled item and whether it was followed (1) or not (0); repeatable")
     k.add_argument("--risk", choices=RISKS, help="risk of the work (default standard)")
     k.add_argument("--model", help="model alias of the work (default: the main conversation's)")
     k.add_argument("--effort", help="effort level (default: the transcript's)")
@@ -773,6 +736,6 @@ def register(sub) -> None:
                    help="override: did a verifying command gate run (default: read from the gate log)")
     k.add_argument("--request", help="the owner's request; only salted hashes of its words are kept (sizing data)")
     k.add_argument("--push", action="store_true",
-                   help="also commit and push what close wrote: the brain's learning inbox and the project's bookkeeping, in this one call")
+                   help="also save what close wrote: its records on the brain's main, the project's bookkeeping on its branch")
     k.add_argument("--json", action="store_true")
     k.set_defaults(func=cmd_close)

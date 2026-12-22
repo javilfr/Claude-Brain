@@ -13,7 +13,7 @@ Finish the current item if it is close; otherwise leave it resumable. Nothing ma
 
 1. Commit the work on the project's branch; unfinished work too, never only in a temporary folder.
 2. `BRAIN checkpoint --item <current item> --next "<first step>" --note "<what is half finished and where it lives>" --push`. What he asked for and nobody has begun goes into the note.
-3. `BRAIN close --push`: records of this session, committed and pushed.
+3. `BRAIN close --push`: this session's records on the brain's `main`, the project's bookkeeping on its branch.
 4. `BRAIN handover`: checks both repositories, names what is open (auxiliary chats, branches without an explanation, things that wait for him), gives up this chat's right to merge, and prints the line to paste. Repair what it reports and run it again.
 
 From then on this chat does not merge or release. If he writes here again, answer him, and say in one sentence that the other chat now leads.

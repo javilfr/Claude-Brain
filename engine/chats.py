@@ -29,6 +29,7 @@ from pathlib import Path
 
 from . import branches as br
 from . import common as c
+from . import lessons
 from . import said
 from .contract import slug
 
@@ -358,14 +359,22 @@ def collect(project: Path, ch: Chat, text: str) -> list[str]:
                          + "".join(f"| - | {c.today()} | {d.replace('|', '/')} | chat {ch.name} | done |\n" for d in new))
             out.append(f"{len(new)} decision(s) added to .brain/DECISIONS.md")
     learned = [l.strip(" -*") for l in section(text, "Lessons").splitlines() if len(l.strip(" -*")) > 15]
-    if learned:
-        f = project / ".brain" / "memory" / "lessons.jsonl"
-        have = c.read_text(f)
-        for l in learned:
-            if l not in have:
-                c.append_jsonl(f, {"date": c.today(), "lesson": c.strip_secrets(l), "from": ch.name})
-        out.append(f"{len(learned)} lesson(s) kept")
+    kept = sum(lessons.add(project, l, ch.paths, branch=ch.branch).startswith("lesson kept") for l in learned)
+    if kept:
+        out.append(f"{kept} lesson(s) kept in {lessons.FILE}")
     return out
+
+
+def learned_earlier(project: Path, ch: Chat) -> int:
+    """Put the project's lessons that fit into the brief: the new chat has no
+    other way to know them. Once per brief."""
+    text = c.read_text(project / ch.file)
+    if section(text, "Learned earlier"):
+        return 0
+    found = lessons.matching(project, f"{ch.title} {section(text, 'Goal')}", ch.paths)
+    if found:
+        write(project, ch, _FRONT.sub("", text, count=1).rstrip() + "\n\n## Learned earlier\n\n" + "".join(f"- {l}\n" for l in found))
+    return len(found)
 
 
 def merge_one(project: Path, ch: Chat, force: bool = False, keep: bool = False) -> tuple[bool, list[str]]:
@@ -566,11 +575,15 @@ def cmd_open(args) -> int:
     from . import contract
     if contract.ensure_kit(project):
         _commit(project, [f for f in contract.KIT_FILES if (project / f).exists()], "chore(brain): what auxiliary chats need", push=False)
+    lessons.gather(project)  # those that chats wrote on branches of their own
     for x in picked:
         x.main = br.current_branch(project)
         write(project, x)
+        n = learned_earlier(project, x)
+        if n:
+            print(f"{x.name}: {n} lesson(s) of this project added to the brief")
     loose = [p for _, p in br.changed(project) if not br.is_bookkeeping(p)]
-    problem = _commit(project, [FOLDER], "docs(brain): briefs for " + ", ".join(x.name for x in picked))
+    problem = _commit(project, [FOLDER] + [f for f in [lessons.FILE] if (project / f).exists()], "docs(brain): briefs for " + ", ".join(x.name for x in picked))
     if problem:
         print(problem + "\nnothing opened: the new chats would not find their briefs")
         return 1

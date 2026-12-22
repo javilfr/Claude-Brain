@@ -99,17 +99,14 @@ class CloseTest(unittest.TestCase):
     def test_close_is_idempotent_and_keeps_project_private(self):
         """I-05: inbox records carry the family only, never project names,
         paths, notes, gate commands or commit ids."""
-        self.capture(used=[("lsn-aa", True)])
+        self.capture()
         self.capture(note="second run")
         path, recs = self.inbox()
         kinds = sorted(r["kind"] for r in recs)
-        self.assertEqual(kinds, ["ledger", "outcome", "outcome", "used"])  # used kept by the second capture
-        self.assertEqual(len({r["id"] for r in recs}), 4)
+        self.assertEqual(kinds, ["ledger", "outcome", "outcome"])
+        self.assertEqual(len({r["id"] for r in recs}), 3)
         led = next(r for r in recs if r["kind"] == "ledger")
         self.assertEqual((led["family"], led["task_class"], led["model"]), ("software", "build", "opus"))
-        (use,) = [r for r in recs if r["kind"] == "used"]
-        self.assertEqual((use["item"], use["followed"]), ("lsn-aa", True))
-        self.assertNotIn("helped", use)
         blob = path.read_text()
         for private in ("proj-xyz", "Secret Title", "secret-project-name", "second run", "abc123", "make test"):
             self.assertNotIn(private, blob)
@@ -162,9 +159,15 @@ class CloseTest(unittest.TestCase):
         self.assertIsNotNone(delta, rejected)
         ok, lines = learn.apply_delta(delta, self.brain)
         self.assertTrue(ok, lines)
-        r = self.capture()
-        self.assertTrue(r["skipped"])
-        self.assertEqual(len(list((self.brain / "learning" / "inbox").glob("*.jsonl"))), 1)
+        def state():
+            rows = [r for f in (self.brain / "stats" / "ledger").glob("*.jsonl") for r in c.read_jsonl(f)]
+            return len(rows), c.read_json(self.brain / learn.ML_STATE)["n"]
+        before = state()
+        self.capture()
+        delta, rejected = learn.build_consolidation(self.brain)
+        ok, lines = learn.apply_delta(delta, self.brain)
+        self.assertTrue(ok, lines)
+        self.assertEqual(state(), before)
 
     def test_close_without_project_still_records_ledger(self):
         r = ledger.capture(self.brain, "sess-1", MAIN, SUBS, None)
@@ -200,13 +203,14 @@ class CloseTest(unittest.TestCase):
             (d / "README.md").write_text("x\n")
             git(d, "add", "README.md"); git(d, "commit", "-q", "-m", "init")
             git(d, "remote", "add", "origin", str(remote))
+        git(self.brain, "push", "-q", "origin", "work:main")
         (self.proj / "app.py").write_text("work in progress\n")
         (self.brain / "CLAUDE.md").write_text("edited\n")
         code, out = self.close_cmd("--outcome", "ok", "--push")
         self.assertEqual(code, 0, out)
-        self.assertIn("brain records pushed to work", out)
+        self.assertIn("brain records on main", out)
         self.assertIn("project:", out)
-        self.assertIn("learning/inbox", git(self.tmp / "brain.git", "ls-tree", "-r", "--name-only", "work"))
+        self.assertIn("learning/inbox", git(self.tmp / "brain.git", "ls-tree", "-r", "--name-only", "main"))
         self.assertIn(".brain/", git(self.tmp / "secret-project-name.git", "ls-tree", "-r", "--name-only", "work"))
         self.assertIn("app.py", git(self.proj, "status", "--porcelain"))
         self.assertIn("CLAUDE.md", git(self.brain, "status", "--porcelain"))
@@ -260,30 +264,6 @@ class CloseTest(unittest.TestCase):
             _, recs = self.inbox()
             self.assertEqual(next(r for r in recs if r["kind"] == "outcome")["words"], o["words"])
 
-
-
-class CloseCommandTest(unittest.TestCase):
-    def parser(self):
-        p = argparse.ArgumentParser(prog="brain")
-        ledger.register(p.add_subparsers())
-        return p
-
-    def test_used_is_parsed_and_helped_is_never_accepted(self):
-        """I-07: whether an item helped cannot be declared on the command line."""
-        args = self.parser().parse_args(["close", "--used", "lsn-aa:1", "--used", "fact-bb:0"])
-        self.assertEqual(ledger.parse_used(args.used), ([("lsn-aa", True), ("fact-bb", False)], ""))
-        for bad in (["close", "--helped", "lsn-aa"], ["close", "--used", "lsn-aa:1", "--helped", "1"]):
-            with self.subTest(bad), mock.patch("sys.stderr"), self.assertRaises(SystemExit):
-                self.parser().parse_args(bad)
-        for value in ("lsn-aa:yes", "lsn-aa", "BAD:1", "lsn-aa:1:1"):
-            with self.subTest(value):
-                self.assertTrue(ledger.parse_used([value])[1])
-
-    def test_bad_used_value_is_one_line_and_exit_2(self):
-        args = self.parser().parse_args(["close", "--used", "lsn-aa:maybe"])
-        with mock.patch("builtins.print") as out:
-            self.assertEqual(args.func(args), 2)
-        self.assertEqual(out.call_count, 1)
 
 
 class UnclosedSessionTest(unittest.TestCase):

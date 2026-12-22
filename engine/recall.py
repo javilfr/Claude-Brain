@@ -16,9 +16,8 @@ Why this shape:
   SQLite lacks FTS5, a pure-Python port of the same tokenizer and formula
   gives the same scores (tests compare them on the labelled set).
 - Each hit is scored by relevance x confidence x recency x importance x the
-  learned multiplier ``mlearn.item_score`` (credit from external outcomes
-  only); owner-stated items always get the top multiplier, so learning never
-  ranks a lesson above what the owner said (I-08).
+  multiplier ``mlearn.item_score``; owner-stated items always get the top
+  multiplier, so learning never ranks a lesson above what the owner said (I-08).
 - The pack is chosen by greedy maximisation of a monotone submodular coverage
   objective, gain per token, under the token budget, so a near-duplicate of a
   packed item buys almost nothing. Matching owner standing instructions are
@@ -26,8 +25,8 @@ Why this shape:
 - Facts whose ``valid_to`` has passed were superseded; they stay on disk as
   history and are never shown.
 - Every call from a managed project appends the ids shown and a hash of the
-  query to ``.brain/log/recall.jsonl``: credit can only go to items that were
-  actually injected.
+  query to ``.brain/log/recall.jsonl``: the only way to see whether memory is
+  of use.
 """
 from __future__ import annotations
 
@@ -324,7 +323,7 @@ def _in_scope(item: dict, family: str | None, from_project: bool) -> bool:
 
 
 def _line(item: dict) -> str:
-    return f"[{item['id']}] {item['text']}" + (" (probation)" if item.get("status") == "probation" else "")
+    return f"[{item['id']}] {item['text']}"
 
 
 def floor_from_config(brain_root: Path) -> float:
@@ -468,15 +467,13 @@ def select(query: str, pool: list[dict], k: int = DEFAULT_K, budget_tokens: int 
 
 def recall(query: str, family: str | None = None, k: int = DEFAULT_K, budget_tokens: int = DEFAULT_BUDGET,
            project: Path | str | None = None, brain_root: Path | str | None = None,
-           include_candidates: bool = False, floor: float | None = None) -> list[dict]:
+           floor: float | None = None) -> list[dict]:
     """The best few memory items for a query, or none; logged when a project is given."""
     root = Path(brain_root or c.BRAIN_ROOT)
     proj = Path(project) if project else None
     project_files = {str(f) for f in it.project_item_files(proj)}
     pool = []
     for item in it.load_items(root, proj):
-        if item.get("status") == "candidate" and not include_candidates:
-            continue
         if _in_scope(item, family, item.get("_file") in project_files):
             pool.append(item)
     result = select(query, pool, k, budget_tokens, floor_from_config(root) if floor is None else floor,
@@ -487,9 +484,8 @@ def recall(query: str, family: str | None = None, k: int = DEFAULT_K, budget_tok
 
 
 def _log(project: Path, query: str, result: list[dict]) -> None:
-    """The injection log: which items were shown for which query (as a hash),
-    so credit can only go to items that were actually offered. Only in a
-    managed project's .brain/log, never inside the brain."""
+    """The injection log: which items were shown for which query (as a hash).
+    Only in a managed project's .brain/log, never inside the brain."""
     if not c.is_managed(project):
         return
     log = project.resolve() / ".brain" / "log" / "recall.jsonl"

@@ -1,33 +1,34 @@
 """The learning pipeline: the only writer of the brain's learned zone.
 
-Why it is built this way (MASTER_PLAN Part 6, ENGINE_SPEC, EXECUTION_PLAN 4.2):
-- Sessions only append records to ``learning/inbox/``. ``consolidate`` turns
-  pending inbox files into ONE delta (an ordered list of small operations) and
-  ``apply`` executes it. Nothing else writes ``memory/``, ``owner/``,
-  ``stats/``, ``playbooks/``, the manifest or the changelog.
+- Sessions append records to ``learning/inbox/`` and land them on ``main``
+  (``engine/land.py``). ``consolidate`` takes what is pending there, and what
+  chats left on branches nobody merged, and turns it into ONE delta (an
+  ordered list of small operations) that ``apply_delta`` executes. Nothing
+  else writes ``memory/``, ``owner/``, ``stats/``, ``playbooks/``, the
+  manifest or the changelog.
+- The new learned zone is built on the newest ``main`` in a folder of its own,
+  checked there and landed. Any chat may do it at any time: when another one
+  was faster, it is built again on that one's result.
 - No operation replaces or deletes a file, and a delta that would retire too
   many items, shrink a file sharply, or rewrite most of an item's text is
   refused whole: a memory rewritten wholesale collapsed from 18k tokens to 122
   and fell below having no memory (round2/01 section 3.8).
-- Credit comes only from external outcomes (gate exit codes, owner
-  corrections), never from the model's opinion of its own memory (I-07):
-  model-judged credit scored planted entries at 1.0. A ``used`` record says
-  only whether an item was followed; whether it helped is read from the
-  session's outcome records.
-- Notes pass an admission gate before they become items (actionable,
-  checkable, new, not about one project), and promotion to ``active`` needs
-  two independent keys (round2/01 sections 3.4-3.5). Owner-stated items are
-  never demoted, decayed or superseded by learning (I-08).
+- Notes pass an admission gate (actionable, checkable, new, not about one
+  project) and are then in use at once. The first version made a lesson wait
+  for a second project and for reports that it had helped; no lesson ever got
+  through. What he said ranks above what a chat observed, and only his words
+  change it (I-08).
 - Statistical learning lives in ``engine/mlearn.py``; this module hands it the
   new records in one ``ML_FOLD`` op and stores the state it returns in
   ``stats/ml.json``. The import is lazy so every other op works without it.
-- Everything ``apply`` writes is a pure function of the files it starts from
-  and the delta (time comes from the delta, not the clock), so CI can replay
-  the recorded deltas on the base commit and demand byte-identical files
+- Everything ``apply_delta`` writes is a pure function of the files it starts
+  from and the delta (time comes from the delta, not the clock), so a replay
+  of the recorded deltas on the base commit gives byte-identical files
   (``verify``). A hand edit dressed up as learning then fails.
 """
 from __future__ import annotations
 
+import contextlib
 import datetime as _dt
 import difflib
 import json
@@ -38,55 +39,24 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from . import branches as br
 from . import common as c
 from . import items as I
+from . import land
+from . import rules
 from .guard import zone_of
 
-OPS = ("ADD", "INC_HELPFUL", "INC_HARMFUL", "EDIT_TEXT", "SET_STATUS", "MOVE_SCOPE", "SET_FIELD", "LINK", "SUPERSEDE",
-       "APPEND_STAT", "ML_FOLD", "MARK_INBOX")
+OPS = ("ADD", "RULE", "EDIT_TEXT", "SET_STATUS", "MOVE_SCOPE", "SET_FIELD", "LINK", "SUPERSEDE", "APPEND_STAT", "ML_FOLD", "MARK_INBOX")
 KINDS = ("ledger", "outcome", "used", "note", "review", "correction", "lead", "hire", "trial")
-FOLD_KINDS = ("outcome", "used", "review", "correction", "hire", "trial")   # inbox records mlearn learns from
-# ML_FOLD also carries "promotion" records the consolidation itself makes, so
-# a drift alarm can name the item promoted just before a shift.
-ML_KINDS = FOLD_KINDS + ("promotion",)
+FOLD_KINDS = ("outcome", "review", "correction", "hire", "trial")   # inbox records mlearn learns from
+LEFT_OUT = ("lead", "trial", "used")   # what ``consolidate`` does not fetch from other branches: a radar lead must be read
+# at its source, trials belong to their run files, and nothing reads ``used`` any more
 DEFAULT_BUDGET = 400
 SIMILAR = 0.6             # word Jaccard at or above which a note restates an item
 CONTAINED = 0.8           # share of the shorter text's words found in the other
 CONTAIN_MIN_WORDS = 4     # containment is meaningless for very short texts
 MAX_EDIT_RATIO = 0.3      # EDIT_TEXT may change at most this share of an item
 MIN_EDIT_CHARS = 40       # and may not leave fewer characters than this
-PROMOTE_MULTIPLIER = 1.0  # default mlearn.item_score for probation -> active; memory/ml_config.json learning.promote_multiplier overrides (review item M18)
-
-
-MIN_ORIGINS = 2           # distinct origins a shared (global or family) lesson needs for probation -> active; learning.min_origins overrides
-
-
-def promote_multiplier(root: Path) -> float:
-    cfg = c.read_json(Path(root) / ML_CONFIG, {})
-    v = ((cfg or {}).get("learning") or {}).get("promote_multiplier", PROMOTE_MULTIPLIER) if isinstance(cfg, dict) else PROMOTE_MULTIPLIER
-    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 else PROMOTE_MULTIPLIER
-
-
-def min_origins(root: Path) -> int:
-    """How many distinct origins (projects, or the brain itself) a shared
-    lesson needs before it goes active: one project's habits are not a rule
-    for every project. memory/ml_config.json learning.min_origins overrides."""
-    cfg = c.read_json(Path(root) / ML_CONFIG, {})
-    v = ((cfg or {}).get("learning") or {}).get("min_origins", MIN_ORIGINS) if isinstance(cfg, dict) else MIN_ORIGINS
-    return v if isinstance(v, int) and not isinstance(v, bool) and v >= 1 else MIN_ORIGINS
-
-
-def project_origin(project: Path | None) -> str:
-    """The origin a note or use record carries: the first 12 hex characters
-    of the sha256 of the managed project's manifest id (never the id or name
-    itself, I-05), or "brain" when no managed project is attached."""
-    if project is None:
-        return "brain"
-    pid = str((c.load_manifest(project).get("project") or {}).get("id") or "").strip()
-    return c.sha256_text(pid or Path(project).name)[:12]
-DEMOTE_AFTER_DAYS = 90    # fallback when mlearn.retention is unavailable
-RETIRE_AFTER_DAYS = 90 + 180
-RETENTION_FLOOR = 0.15    # fallback for memory/ml_config.json retention.threshold
 TRUST_NOTE = ("observed", "owner-stated", "external", "sourced")
 SET_FIELDS = ("class", "trust")   # what SET_FIELD may change, each with its own validation
 CLASS_TAG_RE = re.compile(r"^[a-z0-9][a-z0-9.-]{0,40}$")
@@ -100,6 +70,7 @@ MANIFEST = "learning/manifest.jsonl"
 CHANGELOG = "learning/CHANGELOG.md"
 ML_STATE = "stats/ml.json"
 ML_CONFIG = "memory/ml_config.json"
+STANDING = "owner/standing.jsonl"
 KNOWN_IDS = "evals/known_project_ids.txt"
 LEDGER_FILE_RE = re.compile(r"^stats/ledger/\d{4}-\d{2}\.jsonl$")
 # The only files an ADD may name: the item files of the learned zone. Every
@@ -129,8 +100,11 @@ IMPERATIVE_START = frozenset(
     "limit cap batch start finish review compare translate back-translate quote cite reply give show tell include "
     "exclude put move replace try wait close checkpoint plan estimate delegate pass choose pick label tag sort "
     "group link copy deploy release lock profile pair state report confirm search load print drop".split())
-# A condition first ("Before a release, run ...") is actionable when a verb follows.
-CONDITION_START = frozenset("before after when whenever if once while for on".split())
+CONDITION_START = frozenset("before after when whenever if once while".split())
+# Verbs that make a lesson actionable; not in the list above, because a page that was only read may state a fact with them.
+ACTION_START = IMPERATIVE_START | frozenset(
+    "watch merge fix filter treat look scan render ship time write hand rank reject accept repair count grade refuse "
+    "let decide prove photograph say answer explain change".split())
 # Path-like tokens: ./x, ~/x, /x/y, a/b/c, or a file name with an extension.
 PATH_RE = re.compile(r"(?:^|[\s(\"'`])(?:\.{1,2}|~)?/[\w.-]+|\b[\w.-]+/[\w.-]+/[\w./-]*|"
                      r"\b[\w-]+\.(?:py|js|ts|tsx|jsx|mjs|json|jsonl|md|sh|ya?ml|toml|html|css|sql|go|rs|java|rb|txt|"
@@ -203,6 +177,24 @@ def with_id(rec: dict) -> dict:
     return {**rec, "id": record_id(str(rec.get("session", "")), str(rec.get("kind", "")), record_key(rec))}
 
 
+def as_row(line: str) -> dict:
+    """A JSON object from one line; {} when the line holds none."""
+    try:
+        row = json.loads(line)
+    except ValueError:
+        return {}
+    return row if isinstance(row, dict) else {}
+
+
+def line_id(line: str) -> str:
+    """What one inbox line is about: two lines with the same id are the same
+    event recorded twice. A line without a session of its own is itself."""
+    row = as_row(line)
+    if not row.get("kind") or row.get("session") in (None, "", "local"):
+        return line
+    return with_id(row)["id"]
+
+
 # ---------------------------------------------------------------- inbox
 def safe_session(sid: str) -> str:
     return re.sub(r"[^A-Za-z0-9_-]", "-", str(sid))[:80] or "local"
@@ -243,17 +235,12 @@ def pending_session_records(root: Path, sid: str) -> list[dict]:
             for r in c.read_jsonl(f) if r.get("session") == sid]
 
 
-def replace_session_records(root: Path, sid: str, records: list[dict], kinds: tuple[str, ...]) -> Path | None:
-    """Put ``records`` in the session's inbox file, replacing earlier records
-    of the same kinds from this session. Returns None (writes nothing) when a
-    consolidated file already holds such records: counting twice is worse
-    than missing the tail of a session."""
+def replace_session_records(root: Path, sid: str, records: list[dict], kinds: tuple[str, ...]) -> Path:
+    """Put ``records`` in the session's open inbox file, replacing earlier
+    records of the same kinds from this session. A file that was consolidated
+    already is left alone and a new one is started: consolidation keeps one
+    ledger row per session, the fullest, so nothing is counted twice."""
     root = Path(root)
-    consumed = consumed_inbox(root)
-    for f in _session_files(root, sid):
-        if f.relative_to(root).as_posix() in consumed and any(
-                r.get("kind") in kinds and r.get("session") == sid for r in c.read_jsonl(f)):
-            return None
     path = _writable_session_file(root, sid)
     keep = [r for r in c.read_jsonl(path) if not (r.get("kind") in kinds and r.get("session") == sid)]
     c.write_jsonl(path, keep + [with_id(r) for r in records])
@@ -293,13 +280,14 @@ def is_imperative(text: str) -> bool:
 
 
 def actionable(text: str) -> bool:
-    """A lesson must tell a future session what to do: an imperative verb
-    first, a modal cue (should, must, never, ...), or a condition followed by
-    a verb. Observations without an action are clutter in the store."""
-    if is_imperative(text):
+    """A lesson must tell a future session what to do: a modal cue (should,
+    must, never, ...), a condition with its consequence ("When X, do Y"), or a
+    verb at the start of any clause ("Usage ran out twice. Say first what a
+    chat costs"). Observations without an action are clutter in the store."""
+    if "," in text and text.split()[0].lower() in CONDITION_START:
         return True
-    ws = [w.lower().strip(".,:;!\"'") for w in text.split()]
-    return bool(ws) and ws[0] in CONDITION_START and any(w in IMPERATIVE_START for w in ws[1:])
+    starts = re.findall(r"(?:^|[.;:,!?)]\s+|\b(?:and|then|so|or)\s+)[\"'(]*([A-Za-z-]+)", text)
+    return bool(IMPERATIVE_RE.search(text)) or any(w.lower() in ACTION_START for w in starts)
 
 
 def known_project_ids(root: Path) -> list[str]:
@@ -346,8 +334,6 @@ def check_note(rec: dict) -> list[str]:
         errs.append(f"signal must be one of {', '.join(SIGNALS)}")
     if trust == "sourced" and not any(isinstance(e, str) and e.startswith("review:") for e in ev):
         errs.append("sourced needs review: evidence (the research memo the rule is derived from)")
-    if "origin" in rec and not (isinstance(rec["origin"], str) and I.ORIGIN_RE.match(rec["origin"])):
-        errs.append("origin must be a 12-hex project hash or \"brain\"")
     if trust == "external" and isinstance(text, str):
         if is_imperative(text):
             errs.append("external text cannot become a rule; state it as a fact with a source")
@@ -490,16 +476,19 @@ def resolve_evidence(evidence: list[str], sid: str, project: Path | None, brain_
     return out, ""
 
 
+def slug(text: str) -> str:
+    return "-".join(w for w in (re.sub(r"[^a-z0-9]", "", x) for x in c.words(text)) if w)[:40].strip("-") or "item"
+
+
 def note_item(rec: dict, day: str, kind: str = "rule", by_model: str = "") -> dict:
     """The memory item a note becomes. External notes become facts, never
     rules or pitfalls; ``kind`` "pitfall" is decided by the consolidation."""
     fact = rec.get("trust") == "external"
     kind = "fact" if fact else kind
     text = " ".join(str(rec["text"]).split())
-    slug = "-".join(w for w in (re.sub(r"[^a-z0-9]", "", x) for x in c.words(text)) if w)[:40].strip("-") or "item"
     prefix = {"fact": "fact", "pitfall": "pit"}.get(kind, "lsn")
     item = I.normalise({
-        "id": f"{prefix}-{slug}-{c.sha256_text(text)[:6]}",
+        "id": f"{prefix}-{slug(text)}-{c.sha256_text(text)[:6]}",
         "type": kind,
         "scope": rec.get("scope", "global"),
         "class": I.split_classes(rec.get("class")),
@@ -508,12 +497,8 @@ def note_item(rec: dict, day: str, kind: str = "rule", by_model: str = "") -> di
         "provenance": f"note:{safe_session(rec.get('session', 'local'))[:12]}",
         "trust": rec.get("trust", "observed"),
         "created": day,
-        "status": "candidate",
-        "sessions": 0,
+        "status": "active",
     })
-    origin = rec.get("origin")
-    item["origins"] = [origin] if isinstance(origin, str) and I.ORIGIN_RE.match(origin) else []
-    item["projects"] = len(item["origins"])
     if by_model:
         item["by_model"] = by_model
     if fact:
@@ -555,6 +540,16 @@ def edit_ratio(old: str, new: str) -> float:
     return 1.0 - difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 
 
+def _his_words(op: dict) -> bool:
+    """True when the op rests on words he typed, checked in the transcript."""
+    return any(OWNER_EV_RE.match(str(e)) for e in op.get("evidence") or [])
+
+
+def ledger_weight(row: dict) -> tuple:
+    """Orders two ledger rows of one session: more tokens, then later."""
+    return _row_tokens(row), str(row.get("at", ""))
+
+
 def _live(row: dict, day: str) -> bool:
     vt = str(row.get("valid_to") or "")
     return row.get("status", "active") not in ("demoted", "retired") and not (vt and vt[:10] <= day)
@@ -582,7 +577,7 @@ class Workspace:
         self.retired: dict[str, int] = {}
         self.inbox_files: list[str] = []
         self.notes: list[str] = []
-        self.votes = [0, 0]
+        self.rejected: list[str] = []
         self.counts = {"APPEND_STAT": 0, "ML_FOLD": 0}
         cfg = c.read_json(self.root / ML_CONFIG, {})
         self.ml_cfg: dict = cfg if isinstance(cfg, dict) else {}
@@ -646,47 +641,25 @@ class Workspace:
             self._touch_item(rel, item["id"])
             self.notes.append(f"learned ({item['status']}) {item['id']}: {c.clip(item['text'], 90)}")
             return ""
-        if kind in ("INC_HELPFUL", "INC_HARMFUL"):
-            rel, row = self.find(str(op.get("id", "")))
-            if row is None:
-                return f"{kind}: unknown item {op.get('id')}"
-            n = op.get("n", 1)
-            if not isinstance(n, int) or isinstance(n, bool) or n < 0:
-                return f"{kind}: n must be a non-negative integer"
-            field = "helpful" if kind == "INC_HELPFUL" else "harmful"
-            row[field] = int(row.get(field, 0) or 0) + n
-            self.votes[0 if field == "helpful" else 1] += n
-            row["uses"] = int(row.get("uses", 0) or 0) + 1
-            row["last_used"] = day
-            ev = list(row.get("evidence") or [])
-            sid = op.get("session")
-            # Only a session that supported the item counts towards promotion.
-            if sid and field == "helpful" and n > 0 and f"session:{sid}" not in ev:
-                ev.append(f"session:{sid}")
-                row["sessions"] = int(row.get("sessions", 0) or 0) + 1
-            for e in op.get("evidence") or []:
-                if e not in ev:
-                    ev.append(e)
-            row["evidence"] = ev
-            # The origin (hashed project id, or "brain") of a supporting
-            # session: a shared lesson needs several before it goes active.
-            origin = op.get("origin")
-            if origin is not None and not (isinstance(origin, str) and I.ORIGIN_RE.match(origin)):
-                return f"{kind}: origin must be a 12-hex project hash or \"brain\""
-            if origin and field == "helpful" and n > 0:
-                origins = list(row.get("origins") or [])
-                if origin not in origins:
-                    origins.append(origin)
-                row["origins"] = origins
-                row["projects"] = len(origins)
-            self._touch_item(rel, row["id"])
+        if kind == "RULE":
+            row = op.get("row")
+            self._load_items(STANDING)
+            problem = rules.row_problem(row) or rules.limit_problem(self.rows[STANDING], row)
+            if problem:
+                return "RULE: " + problem
+            if self.find(row["id"])[0]:
+                return f"RULE: {row['id']} is recorded already"
+            unknown = [i for i in row["replaces"] if self.find(i)[1] is None]
+            if unknown:
+                return f"RULE: no item {unknown[0]} to replace"
+            self.rows[STANDING].append(row)
+            self._touch_item(STANDING, row["id"])
+            self.notes.append(f"he said, {row['created']}: {c.clip(row['text'], 120)}"
+                              + (f" (replaces {', '.join(row['replaces'])})" if row["replaces"] else ""))
             return ""
         if kind in ("EDIT_TEXT", "SET_STATUS", "MOVE_SCOPE"):
             _rel, target = self.find(str(op.get("id", "")))
-            promote = kind == "SET_STATUS" and op.get("status") == "active"  # owner items go active by rule (I-08)
-            legacy = at < OWNER_GUARD_FROM
-            if target is not None and target.get("trust") == "owner-stated" and not promote and not legacy and not any(
-                    OWNER_EV_RE.match(str(e)) for e in op.get("evidence") or []):
+            if target is not None and target.get("trust") == "owner-stated" and at >= OWNER_GUARD_FROM and not _his_words(op):
                 # I-08: what the owner stated changes only on the owner's own
                 # words (red team 2026-11-11, finding 2).
                 return (f"{kind}: {target['id']} is owner-stated; the op needs owner evidence verified against "
@@ -735,17 +708,16 @@ class Workspace:
                 x[rel_kind] = lst
             self._touch_item(rel_a, a["id"])
             self._touch_item(rel_b, b["id"])
-            self.notes.append(f"{a['id']} and {b['id']} disagree; neither is promoted until evidence separates them"
+            self.notes.append(f"{a['id']} and {b['id']} disagree"
                               if rel_kind == "conflicts" else f"{a['id']} supersedes {b['id']}")
             return ""
         if kind == "SUPERSEDE":
-            return self._supersede(str(op.get("old", "")), str(op.get("new", "")), day)
+            return self._supersede(str(op.get("old", "")), str(op.get("new", "")), day, _his_words(op))
         if kind == "APPEND_STAT":
             rel = op.get("file", "")
             if plain_path_problem(rel) or not LEDGER_FILE_RE.match(rel) or not isinstance(op.get("row"), dict):
                 return f"APPEND_STAT: bad file {rel!r} or row"
-            self._append(rel, op["row"])
-            self.counts["APPEND_STAT"] += 1
+            self._ledger_row(rel, op["row"])
             return ""
         if kind == "ML_FOLD":
             return self._ml_fold(op.get("records"))
@@ -755,6 +727,7 @@ class Workspace:
                 return f"MARK_INBOX: {rel!r} is not an inbox file"
             if rel not in self.inbox_files:
                 self.inbox_files.append(rel)
+            self.rejected += [str(x) for x in op.get("rejected") or []]
             return ""
         return f"unknown op {kind!r}"
 
@@ -762,7 +735,29 @@ class Workspace:
         self.touched.add(rel)
         self.changed_ids.add(iid)
 
-    def _supersede(self, old_id: str, new_id: str, day: str) -> str:
+    def _ledger_row(self, rel: str, row: dict) -> None:
+        """One row per session, the fullest: a chat records its cost again and
+        again while it grows, and a later record may come after an earlier
+        one was consolidated."""
+        sid = row.get("session")
+        files = sorted({p.relative_to(self.root).as_posix() for p in (self.root / "stats" / "ledger").glob("*.jsonl")}
+                       | {f for f in self.text if LEDGER_FILE_RE.match(f)})
+        for f in files if sid not in (None, "", "local") else []:
+            lines = self._get_text(f).splitlines()
+            for i, line in enumerate(lines):
+                old = as_row(line)
+                if old.get("session") != sid:
+                    continue
+                if ledger_weight(row) > ledger_weight(old):
+                    lines[i] = c.dump_jsonl([row]).rstrip("\n")
+                    self.text[f] = "\n".join(lines) + "\n"
+                    self.touched.add(f)
+                    self.counts["APPEND_STAT"] += 1
+                return
+        self._append(rel, row)
+        self.counts["APPEND_STAT"] += 1
+
+    def _supersede(self, old_id: str, new_id: str, day: str, his_words: bool = False) -> str:
         """Close the old item's validity and link both; nothing is deleted, so
         the history stays readable and recall simply stops showing the old one."""
         rel_o, old = self.find(old_id)
@@ -771,10 +766,10 @@ class Workspace:
             return f"SUPERSEDE: unknown item {old_id if old is None else new_id}"
         if old is new:
             return "SUPERSEDE: an item cannot supersede itself"
-        if old.get("trust") == "owner-stated":
+        if old.get("trust") == "owner-stated" and not his_words:
             return f"SUPERSEDE: {old_id} is owner-stated; only the owner can replace it"
-        if old.get("type") != new.get("type"):
-            return f"SUPERSEDE: {old_id} and {new_id} are of different types"
+        if (old.get("type") == "fact") != (new.get("type") == "fact"):
+            return f"SUPERSEDE: of {old_id} and {new_id} only one is a fact"
         if old.get("valid_to"):
             return f"SUPERSEDE: {old_id} was already superseded on {old['valid_to']}"
         old["valid_to"] = day
@@ -788,12 +783,12 @@ class Workspace:
         return ""
 
     def _ml_fold(self, records) -> str:
-        """Hand new outcome/used/review/correction records to ``mlearn.fold``
+        """Hand new outcome/review/correction records to ``mlearn.fold``
         and keep the state it returns (written with sorted keys so replays
         are byte-identical)."""
         if not isinstance(records, list) or not records or not all(
-                isinstance(r, dict) and r.get("kind") in ML_KINDS and r.get("id") for r in records):
-            return "ML_FOLD: records must be a non-empty list of outcome, used, review, correction or promotion records with ids"
+                isinstance(r, dict) and r.get("kind") in FOLD_KINDS and r.get("id") for r in records):
+            return "ML_FOLD: records must be a non-empty list of outcome, review, correction, hire or trial records with ids"
         try:
             ml = mlearn_module()
             fold = ml.fold
@@ -821,8 +816,8 @@ class Workspace:
 
     def _set_field(self, op: dict) -> str:
         """Curate one metadata field: ``class`` (a list of tags) or ``trust``.
-        Text, status and scope have their own ops; counters, origins and
-        evidence come only from consolidation. What the owner stated keeps
+        Text, status and scope have their own ops; evidence
+        comes only from consolidation. What the owner stated keeps
         its trust, and its classes change only in form (a comma string split)."""
         rel, row = self.find(str(op.get("id", "")))
         if row is None:
@@ -899,15 +894,13 @@ class Workspace:
 
     def changelog_lines(self) -> list[str]:
         lines = list(self.notes)
-        if any(self.votes):
-            lines.append(f"{self.votes[0]} helpful and {self.votes[1]} harmful vote(s) recorded")
         if self.counts["APPEND_STAT"]:
             lines.append(f"{self.counts['APPEND_STAT']} ledger row(s) recorded")
         if self.counts["ML_FOLD"]:
             lines.append(f"{self.counts['ML_FOLD']} record(s) folded into the learning statistics")
         if self.inbox_files:
             lines.append(f"{len(self.inbox_files)} inbox file(s) consolidated")
-        return lines
+        return lines + [f"not taken: {x}" for x in self.rejected]
 
 
 # ---------------------------------------------------------------- deltas
@@ -953,6 +946,9 @@ def apply_delta(delta: dict, brain_root: Path | None = None, budget: int = DEFAU
         md = rel[:-len(".jsonl")] + ".md"
         written[md] = I.render_markdown(root / rel)
         c.write_text(root / md, written[md])
+    if STANDING in ws.touched and (ws.rows[STANDING] and rules.active(ws.rows[STANDING]) or (root / rules.PAGE).is_file()):
+        written[rules.PAGE] = rules.page(ws.rows[STANDING])
+        c.write_text(root / rules.PAGE, written[rules.PAGE])
     delta_rel = f"learning/deltas/{did}.json"
     written[delta_rel] = canonical({"id": did, "at": at, "ops": ops})
     c.write_text(root / delta_rel, written[delta_rel])
@@ -968,64 +964,6 @@ def apply_delta(delta: dict, brain_root: Path | None = None, budget: int = DEFAU
 
 
 # ---------------------------------------------------------------- consolidate
-def _item_scorer(ws: Workspace):
-    """``mlearn.item_score`` bound to the workspace's state, or None when the
-    module or its state is missing (then the second promotion key is waived)."""
-    ml = mlearn_module(optional=True)
-    fn = getattr(ml, "item_score", None)
-    state = ws.ml_state()
-    if fn is None or not state:
-        return None
-    return lambda item: float(fn(state, item))
-
-
-def _transitions(ws: Workspace, at: str, min_sessions: int) -> list[dict]:
-    """Status moves earned by evidence, applied to ``ws`` and returned as ops.
-
-    probation -> active needs two independent keys: support from at least
-    ``min_sessions`` sessions AND (when mlearn has data) a lower-bound
-    multiplier of at least 1.0. One owner statement is enough on its own.
-    Conflicting items are never promoted; harm demotes, except what the owner
-    stated (I-08)."""
-    score = _item_scorer(ws)
-    bar = promote_multiplier(ws.root)
-    need_origins = min_origins(ws.root)
-    ops = []
-    for _ in range(3):  # candidate -> probation -> active can happen in one pass
-        moved = False
-        for _rel, row in ws.all_items():
-            it = I.normalise(row)
-            st, h, x = it["status"], it["helpful"], it["harmful"]
-            owner = it["trust"] == "owner-stated"
-            new = None
-            if not owner and x >= 3 and x > h and st not in ("demoted", "retired"):
-                new = "demoted"
-            elif owner and st in ("candidate", "probation"):
-                new = "active"
-            elif it["conflicts"]:
-                new = None
-            elif st == "candidate" and h >= 1:
-                new = "probation"
-            elif st == "probation" and it["sessions"] >= min_sessions and (
-                    score is None or score(it) >= bar) and (
-                    it["trust"] == "seed" or not _shared(it) or len(set(it.get("origins") or [])) >= need_origins):
-                new = "active"
-            if new:
-                op = {"op": "SET_STATUS", "id": it["id"], "status": new}
-                ws.apply_op(op, at)
-                ops.append(op)
-                moved = True
-        if not moved:
-            break
-    return ops
-
-
-def _shared(item: dict) -> bool:
-    """True for a lesson served beyond one project: global or family scope."""
-    scope = str(item.get("scope", ""))
-    return scope == "global" or scope.startswith("family:")
-
-
 def _fail_pass_pairs(outcomes: list[dict]) -> dict[str, tuple[str, str]]:
     """Per task class, the first failed outcome followed later by a passing
     one: the evidence a pitfall needs (round2/01 section 3.7)."""
@@ -1057,9 +995,11 @@ def _pitfall_pair(rec: dict, pairs: dict[str, tuple[str, str]]) -> tuple[str, st
 
 
 def _note_ops(ws: Workspace, rec: dict, at: str, pairs: dict, by_model: str, ids: list[str]) -> tuple[list[dict], str]:
-    """Ops for one note after the admission gate: a vote on an item it
-    restates, a conflict link, or an ADD (a pitfall when a fail/pass pair
-    backs it)."""
+    """(ops, why not) for one note after the admission gate: an ADD (a
+    pitfall when a fail/pass pair backs it), nothing when an item says it
+    already. His newer words replace what they restate or contradict; an
+    observation never does that to his words, and against another
+    observation both stay, linked."""
     errs = check_note(rec)
     if rec.get("scope") == "project":
         errs.append("project lessons stay in the project")
@@ -1071,6 +1011,9 @@ def _note_ops(ws: Workspace, rec: dict, at: str, pairs: dict, by_model: str, ids
         return [], "not actionable: say what to do (an imperative, or should/must/never)"
     if project_specific(text, ids):
         return [], "names a path, file or project: keep it in that project's .brain/"
+    private = rules.private(text) if rec.get("trust") == "owner-stated" else ""
+    if private:
+        return [], f"looks like {private}: keep it in the project, the brain is public"
     pair = None if fact else _pitfall_pair(rec, pairs)
     item = note_item(rec, at[:10], "pitfall" if pair else "rule", by_model)
     if pair:
@@ -1086,40 +1029,19 @@ def _note_ops(ws: Workspace, rec: dict, at: str, pairs: dict, by_model: str, ids
         sim = jaccard(item["text"], other)
         if sim > best_sim or (sim == best_sim and row["id"] < best["id"]):
             best, best_sim = row, sim
-    sid = str(rec.get("session", ""))
-    if best is not None and negative(best["text"]) == negative(item["text"]):
-        op = {"op": "INC_HELPFUL", "id": best["id"], "n": 1, "session": sid,
-              "evidence": list(rec.get("evidence") or [])}
-        if item["origins"]:
-            op["origin"] = item["origins"][0]
-        return [op], ""
-    item["sessions"] = 1 if sid else 0
-    if sid:
-        item["evidence"].append(f"session:{sid}")
     ops = [{"op": "ADD", "file": "memory/facts.jsonl" if fact else "memory/items.jsonl", "item": item}]
-    if best is not None:
-        ops.append({"op": "LINK", "a": item["id"], "b": best["id"], "rel": "conflicts"})
-    return ops, ""
-
-
-def _used_op(rec: dict, outcomes: list[dict]) -> dict | None:
-    """Credit for a followed item, read from the same session's outcomes:
-    every gate green on the first run is a helpful vote, a failed outcome a
-    harmful one, anything else just records the use. Never from the model."""
-    if rec.get("followed") is not True:
-        return None
-    sid = str(rec.get("session", ""))
-    mine = [o for o in outcomes if str(o.get("session", "")) == sid]
-    ev = [f"outcome:{o['id']}" for o in mine]
-    if mine and all(o.get("passed") is True and o.get("first_pass", True) is True for o in mine):
-        op = {"op": "INC_HELPFUL", "id": rec.get("item"), "n": 1, "session": sid, "evidence": ev}
-        origin = rec.get("origin")
-        if isinstance(origin, str) and I.ORIGIN_RE.match(origin):
-            op["origin"] = origin
-        return op
-    if any(o.get("passed") is False for o in mine):
-        return {"op": "INC_HARMFUL", "id": rec.get("item"), "n": 1, "session": sid, "evidence": ev}
-    return {"op": "INC_HELPFUL", "id": rec.get("item"), "n": 0, "session": sid, "evidence": []}
+    if best is None:
+        return ops, ""
+    agree = negative(best["text"]) == negative(item["text"])
+    if item["trust"] == "owner-stated":
+        if best["id"] == item["id"]:
+            return [], KNOWN + best["id"]
+        return ops + [{"op": "SUPERSEDE", "old": best["id"], "new": item["id"], "evidence": list(item["evidence"])}], ""
+    if agree:
+        return [], KNOWN + best["id"]
+    if best.get("trust") == "owner-stated":
+        return [], f"contradicts what he said ({best['id']})"
+    return ops + [{"op": "LINK", "a": item["id"], "b": best["id"], "rel": "conflicts"}], ""
 
 
 def _record_problem(rec: dict) -> str:
@@ -1130,8 +1052,6 @@ def _record_problem(rec: dict) -> str:
     if kind == "trial" and (not rec.get("task") or not rec.get("arm") or not rec.get("task_class")
                             or not isinstance(rec.get("passed"), bool)):
         return "trial needs task, arm, task_class and passed (true or false)"
-    if kind == "used" and (not isinstance(rec.get("item"), str) or not isinstance(rec.get("followed"), bool)):
-        return "used needs item and followed (true or false)"
     if kind == "correction":
         ev = rec.get("evidence") or []
         if not ev or not all(OWNER_EV_RE.match(str(e)) for e in ev):
@@ -1143,29 +1063,28 @@ def _record_problem(rec: dict) -> str:
     return ""
 
 
-def _correction_rewrite(ws, rec: dict, at: str) -> list[dict]:
-    """An owner correction that gives the right wording (--text) replaces the
-    item: a new owner-stated item with his words as evidence, and the old one
-    superseded (kept in history, no longer recalled). Without --text the
-    correction stays a harmful vote, as before."""
+def _correction_ops(ws, rec: dict, at: str) -> list[dict]:
+    """What his correction of an item does at once. With the right wording
+    (--text) a new item in his name replaces it, the old one kept as history;
+    without it the item is no longer recalled."""
+    evidence = list(rec.get("evidence") or [])
+    stop = [{"op": "SET_STATUS", "id": rec["item"], "status": "demoted", "evidence": evidence}]
     text = " ".join(str(rec.get("text") or "").split())
-    if not text:
-        return []
     rel, old = ws.find(rec["item"])
-    if old is None:
-        return []
-    kind = "fact" if old.get("type") == "fact" else "rule"
+    if not text or old is None:
+        return stop
     item = note_item({"text": text, "class": old.get("class"), "scope": old.get("scope", "global"),
-                      "evidence": list(rec.get("evidence") or []), "session": rec.get("session", ""),
-                      "trust": "owner-stated"}, at[:10], kind)
-    item["sessions"] = 1
-    item["status"] = "active"
+                      "evidence": evidence, "session": rec.get("session", ""), "trust": "owner-stated"},
+                     at[:10], "fact" if old.get("type") == "fact" else "rule")
     if item["id"] == old["id"]:
         return []
-    return [{"op": "ADD", "file": rel, "item": item}, {"op": "SUPERSEDE", "old": old["id"], "new": item["id"]}]
+    return [{"op": "ADD", "file": rel, "item": item}, {"op": "SUPERSEDE", "old": old["id"], "new": item["id"], "evidence": evidence}]
 
 
-def build_consolidation(brain_root: Path | None = None, min_sessions: int = 2) -> tuple[dict | None, list[str]]:
+KNOWN = "known already: "
+
+
+def build_consolidation(brain_root: Path | None = None) -> tuple[dict | None, list[str]]:
     """One delta for every pending inbox file, plus a list of rejections.
 
     Returns (None, [reason]) when the new records cannot be folded into the
@@ -1207,9 +1126,6 @@ def build_consolidation(brain_root: Path | None = None, min_sessions: int = 2) -
         if problem:
             rejected.append(f"{f.name}:{n}: {problem}")
             continue
-        if rec.get("kind") == "used" and "helped" in rec:
-            rejected.append(f"{f.name}:{n}: 'helped' ignored; credit comes only from outcomes")
-            rec = {k: v for k, v in rec.items() if k != "helped"}
         fold.append(rec)
     outcomes = [r for r in fold if r["kind"] == "outcome"]
     if fold:
@@ -1232,16 +1148,8 @@ def build_consolidation(brain_root: Path | None = None, min_sessions: int = 2) -
         if kind == "ledger":
             month = str(rec.get("at", at))[:7]
             take([{"op": "APPEND_STAT", "file": f"stats/ledger/{month}.jsonl", "row": rec}], label)
-        elif kind == "used" and rec["id"] in good_ids:
-            op = _used_op(rec, outcomes)
-            if op:
-                take([op], label)
         elif kind == "correction" and rec["id"] in good_ids and isinstance(rec.get("item"), str):
-            fix = [{"op": "INC_HARMFUL", "id": rec["item"], "n": 1, "session": str(rec.get("session", "")),
-                    "evidence": list(rec["evidence"])}]
-            # Not "ops": that name is the delta's own list, which take() appends to.
-            fix += _correction_rewrite(ws, rec, at)
-            take(fix, label)
+            take(_correction_ops(ws, rec, at), label)
         elif kind == "note":
             note_ops, err = _note_ops(ws, rec, at, pairs, models.get(str(rec.get("session", "")), ""), ids)
             if err:
@@ -1255,55 +1163,9 @@ def build_consolidation(brain_root: Path | None = None, min_sessions: int = 2) -
         if f not in expected or done.get(f, 0) != expected[f]:
             continue
         rel = f.relative_to(root).as_posix()
-        take([{"op": "MARK_INBOX", "file": rel}], rel)
-    moves = _transitions(ws, at, min_sessions)
-    promos = [{"kind": "promotion", "id": record_id("", "promotion", f"{o['id']}|{at}"), "session": "", "at": at,
-               "item": o["id"]} for o in moves if o["status"] == "active"]
-    fold_op = next((o for o in ops if o["op"] == "ML_FOLD"), None)
-    if promos and (fold_op is not None or mlearn_module(optional=True) is not None):
-        if ws.apply_op({"op": "ML_FOLD", "records": promos}, at) == "":
-            if fold_op is None:
-                ops.insert(0, {"op": "ML_FOLD", "records": promos})
-            else:
-                fold_op["records"] = fold_op["records"] + promos
-    return make_delta(ops + moves, at), rejected
-
-
-# ---------------------------------------------------------------- decay
-def build_decay(brain_root: Path | None = None) -> tuple[dict | None, list[str]]:
-    """Demote items that have faded and retire long-demoted ones (within the
-    retire cap per file); return stale facts as lines to print.
-
-    Fading is ``mlearn.retention`` below the configured floor when that
-    module is present (a usage-based forgetting curve: an item followed often
-    fades slowly), else 90 days without use. Owner-stated items never fade (I-08)."""
-    root = Path(brain_root or c.BRAIN_ROOT)
-    at = c.now_iso()
-    ws = Workspace(root)
-    retention = getattr(mlearn_module(optional=True), "retention", None)
-    floor = (ws.ml_cfg.get("retention") or {}).get("threshold", RETENTION_FLOOR)
-    now = c.now()
-    ops: list[dict] = []
-    stale: list[str] = []
-    for rel in sorted(ws.rows):
-        to_retire = []
-        for row in ws.rows[rel]:
-            it = I.normalise(row)
-            if it.get("verified_on") and not it.get("valid_to") and \
-                    c.days_since(it["verified_on"]) > int(it.get("recheck_days", 90) or 90):
-                stale.append(f"stale fact {it['id']}: verified {it['verified_on']}, re-check every {it.get('recheck_days', 90)} days")
-            if it["trust"] == "owner-stated":  # what the owner said does not fade with disuse
-                continue
-            unused = c.days_since(it["last_used"] or it["created"])
-            if it["status"] in ("candidate", "probation", "active") and it["importance"] < 3:
-                faded = retention(it, now) < floor if retention else unused >= DEMOTE_AFTER_DAYS
-                if faded:
-                    ops.append({"op": "SET_STATUS", "id": it["id"], "status": "demoted"})
-            elif it["status"] == "demoted" and unused >= RETIRE_AFTER_DAYS:
-                to_retire.append((-unused, it["id"]))
-        limit = max(1, len(ws.rows[rel]) // 10)
-        ops += [{"op": "SET_STATUS", "id": iid, "status": "retired"} for _, iid in sorted(to_retire)[:limit]]
-    return (make_delta(ops, at) if ops else None), stale
+        why = [r for r in rejected if r.startswith(f"{f.name}:") and KNOWN not in r]
+        take([{"op": "MARK_INBOX", "file": rel, **({"rejected": why} if why else {})}], rel)
+    return make_delta(ops, at), rejected
 
 
 # ---------------------------------------------------------------- digest
@@ -1331,8 +1193,8 @@ def _parse(at: str) -> _dt.datetime | None:
     return d if d.tzinfo else d.replace(tzinfo=_dt.timezone.utc)
 
 
-def build_digest(brain_root: Path | None = None, weeks: int = 1) -> tuple[str, str]:
-    """(relative path, text) of the weekly digest, at most 15 lines."""
+def build_digest(brain_root: Path | None = None, weeks: int = 1) -> str:
+    """What changed in the last weeks, at most 15 lines."""
     root = Path(brain_root or c.BRAIN_ROOT)
     now = c.now()
     start = now - _dt.timedelta(days=7 * weeks)
@@ -1344,10 +1206,10 @@ def build_digest(brain_root: Path | None = None, weeks: int = 1) -> tuple[str, s
             continue
         delta = c.read_json(root / "learning" / "deltas" / f"{row.get('id')}.json", {}) or {}
         for op in delta.get("ops", []):
-            if op.get("op") == "ADD":
+            if op.get("op") == "RULE":
+                learned.append(f"he said: {c.clip(op['row'].get('text', ''), 100)}")
+            elif op.get("op") == "ADD":
                 learned.append(f"{op['item']['id']}: {c.clip(op['item'].get('text', ''), 80)}")
-            elif op.get("op") == "SET_STATUS" and op.get("status") == "active":
-                learned.append(f"{op['id']} is now active")
             elif op.get("op") == "SET_STATUS" and op.get("status") in ("retired", "demoted"):
                 retired.append(f"{op['id']} ({op['status']})")
     now_t: dict[str, list[int]] = {}
@@ -1389,7 +1251,7 @@ def build_digest(brain_root: Path | None = None, weeks: int = 1) -> tuple[str, s
     out += ["Retired:"] + (capped([f"- {l}" for l in retired], 2) or ["- nothing"])
     out += ["Efficiency (tokens per recorded task, this period vs previous four weeks):"] + (capped(eff, 3) or ["- no recorded tasks"])
     out += ["Unsure:"] + (capped([f"- {a} conflicts with {b}" for a, b in sorted(pairs)], 2) or ["- nothing"])
-    return f"learning/digest/{week}.md", "\n".join(out[:15]) + "\n"
+    return "\n".join(out[:15]) + "\n"
 
 
 # ---------------------------------------------------------------- verify
@@ -1402,16 +1264,18 @@ def _git(root: Path, *args: str) -> tuple[int, bytes]:
 
 
 def default_base(root: Path) -> str:
-    return "origin/main" if _git(root, "rev-parse", "--verify", "--quiet", "origin/main")[0] == 0 else "HEAD"
+    """Where this branch left ``main``. Not ``main`` itself: others land there
+    all day, and what this checkout lacks of it is nobody's hand edit."""
+    return br.out(root, "merge-base", "HEAD", "origin/main") or "HEAD"
 
 
-ZONE_DIRS = ("memory", "owner", "stats", "playbooks", "learning")
+ZONE_DIRS = ("memory", "owner", "stats", "playbooks", "learning", rules.PAGE)
 
 
 def _tree_files(root: Path) -> dict[str, bytes]:
     out = {}
     for d in ZONE_DIRS:
-        for p in sorted((root / d).rglob("*")) if (root / d).is_dir() else []:
+        for p in sorted((root / d).rglob("*")) if (root / d).is_dir() else [root / d]:
             rel = p.relative_to(root).as_posix()
             # Kernel files are hand-written and state files are rewritten by their
             # own script (the radar); neither is produced by deltas.
@@ -1421,7 +1285,7 @@ def _tree_files(root: Path) -> dict[str, bytes]:
 
 
 def _append_only(rel: str) -> bool:
-    return zone_of(rel) == "inbox" or rel.startswith("learning/digest/")
+    return zone_of(rel) == "inbox"
 
 
 def _one_session(data: bytes) -> str:
@@ -1453,8 +1317,10 @@ def _session_rewrite_ok(rel: str, head: bytes, base: bytes, handled: set[str]) -
     return bool(sid) and _one_session(base) == sid
 
 
-def verify(brain_root: Path | None = None, base: str | None = None) -> tuple[bool, list[str]]:
-    """Replay the deltas added since ``base`` on the base files and compare."""
+def verify(brain_root: Path | None = None, base: str | None = None, strict: bool = False) -> tuple[bool, list[str]]:
+    """Replay the deltas added since ``base`` on the base files and compare.
+    ``strict`` fails on a mismatch even while the zone is not locked; a
+    mismatch in his standing rules always fails, for every chat obeys them."""
     root = Path(brain_root or c.BRAIN_ROOT)
     if _git(root, "rev-parse", "--git-dir")[0] != 0:
         return False, ["learn verify: not a git repository"]
@@ -1490,17 +1356,133 @@ def verify(brain_root: Path | None = None, base: str | None = None) -> tuple[boo
                     if r is not None and (h is None or not h.startswith(r)) and \
                             not (h is not None and _session_rewrite_ok(rel, h, r, handled)):
                         problems.append(f"{rel}: changed other than by appending")
-                elif h != r:
+                elif h != r and not (rel == rules.PAGE and h == rules.page(c.read_jsonl(root / STANDING)).encode()):
                     problems.append(f"{rel}: {'not produced by any delta' if r is None else 'missing' if h is None else 'differs from the replayed deltas'}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     if not problems:
         return True, [f"learn verify: {len(new)} delta(s) replayed on {base}; learned zone matches"]
     locked = bool((c.read_json(root / "VERSION.json", {}) or {}).get("learned_zone_locked"))
-    if locked:
+    if locked or strict or any(p.startswith((rules.PAGE, STANDING)) for p in problems):
         return False, [f"learn verify: {len(problems)} learned-zone file(s) do not match the deltas"] + problems[:12]
     return True, ["learn verify: bootstrap period (learned zone not locked); mismatches are warnings only"] + \
         [f"warning: {p}" for p in problems[:12]]
+
+
+# ---------------------------------------------------------------- landing on main
+class Refused(Exception):
+    """The change cannot be made; the text says why."""
+
+
+@contextlib.contextmanager
+def fresh_main(root: Path, commit: str):
+    """The brain at ``commit`` in a temporary folder of its own."""
+    td = Path(tempfile.mkdtemp(prefix="brain-main-"))
+    try:
+        made = br.run(root, "worktree", "add", "-q", "--detach", str(td / "brain"), commit, timeout=120)
+        if made.returncode != 0:
+            raise Refused("could not open a copy of main: " + c.clip(made.stderr, 120))
+        yield td / "brain"
+    finally:
+        br.run(root, "worktree", "remove", "--force", str(td / "brain"))
+        shutil.rmtree(td, ignore_errors=True)
+        br.run(root, "worktree", "prune")
+
+
+def land_change(root: Path, work, message: str) -> tuple[str, str]:
+    """Run ``work(folder, commit)`` on a copy of the newest ``main``, check
+    that a replay of the deltas gives the same files, and land the result.
+    When someone else was faster it runs again on what they made, so two
+    chats that learn at once lose nothing. ``work`` returns False when there
+    is nothing to do. A brain without a remote is changed in place."""
+    root = Path(root)
+    if not br.has_remote(root):
+        return ("landed" if work(root, "") is not False else "same"), "in this checkout (it has no remote)"
+    last: dict = {}
+
+    def make(base: str) -> dict:
+        if last and not _touches_learning(root, last["base"], base):
+            return last["files"]  # what came in between changes nothing of this
+        with fresh_main(root, base) as copy:
+            out = {}
+            if work(copy, base) is not False:
+                ok, lines = verify(copy, base, strict=True)
+                if not ok:
+                    raise Refused("; ".join(lines[:3]))
+                out = {p: (copy / p).read_bytes() for _, p in br.changed(copy)}
+        last.update(base=base, files=out)
+        return out
+    return land.onto_main(root, make, message)
+
+
+def _touches_learning(root: Path, old: str, new: str) -> bool:
+    """True unless all that ``main`` gained in the learned zone are new inbox files."""
+    diff = br.run(root, "diff", "--name-status", "--no-renames", old, new, "--", *ZONE_DIRS)
+    return diff.returncode != 0 or any(not l.startswith("A\t" + c.INBOX_DIR) for l in diff.stdout.splitlines())
+
+
+def stranded(root: Path, base: str) -> tuple[list[dict], dict]:
+    """Records on unmerged branches of the remote that ``base`` lacks, and what
+    was seen. Compared by line and by record, never by commit: squashed and
+    half-merged branches carry the same lines. Of a session's cost rows only
+    the fullest counts."""
+    def inbox(ref: str) -> dict[str, str]:
+        rows = [r.split("\t", 1) for r in br._names(br.out(root, "ls-tree", "-r", "-z", ref, c.INBOX_DIR))]
+        return {head.split()[-1]: path for head, path in rows if path.endswith(".jsonl")}
+
+    def lines(blobs) -> list[str]:
+        return list(dict.fromkeys(x for t in br._cat(root, list(blobs)) for x in land.lines_of(t)))
+
+    here = inbox(base)
+    have = lines(here)
+    ledgers = br._names(br.out(root, "ls-tree", "-r", "-z", "--name-only", base, "stats/ledger/"))
+    known, ids, cost = set(have), {line_id(x) for x in have}, {}
+    for row in (as_row(x) for x in have + lines(f"{base}:{p}" for p in ledgers)):
+        if row.get("kind") == "ledger" and ledger_weight(row) > cost.get(str(row.get("session")), (0, "")):
+            cost[str(row.get("session"))] = ledger_weight(row)
+    open_ = br.not_in(root, base)
+    blobs: dict[str, set] = {}
+    for b in br.remote_branches(root):
+        if b["name"] in open_:
+            for sha in inbox(b["sha"]):
+                if sha not in here:
+                    blobs.setdefault(sha, set()).add(b["name"])
+    found: dict[str, dict] = {}
+    left, broken = {}, 0
+    for line in lines(blobs):
+        if line in known:
+            continue
+        row = as_row(line)
+        kind = row.get("kind")
+        if not kind or kind not in KINDS:
+            broken += 1
+        elif kind in LEFT_OUT:
+            left[kind] = left.get(kind, 0) + 1
+        elif kind == "note" and row.get("trust") == "owner-stated" and rules.private(str(row.get("text", ""))):
+            left["personal"] = left.get("personal", 0) + 1
+        elif kind == "ledger" and line_id(line) != line:
+            if ledger_weight(row) > cost.get(str(row["session"]), (0, "")):
+                cost[str(row["session"])] = ledger_weight(row)
+                found[line_id(line)] = with_id(row)
+        elif line_id(line) not in ids:
+            found.setdefault(line_id(line), with_id(row))
+    return list(found.values()), {"branches": len({n for names in blobs.values() for n in names}), "left": left, "broken": broken}
+
+
+def came_in(records: list[dict], seen: dict) -> str:
+    """One line on what the other branches held."""
+    count = lambda kind: sum(r.get("kind") == kind for r in records)
+    money = sum(float(m.get("cost") or 0) for r in records if r.get("kind") == "ledger"
+                for m in (r.get("models") or {}).values() if isinstance(m, dict))
+    parts = [f"{count('ledger')} session(s) worth ${money:,.0f} at list prices"] if count("ledger") else []
+    parts += [f"{count(k)} {word}" for k, word in (("note", "note(s)"), ("correction", "correction(s)"), ("outcome", "outcome(s)"),
+                                                   ("review", "review(s)"), ("hire", "helper contract(s)")) if count(k)]
+    out = f"from branches nobody merged: {', '.join(parts)}" if parts else \
+        f"nothing new on the {seen['branches']} unmerged branch(es) with records of their own"
+    skipped = [f"{seen['left'][k]:,} {w}" for k, w in (("lead", "radar lead(s)"), ("trial", "trial row(s)"),
+                                                                ("personal", "note(s) with something personal of his")) if seen["left"].get(k)]
+    skipped += [f"{seen['broken']} unreadable line(s)"] if seen["broken"] else []
+    return out + (f"; left there: {', '.join(skipped)}" if skipped else "")
 
 
 # ---------------------------------------------------------------- cli
@@ -1531,13 +1513,14 @@ def build_note(args, root: Path) -> tuple[dict | None, Path | None, str]:
     if errs:
         return None, None, "; ".join(errs)
     project = _managed_project(args, root)
-    rec["origin"] = project_origin(project)
-    if args.scope != "project":
-        names = known_project_ids(root) + project_words(project)
-        if project_specific(rec["text"], names):
-            return None, None, "names a path, file or project: record it with --scope project in that project's .brain/"
-        if any(project_specific(e, names) for e in rec["evidence"] if not e.startswith("review:")):
-            return None, None, "evidence names a path, file or project: name the gate, test or run instead"
+    names = known_project_ids(root) + project_words(project)
+    if args.scope == "project" or project_specific(rec["text"], names):
+        return None, None, "it is about one project, and the brain is public: `BRAIN lesson \"…\"` keeps it in the project"
+    private = rules.private(rec["text"]) if args.trust == "owner-stated" else ""
+    if private:
+        return None, None, f"looks like {private}, and the brain is public: keep it in the project"
+    if any(project_specific(e, names) for e in rec["evidence"] if not e.startswith("review:")):
+        return None, None, "evidence names a path, file or project: name the gate, test or run instead"
     evidence, why = resolve_evidence(rec["evidence"], sid, project, root)
     if why:
         return None, None, why
@@ -1559,26 +1542,16 @@ def cmd_note(args) -> int:
     if rec is None:
         print("note refused: " + why)
         return 1
-    if args.scope == "project":
-        if project is None:
-            print("no managed project found (attach one, or run: brain init <path>)")
-            return 1
-        item = note_item(rec, c.today())
-        path = project / ".brain" / "memory" / "lessons.jsonl"
-        if any(r.get("id") == item["id"] for r in c.read_jsonl(path)):
-            print(f"already recorded as {item['id']}")
-            return 0
-        bad = I.validate_item(item)
-        if bad:
-            print("note refused: " + bad[0])
-            return 1
-        c.append_jsonl(path, item)
-        print(f"project lesson {item['id']} recorded as a candidate in .brain/memory/lessons.jsonl")
-        return 0
     path = _writable_session_file(root, rec["session"])
     c.append_jsonl(path, with_id(rec))
-    print(f"note recorded in the inbox ({path.name}); it is reviewed at the next consolidation")
+    print(f"note recorded{_landed(root)}")
     return 0
+
+
+def _landed(root: Path) -> str:
+    """Land what was just recorded; the end of the sentence that says so."""
+    said = land.records(root)
+    return "; " + said if said else ""
 
 
 CORRECTION_KINDS = ("sizing", "fact", "quality", "work")
@@ -1661,7 +1634,7 @@ def cmd_correction(args) -> int:
             rec["words"] = hashed_words(args.request, project_salt(project))
     path = _writable_session_file(root, sid)
     c.append_jsonl(path, with_id(rec))
-    print(f"owner correction ({args.kind}) recorded in the inbox ({path.name}); it counts at the next consolidation")
+    print(f"owner correction ({args.kind}) recorded; it counts from the next `BRAIN learn consolidate`{_landed(root)}")
     return 0
 
 
@@ -1687,84 +1660,91 @@ def cmd_review(args) -> int:
     return 0
 
 
-def writer_problem(root: Path) -> str:
-    """One line when this checkout should not consolidate, else "". Learning
-    has one writer: a brain-only session on an up-to-date main. Two branches
-    that each consolidate conflict on stats/ml.json, the manifest and the
-    changelog when both are merged (simulated 2026-11-11: three conflicts),
-    and the owner cannot resolve a conflict from his phone."""
-    import subprocess
-    import os
-    managed = [p for p in c.sibling_dirs(root) if c.is_managed(p)]
-    if os.environ.get("BRAIN_PROJECT") or managed:
-        return ("a project is attached; working sessions only add inbox files, and consolidation runs in a "
-                "brain-only session (the weekly learning run, or \"Consolidate\" in a chat with only the brain)")
-    try:
-        r = subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", "origin/main", "HEAD"],
-                           capture_output=True, timeout=20)
-    except (OSError, subprocess.SubprocessError):
-        return ""
-    if r.returncode == 1:
-        return "this branch does not contain the latest origin/main: fetch and merge main first, so two consolidations never overlap"
-    return ""  # 0: up to date; anything else: no git or no origin/main, nothing to compare
-
-
 def cmd_consolidate(args) -> int:
-    problem = writer_problem(c.BRAIN_ROOT)
-    if problem and not getattr(args, "force", False):
-        print(f"consolidation not run: {problem}. Use --force only if you are sure no other branch consolidates.")
-        return 1
-    leads = official_leads(c.BRAIN_ROOT)
-    bad_lines, bad_files = inbox_unreadable(c.BRAIN_ROOT)
-    if bad_lines:
-        print(f"inbox: {bad_lines} unreadable line(s) in {bad_files} file(s) skipped; the valid records are used")
-    delta, rejected = build_consolidation(min_sessions=args.min_sessions)
-    if delta is None:
-        if rejected:
-            print("consolidation refused, nothing written: " + rejected[0])
+    """Collect, fold, check and land, from whatever chat runs it."""
+    root = Path(getattr(args, "brain_root", None) or c.BRAIN_ROOT)
+    said: list[str] = []
+    if br.has_remote(root):
+        mine = "" if getattr(args, "dry_run", False) else land.records(root)
+        said += [mine] if mine else []
+        problem = br.fetch(root)
+        if not problem and br.out(root, "rev-parse", "--is-shallow-repository") == "true":
+            r = br.run(root, "fetch", "-q", "--unshallow", "origin", timeout=600)
+            problem = "" if r.returncode == 0 else "the history is cut off and could not be completed: " + c.clip(r.stderr, 100)
+        if problem:
+            print(f"consolidation not run, nothing changed: {problem}. Run it again: `BRAIN learn consolidate`")
             return 1
-        print("nothing to consolidate: the inbox has no pending files")
-        return 0
-    counts: dict[str, int] = {}
-    for op in delta["ops"]:
-        counts[op["op"]] = counts.get(op["op"], 0) + 1
-    print(f"delta {delta['id']}: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
-    for r in rejected[:4]:
-        print(f"rejected {r}")
-    if len(rejected) > 4:
-        print(f"rejected {len(rejected) - 4} more")
-    for lead in leads[:2]:
-        print(f"lead to confirm at its source: {c.clip(str(lead.get('title', '')), 60)} {lead.get('url', '')}")
-    if len(leads) > 2:
-        print(f"and {len(leads) - 2} more official lead(s)")
-    if args.dry_run:
-        print("dry run: nothing written")
-        return 0
-    ok, lines = apply_delta(delta)
-    print("\n".join(lines[:6]))
-    return 0 if ok else 1
+    lines: list[str] = []
+
+    def work(folder: Path, base: str) -> bool:
+        lines.clear()
+        if base:
+            records, seen = stranded(root, base)
+            lines.append(came_in(records, seen))
+            if records:
+                text = c.dump_jsonl(records)
+                c.write_text(folder / c.INBOX_DIR / f"{c.today()}-collected-{c.sha256_text(text)[:10]}.jsonl", text)
+        bad, files = inbox_unreadable(folder)
+        if bad:
+            lines.append(f"{bad} unreadable line(s) in {files} inbox file(s) skipped")
+        leads = official_leads(folder)
+        delta, rejected = build_consolidation(folder)
+        if delta is None:
+            if rejected:
+                raise Refused(rejected[0])
+            lines.append("nothing to consolidate: no pending records on main")
+            return False
+        ok, log = apply_delta(delta, folder) if not getattr(args, "dry_run", False) else (True, [])
+        if not ok:
+            raise Refused("; ".join(log[:3]))
+        n: dict[str, int] = {}
+        for op in delta["ops"]:
+            n[op["op"]] = n.get(op["op"], 0) + 1
+        known = sum(KNOWN in r for r in rejected)
+        refused = [r for r in rejected if KNOWN not in r]
+        lines.append(f"{'dry run' if getattr(args, 'dry_run', False) else delta['id']}: {n.get('ADD', 0)} lesson(s) and fact(s) added, {n.get('SUPERSEDE', 0)} replaced, "
+                     f"{known} known already, {len(refused)} not taken; {n.get('APPEND_STAT', 0)} session cost row(s); {n.get('MARK_INBOX', 0)} inbox file(s) done")
+        lines.extend(f"new: {c.clip(op['item']['text'], 150)}" for op in delta["ops"] if op["op"] == "ADD" and n["ADD"] <= 6)
+        lines.extend(f"not taken: {r}" for r in refused[:4])
+        if len(refused) > 4:
+            lines.append(f"not taken: {len(refused) - 4} more, each with its file and line in learning/CHANGELOG.md")
+        lines.extend(f"lead to confirm at its source: {c.clip(str(l.get('title', '')), 60)} {l.get('url', '')}" for l in leads[:2])
+        return not getattr(args, "dry_run", False)
+    try:
+        how, note = land_change(root, work, "learn: consolidate")
+    except (Refused, OSError) as e:
+        print("\n".join([*said, f"consolidation refused, nothing changed: {e}"]))
+        return 1
+    print("\n".join(said + lines))
+    if how == "landed":
+        print(f"checked against a replay and landed: {note}")
+    elif how != "same":
+        print(f"NOT landed, nothing changed: {note}. The records are safe where they are; run it again: `BRAIN learn consolidate`")
+        return 1
+    return 0
 
 
 def cmd_apply(args) -> int:
+    root = Path(getattr(args, "brain_root", None) or c.BRAIN_ROOT)
     delta = c.read_json(args.delta)
     if not isinstance(delta, dict):
         print(f"cannot read a delta from {args.delta}")
         return 1
     # A hand-written delta may only curate (final review 2026-11-11, D1):
-    # adding items, giving credit and folding statistics come only from
-    # consolidating recorded, verified evidence, and promotion is earned.
+    # adding items and folding statistics come only from consolidating
+    # recorded, verified evidence.
     for i, op in enumerate(delta.get("ops") or []):
         if not isinstance(op, dict):
             continue
         kind = op.get("op")
         if kind not in MANUAL_OPS:
             print(f"refused, nothing changed: op {i + 1} is {kind}; by hand a delta may only {', '.join(sorted(MANUAL_OPS))} "
-                  "(new items, credit and statistics come from `brain learn consolidate`)")
+                  "(new items and statistics come from `brain learn consolidate`, his rules from `brain rule add`)")
             return 1
         if kind == "SET_STATUS" and op.get("status") not in ("demoted", "retired"):
-            print(f"refused, nothing changed: op {i + 1} sets {op.get('id')} to {op.get('status')}; promotion is earned from evidence, never set by hand")
+            print(f"refused, nothing changed: op {i + 1} sets {op.get('id')} to {op.get('status')}; by hand an item can only be demoted or retired")
             return 1
-        if any(OWNER_EV_RE.match(str(e)) for e in op.get("evidence") or []):
+        if _his_words(op):
             print(f"refused, nothing changed: op {i + 1} carries owner evidence; give the owner's words as `quote` so they are checked now")
             return 1
     # The time is now: a hand-written delta cannot be stamped into the past.
@@ -1778,27 +1758,27 @@ def cmd_apply(args) -> int:
                 print(f"refused, nothing changed: {err}")
                 return 1
             op.setdefault("evidence", []).append(ev)
-    ok, lines = apply_delta(delta, budget=args.budget)
-    print(("" if ok else "refused, nothing changed: ") + "\n".join(lines[:10]))
-    return 0 if ok else 1
+    said: list[str] = []
 
-
-def cmd_decay(args) -> int:
-    delta, stale = build_decay()
-    for s in stale[:8]:
-        print(s)
-    if delta is None:
-        print("decay: nothing to demote or retire")
-        return 0
-    ok, lines = apply_delta(delta)
-    print("\n".join(lines[:6]))
-    return 0 if ok else 1
+    def work(folder: Path, _base: str) -> None:
+        ok, lines = apply_delta(delta, folder, budget=args.budget)
+        if not ok:
+            raise Refused("\n".join(lines[:10]))
+        said[:] = lines[:10]
+    try:
+        how, note = land_change(root, work, "learn: " + str(delta.get("id", "curate")))
+    except (Refused, OSError) as e:
+        print(f"refused, nothing changed: {e}")
+        return 1
+    if how not in ("landed", "same"):
+        print(f"NOT landed, nothing changed: {note}. Run it again")
+        return 1
+    print("\n".join(said + [note]))
+    return 0
 
 
 def cmd_digest(args) -> int:
-    rel, text = build_digest(weeks=args.weeks)
-    c.write_text(c.BRAIN_ROOT / rel, text)
-    print(text, end="")
+    print(build_digest(weeks=args.weeks), end="")
     return 0
 
 
@@ -1810,12 +1790,15 @@ def cmd_verify(args) -> int:
 
 def status_lines(brain_root: Path | None = None) -> list[str]:
     root = Path(brain_root or c.BRAIN_ROOT)
-    counts: dict[str, int] = {s: 0 for s in I.STATUS if s != "retired"}
+    counts: dict[str, int] = {"active": 0, "demoted": 0}
+    stale = []
     conflicts = 0
     for _rel, row in Workspace(root).all_items():
         it = I.normalise(row)
         counts[it["status"]] = counts.get(it["status"], 0) + 1
         conflicts += bool(it["conflicts"])
+        if it.get("verified_on") and not it.get("valid_to") and c.days_since(it["verified_on"]) > int(it.get("recheck_days", 90) or 90):
+            stale.append(it["id"])
     archived = len(c.read_jsonl(root / ARCHIVE))
     pend = pending_inbox(root)
     recs = sum(len(c.read_jsonl(p)) for p in pend)
@@ -1830,7 +1813,7 @@ def status_lines(brain_root: Path | None = None) -> list[str]:
         + f"); {len(official_leads(root))} unhandled official lead(s)",
         f"last delta: {last['id']} at {last['at']} ({last['ops_count']} op(s))" if last else "last delta: none yet",
         f"deltas applied: {len(rows)}",
-    ]
+    ] + ([f"facts past their re-check date: {', '.join(stale[:5])}" + (f" (+{len(stale) - 5})" if len(stale) > 5 else "")] if stale else [])
 
 
 def cmd_status(args) -> int:
@@ -1842,14 +1825,14 @@ def register(sub) -> None:
     p = sub.add_parser("learn", help="the learning pipeline (only writer of the learned zone)")
     s = p.add_subparsers(dest="learn_cmd")
 
-    n = s.add_parser("note", help="record a lesson candidate with evidence", description=EVIDENCE_HELP)
+    n = s.add_parser("note", help="record a lesson for every project, with evidence", description=EVIDENCE_HELP)
     n.add_argument("--text", required=True)
     n.add_argument("--class", dest="cls", action="append", default=[], required=True,
                    help="task class tag (repeatable; \"a,b\" is split into two tags)")
     n.add_argument("--evidence", action="append", default=[],
                    help="gate:<id>, test:<name>, run:<log>, outcome:<id> or review:<file> (repeatable)")
     n.add_argument("--quote", help="the owner's own words from a turn he typed in this session (checked in the transcript)")
-    n.add_argument("--scope", default="global")
+    n.add_argument("--scope", default="global", help="global or family:<family>")
     n.add_argument("--trust", default="observed", choices=TRUST_NOTE,
                    help="observed: learned from an outcome seen in this session; sourced: a rule derived from cited "
                         "research (needs review:<memo> evidence); owner-stated needs --quote; external needs "
@@ -1863,7 +1846,7 @@ def register(sub) -> None:
     k.add_argument("--kind", required=True, choices=CORRECTION_KINDS)
     k.add_argument("--quote", required=True, help="the owner's own words from a turn he typed in this session")
     k.add_argument("--item", help="id of the corrected memory item (fact, quality)")
-    k.add_argument("--text", help="fact, quality: the right wording; the item is replaced by an owner-stated one and the old one superseded")
+    k.add_argument("--text", help="fact, quality: the right wording; the item is replaced by an owner-stated one; without it the item is no longer used")
     k.add_argument("--from-tier", type=int, choices=(0, 1, 2, 3), help="sizing: the tier the work was given")
     k.add_argument("--to-tier", type=int, choices=(0, 1, 2, 3), help="sizing: the tier the owner says it was")
     k.add_argument("--request", help="sizing: the request text; only salted word hashes are kept, in the project")
@@ -1883,25 +1866,23 @@ def register(sub) -> None:
     r.add_argument("--round", type=int, help="review round (default: next for this session and class)")
     r.set_defaults(func=cmd_review)
 
-    k = s.add_parser("consolidate", help="turn pending inbox files into one delta and apply it")
-    k.add_argument("--force", action="store_true", help="consolidate even with a project attached or behind origin/main")
-    k.add_argument("--dry-run", action="store_true")
-    k.add_argument("--min-sessions", type=int, default=2)
-    k.set_defaults(func=cmd_consolidate)
+    for name, text in (("consolidate", "fold every pending record into the learned zone and land it on main, from any chat"),
+                       ("collect", "the same: it starts by taking the records left on unmerged branches")):
+        k = s.add_parser(name, help=text)
+        k.add_argument("--dry-run", action="store_true", help="say what would come in; nothing is written")
+        k.set_defaults(func=cmd_consolidate)
 
     a = s.add_parser("apply", help="apply a delta file (all or nothing)")
     a.add_argument("delta")
     a.add_argument("--budget", type=int, default=DEFAULT_BUDGET, help="items allowed per file")
     a.set_defaults(func=cmd_apply)
 
-    s.add_parser("decay", help="demote faded items and retire long-demoted ones; flag stale facts").set_defaults(func=cmd_decay)
-
-    d = s.add_parser("digest", help="write the weekly digest (15 lines at most)")
+    d = s.add_parser("digest", help="what changed in the last weeks (15 lines at most)")
     d.add_argument("--weeks", type=int, default=1)
     d.set_defaults(func=cmd_digest)
 
-    v = s.add_parser("verify", help="CI: replay recorded deltas on the base and compare")
-    v.add_argument("--base", help="git ref (default origin/main, else HEAD)")
+    v = s.add_parser("verify", help="replay the recorded deltas on the base and compare")
+    v.add_argument("--base", help="git ref (default: where this branch left origin/main)")
     v.set_defaults(func=cmd_verify)
 
     from . import outcomes  # lead-recorded outcomes of other sessions' items, and the run-record importer

@@ -297,7 +297,7 @@ def import_and_consolidate(run_file: Path, root: Path = BRAIN, consolidate: bool
     code = outcomes.cmd_import_trials(ns)
     if code or not consolidate:
         return code
-    return learn.cmd_consolidate(argparse.Namespace(force=False, dry_run=False, min_sessions=2))
+    return learn.cmd_consolidate(argparse.Namespace(dry_run=False))
 
 
 def subprocess_runner(argv: list[str], cwd: Path, env: dict, timeout: float) -> dict:

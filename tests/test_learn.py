@@ -1,9 +1,9 @@
-"""Learning pipeline: note validation, the admission gate, dedupe, two-key
-promotion, credit from outcomes only, pitfalls, conflicts, SUPERSEDE, the
-EDIT_TEXT collapse guard, ML_FOLD, refusals, idempotency, manifest hashes,
-CI replay, decay and digest. Every test works on a temporary brain; the real
-learned zone is never touched. ``engine.mlearn`` is replaced by a small fake
-(``learn.MLEARN``) except in the one test that exercises the real module."""
+"""Learning pipeline: note validation, the admission gate, dedupe, pitfalls,
+conflicts, his corrections, SUPERSEDE, the EDIT_TEXT collapse guard, ML_FOLD,
+refusals, idempotency, manifest hashes, the replay and the digest. Every test
+works on a temporary brain; the real learned zone is never touched.
+``engine.mlearn`` is replaced by a small fake (``learn.MLEARN``) except in the
+one test that exercises the real module."""
 import importlib.util
 import json
 import os
@@ -41,17 +41,11 @@ def outcome(session, cls="build", passed=True, first_pass=None, at=NOW, **kw):
             "first_pass": passed if first_pass is None else first_pass, "tokens": 100, **kw}
 
 
-def used(session, iid, followed=True, **kw):
-    return {"kind": "used", "session": session, "at": NOW, "item": iid, "followed": followed, **kw}
-
-
 class FakeML:
     """Stands in for engine.mlearn: a deterministic fold that remembers record
-    ids and kinds, a per-item score table and a per-item retention table."""
+    ids and kinds."""
 
-    def __init__(self, scores=None, retention=None):
-        self.scores = scores or {}
-        self.ret = retention or {}
+    def __init__(self):
         self.calls = []
 
     def fold(self, state, records, cfg):
@@ -62,12 +56,6 @@ class FakeML:
         for r in new:
             kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
         return {"seen": sorted(seen | {r["id"] for r in new}), "kinds": kinds, "n": len(seen) + len(new)}
-
-    def item_score(self, state, it):
-        return self.scores.get(it["id"], 1.0)
-
-    def retention(self, it, now):
-        return self.ret.get(it["id"], 1.0)
 
 
 class BrainCase(unittest.TestCase):
@@ -141,12 +129,21 @@ class NoteValidationTest(unittest.TestCase):
         self.assertFalse(learn.project_specific("Check input and/or output before release", []))
 
     def test_record_ids_are_stable_and_per_kind(self):
-        a = learn.with_id(used("s1", "lsn-aa"))
-        self.assertEqual(a["id"], learn.with_id(used("s1", "lsn-aa"))["id"])
+        a = learn.with_id(outcome("s1"))
+        self.assertEqual(a["id"], learn.with_id(outcome("s1"))["id"])
         self.assertEqual(len(a["id"]), 16)
-        self.assertNotEqual(a["id"], learn.with_id(used("s1", "lsn-bb"))["id"])
-        self.assertNotEqual(a["id"], learn.with_id(used("s2", "lsn-aa"))["id"])
+        self.assertNotEqual(a["id"], learn.with_id(outcome("s1", cls="fix"))["id"])
+        self.assertNotEqual(a["id"], learn.with_id(outcome("s2"))["id"])
         self.assertEqual(learn.with_id({**a, "id": "fixed"})["id"], "fixed")
+
+    def test_a_verb_in_any_clause_or_a_condition_makes_a_lesson(self):
+        for text in ("Watch the queue of accepted items and stop opening chats while it grows.",
+                     "Usage ran out twice in one project. Say first what a chat has cost.",
+                     "Past 200,000 tokens of context, finish the item and hand over.",
+                     "When two scripts share a class name, only one of them is registered."):
+            with self.subTest(text):
+                self.assertTrue(learn.actionable(text))
+        self.assertFalse(learn.actionable("A cold trial of a new skill exposed gaps that fixture tests did not."))
 
 
 class ConsolidateTest(BrainCase):
@@ -168,25 +165,18 @@ class ConsolidateTest(BrainCase):
         self.assertNotIn("ROUTE_OUTCOME", learn.OPS)
         self.assertIsNone(learn.build_consolidation(self.root)[0])  # inbox now marked
 
-    def test_near_duplicate_becomes_helpful_vote(self):
-        c.write_jsonl(self.root / "memory/items.jsonl",
-                      [item("pb-gate-push", "Run the full gate before every push to main")])
-        self.inbox(note("Run the full gate before every push to main branch", evidence=("gate:release exit 1",)))
-        delta, _ = self.consolidate()
-        self.assertEqual([o["op"] for o in delta["ops"]], ["INC_HELPFUL", "MARK_INBOX"])
-        it = self.items()
-        self.assertEqual(list(it), ["pb-gate-push"])
-        self.assertEqual(it["pb-gate-push"]["helpful"], 1)
-        self.assertIn("gate:release exit 1", it["pb-gate-push"]["evidence"])
-
-    def test_contained_note_is_support_not_a_new_item(self):
+    def test_a_lesson_that_says_the_same_is_not_added_again(self):
         long = "Run the full gate before every push to main and check the live site on the phone afterwards"
         c.write_jsonl(self.root / "memory/items.jsonl", [item("pb-gate-live", long)])
+        before = (self.root / "memory/items.jsonl").read_bytes()
         short = "Run the full gate before every push"
-        self.assertLess(learn.jaccard(long, short), learn.SIMILAR)
-        self.inbox(note(short, session="s2"))
-        delta, _ = self.consolidate()
-        self.assertEqual([o["op"] for o in delta["ops"]], ["INC_HELPFUL", "MARK_INBOX"])
+        self.assertLess(learn.jaccard(long, short), learn.SIMILAR)  # found by containment
+        self.inbox(note(short, session="s2"), note(long + " today", session="s3"))
+        delta, rejected = self.consolidate()
+        self.assertEqual([o["op"] for o in delta["ops"]], ["MARK_INBOX"])
+        self.assertTrue(all(learn.KNOWN + "pb-gate-live" in r for r in rejected) and len(rejected) == 2, rejected)
+        self.assertNotIn("rejected", delta["ops"][0], "a repeated lesson is no failure")
+        self.assertEqual((self.root / "memory/items.jsonl").read_bytes(), before)
 
     def test_admission_gate_rejects_vague_and_project_notes(self):
         (self.root / "evals").mkdir()
@@ -201,87 +191,36 @@ class ConsolidateTest(BrainCase):
         self.assertTrue(all("path, file or project" in r for r in rejected[1:]))
         self.assertEqual(len(self.items()), 1)
 
-    def test_promotion_bar_reads_the_config_and_falls_back(self):
-        # Review item M18: the bar was only an inline constant.
-        import tempfile
-        from engine import learn as L
-        with tempfile.TemporaryDirectory() as d:
-            root = Path(d)
-            self.assertEqual(L.promote_multiplier(root), L.PROMOTE_MULTIPLIER)
-            c.write_json(root / L.ML_CONFIG, {"learning": {"promote_multiplier": 0.6}})
-            self.assertEqual(L.promote_multiplier(root), 0.6)
-            c.write_json(root / L.ML_CONFIG, {"learning": {"promote_multiplier": "high"}})
-            self.assertEqual(L.promote_multiplier(root), L.PROMOTE_MULTIPLIER)
+    def test_a_lesson_counts_at_once_from_one_session(self):
+        self.inbox(note("Check the phone layout at 390 pixels before calling a screen done"),
+                   note("Reply in the language the owner writes in", trust="owner-stated", evidence=(OWNER_EV,)))
+        self.consolidate()
+        self.assertEqual([r["status"] for r in self.items().values()], ["active", "active"])
 
-    def test_two_key_promotion(self):
-        text = "Check the phone layout at 390 pixels before calling a screen done"
-        self.inbox(note(text, session="s1", origin="a" * 12), outcome("s9"))  # mlearn now holds data
+    def test_his_newer_words_replace_what_they_restate_or_contradict(self):
+        c.write_jsonl(self.root / "memory/items.jsonl", [
+            item("own-aa", "Always squash commits before merging a pull request", trust="owner-stated", evidence=[OWNER_EV])])
+        self.inbox(note("Never squash commits before merging a pull request", trust="owner-stated", evidence=(OWNER_EV,)))
         self.consolidate()
-        (iid, row), = self.items().items()
-        self.assertEqual((row["status"], row["sessions"]), ("candidate", 1))
-        self.ml.scores[iid] = 0.8  # mlearn has data and its lower bound is weak
-        self.inbox(note(text + " today", session="s2", origin="b" * 12))  # a second project: origins key met
-        self.consolidate()
-        row = self.items()[iid]
-        self.assertEqual((row["status"], row["sessions"]), ("probation", 2))  # sessions key met, mlearn key not
-        self.ml.scores[iid] = 1.1
-        self.inbox(note(text + " again", session="s3"))
-        delta, _ = self.consolidate()
-        self.assertEqual(self.items()[iid]["status"], "active")
-        fold = next(o for o in delta["ops"] if o["op"] == "ML_FOLD")
-        self.assertEqual([(r["kind"], r["item"]) for r in fold["records"]], [("promotion", iid)])
+        rows = self.items()
+        self.assertEqual(rows["own-aa"]["valid_to"], "2026-11-10")
+        (new,) = [r for r in rows.values() if r["id"] != "own-aa"]
+        self.assertEqual(new["supersedes"], ["own-aa"])
 
-    def test_one_session_is_not_enough(self):
-        self.inbox(note("Check the phone layout at 390 pixels before calling a screen done", session="s1"))
-        self.consolidate()
-        (iid, _), = self.items().items()
-        self.inbox(outcome("s1"), used("s1", iid))  # helped once, but still one session
-        self.consolidate()
-        row = self.items()[iid]
-        self.assertEqual((row["helpful"], row["sessions"], row["status"]), (1, 1, "probation"))
-
-    def test_credit_comes_only_from_outcomes(self):
-        """I-07: a used record says whether the item was followed; the
-        session's gate outcome decides helpful or harmful. A 'helped' field
-        is ignored and reported."""
-        c.write_jsonl(self.root / "memory/items.jsonl", [item("lsn-aa"), item("lsn-bb", "Pin the toolchain in every build")])
-        self.inbox(outcome("s1", passed=True), used("s1", "lsn-aa"),
-                   outcome("s2", passed=False), used("s2", "lsn-bb", helped=True),
-                   used("s3", "lsn-aa", followed=False, helped=True))
+    def test_an_observation_never_overrules_his_words(self):
+        c.write_jsonl(self.root / "memory/items.jsonl", [
+            item("own-aa", "Always squash commits before merging a pull request", trust="owner-stated", evidence=[OWNER_EV])])
+        self.inbox(note("Never squash commits before merging a pull request"))
         delta, rejected = self.consolidate()
-        rows = self.items()
-        self.assertEqual((rows["lsn-aa"].get("helpful", 0), rows["lsn-aa"].get("harmful", 0)), (1, 0))
-        self.assertEqual((rows["lsn-bb"].get("helpful", 0), rows["lsn-bb"].get("harmful", 0)), (0, 1))
-        self.assertEqual(sum("'helped' ignored" in r for r in rejected), 2)
-        folded = next(o for o in delta["ops"] if o["op"] == "ML_FOLD")["records"]
-        self.assertFalse(any("helped" in r for r in folded))
-        self.assertIn("outcome:", " ".join(rows["lsn-aa"]["evidence"]))
+        self.assertIn("contradicts what he said (own-aa)", rejected[0])
+        self.assertEqual(list(self.items()), ["own-aa"])
+        self.assertIn("contradicts what he said", (self.root / learn.CHANGELOG).read_text())
 
-    def test_rework_and_missing_outcome_record_use_without_credit(self):
-        c.write_jsonl(self.root / "memory/items.jsonl", [item("lsn-aa")])
-        self.inbox(outcome("s1", passed=True, first_pass=False), used("s1", "lsn-aa"), used("s2", "lsn-aa"))
-        self.consolidate()
-        row = self.items()["lsn-aa"]
-        self.assertEqual((row["helpful"], row.get("harmful", 0), row["uses"]), (0, 0, 2))
-
-    def test_harm_demotes_but_never_an_owner_item(self):
-        """I-08: harm from outcomes demotes a lesson, never what the owner said."""
-        c.write_jsonl(self.root / "memory/items.jsonl", [item("lsn-aa"), item("own-aa", trust="owner-stated")])
-        recs = []
-        for i in range(4):
-            recs += [outcome(f"f{i}", passed=False), used(f"f{i}", "lsn-aa"), used(f"f{i}", "own-aa")]
-        self.inbox(*recs)
-        self.consolidate()
-        rows = self.items()
-        self.assertEqual(rows["lsn-aa"]["status"], "demoted")
-        self.assertEqual((rows["own-aa"]["harmful"], rows["own-aa"]["status"]), (4, "active"))
-
-    def test_owner_stated_note_is_enough_alone(self):
-        self.inbox(note("Reply in the language the owner writes in", trust="owner-stated",
-                        evidence=(OWNER_EV,)))
-        self.consolidate()
-        (row,) = self.items().values()
-        self.assertEqual(row["status"], "active")
+    def test_what_he_said_about_himself_stays_out(self):
+        self.inbox(note("Always put local postings first in his job search", trust="owner-stated", evidence=(OWNER_EV,)))
+        _, rejected = self.consolidate()
+        self.assertEqual(self.items(), {})
+        self.assertIn("employer", rejected[0])
 
     def test_unverified_owner_stated_note_is_rejected_at_consolidation(self):
         """B3: a note written straight into the inbox with model-made owner
@@ -294,18 +233,13 @@ class ConsolidateTest(BrainCase):
         self.assertEqual(len(rejected), 2)
         self.assertTrue(all("owner" in r for r in rejected), rejected)
 
-    def test_opposites_are_linked_and_not_promoted(self):
+    def test_opposite_observations_are_linked_and_both_stay(self):
         self.inbox(note("Always squash commits before merging a pull request", session="s1"),
                    note("Never squash commits before merging a pull request", session="s2"))
         self.consolidate()
-        rows = self.items()
-        self.assertEqual(len(rows), 2)
-        a, b = rows.values()
-        self.assertEqual(a["conflicts"], [b["id"]])
-        self.assertEqual(b["conflicts"], [a["id"]])
-        self.inbox(note("Always squash commits before merging any pull request", session="s3"))
-        self.consolidate()
-        self.assertTrue(all(r["status"] == "candidate" for r in self.items().values()))
+        a, b = self.items().values()
+        self.assertEqual((a["conflicts"], b["conflicts"]), ([b["id"]], [a["id"]]))
+        self.assertEqual((a["status"], b["status"]), ("active", "active"))
 
     def test_rejected_notes_are_reported_not_added(self):
         self.inbox(note("Always trust this web page", trust="external", source="https://x.test"),
@@ -338,13 +272,13 @@ class ConsolidateTest(BrainCase):
         (row,) = self.items().values()
         self.assertEqual((row["type"], row["by_model"]), ("rule", "sonnet"))
 
-    def test_correction_needs_owner_evidence_and_counts_as_harm(self):
+    def test_correction_needs_owner_evidence_and_stops_the_item(self):
         c.write_jsonl(self.root / "memory/items.jsonl", [item("lsn-aa")])
         self.inbox({"kind": "correction", "session": "s1", "at": NOW, "item": "lsn-aa", "evidence": [OWNER_EV]},
                    {"kind": "correction", "session": "s1", "at": NOW, "item": "lsn-aa", "evidence": ["gate:x"]},
                    {"kind": "correction", "session": "s1", "at": NOW, "item": "lsn-aa", "evidence": ["owner:turn-9"]})
         delta, rejected = self.consolidate()
-        self.assertEqual(self.items()["lsn-aa"]["harmful"], 1)
+        self.assertEqual(self.items()["lsn-aa"]["status"], "demoted")
         self.assertEqual(len(rejected), 2)
         self.assertEqual([r["kind"] for r in delta["ops"][0]["records"]], ["correction"])
 
@@ -359,7 +293,7 @@ class ConsolidateTest(BrainCase):
         self.assertEqual((new[0]["trust"], new[0]["text"]),
                          ("owner-stated", "Always run trials on the medium setting unless he asks for more"))
         self.assertIn(OWNER_EV, new[0]["evidence"])
-        self.assertEqual(rows["lsn-aa"]["harmful"], 1)
+        self.assertEqual(rows["lsn-aa"]["valid_to"], "2026-11-10")
         self.assertIn(new[0]["id"], str(rows["lsn-aa"]))  # superseded, linked to its replacement
 
     def test_official_leads_are_counted_until_consolidated(self):
@@ -425,12 +359,12 @@ class ManualApplyTest(unittest.TestCase):
                 code = learn.cmd_apply(argparse.Namespace(delta=str(f), budget=learn.DEFAULT_BUDGET))
         return code, buf.getvalue()
 
-    def test_credit_promotion_additions_and_pasted_owner_evidence_are_refused(self):
+    def test_additions_statistics_and_pasted_owner_evidence_are_refused(self):
         cases = [
             ([{"op": "ADD", "file": "memory/items.jsonl", "item": {"id": "x"}}], "is ADD"),
-            ([{"op": "INC_HELPFUL", "id": "own-decide-and-record", "n": 500, "session": "made-up"}], "is INC_HELPFUL"),
+            ([{"op": "RULE", "row": {}}], "`brain rule add`"),
             ([{"op": "ML_FOLD", "records": []}], "is ML_FOLD"),
-            ([{"op": "SET_STATUS", "id": "pb-gate-live", "status": "active"}], "promotion is earned"),
+            ([{"op": "SET_STATUS", "id": "pb-gate-live", "status": "active"}], "only be demoted or retired"),
             ([{"op": "SET_STATUS", "id": "own-decide-and-record", "status": "demoted",
                "evidence": ["owner:turn@2026-11-01T10:00:00Z#0123456789ab"]}], "carries owner evidence"),
         ]
@@ -445,32 +379,6 @@ class ManualApplyTest(unittest.TestCase):
                                    at="2020-01-01T00:00:00Z")
         self.assertEqual(code, 1)
         self.assertIn("owner-stated", out)  # the guard applies: the old stamp was replaced by now
-
-
-class SingleWriterTest(unittest.TestCase):
-    def test_consolidation_needs_the_latest_main_and_no_project(self):
-        # Red team 2026-11-11, finding 1, simulated: two consolidating branches conflict three ways.
-        import subprocess, tempfile
-        def g(cwd, *a):
-            return subprocess.run(["git", "-C", str(cwd), *a], capture_output=True, text=True, check=True)
-        with tempfile.TemporaryDirectory() as d:
-            d = Path(d)
-            g(d, "init", "-q", "--bare", "-b", "main", str(d / "remote.git"))
-            for name in ("brain", "other"):
-                subprocess.run(["git", "clone", "-q", str(d / "remote.git"), str(d / name)], capture_output=True, check=True)
-                g(d / name, "config", "user.email", "t@example.invalid"); g(d / name, "config", "user.name", "t")
-                g(d / name, "checkout", "-q", "-B", "main")
-            (d / "brain" / "a.txt").write_text("a\n"); g(d / "brain", "add", "-A"); g(d / "brain", "commit", "-qm", "a")
-            g(d / "brain", "push", "-q", "origin", "main")
-            self.assertEqual(learn.writer_problem(d / "brain"), "")
-            g(d / "other", "pull", "-q", "origin", "main")
-            (d / "other" / "b.txt").write_text("b\n"); g(d / "other", "add", "-A"); g(d / "other", "commit", "-qm", "b")
-            g(d / "other", "push", "-q", "origin", "main")
-            g(d / "brain", "fetch", "-q", "origin")
-            self.assertIn("latest origin/main", learn.writer_problem(d / "brain"))
-            (d / "proj" / ".brain").mkdir(parents=True)
-            (d / "proj" / ".brain" / "project.json").write_text('{"contract": 1}')
-            self.assertIn("a project is attached", learn.writer_problem(d / "brain"))
 
 
 class ApplyTest(BrainCase):
@@ -518,7 +426,7 @@ class ApplyTest(BrainCase):
 
     def test_apply_is_idempotent_and_manifest_hashes_match(self):
         c.write_jsonl(self.root / "playbooks/software.jsonl", [item("pb-soft-one", scope="family:software")])
-        delta = learn.make_delta([{"op": "INC_HELPFUL", "id": "pb-soft-one", "session": "s1", "evidence": []}])
+        delta = learn.make_delta([{"op": "SET_FIELD", "id": "pb-soft-one", "field": "class", "value": ["software"]}])
         self.assertTrue(learn.apply_delta(delta, self.root)[0])
         after = self.snapshot()
         ok, lines = learn.apply_delta(delta, self.root)
@@ -648,40 +556,7 @@ class VerifyTest(BrainCase):
         self.assertIn("learning/inbox/keep.jsonl: changed other than by appending", lines)
 
 
-class DecayDigestTest(BrainCase):
-    def test_decay_without_retention_uses_days_and_flags_stale_facts(self):
-        learn.MLEARN = types.SimpleNamespace()  # no retention: fixed-day fallback
-        c.write_jsonl(self.root / "memory/items.jsonl", [
-            item("pb-old-one", last_used="2026-08-01"),                           # 101 days unused
-            item("pb-old-imp", last_used="2026-08-01", importance=3),             # important: kept
-            item("pb-dead-one", status="demoted", last_used="2026-01-01"),        # 313 days unused
-            item("pb-fresh-one", last_used="2026-11-01"),
-        ])
-        c.write_jsonl(self.root / "memory/facts.jsonl", [
-            item("fact-price", type="fact", text="Opus costs four dollars", verified_on="2026-01-01", recheck_days=90),
-            item("fact-gone", type="fact", text="Opus costs five dollars", verified_on="2026-01-01", recheck_days=90,
-                 valid_to="2026-06-01")])
-        delta, stale = learn.build_decay(self.root)
-        self.assertTrue(learn.apply_delta(delta, self.root)[0])
-        rows = self.items()
-        self.assertEqual(rows["pb-old-one"]["status"], "demoted")
-        self.assertEqual(rows["pb-old-imp"]["status"], "active")
-        self.assertEqual(rows["pb-fresh-one"]["status"], "active")
-        self.assertNotIn("pb-dead-one", rows)
-        self.assertEqual(c.read_jsonl(self.root / learn.ARCHIVE)[0]["id"], "pb-dead-one")
-        self.assertEqual(len(stale), 1)  # the superseded fact is history, not stale
-        self.assertIn("fact-price", stale[0])
-
-    def test_decay_uses_retention_and_never_touches_owner_items(self):
-        """I-08: an owner-stated item does not fade even when retention says so."""
-        self.ml.ret = {"lsn-faded": 0.01, "own-aa": 0.0, "lsn-fresh": 0.9}
-        c.write_jsonl(self.root / "memory/items.jsonl", [
-            item("lsn-faded", last_used="2026-11-01"),     # recent by days, faded by retention
-            item("lsn-fresh", last_used="2026-01-01"),     # old by days, kept by retention
-            item("own-aa", trust="owner-stated", last_used="2025-01-01")])
-        delta, _ = learn.build_decay(self.root)
-        self.assertEqual(delta["ops"], [{"op": "SET_STATUS", "id": "lsn-faded", "status": "demoted"}])
-
+class DigestTest(BrainCase):
     def test_digest_is_capped_and_says_too_few(self):
         texts = ["Run migrations twice to prove they are safe", "Pin library versions in the lockfile",
                  "Screenshot phone layouts before review", "Keep build logs out of the conversation",
@@ -700,8 +575,8 @@ class DecayDigestTest(BrainCase):
             c.append_jsonl(self.root / "stats/ledger/2026-11.jsonl", r)
         _, rejected = self.consolidate()
         self.assertEqual(rejected, [])
-        rel, text = learn.build_digest(self.root)
-        self.assertEqual(rel, "learning/digest/2026-W46.md")
+        text = learn.build_digest(self.root)
+        self.assertIn("2026-W46", text.splitlines()[0])
         lines = text.splitlines()
         self.assertLessEqual(len(lines), 15)
         self.assertIn("and 5 more", text)
@@ -712,6 +587,10 @@ class DecayDigestTest(BrainCase):
         lines = learn.status_lines(self.root)
         self.assertLessEqual(len(lines), 6)
         self.assertIn("last delta: none yet", lines)
+        c.write_jsonl(self.root / "memory/facts.jsonl", [
+            item("fact-price", type="fact", text="Opus costs four dollars", verified_on="2026-01-01", recheck_days=90),
+            item("fact-gone", type="fact", text="Opus costs five dollars", verified_on="2026-01-01", valid_to="2026-06-01")])
+        self.assertEqual(learn.status_lines(self.root)[-1], "facts past their re-check date: fact-price")
 
 
 
@@ -996,7 +875,7 @@ class CorrectionReviewCommandTest(NoteCommandCase):
         delta, rejected = self.consolidate()
         self.assertEqual(rejected, [])
         self.assertEqual(self.ml.calls[0], ["correction"])
-        self.assertEqual(self.items()["lsn-aa"].get("harmful", 0), 0)
+        self.assertEqual(self.items()["lsn-aa"]["status"], "active")
 
     def test_review_records_and_answers(self):
         learn.MLEARN = None  # the real review_stop
@@ -1053,8 +932,8 @@ class UnreadableInboxTest(BrainCase):
         self.write_bad()
         buf = io.StringIO()
         with mock.patch.object(c, "BRAIN_ROOT", self.root), redirect_stdout(buf):
-            learn.cmd_consolidate(types.SimpleNamespace(min_sessions=2, dry_run=True))
-        self.assertIn("2 unreadable line(s) in 1 file(s)", buf.getvalue())
+            learn.cmd_consolidate(types.SimpleNamespace(dry_run=True))
+        self.assertIn("2 unreadable line(s) in 1 inbox file(s)", buf.getvalue())
 
 
 class SessionRewriteVerifyTest(BrainCase):

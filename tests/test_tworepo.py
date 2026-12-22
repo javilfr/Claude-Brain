@@ -368,8 +368,7 @@ class LearnedZoneBackstop(Base):
     def test_checkpoint_never_commits_the_learned_zone(self):
         (self.brain / "memory" / "lessons.md").write_text("# Lessons\n- my own rule\n")
         (self.brain / "learning" / "inbox" / "x.jsonl").write_text('{"kind": "note"}\n')
-        msg = state.push_brain_records(self.brain)
-        self.assertIn("brain records committed", msg)
+        self.assertEqual(state.push_brain_records(self.brain), "", "without a remote there is nowhere to land them")
         self.assertIn("memory/lessons.md", sh(self.brain, "git", "status", "--porcelain"))
 
 
