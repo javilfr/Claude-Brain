@@ -112,11 +112,12 @@ def personal(text: str, root: Path, project_names: list[str] = ()) -> str:
     for n in project_names:
         if re.search(r"(?<![\w-])" + re.escape(n) + r"(?![\w-])", text, re.I):
             return f"the name of a project (“{n}”)"
-    known = _public_words(root)
+    from .learn import ACTION_START
+    known = _public_words(root) | ACTION_START
     for w in _NAME.findall(text):
         low = re.sub(r"['’]s$", "", w).lower()
         if w[0].isupper() and low not in known and low not in c.STOPWORDS:
-            return f"a name (“{w}”; if it is an ordinary word, write it in lower case or reword)"
+            return f"a name (“{w}”; an ordinary word or a product can be written in lower case)"
     return ""
 
 
