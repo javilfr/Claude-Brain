@@ -402,11 +402,16 @@ def session_fields(project: Path, ch: Chat) -> dict:
             "tags": [slug(title)], "prompt": first_message(project, ch, goes_on)}
 
 
+def _half_done(project: Path) -> str:
+    half = br.under_way(project)
+    return f"{half} is half done here; finish it or end it, `git status` says how, then give this command again" if half else ""
+
+
 def _commit(project: Path, paths: list[str], message: str, push: bool = True) -> str:
     """Commit these files and push the main chat's branch; "" or the problem."""
-    half = br.under_way(project)
+    half = _half_done(project)
     if half:
-        return f"not committed: {half} is half done here; finish it or end it, `git status` says how, then give this command again"
+        return "not committed: " + half
     br.run(project, "add", "--", *paths)
     if br.run(project, "diff", "--cached", "--quiet", "--", *paths).returncode:
         r = br.run(project, "commit", "-q", "--no-verify", "-m", message, "--", *paths, env=br.identity_env(project))
@@ -416,7 +421,7 @@ def _commit(project: Path, paths: list[str], message: str, push: bool = True) ->
         return "" if not push else "this project has no remote: other chats cannot see the briefs"
     me = br.current_branch(project)
     if not me:
-        return "no branch is checked out: `git switch -c claude/<name>` first"
+        return br.no_branch(project) + ", then give this command again"
     from . import state
     why = state.release_branch_block(project, me)
     if why:
@@ -858,6 +863,10 @@ def cmd_answer(args) -> int:
     text = args.text or c.handed_over()
     if not text:
         print("no answer given: pass --text \"…\" or write it on standard input")
+        return 1
+    half = _half_done(project)
+    if half:  # asked before writing: the command given again would put the answer there twice
+        print("nothing written: " + half)
         return 1
     br.fetch(project)
     look(project, picked)

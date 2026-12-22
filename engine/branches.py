@@ -91,19 +91,34 @@ def current_branch(project: Path) -> str:
     return out(project, "symbolic-ref", "--short", "--quiet", "HEAD")
 
 
-HALF_DONE = {"MERGE_HEAD": "a merge", "CHERRY_PICK_HEAD": "a cherry-pick", "REVERT_HEAD": "a revert", "rebase-merge": "a rebase",
-             "rebase-apply": "a rebase or a patch series", "sequencer": "a series of cherry-picks or reverts", "SQUASH_MSG": "a squashed merge"}
+HALF_DONE = {"MERGE_HEAD": "a merge", "CHERRY_PICK_HEAD": "a cherry-pick", "REVERT_HEAD": "a revert", "rebase-apply/applying": "a patch series"}
+
+
+def _git_dir(project: Path) -> Path:
+    return Path(out(project, "rev-parse", "--absolute-git-dir") or "/nowhere")
+
+
+def rebasing(project: Path) -> bool:
+    folder = _git_dir(project)
+    return (folder / "rebase-merge").exists() or (folder / "rebase-apply/rebasing").exists()
 
 
 def under_way(project: Path) -> str:
     """The git operation that stands half done in this folder, or "". A commit
     of the brain in between would end it: after a revert with a conflict, git
-    then knows of nothing to go on with or to take back."""
-    folder = Path(out(project, "rev-parse", "--absolute-git-dir") or "/nowhere")
-    what = next((words for name, words in HALF_DONE.items() if (folder / name).exists()), "")
-    if what == HALF_DONE["SQUASH_MSG"] and run(project, "diff", "--cached", "--quiet").returncode == 0:
-        return ""  # nothing is staged any more: only its old message is left
-    return what
+    then knows of nothing to go on with or to take back.
+
+    Not a rebase: it goes on only while no file is changed, so there what the
+    brain has written must be committed. Nor the list git keeps of a series
+    that somebody ended with `git commit`: nothing of it is open any more."""
+    folder = _git_dir(project)
+    return "" if rebasing(project) else next((words for name, words in HALF_DONE.items() if (folder / name).exists()), "")
+
+
+def no_branch(project: Path) -> str:
+    """Why nothing can be pushed from a folder that stands on no branch."""
+    return "a rebase is half done here: finish it or end it, `git status` says how" if rebasing(project) else \
+        "no branch is checked out here (detached HEAD): `git switch -c claude/<short name>`"
 
 
 def fetch(project: Path, timeout: float = 120) -> str:

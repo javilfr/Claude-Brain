@@ -33,20 +33,23 @@ function inPage() {
     ].join('|'),
     'iu',
   );
-  // A value that went wrong. It is sure where it is the whole text, or stands at a unit, a currency, a colon or another
-  // separator; inside a sentence ("the slope of this line is undefined") it may be meant.
-  const GONE = '(?:undefined|NaN|null|Invalid Date|\\[object \\w+\\])';
-  const GONE_ALL = new RegExp(`^[^\\p{L}\\d]*${GONE}[^\\p{L}\\d]*$`, 'u');
-  const GONE_SURE = new RegExp(
-    [
-      GONE_ALL.source,
+  // A value that went wrong. NaN, Invalid Date and [object Object] always are. "undefined" is where it is the whole text,
+  // begins it, or stands at a unit, a currency, a colon or another separator; inside a sentence ("the slope of this line
+  // is undefined") it may be meant. "null" the same, but in German and Norwegian it is the number. Built when the page
+  // is measured: before that it has no language yet.
+  const wentWrong = () => {
+    const NULL = /^(de|n[bno])\b/i.test(document.documentElement.lang) ? '' : 'null|';
+    const GONE = `(?:undefined|NaN|${NULL}Invalid Date|\\[object \\w+\\])`;
+    const all = `^[^\\p{L}\\d]*${GONE}[^\\p{L}\\d]*$`;
+    const sure = [
+      all,
       `(?<![\\p{L}\\d_.])${GONE} ?(?:[%°€$£¥]|(?:km|cm|mm|mi|ft|kg|lb|oz|ml|min|px|m|h|g)(?![\\p{L}\\d]))`,
       `(?:[$€£¥] ?|\\d|\\d ?[/×] ?)${GONE}(?![\\p{L}\\d_])|(?<![\\p{L}\\d_.])${GONE} ?[/×] ?\\d`,
       `[:·|,–—] ?${GONE} *(?:$|[·|,;)])|^${GONE} ?[·|,–—]`,
-    ].join('|'),
-    'u',
-  );
-  const GONE_MAYBE = /(?<![\p{L}\d_.])(?:undefined|NaN|Invalid Date)(?![\p{L}\d_])|\[object \w+\]/u;
+      '(?<![\\p{L}\\d_.])(?:NaN|Invalid Date)(?![\\p{L}\\d_])|\\[object \\w+\\]|^undefined(?![\\p{L}\\d_])',
+    ].join('|');
+    return { all: new RegExp(all, 'u'), sure: new RegExp(sure, 'u'), maybe: /(?<![\p{L}\d_.])undefined(?![\p{L}\d_])/u };
+  };
   const view = () => {
     const v = window.visualViewport;
     return { w: v ? v.width : innerWidth, h: v ? v.height : innerHeight };
@@ -744,15 +747,18 @@ function inPage() {
     });
     // What stands on the page instead of a value, and words that say "not finished". Only the words an element holds itself.
     const unfinished = [];
+    const gone = wentWrong();
     for (const { e } of S) {
       const own = [...e.childNodes].map((x) => (x.nodeType === 3 ? x.data : ' ')).join('').replace(/\s+/g, ' ').trim();
       if (e.closest('code,pre,kbd,samp')) continue;
-      if (GONE_SURE.test(own)) faults.push({ kind: 'value', what: `${quote(own)} ${label(e)}` });
-      else if (GONE_MAYBE.test(own)) notes.push(`may be a value that went wrong: ${quote(own)} ${label(e)}`);
+      if (gone.sure.test(own)) faults.push({ kind: 'value', what: `${quote(own)} ${label(e)}` });
+      else if (gone.maybe.test(own)) notes.push(`may be a value that went wrong: ${quote(own)} ${label(e)}`);
       else if (UNFINISHED.test(own) && own.length < 120 && !(own.length === 1 && e.closest('button,[role=button]'))) unfinished.push(quote(own));
     }
     for (const e of document.querySelectorAll('input:not([type=hidden]),textarea,[alt],[aria-label],[placeholder],[title]')) {
-      const bad = [e.value, ...['alt', 'aria-label', 'placeholder', 'title'].map((a) => e.getAttribute(a))].find((v) => typeof v === 'string' && GONE_ALL.test(v));
+      // Of the fields only those that show their value: nobody sees that of a tick box or of an entry in a list.
+      const shows = e.matches('textarea,input:not([type=hidden],[type=radio],[type=checkbox],[type=image],[type=file],[type=color],[type=range])');
+      const bad = [shows && e.value, ...['alt', 'aria-label', 'placeholder', 'title'].map((a) => e.getAttribute(a))].find((v) => typeof v === 'string' && gone.all.test(v));
       if (bad && shown(e)) faults.push({ kind: 'value', what: `${quote(bad)} in ${label(e)}` });
     }
     const n = (f) => S.filter(f).length;

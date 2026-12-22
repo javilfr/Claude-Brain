@@ -228,13 +228,9 @@ def _session_files(root: Path, sid: str) -> list[Path]:
 def newest(records: list[dict]) -> list[dict]:
     """One record per id, the one written last. A chat that took in a newer
     brain goes on in another file, and what it says there about the same thing
-    replaces what stands in the file before."""
-    best: dict[str, dict] = {}
-    for r in records:
-        i = with_id(r)["id"]
-        if i not in best or str(r.get("at", "")) >= str(best[i].get("at", "")):
-            best[i] = r
-    return list(best.values())
+    replaces what stands in the file before. ``at`` does not decide: of an
+    outcome it is the day the work was accepted."""
+    return list({with_id(r)["id"]: r for r in records}.values())
 
 
 def open_file(root: Path, files: list[Path], base: str) -> Path:
@@ -245,17 +241,17 @@ def open_file(root: Path, files: list[Path], base: str) -> Path:
     root = Path(root)
     done = consumed_inbox(root) | (set(br._names(br.out(root, "ls-files", "-z", "--", f"{c.INBOX_DIR}/"))) if files and (root / ".git").exists() else set())
     still = [f for f in files if f.relative_to(root).as_posix() not in done]
-    return still[-1] if still else root / c.INBOX_DIR / (f"{base}-n{len(files) + 1}.jsonl" if files else f"{base}.jsonl")
+    return still[-1] if still else root / c.INBOX_DIR / (f"{base}-n{max(_by_age(f)[2] for f in files) + 1}.jsonl" if files else f"{base}.jsonl")
 
 
 def _writable_session_file(root: Path, sid: str) -> Path:
     return open_file(root, _session_files(root, sid), f"{c.today()}-{safe_session(sid)}")
 
 
-def pending_session_records(root: Path, sid: str) -> list[dict]:
-    """This session's records that have not been consolidated yet."""
+def pending_session_records(root: Path, sid: str, all_of_them: bool = False) -> list[dict]:
+    """This session's records that have not been consolidated yet, or all of them."""
     root = Path(root)
-    consumed = consumed_inbox(root)
+    consumed = set() if all_of_them else consumed_inbox(root)
     return newest([r for f in _session_files(root, sid) if f.relative_to(root).as_posix() not in consumed
                    for r in c.read_jsonl(f) if r.get("session") == sid])
 
@@ -1263,7 +1259,7 @@ def build_consolidation(brain_root: Path | None = None, projects: list[str] = ()
     for kind in ("outcome", "ledger"):
         models.update({str(r.get("session", "")): str(r["model"]) for _f, _n, r in batch
                        if r.get("kind") == kind and r.get("model")})
-    good_ids = {r["id"] for r in fold}
+    kept = {id(r) for r in fold}
 
     for f, n, rec in batch:
         label = f"{f.name}:{n}"
@@ -1272,7 +1268,7 @@ def build_consolidation(brain_root: Path | None = None, projects: list[str] = ()
         if kind == "ledger":
             month = str(rec.get("at", at))[:7]
             take([{"op": "APPEND_STAT", "file": f"stats/ledger/{month}.jsonl", "row": rec}], label)
-        elif kind == "correction" and rec["id"] in good_ids and isinstance(rec.get("item"), str):
+        elif kind == "correction" and id(rec) in kept and isinstance(rec.get("item"), str):  # of one said twice only the last
             take(_correction_ops(ws, rec, at), label)
         elif kind == "note":
             note_ops, err = _note_ops(ws, rec, at, pairs, models.get(str(rec.get("session", "")), ""))
@@ -1777,7 +1773,7 @@ def cmd_review(args) -> int:
     cls = public_class(args.cls)
     rnd = args.round
     if rnd is None:
-        rnd = 1 + sum(1 for r in pending_session_records(root, sid) if r.get("kind") == "review" and r.get("task_class", "") == cls)
+        rnd = 1 + sum(1 for r in pending_session_records(root, sid, all_of_them=True) if r.get("kind") == "review" and r.get("task_class", "") == cls)
     try:
         ans = mlearn_module().review_stop(args.found_a, args.found_b, args.both, rounds=rnd)
     except (ValueError, ImportError, AttributeError) as e:

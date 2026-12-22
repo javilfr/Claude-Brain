@@ -163,6 +163,13 @@ class CloseTest(unittest.TestCase):
             rows = [r for f in (self.brain / "stats" / "ledger").glob("*.jsonl") for r in c.read_jsonl(f)]
             return len(rows), c.read_json(self.brain / learn.ML_STATE)["n"]
         before = state()
+        ledger.capture(self.brain, "sess-1", MAIN, SUBS, self.proj)   # the end of a later turn, which knows no class
+        row = next(r for r in learn.pending_session_records(self.brain, "sess-1") if r["kind"] == "ledger")
+        self.assertEqual((row["classes"], row["tier"], row["outcome"]), (["build", "fix"], 2, "ok"), "what close said is still known")
+        delta, rejected = learn.build_consolidation(self.brain)
+        ok, lines = learn.apply_delta(delta, self.brain)
+        self.assertTrue(ok, lines)
+        self.assertEqual(state(), before)
         self.capture()
         delta, rejected = learn.build_consolidation(self.brain)
         ok, lines = learn.apply_delta(delta, self.brain)

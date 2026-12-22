@@ -938,8 +938,7 @@ class TheBrainsTextsInTheProject(Base):
         sh(self.p, "git", "checkout", "-q", "claude/lead")
         self.assertEqual(br.under_way(self.p), "")
         for words, name, end in ((("revert", "--no-edit", two), "a revert", ("revert", "--abort")), (("cherry-pick", "side"), "a cherry-pick", ("cherry-pick", "--abort")),
-                                 (("merge", "side"), "a merge", ("merge", "--abort")), (("rebase", "side"), "a rebase", ("rebase", "--abort")),
-                                 (("am", "-q", str(patch)), "a rebase or a patch series", ("am", "--abort")), (("merge", "--squash", "side"), "a squashed merge", ("reset", "-q", "--hard"))):
+                                 (("merge", "side"), "a merge", ("merge", "--abort")), (("am", "-q", str(patch)), "a patch series", ("am", "--abort"))):
             sh(self.p, "git", *words, ok=False)
             c.append_jsonl(self.p / ".brain" / "checks.jsonl", {"check": "smoke", "exit": 0})
             before = sh(self.p, "git", "rev-parse", "HEAD")
@@ -952,6 +951,80 @@ class TheBrainsTextsInTheProject(Base):
             sh(self.p, "git", *end)
             self.assertEqual(br.under_way(self.p), "", name)
         self.assertTrue(contract.update_texts(self.p))
+
+    def test_a_rebase_goes_on_after_a_check_and_a_checkpoint_in_the_middle(self):
+        """git goes on with a rebase only while no file is changed. With our records written and
+        not committed it refused for ever, and its own hint, `--skip`, drops the chat's commit."""
+        c.append_jsonl(self.p / ".brain" / "checks.jsonl", {"check": "smoke", "exit": 0})
+        sh(self.p, "git", "add", "-A")
+        sh(self.p, "git", "commit", "-qm", "a check was recorded before")
+        sh(self.p, "git", "branch", "side")
+        f, brain = self.p / "shared.css", str(ROOT / "bin" / "brain")
+        f.write_text("mine\n")
+        sh(self.p, "git", "commit", "-qam", "mine")
+        mine = sh(self.p, "git", "rev-parse", "HEAD")
+        sh(self.p, "git", "checkout", "-q", "side")
+        f.write_text("theirs\n")
+        sh(self.p, "git", "commit", "-qam", "theirs")
+        sh(self.p, "git", "checkout", "-q", "claude/lead")
+        for how in ("--merge", "--apply"):
+            sh(self.p, "git", "reset", "-q", "--hard", mine)
+            sh(self.p, "git", "rebase", how, "side", ok=False)
+            self.assertTrue(br.rebasing(self.p), how)
+            f.write_text("both\n")
+            sh(self.p, "git", "add", "shared.css")
+            sh(self.p, sys.executable, brain, "check", "smoke", "--project", str(self.p), "--", "true")
+            said_ = state.push_bookkeeping(self.p)
+            self.assertIn("a rebase is half done here: finish it or end it", said_, "never `git switch -c` in the middle of it")
+            self.assertIn("a rebase is half done here", chats._commit(self.p, [".brain/checks.jsonl"], "x"))
+            sh(self.p, "git", "-c", "core.editor=true", "rebase", "--continue")
+            self.assertFalse(br.rebasing(self.p), how)
+            self.assertEqual((f.read_text(), br.current_branch(self.p), sh(self.p, "git", "status", "--porcelain")), ("both\n", "claude/lead", ""), how)
+            self.assertIn("mine", sh(self.p, "git", "log", "-3", "--format=%s"), how)
+
+    def test_what_git_keeps_of_an_ended_series_or_a_squash_stops_nothing(self):
+        """Two reverts at once, the conflict ended with `git commit`: git keeps its list. A release
+        ran every gate and was then refused, and `git status` named a way out that fails."""
+        f = self.p / "shared.css"
+        for text in ("one\n", "two\n", "three\n"):
+            f.write_text(text)
+            sh(self.p, "git", "commit", "-qam", text.strip())
+        sh(self.p, "git", "revert", "--no-edit", "HEAD~1", "HEAD~2", ok=False)
+        self.assertEqual(br.under_way(self.p), "a revert")
+        f.write_text("a{}\n")
+        sh(self.p, "git", "commit", "-qam", "back to the first one")
+        self.assertTrue((self.p / ".git" / "sequencer").exists(), "or this shows nothing")
+        c.append_jsonl(self.p / ".brain" / "checks.jsonl", {"check": "smoke", "exit": 0})
+        self.assertTrue(state.push_bookkeeping(self.p).startswith("checkpoint pushed to claude/lead"))
+        sh(self.p, "git", "revert", "--quit")
+        sh(self.p, "git", "branch", "side", "HEAD~3")
+        sh(self.p, "git", "checkout", "-q", "side")
+        (self.p / "new.css").write_text("b{}\n")
+        sh(self.p, "git", "add", "-A")
+        sh(self.p, "git", "commit", "-qm", "side")
+        sh(self.p, "git", "checkout", "-q", "claude/lead")
+        sh(self.p, "git", "merge", "-q", "--squash", "side")
+        c.append_jsonl(self.p / ".brain" / "checks.jsonl", {"check": "smoke", "exit": 0})
+        self.assertIn("1 other uncommitted change(s) left for their author", state.push_bookkeeping(self.p))
+        self.assertEqual(sh(self.p, "git", "diff", "--cached", "--name-only"), "new.css", "what was squashed is still staged, and not in the commit of the records")
+
+    def test_an_answer_is_not_written_before_it_can_be_committed(self):
+        """It said "give this command again", and each time put the answer into the brief once more."""
+        self.opened()
+        sh(self.p, "git", "branch", "side", "HEAD~1")
+        (self.p / "shared.css").write_text("mine\n")
+        sh(self.p, "git", "commit", "-qam", "mine")
+        sh(self.p, "git", "checkout", "-q", "side")
+        (self.p / "shared.css").write_text("side\n")
+        sh(self.p, "git", "commit", "-qam", "side")
+        sh(self.p, "git", "checkout", "-q", "claude/lead")
+        sh(self.p, "git", "merge", "side", ok=False)
+        for _ in range(2):
+            code, out = self.brain("answer", "menu", "--text", "Right hand first.")
+            self.assertEqual((code, out.startswith("nothing written: a merge is half done here")), (1, True), out)
+        sh(self.p, "git", "merge", "--abort")
+        self.assertEqual(self.brain("answer", "menu", "--text", "Right hand first.")[0], 0)
+        self.assertEqual(sh(self.origin, "git", "show", "claude/lead:.brain/chats/menu.md").count("Right hand first."), 1)
 
     def test_side_branches_do_not_build_a_site(self):
         """A free Vercel account may create 100 deployments a day, one for every

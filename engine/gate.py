@@ -691,6 +691,9 @@ def set_live(project: Path, url: str) -> str:
     path = ".brain/project.json"
     if path in [f for _, f in br.changed(project)]:
         return f"{path} has uncommitted changes: commit them first"
+    half = br.under_way(project)
+    if half:
+        return f"{half} is half done here; finish it or end it first, `git status` says how"
     m.setdefault("release", {})["live_url"] = url
     c.write_json(Path(project) / path, m)
     made = br.run(project, "commit", "-q", "--no-verify", "-m", "chore(brain): the live address", "--", path, env=br.identity_env(project))

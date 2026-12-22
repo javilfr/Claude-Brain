@@ -403,7 +403,7 @@ def capture(brain_root: Path | None = None, sid: str | None = None, main_path=No
     cfg = models_cfg if models_cfg is not None else c.read_json(root / "memory" / "models.json", {})
     usage_known = main_path is not None and Path(main_path).is_file()
     s = summarise(main_path if usage_known else None, sub_paths if usage_known else [], cfg)
-    earlier = learn.pending_session_records(root, sid)
+    earlier = learn.pending_session_records(root, sid, all_of_them=True)
     prev_ledger = next((r for r in earlier if r.get("kind") == "ledger"), {})
     prev_out = {str(r.get("task_class")): r for r in earlier if r.get("kind") == "outcome"}
     said = [x for x in (classes or []) if x]

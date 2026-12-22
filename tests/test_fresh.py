@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -148,7 +149,7 @@ class Fresh(unittest.TestCase):
         p = self.brain / "README.md"
         p.write_text(p.read_text(encoding="utf-8") + "\nMine.\n", encoding="utf-8")
         said = self.brain_cmd("resume")
-        self.assertRegex(said, r"^note: this copy of the brain stays at its version of .+ ago: it has changes of its own \(README\.md\)")
+        self.assertRegex(said, r"^note: this copy of the brain stays at its version of .+ ago: it has changes of its own \(README\.md\)\. .*release yours, or take away")
         self.assertIn("shells on claude/lead", said, "the command itself goes on")
         self.assertEqual(self.stands_on(), before)
         git(self.brain, "commit", "-qam", "mine")
@@ -206,7 +207,46 @@ class Fresh(unittest.TestCase):
         self.assertIn("it has changes of its own (engine/newthing.py)", self.brain_cmd("resume"))
         self.assertEqual(self.stands_on(), before)
 
-    def test_a_version_that_does_not_start_is_left_again_and_its_repair_is_taken(self):
+    def test_files_that_only_lie_around_do_not_keep_a_chat_on_the_old_version(self):
+        self.on_main(self.better)
+        stray = (".claude/settings.local.json", ".claude/scheduled_tasks.json", ".claude/scheduled_tasks.lock", "docs/picture.png", "evals/results/run.json",
+                 "kits/look/node_modules/thing/index.js", "kits/look/package-lock.json", "site/.vercel/project.json", "engine/note.txt")
+        for rel in stray:
+            (self.brain / rel).parent.mkdir(parents=True, exist_ok=True)
+            (self.brain / rel).write_text("{}\n")
+        self.assertIn("read this again now", self.brain_cmd("resume"))
+        self.assertTrue(all((self.brain / rel).read_text() == "{}\n" for rel in stray), "and they still lie there")
+
+    def test_a_module_of_the_projects_own_does_not_stop_the_update(self):
+        """A data project has a `random.py`; the new version was tried in the chat's folder and took it for Python's."""
+        self.on_main(self.better)
+        for name in ("random.py", "token.py", "statistics.py"):
+            (self.project / name).write_text("X = 1\n")
+        r = subprocess.run([sys.executable, str(self.brain / "bin/brain"), "resume"], cwd=self.project, capture_output=True, text=True, env=self.env)
+        self.assertTrue(r.stdout.startswith("the brain here was brought up to date (1 commits)"), r.stdout + r.stderr)
+
+    def test_a_command_that_is_stopped_leaves_a_brain_that_starts_and_the_news_for_the_next_one(self):
+        before, seen, good = self.stands_on(), self.ws / "it-is-tried", (self.brain / "engine/state.py").read_text(encoding="utf-8")
+        self.on_main(lambda b: (b / "engine/state.py").write_text(f"open({str(seen)!r}, 'w').close()\nimport time\ntime.sleep(60)\n", encoding="utf-8"))
+        running = subprocess.Popen([sys.executable, str(self.brain / "bin/brain"), "resume"], cwd=self.ws / "home", env=self.env,
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        for _ in range(400):
+            if seen.exists():
+                break
+            time.sleep(0.05)
+        self.assertTrue(seen.exists(), "the new version was never tried")
+        self.assertEqual((self.stands_on(), git(self.brain, "status", "--porcelain")), (before, ""), "it is tried somewhere else, not here")
+        os.killpg(running.pid, 9)
+        running.wait()
+        self.assertEqual((self.brain / "engine/state.py").read_text(encoding="utf-8"), good)
+        new = self.on_main(lambda b: ((b / "engine/state.py").write_text(good, encoding="utf-8"), self.better(b)))
+        self.python("from engine import fresh; print(fresh.update(c.BRAIN_ROOT))")   # stopped after the switch: nobody was told
+        self.assertEqual(self.stands_on(), new)
+        self.assertNotIn("new for you", self.brain_cmd("status"), "only where a new stretch of work begins")
+        self.assertIn("his standing rule, new for you: A rule of his from another chat.", self.brain_cmd("resume"))
+        self.assertNotIn("new for you", self.brain_cmd("resume"))
+
+    def test_a_version_that_does_not_start_is_not_taken_and_its_repair_is(self):
         """One faulty push to the brain's ``main`` would have ended every open main chat for good."""
         self.records("Pin library versions in the lockfile before a long build")
         before, had = self.stands_on(), self.inbox()
@@ -258,13 +298,14 @@ class Fresh(unittest.TestCase):
         self.assertIn(name, json.loads(path.read_text(encoding="utf-8")))
 
     def test_every_page_that_changed_is_named(self):
+        many = [f"method/dod/part-{n}.md" for n in range(9)]
         def more(b):
-            for rel in ("method/dod/screen.md", ".claude/agents/reviewer.md", ".claude/hooks/README.md"):
+            for rel in ("method/dod/screen.md", ".claude/agents/reviewer.md", ".claude/hooks/README.md", *many):
                 p = b / rel
                 p.write_text((p.read_text(encoding="utf-8") if p.exists() else "") + "\nOne more line.\n", encoding="utf-8")
         self.on_main(more)
         said = self.brain_cmd("resume")
-        self.assertIn("also changed, read again what you work by: .claude/agents/reviewer.md, method/dod/screen.md\n", said)
+        self.assertIn("also changed, read again what you work by: .claude/agents/reviewer.md, " + ", ".join(many) + ", method/dod/screen.md\n", said)
         self.assertNotIn("nothing you have read", said)
 
     def test_with_only_the_brain_attached_the_brain_is_the_work(self):

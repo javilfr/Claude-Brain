@@ -208,8 +208,7 @@ def push_bookkeeping(project: Path) -> str:
     if not br.has_remote(project):
         return ("checkpoint committed; " if books else "") + "not pushed: the project has no remote"
     branch = br.current_branch(project)
-    blocked = release_branch_block(project, branch) if branch else \
-        "no branch is checked out here (detached HEAD): `git switch -c <name>`, then checkpoint again"
+    blocked = release_branch_block(project, branch) if branch else br.no_branch(project) + ", then checkpoint again"
     # Work that is not on the remote is lost when the container is reclaimed:
     # unreleased commits on the release branch, and uncommitted changes. A
     # snapshot of the whole working folder goes to a private side branch, so

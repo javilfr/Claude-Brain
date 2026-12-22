@@ -296,6 +296,29 @@ class ConsolidateTest(BrainCase):
         self.assertEqual(rows["lsn-aa"]["valid_to"], "2026-11-10")
         self.assertIn(new[0]["id"], str(rows["lsn-aa"]))  # superseded, linked to its replacement
 
+    def test_of_what_was_said_twice_the_last_account_counts(self):
+        """After an update a chat goes on in another file. The later account of an outcome may name an
+        earlier day (when the work was accepted), and of a correction only the last wording is his."""
+        c.write_jsonl(self.root / "memory/items.jsonl", [item("lsn-aa")])
+        said = {"kind": "correction", "session": "s1", "item": "lsn-aa", "evidence": [OWNER_EV], "correction": "quality"}
+        first, then = "Keep one model for the whole session and never change it", "Switch the model whenever he asks for another one, it costs little"
+        c.write_jsonl(self.root / "learning/inbox/2026-11-10-s1.jsonl",
+                      [learn.with_id({**said, "at": NOW, "text": first}), learn.with_id(outcome("s1", at="2026-11-10T11:00:00Z", rework=0))])
+        c.write_jsonl(self.root / "learning/inbox/2026-11-10-s1-n2.jsonl",
+                      [learn.with_id({**said, "at": NOW, "text": then}), learn.with_id(outcome("s1", at="2026-11-08T09:00:00Z", first_pass=False, rework=3))])
+        delta, rejected = self.consolidate()
+        self.assertEqual(rejected, [])
+        self.assertEqual([r["text"] for i, r in self.items().items() if i != "lsn-aa"], [then])
+        self.assertEqual([r["rework"] for r in delta["ops"][0]["records"] if r["kind"] == "outcome"], [3])
+
+    def test_the_next_file_of_a_chat_never_has_a_name_that_exists(self):
+        for name in ("2026-11-10-s1-n2", "2026-11-10-s1-n4"):   # the first ones are gone, or were the radar's
+            c.write_jsonl(self.root / f"learning/inbox/{name}.jsonl", [learn.with_id(outcome("s1"))])
+        c.append_jsonl(self.root / learn.MANIFEST, {"id": "d-1", "at": NOW, "inbox_files": ["learning/inbox/2026-11-10-s1-n2.jsonl", "learning/inbox/2026-11-10-s1-n4.jsonl"]})
+        self.assertRegex(learn._writable_session_file(self.root, "s1").name, r"^\d{4}-\d\d-\d\d-s1-n5\.jsonl$")
+        self.assertEqual(learn.pending_session_records(self.root, "s1"), [])
+        self.assertEqual(len(learn.pending_session_records(self.root, "s1", all_of_them=True)), 1)
+
     def test_official_leads_are_counted_until_consolidated(self):
         self.inbox({"kind": "lead", "session": "radar", "at": NOW, "trust": "official", "title": "New model",
                     "url": "https://docs.example.test/news"},

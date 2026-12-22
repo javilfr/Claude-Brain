@@ -207,11 +207,16 @@ class Look(unittest.TestCase):
 
     def test_a_broken_value_is_told_from_a_word_that_is_meant(self):
         meant = "<h1>Lessons</h1><p>The slope of a vertical line is undefined.</p><p>In C this is undefined behaviour.</p><p>La división entre cero no está definida (undefined) en esta lección</p>" \
-                "<p>An object prints as [object Object]</p><p>The null hypothesis has 3 undefined terms</p><p><code>NaN</code></p><pre>typeof x === \"undefined\"</pre>"
+                "<p>The null hypothesis has 3 undefined terms</p><p><code>NaN</code></p><pre>typeof x === \"undefined\"</pre>" \
+                "<select aria-label='Room' style='height:48px'><option value='null'>None</option></select>" \
+                "<label><input type='checkbox' value='null' style='width:48px;height:48px'> Seen</label><button value='undefined' title='Close it' style='height:48px'>Close</button>"
         said = self.proof("meant", page(meant))[0].stdout
         self.assertIn("No fault a machine can prove", said)
         self.assertIn("may be a value that went wrong: “The slope of a vertical line is u…” p", said)
-        for words, named in (("<p>NaNkm</p>", "“NaNkm” p"), ("<p>null m</p>", "“null m” p"), ("<p>€ NaN</p>", "“€ NaN” p"), ("<p>Total: undefined</p>", "“Total: undefined” p"),
+        german = page("<h1>Die Nacht</h1><p>Tore: null</p><p>null Grad am Morgen</p>").replace('lang="en"', 'lang="de"')
+        self.assertIn("No fault a machine can prove", self.proof("meant", german)[0].stdout, "there it is the number")
+        for words, named in (("<p>Found NaN days ago</p>", "“Found NaN days ago” p"), ("<p>undefined photos</p>", "“undefined photos” p"), ("<p>Found on [object Object]</p>", "“Found on [object Object]” p"),
+                             ("<p>NaNkm</p>", "“NaNkm” p"), ("<p>null m</p>", "“null m” p"), ("<p>€ NaN</p>", "“€ NaN” p"), ("<p>Total: undefined</p>", "“Total: undefined” p"),
                              ("<p>undefined · 1951</p>", "“undefined · 1951” p"), ("<label>Weight <input value='NaN' style='height:48px'></label>", "“NaN” in input"),
                              ("<img alt='undefined' width='60' height='60' src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E'>", "“undefined” in img")):
             said = self.proof("broken", page("<h1>The shelf</h1>" + words))[0].stdout

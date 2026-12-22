@@ -5,6 +5,10 @@ __pycache__/
 *.sqlite
 .DS_Store
 learning/radar/checks.json
+node_modules/
+.vercel/
+.claude/settings.local.json
+.claude/scheduled_tasks*
 
 # helper agents work in their own temporary copies here
 .claude/worktrees/

@@ -829,6 +829,13 @@ class Remote(World):
         self.assertIn("which version it serves was not checked", out)
         self.assertEqual(json.loads(self.on_main(".brain/project.json"))["release"]["live_url"], "https://site.example/app")
         self.assertEqual(self.release(p, "--live", "site", words=())[0], 1)
+        for text in ("a\n", "b\n", "c\n"):   # its commit would end a revert that stands half done
+            self.put(p, {"look.css": text})
+        sh(p, "git", "revert", "--no-edit", "HEAD~1", ok=False)
+        code, out = self.release(p, "--live", "https://other.example/app", words=())
+        self.assertEqual((code, "a revert is half done here" in out), (1, True), out)
+        self.assertTrue((p / ".git" / "REVERT_HEAD").exists())
+        self.assertEqual(json.loads((p / ".brain" / "project.json").read_text())["release"]["live_url"], "https://site.example/app")
 
     def test_when_git_cannot_list_the_files_nothing_goes_out(self):
         p = self.project()
