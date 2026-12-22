@@ -15,6 +15,7 @@ The brain is a repository you attach to a Claude Code chat next to your project.
 - When the main chat gets full it compacts and reads its place again from the project's files. You need not do anything, and there is no reason to start a new one unless you want to.
 - If a chat waits for "Approve or deny", the main chat tells you which one and what to tap. This should become rare: auxiliary chats no longer do the things that caused it.
 - If you do start a second main chat, tell the first one, or type **Hand over** in it. Only one may merge.
+- **Projects**, a test feature of Claude Code, look similar: one conversation that starts threads. Good for a stream of small separate tasks; attach the brain and your project to it. For large work keep a main chat: the conversation of a Project cannot be set to effort max, and nobody there judges how the parts fit together.
 
 ## What to type
 

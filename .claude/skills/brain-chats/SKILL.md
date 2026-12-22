@@ -18,7 +18,7 @@ You are the main chat. The others have only the project's repository: its `CLAUD
 
 1. `BRAIN chats new "<part>" --paths "<folder>, <folder>" --check "<command>" <<'EOT'` with the brief on standard input (without it you get a form to fill in; `--simple` for a small, fully specified part). Write it for a good colleague who has never seen the project:
    - **Goal**: what he will be able to do, and why he wants it, with his own words where he said them.
-   - **Read first**: the few files that matter, by path. A chat that reads everything has no room left to work.
+   - **Read first**: the few files that matter, by path. A chat that reads everything has no room left to work. It has none of your skills: what one of them says that matters for this part (`brain-data`, `brain-career`), write into the brief.
    - **Decided**: each decision with its reason, so nobody reopens it. For anything visible: the direction, its one real object, what to avoid, which pictures you want to see first.
    - **Yours to decide**: everything else. Say it, or they ask.
    - **Done when**: things a command or a picture can show.
