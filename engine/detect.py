@@ -260,15 +260,15 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
 
 
 # In the trials of 22 December most chats that were asked this had read all they needed after a minute or two and then ran the
-# whole suite, or waited for an installation: he got the answer after 12 to 17 minutes. Asked for the state and then to go on,
-# four chats of five knew the answer after half a minute, kept it in their thoughts and worked on; the one line that let them
-# start a check "in the background meanwhile" was enough to carry them past it. So his words are quoted, the parts of the
-# answer are named, and nothing is started before it. Printed last; `unsaid` comes back to it.
-WHERE = ("he wrote \"{}\". If that asks how things stand, he gets that answer first: read these lines and the records they name, a minute or two, "
-         "and then write it to him as a message with its parts: what is finished, what is not, what only he can do, what you do next. Nothing else is started before it, no install, check, build, picture or skill; "
-         "a sentence in your thoughts is not it, he never sees those. Finished is only what a release, a check or his own word shows; what the records call empty, missing or unmeasured, and what nobody checked, is named as that. "
-         "What only he can do stands there as the steps themselves, not as the number of an item. \"Get everything in place\" is done by what was restored above. If he also wants the work to go on, the next call stands in the same reply, right behind the answer: "
-         "a reply without a call ends your turn, and what it promises stands still until he writes again. If he only asked, end there: a check whose result the answer lacks is started last, in the background, its end wakes you, and he gets the result then")
+# whole suite, or waited for an installation: he got the answer after 12 to 17 minutes. Told to end the turn with the answer,
+# 12 of 12 did so after a minute or two. Asked to answer and then to go on, 7 of 16 kept the answer to themselves and worked
+# on, whatever this said about writing it first: what a chat has to say it says at the end of its turn. So the turn ends here
+# too, and a call in the background brings it back to the work. Printed last; `unsaid` comes back to it.
+WHERE = ("he wrote \"{}\". If that asks how things stand, the answer is the last message of this turn, a minute or two from now: read these lines and the records they name, "
+         "then write what is finished, what is not, what only he can do and what you do next. No install, check, build, picture, merge or skill comes before it. "
+         "If he also wants the work to go on, start its first step that runs by itself (an installation, the whole check; else `sleep 20`) with run_in_background just before you answer, and end the turn all the same: "
+         "its end wakes you, and you go on then without a word from him. Finished is only what a release, a check or his own word shows; what the records call empty, missing or unmeasured, and what nobody checked, is named as that. "
+         "What only he can do stands there as the steps themselves, not as the number of an item. \"Get everything in place\" is done by what was restored above")
 _IT = r"(?:it|we|you|things|this|that|everything|(?:the|my|our) (?:\w+ ){0,3}?\w+)"
 _ASKS_WHERE = re.compile(  # at the start of a sentence or of a part of one: "a page that shows what is left" asks for a page
     r"(?:^|[.,:;!?¿¡\n(]\s*|\b(?:hey|hi|me|us|know|and|but|say|so|ok|okay|of|with|please|then|first|y|dime|saber|cu[eé]ntame|dame)\s+)(?:"
@@ -312,7 +312,7 @@ def unsaid(words: list[str]) -> str:
     if n >= 3 or now - (seen.get("last", 0) if n else asked.timestamp() if asked else 0) < 60:
         return ""
     c.write_json(mark, {"at": his[0], "n": n + 1, "last": now})
-    return f"he wrote \"{ask}\" and has had no answer since. If that asks how things stand, write it now, as a message he can read, before the next call; then go on"
+    return f"he wrote \"{ask}\" and has had no answer since. If that asks how things stand, end this turn with it now; a call you start in the background before that wakes you for the work"
 
 
 OPEN_MARKS = ("next failing", "restored", "not here", "chats:", "next: ", "planned then: ", "NOT merged yet")
