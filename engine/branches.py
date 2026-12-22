@@ -1075,7 +1075,8 @@ def _restore_line(project: Path, sid: str | None, take: str | None, fetched: boo
         return said  # an auxiliary chat works on its own branch only
     else:
         line = lead_line(project, sid)
-    if line is None or (head and not take and line.name == release_branch(project)):  # what is released comes in by _take_in
+    released = line is not None and not line.snapshot and contains(project, sha_of(project, f"refs/remotes/origin/{release_branch(project)}"), line.sha)
+    if line is None or (head and not take and released):  # what is released comes in by _take_in
         return said
     work_dirty = _unsaved(project)
     title = line.name or f"work of an earlier chat ({line.sha[:9]})"
