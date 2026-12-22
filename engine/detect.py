@@ -261,9 +261,10 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
     return within(lines, BOOT_LIMIT)
 
 
-# A chat that was asked this ran the whole suite first, and he waited 16 minutes for an answer that the records held (trial, 22 December).
+# In a trial on 22 December one chat that was asked this ran the whole suite first and another waited for an installation:
+# he got the answer, which the records held, after 16 and 17 minutes.
 WHERE = ("he asks where things stand: tell him that first, within a few minutes, from the lines here and the records they name, and say what is unchecked. "
-         "A long check (the whole suite, a build, pictures) runs in the background meanwhile; he gets its result when it is there")
+         "What takes long (installing, the whole suite, a build, pictures) runs in the background meanwhile; he gets its result when it is there")
 _ASKS_WHERE = re.compile(  # at the start of a sentence or a part of one: "a page that shows what is left" asks for a page
     r"(?:^|[.,:;!?¿¡\n]\s*|\b(?:hey|hi|me|us|know|and|but|say|so|ok|okay|y|dime|saber)\s+)(?:"
     r"where (?:are|do|did) (?:we|you|things)\b|where (?:we|you|things|it|everything|this) (?:are|is|stands?|stood)\b|where(?:'s|’s|s| is) (?:it|this|everything)\b"
