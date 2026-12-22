@@ -165,7 +165,10 @@ class TheProjectsList(unittest.TestCase):
         with open(self.f, "ab") as f:
             f.write(b"cut in the middle: \xf0\x9f\n")
         self.assertEqual(said.add(self.p, [("2026-12-22T03:00:00Z", "Half an emoji \ud83d came with this paste"), ("2026-12-22T04:00:00Z", "And the fence white")]), 2)
-        self.assertEqual(len(said.entries(self.f.read_text())), 4)
+        long = "Row of a long list\n" * 500 + "cut in the middle of \ud83d"  # too long for the list: it gets a file of its own
+        self.assertEqual(said.add(self.p, [("2026-12-22T05:00:00Z", long), ("2026-12-22T06:00:00Z", "And the gate red")]), 2)
+        self.assertIn("And the gate red", (self.p / said.REQUESTS).read_text(encoding="utf-8"))
+        self.assertEqual(len(said.entries(self.f.read_text())), 6)
         self.assertIn("Half an emoji ? came with this paste", self.f.read_text())
 
     def test_sync_reads_only_what_is_new_and_starts_over_when_the_list_is_gone(self):

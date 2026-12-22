@@ -486,9 +486,13 @@ shared.css needs `.sheet { z-index: 5 }`.
 
     def test_what_the_main_chat_commits_while_a_check_runs_is_never_thrown_away(self):
         d = self.child(self.opened(check="echo mine > mine.md; git add mine.md; git commit -qm 'my own small commit'; exit 1"))
+        other = self.child(self.opened("sharing", "sharing/", "true", BODY.replace("# Menu", "# Sharing")))
         self.push(d, {"menu/index.html": "", ".brain/chats/menu.report.md": "state: done\nAll of it.\n"})
-        code, out = self.brain("merge", "menu")
+        self.push(other, {"sharing/index.html": "", ".brain/chats/sharing.report.md": "state: done\nAll of it.\n"})
+        code, out = self.brain("merge")
         self.assertEqual(code, 1)
+        self.assertIn("not looked at yet: sharing. First repair what is red here", out)
+        self.assertEqual(self.stands("sharing"), "done", "its check would have run on code that is known to be red")
         self.assertTrue((self.p / "mine.md").is_file())
         self.assertIn("change nothing in this folder", out)
         self.assertIn("not undone, because you committed on top of it", out)
@@ -499,8 +503,11 @@ shared.css needs `.sheet { z-index: 5 }`.
     def test_the_way_back_after_a_forced_merge_is_the_same_command(self):
         d = self.child(self.opened(check="exit 3"))
         self.push(d, {"menu/index.html": "", ".brain/chats/menu.report.md": "state: working\nHalf of it.\n"})
-        code, out = self.brain("merge", "menu", "--force")
+        other = self.child(self.opened("sharing", "sharing/", "true", BODY.replace("# Menu", "# Sharing")))
+        self.push(other, {"sharing/index.html": "", ".brain/chats/sharing.report.md": "state: done\nAll of it.\n"})
+        code, out = self.brain("merge", "menu", "sharing", "--force")
         self.assertEqual((code, "`BRAIN chats merge menu --force --keep`" in out), (1, True), out)
+        self.assertEqual((self.stands("menu"), self.stands("sharing")), ("working", "merged"), "a merge that was undone holds up no other")
 
     def test_nothing_said_and_nothing_decided_are_not_recorded_as_if_they_were(self):
         d = self.child(self.opened())

@@ -872,7 +872,10 @@ def cmd_merge(args) -> int:
         failed += not ok
         for l in lines:
             print(l)
-        if not ok and args.keep:
+        if not ok and br.contains(project, "HEAD", ch.sha):
+            rest = [x.name for x in picked[picked.index(ch) + 1:]]
+            if rest:  # their checks would run on code that is known to be red
+                print(f"not looked at yet: {', '.join(rest)}. First repair what is red here")
             break
         if ok:
             _commit(project, [p for _, p in br.changed(project) if br.is_bookkeeping(p)] or [FOLDER], f"chore(brain): {ch.name} merged", push=False)
