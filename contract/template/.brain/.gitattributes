@@ -1,0 +1,6 @@
+# Lists that only grow: when two chats add lines, both are right.
+*.jsonl merge=union
+REQUESTS.md merge=union
+DECISIONS.md merge=union
+PROGRESS.md merge=union
+DEAD_ENDS.md merge=union

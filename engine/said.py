@@ -28,7 +28,8 @@ HEADER = re.compile(r"^## (\d{4}-\d\d-\d\d \d\d:\d\d) UTC\b(.*)$", re.M)
 # Text that looks typed but was injected by the harness or by another agent.
 MACHINE = ("[SYSTEM NOTIFICATION", "Another Claude session sent a message", "<cross-session-message", "Stop hook feedback",
            "[Subagent hand-back]", "<task-notification>", "<system-reminder", "<child-session-event", "<wake ", "<webhook-payload",
-           "This session is being continued from a previous conversation", "[Request interrupted by user", "Caveat: The messages below")
+           "This session is being continued from a previous conversation", "[Request interrupted by user", "Caveat: The messages below",
+           "You are an auxiliary chat of")
 _WRAPPED = re.compile(r"^\s*<(command-|local-command|bash-|user-memory)")
 _NOTICES = {"tool loaded.", "continue from where you left off."}
 
@@ -126,7 +127,7 @@ def turns(transcript: Path | str, start: int = 0) -> tuple[list[tuple[str, str]]
 
 
 # ---------------------------------------------------------------- the project's list
-def _flat(text: str) -> str:
+def flat(text: str) -> str:
     return " ".join(str(text).split())
 
 
@@ -151,7 +152,7 @@ def add(project: Path, messages: list[tuple[str, str]], who: str = "") -> int:
     project = Path(project)
     path = project / REQUESTS
     old = c.read_text(path) or TITLE
-    have = [(_minutes(h), _flat(b)) for h, b in entries(old)]
+    have = [(_minutes(h), flat(b)) for h, b in entries(old)]
     new, n = "", 0
     for stamp, text in messages:
         d = parse_time(stamp) or c.now()
@@ -163,7 +164,7 @@ def add(project: Path, messages: list[tuple[str, str]], who: str = "") -> int:
         if len(text) > LONG:
             name = f".brain/requests/{d:%Y-%m-%d-%H%M}.md"
             body = f"{text[:SHOWN].rstrip()} …\n\n[{len(text):,} characters; the whole text is in {name}]"
-        key = (int(d.timestamp() // 60), _flat(body))
+        key = (int(d.timestamp() // 60), flat(body))
         if any(b == key[1] and (m is None or abs(m - key[0]) <= 5) for m, b in have):
             continue
         if len(text) > LONG:
@@ -212,7 +213,7 @@ _PASTE = re.compile(r"<pasted_content[^>]*>(.*?)(?:</pasted_content[^>]*>|\Z)", 
 def recent(project: Path, n: int = 3, width: int = 220) -> list[str]:
     """His last few messages, newest first, one line each. A bare "Continue"
     is left out: the message it continues is the one that matters."""
-    own = lambda b: _flat(_PASTE.sub(lambda m: f"[pasted text, {len(m.group(1)):,} characters]", b))
+    own = lambda b: flat(_PASTE.sub(lambda m: f"[pasted text, {len(m.group(1)):,} characters]", b))
     rows = [(h, own(b)) for h, b in entries(c.read_text(Path(project) / REQUESTS)) if b.strip()]
     said = [r for r in rows if len(r[1].split()) >= 4] or rows
     out = []

@@ -15,7 +15,7 @@ from . import common as c
 
 TEMPLATE = c.BRAIN_ROOT / "contract" / "template"
 BEGIN, END = "<!-- brain:begin", "<!-- brain:end -->"
-STUB_LIMIT = 2000  # bytes of always-loaded text the stub may add to a project
+STUB_LIMIT = 2600  # bytes of always-loaded text the stub may add to a project
 OLD_HANDBOOK_LIMIT = 4000  # bytes; above this an adopted project is asked to slim its handbook
 FAMILIES = ("software", "data", "knowledge", "language", "operations")
 
@@ -126,6 +126,60 @@ def ensure_stub(project: Path, title: str, made: list[str]) -> None:
             return
 
 
+# What a chat without the brain finds in the project (engine/chats.py). The
+# text between the markers is ours and is kept up to date; what the project
+# writes around it is never touched.
+CHATS_README = ".brain/chats/README.md"
+MERGE_RULES = ".brain/.gitattributes"
+CHAT_HOOK = ".brain/hooks/chat.py"
+KIT_FILES = (CHATS_README, MERGE_RULES, CHAT_HOOK, ".claude/settings.json", *STUB_PLACES)
+
+
+def _with_block(text: str, block: str) -> str:
+    """``text`` with its managed block replaced by ``block``."""
+    i, j = text.find(BEGIN), text.find(END)
+    return text if i < 0 or j < i else text[:i] + block.strip() + text[j + len(END):]
+
+
+def _update(path: Path, text: str, changed: list[str], root: Path) -> None:
+    if c.read_text(path) != text:
+        c.write_text(path, text)
+        changed.append(str(path.relative_to(root)))
+
+
+def refresh_kit(project: Path) -> list[str]:
+    """Bring the managed texts a project already has up to date; returns the
+    files changed. Nothing the project wrote itself is touched."""
+    project, changed = Path(project), []
+    title = c.load_manifest(project).get("project", {}).get("title") or project.name
+    place = stub_place(project)
+    if place is not None:
+        _update(place, _with_block(c.read_text(place), stub_text(title)), changed, project)
+    readme = project / CHATS_README
+    if readme.is_file():
+        _update(readme, _with_block(c.read_text(readme), c.read_text(TEMPLATE / CHATS_README)), changed, project)
+    if (project / CHAT_HOOK).is_file():
+        _update(project / CHAT_HOOK, c.read_text(TEMPLATE / CHAT_HOOK), changed, project)
+    if not (project / MERGE_RULES).exists():
+        _update(project / MERGE_RULES, c.read_text(TEMPLATE / MERGE_RULES), changed, project)
+    return changed
+
+
+def ensure_kit(project: Path) -> list[str]:
+    """Everything auxiliary chats need, which see only the project: the block
+    in CLAUDE.md, the common brief, the merge rules and the small hook that
+    keeps what he types there. Returns the files made or changed."""
+    from . import hooks
+    project, made = Path(project), []
+    title = c.load_manifest(project).get("project", {}).get("title") or project.name
+    ensure_stub(project, title, made)
+    for rel in (CHATS_README, CHAT_HOOK):
+        _create(project / rel, c.read_text(TEMPLATE / rel), made, project)
+    if hooks.install_project(project):
+        made.append(".claude/settings.json (two hooks added, the rest kept)")
+    return made + [f for f in refresh_kit(project) if f not in made]
+
+
 NEW_GITIGNORE = "__pycache__/\n*.pyc\nnode_modules/\n.DS_Store\n.env\n"
 
 
@@ -158,6 +212,7 @@ def init(project: Path, title: str, family: str, manifest_overrides: dict | None
     _create(b / "ext" / "README.md", "# Project extensions\n\nSkills, agents, tools and playbook overrides that belong only to this project. They add to the brain's defaults for this project; they cannot change the contract.\n", made, project)
     _create(b / "log" / ".gitkeep", "", made, project)
     _create(b / ".gitignore", "cache/\nlog/run/\n", made, project)
+    _create(project / MERGE_RULES, c.read_text(TEMPLATE / MERGE_RULES), made, project)
     _create(project / "NEEDS_YOU.md", c.read_text(TEMPLATE / "NEEDS_YOU.md"), made, project)
     _create(project / "STATUS.md", f"# Status: {title}\n\nNothing has been built yet. Say what you want in the chat to begin.\n", made, project)
     ensure_stub(project, title, made)

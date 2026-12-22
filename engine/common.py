@@ -366,6 +366,15 @@ def manifest_problem(project: Path) -> str:
 
 
 # ---------------------------------------------------------------- sessions
+def role(name: str) -> dict:
+    """{"model": full id, "effort": level} of a role in memory/models.json."""
+    data = read_json(BRAIN_ROOT / "memory" / "models.json", {}) or {}
+    r = (data.get("roles") or {}).get(name)
+    if not r:
+        raise KeyError(f"no role {name!r} in memory/models.json (there are: {', '.join(sorted(data.get('roles') or {}))})")
+    return {"model": (data.get("default") or {}).get(r["model"], r["model"]), "effort": r["effort"]}
+
+
 def session_id() -> str:
     return os.environ.get("CLAUDE_CODE_SESSION_ID") or os.environ.get("BRAIN_SESSION_ID") or "local"
 

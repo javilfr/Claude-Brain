@@ -1,11 +1,23 @@
 <!-- brain:begin (managed by Claude Brain; keep this block, write project notes below it) -->
 # {title}
 
-This project is built with Claude Brain, contract v{contract}. Its state, plan and decisions live in `.brain/`.
+State, plan and decisions live in `.brain/` (contract v{contract}). First see which chat you are:
 
-- **Brain attached** (a sibling folder that contains `bin/brain`, normally `Claude-Brain/`): follow that repository's `CLAUDE.md`. Its first step is `python3 <brain>/bin/brain boot`.
-- **Brain not attached**: tell the owner once, then work from `.brain/STATE.md`, `.brain/PLAN.md` and the commands in `.brain/project.json`. Checkpoint by editing `.brain/STATE.md`. Put lessons in `.brain/memory/lessons.jsonl` so the brain can collect them later.
-- The owner reads `STATUS.md` and `NEEDS_YOU.md`. Things only they can do go in `NEEDS_YOU.md` as numbered click steps, and work continues on everything else.
-- Project-specific skills, agents and tools belong in `.brain/ext/` or this repository's `.claude/`, not in the brain.
-- Where text below this block disagrees with the brain about how a session starts, where state lives or how work is released, the brain's way applies; the text below is project knowledge.
+- **A folder beside this one holds `bin/brain`**: you are the main chat. Follow that repository's `CLAUDE.md`; start with `python3 <brain>/bin/brain boot --restore "<his message>"`.
+- **Your branch is named on top of a file in `.brain/chats/`**: you are an auxiliary chat. Read `.brain/chats/README.md`, then that file, and do that job.
+- **Neither**: work from `.brain/STATE.md`, the end of `.brain/PROGRESS.md` and the commands in `.brain/project.json`. Keep `STATE.md` true as you go, and tell him once that the brain is not attached.
+
+After a compaction read your brief or `.brain/STATE.md` and `git log --oneline -5` again before the next edit.
+
+What his long projects taught, for every chat:
+
+1. Start true: `git fetch`, see which branch was worked on last, then read `.brain/`. An old checkout has been taken for the present more than once.
+2. What is not pushed does not exist. Commit and push after every finished piece.
+3. One chat owns named folders. Stage your own files by name, never `git add -A` in a shared folder.
+4. Before starting an item look whether another chat has built it: `git log --all --oneline -20 -- <folder>`.
+5. Write his words down exactly in `.brain/REQUESTS.md`, whichever chat he typed them in. The newest word wins; say what it cancels.
+6. Judge what he will see by opening it, at phone width, at full size. A script proves that it works, never that it is good.
+7. If he reports a fault a second time, repair the check that let it through first.
+8. After a correction, a cause that was found or lost work, add one line to `.brain/memory/lessons.jsonl`: `{"date": "…", "lesson": "When …, do …, because …"}`.
+9. What only he can do goes in `NEEDS_YOU.md` as numbered click steps, and the work goes on.
 <!-- brain:end -->

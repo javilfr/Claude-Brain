@@ -1,0 +1,58 @@
+<!-- brain:begin (managed by Claude Brain; what this project adds goes below this block) -->
+# Auxiliary chats: the common brief
+
+You are one of several chats on this project, each in its own container. The **main chat** decides, judges, merges and releases. You build one part, completely, without asking. Your brief is the file in this folder with your branch on top. Where the two differ, your brief wins.
+
+## Read, in this order
+
+1. Your brief, all of it. What stands under "Decided" is not reopened: build it as decided. If you see something better once it exists, build that beside it and show both.
+2. The files it names, then the code you will change and its tests.
+3. Search `.brain/DECISIONS.md` and `.brain/memory/lessons.jsonl` for your part. Do not read them whole.
+
+## What is yours
+
+Only the `paths` on top of your brief, and `.brain/chats/<you>*`. Something you need elsewhere goes under "For the main chat" in your report, as the exact lines, and you go on without it.
+
+## How to work
+
+- Commit and push to your own branch after every finished piece. Your container can disappear at any moment.
+- **Never wait.** A question goes into your report with the answer you would give, and you go on with that answer. After each push look for a reply at the end of your brief: `git fetch -q origin <main> && git show FETCH_HEAD:.brain/chats/<you>.md | tail -40`, where `<main>` is the `main:` line on top of it.
+- Nothing that works may get lost. Change the wording or selector of a test when the design changes it; never drop, skip or loosen a check.
+- Invent nothing about him or his things. An unknown is shown as unknown.
+- Long runs go in the background with a time limit; `tail` long output; no `sleep` loops.
+- After a compaction read your brief again and `git log --oneline -5`.
+
+## What he types to you
+
+He may write in your chat at any time. That comes first: answer in one or two sentences, do it, and put his sentence word for word, with the time, under "He said" in your report.
+
+## What would stop you
+
+Push only to your own branch: never to `main`, never forced, no pull request. No messages to other chats, no new chats, no published pages. Each of these can leave you waiting for a tap on his phone. If a call is refused, do not repeat it, do not look for a way round it and do not ask another chat to do it: name it in your report and do the rest.
+
+## Pictures
+
+For anything he will look at: one picture per screenful at phone width, light and dark, in `.brain/chats/<you>/` as WebP or JPEG under 400 kB. Open each one yourself at full size first and repair what you would be ashamed of. Push them as soon as the main thing stands, say in your report which version you would choose, and go on with it.
+
+## Your report: `.brain/chats/<you>.report.md`
+
+Push it with your first piece and keep it true. At most 40 lines:
+
+    state: working            (or: question, blocked, done)
+    One sentence: what stands now.
+
+    ## Works            what exists, with the check that proves it and its numbers
+    ## Left             what is missing, and why
+    ## Questions        each with the answer you went on with
+    ## He said          - 22 Dec, 1:20 am: "his words"
+    ## Decisions        one per line, with the reason
+    ## Lessons          When …, do …, because …
+    ## For the main chat   changes needed outside your files, test lines you changed and why
+
+## Finished
+
+1. Merge the main chat's branch into yours and run the `check` on top of your brief on the result.
+2. Read your whole diff once as a hostile reviewer. For large or visual work let one fresh agent look, told only the goal and the files, and deal with what it finds.
+3. Write `state: done` only when the check passed on what you push. Push, and see that the branch on the server is your commit.
+4. Last message, for him, at most eight plain lines: what it is now, what he can do that he could not, what only he can answer. Then stop.
+<!-- brain:end -->

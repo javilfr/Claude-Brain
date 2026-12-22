@@ -142,6 +142,32 @@ def installed(settings: Path | None = None) -> list[str]:
     return out
 
 
+PROJECT_HOOK = ('test -f "$CLAUDE_PROJECT_DIR"/.brain/hooks/chat.py || exit 0; '
+                f'python3 "$CLAUDE_PROJECT_DIR"/.brain/hooks/chat.py {TAG}')
+
+
+def install_project(project: Path) -> bool:
+    """Add the project's own two hooks (.brain/hooks/chat.py) to its settings,
+    keeping everything else; True when the file changed. They load in chats
+    that have only this repository attached. A file that is not valid JSON is
+    left alone."""
+    path = Path(project) / ".claude" / "settings.json"
+    try:
+        data = _load(path)
+    except HooksError:
+        return False
+    before = json.dumps(data, sort_keys=True)
+    strip_ours(data)
+    hooks = data.setdefault("hooks", {})
+    run = {"type": "command", "command": PROJECT_HOOK, "timeout": 10}
+    hooks.setdefault("UserPromptSubmit", []).append({"hooks": [run]})
+    hooks.setdefault("SessionStart", []).append({"matcher": "compact", "hooks": [run]})
+    if json.dumps(data, sort_keys=True) == before:
+        return False
+    _write(path, data)
+    return True
+
+
 SETUP_LINES = (
     "# Claude Brain: install its hooks at user level, so they run in two-repository chats",
     "# (repository hooks do not load there). Never fails the setup.",
