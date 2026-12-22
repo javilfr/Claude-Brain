@@ -47,3 +47,16 @@ What worked and was kept: work ends in `main` without asking him; checks recorde
 5. **Merge.** Each part: only its own files, its check on the merged code, undone when red. Then a look at the whole.
 6. **Release.** One call.
 7. **End.** The list of branches must be empty or explained.
+
+## 5. What seven others then broke
+
+Seven readers who had built none of it got copies of the finished version and the real projects, one side each: the texts, a long project from start to end, lessons, saving and hooks, releases, the tools for looks and the trial, his real repositories. They came back with 100 faults, 28 of them serious. Three more tried to refute the serious ones and those in the middle; all but one could be made to happen again. The gravest, all repaired and each with a test that fails on the older code:
+
+- **Coming back.** Cloud copies of a repository stop at 50 commits, so "which branch is newest" was guessed from a cut-off past. Two branches with different positions were joined line by line. A message that existed only in a side copy was not brought back. Now the past is completed first (one to three seconds), fields are joined by meaning, and his words return from every side copy.
+- **Releasing.** Files edited while a long check ran went out as "green"; when `main` had moved, only a quick check ran on the joined code; a pasted key could go out; "go back" stopped at the first merge (D-34, D-35).
+- **His words.** In chats without the brain, texts of the program and of other chats were filed as his; a message that quoted one was dropped; links and commit numbers became "[secret removed]" while several kinds of real keys stayed; with many pictures the save took too long and saved nothing (D-37).
+- **What becomes public.** Corrections had no check at all; a note could name a doctor or an employer (D-38).
+- **The tool for pictures** stopped at its first line in every project that is written as modules, which is most of his, and photographed maps before they were drawn.
+- **The trial** below could have been won on three points the new version cannot lose, and refused correct solutions for their layout.
+- **The texts** contradicted each other on taking over, on asking, on where a key goes, and forbade the one look that makes a short answer about a project true.
+
