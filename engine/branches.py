@@ -963,8 +963,8 @@ def snapshot(project: Path, sid: str | None = None) -> str:
     before = snapshot_info(project, last) if last else {}
     clean = not dirty and not missed and (on_remote or not remote)
     released = not remote or contains(project, sha_of(project, f"refs/remotes/origin/{release_branch(project)}"), head)
-    if clean and (released if not before else before.get("state") == "clean" and before.get("head") == head):
-        return told
+    if clean and (empty or (released if not before else before.get("state") == "clean" and before.get("head") == head)):
+        return told  # a folder that was never filled is no chat's place of work: not even a note that all is well comes from it
     env = identity_env(project)
     with tempfile.TemporaryDirectory() as td:
         index = Path(td) / "index"
@@ -1017,7 +1017,7 @@ def snapshot(project: Path, sid: str | None = None) -> str:
     run(project, "update-ref", f"refs/remotes/origin/{ref}", commit)
     run(project, "update-ref", "-d", f"refs/heads/{ref}")
     if clean:
-        return told or "everything is committed and pushed"
+        return "everything is committed and pushed"
     if not dirty and on_remote:
         return note
     return f"unsaved work pushed as a snapshot to {ref}" + (f"; {note}" if note else "")
