@@ -129,6 +129,15 @@ class Opening(Base):
         self.assertIn("nothing opened", out)
         self.assertNotIn("claude/lead", sh(self.origin, "git", "branch"))
 
+    def test_the_share_of_the_week_is_said_before_the_chats_are_opened(self):
+        from engine import week
+        self.brain("new", "menu", "--paths", "menu/", "--check", "true", text=BODY)
+        with mock.patch.object(week, "read", return_value={"used": 0.91, "resets": 1798074000}):
+            lines = self.brain("open", "menu")[1].splitlines()
+        at = next(i for i, l in enumerate(lines) if l.startswith("the week: 91%"))
+        self.assertLess(at, next(i for i, l in enumerate(lines) if l.startswith("{")))
+        self.assertIn("open nothing new that he is not waiting for", lines[at + 1])
+
     def test_two_chats_may_not_own_the_same_files(self):
         self.opened()
         self.brain("new", "sheet", "--paths", "menu/sheet.js", "--check", "true", text=BODY)

@@ -12,7 +12,7 @@ You are the main chat. The others have only the project's repository: its `CLAUD
 - One chat per part that is independent, can be checked by itself and is worth an hour or more. As many chats as there are such parts. A smaller part goes to an agent inside this chat, a small one you do yourself.
 - Every file has one owner. What several parts need (shared code, package files, navigation, the design system) you build and push before they open, or keep; they send you the exact lines they need.
 - Settle here what decides the structure and the look, before anyone builds on it. If he must choose, show pictures (`brain-create`) and open meanwhile the chats that do not depend on the choice.
-- Before a batch read the week's use (`method/models.md`, "How many at once"). When it cannot carry the plan, open what he is waiting for first and tell him the figure. Above 85% open nothing new, and book one `send_later` for five minutes after the reset, so that the work goes on by itself if the week runs out.
+- Before you settle on a batch ask `BRAIN week`: the share of the week's allowance all his chats have used. When it cannot carry the plan, open what he is waiting for first and tell him the figure. From 85% on it says what to do.
 
 ## Brief and open
 

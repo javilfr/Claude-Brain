@@ -665,6 +665,9 @@ def cmd_status(args) -> int:
     print("\n".join(shown))
     if not args.full and len(shown) < len([l for l in lines if l.strip()]):
         print("… the rest is in STATUS.md (or: brain status --full)")
+    from . import week
+    for l in week.lines(week.read()):
+        print(l)
     return 0
 
 

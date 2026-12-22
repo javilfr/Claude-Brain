@@ -32,6 +32,7 @@ from . import branches as br
 from . import common as c
 from . import lessons
 from . import said
+from . import week
 from .contract import slug
 
 FOLDER = br.CHATS
@@ -708,6 +709,8 @@ def cmd_open(args) -> int:
         return 1
     if loose:
         print(f"note: uncommitted here and so not in the new chats: {br._list(loose)}")
+    for l in week.lines(week.read()):
+        print(l)
     print("Call `create_session` once for each of these, with exactly these fields:")
     for x in picked:
         print(json.dumps(session_fields(project, x), ensure_ascii=False))
@@ -834,6 +837,8 @@ def cmd_wait(args) -> int:
     if project is None:
         return 1
     for l in wait(project, args.minutes, args.every, _say_when_stopped()):
+        print(l, flush=True)
+    for l in week.lines(week.read(), only_when_full=True):
         print(l, flush=True)
     return 0
 

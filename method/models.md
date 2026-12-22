@@ -43,7 +43,7 @@ US dollars per million tokens (https://platform.claude.com/docs/en/about-claude/
 
 ## How many at once
 
-There is no fixed number. What he pays is the weekly allowance, and it has run out in the middle of a job: thirteen builders used 9 points of it in 26 minutes. Before a batch of chats the main chat reads its use: `list_events` on its own session with `kinds: ["rate_limit_event"]`, `limit: 100`, going back with `before_id` (the page's `first_id`), at most five pages. In it, `unifiedWindows.seven_day.utilization` is the share used (0.42 is 42%) and `resetsAt` the reset time. If none appears, `rate_limit_info` in `get_session` has at least the state and the reset time: then say that the share is unknown and open first what he is waiting for. Open what the rest of the week can carry and tell him the figure when it cannot carry the plan. Open chats only for parts that are independent and can be checked: each one starts with a cold cache.
+There is no fixed number. What he pays is the weekly allowance, and it has run out in the middle of a job: thirteen builders used 9 points of it in 26 minutes. `BRAIN week` says in two seconds how much of it all his chats have used and when it starts again; `chats open`, `chats wait` and `status` say it by themselves. If it cannot be read, say so and open first what he is waiting for. Open what the rest of the week can carry and tell him the figure when it cannot carry the plan. Open chats only for parts that are independent and can be checked: each one starts with a cold cache.
 
 ## Briefs
 
