@@ -200,9 +200,7 @@ class Fresh(unittest.TestCase):
         self.brain_cmd("chats", "open", code=1)   # its brief is not written yet, but the common part is there now
         self.on_main(longer)
         self.brain_cmd("resume")
-        readme = self.project / ".brain/chats/README.md"
-        if readme.is_file():
-            self.assertIn("One more line for every auxiliary chat.", readme.read_text(encoding="utf-8"))
+        self.assertIn("One more line for every auxiliary chat.", (self.project / ".brain/chats/README.md").read_text(encoding="utf-8"))
         self.assertEqual(json.loads((self.project / ".brain/project.json").read_text(encoding="utf-8"))["project"]["title"], "Shells")
 
 

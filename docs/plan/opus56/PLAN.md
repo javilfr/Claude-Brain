@@ -1,6 +1,6 @@
 # The brain for long projects on Opus 5.6
 
-22 December 2026. The owner asked for a complete audit of the brain, for the use he makes of it most (long projects) and for the new model, and for everything it showed to be repaired. This page is the record: what was found, what was changed, what the trials showed, what is still weak. Why each choice was made stands in `docs/DECISIONS.md`, D-22 to D-46. The projects are private, so they have no names here.
+22 December 2026. The owner asked for a complete audit of the brain, for the use he makes of it most (long projects) and for the new model, and for everything it showed to be repaired. This page is the record: what was found, what was changed, what the trials showed, what is still weak. Why each choice was made stands in `docs/DECISIONS.md`, D-22 to D-48. The projects are private, so they have no names here.
 
 ## 1. How it was looked at
 
@@ -95,6 +95,15 @@ One reader played a new project from its first message to its release with nothi
 - **In the brain, "no, bring the newer one back"** ran the older command, which erased a rule he had given in between. It prints the exact way now.
 - **"Where are we?" took 23 minutes.** In the trial on real projects both versions of the brain ran the whole check of the project before they answered. The answer comes first now (D-43).
 - **A test wrote one line on the public `main`,** and a trial chat without the brain found the brain on the same machine. Neither can reach it any more (D-46).
+
+### And what his own chats showed the same day
+
+While this was being finished he worked on, in a main chat that had started the evening before. Watching what it had to work with showed four things no reader had found:
+
+- **A chat that stays open never got a newer brain.** Everything here is made for main chats that stay for days, and the copy of the brain in such a chat stayed as old as the chat. It brings itself up to date now: at "Continue", after every compaction and before it opens other chats, and it is told what to read again (D-48).
+- **An app about his own things kept saying what it did not know.** The rule "never guess about him, show it as missing" filled screens with "not recorded" and "add a table". Such an app is fed through the chat and looks finished every day now; the picture tool names words that read as unfinished, and a visible `undefined` or `NaN` is a fault (D-47).
+- **Preparing a chat could wait for ever.** The command read a text handed to it until its end, and in a call with several commands that end never comes. It looks for three seconds now.
+- **One old setting made every chat of a round dearer**, and the main chat had no way to hear of it. The command that opens chats names it now, in the moment before they are paid for.
 
 ## 7. The live trial
 
