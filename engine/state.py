@@ -154,6 +154,15 @@ def release_branch_block(project: Path, branch: str) -> str:
     return ""
 
 
+def own_branch_line(project: Path) -> str:
+    """What to do first in a checkout that stands on the release branch, as a
+    new project and a repository added in the middle of a chat do; or ""."""
+    me, rel = br.current_branch(project), c.load_manifest(project).get("release", {}) or {}
+    if rel.get("rule") != "main-on-green" or me != rel.get("branch", "main"):
+        return ""
+    return f"this checkout is on {me}, and only `BRAIN release` writes to {me}: before the first change `git switch -c claude/<short name>`"
+
+
 def record_test(project: Path):
     """The function that tells a record of the work from the work, for this
     repository: the contract's bookkeeping, and in the brain its inbox."""
@@ -186,6 +195,9 @@ def push_bookkeeping(project: Path) -> str:
     project = Path(project)
     if not (project / ".git").exists():
         return "not pushed: the project is not a git repository"
+    from . import gate
+    if gate.running(project) == gate.MERGE:
+        return f"noted here, not pushed: {gate.MERGING}. The merge takes the note along when it ends"
     books, problem = commit_records(project)
     if problem:
         return "not pushed: could not commit the checkpoint (" + problem + ")"

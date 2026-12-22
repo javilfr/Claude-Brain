@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Fills choose.html, the page on which he picks between numbered versions, from a folder of pictures.
-//   node choose.js <folder> --title "Mark for the shells" --question "Which one goes on the cover?" --out page.html
+//   node choose.js <folder> --title "Mark for the shells" --question "Which one goes on the cover?" [--out page.html]
+// Without --out the page is written beside no project of his, into a temporary folder: the last line says where.
 // Pictures named "3 Scallop.png", "3b.png" are two pictures of version 3, "Scallop". Without a number in front, each picture is a version.
 // The line that says what is different comes from <folder>/options.json: {"3": "nine ribs, each a wedge"} or {"3": {"name": "Scallop", "line": "..."}}.
 // Pictures are scaled so that the page stays under 12 MB, small enough to publish and to open on a phone.
 const fs = require('fs');
 const path = require('path');
-const { launch } = require('./proof.js');
+const { launch, aside } = require('./proof.js');
 
 const LIMIT = 11.4e6; // letters of pictures in the page; the template itself is under 0.1 MB
 const TYPES = {
@@ -59,8 +60,8 @@ async function main(argv) {
       stop(`cannot read "${rest[i]}" (have --title, --question, --out, each with a value)`);
     o[rest[i].slice(2)] = rest[i + 1];
   }
-  if (!dir || !o.title || !o.question || !o.out)
-    stop('usage: node choose.js <folder> --title "..." --question "..." --out page.html');
+  if (!dir || !o.title || !o.question) stop('usage: node choose.js <folder> --title "..." --question "..." [--out page.html]');
+  if (!o.out) o.out = `${aside('choose', o.title)}.html`;
   if (!fs.existsSync(dir)) stop(`no such folder: ${dir}`);
   const files = fs
     .readdirSync(dir)
@@ -112,6 +113,7 @@ async function main(argv) {
     await browser.close();
   }
   if (html.length > 12e6) stop(`${files.length} pictures stay over 12 MB even at their smallest: show fewer at once`);
+  fs.mkdirSync(path.dirname(path.resolve(o.out)), { recursive: true });
   fs.writeFileSync(o.out, html);
   const list = [...options.values()];
   const bare = list.filter((v) => !v.line).map((v) => v.n);

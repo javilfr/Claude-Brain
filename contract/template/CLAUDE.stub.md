@@ -5,13 +5,13 @@ State, plan and decisions live in `.brain/` (contract v{contract}). First see wh
 
 - **A folder beside this one holds `bin/brain`**: you are the main chat. That repository's `CLAUDE.md` says how to start and how to work (read it if you have not); it wins over this block.
 - **Your branch is named on top of a file in `.brain/chats/`**: you are an auxiliary chat. Read `.brain/chats/README.md`, then that file, and do that job.
-- **Neither**: work from `.brain/STATE.md`, the end of `.brain/PROGRESS.md` and the commands in `.brain/project.json`. Keep `STATE.md` true as you go. Work he asked for here ends on `main`, unless a file here names another chat that merges: then push only your branch and say so. Else merge `origin/main`, run every gate in `.brain/project.json` on the result (`check_full` when it names none), push it there, never forced. Tell him once that the brain is not attached.
+- **Neither**: work from `.brain/STATE.md`, the end of `.brain/PROGRESS.md` and the commands in `.brain/project.json`. Keep `STATE.md` true as you go. Work he asked for here ends on `main`, unless the project's own notes name another chat that merges or a brief in `.brain/chats/` says `status: open`: then push only your branch and say so. Else merge `origin/main`, run every gate in `.brain/project.json` on the result (none there: `check_full`, else the last `smoke` in `.brain/checks.jsonl`), push it when green, never forced. Tell him once that the brain is not attached.
 
 After a compaction read your brief or `.brain/STATE.md` and `git log --oneline -5` again before the next edit. Where text below this block disagrees about how a chat starts, where state lives or how work is released, this block and the brain's way apply; the rest below is project knowledge.
 
 What his long projects taught. Where the brain's `CLAUDE.md` or `.brain/chats/README.md` says it otherwise, that one wins:
 
-1. Start true: `git fetch`, see which branch was worked on last, then read its `.brain/STATE.md`. An old checkout has been taken for the present more than once.
+1. Start true: `git fetch`, see which branch was worked on last, then read its `.brain/STATE.md`: an old checkout is not the present.
 2. What is not pushed does not exist. Commit and push after every finished piece.
 3. One chat owns named folders. Stage your own files by name, never `git add -A` in a shared folder.
 4. Before starting an item look whether another chat has built it: `git log --all --oneline -20 -- <folder>`.

@@ -39,11 +39,11 @@ You are the main chat. The others have only the project's repository: its `CLAUD
 
 ## Merge
 
-`BRAIN chats merge` takes every finished chat, one after another: its own files only, its check on the merged code, undone when that is red, his words and its decisions and lessons collected. When the checks take minutes, run it in the background with `timeout` 7200000, and until it ends change nothing in this folder. Then:
+`BRAIN chats merge` takes every finished chat, one after another: its own files only, its check on the merged code, undone when that is red, his words and its decisions and lessons collected. When the checks take minutes, run it in the background with `timeout` 7200000, and until it ends change nothing in this folder: `chats new` is fine, `answer`, `open` and `close` refuse, so tell him at once that you have his words and send them on afterwards. Then:
 
 1. Do what stands under "For the main chat", and run `BRAIN check <id> -- <its check>` for every feature the part finished that the merge did not name.
 2. Look at the result yourself, as he will, beside the other parts: do two of them look or behave alike by accident? Repair small things here; send larger ones back with `answer`.
-3. When the round is in, one full check and one release: `BRAIN release --run-gates --push`.
+3. When the round is in, put the new parts' checks into the project's suite (`brain-project`, "Checks run once"), then one release, which runs it: `BRAIN release --run-gates --push`. Then `BRAIN checkpoint`, as after a feature.
 
 ## End
 

@@ -415,6 +415,10 @@ def _commit(project: Path, paths: list[str], message: str, push: bool = True) ->
     me = br.current_branch(project)
     if not me:
         return "no branch is checked out: `git switch -c claude/<name>` first"
+    from . import state
+    why = state.release_branch_block(project, me)
+    if why:
+        return f"not pushed: {why}. Or go on with a branch of your own, `git switch -c claude/<short name>`, and give this command again"
     r = br.run(project, "push", "-q", "-u", "origin", f"HEAD:refs/heads/{me}", timeout=180)
     return "" if r.returncode == 0 else "not pushed: " + c.clip(r.stderr.strip(), 200)
 
@@ -693,6 +697,16 @@ def _project(args) -> Path | None:
     return p
 
 
+def _merging(project: Path) -> bool:
+    """True, and said, while the check of a merge runs here: a commit on top of
+    it would take it to the server, whatever the check says."""
+    from . import gate
+    if gate.running(project) != gate.MERGE:
+        return False
+    print(f"nothing was written: {gate.MERGING}. Give this command again when the merge has ended; what he said waits for nothing, so tell him now that you have it")
+    return True
+
+
 def _pick(project: Path, names: list[str], chats: list[Chat]) -> list[Chat] | None:
     picked = []
     for n in names:
@@ -764,7 +778,7 @@ def cmd_new(args) -> int:
 
 def cmd_open(args) -> int:
     project = _project(args)
-    if project is None:
+    if project is None or _merging(project):
         return 1
     chats = load(project)
     picked = _pick(project, args.names, chats) if args.names else [x for x in chats if x.status == "planned"]
@@ -808,7 +822,7 @@ def cmd_open(args) -> int:
 
 def cmd_opened(args) -> int:
     project = _project(args)
-    if project is None:
+    if project is None or _merging(project):
         return 1
     chats = load(project)
     for pair in args.pairs:
@@ -826,7 +840,7 @@ def cmd_opened(args) -> int:
 
 def cmd_answer(args) -> int:
     project = _project(args)
-    if project is None:
+    if project is None or _merging(project):
         return 1
     picked = _pick(project, [args.name], load(project))
     if picked is None:
@@ -862,6 +876,12 @@ def cmd_merge(args) -> int:
     project = _project(args)
     if project is None:
         return 1
+    from . import gate
+    with gate.only_one(project, gate.MERGE) as free:
+        return _merge(project, args) if free else 3
+
+
+def _merge(project: Path, args) -> int:
     problem = br.fetch(project)
     if problem:
         print(problem + ": nothing merged")
@@ -935,7 +955,7 @@ def cmd_wait(args) -> int:
 
 def cmd_close(args) -> int:
     project = _project(args)
-    if project is None:
+    if project is None or _merging(project):
         return 1
     br.fetch(project)  # what it pushed until now is what is closed
     chats = load(project)

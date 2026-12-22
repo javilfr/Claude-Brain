@@ -263,6 +263,23 @@ for (const [tab, box] of [['#v-all', '.all .name'], ['#v-two', '.two h2']]) { aw
 console.log(await p.evaluate(() => Math.min(...[...document.querySelectorAll('.two .one')].map((o) => o.querySelector('img')).map((i) => document.querySelector('footer').getBoundingClientRect().top - i.getBoundingClientRect().top)) > 120)); await b.close(); })();""")
         self.assertEqual(node(drive, out, LOOK / "proof.js").stdout.splitlines(), ["1, with the colours of 10"] * 2 + ["#v-all 0", "#v-two 0", "true"])
 
+    def test_without_an_out_nothing_is_left_in_the_project(self):
+        project = self.dir / "clean-tree"
+        (project / "shots").mkdir(parents=True)
+        (project / "index.html").write_text(CLEAN, encoding="utf-8")
+        for name in ("1 a.png", "2 b.png"):
+            png(project / "shots" / name, 30, 30, (1, 90, 3))
+        before = sorted(p.name for p in project.rglob("*"))
+        env = {**os.environ, "TMPDIR": str(self.dir / "aside")}
+        (self.dir / "aside").mkdir()
+        r = node(LOOK / "proof.js", "index.html", cwd=project, env=env)
+        shot = re.search(r"\S*phone-1\.png", r.stdout)
+        self.assertTrue(shot and Path(shot.group()).is_file() and Path(shot.group()).is_relative_to(self.dir / "aside"), r.stdout + r.stderr)
+        r = node(LOOK / "choose.js", "shots", "--title", "Mark: für die Muscheln", "--question", "y", cwd=project, env=env)
+        page_ = Path(r.stdout.split("  ")[0])
+        self.assertTrue(page_.is_file() and page_.is_relative_to(self.dir / "aside"), r.stdout + r.stderr)
+        self.assertEqual(sorted(p.name for p in project.rglob("*")), before, "pictures lying in the project hold up the next release")
+
     def test_choose_refuses_half_numbered_folders(self):
         pics = self.dir / "half"
         pics.mkdir()

@@ -169,6 +169,7 @@ def project_lines(proj: Path, mode: str, restoring: bool, elsewhere: bool = Fals
     if me in kids:
         return out + [(0, f"this is the auxiliary chat {kids[me]}: its job is .brain/chats/{kids[me]}.md and its branch is {me}. "
                           "The main chat merges and releases")]
+    out += [(0, l) for l in [st_mod.own_branch_line(proj)] if l]
     out += [] if elsewhere else [(1, l) for l in st_mod.position_lines(proj)]
     warn = st_mod.lease_warning(st)
     if warn and not restoring:  # the restore already says it in its own words

@@ -2,8 +2,9 @@
 /* eslint-disable */
 // Photographs a page the way he sees it, one phone screen per picture, and lists the faults a machine can prove.
 //
-//   node proof.js <url | page.html | folder> [--out proof] [--steps steps.json] [--dark] [--wide] [--webp] [--ref source.jpg]...
+//   node proof.js <url | page.html | folder> [--out folder] [--steps steps.json] [--dark] [--wide] [--webp] [--ref source.jpg]...
 //
+//   --out     where the pictures go. Without it: a temporary folder, so that they never lie in the project and hold up a release.
 //   folder    holding an index.html: served on a local port, as a built app needs. Holding only pictures: one numbered sheet of them.
 //   --dark    only the dark version. Without it: light, and dark too when the page has one.
 //             A dark version behind a button of the page, not behind the phone's setting, is reached with a step.
@@ -18,6 +19,7 @@
 // Exit code 0 when everything asked for was photographed, whatever the faults: this is a report, not a gate.
 process.env.PW_TEST_SCREENSHOT_NO_FONTS_READY = '1'; // a font that never arrives must not stop the picture
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const http = require('http');
 const { pathToFileURL } = require('url');
@@ -52,8 +54,11 @@ const stop = (why) => {
   throw new Error(why);
 };
 
+// A folder of its own for each page, the same one on the next run.
+const aside = (tool, name) => path.join(os.tmpdir(), tool, name.replace(/[^\p{L}\p{N}.]+/gu, '-').replace(/^-+|-+$/g, '').slice(-80) || 'page');
+
 function options(argv) {
-  const o = { out: 'proof', refs: [] };
+  const o = { out: '', refs: [] };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--dark' || a === '--wide' || a === '--webp') o[a.slice(2)] = true;
@@ -67,6 +72,7 @@ function options(argv) {
   }
   if (!o.target)
     stop('usage: node proof.js <url | page.html | folder> [--out folder] [--steps steps.json] [--dark] [--wide] [--webp] [--ref picture]');
+  if (!o.out) o.out = aside('proof', /^(https?|file|data|about):/.test(o.target) ? o.target : path.resolve(o.target));
   for (const r of o.refs) if (!fs.existsSync(r)) stop(`no such picture: ${r}`);
   if (o.steps) {
     try {
@@ -619,7 +625,7 @@ async function main() {
   }
 }
 
-module.exports = { launch };
+module.exports = { launch, aside };
 if (require.main === module)
   main().then(
     (code) => process.exit(code),

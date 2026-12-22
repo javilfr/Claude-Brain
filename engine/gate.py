@@ -722,6 +722,23 @@ def only_one(project: Path, what: str):
             _held.clear()
 
 
+MERGE = "a merge"
+MERGING = "a merge is being checked in this folder, and this would put it on the server before its check has passed"
+
+
+def running(project: Path) -> str:
+    """What works in this folder at the moment ("a release", "a merge"), or ""."""
+    path = _git_file(project, "brain-release.lock")
+    if not path.exists():
+        return ""
+    with open(path, "a+", encoding="utf-8") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return str((c.read_json(path, {}) or {}).get("what") or "a release")
+    return ""
+
+
 def _holding(now: str) -> None:
     """What the run that holds the lock is doing, for whoever asks."""
     if _held:

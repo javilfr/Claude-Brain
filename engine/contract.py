@@ -587,6 +587,9 @@ def cmd_init(args) -> int:
         over["release"] = {"rule": args.release, "branch": "main", "live_url": ""}
     if args.language:
         over["languages"] = args.language
+    from . import branches as br
+    if (project / ".git").exists():
+        br.begin_remote(project)
     made = init(project, args.title or project.name, args.family, over, new=not c.is_managed(project))
     errs = validate(project)
     problem = commit_new(project, made)
@@ -594,7 +597,15 @@ def cmd_init(args) -> int:
                                                                   if made else "already complete, nothing changed"))
     for e in errs:
         print(" -", e)
+    _say_branch(project)
     return 1 if errs else 0
+
+
+def _say_branch(project: Path) -> None:
+    from . import state
+    line = state.own_branch_line(project)
+    if line:
+        print("  " + line)
 
 
 def cmd_adopt(args) -> int:
@@ -616,6 +627,7 @@ def cmd_adopt(args) -> int:
         print(f"  the existing CLAUDE.md is about {s['old_handbook_bytes'] // 4:,} tokens on every request: a 'Slim the old handbook' item was added to NEEDS_YOU.md")
     for k, v in s["commands"].items():
         print(f"  inferred {k}: {v}")
+    _say_branch(project)
     print("  next: confirm the inferred commands with `brain gate --all`, then record what the project is for in .brain/PLAN.md")
     errs = validate(project)
     for e in errs:

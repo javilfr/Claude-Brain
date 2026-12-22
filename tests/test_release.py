@@ -266,6 +266,46 @@ class Order(World):
         self.assertEqual(len(self.on_main(".brain/log/releases.jsonl").splitlines()), 2)
 
 
+class NewRepository(World):
+    def test_main_is_the_first_branch_on_the_server(self):
+        """GitHub opens a repository with the first branch pushed into it, and that was the snapshot of his first message."""
+        for given, stands in (("master", "main"), ("claude/given", "claude/given")):
+            remote, p = self.ws / f"{given[:2]}.git", self.ws / f"{given[:2]}-work"
+            sh(self.ws, "git", "init", "-q", "--bare", "-b", "main", remote)
+            (remote / "hooks/post-receive").write_text("#!/bin/sh\ncat >> order.txt\n")
+            (remote / "hooks/post-receive").chmod(0o755)
+            sh(self.ws, "git", "init", "-q", "-b", given, p)
+            sh(p, "git", "remote", "add", "origin", remote)
+            (p / ".brain").mkdir()
+            (p / ".brain/REQUESTS.md").write_text("his first message\n")
+            br.snapshot(p, "a")
+            order = [l.split()[2] for l in (remote / "order.txt").read_text().splitlines()]
+            self.assertEqual((order[0], order[1].startswith("refs/heads/brain/wip/"), len(order)), ("refs/heads/main", True, 2), order)
+            self.assertEqual((br.current_branch(p), sh(p, "git", "status", "--porcelain"), c.is_empty_repo(p)), (stands, "?? .brain/", True))
+        contract.init(p, "One", "software", {"gates": [{"id": "checks", "kind": "command", "command": f"sh {self.script}"}]})
+        self.put(p, {"index.html": "one\n"})
+        self.remote = remote
+        self.assertReleased(p, *self.release(p))
+        self.assertIn("what is on main now is the first release: there is none before it", self.release(p, "--back", words=())[1])
+
+    def test_commits_of_a_new_folder_reach_main_only_through_a_release(self):
+        p = self.project(push=False)
+        br.snapshot(p, "a")
+        self.assertEqual(sh(self.remote, "git", "for-each-ref", "refs/heads/main"), "")
+
+    def test_a_checkout_on_main_is_told_to_leave_it(self):
+        from engine import detect, state
+        p = self.project()
+        self.assertEqual(state.own_branch_line(p), "")
+        sh(p, "git", "switch", "-q", "main")
+        self.assertIn((0, state.own_branch_line(p)), detect.project_lines(p, "work", False))
+        self.assertIn("only `BRAIN release` writes to main: before the first change `git switch -c claude/<short name>`", state.own_branch_line(p))
+        m = c.load_manifest(p)
+        m["release"]["rule"] = "none"
+        c.write_json(p / ".brain/project.json", m)
+        self.assertEqual(state.own_branch_line(p), "")
+
+
 class Gates(World):
     def test_a_gate_that_is_green_on_this_code_is_not_run_again(self):
         p = self.project()

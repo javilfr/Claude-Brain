@@ -129,6 +129,23 @@ class Opening(Base):
         self.assertIn("nothing opened", out)
         self.assertNotIn("claude/lead", sh(self.origin, "git", "branch"))
 
+    def test_a_brief_opened_from_main_takes_nothing_unchecked_online(self):
+        """A new project stands on main: opening a chat there pushed all that main held here, and "go back" then brought back the red version."""
+        sh(self.p, "git", "switch", "-q", "main")
+        self.brain("new", "menu", "--paths", "menu/", "--check", "true", text=BODY)
+        (self.p / "shared.css").write_text("half\n")
+        sh(self.p, "git", "commit", "-qam", "not checked")
+        for command in (("open", "menu"), ("close", "menu", "--why", "x")):
+            code, out = self.brain(*command)
+            self.assertEqual((code, sh(self.origin, "git", "show", "main:shared.css")), (1, "a{}"), out)
+            self.assertIn("`git switch -c claude/<short name>`", out)
+        self.assertNotIn("{", out)
+        sh(self.p, "git", "switch", "-qc", "claude/two")
+        self.brain("new", "boats", "--paths", "boats/", "--check", "true", text=BODY.replace("# Menu", "# Boats"))
+        code, out = self.brain("open", "boats")
+        self.assertEqual((code, sh(self.origin, "git", "show", "main:shared.css")), (0, "a{}"), out)
+        self.assertIn("main: claude/two", sh(self.origin, "git", "show", "claude/two:.brain/chats/boats.md"))
+
     def test_the_share_of_the_week_is_said_before_the_chats_are_opened(self):
         from engine import week
         self.brain("new", "menu", "--paths", "menu/", "--check", "true", text=BODY)
@@ -515,6 +532,19 @@ shared.css needs `.sheet { z-index: 5 }`.
         self.assertNotIn("the merge was undone", out)
         self.assertEqual(self.stands(), "by hand")
         self.assertIn("its commits are in this branch", self.brain()[1])
+
+    def test_while_a_merge_is_checked_no_other_command_takes_it_online(self):
+        self.opened("boats", "boats/", "true", BODY.replace("# Menu", "# Boats"))
+        told, brain = self.base / "told.txt", f"{sys.executable} {ROOT}/bin/brain"
+        each = (f"{brain} {words} --project ." for words in ("chats answer boats --text red", "chats close boats --why x", "chats open boats", "checkpoint --next x --push", "release --push"))
+        d = self.child(self.opened(check=f"( {'; '.join(each)} ) > {told} 2>&1; exit 1"))
+        self.push(d, {"menu/index.html": "", ".brain/chats/menu.report.md": "state: done\nAll of it.\n"})
+        code, out = self.brain("merge", "menu")
+        self.assertEqual(code, 1)
+        self.assertIn("the merge was undone", out)
+        self.assertEqual((told.read_text().count("a merge is being checked in this folder"), told.read_text().count("already running here: a merge")), (4, 1), told.read_text())
+        self.assertNotIn("menu/index.html", sh(self.origin, "git", "ls-tree", "-r", "--name-only", "claude/lead"), "red, and on the server")
+        self.assertEqual(self.brain("answer", "boats", "--text", "red")[0], 0)
 
     def test_the_way_back_after_a_forced_merge_is_the_same_command(self):
         d = self.child(self.opened(check="exit 3"))

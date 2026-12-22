@@ -812,6 +812,28 @@ def _missed(refused: dict[str, str]) -> list[str]:
     return [f"{p} ({w})" for p, w in refused.items() if w not in QUIET]
 
 
+def begin_remote(project: Path) -> None:
+    """GitHub takes the first branch pushed into an empty repository for its
+    default one, and that was the snapshot of his first message. So the release
+    branch goes there first, as one empty commit under everything that follows.
+    A folder with commits of its own is left alone: what they hold reaches that
+    branch only through a release."""
+    project = Path(project)
+    if sha_of(project, "HEAD") or not has_remote(project) or out(project, "for-each-ref", "--count=1", "refs/remotes/origin"):
+        return
+    heads = run(project, "ls-remote", "--heads", "origin")
+    if heads.returncode or heads.stdout.strip():
+        return
+    branch = release_branch(project)
+    made = run(project, "commit-tree", run(project, "mktree", text_in="").stdout.strip(), "-m", "An empty start, so that this branch is the first one here", env=identity_env(project))
+    start = made.stdout.strip()
+    if made.returncode == 0 and run(project, "push", "-q", "--no-verify", "origin", f"{start}:refs/heads/{branch}").returncode == 0:
+        if current_branch(project) in ("", "master"):  # git's own name for a first branch, not one given to this chat
+            run(project, "symbolic-ref", "HEAD", f"refs/heads/{branch}")
+        run(project, "update-ref", "HEAD", start)
+        run(project, "update-ref", f"refs/remotes/origin/{branch}", start)
+
+
 def snapshot(project: Path, sid: str | None = None) -> str:
     """Push the working folder as it is (tracked and untracked files) to this
     chat's side branch, without touching HEAD, the index or a real branch.
@@ -825,6 +847,7 @@ def snapshot(project: Path, sid: str | None = None) -> str:
     this branch. Only a chat that has nothing beyond what is released leaves
     no trace. The message asks hosting services not to build it."""
     project = Path(project)
+    begin_remote(project)
     ref = wip_ref(sid, project)
     head = sha_of(project, "HEAD")
     paths = changed(project)
