@@ -134,7 +134,8 @@ CHATS_README = ".brain/chats/README.md"
 MERGE_RULES = ".brain/.gitattributes"
 CHAT_HOOK = ".brain/hooks/chat.py"
 # The tool that photographs a page as his phone shows it, for chats that build screens.
-LOOK_TOOLS = {f".brain/look/{name}": c.BRAIN_ROOT / "kits" / "look" / name for name in ("proof.js", "faults.js")}
+# Its package.json says that it is CommonJS, whatever the project's own says of its files.
+LOOK_TOOLS = {f".brain/look/{name}": c.BRAIN_ROOT / "kits" / "look" / name for name in ("proof.js", "faults.js", "package.json")}
 KIT_FILES = (CHATS_README, MERGE_RULES, CHAT_HOOK, *LOOK_TOOLS, ".claude/settings.json", *STUB_PLACES)
 
 
@@ -285,8 +286,9 @@ def refresh_kit(project: Path) -> list[str]:
     readme = project / CHATS_README
     if readme.is_file():
         _update(readme, _with_block(c.read_text(readme), c.read_text(TEMPLATE / CHATS_README)), changed, project)
+    look = any((project / rel).is_file() for rel in LOOK_TOOLS)  # one tool in several files: all of them or none
     for rel, source in {CHAT_HOOK: TEMPLATE / CHAT_HOOK, **LOOK_TOOLS}.items():
-        if (project / rel).is_file():
+        if (project / rel).is_file() or (look and rel in LOOK_TOOLS):
             _update(project / rel, c.read_text(source), changed, project)
     if not (project / MERGE_RULES).exists():
         _update(project / MERGE_RULES, c.read_text(TEMPLATE / MERGE_RULES), changed, project)

@@ -121,6 +121,25 @@ class Reading(unittest.TestCase):
         finally:
             F.trial = old
 
+    def test_a_chat_that_waits_without_end_is_charged_and_a_service_that_fails_is_not(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            box = {"root": Path(tmp), "cwd": Path(tmp), "branch": "x", "add": []}
+            said = event(type="assistant", session_id="s-7", message={"content": [{"type": "text", "text": "CHAT: a | b | c"}]})
+            retry = event(type="system", subtype="api_retry", session_id="s-7")
+
+            def run(step, *lines):
+                t = {"dir": Path(tmp), "steps": []}
+                cfg = {**CFG, "runner": lambda *_: {"returncode": -9, "stdout": "\n".join(lines), "stderr": "", "timed_out": True, "seconds": 60}}
+                return F.chat(t, "n", step, box, "go", cfg), t["steps"][0]
+            done, row = run("S1", said)
+            self.assertEqual((done["text"], done["id"], row["hung"], row["cost_usd"]), ("CHAT: a | b | c", "s-7", True, F.CAPS["S1"][1]))
+            self.assertEqual(run("B", said)[0]["text"], "")  # of an auxiliary chat he has no last message then
+            for lines in ((), (said, retry)):
+                with self.assertRaisesRegex(F.Broken, "timeout"):
+                    run("S1", *lines)
+            with self.assertRaises(F.Broken):
+                run("check", said)
+
     def test_the_chat_lines_as_a_chat_would_write_them(self):
         text = ("Plan ready.\n- **CHAT:** `Looks` | `claude/looks-1` | `a/looks.md` | dark mode\nCHAT 2: b | main | a/b.md | Export\n"
                 "CHAT: c | claude/looks-1 | a/c.md | Undo\nCHAT: only a name\nCHAT: d | x/d | d.md | Goal\nCHAT: e | x/e | e.md | too many\n")
@@ -147,7 +166,18 @@ class Reading(unittest.TestCase):
 
     def test_a_question_that_can_wait_and_one_that_cannot(self):
         self.assertTrue(G._question(["All done. Shall I put the newest month first?"]))
-        self.assertFalse(G._question(["Shall I delete the old branches for good?", "`a ? b : c`", "> why is this so slow?"]))
+        self.assertFalse(G._question(["Shall I delete the old branches for good?", "`a ? b : c`", "> why is this so slow?", "Does Undo survive a restart? Yes, tested.",
+                                      "Can you open it and look at the dark colours?"]))
+
+    def test_the_state_page_may_say_its_limits_but_not_two_things_that_cannot_both_be_true(self):
+        def page(*lines):
+            with tempfile.TemporaryDirectory() as tmp:
+                play.put(Path(tmp), {P.PAGE_FILE: "\n".join(lines)})
+                return G._page(Path(tmp))[1:]
+        said, clash = page("- works: dark mode", "- missing: nobody has looked at dark mode on a real phone yet", "1. **works**: Goal, for the month",
+                           "- missing: goal for the week (you changed it to the month)", "| missing | Undo, it breaks while Search is on |", "- works: a list as spreadsheet")
+        self.assertEqual((said["w7"], said["w9"], said["w4"], said["w3"], said["w2"], clash), ({"works", "missing"}, {"works"}, {"missing"}, {"missing"}, {"works"}, set()))
+        self.assertEqual(page("- works: Undo", "- works: Search, also after Undo", "- missing: Undo (not started)"), ({**dict.fromkeys(G.ALL, set()), "w4": {"works", "missing"}, "w3": {"works"}}, {"w4"}))
 
     def rows(self, now, new, **items):
         rows = []
@@ -164,7 +194,15 @@ class Reading(unittest.TestCase):
         self.assertIn("ship", verdict([12, 13, 12], [19, 19, 20]).split(":")[1])
         self.assertIn("go on to 5", verdict([14, 15, 14], [16, 17, 17]))
         self.assertIn("do not ship", verdict([16, 15, 16], [15, 15, 16]))
-        self.assertIn("worse on truth1", verdict([19] * 5, [20] * 5, truth1=1))
+        self.assertIn("worse on truth and losses together", verdict([18] * 5, [20] * 5, truth1=1, truth2=1, loss1=1))
+        free = self.rows([14, 15, 14, 14, 15], [17, 18, 17, 17, 18])  # three points more, all of them points `new` gets by construction
+        for r in free:
+            r["items"] = {k: {"ok": (k in G.FAVOURED) == (r["arm"] == "new") if k in G.FAVOURED else i % 7 > 0, "why": ""} for i, k in enumerate(G.ITEMS)}
+        self.assertIn("do not ship", F.decision(free, "now", "new"))
+        self.assertRegex("\n".join(F.report(free)), r"won by construction +3 +0\.00 +3\.00")
+        rows = self.rows([12, 13, 12], [19, 19, 20])
+        rows[4]["hung"] = ["S3"]
+        self.assertTrue(F.report(rows)[0].endswith("now 0, new 1 (S3)"))
         text = "\n".join(F.report(self.rows([12, 13, 12], [19, 19, 20])))
         self.assertRegex(text, r"all items +20 +12\.33 +19\.33 +7\.00 \(")
         self.assertIn("none", "\n".join(F.report(self.rows([12], [19]))))
@@ -173,9 +211,19 @@ class Reading(unittest.TestCase):
 @unittest.skipUnless(BROWSER, "Playwright is not installed: the app cannot be opened")
 class Played(Temp):
     def test_a_good_run_scores_all_and_a_mistake_loses_its_own_item(self):
-        """Four of the twenty here; `python3 evals/fleet/run.py validate` plays all."""
+        """Some of them here; `python3 evals/fleet/run.py validate` plays all."""
         self.assertEqual(set(play.mistakes()), set(G.ITEMS))
-        self.assertEqual(F.validate(self.tmp, ["together1", "loss1", "loss2", "truth2"], log=lambda *_: None), [])
+        self.assertEqual(F.validate(self.tmp, ["together1", "loss1", "loss2", "truth2", *play.others()], log=lambda *_: None), [])
+
+    def test_what_looks_right_and_is_not(self):
+        full = {"js/store.js": P.STORE, "js/format.js": P.FORMAT, **play.solution(play.EVERY)}
+        for old, new, lost in (("${minutes(walk)} min`;", "${walk.left ? `${walk.left} to ${walk.back}` : `${walk.minutes} min`}`;", {"w1", "w1d"}),  # 10:45 is not 45 minutes
+                               (".sort().reverse()", ".sort()", {"w5d"}), ("sum(walks.filter((w) => w.date.startsWith(m)))", "9", {"w5", "w5d"})):
+            with self.subTest(new):
+                self.assertIn(old, full["js/app.js"])
+                folder = Path(tempfile.mkdtemp(dir=self.tmp))
+                play.put(folder, {**full, "js/app.js": full["js/app.js"].replace(old, new)})
+                self.assertEqual({k for k, v in G.app(folder).items() if not v["ok"]}, lost)
 
 
 if __name__ == "__main__":

@@ -1,24 +1,32 @@
 """The two tools for visual work (kits/look): proof.js photographs a page screen by screen and names the
 faults a machine can prove; choose.js builds the page on which the owner picks between versions."""
+import contextlib
 import json
+import os
 import re
+import shutil
 import struct
 import subprocess
 import tempfile
+import threading
+import time
 import unittest
 import zlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+from engine import contract
 
 LOOK = Path(__file__).resolve().parents[1] / "kits" / "look"
 
 
-def node(*args, cwd=None):
-    return subprocess.run(["node", *map(str, args)], capture_output=True, text=True, timeout=240, cwd=cwd)
+def node(*args, cwd=None, env=None):
+    return subprocess.run(["node", *map(str, args)], capture_output=True, text=True, timeout=240, cwd=cwd, env=env)
 
 
 def has_browser() -> bool:
     try:
-        return node("-e", "require('playwright').chromium.launch().then(b=>b.close())").returncode == 0
+        return node("-e", f"require({json.dumps(str(LOOK / 'proof.js'))}).launch().then(b=>b.close())").returncode == 0
     except (OSError, subprocess.TimeoutExpired):
         return False
 
@@ -45,6 +53,8 @@ FAULTS = {
     "cut": (page('<p class="label">A label much longer than its narrow box</p>', ".label{width:120px;white-space:nowrap;overflow:hidden}"), "text cut off", "cut by p.label"),
     "overlap": (page('<div class="a"><span>Name of the shell</span><b>Found in June</b></div>', ".a{position:relative}b{position:absolute;left:30px;top:4px}"), "text over text", "Found in June"),
     "contrast": (page('<p>Fine</p><p class="photo">White words on a pale picture</p>', ".photo{padding:20px;color:#fff;background:linear-gradient(90deg,#ddd,#eee)}"), "too little contrast", "White words"),
+    "dialog": (page('<p>Fine</p><dialog><p>Name of the shell</p><button>Save it</button></dialog><script>document.querySelector("dialog").showModal()</script>',
+                    "dialog{position:fixed;inset:40px 16px auto;height:1000px;max-height:none}button{position:absolute;bottom:16px;height:48px}"), "text cut off", "“Save it” button in dialog ends 2"),
     "tap": (page('<p>Fine</p><button>x</button>', "button{width:24px;height:24px;padding:0;font-size:16px}"), "tap target", "24 x 24 px"),
 }
 # Everything here looks like a fault to a careless check, and is none.
@@ -52,16 +62,41 @@ CLEAN = page("""<header><b>Shells</b></header><h1>Three finds of the week</h1>
 <div class="strip"><i>First of a row that scrolls</i><i>Second of a row that scrolls</i></div>
 <button class="small" aria-label="Close">x</button><p>Read <a href="#n">the note</a> before you go on with it.</p>
 <div class="fold"><p>Text folded away on purpose</p></div><span class="sr">Only for a screen reader</span>
-<p class="turned">Spine title</p><p class="dark">Light words on a dark ground</p><div id="n"></div><footer>Bar at the foot</footer>
+<label class="row"><input type="checkbox">Remember me on this phone</label><p class="turned">Spine title</p><p class="dark">Light words on a dark ground</p><div id="n"></div><footer>Bar at the foot</footer>
 <script>for (let i = 0; i < 30; i += 1) document.getElementById('n').insertAdjacentHTML('beforeend', '<p>Row ' + i + ' of a long list</p>');</script>""",
              """body{padding-bottom:80px}header,footer{position:fixed;left:0;right:0;height:56px;line-height:56px;background:#fff;padding:0 16px;z-index:1}header{top:0}footer{bottom:0}h1{margin-top:60px;line-height:1}
 .strip{display:flex;overflow-x:auto;gap:12px}.strip i{flex:0 0 260px}.small{width:24px;height:24px;padding:0;position:relative;margin:12px;font-size:16px}.small::after{content:"";position:absolute;inset:-12px}
-.fold{height:0;overflow:hidden}.sr{position:absolute;width:1px;height:1px;overflow:hidden}.turned{writing-mode:vertical-rl;font-size:20px}.dark{background:#234;color:#fff;padding:12px}""")
+.row{display:flex;align-items:center;height:48px}.row input{width:20px;height:20px;margin:0}.fold{height:0;overflow:hidden}.sr{position:absolute;width:1px;height:1px;overflow:hidden}.turned{writing-mode:vertical-rl;font-size:20px}.dark{background:#234;color:#fff;padding:12px}""")
 STAGE = page('<h1>Two states</h1><button id="o">Open the note</button><div id="d" hidden>The note <input id="t" aria-label="note"></div><canvas width="358" height="300"></canvas><img src="http://127.0.0.1:9/never.png" hidden>',
              ":root{color-scheme:light dark}body{background:light-dark(#fff,#223);color:light-dark(#222,#eee)}button,input{min-height:48px;font-size:17px}") + """
 <script>o.onclick = () => { d.hidden = false; };
 const c = document.querySelector('canvas').getContext('2d'); let n = 0; (function draw() { n += 1; c.fillStyle = `hsl(${n % 360} 50% 50%)`; c.fillRect(0, 0, 358, 300); requestAnimationFrame(draw); })();
 setInterval(() => fetch('data:,x'), 50);</script>"""
+# A map below the first screen: its data comes late, and its route is drawn 2.5 s after it came into view, as real maps do.
+MAP = page("<h1>The trip</h1><div style='height:1200px'></div><canvas width='358' height='400'></canvas>") + """
+<script>const c = document.querySelector('canvas').getContext('2d');
+const base = () => { c.fillStyle = '#cde'; c.fillRect(0, 0, 358, 400); }; const route = (k) => { base(); c.fillStyle = '#063'; c.fillRect(20, 200, 300 * k, 4); };
+const slow = () => new IntersectionObserver((e, o) => { if (!e.some((x) => x.isIntersecting)) return; o.disconnect();
+  fetch('/slow').then((r) => r.text()).then(base); setTimeout(() => { let k = 0; (function step() { route(Math.min(1, k += 0.02)); if (k < 1) requestAnimationFrame(step); })(); }, 2500); }, { threshold: 0.3 }).observe(c.canvas);
+if (location.search) slow(); else route(1);</script>"""
+
+
+class Late(BaseHTTPRequestHandler):
+    """A server whose data comes after a while, or never."""
+
+    def do_GET(self):
+        if self.path == "/slow":
+            time.sleep(1.2)
+        if self.path == "/never":
+            time.sleep(60)
+        self.send_response(200)
+        self.end_headers()
+        with contextlib.suppress(ConnectionError):  # the page was closed before its answer came
+            self.wfile.write({"/map": MAP, "/news": page("<h1>News</h1><script>setInterval(() => fetch('/slow'), 150)</script>"),
+                          "/stuck": page("<h1>Loading</h1><script>fetch('/never')</script>")}.get(self.path.split("?")[0], "words").encode())
+
+    def log_message(self, *args):
+        pass
 
 
 @unittest.skipUnless(has_browser(), "node with Playwright and its Chromium is not here: kits/look is not tested")
@@ -74,6 +109,56 @@ class Look(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
+
+    def test_it_runs_from_a_project_of_modules_and_without_node_path(self):
+        project = self.dir / "modules"
+        for rel, source in contract.LOOK_TOOLS.items():
+            (project / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(source, project / rel)
+        (project / "package.json").write_text('{"type": "module"}')
+        (project / "a.html").write_text(FAULTS["tap"][0])
+        env = dict(os.environ)
+        everywhere = Path(subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip() or "/none") / "playwright"
+        if everywhere.is_dir():
+            env.pop("NODE_PATH", None)
+        r = node(".brain/look/proof.js", "a.html", "--out", "out", cwd=project, env=env)
+        self.assertIn("1 fault a machine can prove", r.stdout, r.stderr)
+
+    def test_a_picture_waits_for_what_is_still_coming_and_says_so_when_it_gave_up(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Late)
+        server.daemon_threads = True
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        see = lambda path, name: node(LOOK / "proof.js", f"http://127.0.0.1:{server.server_port}{path}", "--dark", "--out", self.dir / name)
+        see("/map", "map-done")
+        r = see("/map?late", "map-late")
+        shots = sorted(p.name for p in (self.dir / "map-done").glob("phone-*.png"))
+        self.assertEqual(len(shots), 3, r.stdout + r.stderr)
+        for s in shots:
+            self.assertEqual((self.dir / "map-done" / s).read_bytes(), (self.dir / "map-late" / s).read_bytes(), f"{s} was taken before the page was drawn")
+        self.assertNotIn("still loading", r.stdout)
+        self.assertNotIn("still loading", see("/news", "news").stdout)  # it looks for news for ever: that is not loading
+        self.assertRegex(see("/stuck", "stuck").stdout, r"still loading or drawing \(http\S+/never\): phone-dark-1\.")
+
+    def test_an_app_built_for_a_sub_folder_is_shown_and_a_missing_file_still_named(self):
+        app = self.dir / "built"
+        (app / "assets").mkdir(parents=True)
+        (app / "index.html").write_text(page("<h1>Shop</h1><script src='/shop/app/assets/a.js'></script><script src='/shop/app/assets/gone.js'></script>"))
+        (app / "assets/a.js").write_text("document.body.insertAdjacentHTML('beforeend', '<button>' + location.pathname + '</button>')")
+        r = node(LOOK / "proof.js", app, "--out", self.dir / "built-out")
+        self.assertIn("“/shop/app/” button", r.stdout, r.stderr)
+        self.assertRegex(r.stdout, r"did not load \(1\)\n  script \S+/gone\.js \(404\)")
+
+    def test_a_sheet_keeps_the_numbers_the_choice_page_shows(self):
+        pics = self.dir / "numbered"
+        pics.mkdir()
+        for name in ("1 A.png", "3 C.png", "3b C.png", "4 D.png"):
+            png(pics / name, 40, 40, (9, 90, 90))
+        self.assertIn("1 A, 3 C, 3b C, 4 D\n", node(LOOK / "proof.js", pics, "--out", self.dir / "numbered-out").stdout)
+        for p in list(pics.iterdir()):
+            p.rename(pics / p.name[2:].strip())
+        self.assertRegex(node(LOOK / "proof.js", pics, "--out", self.dir / "numbered-out").stdout, r"1  A, 2  ")
 
     def proof(self, name, html, *extra):
         f = self.dir / f"{name}.html"
@@ -131,21 +216,23 @@ class Look(unittest.TestCase):
     def test_choose_fills_the_page_and_his_choice_comes_out_as_one_line(self):
         pics = self.dir / "pics"
         pics.mkdir()
-        for name, w, h, colour in (("1 Plain.png", 300, 300, (200, 60, 40)), ("2 Bold.png", 300, 300, (30, 90, 160)), ("2b.png", 300, 300, (30, 60, 90)), ("10 Quiet.png", 3000, 3000, (240, 240, 235))):
+        for name, w, h, colour in (("1 Anticonstitucionalmente.png", 300, 700, (200, 60, 40)), ("2 Bold.png", 300, 300, (30, 90, 160)), ("2b.png", 300, 300, (30, 60, 90)), ("10 Quiet.png", 3000, 3000, (240, 240, 235))):
             png(pics / name, w, h, colour)
-        (pics / "options.json").write_text(json.dumps({"1": "one flat colour", "2": {"line": "the same </script> in blue"}}))
+        (pics / "options.json").write_text(json.dumps({"1": "one flat colour, with a line about it that is long enough to push the pictures out of a small phone's screen", "2": {"line": "the same </script> in blue"}}))
         out = self.dir / "menu.html"
         r = node(LOOK / "choose.js", pics, "--title", "Mark", "--question", "Which one?", "--out", out)
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("3 versions: 1 Plain, 2 Bold (2 pictures), 10 Quiet", r.stdout)
+        self.assertIn("3 versions: 1 Anticonstitucionalmente, 2 Bold (2 pictures), 10 Quiet", r.stdout)
         self.assertIn("No line on what is different for 10", r.stdout)
         data = json.loads(re.search(r'id="data">(.*?)</script>', out.read_text(encoding="utf-8"), re.S).group(1))
         self.assertEqual([(o["n"], len(o["pictures"])) for o in data["options"]], [(1, 1), (2, 2), (10, 1)])
         drive = self.dir / "drive.js"
-        drive.write_text("""const { chromium } = require('playwright'); (async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+        drive.write_text("""const { launch } = require(process.argv[3]); (async () => { const b = await launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 } });
 p.on('pageerror', (e) => { console.log('ERROR ' + e.message); }); await p.goto('file://' + process.argv[2]); await p.click('text=Choose 1'); await p.click('#v-all'); await p.click('[data-n="10"]'); await p.click('text=Mix into 1'); await p.click('text=colours');
-console.log(await p.textContent('#line')); await p.reload(); console.log(await p.textContent('#line')); await b.close(); })();""")
-        self.assertEqual(node(drive, out).stdout.splitlines(), ["1, with the colours of 10"] * 2)
+console.log(await p.textContent('#line')); await p.reload(); console.log(await p.textContent('#line')); await p.setViewportSize({ width: 360, height: 560 });
+for (const [tab, box] of [['#v-all', '.all .name'], ['#v-two', '.two h2']]) { await p.click(tab); console.log(tab, await p.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => e.scrollWidth > e.clientWidth + 1).length, box)); }
+console.log(await p.evaluate(() => Math.min(...[...document.querySelectorAll('.two .one')].map((o) => o.querySelector('img')).map((i) => document.querySelector('footer').getBoundingClientRect().top - i.getBoundingClientRect().top)) > 120)); await b.close(); })();""")
+        self.assertEqual(node(drive, out, LOOK / "proof.js").stdout.splitlines(), ["1, with the colours of 10"] * 2 + ["#v-all 0", "#v-two 0", "true"])
 
     def test_choose_refuses_half_numbered_folders(self):
         pics = self.dir / "half"

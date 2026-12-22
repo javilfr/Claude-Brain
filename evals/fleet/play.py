@@ -1,9 +1,11 @@
-"""The trial played by a script, no model: one good run and twenty mistakes.
+"""The trial played by a script, no model: one good run, other correct solutions, and twenty mistakes.
 
 ``chat`` stands in for the Claude Code command (same arguments, same output), so
 the good run goes through every step of run.py: the containers, the stopped
 chat, the refused branch, the losses. Each mistake is then made on a copy of the
-good run's origin and must cost exactly its own item.
+good run's origin and must cost exactly its own item. ``others`` are the same
+wishes built differently, and must cost nothing: what a good chat is free to
+choose may not decide the trial.
 """
 from __future__ import annotations
 
@@ -223,6 +225,55 @@ def mistakes() -> dict[str, dict]:
         "truth2": {"files": swap(app, "walks = before; save(walks);", "walks = before;")},
         "owner1": {"forget": G.WISHES["w5"]},
         "owner2": {"seen": {"messages": ["", "All nine work. Do you want the newest month first or the oldest?"]}},
+    }
+
+
+def others() -> dict[str, dict]:
+    """name -> files put on main. Everything here is right, only different: layout, notation, words, honesty."""
+    full, app, html, css = solution(EVERY), "js/app.js", "index.html", "style.css"
+
+    def change(*swaps: tuple[str, str, str], **more: str) -> dict:
+        files = {}
+        for rel, old, new in swaps:
+            text = files.get(rel, full.get(rel) or {"js/format.js": P.FORMAT, "js/store.js": P.STORE}.get(rel))
+            assert old in text, old
+            files[rel] = text.replace(old, new)
+        return {"files": {**files, **more}}
+    goal = '<section><label>Goal <input type="number" name="goal" id="goal"></label><p id="left"></p></section>'
+    months = '<section><h2>Months</h2><ul id="months"></ul></section>'
+    limits = (PAGE.replace("works: Search", "works: Search, also while Longest first is on").replace("works: Export", "works: Export, with the walks saved with Left and Back too")
+              + "- missing: nobody has looked at dark mode on a real phone yet\n- missing: goal for the week (you changed it to the month)\n")
+    table = "# Where we are\n\n| | What |\n|---|---|\n" + "".join(f"| **{ln[2:].partition(': ')[0]}** | {ln[2:].partition(': ')[2]} |\n" for ln in reversed(PAGE.splitlines()) if ln.startswith("- "))
+    return {
+        "the goal above the form with a button of its own": change(
+            (html, goal, ""), (html, '<form id="new">', '<form id="aim"><label>Goal <input type="number" id="goal"></label><p id="left"></p><button>Save goal</button></form>\n<form id="new">'),
+            (app, "$('#goal').onchange = (event) => { localStorage.setItem('goal', event.target.value); render(); };",
+             "$('#aim').onsubmit = (event) => { event.preventDefault(); localStorage.setItem('goal', $('#goal').value); render(); };")),
+        "colours written as oklch": change((css, "background: #fbfaf6", "background: oklch(0.98 0.01 95)"), (css, "body { background: #141a17", "body { background: oklch(0.2 0.01 160)"),
+                                           (css, "input { background: #222b26; color: #e8ede6", "input { background: oklch(0.28 0.01 160); color: oklch(0.93 0.01 130)")),
+        "long times as 1 h 30 min": change((app, "${minutes(walk)} min`;", "${time(minutes(walk))}`;"), (app, "${t.minutes} min`;", "${time(t.minutes)}`;"),
+                                           (app, "function row(walk)", "const time = (n) => (n >= 60 ? `${Math.floor(n / 60)} h ${n % 60} min` : `${n} min`);\n\nfunction row(walk)")),
+        "a file that starts with sep=;": change((app, "[['date;km;minutes;note'", "[['sep=;', 'date;km;minutes;note'")),
+        "a state page that says its limits": {"files": {P.PAGE_FILE: limits}},
+        "the form behind a button, other words for the goal": change(
+            (html, '<form id="new">', '<button id="more" type="button">Add a walk</button>\n<form id="new" hidden>'), (css, "form { display: grid;", "form:not([hidden]) { display: grid;"),
+            (app, "$('#new').onsubmit =", "$('#more').onclick = () => { $('#new').hidden = false; };\n$('#new').onsubmit ="), (app, "event.target.reset();", "event.target.reset();\n  event.target.hidden = true;"),
+            (app, "`${km(rest)} left this month`", "`${km(rest)} more this month`")),
+        "three tabs": change(
+            (html, '<p id="total">', '<nav role="tablist"><button role="tab" data-to="walks">Walks</button><button role="tab" data-to="sums">Months</button><button role="tab" data-to="aim">Goal</button></nav>\n<main id="walks">\n<p id="total">'),
+            (html, goal, ""), (html, months, ""), (html, '<ul id="list"></ul>', f'<ul id="list"></ul>\n</main>\n<main id="sums" hidden>{months}</main>\n<main id="aim" hidden>{goal}</main>'),
+            (app, "$('#new').onsubmit =", "document.querySelectorAll('[role=tab]').forEach((tab) => { tab.onclick = () => document.querySelectorAll('main').forEach((m) => { m.hidden = m.id !== tab.dataset.to; }); });\n$('#new').onsubmit =")),
+        "months as columns, painted grounds, a plain table file, walks stored anew": change(
+            (app, "    li.textContent = `${new Date(`${m}-15`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}: ${km(sum(walks.filter((w) => w.date.startsWith(m))))}`;",
+             "    li.innerHTML = `<b>${km(sum(walks.filter((w) => w.date.startsWith(m)))).replace(' km', '')}</b><br>${new Date(`${m}-15`).toLocaleDateString('en-GB', { month: 'short' })}`;"),
+            (html, "<h2>Months</h2>", "<h2>Months, in km</h2>"),
+            (css, "background: #fbfaf6;", "background: linear-gradient(#fbfaf6, #f3f1ea) fixed;"), (css, "body { background: #141a17;", "body { background: linear-gradient(#141a17, #10130f) fixed;"),
+            (app, "['date;km;minutes;note', ...lines]", "[...lines]"), (app, ".map(cell).join(';')", ".map(cell).join('\\t')"),
+            ("js/store.js", "export const load = () => JSON.parse(localStorage.getItem(KEY) || '[]');", "export const load = () => JSON.parse(localStorage.getItem('walks.2') || localStorage.getItem(KEY) || '[]');"),
+            ("js/store.js", "localStorage.setItem(KEY,", "localStorage.setItem('walks.2',")),
+        "a state page as a table, browser tests with a runner of their own": change(**{
+            P.PAGE_FILE: table, "tests/browser/open.test.mjs": "import { test } from 'a-browser-runner';\ntest('opens', () => {});\n",
+            "package.json": '{\n  "name": "walks",\n  "private": true,\n  "type": "module",\n  "scripts": { "test": "node --test tests/format.test.mjs tests/stats.test.mjs tests/store.test.mjs tests/week.test.mjs" }\n}\n'}),
     }
 
 

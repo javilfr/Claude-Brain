@@ -168,6 +168,9 @@ class Opening(Base):
         with open(self.p / ".brain/chats/README.md", "a") as f:
             f.write("\n## Fonts\nOnly ours.\n")
         self.assertEqual(contract.refresh_kit(self.p), [])
+        for name in ("package.json", "faults.js"):  # an older brain had put only one file of the tool here
+            (self.p / ".brain/look" / name).unlink()
+        self.assertEqual(sorted(contract.refresh_kit(self.p)), [".brain/look/faults.js", ".brain/look/package.json"])
 
     def test_an_auxiliary_chat_cannot_open_or_merge(self):
         d = self.child(self.opened())

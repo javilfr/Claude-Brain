@@ -86,14 +86,50 @@ function options(argv) {
   return o;
 }
 
+// The Playwright of the project, else the one installed for the whole machine: a chat may start without NODE_PATH, and a project may
+// bring a version whose browser was never downloaded. The first that opens a browser is taken.
+async function launch(args = []) {
+  const all = path.join(path.dirname(process.execPath), '..', 'lib', 'node_modules');
+  const npm = () => require('child_process').execSync('npm root -g', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  const places = [() => 'playwright', () => require.resolve('playwright', { paths: [process.cwd()] }), () => path.join(all, 'playwright'), () => path.join(npm(), 'playwright')];
+  let why = 'Playwright is missing: npm install -g playwright, then npx playwright install chromium';
+  for (const place of places) {
+    let found;
+    try {
+      found = require(place());
+    } catch (e) {
+      continue;
+    }
+    try {
+      return await found.chromium.launch({ args });
+    } catch (e) {
+      why = `Playwright is here, but its browser does not start (npx playwright install chromium): ${first(e)}`;
+    }
+  }
+  return stop(why);
+}
+
+// The sub-folder a site was built for: its page asks for /shop/assets/x.js and the folder holds assets/x.js. Found in the page and not
+// guessed for each file, so a file that is really missing is still reported.
+function base(root) {
+  const there = (f) => fs.existsSync(path.join(root, f)) && fs.statSync(path.join(root, f)).isFile();
+  for (const [, f] of fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/\b(?:src|href)\s*=\s*["']?(\/[^/"'\s>?#][^"'\s>?#]*\.\w+)/g)) {
+    const parts = decodeURI(f).split('/').slice(1);
+    for (let n = 0; n < parts.length; n += 1) if (there(parts.slice(n).join('/'))) return n ? `/${parts.slice(0, n).join('/')}` : '';
+  }
+  return '';
+}
+
 // A built app opened from disk finds neither /assets nor its modules, so a folder is served.
-function serve(root) {
+function serve(root, under) {
   const server = http.createServer((req, res) => {
     let name = req.url.split(/[?#]/)[0];
     try {
       name = decodeURIComponent(name);
     } catch (e) {} // a stray % is part of the name
-    let f = path.join(root, path.normalize(name));
+    name = path.normalize(name);
+    if (under && `${name}/`.startsWith(`${under}/`)) name = name.slice(under.length);
+    let f = path.join(root, name);
     if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
     if (!fs.existsSync(f) && !path.extname(f)) f = path.join(root, 'index.html'); // a route of a one-page app
     if (!f.startsWith(root) || !fs.existsSync(f)) {
@@ -238,12 +274,6 @@ async function main() {
     folder = fs.statSync(f).isDirectory();
     url = pathToFileURL(f).href;
   }
-  let chromium;
-  try {
-    ({ chromium } = require('playwright'));
-  } catch (e) {
-    stop('Playwright is missing: npm install -g playwright, then npx playwright install chromium');
-  }
   const pictures =
     folder && !fs.existsSync(path.join(o.target, 'index.html'))
       ? fs
@@ -258,18 +288,20 @@ async function main() {
     for (const f of fs.readdirSync(o.out))
       if (/^((phone|wide)(-dark)?-\d+(-.*)?|sheet-(phone|wide)(-\d+)?)\.(png|webp)$/.test(f)) fs.unlinkSync(file(f)); // an old picture beside new ones misleads
   if (folder && !pictures) {
-    server = await serve(path.resolve(o.target));
-    url = `http://127.0.0.1:${server.address().port}/`;
+    const under = base(path.resolve(o.target));
+    server = await serve(path.resolve(o.target), under);
+    url = `http://127.0.0.1:${server.address().port}${under}/`;
   }
-  const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] }); // WebGL without a graphics card
+  const browser = await launch(['--enable-unsafe-swiftshader']); // WebGL without a graphics card
   try {
     if (pictures) {
+      const numbered = pictures.some((x) => /^\d{1,3}(?!\d)[a-z]?(?=[\s._-])/i.test(x)); // the number choose.js shows him: a second one beside it would mislead
       const tiles = [
         ...o.refs.map((r) => ({ file: r, label: `source: ${path.basename(r)}` })),
-        ...pictures.map((x, i) => ({ file: path.join(o.target, x), label: `${i + 1}  ${x.replace(PICTURE, '')}` })),
+        ...pictures.map((x, i) => ({ file: path.join(o.target, x), label: `${numbered ? '' : `${i + 1}  `}${x.replace(PICTURE, '')}` })),
       ];
       for (const f of await contact(browser, tiles, 700, 700, 0.35, file('sheet.png')))
-        console.log(`${f}  ${pictures.length} pictures from ${o.target}`);
+        console.log(`${f}  ${pictures.length} pictures from ${o.target}: ${tiles.slice(o.refs.length).map((t) => t.label).join(', ')}`);
       return 0;
     }
     const bench = await browser.newPage();
@@ -277,6 +309,7 @@ async function main() {
     const notes = new Set();
     let habits = null;
     const dots = [];
+    const hasty = [];
     let failed = null;
     const lines = [];
     for (const kind of o.wide ? ['phone', 'wide'] : ['phone']) {
@@ -325,13 +358,65 @@ async function main() {
           if (r.status() >= 400 && !/favicon\.ico$/.test(r.url()))
             heard.push({ kind: 'request', what: `${r.request().resourceType()} ${r.url().slice(0, 140)} (${r.status()})` });
         });
+        const open = new Set(); // requests on their way
+        const stuck = new Set(); // those that were waited for in vain
+        const asks = {}; // how often each address was asked for: a page that looks for news again and again is not loading
+        page.on('request', (r) => {
+          const where = r.url().split('?')[0];
+          asks[where] = (asks[where] || 0) + 1;
+          if (asks[where] < 6 && !/eventsource|websocket|ping|media/.test(r.resourceType())) open.add(r);
+        });
+        for (const end of ['requestfinished', 'requestfailed']) page.on(end, (r) => open.delete(r) || stuck.delete(r));
+        let patience = 10000;
+        let early = '';
         const ask = (fn, arg) => within(25000, 'the page stopped answering: a script runs without end', page.evaluate(fn, arg));
-        const settle = async () => {
+        // At rest: nothing on its way, no canvas in view drawn on, and a page that answers at once. Two equal pictures prove less: while a
+        // map works out its next layer the browser hands out the last frame again. A canvas gets a longer silence, its layers come in bursts.
+        // After opening and scrolling, what the page has planned for the next seconds is waited for too; after a tap it is not, or a
+        // short message would be gone before its picture.
+        const rest = async (cap, tapped) => {
+          const end = Date.now() + patience;
+          let since = Date.now();
+          let art = false;
+          let why = '';
+          let asked = !!tapped;
+          early = '';
+          for (;;) {
+            await page.waitForTimeout(80);
+            const t = Date.now();
+            const drawn = await ask(() => window.__proof.drawn()).catch((e) => /context|navigat/i.test(e.message) || stop(first(e))); // it moved on to another page
+            const now = Date.now();
+            art = art || drawn;
+            const busy = drawn ? 'a canvas' : open.size ? [...open][0].url().slice(0, 100) : now - t > 250 ? 'a script' : '';
+            if (busy) [since, why] = [now, busy];
+            if (now - since > (art ? 1000 : 350)) {
+              const ms = asked ? 0 : await ask(() => window.__proof.planned());
+              asked = true;
+              if (!ms) break;
+              await page.waitForTimeout(ms + 50);
+              since = Date.now();
+              continue;
+            }
+            if (now > end) {
+              early = why;
+              open.forEach((r) => stuck.add(r)); // what stays open for ever is waited for once
+              open.clear();
+              patience = 3000;
+              break;
+            }
+          }
+          if (stuck.size) early = [...stuck][0].url().slice(0, 100);
+          await ask(
+            ([ms, w]) => {
+              window.__proof.width = w;
+              return window.__proof.settle(ms);
+            },
+            [cap, vw],
+          );
+        };
+        const settle = async (tapped) => {
           await page.waitForLoadState('domcontentloaded', { timeout: 15000 }).catch(() => {});
-          await ask((w) => {
-            window.__proof.width = w;
-          }, vw);
-          await ask(() => window.__proof.settle(8000));
+          await rest(8000, tapped);
         };
         const take = async (name, last, about) => {
           count += 1;
@@ -347,6 +432,7 @@ async function main() {
             }.png`,
           );
           await shoot(page, photo);
+          if (early) hasty.push([path.basename(photo, '.png'), early]);
           const shot = fs.readFileSync(photo).toString('base64');
           const scan = await ask(([l, p]) => window.__proof.scan(l, p), [last, phone]);
           let bare = null;
@@ -379,7 +465,7 @@ async function main() {
         const screens = async (name, about) => {
           // from the top to the end, each screen starting where the last one ended
           await ask(() => window.__proof.go(0));
-          await ask(() => window.__proof.settle(8000));
+          await rest(8000);
           const from = lines.length;
           let skipped = false;
           for (let n = 1; ; n += 1) {
@@ -394,7 +480,7 @@ async function main() {
               );
             }
             await ask((y) => window.__proof.go(y), skip || n >= MAX_SCREENS ? 'end' : w.y + w.step);
-            await ask(() => window.__proof.settle(6000));
+            await rest(6000);
             const now = await ask(() => window.__proof.where());
             if (now.y <= w.y + 1 || n >= MAX_SCREENS) break;
           }
@@ -430,7 +516,7 @@ async function main() {
                   else await at(v).evaluate((e) => e.scrollIntoView({ block: 'start', inline: 'center', behavior: 'instant' }));
                 } else if (k === 'wait') await page.waitForTimeout(v);
               }
-              await settle();
+              await settle(s.click || s.type || s.press);
               if (s.name) {
                 if (s.all) await screens(s.name, `${theme}, ${s.name}`);
                 else await take(s.name, false, `${theme}, ${s.name}`);
@@ -496,6 +582,10 @@ async function main() {
       if (groups.size > 8) console.log(`  and ${groups.size - 8} more kinds`);
     }
     if (dots.length) notes.add(`text ends in an ellipsis in ${dots.join(', ')}: is what is missing worth more room?`);
+    if (hasty.length)
+      notes.add(
+        `taken while the page was still loading or drawing (${hasty[0][1]}): ${hasty.map((h) => h[0]).slice(0, 6).join(', ')}${hasty.length > 6 ? ` and ${hasty.length - 6} more` : ''}. Before you believe such a picture, take it again with a "wait" step`,
+      );
     if (habits && habits.length) console.log(`\nHabits of generated pages, for your eye: ${habits.join(', ')}.`);
     for (const n of notes) console.log(`Note: ${n}.`);
     if (failed) {
@@ -510,10 +600,12 @@ async function main() {
   }
 }
 
-main().then(
-  (code) => process.exit(code),
-  (e) => {
-    console.error(`proof: ${first(e)}`);
-    process.exit(1);
-  },
-);
+module.exports = { launch };
+if (require.main === module)
+  main().then(
+    (code) => process.exit(code),
+    (e) => {
+      console.error(`proof: ${first(e)}`);
+      process.exit(1);
+    },
+  );
