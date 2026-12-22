@@ -884,6 +884,9 @@ class TheBrainsTextsInTheProject(Base):
         sh(self.p, "git", "reset", "-q", "--hard", "claude/lead")
         self.assertEqual(contract.update_texts(self.p), "")
         sh(self.p, "git", "checkout", "-q", "claude/lead")
+        from engine import gate
+        with gate.only_one(self.p, "a release"):  # its check looks at this very folder
+            self.assertEqual(contract.update_texts(self.p), "")
         self.assertTrue(contract.update_texts(self.p))
 
     def test_side_branches_do_not_build_a_site(self):

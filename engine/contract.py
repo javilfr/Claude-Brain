@@ -317,10 +317,12 @@ def update_texts(project: Path) -> str:
     """At the start of a main chat: ``refresh_kit``, and a commit of just
     those files, so that the chats it opens read what this brain says. One
     line, or "" when nothing was old or it is not this chat's to do: an
-    auxiliary chat, the release branch, an unfinished merge, or files that
-    somebody is editing."""
-    from . import branches as br, chats
+    auxiliary chat, the release branch, an unfinished merge, files that
+    somebody is editing, or a check that runs here (it would start again)."""
+    from . import branches as br, chats, gate
     project = Path(project)
+    if gate.running(project):
+        return ""
     me = br.current_branch(project)
     release = br.release_branch(project)
     if not me or me == release or me in br.registered(project, "HEAD") or br.sha_of(project, "MERGE_HEAD"):
