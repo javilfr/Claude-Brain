@@ -285,7 +285,7 @@ OPEN_MARKER = "open-session.json"
 RISKS = ("trivial", "standard", "high", "one-way-door")   # contract/v1.schema.json
 # What close may declare about an outcome; a later capture of the same
 # session (the Stop hook, a second close) keeps these unless given again.
-DECLARED = ("risk", "est_tokens", "est_minutes", "explored", "propensity", "words", "rule_tier")
+DECLARED = ("risk", "est_tokens", "est_minutes", "explored", "propensity")
 
 
 def _gate_rows(project: Path, sid: str) -> list[dict]:
@@ -356,15 +356,11 @@ def _outcomes(sid: str, at: str, family: str, classes: list[str], tier, s: dict,
                "est_tokens": declared.get("est_tokens"), "est_minutes": declared.get("est_minutes"),
                "explored": bool(declared.get("explored")),
                "propensity": declared.get("propensity") if declared.get("propensity") is not None else 1.0,
-               # Commits are hashed: equality is all flakiness needs, and the
-               # brain must not hold project identifiers (I-05).
+               # Commits are hashed, and gate names in ``for_public``: equality is all
+               # flakiness needs, and the brain must not hold project identifiers (I-05).
                "gate_runs": [{"gate": g["gate"], "exit": g["exit_code"],
                               "commit": c.sha256_text(g["commit"])[:12] if g["commit"] else None} for g in gates],
                "evidence": [f"gate:{g['gate']} exit {g['exit_code']}" for g in first.values()]}
-        # Sizing data (S9): salted hashes of the request's words and the tier
-        # the rules gave it; mlearn learns from them in shadow mode only.
-        if isinstance(declared.get("words"), list) and isinstance(declared.get("rule_tier"), int):
-            rec["words"], rec["rule_tier"] = list(declared["words"]), declared["rule_tier"]
         if not usage_known:
             # No transcript: the gates still say what happened; the cost does not exist.
             rec.update(tokens=None, cost=None, tokens_all=None, cost_all=None, minutes=None, usage="unknown")
@@ -410,7 +406,7 @@ def capture(brain_root: Path | None = None, sid: str | None = None, main_path=No
     earlier = learn.pending_session_records(root, sid)
     prev_ledger = next((r for r in earlier if r.get("kind") == "ledger"), {})
     prev_out = {str(r.get("task_class")): r for r in earlier if r.get("kind") == "outcome"}
-    classes = [x for x in (classes or []) if x] or list(prev_ledger.get("classes") or [])
+    said = [x for x in (classes or []) if x]
     tier = tier if tier is not None else prev_ledger.get("tier")
     outcome = outcome or str(prev_ledger.get("outcome") or "")
     declared = {k: v for k, v in (declared or {}).items() if v is not None}
@@ -418,18 +414,23 @@ def capture(brain_root: Path | None = None, sid: str | None = None, main_path=No
     result = {"session": sid, "summary": s, "run_record": "", "inbox": "", "inbox_records": 0,
               "usage": "known" if usage_known else "unknown"}
 
-    family = ""
+    family = salt = ""
     gates: list[dict] = []
     command_gates: set[str] = set()
-    if project is not None and c.is_managed(project):
-        family = str(c.load_manifest(project).get("family", ""))
+    managed = project is not None and c.is_managed(project)
+    if managed:
+        family, salt = str(c.load_manifest(project).get("family", "")), learn.project_salt(project)
+    # What the public records call the work; the project's own record keeps his chat's words.
+    classes = list(dict.fromkeys(learn.public_class(x, family) for x in said)) or list(prev_ledger.get("classes") or [])
+    if managed:
         gates = _gate_rows(project, sid)
         command_gates = _command_gates(project)
         log_dir = Path(project) / ".brain" / "log"
         safe = learn.safe_session(sid)
         existing = sorted(log_dir.glob(f"*-{safe}.json"))
         path = existing[0] if existing else log_dir / f"{c.today()}-{safe}.json"
-        record = {"session": sid, "at": at, "tier": tier, "classes": classes, "outcome": outcome,
+        before = (c.read_json(path, {}) or {}) if existing else {}
+        record = {"session": sid, "at": at, "tier": tier, "classes": said or before.get("classes") or classes, "outcome": outcome,
                   "note": note, "models": _model_rows(s), "totals": s["totals"], "helpers": s["helpers"],
                   "cache_read_share": s["cache_read_share"], "wall_minutes": s["wall_minutes"],
                   "context_max": s["context_max"], "compactions": s["compactions"], "unpriced": s["unpriced"],
@@ -437,7 +438,7 @@ def capture(brain_root: Path | None = None, sid: str | None = None, main_path=No
         if not usage_known:
             record["usage"] = "unknown"
         if existing:
-            _keep_fuller(record, c.read_json(path, {}) or {})
+            _keep_fuller(record, before)
         c.write_json(path, record)
         result["run_record"] = str(path)
 
@@ -455,7 +456,9 @@ def capture(brain_root: Path | None = None, sid: str | None = None, main_path=No
             per_class.append({**{k: v for k, v in keep.items() if v is not None}, **declared})
         # Classes share one session, so the declared fields of the first class stand for all.
         records += _outcomes(sid, at, family, classes, tier, s, gates, command_gates, per_class[0], cfg, usage_known)
+    records = [learn.for_public(r, salt=salt)[0] for r in records]
     result["inbox"] = str(learn.replace_session_records(root, sid, records, kinds=("ledger", "outcome")))
+    result["classes"] = classes
     result["inbox_records"] = len(records)
     if project is not None and c.is_managed(project):
         clear_open(project, sid)
@@ -647,12 +650,6 @@ def cmd_close(args) -> int:
         box = timebox.for_size(args.tier, (args.cls or [""])[0] if isinstance(args.cls, list) else (args.cls or ""))
         if box and declared["est_minutes"] is None:
             declared["est_minutes"] = box["target"]
-    if getattr(args, "request", None) and project is not None:
-        # The request text is used here and dropped: only salted hashes of
-        # its words leave this function, and the salt stays in the project.
-        from . import route
-        declared["words"] = learn.hashed_words(args.request, learn.project_salt(project))
-        declared["rule_tier"] = int(route.classify(args.request, c.load_manifest(project))["tier"])
     r = capture(brain_root=getattr(args, "brain_root", None), sid=sid, main_path=main if known else None,
                 sub_paths=subs if known else [], project=project, outcome=args.outcome or "",
                 classes=args.cls, tier=args.tier, note=args.note or "", declared=declared)
@@ -678,40 +675,58 @@ def cmd_close(args) -> int:
             clear_open(sib, sid)
     print(f"run record: {r['run_record'] or 'none (no managed project)'}")
     print(f"inbox: {r['inbox_records']} record(s) in {Path(r['inbox']).name}")
-    try:  # helpers hired this session are settled here, so no wage goes unrecorded
+    line = learn.relabelled(args.cls, r["classes"])
+    if line:
+        print(line)
+    push = getattr(args, "push", False)
+    # The project first: it holds the position of the work, all that follows is statistics and can wait.
+    saved = _save_project(project) if push and project is not None else ""
+    if saved:
+        print("project: " + saved, flush=True)
+    try:  # helpers hired this session are settled here, so no wage goes unrecorded; their checks run now
         from . import hr
         line = hr.settle_open(project, brain_root=getattr(args, "brain_root", None), sub_paths=subs if known else [])
         if line:
-            print(line)
+            print(line, flush=True)
+            again = _save_project(project) if saved else ""
+            if again != saved:
+                print("project: " + again, flush=True)
     except Exception as e:  # settlement must never stop a session from closing
         print(f"hr: contracts not settled ({type(e).__name__})")
-    if getattr(args, "push", False):
-        for line in close_push(project, getattr(args, "brain_root", None)):
-            print(line)
+    if push:
+        for line in _save_records(Path(getattr(args, "brain_root", None) or c.BRAIN_ROOT)):
+            print(line, flush=True)
     return 0
 
 
-def close_push(project, brain_root=None) -> list[str]:
-    """Save the session's records so the chat need not spend turns on it: its
-    inbox files on the brain's `main`, and the project's bookkeeping on its
-    branch (`.brain/`, STATUS.md, NEEDS_YOU.md; the project's own work is left
-    alone)."""
+def _save_project(project: Path) -> str:
+    """The project's bookkeeping on its branch (`.brain/`, STATUS.md,
+    NEEDS_YOU.md; the project's own work is left alone)."""
     from . import state
-    out = []
     try:
-        msg = state.push_brain_records(brain_root)
-        out.append(msg or "brain records: on main already, or this checkout has no remote")
-        fold = learn.fold_when_due(Path(brain_root or c.BRAIN_ROOT))
-        if fold:
-            out.append(fold)
+        return state.push_bookkeeping(project)
     except Exception as e:  # pushing must never stop a session from closing
-        out.append(f"brain records not pushed ({type(e).__name__})")
-    if project is not None:
-        try:
-            out.append("project: " + state.push_bookkeeping(project))
-        except Exception as e:
-            out.append(f"project: not pushed ({type(e).__name__})")
-    return out
+        return f"not pushed ({type(e).__name__})"
+
+
+def _save_records(brain_root: Path):
+    """This session's inbox files on the brain's `main`, then the weekly fold
+    when it is due and `main` can be reached. One line each, as they are done."""
+    from . import state
+    try:
+        said = state.push_brain_records(brain_root)
+    except Exception as e:
+        yield f"brain records not pushed ({type(e).__name__})"
+        return
+    yield said or "brain records: on main already, or this checkout has no remote"
+    if "PUSH FAILED" in said or "not on main" in said:
+        return  # the fold needs the same connection; the next close does it
+    try:
+        fold = learn.fold_when_due(brain_root)
+    except Exception as e:
+        fold = f"the weekly fold of the lessons did not run ({type(e).__name__}); the next close does it"
+    if fold:
+        yield fold
 
 
 def register(sub) -> None:
@@ -737,7 +752,6 @@ def register(sub) -> None:
     k.add_argument("--propensity", type=float, help="probability the routing choice had (default 1)")
     k.add_argument("--has-check", type=int, choices=(0, 1),
                    help="override: did a verifying command gate run (default: read from the gate log)")
-    k.add_argument("--request", help="the owner's request; only salted hashes of its words are kept (sizing data)")
     k.add_argument("--push", action="store_true",
                    help="also save what close wrote: its records on the brain's main, the project's bookkeeping on its branch")
     k.add_argument("--json", action="store_true")

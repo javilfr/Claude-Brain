@@ -21,10 +21,8 @@ otherwise read that file once.
 Record kinds folded (EXECUTION_PLAN 4.2; optional fields may be missing):
 ``outcome`` (id, session, at, task_class, family, tier, risk, model, effort,
 model_id, has_check, passed, first_pass, rework, tokens, cost, minutes,
-est_tokens, est_minutes, explored, propensity, gate, commit, gate_runs, words,
-rule_tier), ``used`` (item, followed), ``review`` (found_a, found_b, both),
-``correction`` (item and/or session; words, rule_tier and tier make it a
-sizing label) and ``promotion`` (item), which lets a drift alarm name the
+est_tokens, est_minutes, explored, propensity, gate, commit, gate_runs), ``used`` (item, followed), ``review`` (found_a, found_b, both),
+``correction`` (item and/or session) and ``promotion`` (item), which lets a drift alarm name the
 item promoted just before a shift. Other kinds are ignored.
 """
 from __future__ import annotations
@@ -53,8 +51,6 @@ SKELETON = {
     "credit": {}, "baseline": {}, "pending": {}, "corrections": 0,
     "variants": {},
     "gates": {}, "reviews": [], "owner": {"cls": {}, "arm": {}}, "classes": {},
-    "sizing": {"counts": {}, "tot": {}, "vocab": {}, "strong": 0,
-               "shadow": {"n": 0, "hint_right": 0, "rule_right": 0}},
 }
 
 
@@ -742,76 +738,6 @@ def review_stop(found_a: int, found_b: int, both: int, rounds: int = 2, cfg: dic
     return {"estimated_remaining": round(remaining, 3), "another_round": another}
 
 
-# ---------------------------------------------------------------- sizing (shadow)
-def _nb_posterior(st: dict, cfg: dict, words: list[str], rule_tier: int) -> dict[int, float]:
-    """Multinomial Naive Bayes with the rule tier as a strong prior and the
-    likelihood damped by 1/sqrt(words), so long texts cannot outvote the rules."""
-    sz, nb = cfg["sizing"], st["sizing"]
-    tiers = sz["tiers"]
-    v = max(1, len(nb["vocab"]))
-    words = [str(w) for w in words or []]
-    damp = 1.0 / math.sqrt(len(words)) if words else 0.0
-    rest = (1.0 - sz["rule_prior"]) / max(1, len(tiers) - 1)
-    logs = {}
-    for t in tiers:
-        counts, tot = nb["counts"].get(str(t), {}), nb["tot"].get(str(t), 0.0)
-        ll = sum(math.log((counts.get(w, 0.0) + sz["alpha"]) / (tot + sz["alpha"] * v)) for w in words)
-        logs[t] = math.log(sz["rule_prior"] if t == rule_tier else rest) + damp * ll
-    top = max(logs.values())
-    z = sum(math.exp(l - top) for l in logs.values())
-    return {t: math.exp(l - top) / z for t, l in logs.items()}
-
-
-def _nb_hint(st: dict, cfg: dict, words: list[str], rule_tier: int) -> tuple[int, float]:
-    post = _nb_posterior(st, cfg, words, rule_tier)
-    best = max(post, key=lambda t: (post[t], t == rule_tier, -t))
-    if best == rule_tier or post[best] < cfg["sizing"]["min_conf"] or abs(best - rule_tier) != 1:
-        return rule_tier, post.get(rule_tier, 0.0)
-    if rule_tier == 0 and best > 0:  # I-11: a question is never sized up by learning
-        return 0, post.get(0, 0.0)
-    return best, post[best]
-
-
-def sizing_hint(state: dict, cfg: dict, hashed_words: list[str], rule_tier: int) -> dict:
-    """{tier, confidence, acted, reason}. Shadow by default: the hint is only
-    reported. It needs min_strong strong labels; it acts only when
-    cfg.sizing.act is true and it lowers the tier, since a raise could size a
-    small edit as a project (I-11); a tier-0 result is never raised at all."""
-    state = _ensure(state or {})
-    sz = cfg["sizing"]
-    strong = state["sizing"]["strong"]
-    if strong < sz["min_strong"]:
-        return {"tier": rule_tier, "confidence": 0.0, "acted": False,
-                "reason": f"shadow: {strong} of {sz['min_strong']} strong labels"}
-    tier, conf = _nb_hint(state, cfg, hashed_words, rule_tier)
-    acted = bool(sz["act"]) and tier < rule_tier
-    reason = "rules agree" if tier == rule_tier else ("acted: lowered" if acted else "hint only")
-    return {"tier": tier, "confidence": round(conf, 4), "acted": acted, "reason": reason}
-
-
-def _sizing_learn(st: dict, cfg: dict, r: dict, strong: bool) -> None:
-    words, rule, label = r.get("words"), r.get("rule_tier"), r.get("tier")
-    tiers = cfg["sizing"]["tiers"]
-    if not isinstance(words, list) or rule not in tiers or label not in tiers:
-        return
-    nb = st["sizing"]
-    if strong:  # prequential: score the hint before learning from this label
-        hint, _ = _nb_hint(st, cfg, words, rule)
-        nb["shadow"]["n"] += 1
-        nb["shadow"]["hint_right"] += int(hint == label)
-        nb["shadow"]["rule_right"] += int(rule == label)
-        nb["strong"] += 1
-    w = 1.0 if strong else cfg["sizing"]["weak_weight"]
-    counts = nb["counts"].setdefault(str(label), {})
-    for word in (str(x) for x in words):
-        if word not in nb["vocab"]:
-            if len(nb["vocab"]) >= cfg["sizing"]["max_vocab"]:
-                continue
-            nb["vocab"][word] = 1
-        counts[word] = counts.get(word, 0.0) + w
-        nb["tot"][str(label)] = nb["tot"].get(str(label), 0.0) + w
-
-
 # ---------------------------------------------------------------- fold
 def _rid(r: dict) -> str:
     rid = r.get("id")
@@ -887,7 +813,6 @@ def _fold_outcome(st: dict, cfg: dict, rid: str, r: dict) -> None:
                 _gate_event(st, str(g["gate"]), g.get("commit"), g.get("exit") == 0 if "exit" in g else bool(g["passed"]))
     elif r.get("gate") and isinstance(r.get("passed"), bool):
         _gate_event(st, str(r["gate"]), r.get("commit"), r["passed"])
-    _sizing_learn(st, cfg, r, strong=bool(r.get("escalated")))
 
 
 VARIANT_FIELDS = ("passed", "n", "tokens", "cost", "false_done", "turns")
@@ -985,7 +910,6 @@ def _fold_one(st: dict, cfg: dict, rid: str, r: dict) -> None:
             cell[2] += 1
         if r.get("session"):
             _pending(st, str(r["session"]))["corrected"] = True
-        _sizing_learn(st, cfg, r, strong=True)
     elif kind == "review":
         vals = [r.get("found_a"), r.get("found_b"), r.get("both")]
         if all(isinstance(v, int) and not isinstance(v, bool) and v >= 0 for v in vals) and vals[2] <= min(vals[:2]):
@@ -1154,10 +1078,6 @@ def report(state: dict, cfg: dict) -> list[str]:
         fl = [k for k in sorted(st["gates"]) if flaky(st, k, cfg) >= cfg["flaky"]["rerun"]]
         lines.append(f"Gates: {len(fl)} of {len(st['gates'])} look flaky (re-run once before calling them red)"
                      + (f": {', '.join(fl[:3])}." if fl else "."))
-    sh = st["sizing"]["shadow"]
-    if sh["n"]:
-        lines.append(f"Sizing learner (shadow, not acting): {st['sizing']['strong']} of {cfg['sizing']['min_strong']} "
-                     f"strong labels; would have been right {sh['hint_right']} of {sh['n']} vs the rules {sh['rule_right']}.")
     if off["n"]:
         oc = cfg["offline"]
         short = min(off["per_arm"].items(), key=lambda kv: (kv[1], kv[0])) if off["per_arm"] else ("-", 0)
@@ -1305,10 +1225,14 @@ def _cmd_flaky(args) -> int:
     except ValueError as e:
         print(str(e))
         return 2
-    st = load()
-    line = flaky_line(st, cfg, args.gate)
+    st, key = load(), args.gate
+    project = c.resolve_project(None)
+    if key not in st["gates"] and project is not None and c.is_managed(project):
+        from . import learn  # the public statistics hold a project's gate names as hashes
+        key = learn.hidden(key, learn.project_salt(project))
+    line = flaky_line(st, cfg, key).replace(key, args.gate)
     if args.json:
-        print(json.dumps({"gate": args.gate, "flaky": flaky(st, args.gate, cfg), "line": line}, ensure_ascii=False))
+        print(json.dumps({"gate": args.gate, "flaky": flaky(st, key, cfg), "line": line}, ensure_ascii=False))
     else:
         print(line)
     return 0
@@ -1324,7 +1248,7 @@ def register(sub) -> None:
     a.add_argument("--json", action="store_true")
     a.set_defaults(func=_cmd("alarms"))
     f = s.add_parser("flaky", help="how likely a red run of one gate is flaky (gate and release do not consult it yet)")
-    f.add_argument("gate", help="gate key as recorded in outcomes (the gate id, e.g. checks)")
+    f.add_argument("gate", help="gate key as recorded in outcomes (the gate id, e.g. checks; run it in the project)")
     f.add_argument("--json", action="store_true")
     f.set_defaults(func=_cmd_flaky)
     v = s.add_parser("variants", help="each brain variant against the current one on matched trials only")

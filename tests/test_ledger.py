@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 from engine import common as c
-from engine import ledger, learn
+from engine import ledger, learn, state
 
 ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / "tests" / "fixtures" / "ledger"
@@ -215,6 +215,42 @@ class CloseTest(unittest.TestCase):
         self.assertIn("app.py", git(self.proj, "status", "--porcelain"))
         self.assertIn("CLAUDE.md", git(self.brain, "status", "--porcelain"))
 
+    def test_the_project_is_saved_before_anything_that_can_stall(self):
+        done = []
+        def slow(_root):
+            done.append("brain")
+            return "brain records PUSH FAILED: could not fetch main"
+        with mock.patch.object(state, "push_bookkeeping", lambda _p: done.append("project") or "checkpoint pushed to work"), \
+                mock.patch.object(state, "push_brain_records", slow), mock.patch.object(learn, "fold_when_due", lambda _r: done.append("fold") or ""):
+            _code, out = self.close_cmd("--outcome", "ok", "--push")
+        self.assertEqual(done, ["project", "brain"], "without a connection the fold is not tried")
+        self.assertLess(out.index("project: checkpoint"), out.index("brain records PUSH FAILED"))
+        self.assertEqual(out.count("brain records"), 1)
+
+    def test_a_fold_that_breaks_does_not_say_the_records_are_lost(self):
+        with mock.patch.object(state, "push_brain_records", lambda _r: "brain records on main (1 file)"), \
+                mock.patch.object(learn, "fold_when_due", mock.Mock(side_effect=KeyError("x"))):
+            said = list(ledger._save_records(self.brain))
+        self.assertEqual(said[0], "brain records on main (1 file)")
+        self.assertIn("the weekly fold of the lessons did not run (KeyError)", said[1])
+
+    def test_a_made_up_class_and_a_gate_name_stay_in_the_project(self):
+        c.write_jsonl(self.proj / ".brain/log/gates.jsonl", [{"session": "sess-1", "gate": "zorbtech-letter", "exit": 0, "commit": "abc123"}])
+        code, out = self.close_cmd("--outcome", "ok", "--class", "orchard-zorbtech-visa")
+        self.assertEqual(code, 0, out)
+        self.assertIn("class orchard-zorbtech-visa: recorded as software", out)
+        path, recs = self.inbox()
+        self.assertNotRegex(path.read_text(), "zorbtech|orchard|words")
+        self.assertEqual({r["task_class"] for r in recs}, {"software"})
+        o = next(r for r in recs if r["kind"] == "outcome")
+        named = [g["gate"] for g in o["gate_runs"] if g["gate"] != "checks"]
+        self.assertRegex(named[0], r"^g-[0-9a-f]{12}$")
+        self.assertIn(f"gate:{named[0]} exit 0", o["evidence"], "both places use the same hash")
+        (run,) = (self.proj / ".brain/log").glob("*-sess-1.json")
+        ledger.capture(self.brain, "sess-1", MAIN, SUBS, self.proj)   # the Stop hook, which knows no class
+        self.assertEqual(c.read_json(run)["classes"], ["orchard-zorbtech-visa"])
+        self.assertEqual({r["task_class"] for r in self.inbox()[1]}, {"software"})
+
     def test_close_without_push_commits_nothing(self):
         import subprocess
         subprocess.run(["git", "init", "-q", str(self.brain)], check=True)
@@ -239,31 +275,6 @@ class CloseTest(unittest.TestCase):
         self.assertEqual((o["usage"], o["tokens"], o["cost"], o["minutes"]), ("unknown", None, None, None))
         self.assertEqual((o["passed"], o["first_pass"], o["rework"]), (True, False, 1))
         self.assertFalse((self.proj / ".brain" / "log" / ledger.OPEN_MARKER).exists())
-
-    def test_request_words_are_salted_hashes_kept_with_the_rule_tier(self):
-        """S9: sizing data from close: salted word hashes and the rule tier, never the words."""
-        request = "Fix the colour of the login button"
-        with mock.patch.dict(os.environ, {"BRAIN_TRANSCRIPT": str(MAIN)}):
-            code, out = self.close_cmd("--class", "build", "--tier", "1", "--request", request)
-            self.assertEqual(code, 0, out)
-            _, recs = self.inbox()
-            (o,) = [r for r in recs if r["kind"] == "outcome"]
-            self.assertIsInstance(o["rule_tier"], int)
-            self.assertTrue(o["words"] and all(len(w) == 12 and int(w, 16) >= 0 for w in o["words"]))
-            path, _ = self.inbox()
-            blob = path.read_text()
-            for word in ("colour", "login", "button", request):
-                self.assertNotIn(word, blob)
-            salt = (self.proj / ".brain" / "log" / "salt").read_text().strip()
-            self.assertRegex(salt, r"^[0-9a-f]{32}$")
-            self.assertFalse(list(self.brain.rglob("salt")), "the salt stays in the project")
-            self.assertEqual(o["words"], learn.hashed_words(request, salt))
-            self.assertNotEqual(o["words"], learn.hashed_words(request, "0" * 32))
-            # A later capture without --request (the Stop hook) keeps the sizing fields.
-            ledger.capture(self.brain, "sess-1", MAIN, SUBS, self.proj)
-            _, recs = self.inbox()
-            self.assertEqual(next(r for r in recs if r["kind"] == "outcome")["words"], o["words"])
-
 
 
 class UnclosedSessionTest(unittest.TestCase):

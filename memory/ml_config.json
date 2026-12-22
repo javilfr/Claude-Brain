@@ -106,17 +106,6 @@
     "min_overlap": 2,
     "max_rounds": 3
   },
-  "sizing": {
-    "_help": "Learned sizing in shadow (round2/08 section 6): multinomial Naive Bayes over salted word hashes, Laplace alpha, likelihood damped by 1/sqrt(words), rule tier as prior (rule_prior, the rest shared). A hint needs min_strong strong labels, posterior >= min_conf and a one-step difference; weak labels count weak_weight. act stays false until shadow evidence earns it; even then it only lowers a tier (I-11).",
-    "act": false,
-    "alpha": 0.5,
-    "rule_prior": 0.7,
-    "min_strong": 30,
-    "min_conf": 0.85,
-    "weak_weight": 0.3,
-    "max_vocab": 2000,
-    "tiers": [0, 1, 2, 3]
-  },
   "offline": {
     "_help": "Offline policy check by self-normalised inverse propensity scoring (round2/03 section 2.6): weights clipped at clip; trusted only with effective sample size >= min_ess and >= min_per_arm logged runs per arm.",
     "clip": 10.0,

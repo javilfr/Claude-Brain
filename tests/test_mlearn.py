@@ -1,7 +1,7 @@
 """Tests for engine/mlearn.py: determinism and bounded state of fold, the
 invariants I-07, I-08, I-10, I-11, I-13 and I-16, and seeded statistical
 checks of every learner (bandit, calibration, drift, credit, flakiness,
-forgetting, review stopping, sizing, offline IPS)."""
+forgetting, review stopping, offline IPS)."""
 import argparse
 import io
 import json
@@ -524,40 +524,6 @@ class SmallLearners(unittest.TestCase):
         self.assertGreater(m.retention(dict(item, importance=3), "2026-02-15", c_), r45)
         self.assertEqual(m.retention(dict(item, last_used="garbage", created=None), "2026-02-15", c_), 1.0)
 
-    def sizing_rows(self, n, label, rule, words, kind="correction"):
-        return [{"kind": kind, "id": f"z{label}{rule}{i}{kind}", "at": "2026-01-01", "words": words,
-                 "rule_tier": rule, "tier": label} for i in range(n)]
-
-    def test_sizing_shadow_below_min_strong(self):
-        c_ = cfg()
-        st = m.fold(m.empty_state(), self.sizing_rows(10, 1, 2, ["h1", "h2"]), c_)
-        got = m.sizing_hint(st, c_, ["h1", "h2"], 2)
-        self.assertEqual((got["tier"], got["acted"]), (2, False))
-        self.assertIn("10 of 30", got["reason"])
-        self.assertEqual(st["sizing"]["shadow"]["n"], 10)
-
-    def test_I11_tier0_never_raised(self):
-        c_ = cfg(sizing__act=True)
-        st = m.fold(m.empty_state(), self.sizing_rows(80, 1, 0, ["hq", "hz"]) + self.sizing_rows(80, 2, 0, ["hq"])
-                    + self.sizing_rows(40, 0, 0, ["hx"]) + self.sizing_rows(40, 3, 3, ["hy"]), c_)
-        self.assertGreater(m._nb_posterior(st, c_, ["hq", "hz"], 0)[1], c_["sizing"]["min_conf"],
-                           "the learner is confident the answer is tier 1, so only the guard keeps it at 0")
-        for words in (["hq", "hz"], ["hq"], ["hq"] * 30):
-            got = m.sizing_hint(st, c_, words, 0)
-            self.assertEqual(got["tier"], 0)
-            self.assertFalse(got["acted"])
-
-    def test_sizing_acts_only_to_lower(self):
-        c_ = cfg(sizing__act=True)
-        st = m.fold(m.empty_state(), self.sizing_rows(60, 1, 2, ["ha", "hb"]) + self.sizing_rows(60, 2, 1, ["hc", "hd"])
-                    + self.sizing_rows(20, 0, 0, ["hx"]) + self.sizing_rows(20, 3, 3, ["hy"]), c_)
-        down = m.sizing_hint(st, c_, ["ha", "hb"], 2)
-        self.assertEqual((down["tier"], down["acted"]), (1, True))
-        up = m.sizing_hint(st, c_, ["hc", "hd"], 1)
-        self.assertEqual((up["tier"], up["acted"]), (2, False), "a raise is only ever a hint")
-        off = m.sizing_hint(st, cfg(), ["ha", "hb"], 2)
-        self.assertFalse(off["acted"], "shadow unless sizing.act")
-
     def test_outcomes_without_tokens_fold(self):
         """S6: a close without a transcript records usage as unknown."""
         c_ = cfg()
@@ -569,18 +535,6 @@ class SmallLearners(unittest.TestCase):
         self.assertEqual(st["n"], 3)
         self.assertEqual(st["bandit"]["raw_g"]["opus/medium"][1], 2.0)
         self.assertTrue(m.report(st, c_))
-
-    def test_outcome_words_feed_the_sizing_learner_in_shadow(self):
-        """S9: close's salted words and rule tier reach the sizing learner as weak labels."""
-        c_ = cfg()
-        rec = Rec("w")
-        rows = [rec.outcome(words=["aa11", "bb22"], rule_tier=2, tier=1) for _ in range(5)]
-        st = m.fold(m.empty_state(), rows, c_)
-        self.assertEqual(set(st["sizing"]["counts"]["1"]), {"aa11", "bb22"})
-        self.assertEqual(st["sizing"]["strong"], 0)
-        got = m.sizing_hint(st, c_, ["aa11", "bb22"], 2)
-        self.assertEqual((got["tier"], got["acted"]), (2, False))
-        self.assertIn("shadow", got["reason"])
 
     def test_cli_flaky(self):
         """S9: `brain ml flaky <gate>` exposes the flakiness estimate."""
@@ -603,6 +557,18 @@ class SmallLearners(unittest.TestCase):
         self.assertEqual(len(out["e2e"].splitlines()), 1)
         self.assertEqual(json.loads(out["e2e --json"])["flaky"], m.flaky(st, "e2e", c_))
 
+    def test_a_gate_with_a_name_of_its_own_is_found_under_its_hash(self):
+        from engine import learn
+        with tempfile.TemporaryDirectory() as d:
+            c.write_json(Path(d) / ".brain/project.json", {"project": {"id": "p"}})
+            key = learn.hidden("letter-check", learn.project_salt(Path(d)))
+            st = m.fold(m.empty_state(), [Rec().outcome(gate_runs=[{"gate": key, "commit": "c1", "exit": 1}, {"gate": key, "commit": "c1", "exit": 0}])], cfg())
+            buf = io.StringIO()
+            with mock.patch.object(m, "load", return_value=st), mock.patch.object(c, "resolve_project", return_value=Path(d)), redirect_stdout(buf):
+                m._cmd_flaky(argparse.Namespace(gate="letter-check", json=False))
+        self.assertIn("letter-check", buf.getvalue())
+        self.assertNotIn("no recorded runs", buf.getvalue())
+
 
 # ---------------------------------------------------------------- report and cli
 class ReportAndCli(unittest.TestCase):
@@ -612,8 +578,7 @@ class ReportAndCli(unittest.TestCase):
         rec = Rec("x")
         st = m.fold(st, [rec.outcome(est_tokens=80_000, gate="unit", commit="a") for _ in range(6)] +
                     [{"kind": "used", "id": "uu", "session": "s1", "at": "2026-02-01", "item": "rule-a", "followed": True},
-                     {"kind": "review", "id": "rv", "at": "2026-02-01", "found_a": 3, "found_b": 3, "both": 1}] +
-                    TestHelpers.sizing(), c_)
+                     {"kind": "review", "id": "rv", "at": "2026-02-01", "found_a": 3, "found_b": 3, "both": 1}], c_)
         return st, c_
 
     def test_report_short_and_every_claim_has_n(self):
@@ -641,13 +606,6 @@ class ReportAndCli(unittest.TestCase):
                     self.assertEqual(args.func(args), 0)
                 out = buf.getvalue().strip().splitlines()
                 self.assertTrue(1 <= len(out) <= most, (argv, out))
-
-
-class TestHelpers:
-    @staticmethod
-    def sizing():
-        return [{"kind": "correction", "id": f"zz{i}", "at": "2026-02-02", "words": ["w1"], "rule_tier": 1, "tier": 1}
-                for i in range(3)]
 
 
 if __name__ == "__main__":

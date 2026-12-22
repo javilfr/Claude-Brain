@@ -1,3 +1,4 @@
-# One project id per line (the `project.id` of each project that has used this brain).
-# `brain lint`, `brain guard diff` and the learning pipeline refuse brain files that name one.
-# Add an id when a project is created or adopted. Lines starting with # are ignored.
+# Leave this list empty: it is public, so a project named here would be named to everybody.
+# What `brain learn` and `brain rule` keep out are the names of the projects attached beside the brain:
+# folder, id and title, read when the command runs (engine/rules.py, project_names).
+# `brain lint` and `brain guard diff` still refuse brain files that name an id written here, one per line.

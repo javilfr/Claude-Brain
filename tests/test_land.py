@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 import threading
+import time
 import types
 import unittest
 from contextlib import redirect_stdout
@@ -197,6 +198,19 @@ class RecordsTest(BrainRemote):
         self.assertIn("may hold a key", said)
         self.assertNotIn("ghp_", said + git(self.remote, "log", "--all", "-p"))
 
+    def test_a_record_that_came_past_the_commands_is_checked_before_it_lands(self):
+        a = self.clone("a")
+        self.inbox(a, "me", note("When Marla Quigg calls, stop the build first"), note(LESSONS[0]),
+                   outcome("me", "career.offer", family="career", gate_runs=[{"gate": "zorbtech-letter", "exit": 0}], evidence=["gate:zorbtech-letter exit 0"]))
+        said = state.push_brain_records(a)
+        self.assertIn("brain records on main (1 file)", said)
+        self.assertIn("1 record(s) taken out", said)
+        landed = self.on_main("learning/inbox/2026-11-10-me.jsonl")
+        self.assertIn(LESSONS[0], landed)
+        self.assertIn('"task_class": "personal"', landed)
+        self.assertNotRegex(git(self.remote, "log", "--all", "-p"), "Quigg|zorbtech|career")
+        self.assertEqual(state.push_brain_records(a), "", "the second time there is nothing to do")
+
     def test_many_chats_closing_at_once_all_land(self):
         roots = [self.clone(f"c{i}") for i in range(6)]
         for i, r in enumerate(roots):
@@ -247,11 +261,33 @@ class CollectTest(BrainRemote):
                     note("Never propose a place that needs relocating", trust="observed"), note(LESSONS[1] + ", it saved $40", trust="observed"))
         code, out = self.fold(self.clone("here"))
         self.assertEqual(code, 0, out)
-        self.assertIn("2 note(s) with something personal", out)
+        self.assertIn("2 note(s) with something personal of his not taken over, still public on: claude/one", out)
         log = git(self.remote, "log", "-p", "main")
         self.assertNotIn("job search", log)
         self.assertNotIn("relocating", log)
         self.assertIn("it saved $40", log)  # what work cost is not about him
+
+    def test_work_on_his_own_life_comes_in_without_its_kind(self):
+        self.pushed("one", dict(ledger("one", 5), task_class="career.offer", classes=["career.offer", "career.search"], family="career"),
+                    outcome("one", "finance.personal", family="finance"), {"kind": "hire", "at": "2026-11-10T12:00:00Z", "task_class": "career.interview", "family": "career"},
+                    {"kind": "correction", "at": "2026-11-10T12:00:00Z", "correction": "quality", "item": "pb-one", "text": "Always ask Marla Quigg first",
+                     "evidence": ["owner:turn@2026-11-10T10:00:00Z#0123456789ab"]})
+        code, out = self.fold(self.clone("here"))
+        self.assertEqual(code, 0, out)
+        self.assertNotRegex(git(self.remote, "log", "-p", "main"), "career|finance|Quigg")
+        self.assertIn('"task_class": "personal"', self.on_main("stats/ledger/2026-11.jsonl"))
+        self.assertEqual(self.main_items()[0]["status"], "active")
+
+    def test_a_fold_that_takes_too_long_is_left_for_the_next_close(self):
+        self.pushed("one", note(LESSONS[0]))
+        here = self.clone("here")
+        with mock.patch.object(learn, "FOLD_LIMIT", 0.3), mock.patch.object(learn, "stranded", lambda *_: time.sleep(20)):
+            began = time.monotonic()
+            said = learn.fold_when_due(here)
+        self.assertLess(time.monotonic() - began, 10)
+        self.assertIn("left for the next close", said)
+        self.assertEqual(git(here, "worktree", "list").count("\n"), 0, "its working copy is gone")
+        self.assertIn("1 lesson(s) and fact(s) added", learn.fold_when_due(here))
 
     def test_dry_run_writes_nothing(self):
         self.pushed("one", note(LESSONS[0]))
@@ -332,7 +368,7 @@ class CollectTest(BrainRemote):
                 pushes.append(1)
                 land.files(b, {"learning/inbox/2026-11-10-late.jsonl": c.dump_jsonl([learn.with_id(note(LESSONS[1], "late"))])}, "late")
             return real(root, *args, **kw)
-        with mock.patch.object(br, "run", run), mock.patch.object(learn, "build_consolidation", lambda r: built.append(1) or real_build(r)):
+        with mock.patch.object(br, "run", run), mock.patch.object(learn, "build_consolidation", lambda *a: built.append(1) or real_build(*a)):
             self.assertEqual(self.fold(a)[0], 0)
         self.assertEqual(len(built), 1)
         self.assertIn(LESSONS[1], self.on_main("learning/inbox/2026-11-10-late.jsonl"), "left for the next fold")

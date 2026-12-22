@@ -88,7 +88,7 @@ class RecallTest(unittest.TestCase):
         self.assertGreater(len(words), 1000)
         self.assertEqual(bad, [])
 
-    def test_scope_filtering_and_injection_log(self):
+    def test_scope_filtering_leaves_no_trace(self):
         self.write("memory/items.jsonl", [
             item("rule-g", "Translation glossary first."),
             item("rule-lang", "Translation needs a back-translation check.", scope="family:language"),
@@ -104,10 +104,7 @@ class RecallTest(unittest.TestCase):
                    [item("rule-local", "Translation files are in locales/.", scope="project")])
         self.assertIn("rule-local", self.ids("Secret translation question", project=proj, floor=0))
         self.assertNotIn("rule-local", self.ids("translation"))
-        (row,) = c.read_jsonl(proj / ".brain" / "log" / "recall.jsonl")
-        self.assertIn("rule-local", row["ids"])
-        self.assertEqual(len(row["query_sha"]), 16)
-        self.assertNotIn("Secret", json.dumps(row))
+        self.assertFalse((proj / ".brain" / "log").exists(), "nothing is recorded that nobody reads")
 
     def test_old_candidates_count_and_withdrawn_rows_do_not(self):
         self.write("memory/items.jsonl", [

@@ -15,7 +15,7 @@ He states how he wants things from now on ("always", "never", "from now on"): in
 
 ## Close (every session that changed files)
 
-`BRAIN close --push --outcome ok|partial|failed --class <task class> --request "<his request>"`. It says where the records are: on main, or what is still missing. There is nothing to commit, merge or ask him for.
+`BRAIN close --push --outcome ok|partial|failed --class <task class>`. It says where the records are: on main, or what is still missing. There is nothing to commit, merge or ask him for.
 
 ## Fold it in (weekly, or when he asks what was learned)
 

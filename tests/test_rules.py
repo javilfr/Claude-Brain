@@ -1,6 +1,7 @@
 """His standing rules: recorded with his own words, in force in the next chat,
 short, and free of anything personal."""
 import json
+import tempfile
 import unittest
 from contextlib import redirect_stdout
 from io import StringIO
@@ -101,6 +102,114 @@ class AddTest(RuleCase):
         self.assertIn("NOT recorded", out)
         self.assertIn("main is protected", out)
         self.assertEqual(git(self.a, "status", "--porcelain"), "")
+
+
+    def test_a_refusal_names_the_word_and_no_way_around_it(self):
+        text = "Answer mail from Marla Quigg at Zorbtech the same day"
+        code, out = self.add(text)
+        self.assertEqual(code, 1)
+        for word in ("“Marla”", "“Quigg”", "“Zorbtech”"):
+            self.assertIn(word, out)
+        self.assertNotRegex(out, r"(?i)lower.?case|written|spell|instead")
+        said = "answer mail from Marla Quigg at Zorbtech the same day please"
+        with mock.patch.object(learn, "owner_turns", lambda _t: [("2026-11-10T10:00:00Z", said)]):
+            code, out = self.add(text.lower(), quote=said)
+        self.assertEqual(code, 1, "a name he typed stays a name in lower case")
+        self.assertIn("“zorbtech”", out)
+        self.assertEqual(self.page(), "")
+
+
+class DropTest(RuleCase):
+    def drop(self, iid, quote="never ask me to merge"):
+        code, lines = rules.drop(self.a, iid, quote)
+        return code, "\n".join(lines)
+
+    def test_he_takes_a_rule_back_and_what_it_replaced_stays_gone(self):
+        self.add("Show two pictures before choosing one.")
+        self.add("Never show two pictures before choosing one.")
+        (live,) = rules.active(self.stored())
+        code, out = self.drop(live["id"])
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"dropped {live['id']}", out)
+        self.assertIn("on main", out)
+        self.assertEqual(self.page(), rules.page([]))
+        self.assertEqual(len(self.stored()), 2, "the history stays")
+        self.assertNotIn("never ask me", git(self.remote, "log", "-p", "main"))
+        fresh = self.clone("fresh", "main")
+        self.assertTrue(learn.verify(fresh, git(fresh, "rev-list", "--max-parents=0", "HEAD"), strict=True)[0])
+        self.assertIn("no longer in force already", self.drop(live["id"])[1])
+        code, out = self.add("Never show two pictures before choosing one.")   # he wants it again
+        self.assertEqual(code, 0, out)
+        self.assertIn("- Never show two", self.page())
+
+    def test_without_his_words_or_a_rule_nothing_changes(self):
+        self.add("Show two pictures before choosing one.")
+        (live,) = rules.active(self.stored())
+        code, out = self.drop(live["id"], quote="forget the rule about pictures")
+        self.assertEqual(code, 1)
+        self.assertIn("not in any turn the owner typed", out)
+        code, out = self.drop("own-nothing")
+        self.assertEqual(code, 1)
+        self.assertIn("rule list", out)
+        self.assertIn("- Show two", self.page())
+
+    def test_the_command_takes_the_id_from_the_list(self):
+        import argparse
+        p = argparse.ArgumentParser()
+        rules.register(p.add_subparsers())
+        args = p.parse_args(["rule", "drop", "own-x-1", "--quote", "forget that one please"])
+        self.assertEqual((args.func, args.id), (rules.cmd_drop, "own-x-1"))
+
+
+class GateTest(unittest.TestCase):
+    """What may not become public, whichever command it comes from."""
+
+    def test_refused(self):
+        key = "gh" + "p_" + "a1B2" * 9
+        for text, kind in (
+                ("When his doctor changes the medication, update the plan first", "health"), ("Skip builds during his knee surgery", "health"),
+                ("Always say his salary is private", "money"), ("Put the $450k house first in the list", "money"), ("Say he makes 90k a year", "money"),
+                ("When Marla Quigg reviews a contract, send the short version first", "a name"), ("answer elena before anybody else", "a name"),
+                ("Never plan work while his wife is home", "a person"), ("Llama a su madre antes de publicar", "a person"),
+                ("Prepare the interview at Target before other work", "an employer"), ("Remember that he works for a bank", "an employer"),
+                ("Always book flights to Zorbville early", "a name"), ("When he lives in another city, use local time", "an address"),
+                ("Send letters to 12 elm street only", "an address"), ("When calling him, dial 305-555-0142 first", "a phone number"),
+                ("Write to +34 612 555 678 when it is done", "a phone number"), ("Mail someone@example.com first", "an e-mail address"),
+                ("Keep the visa papers first in the list", "his life"), ("Remember that he is 34 and likes tables", "his life"),
+                ("When signing in, use the password Wolf2024xy and say so", "a key or password"), ("Always type password: Wolf2024xy first", "a key or password"),
+                (f"Use {key} for the upload", "a key or password")):
+            with self.subTest(text):
+                found = rules.unfit(text)
+                self.assertIn(kind, [k for k, _w in found])
+                self.assertNotIn("Wolf2024xy", rules.refusal(found))
+                self.assertNotIn(key, rules.refusal(found))
+
+    def test_ordinary_lessons_of_the_work_pass(self):
+        for text in ("Keep one trial under $40 and say what it cost", "Stop a trial after 45 minutes or 200k tokens", "Budget 1,500 dollars of tokens for the regression run",
+                     "Deploy previews on Vercel and check them with Playwright in Safari on an iPhone", "Run `brain doctor` before a release",
+                     "Diagnose the failure before changing code", "Relocate the cache folder when the disk is full", "When state lives in two places, keep one",
+                     "Treat errors as first-class citizens of the API", "Test the hourly cron job at the turn of the hour", "Keep child nodes with their parent and their children",
+                     "Accept Visa and Mastercard test cards in the checkout", "Validate the birthday and zip code fields", "Never let IntersectionObserver callbacks build the page",
+                     "Throttle the scroll handler", "Say that Opus costs $4 per million input tokens", "When a test is diagnosed as flaky, rerun it once",
+                     "Pin the action to commit " + "a1b2c3d4e5" * 4, "Move 3 cards in place, the same way", "Set the timeout to 2147483647 only in tests",
+                     "Muestra siempre dos imágenes antes de elegir una para él", "When a Monday release fails, roll back first"):
+            with self.subTest(text):
+                self.assertEqual(rules.unfit(text), [])
+
+    def test_what_the_brain_holds_already_passes(self):
+        root = Path(rules.__file__).resolve().parents[1]
+        held = [r for f in ("memory/items.jsonl", "memory/facts.jsonl", "owner/standing.jsonl", "owner/preferences.jsonl") for r in c.read_jsonl(root / f)]
+        self.assertGreater(len(held), 100)
+        self.assertEqual({r["id"]: f for r in held if (f := rules.unfit(r["text"]))}, {})
+
+    def test_every_attached_project_is_known_by_name_however_it_is_spelled(self):
+        with tempfile.TemporaryDirectory() as td:
+            for folder, pid in (("orchard-app", "orchard"), ("two", "Lantern Notes"), ("app", "")):
+                c.write_json(Path(td) / folder / ".brain/project.json", {"project": {"id": pid}})
+            names = rules.project_names(Path(td) / "Claude-Brain")
+        for text in ("When orchard is released, wait for the evening", "Keep lantern-notes small", "Always test LanternNotes twice"):
+            self.assertIn("the name of a project", [k for k, _ in rules.unfit(text, names)], text)
+        self.assertEqual(rules.unfit("Test the app twice before a release", names), [], "a folder called app names nothing")
 
 
 class PageTest(RuleCase):
