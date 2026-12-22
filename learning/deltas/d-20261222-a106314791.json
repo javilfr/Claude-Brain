@@ -1,0 +1,78 @@
+{
+  "at": "2026-12-22T11:36:55Z",
+  "id": "d-20261222-a106314791",
+  "ops": [
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "rule-fork-questions",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "rule-offer-handover",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "pref-restrained-taste",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "lsn-open-coordinator-chat-third-builder-chat-436f18",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "lsn-always-name-short-gates-merge-round-must-f5fe26",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "lsn-never-resolve-conflict-fix-failing-check-0e184c",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "lsn-past-about-200-000-tokens-context-finish-b5b2fe",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "lsn-when-lead-merges-moves-helper-output-fil-59fcd1",
+      "op": "SET_STATUS",
+      "status": "retired"
+    },
+    {
+      "evidence": [
+        "audit of 22 December 2026: the brain works differently now, or the fault is repaired"
+      ],
+      "id": "fact-haiku-55-priced-five-times-higher-prompt-005b7b",
+      "op": "SET_STATUS",
+      "status": "retired"
+    }
+  ]
+}

@@ -382,3 +382,15 @@ One section per applied delta, written by `brain learn apply`.
 - lsn-when-project-whole-test-suite-outgrows-b-4324a8: active -> retired
 - lsn-brain-close-counted-helpers-cost-session-986226: active -> retired
 - fact-cloud-threads-claude-code-project-load-e-236cca: active -> retired
+
+## 2026-12-22 d-20261222-a106314791
+
+- rule-fork-questions: active -> retired
+- rule-offer-handover: active -> retired
+- pref-restrained-taste: active -> retired
+- lsn-open-coordinator-chat-third-builder-chat-436f18: active -> retired
+- lsn-always-name-short-gates-merge-round-must-f5fe26: active -> retired
+- lsn-never-resolve-conflict-fix-failing-check-0e184c: active -> retired
+- lsn-past-about-200-000-tokens-context-finish-b5b2fe: active -> retired
+- lsn-when-lead-merges-moves-helper-output-fil-59fcd1: active -> retired
+- fact-haiku-55-priced-five-times-higher-prompt-005b7b: active -> retired
