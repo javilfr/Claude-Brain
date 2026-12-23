@@ -869,6 +869,23 @@ function inPage() {
     return 0;
   };
 
+  // What begins nearer to the edge of a phone than the page's other lines: all three readers of one site named the same row, 5 px from the edge
+  // where everything else begins at 16. A drawing's own words, a strip that slides sideways and what begins at the very edge are left alone.
+  const outOfLine = (L) => {
+    const slides = (e) => {
+      for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (/auto|scroll/.test(cs(a).overflowX) && a.scrollWidth > a.clientWidth + 2) return true;
+      return false;
+    };
+    const first = (l) => !L.some((o) => o !== l && o.l < l.l - 1 && Math.min(o.b, l.b) - Math.max(o.t, l.t) > 0.5 * (l.b - l.t));
+    const rows = L.filter((l) => !l.of.quiet && !l.of.e.ownerSVGElement && first(l));
+    const at = (x) => rows.filter((l) => Math.abs(l.l - x) <= 1.5);
+    const most = rows.map((l) => at(l.l)).sort((a, b) => b.length - a.length)[0] || [];
+    const from = most.length ? most[0].l : 0;
+    if (most.length < 4 || from < 10 || from > 40) return null;
+    const out = rows.find((l) => l.l > 1.5 && l.l < 0.5 * from && !slides(l.of.e));
+    return out && [out, Math.round(out.l), Math.round(from)];
+  };
+
   // The faults of what is on the screen now, and the boxes whose contrast is measured on the pictures.
   P.scan = (last, phone) => {
     const v = view();
@@ -898,6 +915,8 @@ function inPage() {
         }
         if (!t.skew) for (const l of t.lines) L.push({ ...l, of: t });
       }
+      const row = phone && outOfLine(L);
+      if (row) say('line', row[0].of.e, `${quote(row[0].of.text)} begins ${row[1]} px from the edge, the other lines at ${row[2]}`, row[0]);
       for (let i = 0; i < Math.min(L.length, 700); i += 1)
         for (let j = i + 1; j < Math.min(L.length, 700); j += 1) {
           const a = L[i];
@@ -986,12 +1005,57 @@ function inPage() {
     };
   };
 
+  // A ground that only runs from one colour to another. Of fourteen finished apps one had it, and there all three readers named it first.
+  // Two colours that meet at an edge (sky and sea) are none, nor are two close tones, nor what covers less than most of the screen.
+  const groundRuns = () => {
+    const whole = innerWidth * innerHeight;
+    for (const e of [document.documentElement, document.body, ...document.body.querySelectorAll('*')]) {
+      const s = cs(e);
+      if (!s.backgroundImage.includes('linear-gradient(')) continue;
+      const r = e.getBoundingClientRect();
+      const page = e === document.documentElement || e === document.body;
+      const seen = Math.max(0, Math.min(innerWidth, r.right) - Math.max(0, r.left)) * Math.max(0, Math.min(innerHeight, r.bottom) - Math.max(0, r.top));
+      if (!page && (!shown(e) || seen < 0.6 * whole)) continue;
+      const text = /(?:^|, )linear-gradient\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)/.exec(s.backgroundImage);
+      if (!text) continue;
+      const long = Math.max(1, /^(?:90|270)deg|^to (?:left|right)/.test(text[1]) ? r.width : r.height);
+      const at = (w) => {
+        const q = /^calc\((-?[\d.]+)% ([+-]) ([\d.]+)px\)$/.exec(w);
+        if (q) return Number(q[1]) / 100 + ((q[2] === '-' ? -1 : 1) * Number(q[3])) / long;
+        return w ? parseFloat(w) / (w.endsWith('px') ? long : 100) : NaN;
+      };
+      const stops = [...text[1].matchAll(/((?:rgba?|color|oklch|oklab|lab|lch|hsla?|hwb)\([^()]*\))((?: (?:calc\([^()]*\)|-?[\d.]+(?:%|px)))*)/g)].flatMap((m) =>
+        (m[2].match(/calc\([^()]*\)|-?[\d.]+(?:%|px)/g) || ['']).map((w) => ({ c: rgba(m[1]), at: at(w) })),
+      );
+      if (stops.length < 2 || stops.some((x) => x.c[3] < 0.9)) continue;
+      if (Number.isNaN(stops[0].at)) stops[0].at = 0;
+      if (Number.isNaN(stops.at(-1).at)) stops.at(-1).at = 1;
+      for (let i = 1; i < stops.length; i += 1)
+        if (Number.isNaN(stops[i].at)) {
+          const next = stops.findIndex((x, k) => k > i && !Number.isNaN(x.at));
+          stops[i].at = stops[i - 1].at + (stops[next].at - stops[i - 1].at) / (next - i + 1);
+        }
+      const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+      let best = null;
+      for (let i = 0; i < stops.length - 1; i += 1)
+        for (let j = i + 1; j < stops.length && stops[j].at - stops[j - 1].at >= 0.15; j += 1) {
+          const run = { over: Math.min(1, stops[j].at) - Math.max(0, stops[i].at), far: far(stops[i].c, stops[j].c), from: stops[i].c, to: stops[j].c };
+          if (run.over >= 0.5 && run.far >= 40 && (!best || run.far > best.far)) best = run;
+        }
+      const hex = (c) => `#${c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
+      if (best) return `the ground runs from ${hex(best.from)} to ${hex(best.to)} (${label(e)}): strangers take that for a backdrop. One calm tone, or a sky that is drawn, with its clouds, its haze and its horizon`;
+    }
+    return null;
+  };
+
   // The page as a whole, in each state that is photographed: sideways scroll, fonts, and the habits of generated pages (counted, never a fault).
   P.page = () => {
     const faults = [];
     const notes = [];
     if ([...document.querySelectorAll('body *')].some((e) => (e.shadowRoot || e.tagName === 'IFRAME') && shown(e) && e.getBoundingClientRect().height > 8))
       notes.push('what is inside a frame or a web component is in the pictures, but was not checked for faults');
+    const run = groundRuns();
+    if (run) notes.push(run);
     const by = P.sideways();
     const real = document.documentElement.clientWidth;
     if (real > P.width + 1)
