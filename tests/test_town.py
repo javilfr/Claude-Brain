@@ -198,6 +198,44 @@ class Town(unittest.TestCase):
         self.assertEqual(self.draw("again", hand="print").returncode, 0)
         self.assertEqual(self.file("again", "town.png"), pics["print"])
 
+    def test_the_horizon_of_the_sea_is_one_level_line(self):
+        for hand in ("ink", "print"):
+            run = self.draw("level-" + hand, look=180, hand=hand)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            with open(os.path.join(self.dir, "level-" + hand, "town.json")) as f:
+                row = json.load(f)["horizon"]
+            w, _, n, rows = picture(os.path.join(self.dir, "level-" + hand, "town.png"))
+            edges = set()
+            for x in range(w):
+                step = lambda y: sum(abs(rows[y][x * n + k] - rows[y - 1][x * n + k]) for k in range(3))
+                edges.add(max(range(row - 14, row + 15), key=step))
+            self.assertLessEqual(max(edges) - min(edges), 1, f"{hand}: sky and sea meet in the rows {sorted(edges)}")
+            self.assertLessEqual(abs(min(edges) - row), 1, "town.json says where")
+
+    def test_boats_lie_apart(self):
+        run = self.draw("boats", look=180, boats=30, wide=300)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        with open(os.path.join(self.dir, "boats", "town.json")) as f:
+            facts = json.load(f)
+        boats = facts["boats"]
+        self.assertGreater(len(boats), 5)
+        self.assertTrue(any("boats" in g for g in facts["guessed"]))
+
+        def gap(a, b):
+            best = -1e9
+            for r in (a, b):
+                for p, q in zip(r, r[1:] + r[:1]):
+                    d = math.hypot(q[0] - p[0], q[1] - p[1])
+                    if d < 1e-6:
+                        continue
+                    nx, ny = (q[1] - p[1]) / d, (p[0] - q[0]) / d
+                    u, v = ([c[0] * nx + c[1] * ny for c in s] for s in (a, b))
+                    best = max(best, min(u) - max(v), min(v) - max(u))
+            return best
+        for i, a in enumerate(boats):
+            for b in boats[i + 1:]:
+                self.assertGreater(gap(a, b), 1, (a, b))
+
     def test_a_wrong_call_ends_with_two_and_a_sentence(self):
         here, out = f"{LAT},{LON}", os.path.join(self.dir, "wrong")
         for args, word in [((), "place"), ((here,), "folder"), ((here, out, "{"), "json"), ((here, out, '{"hand":"oil"}'), "hand"), ((here, out, '{"wide":20}'), "wide"),

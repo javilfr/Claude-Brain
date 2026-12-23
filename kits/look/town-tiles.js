@@ -126,4 +126,17 @@ function stitch(lines, gap) {
   return out;
 }
 
-module.exports = { read, tile, stitch };
+// The land beyond a town, for its roofs, woods, waters and roads as seen from afar: tile by tile, without joining what runs on in the next one
+function distant(tiles, get, area2) {
+  const out = []; for (const [z, x, y] of tiles) {
+    const b = get(z, x, y); if (!b || !b.length) continue; const l = tile(b), S = 4096 * 2 ** (14 - z), k = S / 4096, geo = (g) => g.map((p) => { const X = x * S + p[0] * k, Y = y * S + p[1] * k; return { lat: latOf(Y), lon: lonOf(X) }; }), own = (g) => { let a = 0, c = 0; for (const p of g) { a += p[0] / g.length; c += p[1] / g.length; } return a >= 0 && a < 4096 && c >= 0 && c < 4096; };
+    for (const f of l.building || []) if (f.kind === 3) for (const g of f.g) if (area2(g) > 0 && own(g)) out.push({ kind: 'house', tags: { h: f.t.render_height && f.t.render_height !== 5 ? f.t.render_height : 0 }, g: [geo(g)] });
+    for (const f of l.water || []) if (f.kind === 3 && f.t.class !== 'ocean') out.push({ kind: 'area', tags: { natural: 'water' }, g: f.g.map(geo) });
+    for (const f of l.landcover || []) { const c = COVER[f.t.subclass] || COVER[f.t.class]; if (c && f.kind === 3) out.push({ kind: 'area', tags: c, g: f.g.map(geo) }); }
+    for (const f of l.landuse || []) if (f.kind === 3) { const c = USE[f.t.class] || (/residential|commercial|industrial|retail|suburb|quarter|neighbourhood/.test(f.t.class || '') ? { town: 1 } : null); if (c) out.push({ kind: 'area', tags: c, g: f.g.map(geo) }); }
+    for (const f of l.transportation || []) { const c = String(f.t.class || ''); if (f.kind === 2 && /^(motorway|trunk|primary|secondary|tertiary|minor)$/.test(c) && f.t.brunnel !== 'tunnel') out.push({ kind: 'way', tags: { highway: ROAD[c] || c }, g: f.g.map(geo) }); }
+  }
+  return out;
+}
+
+module.exports = { read, tile, stitch, distant };
