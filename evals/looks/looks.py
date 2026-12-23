@@ -249,9 +249,9 @@ def cmd_build(a) -> int:
 
 # ---------------------------------------------------------------- photographs
 def cmd_photo(a) -> int:
+    root, named = folder_of(a.run), a.which.split(",") if a.which else []
     if os.getloadavg()[0] > (os.cpu_count() or 1) and not a.anyway:
         raise SystemExit(f"The machine is full (load {os.getloadavg()[0]:.1f} on {os.cpu_count()} processors): pictures taken now miss views. Wait until the builds are done, or add --anyway.")
-    root, named = folder_of(a.run), a.which.split(",") if a.which else []
     rows = rows_in(root / "builds.jsonl")
     if a.apps:
         task, apps = tasks_in(a.which)[0], named_folders(a.apps)

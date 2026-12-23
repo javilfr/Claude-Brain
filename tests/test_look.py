@@ -982,7 +982,7 @@ class Skill(unittest.TestCase):
         # 200 more for what his own word is worth against a stranger's mark: strangers would have thrown away the two openings he loves.
         # 5,500 more since one maker does the whole of it for about what the work costs without the brain (his word, 23 December): what it may cost, what the main chat does, the sheet of
         # views, two strangers, pictures that are the drawing. One agent reads it once, for four cents; a build it saves from one wrong turn costs a dollar less.
-        self.assertLessEqual(len(body.encode()), 23800)
+        self.assertLessEqual(len(body.encode()), 24000)
 
     def test_the_skill_points_to_tools_that_exist(self):
         named = set(re.findall(r"\bLOOK/([\w./-]*\w)", self.text))

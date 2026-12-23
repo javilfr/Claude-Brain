@@ -11,6 +11,7 @@
 .claude/skills/brain-status
 .claude/agents/eye.md
 .claude/agents/guest.md
+.claude/agents/maker.md
 .claude/agents/redteam.md
 .claude/agents/scout.md
 .claude/agents/writer.md
