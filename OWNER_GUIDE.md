@@ -29,6 +29,7 @@ The brain is a repository you attach to a Claude Code chat next to your project.
 | **Go deep:** a question | A researched answer with sources, kept as a memo. |
 | **From now on** … | It becomes a standing rule that every later chat has. The page with these rules is public, so say how you want the work done, not why. To end one: "forget the rule about …". |
 | **Status**, or **Where are we?** | Where things stand, what waits for you, what it cost. You get it from the records after about a minute. Did you also want the work to go on, the chat starts again by itself a moment later; you need not write anything. |
+| **All chats in ultracode** | In a long project every chat the main chat opens from then on works with many helpers at once. It uses clearly more of your week. |
 | **Hand over** | Everything saved, and one line to paste in a new chat. |
 | **Go back** | The project returns to what was online before this version, or to the day or version you name. Say it again and it goes further back. Nothing is erased. |
 | **What did you learn?** | What the brain learned lately, in plain words. |
@@ -42,6 +43,8 @@ For an app, a site or a game the chat first writes down what somebody who loves 
 Birds, flowers, shells and other living things it does not draw at all: the great artists of the last three centuries have done that, and their plates are free. A tool finds them by species in seconds and cuts them out of their paper, single leaves and flowers too, so that your own lemon tree grows out of them at its real height. Each page says who drew it and when. Where a photograph shows what no drawing can, yours comes first. Every picture is made as fine as your screen, and a tool names the ones that are not.
 
 Then comes the step that makes the largest difference. Somebody who did not make it sees only the picture and your words, and names the ten worst things. All of them are repaired. At the end the same happens once more with pictures of every page, and then somebody repairs them who did not build the app either: whoever built it leaves the hardest ones. You do not wait for that: the app is on `main` as soon as it is complete, about halfway, and once more after this last hour.
+
+In that hour somebody also uses it who has never seen it: eight wishes out of your life, with a finger, on the phone and on the computer, a talk on Tuesday, a friend who asks, two minutes on the tram. What stood in the way is repaired with the rest. An app can look finished and still get in the way; that is found before you open it. For an app that exists already: "let somebody use Plants".
 
 An app that is finished already can get just this end. Say "give Plants its last hour", or "make the whole archive look better": the main chat does it itself, up to four apps at a time, without other chats and without a new design. One app of a real archive took 36 minutes and about $7. A repair always costs something that was good, so somebody else lays before and after side by side, names what is gone, and it is put back: about 20 minutes and $5 more. In two parts of a real archive that second step brought about as much as the first.
 

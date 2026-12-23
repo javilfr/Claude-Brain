@@ -428,6 +428,48 @@ function inPage() {
     return found;
   };
 
+  // What is drawn small on this screen: icons, thumbnails, stamps. Each with the share of it that is seen: at the edge of one screen it is
+  // cut, and on the next one it may be whole. A <picture> is its img; what holds a word of the page says something by that word.
+  P.small = () => {
+    const v = view();
+    const taken = new Set();
+    const out = [];
+    let words = null;
+    const undo = sheet('*{pointer-events:auto!important}');
+    try {
+      for (const e of document.querySelectorAll('body *')) {
+        if (e.ownerSVGElement) continue;
+        const r = e.getBoundingClientRect();
+        const long = Math.max(r.width, r.height);
+        if (long < 14 || long > 72 || Math.min(r.width, r.height) < 2 || r.bottom <= 0 || r.top >= v.h || r.right <= 0 || r.left >= v.w || !shown(e)) continue;
+        const s = cs(e);
+        const back = /url\(/.test(s.backgroundImage);
+        if (!back && !/^(img|svg|canvas)$/i.test(e.tagName)) continue;
+        if (e.tagName === 'IMG' && !(e.complete && e.naturalWidth)) continue;
+        let inside = false;
+        for (let a = e.parentElement; a && !inside; a = a.parentElement) inside = taken.has(a);
+        if (inside || (back && e.childNodes.length && (words = words || texts()).some((t) => e.contains(t.e)))) continue;
+        const b = { l: Math.max(0, r.left), t: Math.max(0, r.top), r: Math.min(v.w, r.right), b: Math.min(v.h, r.bottom) };
+        for (const c of clippers(e.parentElement)) {
+          const q = c.a.getBoundingClientRect();
+          if (c.x !== 'visible') [b.l, b.r] = [Math.max(b.l, q.left), Math.min(b.r, q.right)];
+          if (c.y !== 'visible') [b.t, b.b] = [Math.max(b.t, q.top), Math.min(b.b, q.bottom)];
+        }
+        const part = (Math.max(0, b.r - b.l) * Math.max(0, b.b - b.t)) / (r.width * r.height);
+        if (part < 0.5 || covered(e, (b.l + b.r) / 2, (b.t + b.b) / 2) !== false) continue;
+        taken.add(e);
+        let source = e.innerHTML;
+        if (e.tagName === 'IMG') source = e.currentSrc || e.src;
+        else if (back) source = s.backgroundImage + s.backgroundPosition;
+        else if (e.tagName === 'CANVAS') source = `${location.href} ${[...document.querySelectorAll('canvas')].indexOf(e)}`;
+        out.push({ key: `${Math.round(r.width)} ${Math.round(r.height)} ${source}`, b, part });
+      }
+      return out;
+    } finally {
+      undo();
+    }
+  };
+
   // Is something else painted over element e at this point? null when the point cannot be asked.
   const covered = (e, x, y) => {
     const s = document.elementsFromPoint(x, y);
@@ -435,6 +477,15 @@ function inPage() {
     for (const t of s) {
       if (t === e || t.contains(e) || e.contains(t)) return false;
       if (solid(t)) return true;
+    }
+    return false;
+  };
+
+  // A bar that stays while the page moves: a word on its way under it is met by nothing.
+  const barAt = (e, x, y) => {
+    for (const t of document.elementsFromPoint(x, y)) {
+      if (t === e || t.contains(e) || e.contains(t)) return false;
+      for (let a = t; a && !a.contains(e); a = a.parentElement) if (/fixed|sticky/.test(cs(a).position)) return true;
     }
     return false;
   };
@@ -464,6 +515,46 @@ function inPage() {
     return false;
   };
 
+  // A large first letter made by ::first-letter: where it ends in its text, and its style. It has no element of its own.
+  const initial = (n, e) => {
+    const m = /^\s*\p{P}*[\p{L}\p{N}]\p{M}*\p{P}*/u.exec(n.data);
+    for (let a = e; m && a; a = a.parentElement) {
+      const f = getComputedStyle(a, '::first-letter');
+      if (f.fontSize === cs(a).fontSize && (f.initialLetter || 'normal') === 'normal') continue;
+      const w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
+      let t = w.nextNode();
+      while (t && !t.data.trim()) t = w.nextNode();
+      return t === n && [m[0].length, f];
+    }
+    return null;
+  };
+  // Do two lines touch where their boxes lie over each other? Asked where one is a single large letter: the box of a T or a Q is mostly
+  // empty, and a line may well stand in it. Both are drawn once more, letter by letter where the page has them, and share a dot or not.
+  const lone = (t) => t.part && /^(\p{P}*[\p{L}\p{N}]\p{M}*\p{P}*|\p{P})$/u.test(t.part.n.data.slice(t.part.from, t.part.to).trim());
+  const touch = (a, b, x0, y0, x1, y1) => {
+    const [w, h] = [Math.ceil(2 * (x1 - x0)), Math.ceil(2 * (y1 - y0))];
+    const p = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true });
+    const g = document.createRange();
+    const [one, two] = [a, b].map(({ of: t, base }) => {
+      p.setTransform(1, 0, 0, 1, 0, 0);
+      p.clearRect(0, 0, w, h);
+      p.setTransform(2, 0, 0, 2, -2 * x0, -2 * y0);
+      p.font = `${t.s.fontStyle} ${t.s.fontWeight} ${t.z}px ${t.s.fontFamily}`;
+      let i = t.part.from;
+      for (const c of t.part.n.data.slice(i, t.part.to)) {
+        g.setStart(t.part.n, i);
+        g.setEnd(t.part.n, (i += c.length));
+        const r = [...g.getClientRects()].pop();
+        if (!r || !c.trim() || base < r.top || base > r.bottom || r.right < x0 - t.z || r.left > x1 + t.z) continue; // on another line, or far from here
+        p.fillText(t.s.textTransform === 'uppercase' ? c.toUpperCase() : c, r.left, base);
+      }
+      return p.getImageData(0, 0, w, h).data;
+    });
+    let n = 0;
+    for (let i = 3; i < one.length; i += 4) n += one[i] > 100 && two[i] > 100;
+    return n > 3;
+  };
+
   // Every visible piece of text on this screen, with the box of its ink rather than of its line.
   const texts = () => {
     const v = view();
@@ -473,10 +564,10 @@ function inPage() {
       p.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
       return p.measureText(s.textTransform === 'uppercase' ? t.toUpperCase() : t);
     };
-    const add = (e, text, rects, s, field) => {
+    const add = (e, text, rects, s, field, part) => {
       if (/icon|symbols|awesome/i.test(s.fontFamily)) return; // the "text" of an icon font is a drawing
       if (clipped(e)) return;
-      const m = inkOf(s, text);
+      const m = inkOf(s, part ? part.n.data.slice(part.from, part.to).trim() : text);
       const full = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
       const z = parseFloat(s.fontSize);
       const skew = turned(e);
@@ -507,6 +598,7 @@ function inPage() {
                 r: r.right,
                 t: r.top + (m.fontBoundingBoxAscent - m.actualBoundingBoxAscent) * k,
                 b: r.bottom - (m.fontBoundingBoxDescent - m.actualBoundingBoxDescent) * k,
+                base: r.top + m.fontBoundingBoxAscent * k,
               };
         let side = null;
         for (const c of clip) {
@@ -531,7 +623,7 @@ function inPage() {
         if (!side && b.r > v.w + 2 && !P.sideways()) side = 'right side cut by the edge of the screen';
         else if (!side && b.l < -2) side = 'left side cut by the edge of the screen';
         if (side && !skew) cut = cut || side;
-        lines.push({ l: Math.max(0, b.l), t: Math.max(0, b.t), r: Math.min(v.w, b.r), b: Math.min(v.h, b.b) });
+        lines.push({ l: Math.max(0, b.l), t: Math.max(0, b.t), r: Math.min(v.w, b.r), b: Math.min(v.h, b.b), base: b.base });
       }
       if (!lines.length) return;
       let o = 1;
@@ -545,6 +637,8 @@ function inPage() {
         cut,
         dots,
         skew,
+        s,
+        part,
         z: z * scale,
         bold: +s.fontWeight >= 700,
         colour: c && c[3] ? [c[0], c[1], c[2], c[3] * o] : null,
@@ -560,7 +654,20 @@ function inPage() {
       const g = document.createRange();
       g.selectNodeContents(n);
       const rects = [...g.getClientRects()];
-      if (rects.some((r) => r.bottom > -9 && r.top < v.h + 9) && shown(e)) add(e, n.data.trim(), rects, cs(e)); // a list of thousands is mostly off the screen
+      if (!rects.some((r) => r.bottom > -9 && r.top < v.h + 9) || !shown(e)) continue; // a list of thousands is mostly off the screen
+      const s = cs(e);
+      const to = n.data.length;
+      const big = rects[0].height > 1.6 * parseFloat(s.fontSize) && initial(n, e);
+      if (big) {
+        // measured by itself: at its size, the ink of the whole paragraph would reach far into the lines beside it
+        const [cut, look] = big;
+        g.setEnd(n, cut);
+        add(e, n.data.slice(0, cut).trim(), [...g.getClientRects()], look, false, { n, from: 0, to: cut });
+        if (!n.data.slice(cut).trim()) continue;
+        g.setEnd(n, to);
+        g.setStart(n, cut);
+        add(e, n.data.trim(), [...g.getClientRects()], s, false, { n, from: cut, to });
+      } else add(e, n.data.trim(), rects, s, false, { n, from: 0, to });
     }
     for (const e of document.querySelectorAll('input,textarea,select')) {
       const hint = !e.value;
@@ -741,11 +848,50 @@ function inPage() {
     return out;
   };
 
+  // The box a text flows in: what stands in one sentence may stand close.
+  const flow = (e) => {
+    let a = e;
+    while (a.parentElement && !a.ownerSVGElement && cs(a).display === 'inline') a = a.parentElement;
+    return a;
+  };
+  // Where the line under a word ends, when somebody gave it a weight or a distance of its own: the browser keeps its own line clear.
+  const underline = (t, l) => {
+    if (l.base === undefined) return 0;
+    for (let a = t.e; a; a = a.parentElement) {
+      const s = cs(a);
+      if (/underline/.test(s.textDecorationLine)) {
+        const far = parseFloat(s.textUnderlineOffset);
+        const thick = parseFloat(s.textDecorationThickness);
+        return far || thick ? l.base + (far || t.z * 0.08) + (thick || t.z * 0.06) : 0;
+      }
+      if (!/inline|contents/.test(s.display)) return 0;
+    }
+    return 0;
+  };
+
+  // What begins nearer to the edge of a phone than the page's other lines: all three readers of one site named the same row, 5 px from the edge
+  // where everything else begins at 16. A drawing's own words, a strip that slides sideways and what begins at the very edge are left alone.
+  const outOfLine = (L) => {
+    const slides = (e) => {
+      for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (/auto|scroll/.test(cs(a).overflowX) && a.scrollWidth > a.clientWidth + 2) return true;
+      return false;
+    };
+    const first = (l) => !L.some((o) => o !== l && o.l < l.l - 1 && Math.min(o.b, l.b) - Math.max(o.t, l.t) > 0.5 * (l.b - l.t));
+    const rows = L.filter((l) => !l.of.quiet && !l.of.e.ownerSVGElement && first(l));
+    const at = (x) => rows.filter((l) => Math.abs(l.l - x) <= 1.5);
+    const most = rows.map((l) => at(l.l)).sort((a, b) => b.length - a.length)[0] || [];
+    const from = most.length ? most[0].l : 0;
+    if (most.length < 4 || from < 10 || from > 40) return null;
+    const out = rows.find((l) => l.l > 1.5 && l.l < 0.5 * from && !slides(l.of.e));
+    return out && [out, Math.round(out.l), Math.round(from)];
+  };
+
   // The faults of what is on the screen now, and the boxes whose contrast is measured on the pictures.
   P.scan = (last, phone) => {
     const v = view();
     const faults = [];
-    const say = (kind, e, what, b) => faults.push({ kind, who: label(e), what, x: b.l, y: b.t });
+    const say = (kind, e, what, b) => faults.push({ kind, who: label(e), what, x: b.l, y: b.t, b: b.r && b });
+    const both = (a, b) => ({ l: Math.min(a.l, b.l), t: Math.min(a.t, b.t), r: Math.max(a.r, b.r), b: Math.max(a.b, b.b) });
     if (phone) faults.push(...taps());
     for (const [e, what, b] of lost()) say('cut', e, what, b);
     const undo = sheet('*{pointer-events:auto!important}');
@@ -769,6 +915,8 @@ function inPage() {
         }
         if (!t.skew) for (const l of t.lines) L.push({ ...l, of: t });
       }
+      const row = phone && outOfLine(L);
+      if (row) say('line', row[0].of.e, `${quote(row[0].of.text)} begins ${row[1]} px from the edge, the other lines at ${row[2]}`, row[0]);
       for (let i = 0; i < Math.min(L.length, 700); i += 1)
         for (let j = i + 1; j < Math.min(L.length, 700); j += 1) {
           const a = L[i];
@@ -778,11 +926,31 @@ function inPage() {
           const x1 = Math.min(a.r, b.r);
           const y0 = Math.max(a.t, b.t);
           const y1 = Math.min(a.b, b.b);
+          const seen = () => [a, b].every((k) => covered(k.of.e, (k.l + k.r) / 2, (k.t + k.b) / 2) === false);
+          // Side by side: readers named each pair closer than a third of the letters' size, and none from 0.6 of it on. A number and its unit belong together.
+          const [one, two] = a.l < b.l ? [a, b] : [b, a];
+          const gap = two.l - one.r;
+          if (gap > 0 && gap < 0.45 * Math.min(a.of.z, b.of.z) && y1 - y0 > 0.5 * Math.min(a.b - a.t, b.b - b.t)) {
+            const unit = /\d$/.test(one.of.text) && /^[^\d\s]{1,6}$/.test(two.of.text);
+            if (!unit && one.of.text.length > 1 && two.of.text.length > 1 && flow(one.of.e) !== flow(two.of.e) && seen())
+              say('close', one.of.e, `${quote(one.of.text)} and ${quote(two.of.text)} stand ${Math.max(1, Math.round(gap))} px apart`, both(one, two));
+          }
+          if (x1 - x0 >= 3)
+            for (const [up, low] of [
+              [a, b],
+              [b, a],
+            ]) {
+              const y = underline(up.of, up);
+              if (y && low.t > up.base && low.t - y < 2.5 && seen())
+                say('close', up.of.e, `the line under ${quote(up.of.text)} touches ${quote(low.of.text)}`, both(up, low));
+            }
           if (x1 - x0 < 3 || y1 - y0 < 0.25 * Math.min(a.b - a.t, b.b - b.t)) continue;
           const x = (x0 + x1) / 2;
           const y = (y0 + y1) / 2;
           if (covered(a.of.e, x, y) !== false || covered(b.of.e, x, y) !== false) continue;
-          say('overlap', a.of.e, `${quote(a.of.text)} and ${quote(b.of.text)}`, { l: x0, t: y0 });
+          const [big, less] = a.of.z > b.of.z ? [a.of, b.of] : [b.of, a.of];
+          if (big.z > 1.6 * less.z && lone(big) && less.part && !touch(a, b, x0, y0, x1, y1)) continue;
+          say('overlap', a.of.e, `${quote(a.of.text)} and ${quote(b.of.text)}`, both(a, b));
         }
       for (const e of document.images)
         if (e.getAttribute('src') && shown(e)) {
@@ -811,6 +979,8 @@ function inPage() {
           need: t.z >= 24 || (t.z >= 18.6 && t.bold) ? 3 : 4.5,
           text: quote(t.text),
           hidden: veil || covered(t.e, x, y) !== false,
+          half: t.lines.some((l) => [l.t - 4, l.t + 1, l.b - 1, l.b + 4].some((at) => barAt(t.e, (l.l + l.r) / 2, at))),
+          own: [...(t.e.closest('label') || t.e.parentElement || t.e).querySelectorAll('input,select,progress,meter')].slice(0, 6).map((i) => i.getBoundingClientRect()).map((q) => [q.left - 1, q.right + 1, q.top - 1, q.bottom + 1]), // the box to tick beside its words is no drawing
         };
       });
       const art = [...document.querySelectorAll('canvas')].some((c) => {
@@ -835,12 +1005,57 @@ function inPage() {
     };
   };
 
+  // A ground that only runs from one colour to another. Of fourteen finished apps one had it, and there all three readers named it first.
+  // Two colours that meet at an edge (sky and sea) are none, nor are two close tones, nor what covers less than most of the screen.
+  const groundRuns = () => {
+    const whole = innerWidth * innerHeight;
+    for (const e of [document.documentElement, document.body, ...document.body.querySelectorAll('*')]) {
+      const s = cs(e);
+      if (!s.backgroundImage.includes('linear-gradient(')) continue;
+      const r = e.getBoundingClientRect();
+      const page = e === document.documentElement || e === document.body;
+      const seen = Math.max(0, Math.min(innerWidth, r.right) - Math.max(0, r.left)) * Math.max(0, Math.min(innerHeight, r.bottom) - Math.max(0, r.top));
+      if (!page && (!shown(e) || seen < 0.6 * whole)) continue;
+      const text = /(?:^|, )linear-gradient\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)/.exec(s.backgroundImage);
+      if (!text) continue;
+      const long = Math.max(1, /^(?:90|270)deg|^to (?:left|right)/.test(text[1]) ? r.width : r.height);
+      const at = (w) => {
+        const q = /^calc\((-?[\d.]+)% ([+-]) ([\d.]+)px\)$/.exec(w);
+        if (q) return Number(q[1]) / 100 + ((q[2] === '-' ? -1 : 1) * Number(q[3])) / long;
+        return w ? parseFloat(w) / (w.endsWith('px') ? long : 100) : NaN;
+      };
+      const stops = [...text[1].matchAll(/((?:rgba?|color|oklch|oklab|lab|lch|hsla?|hwb)\([^()]*\))((?: (?:calc\([^()]*\)|-?[\d.]+(?:%|px)))*)/g)].flatMap((m) =>
+        (m[2].match(/calc\([^()]*\)|-?[\d.]+(?:%|px)/g) || ['']).map((w) => ({ c: rgba(m[1]), at: at(w) })),
+      );
+      if (stops.length < 2 || stops.some((x) => x.c[3] < 0.9)) continue;
+      if (Number.isNaN(stops[0].at)) stops[0].at = 0;
+      if (Number.isNaN(stops.at(-1).at)) stops.at(-1).at = 1;
+      for (let i = 1; i < stops.length; i += 1)
+        if (Number.isNaN(stops[i].at)) {
+          const next = stops.findIndex((x, k) => k > i && !Number.isNaN(x.at));
+          stops[i].at = stops[i - 1].at + (stops[next].at - stops[i - 1].at) / (next - i + 1);
+        }
+      const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+      let best = null;
+      for (let i = 0; i < stops.length - 1; i += 1)
+        for (let j = i + 1; j < stops.length && stops[j].at - stops[j - 1].at >= 0.15; j += 1) {
+          const run = { over: Math.min(1, stops[j].at) - Math.max(0, stops[i].at), far: far(stops[i].c, stops[j].c), from: stops[i].c, to: stops[j].c };
+          if (run.over >= 0.5 && run.far >= 40 && (!best || run.far > best.far)) best = run;
+        }
+      const hex = (c) => `#${c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
+      if (best) return `the ground runs from ${hex(best.from)} to ${hex(best.to)} (${label(e)}): strangers take that for a backdrop. One calm tone, or a sky that is drawn, with its clouds, its haze and its horizon`;
+    }
+    return null;
+  };
+
   // The page as a whole, in each state that is photographed: sideways scroll, fonts, and the habits of generated pages (counted, never a fault).
   P.page = () => {
     const faults = [];
     const notes = [];
     if ([...document.querySelectorAll('body *')].some((e) => (e.shadowRoot || e.tagName === 'IFRAME') && shown(e) && e.getBoundingClientRect().height > 8))
       notes.push('what is inside a frame or a web component is in the pictures, but was not checked for faults');
+    const run = groundRuns();
+    if (run) notes.push(run);
     const by = P.sideways();
     const real = document.documentElement.clientWidth;
     if (real > P.width + 1)
@@ -1009,12 +1224,12 @@ async function measure({ shown, bare, boxes, k }) {
   };
   // Something drawn begins closer to a word than 3 px: the fault readers name most often. A line as long as the word is
   // its underline, a rule or the edge of a button, and one thin line is a pointer that ends there: neither counts.
-  const touches = (x0, x1, y0, y1) => {
+  const touches = (x0, x1, y0, y1, own) => {
     const [ground] = groundOf(x0, x1, y0, y1);
     if (!ground) return false;
     const d = Math.round(3 * z);
     const drawn = (x, y) => {
-      if (x < 0 || y < 0 || x >= A.width || y >= A.height) return false;
+      if (x < 0 || y < 0 || x >= A.width || y >= A.height || own.some((q) => x >= q[0] * z && x <= q[1] * z && y >= q[2] * z && y <= q[3] * z)) return false;
       const i = (y * A.width + x) * 4;
       return ratio([B.data[i], B.data[i + 1], B.data[i + 2]], ground) > 1.7;
     };
@@ -1072,8 +1287,10 @@ async function measure({ shown, bare, boxes, k }) {
             ]);
         }
       if (n < 20 || t.hidden) continue; // something lies over it, so its colour is not what he sees
-      if (!t.skew && crosses(x0, x1, y0, y1)) crossed.push(t.text);
-      else if (!t.skew && t.lines.some((l) => touches(...[l.l, l.r, l.t, l.b].map((v) => Math.round(v * z))))) near.push(t.text);
+      const through = !t.skew && !t.half && crosses(x0, x1, y0, y1);
+      const beside = !t.skew && !t.half && !through && t.lines.find((l) => touches(...[l.l, l.r, l.t, l.b].map((v) => Math.round(v * z)), t.own));
+      if (through) crossed.push([t.text, t.b]);
+      if (beside) near.push([t.text, beside]);
       seen.sort((a, b) => a[0] - b[0]);
       told.sort((a, b) => a[0] - b[0]); // what was painted is the truth, but thin strokes are paler than their colour: the better of the two counts
       const best = [seen[Math.floor(seen.length * 0.95)], told[Math.floor(told.length / 4)]]

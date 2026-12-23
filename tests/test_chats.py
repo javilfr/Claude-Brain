@@ -5,6 +5,7 @@ import datetime as dt
 import io
 import json
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -43,6 +44,11 @@ def sh(cwd, *cmd, ok=True):
 
 TAUGHT = next(l for l in c.read_text(contract.TEMPLATE / "CLAUDE.stub.md").splitlines() if l.startswith("What his long projects taught"))
 OLD = "This project is built with Claude Brain, contract v1. Its state, plan and decisions live in `.brain/`."  # from an earlier block
+
+
+def still(text: str) -> str:
+    """Without the minutes: on a busy machine a test takes longer than one."""
+    return re.sub(r"\b\d+ (min|h) ago", "N min ago", text)
 
 
 class Base(unittest.TestCase):
@@ -112,11 +118,14 @@ class Base(unittest.TestCase):
         t = c.now() + dt.timedelta(seconds=seconds)
         return mock.patch.dict(os.environ, {"BRAIN_NOW": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "GIT_COMMITTER_DATE": f"{int(t.timestamp())} +0000"})
 
-    def stands(self, name="menu"):
+    def looked(self):
         br.fetch(self.p)
         all_ = chats.load(self.p)
         chats.look(self.p, all_)
-        return chats.standing(chats.find(all_, name))
+        return all_
+
+    def stands(self, name="menu"):
+        return chats.standing(chats.find(self.looked(), name))
 
 
 class Opening(Base):
@@ -216,6 +225,21 @@ class Opening(Base):
             self.assertTrue((d / need).is_file(), need)
         self.assertEqual(br.registered(d, "HEAD"), {"claude/garden-menu": "menu"})
 
+    def test_he_wants_the_chats_in_ultracode_and_says_it_once(self):
+        # A new chat does not inherit the mode: ten chats of a real project had to be opened twice for it.
+        self.opened()
+        kept = json.loads((self.p / ".claude" / "settings.json").read_text())
+        self.brain("new", "gate", "--paths", "gate/", "--check", "test -f gate/index.html", text=BODY)
+        out = self.brain("open", "gate", "--ultracode")[1]
+        self.assertNotIn("uncommitted here", out)
+        there = lambda: json.loads(sh(self.origin, "git", "show", "claude/lead:.claude/settings.json"))
+        self.assertEqual(there(), {**kept, "ultracode": True}, "on the branch the new chats start from, everything else as it was")
+        self.assertIn('"prompt": "You are an auxiliary chat of Garden', out)
+        self.brain("new", "bed", "--paths", "bed/", "--check", "test -f bed/index.html", text=BODY)
+        self.brain("open", "bed", "--ultracode")
+        self.assertEqual(there(), {**kept, "ultracode": True})
+        self.assertEqual(sh(self.p, "git", "status", "--porcelain"), "")
+
     def test_the_conditions_drawn_for_all_parts_travel_with_the_briefs(self):
         # A chat that draws a new lot must know what the others got; a list left uncommitted here is in no other clone.
         drawn = '{"area": "Menu", "kind": "whole", "lot": "a map"}\n'
@@ -312,6 +336,28 @@ class Opening(Base):
         self.push(again, {"menu/list.html": "<ul>"})  # neither lost nor refused
         self.assertTrue((again / "menu/index.html").is_file())
 
+    def test_what_an_earlier_chat_pushed_is_not_shown_as_the_new_ones(self):
+        # Ten chats of a real project were opened twice within two minutes; the board then showed the pictures and
+        # the reports of the first ten as news of the second.
+        d = self.child(self.opened())
+        self.push(d, {"menu/index.html": "<nav>", ".brain/chats/menu/before.webp": "x", ".brain/chats/menu.report.md": "state: question\nWhich handle?\n"})
+        self.assertEqual(self.stands(), "question")
+        with self.later(120):
+            self.brain("open", "menu")
+            self.brain("opened", "menu=session_02menu")
+            self.assertEqual(self.stands(), "opened")
+            self.assertIn("1 commit(s) of the chat before it", "\n".join(chats.board(self.p, self.looked())))
+        with self.later(240):
+            self.push(d, {"menu/list.html": "<ul>"})
+            self.assertEqual(self.stands(), "working")  # neither the old question nor the old picture
+        with self.later(360):
+            self.push(d, {".brain/chats/menu/list.webp": "y"})
+            self.assertEqual(self.stands(), "pictures")
+            self.assertEqual(chats.find(self.looked(), "menu").pictures, [".brain/chats/menu/list.webp"])
+        with self.later(480):
+            self.push(d, {".brain/chats/menu.report.md": "state: question\nThe left handle or the right one?\n"})
+            self.assertEqual(self.stands(), "question")
+
     def test_an_auxiliary_chat_cannot_open_or_merge(self):
         d = self.child(self.opened())
         self.p = d
@@ -339,7 +385,7 @@ class Following(Base):
             self.push(d, {".brain/chats/menu.report.md": "state: done\nThe menu opens with one thumb.\n"})
         self.assertEqual(self.stands(), "done")
         _, out = self.brain()
-        self.assertIn('- menu: done · pushed 1 min ago, 3 commit(s), 1 file(s) · "The menu opens with one thumb." → `BRAIN chats merge menu`', out)
+        self.assertIn('- menu: done · pushed N min ago, 3 commit(s), 1 file(s) · "The menu opens with one thumb." → `BRAIN chats merge menu`', still(out))
         self.assertIn("chats: done menu", chats.summary(self.p))
 
     def test_a_question_is_open_until_it_is_answered(self):
@@ -746,7 +792,7 @@ class NothingLeftBehind(Base):
         self.brain("close", "menu", "--why", "not needed")
         code, out = self.brain("audit")
         self.assertEqual(code, 1)
-        self.assertIn("an earlier main chat: claude/lead, 1 min ago, 1 file(s), \"He went on writing there\"", out)
+        self.assertIn("an earlier main chat: claude/lead, N min ago, 1 file(s), \"He went on writing there\"", still(out))
 
     def test_another_main_chats_auxiliary_chats_and_what_others_released_are_not_strays(self):
         d = self.other("two", "claude/lead-two")
@@ -756,7 +802,7 @@ class NothingLeftBehind(Base):
         sh(self.base, "git", "clone", "-q", "-b", "main", str(self.origin), str(m))
         self.push(m, {"new.txt": "1\n"}, "released by somebody")
         _, out = self.brain()
-        self.assertIn("claude/garden-icons: an auxiliary chat of the main chat on claude/lead-two, which last pushed 1 min ago → leave it to that one", out)
+        self.assertIn("claude/garden-icons: an auxiliary chat of the main chat on claude/lead-two, which last pushed N min ago → leave it to that one", still(out))
         self.assertIn("main has 1 commit(s) this branch lacks → `git merge origin/main`", out)
         self.assertEqual(out.count("no brief:"), 1, out)  # the other main chat's own branch
         self.assertEqual(self.brain("close", "main", "--why", "x")[0], 1)
@@ -813,7 +859,7 @@ class NothingLeftBehind(Base):
         self.push(d, {"found.txt": "good work\n"}, "A finished thing nobody merged")
         code, out = self.brain("audit")
         self.assertEqual(code, 1)
-        self.assertIn('no brief: claude/forgotten, 1 min ago, 1 file(s), "A finished thing nobody merged"', out)
+        self.assertIn('no brief: claude/forgotten, N min ago, 1 file(s), "A finished thing nobody merged"', still(out))
         code, out = self.brain("close", "claude/forgotten", "--why", "replaced by the new menu")
         self.assertEqual(code, 0, out)
         self.assertIn("nothing was deleted", out)

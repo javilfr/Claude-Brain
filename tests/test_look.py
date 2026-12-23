@@ -95,6 +95,10 @@ FAULTS = {
                     "dialog{position:fixed;inset:40px 16px auto;height:1000px;max-height:none}button{position:absolute;bottom:16px;height:48px}"), "text cut off", "“Save it” button in dialog ends 2"),
     "value": (page('<p>Fine</p><p class="year">Built in <b>undefined</b></p>'), "a value that went wrong", "“undefined” b"),
     "tap": (page('<p>Fine</p><button>x</button>', "button{width:24px;height:24px;padding:0;font-size:16px}"), "tap target", "24 x 24 px"),
+    "close": (page('<p>Pens</p><div class="row"><span>Diamond 580</span><span>The Pen 3050</span></div>', ".row{display:flex;gap:4px}"), "words that run into each other", "“Diamond 580” and “The Pen 3050” stand 4 px apart"),
+    "underline": (page('<p>Prices</p><div class="tag"><b>£95</b><small>One week, rim and hub</small></div>', ".tag b,.tag small{display:block;font-size:30px;line-height:1}.tag b{text-decoration:underline 5px;text-underline-offset:6px}.tag small{font-size:14px}"),
+                  "words that run into each other", "the line under “£95” touches “One week, rim and hub”"),
+    "line": (page('<p>One week</p><p>Two weeks</p><p>Three weeks</p><p>Four weeks</p><p class="out">30 x 20 cm</p>', ".out{margin-left:-11px}"), "a row out of line with the rest", "“30 x 20 cm” begins 5 px from the edge, the other lines at 16"),
 }
 # Everything here looks like a fault to a careless check, and is none.
 CLEAN = page("""<header><b>Shells</b></header><h1>Three finds of the week</h1>
@@ -180,6 +184,40 @@ class Look(unittest.TestCase):
         self.assertNotIn("still loading", see("/news", "news").stdout)  # it looks for news for ever: that is not loading
         self.assertRegex(see("/stuck", "stuck").stdout, r"still loading or drawing \(http\S+/never\): phone-dark-1\.")
 
+    def test_a_script_that_plays_the_app_itself_gets_the_same_measures(self):
+        hand, moves, clean = (self.dir / f"own-{n}.html" for n in ("hand", "moves", "clean"))
+        hand.write_text(page('<h1>A hand</h1><button onclick="d.hidden=false">Hit</button><div id="d" hidden><p>Too pale to read</p><div><span>Dealer shows ten</span><span>You have sixteen</span></div></div>',
+                             "button{min-height:48px;min-width:80px;font-size:17px}p{color:#bbb}div div{display:flex;gap:2px}"), encoding="utf-8")
+        moves.write_text(page("<h1 style='position:relative'>3 skips</h1><button hidden>x</button><div id='s'></div><script>let n = 0; (function f() { n += 4; s.style.left = n % 330 + 'px'; requestAnimationFrame(f); })();</script>",
+                              "#s{position:absolute;top:22px;width:60px;height:30px;background:#333}"), encoding="utf-8")
+        clean.write_text(page("<h1>Three finds</h1><button hidden>x</button>"), encoding="utf-8")
+        script = self.dir / "own.js"
+        script.write_text("""const { shot, told, launch } = require(process.argv[2]);
+(async () => {
+  const b = await launch(), p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })).newPage();
+  await p.goto(process.argv[3]);
+  await shot(p, process.argv[4] + '/first.png');
+  if (await p.locator('button').isVisible()) await p.click('button');
+  await shot(p, process.argv[4] + '/second.png');
+  await shot(p, process.argv[4] + '/part.png', { clip: { x: 0, y: 0, width: 100, height: 50 } });
+  console.log('faults', await told(), 'then', await told());
+  await b.close();
+})();""")
+        play = lambda f: node(script, LOOK / "proof.js", f.as_uri(), self.dir / f.stem)
+        r, out = play(hand), self.dir / hand.stem
+        self.assertEqual((r.returncode, r.stderr), (0, ""))
+        for part in ("2 faults a machine can prove in 3 pictures:", "“Dealer shows ten” and “You have sixteen” stand 2 px apart  [second.png at 32, ", "“Too pale to read” 1.9, needs 4.5", f"LOOK AT  {out}/words.png  the place where words meet"):
+            self.assertIn(part, r.stdout)
+        self.assertTrue(r.stdout.rstrip().endswith("faults 2 then 0"), "the list is told once")
+        self.assertEqual({p.name for p in out.iterdir()}, {"first.png", "second.png", "part.png", "words.png"}, "the pictures asked for and nothing of its own")
+        size = lambda f: tuple(int.from_bytes(f.read_bytes()[a:a + 4], "big") for a in (16, 20))
+        self.assertEqual((size(out / "second.png"), size(out / "part.png")), ((780, 1688), (200, 100)))
+        r = play(moves)  # the block runs through the words, but at another place in each of the two pictures that are compared
+        self.assertIn("No fault a machine can prove in 3 pictures.", r.stdout, r.stderr)
+        self.assertIn("their words were not measured: first.png, second.png, part.png.", r.stdout)
+        self.assertNotIn("words.png", r.stdout)
+        self.assertEqual(play(clean).stdout, "No fault a machine can prove in 3 pictures.\nNo fault a machine can prove in 0 pictures.\nfaults 0 then 0\n")
+
     def test_an_app_built_for_a_sub_folder_is_shown_and_a_missing_file_still_named(self):
         app = self.dir / "built"
         (app / "assets").mkdir(parents=True)
@@ -257,6 +295,33 @@ class Look(unittest.TestCase):
         self.assertEqual({size(s) for s in shots}, {(780, 1688)})
         self.assertLessEqual(max(size(out / "sheet-phone.png")), 2576)
 
+    def test_a_ground_that_runs_from_one_colour_to_another_is_named(self):
+        words = "<h1>Nine birds</h1><p>All of them on one tree</p>"
+        tree = "main{min-height:844px;margin:-16px;padding:16px;background:%s}"
+        for name, ground, named in (("a run", "linear-gradient(#eda488, #f3bd9f 34%, #f9dcc0 calc(100% - 158px), #e2ab99)", "from #eda488 to #f9dcc0"),
+                                    ("without places", "linear-gradient(180deg, #f6cf74, #fbe6bd)", "from #f6cf74 to #fbe6bd")):
+            with self.subTest(name):
+                said = self.proof("ground", page(f"<main>{words}</main>", tree % ground))[0].stdout
+                self.assertIn(f"Note: the ground runs {named} (main): strangers take that for a backdrop", said)
+                self.assertIn("No fault a machine can prove", said, "the eye decides")
+        for name, html in (("sky and sea that meet at an edge", page(f"<main>{words}</main>", tree % "linear-gradient(#c6e0ea 36.5%, #5fa0bf 36.5%)")),
+                           ("two close tones", page(f"<main>{words}</main>", tree % "linear-gradient(#f4f1e6, #ebe6d6)")),
+                           ("ruled paper", page(f"<main>{words}</main>", tree % "repeating-linear-gradient(#fff 0 39px, #d3daf0 39px 40px)")),
+                           ("a small thing", page(words + '<p class="lamp">The lamp</p>', ".lamp{height:90px;background:linear-gradient(#eda488,#f9dcc0)}"))):
+            with self.subTest(name):
+                self.assertNotIn("the ground runs", self.proof("ground", html)[0].stdout)
+
+    def test_what_begins_elsewhere_on_purpose_is_in_line(self):
+        rows = "<p>One week</p><p>Two weeks</p><p>Three weeks</p><p>Four weeks</p>"
+        for name, more in (("a strip that slides", '<div style="display:flex;overflow-x:auto;margin:0 -12px"><b style="flex:0 0 300px">First of a row</b><b style="flex:0 0 300px">Second of a row</b></div>'),
+                           ("the words of a drawing", '<svg width="370" height="60" style="margin-left:-12px"><text x="0" y="40" font-size="20">Low water</text></svg>'),
+                           ("a quotation mark that hangs out", '<p style="text-indent:-7px">“Come at low water”</p>'),
+                           ("a name from edge to edge", '<h1 style="margin:20px -16px">Hercules</h1>')):
+            with self.subTest(name):
+                self.assertIn("No fault a machine can prove", self.proof("inline", page(rows + more))[0].stdout)
+        few = '<p>One week</p><p>Two weeks</p><p style="margin-left:-11px">30 x 20 cm</p>'
+        self.assertIn("No fault a machine can prove", self.proof("inline", page(few))[0].stdout, "three lines have no margin of their own yet")
+
     def test_a_table_kept_for_screen_readers_is_no_text_over_text(self):
         table = "<div class='chart'><p>Thirty days at the table</p><table class='sr'><tr><th>Day</th><td>Won 120 on the river</td></tr></table></div>"
         hidden = ".chart{position:relative;height:300px}.sr{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}"
@@ -314,6 +379,27 @@ class Look(unittest.TestCase):
                      '<span style="position:absolute;top:20px;left:160px">Neck</span><i style="position:absolute;top:28px;left:110px;width:49px;height:1px;background:#222"></i>'):
             self.assertNotIn("something drawn begins", self.proof("near", page(tower.format(free)))[0].stdout, free)
 
+    def test_words_that_belong_together_may_stand_close(self):
+        free = ('<div class="row"><b>120</b><i>g</i></div><div class="row"><b>1</b><i>cup</i></div>', '<p>Built in <b>1951</b> <i>by hand</i></p>', '<div class="row"><b>−</b><i>Milk</i></div>',
+                '<div class="row" style="gap:12px"><b>Powdered sugar</b><i>113 more</i></div>', '<p><u>All seven of them</u></p><p style="margin-top:-8px">and the map</p>',
+                '<p style="text-decoration:underline;text-underline-offset:3px;margin:0">Tide table</p><p style="margin:0">for the harbour</p>')
+        for body in free:
+            self.assertIn("No fault a machine can prove", self.proof("belong", page("<h1>Things</h1>" + body, ".row{display:flex;gap:4px}"))[0].stdout, body)
+
+    def test_the_places_where_words_meet_something_are_shown_enlarged_on_one_sheet(self):
+        # The names alone were read over: the same word was called touched three times in a row and stayed.
+        stage = '<div style="position:relative;height:1500px"><b style="position:absolute;left:40px;top:60px;width:60px;height:180px;background:#245"></b><span style="position:absolute;top:100px;left:101px">La Jument</span>' \
+                '<svg width="350" height="80" style="position:absolute;top:300px;left:0"><text x="20" y="40" font-size="22" fill="#222">Low water</text><path d="M0 33H350" stroke="#114" stroke-width="2"/></svg>{}</div>'
+        r, out = self.proof("met", page(stage.format("")))
+        self.assertRegex(r.stdout, r"LOOK AT  \S+words\.png  2 places where words meet a drawing, an edge or each other, at double size")
+        self.assertEqual(size(out / "words.png"), (2 * 534 + 14, 284 + 14))
+        r, out = self.proof("met-webp", page(stage.format("")), "--webp")
+        self.assertIn("words.webp", r.stdout, r.stderr)
+        self.assertFalse((self.dir / "clean" / "words.png").exists() or "words.png" in self.proof("met-none", page("<h1>Three finds</h1>"))[0].stdout, "nothing meets, no sheet")
+        # What scrolls away under a bar is no word that something touches.
+        bar = '<div style="position:fixed;left:0;right:0;bottom:0;height:60px;background:#132"></div>' + "".join(f'<p style="margin:0;height:31px">Row {n} of a long list</p>' for n in range(60))
+        self.assertNotIn("words.png", self.proof("met-bar", page(bar, "body{padding-bottom:80px}"))[0].stdout)
+
     def test_an_empty_part_of_the_computers_first_screen_is_named_with_its_place(self):
         lines = "".join(f"<p>Line {n} of a text that is as long as the screen is wide, so that no large part of it stays empty at all: " + "word after word, " * 9 + "end.</p>" for n in range(30))
         half = f'<div style="width:46%">{lines}</div>'
@@ -321,6 +407,8 @@ class Look(unittest.TestCase):
         self.assertRegex(said, r"The computer's opening screen: one rectangle, (4\d|5\d)% of it, holds nothing at all \(from 4\d to \d+% of its width, 0 to 100% of its height\)")
         self.assertNotIn("holds nothing at all", self.proof("wide-full", page(lines), "--wide")[0].stdout)
         self.assertNotIn("holds nothing at all", self.proof("wide-half", page(half))[0].stdout)  # never said of the phone
+        below = self.proof("wide-below", page(f'<div style="height:900px;overflow:hidden">{lines}</div><div style="height:900px;overflow:hidden">{half}</div>'), "--wide")[0].stdout
+        self.assertRegex(below, r"The computer's opening page, screen 2: one rectangle, (3\d|4\d|5\d)% of it, holds nothing at all")
 
     def test_a_picture_softer_than_his_screen_or_out_of_proportion_is_named(self):
         """What he looks at is as fine as the screen he holds: three pixels for each point on his phone, two on a computer."""
@@ -375,6 +463,69 @@ class Look(unittest.TestCase):
         self.assertNotIn("dark-1", r.stdout)
         below = page('<h1>Always light</h1><div style="height:1200px"></div><p class="b">The end</p>', ":root{color-scheme:light dark}.b{background:light-dark(#fff,#223);color:light-dark(#222,#eee);padding:40px}")
         self.assertIn("phone-dark-1.png", {p.name for p in self.proof("below", below)[1].iterdir()}, "one screen that changes is a dark version")
+
+    def test_an_opening_that_is_the_same_in_the_dark_ends_the_dark_part(self):
+        """An app that only mentions the dark gave 28 dark pictures, each the light one again."""
+        html = page('<main></main><script>const go = () => { document.querySelector("main").innerHTML = location.hash ? "<section><h2>The map</h2></section>" : "<h1>Always light</h1><a href=#map>Open the map</a><button hidden>x</button>"; }; onhashchange = go; go();</script>',
+                    ":root{color-scheme:light dark}body{background:#fff}a{display:block;padding:16px;color:#222}section{height:600px;background:%s}")
+        for name, ground in (("dark-none", "#9bc"), ("dark-behind", "light-dark(#9bc,#123)")):
+            r, out = self.proof(name, html % ground)
+            self.assertEqual({p.name for p in out.glob("phone-*.png")}, {"phone-1.png", "phone-2-open-the-map.png"}, r.stdout + r.stderr)
+            self.assertIn("Note: no dark version: the page looks the same", r.stdout)
+        changes = html.replace("body{background:#fff}", "body{background:light-dark(#fff,#eed)}") % "#9bc"
+        self.assertEqual({p.name for p in self.proof("dark-some", changes)[1].glob("phone-*.png")}, {f"phone{d}-{n}.png" for d in ("", "-dark") for n in ("1", "2-open-the-map")}, "a dark opening: every view as before")
+        self.assertIn("phone-dark-1.png", {p.name for p in self.proof("dark-only", html % "#9bc", "--dark")[1].iterdir()})
+
+    def test_another_hour_another_zone_and_another_phone(self):
+        # The black block is there only once its animation, a timer and a row of frames have all run on the moved clock.
+        html = page('<h1>Tonight</h1><script>console.error("first " + new Date().toString() + " now " + new Date(Date.now()).toISOString()); setTimeout(() => { let n = 0; (function f() { n += 1; if (n < 20) requestAnimationFrame(f); else document.body.className = "on"; })(); }, 600);</script>',
+                    "@keyframes in{from{background:#fff}to{background:#000}}body.on::before{content:'';position:absolute;top:0;left:0;width:100%;height:12px;animation:in .8s forwards}")
+        r, out = self.proof("hour", html, "--at", "2026-10-17T16:00", "--zone", "America/New_York", "--size", "402x874")
+        self.assertRegex(r.stdout, r"first Sat Oct 17 2026 16:00:0\d GMT-0400 .* now 2026-10-17T20:00:0", r.stderr)
+        self.assertEqual(size(out / "phone-1.png"), (804, 1748))
+        self.assertEqual(top_row(out / "phone-1.png", 4)[400], (0, 0, 0), "photographed after it has settled")
+        for at, shown in (("2026-10-17T16:00Z", "Sat Oct 17 2026 12:00:0"), ("2026-10-17T16:00+02:00", "Sat Oct 17 2026 10:00:0"), ("2026-03-08T03:30", "Sun Mar 08 2026 03:30:0")):
+            self.assertIn(f"first {shown}", self.proof("hour", html, "--at", at, "--zone", "America/New_York")[0].stdout, at)
+        r, out = self.proof("hour", html)
+        self.assertNotIn("2026-10-17T20:00:0", r.stdout)
+        self.assertEqual(size(out / "phone-1.png"), (780, 1688))
+        for option, wrong in (("--at", "tomorrow"), ("--at", "2026-02-30T10:00"), ("--at", "2026-10-17T25:00"), ("--zone", "Mars/Base"), ("--size", "402"), ("--size", "40x9000")):
+            r = self.proof("hour", html, option, wrong)[0]
+            self.assertEqual((r.returncode, r.stdout), (1, ""), wrong)
+            self.assertRegex(r.stderr, rf"\Aproof: {option} {re.escape(wrong)}: [^\n]+\n\Z")
+
+    def test_a_drop_cap_is_text_over_text_only_where_the_letters_touch(self):
+        words = "he <em>tide goes out</em> twice a day here and leaves the shells on <i>the sand, where the gulls</i> find them long before we do."
+        span, first = f'<p><span class="c">T</span>{words}</p>', f'<p class="x">T{words}</p>'
+        cap = "p{{font-family:serif}}.c,.x::first-letter{{float:left;font-size:72px;{}}}"
+        # The arm of the T ends over the second line, and its box reaches into it: no letter is met.
+        for body in (span, first):
+            for free in ("line-height:.7;padding-right:4px", "line-height:.7;font-style:italic;margin-right:-4px"):
+                self.assertIn("No fault a machine can prove", self.proof("cap", page(body, cap.format(free)))[0].stdout, body[:12] + free)
+            said = self.proof("cap", page(body, cap.format("line-height:.6;margin-right:-30px")))[0].stdout
+            self.assertRegex(said, r"text over text \(\d\)\n  “T” and “", body[:12])
+        two = '<div style="position:relative"><b style="font-size:72px;line-height:1">8</b><span style="position:absolute;left:4px;top:30px">Eight shells</span></div>'
+        self.assertIn("“8” and “Eight shells”", self.proof("cap", page(two))[0].stdout)
+
+    def test_what_is_shown_small_stands_on_one_sheet_without_its_words(self):
+        icon = lambda n, side=40: f'<svg width="{side}" height="{side}" viewBox="0 0 40 40"><rect width="40" height="40" fill="hsl({n * 60} 80% 40%)"/></svg>'
+        rows = "".join(f"<p>{icon(n)} Shell {n}</p>" for n in (0, 1, 2)) + f"<p>{icon(0)} the first again</p><p>{icon(5, 120)} a large one</p><p>{icon(5, 10)} a dot</p>"
+        r, out = self.proof("tiny-few", page(rows))
+        self.assertNotIn("small.png", r.stdout, r.stderr)
+        self.assertFalse((out / "small.png").exists())
+        # A picture as a ground holds an icon: one thing. The last stands below the first screen.
+        ground = "url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E&quot;)"
+        rows += f'<div style="width:60px;height:60px;background-image:{ground}">{icon(4)}</div><div style="height:900px"></div><button aria-label="Close" style="width:48px;height:48px">{icon(3, 24)}</button>'
+        r, out = self.proof("tiny", page(rows))
+        self.assertRegex(r.stdout, r"LOOK AT  \S+/small\.png  5 things shown 72 px or smaller, without their words\. Can you say what each is\?")
+        self.assertEqual(size(out / "small.png"), (5 * 158 + 14, 170 + 2 * 14))
+        row = top_row(out / "small.png", 60)
+        self.assertEqual([row[14 + 158 * n + 6] for n in (0, 1, 2)], [(184, 20, 20), (184, 184, 20), (20, 184, 20)])
+        self.assertEqual(row[14 + 90], (140, 140, 140), "cut along its own edge: 40 points are 80 pixels, and no word follows")
+        r, out = self.proof("tiny", page(rows), "--webp")
+        self.assertIn("small.webp  5 things", r.stdout)
+        self.proof("tiny", page("<h1>Three finds</h1>"))
+        self.assertEqual([p.name for p in out.iterdir()], ["phone-1.png"], "an old sheet beside new pictures misleads")
 
     def test_steps_in_light_and_dark_on_a_page_that_never_rests(self):
         steps = self.dir / "steps.json"
@@ -501,7 +652,7 @@ await p.setContent('<body style="margin:0;height:400px;background:repeating-line
         first = (out / "sheet-1.jpg").read_bytes()
         (out / "sheet-1.jpg").write_bytes(first + b"kept")
         self.assertIn(f"LOOK AT  {out / 'sheet-2.jpg'}  Thing", see().stdout)
-        self.assertEqual({p.name for p in out.iterdir()}, {"sheet-1.jpg", "sheet-2.jpg"})
+        self.assertEqual({p.name for p in out.iterdir()}, {"sheet-1.jpg", "sheet-2.jpg", "photos.json"})
         self.assertEqual((out / "sheet-1.jpg").read_bytes(), first + b"kept")
 
     def test_plates_are_found_by_their_latin_name_and_a_book_that_has_all_of_them_is_named(self):
@@ -599,6 +750,90 @@ class WithoutABrowser(unittest.TestCase):
             self.assertIn(said, r.stdout)
         self.assertEqual(json.loads((self.dir / "pictures/credits.json").read_text()), {})
 
+    def photo(self, name, w, h):
+        png(self.dir / name, w, h, (90, 120, 60))
+        with open(self.dir / name, "ab") as f:
+            f.write(b"\0" * 9000)  # smaller ones are taken for a pin or a pixel
+        return self.dir / name
+
+    def take(self, what, script, *more):
+        """The sheets of three photographs: two that Wikimedia keeps, the first seen as a small version, and one from a page that offers a larger one."""
+        out, wiki = self.dir / "photos", "https://upload.wikimedia.org/wikipedia/commons"
+        out.mkdir(exist_ok=True)
+        (out / "photos.json").write_text(json.dumps([
+            {"n": 1, "thing": "Tower of Hercules", "url": f"{wiki}/thumb/a/ab/Big_tower.png/500px-Big_tower.png", "page": "https://en.wikipedia.org/wiki/Tower", "file": "File:Big tower.png", "wiki": "commons.wikimedia.org"},
+            {"n": 2, "thing": "Tower of Hercules", "url": f"{wiki}/c/cd/Low.png", "page": "https://en.wikipedia.org/wiki/Tower", "file": "File:Low.png", "wiki": "commons.wikimedia.org"},
+            {"n": 3, "thing": "Parker 51", "url": "https://a.example/small.png", "page": "https://a.example/pens", "more": ["https://a.example/other.png", "https://a.example/large.png"]}]))
+        env = instead_of(self.dir / "bin", "curl", f"for url; do :; done; echo \"$url\" >> '{self.dir}/asked'\ncase \"$url\" in {script} *) printf '\\n404 '; exit 0;; esac; printf '\\n200 '\n")
+        r = node(LOOK / "photos.js", "--take", what, "--out", out, "--to", self.dir / "art", *more, env=env)
+        self.assertEqual(r.stderr, "")
+        asked = self.dir / "asked"
+        return r, asked.read_text().splitlines() if asked.exists() else []
+
+    def test_a_photograph_of_commons_comes_in_full_size_with_its_author_and_licence(self):
+        wiki = "https://upload.wikimedia.org/wikipedia/commons"
+        info = lambda file, w, by, licence, link: {"title": f"File:{file}", "imageinfo": [{"width": w, "height": w // 2, "url": f"{wiki}/o/{file}", "thumburl": f"{wiki}/t/1000px-{file}", "descriptionurl": f"https://commons.wikimedia.org/wiki/File:{file}",
+            "extmetadata": {k: {"value": v} for k, v in {"Artist": by, "LicenseShortName": licence, "LicenseUrl": link, "ObjectName": f"The {file}"}.items() if v}}]}
+        (self.dir / "api.json").write_text(json.dumps({"query": {"pages": [info("Low.png", 800, "", "Public domain", ""), info("Big tower.png", 4000, '<a href="//x">Jane &amp; Co</a><span style="display: none;">Jane</span>', "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0")]}}))
+        r, asked = self.take("1 2=Evening", f"*api.php*) cat '{self.dir}/api.json';; */t/1000px-Big*) cat '{self.photo('a.png', 1000, 500)}';; */o/Low.png) cat '{self.photo('b.png', 800, 400)}';;", "--wide", "1000")
+        self.assertEqual(r.stdout.splitlines(), ["tower-of-hercules-1.png  1000x500  Jane & Co, CC BY-SA 4.0", "evening.png  800x400  author not named, Public domain"])
+        self.assertEqual(len(asked), 3, asked)  # one question for both, then each picture once: the wide one as wide as was asked for, the other as it is
+        self.assertIn("titles=File%3ABig%20tower.png%7CFile%3ALow.png", asked[0])
+        self.assertEqual(size(self.dir / "art/tower-of-hercules-1.png"), (1000, 500))
+        credits = json.loads((self.dir / "art/credits.json").read_text())
+        self.assertEqual(credits["tower-of-hercules-1.png"], {"thing": "Tower of Hercules", "title": "The Big tower.png", "by": "Jane & Co", "licence": "CC BY-SA 4.0", "link": "https://creativecommons.org/licenses/by-sa/4.0",
+                         "page": "https://commons.wikimedia.org/wiki/File:Big tower.png", "picture": f"{wiki}/o/Big tower.png"})
+
+    def test_a_photograph_whose_author_is_not_told_is_not_taken(self):
+        r, asked = self.take("1", "")
+        self.assertEqual((r.stdout, len(asked)), ("1: commons.wikimedia.org does not say just now whose it is (404), so it was not taken\n", 1))
+        self.assertEqual(list((self.dir / "art").iterdir()), [])
+
+    def test_a_photograph_of_another_page_is_its_largest_and_is_added_to_the_credits(self):
+        art = self.dir / "art"
+        art.mkdir()
+        (art / "owl.webp").write_bytes(b"owl")
+        (art / "pen.png").write_bytes(b"not ours")
+        (art / "credits.json").write_text(json.dumps({"owl.webp": {"thing": "Owl"}}))
+        script = f"*/small.png) cat '{self.photo('s.png', 300, 200)}';; */large.png) cat '{self.photo('l.png', 1500, 1000)}';; */other.png) cat '{self.photo('o.png', 2000, 500)}';;"
+        for _ in range(2):  # the second time it is written over, the file of somebody else never
+            r, _ = self.take("3 3=pen", script)
+            self.assertEqual(r.stdout.splitlines(), [f"{name}  1500x1000  rights not known: only for what stays private" for name in ("parker-51-3.png", "pen-2.png")])
+        self.assertEqual((art / "pen.png").read_bytes(), b"not ours")
+        ours = {"thing": "Parker 51", "page": "https://a.example/pens", "picture": "https://a.example/large.png", "rights": "rights not known: only for what stays private"}
+        self.assertEqual(json.loads((art / "credits.json").read_text()), {"owl.webp": {"thing": "Owl"}, "parker-51-3.png": ours, "pen-2.png": ours})
+
+    def test_a_number_that_no_sheet_has_or_a_folder_without_sheets_stops_the_take(self):
+        r, asked = self.take("3 9", "")
+        self.assertEqual((r.returncode, r.stdout, asked), (1, f"There is no number 9 on the sheets in {self.dir / 'photos'} (1 to 3): nothing was taken.\n", []))
+        r = node(LOOK / "photos.js", "--take", "1", "--out", self.dir / "none", "--to", self.dir / "art")
+        self.assertEqual((r.returncode, r.stdout), (1, f"There are no numbered sheets in {self.dir / 'none'}: make one first, or give its folder with --out.\n"))
+        self.assertFalse((self.dir / "art").exists())
+
+
+@unittest.skipUnless(shutil.which("node") and has_browser(), "no browser here: the sheets of photos.js are not tested")
+class Photos(unittest.TestCase):
+    def test_a_sheet_remembers_where_each_number_came_from_and_a_take_is_no_wider_than_asked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            for name, w, h in (("small", 400, 300), ("large", 1600, 1200), ("tower", 500, 400)):
+                node("-e", """const { launch } = require(process.argv[1]), [w, h] = process.argv.slice(3).map(Number); (async () => { const b = await launch(), p = await b.newPage({ viewport: { width: w, height: h } });
+await p.setContent(`<body style="margin:0;height:${h}px;background:repeating-linear-gradient(35deg,${w === 500 ? '#046' : '#a42'} 0 5px,#fed 5px 11px)">`); await p.screenshot({ path: process.argv[2], type: 'jpeg', quality: 90 }); await b.close(); })();""", LOOK / "proof.js", d / f"{name}.jpg", w, h)
+            thumb = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Big_tower.jpg/500px-Big_tower.jpg"
+            (d / "page.html").write_text(f'<a href="/large.jpg"><img src="small.jpg"></a><img src="{thumb}">')
+            env = instead_of(d / "bin", "curl", f"""for url; do :; done
+case "$url" in */pens) cat '{d}/page.html';; */small.jpg) cat '{d}/small.jpg';; */large.jpg) cat '{d}/large.jpg';; *500px-Big_tower.jpg) cat '{d}/tower.jpg';; *) exit 6;; esac; printf '\n200  %s' "$url"
+""")
+            for first in (1, 3):
+                r = node(LOOK / "photos.js", "Pen = https://a.example/pens", "--out", d / "photos", env=env)
+                self.assertIn(f"Pen: {first}-{first + 1}\n", r.stdout, r.stderr)
+            kept = json.loads((d / "photos/photos.json").read_text())
+            self.assertEqual([k["n"] for k in kept], [1, 2, 3, 4])
+            self.assertEqual(kept[0], {"n": 1, "thing": "Pen", "url": "https://a.example/small.jpg", "page": "https://a.example/pens", "more": ["https://a.example/large.jpg"]})
+            self.assertEqual(kept[1], {"n": 2, "thing": "Pen", "url": thumb, "page": "https://a.example/pens", "file": "File:Big tower.jpg", "wiki": "commons.wikimedia.org"})
+            r = node(LOOK / "photos.js", "--take", "3", "--wide", "800", "--out", d / "photos", "--to", d / "art", env=env)
+            self.assertEqual(r.stdout, "pen-3.jpg  800x600  rights not known: only for what stays private\n", r.stderr)
+
 
 @unittest.skipUnless(importlib.util.find_spec("numpy") and importlib.util.find_spec("PIL"), "numpy or Pillow is not here: cut.py is not tested")
 class Cut(unittest.TestCase):
@@ -684,10 +919,13 @@ class Skill(unittest.TestCase):
     def test_the_skill_is_short(self):
         # The only text a visual build reads, in place of brain-project. 1,500 bytes more since the plates came to it, 1,500 more since each device and use gets a composition of its own (his word, 22 December),
         # 700 more since the opening is looked at before the rest exists, 400 more for photographs and pictures as fine as the screen (his words, 23 December),
-        # 300 more so that he can open it before the last hour.
+        # 300 more so that he can open it before the last hour, 600 more so that what stands beside a plate is of its kind and a builder's own pictures are measured too.
+        # 1,000 more so that somebody with wishes uses it before he does (his word, 23 December: the use counts as much as the look),
+        # 600 more for what he said of the first openings a real project got: colours that are the subject's own, and a home that fits everything still to come.
+        # 800 more for the build that failed although its own stranger had said why in time: that look's first word decides, and what two of them stumble over goes.
         body = re.sub(r"\A---\n.*?\n---\n+", "", self.text, flags=re.S)
         self.assertNotEqual(body, self.text)
-        self.assertLessEqual(len(body.encode()), 15100)
+        self.assertLessEqual(len(body.encode()), 18100)
 
     def test_the_skill_points_to_tools_that_exist(self):
         named = set(re.findall(r"\bLOOK/([\w./-]*\w)", self.text))

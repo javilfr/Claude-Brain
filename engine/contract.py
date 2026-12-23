@@ -138,7 +138,7 @@ CHAT_HOOK = ".brain/hooks/chat.py"
 # Their package.json says that they are CommonJS, whatever the project's own says of its files. How it is all
 # used stands once, in the skill brain-create; the project gets that text without what only a main chat can do.
 LOOK, LOOK_SKILL, LOOK_TEXT = c.BRAIN_ROOT / "kits" / "look", c.BRAIN_ROOT / ".claude/skills/brain-create/SKILL.md", ".brain/look/README.md"
-LOOK_TOOLS = {LOOK_TEXT: LOOK_SKILL, ".brain/look/eye.md": c.BRAIN_ROOT / ".claude/agents/eye.md", **{f".brain/look/{p.relative_to(LOOK).as_posix()}": p for p in sorted(LOOK.rglob("*"))
+LOOK_TOOLS = {LOOK_TEXT: LOOK_SKILL, **{f".brain/look/{a}.md": c.BRAIN_ROOT / f".claude/agents/{a}.md" for a in ("eye", "guest")}, **{f".brain/look/{p.relative_to(LOOK).as_posix()}": p for p in sorted(LOOK.rglob("*"))
                                         if (p.suffix in (".js", ".json", ".md") or p.name == "cut.py") and p.name not in ("choose.js", "package-lock.json") and p != LOOK / "README.md"
                                         and not {"node_modules", "out", ".dev"} & set(p.relative_to(LOOK).parts)}}
 LOTS = ".brain/lots.jsonl"  # the conditions drawn so far (kits/look/lot.js): a chat that draws must know what the others got
@@ -149,7 +149,7 @@ def kit_text(rel: str, source: Path) -> str:
     """What one file of the kit says in a project. The skill loses its head and
     the parts between "main chat" and "end", and names the tools' place there."""
     text = c.read_text(source)
-    if not (rel == LOOK_TEXT or rel.endswith("/eye.md")):
+    if not (rel == LOOK_TEXT or rel.endswith(("/eye.md", "/guest.md"))):
         return text
     text = re.sub(r"\A---\n.*?\n---\n+", "", text, flags=re.S)
     text = re.sub(r"<!-- main chat -->\n.*?<!-- end -->\n+", "", text, flags=re.S)

@@ -28,7 +28,7 @@ MACHINE = re.compile(
     r"\s*(?:(?:\[[^\]\n]{1,80}\][ \t]*)?<(?:wake|relay|system-reminder|system-note|task-notification|cross-session-message|agent-message"
     r"|child-session-event|webhook-payload|routine-fire-payload|github-trigger-context|command-\w+|local-command-\w+|bash-\w+|user-memory-\w+)(?:[\s>]|$)"
     r"|\[(?:SYSTEM NOTIFICATION|Subagent hand-back|Request interrupted by user)|Another Claude session sent a message\b[^\n]{0,40}:|Stop hook feedback:"
-    r"|This session is being continued from (?:a previous conversation|another machine)|Caveat: The messages below|(?:ultracode\W{1,3})?You are an auxiliary chat of "
+    r"|This session is being continued from (?:a previous conversation|another machine)|Caveat: The messages below|(?:(?i:ultra ?code|ultrathink)\b[.:,!]?\s+)?You are an auxiliary chat of "
     r"|Claude Code restarted (?:in the middle of your last turn|while this )|Continue from where you left off\. (?:Note: this session|This session moved)"
     r"|(?:Tool loaded\.|Continue from where you left off\.)\s*$|(?s:.*?)<system-reminder>\s*This task fired at )")
 
@@ -238,7 +238,7 @@ def remind():
         if me and re.search(rf"(?m)^branch:\s*{re.escape(me)}\s*$", f.read_text(encoding="utf-8", errors="replace")[:1000]):
             brief = str(f.relative_to(ROOT))
     print("Your context was just compacted. Before the next edit read again: "
-          + (f"`.brain/chats/README.md`, your brief `{brief}` and your report." if brief else "`.brain/STATE.md` and the end of `.brain/REQUESTS.md`.")
+          + (f"your brief `{brief}` and your report, if you have written one; nothing else." if brief else "`.brain/STATE.md` and the end of `.brain/REQUESTS.md`.")
           + f" Last commits on {me or 'no branch'}:\n" + (git("log", "--oneline", "-5") or ""))
 
 

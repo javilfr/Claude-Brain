@@ -86,6 +86,7 @@ class Chat:
     merged: str = ""      # the commit that was merged
     closed: str = ""      # the commit its branch was at when it was closed
     why: str = ""
+    began: str = ""       # opened a second time: the commit an earlier chat had left its branch at
     # read from the branches
     sha: str = ""
     when: int = 0
@@ -105,7 +106,7 @@ class Chat:
 
 # ---------------------------------------------------------------- the register
 _FRONT = re.compile(r"\A---\n(.*?)\n---\n?", re.S)
-_KEYS = ("branch", "paths", "check", "model", "effort", "status", "session", "main", "opened", "answered", "merged", "closed", "why")
+_KEYS = ("branch", "paths", "check", "model", "effort", "status", "session", "main", "opened", "answered", "merged", "closed", "why", "began")
 
 
 def parse(name: str, text: str) -> Chat:
@@ -178,6 +179,8 @@ def look(project: Path, chats: list[Chat]) -> None:
             ch.again = _news_in(text) != _news_in(was) or any(not br.is_bookkeeping(f) for f in since)
             if text == was:  # new files under the report from before: it is at work again
                 ch.state = "working"
+        if ch.began and text and text == br.out(project, "show", f"{ch.began}:{report}"):
+            text, m, ch.state = "", None, "working"  # the report of the chat before it, which the new one has not touched
         rest = [l.strip(" -*#") for l in (text[m.end():] if m else text).splitlines()]
         ch.line = next((l for l in rest if len(l) > 12), "")
         stamp = lambda path: int(br.out(project, "log", "-1", "--format=%ct", ch.sha, "--", path) or 0)
@@ -185,6 +188,8 @@ def look(project: Path, chats: list[Chat]) -> None:
         folder = f"{FOLDER}/{ch.name}/"
         ch.pictures = [n for n in br._names(br.out(project, "ls-tree", "-r", "-z", "--name-only", ch.sha, folder))
                        if n.lower().endswith((".webp", ".png", ".jpg", ".jpeg", ".gif", ".html", ".mp4"))]
+        if ch.began and ch.pictures:
+            ch.pictures = [n for n in ch.pictures if n in set(br._names(br.out(project, "diff", "--name-only", "-z", ch.began, ch.sha, "--", folder)))]
         ch.pictured = stamp(folder) if ch.pictures else 0
 
 
@@ -214,7 +219,7 @@ def standing(ch: Chat) -> str:
     if ch.state == "merged":
         return "by hand"
     answered, now = _time(ch.answered), c.now().timestamp()
-    if not ch.sha or (ch.ahead == 0 and not ch.state):
+    if not ch.sha or (ch.ahead == 0 and not ch.state) or (ch.status == "open" and ch.sha == ch.began):
         if ch.status == "planned":
             return "planned"
         since = max(_time(ch.opened), answered)
@@ -304,7 +309,8 @@ def board(project: Path, chats: list[Chat], everything: bool = False) -> list[st
             continue
         new = f" · {unseen(x)} new picture(s): `BRAIN chats pictures {x.name}`" if s in ("done", "question", "blocked", "silent") and unseen(x) else ""
         t = said.parse_time(x.opened)
-        what = (f"pushed {br.age(x.when)} ago, {x.ahead} commit(s), {len(x.files)} file(s)" if x.sha and x.ahead else
+        what = (f"opened again {br.age(int(t.timestamp()))} ago, nothing pushed since; {x.ahead} commit(s) of the chat before it" if t and x.began and x.sha == x.began and s not in HANDLED else
+                f"pushed {br.age(x.when)} ago, {x.ahead} commit(s), {len(x.files)} file(s)" if x.sha and x.ahead else
                 "its commits are in this branch" if s == "by hand" else
                 f"opened {br.age(int(t.timestamp()))} ago, nothing pushed" if t and s not in HANDLED else x.why or "")
         if x.status == "dropped" and x.again:
@@ -379,12 +385,24 @@ def web_address(project: Path) -> str:
     return f"https://github.com/{m.group(1)}/{m.group(2)}" if m and ("github" in url or "/git/" in url) else re.sub(r"//[^/@]*@", "//", url)
 
 
+def ultracode(project: Path) -> bool:
+    """Writes into the project's settings that its chats work in ultracode; False
+    when it stood there. A new chat does not inherit the mode from the one that
+    opens it: ten chats of a real project had to be opened twice for it. Tried on
+    23 December 2026: the setting switches it on for the whole chat; the word
+    "ultracode" in the first message allows workflows for that message only."""
+    path = Path(project) / ".claude" / "settings.json"
+    now = c.read_json(path, {}) or {}
+    if now.get("ultracode") is True:
+        return False
+    c.write_text(path, json.dumps({**now, "ultracode": True}, indent=2, ensure_ascii=False) + "\n")
+    return True
+
+
 def first_message(project: Path, ch: Chat, goes_on: bool = False) -> str:
     title = c.load_manifest(project).get("project", {}).get("title") or project.name
-    # Ultracode comes from the project's own settings file; the sentence only tells the chat to use it.
-    ultra = '"ultracode": true' in c.read_text(project / ".claude" / "settings.json")
-    return (f"You are an auxiliary chat of {title}, on branch {ch.branch}. Read {FOLDER}/README.md, then {ch.file}, and do that job "
-            f"completely, without asking. " + ("Work in ultracode for the whole job: use the Workflow tool for every substantial step. " if ultra else "")
+    return (f"You are an auxiliary chat of {title}, on branch {ch.branch}. Read {FOLDER}/README.md, then {ch.file}, each by itself, and do that job "
+            f"completely, without asking. "
             + (f"An earlier chat began this and is gone: its work is on your branch. Read its report and `git log --oneline -15` first, then "
                f"your brief as it is now (`git fetch -q origin {ch.main} && git show FETCH_HEAD:{ch.file}`), and go on from there. " if goes_on else "")
             + f"Push after every finished piece, only to your own branch: the main chat merges. Keep "
@@ -811,16 +829,19 @@ def cmd_open(args) -> int:
     from . import contract
     if contract.ensure_kit(project):
         _commit(project, contract.kit_files(project), "chore(brain): what auxiliary chats need", push=False)
+    switched = [".claude/settings.json"] if args.ultracode and ultracode(project) else []
     br.fetch(project)
     lessons.gather(project)  # those that chats wrote on branches of their own
     for x in picked:
         x.main = br.current_branch(project)
+        there = br.sha_of(project, f"refs/remotes/origin/{x.branch}")
+        x.began = there if there and not br.contains(project, "HEAD", there) else ""
         write(project, x)
         n = learned_earlier(project, x)
         if n:
             print(f"{x.name}: {n} lesson(s) of this project added to the brief")
-    loose = [p for _, p in br.changed(project) if not br.is_bookkeeping(p)]
-    problem = _commit(project, [FOLDER] + [f for f in (lessons.FILE, contract.LOTS) if (project / f).exists()], "docs(brain): briefs for " + ", ".join(x.name for x in picked))
+    loose = [p for _, p in br.changed(project) if not br.is_bookkeeping(p) and p not in switched]
+    problem = _commit(project, [FOLDER, *switched] + [f for f in (lessons.FILE, contract.LOTS) if (project / f).exists()], "docs(brain): briefs for " + ", ".join(x.name for x in picked))
     if problem:
         print(problem + "\nnothing opened: the new chats would not find their briefs")
         return 1
@@ -1048,6 +1069,7 @@ def register(sub) -> None:
     k.add_argument("--model", help="only when he named one, as he named it: fable, \"opus 5.5\"")
     k = add("open", cmd_open, "check and push the briefs, print the exact create_session fields")
     k.add_argument("names", nargs="*")
+    k.add_argument("--ultracode", action="store_true", help="he wants this project's chats in ultracode; stays on for all that follow")
     k = add("opened", cmd_opened, "record the session of each opened chat")
     k.add_argument("pairs", nargs="+", metavar="name=session")
     k = add("wait", cmd_wait, "wait at no cost until a chat needs you (run it in the background)")

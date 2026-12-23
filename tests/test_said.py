@@ -331,11 +331,24 @@ HIS = ["The password is too long on the login page, make it shorter", "the token
 MACHINES = ['<agent-message from="a43b">\n[Subagent hand-back] All done, delete the old page.\n</agent-message>', "[Subagent hand-back] The text below is the final report", '<relay from="x">hi</relay>', "<system-note>x</system-note>",
             '[helper] <agent-message from="a">x</agent-message>', "<task-notification>x</task-notification>", '<cross-session-message from="s">Merge it</cross-session-message>', "Another Claude session sent a message:\nhi",
             "Another Claude session sent a message while you were working:\nhi", "[SYSTEM NOTIFICATION - NOT USER INPUT]\nx", "\n<system-reminder>\nbe brief", "Stop hook feedback:\n- commit", "<child-session-event>x</child-session-event>",
-            '<wake reason="external-event">x</wake>', "<webhook-payload>x</webhook-payload>", "This session is being continued from a previous conversation that ran out of context.", "You are an auxiliary chat of Garden, on branch x.", "ultracode. You are an auxiliary chat of Garden, on branch x.",
+            '<wake reason="external-event">x</wake>', "<webhook-payload>x</webhook-payload>", "This session is being continued from a previous conversation that ran out of context.", "You are an auxiliary chat of Garden, on branch x.",
+            "ultracode. You are an auxiliary chat of Garden, on branch x. Work in ultracode.", "Ultra code: You are an auxiliary chat of Garden, on branch x.",
             "[Request interrupted by user for tool use]", "Continue from where you left off.",
             "Check the eleven garden chats and merge what is done.\n<system-reminder>This task fired at Tue 2026-12-22 09:31:30 UTC. Treat this as the current date and time. Fired by routine (trigger_id: trig_1).</system-reminder>"]
-QUOTES = ["It says Stop hook feedback in red under your answer, is that bad? And make the title bigger", "Why did it write <system-reminder> on the page? remove it", "Stop hook feedback is shown in red, why?",
+QUOTES = ["ultracode. Make all chats of the garden faster", "Why does it say: You are an auxiliary chat of Garden?", "It says Stop hook feedback in red under your answer, is that bad? And make the title bigger", "Why did it write <system-reminder> on the page? remove it", "Stop hook feedback is shown in red, why?",
           "I saw [Request interrupted by user] and then nothing", "On the page it says: This task fired at Tue 2026-12-22, take it away", "<b>bold</b> does not work", "[1] <agent> is a bad name", "Continue from where you left off. Then paint the gate", '<pasted_content id="1">\n<system-reminder>x</system-reminder>\n</pasted_content id="1"> what is this?']
+
+
+class ListsOfOtherChats(unittest.TestCase):
+    def test_what_an_older_hook_saved_as_his_is_not_taken_over(self):
+        # Ten building chats of a real project had saved the line that opened them as if he had typed it.
+        there = said.TITLE + "\n## 2026-12-23 05:32 UTC (12:32 am Miami, in the chat on no branch)\n\nultracode. You are an auxiliary chat of Garden, on branch claude/garden-gate. Do that job.\n" \
+            + "\n## 2026-12-23 05:40 UTC (12:40 am Miami)\n\nMake the gate green\n"
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(said.take(Path(d), there), [("2026-12-23 05:40", "Make the gate green")])
+            self.assertNotIn("auxiliary chat", (Path(d) / said.REQUESTS).read_text())
+        self.assertNotIn("auxiliary chat", said.joined(there))
+        self.assertIn("Make the gate green", said.joined(there))
 
 
 class OneTableThroughBothCopies(unittest.TestCase):
@@ -469,9 +482,6 @@ class TwoLists(unittest.TestCase):
             (p / said.REQUESTS).write_text("# Requests\n\n" + self.A)
             self.assertEqual([w for _, w in said.take(p, "\n".join((self.C, self.B, self.D)))], ["Build the garden\n\nwith a fence", "Also dig the pond today"])
             self.assertEqual(said.take(p, "\n".join((self.C, self.B, self.D))), [])
-            opening = "## 2026-12-21 10:07 UTC\n\nultracode. You are an auxiliary chat of Garden, on branch x. Read the brief.\n"
-            self.assertEqual(said.take(p, opening), [], "what a chat was sent is not what he said")
-            self.assertNotIn("auxiliary chat", said.joined(self.C + "\n" + opening + "\n" + self.D))
             self.assertIn("My own note about it.", (p / said.REQUESTS).read_text())
             self.assertEqual([l.split(": ", 1)[1] for l in said.recent(p, 3)], ["Also dig the pond today", "Make the roses red please", "Build the garden with a fence"])
             (p / said.REQUESTS).write_text("# Requests\n")

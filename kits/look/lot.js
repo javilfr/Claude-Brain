@@ -36,12 +36,12 @@ const LOTS = {
     'a question that the picture answers',
   ],
   hand: [
-    'engraved in one ink: lines that follow the form, close together where it is dark',
-    'an engraving coloured by hand: the same lines, thin clear colour under them',
-    'cut in linoleum: two or three inks and the edge of the knife',
+    'engraved in one ink: every line cut along the form, crowded where it is dark, none where light falls; never a hatching laid over a finished shape',
+    'an engraving coloured by hand: lines cut along the form, thin clear colour under them',
+    'cut in linoleum: two or three inks, the subject\'s own colours, and the edge of the knife',
     'a maker\'s drawing: section, parts, measures, all to scale',
     'cut out of paper in layers, with real shadows',
-    'stitched: threads that follow the form, a few full colours',
+    'stitched: threads that follow the form, in the colours of the thing itself',
   ],
 };
 const root = (d) => (fs.existsSync(path.join(d, '.brain')) ? d : path.dirname(d) === d ? null : root(path.dirname(d)));
@@ -72,6 +72,7 @@ function main() {
       try { if (kept) fs.appendFileSync(file, JSON.stringify({ area, kind: k, lot, on: new Date().toISOString().slice(0, 10) }) + '\n'); } catch { kept = false; }
     }
   }
+  if (!kinds.length || kinds.includes('hand')) console.log('  colours never by lot, nor from the material of the hand: measured in his photographs of the subject, else in the best there are');
   if (again.length) console.log(`Drawn before for another area, all of its kind are used up: ${again.join('; ')}. Solve it another way there.`);
   if (!kept) console.log('Not remembered: this folder is in no project with .brain/. Run it inside the project, or the next draw may give the same.');
 }

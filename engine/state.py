@@ -360,6 +360,22 @@ def outdated(st: dict, later: str) -> bool:
     return bool(later) and then is not None and (c.now() - then).total_seconds() > OLD_NOTE
 
 
+_BRANCH = re.compile(r"\b(?:claude|codex|feature|fix|brain)/[\w./-]*\w")
+
+
+def _in_already(project: Path, step: str) -> str:
+    """A planned step that names a branch which is in this one by now says so: a
+    chat that took a project over was told to merge what it had merged half an
+    hour before, because nobody had written a new position yet."""
+    from . import branches as br
+    named = _BRANCH.findall(step)
+    for n in named:
+        tip = br.sha_of(project, f"refs/remotes/origin/{n}") or br.sha_of(project, f"refs/heads/{n}")
+        if n == br.current_branch(project) or not tip or not br.contains(project, "HEAD", tip):
+            return step
+    return step + (f" (done: {'that branch is' if len(named) == 1 else 'those branches are'} in this one)" if named else "")
+
+
 def position_lines(project: Path) -> list[str]:
     """Where the project stands, from the state file and what happened since:
     whichever is newer comes first."""
@@ -370,7 +386,7 @@ def position_lines(project: Path) -> list[str]:
     lines.append((f"old note of {said.miami(noted(st))}: " if old else "") + f"item: {st.get('item') or 'none'} · last done: {st.get('last_done') or 'none'}"
                  + (" · planned then: " + "; ".join(st["next_list"]) if old and st["next_list"] else ""))
     if st["next_list"] and not old:
-        lines.append("next: " + "; ".join(st["next_list"]))
+        lines.append("next: " + "; ".join(_in_already(project, x) for x in st["next_list"]))
     if st.get("blockers") and st["blockers"] != "none":
         lines.append("blockers: " + st["blockers"])
     if st.get("notes"):
