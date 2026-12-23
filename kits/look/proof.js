@@ -62,7 +62,7 @@ const MIME = {
   wasm: 'application/wasm',
   webmanifest: 'application/manifest+json',
 };
-const ACTIONS = ['goto', 'click', 'type', 'press', 'scroll', 'wait'];
+const ACTIONS = ['goto', 'click', 'type', 'press', 'scroll', 'wait', 'swipe', 'run'];
 const mime = (f) => MIME[path.extname(f).slice(1).toLowerCase()] || 'application/octet-stream';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const first = (e) => String((e && e.message) || e).split('\n')[0];
@@ -125,13 +125,7 @@ function options(argv) {
       stop(`${o.steps}: ${first(e)}`);
     }
     if (!Array.isArray(o.steps)) stop('the steps file must hold a list: [{"click": "text=Add", "name": "form"}]');
-    o.steps.forEach((s, i) =>
-      Object.keys(s).forEach(
-        (k) =>
-          [...ACTIONS, 'name', 'all'].includes(k) ||
-          stop(`step ${i + 1}: unknown "${k}" (have ${ACTIONS.join(', ')}, name, all)`),
-      ),
-    );
+    ready(o.steps, 'the steps file');
   } else o.steps = [];
   return o;
 }
@@ -557,9 +551,9 @@ async function apart([a, b]) {
 // The places on this picture where words meet something, each name once.
 function meets({ places, crossed, near }, scan, seen, photo, base) {
   const where = path.basename(photo, '.png').replace(/^((?:phone|wide)(?:-dark)?-\d+).*/, '$1');
-  const spot = (what, b, of) => places.push({ what, b, of, k: scan.k, photo, where });
-  for (const [t, b] of seen.crossed) if (!crossed.has(t)) crossed.set(t, base) && spot('a line through it', b);
-  for (const [t, b] of seen.near) if (!near.has(t)) near.set(t, base) && spot('something touches it', b);
+  const spot = (what, b, of, word) => places.push({ what, b, of, word, k: scan.k, photo, where });
+  for (const [t, b] of seen.crossed) if (!crossed.has(t)) crossed.set(t, base) && spot('a line through it', b, null, t);
+  for (const [t, b] of seen.near) if (!near.has(t)) near.set(t, base) && spot('something touches it', b, null, t);
   for (const f of scan.faults) if (f.b && !places.some((p) => p.of === f.what)) spot({ close: 'too close', cut: 'cut or covered', overlap: 'over each other', line: 'out of line' }[f.kind], f.b, f.what);
 }
 
@@ -724,10 +718,11 @@ async function told() {
   console.log(faults.size ? `${faults.size} fault${faults.size > 1 ? 's' : ''} a machine can prove in ${n} picture${n > 1 ? 's' : ''}:` : `No fault a machine can prove in ${n} picture${n === 1 ? '' : 's'}.`);
   listed(faults);
   sayBare(bare);
-  sayWordy(wordy);
+  const plain = wordy.filter((x) => x[1] < WORDY).map((x) => x[0]);
+  if (plain.length) console.log(`Only words: ${plain.join(', ')}: without them under ${100 * WORDY}% of the screen is drawn. Readers name this first: what stands there only as words becomes a drawing made from its facts, or falls away.`);
   metWords(crossed, near).forEach((x) => console.log(`Note: ${x}.`));
   if (moving.length) console.log(`Note: these moved while they were taken, so their words were not measured: ${moving.join(', ')}.`);
-  Object.assign(mine, { bench: null, faults: new Map(), crossed: new Map(), near: new Map(), places: [], soft: new Map(), bare: [], moving: [], n: 0 });
+  Object.assign(mine, { bench: null, faults: new Map(), crossed: new Map(), near: new Map(), places: [], soft: new Map(), bare: [], wordy: [], moving: [], n: 0 });
   return faults.size;
 }
 
@@ -757,6 +752,190 @@ async function stirred({ shown, bare, boxes, k }) {
     }
   return of ? n / of : 0;
 }
+
+// One page in a browser of its own, and what is done with it: go somewhere, wait until it rests, ask it. `memo` is what the browser remembers
+// already; `heard` gets the errors, `early` why a picture was taken before the page had come to rest.
+async function desk(browser, { width, height, phone, dark, at, zone, url, heard = [], early = () => {}, memo }) {
+  const ctx = await browser.newContext({
+    viewport: { width, height },
+    deviceScaleFactor: phone ? 2 : 1,
+    isMobile: phone,
+    hasTouch: phone,
+    colorScheme: dark ? 'dark' : 'light',
+    ignoreHTTPSErrors: true,
+    timezoneId: zone,
+  });
+  if (at) await ctx.clock.install({ time: at }); // before the page's scripts and ours; timers, frames and animations go on
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(5000);
+  if (memo)
+    await page.addInitScript((m) => {
+      try {
+        for (const [k, v] of Object.entries(m)) if (localStorage.getItem(k) === null) localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
+      } catch (e) {} // a page without a place of its own remembers nothing
+    }, memo);
+  await page.addInitScript(inPage);
+  page.on('pageerror', (e) => heard.push({ kind: 'console', what: first(e).slice(0, 220) }));
+  page.on('console', (m) => {
+    if (m.type() === 'error' && !/^Failed to load resource/.test(m.text()))
+      heard.push({
+        kind: 'console',
+        what: first(m.text()).slice(0, 220) + (/^file:/.test(url) && /at 'file:/.test(m.text()) ? ' (give the folder instead of the file: it is then served)' : ''),
+      });
+  });
+  page.on('requestfailed', (r) => {
+    const why = (r.failure() || {}).errorText || '';
+    if (!/ABORTED/.test(why)) heard.push({ kind: 'request', what: `${r.resourceType()} ${r.url().slice(0, 140)} (${why.replace('net::', '')})` });
+  });
+  page.on('response', (r) => {
+    if (r.status() >= 400 && !/favicon\.ico$/.test(r.url())) heard.push({ kind: 'request', what: `${r.request().resourceType()} ${r.url().slice(0, 140)} (${r.status()})` });
+  });
+  const onWay = new Set(); // requests on their way
+  const stuck = new Set(); // those that were waited for in vain
+  const asks = {}; // how often each address was asked for: a page that looks for news again and again is not loading
+  page.on('request', (r) => {
+    const where = r.url().split('?')[0];
+    asks[where] = (asks[where] || 0) + 1;
+    if (asks[where] < 6 && !/eventsource|websocket|ping|media/.test(r.resourceType())) onWay.add(r);
+  });
+  for (const end of ['requestfinished', 'requestfailed']) page.on(end, (r) => onWay.delete(r) || stuck.delete(r));
+  let patience = 10000;
+  let alive = false; // a canvas that is never at rest: water, a game
+  const ask = (fn, arg) => within(25000, 'the page stopped answering: a script runs without end', page.evaluate(fn, arg));
+  // At rest: nothing on its way, no canvas in view drawn on, and a page that answers at once. Two equal pictures prove less: while a
+  // map works out its next layer the browser hands out the last frame again. A canvas gets a longer silence, its layers come in bursts;
+  // one that is drawn on without a pause for three seconds, with nothing on its way, lives, and no picture of it waits again.
+  // After opening and scrolling, what the page has planned for the next seconds is waited for too; after a tap it is not, or a
+  // short message would be gone before its picture.
+  const rest = async (cap, tapped) => {
+    const end = Date.now() + patience;
+    let since = Date.now();
+    let art = false;
+    let why = '';
+    let asked = !!tapped;
+    let left = '';
+    let still = Date.now(); // when the canvas last was at rest, or something was on its way
+    for (;;) {
+      await page.waitForTimeout(80);
+      const t = Date.now();
+      const drawn = await ask(() => window.__proof.drawn()).catch((e) => /context|navigat/i.test(e.message) || stop(first(e))); // it moved on to another page
+      const now = Date.now();
+      art = art || drawn;
+      if (!drawn || onWay.size) still = now;
+      if (drawn && !onWay.size && now - still > (alive ? 700 : 3000)) {
+        alive = true;
+        break;
+      }
+      const busy = drawn ? 'a canvas' : onWay.size ? [...onWay][0].url().slice(0, 100) : now - t > 250 ? 'a script' : '';
+      if (busy) [since, why] = [now, busy];
+      if (now - since > (art ? 1000 : 350)) {
+        const ms = asked ? 0 : await ask(() => window.__proof.planned());
+        asked = true;
+        if (!ms) break;
+        await page.waitForTimeout(ms + 50);
+        since = Date.now();
+        continue;
+      }
+      if (now > end) {
+        left = why;
+        onWay.forEach((r) => stuck.add(r)); // what stays open for ever is waited for once
+        onWay.clear();
+        patience = 3000;
+        break;
+      }
+    }
+    if (stuck.size) left = [...stuck][0].url().slice(0, 100);
+    early(left);
+    await ask(
+      ([ms, w]) => {
+        window.__proof.width = w;
+        return window.__proof.settle(ms);
+      },
+      [cap, width],
+    );
+  };
+  const settle = async (tapped) => {
+    await page.waitForLoadState('domcontentloaded', { timeout: 15000 }).catch(() => {});
+    await rest(8000, tapped);
+  };
+  // Through one of its doors: the page again from the start, then the link's address, or a tap on the button.
+  const enter = async (d) => {
+    await page.goto(url, { waitUntil: 'commit', timeout: 30000 });
+    await settle();
+    if (d.to) await page.goto(d.to, { waitUntil: 'commit', timeout: 30000 });
+    else {
+      const i = (await ask(() => window.__proof.doors())).find((x) => x.kind === d.kind && x.text === d.text);
+      if (!i) return false;
+      await page.locator(`[data-proof-door="${i.i}"]`).first().click({ timeout: 2000 });
+    }
+    await settle(true);
+    return new URL(page.url()).host === new URL(url).host;
+  };
+  const close = () => within(5000, '', ctx.close()).catch(() => {});
+  return { page, ask, rest, settle, enter, close };
+}
+
+// One step of a list: what a person does next.
+async function act({ page, ask }, s, url) {
+  const at = (sel) => page.locator(sel).locator('visible=true').first();
+  for (const [k, v] of Object.entries(s)) {
+    if (k === 'goto') await page.goto(new URL(v, url).href, { waitUntil: 'commit', timeout: 30000 });
+    else if (k === 'click') {
+      if (Array.isArray(v)) await page.mouse.click(...v);
+      else await at(v).click();
+    } else if (k === 'type') await at(v[0]).fill(String(v[1]));
+    else if (k === 'press') await page.keyboard.press(v);
+    else if (k === 'scroll') {
+      if (typeof v === 'number' || v === 'end') await ask((y) => window.__proof.go(y), v);
+      else await at(v).evaluate((e) => e.scrollIntoView({ block: 'start', inline: 'center', behavior: 'instant' }));
+    } else if (k === 'wait') await page.waitForTimeout(v);
+    else if (k === 'run') await ask((code) => (0, eval)(code), v);
+    else if (k === 'swipe') {
+      // a finger, or the mouse where there is none: from here to there in so many milliseconds, faster towards the end as a hand is
+      const [from, to, ms = 160] = v;
+      const steps = Math.max(4, Math.round(ms / 12));
+      const spot = (i) => [0, 1].map((n) => from[n] + (to[n] - from[n]) * (i / steps) ** 1.5);
+      const cdp = await page.context().newCDPSession(page);
+      const finger = await ask(() => navigator.maxTouchPoints > 0);
+      const send = (type, [x, y]) => (finger ? cdp.send('Input.dispatchTouchEvent', { type: `touch${{ down: 'Start', move: 'Move', up: 'End' }[type]}`, touchPoints: type === 'up' ? [] : [{ x, y }] }) : cdp.send('Input.dispatchMouseEvent', { type: { down: 'mousePressed', move: 'mouseMoved', up: 'mouseReleased' }[type], x, y, button: 'left', buttons: 1, clickCount: 1 }));
+      await send('down', from);
+      for (let i = 1; i <= steps; i += 1) {
+        await page.waitForTimeout(ms / steps);
+        await send('move', spot(i));
+      }
+      await send('up', to);
+      await cdp.detach().catch(() => {});
+    }
+  }
+}
+// A list of steps, checked before a browser is opened.
+const ready = (steps, where) => {
+  if (!Array.isArray(steps)) stop(`${where}: the steps must be a list: [{"click": "text=Add"}]`);
+  steps.forEach((s, i) => Object.keys(s).forEach((k) => [...ACTIONS, 'name', 'all'].includes(k) || stop(`${where}, step ${i + 1}: unknown "${k}" (have ${ACTIONS.join(', ')}, name, all)`)));
+  return steps;
+};
+
+// Something one run finds out and another waits for.
+function later() {
+  let done;
+  const p = new Promise((ok) => (done = ok));
+  return Object.assign(p, {
+    known: false,
+    done(v) {
+      p.known = true;
+      done(v);
+    },
+  });
+}
+// What is collected about words and pictures, each thing once.
+const lists = () => ({
+  faults: new Map(),
+  crossed: new Map(), // words that something runs through -> the first picture that shows it
+  near: new Map(), // words that something drawn touches
+  soft: new Map(), // pictures with too few pixels, the worst place of each
+  tiny: new Map(), // what is drawn small, each where most of it is seen
+});
+const BEHIND = 3; // pages behind the first one that are looked at
 
 async function main() {
   const began = Date.now();
@@ -818,341 +997,271 @@ async function main() {
       return 0;
     }
     const bench = await browser.newPage();
-    const faults = new Map();
-    const notes = new Set();
-    let habits = null;
-    const unfinished = new Set();
-    const dots = [];
-    const hasty = [];
-    const wordy = []; // each phone screen, and how much of it is drawn
-    const crossed = new Map(); // words that something runs through -> the first picture that shows it
-    const near = new Map(); // words that something drawn touches
-    const places = []; // where on which picture
-    const soft = new Map(); // pictures with too few pixels, the worst place of each
-    const tiny = new Map(); // what is drawn small, each where most of it is seen
     const LIGHT_ONLY = 'no dark version: the page looks the same when the phone is set to dark; if a button of the page changes it, reach that with a "click" step';
-    let failed = null;
-    let behind = o.steps.length || o.alone ? [] : null; // the pages behind the first one, found once and then opened at every size
-    const wides = []; // each view on a computer, with its pictures
-    const lines = [];
-    const sheets = [];
-    for (const kind of o.wide ? ['phone', 'wide'] : ['phone']) {
+    const kinds = o.wide ? ['phone', 'wide'] : ['phone'];
+    const themes = o.dark ? ['dark'] : ['light', 'dark'];
+    // Every size and both lights at the same time, each in a browser of its own: one after the other they took a minute, and whoever builds waits
+    // for this a dozen times. What one needs from another it waits for; the lists are put together at the end, in the order below.
+    const doors = later(); // the pages behind the first one, found once and then opened at every size
+    if (o.steps.length || o.alone) doors.done([]);
+    const shared = Object.fromEntries(kinds.map((k) => [k, { look: later(), opening: later(), counted: Array.from({ length: BEHIND }, later) }]));
+    const run = async (kind, theme) => {
+      const got = { ...lists(), tiles: [], back: [], lines: [], wides: [], hasty: [], dots: [], wordy: [], places: [], unfinished: new Set(), notes: new Set(), habits: null, failed: null };
+      const { faults, notes, unfinished, dots, hasty, wordy, crossed, near, places, soft, tiny, wides, lines, tiles, back } = got;
+      // tiles and back: the first page's pictures, and those of the pages behind it on a sheet of their own, or the opening would be a stamp on it
       const phone = kind === 'phone';
       const [vw, vh] = phone ? o.size || [390, 844] : [1440, 900];
-      const tiles = [];
-      const back = []; // the pictures of the pages behind the first one: a sheet of their own, or the opening would be a stamp on it
-      let lightLook = null;
-      for (const theme of o.dark ? ['dark'] : ['light', 'dark']) {
-        const ctx = await browser.newContext({
-          viewport: { width: vw, height: vh },
-          deviceScaleFactor: phone ? 2 : 1,
-          isMobile: phone,
-          hasTouch: phone,
-          colorScheme: theme,
-          ignoreHTTPSErrors: true,
-          timezoneId: o.zone,
-        });
-        if (o.at) await ctx.clock.install({ time: o.at }); // before the page's scripts and ours; timers, frames and animations go on
-        const page = await ctx.newPage();
-        page.setDefaultTimeout(5000);
-        await page.addInitScript(inPage);
-        const stem = `${kind}${theme === 'dark' ? '-dark' : ''}`;
-        let count = 0;
-        let photo = '';
-        let inside = false;
-        const fault = (f, where = '') => {
-          const key = `${f.kind}|${f.who || ''}|${f.what}`;
-          if (!faults.has(key)) faults.set(key, { ...f, where });
-        };
-        const heard = [];
-        page.on('pageerror', (e) => heard.push({ kind: 'console', what: first(e).slice(0, 220) }));
-        page.on('console', (m) => {
-          if (m.type() === 'error' && !/^Failed to load resource/.test(m.text()))
-            heard.push({
-              kind: 'console',
-              what:
-                first(m.text()).slice(0, 220) +
-                (/^file:/.test(url) && /at 'file:/.test(m.text())
-                  ? ' (give the folder instead of the file: it is then served)'
-                  : ''),
-            });
-        });
-        page.on('requestfailed', (r) => {
-          const why = (r.failure() || {}).errorText || '';
-          if (!/ABORTED/.test(why))
-            heard.push({ kind: 'request', what: `${r.resourceType()} ${r.url().slice(0, 140)} (${why.replace('net::', '')})` });
-        });
-        page.on('response', (r) => {
-          if (r.status() >= 400 && !/favicon\.ico$/.test(r.url()))
-            heard.push({ kind: 'request', what: `${r.request().resourceType()} ${r.url().slice(0, 140)} (${r.status()})` });
-        });
-        const open = new Set(); // requests on their way
-        const stuck = new Set(); // those that were waited for in vain
-        const asks = {}; // how often each address was asked for: a page that looks for news again and again is not loading
-        page.on('request', (r) => {
-          const where = r.url().split('?')[0];
-          asks[where] = (asks[where] || 0) + 1;
-          if (asks[where] < 6 && !/eventsource|websocket|ping|media/.test(r.resourceType())) open.add(r);
-        });
-        for (const end of ['requestfinished', 'requestfailed']) page.on(end, (r) => open.delete(r) || stuck.delete(r));
-        let patience = 10000;
-        let early = '';
-        const ask = (fn, arg) => within(25000, 'the page stopped answering: a script runs without end', page.evaluate(fn, arg));
-        // At rest: nothing on its way, no canvas in view drawn on, and a page that answers at once. Two equal pictures prove less: while a
-        // map works out its next layer the browser hands out the last frame again. A canvas gets a longer silence, its layers come in bursts.
-        // After opening and scrolling, what the page has planned for the next seconds is waited for too; after a tap it is not, or a
-        // short message would be gone before its picture.
-        const rest = async (cap, tapped) => {
-          const end = Date.now() + patience;
-          let since = Date.now();
-          let art = false;
-          let why = '';
-          let asked = !!tapped;
-          early = '';
-          for (;;) {
-            await page.waitForTimeout(80);
-            const t = Date.now();
-            const drawn = await ask(() => window.__proof.drawn()).catch((e) => /context|navigat/i.test(e.message) || stop(first(e))); // it moved on to another page
-            const now = Date.now();
-            art = art || drawn;
-            const busy = drawn ? 'a canvas' : open.size ? [...open][0].url().slice(0, 100) : now - t > 250 ? 'a script' : '';
-            if (busy) [since, why] = [now, busy];
-            if (now - since > (art ? 1000 : 350)) {
-              const ms = asked ? 0 : await ask(() => window.__proof.planned());
-              asked = true;
-              if (!ms) break;
-              await page.waitForTimeout(ms + 50);
-              since = Date.now();
-              continue;
-            }
-            if (now > end) {
-              early = why;
-              open.forEach((r) => stuck.add(r)); // what stays open for ever is waited for once
-              open.clear();
-              patience = 3000;
-              break;
-            }
-          }
-          if (stuck.size) early = [...stuck][0].url().slice(0, 100);
-          await ask(
-            ([ms, w]) => {
-              window.__proof.width = w;
-              return window.__proof.settle(ms);
-            },
-            [cap, vw],
-          );
-        };
-        const settle = async (tapped) => {
-          await page.waitForLoadState('domcontentloaded', { timeout: 15000 }).catch(() => {});
-          await rest(8000, tapped);
-        };
-        const take = async (name, last, about) => {
-          count += 1;
-          photo = file(
-            `${stem}-${count}${
-              name
-                ? `-${name
-                    .toLowerCase()
-                    .replace(/[^\p{L}\p{N}]+/gu, '-')
-                    .replace(/^-|-$/g, '')
-                    .slice(0, 40)}`
-                : ''
-            }.png`,
-          );
-          await shoot(page, photo);
-          if (early) hasty.push([path.basename(photo, '.png'), early]);
-          if (theme === 'light')
-            for (const { key, b, part } of await ask(() => window.__proof.small()))
-              if (!tiny.has(key) || tiny.get(key).part < part - 0.01) tiny.set(key, { b, part, k: vw, photo });
-          const { scan, seen, shown, bare } = await gauge(page, bench, photo, ask, last, phone);
-          const z = (vw * (phone ? 2 : 1)) / scan.k;
-          const base = path.basename(photo).replace(/png$/, o.webp ? 'webp' : 'png');
-          const whole = await ask(() => window.__proof.page()); // again in each state: an open form may be what is too wide
-          whole.faults.forEach((f) => fault(f, base));
-          whole.notes.forEach((n) => notes.add(n));
-          whole.unfinished.forEach((t) => unfinished.add(t));
-          if (!habits) habits = whole.habits;
-          for (const f of [...scan.faults, ...seen.low]) fault(f, `${base} at ${Math.round(f.x * z)}, ${Math.round(f.y * z)}`);
-          meets({ places, crossed, near }, scan, seen, photo, base);
-          for (const s of await ask((n) => window.__proof.soft(n), phone ? 3 : 2)) {
-            const key = `${kind}|${s.flat ? 'flat' : s.bent ? 'bent' : 'few'}|${s.name}`;
-            if (!soft.has(key) || soft.get(key).k > s.k) soft.set(key, { ...s, where: base });
-          }
-          if (seen.flat) fault({ kind: 'blank', what: 'the whole screen is one colour' }, base);
-          if (scan.art)
-            notes.add('a canvas fills most of the screen: what is drawn in it, words included, only your eye can judge');
-          if (scan.dots) dots.push(base);
-          (inside ? back : tiles).push({ file: photo, label: path.basename(photo, '.png').replace(/-/g, ' ') });
-          lines.push([photo, about]);
-          if (phone && theme === 'light') wordy.push([lines[lines.length - 1], await bench.evaluate(drawnOn, bare || shown)]);
-        };
-        const screens = async (name, about, most = MAX_SCREENS) => {
-          // from the top to the end, each screen starting where the last one ended
-          await ask(() => window.__proof.go(0));
-          await rest(8000);
-          const from = lines.length;
-          let skipped = false;
-          for (let n = 1; ; n += 1) {
-            const w = await ask(() => window.__proof.where());
-            await take(name, w.end, about);
-            if (w.end) break;
-            const skip = n === most - 1 && w.y + w.step < w.far;
-            if (skip) skipped = true;
-            if (skip && !inside) {
-              notes.add(
-                `long page: after its first ${n} screens only the last one was photographed; reach the others with a "scroll" step`,
-              );
-            }
-            await ask((y) => window.__proof.go(y), skip || n >= most ? 'end' : w.y + w.step);
-            await rest(6000);
-            const now = await ask(() => window.__proof.where());
-            if (now.y <= w.y + 1 || n >= most) break;
-          }
-          const all = lines.slice(from);
-          all.forEach((l, i) => {
-            l[1] = `${about}${all.length > 1 ? `, screen ${i + 1} of ${all.length}${skipped ? ' photographed' : ''}` : ''}`;
-          });
-        };
-        // Through one of its doors: the page again from the start, then the link's address, or a tap on the button.
-        const enter = async (d) => {
-          await page.goto(url, { waitUntil: 'commit', timeout: 30000 });
-          await settle();
-          if (d.to) await page.goto(d.to, { waitUntil: 'commit', timeout: 30000 });
-          else {
-            const i = (await ask(() => window.__proof.doors())).find((x) => x.kind === d.kind && x.text === d.text);
-            if (!i) return false;
-            await page.locator(`[data-proof-door="${i.i}"]`).first().click({ timeout: 2000 });
-          }
-          await settle(true);
-          return new URL(page.url()).host === new URL(url).host;
-        };
-        // One page of each kind behind the first: makers looked at their opening and never at these, and there the readers found the
-        // word with a line through it and the computer's half-empty screen. Never longer than twenty seconds.
-        const walk = async () => {
-          const found = [];
-          const start = (await page.screenshot()).toString('base64');
-          const seen = [await ask(() => window.__proof.built())];
-          const doors = (await ask(() => window.__proof.doors())).filter((d, i, all) => !d.to || all.findIndex((x) => x.to === d.to) === i);
-          const till = Date.now() + 20000;
-          for (const d of doors.slice(0, 12)) {
-            if (found.length === 3 || Date.now() > till) break;
-            try {
-              if (!(await enter(d))) continue;
-              await ask(() => window.__proof.go(0));
-              if ((await bench.evaluate(apart, [start, (await page.screenshot()).toString('base64')])) < 0.2) continue;
-              const built = await ask(() => window.__proof.built());
-              const alike = (a) => a.filter((x) => built.includes(x)).length / new Set([...a, ...built]).size;
-              // The first page with another thing on it is the first page, and a second bird's page is the first bird's again. Measured on six
-              // apps: 0.97 and more, 0.63 to 1; two different pages of one app 0.51 at most.
-              if (seen.some((a, i) => alike(a) > (i ? 0.6 : 0.95))) continue;
-              seen.push(built);
-              found.push({ ...d, name: d.text || decodeURIComponent(d.to.split(/[/#=]/).pop() || '').replace(/\.html?$/, '') || `view ${found.length + 1}` });
-            } catch (e) {} // a door that does not open is no page
-          }
-          return found;
-        };
-        try {
-          await page.goto(url, { waitUntil: 'commit', timeout: 30000 }).catch((e) => stop(`could not open ${url}: ${first(e)}`));
-          await page.waitForLoadState('load', { timeout: 8000 }).catch(() => {});
-          await settle();
-          const look = await ask(() => window.__proof.look());
-          if (theme === 'light') lightLook = look;
-          else if (!o.dark && look === lightLook) {
-            if (phone) notes.add(LIGHT_ONLY);
-            continue;
-          }
-          const from = lines.length;
-          await screens('', theme);
-          // Only the colour of a field or a link was another one, and no picture shows it: the rest would be the same pictures twice.
-          const night = theme === 'dark' && !o.dark ? lines.slice(from).map((l) => l[0]) : [];
-          const twin = (f) => f.replace(`${kind}-dark-`, `${kind}-`);
-          if (night.length && night.every((f) => fs.existsSync(twin(f)) && fs.readFileSync(f).equals(fs.readFileSync(twin(f))))) {
-            for (const list of [lines, tiles]) list.splice(0, list.length, ...list.filter((l) => !night.includes(l.file || l[0])));
-            night.forEach((f) => fs.unlinkSync(f));
-            for (const h of hasty.splice(0)) if (!h[0].startsWith(`${kind}-dark-`)) hasty.push(h);
-            for (const d of dots.splice(0)) if (!d.startsWith(`${kind}-dark-`)) dots.push(d);
-            for (const f of faults.values()) f.where = twin(f.where || '');
-            for (const list of [crossed, near]) for (const [t, where] of list) list.set(t, twin(where));
-            if (phone) notes.add(LIGHT_ONLY);
-            continue;
-          }
-          if (!phone && theme === 'light') wides.push(["The computer's opening screen", lines.slice(from).map((l) => l[0])]);
-          if (!behind) {
-            await ask(() => window.__proof.go(0));
-            behind = await walk();
-          }
-          for (const d of behind) {
-            // whoever calls this waits a minute or two, not longer: on a slow machine the later sizes see fewer pages
-            if (Date.now() - began > (phone ? 45000 : 75000)) {
-              notes.add(`no time left at ${vw} px${theme === 'dark' ? ' in the dark' : ''} for ${behind.slice(behind.indexOf(d)).map((x) => `“${x.name}”`).join(', ')}: open what matters there with --steps`);
-              break;
-            }
-            inside = true;
-            const n = count + 1;
-            try {
-              if (await enter(d)) {
-                if (theme === 'light' || o.dark) {
-                  await screens(d.name, `${theme}, behind it: ${d.name}`, phone ? 4 : 2);
-                  d[kind] = count + 1 - n;
-                  if (!phone && theme === 'light') wides.push([`The computer's page “${d.name}”`, lines.slice(-d[kind]).map((l) => l[0])]);
-                } else {
-                  await ask(() => window.__proof.go(0));
-                  await rest(3000);
-                  await take(d.name, false, `${theme}, behind it: ${d.name}`);
-                  count += (d[kind] || 1) - 1; // the same number for the same screen by day and by night
-                }
-              }
-            } catch (e) {
-              notes.add(`“${d.name}” did not open at this size (${kind}, ${theme}): ${first(e).slice(0, 120)}`);
-            }
-            inside = false;
-          }
-          if (o.steps.length) await ask(() => window.__proof.go(0));
-          for (const [i, s] of o.steps.entries()) {
-            try {
-              const at = (sel) => page.locator(sel).locator('visible=true').first();
-              for (const [k, v] of Object.entries(s)) {
-                if (k === 'goto') await page.goto(new URL(v, url).href, { waitUntil: 'commit', timeout: 30000 });
-                else if (k === 'click') {
-                  if (Array.isArray(v)) await page.mouse.click(...v);
-                  else await at(v).click();
-                } else if (k === 'type') await at(v[0]).fill(String(v[1]));
-                else if (k === 'press') await page.keyboard.press(v);
-                else if (k === 'scroll') {
-                  if (typeof v === 'number') await ask((y) => window.__proof.go(y), v);
-                  else await at(v).evaluate((e) => e.scrollIntoView({ block: 'start', inline: 'center', behavior: 'instant' }));
-                } else if (k === 'wait') await page.waitForTimeout(v);
-              }
-              await settle(s.click || s.type || s.press);
-              if (s.name) {
-                if (s.all) await screens(s.name, `${theme}, ${s.name}`);
-                else await take(s.name, false, `${theme}, ${s.name}`);
-              }
-            } catch (e) {
-              const f = file(`${stem}-${count + 1}-step-${i + 1}-failed.png`);
-              await shoot(page, f).catch(() => {});
-              stop(
-                `step ${i + 1} ${JSON.stringify(s)} failed: ${/Timeout/.test(e.message) ? 'nothing visible matches it, or something lies over it' : first(e)}. ${f} shows where it stood`,
-              );
-            }
-          }
-        } catch (e) {
-          failed = `${stem}: ${first(e)}`;
-        } finally {
-          heard.forEach((h) => fault(h));
-          await within(5000, '', ctx.close()).catch(() => {});
+      const { look: lookOf, opening, counted } = shared[kind];
+      const leads = theme === themes[0]; // the first light of a size: the other one is held against it
+      const stem = `${kind}${theme === 'dark' ? '-dark' : ''}`;
+      const fault = (f, where = '') => {
+        const key = `${f.kind}|${f.who || ''}|${f.what}`;
+        if (!faults.has(key)) faults.set(key, { ...f, where });
+      };
+      const heard = [];
+      const desks = [];
+      let count = 0;
+      let photo = '';
+      let inside = false;
+      let early = '';
+      const open = async (quiet) => {
+        const d = await desk(browser, { width: vw, height: vh, phone, dark: theme === 'dark', at: o.at, zone: o.zone, url, heard, early: (why) => quiet || (early = why) });
+        desks.push(d);
+        return d;
+      };
+      let bench; // each run weighs its own pictures
+      let page;
+      let ask;
+      let rest;
+      let settle;
+      let enter;
+      const take = async (name, last, about) => {
+        count += 1;
+        photo = file(
+          `${stem}-${count}${
+            name
+              ? `-${name
+                  .toLowerCase()
+                  .replace(/[^\p{L}\p{N}]+/gu, '-')
+                  .replace(/^-|-$/g, '')
+                  .slice(0, 40)}`
+              : ''
+          }.png`,
+        );
+        await shoot(page, photo);
+        if (early) hasty.push([path.basename(photo, '.png'), early]);
+        if (theme === 'light')
+          for (const { key, b, part } of await ask(() => window.__proof.small()))
+            if (!tiny.has(key) || tiny.get(key).part < part - 0.01) tiny.set(key, { b, part, k: vw, photo });
+        const { scan, seen, shown, bare } = await gauge(page, bench, photo, ask, last, phone);
+        const z = (vw * (phone ? 2 : 1)) / scan.k;
+        const base = path.basename(photo).replace(/png$/, o.webp ? 'webp' : 'png');
+        const whole = await ask(() => window.__proof.page()); // again in each state: an open form may be what is too wide
+        whole.faults.forEach((f) => fault(f, base));
+        whole.notes.forEach((n) => notes.add(n));
+        whole.unfinished.forEach((t) => unfinished.add(t));
+        if (!got.habits) got.habits = whole.habits;
+        for (const f of [...scan.faults, ...seen.low]) fault(f, `${base} at ${Math.round(f.x * z)}, ${Math.round(f.y * z)}`);
+        meets({ places, crossed, near }, scan, seen, photo, base);
+        for (const s of await ask((n) => window.__proof.soft(n), phone ? 3 : 2)) {
+          const key = `${kind}|${s.flat ? 'flat' : s.bent ? 'bent' : 'few'}|${s.name}`;
+          if (!soft.has(key) || soft.get(key).k > s.k) soft.set(key, { ...s, where: base });
         }
-        if (failed) break;
+        if (seen.flat) fault({ kind: 'blank', what: 'the whole screen is one colour' }, base);
+        if (scan.art)
+          notes.add('a canvas fills most of the screen: what is drawn in it, words included, only your eye can judge');
+        if (scan.dots) dots.push(base);
+        (inside ? back : tiles).push({ file: photo, label: path.basename(photo, '.png').replace(/-/g, ' '), of: inside });
+        lines.push([photo, about]);
+        if (phone && theme === 'light') wordy.push([lines[lines.length - 1], await bench.evaluate(drawnOn, bare || shown)]);
+      };
+      const screens = async (name, about, most = MAX_SCREENS) => {
+        // from the top to the end, each screen starting where the last one ended
+        await ask(() => window.__proof.go(0));
+        await rest(8000);
+        const from = lines.length;
+        let skipped = false;
+        for (let n = 1; ; n += 1) {
+          const w = await ask(() => window.__proof.where());
+          await take(name, w.end, about);
+          if (w.end) break;
+          const skip = n === most - 1 && w.y + w.step < w.far;
+          if (skip) skipped = true;
+          if (skip && !inside) {
+            notes.add(
+              `long page: after its first ${n} screens only the last one was photographed; reach the others with a "scroll" step`,
+            );
+          }
+          await ask((y) => window.__proof.go(y), skip || n >= most ? 'end' : w.y + w.step);
+          await rest(6000);
+          const now = await ask(() => window.__proof.where());
+          if (now.y <= w.y + 1 || n >= most) break;
+        }
+        const all = lines.slice(from);
+        all.forEach((l, i) => {
+          l[1] = `${about}${all.length > 1 ? `, screen ${i + 1} of ${all.length}${skipped ? ' photographed' : ''}` : ''}`;
+        });
+      };
+      // One page of each kind behind the first: makers looked at their opening and never at these, and there the readers found the
+      // word with a line through it and the computer's half-empty screen. Three doors are tried at a time, never longer than twenty
+      // seconds, while the first page is photographed.
+      const walk = async (start, built, all) => {
+        const found = [];
+        const seen = [built];
+        const tried = all.slice(0, 12).map(later);
+        const till = Date.now() + 20000;
+        let next = 0;
+        let enough = false;
+        const scout = async () => {
+          const desk = await open(true);
+          const own = await browser.newPage();
+          while (next < tried.length && !enough && Date.now() < till) {
+            const i = (next += 1) - 1;
+            let what = null;
+            try {
+              if (await desk.enter(all[i])) {
+                await desk.ask(() => window.__proof.go(0));
+                if ((await own.evaluate(apart, [start, (await desk.page.screenshot()).toString('base64')])) >= 0.2) what = await desk.ask(() => window.__proof.built());
+              }
+            } catch (e) {} // a door that does not open is no page
+            tried[i].done(what);
+          }
+          await own.close();
+        };
+        const scouts = Promise.all([0, 1, 2].slice(0, tried.length).map(() => scout().catch(() => {}))).then(() => tried.forEach((t) => t.done(null)));
+        for (const [i, d] of all.slice(0, 12).entries()) {
+          if (found.length === BEHIND) break;
+          const that = await tried[i];
+          const alike = (a) => a.filter((x) => that.includes(x)).length / new Set([...a, ...that]).size;
+          // The first page with another thing on it is the first page, and a second bird's page is the first bird's again. Measured on six
+          // apps: 0.97 and more, 0.63 to 1; two different pages of one app 0.51 at most.
+          if (!that || seen.some((a, n) => alike(a) > (n ? 0.6 : 0.95))) continue;
+          seen.push(that);
+          found.push({ ...d, name: d.text || decodeURIComponent(d.to.split(/[/#=]/).pop() || '').replace(/\.html?$/, '') || `view ${found.length + 1}` });
+        }
+        enough = true;
+        doors.done(found);
+        await scouts;
+      };
+      try {
+        bench = await browser.newPage();
+        ({ page, ask, rest, settle, enter } = await open());
+        await page.goto(url, { waitUntil: 'commit', timeout: 30000 }).catch((e) => stop(`could not open ${url}: ${first(e)}`));
+        await page.waitForLoadState('load', { timeout: 8000 }).catch(() => {});
+        await settle();
+        const look = await ask(() => window.__proof.look());
+        if (leads) lookOf.done(look);
+        else if (look === (await lookOf)) {
+          if (phone) notes.add(LIGHT_ONLY);
+          return got;
+        }
+        let walked;
+        if (leads && kind === kinds[0] && !doors.known) {
+          const ways = (await ask(() => window.__proof.doors())).filter((d, i, all) => !d.to || all.findIndex((x) => x.to === d.to) === i);
+          walked = walk((await page.screenshot()).toString('base64'), await ask(() => window.__proof.built()), ways).catch(() => doors.done([]));
+        }
+        await screens('', theme);
+        if (leads) opening.done(true);
+        else await opening;
+        // Only the colour of a field or a link was another one, and no picture shows it: the rest would be the same pictures twice.
+        const night = leads ? [] : lines.map((l) => l[0]);
+        const twin = (f) => f.replace(`${kind}-dark-`, `${kind}-`);
+        if (night.length && night.every((f) => fs.existsSync(twin(f)) && fs.readFileSync(f).equals(fs.readFileSync(twin(f))))) {
+          night.forEach((f) => fs.unlinkSync(f));
+          for (const list of [lines, tiles, hasty, dots, places]) list.length = 0;
+          for (const f of faults.values()) f.where = twin(f.where || '');
+          for (const list of [crossed, near]) for (const [t, where] of list) list.set(t, twin(where));
+          if (phone) notes.add(LIGHT_ONLY);
+          return got;
+        }
+        if (!phone && theme === 'light') wides.push(["The computer's opening screen", lines.map((l) => l[0])]);
+        const behind = await doors;
+        for (const [i, d] of behind.entries()) {
+          // whoever calls this waits a minute, not longer: on a slow machine the later pages are left out
+          if (Date.now() - began > 60000) {
+            notes.add(`no time left at ${vw} px${theme === 'dark' ? ' in the dark' : ''} for ${behind.slice(i).map((x) => `“${x.name}”`).join(', ')}: open what matters there with --steps`);
+            break;
+          }
+          inside = d;
+          const n = count + 1;
+          try {
+            if (await enter(d)) {
+              if (leads) {
+                await screens(d.name, `${theme}, behind it: ${d.name}`, phone ? 4 : 2);
+                if (!phone && theme === 'light') wides.push([`The computer's page “${d.name}”`, lines.slice(n - 1 - count).map((l) => l[0])]);
+              } else {
+                await ask(() => window.__proof.go(0));
+                await rest(3000);
+                await take(d.name, false, `${theme}, behind it: ${d.name}`);
+              }
+            }
+          } catch (e) {
+            notes.add(`“${d.name}” did not open at this size (${kind}, ${theme}): ${first(e).slice(0, 120)}`);
+          }
+          if (leads) counted[i].done(count + 1 - n);
+          else if (count >= n) count += Math.max(1, await counted[i]) - 1; // the same number for the same screen by day and by night
+          inside = false;
+        }
+        await walked;
+        if (o.steps.length) await ask(() => window.__proof.go(0));
+        for (const [i, s] of o.steps.entries()) {
+          try {
+            await act({ page, ask }, s, url);
+            await settle(s.click || s.type || s.press || s.swipe);
+            if (s.name) {
+              if (s.all) await screens(s.name, `${theme}, ${s.name}`);
+              else await take(s.name, false, `${theme}, ${s.name}`);
+            }
+          } catch (e) {
+            const f = file(`${stem}-${count + 1}-step-${i + 1}-failed.png`);
+            await shoot(page, f).catch(() => {});
+            stop(
+              `step ${i + 1} ${JSON.stringify(s)} failed: ${/Timeout/.test(e.message) ? 'nothing visible matches it, or something lies over it' : first(e)}. ${f} shows where it stood`,
+            );
+          }
+        }
+      } catch (e) {
+        got.failed = `${stem}: ${first(e)}`;
+      } finally {
+        if (leads) [lookOf, opening, ...counted].forEach((x) => x.done(null)); // nobody waits for what will not come
+        if (leads && kind === kinds[0]) doors.done([]);
+        heard.forEach((h) => fault(h));
+        await within(5000, '', Promise.all([...desks.map((d) => d.close()), bench && bench.close()])).catch(() => {});
       }
-      if (tiles.length + o.refs.length > 1) {
+      return got;
+    };
+    const runs = await Promise.all(kinds.flatMap((kind) => themes.map(async (theme) => ({ kind, ...(await run(kind, theme)) }))));
+    const cut = runs.findIndex((r) => r.failed);
+    for (const r of cut < 0 ? [] : runs.splice(cut + 1)) r.lines.forEach(([f]) => fs.rmSync(f, { force: true })); // as if they had not begun
+    const { faults, crossed, near, soft, tiny } = lists();
+    const places = []; // where on which picture
+    const notes = new Set();
+    const unfinished = new Set();
+    for (const r of runs) {
+      for (const [all, more] of [[faults, r.faults], [crossed, r.crossed], [near, r.near]]) for (const [k, v] of more) if (!all.has(k)) all.set(k, v);
+      for (const p of r.places) if (!places.some((x) => (p.of ? x.of === p.of : x.what === p.what && x.word === p.word))) places.push(p);
+      for (const [k, v] of r.soft) if (!soft.has(k) || soft.get(k).k > v.k) soft.set(k, v);
+      for (const [k, v] of r.tiny) if (!tiny.has(k) || tiny.get(k).part < v.part - 0.01) tiny.set(k, v);
+      r.notes.forEach((n) => notes.add(n));
+      r.unfinished.forEach((n) => unfinished.add(n));
+    }
+    const [lines, wides, hasty, dots, wordy] = ['lines', 'wides', 'hasty', 'dots', 'wordy'].map((k) => runs.flatMap((r) => r[k]));
+    const { habits } = runs[0];
+    const failed = cut < 0 ? null : runs[cut].failed;
+    const behind = await doors;
+    const sheets = [];
+    for (const kind of kinds) {
+      const phone = kind === 'phone';
+      const [vw, vh] = phone ? o.size || [390, 844] : [1440, 900];
+      const [tiles, back] = ['tiles', 'back'].map((k) => runs.filter((r) => r.kind === kind).flatMap((r) => r[k]));
+      if (tiles.length && tiles.length + o.refs.length > 1) {
         const refs = o.refs.map((r) => ({ file: r, label: `source: ${path.basename(r)}` }));
         for (const f of await contact(browser, [...refs, ...tiles], vw, vh, phone ? 0.6 : 0.4, file(`sheet-${kind}.png`)))
           sheets.push([f, back.length ? `the first page, ${kind}` : `all ${kind} pictures on one sheet`]);
       }
       if (back.length)
         for (const f of await contact(browser, back, vw, vh, phone ? 0.6 : 0.4, file(`sheet-${kind}-behind.png`)))
-          sheets.push([f, `the pages behind it, ${kind}: ${behind.filter((d) => d[kind]).map((d) => `“${d.name}”`).join(', ')}`]);
-      if (failed) break;
+          sheets.push([f, `the pages behind it, ${kind}: ${behind.filter((d) => back.some((t) => t.of === d)).map((d) => `“${d.name}”`).join(', ')}`]);
     }
     const calm = fs.existsSync(file('phone-1.png')) && (await bench.evaluate(even, fs.readFileSync(file('phone-1.png')).toString('base64')).catch(() => null));
     const bare = [];
@@ -1219,9 +1328,9 @@ async function main() {
         ? '\nNow look at the sheet, and at a single picture only where the sheet leaves a doubt: nothing above says whether it is good.'
         : '\nNow look: nothing above says whether it is good.',
     );
-    if (o.wide && (o.steps.length || (behind || []).length))
+    if (o.wide && (o.steps.length || behind.length))
       console.log(
-        'If these are all views of an app you have just built yourself: one fresh `eye` gets about ten of them, once; you repair its list from the top, the first five drawn anew, and stop.',
+        'If these are all views of an app you have just built yourself: a fresh `eye` gets about ten of them; you repair its whole list, the first points drawn anew; a second one sees the result, once, and then you stop.',
       );
     return 0;
   } finally {
@@ -1230,7 +1339,12 @@ async function main() {
   }
 }
 
-module.exports = { launch, serve, base, aside, shot, told };
+// Before many pictures are taken at the same time: the page that weighs them, opened once.
+shot.ready = async (browser) => {
+  if (!mine.bench || mine.bench.isClosed()) mine.bench = await browser.newPage();
+};
+
+module.exports = { launch, serve, base, aside, shot, told, desk, act, ready, contact, moment };
 if (require.main === module)
   main().then(
     (code) => process.exit(code),
