@@ -1169,7 +1169,7 @@ async function main() {
     );
     if (o.wide && (o.steps.length || (behind || []).length))
       console.log(
-        'If these are all views of an app you have just built yourself: its last hour belongs to somebody else. A fresh `eye` gets these pictures, one fresh `builder` the whole list and hour.md; you repair none of it.',
+        'If these are all views of an app you have just built yourself: one fresh `eye` gets about ten of them, once; you repair its list from the top, the first five drawn anew, and stop.',
       );
     return 0;
   } finally {
