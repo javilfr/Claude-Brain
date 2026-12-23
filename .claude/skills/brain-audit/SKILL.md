@@ -15,6 +15,7 @@ He asks for this when he saw something wrong although every check was green. One
 ## 2. Look, in different ways
 
 - **As he does**: open every screen at phone width, light and dark, at full size, and press every control. Then the long text, the empty list, the slow network, the way back.
+- **As somebody with a wish**: `node <brain>/kits/look/use.js <folder or address>` tries on one page of each kind what every hand expects (Back, a swipe to the neighbour, the arrow keys, the way home, a map that lets the finger go) and says where it fails. Then one fresh `guest` for each app, two at a time: it lives through eight wishes of his with a real finger and names what stood in the way. In an archive of twelve apps, each of which had passed its own tests, the same ten nuisances stood in nearly all of them.
 - **Compute it again**: whatever has a right answer, by another way than the code under test (the formula from its source, a small second program, cases with known answers), over many inputs.
 - **Fresh eyes**: reviewer agents, or auxiliary chats when the thing is large (`brain-chats`), each with a slice of the list and one kind of fault to look for: wrong results, what he sees, words, data against its source, speed, keys and privacy, dead ends. They get the standard and the list, never your opinion or earlier findings, and report everything with place, proof and how bad it is.
 
@@ -22,6 +23,7 @@ He asks for this when he saw something wrong although every check was green. One
 
 - Make each finding happen before you touch anything. What does not happen is thrown out, and counted as thrown out.
 - For each real one ask what else is like it. Write the check that counts the whole class and fails now, then repair to zero; the check stays as a gate.
+- What nothing needs goes: code that no page loads and nothing calls, a second copy of the same function, pictures nobody shows, a setting nobody sets. A script lists them, not the memory; each kind is one commit, proven by the check and by pictures that are the same before and after.
 - Worst first: wrong results and lost data, then the first thing he sees, then the rest. One commit per class. What worked must still work.
 
 ## 4. Again

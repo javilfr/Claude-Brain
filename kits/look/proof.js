@@ -2,15 +2,20 @@
 /* eslint-disable */
 // Photographs a page the way he sees it, one phone screen per picture, and lists the faults a machine can prove.
 //
-//   node proof.js <url | page.html | folder> [--out folder] [--steps steps.json] [--dark] [--wide] [--alone] [--beside folder] [--webp] [--ref source.jpg]...
+//   node proof.js <url | page.html | folder> [--out folder] [--steps steps.json] [--dark] [--wide] [--alone] [--at 2026-10-17T16:00] [--zone America/New_York] [--size 402x874] [--beside folder] [--webp] [--ref source.jpg]...
 //
 //   --out     where the pictures go. Without it: a temporary folder, so that they never lie in the project and hold up a release.
 //   folder    holding an index.html: served on a local port, as a built app needs. Holding only pictures: one numbered sheet of them.
 //   --dark    only the dark version. Without it: light, and dark too when the page has one.
 //             A dark version behind a button of the page, not behind the phone's setting, is reached with a step.
+//             Where the opening view is the same in the dark, no dark picture is kept and nothing further is opened in the dark.
 //   --wide    also at 1440 x 900.
 //   --alone   only this page. Without it, and without --steps, the tool opens up to three pages behind it by itself, one of each kind that a
 //             link or a button leads to, photographs them too and names their faults.
+//   --at      the day and hour at which the page's clock starts, and it runs on: for an app that shows today, tonight, the season.
+//             It is the time in --zone, unless it ends in Z or an offset (+02:00).
+//   --zone    the time zone of the page. Without it: this machine's.
+//   --size    the phone's size in points, in place of 390x844.
 //   --beside  a second folder of pictures this tool took, of the same views after a repair; the first one holds them from before. Each screen stands
 //             beside what it became, on sheets for a fresh pair of eyes: whoever repaired does not see what it cost.
 //   --webp    the finished pictures as WebP under 400 kB each, small enough to push. Without it: PNG.
@@ -23,6 +28,8 @@
 //   const { shot, told } = require('<this folder>/proof.js');
 //   await shot(page, '/tmp/before/hand.png'); // in place of page.screenshot({ path }), as often as you like
 //   await told(); // prints what this tool would have said about them, and gives back how many faults a machine can prove
+//
+// Beside the pictures: words.png, where words meet something, and small.png, what is drawn 72 px or smaller, numbered and without its words.
 //
 // Never one picture of a whole long page: a model reads a picture at 2,576 px at most, so ten screens in one come out with 5 px letters.
 // Exit code 0 when everything asked for was photographed, whatever the faults: this is a report, not a gate.
@@ -66,22 +73,50 @@ const stop = (why) => {
 // A folder of its own for each page, the same one on the next run.
 const aside = (tool, name) => path.join(os.tmpdir(), tool, name.replace(/[^\p{L}\p{N}.]+/gu, '-').replace(/^-+|-+$/g, '').slice(-80) || 'page');
 
+// The moment meant by a day and an hour: what a clock in that zone shows then, or as it is when it brings its own offset.
+function moment(at, zone) {
+  const [, day, offset] = /^(\d{4}-\d\d-\d\dT\d\d:\d\d)(?::00)?(Z|[+-]\d\d:\d\d)?$/.exec(at) || [];
+  const wall = Date.parse(`${day}Z`);
+  if (Number.isNaN(wall) || new Date(wall).toISOString().slice(0, 16) !== day || (offset && Number.isNaN(Date.parse(day + offset))))
+    stop(`--at ${at}: no such day and hour, write it as 2026-10-17T16:00`);
+  if (offset) return Date.parse(day + offset);
+  const clock = new Intl.DateTimeFormat('en', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' });
+  const ahead = (t) => {
+    const p = Object.fromEntries(clock.formatToParts(t).map((x) => [x.type, +x.value]));
+    return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - t;
+  };
+  return wall - ahead(wall - ahead(wall)); // twice: the first guess may lie on the other side of a change to summer time
+}
+
 function options(argv) {
   const o = { out: '', refs: [] };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--dark' || a === '--wide' || a === '--webp' || a === '--alone') o[a.slice(2)] = true;
-    else if (a === '--out' || a === '--steps' || a === '--ref' || a === '--beside') {
+    else if (a === '--out' || a === '--steps' || a === '--ref' || a === '--beside' || a === '--at' || a === '--zone' || a === '--size') {
       const v = argv[(i += 1)] || stop(`${a} needs a value`);
       if (a === '--ref') o.refs.push(v);
       else o[a.slice(2)] = v;
-    } else if (a.startsWith('--')) stop(`unknown option ${a} (have --out, --steps, --dark, --wide, --alone, --beside, --webp, --ref)`);
+    } else if (a.startsWith('--')) stop(`unknown option ${a} (have --out, --steps, --dark, --wide, --alone, --at, --zone, --size, --beside, --webp, --ref)`);
     else if (o.target) stop(`one page at a time: "${o.target}" and "${a}"`);
     else o.target = a;
   }
   if (!o.target)
-    stop('usage: node proof.js <url | page.html | folder> [--out folder] [--steps steps.json] [--dark] [--wide] [--alone] [--beside folder] [--webp] [--ref picture]');
+    stop('usage: node proof.js <url | page.html | folder> [--out folder] [--steps steps.json] [--dark] [--wide] [--alone] [--at 2026-10-17T16:00] [--zone America/New_York] [--size 402x874] [--beside folder] [--webp] [--ref picture]');
   if (!o.out) o.out = aside('proof', /^(https?|file|data|about):/.test(o.target) ? o.target : path.resolve(o.target));
+  if (o.zone) {
+    try {
+      o.zone = new Intl.DateTimeFormat('en', { timeZone: /^[a-z]/i.test(o.zone) ? o.zone : '-' }).resolvedOptions().timeZone;
+    } catch (e) {
+      stop(`--zone ${o.zone}: no such time zone (one is America/New_York)`);
+    }
+  }
+  if (o.at) o.at = moment(o.at, o.zone);
+  if (o.size) {
+    const [w, h] = (/^\d{3,4}x\d{3,4}$/.test(o.size) ? o.size : '0x0').split('x').map(Number);
+    if (Math.min(w, h) < 200 || Math.max(w, h) > 1600) stop(`--size ${o.size}: width x height in points, 200 to 1600 each, as 402x874`);
+    o.size = [w, h];
+  }
   for (const r of o.refs) if (!fs.existsSync(r)) stop(`no such picture: ${r}`);
   if (o.steps) {
     try {
@@ -103,7 +138,7 @@ function options(argv) {
 
 // The Playwright of the project, else the one installed for the whole machine: a chat may start without NODE_PATH, and a project may
 // bring a version whose browser was never downloaded. The first that opens a browser is taken.
-async function launch(args = []) {
+async function launch(args = [], more = {}) {
   const all = path.join(path.dirname(process.execPath), '..', 'lib', 'node_modules');
   const npm = () => require('child_process').execSync('npm root -g', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
   const places = [() => 'playwright', () => require.resolve('playwright', { paths: [process.cwd()] }), () => path.join(all, 'playwright'), () => path.join(npm(), 'playwright')];
@@ -116,7 +151,7 @@ async function launch(args = []) {
       continue;
     }
     try {
-      return await found.chromium.launch({ args });
+      return await found.chromium.launch({ args, ...more });
     } catch (e) {
       why = `Playwright is here, but its browser does not start (npx playwright install chromium): ${first(e)}`;
     }
@@ -400,9 +435,10 @@ async function even(png) {
 }
 
 // The places where words meet a drawing, an edge or each other, cut out at double size onto one sheet: a list of names is read over, a picture is not.
-async function spots(list) {
-  const [w, h, gap, bar] = [520, 236, 14, 34];
-  const cols = Math.min(4, list.length);
+// With `alone` each is cut out along its own edge, with nothing of the page around it.
+async function spots({ list, photos, w, h, bar, most, alone }) {
+  const gap = 14;
+  const cols = Math.min(most, list.length);
   const c = Object.assign(document.createElement('canvas'), { width: cols * (w + gap) + gap, height: Math.ceil(list.length / cols) * (h + bar + gap) + gap });
   const x = c.getContext('2d');
   x.fillStyle = '#8c8c8c';
@@ -410,22 +446,23 @@ async function spots(list) {
   x.imageSmoothingQuality = 'high';
   const pictures = {};
   for (const [n, s] of list.entries()) {
-    if (!pictures[s.png]) {
-      pictures[s.png] = new Image();
-      pictures[s.png].src = `data:image/png;base64,${s.png}`;
-      await pictures[s.png].decode();
+    if (!pictures[s.photo]) {
+      pictures[s.photo] = new Image();
+      pictures[s.photo].src = `data:image/png;base64,${photos[s.photo]}`;
+      await pictures[s.photo].decode();
     }
-    const i = pictures[s.png];
+    const i = pictures[s.photo];
     const dots = i.naturalWidth / s.k; // pixels of the picture for each point of the page
-    const by = Math.min(2, (w - 40) / Math.max(1, s.b.r - s.b.l)); // a long line whole, everything else at double size
-    const [sw, sh] = [(w / by) * dots, (h / by) * dots];
+    const by = alone ? 2 : Math.min(2, (w - 40) / Math.max(1, s.b.r - s.b.l)); // a long line whole, everything else at double size
+    const [tw, th] = alone ? [by * (s.b.r - s.b.l), by * (s.b.b - s.b.t)] : [w, h];
+    const [sw, sh] = [(tw / by) * dots, (th / by) * dots];
     const left = Math.max(0, Math.min(i.naturalWidth - sw, ((s.b.l + s.b.r) / 2) * dots - sw / 2));
     const top = Math.max(0, Math.min(i.naturalHeight - sh, ((s.b.t + s.b.b) / 2) * dots - sh / 2));
     const [tx, ty] = [gap + (n % cols) * (w + gap), gap + Math.floor(n / cols) * (h + bar + gap)];
-    x.drawImage(i, left, top, sw, sh, tx, ty + bar, w, h);
+    x.drawImage(i, left, top, sw, sh, tx, ty + bar, tw, th);
     x.fillStyle = '#000';
     x.font = '600 20px sans-serif';
-    x.fillText(`${n + 1}  ${s.what}, ${s.where}`, tx, ty + 24, w);
+    x.fillText(alone ? `${n + 1}` : `${n + 1}  ${s.what}, ${s.where}`, tx, ty + 24, w);
   }
   return c.toDataURL('image/png').split(',')[1];
 }
@@ -501,10 +538,19 @@ async function enlarged(bench, places, to) {
   const order = ['over each other', 'cut or covered', 'too close', 'a line through it', 'something touches it'];
   const list = places.filter((s) => fs.existsSync(s.photo)).sort((a, b) => order.indexOf(a.what) - order.indexOf(b.what)).slice(0, MOST);
   if (!list.length) return false;
-  const made = await bench.evaluate(spots, list.map((s) => ({ ...s, png: fs.readFileSync(s.photo).toString('base64') }))).catch(() => null);
+  return laid(bench, { list, w: 520, h: 236, bar: 34, most: 4 }, to);
+}
+async function laid(bench, what, to) {
+  const photos = Object.fromEntries([...new Set(what.list.map((s) => s.photo))].map((f) => [f, fs.readFileSync(f).toString('base64')]));
+  const made = await bench.evaluate(spots, { ...what, photos }).catch(() => null);
   if (made) fs.writeFileSync(to, Buffer.from(made, 'base64'));
   return !!made;
 }
+
+// 57 of the 211 faults strangers named in finished apps were things too small to say anything: ten thumbnails alike, a drawing in a side card.
+// Beside its words each seems clear to whoever made it, so the words stay away.
+const TINY = 60; // on one sheet
+const tinySay = (n) => `${n > TINY ? `the first ${TINY} of ${n}` : n} things shown 72 px or smaller, without their words. Can you say what each is? What says nothing is drawn again for its size (two features, larger and stronger) or goes.`;
 
 function softOf(soft, faults) {
   for (const [kind, need, whose] of [
@@ -687,7 +733,7 @@ async function main() {
   const file = (n) => path.join(o.out, n);
   if (!pictures)
     for (const f of fs.readdirSync(o.out))
-      if (/^((phone|wide)(-dark)?-\d+(-.*)?|sheet-(phone|wide)(-behind)?(-\d+)?)\.(png|webp)$/.test(f)) fs.unlinkSync(file(f)); // an old picture beside new ones misleads
+      if (/^((phone|wide)(-dark)?-\d+(-.*)?|sheet-(phone|wide)(-behind)?(-\d+)?|small|words)\.(png|webp)$/.test(f)) fs.unlinkSync(file(f)); // an old picture beside new ones misleads
   if (folder && !pictures) {
     const under = base(path.resolve(o.target));
     server = await serve(path.resolve(o.target), under);
@@ -732,6 +778,7 @@ async function main() {
     const near = new Map(); // words that something drawn touches
     const places = []; // where on which picture
     const soft = new Map(); // pictures with too few pixels, the worst place of each
+    const tiny = new Map(); // what is drawn small, each where most of it is seen
     const LIGHT_ONLY = 'no dark version: the page looks the same when the phone is set to dark; if a button of the page changes it, reach that with a "click" step';
     let failed = null;
     let behind = o.steps.length || o.alone ? [] : null; // the pages behind the first one, found once and then opened at every size
@@ -740,7 +787,7 @@ async function main() {
     const sheets = [];
     for (const kind of o.wide ? ['phone', 'wide'] : ['phone']) {
       const phone = kind === 'phone';
-      const [vw, vh] = phone ? [390, 844] : [1440, 900];
+      const [vw, vh] = phone ? o.size || [390, 844] : [1440, 900];
       const tiles = [];
       const back = []; // the pictures of the pages behind the first one: a sheet of their own, or the opening would be a stamp on it
       let lightLook = null;
@@ -752,7 +799,9 @@ async function main() {
           hasTouch: phone,
           colorScheme: theme,
           ignoreHTTPSErrors: true,
+          timezoneId: o.zone,
         });
+        if (o.at) await ctx.clock.install({ time: o.at }); // before the page's scripts and ours; timers, frames and animations go on
         const page = await ctx.newPage();
         page.setDefaultTimeout(5000);
         await page.addInitScript(inPage);
@@ -861,6 +910,9 @@ async function main() {
           );
           await shoot(page, photo);
           if (early) hasty.push([path.basename(photo, '.png'), early]);
+          if (theme === 'light')
+            for (const { key, b, part } of await ask(() => window.__proof.small()))
+              if (!tiny.has(key) || tiny.get(key).part < part - 0.01) tiny.set(key, { b, part, k: vw, photo });
           const { scan, seen } = await gauge(page, bench, photo, ask, last, phone);
           const z = (vw * (phone ? 2 : 1)) / scan.k;
           const base = path.basename(photo).replace(/png$/, o.webp ? 'webp' : 'png');
@@ -959,6 +1011,19 @@ async function main() {
           }
           const from = lines.length;
           await screens('', theme);
+          // Only the colour of a field or a link was another one, and no picture shows it: the rest would be the same pictures twice.
+          const night = theme === 'dark' && !o.dark ? lines.slice(from).map((l) => l[0]) : [];
+          const twin = (f) => f.replace(`${kind}-dark-`, `${kind}-`);
+          if (night.length && night.every((f) => fs.existsSync(twin(f)) && fs.readFileSync(f).equals(fs.readFileSync(twin(f))))) {
+            for (const list of [lines, tiles]) list.splice(0, list.length, ...list.filter((l) => !night.includes(l.file || l[0])));
+            night.forEach((f) => fs.unlinkSync(f));
+            for (const h of hasty.splice(0)) if (!h[0].startsWith(`${kind}-dark-`)) hasty.push(h);
+            for (const d of dots.splice(0)) if (!d.startsWith(`${kind}-dark-`)) dots.push(d);
+            for (const f of faults.values()) f.where = twin(f.where || '');
+            for (const list of [crossed, near]) for (const [t, where] of list) list.set(t, twin(where));
+            if (phone) notes.add(LIGHT_ONLY);
+            continue;
+          }
           if (!phone && theme === 'light') wides.push(["The computer's opening screen", lines.slice(from).map((l) => l[0])]);
           if (!behind) {
             await ask(() => window.__proof.go(0));
@@ -1027,18 +1092,6 @@ async function main() {
         }
         if (failed) break;
       }
-      // Only the colour of a field or a link was another one, and no picture shows it: the dark pictures would be the same ones twice.
-      const twin = (f) => f.replace(`${kind}-dark-`, `${kind}-`);
-      const night = lines.map((l) => l[0]).filter((f) => path.basename(f).startsWith(`${kind}-dark-`));
-      if (!failed && !o.dark && night.length && night.every((f) => fs.existsSync(twin(f)) && fs.readFileSync(f).equals(fs.readFileSync(twin(f))))) {
-        for (const list of [lines, tiles, back]) list.splice(0, list.length, ...list.filter((l) => !night.includes(l.file || l[0])));
-        night.forEach((f) => fs.unlinkSync(f));
-        for (const h of hasty.splice(0)) if (!h[0].startsWith(`${kind}-dark-`)) hasty.push(h);
-        for (const d of dots.splice(0)) if (!d.startsWith(`${kind}-dark-`)) dots.push(d);
-        for (const f of faults.values()) f.where = twin(f.where || '');
-        for (const list of [crossed, near]) for (const [t, where] of list) list.set(t, twin(where));
-        if (phone) notes.add(LIGHT_ONLY);
-      }
       if (tiles.length + o.refs.length > 1) {
         const refs = o.refs.map((r) => ({ file: r, label: `source: ${path.basename(r)}` }));
         for (const f of await contact(browser, [...refs, ...tiles], vw, vh, phone ? 0.6 : 0.4, file(`sheet-${kind}.png`)))
@@ -1060,6 +1113,7 @@ async function main() {
       bare.push(...all.sort((x, y) => y[1].share - x[1].share).slice(0, 1));
     }
     if (await enlarged(bench, places, file('words.png'))) sheets.push([file('words.png'), wordsSay(places)]);
+    if (tiny.size > 3 && (await laid(bench, { list: [...tiny.values()].slice(0, TINY), w: 144, h: 144, bar: 26, most: 10, alone: true }, file('small.png')))) sheets.push([file('small.png'), tinySay(tiny.size)]);
     if (o.webp)
       for (const l of [...sheets, ...lines]) {
         const small = l[0].replace(/\.png$/, '.webp');

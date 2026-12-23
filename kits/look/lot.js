@@ -36,8 +36,8 @@ const LOTS = {
     'a question that the picture answers',
   ],
   hand: [
-    'engraved in one ink: lines that follow the form, close together where it is dark',
-    'an engraving coloured by hand: the same lines, thin clear colour under them',
+    'engraved in one ink: every line cut along the form, crowded where it is dark, none where light falls; never a hatching laid over a finished shape',
+    'an engraving coloured by hand: lines cut along the form, thin clear colour under them',
     'cut in linoleum: two or three inks and the edge of the knife',
     'a maker\'s drawing: section, parts, measures, all to scale',
     'cut out of paper in layers, with real shadows',

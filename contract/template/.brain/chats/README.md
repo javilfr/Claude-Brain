@@ -5,6 +5,8 @@ You are one of several chats on this project, each in its own container. The **m
 
 ## Read, in this order
 
+Each file by itself: several in one command come out cut off, and are read twice.
+
 1. Your brief, all of it. What stands under "Decided" is not reopened: build it as decided. If you see something better once it exists, build that beside it and show both.
 2. The files it names, then the code you will change and its tests.
 3. Search `.brain/DECISIONS.md` and `.brain/memory/lessons.jsonl` for your part. Do not read them whole; the rest of `.brain/` is the main chat's and you do not need it. `.brain/REQUESTS.md` grows by itself when he types here: commit it with your work.
@@ -19,8 +21,9 @@ Only the `paths` on top of your brief, and `.brain/chats/<you>*`. Something you 
 - **Never wait.** A question goes into your report with the answer you would give, and you go on with that answer. After each push look for a reply at the end of your brief: `git fetch -q origin <main> && git show FETCH_HEAD:.brain/chats/<you>.md | tail -40`, where `<main>` is the `main:` line on top of it.
 - Nothing that works may get lost. Change the wording or selector of a test when the design changes it; never drop, skip or loosen a check.
 - Invent nothing about him or his things. What nobody knows is left out; where the page needs it, an example with the word "Example" on it, never about people, health, money or feelings. He wants nothing that reads as unfinished: no "yet", "unknown" or "0 photos", no empty part, no form he will not fill in. Only what he fills in himself may stand empty.
-- Long runs go in the background with a time limit; `tail` long output; no `sleep` loops.
-- After a compaction read your brief again and `git log --oneline -5`.
+- Long runs go in the background with a time limit; `tail` long output; no `sleep` loops. The machine has four cores: three browsers at once, not more, or every picture waits.
+- Pieces that you give to agents of your own: first one page for all of them (which file is whose, what is already decided, how one tries it, that nobody but you commits), then one of them alone, to see whether the page is right, then at most four at once.
+- After a compaction read your brief and your report, nothing else, and `git log --oneline -5`.
 
 ## What he types to you
 
@@ -38,11 +41,20 @@ Push only to your own branch: never to `main`, never forced, no pull request. No
 
 Anything he will look at is made as `.brain/look/README.md` says: read it before the first line of CSS or the first drawing. Conditions that stand in your brief were drawn for your part, so that no two parts look alike.
 
-`node .brain/look/proof.js <page or folder> --wide --out .brain/chats/<you> --webp` photographs every screenful at phone width and on a computer, light and dark, and lists the faults a machine can prove. Use it instead of a script of your own; you need not read its source, this is all of it: without `--wide` the phone alone, `--ref <picture>` sets the real thing beside it, `--steps <file>` reaches other states, for example `[{"click": "text=Add", "name": "form"}, {"type": ["#title", "Shell"], "press": "Enter", "name": "saved"}]`. Your check then needs no pictures of its own. The tool judges nothing: look as step 7 of "One screen" there says, at the sheet and at double-size crops of what is drawn, and repair what you would be ashamed of. Push them as soon as the main thing stands, say in your report which version you would choose, and go on with it.
+`node .brain/look/proof.js <page or folder> --wide --out .brain/chats/<you> --webp` photographs every screenful at phone width and on a computer, light and dark, and lists the faults a machine can prove. Use it instead of a camera of your own; you need not read its source, this is all of it:
+
+- without `--wide` the phone alone; `--size 402x874` another phone; `--alone` this page without the three behind it; `--ref <picture>` sets the real thing beside it.
+- `--at 2026-10-17T19:40 --zone America/New_York`: the hour the page believes it is.
+- `--steps <file>` reaches other states: `[{"goto": "#/map", "name": "map", "all": true}, {"click": "text=Add", "name": "form"}, {"type": ["#title", "Shell"], "press": "Enter", "name": "saved"}]`, `all` for all screens of a page.
+- What only a script of your own reaches: `const { launch, shot, told } = require('<this project>/.brain/look/proof.js')`, `await shot(page, '<file>.png')`, at the end `await told()`.
+
+It judges nothing: look as step 7 of "One screen" there says, at the sheet and at double-size crops of what is drawn, and repair what you would be ashamed of. Pictures of how it was before you stay in `/tmp`: what you push here calls the main chat to look. Push the first as soon as the main thing stands, say in your report which version you would choose, and go on with it.
+
+`node .brain/look/use.js <folder or address>` uses it like a person and says what stands in the way: Back, the swipe to the neighbour, the arrow keys, the way home, a map that catches the finger. Most of it `.brain/look/leaf.js` gives, copied into the app.
 
 ## Your report: `.brain/chats/<you>.report.md`
 
-Push it with your first piece and keep it true. As short as it can be, at most 40 lines:
+There is none before you write it. Push it with your first piece and keep it true. As short as it can be, at most 40 lines:
 
     state: working            (or: question, blocked, done)
     One sentence: what stands now.

@@ -394,6 +394,21 @@ class StateTests(Base):
         refs = sh(self.ws, "git", "--git-dir", str(remote), "for-each-ref", "--format=%(refname:short)").stdout.split()
         self.assertEqual(sorted(refs), ["brain/wip/s-1.one", "brain/wip/s-1.proj", "work"], "the copy of the brain is never saved")
 
+    def test_a_planned_merge_that_is_done_by_now_says_so(self):
+        # A new main chat was told to merge the old one's branch half an hour after it had merged it.
+        p = self.project()
+        commit_all(p)
+        lead = sh(p, "git", "branch", "--show-current").stdout.strip()
+        sh(p, "git", "checkout", "-q", "-b", "claude/garden-bed")
+        (p / "bed.js").write_text("1\n")
+        commit_all(p, "bed")
+        sh(p, "git", "checkout", "-q", lead)
+        state.checkpoint(p, item="round two", nxt=["merge claude/garden-bed", "release"])
+        nxt = lambda: next(l for l in state.position_lines(p) if l.startswith("next: "))
+        self.assertEqual(nxt(), "next: merge claude/garden-bed; release")
+        sh(p, "git", "merge", "-q", "--no-edit", "claude/garden-bed")
+        self.assertEqual(nxt(), "next: merge claude/garden-bed (done: that branch is in this one); release")
+
     def test_the_checkpoints_own_commit_does_not_make_its_position_old(self):
         p = self.project()
         os.environ["GIT_COMMITTER_DATE"] = os.environ["GIT_AUTHOR_DATE"] = "2026-12-04T11:00:00Z"
