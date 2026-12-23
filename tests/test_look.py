@@ -216,7 +216,52 @@ class Look(unittest.TestCase):
         self.assertIn("No fault a machine can prove in 3 pictures.", r.stdout, r.stderr)
         self.assertIn("their words were not measured: first.png, second.png, part.png.", r.stdout)
         self.assertNotIn("words.png", r.stdout)
-        self.assertEqual(play(clean).stdout, "No fault a machine can prove in 3 pictures.\nNo fault a machine can prove in 0 pictures.\nfaults 0 then 0\n")
+        words = "Only words: first.png, second.png: without them under 10% of the screen is drawn. Readers name this first: what stands there only as words becomes a drawing made from its facts, or falls away.\n"
+        self.assertEqual(play(clean).stdout, f"No fault a machine can prove in 3 pictures.\n{words}No fault a machine can prove in 0 pictures.\nfaults 0 then 0\n")
+
+    def test_the_named_views_lie_on_one_sheet_each_as_it_was_asked_for(self):
+        app, out = self.dir / "seen", self.dir / "seen-out"
+        app.mkdir()
+        (app / "index.html").write_text(page("""<h1 id=h></h1><button onclick="this.textContent = 'Open now'; document.body.style.background = '#123'; document.body.style.color = '#fff'">Doors</button><p id=n></p>
+          <p style="color:#bbb">Too pale to read</p>
+          <script>h.textContent = (localStorage.getItem('who') || 'Nobody') + ' ' + (JSON.parse(localStorage.getItem('n') || '{}').a || 0) + ' ' + new Date().getHours() + ' ' + location.hash;
+          let from; addEventListener('touchstart', (e) => { from = e.touches[0].clientX }); addEventListener('mousedown', (e) => { from = e.clientX });
+          const to = (x) => { if (Math.abs(x - from) > 20) n.textContent = 'Swept ' + Math.round(x - from) }; // a tap is none
+          addEventListener('touchend', (e) => to(e.changedTouches[0].clientX)); addEventListener('mouseup', (e) => to(e.clientX));</script>""", "@media (prefers-color-scheme: dark) { body { background: #111; color: #eee } }"))
+        said = "document.title = document.querySelector('h1').textContent + '|' + document.querySelector('#n').textContent + '|' + document.querySelector('button').textContent + '|' + matchMedia('(prefers-color-scheme: dark)').matches + '|' + innerWidth; console.error(document.title)"
+        views = {"open": {}, "Late, by night": {"dark": True, "at": "2026-12-27T23:30", "zone": "Europe/Berlin", "go": "#late", "memo": {"who": "Ada", "n": {"a": 7}}, "do": [{"run": said}]},
+                 "swept": {"do": [{"swipe": [[60, 500], [300, 480], 60]}, {"click": "text=Doors"}, {"run": said}]}, "desk": {"like": "swept", "wide": True}, "missing": {"do": [{"click": "text=Nowhere"}]}}
+        (self.dir / "views.json").write_text(json.dumps(views))
+        r = node(LOOK / "see.js", app, self.dir / "views.json", "--out", out)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("Late, by night: Ada 7 23 #late||Doors|true|390", r.stdout)
+        self.assertIn("swept: Nobody 0 ", r.stdout)
+        self.assertRegex(r.stdout, r"swept: .*\|Swept 240\|Open now\|false\|390")
+        self.assertRegex(r.stdout, r"desk: .*\|Swept 240\|Open now\|false\|1440")
+        self.assertIn('missing: step 1 {"click":"text=Nowhere"}: nothing visible matches it, or something lies over it', r.stdout)
+        self.assertIn("too little contrast", r.stdout)
+        self.assertEqual({p.name for p in out.iterdir()}, {"open.png", "late-by-night.png", "swept.png", "desk.png", "missing.png", "sheet-phone.png", "sheet-wide.png"})
+        self.assertEqual((size(out / "open.png"), size(out / "desk.png")), ((780, 1688), (1440, 900)))
+        self.assertLess(sum(top_row(out / "late-by-night.png", 3)[0]), 100, "the dark one is dark")
+        r = node(LOOK / "see.js", app, self.dir / "views.json", "open", "--out", self.dir / "one")
+        self.assertEqual((r.returncode, {p.name for p in (self.dir / "one").iterdir()}), (0, {"open.png", "sheet-phone.png"}))
+
+    def test_a_list_of_views_with_a_mistake_is_refused_before_anything_opens(self):
+        for views, why in (({"a": {"clik": 1}}, 'unknown "clik"'), ({"a": {"do": [{"tap": "x"}]}}, 'unknown "tap"'), ({"a": {"like": "b"}}, 'no view "b"'), ({"a": {"like": "a"}}, "like itself"), ({"a": {"size": "big"}}, "width x height"), ({}, "empty")):
+            r = node(LOOK / "see.js", self.dir, json.dumps(views))
+            self.assertEqual((r.returncode, r.stdout), (2, ""), views)
+            self.assertIn(why, r.stderr)
+
+    def test_water_that_never_rests_is_not_waited_for(self):
+        water = self.dir / "water.html"
+        water.write_text(page("<canvas width=390 height=600></canvas><h1>Lake</h1>", "canvas { display: block; width: 100% }") + "<script>const c = document.querySelector('canvas').getContext('2d'); (function f(t) { c.fillStyle = `hsl(${(t / 20) % 360} 60% 60%)`; c.fillRect(0, 0, 390, 600); requestAnimationFrame(f); })(0)</script>")
+        views, began = {n: {} for n in "abcd"}, time.time()
+        r = node(LOOK / "see.js", water, json.dumps(views), "--out", self.dir / "water-out")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertLess(time.time() - began, 45)
+        r = node(LOOK / "proof.js", water, "--out", self.dir / "water-proof")
+        self.assertNotIn("still loading", r.stdout + r.stderr, "it lives; nothing of it is missing")
+        self.assertNotIn("before", r.stdout)
 
     def test_an_app_built_for_a_sub_folder_is_shown_and_a_missing_file_still_named(self):
         app = self.dir / "built"
@@ -409,6 +454,15 @@ class Look(unittest.TestCase):
         self.assertNotIn("holds nothing at all", self.proof("wide-half", page(half))[0].stdout)  # never said of the phone
         below = self.proof("wide-below", page(f'<div style="height:900px;overflow:hidden">{lines}</div><div style="height:900px;overflow:hidden">{half}</div>'), "--wide")[0].stdout
         self.assertRegex(below, r"The computer's opening page, screen 2: one rectangle, (3\d|4\d|5\d)% of it, holds nothing at all")
+
+    def test_phone_screens_that_hold_nothing_but_words_are_named(self):
+        """Behind a good opening readers named "screen after screen of text" more often than anything else."""
+        drawing = '<i style="display:block;height:420px;background:repeating-linear-gradient(45deg,#7a4a21 0 6px,#caa46a 6px 12px)"></i>'
+        text = "<p>" + "What there is to know of it stands here in words. " * 40 + "</p>"
+        said = self.proof("words-only", page(drawing + text * 5))[0].stdout
+        self.assertRegex(said, r"Only words: the first page, screens 2, 3(, \d)* of \d: without them \d%, \d%")
+        self.assertNotIn("Only words", self.proof("words-drawn", page((drawing + text) * 3))[0].stdout)
+        self.assertNotIn("Only words", self.proof("words-end", page(drawing + text))[0].stdout, "one screen of text at the end is no fault")
 
     def test_a_picture_softer_than_his_screen_or_out_of_proportion_is_named(self):
         """What he looks at is as fine as the screen he holds: three pixels for each point on his phone, two on a computer."""
@@ -926,7 +980,9 @@ class Skill(unittest.TestCase):
         body = re.sub(r"\A---\n.*?\n---\n+", "", self.text, flags=re.S)
         self.assertNotEqual(body, self.text)
         # 200 more for what his own word is worth against a stranger's mark: strangers would have thrown away the two openings he loves.
-        self.assertLessEqual(len(body.encode()), 18300)
+        # 5,500 more since one maker does the whole of it for about what the work costs without the brain (his word, 23 December): what it may cost, what the main chat does, the sheet of
+        # views, two strangers, pictures that are the drawing. One agent reads it once, for four cents; a build it saves from one wrong turn costs a dollar less.
+        self.assertLessEqual(len(body.encode()), 23800)
 
     def test_the_skill_points_to_tools_that_exist(self):
         named = set(re.findall(r"\bLOOK/([\w./-]*\w)", self.text))

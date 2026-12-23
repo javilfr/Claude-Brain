@@ -1,0 +1,15 @@
+{
+ "decks": 6,
+ "dealer_soft_17": "stands",
+ "blackjack_pays": "3 to 2",
+ "double": "any first two cards",
+ "double_after_split": true,
+ "resplit_to_hands": 4,
+ "resplit_aces": false,
+ "hit_split_aces": false,
+ "surrender": "late",
+ "insurance": "offered, never taken",
+ "dealer_peeks": true,
+ "where": "the tables we will play at",
+ "trip": "2027-03-12"
+}

@@ -1,0 +1,112 @@
+{
+ "trip": "Porto with my parents",
+ "from": "2027-04-17",
+ "to": "2027-04-19",
+ "who": [
+  {
+   "name": "Mum",
+   "age": 70,
+   "likes": [
+    "tiles",
+    "gardens",
+    "coffee sitting down"
+   ],
+   "hard": "nothing, she walks everybody into the ground"
+  },
+  {
+   "name": "Dad",
+   "age": 72,
+   "likes": [
+    "bridges",
+    "old trams",
+    "port"
+   ],
+   "hard": "stairs, his knee"
+  },
+  {
+   "name": "me",
+   "likes": [
+    "photographs",
+    "eating"
+   ]
+  }
+ ],
+ "sleep": {
+  "where": "a flat on Rua de Fernandes Tomás, close to Bolhão",
+  "from": "2027-04-17 15:00",
+  "to": "2027-04-20 10:00"
+ },
+ "arrive": {
+  "airport": "OPO",
+  "at": "2027-04-17 11:25"
+ },
+ "leave": {
+  "airport": "OPO",
+  "at": "2027-04-20 12:40"
+ },
+ "want": [
+  {
+   "what": "São Bento station",
+   "why": "the tiles, Mum"
+  },
+  {
+   "what": "Capela das Almas",
+   "why": "the tiles again"
+  },
+  {
+   "what": "Mercado do Bolhão",
+   "why": "breakfast"
+  },
+  {
+   "what": "Livraria Lello",
+   "why": "Mum has read about it, only if we do not queue for an hour"
+  },
+  {
+   "what": "Clérigos",
+   "why": "the tower, but not climbing it with Dad"
+  },
+  {
+   "what": "Ponte Luís I",
+   "why": "Dad, top deck and lower deck"
+  },
+  {
+   "what": "Ribeira",
+   "why": "lunch by the water"
+  },
+  {
+   "what": "Igreja de São Francisco",
+   "why": "the gold"
+  },
+  {
+   "what": "Palácio da Bolsa",
+   "why": "the Arab room"
+  },
+  {
+   "what": "A port cellar in Gaia",
+   "why": "Dad, one, not three"
+  },
+  {
+   "what": "Jardim do Morro",
+   "why": "sunset"
+  },
+  {
+   "what": "Tram line 1 to Foz",
+   "why": "Dad, and the lighthouse at the end"
+  },
+  {
+   "what": "Serralves",
+   "why": "Mum, the garden more than the museum"
+  },
+  {
+   "what": "Jardins do Palácio de Cristal",
+   "why": "peacocks and the view"
+  }
+ ],
+ "must": [
+  "no more than three things before lunch",
+  "a place to sit every hour",
+  "no steep stairs for Dad, say where the lift or the funicular is",
+  "one good dinner we book before"
+ ],
+ "booked": []
+}

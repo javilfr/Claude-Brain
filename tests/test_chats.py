@@ -199,6 +199,30 @@ class Opening(Base):
         self.assertEqual(code, 1)
         self.assertIn("same files as menu (menu/sheet.js and menu/)", out)
 
+    def test_new_chats_summarize_themselves_at_the_cheapest_size_unless_the_project_says_otherwise(self):
+        from engine.chats import new_chats_settings
+        self.opened()
+        there = lambda: json.loads(sh(self.origin, "git", "show", "claude/lead:.claude/settings.json"))
+        self.assertEqual(there()["env"], {"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000", "FORCE_PROMPT_CACHING_5M": "1"}, "on the branch the new chat starts from")
+        self.assertIn("hooks", there(), "and what stood there still does")
+        f = self.p / ".claude" / "settings.json"
+        for said_ in ('{"env": {"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "900000", "FORCE_PROMPT_CACHING_5M": "0", "A": "1"}}', '{"autoCompactWindow": 300000, "ultracode": true}', '{"env": ["odd"]}', "{broken", "[1]"):
+            f.write_text(said_)
+            self.assertEqual((new_chats_settings(self.p, False), f.read_text()), ([], said_), "his own word stands, and what cannot be read is not replaced")
+        f.write_text('{"env": {"A": "1"}}')
+        self.assertEqual(new_chats_settings(self.p, True), [".claude/settings.json"])
+        self.assertEqual(json.loads(f.read_text()), {"env": {"A": "1", "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000"}, "ultracode": True})
+        self.assertEqual(new_chats_settings(self.p, True), [], "once")
+        self.assertEqual(new_chats_settings(self.p, False), [], "ultracode stays until he takes it back, and with it the long memory: such a chat waits for its workflows")
+        f.write_text('{"env": {"A": "1", "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000"}}')
+        self.assertEqual(new_chats_settings(self.p, False), [".claude/settings.json"])
+        self.assertEqual(json.loads(f.read_text())["env"]["FORCE_PROMPT_CACHING_5M"], "1")
+        self.assertEqual(new_chats_settings(self.p, False), [], "once")
+        self.assertEqual(new_chats_settings(self.p, True), [".claude/settings.json"])
+        self.assertNotIn("FORCE_PROMPT_CACHING_5M", json.loads(f.read_text())["env"])
+        f.unlink()
+        self.assertEqual(new_chats_settings(self.p, False), [".claude/settings.json"])
+
     def test_a_setting_that_makes_the_new_chats_dear_is_named_before_they_open(self):
         self.assertNotIn("compact too early", self.brain_text("menu"))
         (self.p / ".claude").mkdir(exist_ok=True)
@@ -229,6 +253,7 @@ class Opening(Base):
         # A new chat does not inherit the mode: ten chats of a real project had to be opened twice for it.
         self.opened()
         kept = json.loads((self.p / ".claude" / "settings.json").read_text())
+        self.assertEqual(kept["env"].pop("FORCE_PROMPT_CACHING_5M"), "1", "gone with ultracode: such a chat waits for its workflows")
         self.brain("new", "gate", "--paths", "gate/", "--check", "test -f gate/index.html", text=BODY)
         out = self.brain("open", "gate", "--ultracode")[1]
         self.assertNotIn("uncommitted here", out)
