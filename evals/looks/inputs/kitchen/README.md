@@ -1,0 +1,3 @@
+# Kitchen
+
+Empty so far.
