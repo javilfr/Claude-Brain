@@ -135,6 +135,26 @@ class ShardTest(unittest.TestCase):
             (root / "docs/note.md").write_text("another text")
             self.assertEqual(sorted(x for i in range(3) for x in part(i)[1]), sorted(x for x in every if x.startswith("Other")), "the exam kit was green on these files")
 
+    def test_a_part_leaves_no_folder_behind(self):
+        # A day of checks on one machine had left 20,000 folders beside the copies the tests make; a hook that looks around its own folder timed out there.
+        with tempfile.TemporaryDirectory() as d:
+            root, tmp = Path(d) / "copy", Path(d) / "tmp"
+            shutil.copytree(shard.ROOT / "engine", root / "engine", ignore=shutil.ignore_patterns("__pycache__"))
+            (root / "tests").mkdir(), tmp.mkdir()
+            (root / "tests/__init__.py").write_text("")
+            shutil.copy(shard.ROOT / "tests/shard.py", root / "tests/shard.py")
+            (root / "tests/test_other.py").write_text(
+                "import subprocess, sys, tempfile, unittest\nfrom pathlib import Path\n\n\nclass Other(unittest.TestCase):\n    def test_leaves(self):\n"
+                "        (Path(tempfile.mkdtemp()) / 'full.txt').write_text('x')\n"
+                "        subprocess.run([sys.executable, '-c', 'import tempfile; tempfile.mkdtemp()'], check=True)\n"
+                "        self.assertEqual(len(list(Path(tempfile.gettempdir()).iterdir())), 2, 'an empty folder at the start, and the child writes there too')\n")
+            r = subprocess.run([sys.executable, str(root / "tests/shard.py"), "0", "1"], env={**os.environ, "TMPDIR": str(tmp)}, capture_output=True, text=True)
+            self.assertEqual((r.returncode, sorted(tmp.iterdir())), (0, []), r.stderr)
+        before = (os.environ.get("TMPDIR"), tempfile.gettempdir())
+        with shard.own_temporary_folder() as own:
+            self.assertEqual((os.environ["TMPDIR"], tempfile.gettempdir()), (str(own), str(own)))
+        self.assertEqual((os.environ.get("TMPDIR"), tempfile.gettempdir(), own.exists()), (*before, False))
+
     def test_ci_runs_every_shard(self):
         ci = (shard.ROOT / ".github" / "workflows" / "ci.yml").read_text()
         self.assertIn("shard: [0, 1, 2, 3]", ci)

@@ -9,3 +9,5 @@ A finished thing goes once more through somebody's hands: its idea, its composit
 5. Run the tests of your folder, once, never the whole suite of a larger project. Commit nothing: whoever called you does. What worked still works, no fact and no number has changed, and it opens without the net where it did before.
 
 End with the list, one line for each point: what it was, what it is now, or why it stays.
+
+A second list may come, from somebody who saw the views before and after your repair beside each other: what it cost, and what only it brought in. The state before is in git. The new drawing stays, and the good of the old one comes back into it: the branching stem with the new leaves, the lines of the chart behind the new ship. What he asked to be taken away stays away, and what the project has written down about its own material counts more than the list: one wanted the long grain of a board back on a wall that is cut limestone. When the list calls a plant, an animal or a model untrue, photographs decide first: one such list took the gold spines of a cactus for a yellow crust, and the truer drawing was lost. Points 3 to 5 once more, then stop.

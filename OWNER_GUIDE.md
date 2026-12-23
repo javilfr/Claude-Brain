@@ -43,7 +43,7 @@ Birds, flowers, shells and other living things it does not draw at all: the grea
 
 Then comes the step that makes the largest difference. Somebody who did not make it sees only the picture and your words, and names the ten worst things. All of them are repaired. At the end the same happens once more with pictures of every page, and then somebody repairs them who did not build the app either: whoever built it leaves the hardest ones.
 
-An app that is finished already can get just this end. Say "give Plants its last hour", or "make the whole archive look better": the main chat does it itself, up to four apps at a time, without other chats and without a new design. One app of a real archive took 36 minutes and about $7.
+An app that is finished already can get just this end. Say "give Plants its last hour", or "make the whole archive look better": the main chat does it itself, up to four apps at a time, without other chats and without a new design. One app of a real archive took 36 minutes and about $7. A repair always costs something that was good, so somebody else lays before and after side by side, names what is gone, and it is put back: about 20 minutes and $5 more. In two parts of a real archive that second step brought about as much as the first.
 
 Before anything is drawn, the chat works out who will look at it, where and for how long: you with the phone in one hand, somebody at a computer, a screen read from a metre away. Each of these gets a composition of its own. You get the opening as a picture as soon as it stands. The work does not wait: one sentence ("not that, more like …") counts from then on, whenever you say it. In a long project, where many chats build on one look, you get three openings to choose from.
 

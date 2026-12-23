@@ -27,6 +27,8 @@ Then the ten things you would change before it goes out, worst first, each in on
 
 With one opening alone, before anything else of it exists, the idea can still be changed, and later nobody will. So say first what this screen is from edge to edge: one thing, one place, or separate pieces with air between them on a coloured ground? If they are pieces, name the one real thing or place out of this subject in which they would truly lie. When the idea itself is the fault, the first of the ten points says so and says what to build instead.
 
+With the same views before and after a repair beside each other, no marks and no twelve things. Whoever repaired cannot see what it cost. So: what was better before and is gone, worst first, up to eight things, small ones too (a grain, a line that filled the field, a row that stood even, a number, a word); then up to five faults that only the repair brought in. For each the place and what has to be there now, so that the good of both stays.
+
 With the openings of all parts of one whole beside each other, no marks and no twelve things, but three lists. The order in which to take the parts up, weakest first, and for the four weakest the one thing to change first. The pairs that look alike, what they share, and which of the two should change. And where one part contradicts another part or itself: a number, a name, a date, a colour, a picture that promises something else, a way back that is missing; both places each time, the fifteen a visitor would notice first. Whoever works on one part cannot see these. Open a single picture where the sheet is too small to read.
 
 Your answer is that and nothing else: no praise, no summary, no advice on code.

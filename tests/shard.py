@@ -19,12 +19,18 @@ How long each test took is noted too, and the next version is divided by it. All
 parts of one version divide alike, whenever each of them starts: the release
 repeats only a red part, and a test that had moved from it into a part already
 green would never run again.
+
+What the tests write lies in a folder of the part's own, which goes with it. They
+leave hundreds of folders behind; after a day of checks on one machine there were
+20,000, and a test that looks around its own folder took forty times as long.
 """
+import contextlib
 import hashlib
 import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 import unittest
 from pathlib import Path
@@ -206,6 +212,19 @@ def assign(tests, n: int, took: dict[str, float] | None = None) -> list[list]:
     return shards
 
 
+@contextlib.contextmanager
+def own_temporary_folder():
+    """Everything this process and the programs it starts put aside lands here and is gone afterwards."""
+    before = os.environ.get("TMPDIR")
+    with tempfile.TemporaryDirectory(prefix="brain-tests-", ignore_cleanup_errors=True) as folder:
+        os.environ["TMPDIR"], tempfile.tempdir = folder, None
+        try:
+            yield Path(folder)
+        finally:
+            tempfile.tempdir = None
+            os.environ.pop("TMPDIR") if before is None else os.environ.update(TMPDIR=before)
+
+
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     listing, every, exam = "--list" in argv, "--all" in argv, "--exam" in argv
@@ -226,7 +245,8 @@ def main(argv=None) -> int:
         print("\n".join(t.id() for t in mine))
         return 0
     print(f"shard {i}/{n}: {len(mine)} of {len(tests)} tests")
-    result = unittest.TextTestRunner(verbosity=1, resultclass=Passed).run(unittest.TestSuite(mine))
+    with own_temporary_folder():
+        result = unittest.TextTestRunner(verbosity=1, resultclass=Passed).run(unittest.TestSuite(mine))
     if not os.environ.get("CI"):
         note_seconds(result.seconds)
     if mark and fingerprint() == mark:  # nothing changed while they ran

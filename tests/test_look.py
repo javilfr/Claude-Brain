@@ -52,6 +52,25 @@ def size(path: Path) -> tuple:
     return struct.unpack(">II", path.read_bytes()[16:24])
 
 
+def top_row(path: Path, y: int) -> list:
+    """The colours of row y of a picture a browser took; only the rows above it are unpacked, so keep y small."""
+    data, at, packed = path.read_bytes(), 8, b""
+    while at < len(data):
+        n = int.from_bytes(data[at:at + 4], "big")
+        packed += data[at + 8:at + 8 + n] if data[at + 4:at + 8] == b"IDAT" else b""
+        at += n + 12
+    n, long = {2: 3, 6: 4}[data[25]], int.from_bytes(data[16:20], "big")
+    raw, last = zlib.decompressobj().decompress(packed, (y + 1) * (long * n + 1)), bytearray(long * n)
+    for r in range(y + 1):
+        kind, line = raw[r * (long * n + 1)], bytearray(raw[r * (long * n + 1) + 1:(r + 1) * (long * n + 1)])
+        for i in range(long * n):
+            a, b, c = line[i - n] if i >= n else 0, last[i], last[i - n] if i >= n else 0
+            paeth = min((abs(b - c), 0, a), (abs(a - c), 1, b), (abs(a + b - 2 * c), 2, c))[2]
+            line[i] = (line[i] + (0, a, b, (a + b) // 2, paeth)[kind]) & 255
+        last = line
+    return [tuple(last[x * n:x * n + 3]) for x in range(long)]
+
+
 def page(body: str, css: str = "") -> str:
     return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>t</title>'
             f"<style>body{{margin:0;padding:16px;font:17px/1.5 sans-serif;color:#222;background:#fff}}{css}</style>{body}")
@@ -182,6 +201,30 @@ class Look(unittest.TestCase):
         (pw, ph), (sw, sh) = (size(self.dir / f"{k}-out/sheet.png") for k in ("phone", "square"))
         self.assertGreater(ph / (pw / 6), 1.8, "six upright boxes in one row")
         self.assertLess(sh / sw, 1)
+
+    def test_before_and_after_a_repair_stand_beside_each_other(self):
+        size = lambda f: tuple(int.from_bytes(f.read_bytes()[a:a + 4], "big") for a in (16, 20))
+        before, now, out = (self.dir / n for n in ("was", "is", "pairs"))
+        for folder, colour, names in ((before, (150, 40, 40), ("phone-1", "phone-2", "phone-3-one-trip", "phone-4-the-map", "phone-dark-1", "wide-1", "wide-2-one-trip", "sheet-phone")),
+                                      (now, (40, 120, 60), ("phone-1", "phone-2-23-countries", "phone-3-23-countries", "phone-4-the-map", "phone-dark-1", "phone-dark-2", "wide-1", "wide-2-23-countries"))):
+            folder.mkdir()
+            for n in names:
+                png(folder / f"{n}.png", *((144, 90) if n.startswith("wide") else (39, 84)), colour)
+        r = node(LOOK / "proof.js", before, "--beside", now, "--out", out)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        # the opening lost a screen, a page whose link has other words now is found by its place, the dark stands once
+        self.assertIn("the phone, each screen before and now: opening 1, opening 2, one trip 1, one trip 2, the map, opening, dark\n", r.stdout)
+        self.assertIn("the computer, each screen before and now: opening, one trip\n", r.stdout)
+        self.assertEqual({p.name for p in out.iterdir()}, set(re.findall(r"pairs-\w+(?:-\d)?\.png", r.stdout)))
+        w, h = size(out / "pairs-wide.png")
+        self.assertTrue(w > 2 * 0.72 * 1440 and h > 2 * 0.72 * 900, "two computer screens in a row, large enough to compare what is small")
+        self.assertEqual([top_row(out / "pairs-wide.png", 45)[x] for x in (34, (w - 14) // 2 + 34)], [(150, 40, 40), (40, 120, 60)], "before on the left, now on the right")
+        again = node(LOOK / "proof.js", before, "--beside", before, "--out", self.dir / "none")
+        self.assertIn("every picture is the same", again.stderr)
+        (now / "phone-4-the-map.png").write_bytes((before / "phone-4-the-map.png").read_bytes())
+        self.assertIn("the same in both, left out: the map\n", node(LOOK / "proof.js", before, "--beside", now, "--out", out).stdout)
+        self.assertIn("holds no picture this tool took", node(LOOK / "proof.js", before, "--beside", out, "--out", self.dir / "none").stderr)
+        self.assertIn("a folder of its own", node(LOOK / "proof.js", before, "--beside", now, "--out", now).stderr)
 
     def proof(self, name, html, *extra):
         f = self.dir / f"{name}.html"

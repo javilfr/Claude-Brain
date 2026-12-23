@@ -2,7 +2,7 @@
 /* eslint-disable */
 // Photographs a page the way he sees it, one phone screen per picture, and lists the faults a machine can prove.
 //
-//   node proof.js <url | page.html | folder> [--out folder] [--steps steps.json] [--dark] [--wide] [--alone] [--webp] [--ref source.jpg]...
+//   node proof.js <url | page.html | folder> [--out folder] [--steps steps.json] [--dark] [--wide] [--alone] [--beside folder] [--webp] [--ref source.jpg]...
 //
 //   --out     where the pictures go. Without it: a temporary folder, so that they never lie in the project and hold up a release.
 //   folder    holding an index.html: served on a local port, as a built app needs. Holding only pictures: one numbered sheet of them.
@@ -11,6 +11,8 @@
 //   --wide    also at 1440 x 900.
 //   --alone   only this page. Without it, and without --steps, the tool opens up to three pages behind it by itself, one of each kind that a
 //             link or a button leads to, photographs them too and names their faults.
+//   --beside  a second folder of pictures this tool took, of the same views after a repair; the first one holds them from before. Each screen stands
+//             beside what it became, on sheets for a fresh pair of eyes: whoever repaired does not see what it cost.
 //   --webp    the finished pictures as WebP under 400 kB each, small enough to push. Without it: PNG.
 //   --ref     a picture of the real thing, set first on the contact sheet. Repeat for more.
 //   --steps   a list of steps, done in order after the opening view. A step with a "name" is photographed, and all its screens with "all": true:
@@ -64,16 +66,16 @@ function options(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--dark' || a === '--wide' || a === '--webp' || a === '--alone') o[a.slice(2)] = true;
-    else if (a === '--out' || a === '--steps' || a === '--ref') {
+    else if (a === '--out' || a === '--steps' || a === '--ref' || a === '--beside') {
       const v = argv[(i += 1)] || stop(`${a} needs a value`);
       if (a === '--ref') o.refs.push(v);
       else o[a.slice(2)] = v;
-    } else if (a.startsWith('--')) stop(`unknown option ${a} (have --out, --steps, --dark, --wide, --alone, --webp, --ref)`);
+    } else if (a.startsWith('--')) stop(`unknown option ${a} (have --out, --steps, --dark, --wide, --alone, --beside, --webp, --ref)`);
     else if (o.target) stop(`one page at a time: "${o.target}" and "${a}"`);
     else o.target = a;
   }
   if (!o.target)
-    stop('usage: node proof.js <url | page.html | folder> [--out folder] [--steps steps.json] [--dark] [--wide] [--alone] [--webp] [--ref picture]');
+    stop('usage: node proof.js <url | page.html | folder> [--out folder] [--steps steps.json] [--dark] [--wide] [--alone] [--beside folder] [--webp] [--ref picture]');
   if (!o.out) o.out = aside('proof', /^(https?|file|data|about):/.test(o.target) ? o.target : path.resolve(o.target));
   for (const r of o.refs) if (!fs.existsSync(r)) stop(`no such picture: ${r}`);
   if (o.steps) {
@@ -220,10 +222,11 @@ function shape(f) {
 }
 
 // Every tile on one sheet a model reads without shrinking it (2,576 px and 4,784 squares of 28 px); a second sheet only when the tiles would get too small.
-async function contact(browser, tiles, w, h, least, file) {
+async function contact(browser, tiles, w, h, least, file, pairs) {
+  const step = pairs ? 2 : 1; // two that belong together stand in one row and on one sheet
   const fit = (n) => {
     let best = { s: 0 };
-    for (let c = n; c > 0; c -= 1) {
+    for (let c = n - (n % step); c > 0; c -= step) {
       const r = Math.ceil(n / c);
       for (let s = 1; s > best.s; s -= 0.02) {
         const W = Math.ceil(c * (w * s + 14) + 14);
@@ -237,7 +240,7 @@ async function contact(browser, tiles, w, h, least, file) {
     return best;
   };
   let per = tiles.length;
-  while (per > 1 && fit(per).s < least) per -= 1;
+  while (per > step && fit(per).s < least) per -= step;
   const made = [];
   for (let i = 0; i < tiles.length; i += per) {
     const part = tiles.slice(i, i + per);
@@ -253,7 +256,7 @@ async function contact(browser, tiles, w, h, least, file) {
     const html = path.join(path.dirname(file), '.sheet.html'); // beside the pictures: forty of them inside one page would fill the memory
     fs.writeFileSync(
       html,
-      `<!doctype html><meta charset="utf-8"><body style="margin:0;padding:7px 14px;background:#8c8c8c;display:grid;grid-template-columns:repeat(${Math.min(c, part.length)},${tw}px);gap:0 14px;font:600 17px/28px sans-serif;color:#000">${part.map((t) => `<div style="height:${th + 40}px;overflow:hidden;white-space:nowrap">${esc(t.label)}<br><img src="${esc(pathToFileURL(path.resolve(t.file)).href)}" style="max-width:${tw}px;max-height:${th}px"></div>`).join('')}`,
+      `<!doctype html><meta charset="utf-8"><body style="margin:0;padding:7px 14px;background:#8c8c8c;display:grid;grid-template-columns:repeat(${Math.min(c, part.length)},${tw}px);gap:0 14px;font:600 17px/28px sans-serif;color:#000">${part.map((t) => `<div style="height:${th + 40}px;overflow:hidden;white-space:nowrap">${esc(t.label)}${t.file ? `<br><img src="${esc(pathToFileURL(path.resolve(t.file)).href)}" style="max-width:${tw}px;max-height:${th}px">` : ''}</div>`).join('')}`,
     );
     try {
       await page.goto(pathToFileURL(path.resolve(html)).href);
@@ -270,7 +273,7 @@ async function contact(browser, tiles, w, h, least, file) {
         ),
       ),
     );
-    const broken = part.filter((_, k) => bad[k]).map((t) => t.label);
+    const broken = part.filter((t) => t.file).filter((_, k) => bad[k]).map((t) => t.label);
     if (broken.length) stop(`not a readable picture: ${broken.join(', ')}`);
     const f = tiles.length > per ? file.replace(/\.png$/, `-${i / per + 1}.png`) : file;
     await page.screenshot({ path: f });
@@ -278,6 +281,50 @@ async function contact(browser, tiles, w, h, least, file) {
     made.push(f);
   }
   return made;
+}
+
+// This tool's own pictures in a folder, view by view: the opening, then each page behind it or each named step, in the order they were taken. The dark: one of each view.
+function views(dir) {
+  const found = { phone: new Map(), wide: new Map() };
+  for (const f of fs.readdirSync(dir).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))) {
+    const [, kind, dark, , name] = /^(phone|wide)(-dark)?-(\d+)(?:-(.+))?\.(?:png|webp)$/.exec(f) || [];
+    if (!kind) continue;
+    const key = `${(name || 'opening').replace(/-/g, ' ')}${dark ? ', dark' : ''}`;
+    if (!found[kind].has(key)) found[kind].set(key, []);
+    if (!dark || !found[kind].get(key).length) found[kind].get(key).push(path.join(dir, f));
+  }
+  return found;
+}
+
+// Each view before beside the same view now. A page whose link got other words is the one at the same place among those left over.
+async function beside(browser, before, now, file) {
+  const [old, young] = [before, now].map((d) => (fs.existsSync(d) ? views(d) : stop(`no such folder: ${d}`)));
+  for (const [d, v] of [[before, old], [now, young]]) if (!v.phone.size && !v.wide.size) stop(`${d} holds no picture this tool took (phone-1.png, wide-1.png)`);
+  const made = [];
+  const alike = new Set(); // what the repair left as it was: room on the sheet for nothing
+  for (const [kind, w, h, least] of [['phone', 390, 844, 0.85], ['wide', 1440, 900, 0.72]]) {
+    const left = [...young[kind].keys()].filter((k) => !old[kind].has(k));
+    const tiles = [];
+    const said = [];
+    for (const [k, was] of old[kind]) {
+      const same = young[kind].has(k) ? k : k.endsWith(', dark') ? undefined : left.find((x) => !x.endsWith(', dark'));
+      const is = young[kind].get(same) || [];
+      if (left.includes(same)) left.splice(left.indexOf(same), 1);
+      if (!is.length && k.endsWith(', dark')) continue;
+      for (let i = 0; i < Math.max(was.length, is.length); i += 1) {
+        const name = `${k}${was.length + is.length > 2 ? ` ${i + 1}` : ''}`;
+        if (was[i] && is[i] && fs.readFileSync(was[i]).equals(fs.readFileSync(is[i]))) {
+          alike.add(name);
+          continue;
+        }
+        tiles.push({ file: was[i], label: was[i] ? `before: ${name}` : 'before: ended above' }, { file: is[i], label: is[i] ? `now: ${name}` : is.length ? 'now: ends above' : 'now: not photographed' });
+        said.push(name);
+      }
+    }
+    if (tiles.length) for (const f of await contact(browser, tiles, w, h, least, file(`pairs-${kind}.png`), true)) made.push([f, kind, said.join(', ')]);
+  }
+  if (!made.length) stop('every picture is the same in both folders: nothing was repaired, or one of them was photographed twice');
+  return { made, alike: [...alike] };
 }
 
 // How rich and how still is the opening screen, 390 px wide? Rich: by how much lightness varies inside the middle one of all squares of 26 px. Still: of the
@@ -415,6 +462,20 @@ async function main() {
   }
   const browser = await launch(['--enable-unsafe-swiftshader']); // WebGL without a graphics card
   try {
+    if (o.beside) {
+      if (!pictures) stop(`--beside compares two folders of pictures: ${o.target} is a page`);
+      if ([o.target, o.beside].some((d) => path.resolve(d) === path.resolve(o.out))) stop('--out must be a folder of its own, or the sheets would lie among the pictures');
+      for (const f of fs.readdirSync(o.out)) if (/^pairs-(phone|wide)(-\d+)?\.png$/.test(f)) fs.unlinkSync(file(f));
+      const { made, alike } = await beside(browser, o.target, o.beside, file);
+      const told = new Set();
+      for (const [f, kind, said] of made) {
+        console.log(`LOOK AT  ${f}  ${kind === 'phone' ? 'the phone' : 'the computer'}, each screen before and now${told.has(kind) ? '' : `: ${said}`}`);
+        told.add(kind);
+      }
+      if (alike.length) console.log(`the same in both, left out: ${alike.join(', ')}`);
+      console.log('\nThese sheets go to a fresh `eye`, with the request word for word, who holds each device where, and the words "before and after a repair". Its list goes back to whoever repaired, once.');
+      return 0;
+    }
     if (pictures) {
       const numbered = pictures.some((x) => /^\d{1,3}(?!\d)[a-z]?(?=[\s._-])/i.test(x)); // the number choose.js shows him: a second one beside it would mislead
       const tiles = [
