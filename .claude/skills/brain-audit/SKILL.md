@@ -23,8 +23,12 @@ He asks for this when he saw something wrong although every check was green. One
 
 - Make each finding happen before you touch anything. What does not happen is thrown out, and counted as thrown out.
 - For each real one ask what else is like it. Write the check that counts the whole class and fails now, then repair to zero; the check stays as a gate.
-- What nothing needs goes: code that no page loads and nothing calls, a second copy of the same function, pictures nobody shows, a setting nobody sets. A script lists them, not the memory; each kind is one commit, proven by the check and by pictures that are the same before and after.
+- What nothing needs goes: code that no page loads and nothing calls, a second copy of the same function, pictures nobody shows, a setting nobody sets. A script lists them, not the memory: `node <brain>/kits/look/leftovers.js <folder>`. `--fix` takes the word export from what only its own file uses. What only a test calls goes with that test; what has to stay gets its reason in `leftovers.allow.json`; then the count is part of the check, closed until it is empty. Each kind is one commit, proven by the check and by pictures that are the same before and after.
 - Worst first: wrong results and lost data, then the first thing he sees, then the rest. One commit per class. What worked must still work.
+
+## The code counts as much as the look
+
+He asks for "the whole code", or for something without bugs: the list of section 1 is then every file, and two fresh readers go over all of them, one for wrong results and dead ends, one for what is not needed, before the last look and not on code that is about to be thrown away. They hold it to this: a fact, a rule, a measure stands in one place; a function does one thing and its name says it; nothing lies to the compiler and no error is swallowed; what has a right answer is computed a second way in a test; listeners, timers and pictures are let go when a view closes. Then the app itself, where nobody looks: text at 200 %, the keyboard alone, reduced motion, no signal, the second visit, a wrong address. The report counts lines and files before and after.
 
 ## 4. Again
 
