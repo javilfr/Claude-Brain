@@ -9,3 +9,4 @@ His latest word in the chat comes first.
 - Everything he will look at: far more detail in every part, calm as a whole, each area with a look of its own, true to the real thing it shows, and never the generated look.
 - An app that shows a collection, places or trips is fed only through the chat and looks finished every day: no forms, add buttons, settings or backup, and nothing that reads as empty or unfinished. What he has not confirmed is left out or marked as an example until he confirms it.
 - Before anything he will look at is composed: who looks at it, where and for how long. The phone, the computer and every other way of using it each get a design of their own, as a person would like it there.
+- What he looks at feels made by people and is creative on purpose: the first idea is questioned and held against what exists outside before it is built. Code stays exact. Much better may cost a little more money and time, never extremely more.
