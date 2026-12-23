@@ -307,8 +307,8 @@ class TheRightBranch(Layout):
         new = self.clone("new", "claude/new")
         self.assertIn("restored: claude/lead", b.restore(new)[0])
         self.assertEqual(((new / "big.js").exists(), (new / "late.js").exists()), (True, False))
-        # the minutes are not looked at: on a busy machine this test takes longer than one
-        self.assertRegex(b.open_lines(new)[0], r'claude/old went on after this line had taken its work in: 1 commit\(s\) are missing here, the last \d+ min ago \("a late wish"\)')
+        # how long ago is not looked at: on a busy machine this test takes long enough for the minutes to become hours
+        self.assertRegex(b.open_lines(new)[0], r'claude/old went on after this line had taken its work in: 1 commit\(s\) are missing here, the last \d+ (min|h) ago \("a late wish"\)')
         self.assertEqual(b.restore(lead), [])  # the same when the chat that leads goes on itself
         self.assertIsNone(b.lead_line(lead))
         self.assertIn("claude/old went on after this line had taken its work in", b.open_lines(lead)[0])

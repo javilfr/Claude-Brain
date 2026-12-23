@@ -48,7 +48,7 @@ OLD = "This project is built with Claude Brain, contract v1. Its state, plan and
 
 def still(text: str) -> str:
     """Without the minutes: on a busy machine a test takes longer than one."""
-    return re.sub(r"\b\d+ min ago", "N min ago", text)
+    return re.sub(r"\b\d+ (min|h) ago", "N min ago", text)
 
 
 class Base(unittest.TestCase):
