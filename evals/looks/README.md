@@ -15,7 +15,8 @@ From `marks.jsonl`, December 2026, one app each, at list price:
 
 | Maker | Price | Minutes |
 |---|---|---|
-| with the brain of that week (5 apps) | $5.25 to $15.07, on average $9.18 | 26 to 80, on average 46 |
+| with the brain, one maker and two strangers (5 apps, since 0.13.8) | $3.43 to $7.39, on average $5.60 | 27 to 59, on average 37 |
+| with the brain until 0.13.7, a last hour by others (5 apps) | $5.25 to $15.07, on average $9.18 | 26 to 80, on average 46 |
 | without the brain (10 apps) | $1.06 to $8.78, on average $3.77 | 6 to 40, on average 21 |
 
 Builds that were stopped and continued have no price in the rows. They were the large ones: a guide for a trip took $20.85 and 106 minutes. A reader costs about $0.40 for each request; all of them together take a few minutes. Taking the pictures takes one or two minutes for each app.
@@ -48,7 +49,8 @@ Everything else lies in `/root/brain-trials/looks` (another place: `LOOKS_WORK=<
 - Each reader needs letters of their own. With the same letters for all, whatever the first place does to a mark, it does three times to the same build. `letters` sees to it.
 - Never photograph while the machine is full. Pictures come out half drawn and views are missed. `photo` refuses then.
 - A builder must not see the exam, other builds or the brain itself. `box.sh` hides them (Linux, as root), and `evals/looks` is left out of the brain a builder gets. It does not hide everything: the rest of the home folder can be read, and `/var/tmp` is the same for every build. Leave nothing about the exam there. `LOOKED AT THE EXAM` after a build means it does not count.
-- A line that sounds right can make things worse. One about old bird pictures went in without a reading: 6.5 where the app without it had 8.3.
+- A line that sounds right can make things worse. One about old bird pictures went in without a reading: 6.5 where the app without it had 8.3. A ban drawn from one failure did the same for photographs (6.9); the line that says how to compose with them got 8.6.
+- Minutes count only when nothing else runs. Four to six builds at once on one machine take up to half as long again.
 - A request the brain was tuned on says less than a new one. When the old ones are used up, write new ones, short, in his way of asking.
 
 ## A new request

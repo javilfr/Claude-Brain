@@ -193,6 +193,7 @@ class Build(Work):
     def test_without_go_nothing_starts(self):
         L.KEPT.write_text("".join(json.dumps({"task": t, "brain": b, "price_usd": p, "minutes": m}) + "\n" for t, b, p, m in (("shop", "0.13.2", 8, 30), ("birds", "0.13.2", 16, 90), ("shop", "0.12.0", 4, 15), ("shop", None, 2, 10), ("pens", "0.13.2", None, None))))
         self.assertEqual([L.estimate(*x, L.rows_in(L.KEPT)) for x in (("shop", "0.13.6"), ("pens", "0.14.0"), ("shop", "0.12.1"), ("birds", None))], [(8, 30), (12, 60), (4, 15), (2, 10)])
+        self.assertEqual(L.estimate("shop", "0.13.8", [*L.rows_in(L.KEPT), {"task": "shop", "brain": "0.13.8", "price_usd": 5, "minutes": 25}]), (5, 25), "a cheaper way of working counts from its own version on")
         with mock.patch.object(L, "build_one", side_effect=AssertionError("started")):
             text = said(L.main, ["build", "t", "alone", "shop,birds", "--trials", "2"])
         self.assertIn("4 builds on claude-opus-5-6, effort high, 3 at once: about $8 and 13 minutes, then about $3 for the readers", text)

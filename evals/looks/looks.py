@@ -141,11 +141,11 @@ def makers_of(text: str) -> list[dict]:
 
 
 def estimate(task: str, brain: str | None, rows: list[dict]) -> tuple[float, float]:
-    """Dollars and minutes of one build, from the kept rows: those of this brain version or of the newest, of this task where there are some."""
+    """Dollars and minutes of one build, from the kept rows: those of this very brain, else of its line (0.13), else of the newest; of this task where there are some."""
     line = lambda r: tuple(map(int, r["brain"].split(".")[:2]))  # noqa: E731
     rows = [r for r in rows if bool(r["brain"]) == bool(brain) and r.get("price_usd")]
     if brain and rows:
-        rows = [r for r in rows if line(r) == line({"brain": brain})] or [r for r in rows if line(r) == max(map(line, rows))]
+        rows = [r for r in rows if r["brain"] == brain] or [r for r in rows if line(r) == line({"brain": brain})] or [r for r in rows if line(r) == max(map(line, rows))]
     rows = [r for r in rows if r["task"] == task] or rows
     return (st.mean(r["price_usd"] for r in rows), st.mean(r["minutes"] for r in rows)) if rows else (USD / 2, MINUTES / 2)
 
