@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-23T01:52:49Z",
+  "id": "d-20261223-7488955b51",
+  "ops": [
+    {
+      "op": "RULE",
+      "row": {
+        "class": [
+          "standing"
+        ],
+        "created": "2026-12-23",
+        "evidence": [
+          "owner:turn@2026-12-23T01:13:22.042Z#5fd5c8d63514"
+        ],
+        "id": "own-before-anything-he-look-composed-who-loo-28e36d",
+        "importance": 3,
+        "quote_sha256": "5fd5c8d635144728485dbd95da98afcf37142892446d214df1890ac41bd4b205",
+        "replaces": [],
+        "scope": "global",
+        "status": "active",
+        "text": "Before anything he will look at is composed: who looks at it, where and for how long. The phone, the computer and every other way of using it each get a design of their own, as a person would like it there.",
+        "trust": "owner-stated",
+        "type": "standing"
+      }
+    }
+  ]
+}

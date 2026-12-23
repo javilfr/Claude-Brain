@@ -425,3 +425,7 @@ One section per applied delta, written by `brain learn apply`.
 ## 2026-12-22 d-20261222-2f51fbb41b
 
 - he said, 2026-12-22: An app that shows a collection, places or trips is fed only through the chat and looks finished every day: no forms, ad…
+
+## 2026-12-23 d-20261223-7488955b51
+
+- he said, 2026-12-23: Before anything he will look at is composed: who looks at it, where and for how long. The phone, the computer and every…
