@@ -159,6 +159,30 @@ class Fresh(unittest.TestCase):
         self.assertNotIn("this copy of the brain", self.brain_cmd("resume"))
         self.assertEqual(self.stands_on(), before)
 
+    def test_a_repair_made_here_that_main_has_by_now_holds_nothing_back(self):
+        def repair(b: Path) -> None:
+            (b / "README.md").write_text((b / "README.md").read_text() + "\nA repair both of them made.\n")
+
+        repair(self.brain)
+        git(self.brain, "commit", "-q", "-am", "repaired here")
+        self.on_main(lambda b: (repair(b), self.better(b)))
+        said = self.brain_cmd("resume")
+        self.assertNotIn("changes of its own", said)
+        self.assertEqual(self.stands_on(), git(self.brain, "rev-parse", "origin/main"))
+
+    def test_a_repair_main_has_only_in_part_still_holds_it(self):
+        def repair(b: Path, more: str = "") -> None:
+            (b / "README.md").write_text((b / "README.md").read_text() + "\nA repair both of them made.\n" + more)
+
+        repair(self.brain, "And a sentence only this chat has.\n")
+        git(self.brain, "commit", "-q", "-am", "repaired here")
+        here = self.stands_on()
+        self.on_main(repair)
+        self.assertIn("take main's with `git reset --keep origin/main`", self.brain_cmd("resume"))
+        self.assertEqual(self.stands_on(), here)
+        (self.brain / "README.md").write_text("not committed\n")
+        self.assertIn("it has changes of its own (README.md)", self.brain_cmd("resume"))
+
     def test_what_the_chat_recorded_is_kept_and_leaves_no_branch_behind(self):
         self.records("Pin library versions in the lockfile before a long build")
         self.on_main(self.better)

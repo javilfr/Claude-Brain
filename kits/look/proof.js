@@ -199,6 +199,7 @@ const TITLES = {
   cut: 'text cut off or covered',
   close: 'words that run into each other',
   overlap: 'text over text',
+  line: 'a row out of line with the rest',
   contrast: 'too little contrast',
   small: 'text under 11 px',
   tap: 'tap target under 40 px',
@@ -529,13 +530,13 @@ function meets({ places, crossed, near }, scan, seen, photo, base) {
   const spot = (what, b, of) => places.push({ what, b, of, k: scan.k, photo, where });
   for (const [t, b] of seen.crossed) if (!crossed.has(t)) crossed.set(t, base) && spot('a line through it', b);
   for (const [t, b] of seen.near) if (!near.has(t)) near.set(t, base) && spot('something touches it', b);
-  for (const f of scan.faults) if (f.b && !places.some((p) => p.of === f.what)) spot({ close: 'too close', cut: 'cut or covered', overlap: 'over each other' }[f.kind], f.b, f.what);
+  for (const f of scan.faults) if (f.b && !places.some((p) => p.of === f.what)) spot({ close: 'too close', cut: 'cut or covered', overlap: 'over each other', line: 'out of line' }[f.kind], f.b, f.what);
 }
 
 const MOST = 16; // places on one sheet
 const wordsSay = (places) => `${places.length === 1 ? 'the place' : `${Math.min(MOST, places.length)} places`} where words meet a drawing, an edge or each other, at double size: strangers see these first, and none stays that somebody who draws for a living would not have put there`;
 async function enlarged(bench, places, to) {
-  const order = ['over each other', 'cut or covered', 'too close', 'a line through it', 'something touches it'];
+  const order = ['over each other', 'cut or covered', 'too close', 'out of line', 'a line through it', 'something touches it'];
   const list = places.filter((s) => fs.existsSync(s.photo)).sort((a, b) => order.indexOf(a.what) - order.indexOf(b.what)).slice(0, MOST);
   if (!list.length) return false;
   return laid(bench, { list, w: 520, h: 236, bar: 34, most: 4 }, to);

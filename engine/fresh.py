@@ -46,6 +46,18 @@ def _own_work(root: Path, base: str) -> list[str]:
     return [n for n in dict.fromkeys(names) if not n.startswith(br.BRAIN_RECORDS)]
 
 
+def _in_main_by_now(root: Path, new: str) -> bool:
+    """What was changed here says the same on ``main`` by now: joined with it, main stays as it is, letter for letter. On 23 December
+    a main chat that had repaired the brain itself was held at its old version by a repair that main had had for an hour."""
+    if br.out(root, "status", "--porcelain", "--untracked-files=no") or _own_work(root, "HEAD"):
+        return False
+    joined = br.run(root, "merge-tree", "--write-tree", new, "HEAD")   # an older git without it: as before
+    if joined.returncode or not joined.stdout.strip():
+        return False
+    left = br._names(br.out(root, "diff", "--name-only", "-z", joined.stdout.split()[0], new, "--"))
+    return all(n.startswith(br.BRAIN_RECORDS) for n in left)
+
+
 def _records_landed(root: Path) -> bool:
     """This chat's records are on ``main``: nothing here is lost with this copy."""
     def lacking() -> bool:
@@ -138,9 +150,10 @@ def update(root: Path, command: str = "resume") -> tuple[str, str]:
         return "", ""
     stays = f"note: this copy of the brain stays at its version of {br.age(int(br.out(root, 'log', '-1', '--format=%ct', base) or 0))} ago"
     own = _own_work(root, base)
-    if own:
+    if own and not _in_main_by_now(root, new):
         return "", (f"{stays}: it has changes of its own ({br._list(own, 3)}). Its main has newer repairs and rules: release yours, "
-                    "or take away what is only left over, then give this command again")
+                    "or take away what is only left over; where main has repaired the same thing (`git diff HEAD origin/main -- <file>` shows it) take main's "
+                    "with `git reset --keep origin/main`. Then give this command again")
     if not _records_landed(root):
         return "", f"{stays}: its records could not be landed on main"
     new = br.sha_of(root, land.MAIN)   # landing the records can have moved it

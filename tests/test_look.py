@@ -98,6 +98,7 @@ FAULTS = {
     "close": (page('<p>Pens</p><div class="row"><span>Diamond 580</span><span>The Pen 3050</span></div>', ".row{display:flex;gap:4px}"), "words that run into each other", "“Diamond 580” and “The Pen 3050” stand 4 px apart"),
     "underline": (page('<p>Prices</p><div class="tag"><b>£95</b><small>One week, rim and hub</small></div>', ".tag b,.tag small{display:block;font-size:30px;line-height:1}.tag b{text-decoration:underline 5px;text-underline-offset:6px}.tag small{font-size:14px}"),
                   "words that run into each other", "the line under “£95” touches “One week, rim and hub”"),
+    "line": (page('<p>One week</p><p>Two weeks</p><p>Three weeks</p><p>Four weeks</p><p class="out">30 x 20 cm</p>', ".out{margin-left:-11px}"), "a row out of line with the rest", "“30 x 20 cm” begins 5 px from the edge, the other lines at 16"),
 }
 # Everything here looks like a fault to a careless check, and is none.
 CLEAN = page("""<header><b>Shells</b></header><h1>Three finds of the week</h1>
@@ -293,6 +294,33 @@ class Look(unittest.TestCase):
         self.assertGreater(len(shots), 2)
         self.assertEqual({size(s) for s in shots}, {(780, 1688)})
         self.assertLessEqual(max(size(out / "sheet-phone.png")), 2576)
+
+    def test_a_ground_that_runs_from_one_colour_to_another_is_named(self):
+        words = "<h1>Nine birds</h1><p>All of them on one tree</p>"
+        tree = "main{min-height:844px;margin:-16px;padding:16px;background:%s}"
+        for name, ground, named in (("a run", "linear-gradient(#eda488, #f3bd9f 34%, #f9dcc0 calc(100% - 158px), #e2ab99)", "from #eda488 to #f9dcc0"),
+                                    ("without places", "linear-gradient(180deg, #f6cf74, #fbe6bd)", "from #f6cf74 to #fbe6bd")):
+            with self.subTest(name):
+                said = self.proof("ground", page(f"<main>{words}</main>", tree % ground))[0].stdout
+                self.assertIn(f"Note: the ground runs {named} (main): strangers take that for a backdrop", said)
+                self.assertIn("No fault a machine can prove", said, "the eye decides")
+        for name, html in (("sky and sea that meet at an edge", page(f"<main>{words}</main>", tree % "linear-gradient(#c6e0ea 36.5%, #5fa0bf 36.5%)")),
+                           ("two close tones", page(f"<main>{words}</main>", tree % "linear-gradient(#f4f1e6, #ebe6d6)")),
+                           ("ruled paper", page(f"<main>{words}</main>", tree % "repeating-linear-gradient(#fff 0 39px, #d3daf0 39px 40px)")),
+                           ("a small thing", page(words + '<p class="lamp">The lamp</p>', ".lamp{height:90px;background:linear-gradient(#eda488,#f9dcc0)}"))):
+            with self.subTest(name):
+                self.assertNotIn("the ground runs", self.proof("ground", html)[0].stdout)
+
+    def test_what_begins_elsewhere_on_purpose_is_in_line(self):
+        rows = "<p>One week</p><p>Two weeks</p><p>Three weeks</p><p>Four weeks</p>"
+        for name, more in (("a strip that slides", '<div style="display:flex;overflow-x:auto;margin:0 -12px"><b style="flex:0 0 300px">First of a row</b><b style="flex:0 0 300px">Second of a row</b></div>'),
+                           ("the words of a drawing", '<svg width="370" height="60" style="margin-left:-12px"><text x="0" y="40" font-size="20">Low water</text></svg>'),
+                           ("a quotation mark that hangs out", '<p style="text-indent:-7px">“Come at low water”</p>'),
+                           ("a name from edge to edge", '<h1 style="margin:20px -16px">Hercules</h1>')):
+            with self.subTest(name):
+                self.assertIn("No fault a machine can prove", self.proof("inline", page(rows + more))[0].stdout)
+        few = '<p>One week</p><p>Two weeks</p><p style="margin-left:-11px">30 x 20 cm</p>'
+        self.assertIn("No fault a machine can prove", self.proof("inline", page(few))[0].stdout, "three lines have no margin of their own yet")
 
     def test_a_table_kept_for_screen_readers_is_no_text_over_text(self):
         table = "<div class='chart'><p>Thirty days at the table</p><table class='sr'><tr><th>Day</th><td>Won 120 on the river</td></tr></table></div>"
@@ -892,10 +920,12 @@ class Skill(unittest.TestCase):
         # The only text a visual build reads, in place of brain-project. 1,500 bytes more since the plates came to it, 1,500 more since each device and use gets a composition of its own (his word, 22 December),
         # 700 more since the opening is looked at before the rest exists, 400 more for photographs and pictures as fine as the screen (his words, 23 December),
         # 300 more so that he can open it before the last hour, 600 more so that what stands beside a plate is of its kind and a builder's own pictures are measured too.
-        # 1,000 more so that somebody with wishes uses it before he does (his word, 23 December: the use counts as much as the look).
+        # 1,000 more so that somebody with wishes uses it before he does (his word, 23 December: the use counts as much as the look),
+        # 600 more for what he said of the first openings a real project got: colours that are the subject's own, and a home that fits everything still to come.
+        # 800 more for the build that failed although its own stranger had said why in time: that look's first word decides, and what two of them stumble over goes.
         body = re.sub(r"\A---\n.*?\n---\n+", "", self.text, flags=re.S)
         self.assertNotEqual(body, self.text)
-        self.assertLessEqual(len(body.encode()), 16700)
+        self.assertLessEqual(len(body.encode()), 18100)
 
     def test_the_skill_points_to_tools_that_exist(self):
         named = set(re.findall(r"\bLOOK/([\w./-]*\w)", self.text))
