@@ -35,6 +35,7 @@ You are the main chat. The others have only the project's repository: its `CLAUD
 - Do your own part. When nothing is left, run `BRAIN chats wait` as a background command with `timeout` 3600000 (without it the machine stops it after 30 minutes): it costs nothing, and ends as soon as a chat has news. Add one `send_later` of 50 minutes in case this container stops. No other polling and no `sleep`: when only background work is left, end the turn. A command he types with a slash runs only then.
 - Long pages, other chats' transcripts and big folders of pictures are read by an agent that brings back ten lines: your own room is for deciding.
 - Plates, photographs and map data that several parts need are fetched once, by you or one helper, into a folder all of them read: the libraries turn away machines that ask at the same time.
+- What a chat has cost so far stands in `get_session` (`external_metadata.usage.cost_usd`): read it with its news. A part of an app costs $5 to $15; one that passes $15 gets one `answer`: finish what stands, repair once, stop.
 - News, then `BRAIN chats`:
   - **question**: `BRAIN chats answer <name> --text "…"`. The answer goes into the brief, where a working chat looks after each push. It prints the one message to send when the chat has already stopped; a message to a working chat only waits. If the answer is just yes, merge what is there with `BRAIN chats merge <name> --force`.
   - **pictures**: `BRAIN chats pictures <name>`, open every one at full size, compare it with the brief and with the other parts, answer.

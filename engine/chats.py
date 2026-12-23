@@ -386,6 +386,9 @@ def web_address(project: Path) -> str:
     return f"https://github.com/{m.group(1)}/{m.group(2)}" if m and ("github" in url or "/git/" in url) else re.sub(r"//[^/@]*@", "//", url)
 
 
+SHORT_MEMORY = "FORCE_PROMPT_CACHING_5M"  # Claude Code reads it at the start and whenever its settings change
+
+
 def new_chats_settings(project: Path, ultracode: bool) -> list[str]:
     """What a chat reads when it starts and does not inherit from the one that
     opens it; the files changed, for the commit the new chats start from.
@@ -397,15 +400,26 @@ def new_chats_settings(project: Path, ultracode: bool) -> list[str]:
     - When it summarizes itself, unless the project says so already. Left alone
       an Opus 5.6 chat waits until 784,000 tokens: of six chats of a real
       project two had grown to 690,000, and the six paid 35 to 46% of their
-      price for reading themselves again."""
+      price for reading themselves again.
+    - How long its memory is kept warm between two calls: five minutes cost $5
+      for a million tokens, an hour $8, and a building chat never waits. In 1,200
+      calls of real ones there were three pauses of more than five minutes, and
+      the short kind would have saved about a seventh of their price. A main chat
+      waits a lot, and one in ultracode for its workflows: they keep the hour."""
     path = Path(project) / ".claude" / "settings.json"
     now = c.read_json(path) if path.exists() else {}
     if not isinstance(now, dict):
         return []  # nobody can read it: his to repair, not ours to replace
     env = now.get("env", {})
     new = {**now, "ultracode": True} if ultracode else dict(now)
-    if isinstance(env, dict) and WINDOW not in env and "autoCompactWindow" not in now:
-        new["env"] = {**env, WINDOW: str(BEST_COMPACTION)}
+    if isinstance(env, dict):
+        kept = {k: v for k, v in env.items() if (k, v) != (SHORT_MEMORY, "1")}
+        if WINDOW not in env and "autoCompactWindow" not in now:
+            kept[WINDOW] = str(BEST_COMPACTION)
+        if SHORT_MEMORY not in kept and new.get("ultracode") is not True:
+            kept[SHORT_MEMORY] = "1"
+        if kept or "env" in now:
+            new["env"] = kept
     if new == now:
         return []
     c.write_text(path, json.dumps(new, indent=2, ensure_ascii=False) + "\n")
