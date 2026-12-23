@@ -269,6 +269,90 @@ async function contact(browser, tiles, w, h, least, file) {
   return made;
 }
 
+// How rich and how still is the opening screen, 390 px wide? Rich: by how much lightness varies inside the middle one of all squares of 26 px. Still: of the
+// calmest third of its height, the share of squares of 13 px in which next to nothing changes. Against the marks of 152 screens judged blind: from 12 on the
+// first went with more detail, and from 70% on the second with calm (7.3 of 10, below that 5.7); neither says anything about the idea.
+async function even(png) {
+  const i = new Image();
+  i.src = `data:image/png;base64,${png}`;
+  await i.decode();
+  const w = 390;
+  const h = Math.round((i.naturalHeight * w) / i.naturalWidth);
+  const c = Object.assign(document.createElement('canvas'), { width: w, height: h });
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(i, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h).data;
+  const lin = (v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+  const root = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  const lab = [0, 1, 2].map(() => new Float32Array(w * h)); // lightness, green to red, blue to yellow
+  for (let p = 0; p < w * h; p += 1) {
+    const [r, g, b] = [lin(d[4 * p]), lin(d[4 * p + 1]), lin(d[4 * p + 2])];
+    const [X, Y, Z] = [(0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.9505, 0.2126 * r + 0.7152 * g + 0.0722 * b, (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.089].map(root);
+    lab[0][p] = 116 * Y - 16;
+    lab[1][p] = 500 * (X - Y);
+    lab[2][p] = 200 * (Y - Z);
+  }
+  // how much a value varies inside each square, row by row
+  const varies = (of, side) =>
+    Array.from({ length: Math.floor(h / side) }, (_, ty) =>
+      Array.from({ length: Math.floor(w / side) }, (__, tx) => {
+        let sum = 0;
+        let squares = 0;
+        for (let y = ty * side; y < (ty + 1) * side; y += 1)
+          for (let k = tx * side; k < (tx + 1) * side; k += 1) {
+            const v = of[y * w + k];
+            sum += v;
+            squares += v * v;
+          }
+        return Math.sqrt(Math.max(0, squares / side ** 2 - (sum / side ** 2) ** 2));
+      }),
+    );
+  const all = varies(lab[0], 26).flat().sort((a, b) => a - b);
+  const [l, a, b] = lab.map((of) => varies(of, 13));
+  const rows = l.map((row, y) => row.filter((v, k) => v + (a[y][k] + b[y][k]) / 2 < 4).length / row.length).sort((x1, x2) => x2 - x1);
+  const third = rows.slice(0, Math.max(1, Math.floor(rows.length / 3)));
+  return { middle: all[Math.floor(0.5 * (all.length - 1))], still: third.reduce((s, v) => s + v, 0) / third.length };
+}
+
+// The largest rectangle of a computer's screen in which nothing is drawn, in hundredths of its width and height. Of 25 such screens judged
+// blind, six had one of 13% or more, and readers called just these empty or half empty; for the others they did not agree.
+async function bareOf(png) {
+  const i = new Image();
+  i.src = `data:image/png;base64,${png}`;
+  await i.decode();
+  const [w, h, side] = [1440, 900, 12];
+  const c = Object.assign(document.createElement('canvas'), { width: w, height: h });
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(i, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h).data;
+  const cols = w / side;
+  const rows = h / side;
+  const up = new Array(cols).fill(0); // how many still squares lie above each other, up to this row
+  let best = [0, 0, 0, 0, 0];
+  for (let ty = 0; ty < rows; ty += 1) {
+    for (let tx = 0; tx < cols; tx += 1) {
+      let sum = 0;
+      let squares = 0;
+      for (let y = ty * side; y < (ty + 1) * side; y += 1)
+        for (let k = tx * side; k < (tx + 1) * side; k += 1) {
+          const v = 0.299 * d[4 * (y * w + k)] + 0.587 * d[4 * (y * w + k) + 1] + 0.114 * d[4 * (y * w + k) + 2];
+          sum += v;
+          squares += v * v;
+        }
+      up[tx] = squares / side ** 2 - (sum / side ** 2) ** 2 < 2.56 ? up[tx] + 1 : 0;
+    }
+    for (let from = 0; from < cols; from += 1)
+      for (let to = from, high = up[from]; to < cols && high; to += 1) {
+        high = Math.min(high, up[to]);
+        const area = high * (to - from + 1);
+        if (area > best[0]) best = [area, from / cols, (to + 1) / cols, (ty + 1 - high) / rows, (ty + 1) / rows];
+      }
+  }
+  return { share: best[0] / (cols * rows), at: best.slice(1).map((v) => Math.round(100 * v)) };
+}
+
 async function main() {
   const o = options(process.argv.slice(2));
   const isUrl = /^(https?|file|data|about):/.test(o.target);
@@ -319,9 +403,11 @@ async function main() {
     const dots = [];
     const hasty = [];
     const crossed = new Map(); // words that something runs through -> the first picture that shows it
+    const near = new Map(); // words that something drawn touches
     const LIGHT_ONLY = 'no dark version: the page looks the same when the phone is set to dark; if a button of the page changes it, reach that with a "click" step';
     let failed = null;
     const lines = [];
+    const sheets = [];
     for (const kind of o.wide ? ['phone', 'wide'] : ['phone']) {
       const phone = kind === 'phone';
       const [vw, vh] = phone ? [390, 844] : [1440, 900];
@@ -467,6 +553,7 @@ async function main() {
           if (!habits) habits = whole.habits;
           for (const f of [...scan.faults, ...seen.low]) fault(f, `${base} at ${Math.round(f.x * z)}, ${Math.round(f.y * z)}`);
           for (const t of seen.crossed) if (!crossed.has(t)) crossed.set(t, base);
+          for (const t of seen.near) if (!near.has(t)) near.set(t, base);
           if (seen.flat) fault({ kind: 'blank', what: 'the whole screen is one colour' }, base);
           if (scan.art)
             notes.add('a canvas fills most of the screen: what is drawn in it, words included, only your eye can judge');
@@ -558,25 +645,29 @@ async function main() {
         for (const h of hasty.splice(0)) if (!h[0].startsWith(`${kind}-dark-`)) hasty.push(h);
         for (const d of dots.splice(0)) if (!d.startsWith(`${kind}-dark-`)) dots.push(d);
         for (const f of faults.values()) f.where = twin(f.where || '');
-        for (const [t, where] of crossed) crossed.set(t, twin(where));
+        for (const list of [crossed, near]) for (const [t, where] of list) list.set(t, twin(where));
         if (phone) notes.add(LIGHT_ONLY);
       }
       if (tiles.length + o.refs.length > 1) {
         const refs = o.refs.map((r) => ({ file: r, label: `source: ${path.basename(r)}` }));
         for (const f of await contact(browser, [...refs, ...tiles], vw, vh, phone ? 0.6 : 0.4, file(`sheet-${kind}.png`)))
-          lines.push([f, `all ${kind} pictures side by side`]);
+          sheets.push([f, `all ${kind} pictures on one sheet`]);
       }
       if (failed) break;
     }
+    const calm = fs.existsSync(file('phone-1.png')) && (await bench.evaluate(even, fs.readFileSync(file('phone-1.png')).toString('base64')).catch(() => null));
+    const bare = fs.existsSync(file('wide-1.png')) && (await bench.evaluate(bareOf, fs.readFileSync(file('wide-1.png')).toString('base64')).catch(() => null));
     if (o.webp)
-      for (const l of lines) {
+      for (const l of [...sheets, ...lines]) {
         const small = l[0].replace(/\.png$/, '.webp');
         fs.writeFileSync(small, Buffer.from(await bench.evaluate(pack, fs.readFileSync(l[0]).toString('base64')), 'base64'));
         fs.unlinkSync(l[0]);
         l[0] = small;
       }
-    const pad = Math.max(0, ...lines.map((l) => l[0].length));
-    for (const [f, about] of lines) console.log(`${f.padEnd(pad)}  ${about}`);
+    if (sheets.length) {
+      for (const [f, about] of sheets) console.log(`LOOK AT  ${f}  ${about}`);
+      console.log(`singly   ${path.dirname(lines[0][0])}/: ${lines.map(([f, about]) => `${path.basename(f)} (${about})`).join(', ')}`);
+    } else for (const [f, about] of lines) console.log(`LOOK AT  ${f}  ${about}`);
     // the same missing file is heard on the network and seen in the page: once is enough
     for (const [k, f] of faults)
       if (
@@ -610,21 +701,41 @@ async function main() {
         `reads as unfinished: ${[...unfinished].slice(0, 8).join(', ')}${unfinished.size > 8 ? ` and ${unfinished.size - 8} more` : ''}. Look at each: such a part is left out until it has content, unless it is a fact of its own (“artist unknown”) or he fills the app in himself`,
       );
     if (dots.length) notes.add(`text ends in an ellipsis in ${dots.join(', ')}: is what is missing worth more room?`);
-    if (crossed.size) {
-      const words = [...crossed].map(([t, where]) => `${t} [${where}]`);
-      notes.add(`a line or an edge seems to run through ${words.slice(0, 6).join(', ')}${words.length > 6 ? ` and ${words.length - 6} more` : ''}: look at these words at full size`);
-    }
+    for (const [list, what, then] of [
+      [crossed, 'a line or an edge seems to run through', 'look at these words at full size'],
+      [near, 'something drawn begins less than 3 px from', 'strangers name that before anything else: move the word to where it is still, with 8 px free on every side'],
+    ])
+      if (list.size) {
+        const words = [...list].map(([t, where]) => `${t} [${where}]`);
+        notes.add(`${what} ${words.slice(0, 6).join(', ')}${words.length > 6 ? ` and ${words.length - 6} more` : ''}: ${then}`);
+      }
     if (hasty.length)
       notes.add(
         `taken while the page was still loading or drawing (${hasty[0][1]}): ${hasty.map((h) => h[0]).slice(0, 6).join(', ')}${hasty.length > 6 ? ` and ${hasty.length - 6} more` : ''}. Before you believe such a picture, take it again with a "wait" step`,
       );
     if (habits && habits.length) console.log(`\nHabits of generated pages, for your eye: ${habits.join(', ')}.`);
+    if (calm)
+      console.log(
+        `\nThe opening screen, for your eye: detail ${calm.middle.toFixed(0)} in the middle (rich from 12 on), its calmest third ${(100 * calm.still).toFixed(0)}% still. Strangers called screens calm from 70% on; under that, take something away there or gather the words, and leave the rich part rich.`,
+      );
+    if (bare && bare.share >= 0.13)
+      console.log(
+        `\nThe computer's opening screen: one rectangle, ${Math.round(100 * bare.share)}% of it, holds nothing at all (from ${bare.at[0]} to ${bare.at[1]}% of its width, ${bare.at[2]} to ${bare.at[3]}% of its height). Readers called every such screen empty: compose it anew for this width, larger or with what the phone shows further down.`,
+      );
     for (const n of notes) console.log(`Note: ${n}.`);
     if (failed) {
       console.error(`\nproof: stopped. ${failed}`);
       return 1;
     }
-    console.log('\nNow open each picture and look: nothing above says whether it is good.');
+    console.log(
+      sheets.length
+        ? '\nNow look at the sheet, and at a single picture only where the sheet leaves a doubt: nothing above says whether it is good.'
+        : '\nNow look: nothing above says whether it is good.',
+    );
+    if (o.wide && o.steps)
+      console.log(
+        'If these are all views of an app you have just built yourself: its last hour belongs to somebody else. A fresh `eye` gets these pictures, one fresh `builder` the whole list and hour.md; you repair none of it.',
+      );
     return 0;
   } finally {
     await within(8000, '', browser.close()).catch(() => {});
@@ -632,7 +743,7 @@ async function main() {
   }
 }
 
-module.exports = { launch, aside };
+module.exports = { launch, serve, base, aside };
 if (require.main === module)
   main().then(
     (code) => process.exit(code),

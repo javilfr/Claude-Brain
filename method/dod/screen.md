@@ -9,5 +9,5 @@ Read before reporting a user interface screen done. `node <brain>/kits/look/proo
 - [ ] Does it pass an automated accessibility audit, with body text contrast of at least 4.5:1 and touch targets of at least 44 points?
 - [ ] Do long text, large text and other UI languages fit without breaking the layout?
 - [ ] Does motion respect reduce-motion, with no layout shift on load?
-- [ ] Does it avoid every pattern on the brief's list of defaults to avoid, or justify each exception?
+- [ ] Is it none of the habits `node <brain>/kits/look/lot.js` prints (what this model designs every time, and what gives its hand away)?
 - [ ] Are screenshots stored outside git history unless the project chose otherwise?

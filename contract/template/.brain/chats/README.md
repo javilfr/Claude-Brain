@@ -36,9 +36,9 @@ Push only to your own branch: never to `main`, never forced, no pull request. No
 
 ## Pictures
 
-For anything he will look at: **make visuals look better** than the plain first version you would hand in. He rejects what looks generated (cream ground, one coloured word in a title, small spaced capitals, identical rounded cards, gradients, emoji as icons) and what is thin; he wants detail in every part that still reads calmly.
+Anything he will look at is made as `.brain/look/README.md` says: read it before the first line of CSS or the first drawing. Conditions that stand in your brief were drawn for your part, so that no two parts look alike.
 
-`node .brain/look/proof.js <page or folder> --out .brain/chats/<you> --webp` photographs every screenful at phone width, light and dark, and lists the faults a machine can prove. Use it instead of a script of your own; you need not read its source, this is all of it: `--wide` adds the desktop, `--ref <picture>` sets the real thing beside it, `--steps <file>` reaches other states, for example `[{"click": "text=Add", "name": "form"}, {"type": ["#title", "Shell"], "press": "Enter", "name": "saved"}]`. Your check then needs no pictures of its own. The tool judges nothing: open each picture yourself at full size and repair what you would be ashamed of. Push them as soon as the main thing stands, say in your report which version you would choose, and go on with it.
+`node .brain/look/proof.js <page or folder> --out .brain/chats/<you> --webp` photographs every screenful at phone width, light and dark, and lists the faults a machine can prove. Use it instead of a script of your own; you need not read its source, this is all of it: `--wide` adds the desktop, `--ref <picture>` sets the real thing beside it, `--steps <file>` reaches other states, for example `[{"click": "text=Add", "name": "form"}, {"type": ["#title", "Shell"], "press": "Enter", "name": "saved"}]`. Your check then needs no pictures of its own. The tool judges nothing: look as step 7 of "One screen" there says, at the sheet and at double-size crops of what is drawn, and repair what you would be ashamed of. Push them as soon as the main thing stands, say in your report which version you would choose, and go on with it.
 
 ## Your report: `.brain/chats/<you>.report.md`
 

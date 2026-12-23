@@ -8,6 +8,7 @@
 .claude/skills/brain-learn
 .claude/skills/brain-new
 .claude/skills/brain-status
+.claude/agents/eye.md
 .claude/agents/redteam.md
 .claude/agents/scout.md
 .claude/agents/writer.md

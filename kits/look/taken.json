@@ -1,0 +1,33 @@
+{
+  "model": "Opus 5.6",
+  "measured": "2026-12-22",
+  "how": "48 answers for 16 subjects",
+  "taken": [
+    "Arrangement: one item, usually the latest, first or largest, drawn nearly full width at or near the top, with all the others smaller below it (30)",
+    "Ground: one flat, muted, cool colour, either grey-green to dull green (lichen, baize, felt, whetstone, estuary, spruce, enamel, bottle green) or pale blue-grey to plain grey (overcast, glacial, grey card), never warm, white or vivid (48). With this line before it, it turned to orange-red from edge to edge (3 of its next 4 screens)",
+    "Loudest: always the collected object itself, through its own colour, material or silhouette, while type and interface are kept quiet (48)",
+    "The rest: the other items lined up in rows, stacks or trays at one shared true scale, so small ones look small beside big ones (35)",
+    "First words: an item's own name or label, often followed by its date or place, in place of a title or greeting (30)",
+    "Typefaces: a modest, workmanlike sans in small sizes, often justified by a link to the subject: Alegreya Sans, Archivo or Archivo Narrow, National Park, Overpass, Routed Gothic or Schibsted Grotesk (36)",
+    "Props: the page staged as the objects' storage or setting, such as a tray, drawer, shelf, sill, crate, rack, table, suitcase or waterline (28)"
+  ],
+  "seen": "351 blind readings of 80 screens",
+  "hand": [
+    "draws the general shape of a thing and averages out the one part that identifies it: wedges for lugs, rings for a spiral, a star for an agate, a plain cap where the real roof is green (53). Instead: that part first, from a photograph, and largest.",
+    "fills areas by a loop: hatching, dashes, flecks, waves, stitches at one spacing, angle and strength, whatever lies beneath (43). Instead: marks follow the form, crowd in the shadow, stop in the light, and some ground stays bare.",
+    "picks colours for the screen and not from the thing: a loud flat ground without a cause, a fixed palette that turns granite white and brass to wood (42). Instead: the materials of the things first, then a quieter ground out of them.",
+    "sets parts beside or over each other and never joins them: a strap floating off its case, a stalk short of its leaf, a stem in front of the rim, a beam that starts beside its lamp (40). Instead: each joint drawn as a shape of its own, with overlap and a dark line where they touch.",
+    "sets the words last: lines run through them, names touch edges, a soft patch or halo is wiped behind them (39). Instead: their room is reserved first, and the picture is quiet there by nature.",
+    "defines one shape and uses it again, mirrored, turned or scaled: leaves, firs, boulders, pots, ribs, roots, prints (36). Instead: three to five drawn apart, differing in age, damage and turn, and far ones merged into masses.",
+    "ends things where the path or the clip ends: blunt straps, square leaf tips, beams that stop dead, texture that halts at an invisible edge (33). Instead: every end is decided: it tapers, goes behind something, wears out or runs off the page.",
+    "falls back on a template around the drawing: equal rows, cards, centred captions of two lines, a table of facts, a strip of icons, dotted callouts (33). Instead: one thing has the stage, and the picture itself carries names and facts.",
+    "gives everything the same strength, every area full, every label, colour and texture equally loud (32). Instead: one loud place, less contrast elsewhere, one area truly empty.",
+    "shades with one smooth gradient and one straight white highlight, so that steel, resin, leaf and stone all look like plastic (29). Instead: hard reflections that break at the edges on metal, broken matt tone on stone, light through a leaf.",
+    "lays one effect over everything: relief, noise, gold outline, night tint, a thread or engraving filter, so that air, stone and plaster share a skin (27). Instead: each material has its own mark, and some surfaces have none.",
+    "sets finished cut-outs on a flat ground with the same soft shadow, like stickers (27). Instead: they stand on something, under one light, and overlap.",
+    "leaves the program's grit in: jagged clip edges, holes where two shapes cross, speckled shadows, moiré from fine parallel lines (24). Instead: looks at triple size, redraws broken edges, and uses fewer, stronger lines on a phone.",
+    "lavishes the work on the lead and makes the small companions from circles and boxes: insects, figures, food, emblems, icons (20). Instead: fewer of them, with the same care, or none.",
+    "lays type on top as a separate layer: a crisp default or friendly handwriting font, strokes of one width with round ends and blobs where they cross (16). Instead: large letters belong to the picture and are made the way it is made.",
+    "outlines everything with one stroke width, inside and outside, near and far (16). Instead: heavy where forms overlap or lie in shadow, thin or broken towards the light, none where two tones already part them."
+  ]
+}

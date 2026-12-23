@@ -5,7 +5,7 @@ The brain is a repository you attach to a Claude Code chat next to your project.
 ## Start a chat
 
 1. Open Claude Code on your phone and start a session with two repositories: **Claude-Brain** and your project. For a new project attach only Claude-Brain and say what you want: the chat offers you the new repository, and one tap makes it.
-2. Pick the model once and keep it: Claude Opus 5.6. For the main chat of a long project choose effort **max**, or type `/effort max`; for everyday work **high** or **medium** is as good and uses far less of your week.
+2. Pick the model once and keep it: Claude Opus 5.6. For the main chat of a long project choose effort **max**, or type `/effort max`; for everyday work **high** or **medium** is as good and uses far less of your week. While a chat draws or builds an app it turns itself down to medium and back up afterwards: in tests more effort made that work slower, not better.
 3. Say what you want in your own words, or use a phrase below.
 
 ## A long project has one main chat
@@ -37,7 +37,13 @@ All of it works in Spanish.
 
 ## Choosing how things look
 
-When it is a matter of taste you get numbered pictures and one recommendation. Answer with the numbers. The rest of the work goes on meanwhile.
+For an app, a site or a game the chat first writes down what somebody who loves the subject would ask, and gives each question a drawing of its own. The one that shows everything at first sight becomes the opening. A tool shows it the screen this model draws every time, so that it does not take that one for an idea, and draws by lot what the whole screen is, who speaks and which hand draws it.
+
+Birds, flowers, shells and other living things it does not draw at all: the great artists of the last three centuries have done that, and their plates are free. A tool finds them by species in seconds and cuts them out of their paper, single leaves and flowers too, so that your own lemon tree grows out of them at its real height. Each page says who drew it and when.
+
+Then comes the step that makes the largest difference. Somebody who did not make it sees only the picture and your words, and names the ten worst things. All of them are repaired. At the end the same happens once more with pictures of every page.
+
+Before anything is drawn, the chat works out who will look at it, where and for how long: you with the phone in one hand, somebody at a computer, a screen read from a metre away. Each of these gets a composition of its own. You get the opening as a picture as soon as it stands. The work does not wait: one sentence ("not that, more like …") counts from then on, whenever you say it. In a long project, where many chats build on one look, you get three openings to choose from.
 
 ## What to read, in your project
 

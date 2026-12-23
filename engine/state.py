@@ -477,7 +477,8 @@ def write_status(project: Path) -> str:
     title = m.get("project", {}).get("title", project.name)
     rq, needs, run = req_counts(project), open_needs(project), last_run(project)
     cost, sessions = project_cost(project)
-    lines = [f"# Status: {title}", "", f"Updated {said.miami(st.get('updated') or None)} (Miami) · stage: {st.get('stage') or m.get('stage', 'intake')}", ""]
+    stage = st.get("stage") or m.get("stage") or ""  # most projects never name one: then the page does not say "intake" for ever
+    lines = [f"# Status: {title}", "", f"Updated {said.miami(st.get('updated') or None)} (Miami)" + (f" · stage: {stage}" if stage not in ("", "intake") else ""), ""]
     later = since_note(project, st)
     old = outdated(st, later)
     lines += ["## Where things stand", ""] + ([f"- {later[0].upper()}{later[1:]}"] if old else [])
@@ -841,7 +842,7 @@ def stop_push(sid: str | None = None) -> bool:
     if pid.isdigit():
         try:
             if b"branches.snapshot" in Path(f"/proc/{pid}/cmdline").read_bytes():
-                os.kill(int(pid), signal.SIGTERM)
+                os.killpg(int(pid), signal.SIGTERM)   # with the git it started: left alone, that one holds the branch on the server
                 ended = True
         except OSError:
             pass

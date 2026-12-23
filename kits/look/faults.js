@@ -648,6 +648,7 @@ function inPage() {
         }
         return {
           b,
+          lines: t.lines.slice(0, 8),
           colour: t.colour,
           skew: t.skew,
           need: t.z >= 24 || (t.z >= 18.6 && t.bold) ? 3 : 4.5,
@@ -694,6 +695,14 @@ function inPage() {
       faults.push({
         kind: 'sideways',
         what: `${by} px${wider()
+          .map((w) => `; ${w}`)
+          .join('')}`,
+      });
+    // What sticks out of a page that is locked with overflow: hidden cannot be scrolled to, but a phone still zooms out to make room for it.
+    else if (innerWidth > P.width + 1)
+      faults.push({
+        kind: 'sideways',
+        what: `something sticks out to ${Math.round(innerWidth)} px although the page is locked: a phone shows the whole page smaller; clip it in a box of its own${wider()
           .map((w) => `; ${w}`)
           .join('')}`,
       });
@@ -827,7 +836,7 @@ async function measure({ shown, bare, boxes, k }) {
   const hex = (c) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
   const z = A.width / k;
   // The picture without its words shows what lies behind them: one ground, and across it a thin part in another colour.
-  const crosses = (x0, x1, y0, y1) => {
+  const groundOf = (x0, x1, y0, y1) => {
     const tone = {};
     let all = 0;
     for (let y = y0; y < y1; y += 2)
@@ -839,7 +848,34 @@ async function measure({ shown, bare, boxes, k }) {
         all += 1;
       }
     const [most, ground] = Object.values(tone).sort((a, b) => b[0] - a[0])[0] || [0, null];
-    if (most < all / 2) return false; // a picture or a pattern: only the eye can judge that
+    return [most < all / 2 ? null : ground, all]; // a picture or a pattern: only the eye can judge that
+  };
+  // Something drawn begins closer to a word than 3 px: the fault readers name most often. A line as long as the word is
+  // its underline, a rule or the edge of a button, and one thin line is a pointer that ends there: neither counts.
+  const touches = (x0, x1, y0, y1) => {
+    const [ground] = groundOf(x0, x1, y0, y1);
+    if (!ground) return false;
+    const d = Math.round(3 * z);
+    const drawn = (x, y) => {
+      if (x < 0 || y < 0 || x >= A.width || y >= A.height) return false;
+      const i = (y * A.width + x) * 4;
+      return ratio([B.data[i], B.data[i + 1], B.data[i + 2]], ground) > 1.7;
+    };
+    const share = (from, to, hit) => {
+      let n = 0;
+      for (let k = from; k < to; k += 1) if (hit(k)) n += 1;
+      return [n / (to - from), n / z];
+    };
+    const deep = Array.from({ length: d }, (_, k) => k);
+    for (const at of [(k) => y0 - 1 - k, (k) => y1 + k]) {
+      const [part, long] = share(x0, x1, (x) => deep.some((k) => drawn(x, at(k))));
+      if (long >= 5 && part >= 0.1 && part <= 0.8) return true;
+    }
+    return [(k) => x0 - 1 - k, (k) => x1 + k].some((at) => share(y0, y1, (y) => deep.some((k) => drawn(at(k), y)))[0] >= 0.4);
+  };
+  const crosses = (x0, x1, y0, y1) => {
+    const [ground, all] = groundOf(x0, x1, y0, y1);
+    if (!ground) return false;
     let other = 0;
     for (let y = y0; y < y1; y += 2)
       for (let x = x0; x < x1; x += 2) {
@@ -850,6 +886,7 @@ async function measure({ shown, bare, boxes, k }) {
   };
   const low = [];
   const crossed = [];
+  const near = [];
   if (B)
     for (const t of boxes) {
       const x0 = Math.max(0, Math.round(t.b.l * z));
@@ -879,6 +916,7 @@ async function measure({ shown, bare, boxes, k }) {
         }
       if (n < 20 || t.hidden) continue; // something lies over it, so its colour is not what he sees
       if (!t.skew && crosses(x0, x1, y0, y1)) crossed.push(t.text);
+      else if (!t.skew && t.lines.some((l) => touches(...[l.l, l.r, l.t, l.b].map((v) => Math.round(v * z))))) near.push(t.text);
       seen.sort((a, b) => a[0] - b[0]);
       told.sort((a, b) => a[0] - b[0]); // what was painted is the truth, but thin strokes are paler than their colour: the better of the two counts
       const best = [seen[Math.floor(seen.length * 0.95)], told[Math.floor(told.length / 4)]]
@@ -893,7 +931,7 @@ async function measure({ shown, bare, boxes, k }) {
           y: t.b.t,
         });
     }
-  return { flat, low, crossed };
+  return { flat, low, crossed, near };
 }
 
 module.exports = { inPage, measure };

@@ -24,6 +24,7 @@
     "researcher": {"model": "opus", "effort": "medium"},
     "writer": {"model": "opus", "effort": "medium"},
     "reviewer": {"model": "opus", "effort": "high"},
+    "eye": {"model": "opus", "effort": "medium", "fixed": true},
     "redteam": {"model": "opus", "effort": "xhigh"},
     "scout": {"model": "haiku", "effort": "low"}
   },

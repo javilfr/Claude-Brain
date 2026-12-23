@@ -1,12 +1,14 @@
 """The two tools for visual work (kits/look): proof.js photographs a page screen by screen and names the
 faults a machine can prove; choose.js builds the page on which the owner picks between versions."""
 import contextlib
+import importlib.util
 import json
 import os
 import re
 import shutil
 import struct
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -22,6 +24,14 @@ LOOK = Path(__file__).resolve().parents[1] / "kits" / "look"
 
 def node(*args, cwd=None, env=None):
     return subprocess.run(["node", *map(str, args)], capture_output=True, text=True, timeout=240, cwd=cwd, env=env)
+
+
+def instead_of(folder: Path, name: str, script: str) -> dict:
+    """An environment in which a program is ours: no test asks the network or the model."""
+    folder.mkdir(exist_ok=True)
+    (folder / name).write_text("#!/bin/sh\n" + script)
+    (folder / name).chmod(0o755)
+    return {**os.environ, "PATH": f"{folder}{os.pathsep}{os.environ['PATH']}"}
 
 
 def has_browser() -> bool:
@@ -50,6 +60,7 @@ def page(body: str, css: str = "") -> str:
 # One fault each. The word is the heading of the report, the last item what must be named.
 FAULTS = {
     "sideways": (page('<p>Prices</p><div class="table"><p>A table that is too wide</p></div>', ".table{width:600px}"), "scrolls sideways", "div.table is 600 px"),
+    "locked": (page('<p>Prices</p><div class="table"><p>A table that is too wide</p></div>', "body{overflow-x:hidden}.table{width:600px}"), "scrolls sideways", "although the page is locked"),
     "cut": (page('<p class="label">A label much longer than its narrow box</p>', ".label{width:120px;white-space:nowrap;overflow:hidden}"), "text cut off", "cut by p.label"),
     "overlap": (page('<div class="a"><span>Name of the shell</span><b>Found in June</b></div>', ".a{position:relative}b{position:absolute;left:30px;top:4px}"), "text over text", "Found in June"),
     "contrast": (page('<p>Fine</p><p class="photo">White words on a pale picture</p>', ".photo{padding:20px;color:#fff;background:linear-gradient(90deg,#ddd,#eee)}"), "too little contrast", "White words"),
@@ -232,6 +243,23 @@ class Look(unittest.TestCase):
         for free in ('<path d="M0 90H350" stroke="#114" stroke-width="2"/>', '<rect width="350" height="100" fill="#cde"/>', '<path d="M0 53H350" stroke="#eee" stroke-width="2"/>'):
             self.assertNotIn("seems to run through", self.proof("line", page(art.format(free)))[0].stdout, free)
 
+    def test_a_word_that_something_drawn_touches_is_named_but_no_underline_rule_or_pointer(self):
+        tower = '<div style="position:relative;height:300px"><b style="position:absolute;left:40px;top:60px;width:60px;height:180px;background:#245"></b>{}</div>'
+        word = '<span style="position:absolute;top:100px;left:{}px">La Jument</span>'
+        said = self.proof("near", page(tower.format(word.format(101))))[0].stdout
+        self.assertRegex(said, r"Note: something drawn begins less than 3 px from “La Jument” \[phone-1\.png\]: ")
+        for free in (word.format(110), '<a href="#x" style="position:absolute;top:20px;left:20px;border-bottom:2px solid #245;text-decoration:none;padding-bottom:1px">All of them</a>',
+                     '<span style="position:absolute;top:20px;left:160px">Neck</span><i style="position:absolute;top:28px;left:110px;width:49px;height:1px;background:#222"></i>'):
+            self.assertNotIn("something drawn begins", self.proof("near", page(tower.format(free)))[0].stdout, free)
+
+    def test_an_empty_part_of_the_computers_first_screen_is_named_with_its_place(self):
+        lines = "".join(f"<p>Line {n} of a text that is as long as the screen is wide, so that no large part of it stays empty at all: " + "word after word, " * 9 + "end.</p>" for n in range(30))
+        half = f'<div style="width:46%">{lines}</div>'
+        said = self.proof("wide-half", page(half), "--wide")[0].stdout
+        self.assertRegex(said, r"The computer's opening screen: one rectangle, (4\d|5\d)% of it, holds nothing at all \(from 4\d to \d+% of its width, 0 to 100% of its height\)")
+        self.assertNotIn("holds nothing at all", self.proof("wide-full", page(lines), "--wide")[0].stdout)
+        self.assertNotIn("holds nothing at all", self.proof("wide-half", page(half))[0].stdout)  # never said of the phone
+
     def test_the_same_pictures_are_not_given_twice_for_the_dark(self):
         """The colour of a hidden button is another one in the dark, and nothing on the page is."""
         html = page('<h1>Always light</h1><p class="photo">White words</p><button hidden>More</button>', ":root{color-scheme:light dark}.photo{color:#fff;background:#eee}")
@@ -303,8 +331,9 @@ console.log(await p.evaluate(() => Math.min(...[...document.querySelectorAll('.t
         env = {**os.environ, "TMPDIR": str(self.dir / "aside")}
         (self.dir / "aside").mkdir()
         r = node(LOOK / "proof.js", "index.html", cwd=project, env=env)
-        shot = re.search(r"\S*phone-1\.png", r.stdout)
-        self.assertTrue(shot and Path(shot.group()).is_file() and Path(shot.group()).is_relative_to(self.dir / "aside"), r.stdout + r.stderr)
+        folder = re.search(r"^singly +(\S+/): phone-1\.png ", r.stdout, re.M)
+        shot = folder and Path(folder.group(1)) / "phone-1.png"
+        self.assertTrue(shot and shot.is_file() and shot.is_relative_to(self.dir / "aside"), r.stdout + r.stderr)
         r = node(LOOK / "choose.js", "shots", "--title", "Mark: für die Muscheln", "--question", "y", cwd=project, env=env)
         page_ = Path(r.stdout.split("  ")[0])
         self.assertTrue(page_.is_file() and page_.is_relative_to(self.dir / "aside"), r.stdout + r.stderr)
@@ -320,14 +349,243 @@ console.log(await p.evaluate(() => Math.min(...[...document.querySelectorAll('.t
         self.assertIn("b.png", r.stderr)
         self.assertFalse((self.dir / "no.html").exists())
 
+    def test_the_sheet_is_named_first_and_the_single_pictures_after_it(self):
+        for extra, kind in (((), "png"), (("--webp",), "webp")):
+            with self.subTest(kind):
+                r, out = self.proof("sheet-first", CLEAN, *extra)
+                first, second = r.stdout.splitlines()[:2]
+                self.assertTrue(first.startswith(f"LOOK AT  {out / 'sheet-phone'}.{kind}  "), r.stdout + r.stderr)
+                self.assertTrue(second.startswith(f"singly   {out}/: "), r.stdout)
+                named = set(re.findall(r"phone-\d+\.\w+", second))
+                self.assertEqual({p.name for p in out.iterdir()}, named | {f"sheet-phone.{kind}"})
+
+    def test_how_rich_and_how_still_the_opening_screen_is(self):
+        def measured(name, body, css):
+            said = self.proof(name, page(body, css))[0].stdout
+            got = re.search(r"for your eye: detail (\d+) in the middle \(rich from 12 on\), its calmest third (\d+)% still", said)
+            self.assertTrue(got, said)
+            return int(got.group(1)), int(got.group(2))
+        stripes = "background:repeating-linear-gradient(90deg,#222 0 5px,#ddd 5px 10px)"
+        rich, still = measured("rich", "<div></div>", "body{padding:0}div{height:844px;" + stripes + "}")
+        self.assertEqual((rich > 12, still), (True, 0), "detail everywhere, rest nowhere")
+        rich, still = measured("rest", "<div></div>", "body{padding:0;background:#1d5fa8}div{height:540px;" + stripes + "}")
+        self.assertEqual((rich > 12, still > 95), (True, True), "two thirds rich, one third at rest")
+        self.assertEqual(measured("plain", "<p>Hello</p>", "")[0], 0)
+
+    def test_other_tools_can_serve_a_built_app_with_what_proof_exports(self):
+        app = self.dir / "exported"
+        (app / "assets").mkdir(parents=True)
+        (app / "index.html").write_text("<script src='/shop/app/assets/a.js'></script>")
+        (app / "assets/a.js").write_text("one()")
+        r = node("-e", """const { serve, base } = require(process.argv[1]); const root = process.argv[2]; (async () => { const under = base(root), s = await serve(root, under);
+const get = async (p) => { const a = await fetch(`http://127.0.0.1:${s.address().port}${p}`); return `${a.status} ${await a.text()}`; };
+console.log(under); console.log(await get('/shop/app/assets/a.js')); console.log((await get('/shop/app/assets/gone.js')).trim()); process.exit(0); })();""", LOOK / "proof.js", app)
+        self.assertEqual(r.stdout.splitlines(), ["/shop/app", "200 one()", "404"], r.stderr)
+
+    def test_a_second_call_for_photographs_leaves_the_first_sheet_alone(self):
+        photo, out = self.dir / "photo.jpg", self.dir / "photos"
+        r = node("-e", """const { launch } = require(process.argv[1]); (async () => { const b = await launch(), p = await b.newPage({ viewport: { width: 600, height: 400 } });
+await p.setContent('<body style="margin:0;height:400px;background:repeating-linear-gradient(35deg,#a42 0 5px,#fed 5px 11px)">'); await p.screenshot({ path: process.argv[2], type: 'jpeg', quality: 90 }); await b.close(); })();""", LOOK / "proof.js", photo)
+        self.assertTrue(photo.is_file() and photo.stat().st_size > 9000, r.stderr)
+        env = instead_of(self.dir / "fake-curl", "curl", f"case \"$*\" in *https://a.example/x.jpg) cat '{photo}'; printf '\\n200 ';; *) exit 6;; esac\n")
+        see = lambda: node(LOOK / "photos.js", "Thing = https://a.example/x.jpg", "--out", out, env=env)
+        r = see()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn(f"LOOK AT  {out / 'sheet-1.jpg'}  Thing", r.stdout)
+        first = (out / "sheet-1.jpg").read_bytes()
+        (out / "sheet-1.jpg").write_bytes(first + b"kept")
+        self.assertIn(f"LOOK AT  {out / 'sheet-2.jpg'}  Thing", see().stdout)
+        self.assertEqual({p.name for p in out.iterdir()}, {"sheet-1.jpg", "sheet-2.jpg"})
+        self.assertEqual((out / "sheet-1.jpg").read_bytes(), first + b"kept")
+
+    def test_plates_are_found_by_their_latin_name_and_a_book_that_has_all_of_them_is_named(self):
+        photo, out = self.dir / "plate.jpg", self.dir / "plates"
+        node("-e", """const { launch } = require(process.argv[1]); (async () => { const b = await launch(), p = await b.newPage({ viewport: { width: 300, height: 450 } });
+await p.setContent('<body style="margin:0;height:450px;background:repeating-linear-gradient(35deg,#a42 0 5px,#fed 5px 11px)">'); await p.screenshot({ path: process.argv[2], type: 'jpeg', quality: 90 }); await b.close(); })();""", LOOK / "proof.js", photo)
+        item = lambda n, title, year: {"description": f'<p><a>BioDivLibrary</a> posted a photo:</p> <p><a><img /></a></p> <p>{title}<br /> London,1.<br /> <a href="http://biodiversitylibrary.org/page/{n}">x</a> {year}</p>'}
+        for name, rows in {"alcedo": [item(11, "One book for all", 1887), item(12, "A new book", 1987)], "upupa": [item(21, "Another", 1850), item(22, "One book for all", 1887)]}.items():
+            (self.dir / f"{name}.json").write_text(json.dumps({"items": rows}))
+        env = instead_of(self.dir / "fake-curl", "curl", f"""case "$*" in *alcedo%20atthis*) cat '{self.dir}/alcedo.json';; *upupa%20epops*) cat '{self.dir}/upupa.json';; *pagethumb*) cat '{photo}';; *) echo '{{}}';; esac; printf '\\n200'\n""")
+        r = node(LOOK / "plates.js", "kingfisher = Alcedo atthis", "hoopoe = Upupa epops", "nobody = Nemo nullus", "--out", out, env=env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn(f"LOOK AT  {out / 'sheet-1.jpg'}  kingfisher 1-1, hoopoe 2-3", r.stdout)
+        self.assertIn("One hand for 2 of 2: One book for all, 1887: 1 2", r.stdout)  # first in the row of the hoopoe too, before the older one
+        self.assertIn("Nothing for nobody.", r.stdout)
+        kept = json.loads((out / "plates.json").read_text(encoding="utf-8"))
+        self.assertEqual([(p["n"], p["thing"], p["year"]) for p in kept], [(1, "kingfisher", 1887), (2, "hoopoe", 1887), (3, "hoopoe", 1850)])  # nothing younger than 1930
+        self.assertEqual(kept[0]["page"], "https://www.biodiversitylibrary.org/page/11")
+        if not (importlib.util.find_spec("numpy") and importlib.util.find_spec("PIL")):
+            return
+        env = instead_of(self.dir / "fake-curl", "curl", f"""echo x >> '{self.dir}/asked'; cat '{photo}'; printf '\\n200'\n""")
+        r = node(LOOK / "plates.js", "--take", "1 1=leaf 1", "--out", out, "--to", self.dir / "art", env=env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual({p.name for p in (self.dir / "art").iterdir()}, {"credits.json", "kingfisher-1.webp", "kingfisher-1-leaf.webp", "kingfisher-1-2.webp"}, r.stdout)
+        self.assertEqual((self.dir / "asked").read_text(), "x\n")  # several pieces of one plate bring it once
+        self.assertEqual(json.loads((self.dir / "art/credits.json").read_text())["kingfisher-1-leaf.webp"]["page"], "https://www.biodiversitylibrary.org/page/11")
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not here: the tools of kits/look are not tested")
+class WithoutABrowser(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
+
+    def lot(self, *args):
+        self.lots = json.loads(node("-p", f"JSON.stringify(require({json.dumps(str(LOOK / 'lot.js'))}).LOTS)").stdout)
+        r = node(LOOK / "lot.js", *args, cwd=self.dir)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        # a colour is printed with the question that finds its exact tone
+        return r.stdout, [(k, d.split(": what in the subject")[0]) for k, d in re.findall(rf"^  ({'|'.join(self.lots)}) +(.+)$", r.stdout, re.M)]
+
+    def test_a_tool_called_without_words_explains_itself(self):
+        for tool in ("lot.js", "photos.js", "plates.js"):
+            with self.subTest(tool):
+                r = node(LOOK / tool, cwd=self.dir)
+                self.assertEqual(r.returncode, 2, r.stderr)
+                self.assertIn(f"node {tool} ", r.stdout)
+
+    def test_a_draw_says_first_what_is_taken_and_then_one_condition_of_each_kind(self):
+        out, drawn = self.lot("watches")
+        taken = json.loads((LOOK / "taken.json").read_text(encoding="utf-8"))
+        for line in taken["taken"] + taken["hand"]:
+            self.assertIn(f"  - {line}\n", out.split("Drawn for watches:")[0])
+        self.assertEqual([k for k, _ in drawn], list(self.lots))
+        for kind, condition in drawn:
+            self.assertIn(condition, self.lots[kind])
+
+    def test_areas_drawn_together_share_no_condition(self):
+        out, drawn = self.lot("watches", "+", "fossils", "+", "food")
+        self.assertEqual(re.findall(r"^Drawn for (.+):$", out, re.M), ["watches", "fossils", "food"])
+        self.assertEqual((len(drawn), len(set(drawn))), (3 * len(self.lots),) * 2, out)
+
+    def test_a_project_remembers_its_draws_and_gives_another_one_the_second_time(self):
+        (self.dir / ".brain").mkdir()
+        _, before = self.lot("watches")
+        out, again = self.lot("watches", "whole")
+        self.assertNotIn("That is taken", out)
+        self.assertEqual([k for k, _ in again], ["whole"])
+        self.assertNotIn(again[0], before)
+        _, other = self.lot("fossils")
+        self.assertFalse(set(other) & set(before + again), "two areas of one project are built alike")
+        kept = [json.loads(l) for l in (self.dir / ".brain/lots.jsonl").read_text(encoding="utf-8").splitlines()]
+        self.assertEqual([(k["area"], k["kind"], k["lot"]) for k in kept],
+                         [("watches", *d) for d in before + again] + [("fossils", *d) for d in other])
+
+    def test_outside_a_project_a_draw_leaves_nothing_behind(self):
+        self.lot("watches")
+        self.assertEqual(list(self.dir.iterdir()), [])
+
+    def test_a_thing_without_a_photograph_is_named(self):
+        r = node(LOOK / "photos.js", "Thing = file-that-is-no-address", "--out", self.dir / "none", env=instead_of(self.dir / "bin", "curl", "exit 6\n"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("Nothing for Thing:", r.stdout)
+        self.assertFalse((self.dir / "none").exists())
+
+
+    def test_a_plate_that_is_not_there_or_a_wrong_box_is_said_and_nothing_is_taken(self):
+        out = self.dir / "plates"
+        out.mkdir()
+        (out / "plates.json").write_text(json.dumps([{"n": 4, "thing": "Owl", "title": "Owls", "big": "https://a.example/4", "house": "A house", "page": "p"}]))
+        r = node(LOOK / "plates.js", "--take", "9 4@.5,.1,.2,.9:.5,.5 4", "--out", out, "--to", self.dir / "pictures", env=instead_of(self.dir / "bin", "curl", "printf '\\n503'\n"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for said in ("9: no plate with this number", "4@.5,.1,.2,.9:.5,.5: write 4@", "4: A house does not hand it out just now (503)"):
+            self.assertIn(said, r.stdout)
+        self.assertEqual(json.loads((self.dir / "pictures/credits.json").read_text()), {})
+
+
+@unittest.skipUnless(importlib.util.find_spec("numpy") and importlib.util.find_spec("PIL"), "numpy or Pillow is not here: cut.py is not tested")
+class Cut(unittest.TestCase):
+    """A yellow page with a bird on it: dark back, white breast. What the model sees is told to it: no test asks the network."""
+    BIRD = """import json, sys; sys.path.insert(0, sys.argv[1]); sys.dont_write_bytecode = True
+import numpy as np; from PIL import Image, ImageDraw; import cut
+page = Image.new('RGB', (900, 1200), (238, 222, 186)); d = ImageDraw.Draw(page)
+d.ellipse((250, 300, 650, 900), fill=(238, 222, 186), outline=(60, 40, 30), width=6); d.pieslice((250, 300, 650, 900), 180, 360, fill=(40, 60, 50))
+def seen(crop, points, wrong):
+    m = Image.new('L', crop.size, 0); k = crop.width / 720; l, t = 90, 120
+    ImageDraw.Draw(m).ellipse([(v - o) * k for v, o in zip((250, 300, 650, 900), (l, t, l, t))], fill=255); return np.asarray(m, dtype=np.float32) / 255
+cut.find = seen
+"""
+
+    def run_it(self, code):
+        r = subprocess.run([sys.executable, "-c", self.BIRD + code, str(LOOK)], capture_output=True, text=True, timeout=120, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)
+
+    def test_the_paper_goes_the_white_breast_stays_and_old_yellow_turns_white(self):
+        got = self.run_it("""out, odd = cut.cut(page, (.1, .1, .9, .9), [(.5, .4), (.5, .65)])
+w, h = out.size; at = lambda x, y: list(out.getpixel((int(x * w), int(y * h)))); print(json.dumps({'size': [w, h], 'corner': at(.02, .02), 'back': at(.5, .25), 'breast': at(.5, .75), 'odd': odd}))""")
+        self.assertAlmostEqual(got["size"][0] / got["size"][1], 400 / 600, delta=.02)
+        self.assertEqual(got["corner"][3], 0)
+        self.assertEqual((got["back"][3], got["breast"][3]), (255, 255))
+        self.assertGreater(min(got["breast"][:3]), 244)
+        self.assertLess(max(got["back"][:3]), 90)
+        self.assertEqual(got["odd"], ["point 2 lies on bare paper (right only if the thing is white there)"])
+
+    def test_a_dark_photograph_is_not_taken_for_paper_and_a_point_outside_is_named(self):
+        got = self.run_it("""night = Image.new('RGB', (400, 300), (20, 30, 40)); same = list(cut.whiten(night)[0].getpixel((9, 9)))
+try: cut.cut(page, (.1, .1, .5, .5), [(.9, .9)]); said = ''
+except ValueError as e: said = str(e)
+print(json.dumps([same, said]))""")
+        self.assertEqual(got, [[20, 30, 40], "point 1 lies outside the box"])
+
+    def test_pieces_are_counted_by_what_hangs_together(self):
+        self.assertEqual(self.run_it("""on = np.zeros((6, 8), bool); on[1:3, 1:3] = on[4, 5:8] = True; label, sizes = cut.pieces(on); print(json.dumps([sizes.tolist(), int(label[1, 1]), int(label[4, 7]), int(label[0, 0])]))"""), [[0, 4, 3], 1, 2, 0])
+
+
+class Measure(unittest.TestCase):
+    """measure.py asks the model: only what it does with an answer is tested, never the question."""
+
+    def habits(self, text):
+        r = subprocess.run([sys.executable, "-c", "import json, sys; sys.path.insert(0, sys.argv[1]); import measure; print(json.dumps(measure.habits(sys.argv[2])))", str(LOOK), text],
+                           capture_output=True, text=True, timeout=60, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+        return json.loads(r.stdout) if r.returncode == 0 else r.stderr
+
+    def test_the_list_is_found_whatever_stands_around_it(self):
+        self.assertEqual(self.habits('Here it is:\n```json\n["one  thing (3)", "two\\nlines", "three"]\n```\nDone.'), ["one thing (3)", "two lines", "three"])
+
+    def test_an_answer_without_a_usable_list_is_refused(self):
+        for text in ("I cannot say.", '["only", "two"]', '["a", "b", 3]', '["a", "b", " "]', json.dumps(["x"] * 10)):
+            with self.subTest(text):
+                self.assertIn("the reader gave no usable list", self.habits(text))
+
+    def test_a_new_measure_keeps_what_blind_readers_saw(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            shutil.copy(LOOK / "measure.py", d)
+            (d / "taken.json").write_text(json.dumps({"model": "old", "taken": ["old"], "seen": "66 readings", "hand": ["one roof for all"]}))
+            (d / "answers.jsonl").write_text(json.dumps({"x": "my coins", "text": "A tray."}) + "\n")
+            (d / "said.json").write_text(json.dumps({"result": '["a tray", "a serif", "a cream ground"]', "total_cost_usd": 0}))
+            r = subprocess.run([sys.executable, d / "measure.py", "new-model", "--from", d / "answers.jsonl"], capture_output=True, text=True, timeout=60,
+                               env=instead_of(d / "bin", "claude", f"cat '{d / 'said.json'}'\n"))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            got = json.loads((d / "taken.json").read_text(encoding="utf-8"))
+        self.assertEqual((got["model"], got["taken"]), ("new-model", ["a tray", "a serif", "a cream ground"]))
+        self.assertEqual((got["seen"], got["hand"]), ("66 readings", ["one roof for all"]))
+
+    def test_what_was_measured_is_complete(self):
+        taken = json.loads((LOOK / "taken.json").read_text(encoding="utf-8"))
+        for key in ("model", "measured", "how", "seen"):
+            self.assertTrue(taken.get(key), key)
+        for key in ("taken", "hand"):
+            self.assertTrue(taken.get(key) and all(isinstance(x, str) and x.strip() for x in taken[key]), key)
+
 
 class Skill(unittest.TestCase):
-    def test_the_skill_is_short_and_points_to_tools_that_exist(self):
-        text = (LOOK.parents[1] / ".claude/skills/brain-create/SKILL.md").read_text(encoding="utf-8")
-        self.assertLess(len(text.encode()), 4100)
-        for tool in ("proof.js", "choose.js"):
-            self.assertIn(tool, text)
-            self.assertTrue((LOOK / tool).is_file())
+    def setUp(self):
+        self.text = (LOOK.parents[1] / ".claude/skills/brain-create/SKILL.md").read_text(encoding="utf-8")
+
+    def test_the_skill_is_short(self):
+        # The only text a visual build reads, in place of brain-project. 1,500 bytes more since the plates came to it, 1,500 more since each device and use gets a composition of its own (his word, 22 December).
+        body = re.sub(r"\A---\n.*?\n---\n+", "", self.text, flags=re.S)
+        self.assertNotEqual(body, self.text)
+        self.assertLessEqual(len(body.encode()), 13500)
+
+    def test_the_skill_points_to_tools_that_exist(self):
+        named = set(re.findall(r"\bLOOK/([\w./-]*\w)", self.text))
+        self.assertLessEqual({"proof.js", "choose.js", "lot.js", "plates.js"}, named)
+        handed = {rel.removeprefix(".brain/look/") for rel in contract.LOOK_TOOLS}  # what a chat without the brain finds in its project
+        self.assertEqual([n for n in sorted(named) if not (LOOK / n).is_file() and n not in handed], [])
 
 
 if __name__ == "__main__":

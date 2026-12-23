@@ -12,7 +12,7 @@ Take mode and size from the request (size 0 answer, 1 task, 2 one-chat deliverab
 |---|---|---|---|
 | quick | 0 | Any question answerable in a few lines, any topic | Answer in one reply. About his project or chats: first the one look that makes it true. Otherwise no git, files or brain commands. |
 | fix | 1 | One bounded change in any repo | Read, edit, add tests for the edge cases the change touches, then one Bash call that runs the check, commits and runs `BRAIN release --run-gates --push` (only `git push` while the branch holds unfinished work); no other git. |
-| build | 2 | One-chat deliverable, even an app | `brain-project` skill; for anything he will look at `brain-create` too, before the first CSS or drawing. |
+| build | 2 | One-chat deliverable, even an app | He will look at it: `brain-create` skill, complete in itself. Anything else: `brain-project`. |
 | project | 3 | Long work over many chats | `brain-project`, and `brain-chats` for the parts other chats build. |
 | audit | 2-3 | "Audit", "find and fix everything", "until perfect" | `brain-audit` skill. |
 | continue | 2-3 | "Continue", "Start running", open work | First call `BRAIN boot --restore "<request>"`: it brings back the branch with the newest work and prints where things stand; look at git again only if something contradicts it. Next call reads what it names and the files you will change; then `brain-project`. |
@@ -22,7 +22,7 @@ Take mode and size from the request (size 0 answer, 1 task, 2 one-chat deliverab
 | data | 1-2 | Analysis, statistics, spreadsheets, scraping | `brain-data` skill. |
 | finance | 1 (2 backtest) | Markets, companies, funds, personal finance, tax | `brain-finance` skill. |
 | write | 1 (2 long) | Documents, emails, translation | His language and voice; nothing that sounds written by AI. |
-| create | 1 | Anything he will look at or call by name: names, icons, palettes, layouts | `brain-create` skill: he picks from numbered pictures. |
+| create | 1 | Anything he will look at or call by name: names, icons, palettes, layouts | `brain-create` skill. |
 | career | 1-2 | Jobs, resumes, interviews, offers | `brain-career` skill. |
 | advise | 0 (1 sources) | A decision with risks or money at stake | Key point first, risks. |
 | brain | 0-1 | The brain itself, or this chat's status, cost, handover | `brain-status`, `brain-handover`, `brain-learn`. |

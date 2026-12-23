@@ -133,10 +133,27 @@ def ensure_stub(project: Path, title: str, made: list[str]) -> None:
 CHATS_README = ".brain/chats/README.md"
 MERGE_RULES = ".brain/.gitattributes"
 CHAT_HOOK = ".brain/hooks/chat.py"
-# The tool that photographs a page as his phone shows it, for chats that build screens.
-# Its package.json says that it is CommonJS, whatever the project's own says of its files.
-LOOK_TOOLS = {f".brain/look/{name}": c.BRAIN_ROOT / "kits" / "look" / name for name in ("proof.js", "faults.js", "package.json")}
+# The tools for whatever he will look at, for chats that build it without the brain: what photographs a page and
+# names its faults, what shows the model its own handwriting and draws the lots, what puts photographs of things on one sheet.
+# Their package.json says that they are CommonJS, whatever the project's own says of its files. How it is all
+# used stands once, in the skill brain-create; the project gets that text without what only a main chat can do.
+LOOK, LOOK_SKILL, LOOK_TEXT = c.BRAIN_ROOT / "kits" / "look", c.BRAIN_ROOT / ".claude/skills/brain-create/SKILL.md", ".brain/look/README.md"
+LOOK_TOOLS = {LOOK_TEXT: LOOK_SKILL, ".brain/look/eye.md": c.BRAIN_ROOT / ".claude/agents/eye.md", **{f".brain/look/{p.relative_to(LOOK).as_posix()}": p for p in sorted(LOOK.rglob("*"))
+                                        if (p.suffix in (".js", ".json", ".md") or p.name == "cut.py") and p.name not in ("choose.js", "package-lock.json") and p != LOOK / "README.md"
+                                        and not {"node_modules", "out", ".dev"} & set(p.relative_to(LOOK).parts)}}
+LOTS = ".brain/lots.jsonl"  # the conditions drawn so far (kits/look/lot.js): a chat that draws must know what the others got
 KIT_FILES = (CHATS_README, MERGE_RULES, CHAT_HOOK, *LOOK_TOOLS, ".claude/settings.json", *STUB_PLACES)
+
+
+def kit_text(rel: str, source: Path) -> str:
+    """What one file of the kit says in a project. The skill loses its head and
+    the parts between "main chat" and "end", and names the tools' place there."""
+    text = c.read_text(source)
+    if not (rel == LOOK_TEXT or rel.endswith("/eye.md")):
+        return text
+    text = re.sub(r"\A---\n.*?\n---\n+", "", text, flags=re.S)
+    text = re.sub(r"<!-- main chat -->\n.*?<!-- end -->\n+", "", text, flags=re.S)
+    return text.replace("`LOOK` is `<brain>/kits/look`", "`LOOK` is `.brain/look`")
 
 
 STOCK = c.BRAIN_ROOT / "contract" / "stock_lines.txt"  # one short hash for every line a managed block ever had
@@ -307,7 +324,7 @@ def refresh_kit(project: Path) -> list[str]:
     look = any((project / rel).is_file() for rel in LOOK_TOOLS)  # one tool in several files: all of them or none
     for rel, source in {CHAT_HOOK: TEMPLATE / CHAT_HOOK, **LOOK_TOOLS}.items():
         if (project / rel).is_file() or (look and rel in LOOK_TOOLS):
-            _update(project / rel, c.read_text(source), changed, project)
+            _update(project / rel, kit_text(rel, source), changed, project)
     if not (project / MERGE_RULES).exists():
         _update(project / MERGE_RULES, c.read_text(TEMPLATE / MERGE_RULES), changed, project)
     return changed + quiet_hosting(project, SIDE_BRANCHES)
@@ -351,7 +368,7 @@ def ensure_kit(project: Path) -> list[str]:
     title = c.load_manifest(project).get("project", {}).get("title") or project.name
     ensure_stub(project, title, made)
     for rel, source in {CHATS_README: TEMPLATE / CHATS_README, CHAT_HOOK: TEMPLATE / CHAT_HOOK, **LOOK_TOOLS}.items():
-        _create(project / rel, c.read_text(source), made, project)
+        _create(project / rel, kit_text(rel, source), made, project)
     if hooks.install_project(project):
         made.append(".claude/settings.json (two hooks added, the rest kept)")
     made += [f for f in refresh_kit(project) if f not in made]

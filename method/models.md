@@ -14,6 +14,7 @@ The owner decided the first three rows; no statistic moves them.
 | builder, researcher, writer | Opus 5.6, medium | Helpers inside a chat |
 | mechanical | Sonnet 5.6, medium | Exact edits that a test checks |
 | reviewer | Opus 5.6, high | Finished work, once, in a fresh context |
+| eye | Opus 5.6, medium | One look at a finished picture; about seven cents |
 | redteam | Opus 5.6, xhigh | One call before a step that is hard to undo |
 | scout | Haiku 5.5, low | Bulk reading, each prompt under 100,000 tokens |
 

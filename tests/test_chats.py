@@ -211,10 +211,18 @@ class Opening(Base):
         self.assertIn("A sheet from below", there)
         self.assertIn("session: session_01menu", there)
         d = self.child(f)  # everything a chat without the brain needs is in its clone
-        for need in (".brain/chats/README.md", ".brain/hooks/chat.py", ".brain/look/proof.js", ".brain/look/faults.js", ".brain/.gitattributes",
-                     ".claude/settings.json", "CLAUDE.md"):
+        for need in (".brain/chats/README.md", ".brain/hooks/chat.py", ".brain/look/README.md", ".brain/look/proof.js", ".brain/look/faults.js", ".brain/look/lot.js",
+                     ".brain/look/taken.json", ".brain/look/photos.js", ".brain/look/plates.js", ".brain/look/cut.py", ".brain/look/package.json", ".brain/.gitattributes", ".claude/settings.json", "CLAUDE.md"):
             self.assertTrue((d / need).is_file(), need)
         self.assertEqual(br.registered(d, "HEAD"), {"claude/garden-menu": "menu"})
+
+    def test_the_conditions_drawn_for_all_parts_travel_with_the_briefs(self):
+        # A chat that draws a new lot must know what the others got; a list left uncommitted here is in no other clone.
+        drawn = '{"area": "Menu", "kind": "whole", "lot": "a map"}\n'
+        (self.p / contract.LOTS).write_text(drawn)
+        d = self.child(self.opened())
+        self.assertEqual((d / contract.LOTS).read_text(), drawn)
+        self.assertEqual(sh(self.p, "git", "status", "--porcelain"), "")
 
     def test_the_kit_keeps_what_the_project_wrote_and_is_added_once(self):
         (self.p / ".claude").mkdir()
@@ -234,9 +242,18 @@ class Opening(Base):
         with open(self.p / ".brain/chats/README.md", "a") as f:
             f.write("\n## Fonts\nOnly ours.\n")
         self.assertEqual(contract.refresh_kit(self.p), [])
-        for name in ("package.json", "faults.js"):  # an older brain had put only one file of the tool here
-            (self.p / ".brain/look" / name).unlink()
-        self.assertEqual(sorted(contract.refresh_kit(self.p)), [".brain/look/faults.js", ".brain/look/package.json"])
+        gone = sorted(set(contract.LOOK_TOOLS) - {".brain/look/proof.js"})
+        for name in gone:  # an older brain had put only one file of the tool here
+            (self.p / name).unlink()
+        self.assertEqual(sorted(contract.refresh_kit(self.p)), gone)
+
+    def test_a_project_gets_the_text_on_visual_work_without_what_only_a_main_chat_does(self):
+        contract.ensure_kit(self.p)
+        text = (self.p / ".brain/look/README.md").read_text(encoding="utf-8")
+        self.assertTrue(text.startswith("# "), text[:80])
+        self.assertIn("`LOOK` is `.brain/look`", text)
+        for only_main in ("<!--", "BRAIN release", "BRAIN close", "BRAIN init", "<brain>"):
+            self.assertNotIn(only_main, text)
 
     def test_a_brief_as_the_skill_lists_it_is_taken_and_an_empty_one_is_not(self):
         listed = "- **Goal**: A menu for one thumb.\n- **Decided**: a sheet from below,\n  because of the thumb\n- **Done when**: `true`\n"
@@ -1150,6 +1167,20 @@ class TheProjectsOwnHook(Base):
         self.say(d, "Like this one", attachments=[{"type": "image"}, {"type": "image"}])
         self.assertIn("Like this one\n[+2 pictures or file]\n", (d / said.REQUESTS).read_text())
         self.on_the_server("claude/garden-menu", sh(d, "git", "rev-parse", "HEAD"))
+
+    def test_a_second_try_brings_his_words_and_nothing_the_chat_did_meanwhile(self):
+        d = self.child(self.opened())
+        first = self.base / "first-push-was-here"
+        refuse = self.origin / "hooks" / "pre-receive"
+        refuse.write_text(f"#!/bin/sh\n[ -e '{first}' ] && exit 0\ntouch '{first}'\nexit 1\n")
+        refuse.chmod(0o755)
+        self.say(d, "Make the handle wider please")
+        his = sh(d, "git", "rev-parse", "HEAD")
+        (d / "menu/half.html").write_text("half done\n")
+        sh(d, "git", "add", "-A")
+        sh(d, "git", "commit", "-qm", "not ready")
+        self.assertTrue(self.on_the_server("claude/garden-menu", his))
+        self.assertTrue(first.exists(), "the first push was refused")
 
     def test_the_chats_own_half_made_commit_is_left_as_it_is(self):
         d = self.child(self.opened())

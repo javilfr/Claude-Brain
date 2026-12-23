@@ -212,17 +212,23 @@ def commit(branch):
     if any((folder / n).exists() for n in ("index.lock", "MERGE_HEAD", "MERGE_MSG", "SQUASH_MSG", "CHERRY_PICK_HEAD", "REVERT_HEAD",
                                            "rebase-merge", "rebase-apply", "sequencer", "BISECT_LOG")):
         return
-    waiting = git("rev-list", "-n", "1", "HEAD", "--not", "--remotes=origin")
+    # His last message may still be on its way: a commit of his words alone is no work of the chat's.
+    subjects = git("log", "-50", "--format=%s", "HEAD", "--not", "--remotes=origin")
+    own = subjects is None or any(not s.startswith("chore(brain): his message") for s in subjects.splitlines())
     files = [f for f in (".brain/REQUESTS.md", ".brain/requests") if (ROOT / f).exists()]
     who = [] if git("config", "user.email") else ["-c", "user.name=Claude", "-c", "user.email=noreply@anthropic.com"]
     quiet = ["-c", "core.hooksPath=/dev/null", "-c", "gc.auto=0", "-c", "maintenance.auto=false"]
     if git("add", "--", *files) is None:
         return
     # --only: what the chat has already staged stays staged and out of this commit. Pushed alone, it needs no automatic run.
-    message = "chore(brain): his message" + (" [skip ci]" if waiting == "" else "")
-    if git(*quiet, *who, "commit", "-q", "--only", "-m", message, "--", *files, seconds=5) is None or waiting != "":
+    message = "chore(brain): his message" + ("" if own else " [skip ci]")
+    if git(*quiet, *who, "commit", "-q", "--only", "-m", message, "--", *files, seconds=5) is None or own:
         return  # commits of the chat's own are not pushed for it
-    subprocess.Popen(["git", "-C", str(ROOT), *quiet, "push", "-q", "origin", f"HEAD:refs/heads/{branch}"], start_new_session=True,
+    made = git("rev-parse", "HEAD")  # this commit, also when the chat has changed the branch before the second try
+    if not made:
+        return
+    # Two messages within a second or two: the second push may meet the first one at the server and has to come again.
+    subprocess.Popen(["sh", "-c", 'for i in 1 2 3; do "$@" && exit; sleep 2; done', "push", "git", "-C", str(ROOT), *quiet, "push", "-q", "origin", f"{made}:refs/heads/{branch}"], start_new_session=True,
                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
 
 
