@@ -307,7 +307,7 @@ def take(project: Path, there: str, then: str = "") -> list[tuple[str, str]]:
     for i, m in enumerate(marks):
         raw = there[m.start():(marks[i + 1].start() if i + 1 < len(marks) else len(there))].strip()
         h, b = entries(raw)[0]
-        if not b.strip() or _known(have, key(h, b)):
+        if not b.strip() or MACHINE.match(b) or _known(have, key(h, b)):  # an older hook there may have kept a chat's opening line
             continue
         have.append(key(h, b))
         new.append((h[:16], b))
@@ -327,7 +327,7 @@ def joined(text: str) -> str:
         h, b = entries(raw)[0]
         k = (_minutes(h), same(b))
         last = k[0] or last
-        if not (b.strip() and k[0] is not None and _known(have, k)):
+        if not (b.strip() and k[0] is not None and (_known(have, k) or MACHINE.match(b))):
             parts.append((last, i, raw.strip("\n")))
         have.append(k)
     return text[:marks[0].start()].rstrip("\n") + "\n\n" + "\n\n".join(raw for _, _, raw in sorted(parts)) + "\n" if parts else text

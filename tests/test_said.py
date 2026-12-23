@@ -469,6 +469,9 @@ class TwoLists(unittest.TestCase):
             (p / said.REQUESTS).write_text("# Requests\n\n" + self.A)
             self.assertEqual([w for _, w in said.take(p, "\n".join((self.C, self.B, self.D)))], ["Build the garden\n\nwith a fence", "Also dig the pond today"])
             self.assertEqual(said.take(p, "\n".join((self.C, self.B, self.D))), [])
+            opening = "## 2026-12-21 10:07 UTC\n\nultracode. You are an auxiliary chat of Garden, on branch x. Read the brief.\n"
+            self.assertEqual(said.take(p, opening), [], "what a chat was sent is not what he said")
+            self.assertNotIn("auxiliary chat", said.joined(self.C + "\n" + opening + "\n" + self.D))
             self.assertIn("My own note about it.", (p / said.REQUESTS).read_text())
             self.assertEqual([l.split(": ", 1)[1] for l in said.recent(p, 3)], ["Also dig the pond today", "Make the roses red please", "Build the garden with a fence"])
             (p / said.REQUESTS).write_text("# Requests\n")
