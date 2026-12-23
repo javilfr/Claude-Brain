@@ -139,7 +139,8 @@ def within(lines: list[tuple[int, str]], limit: int) -> list[str]:
     return [l for _, l in kept] + ([left()] if len(kept) < whole else [])
 
 
-LATEST_COMPACTION = 400_000   # tokens; what Claude Code uses by itself for the large models
+WINDOW = "CLAUDE_CODE_AUTO_COMPACT_WINDOW"
+BEST_COMPACTION = 400_000   # tokens. Later, a chat pays more for reading itself again than a summary costs; earlier, it summarizes and reads anew too often
 
 
 def early_compaction(project: Path) -> str:
@@ -149,11 +150,11 @@ def early_compaction(project: Path) -> str:
     two that were looked at."""
     settings = c.read_json(Path(project) / ".claude" / "settings.json", {}) or {}
     env = settings.get("env") if isinstance(settings.get("env"), dict) else {}
-    for key, value in (("CLAUDE_CODE_AUTO_COMPACT_WINDOW", env.get("CLAUDE_CODE_AUTO_COMPACT_WINDOW")), ("autoCompactWindow", settings.get("autoCompactWindow"))):
+    for key, value in ((WINDOW, env.get(WINDOW)), ("autoCompactWindow", settings.get("autoCompactWindow"))):
         digits = str(value or "").replace(",", "").replace("_", "")
-        if digits.isdigit() and 0 < int(digits) < LATEST_COMPACTION:
+        if digits.isdigit() and 0 < int(digits) < BEST_COMPACTION:
             return (f"note: {key} = {value} in this project's .claude/settings.json makes its auxiliary chats compact too early, and each time "
-                    "they read everything again (estimated from two of them: 20 to 36% of their cost). Take the line out; if .brain/DECISIONS.md says he asked for it, "
+                    "they read everything again (estimated from two of them: 20 to 36% of their cost). Write 400000 there; if .brain/DECISIONS.md says he asked for it, "
                     "tell him this cost in one sentence and write the new decision there")
     return ""
 

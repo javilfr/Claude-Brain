@@ -27,7 +27,7 @@ You are the main chat. The others have only the project's repository: its `CLAUD
    - **Done when**: things a command or a picture can show.
    A part is opened when its list is complete: what you or an inspector find out later costs a chat that has begun a second start. Where a part draws his things one by one, their list goes to him in one line before many hands draw them ("these ten; is one missing or not yours?"), and what is certain is begun meanwhile: one chat started three times because the list was wrong.
 2. More than three at once: open one alone and look after ten minutes. A mistake in what all of them share shows there once instead of ten times.
-   `BRAIN chats open`: refuses unfinished briefs and shared files, pushes, and prints one line of exact fields per chat. Call `create_session` with each line as printed, all in one step. He wants them in ultracode ("ultra code"): `BRAIN chats open --ultracode`; a new chat does not inherit it from you.
+   `BRAIN chats open`: refuses unfinished briefs and shared files, pushes, and prints one line of exact fields per chat. Call `create_session` with each line as printed, all in one step. He wants them in ultracode ("ultra code"): `BRAIN chats open --ultracode`; a new chat does not inherit it from you. Tell him the price in one sentence when you do: in one night the building chats of one project cost $97 to $365 each with it, those of another $17 to $39 without. He wants it off again: take the line out of `.claude/settings.json`, push, and `answer` each chat that still works: from now on without workflows.
 3. `BRAIN chats opened <name>=<session id> …`
 
 ## While they work

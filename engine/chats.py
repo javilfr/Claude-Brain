@@ -33,6 +33,7 @@ from . import lessons
 from . import said
 from . import week
 from .contract import slug
+from .detect import BEST_COMPACTION, WINDOW, early_compaction
 
 FOLDER = br.CHATS
 HEADINGS = ("Goal", "Decided", "Done when")   # a brief without these is not decided yet
@@ -385,18 +386,30 @@ def web_address(project: Path) -> str:
     return f"https://github.com/{m.group(1)}/{m.group(2)}" if m and ("github" in url or "/git/" in url) else re.sub(r"//[^/@]*@", "//", url)
 
 
-def ultracode(project: Path) -> bool:
-    """Writes into the project's settings that its chats work in ultracode; False
-    when it stood there. A new chat does not inherit the mode from the one that
-    opens it: ten chats of a real project had to be opened twice for it. Tried on
-    23 December 2026: the setting switches it on for the whole chat; the word
-    "ultracode" in the first message allows workflows for that message only."""
+def new_chats_settings(project: Path, ultracode: bool) -> list[str]:
+    """What a chat reads when it starts and does not inherit from the one that
+    opens it; the files changed, for the commit the new chats start from.
+
+    - Ultracode, when he wants it: ten chats of a real project had to be opened
+      twice for it. Tried on 23 December 2026: the setting switches it on for the
+      whole chat; the word in the first message allows workflows for that message
+      only.
+    - When it summarizes itself, unless the project says so already. Left alone
+      an Opus 5.6 chat waits until 784,000 tokens: of six chats of a real
+      project two had grown to 690,000, and the six paid 35 to 46% of their
+      price for reading themselves again."""
     path = Path(project) / ".claude" / "settings.json"
-    now = c.read_json(path, {}) or {}
-    if now.get("ultracode") is True:
-        return False
-    c.write_text(path, json.dumps({**now, "ultracode": True}, indent=2, ensure_ascii=False) + "\n")
-    return True
+    now = c.read_json(path) if path.exists() else {}
+    if not isinstance(now, dict):
+        return []  # nobody can read it: his to repair, not ours to replace
+    env = now.get("env", {})
+    new = {**now, "ultracode": True} if ultracode else dict(now)
+    if isinstance(env, dict) and WINDOW not in env and "autoCompactWindow" not in now:
+        new["env"] = {**env, WINDOW: str(BEST_COMPACTION)}
+    if new == now:
+        return []
+    c.write_text(path, json.dumps(new, indent=2, ensure_ascii=False) + "\n")
+    return [".claude/settings.json"]
 
 
 def first_message(project: Path, ch: Chat, goes_on: bool = False) -> str:
@@ -829,7 +842,7 @@ def cmd_open(args) -> int:
     from . import contract
     if contract.ensure_kit(project):
         _commit(project, contract.kit_files(project), "chore(brain): what auxiliary chats need", push=False)
-    switched = [".claude/settings.json"] if args.ultracode and ultracode(project) else []
+    switched = new_chats_settings(project, args.ultracode)
     br.fetch(project)
     lessons.gather(project)  # those that chats wrote on branches of their own
     for x in picked:
@@ -847,7 +860,6 @@ def cmd_open(args) -> int:
         return 1
     if loose:
         print(f"note: uncommitted here and so not in the new chats: {br._list(loose)}")
-    from .detect import early_compaction
     for l in week.lines(week.read()) + [n for n in [early_compaction(project)] if n]:
         print(l)
     print("Call `create_session` once for each of these, with exactly these fields (another model or effort only when he named it: `--model`, `--effort` of `chats new`, or on top of the brief):")
