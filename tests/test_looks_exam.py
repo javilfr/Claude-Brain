@@ -258,6 +258,17 @@ class Camera(unittest.TestCase):
             self.assertEqual([e for e in log["errors"] if "Nowhere" not in e], [])
             self.assertEqual(node(L.HERE / "photo.js", out, out).returncode, 1)  # no app there
 
+    def test_it_plays_with_buttons_that_carry_only_a_spoken_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app, out = Path(tmp) / "app", Path(tmp) / "out"
+            (app / "dist").mkdir(parents=True)
+            (app / "dist/index.html").write_text(page("<h1>Hand 1</h1><p id=t>Your turn</p><button aria-label=Stand onclick=\"t.textContent='Right: stand'\"></button><button aria-label='Next hand' onclick=\"t.textContent='Your turn'\"></button>", "button{display:block;width:200px;height:90px}"))
+            p = node(L.HERE / "photo.js", app, out, json.dumps({"play": {"answers": ["stand", "stand"], "otherwise": "hit", "next": "next"}, "pause": 60, "desk_scale": 1}))
+            self.assertEqual(p.returncode, 0, p.stderr)
+            shots = [(out / f"{n}.png").read_bytes() for n in ("phone-1", "page1-1", "page1-2")]
+            self.assertNotEqual(shots[0], shots[1])  # the answer was given
+            self.assertEqual(shots[1], shots[2])  # and after "next" once more
+
 
 if __name__ == "__main__":
     unittest.main()

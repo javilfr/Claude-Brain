@@ -63,7 +63,14 @@ async function photograph(root, out, X) {
   };
   const words = (p, n = 4000) => p.evaluate((k) => document.body.innerText.replace(/\s+/g, ' ').slice(0, k), n);
   const press = (h, ms = 2500) => h.click({ timeout: ms }).catch(() => h.click({ timeout: ms, force: true }));
-  const button = async (p, re) => { const h = p.locator('button,[role=button],a').filter({ hasText: re }).filter({ visible: true }).first(); if (!(await h.count())) return false; await press(h); return true; };
+  // By the word on it, or by the word it is read out with: a field over a drawing carries no text of its own.
+  const button = async (p, re) => {
+    for (const x of [p.locator('button,[role=button],a').filter({ hasText: re }), p.getByRole('button', { name: re }), p.getByRole('link', { name: re })]) {
+      const h = x.filter({ visible: true }).first();
+      if (await h.count()) { await press(h); return true; }
+    }
+    return false;
+  };
   const down = async (p, by) => { const y = await p.evaluate(() => scrollY); await p.mouse.move(200, 400); await p.mouse.wheel(0, by); await p.waitForTimeout(pause / 2); return (await p.evaluate(() => scrollY)) - y; };
 
   // One single thing, opened by its name whatever carries it: a link, a button, plain words, a picture.
