@@ -1,6 +1,9 @@
 """T2: the CI shards together run every test exactly once (nothing skipped)."""
 import io
+import os
+import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -68,6 +71,69 @@ class ShardTest(unittest.TestCase):
         load = unittest.defaultTestLoader.loadTestsFromTestCase
         r = unittest.TextTestRunner(stream=io.StringIO(), resultclass=shard.Passed).run(unittest.TestSuite([load(Broken), load(Mixed)]))
         self.assertEqual([i.rsplit(".", 1)[1] for i in r.passed], ["test_good"])
+
+    def test_the_work_is_divided_by_what_each_test_took(self):
+        class Four(unittest.TestCase):
+            def test_a(self): pass
+            def test_b(self): pass
+            def test_c(self): pass
+            def test_new(self): pass
+
+        tests = list(shard.flatten(unittest.defaultTestLoader.loadTestsFromTestCase(Four)))
+        ids = {t.id().rsplit("_", 1)[1]: t.id() for t in tests}
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self.assertEqual(shard.measured(root), {}, "no repository, no notes")
+            subprocess.run(["git", "init", "-q", d], check=True)
+            shard.note_seconds({ids["a"]: 90, ids["b"]: 1}, root)
+            shard.note_seconds({ids["b"]: 40, ids["c"]: 50}, root)
+            took = shard.measured(root)
+            self.assertEqual(took, {ids["a"]: 90, ids["b"]: 40, ids["c"]: 50})
+            (shard.times(root) / "seconds.json").write_text("[broken")
+            self.assertEqual(shard.measured(root), {})
+        parts = shard.assign(tests, 2, took)
+        self.assertEqual(sorted(t.id() for p in parts for t in p), sorted(ids.values()))
+        self.assertEqual({frozenset(t.id() for t in p) for p in parts}, {frozenset({ids["a"], ids["b"]}), frozenset({ids["c"], ids["new"]})})
+
+    def test_a_red_part_repeated_on_the_same_code_runs_what_was_red(self):
+        # A release repeats only the part that was red. When the second run divided anew (what was green is left out,
+        # and each test has a measured time by then), the red test could lie in a part that nobody ran again.
+        module = "import os, unittest\n\n\nclass {0}(unittest.TestCase):\n" + "".join(
+            f"    def test_{k}(self):\n        open(os.environ['RAN'], 'a').write('{{0}}.{k} ')\n        self.assertNotEqual(os.environ.get('RED'), '{{0}}.{k}')\n\n" for k in "abcdefg")
+        with tempfile.TemporaryDirectory() as d:
+            root, ran = Path(d) / "copy", Path(d) / "ran.txt"
+            shutil.copytree(shard.ROOT / "engine", root / "engine", ignore=shutil.ignore_patterns("__pycache__"))
+            (root / "tests").mkdir()
+            (root / "tests/__init__.py").write_text("")
+            (root / ".gitignore").write_text("__pycache__/\n")
+            shutil.copy(shard.ROOT / "tests/shard.py", root / "tests/shard.py")
+            (root / "tests/test_evals.py").write_text(module.format("Exam"))
+            (root / "tests/test_other.py").write_text(module.format("Other"))
+            git = lambda *a: subprocess.run(["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)
+            git("init", "-q"); git("add", "-A"); git("commit", "-qm", "x")
+            env = {k: v for k, v in os.environ.items() if k != "CI"} | {"RAN": str(ran)}
+
+            def part(i, red=""):
+                ran.write_text("")
+                r = subprocess.run([sys.executable, str(root / "tests/shard.py"), str(i), "3"], env={**env, "RED": red}, capture_output=True, text=True)
+                return r.returncode, set(ran.read_text().split())
+
+            every = {f"{c}.{k}" for c in ("Exam", "Other") for k in "abcdefg"}
+            for red in ("Other.c", "Exam.f"):
+                first = [part(i, red) for i in range(3)]       # one after the other: the strictest order
+                self.assertEqual(sorted(x for _, got in first for x in got), sorted(every), "each test in exactly one part")
+                self.assertEqual(sum(code for code, _ in first), 1)
+                at = next(i for i, (code, _) in enumerate(first) if code)
+                code, again = part(at)
+                self.assertEqual((code, red in again), (0, True), again)
+                self.assertLessEqual(again, first[at][1])
+                (root / "engine/new.py").write_text(red)       # other code: everything runs again
+                git("add", "-A"); git("commit", "-qm", "y")
+            (root / "note.md").write_text("only a text")
+            (root / "docs").mkdir(); (root / "docs/note.md").write_text("only a text")
+            [part(i) for i in range(3)]
+            (root / "docs/note.md").write_text("another text")
+            self.assertEqual(sorted(x for i in range(3) for x in part(i)[1]), sorted(x for x in every if x.startswith("Other")), "the exam kit was green on these files")
 
     def test_ci_runs_every_shard(self):
         ci = (shard.ROOT / ".github" / "workflows" / "ci.yml").read_text()

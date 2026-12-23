@@ -351,6 +351,7 @@ def clean_env(environ: dict | None = None) -> dict:
     environ = dict(os.environ if environ is None else environ)
     env = {k: v for k, v in environ.items() if k in ENV_KEEP or k.startswith("ANTHROPIC_")}
     env["BRAIN_NO_CAPTURE"] = "1"  # the Stop hook must not log harness calls as working sessions
+    env["CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS"] = "0"  # `claude -p` ends helpers in the background ten minutes after the reply that started them; a real chat waits
     return env
 
 

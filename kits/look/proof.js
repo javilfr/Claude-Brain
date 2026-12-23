@@ -2,13 +2,15 @@
 /* eslint-disable */
 // Photographs a page the way he sees it, one phone screen per picture, and lists the faults a machine can prove.
 //
-//   node proof.js <url | page.html | folder> [--out folder] [--steps steps.json] [--dark] [--wide] [--webp] [--ref source.jpg]...
+//   node proof.js <url | page.html | folder> [--out folder] [--steps steps.json] [--dark] [--wide] [--alone] [--webp] [--ref source.jpg]...
 //
 //   --out     where the pictures go. Without it: a temporary folder, so that they never lie in the project and hold up a release.
 //   folder    holding an index.html: served on a local port, as a built app needs. Holding only pictures: one numbered sheet of them.
 //   --dark    only the dark version. Without it: light, and dark too when the page has one.
 //             A dark version behind a button of the page, not behind the phone's setting, is reached with a step.
 //   --wide    also at 1440 x 900.
+//   --alone   only this page. Without it, and without --steps, the tool opens up to three pages behind it by itself, one of each kind that a
+//             link or a button leads to, photographs them too and names their faults.
 //   --webp    the finished pictures as WebP under 400 kB each, small enough to push. Without it: PNG.
 //   --ref     a picture of the real thing, set first on the contact sheet. Repeat for more.
 //   --steps   a list of steps, done in order after the opening view. A step with a "name" is photographed, and all its screens with "all": true:
@@ -61,17 +63,17 @@ function options(argv) {
   const o = { out: '', refs: [] };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
-    if (a === '--dark' || a === '--wide' || a === '--webp') o[a.slice(2)] = true;
+    if (a === '--dark' || a === '--wide' || a === '--webp' || a === '--alone') o[a.slice(2)] = true;
     else if (a === '--out' || a === '--steps' || a === '--ref') {
       const v = argv[(i += 1)] || stop(`${a} needs a value`);
       if (a === '--ref') o.refs.push(v);
       else o[a.slice(2)] = v;
-    } else if (a.startsWith('--')) stop(`unknown option ${a} (have --out, --steps, --dark, --wide, --webp, --ref)`);
+    } else if (a.startsWith('--')) stop(`unknown option ${a} (have --out, --steps, --dark, --wide, --alone, --webp, --ref)`);
     else if (o.target) stop(`one page at a time: "${o.target}" and "${a}"`);
     else o.target = a;
   }
   if (!o.target)
-    stop('usage: node proof.js <url | page.html | folder> [--out folder] [--steps steps.json] [--dark] [--wide] [--webp] [--ref picture]');
+    stop('usage: node proof.js <url | page.html | folder> [--out folder] [--steps steps.json] [--dark] [--wide] [--alone] [--webp] [--ref picture]');
   if (!o.out) o.out = aside('proof', /^(https?|file|data|about):/.test(o.target) ? o.target : path.resolve(o.target));
   for (const r of o.refs) if (!fs.existsSync(r)) stop(`no such picture: ${r}`);
   if (o.steps) {
@@ -206,6 +208,15 @@ async function pack(png) {
     if (made.length * 0.75 < 400e3) break;
   }
   return made;
+}
+
+// Width to height of a PNG; any other picture counts as square.
+function shape(f) {
+  const b = Buffer.alloc(24);
+  const d = fs.openSync(f, 'r');
+  fs.readSync(d, b, 0, 24, 0);
+  fs.closeSync(d);
+  return b.toString('latin1', 12, 16) === 'IHDR' ? b.readUInt32BE(16) / b.readUInt32BE(20) : 1;
 }
 
 // Every tile on one sheet a model reads without shrinking it (2,576 px and 4,784 squares of 28 px); a second sheet only when the tiles would get too small.
@@ -353,7 +364,26 @@ async function bareOf(png) {
   return { share: best[0] / (cols * rows), at: best.slice(1).map((v) => Math.round(100 * v)) };
 }
 
+// The share of a screen that another picture of it shows differently.
+async function apart([a, b]) {
+  const [one, two] = await Promise.all(
+    [a, b].map(async (png) => {
+      const i = new Image();
+      i.src = `data:image/png;base64,${png}`;
+      await i.decode();
+      const c = Object.assign(document.createElement('canvas'), { width: 64, height: 128 });
+      const x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(i, 0, 0, 64, 128);
+      return x.getImageData(0, 0, 64, 128).data;
+    }),
+  );
+  let n = 0;
+  for (let k = 0; k < one.length; k += 4) n += Math.abs(one[k] - two[k]) + Math.abs(one[k + 1] - two[k + 1]) + Math.abs(one[k + 2] - two[k + 2]) > 36;
+  return (4 * n) / one.length;
+}
+
 async function main() {
+  const began = Date.now();
   const o = options(process.argv.slice(2));
   const isUrl = /^(https?|file|data|about):/.test(o.target);
   let url = o.target;
@@ -377,7 +407,7 @@ async function main() {
   const file = (n) => path.join(o.out, n);
   if (!pictures)
     for (const f of fs.readdirSync(o.out))
-      if (/^((phone|wide)(-dark)?-\d+(-.*)?|sheet-(phone|wide)(-\d+)?)\.(png|webp)$/.test(f)) fs.unlinkSync(file(f)); // an old picture beside new ones misleads
+      if (/^((phone|wide)(-dark)?-\d+(-.*)?|sheet-(phone|wide)(-behind)?(-\d+)?)\.(png|webp)$/.test(f)) fs.unlinkSync(file(f)); // an old picture beside new ones misleads
   if (folder && !pictures) {
     const under = base(path.resolve(o.target));
     server = await serve(path.resolve(o.target), under);
@@ -391,7 +421,9 @@ async function main() {
         ...o.refs.map((r) => ({ file: r, label: `source: ${path.basename(r)}` })),
         ...pictures.map((x, i) => ({ file: path.join(o.target, x), label: `${numbered ? '' : `${i + 1}  `}${x.replace(PICTURE, '')}` })),
       ];
-      for (const f of await contact(browser, tiles, 700, 700, 0.35, file('sheet.png')))
+      const shapes = tiles.map((t) => shape(t.file)).sort((a, b) => a - b);
+      const of = Math.sqrt(Math.min(2.5, Math.max(0.4, shapes[shapes.length >> 1]))); // phone screens side by side get the room a square would leave empty
+      for (const f of await contact(browser, tiles, Math.round(700 * of), Math.round(700 / of), 0.35, file('sheet.png')))
         console.log(`${f}  ${pictures.length} pictures from ${o.target}: ${tiles.slice(o.refs.length).map((t) => t.label).join(', ')}`);
       return 0;
     }
@@ -406,12 +438,15 @@ async function main() {
     const near = new Map(); // words that something drawn touches
     const LIGHT_ONLY = 'no dark version: the page looks the same when the phone is set to dark; if a button of the page changes it, reach that with a "click" step';
     let failed = null;
+    let behind = o.steps.length || o.alone ? [] : null; // the pages behind the first one, found once and then opened at every size
+    const wides = []; // the first screen of each view on a computer
     const lines = [];
     const sheets = [];
     for (const kind of o.wide ? ['phone', 'wide'] : ['phone']) {
       const phone = kind === 'phone';
       const [vw, vh] = phone ? [390, 844] : [1440, 900];
       const tiles = [];
+      const back = []; // the pictures of the pages behind the first one: a sheet of their own, or the opening would be a stamp on it
       let lightLook = null;
       for (const theme of o.dark ? ['dark'] : ['light', 'dark']) {
         const ctx = await browser.newContext({
@@ -428,6 +463,7 @@ async function main() {
         const stem = `${kind}${theme === 'dark' ? '-dark' : ''}`;
         let count = 0;
         let photo = '';
+        let inside = false;
         const fault = (f, where = '') => {
           const key = `${f.kind}|${f.who || ''}|${f.what}`;
           if (!faults.has(key)) faults.set(key, { ...f, where });
@@ -558,10 +594,10 @@ async function main() {
           if (scan.art)
             notes.add('a canvas fills most of the screen: what is drawn in it, words included, only your eye can judge');
           if (scan.dots) dots.push(base);
-          tiles.push({ file: photo, label: path.basename(photo, '.png').replace(/-/g, ' ') });
+          (inside ? back : tiles).push({ file: photo, label: path.basename(photo, '.png').replace(/-/g, ' ') });
           lines.push([photo, about]);
         };
-        const screens = async (name, about) => {
+        const screens = async (name, about, most = MAX_SCREENS) => {
           // from the top to the end, each screen starting where the last one ended
           await ask(() => window.__proof.go(0));
           await rest(8000);
@@ -571,22 +607,60 @@ async function main() {
             const w = await ask(() => window.__proof.where());
             await take(name, w.end, about);
             if (w.end) break;
-            const skip = n === MAX_SCREENS - 1 && w.y + w.step < w.far;
-            if (skip) {
-              skipped = true;
+            const skip = n === most - 1 && w.y + w.step < w.far;
+            if (skip) skipped = true;
+            if (skip && !inside) {
               notes.add(
                 `long page: after its first ${n} screens only the last one was photographed; reach the others with a "scroll" step`,
               );
             }
-            await ask((y) => window.__proof.go(y), skip || n >= MAX_SCREENS ? 'end' : w.y + w.step);
+            await ask((y) => window.__proof.go(y), skip || n >= most ? 'end' : w.y + w.step);
             await rest(6000);
             const now = await ask(() => window.__proof.where());
-            if (now.y <= w.y + 1 || n >= MAX_SCREENS) break;
+            if (now.y <= w.y + 1 || n >= most) break;
           }
           const all = lines.slice(from);
           all.forEach((l, i) => {
             l[1] = `${about}${all.length > 1 ? `, screen ${i + 1} of ${all.length}${skipped ? ' photographed' : ''}` : ''}`;
           });
+        };
+        // Through one of its doors: the page again from the start, then the link's address, or a tap on the button.
+        const enter = async (d) => {
+          await page.goto(url, { waitUntil: 'commit', timeout: 30000 });
+          await settle();
+          if (d.to) await page.goto(d.to, { waitUntil: 'commit', timeout: 30000 });
+          else {
+            const i = (await ask(() => window.__proof.doors())).find((x) => x.kind === d.kind && x.text === d.text);
+            if (!i) return false;
+            await page.locator(`[data-proof-door="${i.i}"]`).first().click({ timeout: 2000 });
+          }
+          await settle(true);
+          return new URL(page.url()).host === new URL(url).host;
+        };
+        // One page of each kind behind the first: makers looked at their opening and never at these, and there the readers found the
+        // word with a line through it and the computer's half-empty screen. Never longer than twenty seconds.
+        const walk = async () => {
+          const found = [];
+          const start = (await page.screenshot()).toString('base64');
+          const seen = [await ask(() => window.__proof.built())];
+          const doors = (await ask(() => window.__proof.doors())).filter((d, i, all) => !d.to || all.findIndex((x) => x.to === d.to) === i);
+          const till = Date.now() + 20000;
+          for (const d of doors.slice(0, 12)) {
+            if (found.length === 3 || Date.now() > till) break;
+            try {
+              if (!(await enter(d))) continue;
+              await ask(() => window.__proof.go(0));
+              if ((await bench.evaluate(apart, [start, (await page.screenshot()).toString('base64')])) < 0.2) continue;
+              const built = await ask(() => window.__proof.built());
+              const alike = (a) => a.filter((x) => built.includes(x)).length / new Set([...a, ...built]).size;
+              // The first page with another thing on it is the first page, and a second bird's page is the first bird's again. Measured on six
+              // apps: 0.97 and more, 0.63 to 1; two different pages of one app 0.51 at most.
+              if (seen.some((a, i) => alike(a) > (i ? 0.6 : 0.95))) continue;
+              seen.push(built);
+              found.push({ ...d, name: d.text || decodeURIComponent(d.to.split(/[/#=]/).pop() || '').replace(/\.html?$/, '') || `view ${found.length + 1}` });
+            } catch (e) {} // a door that does not open is no page
+          }
+          return found;
         };
         try {
           await page.goto(url, { waitUntil: 'commit', timeout: 30000 }).catch((e) => stop(`could not open ${url}: ${first(e)}`));
@@ -599,6 +673,37 @@ async function main() {
             continue;
           }
           await screens('', theme);
+          if (!phone && theme === 'light') wides.push(["The computer's opening screen", `${stem}-1.png`]);
+          if (!behind) {
+            await ask(() => window.__proof.go(0));
+            behind = await walk();
+          }
+          for (const d of behind) {
+            // whoever calls this waits a minute or two, not longer: on a slow machine the later sizes see fewer pages
+            if (Date.now() - began > (phone ? 45000 : 75000)) {
+              notes.add(`no time left at ${vw} px${theme === 'dark' ? ' in the dark' : ''} for ${behind.slice(behind.indexOf(d)).map((x) => `“${x.name}”`).join(', ')}: open what matters there with --steps`);
+              break;
+            }
+            inside = true;
+            const n = count + 1;
+            try {
+              if (await enter(d)) {
+                if (theme === 'light' || o.dark) {
+                  await screens(d.name, `${theme}, behind it: ${d.name}`, phone ? 4 : 2);
+                  d[kind] = count + 1 - n;
+                  if (!phone && theme === 'light') wides.push([`The computer's page “${d.name}”`, path.basename(lines[lines.length - d[kind]][0])]);
+                } else {
+                  await ask(() => window.__proof.go(0));
+                  await rest(3000);
+                  await take(d.name, false, `${theme}, behind it: ${d.name}`);
+                  count += (d[kind] || 1) - 1; // the same number for the same screen by day and by night
+                }
+              }
+            } catch (e) {
+              notes.add(`“${d.name}” did not open at this size (${kind}, ${theme}): ${first(e).slice(0, 120)}`);
+            }
+            inside = false;
+          }
           if (o.steps.length) await ask(() => window.__proof.go(0));
           for (const [i, s] of o.steps.entries()) {
             try {
@@ -640,7 +745,7 @@ async function main() {
       const twin = (f) => f.replace(`${kind}-dark-`, `${kind}-`);
       const night = lines.map((l) => l[0]).filter((f) => path.basename(f).startsWith(`${kind}-dark-`));
       if (!failed && !o.dark && night.length && night.every((f) => fs.existsSync(twin(f)) && fs.readFileSync(f).equals(fs.readFileSync(twin(f))))) {
-        for (const list of [lines, tiles]) list.splice(0, list.length, ...list.filter((l) => !night.includes(l.file || l[0])));
+        for (const list of [lines, tiles, back]) list.splice(0, list.length, ...list.filter((l) => !night.includes(l.file || l[0])));
         night.forEach((f) => fs.unlinkSync(f));
         for (const h of hasty.splice(0)) if (!h[0].startsWith(`${kind}-dark-`)) hasty.push(h);
         for (const d of dots.splice(0)) if (!d.startsWith(`${kind}-dark-`)) dots.push(d);
@@ -651,12 +756,19 @@ async function main() {
       if (tiles.length + o.refs.length > 1) {
         const refs = o.refs.map((r) => ({ file: r, label: `source: ${path.basename(r)}` }));
         for (const f of await contact(browser, [...refs, ...tiles], vw, vh, phone ? 0.6 : 0.4, file(`sheet-${kind}.png`)))
-          sheets.push([f, `all ${kind} pictures on one sheet`]);
+          sheets.push([f, back.length ? `the first page, ${kind}` : `all ${kind} pictures on one sheet`]);
       }
+      if (back.length)
+        for (const f of await contact(browser, back, vw, vh, phone ? 0.6 : 0.4, file(`sheet-${kind}-behind.png`)))
+          sheets.push([f, `the pages behind it, ${kind}: ${behind.filter((d) => d[kind]).map((d) => `“${d.name}”`).join(', ')}`]);
       if (failed) break;
     }
     const calm = fs.existsSync(file('phone-1.png')) && (await bench.evaluate(even, fs.readFileSync(file('phone-1.png')).toString('base64')).catch(() => null));
-    const bare = fs.existsSync(file('wide-1.png')) && (await bench.evaluate(bareOf, fs.readFileSync(file('wide-1.png')).toString('base64')).catch(() => null));
+    const bare = [];
+    for (const [what, f] of wides) {
+      const b = fs.existsSync(file(f)) && (await bench.evaluate(bareOf, fs.readFileSync(file(f)).toString('base64')).catch(() => null));
+      if (b && b.share >= 0.13) bare.push([what, b]);
+    }
     if (o.webp)
       for (const l of [...sheets, ...lines]) {
         const small = l[0].replace(/\.png$/, '.webp');
@@ -718,9 +830,9 @@ async function main() {
       console.log(
         `\nThe opening screen, for your eye: detail ${calm.middle.toFixed(0)} in the middle (rich from 12 on), its calmest third ${(100 * calm.still).toFixed(0)}% still. Strangers called screens calm from 70% on; under that, take something away there or gather the words, and leave the rich part rich.`,
       );
-    if (bare && bare.share >= 0.13)
+    for (const [what, bared] of bare)
       console.log(
-        `\nThe computer's opening screen: one rectangle, ${Math.round(100 * bare.share)}% of it, holds nothing at all (from ${bare.at[0]} to ${bare.at[1]}% of its width, ${bare.at[2]} to ${bare.at[3]}% of its height). Readers called every such screen empty: compose it anew for this width, larger or with what the phone shows further down.`,
+        `\n${what}: one rectangle, ${Math.round(100 * bared.share)}% of it, holds nothing at all (from ${bared.at[0]} to ${bared.at[1]}% of its width, ${bared.at[2]} to ${bared.at[3]}% of its height). Readers called every such screen empty: compose it anew for this width, larger or with what the phone shows further down.`,
       );
     for (const n of notes) console.log(`Note: ${n}.`);
     if (failed) {
@@ -732,7 +844,7 @@ async function main() {
         ? '\nNow look at the sheet, and at a single picture only where the sheet leaves a doubt: nothing above says whether it is good.'
         : '\nNow look: nothing above says whether it is good.',
     );
-    if (o.wide && o.steps.length)
+    if (o.wide && (o.steps.length || (behind || []).length))
       console.log(
         'If these are all views of an app you have just built yourself: its last hour belongs to somebody else. A fresh `eye` gets these pictures, one fresh `builder` the whole list and hour.md; you repair none of it.',
       );

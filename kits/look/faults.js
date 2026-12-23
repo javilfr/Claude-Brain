@@ -228,6 +228,36 @@ function inPage() {
       })
       .join('|');
 
+  // What leads to another view: of each kind of link and button the first, then of each kind the last. Links come first: they open at every
+  // size and change nothing. A button only on a page served from this machine, never one that sends, deletes or leaves.
+  P.doors = () => {
+    const LEAVES = /\b(log ?out|sign ?out|delete|remove|reset|send|submit|pay|buy|order|unsubscribe|print|share|download|salir|borrar|eliminar|enviar|pagar|comprar|imprimir|compartir|descargar)\b/i;
+    const here = /^(127\.0\.0\.1|localhost|\[::1\]|)$/.test(location.hostname);
+    const kinds = new Map();
+    [...document.querySelectorAll('a, area, button, [role=button], [role=link], [role=tab], [onclick]')].forEach((e, i) => {
+      const r = e.getBoundingClientRect();
+      if (!shown(e) || r.width < 8 || r.height < 8) return;
+      const text = (e.getAttribute('aria-label') || e.innerText || e.textContent || '').replace(/\s+/g, ' ').trim();
+      const href = e.getAttribute('href') || e.getAttribute('xlink:href');
+      let to = '';
+      if (href) {
+        const u = new URL(href, document.baseURI);
+        if (u.protocol !== location.protocol || u.host !== location.host || u.href.replace(/#$/, '') === location.href.replace(/#$/, '')) return;
+        if (e.hasAttribute('download') || (/\.\w{2,5}$/.test(u.pathname) && !/\.html?$/i.test(u.pathname)) || LEAVES.test(text)) return;
+        to = u.href;
+      } else if (!here || LEAVES.test(text) || e.disabled || e.closest('form')) return;
+      let kind = to ? 'link' : 'button';
+      for (let a = e, n = 0; a && a !== document.body && n < 4; a = a.parentElement, n += 1) kind += `>${a.tagName}.${typeof a.className === 'string' ? a.className.replace(/\S*\d\S*/g, '').trim() : ''}`;
+      e.dataset.proofDoor = i;
+      kinds.set(kind, [...(kinds.get(kind) || []), { kind, to, i, text: text.slice(0, 40) }]);
+    });
+    const all = [...kinds.values()];
+    const row = [...all.map((k) => k[0]), ...all.filter((k) => k.length > 1).map((k) => k[k.length - 1])];
+    return [...row.filter((d) => d.to), ...row.filter((d) => !d.to)];
+  };
+  // What a view is built of: two pages of one kind, two birds, are built alike.
+  P.built = () => [...new Set([...document.querySelectorAll('body *')].filter(shown).slice(0, 3000).map(label))];
+
   // Boxes that hide what sticks out of them. An absolute element escapes the boxes that are not its own container.
   const clippers = (e) => {
     const out = [];

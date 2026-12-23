@@ -41,7 +41,9 @@ For an app, a site or a game the chat first writes down what somebody who loves 
 
 Birds, flowers, shells and other living things it does not draw at all: the great artists of the last three centuries have done that, and their plates are free. A tool finds them by species in seconds and cuts them out of their paper, single leaves and flowers too, so that your own lemon tree grows out of them at its real height. Each page says who drew it and when.
 
-Then comes the step that makes the largest difference. Somebody who did not make it sees only the picture and your words, and names the ten worst things. All of them are repaired. At the end the same happens once more with pictures of every page.
+Then comes the step that makes the largest difference. Somebody who did not make it sees only the picture and your words, and names the ten worst things. All of them are repaired. At the end the same happens once more with pictures of every page, and then somebody repairs them who did not build the app either: whoever built it leaves the hardest ones.
+
+An app that is finished already can get just this end. Say "give Plants its last hour", or "make the whole archive look better": the main chat does it itself, up to four apps at a time, without other chats and without a new design. One app of a real archive took 36 minutes and about $7.
 
 Before anything is drawn, the chat works out who will look at it, where and for how long: you with the phone in one hand, somebody at a computer, a screen read from a metre away. Each of these gets a composition of its own. You get the opening as a picture as soon as it stands. The work does not wait: one sentence ("not that, more like …") counts from then on, whenever you say it. In a long project, where many chats build on one look, you get three openings to choose from.
 

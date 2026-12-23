@@ -172,6 +172,17 @@ class Look(unittest.TestCase):
             p.rename(pics / p.name[2:].strip())
         self.assertRegex(node(LOOK / "proof.js", pics, "--out", self.dir / "numbered-out").stdout, r"1  A, 2  ")
 
+    def test_phone_screens_side_by_side_get_the_room_a_square_would_leave_empty(self):
+        size = lambda f: tuple(int.from_bytes(f.read_bytes()[a:a + 4], "big") for a in (16, 20))
+        for kind, w, h in (("phone", 39, 84), ("square", 60, 60)):
+            (self.dir / kind).mkdir()
+            for n in range(6):
+                png(self.dir / kind / f"{n + 1} a.png", w, h, (9, 90, 90))
+            node(LOOK / "proof.js", self.dir / kind, "--out", self.dir / f"{kind}-out")
+        (pw, ph), (sw, sh) = (size(self.dir / f"{k}-out/sheet.png") for k in ("phone", "square"))
+        self.assertGreater(ph / (pw / 6), 1.8, "six upright boxes in one row")
+        self.assertLess(sh / sw, 1)
+
     def proof(self, name, html, *extra):
         f = self.dir / f"{name}.html"
         f.write_text(html, encoding="utf-8")
@@ -259,6 +270,30 @@ class Look(unittest.TestCase):
         self.assertRegex(said, r"The computer's opening screen: one rectangle, (4\d|5\d)% of it, holds nothing at all \(from 4\d to \d+% of its width, 0 to 100% of its height\)")
         self.assertNotIn("holds nothing at all", self.proof("wide-full", page(lines), "--wide")[0].stdout)
         self.assertNotIn("holds nothing at all", self.proof("wide-half", page(half))[0].stdout)  # never said of the phone
+
+    def test_the_pages_behind_the_first_one_are_opened_and_checked_without_being_asked(self):
+        """Makers looked at their opening only. On the pages behind it the readers found the word with a line through it and the computer's half-empty screen."""
+        words = "<p>" + "A text that fills the whole width of this screen. " * 60 + "</p>"
+        one = lambda name, more="": f'<section class="bird">{words}<h1>{name}</h1>{more}<i class="plate"></i>{words}</section>'
+        views = {"": '<nav><a href="#kite">Red kite</a> <a href="#wren">Wren</a> <a href="#swan">Mute swan</a></nav><a class="map" href="#map">Where I saw them</a> <a class="top" href="#start">To the top</a> '
+                     '<a class="out" href="https://example.invalid/">Elsewhere</a> <button onclick="document.body.innerHTML=\'<h2>Gone</h2>\'">Delete all</button><div id="start"></div>' + words,
+                 "kite": one("Red kite", '<p class="pale">Seen in the rain</p>'), "wren": one("Wren"), "swan": one("Mute swan"), "map": '<main class="chart"><h2>Where I saw them</h2><b class="land"></b></main>'}
+        html = page("<div id=app></div><script>const v=" + json.dumps(views) + ";const go=()=>{document.getElementById('app').innerHTML=v[location.hash.slice(1)]||v[''];scrollTo(0,0)};onhashchange=go;go()</script>",
+                    ".bird{background:#dfe9d2;padding:16px}.plate{display:block;height:300px;background:repeating-linear-gradient(45deg,#7a4a21 0 6px,#caa46a 6px 12px)}.pale{color:#c9d3bd}.chart{background:#b9d3dd;height:820px}.land{display:block;width:200px;height:300px;background:#cbb27a}")
+        r, out = self.proof("behind", html, "--wide")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        pictures = sorted(p.name for p in out.glob("*.png"))
+        self.assertEqual({p.split("-", 2)[2] for p in pictures if p.startswith("phone-") and p.count("-") > 1}, {"red-kite.png", "where-i-saw-them.png"})  # one bird, the map; not the anchor, not what deletes, not another house
+        self.assertIn("the pages behind it, phone: “Red kite”, “Where I saw them”", r.stdout)
+        self.assertRegex(r.stdout, r"“Seen in the rain” [\d.]+, needs 4\.5 .*\[phone-\d-red-kite\.png")
+        self.assertRegex(r.stdout, r"The computer's page “Where I saw them”: one rectangle, \d\d% of it, holds nothing at all")
+        self.assertNotRegex(r.stdout, r"The computer's page “Red kite”")
+        steps = self.dir / "wren.json"
+        steps.write_text(json.dumps([{"goto": "#wren", "name": "wren"}]))
+        for more, name in ((["--alone"], "alone"), (["--steps", steps], "stepped")):
+            said = self.proof(name, html, *more)[0].stdout
+            self.assertNotIn("behind it", said)
+            self.assertNotIn("Seen in the rain", said)
 
     def test_the_same_pictures_are_not_given_twice_for_the_dark(self):
         """The colour of a hidden button is another one in the dark, and nothing on the page is."""
@@ -576,10 +611,11 @@ class Skill(unittest.TestCase):
         self.text = (LOOK.parents[1] / ".claude/skills/brain-create/SKILL.md").read_text(encoding="utf-8")
 
     def test_the_skill_is_short(self):
-        # The only text a visual build reads, in place of brain-project. 1,500 bytes more since the plates came to it, 1,500 more since each device and use gets a composition of its own (his word, 22 December).
+        # The only text a visual build reads, in place of brain-project. 1,500 bytes more since the plates came to it, 1,500 more since each device and use gets a composition of its own (his word, 22 December),
+        # 700 more since the opening is looked at before the rest exists.
         body = re.sub(r"\A---\n.*?\n---\n+", "", self.text, flags=re.S)
         self.assertNotEqual(body, self.text)
-        self.assertLessEqual(len(body.encode()), 13700)
+        self.assertLessEqual(len(body.encode()), 14400)
 
     def test_the_skill_points_to_tools_that_exist(self):
         named = set(re.findall(r"\bLOOK/([\w./-]*\w)", self.text))

@@ -10,14 +10,22 @@ The tests of the exam kit (``evals/``: tasks, graders, reference solutions) take
 more than half of the time and depend on nothing a chat reads. So each of them
 that passed is noted with a fingerprint of every file it could depend on, in the
 repository's own ``.git`` folder, and is not run again while that fingerprint is
-the same (``--exam`` runs these alone, ``--all`` runs them in any case): a release that changes only texts, picture tools or records takes
-minutes. Any change to code, a task or a test runs them again, and a fresh clone
-(GitHub's run) has no notes and runs everything.
+the same: a release that changes only texts, picture tools or records takes
+minutes. ``--exam`` runs these tests alone, ``--all`` runs them in any case. Any
+change to code, a task or a test runs them again, and a fresh clone (GitHub's
+run) has no notes and runs everything.
+
+How long each test took is noted too, and the next version is divided by it. All
+parts of one version divide alike, whenever each of them starts: the release
+repeats only a red part, and a test that had moved from it into a part already
+green would never run again.
 """
 import hashlib
+import json
 import os
 import subprocess
 import sys
+import time
 import unittest
 from pathlib import Path
 
@@ -100,6 +108,15 @@ class Passed(unittest.TextTestResult):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.passed: list[str] = []
+        self.seconds: dict[str, float] = {}
+
+    def startTest(self, test):
+        self._began = time.monotonic()
+        super().startTest(test)
+
+    def stopTest(self, test):
+        super().stopTest(test)
+        self.seconds[test.id()] = round(time.monotonic() - self._began, 2)
 
     def addSuccess(self, test):
         super().addSuccess(test)
@@ -114,7 +131,59 @@ def flatten(suite):
             yield t
 
 
-def weights(ids: list[str]) -> dict[str, float]:
+def times(root: Path = ROOT) -> Path | None:
+    folder = notes(root)
+    return folder and folder.with_name("brain-test-times")
+
+
+def measured(root: Path = ROOT) -> dict[str, float]:
+    """Seconds each test took the last time it ran on this machine; {} in a fresh clone."""
+    try:
+        rows = json.loads(((times(root) or Path("/nonexistent")) / "seconds.json").read_text())
+        return {str(k): float(v) for k, v in rows.items()}
+    except (OSError, ValueError, AttributeError, TypeError):
+        return {}
+
+
+def note_seconds(seconds: dict[str, float], root: Path = ROOT) -> None:
+    folder = times(root)
+    if folder is None or not seconds:
+        return
+    folder.mkdir(exist_ok=True)
+    new = folder / f"new.{os.getpid()}"
+    new.write_text(json.dumps({**measured(root), **seconds}))
+    new.replace(folder / "seconds.json")
+
+
+def division(n: int, root: Path = ROOT) -> tuple[set[str], dict[str, float]]:
+    """(tests left out from the start, seconds each took): what the first part on this code found, for all of its parts.
+    The code is named as the release names what it has proved."""
+    from engine import gate
+    folder, code = times(root), gate.work_id(root, gate.folder_tree(root) or "HEAD")
+    if folder is None or not code:
+        return set(), {}
+    plan = folder / f"{code}.{n}.json"
+    if not plan.exists():
+        folder.mkdir(exist_ok=True)
+        for old in folder.glob("*.*.json"):
+            if time.time() - old.stat().st_mtime > 7 * 24 * 3600:
+                old.unlink(missing_ok=True)
+        new = folder / f"new.{os.getpid()}"
+        new.write_text(json.dumps([sorted(green_before(fingerprint(root), root)), measured(root)]))
+        try:
+            os.link(new, plan)  # whole or not at all; who comes second reads what stands there
+        except FileExistsError:
+            pass
+        finally:
+            new.unlink()
+    left, took = json.loads(plan.read_text())
+    return set(left), took
+
+
+def weights(ids: list[str], took: dict[str, float] | None = None) -> dict[str, float]:
+    if took:  # a test it has never seen counts as the average one
+        usual = sum(took.values()) / len(took)
+        return {i: took.get(i, usual) for i in ids}
     out = {i: float(WEIGHTS[i]) for i in ids if i in WEIGHTS}
     for mod, total in WEIGHTS.items():
         if mod.count(".") != 1:
@@ -126,9 +195,9 @@ def weights(ids: list[str]) -> dict[str, float]:
     return {i: out.get(i, 1.0) for i in ids}
 
 
-def assign(tests, n: int) -> list[list]:
+def assign(tests, n: int, took: dict[str, float] | None = None) -> list[list]:
     shards, load = [[] for _ in range(n)], [0.0] * n
-    w = weights([t.id() for t in tests])
+    w = weights([t.id() for t in tests], took)
     weight = w.__getitem__
     for t in sorted(tests, key=lambda t: (-weight(t.id()), t.id())):
         i = min(range(n), key=lambda k: (load[k], k))
@@ -147,17 +216,19 @@ def main(argv=None) -> int:
     mark = "" if listing or every or os.environ.get("CI") else fingerprint()
     if exam:
         tests = [t for t in tests if is_exam(t.id())]
+    left, took = division(n) if mark else (set(), {})
+    mine = assign([t for t in tests if t.id() not in left], n, took)[i]
     done = green_before(mark)
-    left_out = [t for t in tests if t.id() in done]
-    tests = [t for t in tests if t.id() not in done]
-    if left_out and i == 0:
-        print(f"not run again: {len(left_out)} tests of the exam kit, green on exactly these files before (`--all` runs them)")
-    mine = assign(tests, n)[i]
+    mine = [t for t in mine if t.id() not in done]
+    if done and i == 0:
+        print(f"not run again: {len(done)} tests of the exam kit, green on exactly these files before (`--all` runs them)")
     if listing:
         print("\n".join(t.id() for t in mine))
         return 0
     print(f"shard {i}/{n}: {len(mine)} of {len(tests)} tests")
     result = unittest.TextTestRunner(verbosity=1, resultclass=Passed).run(unittest.TestSuite(mine))
+    if not os.environ.get("CI"):
+        note_seconds(result.seconds)
     if mark and fingerprint() == mark:  # nothing changed while they ran
         note_green(mark, [i for i in result.passed if is_exam(i)])
     return 0 if result.wasSuccessful() else 1
