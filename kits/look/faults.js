@@ -439,6 +439,15 @@ function inPage() {
     return false;
   };
 
+  // A bar that stays while the page moves: a word on its way under it is met by nothing.
+  const barAt = (e, x, y) => {
+    for (const t of document.elementsFromPoint(x, y)) {
+      if (t === e || t.contains(e) || e.contains(t)) return false;
+      for (let a = t; a && !a.contains(e); a = a.parentElement) if (/fixed|sticky/.test(cs(a).position)) return true;
+    }
+    return false;
+  };
+
   // Text partly under something that merely stands beside it in the page. Menus, bars and dialogs lie over text on purpose.
   const under = (e, l) => {
     for (const y of [0.15, 0.5, 0.85])
@@ -507,6 +516,7 @@ function inPage() {
                 r: r.right,
                 t: r.top + (m.fontBoundingBoxAscent - m.actualBoundingBoxAscent) * k,
                 b: r.bottom - (m.fontBoundingBoxDescent - m.actualBoundingBoxDescent) * k,
+                base: r.top + m.fontBoundingBoxAscent * k,
               };
         let side = null;
         for (const c of clip) {
@@ -531,7 +541,7 @@ function inPage() {
         if (!side && b.r > v.w + 2 && !P.sideways()) side = 'right side cut by the edge of the screen';
         else if (!side && b.l < -2) side = 'left side cut by the edge of the screen';
         if (side && !skew) cut = cut || side;
-        lines.push({ l: Math.max(0, b.l), t: Math.max(0, b.t), r: Math.min(v.w, b.r), b: Math.min(v.h, b.b) });
+        lines.push({ l: Math.max(0, b.l), t: Math.max(0, b.t), r: Math.min(v.w, b.r), b: Math.min(v.h, b.b), base: b.base });
       }
       if (!lines.length) return;
       let o = 1;
@@ -741,11 +751,33 @@ function inPage() {
     return out;
   };
 
+  // The box a text flows in: what stands in one sentence may stand close.
+  const flow = (e) => {
+    let a = e;
+    while (a.parentElement && !a.ownerSVGElement && cs(a).display === 'inline') a = a.parentElement;
+    return a;
+  };
+  // Where the line under a word ends, when somebody gave it a weight or a distance of its own: the browser keeps its own line clear.
+  const underline = (t, l) => {
+    if (l.base === undefined) return 0;
+    for (let a = t.e; a; a = a.parentElement) {
+      const s = cs(a);
+      if (/underline/.test(s.textDecorationLine)) {
+        const far = parseFloat(s.textUnderlineOffset);
+        const thick = parseFloat(s.textDecorationThickness);
+        return far || thick ? l.base + (far || t.z * 0.08) + (thick || t.z * 0.06) : 0;
+      }
+      if (!/inline|contents/.test(s.display)) return 0;
+    }
+    return 0;
+  };
+
   // The faults of what is on the screen now, and the boxes whose contrast is measured on the pictures.
   P.scan = (last, phone) => {
     const v = view();
     const faults = [];
-    const say = (kind, e, what, b) => faults.push({ kind, who: label(e), what, x: b.l, y: b.t });
+    const say = (kind, e, what, b) => faults.push({ kind, who: label(e), what, x: b.l, y: b.t, b: b.r && b });
+    const both = (a, b) => ({ l: Math.min(a.l, b.l), t: Math.min(a.t, b.t), r: Math.max(a.r, b.r), b: Math.max(a.b, b.b) });
     if (phone) faults.push(...taps());
     for (const [e, what, b] of lost()) say('cut', e, what, b);
     const undo = sheet('*{pointer-events:auto!important}');
@@ -778,11 +810,29 @@ function inPage() {
           const x1 = Math.min(a.r, b.r);
           const y0 = Math.max(a.t, b.t);
           const y1 = Math.min(a.b, b.b);
+          const seen = () => [a, b].every((k) => covered(k.of.e, (k.l + k.r) / 2, (k.t + k.b) / 2) === false);
+          // Side by side: readers named each pair closer than a third of the letters' size, and none from 0.6 of it on. A number and its unit belong together.
+          const [one, two] = a.l < b.l ? [a, b] : [b, a];
+          const gap = two.l - one.r;
+          if (gap > 0 && gap < 0.45 * Math.min(a.of.z, b.of.z) && y1 - y0 > 0.5 * Math.min(a.b - a.t, b.b - b.t)) {
+            const unit = /\d$/.test(one.of.text) && /^[^\d\s]{1,6}$/.test(two.of.text);
+            if (!unit && one.of.text.length > 1 && two.of.text.length > 1 && flow(one.of.e) !== flow(two.of.e) && seen())
+              say('close', one.of.e, `${quote(one.of.text)} and ${quote(two.of.text)} stand ${Math.max(1, Math.round(gap))} px apart`, both(one, two));
+          }
+          if (x1 - x0 >= 3)
+            for (const [up, low] of [
+              [a, b],
+              [b, a],
+            ]) {
+              const y = underline(up.of, up);
+              if (y && low.t > up.base && low.t - y < 2.5 && seen())
+                say('close', up.of.e, `the line under ${quote(up.of.text)} touches ${quote(low.of.text)}`, both(up, low));
+            }
           if (x1 - x0 < 3 || y1 - y0 < 0.25 * Math.min(a.b - a.t, b.b - b.t)) continue;
           const x = (x0 + x1) / 2;
           const y = (y0 + y1) / 2;
           if (covered(a.of.e, x, y) !== false || covered(b.of.e, x, y) !== false) continue;
-          say('overlap', a.of.e, `${quote(a.of.text)} and ${quote(b.of.text)}`, { l: x0, t: y0 });
+          say('overlap', a.of.e, `${quote(a.of.text)} and ${quote(b.of.text)}`, both(a, b));
         }
       for (const e of document.images)
         if (e.getAttribute('src') && shown(e)) {
@@ -811,6 +861,8 @@ function inPage() {
           need: t.z >= 24 || (t.z >= 18.6 && t.bold) ? 3 : 4.5,
           text: quote(t.text),
           hidden: veil || covered(t.e, x, y) !== false,
+          half: t.lines.some((l) => [l.t - 4, l.t + 1, l.b - 1, l.b + 4].some((at) => barAt(t.e, (l.l + l.r) / 2, at))),
+          own: [...(t.e.closest('label') || t.e.parentElement || t.e).querySelectorAll('input,select,progress,meter')].slice(0, 6).map((i) => i.getBoundingClientRect()).map((q) => [q.left - 1, q.right + 1, q.top - 1, q.bottom + 1]), // the box to tick beside its words is no drawing
         };
       });
       const art = [...document.querySelectorAll('canvas')].some((c) => {
@@ -1009,12 +1061,12 @@ async function measure({ shown, bare, boxes, k }) {
   };
   // Something drawn begins closer to a word than 3 px: the fault readers name most often. A line as long as the word is
   // its underline, a rule or the edge of a button, and one thin line is a pointer that ends there: neither counts.
-  const touches = (x0, x1, y0, y1) => {
+  const touches = (x0, x1, y0, y1, own) => {
     const [ground] = groundOf(x0, x1, y0, y1);
     if (!ground) return false;
     const d = Math.round(3 * z);
     const drawn = (x, y) => {
-      if (x < 0 || y < 0 || x >= A.width || y >= A.height) return false;
+      if (x < 0 || y < 0 || x >= A.width || y >= A.height || own.some((q) => x >= q[0] * z && x <= q[1] * z && y >= q[2] * z && y <= q[3] * z)) return false;
       const i = (y * A.width + x) * 4;
       return ratio([B.data[i], B.data[i + 1], B.data[i + 2]], ground) > 1.7;
     };
@@ -1072,8 +1124,10 @@ async function measure({ shown, bare, boxes, k }) {
             ]);
         }
       if (n < 20 || t.hidden) continue; // something lies over it, so its colour is not what he sees
-      if (!t.skew && crosses(x0, x1, y0, y1)) crossed.push(t.text);
-      else if (!t.skew && t.lines.some((l) => touches(...[l.l, l.r, l.t, l.b].map((v) => Math.round(v * z))))) near.push(t.text);
+      const through = !t.skew && !t.half && crosses(x0, x1, y0, y1);
+      const beside = !t.skew && !t.half && !through && t.lines.find((l) => touches(...[l.l, l.r, l.t, l.b].map((v) => Math.round(v * z)), t.own));
+      if (through) crossed.push([t.text, t.b]);
+      if (beside) near.push([t.text, beside]);
       seen.sort((a, b) => a[0] - b[0]);
       told.sort((a, b) => a[0] - b[0]); // what was painted is the truth, but thin strokes are paler than their colour: the better of the two counts
       const best = [seen[Math.floor(seen.length * 0.95)], told[Math.floor(told.length / 4)]]

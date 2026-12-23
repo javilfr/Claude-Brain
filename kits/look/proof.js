@@ -157,6 +157,7 @@ const TITLES = {
   sideways: 'the page scrolls sideways',
   blank: 'nothing is drawn',
   cut: 'text cut off or covered',
+  close: 'words that run into each other',
   overlap: 'text over text',
   contrast: 'too little contrast',
   small: 'text under 11 px',
@@ -374,6 +375,37 @@ async function even(png) {
   return { middle: all[Math.floor(0.5 * (all.length - 1))], still: third.reduce((s, v) => s + v, 0) / third.length };
 }
 
+// The places where words meet a drawing, an edge or each other, cut out at double size onto one sheet: a list of names is read over, a picture is not.
+async function spots(list) {
+  const [w, h, gap, bar] = [520, 236, 14, 34];
+  const cols = Math.min(4, list.length);
+  const c = Object.assign(document.createElement('canvas'), { width: cols * (w + gap) + gap, height: Math.ceil(list.length / cols) * (h + bar + gap) + gap });
+  const x = c.getContext('2d');
+  x.fillStyle = '#8c8c8c';
+  x.fillRect(0, 0, c.width, c.height);
+  x.imageSmoothingQuality = 'high';
+  const pictures = {};
+  for (const [n, s] of list.entries()) {
+    if (!pictures[s.png]) {
+      pictures[s.png] = new Image();
+      pictures[s.png].src = `data:image/png;base64,${s.png}`;
+      await pictures[s.png].decode();
+    }
+    const i = pictures[s.png];
+    const dots = i.naturalWidth / s.k; // pixels of the picture for each point of the page
+    const by = Math.min(2, (w - 40) / Math.max(1, s.b.r - s.b.l)); // a long line whole, everything else at double size
+    const [sw, sh] = [(w / by) * dots, (h / by) * dots];
+    const left = Math.max(0, Math.min(i.naturalWidth - sw, ((s.b.l + s.b.r) / 2) * dots - sw / 2));
+    const top = Math.max(0, Math.min(i.naturalHeight - sh, ((s.b.t + s.b.b) / 2) * dots - sh / 2));
+    const [tx, ty] = [gap + (n % cols) * (w + gap), gap + Math.floor(n / cols) * (h + bar + gap)];
+    x.drawImage(i, left, top, sw, sh, tx, ty + bar, w, h);
+    x.fillStyle = '#000';
+    x.font = '600 20px sans-serif';
+    x.fillText(`${n + 1}  ${s.what}, ${s.where}`, tx, ty + 24, w);
+  }
+  return c.toDataURL('image/png').split(',')[1];
+}
+
 // The largest rectangle of a computer's screen in which nothing is drawn, in hundredths of its width and height. Of 25 such screens judged
 // blind, six had one of 13% or more, and readers called just these empty or half empty; for the others they did not agree.
 async function bareOf(png) {
@@ -498,11 +530,12 @@ async function main() {
     const hasty = [];
     const crossed = new Map(); // words that something runs through -> the first picture that shows it
     const near = new Map(); // words that something drawn touches
+    const places = []; // where on which picture
     const soft = new Map(); // pictures with too few pixels, the worst place of each
     const LIGHT_ONLY = 'no dark version: the page looks the same when the phone is set to dark; if a button of the page changes it, reach that with a "click" step';
     let failed = null;
     let behind = o.steps.length || o.alone ? [] : null; // the pages behind the first one, found once and then opened at every size
-    const wides = []; // the first screen of each view on a computer
+    const wides = []; // each view on a computer, with its pictures
     const lines = [];
     const sheets = [];
     for (const kind of o.wide ? ['phone', 'wide'] : ['phone']) {
@@ -651,8 +684,10 @@ async function main() {
           whole.unfinished.forEach((t) => unfinished.add(t));
           if (!habits) habits = whole.habits;
           for (const f of [...scan.faults, ...seen.low]) fault(f, `${base} at ${Math.round(f.x * z)}, ${Math.round(f.y * z)}`);
-          for (const t of seen.crossed) if (!crossed.has(t)) crossed.set(t, base);
-          for (const t of seen.near) if (!near.has(t)) near.set(t, base);
+          const spot = (what, b) => places.push({ what, b, k: scan.k, photo, where: path.basename(photo, '.png').replace(/^((?:phone|wide)(?:-dark)?-\d+).*/, '$1') });
+          for (const [t, b] of seen.crossed) if (!crossed.has(t)) crossed.set(t, base) && spot('a line through it', b);
+          for (const [t, b] of seen.near) if (!near.has(t)) near.set(t, base) && spot('something touches it', b);
+          for (const f of scan.faults) if (f.b && !places.some((p) => p.of === f.what)) spot({ close: 'too close', cut: 'cut or covered', overlap: 'over each other' }[f.kind], f.b), (places[places.length - 1].of = f.what);
           for (const s of await ask((n) => window.__proof.soft(n), phone ? 3 : 2)) {
             const key = `${kind}|${s.flat ? 'flat' : s.bent ? 'bent' : 'few'}|${s.name}`;
             if (!soft.has(key) || soft.get(key).k > s.k) soft.set(key, { ...s, where: base });
@@ -739,8 +774,9 @@ async function main() {
             if (phone) notes.add(LIGHT_ONLY);
             continue;
           }
+          const from = lines.length;
           await screens('', theme);
-          if (!phone && theme === 'light') wides.push(["The computer's opening screen", `${stem}-1.png`]);
+          if (!phone && theme === 'light') wides.push(["The computer's opening screen", lines.slice(from).map((l) => l[0])]);
           if (!behind) {
             await ask(() => window.__proof.go(0));
             behind = await walk();
@@ -758,7 +794,7 @@ async function main() {
                 if (theme === 'light' || o.dark) {
                   await screens(d.name, `${theme}, behind it: ${d.name}`, phone ? 4 : 2);
                   d[kind] = count + 1 - n;
-                  if (!phone && theme === 'light') wides.push([`The computer's page “${d.name}”`, path.basename(lines[lines.length - d[kind]][0])]);
+                  if (!phone && theme === 'light') wides.push([`The computer's page “${d.name}”`, lines.slice(-d[kind]).map((l) => l[0])]);
                 } else {
                   await ask(() => window.__proof.go(0));
                   await rest(3000);
@@ -832,9 +868,23 @@ async function main() {
     }
     const calm = fs.existsSync(file('phone-1.png')) && (await bench.evaluate(even, fs.readFileSync(file('phone-1.png')).toString('base64')).catch(() => null));
     const bare = [];
-    for (const [what, f] of wides) {
-      const b = fs.existsSync(file(f)) && (await bench.evaluate(bareOf, fs.readFileSync(file(f)).toString('base64')).catch(() => null));
-      if (b && b.share >= 0.13) bare.push([what, b]);
+    for (const [what, shots] of wides) {
+      const all = [];
+      for (const [k, f] of shots.entries()) {
+        const b = fs.existsSync(f) && (await bench.evaluate(bareOf, fs.readFileSync(f).toString('base64')).catch(() => null));
+        if (b && b.share >= 0.13) all.push([k ? `${what.replace('opening screen', 'opening page')}, screen ${k + 1}` : what, b]);
+      }
+      bare.push(...all.sort((x, y) => y[1].share - x[1].share).slice(0, 1));
+    }
+    if (places.length) {
+      const order = ['over each other', 'cut or covered', 'too close', 'a line through it', 'something touches it'];
+      const list = places.filter((s) => fs.existsSync(s.photo)).sort((a, b) => order.indexOf(a.what) - order.indexOf(b.what)).slice(0, 16);
+      const cut = list.map((s) => ({ ...s, png: fs.readFileSync(s.photo).toString('base64') }));
+      const made = cut.length && (await bench.evaluate(spots, cut).catch(() => null));
+      if (made) {
+        fs.writeFileSync(file('words.png'), Buffer.from(made, 'base64'));
+        sheets.push([file('words.png'), `${list.length === 1 ? 'the place' : `${list.length} places`} where words meet a drawing, an edge or each other, at double size: strangers see these first, and none stays that somebody who draws for a living would not have put there`]);
+      }
     }
     if (o.webp)
       for (const l of [...sheets, ...lines]) {

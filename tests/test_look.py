@@ -95,6 +95,9 @@ FAULTS = {
                     "dialog{position:fixed;inset:40px 16px auto;height:1000px;max-height:none}button{position:absolute;bottom:16px;height:48px}"), "text cut off", "“Save it” button in dialog ends 2"),
     "value": (page('<p>Fine</p><p class="year">Built in <b>undefined</b></p>'), "a value that went wrong", "“undefined” b"),
     "tap": (page('<p>Fine</p><button>x</button>', "button{width:24px;height:24px;padding:0;font-size:16px}"), "tap target", "24 x 24 px"),
+    "close": (page('<p>Pens</p><div class="row"><span>Diamond 580</span><span>The Pen 3050</span></div>', ".row{display:flex;gap:4px}"), "words that run into each other", "“Diamond 580” and “The Pen 3050” stand 4 px apart"),
+    "underline": (page('<p>Prices</p><div class="tag"><b>£95</b><small>One week, rim and hub</small></div>', ".tag b,.tag small{display:block;font-size:30px;line-height:1}.tag b{text-decoration:underline 5px;text-underline-offset:6px}.tag small{font-size:14px}"),
+                  "words that run into each other", "the line under “£95” touches “One week, rim and hub”"),
 }
 # Everything here looks like a fault to a careless check, and is none.
 CLEAN = page("""<header><b>Shells</b></header><h1>Three finds of the week</h1>
@@ -314,6 +317,27 @@ class Look(unittest.TestCase):
                      '<span style="position:absolute;top:20px;left:160px">Neck</span><i style="position:absolute;top:28px;left:110px;width:49px;height:1px;background:#222"></i>'):
             self.assertNotIn("something drawn begins", self.proof("near", page(tower.format(free)))[0].stdout, free)
 
+    def test_words_that_belong_together_may_stand_close(self):
+        free = ('<div class="row"><b>120</b><i>g</i></div><div class="row"><b>1</b><i>cup</i></div>', '<p>Built in <b>1951</b> <i>by hand</i></p>', '<div class="row"><b>−</b><i>Milk</i></div>',
+                '<div class="row" style="gap:12px"><b>Powdered sugar</b><i>113 more</i></div>', '<p><u>All seven of them</u></p><p style="margin-top:-8px">and the map</p>',
+                '<p style="text-decoration:underline;text-underline-offset:3px;margin:0">Tide table</p><p style="margin:0">for the harbour</p>')
+        for body in free:
+            self.assertIn("No fault a machine can prove", self.proof("belong", page("<h1>Things</h1>" + body, ".row{display:flex;gap:4px}"))[0].stdout, body)
+
+    def test_the_places_where_words_meet_something_are_shown_enlarged_on_one_sheet(self):
+        # The names alone were read over: the same word was called touched three times in a row and stayed.
+        stage = '<div style="position:relative;height:1500px"><b style="position:absolute;left:40px;top:60px;width:60px;height:180px;background:#245"></b><span style="position:absolute;top:100px;left:101px">La Jument</span>' \
+                '<svg width="350" height="80" style="position:absolute;top:300px;left:0"><text x="20" y="40" font-size="22" fill="#222">Low water</text><path d="M0 33H350" stroke="#114" stroke-width="2"/></svg>{}</div>'
+        r, out = self.proof("met", page(stage.format("")))
+        self.assertRegex(r.stdout, r"LOOK AT  \S+words\.png  2 places where words meet a drawing, an edge or each other, at double size")
+        self.assertEqual(size(out / "words.png"), (2 * 534 + 14, 284 + 14))
+        r, out = self.proof("met-webp", page(stage.format("")), "--webp")
+        self.assertIn("words.webp", r.stdout, r.stderr)
+        self.assertFalse((self.dir / "clean" / "words.png").exists() or "words.png" in self.proof("met-none", page("<h1>Three finds</h1>"))[0].stdout, "nothing meets, no sheet")
+        # What scrolls away under a bar is no word that something touches.
+        bar = '<div style="position:fixed;left:0;right:0;bottom:0;height:60px;background:#132"></div>' + "".join(f'<p style="margin:0;height:31px">Row {n} of a long list</p>' for n in range(60))
+        self.assertNotIn("words.png", self.proof("met-bar", page(bar, "body{padding-bottom:80px}"))[0].stdout)
+
     def test_an_empty_part_of_the_computers_first_screen_is_named_with_its_place(self):
         lines = "".join(f"<p>Line {n} of a text that is as long as the screen is wide, so that no large part of it stays empty at all: " + "word after word, " * 9 + "end.</p>" for n in range(30))
         half = f'<div style="width:46%">{lines}</div>'
@@ -321,6 +345,8 @@ class Look(unittest.TestCase):
         self.assertRegex(said, r"The computer's opening screen: one rectangle, (4\d|5\d)% of it, holds nothing at all \(from 4\d to \d+% of its width, 0 to 100% of its height\)")
         self.assertNotIn("holds nothing at all", self.proof("wide-full", page(lines), "--wide")[0].stdout)
         self.assertNotIn("holds nothing at all", self.proof("wide-half", page(half))[0].stdout)  # never said of the phone
+        below = self.proof("wide-below", page(f'<div style="height:900px;overflow:hidden">{lines}</div><div style="height:900px;overflow:hidden">{half}</div>'), "--wide")[0].stdout
+        self.assertRegex(below, r"The computer's opening page, screen 2: one rectangle, (3\d|4\d|5\d)% of it, holds nothing at all")
 
     def test_a_picture_softer_than_his_screen_or_out_of_proportion_is_named(self):
         """What he looks at is as fine as the screen he holds: three pixels for each point on his phone, two on a computer."""
