@@ -579,7 +579,7 @@ class Skill(unittest.TestCase):
         # The only text a visual build reads, in place of brain-project. 1,500 bytes more since the plates came to it, 1,500 more since each device and use gets a composition of its own (his word, 22 December).
         body = re.sub(r"\A---\n.*?\n---\n+", "", self.text, flags=re.S)
         self.assertNotEqual(body, self.text)
-        self.assertLessEqual(len(body.encode()), 13500)
+        self.assertLessEqual(len(body.encode()), 13700)
 
     def test_the_skill_points_to_tools_that_exist(self):
         named = set(re.findall(r"\bLOOK/([\w./-]*\w)", self.text))

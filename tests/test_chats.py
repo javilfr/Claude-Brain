@@ -771,6 +771,16 @@ class NothingLeftBehind(Base):
         self.assertEqual((code, "nothing pushed yet, its branch is still where it began" in out), (1, True), out)
         self.assertIn(self.stands(), ("opened", "working"))
 
+    def test_the_commit_that_opens_a_chat_may_come_seconds_after_the_noted_time(self):
+        # On a busy machine it does, and a branch that still stood on it was called merged.
+        with mock.patch.dict(os.environ, {"BRAIN_NOW": (c.now() - dt.timedelta(seconds=9)).strftime("%Y-%m-%dT%H:%M:%SZ")}):
+            d = self.child(self.opened())
+        sh(self.p, "git", "push", "-q", "origin", "HEAD")
+        sh(d, "git", "pull", "-q", "--ff-only", "origin", "claude/lead")
+        sh(d, "git", "push", "-q", "origin", "HEAD")
+        code, out = self.brain("merge", "menu")
+        self.assertEqual((code, "nothing pushed yet, its branch is still where it began" in out), (1, True), out)
+
     def test_what_the_project_wrote_about_a_branch_is_pointed_to_and_none_is_left_out(self):
         (self.p / "docs").mkdir()
         (self.p / "docs" / "CHATS.md").write_text("# Chats\n\nclaude/s-10: its rules were carried over, the app it changes is gone\n")

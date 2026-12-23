@@ -732,7 +732,7 @@ async function main() {
         ? '\nNow look at the sheet, and at a single picture only where the sheet leaves a doubt: nothing above says whether it is good.'
         : '\nNow look: nothing above says whether it is good.',
     );
-    if (o.wide && o.steps)
+    if (o.wide && o.steps.length)
       console.log(
         'If these are all views of an app you have just built yourself: its last hour belongs to somebody else. A fresh `eye` gets these pictures, one fresh `builder` the whole list and hour.md; you repair none of it.',
       );

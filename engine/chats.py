@@ -37,6 +37,7 @@ from .contract import slug
 FOLDER = br.CHATS
 HEADINGS = ("Goal", "Decided", "Done when")   # a brief without these is not decided yet
 SILENT_MINUTES = 45                           # a working chat that has pushed nothing for so long is worth a look
+OPENING_SECONDS = 60  # the commit that notes a chat as opened comes a moment after the time it notes
 HANDLED = ("merged", "dropped")
 BRIEF = """## Goal
 
@@ -543,7 +544,7 @@ def merge_one(project: Path, ch: Chat, force: bool = False, keep: bool = False) 
         return False, [f"{ch.name}: nothing has been pushed to {ch.branch}"]
     here = standing(ch) == "by hand"  # merged after a conflict, or kept with a red check: the rest is still to do
     if ch.ahead == 0 and not here:
-        if ch.sha != ch.merged and (ch.status == "planned" or ch.when <= _time(ch.opened)):
+        if ch.sha != ch.merged and (ch.status == "planned" or ch.when <= _time(ch.opened) + OPENING_SECONDS):
             return False, [f"{ch.name}: nothing pushed yet, its branch is still where it began"]
         if ch.answered > ch.opened and ch.sha == ch.merged:
             return False, [f"{ch.name}: nothing new since your answer; what it had pushed before is in this branch"]
