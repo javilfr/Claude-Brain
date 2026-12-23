@@ -379,6 +379,20 @@ def web_address(project: Path) -> str:
     return f"https://github.com/{m.group(1)}/{m.group(2)}" if m and ("github" in url or "/git/" in url) else re.sub(r"//[^/@]*@", "//", url)
 
 
+def ultracode(project: Path) -> bool:
+    """Writes into the project's settings that its chats work in ultracode; False
+    when it stood there. A new chat does not inherit the mode from the one that
+    opens it: ten chats of a real project had to be opened twice for it. Tried on
+    23 December 2026: the setting switches it on for the whole chat; the word
+    "ultracode" in the first message allows workflows for that message only."""
+    path = Path(project) / ".claude" / "settings.json"
+    now = c.read_json(path, {}) or {}
+    if now.get("ultracode") is True:
+        return False
+    c.write_text(path, json.dumps({**now, "ultracode": True}, indent=2, ensure_ascii=False) + "\n")
+    return True
+
+
 def first_message(project: Path, ch: Chat, goes_on: bool = False) -> str:
     title = c.load_manifest(project).get("project", {}).get("title") or project.name
     return (f"You are an auxiliary chat of {title}, on branch {ch.branch}. Read {FOLDER}/README.md, then {ch.file}, and do that job "
@@ -809,6 +823,7 @@ def cmd_open(args) -> int:
     from . import contract
     if contract.ensure_kit(project):
         _commit(project, contract.kit_files(project), "chore(brain): what auxiliary chats need", push=False)
+    switched = [".claude/settings.json"] if args.ultracode and ultracode(project) else []
     br.fetch(project)
     lessons.gather(project)  # those that chats wrote on branches of their own
     for x in picked:
@@ -817,8 +832,8 @@ def cmd_open(args) -> int:
         n = learned_earlier(project, x)
         if n:
             print(f"{x.name}: {n} lesson(s) of this project added to the brief")
-    loose = [p for _, p in br.changed(project) if not br.is_bookkeeping(p)]
-    problem = _commit(project, [FOLDER] + [f for f in (lessons.FILE, contract.LOTS) if (project / f).exists()], "docs(brain): briefs for " + ", ".join(x.name for x in picked))
+    loose = [p for _, p in br.changed(project) if not br.is_bookkeeping(p) and p not in switched]
+    problem = _commit(project, [FOLDER, *switched] + [f for f in (lessons.FILE, contract.LOTS) if (project / f).exists()], "docs(brain): briefs for " + ", ".join(x.name for x in picked))
     if problem:
         print(problem + "\nnothing opened: the new chats would not find their briefs")
         return 1
@@ -1046,6 +1061,7 @@ def register(sub) -> None:
     k.add_argument("--model", help="only when he named one, as he named it: fable, \"opus 5.5\"")
     k = add("open", cmd_open, "check and push the briefs, print the exact create_session fields")
     k.add_argument("names", nargs="*")
+    k.add_argument("--ultracode", action="store_true", help="he wants this project's chats in ultracode; stays on for all that follow")
     k = add("opened", cmd_opened, "record the session of each opened chat")
     k.add_argument("pairs", nargs="+", metavar="name=session")
     k = add("wait", cmd_wait, "wait at no cost until a chat needs you (run it in the background)")

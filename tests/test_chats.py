@@ -216,6 +216,21 @@ class Opening(Base):
             self.assertTrue((d / need).is_file(), need)
         self.assertEqual(br.registered(d, "HEAD"), {"claude/garden-menu": "menu"})
 
+    def test_he_wants_the_chats_in_ultracode_and_says_it_once(self):
+        # A new chat does not inherit the mode: ten chats of a real project had to be opened twice for it.
+        self.opened()
+        kept = json.loads((self.p / ".claude" / "settings.json").read_text())
+        self.brain("new", "gate", "--paths", "gate/", "--check", "test -f gate/index.html", text=BODY)
+        out = self.brain("open", "gate", "--ultracode")[1]
+        self.assertNotIn("uncommitted here", out)
+        there = lambda: json.loads(sh(self.origin, "git", "show", "claude/lead:.claude/settings.json"))
+        self.assertEqual(there(), {**kept, "ultracode": True}, "on the branch the new chats start from, everything else as it was")
+        self.assertIn('"prompt": "You are an auxiliary chat of Garden', out)
+        self.brain("new", "bed", "--paths", "bed/", "--check", "test -f bed/index.html", text=BODY)
+        self.brain("open", "bed", "--ultracode")
+        self.assertEqual(there(), {**kept, "ultracode": True})
+        self.assertEqual(sh(self.p, "git", "status", "--porcelain"), "")
+
     def test_the_conditions_drawn_for_all_parts_travel_with_the_briefs(self):
         # A chat that draws a new lot must know what the others got; a list left uncommitted here is in no other clone.
         drawn = '{"area": "Menu", "kind": "whole", "lot": "a map"}\n'

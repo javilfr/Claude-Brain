@@ -34,7 +34,7 @@ MACHINE = re.compile(
     r"\s*(?:(?:\[[^\]\n]{1,80}\][ \t]*)?<(?:wake|relay|system-reminder|system-note|task-notification|cross-session-message|agent-message"
     r"|child-session-event|webhook-payload|routine-fire-payload|github-trigger-context|command-\w+|local-command-\w+|bash-\w+|user-memory-\w+)(?:[\s>]|$)"
     r"|\[(?:SYSTEM NOTIFICATION|Subagent hand-back|Request interrupted by user)|Another Claude session sent a message\b[^\n]{0,40}:|Stop hook feedback:"
-    r"|This session is being continued from (?:a previous conversation|another machine)|Caveat: The messages below|You are an auxiliary chat of "
+    r"|This session is being continued from (?:a previous conversation|another machine)|Caveat: The messages below|(?:(?i:ultra ?code|ultrathink)\b[.:,!]?\s+)?You are an auxiliary chat of "
     r"|Claude Code restarted (?:in the middle of your last turn|while this )|Continue from where you left off\. (?:Note: this session|This session moved)"
     r"|(?:Tool loaded\.|Continue from where you left off\.)\s*$|(?s:.*?)<system-reminder>\s*This task fired at )")
 
@@ -307,7 +307,7 @@ def take(project: Path, there: str, then: str = "") -> list[tuple[str, str]]:
     for i, m in enumerate(marks):
         raw = there[m.start():(marks[i + 1].start() if i + 1 < len(marks) else len(there))].strip()
         h, b = entries(raw)[0]
-        if not b.strip() or _known(have, key(h, b)):
+        if not b.strip() or MACHINE.match(b) or _known(have, key(h, b)):  # a chat with an older hook may have saved its first message as his
             continue
         have.append(key(h, b))
         new.append((h[:16], b))
@@ -327,7 +327,7 @@ def joined(text: str) -> str:
         h, b = entries(raw)[0]
         k = (_minutes(h), same(b))
         last = k[0] or last
-        if not (b.strip() and k[0] is not None and _known(have, k)):
+        if not (b.strip() and k[0] is not None and _known(have, k)) and not MACHINE.match(b):
             parts.append((last, i, raw.strip("\n")))
         have.append(k)
     return text[:marks[0].start()].rstrip("\n") + "\n\n" + "\n\n".join(raw for _, _, raw in sorted(parts)) + "\n" if parts else text

@@ -23,7 +23,7 @@ You are the main chat. The others have only the project's repository: its `CLAUD
    - **Decided**: each decision with its reason, so nobody reopens it. For anything visible: `node <brain>/kits/look/lot.js "<part>" + "<part>" …` (run in the project) draws conditions for all parts at once, none twice while they last (six hands, thirteen wholes), so that no two of them look alike. Copy each part's lines into its brief, with what all parts share and which pictures you want to see first; how it is made stands in the common brief. Do not design the part for them.
    - **Yours to decide**: everything else. Say it, or they ask.
    - **Done when**: things a command or a picture can show.
-2. `BRAIN chats open`: refuses unfinished briefs and shared files, pushes, and prints one line of exact fields per chat. Call `create_session` with each line as printed, all in one step.
+2. `BRAIN chats open`: refuses unfinished briefs and shared files, pushes, and prints one line of exact fields per chat. Call `create_session` with each line as printed, all in one step. He wants them in ultracode ("ultra code"): `BRAIN chats open --ultracode`; a new chat does not inherit it from you.
 3. `BRAIN chats opened <name>=<session id> …`
 
 ## While they work
