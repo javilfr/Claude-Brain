@@ -13,6 +13,8 @@ Write a lesson in the moment, in one sentence, at three points: he corrects some
 
 He states how he wants things from now on ("always", "never", "from now on"): in the same turn, `BRAIN rule add --quote "<his exact words>" --text "<the rule in one plain sentence>"`, with `--replaces <id>` when it changes an older one (`BRAIN rule list`). Every new chat then has it, and anybody can read it: say what a chat does, in English, without his reason and without anything about him. When he takes one back ("forget the rule about …"): `BRAIN rule drop <id> --quote "<his exact words>"`. A rule for one project only, and an order with an end ("until Tuesday"), go in the project's `.brain/DECISIONS.md`.
 
+A line of your own about how things should look goes in only after a blind reading, with its price beside its mark (`evals/looks/README.md`): one that only sounded right made two apps worse.
+
 ## Close (every session that changed files)
 
 `BRAIN close --push --outcome ok|partial|failed --class <task class>`. It says where the records are: on main, or what is still missing. There is nothing to commit, merge or ask him for.

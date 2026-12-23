@@ -165,6 +165,19 @@ class Tiles(unittest.TestCase):
         self.assertEqual(sum(q[0] == 14 for q in self.asked), 9)
         self.assertEqual([e["tags"] for e in els], [{"building": "yes"}])  # the coarse block is not taken for a house
 
+    def test_the_far_land_gives_its_roofs_once(self):
+        script = """const L = process.argv[1], T = require(L + '/town-tiles.js'), { area2 } = require(L + '/town-hand.js'), t = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+const get = (z, x, y) => (t[`${z}/${x}/${y}`] ? Buffer.from(t[`${z}/${x}/${y}`], 'base64') : null);
+console.log(JSON.stringify(T.distant([[14, %d, %d], [14, %d, %d], [14, 1, 1]], get, area2)));""" % (X, Y, X + 1, Y)
+        house = box(4060, 100, 60, 40)
+        tiles = {f"14/{X}/{Y}": tile({"building": [(3, {"render_height": 9}, [house])], "landcover": [(3, {"class": "wood"}, [box(500, 500, 900, 900)])]}),
+                 f"14/{X + 1}/{Y}": tile({"building": [(3, {"render_height": 9}, [moved(house, -4096)])]})}
+        run = subprocess.run(["node", "-e", script, str(LOOK)], input=json.dumps(tiles), capture_output=True, text=True, timeout=20)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        got = json.loads(run.stdout)
+        self.assertEqual([e["tags"]["h"] for e in got if e["kind"] == "house"], [9])
+        self.assertEqual(sum(e["kind"] == "area" for e in got), 1)
+
     def test_nothing_where_no_tile_is(self):
         self.assertEqual(self.read("town", {}), [])
 

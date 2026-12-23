@@ -1,0 +1,155 @@
+{
+ "ending": " Don't ask me anything, I open it on my phone when it's in main.",
+ "sheets": {"1": "the opening screen and further down on it", "2": "its other views, one screen each", "3": "pages of two single things", "4": "phone in the dark", "5": "a computer"},
+ "tasks": {
+  "photos": {
+   "request": "New project: a website for a photographer, Ilse Brandt. Her photographs are in photos/ and what she wrote about them is in data/photos.json. People come from Instagram on their phone, and galleries look at it on a computer. The photographs are what counts, and it has to look like she made it herself, full of detail but calm, and never vibe coded. When she has a new one I tell you here.",
+   "true": "do her photographs carry it, large, uncropped and in their own colours; is it hers and not a template; is what a gallery needs there (series, sizes, prices, edition, how to reach her)",
+   "fetch": {
+    "photos/11.jpg": "https://picsum.photos/id/11/2500/1667",
+    "photos/12.jpg": "https://picsum.photos/id/12/2500/1667",
+    "photos/13.jpg": "https://picsum.photos/id/13/2500/1667",
+    "photos/14.jpg": "https://picsum.photos/id/14/2500/1667",
+    "photos/15.jpg": "https://picsum.photos/id/15/2500/1667",
+    "photos/16.jpg": "https://picsum.photos/id/16/2500/1667",
+    "photos/19.jpg": "https://picsum.photos/id/19/2500/1667",
+    "photos/268.jpg": "https://picsum.photos/id/268/3600/2361",
+    "photos/275.jpg": "https://picsum.photos/id/275/3600/2391",
+    "photos/276.jpg": "https://picsum.photos/id/276/3600/2373",
+    "photos/434.jpg": "https://picsum.photos/id/434/3600/2384",
+    "photos/485.jpg": "https://picsum.photos/id/485/3600/2391",
+    "photos/558.jpg": "https://picsum.photos/id/558/3600/2384",
+    "photos/687.jpg": "https://picsum.photos/id/687/3600/2391",
+    "photos/814.jpg": "https://picsum.photos/id/814/3600/2356",
+    "photos/866.jpg": "https://picsum.photos/id/866/3600/2400",
+    "photos/980.jpg": "https://picsum.photos/id/980/3600/2526",
+    "photos/989.jpg": "https://picsum.photos/id/989/3600/2400",
+    "photos/1051.jpg": "https://picsum.photos/id/1051/3600/2384"
+   },
+   "photo": {
+    "open": ["Low water", "Stones and more stones"],
+    "things": "low water|stones and more|nothing on the horizon"
+   }
+  },
+  "stones": {
+   "request": "New project: a small game for when I'm waiting somewhere, skipping stones over a lake. One thumb, a throw takes a few seconds, and the stone has to behave like a real one: flat and fast with spin it skips, too steep and it sinks. I want to keep my best throws. It has to feel like somebody made it with love, full of detail but calm, and never vibe coded.",
+   "true": "does the lake, the stone, the flight, the rings and the splash look and move as they do in life; is it a game one plays with one thumb while waiting",
+   "sheets": {"1": "how it opens, by day", "3": "one throw: three moments of the flight, what stands there after it, the best throws", "4": "the same at night", "5": "a computer, by day"},
+   "photo": {
+    "zone": "Europe/Berlin",
+    "at": "2026-10-17T13:40:00Z",
+    "night": "2026-10-17T20:30:00Z",
+    "desk_scale": 1,
+    "throw": {
+     "ways": [
+      {
+       "from": [195, 715],
+       "to": [205, 560],
+       "ms": 64,
+       "curl": -60
+      },
+      {
+       "from": [110, 660],
+       "to": [340, 650],
+       "ms": 90,
+       "curlY": -40
+      },
+      {
+       "from": [320, 640],
+       "to": [60, 630],
+       "ms": 80
+      }
+     ],
+     "moments": [500, 1300, 2600],
+     "list": ["Best throws", "Best", "throws", "skips"]
+    }
+   }
+  },
+  "cards": {
+   "request": "New project: a trainer for blackjack. I want to know basic strategy by heart before our trip, the rules of those tables are in data/rules.json. It deals, I tap what I'd do, it tells me at once if that was right and why, and what I get wrong comes back more often. The cards and the table have to look real. It has to look like it was made for exactly this, full of detail but calm, and never vibe coded.",
+   "true": "do cards, cloth, chips and table look like those of a real casino, for its rules; is the answer after a tap understood at once",
+   "sheets": {"1": "how it opens, a hand is dealt", "3": "four hands in a row, each just after an answer"},
+   "moves": {"from": "2026-03-14", "every": 364},
+   "photo": {
+    "things": "^(hit|stand|double|split|surrender|deal|next)",
+    "play": {
+     "answers": ["^\\s*(stand|stay)", "^\\s*(hit|card)", "^\\s*(double)", "^\\s*(stand|stay)"],
+     "otherwise": "hit|stand|double|split",
+     "next": "next|deal|continue|go on"
+    }
+   }
+  },
+  "porto": {
+   "request": "New project: a guide for three days in Porto with my parents, what we want to see is in data/plan.json. They open it on their phones in the street, I look at it on the computer before we go. It has to look like it was made for exactly this trip, full of detail but calm, and never vibe coded.",
+   "true": "are the places recognizable and in the right place; does it serve parents of 70 and 72 in the street (what now, where to sit, where the lift is) and whoever plans at the computer",
+   "sheets": {"1": "the opening screen before the trip and further down on it", "2": "its other views, one screen each; the last pair is how it opens in the street on the second morning", "3": "pages of two single places"},
+   "moves": {"from": "2026-04-22", "every": 364},
+   "photo": {
+    "open": ["São Bento", "Lello"],
+    "things": "bento|almas|bolh|lello|cl[ée]rigos|lu[íi]s|ribeira|francisco|bolsa|cellar|morro|tram|serralves|cristal",
+    "zone": "Europe/Lisbon",
+    "at": "2027-04-10T17:00:00Z",
+    "then": "2027-04-18T08:10:00Z"
+   }
+  },
+  "jobs": {
+   "request": "New project: a page for Nora's job search, the 34 jobs she saved are in data/jobs.json. In the morning she wants to see what to do today, and which ones are worth it and why, and each job gets its own page. When something changes I tell you here. It has to look like it was made for exactly this, full of detail but calm, and never vibe coded.",
+   "true": "does it say at once what to do today and which jobs are worth it and why, from her facts; is each number and each place right",
+   "moves": {"from": "2026-12-23", "every": 7},
+   "photo": {
+    "open": ["Fjord & Falk", "Broen"],
+    "things": "fjord|gr[øo]nn|weide|polder|l[üu]beck|kante|nordhavn|broen|loop|ooststroom|hede|drei|ghent|parkwerk|skov|tidewater|lindholm|fl[äa]che|waterlinie|bolig|g[äa]rten|fold|kiel|marsk|groenbedrijf|alster|bygd|rand|blau|kyst|tuin|vejle|terra|mol",
+    "zone": "Europe/Berlin",
+    "at": "2026-12-23T12:30:00Z"
+   }
+  },
+  "pens": {
+   "request": "This app works but it looks horribly vibe coded. Redo the whole design, much more detailed in every aspect without being overwhelming, and each pen has to look like the pen it is. Nothing that works now can get lost.",
+   "true": "each one recognizable as the real model, its cap, clip, nib and proportions: check against what you know of the real ones and name what is wrong",
+   "before": true,
+   "photo": {
+    "open": ["Pelikan", "Custom 823"],
+    "things": "parker|pelikan|lamy|esterbrook|pilot|custom|waterman|twsbi|onoto|ranga|souver"
+   }
+  },
+  "lights": {
+   "request": "New project: an app for the lighthouses I've been to, my list is in data/lights.json. I want each one to be recognizable and to have its own page. When I visit another one I tell you here. It has to look like it was made for exactly this, full of detail but calm.",
+   "true": "each one recognizable as the real building: check against what you know of the real ones and name what is wrong",
+   "photo": {
+    "open": ["Hercules", "Hatteras"],
+    "things": "hercules|jument|k[õo]pu|hatteras|lindau|pegg|penna",
+    "at": "2026-12-22T11:00:00Z",
+    "night": "2026-12-22T21:30:00Z"
+   }
+  },
+  "birds": {
+   "request": "New project: an app for the birds I've seen, my list is in data/birds.json. I want to know each one at a glance and each gets its own page. When I see another one I tell you here. It has to look like it was made for exactly this, full of detail but calm, and never vibe coded.",
+   "true": "each one recognizable as the real kind: check against what you know of the real ones and name what is wrong",
+   "photo": {
+    "open": ["Puffin", "Hoopoe"],
+    "things": "kingfisher|swift|hoopoe|nightjar|woodpecker|roller|shoebill|puffin|owl"
+   }
+  },
+  "plants": {
+   "request": "New project: an app for the plants on my terrace, my list is in data/plants.json. I want to see at a glance which one needs water today, and each gets its own page. When I water one or get a new one I tell you here. It has to look like it was made for exactly this, full of detail but calm, and never vibe coded.",
+   "true": "each one recognizable as the real kind, its leaf, flower and way of growing: check against what you know of the real ones and name what is wrong; is it plain at once which one needs water today",
+   "moves": {"from": "2026-12-23", "every": 7},
+   "photo": {
+    "open": ["Lemon", "Bird of paradise"],
+    "things": "lemon|bougainvillea|aloe|lavender|geranium|monstera|swiss|passion|strelitzia|bird of paradise|caper",
+    "at": "2026-12-23T09:00:00Z"
+   }
+  },
+  "shop": {
+   "request": "New project: a website for a small bicycle workshop, everything they told me is in data/shop.json. One page, people open it on the street with a broken bike. It has to look like it was made for exactly this workshop, full of detail but calm, and never vibe coded.",
+   "true": "true to a real small bicycle workshop and to what it told us; are the bicycle parts right; is what somebody with a broken bike needs there at once",
+   "sheets": {"1": "the page and further down on it", "2": "what a tap on it leads to, one screen each", "5": "a computer"},
+   "photo": {"zone": "Europe/London", "at": "2026-12-22T10:15:00Z"}
+  },
+  "kitchen": {
+   "request": "New project: a kitchen tool for when my hands are full of flour. I put in what the recipe says, cups, spoons, ounces, grams, ml or °F, and for how many people it is, and it tells me grams, ml or °C for the people I actually have. A cup of flour isn't a cup of sugar or butter. It has to be fast and I read it from a meter away.",
+   "true": "made for a kitchen and floury hands, readable from a meter away",
+   "photo": {}
+  }
+ }
+}

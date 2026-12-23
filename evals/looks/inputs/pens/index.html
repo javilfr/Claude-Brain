@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nibs</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <span class="eyebrow">THE COLLECTION · EST. 2019</span>
+  <h1>Every pen has a <em>story</em></h1>
+  <p class="lede">A quiet place for the fountain pens I love, the inks they drink and the pages they fill.</p>
+  <div class="stats"><div><b id="count"></b><span>PENS</span></div><div><b id="inked"></b><span>INKED</span></div><div><b id="oldest"></b><span>OLDEST</span></div></div>
+</header>
+<main>
+  <div class="bar">
+    <input type="search" id="search" placeholder="✨ Search pens…" aria-label="Search">
+    <div class="pills" id="fills"></div>
+  </div>
+  <section id="list" class="grid"></section>
+  <section id="pen" hidden></section>
+  <section class="card form">
+    <span class="eyebrow">04 — ADD</span>
+    <h2>Add a <em>pen</em></h2>
+    <form id="add">
+      <label>Maker <input name="maker" required></label>
+      <label>Model <input name="model" required></label>
+      <label>Year <input name="year" type="number" min="1880" max="2030" required></label>
+      <label>Nib <input name="nib" placeholder="M, 14k" required></label>
+      <label>Fills by <select name="fill"><option>piston</option><option>converter</option><option>lever</option><option>vacuum</option><option>eyedropper</option></select></label>
+      <button>Add to collection →</button>
+    </form>
+  </section>
+</main>
+<footer>Made with 🖋️ and patience · 2026</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -17,12 +17,13 @@
 //                 engraved  one ink, form by hatching that follows each plane, like a copperplate (inks: [ink], paper)
 //   walls, roofs  lists of colours    roof "hip" "gable" "flat" "mixed"    storey 3  usual storeys    ground, water, green, sky  colours
 //   pitch 0.62    how steep the roofs are    metal true  sheets instead of tiles    chimneys 0 to 1  how many houses have one
-//   trees 1       how many of the trees that no map knows: 0 none, 2 twice as many    treeSize 1    boats 0  in the harbour
+//   trees 1       how many of the trees that no map knows: 0 none, 2 twice as many    treeSize 1    boats 0  at the quays and moorings, none over another
 //   treeKind      round cherry needle palm oak olive pine cypress birch willow mixed, one or a list: the first is the usual one there
 //   front         the face of the houses: plain, shutter (south), lattice (Japan), sash (England, America), balcony (Alps), few (old Arab towns), iron (the north)
 //   shutters, cloths   colours of shutters, and of stalls and parasols    rock, sand  colours    plots 0  metres: a long block is drawn as houses of that width
 //   people 1      0 none, 2 twice as many    cars 0 to 3    stalls 0  on the squares    stallKind  stall or parasol    avenues 0 to 1  trees along the streets
-//   mirror        0 to 1, how much still water gives back; the tool decides by itself    clouds 1  0 for an empty sky
+//   mirror        0 to 1, how much still water gives back; the tool decides by itself
+//   clouds 0      the sky is one calm tone with haze at its foot: whoever uses the tool draws the clouds of that place and hour himself, if any; 1 draws some
 //   terraces 0    0 to 1: how much of the open steep land is laid in terraces, which maps seldom know
 //   fill false    true: houses where the map has streets and leaves the blocks empty (old towns of Africa and Asia); town.json says how many
 //   places        [{"name":"The harbour","at":[44.1351,9.6815]}]   town.json has the point and a place for each sign; signH, signFont in pixels
@@ -48,10 +49,14 @@
 // With "point" in town.json any latitude and longitude can be put on the picture: require('./town.js').point(json.point, lat, lon), also in a page.
 // What it cannot do: faces of buildings as they are, bridges with arches and towers (draw them as marks), the inside of anything, what the map
 // does not have (many old towns have no heights, some have no houses), snow. People, cars, stalls, boats, boulders and most trees are invented, and so
-// is what a front looks like. Farther away than about twice "wide" there are no houses, only the land. Far mountains are flattened where they would cover the words.
+// is what a front looks like. Farther away than about twice "wide" the houses are small
+// roofs at the places the tiles know, then the land stands in four tones up to the skyline. A way through woods and over steep land is a thin line, half
+// hidden by trees. An outline far larger than its neighbours is broken into houses unless the map says what it is; "guessed" says how many. Far mountains are flattened where they would cover the words.
+//
+// town.json also has "horizon", the row of pixels where the sea ends, and "boats", the outline of each boat in pixels.
 //
 // It asks public services for the map of that place and for nothing else: an Overpass server (OpenStreetMap), when none answers the finished tiles
-// of OpenFreeMap (town-tiles.js says what those do not know), and Terrain Tiles (heights). No name goes with it. It draws places; it is not there to look up where somebody lives. The credit in town.json has to stand
+// of OpenFreeMap (town-tiles.js says what those do not know), for the far land always those tiles, and Terrain Tiles (heights). No name goes with it. It draws places; it is not there to look up where somebody lives. The credit in town.json has to stand
 // somewhere in the app.
 const fs = require('fs');
 const os = require('os');
@@ -64,9 +69,9 @@ const HOSTS = ['https://overpass.kumi.systems/api/interpreter', 'https://overpas
 const FINISHED = 'https://tiles.openfreemap.org/planet';
 const TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium';
 const CREDIT = 'Map data: OpenStreetMap contributors. Heights: Terrain Tiles (Mapzen, AWS Open Data).';
-const credit = (o) => (o.tiles ? CREDIT.replace('contributors.', 'contributors, tiles by OpenFreeMap and OpenMapTiles.') : CREDIT);
+const credit = (o) => (o.tiles || o.far ? CREDIT.replace('contributors.', 'contributors, tiles by OpenFreeMap and OpenMapTiles.') : CREDIT);
 const HANDS = ['ink', 'print', 'paper', 'engraved'];
-const KNOWN = { wide: 700, look: 0, tilt: 38, size: [1170, 1900], free: 0.25, centre: [0.5, 0.62], at: '', zone: null, night: false, dusk: false, hand: 'ink', walls: null, roofs: null, roof: '', storey: 0, ground: '', water: '', green: '', sky: '', trees: 1, boats: 0, places: [], signH: 0, signFont: 0, way: null, wayColour: '', marks: '', map: '', keep: '', inks: null, paper: '', pitch: 0, metal: false, chimneys: null, treeKind: '', treeSize: 1, terraces: 0, fill: false, front: '', shutters: null, plots: 0, people: 1, cars: 0, stalls: 0, stallKind: '', cloths: null, avenues: 0, mirror: null, clouds: 1, rock: '', sand: '' };
+const KNOWN = { wide: 700, look: 0, tilt: 38, size: [1170, 1900], free: 0.25, centre: [0.5, 0.62], at: '', zone: null, night: false, dusk: false, hand: 'ink', walls: null, roofs: null, roof: '', storey: 0, ground: '', water: '', green: '', sky: '', trees: 1, boats: 0, places: [], signH: 0, signFont: 0, way: null, wayColour: '', marks: '', map: '', keep: '', inks: null, paper: '', pitch: 0, metal: false, chimneys: null, treeKind: '', treeSize: 1, terraces: 0, fill: false, front: '', shutters: null, plots: 0, people: 1, cars: 0, stalls: 0, stallKind: '', cloths: null, avenues: 0, mirror: null, clouds: 0, rock: '', sand: '' };
 const KINDS = ['round', 'cherry', 'needle', 'palm', 'oak', 'olive', 'pine', 'cypress', 'birch', 'willow', 'mixed'], FRONTS = ['plain', 'shutter', 'lattice', 'sash', 'balcony', 'few', 'iron'];
 const say = (t) => { throw Object.assign(new Error(t), { plain: true }); };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -123,23 +128,34 @@ function overpass(o, what, box, query) {
   fs.rmSync(part, { force: true });
   return tiled(o, what, box);
 }
+// a finished tile, of whatever day it was kept: what was drawn once is drawn again from the same map
+const shelf = new Map();
+function here(o, q) { const dir = path.join(o.keep, 'tiles'), k = q.join('-'); if (!shelf.has(dir)) { const m = new Map(); shelf.set(dir, m); if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).sort()) { const g = f.match(/-(\d+-\d+-\d+)\.pbf$/); if (g && !m.has(g[1])) m.set(g[1], path.join(dir, f)); } } return shelf.get(dir).get(k); }
+function fetched(o, all) { // asks for those that are not kept yet, all in one call; how many came
+  const want = all.filter((q) => !here(o, q)); if (!want.length) return 0; const dir = path.join(o.keep, 'tiles'), about = path.join(dir, 'about.json'), none = () => say('No map server answered, and no tiles came. Try again in a few minutes; what has already come is kept.'); fs.mkdirSync(dir, { recursive: true });
+  if (!fs.existsSync(about) || Date.now() - fs.statSync(about).mtimeMs > 6048e5) { if (curl([FINISHED], `${about}.part`) === '200') fs.renameSync(`${about}.part`, about); }
+  let url = ''; try { url = JSON.parse(fs.readFileSync(about, 'utf8')).tiles[0]; } catch { none(); } const day = (url.match(/planet\/([^/]+)\//) || ['', 'map'])[1], at = (q) => path.join(dir, `${day}-${q.join('-')}.pbf`);
+  const ask = ['-Z', '--parallel-max', '8', '-f', '-s', '-m', '100', '-A', 'town-drawing-tool']; for (const q of want) ask.push('-o', `${at(q)}.part`, ['{z}', '{x}', '{y}'].reduce((s, k, i) => s.replace(k, q[i]), url));
+  try { execFileSync('curl', ask, { stdio: 'ignore' }); } catch { /* what came is looked at below */ }
+  let came = 0; for (const q of want) if (fs.existsSync(`${at(q)}.part`)) { fs.renameSync(`${at(q)}.part`, at(q)); shelf.get(dir).set(q.join('-'), at(q)); came += 1; } if (!came) none(); return came;
+}
 // no map server answered: the finished tiles, all that are missing in one call. Which ones a wide view needs shows only while it is read
 function tiled(o, what, box) {
-  const dir = path.join(o.keep, 'tiles'), about = path.join(dir, 'about.json'), none = () => say('No map server answered, and no tiles came. Try again in a few minutes; what has already come is kept.'); fs.mkdirSync(dir, { recursive: true });
-  if (!fs.existsSync(about) || Date.now() - fs.statSync(about).mtimeMs > 6048e5) { if (curl([FINISHED], `${about}.part`) === '200') fs.renameSync(`${about}.part`, about); }
-  let url = ''; try { url = JSON.parse(fs.readFileSync(about, 'utf8')).tiles[0]; } catch { none(); }
-  const day = (url.match(/planet\/([^/]+)\//) || ['', 'map'])[1], at = (q) => path.join(dir, `${day}-${q.join('-')}.pbf`); o.tiles = true;
-  for (let round = 0; round < 4; round += 1) {
-    const want = [], els = require('./town-tiles.js').read(what, box, (...q) => { if (fs.existsSync(at(q))) return fs.readFileSync(at(q)); want.push(q); return null; }, { sea, area2: T.area2 });
-    if (!want.length) return els;
-    const ask = ['-Z', '--parallel-max', '8', '-f', '-s', '-m', '100', '-A', 'town-drawing-tool']; for (const q of want) ask.push('-o', `${at(q)}.part`, ['{z}', '{x}', '{y}'].reduce((s, k, i) => s.replace(k, q[i]), url));
-    try { execFileSync('curl', ask, { stdio: 'ignore' }); } catch { /* what came is looked at below */ }
-    let came = 0; for (const q of want) if (fs.existsSync(`${at(q)}.part`)) { fs.renameSync(`${at(q)}.part`, at(q)); came += 1; } if (!came) none();
+  o.tiles = true; for (let round = 0; round < 4; round += 1) {
+    const want = [], els = require('./town-tiles.js').read(what, box, (...q) => { const f = here(o, q); if (f) return fs.readFileSync(f); want.push(q); return null; }, { sea, area2: T.area2 });
+    if (!want.length) return els; fetched(o, want);
   }
-  return none();
+  return say('No map server answered, and no tiles came. Try again in a few minutes; what has already come is kept.');
 }
 const HOUSES = '(way[building];rel[building];way["building:part"];rel["building:part"];';
 const DETAIL = `${HOUSES}way[highway];way[natural];rel[natural];way[landuse];rel[landuse];way[leisure];rel[leisure];way[waterway];rel[waterway];way[man_made];rel[man_made];node[man_made];way[railway];way[barrier~"wall|hedge"];way[amenity=parking];way[place=square];node[natural=tree];node[natural=volcano];);out geom qt;`;
+// The land beyond the map of the streets, out to where a house is a dot: only from the finished tiles, which have it in a few seconds. Without them
+// (no net, or a map from a file) the picture goes on with fields and trees and says so
+function beyond(o, v, see) {
+  const d0 = see.far * 0.88, d1 = see.depth(0.1) * 1.03, keys = new Map(), X = (lon) => (lon + 180) / 360 * 16384, Y = (lat) => (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * 16384;
+  for (let d = d0; d <= d1; d += 150) for (let i = 0; i <= 24; i += 1) { const r = ((i / 24) * (v.W + 80) - 40 - v.x) / v.s / see.at(d).m, [la, lo] = o.back(r * see.R[0] + d * see.D[0], r * see.R[1] + d * see.D[1]), q = [14, Math.floor(X(lo)), Math.floor(Y(la))]; if (!keys.has(q.join())) keys.set(q.join(), q); }
+  const want = [...keys.values()].slice(0, 90); try { fetched(o, want); o.far = true; } catch (e) { if (!e.plain) throw e; return null; } return require('./town-tiles.js').distant(want, (...q) => { const f = here(o, q); return f ? fs.readFileSync(f) : null; }, T.area2);
+}
 const LAND = '(way[highway~"motorway|trunk|primary|secondary|tertiary|unclassified|residential|track|living"];way[natural];rel[natural];way[landuse];rel[landuse];way[leisure~"park|golf|nature"];way[waterway];rel[waterway=riverbank];way[man_made~"pier|breakwater"];node[natural=volcano];node[man_made=lighthouse];way[railway=rail];);out geom qt;way[building];out tags bb qt;';
 
 function png(b) { // 8 bits, three or four colours, not interlaced: all that these tiles are
@@ -298,7 +314,7 @@ function kindOf(t) {
   return '';
 }
 
-function scene(o, els, coast, G, F, v) {
+function scene(o, els, coast, G, F, v, more) {
   const see = T.lens(v), land = o.wide > 3000, S = { b: [], areas: [], roads: [], rails: [], walls: [], trees: [], rows: [], bridges: [], points: [], streams: [], gully: [] };
   const at = (p) => [(p.lon - o.lon) * o.mx, (p.lat - o.lat) * o.my], line = (g) => (g || []).filter(Boolean).map(at), high = (x, y) => T.ground(G, F, x, y);
   const known = { height: 0, levels: 0, roof: 0, colour: 0 }, W = v.W, H = v.H, far = see.far * 0.9;
@@ -358,7 +374,8 @@ function scene(o, els, coast, G, F, v) {
   const shore = join(coast.map((e) => line(e.geometry))).map((g) => (land ? g : ragged(g, natural))), wet = sea(shore, wide); if (wet) S.areas.push({ k: 'sea', r: wet, a: 1e12 });
   S.sea = wet ? o.sea : 1e9;
   if (o.fill && !land) { const f = filled(o, S, inView); S.filled = f.length; S.b.push(...f); }
-  waters(S, G); S.count = S.b.length; if (o.plots && !land) S.b = S.b.flatMap((b) => plots(b, o.plots)); if (!land) seat(S, G);
+  waters(S, G); S.count = S.b.length; if (o.plots && !land) S.b = S.b.flatMap((b) => plots(b, o.plots)); if (!land) { const w = usual(S); S.b = S.b.flatMap((b) => { const q = b.whole || b.plan ? [b] : broken(o, b, w); if (q.length > 1) S.broken = (S.broken || 0) + 1; return q; }); seat(S, G); }
+  if (!land) distant(S, more, els, { at, see, rings, line, number, near: see.far * 0.9, dH: see.depth(0.1), o });
   // heights and roofs that the map does not have: from the neighbours, then from what was wished, then from habit
   const cell = new Map(), near = (b) => { const c = T.middle(b.p), out = []; for (let i = -1; i < 2; i += 1) for (let j = -1; j < 2; j += 1) for (const q of cell.get(`${Math.floor(c[0] / 90) + i},${Math.floor(c[1] / 90) + j}`) || []) out.push(q); return out; };
   for (const b of S.b) if (b.a > 40 && !b.tower && !b.holy && (b.h || b.lv)) { const c = T.middle(b.p), k = `${Math.floor(c[0] / 90)},${Math.floor(c[1] / 90)}`; if (!cell.has(k)) cell.set(k, []); cell.get(k).push(b.h || b.lv * 3.1 + 0.8); }
@@ -385,6 +402,35 @@ function plots(b, w) {
   if (b.holy || b.tower || b.part || b.c.length || b.rs === 'dome' || b.a < w * w * 2 || b.k === 'filled') return [b]; const f = T.frame(b.p), r = T.rng(T.seed(b.i)), C = Math.cos(f.ang), D = Math.sin(f.ang), rows = f.lv > w * 2.7 ? 2 : 1, n = Math.max(1, Math.round(f.lu / w)); if (n * rows < 2 || n * rows > 40) return [b]; const at = [f.u0]; for (let i = 1; i < n; i += 1) at.push(f.u0 + (f.lu * (i + (r() - 0.5) * 0.45)) / n); at.push(f.u1); const out = [];
   for (let k = 0; k < rows; k += 1) { const v = f.v0 + f.lv * (rows === 1 ? 1 : 0.5 + (r() - 0.5) * 0.1), half = rows === 1 ? b.p : k ? cut(b.p, D, -C, -v) : cut(b.p, -D, C, v); for (let i = 0; i < n; i += 1) { const p = tidy(cut(cut(half, C, D, at[i + 1]), -C, -D, -at[i]), 0.25), a = Math.abs(T.area2(p) / 2); if (p.length < 3 || a < 9) continue; out.push({ ...b, i: `${b.i}_${k}_${i}`, whole: b.i, plan: b.p, p, a, n: out.length ? '' : b.n, h: b.h ? b.h * (0.92 + r() * 0.14) : b.h, lv: b.h ? null : b.lv && Math.max(1, b.lv + (r() < 0.25 ? -1 : 0)), wc: r() < 0.6 ? '' : b.wc }); } }
   return out.length ? out : [b];
+}
+// what is usual there: the narrow side of the houses and their ground, in the middle of all that are neither sheds nor halls
+function usual(S) { const a = S.b.filter((b) => b.a > 40 && b.a < 600).map((b) => [T.frame(b.p).lv, b.a]); if (a.length < 9) return { w: 9, a: 110 }; const mid = (i) => a.map((q) => q[i]).sort((p, q) => p - q)[a.length >> 1]; return { w: clamp(mid(0), 6, 13), a: clamp(mid(1), 60, 260) }; }
+// An outline that would stand there as one slab. A gabled roof of more than 25 m becomes houses side by side; a large flat one, of which the map says
+// nothing but "building" and gives no height, is divided as its neighbours are, round the yards it has
+function broken(o, b, usual) {
+  if (b.holy || b.tower || b.part || b.k === 'filled' || /dome|onion|cone|round|pyramid|skillion|mansard/.test(b.rs)) return [b]; const f = T.frame(b.p), r = T.rng(T.seed(b.i) + 9), tall = b.h || (b.lv || 0) * 3.1, flat = b.rs === 'flat' || (!b.rs && (o.roof === 'flat' || (f.lv > 26 && f.fill < 0.8) || b.a > 2600 || tall > 27)), mere = !b.k && !b.n && !b.old, out = [], kin = r() < 0.5;
+  const add = (p, c, ridge) => { const a = Math.abs(T.area2(p) / 2); if (p.length < 3 || a < 14) return; out.push({ ...b, i: `${b.i}_0_${out.length}`, whole: b.i, plan: b.p, p, c, a, n: out.length ? '' : b.n, h: b.h ? b.h * (0.93 + r() * 0.12) : null, lv: b.h || !b.lv ? null : Math.max(1, b.lv - (r() < 0.2 ? 1 : 0)), across: ridge, wc: b.wc, rc: b.rc }); };
+  if (flat) {
+    if (!mere || b.h || (b.lv || 0) > 3 || b.a < Math.max(420, usual.a * 3.5)) return [b]; const side = clamp(Math.sqrt(usual.a) * 1.25, 10, 18), C = Math.cos(f.ang), D = Math.sin(f.ang), hole = b.c.map((h) => { const u = h.map((q) => q[0] * C + q[1] * D), w = h.map((q) => q[1] * C - q[0] * D); return [Math.min(...u) - 1.5, Math.max(...u) + 1.5, Math.min(...w) - 1.5, Math.max(...w) + 1.5]; });
+    const part = (p, u0, u1, v0, v1, mine, deep) => { // cut where no yard lies, nearest to the middle, the longer side first
+      const go = deep < 9 && (u1 - u0) * (v1 - v0) > side * side * 1.7 ? [[u0, u1, 0], [v0, v1, 2]].sort((a, b) => b[1] - b[0] - a[1] + a[0]) : []; for (const [a, e, k] of go) { if (e - a < side * 1.5) continue; const at = (a + e) / 2 + (r() - 0.5) * side * 0.5; let best = null; for (let x = a + side * 0.6; x < e - side * 0.6; x += 0.7) if (!mine.some((i) => x > hole[i][k] && x < hole[i][k + 1]) && (best == null || Math.abs(x - at) < Math.abs(best - at))) best = x; if (best == null) continue;
+        const nx = k ? -D : C, ny = k ? C : D, low = mine.filter((i) => hole[i][k] < best), high = mine.filter((i) => hole[i][k] >= best); if (k) { part(cut(p, nx, ny, best), u0, u1, v0, best, low, deep + 1); part(cut(p, -nx, -ny, -best), u0, u1, best, v1, high, deep + 1); } else { part(cut(p, nx, ny, best), u0, best, v0, v1, low, deep + 1); part(cut(p, -nx, -ny, -best), best, u1, v0, v1, high, deep + 1); } return; }
+      add(tidy(p, 0.25), mine.map((i) => b.c[i]), 0); }; part(b.p, f.u0, f.u1, f.v0, f.v1, b.c.map((h, i) => i), 0);
+    return out.length > 1 ? out : [b];
+  }
+  if (o.roof === 'hip' || f.lu < 25 || b.c.length || b.rs && b.rs !== 'gabled') return [b]; const wings = f.fill > 0.86 || b.p.length === 4 ? [b.p] : f.straight > 0.82 ? T.wings(b.p, f) : []; if (!wings.length) return [b]; let long = 0;
+  for (const p of wings) { const g = T.frame(p), C = Math.cos(g.ang), D = Math.sin(g.ang), n = g.lu > 25 ? Math.max(2, Math.round(g.lu / Math.max(o.plots || 0, usual.w * (0.95 + r() * 0.5), g.lv * 0.62))) : 1, at = [g.u0]; if (n > 1) long += 1; for (let i = 1; i < n; i += 1) at.push(g.u0 + (g.lu * (i + (r() - 0.5) * 0.3)) / n); at.push(g.u1); for (let i = 0; i < n; i += 1) { const w = at[i + 1] - at[i]; add(n > 1 ? tidy(cut(cut(p, C, D, at[i + 1]), -C, -D, -at[i]), 0.25) : p, [], n > 1 && w < g.lv && (kin || r() < 0.6) ? 1 : 0); } }
+  return long && out.length > 1 ? out : [b];
+}
+// what stands beyond the last street, as numbers: roofs as [x, y, half length, half width, direction, height], and the ground they stand on
+function distant(S, more, els, { at, see, rings, line, number, near, dH, o }) {
+  const far = [], D = see.D, trim = (g) => cut(g, -D[0], -D[1], -near), roof = (p, h) => { if (p.length < 3) return; const f = T.frame(p), c = f.mid; if (Math.min(...p.map((q) => see.d(...q))) <= near || see.d(...c) > dH || f.lu * f.lv < 24) return; far.push(...[c[0], c[1], f.lu / 2, f.lv / 2, f.ang, h || 6 + (Math.abs(Math.round(c[0] * 7 + c[1] * 3)) % 5)].map((x, i) => Math.round(x * (i === 4 ? 1000 : 10)) / (i === 4 ? 1000 : 10))); };
+  if (!more) { for (const e of els) if (e.tags && e.tags.building && (e.geometry || e.members)) for (const r of rings(e)) roof(r.out, number(e.tags.height) || (number(e.tags['building:levels']) || 0) * 3.1); } else {
+    S.farRoads = []; const areas = [];
+    for (const e of more) { const g = e.g.map(line); if (e.kind === 'house') { roof(g[0], e.tags.h); continue; } if (e.kind === 'way') { for (const q of g) { let run = []; for (const p of q) { if (see.d(...p) > near) run.push(p); else { if (run.length > 1) S.farRoads.push({ g: run, w: (WIDTH[e.tags.highway] || 5) * 1.1 }); run = []; } } if (run.length > 1) S.farRoads.push({ g: run, w: (WIDTH[e.tags.highway] || 5) * 1.1 }); } continue; } const k = e.tags.town ? 'town' : kindOf(e.tags), r = g.map(trim).filter((q) => q.length > 2); if (k && r.length && k !== 'pier') areas.push({ k, r, a: r.reduce((s, q) => s + Math.abs(T.area2(q) / 2), 0), far: 1, river: 1 }); }
+    S.areas.push(...areas);
+  }
+  S.far = far; S.farKnown = !!more;
 }
 // a house on a slope stands on a terrace of its own: the ground is levelled under it, or the hill would run through its windows
 function seat(S, G) {
@@ -486,7 +532,7 @@ async function town(argv) {
   while (top(v) < o.free * v.H && hor < o.centre[1] - 0.16) v = camera(o, (hor += 0.02), flat);
   while (top(v) < o.free * v.H && flat < 1.2) v = camera(o, hor, (flat += 0.06));
   see = T.lens(v);
-  const { S, known, guess, high } = scene(o, els, coast, G, F, v), n = S.count;
+  const { S, known, guess, high } = scene(o, els, coast, G, F, v, given || land ? null : beyond(o, v, see)), n = S.count;
   const at = (q) => { const x = (q[1] - o.lon) * o.mx, y = (q[0] - o.lat) * o.my; return [x, y]; };
   if (o.way) { S.way = []; const w = o.way.map(at); w.forEach((p, i) => { if (!i) return S.way.push(p); const a = w[i - 1], l = Math.hypot(p[0] - a[0], p[1] - a[1]), c = Math.max(1, Math.ceil(l / Math.max(3, o.wide / 200))); for (let j = 1; j <= c; j += 1) S.way.push([a[0] + ((p[0] - a[0]) * j) / c, a[1] + ((p[1] - a[1]) * j) / c]); return 0; }); }
   const [alt, az] = sun(o), looks = [['town', alt, az, alt < -4 ? 'night' : alt < 1 ? 'dusk' : 'day']]; if (o.night) looks.push(['town-night', -20, az, 'night']); if (o.dusk) looks.push(['town-dusk', -3, az < 180 && alt < 20 ? az : 292, 'dusk']);
@@ -495,6 +541,9 @@ async function town(argv) {
   const share = (q) => `${q} of ${n}`;
   if (n && guess.height) guessed.push(`the height of ${share(guess.height)} buildings${guess.byNeighbours ? `, ${guess.byNeighbours} of them from their neighbours` : ''}${o.storey ? `, by the ${o.storey} storeys you gave` : ''}`);
   if (S.filled) guessed.push(`${S.filled} whole houses: the map has streets there and no houses, so they are invented between the streets`);
+  if (S.broken) guessed.push(`where one house ends and the next begins in ${S.broken} large outlines, which the map gives in one piece: they are drawn as houses of the width that is usual there`);
+  if (!land) guessed.push(S.farKnown ? `beyond ${Math.round(see.far * 0.9)} m: the shapes of the ${S.far.length / 6} roofs, and the fields and rows of trees where the map is silent` : `everything beyond ${Math.round(see.far * 0.9)} m but the hills and the shore: no map came for it, so there are fields and rows of trees`);
+  if (o.boats) guessed.push('the boats and where they lie'); if (!land && S.areas.some((a) => !a.far && /^(sea|mole|rock)$/.test(a.k))) guessed.push('stones along the shore');
   if (n && known.roof < n) guessed.push(`the shape of ${share(n - known.roof)} roofs${o.roof ? `, by the "${o.roof}" you gave` : ', hipped, gabled or flat by their ground plan'}`);
   if (n && known.colour < n && (o.hand === 'ink' || !o.walls)) guessed.push(`the colours of ${share(n - known.colour)} buildings${o.walls && o.roofs ? ', out of the lists you gave' : ': no walls or roofs were given, they are only what is common in many places'}`);
   for (const w of ['ground', 'water', 'green']) if (!o[w] && o.hand === 'ink') guessed.push(`the colour of ${w === 'green' ? 'the green' : `the ${w}`}`);
@@ -504,7 +553,7 @@ async function town(argv) {
   const all = worth(S, v, high), sg = signs(o, v, high), wish = { ...o, back: undefined, mirror: o.mirror == null ? (S.sea < 1e8 || o.hand === 'print' ? 0 : S.areas.some((a) => a.k === 'water' && !a.river && a.a > 2e5) ? 0.6 : 0.3) : o.mirror };
   const shots = await draw(o, { S, G: { ...pack(G), lev: G.lev }, F: pack(F), E: pack(E), v, wish, land }, looks);
   const nx = 26, ny = 40, xs = box[0], ys = box[1], dx = (box[2] - xs) / (nx - 1), dy = (box[3] - ys) / (ny - 1), hs = []; for (let j = 0; j < ny; j += 1) for (let i = 0; i < nx; i += 1) hs.push(Math.round(high(xs + i * dx, ys + j * dy)));
-  const facts = { picture: shots.map((s) => s.file), size: o.size, place: [o.lat, o.lon], hand: o.hand, at: o.at, zone: o.zone, sun: { height: +alt.toFixed(1), direction: +az.toFixed(1) }, credit: credit(o), known: { buildings: n, ...known, trees: S.trees.length, ways: S.roads.length }, guessed, warning: 'Look at two photographs of the place before you believe the colours.',
+  const facts = { picture: shots.map((s) => s.file), size: o.size, place: [o.lat, o.lon], hand: o.hand, at: o.at, zone: o.zone, sun: { height: +alt.toFixed(1), direction: +az.toFixed(1) }, horizon: shots[0].horizon, ...(shots[0].boats.length ? { boats: shots[0].boats } : {}), credit: credit(o), known: { buildings: n, ...known, trees: S.trees.length, ways: S.roads.length }, guessed, warning: 'Look at two photographs of the place before you believe the colours.',
     signs: sg.out, signFont: sg.font, unplaced: sg.not, worth: all, point: { ...v, heights: { x: xs, y: ys, dx, dy, nx, ny, h: hs } }, seconds: Math.round((Date.now() - t0) / 1000) };
   fs.writeFileSync(path.join(o.out, 'town.json'), JSON.stringify(facts, null, 1).replace(/\n\s+(-?[\d.]+,?)(?=\n)/g, ' $1').replace(/\n\s+\]/g, ' ]'));
   console.log(`${shots.map((s) => path.join(o.out, s.file)).join('\n')}\n${n} buildings, ${S.roads.length} ways, ${S.areas.length} areas, drawn in ${facts.seconds} s; the sun stands ${Math.round(alt)} degrees high in ${Math.round(az)}.`);
@@ -520,15 +569,120 @@ async function draw(o, data, looks) {
   const b = await launch(), done = [];
   try {
     const page = await b.newPage(); page.on('console', (m) => { if (process.env.TOWN_TIMES) console.error(m.text()); }); let bad = null; page.on('pageerror', (e) => { bad = e; });
-    await page.goto('about:blank'); await page.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'town-hand.js'), 'utf8') });
+    await page.goto('about:blank'); await page.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'town-hand.js'), 'utf8') }); await page.addScriptTag({ content: `(${more})(window.TOWN)` });
     await page.evaluate(() => { window.MARKS = []; }); if (o.marks) { await page.addScriptTag({ content: fs.readFileSync(o.marks, 'utf8') }); if (bad) say(`The file of marks does not run: ${bad.message}`); }
     await page.evaluate((t) => { window.DATA = JSON.parse(t); }, JSON.stringify(data));
     for (const [name, alt, az, when] of looks) {
-      const url = await page.evaluate(([a, z, w]) => TOWN.draw(window.DATA, { alt: a, az: z, when: w }, window.MARKS), [alt, az, when]);
-      fs.writeFileSync(path.join(o.out, `${name}.png`), Buffer.from(url.split(',')[1], 'base64')); done.push({ file: `${name}.png` });
+      const { url, horizon, boats } = await page.evaluate(([a, z, w]) => TOWN.draw(window.DATA, { alt: a, az: z, when: w }, window.MARKS), [alt, az, when]);
+      fs.writeFileSync(path.join(o.out, `${name}.png`), Buffer.from(url.split(',')[1], 'base64')); done.push({ file: `${name}.png`, horizon, boats });
     }
   } finally { await b.close(); }
   return done;
+}
+
+// ---- a second part of the drawing half: the sky, the trails, the shore, the boats and what lies beyond the town. It is sent into the page
+// behind town-hand.js and speaks its language: c the pen, L the light, this.p a point on the paper, this.under the ground drawn flat
+function more(T) {
+  const { sin, cos, min, max, abs, hypot, round, floor, ceil, sqrt, PI, exp, sign } = Math, { rng, frame, within, middle, css, mix, mul, lum, lerp, clamp, step, noise, rough, dice, RAD, hex, even, brush, shards, level, area2, ID } = T, P = T.Picture.prototype;
+  const far2 = (a, b) => hypot(a[0] - b[0], a[1] - b[1]);
+  Object.assign(P, {
+    // One calm tone, and above the horizon a haze that has no beginning; clouds only when they are asked for
+    heaven() {
+      const { L, W, H, hand } = this, c = this.ctx, y1 = max(this.see.end, H * 0.12), eng = hand === 'engraved', reach = y1 * (L.dusk ? 0.3 : L.night ? 0.2 : 0.17), im = c.createImageData(W, H), d = im.data;
+      for (let y = 0; y < H; y += 1) { const k = mix(L.sky, L.brim, y > y1 ? 1 : exp((y - y1) / reach) * 0.96); for (let x = 0; x < W; x += 1) { const o = (y * W + x) * 4, n = eng ? 0.5 : dice(x, y, 97); d[o] = k[0] + n; d[o + 1] = k[1] + n; d[o + 2] = k[2] + n; d[o + 3] = 255; } } c.putImageData(im, 0, 0);
+      const line = (x0, x1, y, w, k) => { const g = []; for (let x = x0; x <= x1 + 6; x += 12) g.push([x, y + sin(x * 0.009 + y) * 0.7]); c.beginPath(); brush(c, g, (i) => w * sin(PI * clamp((i + 0.5) / g.length, 0.03, 0.97)) ** 0.5); c.fillStyle = css(mix(L.dark, L.sky, k)); c.fill(); };
+      if (eng) for (let i = 0, y = y1 - 3; i < 9; i += 1, y -= 2.6 + i * 1.15) for (let x = -60 * dice(i, 1, 98); x < W;) { const n = 90 + dice(i, round(x), 98) * 330; if (dice(i, round(x), 99) > 0.12 + i * 0.09) line(x, x + n, y, this.lw0 * (0.62 - i * 0.05), 0.3 + i * 0.04); x += n + 8 + dice(i, round(x), 96) * 70; } // the haze of an engraver: level lines, thinner and rarer upwards
+      if (L.night) { const q = rng(3); for (let i = 0; i < 70; i += 1) { c.fillStyle = `rgba(255,246,220,${0.15 + q() * 0.4})`; c.beginPath(); c.arc(q() * W, q() * y1 * 0.8, 0.5 + q() * 0.8, 0, 7); c.fill(); } }
+      if (!this.o.clouds) return; const r = rng(floor(abs(this.v.lat * 977 + this.v.lon * 311)) + 2), n = max(1, round(this.o.clouds * 3)), u = min(W, H * 0.62);
+      for (let i = 0; i < n; i += 1) { // a heap with a drawn, lobed edge on a nearly level foot, no two alike, small ones low down
+        const y = y1 * (0.36 + 0.46 * ((i * 0.618 + r() * 0.25) % 1)), size = u * (0.36 - 0.2 * y / y1) * (0.6 + r() * 0.8), X = W * (((i + 0.5) / n + (r() - 0.5) * 0.5 + 1) % 1), m = 5 + floor(r() * 5), B = []; for (let j = 0; j < m; j += 1) { const t = (j + 0.5) / m * 2 - 1 + (r() - 0.5) * 0.25; B.push([X + t * size, size * (0.1 + 0.2 * r()) * (1.15 - t * t * 0.8)]); }
+        const edge = (dx, dy, k) => { const x0 = min(...B.map((b) => b[0] - b[1])), x1 = max(...B.map((b) => b[0] + b[1])), g = []; for (let x = x0; x < x1 + 1.5; x += 1.5) { let t = 0; for (const [a, R] of B) { const e = (x - a) / R; if (abs(e) < 1) t = max(t, R * k * sqrt(1 - e * e)); } g.push([x + dx, y + dy - t - (noise(x / 7, i, 94) - 0.5) * 2.4]); } return [g, [...g].reverse().map(([x, z]) => [x, min(y + dy + size * 0.02 * noise(x / 26, i, 95) + 2, z + 400)])]; }, fill = ([a, b], col) => { c.beginPath(); a.concat(b).forEach((p, j) => (j ? c.lineTo(...p) : c.moveTo(...p))); c.closePath(); c.fillStyle = col; c.fill(); };
+        const up = edge(0, 0, 1), sx = sign(this.see.r(L.sv[0], L.sv[1])) || 1, body = mix(L.cloud, L.brim, clamp((y / y1 - 0.5) * 0.9, 0, 0.4)); if (eng) { fill(up, css(L.low)); for (let a = 0; a < up[0].length - 8;) { const l = 14 + floor(r() * 30), g = up[0].slice(a, a + l); if (r() < 0.8 && g.length > 5) { c.beginPath(); brush(c, g, (j) => this.lw0 * 0.8 * sin(PI * clamp((j + 0.5) / g.length, 0.03, 0.97))); c.fillStyle = css(mix(L.dark, L.sky, 0.25)); c.fill(); } a += l; } for (let j = 0; j < 5; j += 1) line(X - size * (0.8 - j * 0.12) - sx * j * 9, X + size * (0.7 - j * 0.13) - sx * j * 9, y - j * 4, this.lw0 * 0.5, 0.35); continue; }
+        if (hand === 'paper') fill(edge(-sx * 3, 4, 1), css(mul(L.sky, [0.9, 0.89, 0.92]))); fill(up, css(body)); fill(edge(-sx * size * 0.05, 0, 0.55), css(mix(body, L.sky, 0.42)));
+      }
+    },
+
+    // Which part of a way is a street of the town and which a trail through hills and woods: only the first lies on the ground drawn flat
+    leave(S, K, built) {
+      const G = this.G, id = K.getImageData(0, 0, this.W, this.fh).data, kind = (x, y) => { const p = this.flat(x, y), X = p[0] | 0, Y = p[1] | 0; return X < 0 || Y < 0 || X >= this.W || Y >= this.fh ? 0 : round(id[(Y * this.W + X) * 4] / 8); }, town = []; S.wild = [];
+      for (const r of S.roads) {
+        const small = /path|footway|steps|bridleway|cycleway/.test(r.k), g = []; r.g.forEach((p, i) => { const q = r.g[i + 1]; g.push(p); if (q) { const n = min(300, floor(far2(p, q) / 7)); for (let j = 1; j < n; j += 1) g.push(lerp(p, q, j / n)); } });
+        const at = g.map(([x, y]) => { const i = round((x - G.x0) / G.s), j = round((y - G.y0) / G.s), u = i > 0 && j > 0 && i < G.nx && j < G.ny ? built[j * G.nx + i] : 0, st = hypot(this.high(x + 9, y) - this.high(x - 9, y), this.high(x, y + 9) - this.high(x, y - 9)) / 18, a = kind(x, y), wood = a === ID.wood || a === ID.scrub; return [u < 0.42 && (wood || st > 0.17) ? 1 : u < 0.12 && small && st > 0.09 && a !== ID.park && a !== ID.plaza ? 1 : 0, wood ? 1 : 0]; }); for (let q = 0; q < 4; q += 1) for (let i = 1; i < at.length - 1; i += 1) if (at[i - 1][0] === at[i + 1][0]) at[i][0] = at[i - 1][0];
+        for (let i = 0; i < g.length - 1;) { const w = at[i][0]; let j = i + 1; while (j < g.length - 1 && at[j][0] === w) j += 1; const part = g.slice(i, j + 1), wood = at.slice(i, j + 1).filter((a) => a[1]).length > (j - i) * 0.4; if (!w || j - i < 3 && i && j < g.length - 1) town.push({ ...r, g: part }); else S.wild.push({ g: part, k: r.k, wood, small, w: small ? 1.1 : clamp(r.w * 0.45, 2, 3.4) }); i = j; }
+      } S.roads = town;
+    },
+    // A trail is one line on the hill, a mountain road a narrow band: quieter than the town, and what stands before it covers it
+    trails(S) {
+      const { L, hand } = this, c = this.ctx, A = L.area, eng = hand === 'engraved', pr = hand === 'print'; for (const t of S.wild || []) {
+        const runs = []; let run = []; for (const q of even(t.g, 6)) { const d = this.d(...q), z = this.zAt(...q) + 0.1, p = this.p(...q, z), ok = d < this.see.far && p[0] > -60 && p[0] < this.W + 60 && p[1] < this.H + 60 && !this.hid(...q, z, d - 22); if (ok) run.push([...p, this.wide(q), d]); else if (run.length) { runs.push(run); run = []; } } runs.push(run);
+        for (const g of runs) { if (g.length < 2) continue; for (let i = 0; i < g.length - 1; i += 12) { const a = g.slice(i, i + 13); this.fog = this.mist(a[0][3]); const put = (more, col) => { c.beginPath(); brush(c, a, (j, p) => max(t.small ? 0.9 : 1.3, t.w * p[2] * 0.8) * (0.9 + 0.2 * noise((i + j) / 5, 1, 89)) + more); c.fillStyle = col; c.fill(); };
+          if (eng) { if (t.small) { c.beginPath(); brush(c, a, (j) => this.lw0 * 0.55 * (0.5 + noise((i + j) / 4, 2, 89))); c.fillStyle = this.col(L.dark); c.fill(); } else { put(this.lw0 * 1.1, this.col(L.dark)); put(0, css(L.low)); } continue; }
+          const soil = pr ? L.cut : mix(A.road, t.wood ? A.rockface : A.wild, 0.22), tone = pr ? soil : mul(soil, [0.97, 0.96, 0.94]); if (!t.small && !pr) put(this.lw0 * 1.1, this.col(mul(tone, [0.72, 0.71, 0.7]), 0.7)); put(0, this.col(tone, pr ? 0.85 : 1)); } }
+      } this.fog = 0;
+    },
+
+    // Beyond the last street that is drawn house by house: ever smaller roofs where houses are known, else trees along the fields and in the woods
+    faraway(S) {
+      if (this.land) return; const { L, hand, o, see, s, v } = this, c = this.ctx, eng = hand === 'engraved', pr = hand === 'print', U = this.under, dH = U.dH, all = [], pick = (a, q) => a[min(a.length - 1, floor(q ** 1.4 * a.length))], roofs = (o.roofs || (o.roof === 'flat' ? ['#d9cdb8', '#cbbfa8'] : ['#b56a4c', '#a85f45', '#8f5846'])).map(hex), walls = (o.walls || ['#efe6d3', '#e3d3b6']).map(hex), B = S.far || [];
+      for (let i = 0; i < B.length; i += 6) { const d = this.d(B[i], B[i + 1]); if (d < dH) all.push([d, i]); }
+      const gap = 5.2; for (let y = this.p(...see.back(0, 0), 0)[1] * 0 + floor(v.y - see.at(dH).y * s); y < v.y - see.at(see.far * 0.93).y * s; y += gap * 0.55) for (let x = 0; x < this.W; x += gap) { const i = round(x / gap), j = round(y / gap / 0.55), q = dice(i, j, 60), X = x + (dice(i, j, 61) - 0.5) * gap * 1.5, Y = y + (dice(i, j, 62) - 0.5) * gap * 0.6, [a, b] = see.back(X, Y), k = U.kind(...U.flat(a, b)); if (k === 15 || k < 0 || k > 12 && k !== 18) continue; const wood = k === 1, f = shards(a / 170, b / 120, 74), p = wood ? 0.95 : k === 5 ? 0.3 : k === 2 ? 0.4 : f[1] < 0.07 ? 0.7 : f[1] < 0.14 ? 0.25 : 0.05; if (q > p * min(1.4, o.trees + 0.3)) continue; all.push([this.d(a, b), -1, a, b, dice(i, j, 63)]); }
+      all.sort((a, b) => b[0] - a[0] || a[1] - b[1]); const sx = sign(see.r(L.sv[0], L.sv[1])) || 1, dim = L.night ? [0.42, 0.44, 0.6] : L.dusk ? [0.74, 0.66, 0.78] : [1, 1, 1];
+      for (const [d, i, a, b, q0] of all) {
+        this.fog = min(0.8, this.mist(d) * (pr ? 1 : 0.95)); const m = see.at(d).m, k = s * m; if (i < 0) { const z = this.zAt(a, b), p = this.p(a, b, z); if (this.hid(a, b, z + 2, d)) continue; const R = (2.1 + q0 * 2) * k * (o.treeSize || 1); if (R < 0.45) continue; const w = max(0.8, R), h = max(0.8, R * 1.1), kind = [].concat(o.treeKind || 'round')[0]; c.beginPath(); if (kind === 'needle') { c.moveTo(p[0] - w * 0.6, p[1]); c.lineTo(p[0], p[1] - h * 2.6); c.lineTo(p[0] + w * 0.6, p[1]); } else c.ellipse(p[0], p[1] - h * 0.8, w, h * 0.8, 0, 0, 7); if (eng) { c.fillStyle = css(L.low); c.fill(); c.strokeStyle = this.col(L.dark); c.lineWidth = this.lw0 * 0.34; c.stroke(); continue; } const g = pr ? L.dark : hand === 'paper' ? mul(L.wood, [0.72, 0.76, 0.74]) : mul(mul(L.green, [0.7, 0.8, 0.68]), dim); c.fillStyle = this.col(g); c.fill(); continue; }
+        const x = B[i], y = B[i + 1], q = dice(round(x), round(y), 64), q2 = dice(round(x), round(y), 65), z = this.zAt(x, y), h = B[i + 5] * (pr || eng ? 1 : 1.05), g = 1.06, l = B[i + 2] * g, w = B[i + 3] * g, ca = cos(B[i + 4]), sa = sin(B[i + 4]); if (l * k < 0.55 || this.hid(x, y, z + h, d)) continue; const p0 = this.p(x, y, z); if (p0[0] < -30 || p0[0] > this.W + 30) continue;
+        const C = [[-l, -w], [l, -w], [l, w], [-l, w]].map(([e, f]) => [x + e * ca - f * sa, y + e * sa + f * ca]), lo = C.map((p) => this.p(...p, z)), hi = C.map((p) => this.p(...p, z + h)), wall = mul(pick(walls, q), dim), roof = mul(pick(roofs, q2), dim), flat = o.roof === 'flat' || l * w > 380;
+        for (let e = 0; e < 4; e += 1) { const f = (e + 1) % 4; if (lo[f][0] <= lo[e][0]) continue; const nx = (C[f][1] - C[e][1]), ny = -(C[f][0] - C[e][0]), on = nx * L.sv[0] + ny * L.sv[1] > 0; this.poly([lo[e], lo[f], hi[f], hi[e]], eng ? (on ? css(L.low) : this.col(L.dark, 0.35)) : pr ? this.col(on ? L.low : L.dark) : this.col(mul(wall, on ? [1, 1, 1] : [0.76, 0.76, 0.82])), eng ? this.col(L.dark) : null, this.lw0 * 0.3); if (L.lit && q < 0.5 && k > 0.2) { c.fillStyle = css([255, 206, 122], 0.55 * (1 - this.fog * 0.6)); c.fillRect((lo[e][0] + lo[f][0]) / 2, (lo[e][1] + hi[e][1]) / 2, max(0.8, k * 1.2), max(0.7, k)); } }
+        const col = eng ? css(L.low) : pr ? this.col(flat ? L.blush : this.cold(roof) ? L.mid : L.warm) : this.col(hand === 'paper' && !o.roofs ? mul(L.sheet, [0.97, 0.94, 0.92]) : roof); if (flat || w * k < 1) { this.poly(hi, col, eng ? this.col(L.dark) : null, this.lw0 * 0.3); continue; } const u = w * 0.55, r0 = this.p(x - l * ca, y - l * sa, z + h + u), r1 = this.p(x + l * ca, y + l * sa, z + h + u), shade = eng ? this.col(L.dark, 0.3) : pr ? this.col(L.dark) : this.col(mul(roof, [0.8, 0.79, 0.85])), n1 = sa * L.sv[0] - ca * L.sv[1] > 0; for (const [a1, b1, lit] of this.D[0] * -sa + this.D[1] * ca > 0 ? [[2, 3, !n1], [0, 1, n1]] : [[0, 1, n1], [2, 3, !n1]]) { const [e0, e1] = a1 ? [r1, r0] : [r0, r1]; this.poly([hi[a1], hi[b1], e1, e0], lit ? col : shade, eng ? this.col(L.dark) : null, this.lw0 * 0.3); }
+      } this.fog = 0;
+    },
+
+    // A stone as the sea leaves it: five to nine corners, no two sides alike, a lit top, a broken plane; in the water it is cut off by it
+    boulder(x, y, z, size, sd, wet) {
+      const r = rng(sd), k = this.k, L = this.L, g = this.p(x, y, z), R = size * k, h = this.hand, c = this.ctx; if (R < 0.8) return; const n = 5 + floor(r() * 5), a0 = r() * 6.28, tall = 0.5 + r() * 0.5, lean = (r() - 0.5) * 0.7, q = []; let a = a0; for (let i = 0; i < n; i += 1) { a += (6.28 / n) * (0.55 + r() * 0.9); if (a > a0 + 6.2) break; const e = R * (0.72 + r() * 0.5), X = cos(a) * e, Y = sin(a) * e * tall; q.push([g[0] + X + Y * lean, g[1] - R * tall * 0.45 + Y]); } if (q.length < 4) return; const line = g[1] + R * (wet ? -0.02 : 0.32), base = q.map((p) => [p[0], min(p[1], line)]);
+      const sx = sign(this.see.r(L.sv[0], L.sv[1])) || 1, t0 = 0.88 + r() * 0.2, c0 = mul(L.area.rock, [t0, t0, t0]), m = middle(q), t = 0.5 + r() * 0.3, top = q.map((p) => [m[0] + (p[0] - m[0]) * t + sx * R * 0.12, min(line, m[1] + (p[1] - m[1]) * t * 0.8 - R * tall * 0.26)]), dark = h === 'print' ? L.dark : mul(c0, [0.62, 0.59, 0.64]), pen = h === 'engraved' || (h === 'ink' && R > 2.2) ? this.ink(0.8) : null;
+      if (wet && R > 2 && h !== 'engraved') { c.beginPath(); c.ellipse(g[0], line + 0.3, R * 1.12, R * 0.3, 0, 0, 6.3); c.fillStyle = h === 'print' ? this.col(L.foam) : css(L.waterD, 0.45); c.fill(); } this.poly(base, h === 'engraved' ? css(L.low) : this.col(dark), pen, this.lw * 0.6);
+      if (h === 'engraved') { if (R < 2) return; c.save(); this.path(base); c.clip(); c.beginPath(); for (let i = 0; i < R * 1.3; i += 2.1) { const X = m[0] - sx * (R * 1.1 - i); c.moveTo(X, m[1] - R); c.lineTo(X - sx * R * 0.3, m[1] + R); } c.strokeStyle = this.col(L.dark); c.lineWidth = this.lw * 0.5; c.stroke(); c.restore(); this.poly(top, css(L.low), this.col(L.dark), this.lw * 0.4); return; }
+      const side = base.map((p) => (p[0] - m[0]) * sx > -R * 0.1 ? p : [m[0] + sx * R * (0.05 - r() * 0.1), p[1]]); if (h !== 'print' && R > 3) this.poly(side, this.col(mul(c0, [0.82, 0.8, 0.82]))); this.poly(top, this.col(h === 'print' ? L.area.rock : mul(c0, [1.08, 1.06, 1.02]))); if (R > 5 && r() < 0.6) { const i = floor(r() * top.length); this.line(top[i], lerp(top[i], base[(i + 1) % base.length], 0.9), h === 'print' ? this.col(L.dark) : this.ink(0.45), this.lw * 0.5); }
+      if (wet && R > 3 && h !== 'print') { c.beginPath(); c.moveTo(g[0] - R * 1.1, line + 0.6); c.quadraticCurveTo(g[0], line + R * 0.28, g[0] + R * 0.9, line + 0.8); c.strokeStyle = css(L.foam, 0.75); c.lineWidth = this.lw * 0.7; c.stroke(); }
+    },
+    // Stones lie in heaps where the sea throws them, of every size, some in the water; then there is a stretch with none. A mole has its heap on the side of the open sea
+    rocks(S, things) {
+      if (this.land) return; const U = this.under, G = { ...this.G, h: U.built }, is = (x, y) => U.kind(...U.flat(x, y));
+      for (const a of S.areas) { if (a.far || (a.k !== 'sea' && a.k !== 'mole' && !(a.k === 'rock' && a.a < 9000))) continue; for (const g of a.r) for (let i = 0; i < g.length; i += 1) {
+        const p = g[i], q = g[(i + 1) % g.length], l = far2(p, q); if (l > 900 || l < 0.1 || this.wide(p) * 1.4 < 1.6 || this.d(...p) > this.see.far * 0.7) continue; const nx = (q[1] - p[1]) / l, ny = -(q[0] - p[0]) / l;
+        for (let e = 0; e < l; e += 1.9) { const m = lerp(p, q, e / l), k1 = is(m[0] + nx * 3.5, m[1] + ny * 3.5) === 15, k2 = is(m[0] - nx * 3.5, m[1] - ny * 3.5) === 15; if (k1 === k2) continue; const w = k1 ? 1 : -1, open = 1 - U.lee(...U.flat(m[0] + nx * w * 9, m[1] + ny * w * 9)), mole = a.k === 'mole', b = level(G, m[0], m[1]); if (!mole && b > 0.5) continue;
+          const id = round(m[0] * 5) * 7 + round(m[1] * 5), r = rng(id & 0xffffff), heap = clamp((noise(m[0] / 17, m[1] / 17, 91) - 0.5) * 4.5, 0, 1), few = mole ? (open > 0.45 ? 0.35 + heap * 2.4 : heap * 0.35) : heap * (0.5 + open * 0.9); let n = floor(few + r());
+          for (; n > 0; n -= 1) { const big = r(), out = mole ? (r() - 0.62) * 6.5 * (0.5 + open) : (r() - 0.45) * 5, x = m[0] + nx * w * out + (r() - 0.5) * 2, y = m[1] + ny * w * out + (r() - 0.5) * 2, k = is(x, y); if (k === 14 || k === 13 || k === 16 || k === 10 || k === 7 || k < 0) continue; const wet = k === 15, z = wet ? max(0, this.zLow([x, y]) || 0) : this.zAt(x, y) - 0.15, d = this.d(x, y), size = 0.36 + big ** 2.4 * (mole ? 2.1 : 2.2) * (0.6 + heap * 0.4), s = floor(r() * 1e6); if (mole && !wet && (size < 0.75 || open < 0.45)) continue; things.push({ d: d + 0.6, x, y, z, h: 2, f: () => { this.stand(d); this.boulder(x, y, z, size, s, wet); } }); } } } }
+    },
+
+    // Boats: first at the quays, side by side with water between them, then at moorings, all with their bow to the wind, a few out at sea, some
+    // drawn up on a beach. Each keeps clear of every other, on the water and on the paper
+    boats(S, n, things) {
+      this.moored = []; if (!n) return; const U = this.under, calm = (x, y) => (this.zLow([x, y]) > 0.01 ? 1 : U.lee(...U.flat(x, y))), r = rng(17), Q = U.q, L = this.L, kind = (x, y) => U.kind(...U.flat(x, y)), done = [], wet = (x, y, e) => { const p = U.flat(x, y); return p[0] > 8 && p[0] < U.W - 8 && U.kind(...p) === 15 && U.off1(...p) > e; };
+      const hull = (x, y, a, l, w) => [[-l, -w], [l, -w], [l, w], [-l, w]].map(([u, t]) => [x + u * cos(a) - t * sin(a), y + u * sin(a) + t * cos(a)]), apart = (A, B, e) => { for (const R of [A, B]) for (let i = 0; i < R.length; i += 1) { const a = R[i], b = R[(i + 1) % R.length], l = far2(a, b) || 1, nx = (b[1] - a[1]) / l, ny = -(b[0] - a[0]) / l, f = (P) => P.map((p) => p[0] * nx + p[1] * ny), u = f(A), t = f(B); if (min(...u) > max(...t) + e || min(...t) > max(...u) + e) return true; } return false; };
+      const put = (x, y, a, q, out, z1) => {
+        const l = 2.1 + q * 1.5, w = 0.8 + q * 0.32, z = z1 == null ? max(0, this.zLow([x, y]) || 0) : z1, k = this.wide([x, y]), high = out && q > 0.35 ? 6.4 : q > 0.62 ? 1.7 : 0.8, P = hull(x, y, a, l, w), p = P.map((e) => this.p(...e, z)), up = P.map((e) => this.p(...e, z + high)), all = [...p, ...up], X = all.map((e) => e[0]), Y = all.map((e) => e[1]), B = high > 2 ? [[min(...X), min(...Y)], [max(...X), min(...Y)], [max(...X), max(...Y)], [min(...X), max(...Y)]] : null, H = B || this.round(all), W1 = hull(x, y, a, l + 0.5, w + 0.45);
+        if (z1 == null && !W1.every((e) => wet(...e, 0.25))) return false; if (min(...X) < 6 || max(...X) > this.W - 6 || max(...Y) > this.H - 6) return false; if (done.some((b) => far2(b.at, [x, y]) < 40 && (!apart(b.W, W1, 0) || !apart(b.H, H, max(1.6, k * 0.32))))) return false; const d = this.d(x, y); if (z1 == null && this.hid(x, y, z, d)) return false;
+        done.push({ at: [x, y], W: W1, H }); this.moored.push(H.map((e) => [round(e[0] * 10) / 10, round(e[1] * 10) / 10])); things.push({ d, x, y, z, h: high, f: () => { this.stand(d); this.boat(x, y, a, q, out, z1); } }); return true; };
+      let left = round(n * 0.5); let quays = [], spots = []; for (const e of S.areas) if (!e.far && /pier|mole|plaza/.test(e.k)) for (const g of e.r) for (let i = 0; i < g.length; i += 1) { const a = g[i], b = g[(i + 1) % g.length], l = far2(a, b); if (l < 7 || l > 300) continue; const c = lerp(a, b, 0.5), nx = (b[1] - a[1]) / l, ny = -(b[0] - a[0]) / l, w = wet(c[0] + nx * 5, c[1] + ny * 5, 1.5) ? 1 : wet(c[0] - nx * 5, c[1] - ny * 5, 1.5) ? -1 : 0; if (!w || this.wide(c) < 1.1) continue; quays.push([a, b, l, nx * w, ny * w, calm(c[0] + nx * w * 6, c[1] + ny * w * 6)]); }
+      const lee = (a, i, n) => { const q = a.filter((e) => e[i] > n); return q.length ? q : a; }; quays = lee(quays, 5, 0.5); quays.sort((a, b) => b[2] - a[2]); // on an open coast no place is calm, there every one will do
+      for (const [a, b, l, nx, ny] of quays) { const t = Math.atan2(ny, nx); let row = 0; for (let e = 2 + r() * 3; e < l - 2 && left > 0;) { if (!row) row = 2 + floor(r() * 4); const q = r() * 0.8, p = lerp(a, b, e / l), h = 3 + q * 1.5, ok = put(p[0] + nx * h, p[1] + ny * h, t + (r() - 0.5) * 0.12, q); if (ok) { left -= 1; row -= 1; e += 3 + r() * 0.8; if (!row) e += 6 + r() * 12; } else e += 0.6; } }
+      left += round(n * 0.35); for (let i = 0; i < 1600; i += 1) { const x = r() * U.W, y = r() * U.fh, m = U.My[y | 0]; if (m < 0.35 || U.kind(x, y) !== 15) continue; const e = U.off1(x, y); if (e < 5 || e > 34) continue; const at = this.see.back(x / Q, (y + U.oy) / Q), l = calm(...at); spots.push([l + (l > 0.42 ? r() * 0.5 : 0) - e * 0.006, ...at, l]); } spots = lee(spots, 3, 0.42); spots.sort((a, b) => b[0] - a[0]); const wind = this.o.look * -RAD + 0.5 + r() * 0.7, buoys = [];
+      for (const [, x, y] of spots) { if (left <= 0) break; if (done.some((b) => far2(b.at, [x, y]) < 8.5)) continue; const q = r(), a = wind + (r() - 0.5) * 0.35, bx = x + cos(a) * (4.6 + q * 1.5), by = y + sin(a) * (4.6 + q * 1.5); if (put(x, y, a, q)) { left -= 1; if (wet(bx, by, 0.5)) buoys.push([bx, by, x + cos(a) * (2.1 + q * 1.5), y + sin(a) * (2.1 + q * 1.5)]); } }
+      for (const [x, y, X, Y] of buoys) { const z = max(0, this.zLow([x, y]) || 0), d = this.d(x, y); things.push({ d, x, y, z, h: 1, f: () => { this.stand(d); if (this.k < 1.6) return; const p = this.p(x, y, z + 0.2), c = this.ctx; this.line(p, this.p(X, Y, z + 0.5), this.ink(0.45), this.lw * 0.4); c.beginPath(); c.arc(p[0], p[1], max(0.9, this.k * 0.24), 0, 7); c.fillStyle = this.col(this.hand === 'engraved' ? L.low : this.hand === 'print' ? L.warm : mul([214, 104, 62], L.flat)); c.fill(); if (this.hand === 'engraved') { c.strokeStyle = this.col(L.dark); c.lineWidth = this.lw * 0.5; c.stroke(); } } }); }
+      for (let i = 0, k = max(1, round(n * 0.1)); i < 300 && k > 0; i += 1) { const x = (0.12 + r() * 0.76) * U.W, y = r() * U.fh, m = U.My[y | 0]; if (m < 0.5 || U.kind(x, y) !== 15 || U.off1(x, y) < 26) continue; const [X, Y] = this.see.back(x / Q, (y + U.oy) / Q); if (done.some((b) => far2(b.at, [X, Y]) < 50) || this.p(X, Y, 0)[1] > this.H * 0.97) continue; if (put(X, Y, r() * 6.28, r(), 1)) k -= 1; }
+      for (const a of S.areas) if (!a.far && a.k === 'sand' && a.a < 6000) { const f = frame(a.r[0]); for (let i = 0; i < 5; i += 1) { const q = f.back(f.u0 + f.lu * (0.2 + 0.13 * i), f.v0 + f.lv * (0.4 + r() * 0.25)), t = f.ang + PI / 2 + (r() - 0.5) * 0.5, e = r() * 0.5; if (kind(...q) === 7) put(q[0], q[1], t, e, 0, this.zAt(...q) + 0.1); } }
+    },
+    round(p) { const q = p.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), h = []; for (const l of [q, q.slice().reverse()]) { const s = h.length; for (const e of l) { while (h.length > s + 1 && (h[h.length - 1][0] - h[h.length - 2][0]) * (e[1] - h[h.length - 2][1]) - (h[h.length - 1][1] - h[h.length - 2][1]) * (e[0] - h[h.length - 2][0]) <= 0) h.pop(); h.push(e); } h.pop(); } return h; }, // the line round a few points
+    boat(x, y, a, q, out, z1) {
+      const z = z1 == null ? max(0, this.zLow([x, y]) || 0) : z1, L = this.L, H = this.hand, c = cos(a), s = sin(a), l = 2.1 + q * 1.5, w = 0.8 + q * 0.32, k = this.k, R = (e, dx = 0, dy = 0) => [[-l, -w * 0.55], [-l * 0.3, -w], [l * 0.35, -w * 0.82], [l * 0.8, -w * 0.34], [l, 0], [l * 0.8, w * 0.34], [l * 0.35, w * 0.82], [-l * 0.3, w], [-l, w * 0.55]].map(([u, t]) => [x + (u * c - t * s) * e + dx, y + (u * s + t * c) * e + dy]), pt = (u, t, h) => this.p(x + u * c - t * s, y + u * s + t * c, z + h), col = ['#f1ece0', '#38678c', '#f3eee2', '#a94c3a', '#e6dfcc', '#4a7864', '#d9a94e'][floor(q * 977 % 7)], X = this.ctx;
+      const sh = L.night ? [0.3, -0.2] : [L.sh[0] * 0.8 * min(1.4, L.sl), L.sh[1] * 0.8 * min(1.4, L.sl)]; X.save(); this.poly(R(1.02, sh[0], sh[1]).map((p) => this.p(...p, z)), css(H === 'print' ? L.dark : z1 == null ? L.waterD : L.shade, H === 'engraved' ? 0.4 : H === 'print' ? 0.8 : 0.55)); X.restore();
+      this.prism(R(1), z, z + 0.7, col, { blind: 1, top: null }); this.poly(R(1).map((p) => this.p(...p, z + 0.7)), H === 'engraved' || H === 'print' ? this.col(L.low) : this.col(mul(hex(H === 'paper' ? '#efe8d8' : col), L.flat)), this.ink(0.7), this.lw * 0.6); this.poly(R(0.76).map((p) => this.p(...p, z + 0.62)), H === 'engraved' ? this.col(L.low) : H === 'print' ? this.col(L.mid) : this.col(mul(H === 'paper' ? [214, 200, 178] : q * 7 % 1 < 0.3 ? [122, 148, 156] : [186, 146, 104], L.flat)), H === 'engraved' ? this.ink(0.6) : null, this.lw * 0.4);
+      if (k > 2.2) for (const u of q > 0.62 ? [0.3] : [-0.45, 0.15]) this.line(pt(l * u, -w * 0.66, 0.68), pt(l * u, w * 0.66, 0.68), H === 'print' ? this.col(L.low) : this.ink(0.6), max(0.7, k * 0.16));
+      if (out && q > 0.35) { const m = pt(0.2, 0, 6.4), b = pt(0.2, 0, 0.8), e = pt(-l * 0.95, 0.4, 1.5), j = pt(l * 0.95, 0, 0.9); this.line(b, m, this.ink(0.9), max(0.8, this.lw)); this.poly([m, [b[0], b[1] - k * 0.7], e], this.col(H === 'print' || H === 'engraved' ? L.low : mul([246, 240, 226], L.flat)), this.ink(0.6), this.lw * 0.6); this.poly([lerp(b, m, 0.86), j, lerp(b, m, 0.12)], this.col(H === 'print' ? L.warm : H === 'engraved' ? L.low : mul([228, 214, 190], L.flat)), this.ink(0.6), this.lw * 0.6); } else if (q > 0.62) this.block([x - c * 0.5, y - s * 0.5], z + 0.7, w * 1.1, 1.5, 0.8, a, '#f4f1ea', { blind: 1 });
+      if (out && H !== 'engraved') { X.beginPath(); for (const e of [-1, 1]) { X.moveTo(...pt(-l, 0, 0)); X.quadraticCurveTo(...pt(-l * 1.6, e * w * 0.7, 0), ...pt(-l * 2.9, e * w * 1.5, 0)); } X.strokeStyle = css(L.foam, 0.6); X.lineWidth = this.lw * 0.7; X.stroke(); }
+    },
+  });
 }
 
 module.exports = { point: T.point, sea, join, sun, png };

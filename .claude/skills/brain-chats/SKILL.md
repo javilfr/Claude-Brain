@@ -27,7 +27,7 @@ You are the main chat. The others have only the project's repository: its `CLAUD
    - **Done when**: things a command or a picture can show.
    A part is opened when its list is complete: what you or an inspector find out later costs a chat that has begun a second start. Where a part draws his things one by one, their list goes to him in one line before many hands draw them ("these ten; is one missing or not yours?"), and what is certain is begun meanwhile: one chat started three times because the list was wrong.
 2. More than three at once: open one alone and look after ten minutes. A mistake in what all of them share shows there once instead of ten times.
-   `BRAIN chats open`: refuses unfinished briefs and shared files, pushes, and prints one line of exact fields per chat. Call `create_session` with each line as printed, all in one step. He wants them in ultracode ("ultra code"): `BRAIN chats open --ultracode`; a new chat does not inherit it from you.
+   `BRAIN chats open`: refuses unfinished briefs and shared files, pushes, and prints one line of exact fields per chat. Call `create_session` with each line as printed, all in one step. He wants them in ultracode ("ultra code"): `BRAIN chats open --ultracode`; a new chat does not inherit it from you. Tell him the price in one sentence when you do: in one night the building chats of one project cost $97 to $365 each with it, those of another $17 to $39 without. He wants it off again: take the line out of `.claude/settings.json`, push, and `answer` each chat that still works: from now on without workflows.
 3. `BRAIN chats opened <name>=<session id> …`
 
 ## While they work
@@ -35,6 +35,7 @@ You are the main chat. The others have only the project's repository: its `CLAUD
 - Do your own part. When nothing is left, run `BRAIN chats wait` as a background command with `timeout` 3600000 (without it the machine stops it after 30 minutes): it costs nothing, and ends as soon as a chat has news. Add one `send_later` of 50 minutes in case this container stops. No other polling and no `sleep`: when only background work is left, end the turn. A command he types with a slash runs only then.
 - Long pages, other chats' transcripts and big folders of pictures are read by an agent that brings back ten lines: your own room is for deciding.
 - Plates, photographs and map data that several parts need are fetched once, by you or one helper, into a folder all of them read: the libraries turn away machines that ask at the same time.
+- What a chat has cost so far stands in `get_session` (`external_metadata.usage.cost_usd`): read it with its news. A part of an app costs $5 to $15; one that passes $15 gets one `answer`: finish what stands, repair once, stop.
 - News, then `BRAIN chats`:
   - **question**: `BRAIN chats answer <name> --text "…"`. The answer goes into the brief, where a working chat looks after each push. It prints the one message to send when the chat has already stopped; a message to a working chat only waits. If the answer is just yes, merge what is there with `BRAIN chats merge <name> --force`.
   - **pictures**: `BRAIN chats pictures <name>`, open every one at full size, compare it with the brief and with the other parts, answer.

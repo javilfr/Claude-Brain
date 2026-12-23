@@ -12,6 +12,8 @@ merges, and grades twenty outcomes on `main` (`fleet/PREREG.md`; `python3 evals/
 Use it for a change to how chats continue, share work or release; the gate below for always-loaded
 text that touches short chats.
 
+Looks: `looks/README.md`, whole apps from short requests, photographed and read blind by three fresh readers. Use it for a new model and before a changed line about looks goes in.
+
 Whole-brain test (plain Claude Code vs the brain's CLAUDE.md vs the whole brain, on eight project-sized `heldout-whole` tasks): `WHOLE_BRAIN.md`, run with `run_whole.py`.
 
 Other parts: `brain eval audit` (every grader passes its reference and fails its null solution), `brain ablate` (does an always-loaded rule earn its place), `seeded_defects/` with `brain eval defects score` (reviewer catch rate).

@@ -1,0 +1,12 @@
+// What he owns. Colours are the barrel's own.
+export const PENS = [
+  { id: 'p51', maker: 'Parker', model: '51', year: 1948, nib: 'F, 14k hooded', fill: 'vacuum', length: 137, barrel: '#5b1f24', trim: 'gold', ink: 'Quink Blue-Black', inked: true, from: 'My grandfather', note: 'Skips when it has rested for a week. The breather tube was changed in 2021.' },
+  { id: 'm800', maker: 'Pelikan', model: 'Souverän M800', year: 2006, nib: 'M, 18k two-tone', fill: 'piston', length: 141, barrel: '#1f4a36', trim: 'gold', ink: 'Edelstein Topaz', inked: true, from: 'Bought in Hannover', note: 'Holds 1.35 ml, enough for forty pages.' },
+  { id: 'l2k', maker: 'Lamy', model: '2000', year: 2014, nib: 'EF, 14k hooded', fill: 'piston', length: 140, barrel: '#2c2d2f', trim: 'steel', ink: 'Sailor Yama-dori', inked: true, from: 'Bought new', note: 'Makrolon, brushed. The one that travels.' },
+  { id: 'esj', maker: 'Esterbrook', model: 'J', year: 1951, nib: '9556 Firm Fine, steel', fill: 'lever', length: 127, barrel: '#7d2b2f', trim: 'steel', ink: '', inked: false, from: 'Flea market, 12 €', note: 'New sac put in. The nib screws out, I have three for it.' },
+  { id: 'v823', maker: 'Pilot', model: 'Custom 823', year: 2019, nib: 'M, 14k No. 15', fill: 'vacuum', length: 148, barrel: '#7a4a25', trim: 'gold', ink: 'Iroshizuku Tsuki-yo', inked: true, from: 'Birthday 2019', note: 'Open the tail knob two turns for long writing.' },
+  { id: 'w52', maker: 'Waterman', model: '52', year: 1925, nib: 'Fine flexible, 14k', fill: 'lever', length: 138, barrel: '#1c1a19', trim: 'nickel', ink: '', inked: false, from: 'Auction, 2022', note: 'Black chased hard rubber, a little brown on one side.' },
+  { id: 'twb', maker: 'TWSBI', model: 'Diamond 580', year: 2017, nib: 'B, steel', fill: 'piston', length: 142, barrel: '#c9d6da', trim: 'steel', ink: 'Diamine Oxblood', inked: true, from: 'Bought new', note: 'The barrel is cut like a diamond, the ink shows in it.' },
+  { id: 'onoto', maker: 'Onoto', model: 'The Pen 3050', year: 1912, nib: 'No. 3, 14k', fill: 'vacuum', length: 135, barrel: '#23201e', trim: 'gold', ink: '', inked: false, from: 'An aunt', note: 'The plunger seal is dry. Not to be filled before it is repaired.' },
+  { id: 'rana', maker: 'Ranga', model: '3C', year: 2021, nib: 'M, steel No. 6', fill: 'eyedropper', length: 146, barrel: '#54603a', trim: 'none', ink: 'Diamine Oxblood', inked: true, from: 'Ordered from Tirunelveli', note: 'Ebonite, turned by hand. 3.5 ml.' },
+];
