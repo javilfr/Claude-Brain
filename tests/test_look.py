@@ -183,6 +183,40 @@ class Look(unittest.TestCase):
         self.assertNotIn("still loading", see("/news", "news").stdout)  # it looks for news for ever: that is not loading
         self.assertRegex(see("/stuck", "stuck").stdout, r"still loading or drawing \(http\S+/never\): phone-dark-1\.")
 
+    def test_a_script_that_plays_the_app_itself_gets_the_same_measures(self):
+        hand, moves, clean = (self.dir / f"own-{n}.html" for n in ("hand", "moves", "clean"))
+        hand.write_text(page('<h1>A hand</h1><button onclick="d.hidden=false">Hit</button><div id="d" hidden><p>Too pale to read</p><div><span>Dealer shows ten</span><span>You have sixteen</span></div></div>',
+                             "button{min-height:48px;min-width:80px;font-size:17px}p{color:#bbb}div div{display:flex;gap:2px}"), encoding="utf-8")
+        moves.write_text(page("<h1 style='position:relative'>3 skips</h1><button hidden>x</button><div id='s'></div><script>let n = 0; (function f() { n += 4; s.style.left = n % 330 + 'px'; requestAnimationFrame(f); })();</script>",
+                              "#s{position:absolute;top:22px;width:60px;height:30px;background:#333}"), encoding="utf-8")
+        clean.write_text(page("<h1>Three finds</h1><button hidden>x</button>"), encoding="utf-8")
+        script = self.dir / "own.js"
+        script.write_text("""const { shot, told, launch } = require(process.argv[2]);
+(async () => {
+  const b = await launch(), p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })).newPage();
+  await p.goto(process.argv[3]);
+  await shot(p, process.argv[4] + '/first.png');
+  if (await p.locator('button').isVisible()) await p.click('button');
+  await shot(p, process.argv[4] + '/second.png');
+  await shot(p, process.argv[4] + '/part.png', { clip: { x: 0, y: 0, width: 100, height: 50 } });
+  console.log('faults', await told(), 'then', await told());
+  await b.close();
+})();""")
+        play = lambda f: node(script, LOOK / "proof.js", f.as_uri(), self.dir / f.stem)
+        r, out = play(hand), self.dir / hand.stem
+        self.assertEqual((r.returncode, r.stderr), (0, ""))
+        for part in ("2 faults a machine can prove in 3 pictures:", "“Dealer shows ten” and “You have sixteen” stand 2 px apart  [second.png at 32, ", "“Too pale to read” 1.9, needs 4.5", f"LOOK AT  {out}/words.png  the place where words meet"):
+            self.assertIn(part, r.stdout)
+        self.assertTrue(r.stdout.rstrip().endswith("faults 2 then 0"), "the list is told once")
+        self.assertEqual({p.name for p in out.iterdir()}, {"first.png", "second.png", "part.png", "words.png"}, "the pictures asked for and nothing of its own")
+        size = lambda f: tuple(int.from_bytes(f.read_bytes()[a:a + 4], "big") for a in (16, 20))
+        self.assertEqual((size(out / "second.png"), size(out / "part.png")), ((780, 1688), (200, 100)))
+        r = play(moves)  # the block runs through the words, but at another place in each of the two pictures that are compared
+        self.assertIn("No fault a machine can prove in 3 pictures.", r.stdout, r.stderr)
+        self.assertIn("their words were not measured: first.png, second.png, part.png.", r.stdout)
+        self.assertNotIn("words.png", r.stdout)
+        self.assertEqual(play(clean).stdout, "No fault a machine can prove in 3 pictures.\nNo fault a machine can prove in 0 pictures.\nfaults 0 then 0\n")
+
     def test_an_app_built_for_a_sub_folder_is_shown_and_a_missing_file_still_named(self):
         app = self.dir / "built"
         (app / "assets").mkdir(parents=True)
