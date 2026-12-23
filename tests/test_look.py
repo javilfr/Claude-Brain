@@ -263,6 +263,32 @@ class Look(unittest.TestCase):
         self.assertNotIn("still loading", r.stdout + r.stderr, "it lives; nothing of it is missing")
         self.assertNotIn("before", r.stdout)
 
+    def test_the_meter_counts_what_was_written_by_hand_since_the_last_commit(self):
+        repo, code = self.dir / "metered", lambda n: "\n".join(["x" * 99] * (n // 100)) + "\n"
+        part = repo / "apps/birds"
+        part.mkdir(parents=True)
+        git = lambda *a: subprocess.run(["git", "-C", str(repo), "-c", "user.name=T", "-c", "user.email=t@example.invalid", *a], check=True, capture_output=True)
+        git("init", "-q")
+        (part / "old.js").write_text(code(9000))
+        self.assertEqual(node(LOOK / "meter.js", part).stdout.strip(), "Code: 9 of 80 thousand characters for the first version of everything")
+        git("add", "."), git("commit", "-q", "-m", "x")
+        self.assertIn("nothing new", node(LOOK / "meter.js", part).stdout)
+        (part / "old.js").write_text(code(9000) + code(1000))
+        (part / "new.js").write_text(code(50000))
+        (part / "leaf.js").write_text(code(8000))
+        (part / "coast.json").write_text(code(60000))
+        (part / "dist").mkdir()
+        (part / "dist/app.js").write_text(code(30000))
+        (repo / "other.js").write_text(code(20000))
+        for n in range(5):
+            (part / f"page{n}.html").write_text(code(7000))
+        self.assertIn("Code: 51 of 80 thousand", node(LOOK / "meter.js", part).stdout)
+        (part / "new.js").write_text(code(100000))
+        said = node(LOOK / "meter.js", part).stdout
+        self.assertRegex(said, r"Code: 101 thousand characters stand here.* first version of everything gets 80, .* 130 is all of it")
+        self.assertIn("nothing new", node(LOOK / "meter.js", self.dir).stdout)
+        self.assertEqual(node(LOOK / "meter.js", repo / "nowhere").returncode, 2)
+
     def test_an_app_built_for_a_sub_folder_is_shown_and_a_missing_file_still_named(self):
         app = self.dir / "built"
         (app / "assets").mkdir(parents=True)

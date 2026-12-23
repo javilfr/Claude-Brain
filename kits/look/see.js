@@ -17,6 +17,7 @@ const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const { launch, serve, base, aside, shot, told, desk, act, contact, moment, ready } = require('./proof.js');
+const { meter } = require('./meter.js');
 
 const AT_ONCE = 4;
 const KEYS = ['go', 'memo', 'do', 'like', 'dark', 'wide', 'size', 'at', 'zone', 'full'];
@@ -119,6 +120,8 @@ async function main() {
     }
     console.log(`singly   ${o.out}/: ${o.views.filter((v) => v.taken).map((v) => `${names.get(v.name)}.png`).join(', ')}`);
     await told();
+    const written = /^(https?|file):/.test(o.target) ? '' : meter(fs.statSync(path.resolve(o.target)).isDirectory() ? path.resolve(o.target) : path.dirname(path.resolve(o.target)));
+    if (written) console.log(written);
     if (said.length) console.log(`\nWent wrong:\n  ${said.join('\n  ')}`);
     return said.length ? 1 : 0;
   } finally {
