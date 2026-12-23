@@ -48,6 +48,14 @@ def png(path: Path, w: int, h: int, colour: tuple) -> None:
     path.write_bytes(b"\x89PNG\r\n\x1a\n" + part(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + part(b"IDAT", zlib.compress(row * h)) + part(b"IEND", b""))
 
 
+def striped(path: Path, w: int, h: int) -> None:
+    """Lines two pixels wide: nothing but edges, as in an engraving."""
+    def part(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    row = b"\0" + bytes(0 if x // 2 % 2 else 255 for x in range(w))
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + part(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 0, 0, 0, 0)) + part(b"IDAT", zlib.compress(row * h)) + part(b"IEND", b""))
+
+
 def size(path: Path) -> tuple:
     return struct.unpack(">II", path.read_bytes()[16:24])
 
@@ -313,6 +321,26 @@ class Look(unittest.TestCase):
         self.assertRegex(said, r"The computer's opening screen: one rectangle, (4\d|5\d)% of it, holds nothing at all \(from 4\d to \d+% of its width, 0 to 100% of its height\)")
         self.assertNotIn("holds nothing at all", self.proof("wide-full", page(lines), "--wide")[0].stdout)
         self.assertNotIn("holds nothing at all", self.proof("wide-half", page(half))[0].stdout)  # never said of the phone
+
+    def test_a_picture_softer_than_his_screen_or_out_of_proportion_is_named(self):
+        """What he looks at is as fine as the screen he holds: three pixels for each point on his phone, two on a computer."""
+        app = self.dir / "fine"
+        app.mkdir()
+        for name, w, h in (("sharp", 1074, 300), ("few", 716, 200), ("small", 358, 100), ("square", 1074, 1074), ("cover", 500, 140), ("tile", 60, 60), ("wide", 2100, 300)):
+            striped(app / f"{name}.png", w, h)
+        png(app / "wash.png", 40, 12, (200, 220, 230))
+        (app / "line.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 12"><path d="M0 6h40" stroke="#222"/></svg>')
+        (app / "index.html").write_text(page(
+            '<h1>Prints</h1><img src="sharp.png" alt=""><img src="few.png" alt=""><img src="wash.png" alt=""><img src="line.svg" alt=""><img class="flat" src="square.png" alt="">'
+            '<img srcset="small.png 358w, sharp.png 1074w, wide.png 2100w" sizes="358px" src="small.png" alt=""><div class="tile"></div><div class="cover"></div>',
+            "img{display:block;width:358px;height:100px}.tile{height:60px;background:url(tile.png)}.cover{height:100px;background:url(cover.png) center/cover no-repeat}"))
+        r = node(LOOK / "proof.js", app, "--out", self.dir / "fine-out", "--wide")
+        said = [x for x in r.stdout.splitlines() if "for each point" in x or "proportions:" in x]
+        self.assertEqual(len(said), 3, r.stdout + r.stderr)
+        self.assertRegex(said[0], r"2 pictures with fewer pixels than his phone shows \(3 for each point\).*cover\.png 358 points wide with 500 pixels, 1\.4 for each; few\.png 358 points wide with 716 pixels, 2\.0 for each")
+        self.assertRegex(said[1], r"1 picture pressed out of its proportions: square\.png 1\.00 to 1, drawn at 3\.58 to 1")
+        self.assertRegex(said[2], r"1 picture with fewer pixels than a good computer shows \(2 for each point\).*cover\.png")
+        self.assertFalse([x for x in ("sharp.png", "small.png", "wash.png", "tile.png", "line.svg", "wide.png") if x in " ".join(said)], said)
 
     def test_the_pages_behind_the_first_one_are_opened_and_checked_without_being_asked(self):
         """Makers looked at their opening only. On the pages behind it the readers found the word with a line through it and the computer's half-empty screen."""
@@ -655,10 +683,11 @@ class Skill(unittest.TestCase):
 
     def test_the_skill_is_short(self):
         # The only text a visual build reads, in place of brain-project. 1,500 bytes more since the plates came to it, 1,500 more since each device and use gets a composition of its own (his word, 22 December),
-        # 700 more since the opening is looked at before the rest exists.
+        # 700 more since the opening is looked at before the rest exists, 400 more for photographs and pictures as fine as the screen (his words, 23 December),
+        # 300 more so that he can open it before the last hour.
         body = re.sub(r"\A---\n.*?\n---\n+", "", self.text, flags=re.S)
         self.assertNotEqual(body, self.text)
-        self.assertLessEqual(len(body.encode()), 14400)
+        self.assertLessEqual(len(body.encode()), 15100)
 
     def test_the_skill_points_to_tools_that_exist(self):
         named = set(re.findall(r"\bLOOK/([\w./-]*\w)", self.text))

@@ -301,6 +301,133 @@ function inPage() {
       o > 0.3 && (rgba(s.backgroundColor)[3] * o > 0.05 || s.backgroundImage !== 'none' || /^(IMG|VIDEO|IFRAME)$/.test(e.tagName))
     );
   };
+  // Pictures with fewer pixels of their own than the screen has under them, and pictures pressed out of their proportions. The browser is asked
+  // for the file it would take on that screen. One without fine edges (a shadow, a wash of colour) loses nothing and is not named, nor is a
+  // texture that repeats.
+  const files = new Map();
+  const raw = (src) => {
+    if (!files.has(src))
+      files.set(
+        src,
+        (async () => {
+          const i = new Image();
+          i.src = src;
+          await Promise.race([i.decode(), wait(4000).then(() => Promise.reject(new Error('late')))]);
+          const [w, h] = [i.naturalWidth, i.naturalHeight];
+          let fine = 1;
+          try {
+            const c = Object.assign(document.createElement('canvas'), { width: Math.min(w, 700), height: Math.min(h, 700) });
+            const x = c.getContext('2d', { willReadFrequently: true });
+            x.fillStyle = '#888';
+            x.fillRect(0, 0, c.width, c.height);
+            x.drawImage(i, (c.width - w) >> 1, (c.height - h) >> 1);
+            const d = x.getImageData(0, 0, c.width, c.height).data;
+            const l = (k) => (2 * d[k] + 5 * d[k + 1] + d[k + 2]) / 8;
+            const row = 4 * c.width;
+            let edges = 0;
+            for (let k = row; k < d.length - row; k += 4)
+              if (Math.max(Math.abs(2 * l(k) - l(k - 4) - l(k + 4)), Math.abs(2 * l(k) - l(k - row) - l(k + row))) > 24) edges += 1;
+            fine = edges / (d.length / 4);
+          } catch (e) {} // a picture from elsewhere cannot be read: taken as one with edges
+          return { w, h, fine: fine > 0.004 };
+        })().catch(() => null),
+      );
+    return files.get(src);
+  };
+  // What a screen with `need` pixels for each point takes out of a list of files.
+  const chosen = (e, need) => {
+    const near = e.parentElement && e.parentElement.tagName === 'PICTURE' ? [...e.parentElement.querySelectorAll('source')] : [];
+    const set = [...near.filter((s) => (!s.media || matchMedia(s.media).matches) && (!s.type || s.type !== 'image/jxl')), e]
+      .map((s) => s.getAttribute('srcset'))
+      .find(Boolean);
+    const list = (set || '')
+      .split(/,\s+/)
+      .map((c) => c.trim().split(/\s+/))
+      .filter((c) => /^[\d.]+[wx]$/.test(c[1] || ''))
+      .map(([u, d]) => ({ u, k: parseFloat(d) / (/w$/.test(d) ? e.naturalWidth || 1 : 1) }))
+      .sort((a, b) => a.k - b.k);
+    const c = list.find((x) => x.k >= need - 0.01) || list[list.length - 1];
+    return c ? new URL(c.u, document.baseURI).href : e.currentSrc || e.src;
+  };
+  P.soft = async (need) => {
+    const v = view();
+    const found = [];
+    const jobs = [];
+    const inView = (e, r) => r.bottom > 0 && r.top < v.h && r.right > 0 && r.left < v.w && r.width >= 24 && shown(e);
+    const look = async (e, src, how, w, h) => {
+      if (/^data:image\/svg|\.svg([?#]|$)/i.test(src) || w < 24) return;
+      const f = await raw(src);
+      if (!f || !f.w || !f.fine) return;
+      const name = /^data:|^blob:/.test(src) ? label(e) : decodeURIComponent(src.split(/[?#]/)[0].split('/').pop()).slice(-44);
+      if (h < 2) return found.push({ name, flat: true });
+      const [a, b] = [f.w / w, f.h / h];
+      const k = how === 'contain' || how === 'scale-down' ? Math.max(a, b) : how === 'none' ? 1 : Math.min(a, b);
+      if (k < 0.85 * need) found.push({ name, wide: Math.round(how === 'cover' || how === 'contain' ? f.w / k : w), have: f.w, k });
+      if (how === 'fill' && Math.abs(Math.log(a / b)) > 0.05) found.push({ name, bent: `${(f.w / f.h).toFixed(2)} to 1, drawn at ${(w / h).toFixed(2)} to 1`, k: 0 });
+    };
+    // the box a picture is laid out in, as large as it stands on the screen, turned or not
+    const box = (e) => {
+      const r = e.getBoundingClientRect();
+      if (e.ownerSVGElement || e.offsetWidth === undefined || !e.offsetWidth) return [r.width, r.height];
+      const s = cs(e);
+      const pad = (...x) => x.reduce((t, p) => t + (parseFloat(s[p]) || 0), 0);
+      const z = turned(e) ? 1 : r.width / e.offsetWidth;
+      return [
+        z * (e.offsetWidth - pad('paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth')),
+        z * (e.offsetHeight - pad('paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth')),
+      ];
+    };
+    for (const e of document.querySelectorAll('img, svg image')) {
+      const r = e.getBoundingClientRect();
+      if (!inView(e, r)) continue;
+      if (e.tagName === 'IMG') {
+        if (e.complete && e.naturalWidth) jobs.push(look(e, chosen(e, need), cs(e).objectFit, ...box(e)));
+      } else {
+        const p = e.getAttribute('preserveAspectRatio') || '';
+        if (e.href.baseVal && !turned(e)) jobs.push(look(e, new URL(e.href.baseVal, document.baseURI).href, /none/.test(p) ? 'fill' : /slice/.test(p) ? 'cover' : 'contain', r.width, r.height));
+      }
+    }
+    const each = (s) => s.split(/,(?![^(]*\))/).map((x) => x.trim());
+    for (const e of [document.body, ...document.querySelectorAll('body *')]) {
+      const r = e.getBoundingClientRect();
+      if (e.ownerSVGElement || r.bottom <= 0 || r.top >= v.h) continue;
+      for (const at of ['', '::before', '::after']) {
+        const s = getComputedStyle(e, at || null);
+        if (!/url\(/.test(s.backgroundImage) || (at && s.content === 'none')) continue;
+        const [w, h] = at ? [parseFloat(s.width), parseFloat(s.height)] : [r.width, r.height];
+        if (!(w >= 24 && h >= 24) || !inView(e, at ? { ...r.toJSON(), width: Math.max(r.width, w) } : r)) continue;
+        const [sizes, repeats] = [each(s.backgroundSize), each(s.backgroundRepeat)];
+        each(s.backgroundImage).forEach((layer, i) => {
+          const m = /^url\("?(.*?)"?\)$/.exec(layer);
+          const how = sizes[i % sizes.length];
+          if (!m || (!/^(cover|contain)$/.test(how) && repeats[i % repeats.length] !== 'no-repeat')) return;
+          jobs.push(
+            (async () => {
+              if (/^(cover|contain)$/.test(how)) return look(e, m[1], how, w, h);
+              const f = await raw(m[1]);
+              if (!f || !f.w) return;
+              const part = (x, whole) => (/%$/.test(x) ? (parseFloat(x) * whole) / 100 : /px$/.test(x) ? parseFloat(x) : 0);
+              const [x, y = 'auto'] = how.split(/\s+/);
+              let [dw, dh] = [part(x, w), part(y, h)];
+              const free = !dw || !dh;
+              if (!dw && !dh) [dw, dh] = [f.w, f.h];
+              dw = dw || (dh * f.w) / f.h;
+              dh = dh || (dw * f.h) / f.w;
+              return look(e, m[1], free ? 'cover' : 'fill', dw, dh);
+            })(),
+          );
+        });
+      }
+    }
+    for (const c of document.querySelectorAll('canvas')) {
+      const r = c.getBoundingClientRect();
+      const k = c.width / (turned(c) ? c.offsetWidth : r.width);
+      if (inView(c, r) && k < 0.6 * Math.min(devicePixelRatio, need)) found.push({ name: label(c), wide: Math.round(r.width), have: c.width, k });
+    }
+    await Promise.all(jobs);
+    return found;
+  };
+
   // Is something else painted over element e at this point? null when the point cannot be asked.
   const covered = (e, x, y) => {
     const s = document.elementsFromPoint(x, y);

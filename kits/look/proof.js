@@ -163,6 +163,7 @@ const TITLES = {
   tap: 'tap target under 40 px',
   value: 'a value that went wrong (unless the page is about code or maths)',
   image: 'image missing',
+  soft: 'picture softer than the screen, or out of its proportions',
   request: 'file that did not load',
   font: 'font replaced',
   console: 'error in the console',
@@ -497,6 +498,7 @@ async function main() {
     const hasty = [];
     const crossed = new Map(); // words that something runs through -> the first picture that shows it
     const near = new Map(); // words that something drawn touches
+    const soft = new Map(); // pictures with too few pixels, the worst place of each
     const LIGHT_ONLY = 'no dark version: the page looks the same when the phone is set to dark; if a button of the page changes it, reach that with a "click" step';
     let failed = null;
     let behind = o.steps.length || o.alone ? [] : null; // the pages behind the first one, found once and then opened at every size
@@ -651,6 +653,10 @@ async function main() {
           for (const f of [...scan.faults, ...seen.low]) fault(f, `${base} at ${Math.round(f.x * z)}, ${Math.round(f.y * z)}`);
           for (const t of seen.crossed) if (!crossed.has(t)) crossed.set(t, base);
           for (const t of seen.near) if (!near.has(t)) near.set(t, base);
+          for (const s of await ask((n) => window.__proof.soft(n), phone ? 3 : 2)) {
+            const key = `${kind}|${s.flat ? 'flat' : s.bent ? 'bent' : 'few'}|${s.name}`;
+            if (!soft.has(key) || soft.get(key).k > s.k) soft.set(key, { ...s, where: base });
+          }
           if (seen.flat) fault({ kind: 'blank', what: 'the whole screen is one colour' }, base);
           if (scan.art)
             notes.add('a canvas fills most of the screen: what is drawn in it, words included, only your eye can judge');
@@ -841,6 +847,24 @@ async function main() {
       for (const [f, about] of sheets) console.log(`LOOK AT  ${f}  ${about}`);
       console.log(`singly   ${path.dirname(lines[0][0])}/: ${lines.map(([f, about]) => `${path.basename(f)} (${about})`).join(', ')}`);
     } else for (const [f, about] of lines) console.log(`LOOK AT  ${f}  ${about}`);
+    for (const [kind, need, whose] of [
+      ['phone', 3, 'his phone'],
+      ['wide', 2, 'a good computer'],
+    ])
+      for (const [sort, say, words] of [
+        ['few', (s) => `${s.name} ${s.wide} points wide with ${s.have} pixels, ${s.k.toFixed(1)} for each`, () => `with fewer pixels than ${whose} shows (${need} for each point), to be made again at that size, never enlarged`],
+        ['bent', (s) => `${s.name} ${s.bent}`, (n) => `pressed out of ${n > 1 ? 'their' : 'its'} proportions`],
+        ['flat', (s) => s.name, () => 'pressed flat, without any height'],
+      ]) {
+        const all = [...soft].filter(([k]) => k.startsWith(`${kind}|${sort}|`)).map((x) => x[1]);
+        if (!all.length || (kind === 'wide' && sort !== 'few' && all.every((s) => soft.has(`phone|${sort}|${s.name}`)))) continue;
+        all.sort((a, b) => (a.k || 0) - (b.k || 0));
+        faults.set(`soft|${kind}|${sort}`, {
+          kind: 'soft',
+          what: `${all.length} ${all.length > 1 ? 'pictures' : 'picture'} ${words(all.length)}: ${all.slice(0, 5).map(say).join('; ')}${all.length > 5 ? ` and ${all.length - 5} more` : ''}`,
+          where: all[0].where,
+        });
+      }
     // the same missing file is heard on the network and seen in the page: once is enough
     for (const [k, f] of faults)
       if (
