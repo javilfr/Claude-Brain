@@ -28,7 +28,7 @@ MACHINE = re.compile(
     r"\s*(?:(?:\[[^\]\n]{1,80}\][ \t]*)?<(?:wake|relay|system-reminder|system-note|task-notification|cross-session-message|agent-message"
     r"|child-session-event|webhook-payload|routine-fire-payload|github-trigger-context|command-\w+|local-command-\w+|bash-\w+|user-memory-\w+)(?:[\s>]|$)"
     r"|\[(?:SYSTEM NOTIFICATION|Subagent hand-back|Request interrupted by user)|Another Claude session sent a message\b[^\n]{0,40}:|Stop hook feedback:"
-    r"|This session is being continued from (?:a previous conversation|another machine)|Caveat: The messages below|You are an auxiliary chat of "
+    r"|This session is being continued from (?:a previous conversation|another machine)|Caveat: The messages below|(?:ultracode\W{1,3})?You are an auxiliary chat of "
     r"|Claude Code restarted (?:in the middle of your last turn|while this )|Continue from where you left off\. (?:Note: this session|This session moved)"
     r"|(?:Tool loaded\.|Continue from where you left off\.)\s*$|(?s:.*?)<system-reminder>\s*This task fired at )")
 

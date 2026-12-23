@@ -381,8 +381,10 @@ def web_address(project: Path) -> str:
 
 def first_message(project: Path, ch: Chat, goes_on: bool = False) -> str:
     title = c.load_manifest(project).get("project", {}).get("title") or project.name
+    # Ultracode comes from the project's own settings file; the sentence only tells the chat to use it.
+    ultra = '"ultracode": true' in c.read_text(project / ".claude" / "settings.json")
     return (f"You are an auxiliary chat of {title}, on branch {ch.branch}. Read {FOLDER}/README.md, then {ch.file}, and do that job "
-            f"completely, without asking. "
+            f"completely, without asking. " + ("Work in ultracode for the whole job: use the Workflow tool for every substantial step. " if ultra else "")
             + (f"An earlier chat began this and is gone: its work is on your branch. Read its report and `git log --oneline -15` first, then "
                f"your brief as it is now (`git fetch -q origin {ch.main} && git show FETCH_HEAD:{ch.file}`), and go on from there. " if goes_on else "")
             + f"Push after every finished piece, only to your own branch: the main chat merges. Keep "
