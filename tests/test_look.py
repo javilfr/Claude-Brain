@@ -744,10 +744,10 @@ class Skill(unittest.TestCase):
     def test_the_skill_is_short(self):
         # The only text a visual build reads, in place of brain-project. 1,500 bytes more since the plates came to it, 1,500 more since each device and use gets a composition of its own (his word, 22 December),
         # 700 more since the opening is looked at before the rest exists, 400 more for photographs and pictures as fine as the screen (his words, 23 December),
-        # 300 more so that he can open it before the last hour.
+        # 300 more so that he can open it before the last hour, 600 more so that what stands beside a plate is of its kind and a builder's own pictures are measured too.
         body = re.sub(r"\A---\n.*?\n---\n+", "", self.text, flags=re.S)
         self.assertNotEqual(body, self.text)
-        self.assertLessEqual(len(body.encode()), 15100)
+        self.assertLessEqual(len(body.encode()), 15700)
 
     def test_the_skill_points_to_tools_that_exist(self):
         named = set(re.findall(r"\bLOOK/([\w./-]*\w)", self.text))
