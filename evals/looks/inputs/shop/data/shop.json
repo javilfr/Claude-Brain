@@ -1,0 +1,22 @@
+{
+  "name": "Loose Nut",
+  "what": "Bicycle workshop. Two people, one stand each, a cat.",
+  "people": [{"name": "Wren", "does": "wheels and gears, builds every wheel by hand"}, {"name": "Okke", "does": "brakes, bearings, old steel frames"}],
+  "cat": "Sprocket, sleeps in the box for inner tubes",
+  "where": "14 Ropewalk, Porthmere. The green door behind the fish market, ramp on the left.",
+  "phone": "01632 960 214",
+  "hours": {"Tue-Fri": "8:00-18:00", "Sat": "9:00-14:00", "Sun-Mon": "closed"},
+  "first_hour": "From 8 to 9 we only do punctures and brakes, while you wait, for people who ride to work.",
+  "prices": [
+    {"job": "Puncture, tube included", "price": 14, "time": "15 minutes, while you wait"},
+    {"job": "Brake pads, both wheels", "price": 32, "time": "30 minutes, while you wait"},
+    {"job": "Chain and cassette", "price": 68, "time": "same day"},
+    {"job": "Wheel trued", "price": 18, "time": "same day"},
+    {"job": "Wheel built by hand", "price": 95, "time": "one week, rim and hub extra"},
+    {"job": "Whole bicycle, taken apart and put together again", "price": 145, "time": "three days, we lend you one"}
+  ],
+  "lend": "Four bicycles to borrow while yours is here. Free. The red one has no gears and everybody wants it.",
+  "says": ["We show you the part we took out.", "If it isn't worth repairing we say so.", "No appointment. Whoever is first is first."],
+  "since": 2009,
+  "wheels_built": 2316
+}
