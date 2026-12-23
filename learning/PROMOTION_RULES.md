@@ -23,6 +23,7 @@ A lesson counts from the moment it is folded in. There are no votes and no waiti
 ## A line about looks
 
 - A line about how things should look goes in only after a blind reading of at least one whole app built with it, against the same app without it (`evals/looks/README.md`).
+- Its price and its minutes are read beside its mark. A line that makes builds dearer or slower has to bring at least half a point for it: looked at one by one, every line was worth its money, and together they had made some builds three times as dear.
 - His own words are the exception: they go in at once.
 - This was learned the hard way: a line that sounded right went in without a reading, and the app built with it got 6.5 of 10 where the one without it had 8.3.
 

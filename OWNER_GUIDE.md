@@ -33,6 +33,7 @@ The brain is a repository you attach to a Claude Code chat next to your project.
 | **All chats in ultracode** | In a long project every chat the main chat opens from then on works with many helpers at once. It uses clearly more of your week. |
 | **Hand over** | Everything saved, and one line to paste in a new chat. |
 | **Go back** | The project returns to what was online before this version, or to the day or version you name. Say it again and it goes further back. Nothing is erased. |
+| **A new model is out: test it** | The same short requests are built with the brain and without it. Fresh readers who do not know which is which give marks, and you get them with the price and the minutes. It says first what it will cost, and waits for your yes. |
 | **What did you learn?** | What the brain learned lately, in plain words. |
 
 All of it works in Spanish.

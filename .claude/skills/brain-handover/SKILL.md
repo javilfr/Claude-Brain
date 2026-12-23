@@ -8,7 +8,7 @@ description: Save and hand over to a new chat, or make this one smaller; "give m
 His long projects keep one main chat for days, and it loses nothing in a compaction as long as the state is in files. So do not hand over because the conversation is long: save, let it compact, `BRAIN resume`, go on. Hand over when he asks, when he wants another model, or when this chat is stuck or slow.
 
 - He asks for "the prompt": commit, `BRAIN checkpoint --push && BRAIN handover` (seconds), then the line, with "you can paste it now". The rest of the list below follows after that message.
-- He asks you to compact or to use less: save, then tell him in the same reply to type `/compact`, because a chat cannot do that itself. The best window is 400,000 tokens (he types `/autocompact 400k` once in a main chat; the chats you open get it from `BRAIN chats open`): left alone, a chat grows to 784,000 and pays up to 46% of its price for reading itself again; with 250,000 two chats spent an estimated 20 to 36% on summaries. Then read less: search long files, look at one overview picture first, `tail` long output.
+- He asks you to compact or to use less: save, then tell him in the same reply to type `/compact`, because a chat cannot do that itself. The best window is 400,000 tokens (he types `/autocompact 400k` once in a main chat; the chats you open get it from `BRAIN chats open`): left alone, a chat grows to 784,000 and pays up to 46% of its price for reading itself again; with 250,000 two chats read 40 and 46% of everything twice. Then read less: search long files, look at one overview picture first, `tail` long output.
 
 ## Before the last message
 
