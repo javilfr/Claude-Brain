@@ -925,7 +925,8 @@ class Skill(unittest.TestCase):
         # 800 more for the build that failed although its own stranger had said why in time: that look's first word decides, and what two of them stumble over goes.
         body = re.sub(r"\A---\n.*?\n---\n+", "", self.text, flags=re.S)
         self.assertNotEqual(body, self.text)
-        self.assertLessEqual(len(body.encode()), 18100)
+        # 200 more for what his own word is worth against a stranger's mark: strangers would have thrown away the two openings he loves.
+        self.assertLessEqual(len(body.encode()), 18300)
 
     def test_the_skill_points_to_tools_that_exist(self):
         named = set(re.findall(r"\bLOOK/([\w./-]*\w)", self.text))
