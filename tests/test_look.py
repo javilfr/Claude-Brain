@@ -410,6 +410,15 @@ class Look(unittest.TestCase):
         below = self.proof("wide-below", page(f'<div style="height:900px;overflow:hidden">{lines}</div><div style="height:900px;overflow:hidden">{half}</div>'), "--wide")[0].stdout
         self.assertRegex(below, r"The computer's opening page, screen 2: one rectangle, (3\d|4\d|5\d)% of it, holds nothing at all")
 
+    def test_phone_screens_that_hold_nothing_but_words_are_named(self):
+        """Behind a good opening readers named "screen after screen of text" more often than anything else."""
+        drawing = '<i style="display:block;height:420px;background:repeating-linear-gradient(45deg,#7a4a21 0 6px,#caa46a 6px 12px)"></i>'
+        text = "<p>" + "What there is to know of it stands here in words. " * 40 + "</p>"
+        said = self.proof("words-only", page(drawing + text * 5))[0].stdout
+        self.assertRegex(said, r"Only words: the first page, screens 2, 3(, \d)* of \d: without them \d%, \d%")
+        self.assertNotIn("Only words", self.proof("words-drawn", page((drawing + text) * 3))[0].stdout)
+        self.assertNotIn("Only words", self.proof("words-end", page(drawing + text))[0].stdout, "one screen of text at the end is no fault")
+
     def test_a_picture_softer_than_his_screen_or_out_of_proportion_is_named(self):
         """What he looks at is as fine as the screen he holds: three pixels for each point on his phone, two on a computer."""
         app = self.dir / "fine"

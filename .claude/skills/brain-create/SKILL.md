@@ -35,7 +35,7 @@ Money and minutes go into what you write, and into every round (a message of you
 
 - One round does all that needs no answer in between: write, build, photograph, and in the same message the `Read` of the sheet. Small repairs are collected, never sent one by one.
 - What you look at yourself lies on one sheet, phone screens side by side at 390 px each, the computer at 1440 px; at double size only the place you doubt.
-- What takes longer than ten seconds, a search, a painted scene, the tests, the stranger, runs in the background while you write the next piece. You never wait for it, and nothing is looked at twice that has not changed. A picture this machine computes for more than a minute, by a ray tracer or a solid model, is drawn another way: two makers stood still for twenty minutes before a card table.
+- What takes longer than ten seconds, a search, a painted scene, the tests, the stranger, runs in the background while you write the next piece. You never wait for it, and nothing is looked at twice that has not changed. A scene that a program computes with light and solid bodies is tried at a quarter of its size and made in full once, while you build on: what needs more than five minutes in all is drawn another way (a maker stood still for twenty-five before a card table).
 - Short code: one function for each kind of thing draws it large, small and by night from its data; data in rows; no comments, nothing written twice, nothing read that you have just written.
 
 ## The way

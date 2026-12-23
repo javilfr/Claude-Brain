@@ -506,6 +506,36 @@ async function bareOf(png) {
   return { share: best[0] / (cols * rows), at: best.slice(1).map((v) => Math.round(100 * v)) };
 }
 
+// How much of a phone's screen is drawn once its words are away, in squares of 12 points. "Screen after screen of text" was what readers named
+// most often behind a good opening: such screens had 0 to 9% left, those nobody called so 15 to 50%.
+async function drawnOn(png) {
+  const i = new Image();
+  i.src = `data:image/png;base64,${png}`;
+  await i.decode();
+  const [w, side] = [195, 6];
+  const h = Math.round((i.naturalHeight * w) / i.naturalWidth);
+  const x = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true });
+  x.drawImage(i, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h).data;
+  let drawn = 0;
+  let all = 0;
+  for (let ty = 0; ty + side <= h; ty += side)
+    for (let tx = 0; tx + side <= w; tx += side) {
+      let sum = 0;
+      let squares = 0;
+      for (let y = ty; y < ty + side; y += 1)
+        for (let k = tx; k < tx + side; k += 1) {
+          const v = 0.299 * d[4 * (y * w + k)] + 0.587 * d[4 * (y * w + k) + 1] + 0.114 * d[4 * (y * w + k) + 2];
+          sum += v;
+          squares += v * v;
+        }
+      all += 1;
+      drawn += squares / side ** 2 - (sum / side ** 2) ** 2 >= 4;
+    }
+  return all ? drawn / all : 1;
+}
+const WORDY = 0.1;
+
 // The share of a screen that another picture of it shows differently.
 async function apart([a, b]) {
   const [one, two] = await Promise.all(
@@ -612,8 +642,25 @@ function sayBare(bare) {
     );
 }
 
+// `wordy`: what each screen is, and how much of it is drawn. One such screen between two drawings or at the end is no fault; the first of a page is, and two in a row.
+function sayWordy(wordy) {
+  const pages = new Map();
+  for (const [what, share] of wordy) {
+    const [, page, n] = /^(.*?)(?:, screen (\d+) of.*)?$/.exec(what);
+    pages.set(page, [...(pages.get(page) || []), [+(n || 1), share]]);
+  }
+  for (const [page, all] of pages) {
+    const plain = (x) => x && x[1] < WORDY;
+    const bad = all.filter((x, i) => plain(x) && (i === 0 || plain(all[i - 1]) || plain(all[i + 1])));
+    if (!bad.length) continue;
+    console.log(
+      `\nOnly words: ${page}, ${all.length > 1 ? `${bad.length > 1 ? 'screens' : 'screen'} ${bad.map((x) => x[0]).join(', ')} of ${all.length}` : 'the whole screen'}: without them ${bad.map((x) => `${Math.round(100 * x[1])}%`).join(', ')} is drawn. Readers name this first. What stands there only as words becomes a drawing made from its facts, or falls away.`,
+    );
+  }
+}
+
 // For a script that plays the app by itself: the same measures for each picture it takes. One list for all of them, told at the end.
-const mine = { bench: null, faults: new Map(), crossed: new Map(), near: new Map(), places: [], soft: new Map(), bare: [], moving: [], dir: '', n: 0 };
+const mine = { bench: null, faults: new Map(), crossed: new Map(), near: new Map(), places: [], soft: new Map(), bare: [], wordy: [], moving: [], dir: '', n: 0 };
 async function shot(page, to, options = {}) {
   fs.mkdirSync(path.dirname(path.resolve(to)), { recursive: true });
   if (!/\.png$/i.test(to)) {
@@ -657,6 +704,7 @@ async function shot(page, to, options = {}) {
         const b = await mine.bench.evaluate(bareOf, shown);
         if (b && b.share >= 0.13) mine.bare.push([base, b]);
       }
+      if (phone && whole === to) mine.wordy.push([base, await mine.bench.evaluate(drawnOn, bare || shown)]);
     } finally {
       if (whole !== to) fs.rmSync(whole, { force: true });
     }
@@ -666,7 +714,7 @@ async function shot(page, to, options = {}) {
   return to;
 }
 async function told() {
-  const { faults, crossed, near, places, soft, bare, moving, dir, n } = mine;
+  const { faults, crossed, near, places, soft, bare, wordy, moving, dir, n } = mine;
   if (mine.bench && !mine.bench.isClosed()) {
     const sheet = path.join(dir, 'words.png');
     if (await enlarged(mine.bench, places, sheet)) console.log(`LOOK AT  ${sheet}  ${wordsSay(places)}`);
@@ -676,6 +724,7 @@ async function told() {
   console.log(faults.size ? `${faults.size} fault${faults.size > 1 ? 's' : ''} a machine can prove in ${n} picture${n > 1 ? 's' : ''}:` : `No fault a machine can prove in ${n} picture${n === 1 ? '' : 's'}.`);
   listed(faults);
   sayBare(bare);
+  sayWordy(wordy);
   metWords(crossed, near).forEach((x) => console.log(`Note: ${x}.`));
   if (moving.length) console.log(`Note: these moved while they were taken, so their words were not measured: ${moving.join(', ')}.`);
   Object.assign(mine, { bench: null, faults: new Map(), crossed: new Map(), near: new Map(), places: [], soft: new Map(), bare: [], moving: [], n: 0 });
@@ -775,6 +824,7 @@ async function main() {
     const unfinished = new Set();
     const dots = [];
     const hasty = [];
+    const wordy = []; // each phone screen, and how much of it is drawn
     const crossed = new Map(); // words that something runs through -> the first picture that shows it
     const near = new Map(); // words that something drawn touches
     const places = []; // where on which picture
@@ -914,7 +964,7 @@ async function main() {
           if (theme === 'light')
             for (const { key, b, part } of await ask(() => window.__proof.small()))
               if (!tiny.has(key) || tiny.get(key).part < part - 0.01) tiny.set(key, { b, part, k: vw, photo });
-          const { scan, seen } = await gauge(page, bench, photo, ask, last, phone);
+          const { scan, seen, shown, bare } = await gauge(page, bench, photo, ask, last, phone);
           const z = (vw * (phone ? 2 : 1)) / scan.k;
           const base = path.basename(photo).replace(/png$/, o.webp ? 'webp' : 'png');
           const whole = await ask(() => window.__proof.page()); // again in each state: an open form may be what is too wide
@@ -934,6 +984,7 @@ async function main() {
           if (scan.dots) dots.push(base);
           (inside ? back : tiles).push({ file: photo, label: path.basename(photo, '.png').replace(/-/g, ' ') });
           lines.push([photo, about]);
+          if (phone && theme === 'light') wordy.push([lines[lines.length - 1], await bench.evaluate(drawnOn, bare || shown)]);
         };
         const screens = async (name, about, most = MAX_SCREENS) => {
           // from the top to the end, each screen starting where the last one ended
@@ -1157,6 +1208,7 @@ async function main() {
         `\nThe opening screen, for your eye: detail ${calm.middle.toFixed(0)} in the middle (rich from 12 on), its calmest third ${(100 * calm.still).toFixed(0)}% still. Strangers called screens calm from 70% on; under that, take something away there or gather the words, and leave the rich part rich.`,
       );
     sayBare(bare);
+    sayWordy(wordy.map(([line, share]) => [line[1].replace(/^light, behind it: (.*?)(?=, screen \d|$)/, 'the page “$1”').replace(/^light(?=,|$)(, (?!screen \d))?/, (m, more) => (more ? '' : 'the first page')), share]));
     for (const n of notes) console.log(`Note: ${n}.`);
     if (failed) {
       console.error(`\nproof: stopped. ${failed}`);
