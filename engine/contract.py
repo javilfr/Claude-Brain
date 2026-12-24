@@ -546,6 +546,8 @@ def validate(project: Path, brain_root: Path | None = None) -> list[str]:
     for g in m.get("gates", []) if isinstance(m.get("gates"), list) else []:
         if isinstance(g, dict) and g.get("kind") == "command" and "command" not in g:
             errs.append(f"gate {g.get('id')}: kind 'command' needs a command (may be empty until known)")
+        if isinstance(g, dict) and "files" in g and not (isinstance(g["files"], list) and g["files"] and all(isinstance(p, str) and p.strip() for p in g["files"])):
+            errs.append(f"gate {g.get('id')}: files is a list of the folders and files it looks at; without a right one it runs for every change")
     from . import req
     try:
         req.load(project)

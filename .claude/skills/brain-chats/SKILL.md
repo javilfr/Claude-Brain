@@ -59,7 +59,8 @@ You are the main chat. The others have only the project's repository: its `CLAUD
 
 1. Do what stands under "For the main chat", and run `BRAIN check <id> -- <its check>` for every feature the part finished that the merge did not name.
 2. Look at the result yourself, as he will, beside the other parts: do two of them look or behave alike by accident? Repair small things here; send larger ones back with `answer`. When the last part is in, an `eye` gets the look at the whole ("Divide", first point).
-3. When the round is in, put the new parts' checks into the project's suite (`brain-project`, "Checks run once"), then one release, which runs it: `BRAIN release --run-gates --push`. Then `BRAIN checkpoint`, as after a feature.
+3. **It goes online the same hour.** A part that is right and better than what stands there goes out now, its check in the project's suite (`brain-project`, "Checks run once"): `BRAIN release --run-gates --push`, one picture of it to him, `BRAIN checkpoint`. What he told goes first, by itself if the look takes longer: which things are his, a name, a correction. No part waits for the others, for the end of the round or for a better mark: in a real archive ten better parts and six facts of his lay on branches a whole evening to be polished, and he found none of them on his phone.
+4. Five releases of that evening stopped one after the other, each at one small fault. What goes out together first meets in a side copy (`git worktree add <scratchpad>/next -b next`, installed there) and passes the quick checks; there you also go on while a long check runs here, and `git merge --ff-only next` brings it in.
 
 ## End
 

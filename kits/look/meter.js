@@ -37,7 +37,7 @@ const stamp = (folder) => {
 // The record of whoever calls this, a chat or one of its helpers: the one whose newest message holds this very call.
 function record(name) {
   const id = process.env.CLAUDE_CODE_SESSION_ID || '';
-  if (!/^[\w-]{8,}$/.test(id)) return [];
+  if (!/^[\w-]{8,}$/.test(id)) return { all: [] };
   const all = path.join(process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude'), 'projects');
   const files = [];
   const helpers = (dir) => {
@@ -50,32 +50,55 @@ function record(name) {
     if (fs.existsSync(path.join(all, p, `${id}.jsonl`))) files.push(path.join(all, p, `${id}.jsonl`));
     if (fs.existsSync(path.join(all, p, id, 'subagents'))) helpers(path.join(all, p, id, 'subagents'));
   }
+  // A call that has only just begun stands in the record a moment later.
+  for (let n = 0; n < 5; n += 1) {
+    if (n) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 300);
+    const calling = whoCalls(files, name);
+    const own = calling.length > 1 ? calling.filter((c) => c.named) : calling;
+    if (own.length === 1) return { all: said(own[0].f, 200e6), helper: /(^|[\\/])agent-[^\\/]*$/.test(own[0].f) };
+  }
+  return { all: [] }; // nobody, or two that cannot be told apart: rather no number than another's
+}
+
+function whoCalls(files, name) {
   const calling = [];
   for (const f of files) {
     if (Date.now() - fs.statSync(f).mtimeMs > 15 * 60000) continue;
-    const said = [];
-    for (const line of fs.readFileSync(f, 'utf8').split('\n')) {
-      if (!line.includes('"assistant"')) continue;
-      try {
-        const x = JSON.parse(line);
-        if (x.type === 'assistant' && x.timestamp && x.message && x.message.usage) said.push(x);
-      } catch {} // the line that is just being written
-    }
-    const newest = said.length ? said[said.length - 1].message.id : '';
-    const now = said.filter((x) => x.message.id === newest).flatMap(calls).filter((c) => /\b(meter|see)\.js\b/.test(c));
-    if (now.length) calling.push({ said, named: now.some((c) => c.includes(name)) });
+    const late = said(f, 16e6); // pictures that came back in the same moment lie behind the call
+    const newest = late.length ? late[late.length - 1].message.id : '';
+    const now = late.filter((x) => x.message.id === newest).flatMap(calls).filter((c) => /\b(meter|see)\.js\b/.test(c));
+    if (now.length) calling.push({ f, named: now.some((c) => c.includes(name)) });
   }
-  const own = calling.length > 1 ? calling.filter((c) => c.named) : calling;
-  return own.length === 1 ? own[0].said : []; // two that cannot be told apart: rather no number than another's
+  return calling;
+}
+
+// What was said last in a record; that of a chat which has run for days is a hundred megabytes and more.
+function said(f, most) {
+  const size = fs.statSync(f).size;
+  const n = Math.min(size, most);
+  const b = Buffer.alloc(n);
+  const fd = fs.openSync(f, 'r');
+  fs.readSync(fd, b, 0, n, size - n);
+  fs.closeSync(fd);
+  const all = [];
+  for (const line of b.toString('utf8').split('\n')) {
+    if (!line.includes('"assistant"')) continue;
+    try {
+      const x = JSON.parse(line);
+      if (x.type === 'assistant' && x.timestamp && x.message && x.message.usage) all.push(x);
+    } catch {} // the line that is just being written, or the first one, cut in two
+  }
+  return all;
 }
 
 function spent(folder) {
   const name = path.basename(path.resolve(folder));
   const since = stamp(folder);
-  const said = record(name).filter((x) => Date.parse(x.timestamp) >= since);
-  const from = said.findIndex((x) => calls(x).some((c) => c.includes(name)));
+  const its = record(name);
+  const all = its.all.filter((x) => Date.parse(x.timestamp) >= since);
+  const from = all.findIndex((x) => calls(x).some((c) => c.includes(name)));
   if (from < 0) return null;
-  const work = said.filter((x, i) => i >= from || x.message.id === said[from].message.id);
+  const work = all.filter((x, i) => i >= from || x.message.id === all[from].message.id);
   const rounds = new Map(); // one message stands in several lines, each with the count so far
   for (const x of work) {
     const was = rounds.get(x.message.id);
@@ -90,6 +113,7 @@ function spent(folder) {
     usd += ((u.input_tokens || 0) * fresh + (u.output_tokens || 0) * out + (u.cache_read_input_tokens || 0) * again + ((u.cache_creation_input_tokens || 0) - long) * five + long * hour) / 1e6;
   }
   return {
+    helper: its.helper,
     usd,
     minutes: (Date.now() - Date.parse(work[0].timestamp)) / 60000,
     rounds: rounds.size,
@@ -101,12 +125,15 @@ function spent(folder) {
 function cost(folder) {
   const s = spent(folder);
   if (!s) return '';
+  const now = `So far: $${s.usd.toFixed(2)}, ${Math.round(s.minutes)} minutes, ${s.rounds} rounds, ${Math.round(s.written / 1000)} thousand characters written`;
+  // A chat that has its whole project in its head and works on many things is not told to stop.
+  if (!s.helper) return `${now}. A small thing made in the chat itself may cost $${SMALL.usd.toFixed(2)} and ${SMALL.minutes} minutes`;
   const over = (share) => s.usd > share * MAY.usd || s.minutes > share * MAY.minutes;
   let next = '';
   if (over(1)) next = '\nThat is over. What is broken gets repaired, nothing else, and then it ends';
   else if (s.strangers && over(0.8)) next = '\nThis round is the last';
   else if (!s.strangers && over(0.6)) next = '\nThe first version has had its share: once nothing in it is broken it goes to the strangers as it stands';
-  return `So far: $${s.usd.toFixed(2)}, ${Math.round(s.minutes)} minutes, ${s.rounds} rounds, ${Math.round(s.written / 1000)} thousand characters written. All of it may cost $${MAY.usd} and ${MAY.minutes} minutes, a guide or a collection with a drawing for each of many places a third more, a small thing $${SMALL.usd.toFixed(2)} and ${SMALL.minutes} minutes${next}`;
+  return `${now}. All of it may cost $${MAY.usd} and ${MAY.minutes} minutes, a guide or a collection with a drawing for each of many places a third more${next}`;
 }
 
 function count(folder) {

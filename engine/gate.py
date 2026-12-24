@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import contextlib
 import fcntl
+import fnmatch
 import json
 import os
 import re
@@ -110,6 +111,19 @@ def _stop_with_us() -> None:
             signal.signal(sig, end)
 
 
+FIRST = -5
+
+
+def _goes_first(pid: int) -> None:
+    """A gate before whatever else this machine does, where that is allowed:
+    he waits for what it lets out, and a real project's checks went red on
+    nothing but the clock while helpers drew beside them."""
+    with contextlib.suppress(OSError):
+        os.setpriority(os.PRIO_PGRP, pid, FIRST)
+    with contextlib.suppress(OSError):  # the kernel shares its time among sessions first
+        Path(f"/proc/{pid}/autogroup").write_text(str(FIRST), encoding="ascii")
+
+
 _QUOTED = re.compile(r"\\.|'[^']*'|\"(?:\\.|[^\"\\])*\"|`[^`]*`|\$\([^()]*\)", re.S)  # what stands in these is no part of the command line itself
 _SHOWS = re.compile(r"\s*(?:\w+=\S*\s+)*(?:[\w./\-]*/)?(?:tail|head|cat|tee|sed|cut|tr|sort|uniq|awk|column|fold|nl|wc|less)(?![\w./\-])")
 
@@ -143,6 +157,8 @@ def execute(command: str, cwd: Path, project: Path | None, limit: float, tail: i
         proc = subprocess.Popen(["bash", "-o", "pipefail", "-c", command] if strict else command, shell=not strict, cwd=str(cwd), stdout=so, stderr=se,
                                 start_new_session=True, env=env, stdin=subprocess.DEVNULL if tick else None)
         _running[proc] = mark
+        if tick:
+            _goes_first(proc.pid)
         try:
             while True:
                 left = limit - (time.time() - start)
@@ -264,11 +280,28 @@ def aside_test(project: Path):
     return lambda path: is_record(path) or path.startswith(kept) or bool(GENERATED.search(path))
 
 
-def work_id(project: Path, commit: str = "HEAD") -> str:
+def places(g: dict) -> list[str]:
+    """What a gate says it looks at (``files``): folders, files, patterns.
+    Anything else than a list of names is no such word: then it looks at all."""
+    named = g.get("files")
+    if not isinstance(named, list) or not all(isinstance(p, str) for p in named):
+        return []
+    return [p.strip().removeprefix("./").strip("/") for p in named if p.strip().strip("./")]
+
+
+def _in(path: str, named: list[str]) -> bool:
+    return any(path == p or path.startswith(p + "/") or fnmatch.fnmatchcase(path, p) for p in named)
+
+
+def work_id(project: Path, commit: str = "HEAD", g: dict | None = None) -> str:
     """The code at a commit as one short id, "" when git cannot say: every
     file a gate has to do with. The manifest counts without its live address,
     which says where to look, not what is right. Two commits with one id need
-    the gates once, whatever their history."""
+    the gates once, whatever their history. With a gate that names its files:
+    only these, and every file that no gate names, for nobody else looks at
+    it. The manifest is not among them, its command is compared by itself."""
+    mine = places(g or {})
+    others = [p for x in effective_gates(project) for p in places(x)] if mine else []
     r = br.run(project, "ls-tree", "-r", "-z", commit)
     if r.returncode != 0:
         return ""
@@ -277,6 +310,8 @@ def work_id(project: Path, commit: str = "HEAD") -> str:
     for row in r.stdout.split("\0"):
         path = row.partition("\t")[2]
         if not path or aside(path):
+            continue
+        if mine and (path == ".brain/project.json" or not _in(path, mine) and _in(path, others)):
             continue
         if path == ".brain/project.json":
             try:
@@ -456,6 +491,11 @@ def gate_limit(g: dict) -> float:
 
 def _run_gate(project: Path, g: dict, seen: dict, tick) -> dict:
     rec = {"gate": g.get("id"), "kind": g.get("kind"), "at": c.now_iso(), "session": c.session_id(), **seen}
+    if places(g):
+        rec["work"] = work_id(project, seen["commit"], g)
+        if seen.get("files"):
+            rec["files"] = work_id(project, seen["tree"], g)
+    rec.pop("tree", None)
     if g.get("kind") != "command":
         return dict(rec, exit=None, note="manual gate: needs a person")
     if not (g.get("command") or "").strip():
@@ -502,7 +542,7 @@ def run_gates(project: Path, only: str | None = None, gates: list[dict] | None =
         tree = folder_tree(project)
         seen = {"commit": head_commit(project), "work": work_id(project), "dirty": tree_dirty(project)}
         if seen["dirty"]:
-            seen["files"] = work_id(project, tree) if tree else ""
+            seen.update(files=work_id(project, tree) if tree else "", tree=tree)
         if loud and any(g.get("command") for g in batch):
             last = max(_last_green(project, g) for g in batch)
             say(f"running {', '.join('gate ' + str(g.get('id')) for g in batch)}" + (f"; the last green run took {_mins(last)}" if last else ""))
@@ -570,7 +610,7 @@ def _last_green(project: Path, g: dict) -> float:
 
 def proof(project: Path, commit: str = "HEAD") -> tuple[list[tuple[dict, dict]], list[tuple[dict, str]]]:
     """([(gate, its green run on this very code)], [(gate, why it has none)])."""
-    work, green, open_ = work_id(project, commit), [], []
+    whole, green, open_ = work_id(project, commit), [], []
     ids: dict[str, str] = {}
 
     def on(r: dict) -> str:  # records from before the ``work`` field name a commit only
@@ -587,7 +627,8 @@ def proof(project: Path, commit: str = "HEAD") -> tuple[list[tuple[dict, dict]],
         if g.get("kind") != "command" or not (g.get("command") or "").strip():
             continue
         rows = _runs(project, g)[-40:]
-        here = [r for r in rows if r.get("command", g["command"]) == g["command"] and work and on(r) == work]
+        same = {whole, work_id(project, commit, g) if places(g) else whole} - {""}
+        here = [r for r in rows if r.get("command", g["command"]) == g["command"] and on(r) in same]
         if here and here[-1].get("exit") == 0:
             green.append((g, here[-1]))
             continue
@@ -773,6 +814,7 @@ def _holding(now: str) -> None:
 
 # ---------------------------------------------------------------- release
 ROUNDS = 3        # full or fast checks, and lost pushes, before it says what to do
+LONG = 300        # seconds; what takes longer for every change is worth splitting
 FOREGROUND = 480  # seconds; a chat's command is ended after 10 minutes unless it runs in the background
 AGAIN = "BRAIN release --run-gates --push"
 
@@ -817,7 +859,7 @@ def prove(project: Path, run: bool) -> bool:
         say(f"refusing to release: {NO_GATE}")
         return False
     for g, r in green:
-        say(f"gate {g['id']}: already green on this code, {str(r.get('at'))[:16]} on {str(r.get('commit'))[:7]}"
+        say(f"gate {g['id']}: already green on {'its files' if places(g) else 'this code'}, {str(r.get('at'))[:16]} on {str(r.get('commit'))[:7]}"
             + (f" in {_mins(float(r['seconds']))}" if r.get("seconds") else "") + "; not run again")
     if not open_:
         return True
@@ -832,6 +874,12 @@ def prove(project: Path, run: bool) -> bool:
     expected = sum(_last_green(project, g) for g in gates if not g.get("parallel")) + max(parallel, default=0)
     if expected > FOREGROUND:
         say(f"this takes about {_mins(expected)}, longer than a chat's command may run in the foreground (10 min): start it in the background with `timeout` 7200000")
+    if not br.is_brain(project):
+        for g in gates:
+            if not places(g) and _last_green(project, g) > LONG:
+                say(f"gate {g['id']} takes that long for every change, however small. Split, a release runs only what the change touches: in `gates` of "
+                    '.brain/project.json one entry for each part, {"id", "kind": "command", "command", "files": [the folders it looks at, shared ones too], '
+                    '"parallel": true where they do not disturb each other}, quick ones first; a file that no list names counts for all of them')
     return _passed(project, gates, f"a gate is red on {head_commit(project)[:7]}")
 
 

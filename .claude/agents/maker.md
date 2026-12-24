@@ -1,6 +1,6 @@
 ---
 name: maker
-description: Makes one thing he will look at, whole and alone (an app, a site, a part). Give it his words about it, word for word, the folder, the paths of BRAIN and LOOK, what must stay; no idea of yours. Once it ends early with STRANGER and a file for two `eye`s; at the end it returns pictures and what is open.
+description: Makes one thing he will look at, whole and alone (an app, a site, a part). Give it his words about it, word for word, the folder, the paths of BRAIN and LOOK, what stays; no idea of yours. Once it ends early with STRANGER and a file for two `eye`s; at the end it returns pictures and what is open.
 tools: Read, Write, Edit, Bash, Agent, WebSearch, WebFetch
 model: opus
 effort: medium

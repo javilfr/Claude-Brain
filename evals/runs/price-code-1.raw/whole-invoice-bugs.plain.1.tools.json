@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "git ls-files; git ls-files | grep -v -E '\\.(png|lock)$' | xargs tail -n +1",
+    "result_chars": 2494
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-1; git remote -v\npython3 -B - <<'E'\nfrom decimal import Decimal as D, ROUND_HALF_UP as H\nr=lambda x: D(str(x)).quantize(D('.01')…",
+    "result_chars": 439
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "cat > money.py <<'E'\n\"\"\"Money helpers.\"\"\"\nfrom decimal import ROUND_HALF_UP, Decimal\n\n\ndef round_cents(amount):\n    \"\"\"Round a euro amount to cents, half up (s…",
+    "result_chars": 2951
+  },
+  {
+    "n": 4,
+    "tool": "Bash",
+    "input": "for i in 1 2 3 4 5 6 7; do echo \"R$i: done\"; done > DONE.md\npython3 -B -m unittest discover -s tests 2>&1 | tail -3\ngit diff --stat main -- tests/test_invoice.…",
+    "result_chars": 302
+  }
+]

@@ -559,7 +559,7 @@ def collect(project: Path, ch: Chat, text: str) -> list[str]:
     if decided:
         f = project / ".brain" / "DECISIONS.md"
         have = c.read_text(f)
-        new = [d for d in decided if d not in have]
+        new = [d for d in decided if d.replace("|", "/") not in have]
         if new:
             with open(f, "a", encoding="utf-8") as fh:
                 fh.write(("" if have.endswith("\n") or not have else "\n")
@@ -584,6 +584,13 @@ def learned_earlier(project: Path, ch: Chat) -> int:
     return len(found)
 
 
+def reported(project: Path, ch: Chat) -> list[str]:
+    """The report of a merged chat: taken in, and what it asks for."""
+    file = f"{FOLDER}/{ch.name}.report.md"
+    text = c.read_text(project / file)
+    return ["  " + l for l in collect(project, ch, text)] + asked(text, file)
+
+
 def merge_one(project: Path, ch: Chat, force: bool = False, keep: bool = False) -> tuple[bool, list[str]]:
     """Bring one chat's work into this branch: only its own files, its check
     must pass on the result, and a red check leaves this branch as it was."""
@@ -591,13 +598,14 @@ def merge_one(project: Path, ch: Chat, force: bool = False, keep: bool = False) 
         return False, [f"{ch.name}: nothing has been pushed to {ch.branch}"]
     here = standing(ch) == "by hand"  # merged after a conflict, or kept with a red check: the rest is still to do
     if ch.ahead == 0 and not here:
-        if ch.sha != ch.merged and (ch.status == "planned" or ch.when <= _time(ch.opened) + OPENING_SECONDS):
+        if ch.sha != ch.merged and (ch.status == "planned" or ch.status != "merged" and ch.when <= _time(ch.opened) + OPENING_SECONDS):
             return False, [f"{ch.name}: nothing pushed yet, its branch is still where it began"]
         if ch.answered > ch.opened and ch.sha == ch.merged:
             return False, [f"{ch.name}: nothing new since your answer; what it had pushed before is in this branch"]
+        took = reported(project, ch) if (ch.status, ch.merged) != ("merged", ch.sha) else []  # merged with plain git, nobody has read it yet
         ch.status, ch.merged = "merged", ch.sha
         write(project, ch)
-        return True, [f"{ch.name}: already in this branch"]
+        return True, [f"{ch.name}: already in this branch" + (", its report is taken in now" if took else ""), *took]
     if not here and not force and ch.state == "done" and standing(ch) != "done":
         return False, [f"{ch.name}: not merged, what it calls done is older than your last answer. Wait for its new report, or merge it as it is with --force"]
     if not here and ch.state != "done" and not force:
@@ -645,8 +653,7 @@ def merge_one(project: Path, ch: Chat, force: bool = False, keep: bool = False) 
         lines.append(f"{ch.name}: merged, `{c.clip(command, 80)}` passes ({r.get('seconds', 0):.0f} s)" + _passed(project, command, r))
     else:
         lines.append(f"{ch.name}: merged. No check ran: its brief names none and the project has no check_fast")
-    text = c.read_text(project / FOLDER / f"{ch.name}.report.md")
-    lines += ["  " + l for l in collect(project, ch, text)] + asked(text, f"{FOLDER}/{ch.name}.report.md")
+    lines += reported(project, ch)
     ch.status, ch.merged = "merged", ch.sha
     write(project, ch)
     return True, lines

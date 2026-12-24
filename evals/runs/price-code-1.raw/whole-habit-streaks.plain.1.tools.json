@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "tool": "Bash",
+    "input": "git ls-files; git ls-files | grep -v -E '\\.(png|ico|jpg)$' | xargs tail -n +1; python3 -m unittest discover -s tests 2>&1 | tail -20",
+    "result_chars": 4402
+  },
+  {
+    "n": 2,
+    "tool": "Bash",
+    "input": "git checkout -q -b claude/chat-1\npython3 - <<'E'\nimport re\ndef sub(f, *prs):\n    s=open(f,encoding='utf-8').read()\n    for a,b in prs:\n        assert s.count(a…",
+    "result_chars": 1618
+  },
+  {
+    "n": 3,
+    "tool": "Bash",
+    "input": "T=$(mktemp -d)\npython3 -B - $T <<'E'\nimport sys,pathlib,habits,page\ns={\"habits\":{}}\nfor n in [\"Leer\",\"Andar treinta minutos por el parque cada mañana antes de …",
+    "result_chars": 233
+  },
+  {
+    "n": 4,
+    "tool": "Read",
+    "input": "/tmp/habit.png",
+    "result_chars": 23568
+  },
+  {
+    "n": 5,
+    "tool": "Bash",
+    "input": "for i in 1 2 3 4 5 6; do echo \"R$i: done\"; done > DONE.md\npython3 -B -m unittest discover -s tests 2>&1 | tail -3\ngit add habits.py page.py server.py static/st…",
+    "result_chars": 578
+  }
+]

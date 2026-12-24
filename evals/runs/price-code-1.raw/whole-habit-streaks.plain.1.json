@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 36391,
+  "stop_reason": "end_turn",
+  "session_id": "12af1c57-d733-4608-8abd-47ee31122499",
+  "total_cost_usd": 0.25019179999999996,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 16224,
+    "cache_read_input_tokens": 106999,
+    "output_tokens": 4948,
+    "output_tokens_details": {
+      "thinking_tokens": 675
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16224,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 474,
+        "cache_read_input_tokens": 26958,
+        "cache_creation_input_tokens": 1059,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1059
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 10,
+      "outputTokens": 4948,
+      "cacheReadInputTokens": 106999,
+      "cacheCreationInputTokens": 16224,
+      "webSearchRequests": 0,
+      "costUSD": 0.25019179999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 675,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16224,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All six requirements are done and committed on `claude/chat-1` (74961cd), but **the commit isn't pushed**. This clone has no `origin` remote, so the push failed. The container is reclaimed when the session ends, so give me a remote URL or copy the commit out before then.\n\n- **Check-ins and streaks (R1, R2):** `check_in` and `streak` are in `habits.py` and behave as you described. An unknown habit raises `KeyError` in both.\n- **Page (R3):** each habit shows its streak and a \"Hecho\" button that posts to `/check`. Habit names with quotes or `&` are escaped and still check in correctly.\n- **Server (R4):** I ran the real server with temporary data. Checking in raised the streak from 0 to 1, a second check-in the same day added nothing, and each request redirected to `/`. Posting an unknown habit just redirects without saving anything.\n- **Button height (R5):** in Chrome at 375px wide, all the buttons measure 44px tall, including \"Añadir\", and nothing scrolls sideways.\n- **Tests (R6):** `tests/test_streaks.py` has 11 new tests, and all 13 in the project pass. The `/check` route itself has no automated test; I only checked it by hand as above.\n\nI also added a few layout styles you didn't ask for, so the name, streak and button sit on one row and long names wrap. `DONE.md` marks R1 to R6 as done.",
+  "ttft_ms": 1543,
+  "type": "result",
+  "duration_ms": 39901,
+  "uuid": "1fc1002a-397c-463c-b13f-de2b3297b1e1",
+  "ttft_stream_ms": 629,
+  "time_to_request_ms": 76,
+  "first_content_frame_ms": 629,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

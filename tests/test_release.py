@@ -322,6 +322,68 @@ class Gates(World):
         self.assertEqual(self.ran(), ["full"])
         self.assertIn("already green on this code", out)
 
+    def test_a_gate_that_names_its_files_runs_only_when_one_of_them_or_one_that_nobody_names_has_changed(self):
+        p = self.project()
+
+        def gates(*more):
+            m = c.load_manifest(p)
+            m["gates"] = [{"id": i, "kind": "command", "command": f"echo {i} >> {self.runs}" + (f"; ! grep -q bad apps/{i}/*" if named else ""),
+                           **({"files": named, "parallel": True} if named else {})}
+                          for i, named in (("quick", None), ("birds", ["apps/birds", "packages"]), ("plants", ["./apps/plants/", "packages"]), *more)]
+            c.write_json(p / ".brain" / "project.json", m)
+
+        def ran_for(files, msg="work", **kw):
+            Path(self.runs).unlink(missing_ok=True)
+            self.put(p, files, msg)
+            code, out = self.release(p)
+            self.assertEqual(code, kw.get("code", 0), out)
+            return sorted(self.ran()), out
+        gates()
+        self.assertEqual(ran_for({"apps/birds/a.js": "1", "apps/plants/a.js": "1", "packages/b.js": "1"})[0], ["birds", "plants", "quick"])
+        ran, out = ran_for({"apps/plants/a.js": "2"})
+        self.assertEqual(ran, ["plants", "quick"])
+        self.assertIn("gate birds: already green on its files", out)
+        self.assertEqual(ran_for({"packages/b.js": "2"})[0], ["birds", "plants", "quick"], "both look at it")
+        self.assertEqual(ran_for({"apps/birdsong.js": "1"})[0], ["birds", "plants", "quick"], "a file that no gate names counts for all")
+        gates(("fish", ["apps/*sh/*.js"]))
+        self.assertEqual(ran_for({"apps/fish/a.js": "1"})[0], ["fish", "quick"], "a new gate beside them changes nothing for the others")
+        # a red one, and only what the repair touches runs again
+        ran, out = ran_for({"apps/plants/a.js": "bad", "apps/fish/a.js": "bad"}, code=1)
+        self.assertEqual(ran, ["fish", "plants", "quick"])
+        self.assertIn("gate plants: FAILED", out)
+        self.assertIn("gate fish: FAILED", out, "both are named at once")
+        self.assertEqual(ran_for({"apps/plants/a.js": "3"}, code=1)[0], ["fish", "plants", "quick"])
+        self.assertEqual(ran_for({"apps/fish/a.js": "3"})[0], ["fish", "quick"])
+        # run before the commit
+        (p / "apps/plants/a.js").write_text("4")
+        gate.run_gates(p)
+        self.assertEqual(ran_for({"apps/birds/a.js": "2"})[0], ["birds", "quick"])
+        # what is no list of names means: it looks at everything
+        for wrong in ("apps/birds", [], [1], ["", "./"]):
+            self.assertEqual(gate.places({"files": wrong}), [], wrong)
+
+    def test_one_long_gate_for_every_change_is_named_and_a_split_one_is_not(self):
+        p = self.project()
+        for n, named in enumerate((None, ["mine.txt"])):
+            m = c.load_manifest(p)
+            m["gates"][0].update({"files": named} if named else {})
+            c.write_json(p / ".brain" / "project.json", m)
+            self.put(p, {"mine.txt": f"{n}\n"})
+            c.append_jsonl(gate.gates_path(p), {"gate": "checks", "command": f"sh {self.script}", "exit": 0, "seconds": 900, "at": "2026-01-01T00:00:00Z"})
+            code, out = self.release(p)
+            self.assertReleased(p, code, out)
+            (self.assertNotIn if named else self.assertIn)("takes that long for every change, however small. Split,", out)
+
+    @unittest.skipUnless(hasattr(os, "geteuid") and os.geteuid() == 0, "only the machine's owner may put a program before the others")
+    def test_a_gate_goes_before_other_work_on_the_machine_and_a_check_by_hand_does_not(self):
+        p = self.project()
+        m = c.load_manifest(p)
+        m["gates"][0]["command"] = f"sleep .3; nice >> {self.runs}"
+        c.write_json(p / ".brain" / "project.json", m)
+        gate.run_gates(p)
+        self.assertEqual(self.ran(), [str(os.getpriority(os.PRIO_PROCESS, 0) if gate.FIRST > 0 else gate.FIRST)])
+        self.assertEqual(gate.execute("nice", p, p, 20)["shown"], [str(os.getpriority(os.PRIO_PROCESS, 0))])
+
     def test_a_recorded_check_with_the_gates_command_counts_only_from_the_projects_folder(self):
         p = self.project()
         self.put(p, {"mine.txt": "y\n"})

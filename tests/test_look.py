@@ -313,7 +313,7 @@ class Look(unittest.TestCase):
         begun = message(2, 10, said("I look"), bash(f"ls {repo}"), out=10_000, cache_read_input_tokens=1_000_000, cache_creation_input_tokens=100_000)
         mine.write_text(before + begun + message(3, 1, call, out=20_000, cache_creation_input_tokens=100_000, cache_creation={"ephemeral_1h_input_tokens": 100_000, "ephemeral_5m_input_tokens": 0}))
         # 30,000 written, a million read again, 100,000 kept for five minutes, 100,000 for an hour
-        self.assertRegex(ask(), r"^So far: \$2\.10, 10 minutes, 2 rounds, 0 thousand characters written\. All of it may cost \$4 and 25 minutes, .* a small thing \$1\.50 and 6 minutes$")
+        self.assertRegex(ask(), r"^So far: \$2\.10, 10 minutes, 2 rounds, 0 thousand characters written\. All of it may cost \$4 and 25 minutes, a guide or .* a third more$")
         self.assertIn("Code: 3 of 80", ask(CLAUDE_CODE_SESSION_ID=""), "no record: the code is counted")
         self.assertIn("Code: 3 of 80", ask(HOME=str(self.dir / "nobody")))
         # when its time has come, it says so
@@ -334,6 +334,17 @@ class Look(unittest.TestCase):
         self.assertIn("So far: $1.30", ask())
         mine.write_text(begun + message(3, 1, call, out=20_000, model="claude-other-9"))
         self.assertIn("Code: 3 of 80", ask(), "a model without a price here")
+        # a chat that has run for days: a long record, and nobody tells it to stop
+        mine.unlink()
+        own = home / f".claude/projects/-work/{sid}.jsonl"
+        own.write_text("x" * 17_000_000 + "\n" + begun + message(3, 1, call, out=400_000))
+        self.assertRegex(ask(), r"^So far: \$8\.90, 10 minutes, 2 rounds, 0 thousand characters written\. A small thing made in the chat itself may cost \$1\.50 and 6 minutes$")
+        # the call that asks has only just begun and stands in the record a moment later
+        own.write_text(begun + message(3, 1, bash("ls"), out=20_000))
+        late = threading.Timer(0.6, lambda: own.write_text(begun + message(3, 1, call, out=20_000)))
+        late.start()
+        self.assertIn("So far: $1.30", ask())
+        late.join()
 
     def test_the_prices_of_the_meter_are_the_brains(self):
         prices = json.loads(node("-p", f"JSON.stringify(require({json.dumps(str(LOOK / 'meter.js'))}).PRICE)").stdout)

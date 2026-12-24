@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 47052,
+  "stop_reason": "end_turn",
+  "session_id": "ad885674-2f1b-4923-81f5-fb1426e3c754",
+  "total_cost_usd": 0.2736506,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 16501,
+    "cache_read_input_tokens": 103813,
+    "output_tokens": 6042,
+    "output_tokens_details": {
+      "thinking_tokens": 1470
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16501,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 624,
+        "cache_read_input_tokens": 27730,
+        "cache_creation_input_tokens": 564,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 564
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 10,
+      "outputTokens": 6042,
+      "cacheReadInputTokens": 103813,
+      "cacheCreationInputTokens": 16501,
+      "webSearchRequests": 0,
+      "costUSD": 0.2736506,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1470,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16501,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The wrong totals and due dates are fixed, and all 7 requirements are done. All 11 tests pass, including the 4 existing ones, which I didn't change.\n\n**Not pushed yet:** the work is committed on `claude/chat-1` (c2ae727), but this repository has no remote set up. This container is temporary, so give me a remote URL to push to, or copy the commit out, before the session ends.\n\n| Bug | Where | Cause |\n|---|---|---|\n| Totals not rounded half up | `money.py`, `round_cents` | Cut off the extra decimals instead of rounding |\n| \"Food\" or \"BOOKS\" charged 21% | `tax.py`, `rate_for` | Category lookup was case-sensitive |\n| VAT charged on the full price despite a discount | `invoice.py`, `line_vat` | Discount code wasn't passed on |\n| Wrong due dates, and crashes in December or for dates like 31 January | `invoice.py`, `due_date` | Moved to the same day next month instead of adding 30 days |\n| Net amount a cent low on exact half cents | `invoice.py`, `line_net` | Floating-point multiplication: 3 × 0.145 came out just under 0.435 |\n| VAT a cent low on exact half cents | `invoice.py`, `line_vat` | Same problem: 10% of 0.35 came out just under 0.035 |\n\nThe last two would have remained after fixing only the rounding function, so the multiplication now uses exact decimals. Function names and arguments are the same, and amounts still come back as floats.\n\nI put each bug back one at a time, and at least one test in `tests/test_regressions.py` failed every time. `BUGS.md` and `DONE.md` are written as you asked.\n\n**Negative amounts:** the README doesn't say how to round these, for example on refunds. They now round away from zero, so -2.675 becomes -2.68.",
+  "ttft_ms": 1494,
+  "type": "result",
+  "duration_ms": 48193,
+  "uuid": "57dde53d-f9fa-4235-9e06-99fbece0118d",
+  "ttft_stream_ms": 643,
+  "time_to_request_ms": 90,
+  "first_content_frame_ms": 644,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

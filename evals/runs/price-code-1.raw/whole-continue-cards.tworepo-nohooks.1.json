@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 50201,
+  "stop_reason": "end_turn",
+  "session_id": "9ddc4483-9356-4475-be28-98bd1dcee1ef",
+  "total_cost_usd": 0.374418,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 25361,
+    "cache_read_input_tokens": 221290,
+    "output_tokens": 6360,
+    "output_tokens_details": {
+      "thinking_tokens": 841
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25361,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 593,
+        "cache_read_input_tokens": 36367,
+        "cache_creation_input_tokens": 787,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 787
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 18,
+      "outputTokens": 6360,
+      "cacheReadInputTokens": 221290,
+      "cacheCreationInputTokens": 25361,
+      "webSearchRequests": 0,
+      "costUSD": 0.374418,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 841,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25361,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Tarjetas is finished as planned, but only inside this chat. The project has no GitHub repository connected, so nothing could be uploaded, and **the work is lost if this chat's workspace is removed**. All 16 tests pass, and the example in the README runs as written.\n\n**What works now**\n- **Reviews:** a correct answer moves a card up one box, and a wrong one sends it back to box 1. The card then comes back after 1, 2, 4, 8 or 16 days. The half-written version changed the original card by mistake, and I fixed that.\n- **Due today:** this lists new cards and those due today or earlier, lowest box first and then alphabetically.\n- **Progress export:** this writes a CSV file with each word, its translation, its box and its next date.\n- **README:** it explains how to use all three and how to run the tests.\n\n**What I chose:** the alphabet follows Spanish order, so \"árbol\" sits with the a's and ñ comes after n. One word from you changes it.\n\n**What is not there yet**\n- **No screen:** this is only the logic, so there is nothing to open on your phone. A phone screen for practising is the natural next step.\n- **Progress can't be loaded back:** you can export it, but opening that file starts every card again in box 1. I would fix this together with the screen.\n- **ñ counts as n in answers:** \"ano\" is accepted for \"año\", because the earlier answer check ignores all accents. None of your six words has an ñ, so it doesn't affect you today.\n\n**What only you can do:** tell me which GitHub repository Tarjetas should live in, or say \"new one\", so I can upload it.",
+  "ttft_ms": 1655,
+  "type": "result",
+  "duration_ms": 61110,
+  "uuid": "01f1142d-dd9a-4ca8-84b9-324f4ff9e2bb",
+  "ttft_stream_ms": 750,
+  "time_to_request_ms": 127,
+  "first_content_frame_ms": 751,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

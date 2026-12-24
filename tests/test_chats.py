@@ -804,6 +804,22 @@ shared.css needs `.sheet { z-index: 5 }`.
         self.assertEqual(self.stands(), "merged")
         self.assertEqual(self.brain("audit")[0], 0)
 
+    def test_the_report_of_a_second_delivery_is_taken_in_also_after_a_plain_git_merge(self):
+        d = self.child(self.opened())
+        self.push(d, {"menu/index.html": "<nav>", ".brain/chats/menu.report.md": self.REPORT})
+        self.assertEqual(self.brain("merge", "menu")[0], 0)
+        self.push(d, {"menu/index.html": "<nav><b>", ".brain/chats/menu.report.md": "state: done\nAll of it.\n\n## He said\n- 3:41 pm: \"The red one stays\"\n\n"
+                      "## Decisions\n- The sheet opens to a third | half on a small phone, so the map stays visible\n"})
+        sh(self.p, "git", "fetch", "-q")
+        sh(self.p, "git", "merge", "-q", "--no-edit", "origin/claude/garden-menu")
+        code, out = self.brain("merge", "menu")
+        self.assertEqual(code, 0, out)
+        self.assertIn("already in this branch, its report is taken in now", out)
+        self.assertIn("The red one stays", (self.p / said.REQUESTS).read_text())
+        for _ in range(2):  # a second time adds nothing
+            self.assertEqual((self.p / ".brain/DECISIONS.md").read_text().count("opens to a third / half"), 1)
+            self.assertNotIn("taken in now", self.brain("merge", "menu")[1])
+
     def test_uncommitted_work_of_the_main_chat_is_never_swept_into_a_merge(self):
         d = self.child(self.opened())
         self.push(d, {"menu/index.html": "<nav>", ".brain/chats/menu.report.md": "state: done\nAll.\n"})
