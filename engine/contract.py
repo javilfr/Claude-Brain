@@ -146,7 +146,7 @@ CHAT_HOOK = ".brain/hooks/chat.py"
 # used stands once, in the skill brain-create; the project gets that text without what only a main chat can do.
 LOOK, LOOK_SKILL, LOOK_TEXT = c.BRAIN_ROOT / "kits" / "look", c.BRAIN_ROOT / ".claude/skills/brain-create/SKILL.md", ".brain/look/README.md"
 LOOK_TOOLS = {LOOK_TEXT: LOOK_SKILL, **{f".brain/look/{a}.md": c.BRAIN_ROOT / f".claude/agents/{a}.md" for a in ("eye", "guest")}, **{f".brain/look/{p.relative_to(LOOK).as_posix()}": p for p in sorted(LOOK.rglob("*"))
-                                        if p.suffix in (".js", ".json", ".md", ".py", ".jpg") and p.name not in ("choose.js", "package-lock.json", "measure.py")
+                                        if p.suffix in (".js", ".json", ".md", ".py", ".jpg") and p.name not in ("choose.js", "page.js", "package-lock.json", "measure.py")
                                         and not {"node_modules", "out", ".dev", "show", "__pycache__"} & set(p.relative_to(LOOK).parts)}}
 # Helpers with a kind of their own, and what sends one without back: it carries every tool of its chat and thinks as hard as that chat,
 # six times the price for the same finds (D-94). They lie where Claude Code looks for a project's own; a file there without the line below is the project's.

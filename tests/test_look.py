@@ -995,6 +995,60 @@ console.log(await p.evaluate(async () => { const i = document.images[0]; await i
         self.assertTrue(1200 < h < 2000, h)  # several lines, and still one look
 
 
+@unittest.skipUnless(has_browser(), "no browser here")
+class Page(unittest.TestCase):
+    """A finished app as a private page: the closed frame of claude.ai has no worker, no store and no other server."""
+
+    def app(self, more=""):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        d = Path(tmp.name) / "app"
+        for n in ("img", "studio", "js"):
+            (d / n).mkdir(parents=True)
+        (d / "index.html").write_text("""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Third Base</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="img/icon.png"><meta name="apple-mobile-web-app-title" content="Base"></head>
+<body><picture><source srcset="img/table.avif" type="image/avif"><img src="/img/table.svg" alt="the table"></picture><p id="n"></p><script type="module" src="js/main.js"></script></body></html>""")
+        (d / "js/main.js").write_text("""const n = Number(localStorage.getItem('hands') || 0) + 1; localStorage.setItem('hands', n); document.querySelector('#n').textContent = `hand ${localStorage.getItem('hands')}`;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').then((r) => r.update());
+""" + more)
+        (d / "img/table.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#0a4"/></svg>')
+        for n in ("sw.js", "app.webmanifest", "img/table.avif", "img/icon.png", "studio/make.js", "README.md"):
+            (d / n).write_text("self.x = 1;")
+        (d / ".vercelignore").write_text("# not for the public\nstudio\n*.md\n")
+        return d
+
+    def test_it_opens_where_worker_store_and_home_screen_are_refused(self):
+        d = self.app()
+        out = d.parent / "page"
+        r = node(LOOK / "page.js", d, "--out", out, "--about", 'A table "for two" & a book')
+        self.assertIn("without a fault", r.stdout, r.stderr)
+        self.assertEqual(r.returncode, 0)
+        self.assertEqual(sorted(p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file() and not p.name.startswith(".")), ["img/icon.png", "img/table.avif", "img/table.svg", "index.html", "js/main.js"])
+        h = (out / "index.html").read_text()
+        for gone in ("manifest", "apple-", "viewport-fit", "avif"):
+            self.assertNotIn(gone, h.replace("NO_AVIF", ""))
+        self.assertIn('<meta name="claude:search" content="A table &quot;for two&quot; &amp; a book">', h)
+        self.assertIn('src="./img/table.svg"', h)                                   # an address from the top would leave the page
+        calls = json.loads((d.parent / "page.json").read_text())
+        self.assertEqual(calls[0][0], {"as": "index.html", "path": str(out / "index.html")})
+        self.assertEqual(len(calls), 1)
+        self.assertTrue(all((d.parent / "page-seen" / f"{n}.png").stat().st_size > 500 for n in ("phone", "computer")))
+        self.assertIn("Third Base", node(LOOK / "page.js", d, "--out", out, "--about", "again").stdout + h)  # its own folder it may write anew
+
+    def test_what_does_not_work_there_is_said_and_nothing_of_others_is_overwritten(self):
+        d = self.app("fetch('/data/hands.json'); fetch('https://a.example/x').catch(() => {}); missing();\n")
+        r = node(LOOK / "page.js", d, "--out", d.parent / "page", "--about", "a table")
+        for said in ("not there: /data/hands.json", "asks another server: a.example", "stops: missing is not defined"):
+            self.assertIn(said, r.stdout)
+        self.assertEqual(r.returncode, 1)
+        (d.parent / "mine").mkdir()
+        (d.parent / "mine/letter.txt").write_text("dear")
+        for into in (d.parent / "mine", d / "page"):
+            r = node(LOOK / "page.js", d, "--out", into, "--about", "a table")
+            self.assertRegex(r.stdout, r"^No page: ")
+        self.assertEqual((d.parent / "mine/letter.txt").read_text(), "dear")
+
+
 @unittest.skipUnless(importlib.util.find_spec("numpy") and importlib.util.find_spec("PIL"), "numpy or Pillow is not here: cut.py is not tested")
 class Cut(unittest.TestCase):
     """A yellow page with a bird on it: dark back, white breast. What the model sees is told to it: no test asks the network."""

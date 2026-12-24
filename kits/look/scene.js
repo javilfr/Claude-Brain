@@ -49,7 +49,7 @@ const heights = () => { // what a phone shows with its bars, and without them
 };
 const picture = (url, file, small = {}) => {
   const p = document.createElement('picture'), s = document.createElement('source'), i = new Image();
-  if (!small[file]) { s.type = 'image/avif'; s.srcset = new URL(file + '.avif', url); p.append(s); }
+  if (!small[file] && !globalThis.NO_AVIF) { s.type = 'image/avif'; s.srcset = new URL(file + '.avif', url); p.append(s); }
   p.append(i); i.alt = ''; i.decoding = small[file] ? 'sync' : 'async'; i.draggable = false; i.src = small[file] || new URL(file + '.webp', url);
   return p;
 };
