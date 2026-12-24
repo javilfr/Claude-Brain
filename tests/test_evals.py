@@ -327,21 +327,16 @@ def _needs_browser(task_file: Path) -> bool:
 
 
 class ShippedTasks(unittest.TestCase):
-    def test_every_shipped_task_passes_audit(self):
-        results = E.audit(BRAIN / "evals" / "tasks")
-        self.assertGreaterEqual(len(results), 12)
-        bad = [r for r in results if r[1]]
-        if not _browser_ok():  # CI installs Playwright; elsewhere the browser tasks are left to test_browser_tasks
-            browser = {p.stem for p in (BRAIN / "evals" / "tasks").glob("*.json") if _needs_browser(p)}
-            bad = [r for r in bad if r[0] not in browser]
-        self.assertEqual(bad, [])
+    """Every task's own solution passes its grader, and its empty one does not. In parts:
+    one test over all of them took seven minutes, and no release could be faster than that."""
+    PLAIN, BROWSER = 4, 3
 
-    def test_browser_tasks_pass_audit(self):
-        if not _browser_ok():
+    def audited(self, browser: bool, part: int, parts: int) -> None:
+        if browser and not _browser_ok():
             self.skipTest("Node Playwright is not installed: the visual graders cannot run here")
-        files = [p for p in sorted((BRAIN / "evals" / "tasks").glob("*.json")) if _needs_browser(p)]
-        self.assertGreaterEqual(len(files), 4)
-        self.assertEqual([(p.stem, E.audit_task(E.load_task(p))) for p in files if E.audit_task(E.load_task(p))], [])
+        files = [p for p in sorted((BRAIN / "evals" / "tasks").glob("*.json")) if _needs_browser(p) == browser]
+        self.assertGreaterEqual(len(files), 4 if browser else 8)
+        self.assertEqual([(p.stem, bad) for p in files[part::parts] if (bad := E.audit_task(E.load_task(p)))], [])
 
     def test_split_families_and_size(self):
         tasks = E.load_tasks(BRAIN / "evals" / "tasks").values()
@@ -374,6 +369,12 @@ class ShippedTasks(unittest.TestCase):
         before = (work / "test_stats.py").read_text()
         self.assertFalse(E.grade(task, work)[0])
         self.assertEqual((work / "test_stats.py").read_text(), before)
+
+
+for _browser, _parts in ((False, ShippedTasks.PLAIN), (True, ShippedTasks.BROWSER)):
+    for _n in range(_parts):
+        setattr(ShippedTasks, f"test_{'browser' if _browser else 'shipped'}_tasks_pass_audit_{_n + 1}_of_{_parts}",
+                lambda self, browser=_browser, n=_n, parts=_parts: self.audited(browser, n, parts))
 
 
 class Runs(unittest.TestCase):

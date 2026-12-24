@@ -427,7 +427,8 @@ def project_check(project: Path) -> str:
 _B = "BRAIN_NO_NETWORK=1 python3 "
 # The brain's own gates. The quick ones first: a red one costs seconds.
 BRAIN_GATES = [{"id": i, "kind": "command", "command": _B + f"bin/brain {i}"} for i in ("doctor", "lint", "items check")] + \
-              [{"id": f"tests {n + 1} of 4", "kind": "command", "command": _B + f"tests/shard.py {n} 4", "parallel": True} for n in range(4)]
+              [{"id": f"tests {n + 1} of 8", "kind": "command", "command": _B + f"tests/shard.py {n} 8", "parallel": True} for n in range(8)]
+# Eight parts on a machine of four cores: the tests wait for a browser or a page most of the time; with four parts the cores stood idle at 88%.
 
 
 def effective_gates(project: Path) -> list[dict]:
