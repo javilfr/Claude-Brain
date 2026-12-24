@@ -1026,7 +1026,8 @@ class Skill(unittest.TestCase):
         # 6,000 more since one maker does the whole of it for about what the work costs without the brain (his word, 23 December): what it may cost, what the main chat does, the sheet of
         # views, two strangers, pictures that are the drawing. One agent reads it once, for four cents; a build it saves from one wrong turn costs a dollar less.
         # Two pages since 24 December: the main chat, which only calls the maker, carried the maker's page through all its rounds. Together no longer than the one page was, but for its head.
-        self.assertLessEqual(len(body.encode()), 2800)
+        # 300 more on the first since 24 December: in his chats a helper has no helpers, so the main chat brings the maker its two strangers.
+        self.assertLessEqual(len(body.encode()), 3100)
         self.assertLessEqual(len(self.page.encode()), 22200)
 
     def test_each_page_says_only_what_its_reader_does(self):
@@ -1034,6 +1035,15 @@ class Skill(unittest.TestCase):
         self.assertNotIn("SKILL.md", self.page)
         for only_main in ("BRAIN release", "BRAIN close", "BRAIN init", "SendMessage"):
             self.assertEqual((only_main in self.text, only_main in self.page), (True, False), only_main)
+
+    def test_the_stranger_comes_also_where_a_helper_has_no_helpers(self):
+        # Every cloud chat of his sets CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1: the maker has no tool to call an `eye`. It writes a file, ends its turn with one line, and the chat that called it does the rest.
+        agent = lambda n: (LOOK.parents[1] / f".claude/agents/{n}.md").read_text(encoding="utf-8")
+        self.assertIn("`STRANGER <path of the file>`", agent("maker"))
+        self.assertIn("`STRANGER <file>`", self.text)
+        self.assertIn("stranger-1.md", self.page)
+        self.assertIn("list-1.md", self.page)
+        self.assertRegex(agent("eye"), r"(?m)^tools: Read, Write$")  # its answer goes from file to file, not through the main chat
 
     def test_the_skill_points_to_tools_that_exist(self):
         named = set(re.findall(r"\bLOOK/([\w./-]*\w)", self.text + self.page))

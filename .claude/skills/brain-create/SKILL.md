@@ -13,6 +13,12 @@ hooks:
         - type: command
           command: 'for b in "$CLAUDE_PROJECT_DIR" "$CLAUDE_PROJECT_DIR"/*; do [ -f "$b/bin/brain" ] && [ -f "$b/.claude/hooks/session_end.py" ] && exec python3 "$b/.claude/hooks/session_end.py"; done; exit 0'
           timeout: 60
+  PreToolUse:
+    - matcher: Workflow|Agent|Task
+      hooks:
+        - type: command
+          command: 'for b in "$CLAUDE_PROJECT_DIR" "$CLAUDE_PROJECT_DIR"/*; do [ -f "$b/bin/brain" ] && [ -f "$b/.claude/hooks/named_helpers.py" ] && exec python3 "$b/.claude/hooks/named_helpers.py"; done; exit 0'
+          timeout: 10
 ---
 
 # Made by people
@@ -23,7 +29,8 @@ He rejects what looks generated. He wants far more detail in every part, calm as
 
 1. **Start** in one call: `BRAIN boot "<request>"`, and what it asks for: `BRAIN init <folder> --title "<title>"` for a new repository, `BRAIN adopt <folder>` for code without `.brain/`.
 2. **One call of `maker`,** in the background: his request word for word, and word for word what else he has said about this thing or its looks; the folder; the paths of `BRAIN` and `LOOK`; what exists and must stay. Not your idea and no plan of yours: it finds a better one. When this chat does not know the type `maker` yet, because it was open before the brain moved on: a `general-purpose` agent at effort medium, whose brief begins with "Read `<brain>/.claude/agents/maker.md`: you are that maker." What he writes meanwhile goes to it with `SendMessage`, in his words.
-3. **Its report** names pictures: open the two of the opening, and send him the one of the phone. What contradicts his words, and only that, goes back to it once. Its tests have just run and run again in "Finish": run none yourself and read no code.
+3. **Twice it ends early,** with the line `STRANGER <file>`, because a helper has no helpers. At once, in one turn: an `eye`, not in the background, told "Read <file> and do what it says."; then `SendMessage` to the maker: "The list is there." Look at nothing yourself on the way: after five minutes all the maker has read is paid for again.
+4. **Its report** names pictures: open the two of the opening, and send him the one of the phone. What contradicts his words, and only that, goes back to it once. Its tests have just run and run again in "Finish": run none yourself and read no code.
 
 **A small change,** an icon, a palette, names: those you do yourself, by `LOOK/README.md`; to a screen that stands, by points 4 to 7 of its "One screen".
 

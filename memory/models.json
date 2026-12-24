@@ -26,6 +26,8 @@
     "reviewer": {"model": "opus", "effort": "high"},
     "eye": {"model": "opus", "effort": "medium", "fixed": true},
     "guest": {"model": "opus", "effort": "medium", "fixed": true},
+    "maker": {"model": "opus", "effort": "medium", "fixed": true},
+    "reader": {"model": "opus", "effort": "medium", "fixed": true},
     "redteam": {"model": "opus", "effort": "xhigh"},
     "scout": {"model": "haiku", "effort": "low"}
   },

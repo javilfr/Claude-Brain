@@ -177,11 +177,11 @@ def build_one(run: str, task: str, m: dict, n: int, model: str, effort: str) -> 
     env = {**W.clean_env(), "HOME": str(root / "home"), "TMPDIR": str(root / "tmp"), "CLAUDE_CODE_TMPDIR": str(root / "tmp"), "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD": "1",
            "GH_TOKEN": "none", "GH_HOST": "github.invalid"}
     env.pop("CLAUDE_CONFIG_DIR", None)
-    web = ("WebFetch", "WebSearch")
-    closed = [x for x in F.CLOSED.split(",") if x not in web] + ["Bash(gh *)", "Bash(vercel *)"]
+    more = ("WebFetch", "WebSearch", "SendMessage")  # the last one wakes the maker when its stranger has looked
+    closed = [x for x in F.CLOSED.split(",") if x not in more] + ["Bash(gh *)", "Bash(vercel *)"]
     cwd = user if m["sha"] else user / task
     argv = ["claude", "-p", TASKS[task]["request"] + ASKED["ending"], "--output-format", "stream-json", "--verbose", "--model", model, "--effort", effort, "--max-turns", str(TURNS),
-            "--max-budget-usd", f"{USD:g}", "--permission-mode", "dontAsk", "--allowedTools", ",".join([F.TOOLS, *web]), "--disallowedTools", ",".join(closed),
+            "--max-budget-usd", f"{USD:g}", "--permission-mode", "dontAsk", "--allowedTools", ",".join([F.TOOLS, *more]), "--disallowedTools", ",".join(closed),
             "--append-system-prompt", W.CLOUD_TEXT.format(branch=branch), *(["--add-dir", str(user / task), "--add-dir", str(user / W.BRAIN_DIR)] if m["sha"] else [])]
     t0, late = time.time(), False
     with open(root / "chat.stream.jsonl", "w") as f, open(root / "chat.errors.txt", "w") as e:
