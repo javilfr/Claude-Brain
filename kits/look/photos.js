@@ -268,8 +268,11 @@ async function take(wanted, out, to, wide) {
         await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
         let no = before;
         for (const i of [...document.images]) { const box = document.createElement('div'); box.style.cssText = 'position:relative;flex:none'; i.replaceWith(box); no += 1; box.innerHTML = `<b style="position:absolute;left:0;top:0;padding:2px 9px;background:#000b;font-size:30px;line-height:36px">${no}</b>`; box.prepend(i); }
-        for (const r of document.querySelectorAll('.row')) { // more than five: several lines, as large as the sheet has room for
-          if (r.children.length <= 5) continue;
+        for (const r of document.querySelectorAll('.row')) { // more than five: several lines, as large as the sheet has room for; fewer wide ones: smaller, so that the last is not cut off
+          if (r.children.length <= 5) {
+            for (let h = 550; h >= 250 && r.scrollWidth > r.clientWidth; h -= 10) { r.style.height = `${h}px`; for (const i of r.querySelectorAll('img')) Object.assign(i.style, { height: `${h}px`, maxWidth: `${h * 1.6}px` }); }
+            continue;
+          }
           Object.assign(r.style, { flexWrap: 'wrap', height: 'auto' });
           for (let h = 560; h >= 100; h -= 10) { for (const i of r.querySelectorAll('img')) Object.assign(i.style, { height: `${h}px`, maxWidth: `${h * 1.6}px`, display: 'block' }); if (r.offsetHeight <= high) break; }
         }

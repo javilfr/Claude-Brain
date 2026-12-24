@@ -882,6 +882,29 @@ case "$url" in */pens) cat '{d}/page.html';; */small.jpg) cat '{d}/small.jpg';; 
             r = node(LOOK / "photos.js", "--take", "3", "--wide", "800", "--out", d / "photos", "--to", d / "art", env=env)
             self.assertEqual(r.stdout, "pen-3.jpg  800x600  rights not known: only for what stays private\n", r.stderr)
 
+    @unittest.skipUnless(importlib.util.find_spec("PIL"), "pillow is needed")
+    def test_four_wide_pictures_stand_in_one_row_and_none_is_cut_off(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            for i in range(1, 5):                                                    # bars of another width and colour each: no two are taken for the same picture
+                im = Image.new("RGB", (1200, 600), (250, 240, 60 * i))
+                for x in range(0, 1200, 90 * i):
+                    im.paste((200 - 40 * i, 30, 40 * i), (x, 0, x + 45 * i, 600))
+                im.save(d / f"{i}.png")
+                with open(d / f"{i}.png", "ab") as out:
+                    out.write(b"\0" * 9000)
+            (d / "page.html").write_text("".join(f'<img src="{i}.png">' for i in range(1, 5)))
+            env = instead_of(d / "bin", "curl", f"""for url; do :; done
+case "$url" in */wide) cat '{d}/page.html';; */[1-4].png) cat '{d}/'"${{url##*/}}";; *) exit 6;; esac; printf '\n200  %s' "$url"
+""")
+            r = node(LOOK / "photos.js", "Bridge = https://a.example/wide", "--out", d / "photos", env=env)
+            self.assertIn("Bridge: 1-4\n", r.stdout, r.stderr)
+            sheet = Image.open(d / "photos/sheet-1.jpg").convert("RGB")
+            edge = [sheet.getpixel((2180, y)) for y in range(60, sheet.height - 30, 5)]
+            self.assertTrue(all(abs(c - 0x77) < 12 for p in edge for c in p), "the last picture runs over the edge of the sheet")
+            self.assertTrue(any(abs(c - 0x77) > 40 for y in range(60, 300, 5) for c in sheet.getpixel((2050, y))), "and it is there")
+
     def catalogues(self, refuse=""):
         """A folder and a curl that answers as the open catalogues do; each address brings a picture of its own, a house in `refuse` says 429."""
         tmp = tempfile.TemporaryDirectory()
