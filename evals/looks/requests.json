@@ -80,6 +80,7 @@
    }
   },
   "porto": {
+   "closed": "no trip is invented any more, not in a test either (his rule of 24 December 2026); what it has shown before stays",
    "request": "New project: a guide for three days in Porto with my parents, what we want to see is in data/plan.json. They open it on their phones in the street, I look at it on the computer before we go. It has to look like it was made for exactly this trip, full of detail but calm, and never vibe coded.",
    "true": "are the places recognizable and in the right place; does it serve parents of 70 and 72 in the street (what now, where to sit, where the lift is) and whoever plans at the computer",
    "sheets": {"1": "the opening screen before the trip and further down on it", "2": "its other views, one screen each; the last pair is how it opens in the street on the second morning", "3": "pages of two single places"},

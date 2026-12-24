@@ -306,6 +306,14 @@ class Marks(Work):
 
 
 class Build(Work):
+    def test_a_closed_request_is_not_built(self):
+        # His rule of 24 December 2026: no trip is ever invented, not in a test either.
+        with mock.patch.object(L, "build_one", side_effect=AssertionError("started")):
+            with self.assertRaisesRegex(SystemExit, "not built: porto, no trip is invented"):
+                L.main(["build", "t", "alone", "stones,porto"])
+            self.assertNotIn("porto", said(L.main, ["build", "t", "alone"]))
+        self.assertEqual([t for t in L.TASKS if L.TASKS[t].get("closed")], ["porto"])
+
     def test_without_go_nothing_starts(self):
         L.KEPT.write_text("".join(json.dumps({"task": t, "brain": b, "price_usd": p, "minutes": m}) + "\n" for t, b, p, m in (("shop", "0.13.2", 8, 30), ("birds", "0.13.2", 16, 90), ("shop", "0.12.0", 4, 15), ("shop", None, 2, 10), ("pens", "0.13.2", None, None))))
         self.assertEqual([L.estimate(*x, L.rows_in(L.KEPT)) for x in (("shop", "0.13.6"), ("pens", "0.14.0"), ("shop", "0.12.1"), ("birds", None))], [(8, 30), (12, 60), (4, 15), (2, 10)])
