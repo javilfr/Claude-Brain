@@ -23,14 +23,14 @@ def newest(args) -> list:
 
 
 def waits(words) -> None:
-    """He asked how things stand and was told nothing yet. On the other channel, so that no pipe hides it and no program reads it as a result."""
+    """He asked how things stand and was told nothing yet, or a restart has ended the chat's hooks. On the other channel, so that no pipe hides it and no program reads it as a result."""
     if os.environ.get("BRAIN_HANDS_OFF"):  # the brain's own tests: the chat that runs them is not their subject
         return
     try:
-        from engine import detect
-        line = detect.unsaid(words)
-        if line:
-            print(line, file=sys.stderr)
+        from engine import common, detect, hookstate
+        for line in (detect.unsaid(words), hookstate.ended(common.session_id())):
+            if line:
+                print(line, file=sys.stderr)
     except Exception:
         pass
 

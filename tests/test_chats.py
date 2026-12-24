@@ -245,7 +245,8 @@ class Opening(Base):
         self.assertIn("session: session_01menu", there)
         d = self.child(f)  # everything a chat without the brain needs is in its clone
         for need in (".brain/chats/README.md", ".brain/hooks/chat.py", ".brain/look/README.md", ".brain/look/proof.js", ".brain/look/faults.js", ".brain/look/lot.js",
-                     ".brain/look/taken.json", ".brain/look/photos.js", ".brain/look/plates.js", ".brain/look/cut.py", ".brain/look/package.json", ".brain/.gitattributes", ".claude/settings.json", "CLAUDE.md"):
+                     ".brain/look/taken.json", ".brain/look/photos.js", ".brain/look/plates.js", ".brain/look/cut.py", ".brain/look/package.json", ".brain/.gitattributes", ".claude/settings.json", "CLAUDE.md",
+                     ".brain/hooks/named_helpers.py", ".claude/agents/reader.md", ".claude/agents/eye.md", ".claude/agents/guest.md", ".claude/agents/builder.md"):
             self.assertTrue((d / need).is_file(), need)
         self.assertEqual(br.registered(d, "HEAD"), {"claude/garden-menu": "menu"})
 
@@ -283,7 +284,7 @@ class Opening(Base):
         s = json.loads((self.p / ".claude" / "settings.json").read_text())
         self.assertEqual(s["env"], {"A": "1"})
         self.assertEqual(s["hooks"]["Stop"][0]["hooks"][0]["command"], "mine")
-        self.assertEqual(sorted(s["hooks"]), ["SessionStart", "Stop", "UserPromptSubmit"])
+        self.assertEqual(sorted(s["hooks"]), ["PreToolUse", "SessionStart", "Stop", "UserPromptSubmit"])
         text = (self.p / "CLAUDE.md").read_text()
         self.assertIn("What his long projects taught", text)
         self.assertNotIn(OLD, text)
@@ -295,6 +296,18 @@ class Opening(Base):
         for name in gone:  # an older brain had put only one file of the tool here
             (self.p / name).unlink()
         self.assertEqual(sorted(contract.refresh_kit(self.p)), gone)
+
+    def test_a_helper_of_the_projects_own_is_never_overwritten(self):
+        mine = "---\nname: reader\ndescription: ours\n---\nReads the ledger.\n"
+        (self.p / ".claude/agents").mkdir(parents=True)
+        (self.p / ".claude/agents/reader.md").write_text(mine)
+        contract.ensure_kit(self.p)
+        eye = self.p / ".claude/agents/eye.md"
+        self.assertTrue(eye.read_text().startswith(f"---\n{contract.OURS}\nname: eye\n"))
+        eye.write_text(eye.read_text() + "an older text\n")
+        self.assertEqual(contract.refresh_kit(self.p), [".claude/agents/eye.md"])
+        self.assertNotIn("an older text", eye.read_text())
+        self.assertEqual((self.p / ".claude/agents/reader.md").read_text(), mine)
 
     def test_a_project_gets_the_text_on_visual_work_without_what_only_a_main_chat_does(self):
         contract.ensure_kit(self.p)

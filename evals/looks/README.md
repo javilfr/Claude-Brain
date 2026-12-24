@@ -20,7 +20,7 @@ From `marks.jsonl`, December 2026, one app each, at list price:
 | with the brain until 0.13.7, a last hour by others (8 apps) | $5.25 to $20.85, on average $11.60 | 26 to 106, on average 62 |
 | without the brain (10 apps) | $1.06 to $8.78, on average $3.77 | 6 to 40, on average 21 |
 
-Builds that were stopped and continued have no price in the rows. A reader costs about $0.40 for each request; all of them together take a few minutes. Taking the pictures takes one or two minutes for each app.
+Since 24 December a build runs under the limits of a real cloud chat: its helpers cannot start helpers. The five apps of the first row did not: their maker called the two strangers itself (docs/DECISIONS.md, D-95). Builds that were stopped and continued have no price in the rows. A reader costs about $0.40 for each request; all of them together take a few minutes. Taking the pictures takes one or two minutes for each app.
 
 ## The steps
 

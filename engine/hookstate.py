@@ -10,6 +10,8 @@ chat, so they can do the hooks' work themselves when they did not:
 - ``once(session, event, key)`` lets a hook run its work once even when the
   same script is registered twice (repository and user settings both load
   in a one-repository chat): the second call finds the stamp and skips;
+- ``ended(session)`` notices that a restart of the chat has ended the hooks
+  in the headers of its skills (docs/TWO_REPOS.md): the next command says so once;
 - ``relevant(brain, payload)`` keeps user-level hooks, which run in every
   session on the machine, out of sessions that have nothing to do with the
   brain: only folders inside the one that holds the brain checkout count.
@@ -33,11 +35,40 @@ def _safe(sid) -> str:
     return "".join(ch for ch in str(sid or "") if ch.isalnum() or ch in "-_")[-64:] or "local"
 
 
+def process() -> str:
+    """The Claude Code this command runs under, by number and start: another one after the chat was restarted. "" outside of one."""
+    try:
+        pid = os.getppid()
+        while pid > 1:
+            name, _, rest = Path(f"/proc/{pid}/stat").read_text(encoding="utf-8").partition(" (")[2].rpartition(") ")
+            fields = rest.split()  # from the third field on: state, parent, …; the start is the 22nd
+            if name == "claude":
+                return f"{pid}-{fields[19]}"
+            pid = int(fields[1])
+    except (OSError, ValueError, IndexError):
+        pass
+    return ""
+
+
+def ended(sid) -> str:
+    """One line, once for each restart: a hook of this chat ran before it, and none can since."""
+    now, f = process(), state_dir() / f"{_safe(sid)}.process"
+    try:
+        if not now or not f.is_file() or f.read_text(encoding="utf-8") == now or not once(sid, "restarted", now):
+            return ""
+    except OSError:
+        return ""
+    return ("this chat was restarted, and that ended the hooks of its skills, which save his words and unfinished work after every turn: "
+            "use the skill you work by (`brain-project` or `brain-create`) once more")
+
+
 def mark_active(sid, event: str) -> None:
-    """Record that a hook ran in this session (append-only, one line per event)."""
+    """Record that a hook ran in this session (append-only, one line per event), and under which process."""
     try:
         d = state_dir()
         d.mkdir(parents=True, exist_ok=True)
+        if now := process():
+            (d / f"{_safe(sid)}.process").write_text(now, encoding="utf-8")
         f = d / f"{_safe(sid)}.active"
         seen = f.read_text(encoding="utf-8").split() if f.is_file() else []
         if event not in seen:

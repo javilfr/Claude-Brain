@@ -146,15 +146,15 @@ def installed(settings: Path | None = None) -> list[str]:
     return out
 
 
-PROJECT_HOOK = ('test -f "$CLAUDE_PROJECT_DIR"/.brain/hooks/chat.py || exit 0; '
-                f'python3 "$CLAUDE_PROJECT_DIR"/.brain/hooks/chat.py {TAG}')
+def project_hook(script: str) -> dict:
+    path = f'"$CLAUDE_PROJECT_DIR"/.brain/hooks/{script}'
+    return {"type": "command", "command": f"test -f {path} || exit 0; python3 {path} {TAG}", "timeout": 10}
 
 
 def install_project(project: Path) -> bool:
-    """Add the project's own two hooks (.brain/hooks/chat.py) to its settings,
-    keeping everything else; True when the file changed. They load in chats
-    that have only this repository attached. A file that is not valid JSON is
-    left alone."""
+    """Add the project's own hooks (.brain/hooks/) to its settings, keeping
+    everything else; True when the file changed. They load in chats that have
+    only this repository attached. A file that is not valid JSON is left alone."""
     path = Path(project) / ".claude" / "settings.json"
     try:
         data = _load(path)
@@ -163,9 +163,10 @@ def install_project(project: Path) -> bool:
     before = json.dumps(data, sort_keys=True)
     strip_ours(data)
     hooks = data.setdefault("hooks", {})
-    run = {"type": "command", "command": PROJECT_HOOK, "timeout": 10}
+    run = project_hook("chat.py")
     hooks.setdefault("UserPromptSubmit", []).append({"hooks": [run]})
     hooks.setdefault("SessionStart", []).append({"matcher": "compact", "hooks": [run]})
+    hooks.setdefault("PreToolUse", []).append({"matcher": "Workflow|Agent|Task", "hooks": [project_hook("named_helpers.py")]})
     if json.dumps(data, sort_keys=True) == before:
         return False
     _write(path, data)

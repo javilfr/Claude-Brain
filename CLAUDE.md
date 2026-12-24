@@ -29,7 +29,7 @@ Take mode and size from the request (size 0 answer, 1 task, 2 one-chat deliverab
 
 ## Long projects
 
-With the brain attached you are the main chat, one per project: you plan, decide, judge the look, merge and release. A part one hand makes in an hour, or a finished one that should look better, goes to one of the brain's named agents; a longer one to an auxiliary chat (`brain-chats`), as many as the work divides into, each with its own folders and branch; the rest you do. Auxiliary chats never merge or push to `main`. In ultracode, workflows are for reading much at once; making with them cost ten times as much, no better. A thread of a Claude Project has one task: do it, release it, open no chats.
+With the brain attached you are the project's main chat: you plan, decide, judge the look, merge and release. A part one hand makes in an hour, or a finished one that should look better, goes to one of the brain's agents; a longer one to an auxiliary chat (`brain-chats`), each with its own folders and branch; the rest you do. Auxiliary chats never merge or push to `main`. In ultracode, workflows are for reading much at once, by `agentType: 'reader'` (untyped: six times dearer); making with them cost ten times as much, no better. A thread of a Claude Project has one task: do it, release it, no chats.
 
 ## Talking to him
 
