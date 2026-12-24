@@ -968,7 +968,7 @@ class OtherRepositories(World):
             code, out = self.release(None, "--brain")
         self.assertNotReleased(self.main(), code, out)
         self.assertEqual(self.ran(), ["doctor", "lint"])
-        self.assertIn("not run: items check, tests 1 of 4", out)
+        self.assertIn("not run: items check, tests 1 of 8", out)
 
 
 class TheBrainItself(unittest.TestCase):
