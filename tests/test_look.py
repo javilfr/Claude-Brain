@@ -1157,7 +1157,7 @@ class Skill(unittest.TestCase):
     def test_what_made_the_best_pictures_and_builds_stands_in_the_page(self):
         # Each of these was held against finished screens (docs/DECISIONS.md, D-60 to D-101): the page may say it in other words, never leave it out.
         page, picture = self.text, (LOOK / "picture.md").read_text(encoding="utf-8")
-        for what in ("**One illustrator, three ideas.**", "`studies.jpg`", "whole.png", "**The other views have a second pair of hands,**", "three small studies of one first screen", "who is woken, not started anew", "**You join it.**", "**Out, then the last hour.**",
+        for what in ("**One illustrator, three ideas.**", "`studies.jpg`", "whole.png", "**The other views you draw yourself, out of the illustrator's program,**", "three small studies of one first screen", "who is woken, not started anew", "**You join it.**", "**Out, then the last hour.**",
                      "What the world has measured is fetched", '"two of the same side by side"', '"before and after a repair"'):
             self.assertIn(what, page)
         for what in ("**Three small ones first,**", "the better idea that answers it", "then the largest surface", "Nothing is drawn out of your head", "**One hand makes all of it, letters too.**", "**Look as a stranger", "is composed anew", "between 50 and 690",
