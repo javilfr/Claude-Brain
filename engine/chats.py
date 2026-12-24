@@ -941,7 +941,7 @@ def cmd_answer(args) -> int:
     when = ("A working chat finds it after its next push. If it has stopped, wake it with" if moved in ("", me) else
             f"This chat still looks for answers on {moved}, the branch of the main chat before you: tell it now with")
     print(f"written into {ch.file} and pushed. {when} one `send_message` to {ch.session or 'its session'}: \"New answer at the end of your brief: `git fetch -q origin {ch.main} && "
-          f"git show FETCH_HEAD:{ch.file} | tail -60`. Set `state: working` in your report and push it, carry the answer out, then end as before.\"")
+          f"git show FETCH_HEAD:{ch.file} | sed -n '/^## Answer/,$p'`. Set `state: working` in your report and push it, carry the answer out, then end as before.\"")
     if was == "done":
         print(f"its report said `done`: from now on it counts as at work, until it reports again. If you only approved it, merge it as it is: `BRAIN chats merge {ch.name} --force`")
     return 0

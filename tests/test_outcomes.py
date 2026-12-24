@@ -72,7 +72,7 @@ class OutcomeCommandTest(OutcomeCase):
         self.consolidate()
         st = mlearn.load(self.root)
         self.assertEqual(st["bandit"]["raw_g"]["opus/medium"][1], 2.0)  # two checked outcomes
-        self.assertIn("2 checked task outcomes", mlearn.report(st, mlearn.config(self.root))[0])
+        self.assertIn("2 checked outcomes", mlearn.digest_line(st, mlearn.config(self.root)))
         self.assertEqual(outcomes.record(again, self.root)[0], "kept")
         self.assertEqual(learn.pending_inbox(self.root), [])
 

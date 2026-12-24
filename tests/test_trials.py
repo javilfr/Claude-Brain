@@ -1,7 +1,7 @@
 """Experiment trials become learning data (``brain learn import-trials``):
 graded rows become ``trial`` records, the current brain's rows also become
 checked ``outcome`` records, infrastructure errors are skipped, importing twice
-adds nothing, and the learner reports which variant wins per kind of work."""
+adds nothing, and the learner counts each variant per kind of work."""
 import json
 
 from engine import common as c
@@ -58,11 +58,8 @@ class TrialImportTest(OutcomeCase):
         self.assertEqual(again["added"], 0)
         cfg = mlearn.config(self.root) if hasattr(mlearn, "config") else c.read_json(self.root / "memory" / "ml_config.json")
         st = mlearn.fold({}, first["records"], cfg)  # the real entry point consolidation uses
-        table = mlearn.variant_table(st)
-        self.assertEqual(table[0][0], "full")
-        self.assertEqual(table[-1][0], "plain")
-        fam = mlearn.variant_table(st, "f:software")
-        self.assertEqual([a for a, *_ in fam], ["full", "plain"])
+        for key in ("g:all", "f:software", "c:software.continue"):
+            self.assertEqual({a: v[:2] for a, v in st["variants"][key].items()}, {"full": [3, 3], "plain": [0, 3]}, key)  # passed, trials
 
     def test_command_reports_counts_and_refuses_missing_files(self):
         code, out = self.run_cmd(outcomes.cmd_import_trials, files=[str(self.root / "nope.jsonl")], dry_run=True)
@@ -96,39 +93,18 @@ class PairedTest(OutcomeCase):
         v = mlearn.paired(rows, "plain", "full")
         self.assertEqual((v["pairs"], v["b_wins"], v["a_wins"], v["ties"]), (2, 1, 0, 1))
         self.assertEqual(mlearn.paired(rows, "full", "thin")["pairs"], 0)
-        lines = mlearn.paired_lines(rows, "full")
-        self.assertEqual(len(lines), 1)
-        self.assertIn("no difference shown", lines[0])          # one differing pair proves nothing
+        self.assertLess(v["p_b_better"], 0.8)          # one differing pair proves nothing
         many = rows + [t("r3", f"h{i}", "full", True) for i in range(6)] + [t("r3", f"h{i}", "plain", False) for i in range(6)]
-        self.assertIn("full better", mlearn.paired_lines(many, "full")[0])
+        self.assertGreater(mlearn.paired(many, "plain", "full")["p_b_better"], 0.95)
 
-    def test_trial_rows_read_from_the_inbox_and_the_command_prints(self):
+    def test_trial_rows_read_from_the_inbox(self):
         inbox = self.root / "learning" / "inbox"
         inbox.mkdir(parents=True, exist_ok=True)
         recs = outcomes.trial_records([row("t-cont", "plain", 0), row("t-cont", "full", 1)], TASKS, "e9")
         (inbox / "2026-12-05-trial-e9.jsonl").write_text("\n".join(json.dumps(r) for r in recs) + "\n")
         got = mlearn.trial_rows(self.root)
         self.assertEqual(sorted(r["arm"] for r in got), ["full", "plain"])
-        self.assertIn("plain vs full: 1 matched", mlearn.paired_lines(got)[0])
-
-
-class VariantVerdictTest(OutcomeCase):
-    def _state(self, cells):
-        st = json.loads(json.dumps(mlearn.SKELETON))
-        st["variants"]["g:all"] = cells
-        return st
-
-    def test_three_trials_never_switch_but_a_clear_lead_over_many_does(self):
-        few = self._state({"full": [1, 3, 300000, 0.3, 0, 30], "thin": [3, 3, 200000, 0.2, 0, 30]})
-        self.assertEqual(mlearn.variant_verdict(few)["keep"], "full")
-        many = self._state({"full": [6, 20, 3000000, 3.0, 2, 200], "thin": [19, 20, 2000000, 2.0, 0, 200]})
-        v = mlearn.variant_verdict(many)
-        self.assertEqual(v["keep"], "thin")
-        self.assertGreater(v["p_best"]["thin"], 0.95)
-
-    def test_a_tie_goes_to_the_current_brain(self):
-        tie = self._state({"full": [10, 10, 300000, 0.3, 0, 30], "plain": [10, 10, 200000, 0.2, 0, 30]})
-        self.assertEqual(mlearn.variant_verdict(tie)["keep"], "full")
+        self.assertEqual(mlearn.paired(got, "full", "plain")["pairs"], 1)
 
 
 class LearningLoopTest(OutcomeCase):

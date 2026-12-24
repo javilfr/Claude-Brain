@@ -272,7 +272,7 @@ class DetectTests(Base):
         c.write_json(self.brain / "memory" / "models.json", {"verified_on": "2020-01-01", "recheck_days": 90})
         blob = "\n".join(detect.boot_lines(None, self.brain))
         self.assertIn("WARNING: another chat saved here", blob)
-        self.assertIn("only one may merge and release", blob)
+        self.assertIn("this chat leads now", blob)
         state.checkpoint(p, item="y")
         os.environ["BRAIN_SESSION_ID"] = "session-cccc"
         state.release_lease(p)                       # not its lease: nothing changes

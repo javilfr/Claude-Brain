@@ -84,7 +84,7 @@ Blocking items from the final review, all fixed: a model could label its own not
 | No measured comparison against the earlier way of working | Needs live sessions (CB-109). No efficiency claim is made until then |
 | Duplicated wording between memory items and method files | Harmless while both are on demand; five items overlap the always-loaded file. Left in place because the labelled recall set refers to item ids |
 | Minor review items not fixed | M6 (success output mixes the last lines of both streams), M8 (repo map lists generated files), M15 (radar thread shutdown may add seconds at exit; not measured), M16 (logs outside a project go to a temporary folder), M17 (`close` options are declared by the model), M18 (two tunables still inline), M19 (lead field names), M20 (radar state changes the brain tree daily), M22 (routing examples mention trips) |
-| Gate and release do not consult the flakiness score automatically | It is available as `brain ml flaky`; wiring it into `release` waits for real data |
+| Gate and release do not consult the flakiness score automatically | The estimate is in `engine/mlearn.py`; wiring it into `release` waits for real data |
 
 ## Needs a live session (cannot be closed from inside the build session)
 

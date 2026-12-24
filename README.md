@@ -31,7 +31,7 @@ Everything else is an add-on that runs only when he asks or a skill calls it: `h
 | `contract/template/` | What a project gets: the block in its `CLAUDE.md`, the brief every auxiliary chat reads, the merge rules, a small hook |
 | `bin/brain`, `engine/` | The commands (Python standard library only) |
 | `kits/` | Tools a skill hands to a project: what the model draws every time and conditions against it, photographs of the real things, looking at pages, choosing among pictures, games, job search |
-| `method/` | The reasons: models and prices, efficiency, quality; `dod/` says when each kind of work is done |
+| `method/` | The reasons: models and prices, efficiency; `clicksteps/` has the clicks only he can do; `dod/` says when each kind of work is done |
 | `memory/`, `owner/`, `playbooks/`, `stats/`, `learning/` | What was learned. Written only by `brain learn` and `brain rule`; hand edits are caught by a replay |
 | `hr/`, `site/` | The helper templates; the public page about the brain |
 | `evals/`, `tests/` | Trials of the brain itself, and its tests |

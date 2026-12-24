@@ -77,7 +77,7 @@ def lease_warning(st: dict) -> str:
     if mins >= LEASE_MINUTES:
         return ""
     return (f"another chat saved here {int(mins)} min ago" + (f" on {st['branch']}" if st.get("branch") else "")
-            + ": if he moved from it to this one, carry on; if both are open, only one may merge and release")
+            + ": this chat leads now: tell him so; if that branch gets another commit, send its chat one message: push, then merge and release nothing more")
 
 
 def release_lease(project: Path) -> None:

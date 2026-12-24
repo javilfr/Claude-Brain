@@ -1,6 +1,7 @@
 """Job search: catalog, ranking, feeds, fit, documents, kit, tracker. Offline:
 every network call goes through a fake fetch."""
 import json
+import re
 import tempfile
 import unittest
 import zipfile
@@ -227,6 +228,75 @@ class Kit(unittest.TestCase):
             (p / "documents" / "resume-acme.md").write_text("# Ana Ruiz\n## Experience\n- Did things\n")
             r = subprocess.run([sys.executable, "tools/check.py"], cwd=p, capture_output=True, text=True)
             self.assertTrue((p / "out" / "resume-acme.docx").is_file(), r.stdout)
+
+    def check(self, p):
+        import subprocess
+        import sys
+        r = subprocess.run([sys.executable, "tools/check.py"], cwd=p, capture_output=True, text=True)
+        return r.returncode, r.stdout
+
+    def test_an_employer_with_company_in_its_name_is_no_placeholder(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            jobs.init_project(p, "Search")
+            out = self.check(p)[1]
+            for name in ("resume.md", "cover-letter.md", "outreach.md"):  # what is left out is named
+                self.assertIn(f"left out: documents/{name}", out)
+            real = "# Ana Ruiz\n## Experience\n### Analyst, The Walt Disney Company | May 2024 – Present\n- Cut errors by 40%\n"
+            (p / "documents" / "resume.md").write_text(real, encoding="utf-8")
+            (p / "documents" / "resume-ford.md").write_text(real.replace("The Walt Disney", "Ford Motor"), encoding="utf-8")
+            code, out = self.check(p)
+            self.assertEqual(code, 0, out)
+            self.assertNotIn("documents/resume", out)
+            self.assertTrue((p / "out" / "resume.docx").is_file() and (p / "out" / "resume-ford.docx").is_file(), out)
+            (p / "documents" / "resume-ford.md").write_text(real.replace("Ana Ruiz", "Full Name"), encoding="utf-8")
+            code, out = self.check(p)
+            self.assertEqual(code, 1, out)
+            self.assertIn('documents/resume-ford.md still has the template\'s line "# Full Name"', out)
+
+    def test_every_line_to_replace_in_the_template_is_known_to_the_check(self):
+        import ast
+        tpl = jobs.KIT / "template"
+        known = next(ast.literal_eval(n.value) for n in ast.parse((tpl / "tools" / "check.py").read_text(encoding="utf-8")).body
+                     if isinstance(n, ast.Assign) and n.targets[0].id == "PLACEHOLDERS")
+        text = "".join((tpl / "documents" / n).read_text(encoding="utf-8") for n in ("resume.md", "cover-letter.md"))
+        lines = {l.strip() for l in re.sub(r"<!--.*?-->", "", text, flags=re.S).splitlines() if l.strip()}
+        self.assertEqual(lines - known, {"## Summary", "## Experience", "## Education", "## Skills", "Sincerely,"})
+        self.assertEqual(known - lines, set())
+
+    def test_a_tool_the_project_changed_stays_and_is_named(self):
+        import contextlib
+        import hashlib
+        import io
+        from types import SimpleNamespace
+
+        def init(update):
+            with contextlib.redirect_stdout(io.StringIO()) as told:
+                self.assertEqual(jobs.cmd_init(SimpleNamespace(path=str(p), title="Search", update=update)), 0)
+            return told.getvalue()
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            self.assertNotIn("left as it is", init(False))
+            feeds, docx = p / "tools" / "jobfeeds.py", p / "tools" / "mddocx.py"
+            feeds.write_text("# mine\n")
+            for update in (False, True):
+                out = init(update)
+                self.assertIn("tools/jobfeeds.py is not the brain's copy", out)
+                self.assertNotIn("mddocx", out)
+                self.assertEqual(feeds.read_text(), "# mine\n")
+            # An older copy of the brain's, not touched by the project, is refreshed.
+            docx.write_text("# older\n")
+            record = p / jobs.KIT_RECORD
+            record.write_text(json.dumps({**json.loads(record.read_text()), "mddocx.py": hashlib.sha256(b"# older\n").hexdigest()}))
+            self.assertIn("+ tools/mddocx.py", init(True))
+            self.assertNotEqual(docx.read_text(), "# older\n")
+            # A kit from before the record: what differs may be his, so it stays.
+            record.unlink()
+            docx.write_text("# unknown\n")
+            self.assertIn("tools/mddocx.py is not the brain's copy", init(True))
+            self.assertEqual(docx.read_text(), "# unknown\n")
+            docx.unlink()
+            self.assertNotIn("mddocx.py is not", init(True))
 
     def test_never_in_the_brain(self):
         from engine import common as c

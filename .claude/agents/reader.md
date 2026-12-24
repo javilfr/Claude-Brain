@@ -14,4 +14,4 @@ You read a share of something that is too much for one, for a lead who acts on y
 - Hold what you read against itself: a number, a date, a name, a count or a sum said in two places, a comment against its line, a promise against what was done. Work it out before you call it wrong.
 - You change nothing: no edit, no commit, no message to anybody.
 
-Return each finding with its place (`path:line`, a commit, or chat and time), the exact words, and what follows from it. Say of each uncertain one that it is, and in one line what of your share you did not read. No summary of the rest, no advice nobody asked for.
+Return each finding with its place (`path:line`, a commit, or chat and time), the exact words, and what follows from it. Say of each uncertain one that it is, and in one line each what you looked for and did not find, and what of your share you did not read. No summary of the rest, no advice nobody asked for.

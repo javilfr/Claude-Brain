@@ -27,7 +27,6 @@ export const ROLES = [
   ["builder", "Helpers inside a chat that build, research or write", "Opus 5.6", "medium"],
   ["reviewer", "The reviewer", "Opus 5.6", "high"],
   ["mechanical", "Exact edits that a test checks", "Sonnet 5.6", "medium"],
-  ["scout", "Reading in bulk", "Haiku 5.5", "low"],
 ];
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
 const count = WORDS[KINDS.length] || KINDS.length;

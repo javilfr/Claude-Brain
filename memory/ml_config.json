@@ -58,7 +58,7 @@
     "drift_cap": 5
   },
   "drift": {
-    "_help": "Drift charts per task class (round2/08 section 5, round2/07 section 4.4). Reference = first ref_n observations: median, and the larger of 1.4826 x MAD and the standard deviation (floored at sigma_floor); failure rate as a Beta upper estimate (mean + p0_z sd). EWMA on normalised log tokens (lam, L); Page-Hinkley on the same stream (delta and lambda in sigma units; lambda 8 as in round2/07); one-sided CUSUM on first-pass failures (k above the reference rate, threshold h). An alarm needs confirm_charts different charts within confirm_window observations, or the CUSUM signalling cusum_confirm times in a row (it is the only chart on its stream). Thresholds were set by simulation in tests/test_mlearn.py: about 7% of 200-task stationary runs raise any alarm. After an alarm the reference is rebuilt from the next ref_n observations; the alarm shows on boot until then.",
+    "_help": "Drift charts per task class (round2/08 section 5, round2/07 section 4.4). Reference = first ref_n observations: median, and the larger of 1.4826 x MAD and the standard deviation (floored at sigma_floor); failure rate as a Beta upper estimate (mean + p0_z sd). EWMA on normalised log tokens (lam, L); Page-Hinkley on the same stream (delta and lambda in sigma units; lambda 8 as in round2/07); one-sided CUSUM on first-pass failures (k above the reference rate, threshold h). An alarm needs confirm_charts different charts within confirm_window observations, or the CUSUM signalling cusum_confirm times in a row (it is the only chart on its stream). Thresholds were set by simulation in tests/test_mlearn.py: about 7% of 200-task stationary runs raise any alarm. After an alarm the reference is rebuilt from the next ref_n observations.",
     "ref_n": 15,
     "sigma_floor": 0.05,
     "ewma_lam": 0.2,
@@ -85,40 +85,16 @@
     "correction_weight": 1.0
   },
   "flaky": {
-    "_help": "Gate flakiness: Beta(prior_a + pass-after-fail on an unchanged commit, prior_b + failures that stayed failed). A score >= rerun means re-run once before calling it red; >= investigate is flagged in the report.",
+    "_help": "Gate flakiness: Beta(prior_a + pass-after-fail on an unchanged commit, prior_b + failures that stayed failed). A score >= rerun means re-run once before calling it red.",
     "prior_a": 0.5,
     "prior_b": 4.5,
-    "rerun": 0.2,
-    "investigate": 0.5
-  },
-  "retention": {
-    "_help": "Usage-based forgetting (round2/08 section 11): R = exp(-t/S), t = days since last followed use; S starts at s0_days by item type and grows by growth per followed use, capped at cap_days; importance 3 multiplies S by important_factor. Owner-stated and standing items do not decay. learn decay proposes demotion when R < threshold.",
-    "s0_days": {"rule": 45, "pitfall": 45, "fact": 120, "playbook": 90, "preference": 120},
-    "s0_default": 45,
-    "growth": 0.4,
-    "cap_days": 365,
-    "important_factor": 2.0,
-    "threshold": 0.15
+    "rerun": 0.2
   },
   "review": {
     "_help": "Review stopping by capture-recapture (Chapman). Another round only if the estimated remaining blocking defects >= min_remaining; the estimate is used only when the overlap is >= min_overlap, otherwise overlap that small means many are likely unseen and another round is run; never more than max_rounds.",
     "min_remaining": 1.0,
     "min_overlap": 2,
     "max_rounds": 3
-  },
-  "offline": {
-    "_help": "Offline policy check by self-normalised inverse propensity scoring (round2/03 section 2.6): weights clipped at clip; trusted only with effective sample size >= min_ess and >= min_per_arm logged runs per arm.",
-    "clip": 10.0,
-    "min_ess": 30.0,
-    "min_per_arm": 10
-  },
-  "report": {
-    "_help": "Owner report wording thresholds (round2/03 section 2.7): fewer than too_early effective outcomes = too early; below medium = LOW; below high = MEDIUM; else HIGH. classes is how many task classes get a line of their own (outcomes, arms tried, current choice, expected saving).",
-    "max_lines": 15,
-    "classes": 6,
-    "too_early": 5,
-    "medium": 15,
-    "high": 30
   },
   "learning": {
     "_help": "Promotion bars of engine/learn.py (learning/PROMOTION_RULES.md). promote_multiplier is the mlearn.item_score a lesson on probation needs to go active. min_origins is how many distinct origins (hashed project ids, or the brain itself) a global or family lesson needs before it goes active, so the habits of one project never become a shared rule; owner-stated and seed items are exempt.",

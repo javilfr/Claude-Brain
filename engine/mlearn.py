@@ -34,7 +34,6 @@ import math
 import random
 import re
 from pathlib import Path
-from typing import Callable
 
 from . import common as c
 from . import items as items_mod
@@ -328,7 +327,7 @@ def suggest_arm(state: dict, cfg: dict, task_class: str, family: str, role: str,
     exploitable counts as exploration and falls back to the baseline when the
     exploration cap is reached. The first of propensity_draws seeded draws is
     the choice; the share of draws agreeing is its logged propensity (needed
-    for offline IPS). Acts only when min_arms safe arms each have min_outcomes
+    to judge another policy from the log). Acts only when min_arms safe arms each have min_outcomes
     pooled outcomes; otherwise the baseline, and the basis says so."""
     state = _ensure(state or {})
     base = risk_baseline(cfg, role, risk, task_class)
@@ -391,44 +390,6 @@ def suggest_arm(state: dict, cfg: dict, task_class: str, family: str, role: str,
     elif not cap_ok:
         basis += "; exploration paused (cap reached)"
     return answer(_split(first), explored, prop, basis)
-
-
-# ---------------------------------------------------------------- offline check
-def ips(rows: list[dict], target: Callable[[dict], float], cfg: dict) -> dict:
-    """Self-normalised inverse propensity estimate of a target policy's mean
-    reward from logged rows {arm, reward, propensity} (round2/03 2.6). Weights
-    are clipped; the effective sample size says how much the log really
-    supports; trusted only at ESS >= min_ess and min_per_arm runs per arm."""
-    off = cfg["offline"]
-    sw = swr = sw2 = 0.0
-    per_arm: dict[str, int] = {}
-    for r in rows:
-        prop = float(r.get("propensity") or 1.0)
-        w = min(off["clip"], float(target(r)) / max(prop, 1e-9))
-        sw += w
-        sw2 += w * w
-        swr += w * float(r.get("reward", 0.0))
-        per_arm[r.get("arm", "?")] = per_arm.get(r.get("arm", "?"), 0) + 1
-    ess = sw * sw / sw2 if sw2 > 0 else 0.0
-    value = swr / sw if sw > 0 else None
-    trusted = ess >= off["min_ess"] and bool(per_arm) and min(per_arm.values()) >= off["min_per_arm"]
-    return {"value": value, "ess": round(ess, 3), "n": len(rows), "per_arm": per_arm, "trusted": trusted}
-
-
-def offline_check(state: dict, cfg: dict) -> dict:
-    """IPS value of the greedy policy (highest posterior mean among the arms
-    logged in each class) against the logged mean reward."""
-    state = _ensure(state)
-    rows = [{"cls": r[1], "fam": r[2], "arm": r[3], "reward": r[4], "propensity": r[5]} for r in state["log"]]
-    best: dict[str, str] = {}
-    for cls in sorted({r["cls"] for r in rows}):
-        arms = sorted({r["arm"] for r in rows if r["cls"] == cls})
-        fam = next(r["fam"] for r in rows if r["cls"] == cls)
-        means = [(lambda ab: ab[0] / (ab[0] + ab[1]))(posterior(state, cfg, a, cls, fam)) for a in arms]
-        best[cls] = arms[max(range(len(arms)), key=lambda i: (means[i], -i))]
-    out = ips(rows, lambda r: 1.0 if best.get(r["cls"]) == r["arm"] else 0.0, cfg)
-    out["logged"] = sum(r["reward"] for r in rows) / len(rows) if rows else None
-    return out
 
 
 # ---------------------------------------------------------------- calibration
@@ -569,25 +530,6 @@ def _drift_step(st: dict, cfg: dict, cls: str, x: float | None, fail: int | None
     for cell in st["calib"]["c"].get(cls, {}).values():
         cell["n"] = min(cell["n"], cap)
         cell["r"] = cell["r"][-cap:]
-
-
-def alarms(state: dict, cfg: dict) -> list[str]:
-    """At most three short boot lines: open drift alarms (the class's charts
-    are rebuilding their reference), newest first, then gates to investigate."""
-    state = _ensure(state or {})
-    lines, shown = [], set()
-    for a in reversed(state["alarms"]):
-        if state["drift"].get(a["cls"], {}).get("open") and a["cls"] not in shown:
-            shown.add(a["cls"])
-            what = "tokens per task " + a["dir"] if a["charts"] != ["cusum"] else "first-pass failures up"
-            line = f"drift: {what} in {a['cls']} at outcome {a['n']} ({'+'.join(a['charts'])})"
-            if a.get("promoted"):
-                line += f"; last promoted before it: {a['promoted']}"
-            lines.append(line + "; check it, nothing was reverted")
-    for key in sorted(state["gates"]):
-        if flaky(state, key, cfg) >= cfg["flaky"]["investigate"]:
-            lines.append(f"gate {key} looks flaky ({flaky(state, key, cfg):.2f}); investigate")
-    return lines[:3]
 
 
 # ---------------------------------------------------------------- credit
@@ -778,7 +720,7 @@ def _fold_trial(st: dict, r: dict) -> None:
     """A paired experiment trial (evals/run_whole.py): which brain variant
     (plain, core, full, or a named variant such as a mode) did how well on
     which kind of work. Kept per task class and per family, as plain sums, so
-    the report can say which variant wins where, with its n."""
+    it can be said which variant wins where, with its n."""
     cell_keys = [f"c:{r['task_class']}", f"f:{r.get('family') or str(r['task_class']).split('.')[0]}", "g:all"]
     for key in cell_keys:
         arms = st["variants"].setdefault(key, {})
@@ -789,49 +731,6 @@ def _fold_trial(st: dict, r: dict) -> None:
         v[3] = round(v[3] + float(r.get("cost") or 0.0), 6)
         v[4] += int(r.get("false_done") or 0)
         v[5] += int(r.get("turns") or 0)
-
-
-def variant_table(state: dict, key: str = "g:all") -> list[tuple]:
-    """(arm, passed, n, mean tokens, mean cost, false done) for one cell,
-    best first: higher posterior mean pass rate (passed + 1) / (n + 2), so
-    2/2 does not outrank 19/20, then fewer false 'done' claims, then cheaper."""
-    arms = _ensure(state or {})["variants"].get(key, {})
-    rows = [(a, v[0], v[1], v[2] / v[1], v[3] / v[1], v[4]) for a, v in arms.items() if v[1]]
-    return sorted(rows, key=lambda t: (-(t[1] + 1) / (t[2] + 2), t[5], t[3], t[0]))
-
-
-def variant_verdict(state: dict, key: str = "g:all", current: str = "full", draws: int = 4000,
-                    min_n: int = 6, sure: float = 0.8, seed: int = 7) -> dict:
-    """Which brain variant to prefer for one kind of work, and how sure.
-
-    Each arm's pass rate gets a Beta(1 + passed, 1 + failed) posterior; the
-    chance that an arm is the best is the share of joint draws in which it
-    has the highest rate (ties go to the cheaper arm). A switch away from
-    ``current`` is recommended only when the leader has at least ``min_n``
-    trials, ``current`` has at least ``min_n`` too, and the leader is best in
-    at least ``sure`` of the draws; otherwise keep ``current``. At tonight's
-    sample sizes this is deliberately conservative: a pass rate seen on three
-    trials proves little, and the learner must not chase noise."""
-    rows = variant_table(state, key)
-    if not rows:
-        return {"key": key, "keep": current, "p_best": {}, "reason": "no trials"}
-    rng = random.Random(seed)
-    cost = {a: tok for a, _p, _n, tok, _c, _fd in rows}
-    wins = {a: 0 for a, *_ in rows}
-    for _ in range(draws):
-        best = max(rows, key=lambda t: (rng.betavariate(1 + t[1], 1 + t[2] - t[1]), -cost[t[0]]))
-        wins[best[0]] += 1
-    p_best = {a: round(w / draws, 3) for a, w in wins.items()}
-    leader = max(p_best, key=lambda a: (p_best[a], -cost[a]))
-    n = {a: nn for a, _p, nn, *_ in rows}
-    if leader == current:
-        why = f"{current} is most likely best (p={p_best[current]})"
-        return {"key": key, "keep": current, "p_best": p_best, "reason": why}
-    if n[leader] >= min_n and n.get(current, 0) >= min_n and p_best[leader] >= sure:
-        return {"key": key, "keep": leader, "p_best": p_best,
-                "reason": f"{leader} best in {p_best[leader]:.0%} of draws over {n[leader]} trials"}
-    return {"key": key, "keep": current, "p_best": p_best,
-            "reason": f"{leader} leads (p={p_best[leader]}) but the evidence is not enough to switch"}
 
 
 def _fold_one(st: dict, cfg: dict, rid: str, r: dict) -> None:
@@ -854,7 +753,7 @@ def _fold_one(st: dict, cfg: dict, rid: str, r: dict) -> None:
         st["corrections"] += 1
         if r.get("correction") == "work" and r.get("task_class"):
             # The owner corrected accepted work: counted per class and per
-            # arm so the report shows where accepted work still came back.
+            # arm, to show where accepted work still came back.
             cls = str(r["task_class"])
             st["owner"]["cls"][cls] = st["owner"]["cls"].get(cls, 0) + 1
             if r.get("model") and r.get("effort"):
@@ -913,18 +812,7 @@ def fold(state: dict, records: list[dict], cfg: dict) -> dict:
     return _round(st, cfg["state"]["round_digits"])
 
 
-# ---------------------------------------------------------------- report
-def _label(n: float, cfg: dict, ess: float) -> str:
-    rp = cfg["report"]
-    if n < rp["too_early"]:
-        return "too early, using the safe default"
-    if n < rp["medium"]:
-        return "LOW"
-    if n < rp["high"] or ess < cfg["offline"]["min_ess"]:
-        return "MEDIUM"
-    return "HIGH"
-
-
+# ---------------------------------------------------------------- the digest line
 def class_choice(state: dict, cfg: dict, task_class: str, role: str = "builder") -> dict:
     """What the router would pick for an eligible item of this class with no
     exploration, and the expected saving against the role default.
@@ -958,97 +846,6 @@ def class_choice(state: dict, cfg: dict, task_class: str, role: str = "builder")
             "basis": "proven cheaper" if choice != base else f"no cheaper arm proven yet ({len(ready)} arms with data)"}
 
 
-def report(state: dict, cfg: dict) -> list[str]:
-    """Owner wording, at most report.max_lines lines, with n for every claim.
-    One line per task class (the busiest report.classes of them): outcomes,
-    the arms tried, the current choice and its expected saving."""
-    st = _ensure(state or {})
-    rp = cfg["report"]
-    outcomes = sum(v[1] for v in st["bandit"]["raw_g"].values())
-    if st["n"] == 0:
-        return ["Nothing learned yet: every choice uses the safe defaults (n=0 records)."]
-    lines = [f"Learned from {st['n']} records ({outcomes:g} checked task outcomes), latest {st['last_at'][:10] or 'undated'}."]
-    off = offline_check(st, cfg)
-    classes = sorted(st["bandit"]["raw_c"].items(), key=lambda kv: (-sum(v[1] for v in kv[1].values()), kv[0]))
-    for cls, arms in classes[:rp.get("classes", 3)]:
-        n = sum(v[1] for v in arms.values())
-        firsts = sum(v[0] for v in arms.values())
-        tried = ", ".join(f"{a} {v[1]:g}" for a, v in sorted(arms.items(), key=lambda kv: (-kv[1][1], kv[0])))
-        ch = class_choice(st, cfg, cls)
-        fam = st["classes"].get(cls, "unknown")
-        top = sorted(arms.items(), key=lambda kv: (-kv[1][1], kv[0]))[0][0]
-        a, b, _ = posterior(st, cfg, top, cls, fam)
-        owner = st["owner"]["cls"].get(cls, 0)
-        lines.append(f"{cls}: {n:g} outcomes, score {firsts / n:.0%} (tried {tried}); 90% sure {top} succeeds at least "
-                     f"{max(0.0, _beta_q(a, b, cfg['explore']['z10'])):.0%}; choice {ch['choice']}, expected saving "
-                     f"{ch['saving']:.0%} ({ch['basis']}); confidence {_label(n, cfg, off['ess'])}"
-                     + (f"; owner corrected {owner}" if owner else "") + ".")
-    if len(classes) > rp.get("classes", 3):
-        lines.append(f"…and {len(classes) - rp.get('classes', 3)} more classes.")
-    win = st["window"]
-    if win:
-        elig = sum(w[0] for w in win)
-        expl = sum(1 for w in win if w[0] and w[1])
-        spend = sum(w[2] for w in win)
-        waste = sum(w[3] for w in win) / spend if spend else 0.0
-        lines.append(f"Cheaper models were tried on {expl} of {elig} eligible tasks (last {len(win)} tasks); "
-                     f"wasted spend {waste:.0%} (cap {cfg['explore']['max_waste']:.0%}).")
-    cal = [(cell["tok"]["n"], cls, cell["tok"]) for cls, cell in sorted(st["calib"]["c"].items()) if "tok" in cell]
-    if cal:
-        n, cls, cell = max(cal, key=lambda t: (t[0], t[1]))
-        if n >= cfg["calibration"]["min_n"]:
-            lines.append(f"Estimates: {cls} tasks took {math.exp(cell['mu']):.2f}x the estimated tokens (typical, n={n}).")
-        else:
-            lines.append(f"Estimates: not calibrated yet (largest class n={n}; needs {cfg['calibration']['min_n']}).")
-    if st["variants"].get("g:all"):
-        rows = variant_table(st)
-        total = sum(t[2] for t in rows)
-        lines.append(f"Experiments: {total} paired trials; overall " + "; ".join(
-            f"{a} passed {p}/{n} at {tok / 1000:.0f}k tokens" for a, p, n, tok, _cost, _fd in rows[:5]) + ".")
-        fams = sorted(k for k in st["variants"] if k.startswith("f:"))
-        best = []
-        for k in fams:
-            t = variant_table(st, k)
-            if t and t[0][2] >= 3:
-                best.append(f"{k[2:]}: {t[0][0]} ({t[0][1]}/{t[0][2]})")
-        if best:
-            lines.append("Best variant by kind of work (pass rate, then false 'done' claims, then tokens): " + "; ".join(best) + ".")
-        try:
-            matched = paired_lines(trial_rows())
-        except Exception:  # the report never fails on a bad inbox file
-            matched = []
-        if matched:
-            lines.append("Matched trials (same task, same run): " + "; ".join(matched[:4]) + ".")
-        moves = [v for v in (variant_verdict(st, k) for k in ["g:all"] + fams) if v["keep"] != "full"]
-        lines.append("Variant to prefer: " + ("; ".join(f"{v['key'][2:] or 'all'}: {v['keep']} ({v['reason']})" for v in moves)
-                                              if moves else "keep the current brain everywhere (no variant is surely better yet)") + ".")
-    open_alarms = alarms(st, cfg)
-    charted = sum(1 for ch in st["drift"].values() if len(ch["ref"]) >= cfg["drift"]["ref_n"] or ch["k"])
-    lines += open_alarms or [f"Drift: no open alarm ({charted} classes charted; {len(st['alarms'])} alarms ever)."]
-    if st["credit"]:
-        ready = sum(1 for v in st["credit"].values() if v[2] >= cfg["credit"]["min_n"])
-        uses = sum(v[2] for v in st["credit"].values())
-        lines.append(f"Memory: {ready} of {len(st['credit'])} items have enough followed uses to move their ranking "
-                     f"({uses} credited uses, {st['corrections']} owner corrections).")
-    if st["gates"]:
-        fl = [k for k in sorted(st["gates"]) if flaky(st, k, cfg) >= cfg["flaky"]["rerun"]]
-        lines.append(f"Gates: {len(fl)} of {len(st['gates'])} look flaky (re-run once before calling them red)"
-                     + (f": {', '.join(fl[:3])}." if fl else "."))
-    if off["n"]:
-        oc = cfg["offline"]
-        short = min(off["per_arm"].items(), key=lambda kv: (kv[1], kv[0])) if off["per_arm"] else ("-", 0)
-        why = (f"ESS {off['ess']:.1f} under {oc['min_ess']:g}" if off["ess"] < oc["min_ess"]
-               else f"{short[0]} has {short[1]} run(s), needs {oc['min_per_arm']}")
-        verdict = "trusted" if off["trusted"] else f"not trusted yet ({why})"
-        val = "n/a" if off["value"] is None else f"{off['value']:.2f}"
-        lines.append(f"Offline check: greedy policy {val} vs logged {off['logged']:.2f} mean score, "
-                     f"ESS {off['ess']:.1f} of {off['n']} runs; {verdict}.")
-    if st["reviews"]:
-        more = sum(1 for a, b, m in st["reviews"] if review_stop(a, b, m, cfg=cfg)["another_round"])
-        lines.append(f"Reviews: {len(st['reviews'])} paired reviews; another round was indicated in {more}.")
-    return lines[:rp["max_lines"]]
-
-
 def digest_line(state: dict, cfg: dict) -> str:
     """One line for the owner's weekly digest: what the model chooser rests
     on, how often it tried a cheaper setting, and what that is expected to save."""
@@ -1073,8 +870,8 @@ def digest_line(state: dict, cfg: dict) -> str:
 # ---------------------------------------------------------------- paired variants
 def trial_rows(brain_root: Path | None = None) -> list[dict]:
     """Every trial record kept in the learning inbox (consolidated or not),
-    newest import winning on a repeated id. Read at report time, so the fold
-    and its replay stay as they are."""
+    newest import winning on a repeated id. Read when asked for, so the
+    fold and its replay stay as they are."""
     root = Path(brain_root or c.BRAIN_ROOT)
     seen = {}
     for f in sorted((root / "learning" / "inbox").glob("*trial*.jsonl")):
@@ -1110,26 +907,3 @@ def paired(rows: list[dict], a: str, b: str, family: str | None = None) -> dict:
     p = sum(rng.betavariate(1 + wb, 1 + wa) > 0.5 for _ in range(4000)) / 4000 if n else 0.5
     return {"a": a, "b": b, "family": family or "all", "pairs": n, "a_wins": wa, "b_wins": wb, "ties": ties,
             "cost_ratio": round(cb / ca, 2) if ca else None, "p_b_better": round(p, 3)}
-
-
-def paired_lines(rows: list[dict], current: str = "full", min_differ: int = 4, sure: float = 0.8) -> list[str]:
-    """One line per arm that shares trials with ``current``: wins, losses,
-    ties, cost, and a verdict that names a winner only on enough differing
-    pairs."""
-    arms = sorted({r["arm"] for r in rows} - {current})
-    out = []
-    for b in arms:
-        v = paired(rows, current, b)
-        if not v["pairs"]:
-            continue
-        differ = v["a_wins"] + v["b_wins"]
-        if differ >= min_differ and v["p_b_better"] >= sure:
-            say = f"{b} better"
-        elif differ >= min_differ and v["p_b_better"] <= 1 - sure:
-            say = f"{current} better"
-        else:
-            say = "no difference shown"
-        cost = f", cost x{v['cost_ratio']}" if v["cost_ratio"] else ""
-        out.append(f"{b} vs {current}: {v['pairs']} matched trials, {b} won {v['b_wins']}, lost {v['a_wins']}, "
-                   f"tied {v['ties']}{cost}: {say}")
-    return out

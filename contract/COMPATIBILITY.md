@@ -8,5 +8,5 @@ Rules:
 
 - A schema file is frozen once released. Readers ignore keys they do not know.
 - New optional keys with defaults do not need a new version.
-- A rename or removal needs the next integer and a script `contract/migrations/<from>_to_<to>.py` exposing `migrate(project_path) -> list[str]` (the changes it made). It must be safe to run twice.
+- A rename or removal needs the next integer, and with it a way to bring older projects up to date. There is none today, because only version 1 exists: it was taken out on 24 December 2026 and is in the git history.
 - Every released version has a frozen project snapshot in `evals/fixtures/`, opened and validated by CI on every change to the brain.

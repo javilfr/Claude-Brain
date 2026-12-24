@@ -16,6 +16,7 @@ belong to the job-search project (`brain jobs init`).
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -249,13 +250,22 @@ def render_ranked(rows: list[dict], basis: str, top: int | None = None) -> str:
 
 # ---------------------------------------------------------------- kit
 VENDORED = ("jobfeeds.py", "mddocx.py")
+KIT_RECORD = "tools/.kit.json"  # the hash of each tool as the brain last wrote it there
+
+
+def changed_tools(project: Path) -> list[str]:
+    """The tools that are not the brain's: after ``init_project``, those it left as they were."""
+    here = Path(__file__).resolve().parent
+    return [f"tools/{n}" for n in VENDORED if (Path(project) / "tools" / n).is_file()
+            and (Path(project) / "tools" / n).read_bytes() != (here / n).read_bytes()]
 
 
 def init_project(project: Path, title: str = "Job search", update: bool = False) -> list[str]:
     """Install the job-search kit in a project: the brain's contract (family
     career, gate tools/check.py), the template files that are not there yet
     (nothing existing is overwritten), and fresh copies of the standalone
-    tools. ``update`` only refreshes the tools."""
+    tools. ``update`` only refreshes the tools. A tool the project has changed
+    stays (``changed_tools`` names it)."""
     from . import contract
     project = Path(project)
     made: list[str] = []
@@ -283,12 +293,22 @@ def init_project(project: Path, title: str = "Job search", update: bool = False)
     tools = project / "tools"
     tools.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
+    record = c.read_json(project / KIT_RECORD, None)
+    record = record if isinstance(record, dict) else {}
+    now = dict(record)
     for name in VENDORED:
         new = (here / name).read_bytes()
         dst = tools / name
-        if not dst.exists() or dst.read_bytes() != new:
+        old = dst.read_bytes() if dst.exists() else None
+        if old not in (None, new) and hashlib.sha256(old).hexdigest() != record.get(name):
+            continue  # changed there, or from before the record: not ours to replace
+        if old != new:
             dst.write_bytes(new)
             made.append(f"tools/{name}")
+        now[name] = hashlib.sha256(new).hexdigest()
+    if now != record:
+        c.write_json(project / KIT_RECORD, now)
+        made.append(KIT_RECORD)
     return made
 
 
@@ -415,6 +435,8 @@ def cmd_init(args) -> int:
     print(f"job-search kit in {project.name}: " + (f"{len(made)} file(s) added or refreshed" if made else "already complete"))
     for m in made[:30]:
         print("  +", m)
+    for t in changed_tools(project):
+        print(f"  = {t} is not the brain's copy (changed in the project, or older): left as it is. For the brain's, delete it and run this again")
     if not args.update:
         print("next: fill profile.json, add employers to data/companies.jsonl, then `python3 tools/jobfeeds.py sweep`")
     return 0
@@ -452,7 +474,7 @@ def register(sub) -> None:
     i = s.add_parser("init", help="install the job-search kit in a project folder (never the brain)")
     i.add_argument("path")
     i.add_argument("--title", default="Job search")
-    i.add_argument("--update", action="store_true", help="only refresh tools/jobfeeds.py and tools/mddocx.py")
+    i.add_argument("--update", action="store_true", help="only refresh tools/jobfeeds.py and tools/mddocx.py, unless the project changed them")
     i.set_defaults(func=cmd_init)
     t = s.add_parser("track", help="record an application's status and rewrite TRACKER.md")
     t.add_argument("--project", default=".")

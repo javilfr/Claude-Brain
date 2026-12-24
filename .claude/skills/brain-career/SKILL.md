@@ -9,7 +9,7 @@ The outcome is interviews and offers the person wants, at employers that fit, no
 
 ## 1. The project
 
-Personal data never goes in the brain. If the person's job-search repository lacks the kit, `BRAIN jobs init <repo>` installs it: `profile.json`, `documents/`, `data/`, `tracker.jsonl`, `tools/jobfeeds.py`, `tools/mddocx.py`, `tools/check.py` (the gate) and a daily GitHub Action, which he must switch on once in the repository's Actions tab (click steps in `NEEDS_YOU.md`). Never run it again where the kit is: it replaces the project's own `tools/jobfeeds.py` and `tools/mddocx.py` with the brain's.
+Personal data never goes in the brain. If the person's job-search repository lacks the kit, `BRAIN jobs init <repo>` installs it: `profile.json`, `documents/`, `data/`, `tracker.jsonl`, `tools/jobfeeds.py`, `tools/mddocx.py`, `tools/check.py` (the gate) and a daily GitHub Action, which he must switch on once in the repository's Actions tab (click steps in `NEEDS_YOU.md`).
 
 Fill `profile.json` from what the person said: tags (from `kits/jobsearch/taxonomy.json`), target role families with title keywords and weights, roles to avoid, places, pay floor, years asked at most, plus and minus keywords. A choice you make for him (roles, places, pay floor) goes in `.brain/DECISIONS.md`. A fact you do not have (a number, a date, a skill) is never guessed: leave it out of the profile, and write `[add …]` in the master resume.
 
@@ -30,7 +30,7 @@ Fill `profile.json` from what the person said: tags (from `kits/jobsearch/taxono
 
 The master resume is `documents/resume.md`; a tailored copy per posting is `documents/resume-<company>.md` using the posting's own words for skills the person really has, results with numbers first, one page early in a career. Where a number is missing, `[add …]` stands in the master only and the copy that is sent leaves it out: a Word file is built with the mark still in it. Ask for the missing numbers in one short list before the first application goes out; rough figures do.
 
-`python3 tools/check.py` builds the documents into `out/*.docx`. Compare the count it prints with your files: it leaves out, without a word, a `resume.md` or `cover-letter.md` that contains Full Name, Company, Job Title or Month Year, even inside an employer's real name, and it calls the same words a fault in any other document. Read `method/dod/job-application.md` before delivering.
+`python3 tools/check.py` builds the documents into `out/*.docx` and names any it left out. Read `method/dod/job-application.md` before delivering.
 
 ## 5. Outreach and referrals
 

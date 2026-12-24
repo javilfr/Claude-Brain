@@ -20,6 +20,8 @@ The first three rows are the owner's own decision (D-23). Eye, guest, maker and 
 | maker | Opus 5.6, medium | One thing he will look at, whole; at low effort it was cheaper, and of two apps one was as good and one fell from 8.0 to 6.8 of 10 (D-91) |
 | reader | Opus 5.6, medium | Reading much at once, several side by side, also as the helpers of a workflow |
 
+Haiku is not used for reading: in one job it found 19 of 20 errors and named some that were none.
+
 - **A chat is opened with model and effort named, a helper with its kind** (`subagent_type`, in a workflow `agentType`). The kind brings both, so leave the effort out, except to raise it as below. A new chat takes the main chat's model but not its effort: left out, it runs at medium. A helper without a kind takes the main chat's effort, so at max it runs at max, and carries all its tools too: together six times the price for the same finds (D-94).
 - **Fable only when he names it.** Opus 5.6 beat Fable 5.2 on FrontierCode 2.0 (57.6% against 50.2%, both at xhigh) at $3.12 against $14.19 a task.
 - **When work fails its check twice**, raise the effort one step on the same model: medium, high, xhigh, max. First check that the brief was not what was missing.

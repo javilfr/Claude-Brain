@@ -57,7 +57,7 @@ MODE = {
     "explore": dict(deliverable="an answer or plan with file:line evidence", dod="method/dod/research-memo.md",
                     checks=["every statement cites file:line", "plan has acceptance checks"],
                     adds="file:line evidence, plan written as a file with checks",
-                    cost="<= 1.2x plain", tools=["grep", "scout agent"], ready="yes"),
+                    cost="<= 1.2x plain", tools=["grep", "Explore agent"], ready="yes"),
     "operate": dict(deliverable="something observed running", dod="method/dod/automation.md",
                     checks=["observed running (URL opens, job green, schedule fired)", "irreversible steps wait in NEEDS_YOU.md"],
                     adds="done means observed running; irreversible steps wait for his yes; click steps for what only he can do",

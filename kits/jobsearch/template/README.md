@@ -6,7 +6,6 @@ Everything for one person's job search, run by Claude with the Claude Brain.
 |---|---|---|
 | `profile.json` | Who you are, what you want, where, pay floor, roles to avoid | You (or Claude, when you say so in chat) |
 | `MATCHES.md` | Open postings that fit, scored 0-100 with reasons, newest marked NEW | The daily sweep |
-| `RANKED_USES.md` | Every way Claude can help, ranked for you (over 1,000) | `brain jobs rank` |
 | `TRACKER.md` | Your applications, the funnel, and where it leaks | `brain jobs track` |
 | `documents/` | Resume, cover letters, outreach messages, as Markdown | Claude |
 | `out/` | The Word files built from `documents/` | `python3 tools/check.py` |
