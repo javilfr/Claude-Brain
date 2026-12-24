@@ -42,7 +42,7 @@ class Roles(unittest.TestCase):
                 "auxiliary-simple": ("claude-opus-5-6", "medium"), "builder": ("claude-opus-5-6", "medium"),
                 "mechanical": ("claude-sonnet-5-6", "medium"), "researcher": ("claude-opus-5-6", "medium"),
                 "writer": ("claude-opus-5-6", "medium"), "reviewer": ("claude-opus-5-6", "high"), "eye": ("claude-opus-5-6", "medium"), "guest": ("claude-opus-5-6", "medium"),
-                "maker": ("claude-opus-5-6", "medium"), "reader": ("claude-opus-5-6", "medium"),
+                "illustrator": ("claude-opus-5-6", "high"), "reader": ("claude-opus-5-6", "medium"),
                 "redteam": ("claude-opus-5-6", "xhigh")}
         self.assertEqual({r: tuple(c.role(r).values()) for r in MODELS["roles"]}, want)
         for mid in MODELS["default"].values():

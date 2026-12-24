@@ -25,7 +25,7 @@ EVERYTHING = {"", "general-purpose", "claude", "workflow-subagent"}  # these car
 WHY = ("Such a helper carries every tool of this chat, about 60,000 tokens paid again at each step, and thinks as hard as this chat does: "
        "on the same reading job four of them cost $7.58 and ten minutes, four `reader`s $1.30 and 1.3 minutes, with the same finds.")
 FOR = {"reader": "reads much at once, other chats' records too, and says where something stands", "reviewer": "checks finished work", "researcher": "the web",
-       "eye": "looks at finished pictures", "guest": "uses an app", "builder": "one change with its check", "writer": "long prose", "maker": "makes what he will look at"}
+       "eye": "looks at finished pictures", "guest": "uses an app", "builder": "one change with its check", "writer": "long prose", "illustrator": "makes one picture he will look at"}
 
 
 def kinds() -> list[str]:
@@ -155,8 +155,8 @@ def main() -> int:
             named = re.search(r"\bname\s*:\s*['\"]([\w -]{1,60})['\"]", text)
             name = re.sub(r"\W+", "-", named.group(1)) if named else name
             say = (f"Not started: {bare} of the {total} agent() calls in this script name no kind (`agentType`). {WHY} Write a kind into each "
-                   f"and leave `effort` out, each has its own: {offer(['maker'])}. What he will look at is no work for a workflow: "
-                   + ("one `maker` makes it, started with the Agent tool." if "maker" in have else "you make it yourself."))
+                   f"and leave `effort` out, each has its own: {offer(['illustrator'])}. What he will look at is no work for a workflow: "
+                   + ("`illustrator`s make its pictures, started with the Agent tool, and you join them." if "illustrator" in have else "you make it yourself."))
         else:
             return 0
         # The tool starts a file from the chat's own folder of scripts, not one from anywhere in /tmp.

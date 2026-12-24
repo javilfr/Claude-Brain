@@ -43,6 +43,7 @@ const { inPage, measure } = require('./faults.js');
 
 const MAX_SCREENS = 12;
 const PICTURE = /\.(png|jpe?g|webp|svg|gif|avif)$/i;
+const OWN = /^(phone|wide)(-dark)?-\d+(-.+)?\.(png|webp)$/; // a picture this tool took
 const MIME = {
   html: 'text/html',
   js: 'text/javascript',
@@ -270,13 +271,20 @@ async function pack(png) {
   return made;
 }
 
-// Width to height of a PNG; any other picture counts as square.
+// Width to height of a picture, out of its head: PNG, WebP, JPEG; any other counts as square.
 function shape(f) {
-  const b = Buffer.alloc(24);
-  const d = fs.openSync(f, 'r');
-  fs.readSync(d, b, 0, 24, 0);
-  fs.closeSync(d);
-  return b.toString('latin1', 12, 16) === 'IHDR' ? b.readUInt32BE(16) / b.readUInt32BE(20) : 1;
+  const b = fs.readFileSync(f);
+  if (b.toString('latin1', 12, 16) === 'IHDR') return b.readUInt32BE(16) / b.readUInt32BE(20);
+  if (b.toString('latin1', 0, 4) === 'RIFF') {
+    const kind = b.toString('latin1', 12, 16);
+    if (kind === 'VP8X') return (1 + b.readUIntLE(24, 3)) / (1 + b.readUIntLE(27, 3));
+    if (kind === 'VP8L') return (1 + (b.readUInt32LE(21) & 0x3fff)) / (1 + ((b.readUInt32LE(21) >> 14) & 0x3fff));
+    return (b.readUInt16LE(26) & 0x3fff) / (b.readUInt16LE(28) & 0x3fff);
+  }
+  if (b[0] === 0xff && b[1] === 0xd8)
+    for (let i = 2; i < b.length - 9 && b[i] === 0xff; i += 2 + b.readUInt16BE(i + 2))
+      if (b[i + 1] >= 0xc0 && b[i + 1] <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(b[i + 1])) return b.readUInt16BE(i + 7) / b.readUInt16BE(i + 5);
+  return 1;
 }
 
 // Every tile on one sheet a model reads without shrinking it (2,576 px and 4,784 squares of 28 px); a second sheet only when the tiles would get too small.
@@ -341,12 +349,17 @@ async function contact(browser, tiles, w, h, least, file, pairs) {
   return made;
 }
 
-// This tool's own pictures in a folder, view by view: the opening, then each page behind it or each named step, in the order they were taken. The dark: one of each view.
+// The pictures in a folder, view by view: this tool's own, the opening, then each page behind it or each named step, in the order they were taken, one of each view in the dark;
+// and those of any other tool by their name, upright ones with the phone's, wide ones with the computer's.
 function views(dir) {
   const found = { phone: new Map(), wide: new Map() };
   for (const f of fs.readdirSync(dir).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))) {
     const [, kind, dark, , name] = /^(phone|wide)(-dark)?-(\d+)(?:-(.+))?\.(?:png|webp)$/.exec(f) || [];
-    if (!kind) continue;
+    if (!kind) {
+      if (!/\.(png|webp|jpe?g)$/i.test(f) || /^(sheet|pairs|small|words)\b/.test(f)) continue;
+      found[shape(path.join(dir, f)) > 1 ? 'wide' : 'phone'].set(f.replace(PICTURE, ''), [path.join(dir, f)]);
+      continue;
+    }
     const key = `${(name || 'opening').replace(/-/g, ' ')}${dark ? ', dark' : ''}`;
     if (!found[kind].has(key)) found[kind].set(key, []);
     if (!dark || !found[kind].get(key).length) found[kind].get(key).push(path.join(dir, f));
@@ -357,7 +370,7 @@ function views(dir) {
 // Each view before beside the same view now. A page whose link got other words is the one at the same place among those left over.
 async function beside(browser, before, now, file) {
   const [old, young] = [before, now].map((d) => (fs.existsSync(d) ? views(d) : stop(`no such folder: ${d}`)));
-  for (const [d, v] of [[before, old], [now, young]]) if (!v.phone.size && !v.wide.size) stop(`${d} holds no picture this tool took (phone-1.png, wide-1.png)`);
+  for (const [d, v] of [[before, old], [now, young]]) if (!v.phone.size && !v.wide.size) stop(`${d} holds no picture that could stand beside another`);
   const made = [];
   const alike = new Set(); // what the repair left as it was: room on the sheet for nothing
   for (const [kind, w, h, least] of [['phone', 390, 844, 0.85], ['wide', 1440, 900, 0.72]]) {
@@ -365,7 +378,7 @@ async function beside(browser, before, now, file) {
     const tiles = [];
     const said = [];
     for (const [k, was] of old[kind]) {
-      const same = young[kind].has(k) ? k : k.endsWith(', dark') ? undefined : left.find((x) => !x.endsWith(', dark'));
+      const same = young[kind].has(k) ? k : k.endsWith(', dark') || !OWN.test(path.basename(was[0])) ? undefined : left.find((x) => !x.endsWith(', dark') && OWN.test(path.basename(young[kind].get(x)[0])));
       const is = young[kind].get(same) || [];
       if (left.includes(same)) left.splice(left.indexOf(same), 1);
       if (!is.length && k.endsWith(', dark')) continue;

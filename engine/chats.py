@@ -875,7 +875,7 @@ def cmd_open(args) -> int:
         if n:
             print(f"{x.name}: {n} lesson(s) of this project added to the brief")
     loose = [p for _, p in br.changed(project) if not br.is_bookkeeping(p) and p not in switched]
-    problem = _commit(project, [FOLDER, *switched] + [f for f in (lessons.FILE, contract.LOTS) if (project / f).exists()], "docs(brain): briefs for " + ", ".join(x.name for x in picked))
+    problem = _commit(project, [FOLDER, *switched] + [f for f in (lessons.FILE,) if (project / f).exists()], "docs(brain): briefs for " + ", ".join(x.name for x in picked))
     if problem:
         print(problem + "\nnothing opened: the new chats would not find their briefs")
         return 1

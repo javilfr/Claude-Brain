@@ -4,7 +4,7 @@ Checked on 22 December 2026. The table a command reads is `memory/models.json` (
 
 ## Which model and effort
 
-The first three rows are the owner's own decision (D-23). Eye, guest, maker and reader are fixed as well: no statistic moves any of the seven.
+The first three rows are the owner's own decision (D-23). Eye, guest, illustrator and reader are fixed as well: no statistic moves any of the seven.
 
 | Role | Runs on | For |
 |---|---|---|
@@ -17,7 +17,7 @@ The first three rows are the owner's own decision (D-23). Eye, guest, maker and 
 | eye | Opus 5.6, medium | A stranger's look at finished pictures; 10 to 55 cents, depending on how many (D-64, D-67) |
 | guest | Opus 5.6, medium | Somebody who uses the app before he does |
 | redteam | Opus 5.6, xhigh | One call before a step that is hard to undo |
-| maker | Opus 5.6, medium | One thing he will look at, whole; at low effort it was cheaper, and of two apps one was as good and one fell from 8.0 to 6.8 of 10 (D-91) |
+| illustrator | Opus 5.6, high | One picture he will look at and nothing else; seven of them against everything built before: 22 of 22 comparisons won, $3 to $5 each without the hands of `kits/look/hands`, about a third with them (D-101) |
 | reader | Opus 5.6, medium | Reading much at once, several side by side, also as the helpers of a workflow |
 
 Haiku is not used for reading: in one job it found 19 of 20 errors and named some that were none.

@@ -336,8 +336,19 @@ class Look(unittest.TestCase):
         self.assertIn("every picture is the same", again.stderr)
         (now / "phone-4-the-map.png").write_bytes((before / "phone-4-the-map.png").read_bytes())
         self.assertIn("the same in both, left out: the map\n", node(LOOK / "proof.js", before, "--beside", now, "--out", out).stdout)
-        self.assertIn("holds no picture this tool took", node(LOOK / "proof.js", before, "--beside", out, "--out", self.dir / "none").stderr)
+        self.assertIn("holds no picture that could stand beside another", node(LOOK / "proof.js", before, "--beside", out, "--out", self.dir / "none").stderr)
         self.assertIn("a folder of its own", node(LOOK / "proof.js", before, "--beside", now, "--out", now).stderr)
+
+    def test_pictures_of_another_tool_stand_beside_the_one_of_the_same_name(self):
+        before, now, out = (self.dir / n for n in ("own-was", "own-is", "own-pairs"))
+        for folder, colour, names in ((before, (150, 40, 40), ("harbour", "ford", "gone")), (now, (40, 120, 60), ("harbour", "ford", "new"))):
+            folder.mkdir()
+            for n in names:
+                png(folder / f"{n}.png", *((144, 90) if n == "ford" else (39, 84)), colour)
+        r = node(LOOK / "proof.js", before, "--beside", now, "--out", out)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("the phone, each screen before and now: gone, harbour\n", r.stdout)  # a name that only one folder has is no pair for another one
+        self.assertIn("the computer, each screen before and now: ford\n", r.stdout)
 
     def proof(self, name, html, *extra):
         f = self.dir / f"{name}.html"
@@ -764,57 +775,18 @@ class WithoutABrowser(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.dir = Path(tmp.name)
 
-    def lot(self, *args):
-        self.lots = json.loads(node("-p", f"JSON.stringify(require({json.dumps(str(LOOK / 'lot.js'))}).LOTS)").stdout)
-        r = node(LOOK / "lot.js", *args, cwd=self.dir)
-        self.assertEqual(r.returncode, 0, r.stderr)
-        # a colour is printed with the question that finds its exact tone
-        return r.stdout, [(k, d.split(": what in the subject")[0]) for k, d in re.findall(rf"^  ({'|'.join(self.lots)}) +(.+)$", r.stdout, re.M)]
-
     def test_a_tool_called_without_words_explains_itself(self):
-        for tool in ("lot.js", "photos.js", "plates.js"):
+        for tool in ("photos.js", "plates.js"):
             with self.subTest(tool):
                 r = node(LOOK / tool, cwd=self.dir)
                 self.assertEqual(r.returncode, 2, r.stderr)
                 self.assertIn(f"node {tool} ", r.stdout)
-
-    def test_a_draw_says_first_what_is_taken_and_then_one_condition_of_each_kind(self):
-        out, drawn = self.lot("watches")
-        taken = json.loads((LOOK / "taken.json").read_text(encoding="utf-8"))
-        for line in taken["taken"] + taken["hand"]:
-            self.assertIn(f"  - {line}\n", out.split("Drawn for watches:")[0])
-        self.assertEqual([k for k, _ in drawn], list(self.lots))
-        for kind, condition in drawn:
-            self.assertIn(condition, self.lots[kind])
-
-    def test_areas_drawn_together_share_no_condition(self):
-        out, drawn = self.lot("watches", "+", "fossils", "+", "food")
-        self.assertEqual(re.findall(r"^Drawn for (.+):$", out, re.M), ["watches", "fossils", "food"])
-        self.assertEqual((len(drawn), len(set(drawn))), (3 * len(self.lots),) * 2, out)
-
-    def test_a_project_remembers_its_draws_and_gives_another_one_the_second_time(self):
-        (self.dir / ".brain").mkdir()
-        _, before = self.lot("watches")
-        out, again = self.lot("watches", "whole")
-        self.assertNotIn("That is taken", out)
-        self.assertEqual([k for k, _ in again], ["whole"])
-        self.assertNotIn(again[0], before)
-        _, other = self.lot("fossils")
-        self.assertFalse(set(other) & set(before + again), "two areas of one project are built alike")
-        kept = [json.loads(l) for l in (self.dir / ".brain/lots.jsonl").read_text(encoding="utf-8").splitlines()]
-        self.assertEqual([(k["area"], k["kind"], k["lot"]) for k in kept],
-                         [("watches", *d) for d in before + again] + [("fossils", *d) for d in other])
-
-    def test_outside_a_project_a_draw_leaves_nothing_behind(self):
-        self.lot("watches")
-        self.assertEqual(list(self.dir.iterdir()), [])
 
     def test_a_thing_without_a_photograph_is_named(self):
         r = node(LOOK / "photos.js", "Thing = file-that-is-no-address", "--out", self.dir / "none", env=instead_of(self.dir / "bin", "curl", "exit 6\n"))
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("Nothing for Thing:", r.stdout)
         self.assertFalse((self.dir / "none").exists())
-
 
     def test_a_plate_that_is_not_there_or_a_wrong_box_is_said_and_nothing_is_taken(self):
         out = self.dir / "plates"
@@ -1094,35 +1066,43 @@ class Skill(unittest.TestCase):
     def test_nothing_limits_how_much_is_drawn(self):
         # His word of 24 December: a price may fall only where nothing gets worse. From 0.13.8 to 0.13.12 a build had $4, 25 minutes, 16 rounds and so many thousand characters for each view,
         # and what a maker was allowed to write became the size of its drawing: 58 pebbles where there had been 254 (D-100).
-        texts = {"brain-create": self.text, "maker": self.agent("maker"), "builder": self.agent("builder"), "hour.md": (LOOK / "hour.md").read_text(encoding="utf-8"),
+        texts = {"brain-create": self.text, "illustrator": self.agent("illustrator"), "builder": self.agent("builder"), **{n: (LOOK / n).read_text(encoding="utf-8") for n in ("hour.md", "picture.md")},
                  "brain-chats": (self.root / ".claude/skills/brain-chats/SKILL.md").read_text(encoding="utf-8"),
                  "the common brief": (self.root / "contract/template/.brain/chats/README.md").read_text(encoding="utf-8")}
         limit = re.compile(r"thousand characters|[\d,]+ characters (?:for|with|in all)|\b\d+ rounds\b|\$\d+(?:\.\d+)?, \d+ minutes|meter\.js|What does not fit|passes \$\d+|repair once, stop", re.I)
         self.assertEqual({n: limit.findall(t) for n, t in texts.items() if limit.search(t)}, {})
         for n in ("brain-create", "the common brief"):
             self.assertRegex(texts[n], r"[Dd]etail, creativity and how well both are carried out (?:come first|decide)", n)
+        self.assertIn("There is no allowance of money, minutes or length", texts["picture.md"])
         self.assertFalse((LOOK / "meter.js").exists())
         self.assertFalse((LOOK / "README.md").exists(), "a second page beside the skill: the two would drift apart")
 
-    def test_what_made_the_best_builds_stands_in_the_page(self):
-        for what in ("The opening** is finished before the rest begins", "A stranger looks at the opening before anything else exists", "The last hour belongs to somebody else", "drawn anew, not patched",
-                     "How finely it is cut decides", "Still is not empty", "What the world has measured is fetched", "Every view is a whole picture of its own", '"before and after a repair"'):
-            self.assertIn(what, self.text)
+    def test_what_made_the_best_pictures_and_builds_stands_in_the_page(self):
+        # Each of these was held against finished screens (docs/DECISIONS.md, D-60 to D-101): the page may say it in other words, never leave it out.
+        page, picture = self.text, (LOOK / "picture.md").read_text(encoding="utf-8")
+        for what in ("**Three pictures of the first screen, by three people.**", "**The choice is not yours.**", "**The one who was chosen goes on:** wake it", "**You join it.**", "**Out, then the last hour.**",
+                     "What the world has measured is fetched", '"two of the same side by side"', '"before and after a repair"'):
+            self.assertIn(what, page)
+        for what in ("then the largest surface", "Nothing is drawn out of your head", "**One hand makes all of it, letters too.**", "**Look as a stranger", "is composed anew", "between 50 and 690"):
+            self.assertIn(what, picture)
 
-    def test_the_stranger_comes_also_where_a_helper_has_no_helpers(self):
-        # Every cloud chat of his sets CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1: a maker has no tool to call an `eye`. It writes a file, ends its turn with one line, and the chat that called it does the rest.
-        chats = (self.root / ".claude/skills/brain-chats/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("`STRANGER <path of the file>`", self.agent("maker"))
-        self.assertIn("`STRANGER <file>`", chats)
-        self.assertIn("list.md", chats)
+    def test_only_the_chat_itself_starts_helpers(self):
+        # Every cloud chat of his sets CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1: a helper has no tool to call another one, so none of them may be told to.
+        for f in sorted((self.root / ".claude/agents").glob("*.md")):
+            self.assertNotRegex(f.read_text(encoding="utf-8").split("\n---\n")[0], r"(?m)^tools:.*\bAgent\b", f.name)
+        for n in ("illustrator", "builder"):
+            self.assertNotIn("STRANGER", self.agent(n))
         self.assertRegex(self.agent("eye"), r"(?m)^tools: Read, Write$")  # its answer goes from file to file, not through the main chat
-        self.assertIn("BRAIN/.claude/skills/brain-create/SKILL.md", self.agent("maker"))
 
-    def test_the_skill_points_to_tools_that_exist(self):
-        named = set(re.findall(r"\bLOOK/([\w./-]*\w)", self.text))
-        self.assertLessEqual({"proof.js", "see.js", "choose.js", "lot.js", "photos.js", "plates.js", "town.js", "use.js", "leaf.js", "hour.md"}, named)
+    def test_the_page_points_to_tools_that_exist(self):
         handed = {rel.removeprefix(".brain/look/") for rel in contract.LOOK_TOOLS}  # what a chat without the brain finds in its project
-        self.assertEqual([n for n in sorted(named) if not (LOOK / n).is_file() and n not in handed], [])
+        texts = {"brain-create": self.text, **{n: (LOOK / n).read_text(encoding="utf-8") for n in ("hour.md", "picture.md")}, **{n: self.agent(n) for n in ("illustrator", "guest")}}
+        named = {n: set(re.findall(r"\bLOOK/([\w./-]*\w)", s)) for n, s in texts.items()}
+        self.assertLessEqual({"proof.js", "see.js", "choose.js", "photos.js", "picture.md", "rivals.js", "scene.py", "scene.js", "use.js", "leaf.js", "hour.md"}, named["brain-create"])
+        self.assertLessEqual({"photos.js", "cut.py", "plates.js", "map.py", "town.js", "scene.py"}, named["picture.md"])
+        for n, tools in named.items():
+            self.assertEqual([x for x in sorted(tools) if not (LOOK / x).exists() and x not in handed and x != "hands/"], [], n)
+        self.assertLessEqual({"picture.md", "level.jpg", "hands.jpg", "scene.js", "scene.py", "map.py", *(f"hands/{h}.py" for h in ("world", "people", "thread", "crayon", "paint", "card", "lino"))}, handed)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
     python3 kits/look/measure.py [model id] [--from answers.jsonl]
 
 It asks for an opening screen 48 times, in words only, for 16 subjects (about 80 seconds and $0.70), has the
-answers read for what they share, and writes that to taken.json, which lot.js prints above every draw. Run it
+answers read for what they share, and writes that to taken.json, against which an illustrator holds the first sketch (picture.md). Run it
 when the brain moves to a new model: a model takes its habits for ideas, and the next one has others."""
 import json
 import os

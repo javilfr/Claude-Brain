@@ -107,7 +107,7 @@ class Hook(unittest.TestCase):
         self.assertEqual(code, 2)
         for a in ("builder (", "eye (", "guest (", "reader ("):
             self.assertIn(a, said)
-        for a in ("reviewer (", "maker", "researcher ("):
+        for a in ("reviewer (", "illustrator", "researcher ("):
             self.assertNotIn(a, said)
         self.assertIn("you make it yourself", said)
 

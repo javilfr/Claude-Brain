@@ -244,9 +244,10 @@ class Opening(Base):
         self.assertIn("A sheet from below", there)
         self.assertIn("session: session_01menu", there)
         d = self.child(f)  # everything a chat without the brain needs is in its clone
-        for need in (".brain/chats/README.md", ".brain/hooks/chat.py", ".brain/look/README.md", ".brain/look/proof.js", ".brain/look/faults.js", ".brain/look/lot.js",
+        for need in (".brain/chats/README.md", ".brain/hooks/chat.py", ".brain/look/README.md", ".brain/look/proof.js", ".brain/look/faults.js", ".brain/look/picture.md", ".brain/look/level.jpg", ".brain/look/hands/world.py",
                      ".brain/look/taken.json", ".brain/look/photos.js", ".brain/look/plates.js", ".brain/look/cut.py", ".brain/look/package.json", ".brain/.gitattributes", ".claude/settings.json", "CLAUDE.md",
-                     ".brain/hooks/named_helpers.py", ".claude/agents/reader.md", ".claude/agents/eye.md", ".claude/agents/guest.md", ".claude/agents/builder.md"):
+                     ".brain/hooks/named_helpers.py", ".claude/agents/reader.md", ".claude/agents/eye.md", ".claude/agents/guest.md", ".claude/agents/builder.md",
+                     ".claude/agents/illustrator.md", ".claude/agents/reviewer.md"):
             self.assertTrue((d / need).is_file(), need)
         self.assertEqual(br.registered(d, "HEAD"), {"claude/garden-menu": "menu"})
 
@@ -266,13 +267,15 @@ class Opening(Base):
         self.assertEqual(there(), {**kept, "ultracode": True})
         self.assertEqual(sh(self.p, "git", "status", "--porcelain"), "")
 
-    def test_the_conditions_drawn_for_all_parts_travel_with_the_briefs(self):
-        # A chat that draws a new lot must know what the others got; a list left uncommitted here is in no other clone.
-        drawn = '{"area": "Menu", "kind": "whole", "lot": "a map"}\n'
-        (self.p / contract.LOTS).write_text(drawn)
-        d = self.child(self.opened())
-        self.assertEqual((d / contract.LOTS).read_text(), drawn)
-        self.assertEqual(sh(self.p, "git", "status", "--porcelain"), "")
+    def test_a_picture_of_the_kit_travels_byte_by_byte(self):
+        contract.ensure_kit(self.p)
+        there = self.p / ".brain/look/level.jpg"
+        ours = (contract.LOOK / "level.jpg").read_bytes()
+        self.assertEqual(there.read_bytes(), ours)
+        there.write_bytes(ours[:-9])
+        self.assertEqual(contract.refresh_kit(self.p), [".brain/look/level.jpg"])
+        self.assertEqual(there.read_bytes(), ours)
+        self.assertEqual(contract.refresh_kit(self.p), [])
 
     def test_the_kit_keeps_what_the_project_wrote_and_is_added_once(self):
         (self.p / ".claude").mkdir()

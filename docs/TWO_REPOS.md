@@ -25,8 +25,8 @@ A skill's hooks: `UserPromptSubmit`, `Stop` and `PreToolUse` run from the moment
 | Earlier work is found and brought back | `boot --restore` | not needed: it starts from the main chat's branch |
 | After a compaction it goes on from the files | `CLAUDE.md` is read again and says `BRAIN resume` first | the project's hook reminds it of its brief |
 | A newer brain and new standing rules reach a chat that stays open for days | `boot`, `resume` and `chats open` first bring its copy up to `main` and say what to read again (`engine/fresh.py`) | not needed: it lives for hours |
-| Somebody from outside looks at finished pictures | the chat starts the `eye` itself; a `maker` it has called ends its turn with `STRANGER <file>`, and the chat starts the `eye` with that file and wakes the maker | the chat makes its part itself and starts the `eye` |
-| A helper carries only the tools it needs | `named_helpers.py` in the skills' headers sends one without a kind back, once; the corrected workflow starts from the chat's own folder of scripts, the only place besides its working folders from which the tool takes a file | the same check as `.brain/hooks/named_helpers.py`, and `reader`, `eye`, `guest`, `builder` in the project's `.claude/agents/` |
+| Pictures, and somebody from outside who looks at them | the chat starts its `illustrator`s, the `eye`, the `guest` and the last `builder` itself and wakes them with `SendMessage`: a helper has no helpers in a cloud chat | the same, with the kinds in the project's `.claude/agents/` |
+| A helper carries only the tools it needs | `named_helpers.py` in the skills' headers sends one without a kind back, once; the corrected workflow starts from the chat's own folder of scripts, the only place besides its working folders from which the tool takes a file | the same check as `.brain/hooks/named_helpers.py`, and `reader`, `eye`, `guest`, `builder`, `illustrator`, `reviewer` in the project's `.claude/agents/` |
 | Costs and lessons are recorded | `close --push`; `boot` repairs a chat that was cut | its report, collected by `chats merge` |
 
 ## Hooks at user level (optional)
@@ -36,7 +36,7 @@ A skill's hooks: `UserPromptSubmit`, `Stop` and `PreToolUse` run from the moment
 ## What showed it
 
 - 22 December, live, with two repositories: three messages of a chat, one of them typed while it worked, were in the project's `.brain/REQUESTS.md` word for word, and `brain/wip/<session>` was pushed after each turn. After `/compact` the chat ran `brain resume` by itself, treated an older note as something to check, and went on with the right step.
-- 24 December, live: in this chat a `maker` had no tool for starting helpers, though its file names one. A workflow without kinds was stopped once by the hook in a skill's header; the model wrote `agentType: 'reader'` into the kept script and started it. After a restart the hook was gone until the skill was used again.
+- 24 December, live: in this chat a helper had no tool for starting helpers, though its file named one. A workflow without kinds was stopped once by the hook in a skill's header; the model wrote `agentType: 'reader'` into the kept script and started it. After a restart the hook was gone until the skill was used again.
 - 5 December: a chat cut in its first turns, and a container lost in the middle, continued correctly 3 of 3 times each, with and without hooks. In those trials only the project was lost; the brain's copy and the transcripts stayed. Since 22 December a lost container in the trials takes them too, as in reality, so these figures are to be measured again before they are quoted. `evals/tworepo_e2e.py` grades a whole two-repository job after its last chat; `tests/test_tworepo_e2e.py` plays it with scripted chats.
 
 - `evals/fleet/` plays a whole long project: a main chat, auxiliary chats at once, a lost container, a refused branch, and a new chat that finishes. It grades what ends in `main`.

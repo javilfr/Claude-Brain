@@ -93,10 +93,18 @@ def _state_text(stage: str = "intake") -> str:
     )
 
 
-def _create(path: Path, text: str, made: list[str], root: Path) -> None:
+def _put(path: Path, what: str | bytes) -> None:
+    if isinstance(what, str):
+        c.write_text(path, what)
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(what)
+
+
+def _create(path: Path, text: str | bytes, made: list[str], root: Path) -> None:
     """Create a file only if it does not exist: init never overwrites."""
     if not path.exists():
-        c.write_text(path, text)
+        _put(path, text)
         made.append(str(path.relative_to(root)))
 
 
@@ -133,26 +141,27 @@ CHATS_README = ".brain/chats/README.md"
 MERGE_RULES = ".brain/.gitattributes"
 CHAT_HOOK = ".brain/hooks/chat.py"
 # The tools for whatever he will look at, for chats that build it without the brain: what photographs a page and
-# names its faults, what shows the model its own handwriting and draws the lots, what puts photographs of things on one sheet.
+# names its faults, the hands an illustrator draws in, what puts photographs of things on one sheet, what joins a picture into a screen.
 # Their package.json says that they are CommonJS, whatever the project's own says of its files. How it is all
 # used stands once, in the skill brain-create; the project gets that text without what only a main chat can do.
 LOOK, LOOK_SKILL, LOOK_TEXT = c.BRAIN_ROOT / "kits" / "look", c.BRAIN_ROOT / ".claude/skills/brain-create/SKILL.md", ".brain/look/README.md"
 LOOK_TOOLS = {LOOK_TEXT: LOOK_SKILL, **{f".brain/look/{a}.md": c.BRAIN_ROOT / f".claude/agents/{a}.md" for a in ("eye", "guest")}, **{f".brain/look/{p.relative_to(LOOK).as_posix()}": p for p in sorted(LOOK.rglob("*"))
-                                        if (p.suffix in (".js", ".json", ".md") or p.name == "cut.py") and p.name not in ("choose.js", "package-lock.json")
-                                        and not {"node_modules", "out", ".dev"} & set(p.relative_to(LOOK).parts)}}
-LOTS = ".brain/lots.jsonl"  # the conditions drawn so far (kits/look/lot.js): a chat that draws must know what the others got
+                                        if p.suffix in (".js", ".json", ".md", ".py", ".jpg") and p.name not in ("choose.js", "package-lock.json", "measure.py")
+                                        and not {"node_modules", "out", ".dev", "show", "__pycache__"} & set(p.relative_to(LOOK).parts)}}
 # Helpers with a kind of their own, and what sends one without back: it carries every tool of its chat and thinks as hard as that chat,
 # six times the price for the same finds (D-94). They lie where Claude Code looks for a project's own; a file there without the line below is the project's.
 OURS = "# kept up to date by Claude Brain"
 HELPERS = {".brain/hooks/named_helpers.py": c.BRAIN_ROOT / ".claude/hooks/named_helpers.py",
-           **{f".claude/agents/{a}.md": c.BRAIN_ROOT / f".claude/agents/{a}.md" for a in ("builder", "eye", "guest", "reader")}}
+           **{f".claude/agents/{a}.md": c.BRAIN_ROOT / f".claude/agents/{a}.md" for a in ("builder", "eye", "guest", "illustrator", "reader", "reviewer")}}
 KIT_FILES = (CHATS_README, MERGE_RULES, CHAT_HOOK, *LOOK_TOOLS, *HELPERS, ".claude/settings.json", *STUB_PLACES)
 
 
-def kit_text(rel: str, source: Path) -> str:
+def kit_text(rel: str, source: Path) -> str | bytes:
     """What one file of the kit says in a project: agents and the skill lose
     their head, the skill also the parts between "main chat" and "end", and
-    the tools are named by their place there."""
+    the tools are named by their place there. A picture comes as it is."""
+    if source.suffix == ".jpg":
+        return source.read_bytes()
     text = c.read_text(source)
     if rel.startswith(".claude/agents/"):
         return text.replace("---\n", f"---\n{OURS}\n", 1)
@@ -208,9 +217,10 @@ def _with_block(text: str, block: str) -> str:
     return text[:i] + block.strip() + ("\n\n" + "\n".join(own) if own else "") + text[j + len(END):]
 
 
-def _update(path: Path, text: str, changed: list[str], root: Path) -> None:
-    if c.read_text(path) != text:
-        c.write_text(path, text)
+def _update(path: Path, text: str | bytes, changed: list[str], root: Path) -> None:
+    there = c.read_text(path) if isinstance(text, str) else path.read_bytes() if path.is_file() else b""
+    if there != text:
+        _put(path, text)
         changed.append(str(path.relative_to(root)))
 
 
@@ -316,7 +326,7 @@ def quiet_hosting(project: Path, *globs: str) -> list[str]:
     return changed
 
 
-GONE = (".brain/look/meter.js",)  # tools the brain once put into projects and gives no longer
+GONE = (".brain/look/meter.js", ".brain/look/lot.js")  # tools the brain once put into projects and gives no longer
 
 
 def refresh_kit(project: Path) -> list[str]:
