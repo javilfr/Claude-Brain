@@ -199,6 +199,7 @@ const TITLES = {
   tap: 'tap target under 40 px',
   value: 'a value that went wrong (unless the page is about code or maths)',
   image: 'image missing',
+  strip: 'on an iPhone a stripe of another colour above the page',
   soft: 'picture softer than the screen, or out of its proportions',
   request: 'file that did not load',
   font: 'font replaced',
@@ -529,6 +530,25 @@ async function drawnOn(png) {
 }
 const WORDY = 0.1;
 
+// The strip behind an iPhone's clock (`P.strip`) against the edge of the page under it. Where little of that edge has its colour and the edge as a whole
+// has another, he sees a stripe: then the colour that would join them, the one most of the edge has, or its mean where it is a picture of many.
+async function stripe([png, c]) {
+  const i = (window.held || {})[png] || Object.assign(new Image(), { src: `data:image/png;base64,${png}` });
+  await i.decode();
+  const w = 195;
+  const x = Object.assign(document.createElement('canvas'), { width: w, height: 1 }).getContext('2d', { willReadFrequently: true });
+  x.drawImage(i, 0, 0, i.naturalWidth, i.naturalWidth / w, 0, 0, w, 1);
+  const d = x.getImageData(0, 0, w, 1).data;
+  const edge = Array.from({ length: w }, (_, k) => [d[4 * k], d[4 * k + 1], d[4 * k + 2]]);
+  const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  const mean = (list) => [0, 1, 2].map((n) => Math.round(list.reduce((s, p) => s + p[n], 0) / list.length));
+  const near = (a) => edge.filter((p) => far(p, a) <= 40);
+  if (near(c).length > 0.4 * w || far(c, mean(edge)) <= 45) return null;
+  const most = edge.map(near).sort((a, b) => b.length - a.length)[0];
+  const hex = (v) => `#${v.map((n) => n.toString(16).padStart(2, '0')).join('')}`;
+  return `behind the clock it paints ${hex(c)}, the ground of body and html, and the page begins with ${hex(mean(most.length > 0.4 * w ? most : edge))}: give them that background-color, in the dark its own`;
+}
+
 // The share of a screen that another picture of it shows differently.
 async function apart([a, b]) {
   const [one, two] = await Promise.all(
@@ -691,6 +711,7 @@ async function shot(page, to, options = {}) {
     if (whole !== to) await shoot(page, whole);
     try {
       const got = await bared(page, whole, ask, false, phone);
+      const strip = phone && whole === to && (await ask(() => window.__proof.strip()));
       const { scan, shown, bare } = got;
       mine.n += 1;
       mine.dir = path.dirname(to);
@@ -710,6 +731,8 @@ async function shot(page, to, options = {}) {
             seen.crossed = seen.near = seen.low = [];
           }
         }
+        const line = strip && (await bench.evaluate(stripe, ['shown', strip]));
+        if (line) scan.faults.push({ kind: 'strip', what: line, x: 0, y: 0 });
         return { seen, empty: !phone && whole === to && (await bench.evaluate(bareOf, 'shown')), drawn: phone && whole === to && (await bench.evaluate(drawnOn, held.bare || 'shown')) };
       });
       for (const f of [...scan.faults, ...seen.low]) if (!mine.faults.has(`${f.kind}|${f.who || ''}|${f.what}`)) mine.faults.set(`${f.kind}|${f.who || ''}|${f.what}`, { ...f, where: `${base} at ${Math.round(f.x * z)}, ${Math.round(f.y * z)}` });
@@ -1098,6 +1121,9 @@ async function main() {
           if (!soft.has(key) || soft.get(key).k > s.k) soft.set(key, { ...s, where: base });
         }
         if (seen.flat) fault({ kind: 'blank', what: 'the whole screen is one colour' }, base);
+        const strip = phone && (await ask(() => window.__proof.strip()));
+        const line = strip && (await bench.evaluate(stripe, [shown, strip]));
+        if (line) fault({ kind: 'strip', what: line }, base);
         if (scan.art)
           notes.add('a canvas fills most of the screen: what is drawn in it, words included, only your eye can judge');
         if (scan.dots) dots.push(base);

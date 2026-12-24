@@ -1048,6 +1048,21 @@ function inPage() {
     return null;
   };
 
+  // Behind its clock an iPhone paints a strip of its own: in the ground of a bar that is fixed along the top edge, else in the page's, body over html over
+  // white. No photograph shows it, and of ten finished apps four began under a stripe of another colour. null: the page is not at its top, or a fixed
+  // picture lies there and the phone takes the colour from it.
+  P.strip = () => {
+    if (scrollY > 1) return null;
+    const over = (a, b) => b.map((v, i) => a[i] * a[3] + v * (1 - a[3]));
+    for (const u of document.elementsFromPoint(innerWidth / 2, 2))
+      for (let a = u; a && a !== document.body; a = a.parentElement)
+        if (/fixed|sticky/.test(cs(a).position) && a.getBoundingClientRect().width >= 0.8 * innerWidth) {
+          const c = rgba(cs(a).backgroundColor);
+          return c[3] > 0.9 ? c.slice(0, 3) : null;
+        }
+    return [document.documentElement, document.body].reduce((c, e) => over(rgba(cs(e).backgroundColor), c), [255, 255, 255]).map(Math.round);
+  };
+
   // The page as a whole, in each state that is photographed: sideways scroll, fonts, and the habits of generated pages (counted, never a fault).
   P.page = () => {
     const faults = [];

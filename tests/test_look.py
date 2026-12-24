@@ -246,6 +246,28 @@ class Look(unittest.TestCase):
         r = node(LOOK / "see.js", app, self.dir / "views.json", "open", "--out", self.dir / "one")
         self.assertEqual((r.returncode, {p.name for p in (self.dir / "one").iterdir()}), (0, {"open.png", "sheet-phone.png"}))
 
+    def test_the_strip_behind_an_iphones_clock_has_the_colour_of_the_page_under_it(self):
+        # No photograph of a browser shows it: he saw a white stripe over a sky, a green one over wood.
+        top = lambda css, more="": page(f"<div style='height:300px;{css}'></div><h1>Lake</h1>{more}", "body { padding: 0; background: #fdfdfd } @media (prefers-color-scheme: dark) { body { background: #c7dfe5 } }")
+        for name, html, says in (
+            ("sky", top("background:#c7dfe5"), ["#fdfdfd", "#c7dfe5"]),
+            ("joined", top("background:#c7dfe5").replace("#fdfdfd", "#c5dde3"), None),
+            ("many", top("background:linear-gradient(90deg,#fff 50%,#223 50%)"), None),  # half of the edge has it
+            ("bar", top("background:#c7dfe5", "<nav style='position:fixed;top:0;left:0;right:0;height:44px;background:#c7dfe5'></nav>"), None),
+            ("scene", top("background:#c7dfe5", "<main style='position:fixed;inset:0;background:url(data:image/svg+xml,%3Csvg/%3E)'></main>"), None),
+        ):
+            app = self.dir / f"strip-{name}"
+            app.mkdir()
+            (app / "index.html").write_text(html)
+            r = node(LOOK / "see.js", app, json.dumps({"open": {}, "night": {"dark": True}, "desk": {"wide": True}}), "--out", self.dir / f"strip-{name}-out")
+            line = next((x for x in r.stdout.splitlines() if "behind the clock" in x and "open.png" in x), None)
+            if says is None:
+                self.assertIsNone(line, f"{name}: {r.stdout}")
+            else:
+                self.assertRegex(line or r.stdout, f"paints {says[0]}, .* begins with {says[1]}: .*open.png")
+                self.assertEqual(r.stdout.count("behind the clock"), 1, "neither the dark nor the computer has it")
+        self.assertIn("stripe of another colour", self.proof("strip-whole", top("background:#c7dfe5"))[0].stdout)
+
     def test_a_list_of_views_with_a_mistake_is_refused_before_anything_opens(self):
         for views, why in (({"a": {"clik": 1}}, 'unknown "clik"'), ({"a": {"do": [{"tap": "x"}]}}, 'unknown "tap"'), ({"a": {"like": "b"}}, 'no view "b"'), ({"a": {"like": "a"}}, "like itself"), ({"a": {"size": "big"}}, "width x height"), ({}, "empty")):
             r = node(LOOK / "see.js", self.dir, json.dumps(views))

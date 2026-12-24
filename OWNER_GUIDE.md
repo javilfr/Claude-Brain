@@ -46,7 +46,9 @@ Birds, flowers, shells and other living things it does not draw at all: the grea
 
 A town, a village or an island it draws from the map and the heights that are open to everybody: every house on its own ground plan, every hill as high as it is, in the light of the hour you were there, with a pen, as a print, out of paper or engraved. It works for any place on earth and takes seconds. The few buildings by which everybody knows the place are then drawn by hand.
 
-Then comes the step that makes the largest difference. When every page stands, two who did not make it and do not know of each other see only pictures of them and your words, and each names the twelve worst things. What both name is repaired first, then the worst of the rest. One helper makes the whole of it, alone, and sees after every step what it has spent: an app takes about half an hour and costs about what the same assistant takes without the brain. Your chat stays free for you meanwhile.
+Then comes the step that makes the largest difference. When every page stands, two who did not make it and do not know of each other see only pictures of them and your words, and each names the twelve worst things. What both name is repaired first, then the worst of the rest. One helper makes the whole of it, alone, and sees after every step what it has spent: an app takes about half an hour and costs one to three dollars more than the same assistant without the brain. Your chat stays free for you meanwhile.
+
+A small thing, one or two screens with one use, the chat makes itself in about seven minutes, for some fifty cents more than without the brain. "Make it finer" gets it the way of an app.
 
 Two things more there are only when you ask for them, because they cost as much again as everything before. **"Give it its last hour"**, or "until perfect": somebody who has never seen the app uses it with a finger, eight wishes out of your life, a talk on Tuesday, a friend who asks, two minutes on the tram, and somebody who did not build it repairs what stood in the way and what strangers named. **"Let somebody use Plants"**: only the wishes, about a dollar.
 

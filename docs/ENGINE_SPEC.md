@@ -39,6 +39,8 @@ The engine is the set of scripts behind `bin/brain`. **Each module says at its t
 
 Everything goes to `main` by one of two ways: `release` for code and texts (gates first), `land` for records and lessons (replay first). Both build on the newest `main`, push once without force, and try again when another chat was faster.
 
+A gate in `.brain/project.json` may name under `files` what it looks at: files, folders, patterns (`apps/birds`, `packages`, `apps/*/data/*.json`). It stays green as long as none of these has changed, and no file that no gate names. With `"parallel": true` beside it several such gates run at the same time. A long check for a whole project becomes one gate for each part this way, and a release runs only the parts that its change touches; when one gate takes more than five minutes for every change, the release says so.
+
 ## Records in the inbox
 
 One JSON object per line with `kind`, `session`, `at` and an `id` made from the content, so the same event recorded twice counts once. Kinds: `ledger` (what a chat used and cost), `outcome` (whether checked work passed the first time), `note` (a lesson), `correction` (he corrected something), `review` (what two reviewers found), `hire` (a helper of the HR add-on), `lead` (radar). A line that cannot be read costs that line only.
