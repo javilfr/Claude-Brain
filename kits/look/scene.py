@@ -131,6 +131,17 @@ def main():
         a_, b_ = view['keep']
         if form.startswith('phone') and (b_ - a_) > 700:
             trouble.append(f'{form}: {round(b_ - a_)} points may not be cut; a phone in Safari shows about 700 at once: say in "keep" what truly has to be seen')
+    for day, form in (('phone', 'phone-night'), ('desk', 'desk-night')):  # without pieces of its own the night borrows those of the day
+        if day in out and form in out:
+            lent = [n for n in out[day]['pieces'] if n not in out[form]['pieces']]
+            out[form]['pieces'].update({n: out[day]['pieces'][n] for n in lent})
+            if lent:
+                trouble.append(f'{form}: {", ".join(lent)} as by day, no picture of them after dark')
+    if 'phone' in out and 'desk' in out:
+        a, b = (set(out[f]['pieces']) for f in ('phone', 'desk'))
+        for form, lost in (('desk', a - b), ('phone', b - a)):
+            if lost:
+                trouble.append(f'{form}: no picture of {", ".join(sorted(lost))}, which the other one has: nothing to tap there')
     for name in sorted(set(note) - seen):
         trouble.append(f'{name} stands in pieces.json, but there is no picture of it')
     if len(out) == 1:
@@ -140,7 +151,7 @@ def main():
     json.dump(out, open(os.path.join(to, 'scene.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     for form in [f for f in out if f != 'words']:
         mine = [s for f, s in sizes if f == form or re.match(form + r'-(?!night)', f)]
-        print(f"{form}: {out[form]['size'][0]} x {out[form]['size'][1]} points, the picture {sizes[[f for f, _ in sizes].index(form)][1] // 1024} KB, {len(mine) - 1} pieces {sum(mine[1:]) // 1024} KB: " + ', '.join(f"{n} ({', '.join(i['states'])})" for n, i in out[form]['pieces'].items()))
+        print(f"{form}: {out[form]['size'][0]} x {out[form]['size'][1]:g} points, the picture {sizes[[f for f, _ in sizes].index(form)][1] // 1024} KB, {len(mine) - 1} pieces {sum(mine[1:]) // 1024} KB: " + ', '.join(f"{n} ({', '.join(i['states'])})" for n, i in out[form]['pieces'].items()))
     for t in trouble:
         print('- ' + t)
 

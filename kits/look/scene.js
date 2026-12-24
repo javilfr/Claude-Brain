@@ -173,14 +173,15 @@ export async function scene(el, folder, { night = () => dark.matches, hold = fal
   }, 165);
   await build();
 
+  const known = (name) => !!v.pieces[name] || void console.warn(`scene: the ${view} picture has no ${name}`);
   const s = {
     el, at, get view() { return view; }, get k() { return k; },
     hit: (x, y) => hit(x, y, true),
     on: (x, y) => { const r = world.getBoundingClientRect(); return [r.left + x * k, r.top + y * k]; },
-    middle: (name) => { const n = now[name], [x, y, w, h] = (shape(name) || Object.values(v.pieces[name].states)[0])[0].at; return n.at || [x + w / 2, y + h / 2]; },
+    middle: (name) => { if (!known(name)) return [0, 0]; const n = now[name], [x, y, w, h] = (shape(name) || Object.values(v.pieces[name].states)[0])[0].at; return n.at || [x + w / 2, y + h / 2]; },
     state: (name) => now[name] && now[name].state,
     set: (name, state) => { if (state && !v.pieces[name]?.states[state]) return console.warn(`scene: ${name} has no state ${state}`); (now[name] ||= {}).state = state; paint(name); },
-    place: (name, x, y, { turn = 0, size = 1, over } = {}) => { Object.assign(now[name], x == null ? { at: null, turn: 0, size: 1, over: undefined } : { at: [x, y], turn, size, over }); paint(name); },
+    place: (name, x, y, { turn = 0, size = 1, over } = {}) => { if (!known(name)) return; Object.assign(now[name], x == null ? { at: null, turn: 0, size: 1, over: undefined } : { at: [x, y], turn, size, over }); paint(name); },
     tap: (name, f) => {
       if (f) taps[name] = f; else delete taps[name];
       const old = parts[name]; if (!old) return;
