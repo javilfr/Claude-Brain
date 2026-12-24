@@ -437,3 +437,7 @@ One section per applied delta, written by `brain learn apply`.
 ## 2026-12-23 d-20261223-5d55ed662a
 
 - he said, 2026-12-23: What he looks at feels made by people and is creative on purpose: the first idea is questioned and held against what ex… (replaces own-what-he-looks-feels-made-people-creative-9f77d4)
+
+## 2026-12-24 d-20261224-bc24161712
+
+- he said, 2026-12-24: What he looks at feels made by people and is creative on purpose: the first idea is questioned and held against what ex…

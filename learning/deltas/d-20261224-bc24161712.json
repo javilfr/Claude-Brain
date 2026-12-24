@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-24T15:52:54Z",
+  "id": "d-20261224-bc24161712",
+  "ops": [
+    {
+      "op": "RULE",
+      "row": {
+        "class": [
+          "standing"
+        ],
+        "created": "2026-12-24",
+        "evidence": [
+          "owner:turn@2026-12-24T15:16:06.438Z#a25d5f4d6ffb"
+        ],
+        "id": "own-what-he-looks-feels-made-people-creative-a035e9",
+        "importance": 3,
+        "quote_sha256": "a25d5f4d6ffb2efc2f9ece382680f22c6172b90ba290cbcb8cfe2b72e64d248d",
+        "replaces": [],
+        "scope": "global",
+        "status": "active",
+        "text": "What he looks at feels made by people and is creative on purpose: the first idea is questioned and held against what exists outside before it is built. Code stays exact. Detail, creativity and how well both are carried out never drop to save money or time; a saving counts only if nothing gets worse.",
+        "trust": "owner-stated",
+        "type": "standing"
+      }
+    }
+  ]
+}
