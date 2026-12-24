@@ -449,3 +449,7 @@ One section per applied delta, written by `brain learn apply`.
 ## 2026-12-24 retire-20-minutes-per-application
 
 - lsn-limit-tailoring-each-application-about-2-421b1c: candidate -> retired
+
+## 2026-12-24 d-20261224-c28196a6ba
+
+- he said, 2026-12-24: In an app that shows trips no trip is ever invented: no sample and no test trip, not in a test, a picture, a document o…
