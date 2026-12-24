@@ -15,7 +15,7 @@ From `marks.jsonl`, December 2026, one app each, at list price:
 
 | Maker | Price | Minutes |
 |---|---|---|
-| with the brain, one maker with a limit for every view and two strangers (2 apps, since 0.13.9) | $4.74 and $5.76 | 26 and 34 |
+| with the brain, one maker with a limit for every view and two strangers (5 apps, since 0.13.9) | $4.74 to $11.53, on average $6.51 | 26 to 63, on average 37 |
 | with the brain, one maker without that limit (11 apps, 0.13.8) | $3.43 to $7.62, on average $5.79 | 23 to 59, on average 37 |
 | with the brain until 0.13.7, a last hour by others (8 apps) | $5.25 to $20.85, on average $11.60 | 26 to 106, on average 62 |
 | without the brain (10 apps) | $1.06 to $8.78, on average $3.77 | 6 to 40, on average 21 |
