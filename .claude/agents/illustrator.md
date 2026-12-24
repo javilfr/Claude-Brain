@@ -1,6 +1,6 @@
 ---
 name: illustrator
-description: Makes pictures and nothing else - the first screen of something he will look at, later the pictures of its other views - after real things, in one hand. Give it the paths of the brief and of LOOK and a folder of its own, for other views also the folder of the first picture and the list of views; no idea of yours.
+description: Makes pictures and nothing else - the first screen of something he will look at, or its other views - after real things, in one hand. Give it the paths of the brief and of LOOK and a folder of its own; for other views also the folder of the first picture and the list. No idea of yours.
 tools: Read, Write, Edit, Bash, WebSearch, WebFetch
 model: opus
 effort: high
