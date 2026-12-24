@@ -25,7 +25,7 @@ A skill's hooks: `UserPromptSubmit`, `Stop` and `PreToolUse` run from the moment
 | Earlier work is found and brought back | `boot --restore` | not needed: it starts from the main chat's branch |
 | After a compaction it goes on from the files | `CLAUDE.md` is read again and says `BRAIN resume` first | the project's hook reminds it of its brief |
 | A newer brain and new standing rules reach a chat that stays open for days | `boot`, `resume` and `chats open` first bring its copy up to `main` and say what to read again (`engine/fresh.py`) | not needed: it lives for hours |
-| Somebody from outside looks at finished pictures | the `maker` ends its turn with `STRANGER <file>`; the chat starts an `eye` with that file and wakes the maker | the chat makes its part itself and starts the `eye` |
+| Somebody from outside looks at finished pictures | the chat starts the `eye` itself; a `maker` it has called ends its turn with `STRANGER <file>`, and the chat starts the `eye` with that file and wakes the maker | the chat makes its part itself and starts the `eye` |
 | A helper carries only the tools it needs | `named_helpers.py` in the skills' headers sends one without a kind back, once; the corrected workflow starts from the chat's own folder of scripts, the only place besides its working folders from which the tool takes a file | the same check as `.brain/hooks/named_helpers.py`, and `reader`, `eye`, `guest`, `builder` in the project's `.claude/agents/` |
 | Costs and lessons are recorded | `close --push`; `boot` repairs a chat that was cut | its report, collected by `chats merge` |
 

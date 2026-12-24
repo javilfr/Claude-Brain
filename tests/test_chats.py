@@ -309,6 +309,21 @@ class Opening(Base):
         self.assertNotIn("an older text", eye.read_text())
         self.assertEqual((self.p / ".claude/agents/reader.md").read_text(), mine)
 
+    def test_a_tool_the_brain_gives_no_longer_leaves_the_project(self):
+        # Every project of the days of 0.13.8 to 0.13.12 has the tool that told a maker when to stop drawing.
+        contract.ensure_kit(self.p)
+        old = self.p / ".brain/look/meter.js"
+        self.assertFalse(old.exists())
+        old.write_text("// stop\n")
+        self.assertEqual(contract.refresh_kit(self.p), [], "git never had it: gone, and nothing to commit")
+        self.assertFalse(old.exists())
+        old.write_text("// stop\n")
+        sh(self.p, "git", "add", "-A")
+        sh(self.p, "git", "commit", "-qm", "as it was")
+        self.assertIn(".brain/look/meter.js", contract.update_texts(self.p))
+        self.assertFalse(old.exists())
+        self.assertEqual(sh(self.p, "git", "status", "--porcelain"), "")
+
     def test_a_project_gets_the_text_on_visual_work_without_what_only_a_main_chat_does(self):
         contract.ensure_kit(self.p)
         text = (self.p / ".brain/look/README.md").read_text(encoding="utf-8")

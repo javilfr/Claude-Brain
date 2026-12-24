@@ -5,7 +5,7 @@ Does the brain make apps that look better than the same assistant without it? Th
 ## When
 
 - **A new model**: the same requests with the brain and without it, on that model (`--model`).
-- **A changed line about looks**, in `kits/look/README.md` or `kits/look/hour.md`: the brain with the line against the brain without it. The line goes in only when a blind reading says it is better. A build gets only what is committed: commit the line on a branch of its own first, then the makers are `with@HEAD,without@HEAD~1`.
+- **A changed line about looks**, in the skill `brain-create` or in `kits/look/hour.md`: the brain with the line against the brain without it. The line goes in only when a blind reading says it is better. A build gets only what is committed: commit the line on a branch of its own first, then the makers are `with@HEAD,without@HEAD~1`.
 
 Two to five requests are enough for one question. All of them are for a new model.
 
@@ -19,7 +19,7 @@ From `marks.jsonl`, December 2026, one app each, at list price:
 | with the brain, under the limits of a real chat, a limit in characters (3 apps, 0.13.11) | $5.88 to $7.38, on average $6.65 | 32 to 41, on average 36 |
 | with the brain, one maker with a limit for every view and two strangers (5 apps, 0.13.9) | $4.74 to $11.53, on average $6.51 | 26 to 63, on average 37 |
 | with the brain, one maker without that limit (11 apps, 0.13.8) | $3.43 to $7.62, on average $5.79 | 23 to 59, on average 37 |
-| with the brain until 0.13.7, a last hour by others (8 apps) | $5.25 to $20.85, on average $11.60 | 26 to 106, on average 62 |
+| with the brain until 0.13.7 and again since 0.13.13, a last hour by others (8 apps) | $5.25 to $20.85, on average $11.60 | 26 to 106, on average 62 |
 | without the brain (10 apps) | $1.06 to $8.78, on average $3.77 | 6 to 40, on average 21 |
 | a small thing with the brain, made in the chat itself (3, since 0.13.12) | $1.58 to $1.66 | 7 to 8 |
 | the same three without the brain | $0.93 to $1.36 | 6 to 8 |
@@ -46,6 +46,7 @@ Everything else lies in `/root/brain-trials/looks` (another place: `LOOKS_WORK=<
 - **Marks compare only within one reading.** Often the same pictures get nearly the same again: one bird app 8.6, 8.2 and 8.3. But a mark also depends on what stands beside it. Another bird app got 8.4 as the best of three and 7.3 beside a better one; the same lighthouses fell from 8.2 to 7.0. So never set a mark of today against one of last month: photograph both and read them together.
 - One build is one build. The same maker can do better or worse next time. A difference under 0.5, within one reading, is no difference. If much depends on it, use `--trials 2` or more requests.
 - **Keep the lost readings too.** In the first exam the new brain's birds came last at first (7.3 against 8.4 for the brain before). The brain was changed, the birds were built again, and got 8.6. Both are in `marks.jsonl`, the first as `first-exam-first-try`. A request that was repaired like this is no longer a blind one.
+- **No average over apps, and none over makers.** A cheaper way had 7.9 against 8.1 on average and went out; one app had fallen from 8.8 to 8.0, another from 7.8 to 6.1, and the owner called both much worse at first sight. A change goes in when no single app is worse, opening beside opening at the size of a phone.
 - The order of the readers says more than the second digit. All agree: believe it. One or two against the others: open.
 - The readers are fresh chats in the place of people. His own eye decides. What he says about a real app counts more than any mark here.
 

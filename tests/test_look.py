@@ -285,122 +285,6 @@ class Look(unittest.TestCase):
         self.assertNotIn("still loading", r.stdout + r.stderr, "it lives; nothing of it is missing")
         self.assertNotIn("before", r.stdout)
 
-    def test_the_meter_counts_what_was_written_by_hand_since_the_last_commit(self):
-        repo, code = self.dir / "metered", lambda n: "\n".join(["x" * 99] * (n // 100)) + "\n"
-        part = repo / "apps/birds"
-        part.mkdir(parents=True)
-        git = lambda *a: subprocess.run(["git", "-C", str(repo), "-c", "user.name=T", "-c", "user.email=t@example.invalid", *a], check=True, capture_output=True)
-        git("init", "-q")
-        (part / "old.js").write_text(code(9000))
-        self.assertEqual(node(LOOK / "meter.js", part).stdout.strip(), "Code: 9 of 80 thousand characters for the first version of everything")
-        git("add", "."), git("commit", "-q", "-m", "x")
-        self.assertIn("nothing new", node(LOOK / "meter.js", part).stdout)
-        (part / "old.js").write_text(code(9000) + code(1000))
-        (part / "new.js").write_text(code(50000))
-        (part / "leaf.js").write_text(code(8000))
-        (part / "coast.json").write_text(code(60000))
-        (part / "dist").mkdir()
-        (part / "dist/app.js").write_text(code(30000))
-        (repo / "other.js").write_text(code(20000))
-        for n in range(5):
-            (part / f"page{n}.html").write_text(code(7000))
-        self.assertIn("Code: 51 of 80 thousand", node(LOOK / "meter.js", part).stdout)
-        (part / "new.js").write_text(code(100000))
-        said = node(LOOK / "meter.js", part).stdout
-        self.assertRegex(said, r"Code: 101 thousand characters stand here.* first version of everything gets 80, .* 120 is all of it")
-        self.assertIn("nothing new", node(LOOK / "meter.js", self.dir).stdout)
-        self.assertEqual(node(LOOK / "meter.js", repo / "nowhere").returncode, 2)
-
-    def test_the_meter_tells_what_the_work_really_cost_out_of_the_chats_own_record(self):
-        home, repo, sid = self.dir / "recorded", self.dir / "work/birds", "0f1e2d3c-aaaa-bbbb-cccc-0123456789ab"
-        repo.mkdir(parents=True)
-        at = lambda ago: time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(time.time() - 60 * ago))
-        git = lambda *a: subprocess.run(["git", "-C", str(repo), "-c", "user.name=T", "-c", "user.email=t@example.invalid", *a], check=True, capture_output=True, env={**os.environ, "GIT_COMMITTER_DATE": at(60)})
-        git("init", "-q"), (repo / "a.js").write_text("1\n" * 50), git("add", "."), git("commit", "-q", "-m", "x")
-        (repo / "a.js").write_text("2\n" * 1500)
-        helpers = home / f".claude/projects/-work/{sid}/subagents"
-        helpers.mkdir(parents=True)
-
-        def message(n, ago, *blocks, out=0, model="claude-opus-5-6", **usage):
-            """As Claude Code writes it: a line for each block of a message, all with the number and the count of the whole."""
-            u = {"input_tokens": 0, "output_tokens": out, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, **usage}
-            return "".join(json.dumps({"type": "assistant", "timestamp": at(ago), "message": {"id": f"m{n}", "model": model, "usage": u, "content": [b]}}) + "\n" for b in blocks)
-
-        bash = lambda c: {"type": "tool_use", "id": "t", "name": "Bash", "input": {"command": c, "description": "d"}}
-        said = lambda t: {"type": "text", "text": t}
-        call = bash(f"cat > {repo}/a.js; node LOOK/meter.js {repo}")
-        ask = lambda **env: node(LOOK / "meter.js", repo, env={**os.environ, "HOME": str(home), "CLAUDE_CONFIG_DIR": "", "CLAUDE_CODE_SESSION_ID": sid, **env}).stdout.strip()
-        mine = helpers / "agent-a1.jsonl"
-        before = message(0, 90, bash(f"ls {repo}"), out=900_000) + message(1, 50, bash("ls /elsewhere"), out=900_000)  # paid for by what the last commit has, and by other work
-        begun = message(2, 10, said("I look"), bash(f"ls {repo}"), out=10_000, cache_read_input_tokens=1_000_000, cache_creation_input_tokens=100_000)
-        mine.write_text(before + begun + message(3, 0, call, out=20_000, cache_creation_input_tokens=100_000, cache_creation={"ephemeral_1h_input_tokens": 100_000, "ephemeral_5m_input_tokens": 0}))
-        # 30,000 written, a million read again, 100,000 kept for five minutes, 100,000 for an hour
-        self.assertRegex(ask(), r"^So far: \$2\.10, 10 minutes, 2 rounds, 0 thousand characters written\. All of it may cost \$4 and 25 minutes, a guide or .* a third more$")
-        self.assertIn("Code: 3 of 80", ask(CLAUDE_CODE_SESSION_ID=""), "no record: the code is counted")
-        self.assertIn("Code: 3 of 80", ask(HOME=str(self.dir / "nobody")))
-        # when its time has come, it says so
-        mine.write_text(begun + message(3, 1, call, out=80_000))
-        self.assertIn("goes to the strangers as it stands", ask())
-        for out, word in ((100_000, "This round is the last"), (400_000, "That is over")):
-            mine.write_text(begun + message(3, 2, said("STRANGER /tmp/birds/stranger.md"), out=20_000) + message(4, 1, call, out=out))
-            self.assertIn(word, ask())
-        # beside other helpers and the chat itself, each reads its own
-        (helpers / "workflows/wf_1").mkdir(parents=True)
-        (helpers / "workflows/wf_1/agent-b2.jsonl").write_text(message(9, 3, bash("ls fish; node LOOK/see.js fish views.json"), out=500_000))
-        (home / f".claude/projects/-work/{sid}.jsonl").write_text(message(8, 3, bash(f"ls {repo}"), out=500_000) + "{broken")
-        mine.write_text(begun + message(3, 1, call, out=20_000))
-        self.assertIn("So far: $1.30", ask())
-        mine.write_text(begun + message(3, 1, bash("node LOOK/meter.js ."), out=20_000))
-        self.assertIn("Code: 3 of 80", ask(), "two that cannot be told apart: no number rather than another's")
-        (helpers / "workflows/wf_1/agent-b2.jsonl").unlink()
-        self.assertIn("So far: $1.30", ask())
-        mine.write_text(begun + message(3, 1, call, out=20_000, model="claude-other-9"))
-        self.assertIn("Code: 3 of 80", ask(), "a model without a price here")
-        # a chat that has run for days: a long record, and nobody tells it to stop
-        mine.unlink()
-        own = home / f".claude/projects/-work/{sid}.jsonl"
-        own.write_text("x" * 17_000_000 + "\n" + begun + message(3, 0, call, out=400_000))
-        self.assertRegex(ask(), r"^So far: \$8\.90, 10 minutes, 2 rounds, 0 thousand characters written\. A small thing made in the chat itself may cost \$1\.50 and 6 minutes$")
-        # the call that asks has only just begun and stands in the record a moment later
-        own.write_text(begun + message(3, 1, bash("ls"), out=20_000))
-        late = threading.Timer(0.6, lambda: own.write_text(begun + message(3, 1, call, out=20_000)))
-        late.start()
-        self.assertIn("So far: $1.30", ask())
-        late.join()
-        # how long it stood still: each round as long as its slowest command, the short ones not, and the call that asks at once
-        use = lambda i, c: {**bash(c), "id": i}
-        back = lambda ago, *ids: json.dumps({"type": "user", "message": {"role": "user", "content": [{"tool_use_id": i, "type": "tool_result", "content": "\"timestamp\": \"x\""} for i in ids]}, "timestamp": at(ago)}) + "\n"
-        rounds = message(2, 30, use("a", f"ls {repo}")) + back(29.8, "a") + message(3, 20, use("b", "draw"), use("c", "paint")) + back(18, "b") + back(16, "c") + message(4, 12, use("d", "never answered"))
-        own.write_text(rounds + message(5, 0, call))
-        self.assertIn("30 minutes (4 of them waiting for calls), 4 rounds", ask())
-        self.assertNotIn("held you up", ask())
-        own.unlink()
-        mine.write_text(rounds + message(5, 3, call))
-        self.assertRegex(ask(), r"30 minutes \(7 of them waiting for calls\)[^\n]*\nThis call held you up for 1[78]\d seconds: [^\n]*\nThat is over")
-
-    def test_the_prices_of_the_meter_are_the_brains(self):
-        prices = json.loads(node("-p", f"JSON.stringify(require({json.dumps(str(LOOK / 'meter.js'))}).PRICE)").stdout)
-        known = json.loads((LOOK.parents[1] / "memory/models.json").read_text(encoding="utf-8"))
-        for family, full in known["default"].items():
-            m = known["models"][full]
-            self.assertEqual(prices[family], [m["in"], m["out"], m["cache_read"], m["cache_write_5m"], m["cache_write_1h"]], family)
-
-    def test_the_looks_at_all_views_are_counted_until_the_next_commit(self):
-        repo = self.dir / "looked"
-        repo.mkdir()
-        git = lambda *a: subprocess.run(["git", "-C", str(repo), "-c", "user.name=T", "-c", "user.email=t@example.invalid", *a], check=True, capture_output=True)
-        git("init", "-q")
-        (repo / "index.html").write_text(page("<h1>Six</h1>"))
-        views = json.dumps({n: {"size": "300x300"} for n in "abcdef"})
-        look = lambda *names: node(LOOK / "see.js", repo, views, *names, "--out", self.dir / "looks").stdout
-        self.assertIn("Looks at all views: 1 of 4, two before the strangers and two after", look())
-        self.assertIn("Looks at all views: 1 of 4", look("a", "b"), "two of six are no look at all of them")
-        self.assertIn("Looks at all views: 2 of 4", look())
-        self.assertIn("Looks at all views: 2 of 4", node(LOOK / "meter.js", repo).stdout)
-        git("add", "."), git("commit", "-q", "-m", "x")
-        (repo / "more.js").write_text("x" * 60)
-        self.assertNotIn("Looks", node(LOOK / "meter.js", repo).stdout, "what is committed is done with")
-
     def test_an_app_built_for_a_sub_folder_is_shown_and_a_missing_file_still_named(self):
         app = self.dir / "built"
         (app / "assets").mkdir(parents=True)
@@ -1105,48 +989,49 @@ class Measure(unittest.TestCase):
 
 
 class Skill(unittest.TestCase):
-    def setUp(self):
-        self.text = (LOOK.parents[1] / ".claude/skills/brain-create/SKILL.md").read_text(encoding="utf-8")
-        self.page = (LOOK / "README.md").read_text(encoding="utf-8")
+    """One page says how a thing he will look at is made: the skill, which a project gets as `.brain/look/README.md`."""
 
-    def test_the_skill_is_short(self):
-        # The only text a visual build reads, in place of brain-project. 1,500 bytes more since the plates came to it, 1,500 more since each device and use gets a composition of its own (his word, 22 December),
-        # 700 more since the opening is looked at before the rest exists, 400 more for photographs and pictures as fine as the screen (his words, 23 December),
-        # 300 more so that he can open it before the last hour, 600 more so that what stands beside a plate is of its kind and a builder's own pictures are measured too.
-        # 1,000 more so that somebody with wishes uses it before he does (his word, 23 December: the use counts as much as the look),
-        # 600 more for what he said of the first openings a real project got: colours that are the subject's own, and a home that fits everything still to come.
-        # 800 more for the build that failed although its own stranger had said why in time: that look's first word decides, and what two of them stumble over goes.
+    def setUp(self):
+        self.root = LOOK.parents[1]
+        self.text = (self.root / ".claude/skills/brain-create/SKILL.md").read_text(encoding="utf-8")
+        self.agent = lambda n: (self.root / f".claude/agents/{n}.md").read_text(encoding="utf-8")
+
+    def test_the_page_is_no_longer_than_it_is_worth(self):
+        # Read once in a build, for a few cents. What stands in it was measured on finished screens or is his own word (docs/DECISIONS.md, D-60 to D-100); a sentence that is added pays with one that goes.
         body = re.sub(r"\A---\n.*?\n---\n+", "", self.text, flags=re.S)
         self.assertNotEqual(body, self.text)
-        # 200 more for what his own word is worth against a stranger's mark: strangers would have thrown away the two openings he loves.
-        # 6,000 more since one maker does the whole of it for about what the work costs without the brain (his word, 23 December): what it may cost, what the main chat does, the sheet of
-        # views, two strangers, pictures that are the drawing. One agent reads it once, for four cents; a build it saves from one wrong turn costs a dollar less.
-        # Two pages since 24 December: the main chat, which only calls the maker, carried the maker's page through all its rounds. Together no longer than the one page was, but for its head.
-        # 300 more on the first since 24 December: in his chats a helper has no helpers, so the main chat brings the maker its two strangers.
-        self.assertLessEqual(len(body.encode()), 3950)
-        self.assertLessEqual(len(self.page.encode()), 22200)
+        self.assertLessEqual(len(body.encode()), 25000)
 
-    def test_each_page_says_only_what_its_reader_does(self):
-        self.assertIn("LOOK/README.md", self.text)
-        self.assertNotIn("SKILL.md", self.page)
-        for only_main in ("BRAIN release", "BRAIN close", "BRAIN init", "SendMessage"):
-            self.assertEqual((only_main in self.text, only_main in self.page), (True, False), only_main)
+    def test_nothing_limits_how_much_is_drawn(self):
+        # His word of 24 December: a price may fall only where nothing gets worse. From 0.13.8 to 0.13.12 a build had $4, 25 minutes, 16 rounds and so many thousand characters for each view,
+        # and what a maker was allowed to write became the size of its drawing: 58 pebbles where there had been 254 (D-100).
+        texts = {"brain-create": self.text, "maker": self.agent("maker"), "builder": self.agent("builder"), "hour.md": (LOOK / "hour.md").read_text(encoding="utf-8"),
+                 "brain-chats": (self.root / ".claude/skills/brain-chats/SKILL.md").read_text(encoding="utf-8"),
+                 "the common brief": (self.root / "contract/template/.brain/chats/README.md").read_text(encoding="utf-8")}
+        limit = re.compile(r"thousand characters|[\d,]+ characters (?:for|with|in all)|\b\d+ rounds\b|\$\d+(?:\.\d+)?, \d+ minutes|meter\.js|What does not fit|passes \$\d+|repair once, stop", re.I)
+        self.assertEqual({n: limit.findall(t) for n, t in texts.items() if limit.search(t)}, {})
+        for n in ("brain-create", "the common brief"):
+            self.assertRegex(texts[n], r"[Dd]etail, creativity and how well both are carried out (?:come first|decide)", n)
+        self.assertFalse((LOOK / "meter.js").exists())
+        self.assertFalse((LOOK / "README.md").exists(), "a second page beside the skill: the two would drift apart")
+
+    def test_what_made_the_best_builds_stands_in_the_page(self):
+        for what in ("The opening** is finished before the rest begins", "A stranger looks at the opening before anything else exists", "The last hour belongs to somebody else", "drawn anew, not patched",
+                     "How finely it is cut decides", "Still is not empty", "What the world has measured is fetched", "Every view is a whole picture of its own", '"before and after a repair"'):
+            self.assertIn(what, self.text)
 
     def test_the_stranger_comes_also_where_a_helper_has_no_helpers(self):
-        # Every cloud chat of his sets CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1: the maker has no tool to call an `eye`. It writes a file, ends its turn with one line, and the chat that called it does the rest.
-        agent = lambda n: (LOOK.parents[1] / f".claude/agents/{n}.md").read_text(encoding="utf-8")
-        self.assertIn("`STRANGER <path of the file>`", agent("maker"))
-        self.assertIn("`STRANGER <file>`", self.text)
-        # Two at once since 24 December (0.13.12): one after the other cost a second round of repairs, eight minutes and a dollar.
-        for text in (self.page, self.text):
-            self.assertIn("two `eye`s", text.replace("Two `eye`s", "two `eye`s"))
-            self.assertIn("list-1.md", text)
-            self.assertIn("list-2.md", text)
-        self.assertRegex(agent("eye"), r"(?m)^tools: Read, Write$")  # its answer goes from file to file, not through the main chat
+        # Every cloud chat of his sets CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1: a maker has no tool to call an `eye`. It writes a file, ends its turn with one line, and the chat that called it does the rest.
+        chats = (self.root / ".claude/skills/brain-chats/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("`STRANGER <path of the file>`", self.agent("maker"))
+        self.assertIn("`STRANGER <file>`", chats)
+        self.assertIn("list.md", chats)
+        self.assertRegex(self.agent("eye"), r"(?m)^tools: Read, Write$")  # its answer goes from file to file, not through the main chat
+        self.assertIn("BRAIN/.claude/skills/brain-create/SKILL.md", self.agent("maker"))
 
     def test_the_skill_points_to_tools_that_exist(self):
-        named = set(re.findall(r"\bLOOK/([\w./-]*\w)", self.text + self.page))
-        self.assertLessEqual({"proof.js", "choose.js", "lot.js", "plates.js"}, named)
+        named = set(re.findall(r"\bLOOK/([\w./-]*\w)", self.text))
+        self.assertLessEqual({"proof.js", "see.js", "choose.js", "lot.js", "photos.js", "plates.js", "town.js", "use.js", "leaf.js", "hour.md"}, named)
         handed = {rel.removeprefix(".brain/look/") for rel in contract.LOOK_TOOLS}  # what a chat without the brain finds in its project
         self.assertEqual([n for n in sorted(named) if not (LOOK / n).is_file() and n not in handed], [])
 
