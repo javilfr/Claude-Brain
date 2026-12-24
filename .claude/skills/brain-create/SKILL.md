@@ -30,12 +30,12 @@ He rejects what looks generated. He wants far more detail in every part, calm as
 - The second writes all of it, at most 25,000 characters with its tests, and photographs phone, dark and computer (`see.js`). Look. The third repairs what `see.js` names and your own six points, worst first, and photographs again. Look once more, then "Finish".
 - No `maker`, no stranger, no third round: about five minutes in all. Your last message says that "make it finer" gets it the long way.
 
-**Anything larger you do not build here: the agent `maker` does,** alone, from the first look to the last repair. In a context of its own the work costs a fifth less, this chat stays small, and you are free to answer him. No other skill, no feature list, no drafts, nobody beside it.
+**Anything larger you do not build here: the agent `maker` does,** alone, from the first look to the last repair. In a context of its own the work costs a fifth less, and you are free to answer him. No other skill, no feature list, no drafts.
 
 1. **Start** in one call: `BRAIN boot "<request>"`, and what it asks for: `BRAIN init <folder> --title "<title>"` for a new repository, `BRAIN adopt <folder>` for code without `.brain/`.
 2. **One call of `maker`,** in the background: his request word for word, and word for word what else he has said about this thing or its looks; the folder; the paths of `BRAIN` and `LOOK`; what exists and must stay. Not your idea and no plan of yours: it finds a better one. When this chat does not know the type `maker` yet, because it was open before the brain moved on: a `general-purpose` agent at effort medium, whose brief begins with "Read `<brain>/.claude/agents/maker.md`: you are that maker." What he writes meanwhile goes to it with `SendMessage`, in his words.
 3. **Once it ends early,** with the line `STRANGER <file>`, because a helper has no helpers. At once, in one message, two `eye`s, not in the background: "Read <file> and do what it says; your answer goes into `list-1.md` beside it", the other's into `list-2.md`. Then `SendMessage` to the maker: "Both lists are there." Look at nothing yourself: after five minutes all the maker has read is paid for again.
-4. **Its report** names pictures: open the two of the opening, and send him the one of the phone. What contradicts his words, and only that, goes back to it once. Its tests have just run and run again in "Finish": run none yourself and read no code.
+4. **Its report** names pictures: open the two of the opening, send him the phone's. What contradicts his words, and only that, goes back to it once. The expert's pass is taken, by it and the strangers: test nothing, read no code, change no line; what it calls untried you tell him.
 
 **A change to what stands,** an icon, a palette, names: those you do yourself, by `LOOK/README.md`; to a screen that stands, by points 4 to 7 of its "One screen".
 
