@@ -25,6 +25,16 @@ PLACES    p = panorama(lat, lon, az0, az1, eye=2, step=.1, near=150, far=60000)
 FONTS     font('Josefin Sans', 600, italic=False) -> path of the .ttf from Google Fonts, fetched once
 CUT-OUTS  cutout(path, size=None) -> array (h, w, 4), colour and clearness 0..1, trimmed to the thing; size = longest side in pixels
           outline(mask, smooth=2, least=.002) -> [points, ...] the outlines of a mask, the largest first, crumbs left out
+ONE EYE   e = Eye(at=(0, -20, 48), look=(0, 25, 0), wide=30, sun=(-60, 25))     a table, a floor, a street seen from one spot, everything in its true size.
+             Any one measure (cm, m): x to the right, y away from you, z up. at: where the eye is; look: the spot in the middle of the picture;
+             wide: how many degrees the picture's width shows (phone 25 to 45; a wide room 60). sun=(from where, how high): 0 it stands behind the things and shines
+             towards you, 90 at the right, -90 at the left, 180 at your back; or lamp=(x, y, z).
+             e.p(points)                  spots (x, y) or (x, y, z) -> points of the picture;  e.on(px, py, z=0) the other way;  e.size((x, y, z)) points for one measure there
+             e.flat(shape, at, turn=0, thick=0)   what lies: a card, a book, a rug, letters; shape in its own measure round (0, 0) -> its outlines: [side, top] or [top]
+             e.stand(shape, at, turn=0)   what stands and is flat: a sign, a window, a cut-out: (across, up), foot at 0 -> its outline
+             e.turned([(radius, height), ...], at)   what a potter turns: cup, pot, can, bottle, chip, lamp -> .body .top .foot .rings(heights) outlines; .left of the light 0..1
+             e.box(at, w, d, h, turn=0)   -> [(outline, light 0..1), ...] of the sides one sees, far to near
+             e.shadow(points or a turned body, z=0)   the outline of what it throws on the level z;  e.cast(outline, foot) the same for a figure already drawn, foot = its spot in the picture
 LOOKING   look(out, picture, (x, y), (x, y, photo), ...)   one small sheet instead of five large pictures: the whole at a phone's size, beside it
              up to six places at more than double size, each with its photograph, if one is given. The same from a shell:
              python3 LOOK/hands/world.py look try.png 200,300 90,600,ref/goose.jpg --out look.jpg      several pictures: each whole, side by side
@@ -399,6 +409,73 @@ def lay(path, piece, x, y, w, h, px):
     im.paste(Image.fromarray(a), (round(x * px), round(y * px)))
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     im.save(path, compress_level=1)
+
+
+class Eye:
+    """Everything that lies, stands and is held in one picture, seen from one spot, in its true size, in one light."""
+    def __init__(s, at=(0, -20, 48), look=(0, 25, 0), wide=30, sun=(-60, 25), lamp=None, w=390, mid=(195, 422)):
+        s.at = np.float64(at); d = np.float64(look) - s.at; s.fwd = d / np.linalg.norm(d); r = np.cross(s.fwd, (0, 0, 1.)); s.right = r / np.linalg.norm(r)
+        s.up = np.cross(s.right, s.fwd); s.f = w / 2 / math.tan(math.radians(wide) / 2); s.mid = mid; s.lamp = None if lamp is None else np.float64(lamp)
+        a, h = math.radians(sun[0]), math.radians(max(2, sun[1])); s.ray = -np.float64([math.sin(a) * math.cos(h), math.cos(a) * math.cos(h), math.sin(h)])
+    @staticmethod
+    def _3(q, z=0.):
+        q = np.atleast_2d(np.asarray(q, np.float64)); return q if q.shape[1] == 3 else np.c_[q, np.full(len(q), float(z))]
+    def p(s, pts):
+        q = s._3(pts) - s.at; d = np.maximum(q @ s.fwd, 1e-3); return np.stack([s.mid[0] + s.f * (q @ s.right) / d, s.mid[1] - s.f * (q @ s.up) / d], 1).astype(np.float32)
+    def _way(s, x, y): v = s.fwd + s.right * (x - s.mid[0]) / s.f + s.up * (s.mid[1] - y) / s.f; return v
+    def on(s, x, y, z=0.):
+        v = s._way(x, y)
+        if abs(v[2]) < 1e-6 or (z - s.at[2]) / v[2] <= 0: raise ValueError('that point of the picture lies over the horizon')
+        return tuple(float(k) for k in (s.at + v * (z - s.at[2]) / v[2]))
+    def size(s, at): return float(s.f / max(1e-3, (s._3([at])[0] - s.at) @ s.fwd))
+    @staticmethod
+    def _turn(shape, at, turn):
+        q, a = np.asarray(shape, np.float64), math.radians(turn); c, i = math.cos(a), math.sin(a); return np.stack([at[0] + q[:, 0] * c - q[:, 1] * i, at[1] + q[:, 0] * i + q[:, 1] * c], 1)
+    def flat(s, shape, at, turn=0, thick=0.):
+        z = float(at[2]) if len(at) > 2 else 0.; q = s._turn(shape, at, turn); top = s.p(s._3(q, z + thick))
+        return [_hull([s.p(s._3(q, z)), top], whole=False), top] if thick else [top]
+    def stand(s, shape, at, turn=0):
+        q = np.asarray(shape, np.float64); a = math.radians(turn); z = float(at[2]) if len(at) > 2 else 0.
+        return s.p(np.stack([at[0] + q[:, 0] * math.cos(a), at[1] + q[:, 0] * math.sin(a), z + q[:, 1]], 1))
+    def turned(s, profile, at, n=48): return Turned(s, profile, at, n)
+    def to_light(s, at): v = -s.ray if s.lamp is None else s.lamp - np.float64(at); return v / np.linalg.norm(v)
+    def box(s, at, w, d, h, turn=0):
+        z = float(at[2]) if len(at) > 2 else 0.; q = s._turn([(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)], at, turn); lo, hi = s._3(q, z), s._3(q, z + h); out = []
+        for f in [np.stack([lo[i], lo[(i + 1) % 4], hi[(i + 1) % 4], hi[i]]) for i in range(4)] + [hi]:
+            m = f.mean(0); k = np.cross(f[1] - f[0], f[2] - f[0]); k /= np.linalg.norm(k) + 1e-12
+            if k @ (s.at - m) > 0: out.append((s.p(f), float(.35 + .65 * max(0., k @ s.to_light(m))), float(np.linalg.norm(s.at - m))))
+        return [(o, l) for o, l, _ in sorted(out, key=lambda v: -v[2])]
+    def _fall(s, q, z):
+        q = s._3(q); h = q[:, 2] - z
+        if s.lamp is None: return q[:, :2] + s.ray[None, :2] * (h / -s.ray[2])[:, None]
+        k = np.clip((s.lamp[2] - z) / np.maximum(s.lamp[2] - q[:, 2], 1e-3), 0, 12)[:, None]; return s.lamp[None, :2] + (q[:, :2] - s.lamp[None, :2]) * k
+    def shadow(s, what, z=0.):
+        rows = [r for r in what.pts] if isinstance(what, Turned) else [s._3(what)]
+        return _hull([s.p(s._3(s._fall(r, z), z)) for r in rows], whole=len(rows) == 1)
+    def cast(s, shape, foot, z=0.):
+        """the shadow of something already drawn that stands upright at the point `foot` of the picture; what is under the foot falls on the foot"""
+        o = np.float64(s.on(*foot, z)); n = np.float64([s.fwd[0], s.fwd[1], 0]); n /= np.linalg.norm(n); q = []
+        for x, y in np.asarray(shape, np.float64): v = s._way(x, y); g = s.at + v * ((o - s.at) @ n) / (v @ n); g[2] = max(g[2], z); q.append(g)
+        q = np.array(q); b = (s.ray if s.lamp is None else o - s.lamp)[:2]; b = np.float64([-b[1], b[0], 0]) / (np.linalg.norm(b) + 1e-9); b = -b if b @ s.right < -1e-6 or (abs(b @ s.right) <= 1e-6 and b @ n < 0) else b
+        wide = (q - o) @ s.right; up = np.clip((q[:, 2] - z) / (.3 * float(np.ptp(q[:, 2])) + 1e-9), 0, 1)[:, None]; k = s.right * (1 - up) + b * up      # a body is round: from the feet upwards it turns towards the light
+        q[:, :2] = o[None, :2] + (wide[:, None] * k / np.linalg.norm(k, axis=1)[:, None])[:, :2]; return s.p(s._3(s._fall(q, z), z))
+
+
+class Turned:
+    def __init__(s, e, profile, at, n):
+        z = float(at[2]) if len(at) > 2 else 0.; t = np.linspace(0, 2 * math.pi, n, endpoint=False); s.e, s.at, s.z, s.t, s.profile = e, at, z, t, np.float64(profile)
+        s.pts = [s._ring(r, h) for r, h in s.profile]; s.body = _hull([e.p(r) for r in s.pts], whole=False); s.top, s.foot = e.p(s.pts[-1]), e.p(s.pts[0]); s.left = float(.5 - .5 * (e.to_light(e._3([at], z)[0]) @ e.right))
+    def _ring(s, r, h): return np.stack([s.at[0] + r * np.cos(s.t), s.at[1] + r * np.sin(s.t), np.full(len(s.t), s.z + h)], 1)
+    def rings(s, heights): return [s.e.p(s._ring(np.interp(h, s.profile[:, 1], s.profile[:, 0]), h)) for h in heights]
+
+
+def _hull(rows, whole=True):
+    """one outline round outlines that follow each other: round all of them, or round each with the next"""
+    pairs = [np.vstack(rows)] if whole or len(rows) < 2 else [np.vstack(rows[i:i + 2]) for i in range(len(rows) - 1)]; hulls = [cv2.convexHull(q.astype(np.float32))[:, 0] for q in pairs]
+    if len(hulls) == 1: return hulls[0]
+    a = np.vstack(hulls); o = a.min(0) - 2; k = min(8., 3000 / max(1., float(np.ptp(a, 0).max()))); wh = np.ceil((a.max(0) - o + 2) * k).astype(int); m = np.zeros((wh[1] + 1, wh[0] + 1), np.uint8)
+    for h in hulls: cv2.fillPoly(m, [np.round((h - o) * k).astype(np.int32)], 255)
+    c = max(cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea); return (cv2.approxPolyDP(c, .6, True)[:, 0] / k + o).astype(np.float32)
 
 
 def look(out, *what, span=150, side=400):

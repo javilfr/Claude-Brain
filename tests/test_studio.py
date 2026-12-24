@@ -200,6 +200,59 @@ print(json.dumps([out, len(two), len(held)]))""", d)
         self.assertGreater(held, 4)
 
 
+@unittest.skipUnless(DRAWS, "numpy and opencv are needed")
+class OneEye(unittest.TestCase):
+    """What strangers called wrong in picture after picture: each thing seen from an angle of its own, a bird as large as the person, no light."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(LOOK / "hands"))
+        try:
+            import numpy, world  # noqa: E401
+        finally:
+            sys.path.pop(0)
+        cls.np, cls.Eye = numpy, world.Eye
+
+    def test_a_spot_of_the_table_and_its_point_in_the_picture_belong_together(self):
+        e = self.Eye(at=(3, -28, 62), look=(0, 14, 0), wide=33)
+        for x, y in ((20, 700), (195, 422), (370, 120)):
+            for z in (0, 7):
+                self.np.testing.assert_allclose(e.p([e.on(x, y, z)])[0], (x, y), atol=.01)
+        self.np.testing.assert_allclose(e.p([(0, 14, 0)])[0], (195, 422), atol=.01)   # what one looks at is the middle
+        with self.assertRaisesRegex(ValueError, "horizon"):
+            self.Eye(at=(0, -6, 2), look=(0, 5, 1)).on(195, -3000)
+
+    def test_the_same_thing_is_smaller_further_away_and_seen_flatter(self):
+        e, card = self.Eye(at=(0, -28, 62), look=(0, 14, 0), wide=33), [(-3.15, -4.4), (3.15, -4.4), (3.15, 4.4), (-3.15, 4.4)]
+        near, far = (self.np.ptp(e.flat(card, (0, y))[0], 0) for y in (0, 40))
+        self.assertGreater(near[0], far[0] * 1.2)
+        self.assertGreater(near[1] / near[0], far[1] / far[0] * 1.1)
+        self.assertAlmostEqual(6.3 * e.size((0, 0, 0)), near[0], delta=near[0] * .1)
+        side, top = e.flat(card, (0, 0), thick=2)
+        self.assertGreater(side[:, 1].max(), top[:, 1].max() + 1)                    # its thickness stands on the side one sees
+
+    def test_every_shadow_falls_the_same_way_and_begins_at_the_foot(self):
+        man = self.np.array([(-.2, 0), (.2, 0), (.25, 1.7), (-.25, 1.7)])
+        for sun, right in ((-60, True), (60, False)):
+            e = self.Eye(at=(0, -6, 2.4), look=(0, 1.5, .6), wide=38, sun=(sun, 25))
+            pot, foot = e.turned([(.14, 0), (.24, .4)], (0, 1)), e.p([(0, 1)])[0]
+            for s in (e.shadow(pot), e.cast(e.stand(man, (0, 1)), foot)):
+                self.assertEqual(s[:, 0].mean() > foot[0], right)
+                self.assertLess(self.np.hypot(*(s - foot).T).min(), 25)
+            self.assertEqual(pot.left > .5, right)
+        steep, low = (self.np.ptp(self.Eye(at=(0, -6, 2.4), look=(0, 1.5, .6), sun=(-60, h)).shadow([(0, 1, 0), (0, 1, 1.7)])[:, 0]) for h in (60, 12))
+        self.assertGreater(low, 3 * steep)
+        lamp = self.Eye(at=(0, -28, 62), look=(0, 14, 0), lamp=(0, 14, 60))
+        for x in (-15, 15):                                                          # away from the lamp, on both sides of it
+            self.assertGreater(self.np.sign(x) * (lamp.shadow([(x, 14, 8)])[:, 0].mean() - lamp.p([(x, 14, 0)])[0][0]), 5)
+
+    def test_a_box_shows_only_what_faces_the_eye_the_lit_side_lighter(self):
+        sides = self.Eye(at=(0, -28, 62), look=(0, 14, 0), sun=(-80, 30)).box((0, 14), 9, 13, 3, 20)
+        self.assertIn(len(sides), (2, 3))
+        self.assertTrue(all(.3 < l <= 1 for _, l in sides))
+        self.assertGreater(len({round(l, 2) for _, l in sides}), 1)
+
+
 @unittest.skipUnless(DRAWS, "numpy, opencv, scipy and pillow are needed")
 class Map(unittest.TestCase):
     """An island 90 kilometres wide with one mountain, drawn from heights and towns made up here."""
