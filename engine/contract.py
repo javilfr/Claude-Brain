@@ -142,13 +142,20 @@ LOOK_TOOLS = {**{f".brain/look/{a}.md": c.BRAIN_ROOT / f".claude/agents/{a}.md" 
                                         if (p.suffix in (".js", ".json", ".md") or p.name == "cut.py") and p.name not in ("choose.js", "package-lock.json")
                                         and not {"node_modules", "out", ".dev"} & set(p.relative_to(LOOK).parts)}}
 LOTS = ".brain/lots.jsonl"  # the conditions drawn so far (kits/look/lot.js): a chat that draws must know what the others got
-KIT_FILES = (CHATS_README, MERGE_RULES, CHAT_HOOK, *LOOK_TOOLS, ".claude/settings.json", *STUB_PLACES)
+# Helpers with a kind of their own, and what sends one without back: it carries every tool of its chat and thinks as hard as that chat,
+# six times the price for the same finds (D-94). They lie where Claude Code looks for a project's own; a file there without the line below is the project's.
+OURS = "# kept up to date by Claude Brain"
+HELPERS = {".brain/hooks/named_helpers.py": c.BRAIN_ROOT / ".claude/hooks/named_helpers.py",
+           **{f".claude/agents/{a}.md": c.BRAIN_ROOT / f".claude/agents/{a}.md" for a in ("builder", "eye", "guest", "reader")}}
+KIT_FILES = (CHATS_README, MERGE_RULES, CHAT_HOOK, *LOOK_TOOLS, *HELPERS, ".claude/settings.json", *STUB_PLACES)
 
 
 def kit_text(rel: str, source: Path) -> str:
     """What one file of the kit says in a project: agents lose their head, and
     the page about the tools names their place there."""
     text = c.read_text(source)
+    if rel.startswith(".claude/agents/"):
+        return text.replace("---\n", f"---\n{OURS}\n", 1)
     if not (rel == LOOK_TEXT or rel.endswith(("/eye.md", "/guest.md"))):
         return text
     text = re.sub(r"\A---\n.*?\n---\n+", "", text, flags=re.S)
@@ -324,6 +331,9 @@ def refresh_kit(project: Path) -> list[str]:
     for rel, source in {CHAT_HOOK: TEMPLATE / CHAT_HOOK, **LOOK_TOOLS}.items():
         if (project / rel).is_file() or (look and rel in LOOK_TOOLS):
             _update(project / rel, kit_text(rel, source), changed, project)
+    for rel, source in HELPERS.items():
+        if (project / rel).is_file() and (OURS in c.read_text(project / rel) or not rel.startswith(".claude/")):
+            _update(project / rel, kit_text(rel, source), changed, project)
     if not (project / MERGE_RULES).exists():
         _update(project / MERGE_RULES, c.read_text(TEMPLATE / MERGE_RULES), changed, project)
     return changed + quiet_hosting(project, SIDE_BRANCHES)
@@ -360,16 +370,16 @@ def update_texts(project: Path) -> str:
 def ensure_kit(project: Path) -> list[str]:
     """Everything auxiliary chats need, which see only the project: the block
     in CLAUDE.md, the common brief, the merge rules, the small hook that
-    keeps what he types there and the tool that photographs a page. Returns
-    the files made or changed."""
+    keeps what he types there, the tools for what he looks at and helpers with
+    a kind of their own. Returns the files made or changed."""
     from . import hooks
     project, made = Path(project), []
     title = c.load_manifest(project).get("project", {}).get("title") or project.name
     ensure_stub(project, title, made)
-    for rel, source in {CHATS_README: TEMPLATE / CHATS_README, CHAT_HOOK: TEMPLATE / CHAT_HOOK, **LOOK_TOOLS}.items():
+    for rel, source in {CHATS_README: TEMPLATE / CHATS_README, CHAT_HOOK: TEMPLATE / CHAT_HOOK, **LOOK_TOOLS, **HELPERS}.items():
         _create(project / rel, kit_text(rel, source), made, project)
     if hooks.install_project(project):
-        made.append(".claude/settings.json (two hooks added, the rest kept)")
+        made.append(".claude/settings.json (the brain's hooks added, the rest kept)")
     made += [f for f in refresh_kit(project) if f not in made]
     quiet = quiet_hosting(project, SIDE_BRANCHES, CHAT_BRANCHES)
     return [f for f in made if f not in quiet] + [f + " (branches of chats no longer build a preview)" for f in quiet]

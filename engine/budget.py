@@ -14,7 +14,7 @@ from . import common as c
 from . import mlearn
 from .contract import STUB_LIMIT
 
-LIMITS = {"claude_md": 6000, "stub": STUB_LIMIT, "description": 300, "agents": 9, "skills": 12, "skill_lines": 500}
+LIMITS = {"claude_md": 6000, "stub": STUB_LIMIT, "description": 300, "agents": 10, "skills": 12, "skill_lines": 500}
 VOLATILE = [re.compile(r"\b20\d\d-\d\d-\d\d\b"), re.compile(r"(?i)last updated|as of today|current ticket|in progress:")]
 
 

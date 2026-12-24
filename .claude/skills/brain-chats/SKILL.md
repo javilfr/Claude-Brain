@@ -1,6 +1,13 @@
 ---
 name: brain-chats
 description: 'Split long work over auxiliary chats: brief, open, follow, answer, merge.'
+hooks:
+  PreToolUse:
+    - matcher: Workflow|Agent|Task
+      hooks:
+        - type: command
+          command: 'for b in "$CLAUDE_PROJECT_DIR" "$CLAUDE_PROJECT_DIR"/*; do [ -f "$b/bin/brain" ] && [ -f "$b/.claude/hooks/named_helpers.py" ] && exec python3 "$b/.claude/hooks/named_helpers.py"; done; exit 0'
+          timeout: 10
 ---
 
 # One main chat, many auxiliary chats
@@ -34,7 +41,7 @@ You are the main chat. The others have only the project's repository: its `CLAUD
 ## While they work
 
 - Do your own part. When nothing is left, run `BRAIN chats wait` as a background command with `timeout` 3600000 (without it the machine stops it after 30 minutes): it costs nothing, and ends as soon as a chat has news. Add one `send_later` of 50 minutes in case this container stops. No other polling and no `sleep`: when only background work is left, end the turn. A command he types with a slash runs only then.
-- Long pages, other chats' transcripts and big folders of pictures are read by an agent that brings back ten lines: your own room is for deciding.
+- Long pages and other chats' records are read by a `reader`, big folders of pictures by an `eye`; each brings back ten lines: your own room is for deciding. Much of it at once: several, each with its share, all started in one step or by a workflow (`agentType: 'reader'`).
 - Plates, photographs and map data that several parts need are fetched once, by you or one helper, into a folder all of them read: the libraries turn away machines that ask at the same time.
 - What a chat has cost so far stands in `get_session` (`external_metadata.usage.cost_usd`): read it with its news. A part of an app costs $5 to $15; one that passes $15 gets one `answer`: finish what stands, repair once, stop.
 - News, then `BRAIN chats`:

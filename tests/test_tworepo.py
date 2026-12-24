@@ -222,6 +222,24 @@ class ForeignSessions(Base):
             self.assertEqual((p.returncode, p.stdout), (0, ""), script)
 
 
+class Restarted(Base):
+    def test_a_restart_that_ended_the_hooks_is_said_once_and_only_where_they_ran(self):
+        with mock.patch.object(hookstate, "process", lambda: "10-500"):
+            self.assertEqual(hookstate.ended("s1"), "", "no hook ever ran here")
+            hookstate.mark_active("s1", "Stop")
+            self.assertEqual(hookstate.ended("s1"), "")
+        with mock.patch.object(hookstate, "process", lambda: "10-900"):  # the same number, another process
+            self.assertIn("`brain-project`", hookstate.ended("s1"))
+            self.assertEqual(hookstate.ended("s1"), "", "once")
+            self.assertEqual(hookstate.ended("s2"), "")
+            hookstate.mark_active("s1", "Stop")  # the skill was used again
+        with mock.patch.object(hookstate, "process", lambda: "77-1"):
+            self.assertTrue(hookstate.ended("s1"))
+        with mock.patch.object(hookstate, "process", lambda: ""):  # run by hand, or where nobody can tell
+            self.assertEqual(hookstate.ended("s1"), "")
+        self.assertEqual(hookstate.active("s1"), ["Stop"])
+
+
 class BootFallbacks(Base):
     def setUp(self):
         super().setUp()

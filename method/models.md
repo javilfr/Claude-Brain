@@ -16,9 +16,11 @@ The owner decided the first three rows; no statistic moves them.
 | reviewer | Opus 5.6, high | Finished work, once, in a fresh context |
 | eye | Opus 5.6, medium | One look at a finished picture; about seven cents |
 | redteam | Opus 5.6, xhigh | One call before a step that is hard to undo |
-| scout | Haiku 5.5, low | Bulk reading, each prompt under 100,000 tokens |
+| maker | Opus 5.6, medium | One thing he will look at, whole; low was cheaper and 0.9 worse |
+| reader | Opus 5.6, medium | Reading much at once, several side by side, also as the helpers of a workflow |
+| scout | Haiku 5.5, low | Finding where something stands; it found 19 of 20 errors in a reading job, and named some that were none |
 
-- **Always name both when opening a chat or a helper.** A new chat takes the main chat's model but not its effort: left out, it runs at medium. A helper without an effort takes the main chat's, so at max it runs at max.
+- **Always name both when opening a chat or a helper.** A new chat takes the main chat's model but not its effort: left out, it runs at medium. A helper without an effort takes the main chat's, so at max it runs at max, and one without a kind carries all its tools too: together six times the price for the same finds (D-94).
 - **Fable only when he names it.** Opus 5.6 beat Fable 5.2 on FrontierCode 2.0 (57.6% against 50.2%, both at xhigh) at $3.12 against $14.19 a task. One official guide still prefers Fable for leading other agents, without a measurement.
 - **When work fails its check twice**, raise the effort one step on the same model: medium, high, xhigh, max. First check that the brief was not what was missing.
 
