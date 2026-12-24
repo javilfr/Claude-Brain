@@ -17,9 +17,9 @@ const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const { launch, serve, base, aside, shot, told, desk, act, contact, moment, ready } = require('./proof.js');
-const { meter } = require('./meter.js');
+const { meter, looked } = require('./meter.js');
 
-const AT_ONCE = 4;
+const AT_ONCE = 8; // most of a view's time is waiting, for a page to come to rest or for a stone to land; with more, a game that draws without rest starves
 const KEYS = ['go', 'memo', 'do', 'like', 'dark', 'wide', 'size', 'at', 'zone', 'full'];
 const first = (e) => String((e && e.message) || e).split('\n')[0];
 
@@ -53,7 +53,7 @@ function options(argv) {
     return { ...v, name, w, h, phone: w < 700 || h < 500, do: ready(v.do || [], `view "${name}"`), at: v.at ? moment(v.at, v.zone) : 0 };
   });
   if (!views.length) throw new Error('the list of views is empty');
-  return { target, views, out: o.out || aside('see', /^(https?|file):/.test(target) ? target : path.resolve(target)) };
+  return { target, views, whole: views.length > 5 && views.length >= 0.6 * Object.keys(all).length, out: o.out || aside('see', /^(https?|file):/.test(target) ? target : path.resolve(target)) };
 }
 
 async function main() {
@@ -109,7 +109,6 @@ async function main() {
         if (d) await d.close();
       }
     };
-    await shot.ready(browser);
     await Promise.all(Array.from({ length: Math.min(AT_ONCE, left.length) }, work));
     const groups = new Map();
     for (const v of o.views) if (v.taken) groups.set(v.phone ? 'phone' : 'wide', [...(groups.get(v.phone ? 'phone' : 'wide') || []), v]);
@@ -120,7 +119,9 @@ async function main() {
     }
     console.log(`singly   ${o.out}/: ${o.views.filter((v) => v.taken).map((v) => `${names.get(v.name)}.png`).join(', ')}`);
     await told();
-    const written = /^(https?|file):/.test(o.target) ? '' : meter(fs.statSync(path.resolve(o.target)).isDirectory() ? path.resolve(o.target) : path.dirname(path.resolve(o.target)));
+    const app = /^(https?|file):/.test(o.target) ? '' : fs.statSync(path.resolve(o.target)).isDirectory() ? path.resolve(o.target) : path.dirname(path.resolve(o.target));
+    if (app && o.whole) looked(app);
+    const written = app && meter(app);
     if (written) console.log(written);
     if (said.length) console.log(`\nWent wrong:\n  ${said.join('\n  ')}`);
     return said.length ? 1 : 0;

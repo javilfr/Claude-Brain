@@ -1179,9 +1179,8 @@ function inPage() {
 
 // In a blank page of our own: contrast of each text against what is really painted behind it (photo, gradient, canvas).
 async function measure({ shown, bare, boxes, k }) {
-  const pixels = async (b64) => {
-    const i = new Image();
-    i.src = `data:image/png;base64,${b64}`;
+  const pixels = async (png) => {
+    const i = (window.held || {})[png] || Object.assign(new Image(), { src: `data:image/png;base64,${png}` });
     await i.decode();
     const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height });
     const x = c.getContext('2d', { willReadFrequently: true });
@@ -1193,33 +1192,28 @@ async function measure({ shown, bare, boxes, k }) {
   let flat = true;
   for (let i = 0; i < A.data.length && flat; i += 28)
     for (let c = 0; c < 3; c += 1) if (Math.abs(A.data[i + c] - A.data[c]) > 6) flat = false;
-  const lum = (r, g, b) =>
-    [r, g, b]
-      .map((v) => {
-        const s = v / 255;
-        return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-      })
-      .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
-  const ratio = (a, b) => {
-    const x = lum(...a);
-    const y = lum(...b);
-    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
-  };
+  const straight = (v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+  const table = Array.from({ length: 256 }, (_, v) => straight(v)); // each of a million points asks for three of these
+  const light = (v) => (table[v] === undefined ? straight(v) : table[v]);
+  const lum = (d, i) => light(d[i]) * 0.2126 + light(d[i + 1]) * 0.7152 + light(d[i + 2]) * 0.0722;
+  const apart = (x, y) => (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  const ratio = (a, b) => apart(lum(a, 0), lum(b, 0));
   const hex = (c) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
   const z = A.width / k;
   // The picture without its words shows what lies behind them: one ground, and across it a thin part in another colour.
   const groundOf = (x0, x1, y0, y1) => {
-    const tone = {};
+    const tone = new Map();
     let all = 0;
     for (let y = y0; y < y1; y += 2)
       for (let x = x0; x < x1; x += 2) {
         const i = (y * A.width + x) * 4;
-        const at = [0, 1, 2].map((c) => B.data[i + c] >> 5).join();
-        if (!tone[at]) tone[at] = [0, [0, 1, 2].map((c) => B.data[i + c])];
-        tone[at][0] += 1;
+        const at = ((B.data[i] >> 5) << 6) | ((B.data[i + 1] >> 5) << 3) | (B.data[i + 2] >> 5);
+        const had = tone.get(at);
+        if (had) had[0] += 1;
+        else tone.set(at, [1, [B.data[i], B.data[i + 1], B.data[i + 2]]]);
         all += 1;
       }
-    const [most, ground] = Object.values(tone).sort((a, b) => b[0] - a[0])[0] || [0, null];
+    const [most, ground] = [...tone.values()].sort((a, b) => b[0] - a[0])[0] || [0, null];
     return [most < all / 2 ? null : ground, all]; // a picture or a pattern: only the eye can judge that
   };
   // Something drawn begins closer to a word than 3 px: the fault readers name most often. A line as long as the word is
@@ -1227,11 +1221,11 @@ async function measure({ shown, bare, boxes, k }) {
   const touches = (x0, x1, y0, y1, own) => {
     const [ground] = groundOf(x0, x1, y0, y1);
     if (!ground) return false;
+    const under = lum(ground, 0);
     const d = Math.round(3 * z);
     const drawn = (x, y) => {
       if (x < 0 || y < 0 || x >= A.width || y >= A.height || own.some((q) => x >= q[0] * z && x <= q[1] * z && y >= q[2] * z && y <= q[3] * z)) return false;
-      const i = (y * A.width + x) * 4;
-      return ratio([B.data[i], B.data[i + 1], B.data[i + 2]], ground) > 1.7;
+      return apart(lum(B.data, (y * A.width + x) * 4), under) > 1.7;
     };
     const share = (from, to, hit) => {
       let n = 0;
@@ -1248,12 +1242,10 @@ async function measure({ shown, bare, boxes, k }) {
   const crosses = (x0, x1, y0, y1) => {
     const [ground, all] = groundOf(x0, x1, y0, y1);
     if (!ground) return false;
+    const under = lum(ground, 0);
     let other = 0;
     for (let y = y0; y < y1; y += 2)
-      for (let x = x0; x < x1; x += 2) {
-        const i = (y * A.width + x) * 4;
-        if (ratio([B.data[i], B.data[i + 1], B.data[i + 2]], ground) > 2) other += 1;
-      }
+      for (let x = x0; x < x1; x += 2) if (apart(lum(B.data, (y * A.width + x) * 4), under) > 2) other += 1;
     return other > 0.04 * all;
   };
   const low = [];
@@ -1272,11 +1264,14 @@ async function measure({ shown, bare, boxes, k }) {
       for (let y = y0; y < y1; y += 1)
         for (let x = x0; x < x1; x += step) {
           const i = (y * A.width + x) * 4;
+          n += 1;
+          const other = Math.max(Math.abs(A.data[i] - B.data[i]), Math.abs(A.data[i + 1] - B.data[i + 1]), Math.abs(A.data[i + 2] - B.data[i + 2])) > 12;
+          const mixed = t.colour && n % 7 === 0;
+          if (!other && !mixed) continue;
           const a = [A.data[i], A.data[i + 1], A.data[i + 2]];
           const b = [B.data[i], B.data[i + 1], B.data[i + 2]];
-          n += 1;
-          if (Math.max(...a.map((v, c) => Math.abs(v - b[c]))) > 12) seen.push([ratio(a, b), a, b]);
-          if (t.colour && n % 7 === 0)
+          if (other) seen.push([ratio(a, b), a, b]);
+          if (mixed)
             told.push([
               ratio(
                 b.map((v, c) => v + (t.colour[c] - v) * t.colour[3]),

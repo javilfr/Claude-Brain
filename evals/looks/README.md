@@ -5,7 +5,7 @@ Does the brain make apps that look better than the same assistant without it? El
 ## When
 
 - **A new model**: the same requests with the brain and without it, on that model (`--model`).
-- **A changed line about looks**, in the skill `brain-create` or in `kits/look/hour.md`: the brain with the line against the brain without it. The line goes in only when a blind reading says it is better. A build gets only what is committed: commit the line on a branch of its own first, then the makers are `with@HEAD,without@HEAD~1`.
+- **A changed line about looks**, in `kits/look/README.md` or `kits/look/hour.md`: the brain with the line against the brain without it. The line goes in only when a blind reading says it is better. A build gets only what is committed: commit the line on a branch of its own first, then the makers are `with@HEAD,without@HEAD~1`.
 
 Two to five requests are enough for one question. All eleven are for a new model.
 
