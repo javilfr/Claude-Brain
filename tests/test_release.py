@@ -914,14 +914,14 @@ class OtherRepositories(World):
         with mock.patch.object(c, "BRAIN_ROOT", b):
             code, out = self.release(None, "--brain")
             self.assertReleased(b, code, out)
-            self.assertEqual(sorted(self.ran()), ["0-4", "1-4", "2-4", "3-4", "doctor", "items-check", "lint"])
+            self.assertEqual(sorted(self.ran()), [f"{n}-8" for n in range(8)] + ["doctor", "items-check", "lint"])
             self.assertFalse((b / ".brain").exists())
             # with no project attached the flag is not needed; the same code is not tested twice
             self.put(b, {"learning/inbox/t.jsonl": "{}\n"}, "records")
             with mock.patch.object(Path, "cwd", return_value=b), mock.patch.object(c, "sibling_dirs", return_value=[]):
                 code, out = self.release(None)
             self.assertReleased(b, code, out)
-        self.assertEqual(len(self.ran()), 7)
+        self.assertEqual(len(self.ran()), 11)
 
     def test_the_brain_goes_back_whole_and_keeps_what_was_learned_and_his_rules(self):
         b = self.brain()
