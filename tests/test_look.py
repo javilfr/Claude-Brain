@@ -285,9 +285,62 @@ class Look(unittest.TestCase):
         self.assertIn("Code: 51 of 80 thousand", node(LOOK / "meter.js", part).stdout)
         (part / "new.js").write_text(code(100000))
         said = node(LOOK / "meter.js", part).stdout
-        self.assertRegex(said, r"Code: 101 thousand characters stand here.* first version of everything gets 80, .* 130 is all of it")
+        self.assertRegex(said, r"Code: 101 thousand characters stand here.* first version of everything gets 80, .* 120 is all of it")
         self.assertIn("nothing new", node(LOOK / "meter.js", self.dir).stdout)
         self.assertEqual(node(LOOK / "meter.js", repo / "nowhere").returncode, 2)
+
+    def test_the_meter_tells_what_the_work_really_cost_out_of_the_chats_own_record(self):
+        home, repo, sid = self.dir / "recorded", self.dir / "work/birds", "0f1e2d3c-aaaa-bbbb-cccc-0123456789ab"
+        repo.mkdir(parents=True)
+        at = lambda ago: time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(time.time() - 60 * ago))
+        git = lambda *a: subprocess.run(["git", "-C", str(repo), "-c", "user.name=T", "-c", "user.email=t@example.invalid", *a], check=True, capture_output=True, env={**os.environ, "GIT_COMMITTER_DATE": at(60)})
+        git("init", "-q"), (repo / "a.js").write_text("1\n" * 50), git("add", "."), git("commit", "-q", "-m", "x")
+        (repo / "a.js").write_text("2\n" * 1500)
+        helpers = home / f".claude/projects/-work/{sid}/subagents"
+        helpers.mkdir(parents=True)
+
+        def message(n, ago, *blocks, out=0, model="claude-opus-5-6", **usage):
+            """As Claude Code writes it: a line for each block of a message, all with the number and the count of the whole."""
+            u = {"input_tokens": 0, "output_tokens": out, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, **usage}
+            return "".join(json.dumps({"type": "assistant", "timestamp": at(ago), "message": {"id": f"m{n}", "model": model, "usage": u, "content": [b]}}) + "\n" for b in blocks)
+
+        bash = lambda c: {"type": "tool_use", "id": "t", "name": "Bash", "input": {"command": c, "description": "d"}}
+        said = lambda t: {"type": "text", "text": t}
+        call = bash(f"cat > {repo}/a.js; node LOOK/meter.js {repo}")
+        ask = lambda **env: node(LOOK / "meter.js", repo, env={**os.environ, "HOME": str(home), "CLAUDE_CONFIG_DIR": "", "CLAUDE_CODE_SESSION_ID": sid, **env}).stdout.strip()
+        mine = helpers / "agent-a1.jsonl"
+        before = message(0, 90, bash(f"ls {repo}"), out=900_000) + message(1, 50, bash("ls /elsewhere"), out=900_000)  # paid for by what the last commit has, and by other work
+        begun = message(2, 10, said("I look"), bash(f"ls {repo}"), out=10_000, cache_read_input_tokens=1_000_000, cache_creation_input_tokens=100_000)
+        mine.write_text(before + begun + message(3, 1, call, out=20_000, cache_creation_input_tokens=100_000, cache_creation={"ephemeral_1h_input_tokens": 100_000, "ephemeral_5m_input_tokens": 0}))
+        # 30,000 written, a million read again, 100,000 kept for five minutes, 100,000 for an hour
+        self.assertRegex(ask(), r"^So far: \$2\.10, 10 minutes, 2 rounds, 0 thousand characters written\. All of it may cost \$4 and 25 minutes, .* a small thing \$1\.50 and 6 minutes$")
+        self.assertIn("Code: 3 of 80", ask(CLAUDE_CODE_SESSION_ID=""), "no record: the code is counted")
+        self.assertIn("Code: 3 of 80", ask(HOME=str(self.dir / "nobody")))
+        # when its time has come, it says so
+        mine.write_text(begun + message(3, 1, call, out=80_000))
+        self.assertIn("goes to the strangers as it stands", ask())
+        for out, word in ((100_000, "This round is the last"), (400_000, "That is over")):
+            mine.write_text(begun + message(3, 2, said("STRANGER /tmp/birds/stranger.md"), out=20_000) + message(4, 1, call, out=out))
+            self.assertIn(word, ask())
+        # beside other helpers and the chat itself, each reads its own
+        (helpers / "workflows/wf_1").mkdir(parents=True)
+        (helpers / "workflows/wf_1/agent-b2.jsonl").write_text(message(9, 3, bash("ls fish; node LOOK/see.js fish views.json"), out=500_000))
+        (home / f".claude/projects/-work/{sid}.jsonl").write_text(message(8, 3, bash(f"ls {repo}"), out=500_000) + "{broken")
+        mine.write_text(begun + message(3, 1, call, out=20_000))
+        self.assertIn("So far: $1.30", ask())
+        mine.write_text(begun + message(3, 1, bash("node LOOK/meter.js ."), out=20_000))
+        self.assertIn("Code: 3 of 80", ask(), "two that cannot be told apart: no number rather than another's")
+        (helpers / "workflows/wf_1/agent-b2.jsonl").unlink()
+        self.assertIn("So far: $1.30", ask())
+        mine.write_text(begun + message(3, 1, call, out=20_000, model="claude-other-9"))
+        self.assertIn("Code: 3 of 80", ask(), "a model without a price here")
+
+    def test_the_prices_of_the_meter_are_the_brains(self):
+        prices = json.loads(node("-p", f"JSON.stringify(require({json.dumps(str(LOOK / 'meter.js'))}).PRICE)").stdout)
+        known = json.loads((LOOK.parents[1] / "memory/models.json").read_text(encoding="utf-8"))
+        for family, full in known["default"].items():
+            m = known["models"][full]
+            self.assertEqual(prices[family], [m["in"], m["out"], m["cache_read"], m["cache_write_5m"], m["cache_write_1h"]], family)
 
     def test_the_looks_at_all_views_are_counted_until_the_next_commit(self):
         repo = self.dir / "looked"
@@ -297,10 +350,10 @@ class Look(unittest.TestCase):
         (repo / "index.html").write_text(page("<h1>Six</h1>"))
         views = json.dumps({n: {"size": "300x300"} for n in "abcdef"})
         look = lambda *names: node(LOOK / "see.js", repo, views, *names, "--out", self.dir / "looks").stdout
-        self.assertIn("Looks at all views: 1 of 6, two before the first stranger and two after each", look())
-        self.assertIn("Looks at all views: 1 of 6", look("a", "b"), "two of six are no look at all of them")
-        self.assertIn("Looks at all views: 2 of 6", look())
-        self.assertIn("Looks at all views: 2 of 6", node(LOOK / "meter.js", repo).stdout)
+        self.assertIn("Looks at all views: 1 of 4, two before the strangers and two after", look())
+        self.assertIn("Looks at all views: 1 of 4", look("a", "b"), "two of six are no look at all of them")
+        self.assertIn("Looks at all views: 2 of 4", look())
+        self.assertIn("Looks at all views: 2 of 4", node(LOOK / "meter.js", repo).stdout)
         git("add", "."), git("commit", "-q", "-m", "x")
         (repo / "more.js").write_text("x" * 60)
         self.assertNotIn("Looks", node(LOOK / "meter.js", repo).stdout, "what is committed is done with")
@@ -1041,8 +1094,11 @@ class Skill(unittest.TestCase):
         agent = lambda n: (LOOK.parents[1] / f".claude/agents/{n}.md").read_text(encoding="utf-8")
         self.assertIn("`STRANGER <path of the file>`", agent("maker"))
         self.assertIn("`STRANGER <file>`", self.text)
-        self.assertIn("stranger-1.md", self.page)
-        self.assertIn("list-1.md", self.page)
+        # Two at once since 24 December (0.13.12): one after the other cost a second round of repairs, eight minutes and a dollar.
+        for text in (self.page, self.text):
+            self.assertIn("two `eye`s", text.replace("Two `eye`s", "two `eye`s"))
+            self.assertIn("list-1.md", text)
+            self.assertIn("list-2.md", text)
         self.assertRegex(agent("eye"), r"(?m)^tools: Read, Write$")  # its answer goes from file to file, not through the main chat
 
     def test_the_skill_points_to_tools_that_exist(self):

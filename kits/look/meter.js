@@ -1,22 +1,113 @@
 #!/usr/bin/env node
 /* eslint-disable */
-// How much code stands in what is being made, and for how long: what one writes is most of a build's price and most of its minutes.
+// What the making of this has cost so far, against what it may cost: dollars, minutes, rounds, characters written.
 //
 //   node meter.js <folder of the app>        at the end of every call that writes code; see.js prints the same line
 //
-// Nobody keeps to a limit he cannot see: told only in words, 80,000 characters became 150,000. It counts what the last commit does not
-// have yet, in this folder: whole new files and added lines, code, styles, pages and data written by hand; not what a program made.
+// Nobody keeps to a limit he cannot see: told only in words, 80,000 characters became 150,000. And who is shown only what stands in the
+// folder forgets what was written twice: 130,000 were meant, 100,000 shown, 217,000 written. So the numbers come out of the chat's own
+// record of itself, from its first call about this folder after the last commit. Where there is none, the code is counted that the last
+// commit does not have yet: whole new files and added lines, code, styles, pages and data written by hand; not what a program made.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
 const FIRST = 80000; // the first version of everything
-const ALL = 130000; // with all repairs
-const LOOKS = 6; // at all views together: two before the first stranger, two after each of the two
+const ALL = 120000; // with all repairs
+const MAY = { usd: 4, minutes: 25 }; // all of it, by one maker: with the strangers and the chat around it, what the same work costs without the brain
+const SMALL = { usd: 1.5, minutes: 6 }; // one or two screens with one use, made in the chat itself
+const LOOKS = 4; // at all views together: two before the strangers, two after
+// Dollars for a million tokens: new, written, read again, kept for five minutes, kept for an hour (memory/models.json; a test compares them).
+const PRICE = { opus: [4, 20, 0.2, 5, 8], sonnet: [2, 10, 0.1, 2.5, 4], haiku: [0.1, 0.5, 0.01, 0.125, 0.2], fable: [8, 40, 0.2, 10, 16] };
 const HAND = /\.(m?js|cjs|jsx|tsx?|css|html?|py|svg|json|sh|vue|svelte)$/i;
 const NOT = /(^|\/)(\.brain|node_modules|dist|build|vendor|\.git)\/|lock\.(json|yaml)$|\.min\.|(^|\/)leaf\.js$/; // leaf.js is copied out of this kit
 const byHand = (name, text) => HAND.test(name) && !NOT.test(name) && text.length <= (/\.json$/i.test(name) ? 40000 : 120000) && text.length / (text.split('\n').length || 1) < 3000;
+
+const parts = (x) => (x.message && Array.isArray(x.message.content) ? x.message.content : []);
+const calls = (x) => parts(x).filter((b) => b.type === 'tool_use').map((b) => Object.values(b.input || {}).filter((v) => typeof v === 'string').join('\n'));
+const stamp = (folder) => {
+  try {
+    return 1000 * Number(execFileSync('git', ['-C', folder, 'log', '-1', '--format=%ct'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+  } catch {
+    return 0; // nothing was ever committed here
+  }
+};
+
+// The record of whoever calls this, a chat or one of its helpers: the one whose newest message holds this very call.
+function record(name) {
+  const id = process.env.CLAUDE_CODE_SESSION_ID || '';
+  if (!/^[\w-]{8,}$/.test(id)) return [];
+  const all = path.join(process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude'), 'projects');
+  const files = [];
+  const helpers = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) helpers(path.join(dir, e.name));
+      else if (/^agent-.*\.jsonl$/.test(e.name)) files.push(path.join(dir, e.name));
+    }
+  };
+  for (const p of fs.readdirSync(all)) {
+    if (fs.existsSync(path.join(all, p, `${id}.jsonl`))) files.push(path.join(all, p, `${id}.jsonl`));
+    if (fs.existsSync(path.join(all, p, id, 'subagents'))) helpers(path.join(all, p, id, 'subagents'));
+  }
+  const calling = [];
+  for (const f of files) {
+    if (Date.now() - fs.statSync(f).mtimeMs > 15 * 60000) continue;
+    const said = [];
+    for (const line of fs.readFileSync(f, 'utf8').split('\n')) {
+      if (!line.includes('"assistant"')) continue;
+      try {
+        const x = JSON.parse(line);
+        if (x.type === 'assistant' && x.timestamp && x.message && x.message.usage) said.push(x);
+      } catch {} // the line that is just being written
+    }
+    const newest = said.length ? said[said.length - 1].message.id : '';
+    const now = said.filter((x) => x.message.id === newest).flatMap(calls).filter((c) => /\b(meter|see)\.js\b/.test(c));
+    if (now.length) calling.push({ said, named: now.some((c) => c.includes(name)) });
+  }
+  const own = calling.length > 1 ? calling.filter((c) => c.named) : calling;
+  return own.length === 1 ? own[0].said : []; // two that cannot be told apart: rather no number than another's
+}
+
+function spent(folder) {
+  const name = path.basename(path.resolve(folder));
+  const since = stamp(folder);
+  const said = record(name).filter((x) => Date.parse(x.timestamp) >= since);
+  const from = said.findIndex((x) => calls(x).some((c) => c.includes(name)));
+  if (from < 0) return null;
+  const work = said.filter((x, i) => i >= from || x.message.id === said[from].message.id);
+  const rounds = new Map(); // one message stands in several lines, each with the count so far
+  for (const x of work) {
+    const was = rounds.get(x.message.id);
+    if (!was || (x.message.usage.output_tokens || 0) >= (was.usage.output_tokens || 0)) rounds.set(x.message.id, x.message);
+  }
+  let usd = 0;
+  for (const { model, usage: u } of rounds.values()) {
+    const kind = Object.keys(PRICE).find((k) => String(model).includes(k));
+    if (!kind) return null;
+    const [fresh, out, again, five, hour] = PRICE[kind];
+    const long = (u.cache_creation && u.cache_creation.ephemeral_1h_input_tokens) || 0;
+    usd += ((u.input_tokens || 0) * fresh + (u.output_tokens || 0) * out + (u.cache_read_input_tokens || 0) * again + ((u.cache_creation_input_tokens || 0) - long) * five + long * hour) / 1e6;
+  }
+  return {
+    usd,
+    minutes: (Date.now() - Date.parse(work[0].timestamp)) / 60000,
+    rounds: rounds.size,
+    written: work.flatMap(calls).reduce((a, c) => a + c.length, 0),
+    strangers: work.some((x) => parts(x).some((b) => (b.type === 'text' && /^STRANGER /m.test(b.text || '')) || (b.type === 'tool_use' && b.input && b.input.subagent_type === 'eye'))),
+  };
+}
+
+function cost(folder) {
+  const s = spent(folder);
+  if (!s) return '';
+  const over = (share) => s.usd > share * MAY.usd || s.minutes > share * MAY.minutes;
+  let next = '';
+  if (over(1)) next = '\nThat is over. What is broken gets repaired, nothing else, and then it ends';
+  else if (s.strangers && over(0.8)) next = '\nThis round is the last';
+  else if (!s.strangers && over(0.6)) next = '\nThe first version has had its share: once nothing in it is broken it goes to the strangers as it stands';
+  return `So far: $${s.usd.toFixed(2)}, ${Math.round(s.minutes)} minutes, ${s.rounds} rounds, ${Math.round(s.written / 1000)} thousand characters written. All of it may cost $${MAY.usd} and ${MAY.minutes} minutes, a guide or a collection with a drawing for each of many places a third more, a small thing $${SMALL.usd.toFixed(2)} and ${SMALL.minutes} minutes${next}`;
+}
 
 function count(folder) {
   const git = (...a) => execFileSync('git', ['-C', folder, ...a], { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
@@ -68,22 +159,27 @@ function looked(folder) {
 }
 
 function meter(folder) {
+  let real = '';
   try {
-    const n = count(folder);
-    if (!n) return '';
+    real = cost(folder);
+  } catch {} // no record of itself that can be read: then the code is counted
+  try {
+    const n = real ? 0 : count(folder);
+    if (!real && !n) return '';
+    const seen = kept(folder, 'looks', 0).n;
+    const looks = seen ? `\nLooks at all views: ${seen} of ${LOOKS}, two before the strangers and two after` : '';
+    if (real) return real + looks;
     const k = Math.round(n / 1000);
     const at = minutes(folder);
     const since = at ? `, ${at} minutes since the first count` : '';
-    const seen = kept(folder, 'looks', 0).n;
-    const looks = seen ? `\nLooks at all views: ${seen} of ${LOOKS}, two before the first stranger and two after each` : '';
     if (n <= FIRST) return `Code: ${k} of ${FIRST / 1000} thousand characters for the first version of everything${since}${looks}`;
     return `Code: ${k} thousand characters stand here${since}. The first version of everything gets ${FIRST / 1000}, a guide or a collection with a drawing for each of many places a third more; ${ALL / 1000} is all of it, repairs too${looks}`;
   } catch {
-    return ''; // no repository, no count: never in the way
+    return real; // no repository, no count: never in the way
   }
 }
 
-module.exports = { meter, count, looked };
+module.exports = { meter, count, looked, PRICE };
 if (require.main === module) {
   const folder = process.argv[2];
   if (!folder || !fs.existsSync(folder)) {
