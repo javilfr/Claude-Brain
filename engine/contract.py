@@ -1,5 +1,5 @@
 """The project contract: create it (init), add it to an existing codebase
-(adopt), check it (validate) and bring an older one up to date (migrate).
+(adopt) and check it (validate).
 
 The contract is the small set of files in a project that the brain reads and
 writes. Everything here is idempotent: running a command twice changes nothing
@@ -7,7 +7,6 @@ the second time, and no existing file is ever overwritten.
 """
 from __future__ import annotations
 
-import importlib.util
 import json
 import re
 from pathlib import Path
@@ -518,7 +517,7 @@ def commit_new(project: Path, made: list[str]) -> str:
     return c.clip(r.stderr or r.stdout, 160) if r.returncode else ""
 
 
-# ---------------------------------------------------------------- validate / migrate
+# ---------------------------------------------------------------- validate
 REQUIRED_FILES = (".brain/project.json", ".brain/STATE.md", ".brain/requirements.jsonl", ".brain/PLAN.md",
                   ".brain/DECISIONS.md", "NEEDS_YOU.md", "STATUS.md")
 
@@ -534,8 +533,6 @@ def validate(project: Path, brain_root: Path | None = None) -> list[str]:
         return ["manifest: 'contract' must be an integer"]
     if ver > c.CONTRACT_VERSION:
         return [f"stale brain: project uses contract v{ver}, this brain knows v{c.CONTRACT_VERSION}; update the brain, nothing was written"]
-    if ver < c.CONTRACT_VERSION:
-        errs.append(f"project is on contract v{ver}; run: brain migrate")
     schema = load_schema(ver, brain_root)
     if not schema:
         errs.append(f"no schema file for contract v{ver}")
@@ -567,48 +564,6 @@ def validate(project: Path, brain_root: Path | None = None) -> list[str]:
     if c.find_secrets(c.read_text(project / ".brain" / "project.json")):
         errs.append("manifest looks like it contains a secret; use the environment's secret settings instead")
     return errs
-
-
-def _load_migration(path: Path):
-    spec = importlib.util.spec_from_file_location(path.stem, path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)  # type: ignore[union-attr]
-    return mod
-
-
-def migrate(project: Path, target: int = c.CONTRACT_VERSION, migrations_dir: Path | None = None) -> tuple[int, list[str]]:
-    """Run the chain of migrations from the project's version to ``target``.
-    Returns (exit code, messages). A project newer than the brain is refused
-    without writing anything."""
-    project = Path(project)
-    mdir = Path(migrations_dir or c.BRAIN_ROOT / "contract" / "migrations")
-    m = c.load_manifest(project)
-    ver = m.get("contract")
-    if not isinstance(ver, int):
-        return 1, ["manifest has no integer 'contract'"]
-    if ver > target:
-        return 3, [f"stale brain: project is v{ver}, brain is v{target}; nothing written"]
-    if ver == target:
-        return 0, [f"already on contract v{target}"]
-    msgs: list[str] = []
-    while ver < target:
-        script = mdir / f"{ver}_to_{ver + 1}.py"
-        if not script.is_file():
-            return 1, msgs + [f"no migration script {script.name}"]
-        # Keep the manifest as it was before this step, so a bad migration can
-        # be undone by copying one file back.
-        backup = project / ".brain" / "log" / "backup" / f"project.v{ver}.json"
-        if not backup.exists():
-            c.write_text(backup, c.read_text(project / ".brain" / "project.json"))
-        changes = _load_migration(script).migrate(project) or []
-        m = c.load_manifest(project)
-        m["contract"] = ver + 1
-        c.write_json(project / ".brain" / "project.json", m)
-        with open(project / ".brain" / "DECISIONS.md", "a", encoding="utf-8") as f:
-            f.write(f"| - | {c.today()} | Contract migrated v{ver} to v{ver + 1} | brain update | done |\n")
-        msgs += [f"v{ver} -> v{ver + 1}: " + (", ".join(changes) if changes else "no file changes")]
-        ver += 1
-    return 0, msgs
 
 
 # ---------------------------------------------------------------- cli
@@ -669,7 +624,7 @@ def cmd_adopt(args) -> int:
     for k, v in s["commands"].items():
         print(f"  inferred {k}: {v}")
     _say_branch(project)
-    print("  next: confirm the inferred commands with `brain gate --all`, then record what the project is for in .brain/PLAN.md")
+    print("  next: build; `brain check smoke -- '<command>'` runs the project's check and records it")
     errs = validate(project)
     for e in errs:
         print(" -", e)
@@ -677,9 +632,12 @@ def cmd_adopt(args) -> int:
 
 
 def cmd_validate(args) -> int:
-    project = c.resolve_project(args.project)
+    project = c.resolve_project(getattr(args, "path", None) or args.project)
     if project is None:
         print("no project found")
+        return 1
+    if not project.is_dir():
+        print(f"not a folder: {project}")
         return 1
     errs = validate(project)
     if errs:
@@ -689,17 +647,6 @@ def cmd_validate(args) -> int:
         return 3 if errs[0].startswith("stale brain") else 1
     print(f"{project.name}: contract v{c.load_manifest(project).get('contract')} valid")
     return 0
-
-
-def cmd_migrate(args) -> int:
-    project = c.resolve_project(args.project)
-    if project is None:
-        print("no project found")
-        return 1
-    code, msgs = migrate(project)
-    for m in msgs:
-        print(m)
-    return code
 
 
 def register(sub) -> None:
@@ -717,9 +664,7 @@ def register(sub) -> None:
     p.add_argument("--title")
     p.add_argument("--survey", action="store_true", help="only report what was found; write nothing")
     p.set_defaults(func=cmd_adopt)
-    p = sub.add_parser("validate", help="check a project's contract files")
+    p = sub.add_parser("validate", help="check a project's contract files: `validate <folder>`, or without it inside the project")
+    p.add_argument("path", nargs="?", help="the project's folder (the same as --project)")
     c.add_project_arg(p)
     p.set_defaults(func=cmd_validate)
-    p = sub.add_parser("migrate", help="bring a project to the current contract version")
-    c.add_project_arg(p)
-    p.set_defaults(func=cmd_migrate)

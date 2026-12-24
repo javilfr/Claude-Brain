@@ -1,4 +1,4 @@
-"""Evaluation system: `brain eval ...` and `brain ablate` (ticket CB-083).
+"""Evaluation system: `brain eval ...` (ticket CB-083).
 
 Why this exists: agent systems fool themselves. With about ten tasks only a
 large effect can be proven (9 wins out of 10 discordant tasks), harness noise
@@ -13,15 +13,13 @@ paired benchmark over `evals/tasks/` whose trials are recorded with
 `eval record` and judged with `eval compare` against a pre-registration.
 
 Everything here is deterministic and standard library only (I-01, I-13): the
-statistics are exact sums, the one resampling function takes a seed.
+statistics are exact sums.
 """
 from __future__ import annotations
 
 import argparse
 import datetime as _dt
 import json
-import math
-import random
 import re
 import shlex
 import shutil
@@ -29,7 +27,7 @@ import statistics
 import subprocess
 import sys
 import tempfile
-from math import comb, lgamma, log
+from math import comb, log
 from pathlib import Path
 
 from . import common as c
@@ -42,8 +40,7 @@ CHECK_TYPES = ("file_exists", "min_words", "max_words", "contains_all", "contain
                "regex", "json_valid", "json_equals", "links_resolve")
 GRADER_TIMEOUT = 120
 # Project-sized tasks for the whole-brain test (evals/WHOLE_BRAIN.md, evals/run_whole.py).
-# Held out like "heldout", and left out of `ablate`'s default task set, which
-# measures single rules on the small tasks.
+# Held out like "heldout".
 WHOLE_SPLIT = "heldout-whole"
 # Tasks written for the overnight experiments of 5 Dec 2026 (quick chats,
 # research, two-session continuation, visual checks): held out, run only by
@@ -67,27 +64,6 @@ def sign_test(wins: int, losses: int) -> float:
     if m <= 0:
         return 1.0
     return sum(comb(m, j) for j in range(wins, m + 1)) / 2 ** m
-
-
-def _log_beta(a: float, b: float) -> float:
-    return lgamma(a) + lgamma(b) - lgamma(a + b)
-
-
-def beta_binomial_prob_b_better(pass_a: int, n_a: int, pass_b: int, n_b: int) -> float:
-    """Exact P(rate_b > rate_a) with independent Beta(1, 1) priors.
-
-    For unpaired pass rates (two arms, or routing accuracy before and after).
-    Closed form for an integer first shape parameter (E. Miller's sum), so no
-    sampling noise: sum_{i < aB} B(aA+i, bA+bB) / ((bB+i) B(1+i, bB) B(aA, bA))."""
-    if not (0 <= pass_a <= n_a and 0 <= pass_b <= n_b):
-        raise EvalError("passes must lie between 0 and the number of trials")
-    a_a, b_a = 1 + pass_a, 1 + n_a - pass_a
-    a_b, b_b = 1 + pass_b, 1 + n_b - pass_b
-    total = 0.0
-    for i in range(a_b):
-        total += math.exp(_log_beta(a_a + i, b_a + b_b) - log(b_b + i)
-                          - _log_beta(1 + i, b_b) - _log_beta(a_a, b_a))
-    return min(1.0, max(0.0, total))
 
 
 def prob_win_share_above_half(wins: int, losses: int) -> float:
@@ -115,23 +91,6 @@ def sprt(outcomes, p0: float = 0.5, p1: float = 0.75, alpha: float = 0.05, beta:
         if llr <= lower:
             return {"decision": "accept-not-better", "llr": llr, "used": used, "upper": upper, "lower": lower}
     return {"decision": "continue", "llr": llr, "used": used, "upper": upper, "lower": lower}
-
-
-def bootstrap_ci(values, seed: int, n: int = 2000, level: float = 0.95) -> tuple[float, float]:
-    """Percentile bootstrap interval of the mean (seeded, so reruns agree).
-
-    Indicative only for small samples: below about 10 values the interval is
-    too narrow, which is why decisions use the sign test instead."""
-    vals = [float(v) for v in values]
-    if not vals:
-        raise EvalError("bootstrap needs at least one value")
-    rng = random.Random(seed)
-    k = len(vals)
-    means = sorted(sum(rng.choices(vals, k=k)) / k for _ in range(n))
-    tail = (1 - level) / 2
-    lo_i = max(0, int(math.floor(tail * n)))
-    hi_i = min(n - 1, int(math.ceil((1 - tail) * n)) - 1)
-    return means[lo_i], means[hi_i]
 
 
 def _decision_cfg(prereg: dict | None) -> dict:
@@ -643,31 +602,7 @@ def score_defects(findings: list[dict], defects: list[dict]) -> dict:
     return {"caught": len(caught), "total": total, "rate": len(caught) / total if total else 0.0, "missed": missed}
 
 
-# ================================================================ ablation
-def _ablation_target(target: str, root: Path) -> tuple[str, str]:
-    """(slug, description) for one always-loaded rule, playbook line or file."""
-    ids = {}
-    for f in [root / "memory" / "items.jsonl", *sorted((root / "playbooks").glob("*.jsonl"))]:
-        for row in c.read_jsonl(f):
-            if row.get("id"):
-                ids[row["id"]] = f.relative_to(root).as_posix()
-    if target in ids:
-        return target, f"item {target} in {ids[target]}"
-    m = re.match(r"^(.+):(\d+)$", target)
-    path, line = (m.group(1), int(m.group(2))) if m else (target, None)
-    p = (root / path).resolve()
-    if not str(p).startswith(str(root.resolve())) or not p.is_file():
-        raise EvalError(f"not a rule id or brain file: {target}")
-    rel = p.relative_to(root.resolve()).as_posix()
-    slug = re.sub(r"[^a-z0-9]+", "-", rel.lower()).strip("-")
-    if line is None:
-        return slug, f"file {rel}"
-    lines = p.read_text(encoding="utf-8").splitlines()
-    if not 1 <= line <= len(lines) or not lines[line - 1].strip():
-        raise EvalError(f"{rel} has no non-empty line {line}")
-    return f"{slug}-l{line}", f"line {line} of {rel}: {c.clip(lines[line - 1], 70)}"
-
-
+# ================================================================ pre-registration
 def make_prereg(change: str, hypothesis: str, metric: str, direction: str, tasks: list[str],
                 tasks_dir: Path, min_pairs: int = MIN_PAIRS) -> dict:
     known = load_tasks(tasks_dir)
@@ -797,25 +732,6 @@ def cmd_defects_score(args) -> int:
     return 0
 
 
-def cmd_ablate(args) -> int:
-    root = _root(args)
-    slug, desc = _ablation_target(args.target, root)
-    tasks_dir = root / "evals" / "tasks"
-    tasks = ([t.strip() for t in args.tasks.split(",") if t.strip()] if args.tasks
-             else sorted(i for i, t in load_tasks(tasks_dir).items() if t["split"] not in (WHOLE_SPLIT, OVERNIGHT_SPLIT)))
-    change = f"ablate-{slug}"[:64].rstrip("-.")
-    pre = make_prereg(change, f"Removing {desc} keeps the pass rate and lowers tokens",
-                      "tokens", "down", tasks, tasks_dir)
-    path = write_prereg(pre, root / "evals" / "prereg")
-    print(f"wrote {path.relative_to(root) if path.is_relative_to(root) else path}")
-    print("arm A: the brain as it is now")
-    print(f"arm B: a scratch copy with {desc} removed (instruction files here are not edited)")
-    print(f"tasks ({len(tasks)}): {c.clip(', '.join(tasks), 160)}")
-    print(f"record each trial: brain eval record {change} --task T --arm A|B --passed 0|1 --tokens N")
-    print(f"then: brain eval compare {change} --a A --b B --prereg {change}")
-    return 0
-
-
 def _guarded(func):
     """Turn expected input errors into one line and exit 1, never a traceback."""
     def run(args) -> int:
@@ -868,9 +784,3 @@ def register(sub) -> None:
     d = ds.add_parser("score", help="catch rate from a reviewer's findings JSONL")
     d.add_argument("findings")
     d.set_defaults(func=_guarded(cmd_defects_score))
-
-    p = sub.add_parser("ablate", help="pre-register removing one always-loaded rule, line or file")
-    p.add_argument("target", help="item id, FILE:LINE or FILE")
-    p.add_argument("--tasks", help="comma-separated task ids (default: all)")
-    p.add_argument("--root", help=argparse.SUPPRESS)
-    p.set_defaults(func=_guarded(cmd_ablate))

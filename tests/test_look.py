@@ -910,6 +910,95 @@ case "$url" in */pens) cat '{d}/page.html';; */small.jpg) cat '{d}/small.jpg';; 
             r = node(LOOK / "photos.js", "--take", "3", "--wide", "800", "--out", d / "photos", "--to", d / "art", env=env)
             self.assertEqual(r.stdout, "pen-3.jpg  800x600  rights not known: only for what stays private\n", r.stderr)
 
+    def catalogues(self, refuse=""):
+        """A folder and a curl that answers as the open catalogues do; each address brings a picture of its own, a house in `refuse` says 429."""
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        d = Path(tmp.name)
+        node("-e", """const { launch } = require(process.argv[1]); (async () => { const b = await launch(), p = await b.newPage({ viewport: { width: 480, height: 360 } });
+for (let i = 1; i <= 30; i += 1) { await p.setContent(`<body style="margin:0;height:360px;background:repeating-linear-gradient(${i * 6}deg,hsl(${i * 47} 80% ${20 + i * 2}%) 0 ${40 + i * 5}px,#fed ${40 + i * 5}px ${90 + i * 9}px),#fff">`); await p.screenshot({ path: `${process.argv[2]}/${i}.png` }); } await b.close(); })();""", LOOK / "proof.js", d)
+        for i in range(1, 31):
+            with open(d / f"{i}.png", "ab") as f:
+                f.write(b"\0" * 9000)
+        taxa = [{"id": 9, "name": "Alcedo atthis ispida", "rank": "subspecies", "matched_term": "Alcedo atthis ispida"}, {"id": 7, "name": "Alcedo atthis", "rank": "species", "matched_term": "Kingfisher", "preferred_common_name": "Common Kingfisher"}]
+        photo = lambda i, licence, said: {"license_code": licence, "attribution": said, "url": f"https://inaturalist-open-data.s3.amazonaws.com/photos/{i}/square.jpg"}
+        seen = [{"uri": f"https://www.inaturalist.org/observations/{i}", "taxon": {"name": "Alcedo atthis"}, "user": {"login": f"finder{i}", "name": ""},
+                 "photos": [photo(99, "cc-by-nc", "(c) Nobody"), photo(i, "cc0", "no rights reserved") if i == 2 else photo(i, "cc-by", f"(c) Finder {i}, some rights reserved (CC BY)")]} for i in range(1, 27)]
+        cup = {"title": "Teacup", "creation_date": "1893", "url": "https://clevelandart.org/art/1.2", "creators": [{"description": "Seifu (Japanese)"}],
+               "images": {"web": {"url": "https://openaccess-cdn.clevelandart.org/28/web.jpg"}, "print": {"url": "https://openaccess-cdn.clevelandart.org/28/print.jpg"}}}
+        chicago = [{"_score": 5.1, "id": 3, "title": "Self-Portrait", "image_id": "27", "date_display": "1878", "artist_display": "Somebody"}, {"_score": 61, "id": 4, "title": "Teacup and Saucer", "image_id": "29", "date_display": "c. 1770", "artist_display": "Worcester\nEngland"}]
+        for name, said in {"taxa": {"results": taxa}, "seen": {"results": seen}, "cleveland": {"data": [cup]}, "chicago": {"data": chicago}, "none": {"results": [], "data": []}}.items():
+            (d / f"{name}.json").write_text(json.dumps(said))
+        (d / "wiki.html").write_text('<img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/30.png"><img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/26.png">')
+        no = f"""case "$url" in {refuse}) printf '\n429 900 '; exit 0;; esac""" if refuse else ""
+        env = instead_of(d / "bin", "curl", f"""for url; do :; done; echo "$url" >> '{d}/asked'
+{no}
+case "$url" in
+*/v1/taxa?q=[Kk]ingfisher*|*/v1/taxa?q=Alcedo%20atthis*) cat '{d}/taxa.json';; */v1/observations?taxon_id=7\\&*) cat '{d}/seen.json';;
+*api/artworks/?q=teacup*) cat '{d}/cleveland.json';; *artworks/search?q=teacup*) cat '{d}/chicago.json';; */v1/*) cat '{d}/none.json';;
+*en.wikipedia.org*) cat '{d}/wiki.html';;
+*/photos/*) n=${{url%/*}}; cat "{d}/${{n##*/}}.png";; *cdn.clevelandart.org*) cat '{d}/28.png';; *iiif/2/29*) cat '{d}/29.png';; */ab/*.png) cat "{d}/${{url##*/}}";;
+*) printf '\n404 '; exit 0;; esac; printf '\n200  %s' "$url"
+""")
+        return d, lambda *a: node(LOOK / "photos.js", *a, "--out", d / "photos", env=env)
+
+    def kept(self, d):
+        return json.loads((d / "photos/photos.json").read_text(encoding="utf-8"))
+
+    def test_a_latin_name_brings_a_row_of_inaturalist_and_its_authors_into_the_credits(self):
+        d, photos = self.catalogues()
+        r = photos("bird = Alcedo atthis")
+        self.assertIn("bird: 1-4\n", r.stdout, r.stderr)
+        first, second = self.kept(d)[:2]
+        ours = "https://inaturalist-open-data.s3.amazonaws.com/photos"
+        self.assertEqual(first, {"n": 1, "thing": "bird", "url": f"{ours}/1/original.jpg", "more": [f"{ours}/1/large.jpg"], "page": "https://www.inaturalist.org/observations/1", "title": "Alcedo atthis",
+                                 "by": "Finder 1", "licence": "CC BY", "link": "https://creativecommons.org/licenses/by/4.0/"})
+        self.assertEqual((second["by"], second["licence"]), ("finder2", "CC0"))
+        asked = (d / "asked").read_text()
+        self.assertNotIn("wiki", asked)
+        self.assertIn(f"{ours}/1/medium.jpg", asked)
+        self.assertNotIn("original", asked)
+        r = photos("--take", "1=ice", "--to", d / "art")
+        self.assertEqual(r.stdout, "ice.png  480x360  Finder 1, CC BY\n", r.stderr)
+        self.assertEqual(json.loads((d / "art/credits.json").read_text()), {"ice.png": {"thing": "bird", "title": "Alcedo atthis", "by": "Finder 1", "licence": "CC BY",
+                         "link": "https://creativecommons.org/licenses/by/4.0/", "page": "https://www.inaturalist.org/observations/1", "picture": f"{ours}/1/original.jpg"}})
+
+    def test_a_bare_living_name_gets_half_of_its_row_from_inaturalist(self):
+        d, photos = self.catalogues()
+        r = photos("kingfisher", "boathouse")
+        self.assertIn("kingfisher: 1-4, boathouse: 5-6\n", r.stdout, r.stderr)
+        self.assertEqual([p.get("licence") or p["wiki"] for p in self.kept(d)], ["CC BY", "commons.wikimedia.org", "CC0", "commons.wikimedia.org", "commons.wikimedia.org", "commons.wikimedia.org"])
+
+    def test_with_museum_a_thing_comes_from_both_museums_with_its_credits(self):
+        d, photos = self.catalogues()
+        r = photos("teacup", "--museum")
+        self.assertIn("teacup: 1-2\n", r.stdout, r.stderr)
+        r = photos("--take", "1 2", "--to", d / "art")
+        self.assertEqual(r.stdout.splitlines(), ["teacup-1.png  480x360  Seifu (Japanese), CC0", "teacup-2.png  480x360  Worcester England, CC0"], r.stderr)
+        said = json.loads((d / "art/credits.json").read_text())
+        self.assertEqual(said["teacup-1.png"], {"thing": "teacup", "title": "Teacup, 1893", "by": "Seifu (Japanese)", "licence": "CC0", "link": "https://creativecommons.org/publicdomain/zero/1.0/",
+                         "page": "https://clevelandart.org/art/1.2", "picture": "https://openaccess-cdn.clevelandart.org/28/print.jpg"})
+        self.assertEqual((said["teacup-2.png"]["page"], said["teacup-2.png"]["picture"]), ("https://www.artic.edu/artworks/4", "https://www.artic.edu/iiif/2/29/full/3000,/0/default.jpg"))
+
+    def test_a_house_that_refuses_is_named_with_what_to_do_instead(self):
+        d, photos = self.catalogues("*commons.wikimedia.org*|*en.wikipedia.org*")
+        r = photos("boathouse", "bird = Alcedo atthis")
+        self.assertIn("bird: 1-4\n", r.stdout, r.stderr)
+        self.assertIn("Nothing for boathouse:", r.stdout)
+        self.assertEqual(r.stdout.splitlines()[-1], "Commons hands out nothing just now: search the web once and give the pages.")
+        self.assertEqual((d / "asked").read_text().count("commons.wikimedia.org/w/api.php"), 1)
+
+    def test_twenty_four_pictures_of_one_thing_fill_one_sheet(self):
+        d, photos = self.catalogues()
+        r = photos("bird = Alcedo atthis", "--each", "40")
+        self.assertIn("bird: 1-24\n", r.stdout, r.stderr)
+        self.assertEqual({p.name for p in (d / "photos").iterdir()}, {"sheet-1.jpg", "photos.json"})
+        r = node("-e", """const { launch } = require(process.argv[1]); (async () => { const b = await launch(), p = await b.newPage(); await p.setContent(`<img src="data:image/jpeg;base64,${require('fs').readFileSync(process.argv[2]).toString('base64')}">`);
+console.log(await p.evaluate(async () => { const i = document.images[0]; await i.decode(); return `${i.naturalWidth} ${i.naturalHeight}`; })); await b.close(); })();""", LOOK / "proof.js", d / "photos/sheet-1.jpg")
+        w, h = map(int, r.stdout.split())
+        self.assertEqual(w, 2200)  # nothing stands outside
+        self.assertTrue(1200 < h < 2000, h)  # several lines, and still one look
+
 
 @unittest.skipUnless(importlib.util.find_spec("numpy") and importlib.util.find_spec("PIL"), "numpy or Pillow is not here: cut.py is not tested")
 class Cut(unittest.TestCase):

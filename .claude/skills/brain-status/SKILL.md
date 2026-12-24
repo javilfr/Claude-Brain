@@ -13,9 +13,9 @@ He reads this on his phone, standing somewhere. He wants to know what is done, w
 - `BRAIN release --check-live` when `.brain/project.json` has `release.live_url`: whether the live address serves the latest release. It pushes nothing.
 - `BRAIN ledger` for this chat's use and cost and what fills it; `BRAIN ledger --project <path>` for the main chats of the project. The auxiliary chats are not in it: `get_session` with each one's id (`session:` on top of its brief) has its cost under `usage`; only when he asks what the whole project cost. The share of the week he has used stands at the end of `BRAIN status`.
 - "Check the brain": `BRAIN doctor`, its answer in one sentence; repair what it names.
-- Only when he asks about it: `BRAIN budget` (the brain's own size), `BRAIN ml report` (what it learned about models and cost), `BRAIN hr report` (helpers and wages).
+- Only when he asks about it: `BRAIN budget` (the brain's own size).
 
-The scripts have read the plan, the decisions and the logs; you need not.
+The page is only as new as the last note in it, and says so itself only when that is more than a day old. So look what came after it (`git fetch -q && git log --all --oneline -20`, and the line `BRAIN boot` prints about later work), read what changes the answer, and name what you did not check.
 
 ## What comes first
 

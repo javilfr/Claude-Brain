@@ -65,21 +65,6 @@ def twr(returns) -> Decimal:
     return acc - 1
 
 
-def subperiod_returns(values_before_flow, flows):
-    """Sub-period returns from valuations taken just before each external flow.
-
-    values_before_flow[i] is the market value on date i before that date's flow;
-    flows[i] is the external flow on date i (deposit +, withdrawal -).
-        r_i = V_i / (V_{i-1} + F_{i-1}) - 1      for i = 1..n
-    The last flow is ignored (no later valuation).
-    """
-    v = [_d(x) for x in values_before_flow]
-    f = [_d(x) for x in flows]
-    if len(v) != len(f) or len(v) < 2:
-        raise ValueError("need matching valuations and flows, at least two dates")
-    return [v[i] / (v[i - 1] + f[i - 1]) - 1 for i in range(1, len(v))]
-
-
 def _parse_date(s) -> dt.date:
     if isinstance(s, dt.date):
         return s

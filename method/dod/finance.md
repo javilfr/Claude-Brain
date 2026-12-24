@@ -1,15 +1,13 @@
 # Definition of done: Finance (economy and investment)
 
-Read before delivering anything about markets, macro data, companies, funds, personal finance, portfolios, backtests or tax. Includes `data-analysis.md` for any analysis and `research-memo.md` for any memo. `FC` means `python3 <brain>/kits/finance/fincheck.py`. Background and sources: `docs/research/uses/02-finance-mode.md`.
+Read before delivering a backtest, a calculator, a dashboard, a memo, or an analysis of several parts about markets, macro data, companies, funds, portfolios, personal finance or tax. For a single question the `brain-finance` skill and the row "Quick answer" below are enough. Includes `data-analysis.md` for any analysis and `research-memo.md` for any memo. `FC` means `python3 <brain>/kits/finance/fincheck.py`. Free official data without a key (EDGAR, Treasury, Eurostat, INE, World Bank), with ready addresses, and US and Spanish tax rules with their dates: `docs/research/uses/02-finance-mode.md`. Its US limits are those of 2025: look up the year you need.
 
 ## Every size
 - [ ] Is every market or macro figure dated (as-of date) and sourced, preferably from a primary source (FRED, BLS, BEA, Treasury, SEC EDGAR, ECB, Eurostat, INE, Banco de España, IMF, World Bank, OECD)? No price, rate or index level from memory: fetch it or say it is not checked.
-- [ ] Was every computed number produced by a tool (script, `FC money`), never by mental arithmetic?
 - [ ] Are nominal and real, gross and net (fees, taxes, FX), and the currency stated wherever they change the answer?
 - [ ] Are assumptions (return, inflation, horizon, rates) written next to the result, with a range or a sensitivity line where they drive it?
 - [ ] Does tax or investment content say it is general information, not personalised advice, name the jurisdiction and tax year, and point to the official source (IRS, Agencia Tributaria, BOE)?
 - [ ] Are risks and uncertainty stated, including "past performance does not guarantee future results" for any historical return?
-- [ ] No trade, transfer, purchase or account change without the owner's yes in `NEEDS_YOU.md`.
 
 ## By size
 | Size | Done also means | Check |
@@ -22,9 +20,11 @@ Read before delivering anything about markets, macro data, companies, funds, per
 | Memo | `research-memo.md` met; returns stated as TWR or MWR (say which), annualised or not (say which) | `FC dates memo.md` and `FC trace memo.md outputs/` where it reports computed figures |
 
 ## Conventions to get right
-- TWR (geometric linking, judges the manager) versus MWR/XIRR (judges the investor's own timing); say which one is reported.
-- CAGR = (end/begin)^(1/years) − 1; never an arithmetic mean of yearly returns as a growth rate.
-- Sharpe: sample standard deviation of excess returns, annualised by √12 (monthly) or √252 (daily); state the risk-free series.
-- Max drawdown on the total-return series (dividends reinvested), as a negative percentage with peak and trough dates.
-- Real return = (1 + nominal)/(1 + inflation) − 1, with the price index named (CPI-U, HICP, IPC).
-- Mortgages and annuities: PMT = P·r/(1 − (1+r)^−n) with r per period; state the day count and whether the rate is nominal or effective (TAE).
+Say beside the number which one it is:
+- Returns: TWR (judges the manager) or MWR/XIRR (judges the investor's own timing), annualised or not. Yearly growth is CAGR, never the mean of yearly returns.
+- Sharpe: the risk-free series, and whether the returns are monthly or daily.
+- Drawdown: on total return (dividends reinvested), with the dates of peak and trough.
+- Real return: the price index (CPI-U, HICP, IPC).
+- Mortgages and annuities: nominal or effective rate (TAE), and the day count.
+
+`FC money` computes TWR, XIRR, CAGR, drawdown, Sharpe, Sortino, payments and real returns. The rest is yours: `sharpe` takes returns as monthly unless you add `--periods 252` for daily ones, `payment` wants the rate per period, `mdd` prints positions instead of dates, `xirr` always counts 365 days, and nothing in it computes the TAE or annualises a TWR.

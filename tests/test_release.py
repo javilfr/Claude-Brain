@@ -20,6 +20,7 @@ from pathlib import Path
 from unittest import mock
 
 from engine import branches as br, common as c, contract, gate, orient, state
+from tests.test_core import green_at_head
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -389,9 +390,9 @@ class Gates(World):
         self.put(p, {"mine.txt": "y\n"})
         row = {"at": c.now_iso(), "id": "smoke", "command": f"sh {self.script}", "exit": 0, "seconds": 3, "commit": sh(p, "git", "rev-parse", "HEAD"), "dirty": False}
         c.append_jsonl(p / ".brain" / "checks.jsonl", row)
-        self.assertFalse(gate.green_at_head(p)[0])  # nobody knows where that ran
+        self.assertFalse(green_at_head(p)[0])  # nobody knows where that ran
         c.append_jsonl(p / ".brain" / "checks.jsonl", dict(row, cwd="."))
-        self.assertTrue(gate.green_at_head(p)[0])
+        self.assertTrue(green_at_head(p)[0])
 
     def check(self, p, *cmd, id="smoke"):
         ap = argparse.ArgumentParser()
@@ -411,7 +412,7 @@ class Gates(World):
         (p / "mine.txt").write_text("y\n")
         (p / "a.txt").write_text("changed\n")
         self.assertIn("commit exactly these files and it counts for that commit", self.check(p, "sh", str(self.script)))
-        self.assertFalse(gate.green_at_head(p)[0])  # not committed yet: what is committed was not tested
+        self.assertFalse(green_at_head(p)[0])  # not committed yet: what is committed was not tested
         self.assertIn("re-run it once", orient.check_line(p, "", c.read_jsonl(p / orient.CHECKS)))
         sh(p, "git", "add", "-A")
         sh(p, "git", "commit", "-qm", "work")
@@ -424,7 +425,7 @@ class Gates(World):
         (p / "needed.txt").write_text("forgotten\n")
         self.check(p, "sh", str(self.script))
         sh(p, "git", "commit", "-qm", "half", "--", "mine.txt")
-        ok, why = gate.green_at_head(p)
+        ok, why = green_at_head(p)
         self.assertFalse(ok)
         self.assertIn("other files were committed afterwards", why[0])
         # Files that change while it runs belong to no version.
@@ -432,7 +433,7 @@ class Gates(World):
         self.assertIn("commit first to avoid that", self.check(p, "sh", str(self.script)))
         sh(p, "git", "add", "-A")
         sh(p, "git", "commit", "-qm", "all")
-        self.assertFalse(gate.green_at_head(p)[0])
+        self.assertFalse(green_at_head(p)[0])
         self.assertNotIn("brain-index-", " ".join(os.listdir(tempfile.gettempdir())))
 
     def test_a_gate_run_before_the_commit_counts_too_also_with_installed_files_beside_it(self):
@@ -441,7 +442,7 @@ class Gates(World):
         gate.run_gates(p)
         sh(p, "git", "add", "-A")
         sh(p, "git", "commit", "-qm", "work")
-        self.assertTrue(gate.green_at_head(p)[0])
+        self.assertTrue(green_at_head(p)[0])
         (p / ".gitignore").write_text("")
         sh(p, "git", "add", "-A")
         sh(p, "git", "commit", "-qm", "ignores nothing")
@@ -488,7 +489,7 @@ class Gates(World):
         (p / "app.txt").write_text("BETTER\n")
         self.gate_does(f"cd {p}; git commit -qam better")
         self.assertIn("F1 passes = true", self.check(p, "sh", str(self.script), id="F1"))
-        self.assertTrue(gate.green_at_head(p)[0])
+        self.assertTrue(green_at_head(p)[0])
 
     def test_a_red_gate_shows_why_and_a_later_look_repeats_it(self):
         p = self.project()

@@ -208,33 +208,3 @@ def box_line(box: dict | None, unit: str = "min") -> str:
         return ""
     return (f"Timebox: aim for {box['target']:g} {unit}; at {box['stop']:g} {unit} stop, "
             f"and finish what is there, split the rest, or report what is left.")
-
-
-# ---------------------------------------------------------------- cli
-def cmd_timebox(args) -> int:
-    project = c.resolve_project(args.project)
-    if project is not None and not c.is_managed(project):
-        project = None
-    path = store_path(project)
-    data = load(path)
-    print(f"timebox store: {path} · {len(data)} key(s)")
-    rows = list(data.items())[-args.limit:][::-1]
-    for key, rec in rows:
-        if key.startswith("cmd:"):
-            a = allot(rec, 3600, floor=COMMAND_FLOOR, slack=10.0, safety=COMMAND_SAFETY, small_n=None)
-        else:
-            a = allot(rec, 120, floor=30.0, slack=20.0)
-        tgt = f"target {a['target']:g}s, " if a["target"] is not None else ""
-        print(f"- {rec.get('label') or key}: {tgt}stop {a['limit']:g}s · {a['basis']}")
-    for tier, name in ((0, "answer"), (1, "small task")):
-        b = for_size(tier, args.task_class or "", "")
-        print(f"size {tier} ({name}): aim for {b['target']:g} min, stop at {b['stop']:g} min · {b['basis']}")
-    return 0
-
-
-def register(sub) -> None:
-    p = sub.add_parser("timebox", help="show the time budgets learned from past runs (Parkinson's law)")
-    c.add_project_arg(p)
-    p.add_argument("--limit", type=int, default=15)
-    p.add_argument("--task-class", default="")
-    p.set_defaults(func=cmd_timebox)

@@ -27,9 +27,9 @@ from . import common as c
 
 RACK_DIR = "hr/rack"
 RACK_SIZE = 100
-BASE_AGENTS = ("scout", "researcher", "builder", "writer", "reviewer", "redteam")
+BASE_AGENTS = ("researcher", "builder", "writer", "reviewer", "redteam")
 # The role in memory/models.json that sets each base agent's default model and effort.
-ROLE_OF = {"scout": "scout", "researcher": "researcher", "builder": "builder", "writer": "writer", "reviewer": "reviewer", "redteam": "redteam"}
+ROLE_OF = {"researcher": "researcher", "builder": "builder", "writer": "writer", "reviewer": "reviewer", "redteam": "redteam"}
 ROLES = tuple(ROLE_OF)          # a template may set `role` to take another role's model tier (see hr/GUIDELINES.md)
 SIZES = ("S", "M", "L", "XL")
 RISKS = ("trivial", "standard", "high", "one-way-door")
@@ -37,7 +37,7 @@ CONTRACT_ID = re.compile(r"^h-\d{8}-[0-9a-f]{6}(-\d+)?$")
 BRIEF_WARN, BRIEF_MAX = 350, 500  # words: above the first a note, above the second an error
 WRITES = {"builder", "writer"}                 # base agents that change files
 READS_OUTSIDE = {"researcher"}                 # base agents or roles that read untrusted content
-NO_SHELL = {"researcher", "redteam", "scout"}   # base agents without Bash (.claude/agents/*.md tools)
+NO_SHELL = {"researcher", "redteam"}   # base agents without Bash (.claude/agents/*.md tools)
 STABLE_FIELDS = ("role_line", "method", "drift", "scope_rule", "done_check", "return_contract")
 
 DEFAULT_CFG = {
@@ -197,7 +197,7 @@ def validate_template(t: dict, schema: dict) -> list[str]:
             errs.append(f"{tid}: an absolute rule has no reason in the same sentence: {c.clip(sentence, 70)}")
     if "role" in t and t["role"] not in ROLES:
         errs.append(f"{tid}: role '{t['role']}' is not one of {ROLES}")
-    if t.get("base_agent") in ("scout", "reviewer", "redteam") and re.search(r"\b(edit|fix|rewrite|commit) (the|it|them)\b", " ".join(t.get("method", []) if isinstance(t.get("method"), list) else []), re.I):
+    if t.get("base_agent") in ("reviewer", "redteam") and re.search(r"\b(edit|fix|rewrite|commit) (the|it|them)\b", " ".join(t.get("method", []) if isinstance(t.get("method"), list) else []), re.I):
         errs.append(f"{tid}: a read-only base agent ({t.get('base_agent')}) has a method line that changes files")
     if c.find_secrets(json.dumps(t)) or c.EMAIL_PATTERN.search(json.dumps(t)):
         errs.append(f"{tid}: contains a secret or an email address")
@@ -1022,7 +1022,7 @@ def cmd_report(args) -> int:
 
 
 PLAIN_IDS = ("none", "plain")
-READ_ONLY = {"reviewer", "redteam", "scout"}
+READ_ONLY = {"reviewer", "redteam"}
 # Verbs that ask for something to be made or changed, and verbs that ask for
 # a check; a request with only the first kind should not get a read-only template.
 MAKE_VERBS = set("write add build create make fix change translate rename implement convert generate draft "

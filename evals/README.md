@@ -16,10 +16,10 @@ Looks: `looks/README.md`, whole apps from short requests, photographed and read 
 
 Whole-brain test (plain Claude Code vs the brain's CLAUDE.md vs the whole brain, on eight project-sized `heldout-whole` tasks): `WHOLE_BRAIN.md`, run with `run_whole.py`.
 
-Other parts: `brain eval audit` (every grader passes its reference and fails its null solution), `brain ablate` (does an always-loaded rule earn its place), `seeded_defects/` with `brain eval defects score` (reviewer catch rate).
+Other parts: `brain eval audit` (every grader passes its reference and fails its null solution), `seeded_defects/` with `brain eval defects score` (reviewer catch rate).
 
 Rules that stop self-deception:
-1. Pre-register first: `brain eval prereg` writes `prereg/<change>.json`; commit it before the first trial. `compare` refuses a run that starts earlier or uses other tasks.
+1. Pre-register first, also when the change only takes a rule out: `brain eval prereg` writes `prereg/<change>.json`; commit it before the first trial. `compare` refuses a run that starts earlier or uses other tasks.
 2. Held-out tasks (`split: heldout`) are never shown while editing or used for tuning; tune on `dev` only. Retire a held-out task once it has chosen between three or more candidates.
 3. Run an A/A comparison (same brain in both arms) before the first A/B; it must not ship and it measures the noise.
 4. Report n every time. Fewer than 8 paired tasks is always "not proven; keep the old version" (I-16).

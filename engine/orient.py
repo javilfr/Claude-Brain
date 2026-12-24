@@ -87,10 +87,6 @@ def last_touched(project: Path, ref: str, n: int = 6) -> str:
     return ", ".join(files[:n]) + more + (f" · last commit {c.clip(subject, 70)}" if subject else "")
 
 
-def _tree(project: Path, ref: str) -> str:
-    return git(project, "rev-parse", "--verify", "--quiet", f"{ref or 'HEAD'}^{{tree}}")
-
-
 def _commit(project: Path, ref: str) -> str:
     return git(project, "rev-parse", "--verify", "--quiet", ref or "HEAD")
 

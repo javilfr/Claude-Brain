@@ -44,14 +44,6 @@ class MoneyTests(unittest.TestCase):
         # Hand: (1 + 0.10) * (1 - 0.05) - 1 = 1.045 - 1 = 0.045 (not the 0.05 a sum gives).
         self.assertEqual(fc.twr(["0.10", "-0.05"]), D("0.045"))
 
-    def test_twr_ignores_flow_size(self):
-        # Hand: values before flow 100, 110, 150; deposit of 30 on day 2.
-        # r1 = 110/100 - 1 = 0.1; r2 = 150/(110+30) - 1 = 0.0714285714...
-        # TWR = 1.1 * 1.0714285714 - 1 = 0.1785714286.
-        r = fc.subperiod_returns([100, 110, 150], [0, 30, 0])
-        self.assertTrue(close(r[1], "0.0714285714", "1e-10"))
-        self.assertTrue(close(fc.twr(r), "0.1785714286", "1e-10"))
-
     def test_twr_wikipedia_growth_factors(self):
         # Wikipedia "Time-weighted return" (secondary): growth factors 2.0 and 0.75 -> 1.5, TWR 50%.
         self.assertEqual(fc.twr(["1.0", "-0.25"]), D("0.5"))

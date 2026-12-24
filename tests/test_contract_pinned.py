@@ -1,13 +1,11 @@
 """Pins for the project contract: exit codes, validation messages, the survey's
-guesses and the migration log, through the public functions and commands."""
+guesses, through the public functions and commands."""
 import argparse
 import io
 import json
 import os
-import tempfile
 import unittest
 from contextlib import redirect_stdout
-from pathlib import Path
 
 from engine import branches as br, common as c, contract
 from tests.test_core import Base, git_repo
@@ -56,38 +54,36 @@ class ContractPins(Base):
         code, out = run(contract.cmd_validate, project=str(p))
         self.assertEqual(code, 3)
         self.assertIn("stale brain", out)
+        m["contract"] = 0
+        c.write_json(p / ".brain" / "project.json", m)
+        code, out = run(contract.cmd_validate, project=str(p))
+        self.assertEqual(code, 1)
+        self.assertIn("no schema file for contract v0", out)
 
-    def test_migrate_reports_each_step_and_logs_it(self):
-        p = self.project()
-        m = c.load_manifest(p)
-        m["contract"] = 0
-        c.write_json(p / ".brain" / "project.json", m)
-        mig = self.ws / "migs"
-        mig.mkdir()
-        (mig / "0_to_1.py").write_text("def migrate(project):\n    return ['a', 'b']\n")
-        code, msgs = contract.migrate(p, migrations_dir=mig)
-        self.assertEqual((code, msgs), (0, ["v0 -> v1: a, b"]))
-        self.assertIn("Contract migrated v0 to v1", (p / ".brain" / "DECISIONS.md").read_text())
-        # a step without file changes says so; two steps are reported in order
-        m = c.load_manifest(p)
-        m["contract"] = 0
-        c.write_json(p / ".brain" / "project.json", m)
-        (mig / "0_to_1.py").write_text("def migrate(project):\n    return []\n")
-        (mig / "1_to_2.py").write_text("def migrate(project):\n    return ['two']\n")
-        code, msgs = contract.migrate(p, target=2, migrations_dir=mig)
-        self.assertEqual((code, msgs), (0, ["v0 -> v1: no file changes", "v1 -> v2: two"]))
-        self.assertEqual(c.load_manifest(p)["contract"], 2)
+    def test_validate_takes_the_folder_as_init_and_adopt_do(self):
+        """`validate .` ended in a usage error, and gates written by hand were not looked at again."""
+        p, other = self.project("one"), self.project("two")
+        parser = argparse.ArgumentParser()
+        contract.register(parser.add_subparsers())
+        os.environ["BRAIN_PROJECT"] = str(other)
 
-    def test_migrate_stops_at_a_missing_step(self):
-        p = self.project()
-        m = c.load_manifest(p)
-        m["contract"] = 0
-        c.write_json(p / ".brain" / "project.json", m)
-        mig = self.ws / "none"
-        mig.mkdir()
-        code, msgs = contract.migrate(p, migrations_dir=mig)
-        self.assertEqual((code, msgs), (1, ["no migration script 0_to_1.py"]))
-        self.assertEqual(c.load_manifest(p)["contract"], 0)
+        def call(*words):
+            buf, args = io.StringIO(), parser.parse_args(["validate", *words])
+            with redirect_stdout(buf):
+                return args.func(args), buf.getvalue()
+
+        self.assertEqual(call(str(p)), (0, "one: contract v1 valid\n"))
+        self.assertEqual(call("--project", str(p)), (0, "one: contract v1 valid\n"))
+        self.assertEqual(call(), (0, "two: contract v1 valid\n"))
+        before = os.getcwd()
+        try:
+            os.chdir(p)
+            self.assertEqual(call("."), (0, "one: contract v1 valid\n"))
+        finally:
+            os.chdir(before)
+        code, out = call(str(p / "nowhere"))
+        self.assertEqual(code, 1)
+        self.assertIn("not a folder", out)
 
     def test_init_command_exit_codes(self):
         d = git_repo(self.ws / "fresh")

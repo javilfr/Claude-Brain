@@ -405,7 +405,7 @@ class SaveRequestByScript(unittest.TestCase):
         p = self.repo("proj", managed=True)
         state.save_request(self.brain, "First ask", "s1", push=False)
         state.save_request(self.brain, "Second ask " + "x" * 300, "s1", push=False)
-        self.assertTrue(state.last_request(p).endswith("…"))
+        self.assertTrue(said.recent(p, 1, 160)[0].endswith("…"))
         old = os.environ.get("BRAIN_PROJECT")
         os.environ["BRAIN_PROJECT"] = str(p)
         try:

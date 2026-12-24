@@ -29,7 +29,7 @@ FIN_GAP = "no finance definition of done (method/dod/finance.md) and no finance 
 PERS_GAP = "router has no personal family; advise has no procedure for sourced, dated facts and referral"
 
 MODE = {
-    "quick": dict(deliverable="a short answer", dod="method/dod/answer.md",
+    "quick": dict(deliverable="a short answer", dod="method/dod/advice.md",
                   checks=["first sentence answers", "checkable facts checked, not recalled"],
                   adds="nothing: owner rules only", cost="<= plain + $0.005", tools=["none"], ready="yes"),
     "fix": dict(deliverable="a commit on the chat branch", dod="method/dod/code-change.md",
@@ -54,10 +54,10 @@ MODE = {
                      checks=["every claim has a source with date", "copied sentences in evidence log", "fresh verifier pass"],
                      adds="evidence log with claim ids, false-premise check first, fresh verifier",
                      cost="<= 1.3x plain", tools=["websearch", "webfetch", "researcher agent"], ready="yes"),
-    "explore": dict(deliverable="an answer or plan with file:line evidence", dod="method/dod/plan.md",
+    "explore": dict(deliverable="an answer or plan with file:line evidence", dod="method/dod/research-memo.md",
                     checks=["every statement cites file:line", "plan has acceptance checks"],
-                    adds="file:line evidence, brain map ranking, plan written as a file with checks",
-                    cost="<= 1.2x plain", tools=["brain map", "grep", "scout agent"], ready="yes"),
+                    adds="file:line evidence, plan written as a file with checks",
+                    cost="<= 1.2x plain", tools=["grep", "scout agent"], ready="yes"),
     "operate": dict(deliverable="something observed running", dod="method/dod/automation.md",
                     checks=["observed running (URL opens, job green, schedule fired)", "irreversible steps wait in NEEDS_YOU.md"],
                     adds="done means observed running; irreversible steps wait for his yes; click steps for what only he can do",
@@ -83,7 +83,7 @@ MODE = {
                    checks=["claims match his real history", "tailored to the posting", "pipeline file updated"],
                    adds="pipeline across employer job systems, tailoring with evidence from his history",
                    cost="<= 1.3x plain", tools=["websearch", "webfetch", "python-docx"], ready="yes"),
-    "advise": dict(deliverable="practical guidance, key point first", dod="method/dod/answer.md",
+    "advise": dict(deliverable="practical guidance, key point first", dod="method/dod/advice.md",
                    checks=["key point first", "facts sourced and dated when they matter", "risks named", "referral where due"],
                    adds="key point first, dated sources where facts matter, risks and referral named",
                    cost="<= plain + $0.01", tools=["websearch"], ready="partial", gap=PERS_GAP),

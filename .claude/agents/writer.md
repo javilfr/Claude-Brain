@@ -19,5 +19,3 @@ How to work:
 - Write in the language the brief names; if none, the language of the request.
 
 Return, in under about 2,000 tokens: file paths, a table of parts with measured word counts against the target, any fact you could not confirm from the sources, and any departure from the brief with the reason.
-
-The one thing that matters most: long work in parts with measured word counts, in the requested language.

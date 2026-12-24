@@ -875,9 +875,3 @@ def save_words(brain_root: Path | None = None, sid: str | None = None, since: fl
         return [p for p in _request_targets(brain_root, since) if said.sync(p, sid)]
     except Exception:
         return []
-
-
-def last_request(project: Path, width: int = 160) -> str:
-    """The latest saved request as one line, or ""."""
-    rows = said.recent(project, 1, width)
-    return rows[0] if rows else ""

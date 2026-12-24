@@ -1,21 +1,16 @@
 """Tests for engine/mlearn.py: determinism and bounded state of fold, the
 invariants I-07, I-08, I-10, I-11, I-13 and I-16, and seeded statistical
 checks of every learner (bandit, calibration, drift, credit, flakiness,
-forgetting, review stopping, offline IPS)."""
-import argparse
-import io
+review stopping, offline IPS)."""
 import json
 import math
 import os
 import random
-import shutil
 import tempfile
 import unittest
-from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
 
-from engine import common as c
 from engine import mlearn as m
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,6 +24,16 @@ def cfg(**over):
         group, name = key.split("__")
         out[group][name] = val
     return out
+
+
+def arm_probabilities(state, cfg, role, tier, rng, draws):
+    """Choice probability of every arm, estimated by repeated suggestions: what the logged propensities must match."""
+    counts = {}
+    for _ in range(draws):
+        s = m.suggest_arm(state, cfg, CLS, FAM, role, "standard", tier, True, rng)
+        k = f"{s['model']}/{s['effort']}"
+        counts[k] = counts.get(k, 0) + 1
+    return {k: v / draws for k, v in sorted(counts.items())}
 
 
 def two_arm_cfg(**over):
@@ -57,7 +62,7 @@ def seeded_state(c_, p_cheap=0.9, p_base=0.9, n=8, seed=0):
     """n outcomes on each of the two arms, as if from normal operation."""
     r, rec = random.Random(seed), Rec("seed")
     rows = [rec.outcome(mo, r.random() < (p_cheap if mo == "sonnet" else p_base)) for mo in ["opus", "sonnet"] * n]
-    return m.fold(m.empty_state(), rows, c_), rec
+    return m.fold({}, rows, c_), rec
 
 
 def simulate(seed, c_, p_cheap, p_base, steps, change_at=None, p_after=None):
@@ -90,10 +95,10 @@ class StateAndFold(unittest.TestCase):
 
     def test_missing_file_is_empty_state(self):
         with tempfile.TemporaryDirectory() as d:
-            self.assertEqual(m.load(d), m.empty_state())
+            self.assertEqual(m.load(d), m.SKELETON)
             (Path(d) / "stats").mkdir()
             (Path(d) / "stats" / "ml.json").write_text("{broken")
-            self.assertEqual(m.load(d), m.empty_state())
+            self.assertEqual(m.load(d), m.SKELETON)
 
     def records(self):
         rec = Rec()
@@ -110,30 +115,30 @@ class StateAndFold(unittest.TestCase):
     def test_fold_deterministic_order_free_and_pure(self):
         c_ = cfg()
         rows = self.records()
-        start = m.empty_state()
+        start = m.load("nowhere")
         before = dump(start)
         a = m.fold(start, rows, c_)
         self.assertEqual(dump(start), before, "fold changed its input")
         shuffled = list(rows)
         random.Random(3).shuffle(shuffled)
-        b = m.fold(m.empty_state(), shuffled, c_)
+        b = m.fold({}, shuffled, c_)
         self.assertEqual(dump(a), dump(b))
 
     def test_fold_ignores_the_clock(self):
         c_ = cfg()
         rows = self.records()
         with mock.patch.dict(os.environ, {"BRAIN_NOW": "2026-01-01T00:00:00Z"}):
-            a = m.fold(m.empty_state(), rows, c_)
+            a = m.fold({}, rows, c_)
         with mock.patch.dict(os.environ, {"BRAIN_NOW": "2031-07-09T12:00:00Z"}):
-            b = m.fold(m.empty_state(), rows, c_)
+            b = m.fold({}, rows, c_)
         self.assertEqual(dump(a), dump(b))
 
     def test_fold_idempotent_per_record_id(self):
         c_ = cfg()
         rows = self.records()
-        once = m.fold(m.empty_state(), rows, c_)
+        once = m.fold({}, rows, c_)
         self.assertEqual(dump(m.fold(once, rows, c_)), dump(once))
-        self.assertEqual(dump(m.fold(m.empty_state(), rows + rows, c_)), dump(once))
+        self.assertEqual(dump(m.fold({}, rows + rows, c_)), dump(once))
         self.assertEqual(once["n"], len(rows) - 1)  # the ledger kind is not folded
 
     def test_state_stays_bounded(self):
@@ -141,7 +146,7 @@ class StateAndFold(unittest.TestCase):
         rec = Rec()
         rows = [rec.outcome("opus" if i % 2 else "sonnet", i % 5 != 0, est_tokens=90_000, minutes=10, est_minutes=12,
                             session=f"s{i}") for i in range(2600)]
-        st = m.fold(m.empty_state(), rows, c_)
+        st = m.fold({}, rows, c_)
         self.assertEqual(len(st["seen"]), c_["state"]["seen_cap"])
         self.assertLessEqual(len(st["log"]), c_["state"]["outcome_log_cap"])
         self.assertLessEqual(len(st["window"]), c_["explore"]["window"])
@@ -156,7 +161,7 @@ class StateAndFold(unittest.TestCase):
         rows = [{"kind": "outcome", "id": "a"}, {"kind": "outcome", "id": "b", "task_class": CLS, "model": "opus"},
                 {"kind": "used", "id": "c"}, {"kind": "review", "id": "d", "found_a": 2},
                 {"kind": "correction", "id": "e"}, {"kind": "promotion", "id": "f"}, "not a dict", None]
-        st = m.fold(m.empty_state(), rows, c_)
+        st = m.fold({}, rows, c_)
         self.assertEqual(st["n"], 6)
         self.assertEqual(st["bandit"]["raw_g"], {})
         self.assertTrue(m.report(st, c_))
@@ -165,7 +170,7 @@ class StateAndFold(unittest.TestCase):
         c_ = cfg()
         r = {"kind": "outcome", "at": "2026-01-01", "task_class": CLS, "model": "opus", "effort": "medium",
              "has_check": True, "passed": True}
-        once = m.fold(m.empty_state(), [r], c_)
+        once = m.fold({}, [r], c_)
         self.assertEqual(dump(m.fold(once, [dict(r)], c_)), dump(once))
 
 
@@ -270,7 +275,7 @@ class Bandit(unittest.TestCase):
     def test_model_id_change_shrinks_counts(self):
         c_ = two_arm_cfg()
         rec = Rec()
-        st = m.fold(m.empty_state(), [rec.outcome("claude-sonnet-5-5") for _ in range(30)], c_)
+        st = m.fold({}, [rec.outcome("claude-sonnet-5-5") for _ in range(30)], c_)
         self.assertGreater(st["bandit"]["g"]["sonnet/medium"][1], 15)
         self.assertEqual(st["bandit"]["ids"]["sonnet/medium"], "claude-sonnet-5-5")
         st = m.fold(st, [rec.outcome("claude-sonnet-5-6", passed=False)], c_)
@@ -286,7 +291,7 @@ class Bandit(unittest.TestCase):
     def test_hierarchy_new_class_borrows_from_family(self):
         c_ = two_arm_cfg()
         rec = Rec()
-        st = m.fold(m.empty_state(), [rec.outcome("sonnet", False) for _ in range(30)], c_)
+        st = m.fold({}, [rec.outcome("sonnet", False) for _ in range(30)], c_)
         a, b, _ = m.posterior(st, c_, "sonnet/medium", "software.brand-new", FAM)
         self.assertLess(a / (a + b), 0.3)
         a, b, _ = m.posterior(st, c_, "sonnet/medium", "data.other", "data")
@@ -295,7 +300,7 @@ class Bandit(unittest.TestCase):
     def test_propensities_sum_to_one(self):
         c_ = two_arm_cfg()
         st, _ = seeded_state(c_, p_cheap=0.9, p_base=0.9, n=12)
-        probs = m.arm_probabilities(st, c_, CLS, FAM, "builder", "standard", 1, True, random.Random(4), draws=300)
+        probs = arm_probabilities(st, c_, "builder", 1, random.Random(4), draws=300)
         self.assertAlmostEqual(sum(probs.values()), 1.0, places=9)
         s = m.suggest_arm(st, c_, CLS, FAM, "builder", "standard", 1, True, random.Random(9))
         self.assertAlmostEqual(s["propensity"], probs[f"{s['model']}/{s['effort']}"], delta=0.15)
@@ -332,7 +337,7 @@ class Calibration(unittest.TestCase):
     def test_prior_below_min_n(self):
         c_ = cfg()
         rec = Rec()
-        st = m.fold(m.empty_state(), [rec.outcome(tokens=200_000, est_tokens=100_000) for _ in range(4)], c_)
+        st = m.fold({}, [rec.outcome(tokens=200_000, est_tokens=100_000) for _ in range(4)], c_)
         got = m.calibrate(st, "other.class", "other", 1000, 10, cfg=c_)
         self.assertEqual((got["n"], got["level"], got["tokens_p50"], got["tokens_p80"]), (0, "prior", 1000.0, 1500.0))
 
@@ -343,7 +348,7 @@ class Calibration(unittest.TestCase):
         r, rec = random.Random(7), Rec()
         rows = [rec.outcome(tokens=int(100_000 * math.exp(r.gauss(math.log(1.5), 0.4))), est_tokens=100_000,
                             minutes=20 * math.exp(r.gauss(math.log(1.5), 0.4)), est_minutes=20) for _ in range(120)]
-        st = m.fold(m.empty_state(), rows, c_)
+        st = m.fold({}, rows, c_)
         cal = m.calibrate(st, CLS, FAM, 100_000, 20, cfg=c_)
         self.assertEqual(cal["level"], "class")
         new = [100_000 * math.exp(r.gauss(math.log(1.5), 0.4)) for _ in range(4000)]
@@ -356,7 +361,7 @@ class Calibration(unittest.TestCase):
     def test_new_class_uses_family_level(self):
         c_ = cfg()
         rec = Rec()
-        st = m.fold(m.empty_state(), [rec.outcome(tokens=200_000, est_tokens=100_000) for _ in range(10)], c_)
+        st = m.fold({}, [rec.outcome(tokens=200_000, est_tokens=100_000) for _ in range(10)], c_)
         got = m.calibrate(st, "software.unseen", FAM, 1000, None, cfg=c_)
         self.assertEqual(got["level"], "family")
         self.assertAlmostEqual(got["tokens_p50"], 2000.0, delta=1)
@@ -377,7 +382,7 @@ def drift_run(seed, n, shift_at=None, mult=1.4, fail_after=None, sigma=0.25, pfa
             pf = pfail if fail_after is None else fail_after
         ok = r.random() >= pf
         rows.append(rec.outcome(tokens=int(math.exp(x)), passed=ok, first_pass=ok))
-    st = m.fold(m.empty_state(), rows, c_)
+    st = m.fold({}, rows, c_)
     return (st["alarms"][0]["n"] - 1 if st["alarms"] else None), st
 
 
@@ -413,7 +418,7 @@ class Drift(unittest.TestCase):
         rows = [rec.outcome(tokens=int(math.exp(r.gauss(11.5, 0.2))), est_tokens=100_000) for _ in range(40)]
         rows.append({"kind": "promotion", "id": "p1", "at": rows[30]["at"], "item": "rule-new-habit"})
         rows += [rec.outcome(tokens=int(math.exp(r.gauss(12.5, 0.2))), est_tokens=100_000) for _ in range(12)]
-        st = m.fold(m.empty_state(), rows, c_)
+        st = m.fold({}, rows, c_)
         self.assertTrue(st["alarms"])
         lines = m.alarms(st, c_)
         self.assertLessEqual(len(lines), 3)
@@ -438,7 +443,7 @@ class Credit(unittest.TestCase):
         rec = Rec()
         rows = [{"kind": "used", "id": "u1", "session": "s9", "at": "2026-01-01", "item": "rule-x", "followed": True,
                  "helped": True}]
-        st = m.fold(m.empty_state(), rows, c_)
+        st = m.fold({}, rows, c_)
         self.assertNotIn("rule-x", st["credit"])
         st = m.fold(st, [rec.outcome(passed=True, session="s9", has_check=False)], c_)
         self.assertNotIn("rule-x", st["credit"], "an outcome without a verifying check gives no credit")
@@ -450,7 +455,7 @@ class Credit(unittest.TestCase):
         rec = Rec()
         rows = self.session(rec, "s1", ["rule-a", "rule-b"], True)
         rows.append({"kind": "used", "id": "u-ign", "session": "s1", "at": "2026-01-01", "item": "rule-c", "followed": False})
-        st = m.fold(m.empty_state(), rows, c_)
+        st = m.fold({}, rows, c_)
         adv = 1.0 - c_["credit"]["baseline_prior"]
         self.assertAlmostEqual(st["credit"]["rule-a"][0], adv / 2, places=5)
         self.assertEqual(st["credit"]["rule-c"], [0.0, 0.0, 0, 1])
@@ -463,7 +468,7 @@ class Credit(unittest.TestCase):
             good = r.random() < 0.5
             item = "rule-good" if good else "rule-bad"
             rows += self.session(rec, f"s{k}", [item], r.random() < (0.9 if good else 0.2))
-        st = m.fold(m.empty_state(), rows, c_)
+        st = m.fold({}, rows, c_)
         good = m.item_score(st, {"id": "rule-good", "trust": "observed"}, c_)
         bad = m.item_score(st, {"id": "rule-bad", "trust": "observed"}, c_)
         self.assertGreater(good, bad)
@@ -478,13 +483,12 @@ class Credit(unittest.TestCase):
         for k in range(20):
             rows += self.session(rec, f"s{k}", ["own-rule"], False)
             rows.append({"kind": "correction", "id": f"k{k}", "at": "2026-01-02", "item": "own-rule"})
-        st = m.fold(m.empty_state(), rows, c_)
+        st = m.fold({}, rows, c_)
         self.assertGreater(st["credit"]["own-rule"][1], 10)
         owner = {"id": "own-rule", "trust": "owner-stated", "type": "standing", "last_used": "2020-01-01"}
         self.assertEqual(m.item_score(st, owner, c_), c_["credit"]["high"])
         observed = dict(owner, trust="observed", type="rule")
         self.assertLessEqual(m.item_score(st, observed, c_), 0.75, "the same evidence sinks an observed item")
-        self.assertEqual(m.retention(owner, "2030-01-01", c_), 1.0, "owner-stated items never decay")
 
 
 # ---------------------------------------------------------------- small learners
@@ -508,21 +512,10 @@ class SmallLearners(unittest.TestCase):
                                              {"gate": "e2e", "commit": f"c{k}", "exit": 0}]) for k in range(4)]
         real = [rec.outcome(gate_runs=[{"gate": "unit", "commit": f"c{k}", "exit": 1},
                                        {"gate": "unit", "commit": f"d{k}", "exit": 0}]) for k in range(4)]
-        st = m.fold(m.empty_state(), flaky_runs + real, c_)
+        st = m.fold({}, flaky_runs + real, c_)
         self.assertGreaterEqual(m.flaky(st, "e2e", c_), c_["flaky"]["rerun"])
         self.assertLess(m.flaky(st, "unit", c_), c_["flaky"]["rerun"])
         self.assertLess(m.flaky(st, "never-seen", c_), c_["flaky"]["rerun"])
-
-    def test_retention_curve(self):
-        c_ = cfg()
-        item = {"id": "rule-a", "type": "rule", "trust": "observed", "last_used": "2026-01-01", "uses": 0}
-        r0 = m.retention(item, "2026-01-01", c_)
-        r45 = m.retention(item, "2026-02-15", c_)
-        self.assertEqual(r0, 1.0)
-        self.assertAlmostEqual(r45, math.exp(-1), places=4)
-        self.assertGreater(m.retention(dict(item, uses=3), "2026-02-15", c_), r45, "followed uses slow forgetting")
-        self.assertGreater(m.retention(dict(item, importance=3), "2026-02-15", c_), r45)
-        self.assertEqual(m.retention(dict(item, last_used="garbage", created=None), "2026-02-15", c_), 1.0)
 
     def test_outcomes_without_tokens_fold(self):
         """S6: a close without a transcript records usage as unknown."""
@@ -531,43 +524,10 @@ class SmallLearners(unittest.TestCase):
         rows = [rec.outcome(tokens=None, cost=None, minutes=None, usage="unknown"),
                 {k: v for k, v in rec.outcome().items() if k not in ("tokens", "cost", "minutes")},
                 rec.outcome(model="", effort="", model_id="", tokens=None, cost=None, usage="unknown")]
-        st = m.fold(m.empty_state(), rows, c_)
+        st = m.fold({}, rows, c_)
         self.assertEqual(st["n"], 3)
         self.assertEqual(st["bandit"]["raw_g"]["opus/medium"][1], 2.0)
         self.assertTrue(m.report(st, c_))
-
-    def test_cli_flaky(self):
-        """S9: `brain ml flaky <gate>` exposes the flakiness estimate."""
-        c_ = cfg()
-        rec = Rec()
-        st = m.fold(m.empty_state(), [rec.outcome(gate_runs=[{"gate": "e2e", "commit": f"c{k}", "exit": 1},
-                                                             {"gate": "e2e", "commit": f"c{k}", "exit": 0}])
-                                      for k in range(4)], c_)
-        parser = argparse.ArgumentParser()
-        m.register(parser.add_subparsers())
-        out = {}
-        for argv in (["ml", "flaky", "e2e"], ["ml", "flaky", "unit"], ["ml", "flaky", "e2e", "--json"]):
-            buf = io.StringIO()
-            with mock.patch.object(m, "load", return_value=st), redirect_stdout(buf):
-                args = parser.parse_args(argv)
-                self.assertEqual(args.func(args), 0)
-            out[" ".join(argv[2:])] = buf.getvalue().strip()
-        self.assertIn("re-run once", out["e2e"])
-        self.assertIn("no recorded runs", out["unit"])
-        self.assertEqual(len(out["e2e"].splitlines()), 1)
-        self.assertEqual(json.loads(out["e2e --json"])["flaky"], m.flaky(st, "e2e", c_))
-
-    def test_a_gate_with_a_name_of_its_own_is_found_under_its_hash(self):
-        from engine import learn
-        with tempfile.TemporaryDirectory() as d:
-            c.write_json(Path(d) / ".brain/project.json", {"project": {"id": "p"}})
-            key = learn.hidden("letter-check", learn.project_salt(Path(d)))
-            st = m.fold(m.empty_state(), [Rec().outcome(gate_runs=[{"gate": key, "commit": "c1", "exit": 1}, {"gate": key, "commit": "c1", "exit": 0}])], cfg())
-            buf = io.StringIO()
-            with mock.patch.object(m, "load", return_value=st), mock.patch.object(c, "resolve_project", return_value=Path(d)), redirect_stdout(buf):
-                m._cmd_flaky(argparse.Namespace(gate="letter-check", json=False))
-        self.assertIn("letter-check", buf.getvalue())
-        self.assertNotIn("no recorded runs", buf.getvalue())
 
 
 # ---------------------------------------------------------------- report and cli
@@ -588,24 +548,7 @@ class ReportAndCli(unittest.TestCase):
         self.assertGreaterEqual(len(lines), 6)
         for line in lines:
             self.assertRegex(line, r"\d", line)
-        self.assertEqual(m.report(m.empty_state(), c_), ["Nothing learned yet: every choice uses the safe defaults (n=0 records)."])
-
-    def test_cli_report_and_alarms(self):
-        st, _ = self.full_state()
-        with tempfile.TemporaryDirectory() as d:
-            for rel in ("memory/ml_config.json", "memory/models.json"):
-                (Path(d) / rel).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy(ROOT / rel, Path(d) / rel)
-            c.write_json(Path(d) / "stats" / "ml.json", st)
-            parser = argparse.ArgumentParser()
-            m.register(parser.add_subparsers())
-            for argv, most in ((["ml", "report"], 12), (["ml", "alarms"], 3), (["ml", "report", "--json"], 1)):
-                buf = io.StringIO()
-                with mock.patch.object(c, "BRAIN_ROOT", Path(d)), redirect_stdout(buf):
-                    args = parser.parse_args(argv)
-                    self.assertEqual(args.func(args), 0)
-                out = buf.getvalue().strip().splitlines()
-                self.assertTrue(1 <= len(out) <= most, (argv, out))
+        self.assertEqual(m.report({}, c_), ["Nothing learned yet: every choice uses the safe defaults (n=0 records)."])
 
 
 if __name__ == "__main__":
@@ -620,7 +563,7 @@ class ColdStart(unittest.TestCase):
     def setUp(self):
         self.c_ = cfg()  # the real arms
         rec = Rec("base")
-        self.st = m.fold(m.empty_state(), [rec.outcome("opus", True) for _ in range(40)], self.c_)
+        self.st = m.fold({}, [rec.outcome("opus", True) for _ in range(40)], self.c_)
 
     def picks(self, n=400, **kw):
         args = dict(task_class=CLS, family=FAM, role="builder", risk="standard", tier=2, has_check=True)
@@ -641,7 +584,7 @@ class ColdStart(unittest.TestCase):
         self.assertTrue(0 < ex["propensity"] <= self.c_["explore"]["cold_rate"] + 0.05)
 
     def test_propensity_matches_the_choice_frequency(self):
-        probs = m.arm_probabilities(self.st, self.c_, CLS, FAM, "builder", "standard", 2, True, random.Random(3), draws=600)
+        probs = arm_probabilities(self.st, self.c_, "builder", 2, random.Random(3), draws=600)
         got = self.picks(n=1)[0]
         self.assertAlmostEqual(got["propensity"], probs[f"{got['model']}/{got['effort']}"], delta=0.1)
 
@@ -656,13 +599,18 @@ class ColdStart(unittest.TestCase):
     def test_high_risk_runs_on_opus_even_for_a_cheaper_role(self):
         self.assertEqual(m.risk_baseline(self.c_, "mechanical", "high"), ("opus", "medium"))
         self.assertEqual(m.risk_baseline(self.c_, "mechanical", "standard"), ("sonnet", "medium"))
-        self.assertEqual(m.risk_baseline(self.c_, "scout", "standard", "code.review"), ("haiku", "medium"))
+
+    def test_a_review_is_lifted_from_low_for_a_role_that_runs_at_low(self):
+        # No role of the table runs at low today; the rule must hold for one that does.
+        cfg = {**self.c_, "models": {**self.c_["models"], "roles": {"cheap": {"model": "haiku", "effort": "low"}}}}
+        self.assertEqual(m.risk_baseline(cfg, "cheap", "standard", "code.review"), ("haiku", "medium"))
+        self.assertEqual(m.risk_baseline(cfg, "cheap", "standard", "general"), ("haiku", "low"))
 
     def test_the_rate_cap_counts_outcomes_without_a_cost(self):
         rec = Rec("x")
         rows = [rec.outcome("opus", True, tokens=None, tier=2) for _ in range(10)]
         rows += [rec.outcome("sonnet", True, tokens=None, tier=2, explored=True) for _ in range(6)]
-        st = m.fold(m.empty_state(), rows, self.c_)
+        st = m.fold({}, rows, self.c_)
         self.assertEqual(len(st["window"]), 16)
         self.assertFalse(m._budget_ok(st, self.c_))  # 6 of 16 explored: over 25 %
         s = m.suggest_arm(st, self.c_, CLS, FAM, "builder", "standard", 2, True, random.Random(0))
@@ -673,7 +621,7 @@ class ColdStart(unittest.TestCase):
         rec = Rec("y")
         rows = [rec.outcome("opus", True) for _ in range(20)]
         rows += [rec.outcome("sonnet", True, explored=True, propensity=0.2) for _ in range(5)]
-        st = m.fold(m.empty_state(), rows, self.c_)
+        st = m.fold({}, rows, self.c_)
         self.assertIn(0.2, {r[5] for r in st["log"]})
         off = m.offline_check(st, self.c_)
         self.assertEqual(off["n"], 25)
@@ -687,7 +635,7 @@ class ClassReport(unittest.TestCase):
     def test_default_class_line(self):
         c_ = cfg()
         rec = Rec("r")
-        st = m.fold(m.empty_state(), [rec.outcome("opus", True) for _ in range(9)] + [rec.outcome("opus", False)], c_)
+        st = m.fold({}, [rec.outcome("opus", True) for _ in range(9)] + [rec.outcome("opus", False)], c_)
         lines = m.report(st, c_)
         line = next(l for l in lines if l.startswith(CLS + ":"))
         for part in ("10 outcomes", "tried opus/medium 10", "choice opus/medium", "expected saving 0%", "trying one step cheaper"):
@@ -695,7 +643,7 @@ class ClassReport(unittest.TestCase):
         self.assertLessEqual(len(lines), c_["report"]["max_lines"])
         self.assertIn("10 checked outcomes in 1 kinds of task", m.digest_line(st, c_))
         self.assertIn("no cheaper setting proven", m.digest_line(st, c_))
-        self.assertIn("no checked outcomes yet", m.digest_line(m.empty_state(), c_))
+        self.assertIn("no checked outcomes yet", m.digest_line({}, c_))
 
     def test_a_proven_cheaper_arm_shows_its_saving(self):
         c_ = two_arm_cfg()
@@ -713,6 +661,6 @@ class ClassReport(unittest.TestCase):
         rows = [rec.outcome("opus", True) for _ in range(3)]
         rows.append({"kind": "correction", "id": "c1", "session": "s1", "at": "2026-01-02T00", "correction": "work",
                      "task_class": CLS, "model": "opus", "effort": "medium", "evidence": ["owner:turn@x#0123456789ab"]})
-        st = m.fold(m.empty_state(), rows, c_)
+        st = m.fold({}, rows, c_)
         self.assertIn("owner corrected 1", next(l for l in m.report(st, c_) if l.startswith(CLS + ":")))
         self.assertIn("the owner corrected 1", m.digest_line(st, c_))

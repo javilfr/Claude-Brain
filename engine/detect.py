@@ -83,8 +83,6 @@ def detect(brain_root: Path | None = None, named: str | None = None, explicit: s
         out["project"] = str(proj)
         if isinstance(ver, int) and ver > c.CONTRACT_VERSION:
             out["mode"] = "stale-brain"
-        elif isinstance(ver, int) and ver < c.CONTRACT_VERSION:
-            out["mode"] = "migrate"
         else:
             out["mode"] = "work"
         return out
@@ -101,7 +99,6 @@ MODE_HELP = {
     "brain-only": "no project attached: answer, maintain or learn; to build, attach a project repository",
     "bootstrap": "empty project: to build, first `brain init <path> --title T` (all project files go there, not in the brain)",
     "adopt": "existing codebase without a contract: `brain adopt <path>` (adds .brain/ only; the owner's files stay as they are)",
-    "migrate": "project is on an older contract: run `brain migrate`",
     "stale-brain": "project uses a newer contract than this brain: write nothing to .brain/; tell the owner the brain needs updating",
     "choose": "several projects attached: use the one the owner named",
     "work": "",
@@ -204,7 +201,7 @@ def boot_lines(request: str | None = None, brain_root: Path | None = None, named
     lines: list[tuple[int, str]] = [(0, c.clip(r, 1100 if r in elsewhere else 420)) for r in restored]
     if managed and c.manifest_problem(proj):
         lines.append((0, f"project: {proj.name} · PROBLEM: {c.manifest_problem(proj)}"))
-    elif managed and mode in ("work", "choose", "migrate"):
+    elif managed and mode in ("work", "choose"):
         lines += project_lines(proj, mode, bool(restored), bool(elsewhere))
         if d.get("others"):
             lines.append((1, "also attached: " + ", ".join(d["others"]) + " (using the most recently active)"))
@@ -338,7 +335,7 @@ def asked_where(request: str) -> str:
 def unsaid(words: list[str]) -> str:
     """One line after a command of the brain, in the chat he writes in, while he waits for that answer: from a minute after he asked, once a minute, three times at most."""
     from . import hookstate, said
-    if not words or words[:1] in (["boot"], ["detect"], ["hook"]):
+    if not words or words[:1] in (["boot"], ["hook"]):
         return ""
     at, ask = next(((when, ask) for when, text in reversed(said.waiting(words[0])) if (ask := asked_where(text))), ("", ""))
     if not ask:
@@ -467,18 +464,6 @@ def session_start_lines(root: Path, project: Path | None) -> list[str]:
     return out
 
 
-def cmd_detect(args) -> int:
-    d = detect(named=args.name, explicit=getattr(args, "project", None))
-    if args.json:
-        import json
-        print(json.dumps(d, indent=2))
-    else:
-        print(f"mode: {d['mode']}" + (f" · project: {Path(d['project']).name}" if d.get("project") else ""))
-        for s in d["siblings"]:
-            print(f"  {Path(s['path']).name}: {s['kind']}")
-    return 0
-
-
 def save_rule(root: Path | None = None) -> str:
     """The one rule that keeps a cut chat's work: each call that writes files
     saves them. Hooks do not cover it: the Stop hook runs at the end of a
@@ -575,14 +560,9 @@ def cmd_boot(args) -> int:
 
 
 def register(sub) -> None:
-    p = sub.add_parser("detect", help="which project is beside the brain and in what state")
-    p.add_argument("--name", help="project named by the owner, when several are attached")
-    p.add_argument("--project", help="project path (default: BRAIN_PROJECT, the current repository, then the folders beside the brain)")
-    p.add_argument("--json", action="store_true")
-    p.set_defaults(func=cmd_detect)
     p = sub.add_parser("boot", help="short orientation for the start of a session")
     p.add_argument("request", nargs="?", help="the owner's request, to size it and recall relevant memory")
-    p.add_argument("--name")
+    p.add_argument("--name", help="project named by the owner, when several are attached")
     p.add_argument("--project", help="project path (default: BRAIN_PROJECT, the current repository, then the folders beside the brain)")
     p.add_argument("--restore", action="store_true", help="first bring the main chat's work into the checked-out branch (never forced)")
     p.add_argument("--take", help="with --restore: the branch or snapshot to bring in, instead of the one boot finds")

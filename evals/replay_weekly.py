@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Weekly replay: a fixed sample of the eval suite (one task per kind of work,
-about 20 trials) on the current brain and the best challenger from
-``brain ml variants``, then import and consolidate so the scoreboard decides.
+about 20 trials) on the current brain and the challenger
+with the best record on matched trials, then import and consolidate so the scoreboard decides.
 
 ``--dry-run`` prints the sample, the challenger and the cost estimate without
 calling Claude. The estimate is each task's mean recorded cost in
@@ -102,7 +102,7 @@ def main(argv: list[str] | None = None) -> int:
     p = plan(root, args.budget)
     for t in p["tasks"]:
         print(f"{t['id']:<32} {t['task_class'] or '-':<20} {t['family'] or '-':<11} ~${t['est']:.2f}/trial")
-    print(f"arms: {' vs '.join(p['arms'])} (challenger from brain ml variants)")
+    print(f"arms: {' vs '.join(p['arms'])} (challenger: best record on matched trials)")
     print(f"trials: {p['trials']} ({len(p['tasks'])} kinds of work x {len(p['arms'])} arms)")
     ok = p["estimate_usd"] < p["budget_usd"]
     print(f"cost estimate: ${p['estimate_usd']:.2f} (budget ${p['budget_usd']:.2f}: {'within' if ok else 'OVER'})")

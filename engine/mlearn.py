@@ -1,4 +1,4 @@
-"""All statistical learning of the brain: `brain ml report`, `brain ml alarms`.
+"""All statistical learning of the brain, for the modules that use it.
 
 Why one module: every learner here runs as plain Python on tens of data
 points, at zero model tokens, and shares the same needs: shrink toward a prior,
@@ -27,7 +27,6 @@ item promoted just before a shift. Other kinds are ignored.
 """
 from __future__ import annotations
 
-import datetime as dt
 import functools
 import hashlib
 import json
@@ -55,10 +54,6 @@ SKELETON = {
 
 
 # ---------------------------------------------------------------- loading
-def empty_state() -> dict:
-    return json.loads(json.dumps(SKELETON))
-
-
 def load(brain_root: Path | str | None = None) -> dict:
     """The learning state from stats/ml.json; a missing or broken file is the
     empty state, so every caller falls back to the safe defaults."""
@@ -398,18 +393,6 @@ def suggest_arm(state: dict, cfg: dict, task_class: str, family: str, role: str,
     return answer(_split(first), explored, prop, basis)
 
 
-def arm_probabilities(state: dict, cfg: dict, task_class: str, family: str, role: str, risk, tier, has_check,
-                      rng: random.Random, draws: int = 1000) -> dict[str, float]:
-    """Choice probability of every arm, estimated by repeated suggestions;
-    the values sum to 1 (used to check logged propensities)."""
-    counts: dict[str, int] = {}
-    for _ in range(draws):
-        s = suggest_arm(state, cfg, task_class, family, role, risk, tier, has_check, rng)
-        k = f"{s['model']}/{s['effort']}"
-        counts[k] = counts.get(k, 0) + 1
-    return {k: v / draws for k, v in sorted(counts.items())}
-
-
 # ---------------------------------------------------------------- offline check
 def ips(rows: list[dict], target: Callable[[dict], float], cfg: dict) -> dict:
     """Self-normalised inverse propensity estimate of a target policy's mean
@@ -685,33 +668,6 @@ def _gate_event(st: dict, gate: str, commit, passed: bool) -> None:
         else:
             g["fs"][1] += 1
     g["last"] = [commit, bool(passed)]
-
-
-def retention(item: dict, now, cfg: dict | None = None) -> float:
-    """R = exp(-t/S): t days since the last followed use, S from the item type
-    grown by each followed use (round2/08 11). Owner-stated and standing items
-    never decay; importance 3 doubles S so rare-but-critical items survive."""
-    cfg = _cfg(cfg)
-    rc = cfg["retention"]
-    if item.get("trust") == "owner-stated" or item.get("type") == "standing":
-        return 1.0
-    last = item.get("last_followed") or item.get("last_used") or item.get("created")
-    try:
-        ref = dt.datetime.fromisoformat(str(last).replace("Z", "+00:00"))
-        when = now if isinstance(now, dt.datetime) else dt.datetime.fromisoformat(str(now).replace("Z", "+00:00"))
-    except (TypeError, ValueError):
-        return 1.0
-    ref = ref if ref.tzinfo else ref.replace(tzinfo=dt.timezone.utc)
-    when = when if when.tzinfo else when.replace(tzinfo=dt.timezone.utc)
-    t = max(0.0, (when - ref).total_seconds() / 86400.0)
-    stab = item.get("stability")
-    if not isinstance(stab, (int, float)) or stab <= 0:
-        uses = item.get("followed", item.get("uses", 0))
-        uses = uses if isinstance(uses, int) and uses > 0 else 0
-        stab = min(rc["cap_days"], rc["s0_days"].get(item.get("type"), rc["s0_default"]) * (1.0 + rc["growth"]) ** uses)
-    if item.get("importance") == 3:
-        stab *= rc["important_factor"]
-    return round(math.exp(-t / stab), 6)
 
 
 def review_stop(found_a: int, found_b: int, both: int, rounds: int = 2, cfg: dict | None = None) -> dict:
@@ -1177,82 +1133,3 @@ def paired_lines(rows: list[dict], current: str = "full", min_differ: int = 4, s
         out.append(f"{b} vs {current}: {v['pairs']} matched trials, {b} won {v['b_wins']}, lost {v['a_wins']}, "
                    f"tied {v['ties']}{cost}: {say}")
     return out
-
-
-def _cmd_variants(args) -> int:
-    rows = trial_rows()
-    lines = paired_lines(rows, args.current)
-    if args.json:
-        print(json.dumps({"lines": lines}, ensure_ascii=False))
-    else:
-        print("\n".join(lines) if lines else f"no trials matched with {args.current}")
-    return 0
-
-
-# ---------------------------------------------------------------- cli
-def _cmd(kind: str):
-    def run(args) -> int:
-        try:
-            cfg = config()
-        except ValueError as e:
-            print(str(e))
-            return 2
-        st = load()
-        lines = report(st, cfg) if kind == "report" else alarms(st, cfg)
-        if getattr(args, "json", False):
-            print(json.dumps({"lines": lines}, ensure_ascii=False))
-        else:
-            print("\n".join(lines) if lines else "no alarms")
-        return 0
-    return run
-
-
-def flaky_line(state: dict, cfg: dict, gate_key: str) -> str:
-    """One line for ``brain ml flaky``: how likely a red run of this gate is
-    flaky, and on how many recorded red runs that rests."""
-    g = _ensure(state or {})["gates"].get(gate_key)
-    if not g:
-        return f"gate {gate_key}: no recorded runs; treat a red run as real"
-    p = flaky(state, gate_key, cfg)
-    n = sum(g.get("fs", [0, 0]))
-    advice = "re-run once on the same commit before calling it red" if p >= cfg["flaky"]["rerun"] else "treat a red run as real"
-    return f"gate {gate_key}: {p:.0%} chance a red run is flaky (n={n} red runs followed up); {advice}"
-
-
-def _cmd_flaky(args) -> int:
-    try:
-        cfg = config()
-    except ValueError as e:
-        print(str(e))
-        return 2
-    st, key = load(), args.gate
-    project = c.resolve_project(None)
-    if key not in st["gates"] and project is not None and c.is_managed(project):
-        from . import learn  # the public statistics hold a project's gate names as hashes
-        key = learn.hidden(key, learn.project_salt(project))
-    line = flaky_line(st, cfg, key).replace(key, args.gate)
-    if args.json:
-        print(json.dumps({"gate": args.gate, "flaky": flaky(st, key, cfg), "line": line}, ensure_ascii=False))
-    else:
-        print(line)
-    return 0
-
-
-def register(sub) -> None:
-    p = sub.add_parser("ml", help="what the statistical learners have learned, and drift alarms")
-    s = p.add_subparsers(dest="ml_cmd")
-    r = s.add_parser("report", help="owner-worded summary with the number of cases behind each claim")
-    r.add_argument("--json", action="store_true")
-    r.set_defaults(func=_cmd("report"))
-    a = s.add_parser("alarms", help="open drift alarms and flaky gates (at most 3 lines)")
-    a.add_argument("--json", action="store_true")
-    a.set_defaults(func=_cmd("alarms"))
-    f = s.add_parser("flaky", help="how likely a red run of one gate is flaky (gate and release do not consult it yet)")
-    f.add_argument("gate", help="gate key as recorded in outcomes (the gate id, e.g. checks; run it in the project)")
-    f.add_argument("--json", action="store_true")
-    f.set_defaults(func=_cmd_flaky)
-    v = s.add_parser("variants", help="each brain variant against the current one on matched trials only")
-    v.add_argument("--current", default="full", help="the arm to compare against (default full)")
-    v.add_argument("--json", action="store_true")
-    v.set_defaults(func=_cmd_variants)
-    p.set_defaults(func=_cmd("report"))

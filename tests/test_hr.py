@@ -292,12 +292,12 @@ class Contracts(Base):
                        family="knowledge", template_id="none", check="")
         self.assertEqual(bare["base_agent"], "researcher")
 
-    def test_a_scout_hire_works_without_a_template_on_the_cheapest_tier(self):
+    def test_a_named_agent_is_kept_without_a_template(self):
+        # Left to itself, a task with a check goes to builder.
         con = hr.hire("List every place where the inbox is written, with path and line", brain_root=self.b,
-                      project=self.project(), check="true", base_agent="scout")
+                      project=self.project(), check="true", base_agent="researcher", template_id="none")
         self.assertIsNone(con["template"])
-        self.assertEqual(con["base_agent"], "scout")
-        self.assertEqual(con["model"], "haiku")
+        self.assertEqual(con["base_agent"], "researcher")
 
     def test_template_none_forces_a_plain_brief_and_supersedes_the_earlier_hire(self):
         p = self.project()
@@ -342,13 +342,13 @@ class Contracts(Base):
         cfg = mlearn.config(self.b)
         recs = [{"kind": "hire", "id": f"r{i}", "at": f"2026-11-10T10:0{i}:00Z", "session": "s", "template": "phone-ui-builder", "group": "build",
                  "size": "M", "passed": i != 0, "sealed": True, "wage_tokens": 60000, "band_tokens": 60000, "actual_tokens": 50000 + i * 1000} for i in range(6)]
-        state = mlearn.fold(mlearn.empty_state(), recs, cfg)
+        state = mlearn.fold({}, recs, cfg)
         again = mlearn.fold(state, recs, cfg)
         self.assertEqual(json.dumps(state, sort_keys=True), json.dumps(again, sort_keys=True))  # idempotent per record id
         h = hr.hr_state(state)
         self.assertEqual(h["t"]["phone-ui-builder"][2], 6)
         self.assertEqual(h["settled"], 6)
-        shuffled = mlearn.fold(mlearn.empty_state(), list(reversed(recs)), cfg)
+        shuffled = mlearn.fold({}, list(reversed(recs)), cfg)
         self.assertEqual(json.dumps(state, sort_keys=True), json.dumps(shuffled, sort_keys=True))  # order-free
 
     def test_when_nothing_passes_the_floor_the_closest_are_offered_not_chosen(self):
@@ -390,7 +390,7 @@ class LeadVersusHelpers(Base):
                  "family": "software", "tier": 2, "risk": "standard", "model": "opus", "effort": "medium", "has_check": True,
                  "passed": True, "first_pass": True, "rework": 0, "tokens": 1000, "tokens_all": 200000, "cost": 0.02,
                  "minutes": 5, "est_tokens": 100000, "est_minutes": 5} for i in range(6)]
-        state = mlearn.fold(mlearn.empty_state(), recs, cfg)
+        state = mlearn.fold({}, recs, cfg)
         cal = mlearn.calibrate(state, "software.feature", "software", 100000, 5, cfg)
         self.assertGreater(cal["tokens_p50"], 150000)  # actual was twice the estimate, not a hundredth of it
 

@@ -238,7 +238,7 @@ def remind():
         if me and re.search(rf"(?m)^branch:\s*{re.escape(me)}\s*$", f.read_text(encoding="utf-8", errors="replace")[:1000]):
             brief = str(f.relative_to(ROOT))
     print("Your context was just compacted. Before the next edit read again: "
-          + (f"your brief `{brief}` and your report, if you have written one; nothing else." if brief else "`.brain/STATE.md` and the end of `.brain/REQUESTS.md`.")
+          + (f"`.brain/chats/README.md`, your brief `{brief}` and your report, if you have written one; `.brain/look/README.md` too while anything is still to be drawn. Beyond that only what the next edit needs." if brief else "`.brain/STATE.md` and the end of `.brain/REQUESTS.md`.")
           + f" Last commits on {me or 'no branch'}:\n" + (git("log", "--oneline", "-5") or ""))
 
 

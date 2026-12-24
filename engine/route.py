@@ -1,31 +1,22 @@
-"""Sizing and model routing: `brain route`.
+"""Sizing a request, and choosing options within a budget.
 
-Three pieces, each the cheapest method that is exact enough
+Two pieces, each the cheapest method that is exact enough
 (docs/research/04-algorithms.md sections 1.2, 2.1, 2.2):
 
 - ``classify``: deterministic rules that size a request (0 answer, 1 small
   task, 2 project, 3 programme) and name its family and task class. Over-process
   is the main waste, so the rules lean low: a question or a small edit is
   never sized 2 or 3, and a doubt between two sizes resolves to the smaller.
-- ``suggest``: the model and effort for a role, delegated to
-  ``engine/mlearn.suggest_arm`` over ``stats/ml.json``: the role default from
-  memory/models.json until enough checked outcomes exist, then hierarchical
-  discounted Thompson sampling restricted to safe arms (I-10).
 - ``assign``: one option per task maximising quality within a budget, solved
-  exactly by dynamic programming (a multiple-choice knapsack). ``cheap_first``
-  is the cascade rule: try the cheaper option first only when it pays.
+  exactly by dynamic programming (a multiple-choice knapsack).
+
+``boot`` prints the size, and the scheduler assigns with it. No command of its
+own: model and effort are fixed in memory/models.json.
 """
 from __future__ import annotations
 
-import json
-import random
 import re
 import unicodedata
-
-from . import common as c
-from . import mlearn
-
-TIER_NAMES = {0: "0 answer", 1: "1 small task", 2: "2 project", 3: "3 programme"}
 
 
 # ---------------------------------------------------------------- text
@@ -580,29 +571,6 @@ def classify(request: str, manifest: dict | None = None) -> dict:
     return _content(raw, tokens, manifest)
 
 
-# ---------------------------------------------------------------- suggest
-def suggest(task_class: str, role: str = "auxiliary", family: str = "software", risk: str | None = "standard",
-            tier: int | None = 1, has_check: bool = False, state: dict | None = None, cfg: dict | None = None,
-            seed: int | None = None) -> dict:
-    """{model, effort, explored, propensity, basis} for a role on a task.
-
-    All learning lives in engine/mlearn.py; this wrapper only supplies the
-    stored state and config and a seeded generator, so a seed reproduces the
-    choice (I-13). Without a verifying check the answer is the role default."""
-    cfg = cfg if cfg is not None else mlearn.config()
-    state = state if state is not None else mlearn.load()
-    return mlearn.suggest_arm(state, cfg, task_class, family, role, risk, tier, has_check, random.Random(seed))
-
-
-def cheap_first(p_cheap: float, c_cheap: float, c_verify: float, c_strong: float) -> bool:
-    """Cascade rule: trying the cheap option, checking it, and escalating on
-    failure costs c_cheap + c_verify + (1 - p) c_strong in expectation; that
-    beats going straight to the strong option when p > (c_cheap + c_verify) / c_strong."""
-    if c_strong <= 0:
-        return False
-    return p_cheap > (c_cheap + c_verify) / c_strong
-
-
 # ---------------------------------------------------------------- assign
 def assign(tasks: list[dict] | None, budget: int | None) -> dict:
     """Exact multiple-choice knapsack: one option per task, maximum total
@@ -666,54 +634,3 @@ def assign(tasks: list[dict] | None, budget: int | None) -> dict:
         si = prev
     choice = {tid: dict(t["options"][picks[k]]) for k, (tid, t) in enumerate(zip(ids, tasks))}
     return {"choice": choice, "cost": front[-1][0], "quality": round(front[-1][1], 6), "feasible": True}
-
-
-# ---------------------------------------------------------------- cli
-def cmd_route(args) -> int:
-    proj = c.resolve_project(args.project)
-    manifest = c.load_manifest(proj) if proj and c.is_managed(proj) else {}
-    res = classify(args.request, manifest)
-    if args.cls:
-        res["task_class"] = args.cls
-    if args.item:
-        # One bounded item of a larger plan, run by its own builder session:
-        # never more than size 2.
-        res["tier"] = min(max(res["tier"], 1), 2)
-        if res["task_class"] == "answer" and not args.cls:
-            res["task_class"] = DEFAULT_CLASS.get(res["family"], "software.feature")
-    role = args.role or ("auxiliary" if args.item else "main")
-    try:
-        c.role(role)
-    except ValueError as e:
-        print(str(e))
-        return 2
-    sug = suggest(res["task_class"], role, res["family"], args.risk, res["tier"], args.check, seed=args.seed)
-    # The full id: a family name alone leaves the version to whoever starts the chat.
-    model = ((c.read_json(c.BRAIN_ROOT / "memory" / "models.json", {}) or {}).get("default") or {}).get(sug["model"], sug["model"])
-    res.update(role=role, **sug, model_id=model)
-    if args.json:
-        print(json.dumps(res, ensure_ascii=False))
-        return 0
-    kind = f"exploration, p={sug['propensity']}" if sug["explored"] else "not an exploration"
-    print(f"size {TIER_NAMES[res['tier']]} | {res['family']} | {res['task_class']} | {role}: {model} {sug['effort']}")
-    print(f"why: {res['reason']}; model basis: {sug['basis']}; {kind}")
-    if args.item:
-        print(f"when it is accepted: brain learn outcome --class {res['task_class']} --model {model} "
-              f"--effort {sug['effort']}" + (f" --explored --propensity {sug['propensity']}" if sug["explored"] else "")
-              + " --session <id> --item <name> --check --returned N")
-    return 0
-
-
-def register(sub) -> None:
-    p = sub.add_parser("route", help="size a request and name the model and effort for it")
-    p.add_argument("request")
-    p.add_argument("--seed", type=int, help="seed for the Thompson draw (reproducible)")
-    p.add_argument("--risk", choices=("trivial", "standard", "high", "one-way-door"), default="standard",
-                   help="high (release, security, migration, data deletion) never tries a cheaper model")
-    p.add_argument("--check", action="store_true", help="the task has a verifying check (needed to try a cheaper model)")
-    p.add_argument("--item", action="store_true", help="one bounded item for an auxiliary chat: size at most 2, role auxiliary")
-    p.add_argument("--role", help="role whose default is the baseline (main, auxiliary, builder, reviewer, ...)")
-    p.add_argument("--class", dest="cls", help="task class, when the request's words do not say it (e.g. software.bugfix)")
-    p.add_argument("--json", action="store_true")
-    c.add_project_arg(p)
-    p.set_defaults(func=cmd_route)

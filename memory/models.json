@@ -28,8 +28,7 @@
     "guest": {"model": "opus", "effort": "medium", "fixed": true},
     "maker": {"model": "opus", "effort": "medium", "fixed": true},
     "reader": {"model": "opus", "effort": "medium", "fixed": true},
-    "redteam": {"model": "opus", "effort": "xhigh"},
-    "scout": {"model": "haiku", "effort": "low"}
+    "redteam": {"model": "opus", "effort": "xhigh"}
   },
   "escalation": ["medium", "high", "xhigh", "max"]
 }

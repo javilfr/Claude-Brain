@@ -1,4 +1,4 @@
-"""Every frozen fixture must still open, validate and migrate with this brain.
+"""Every frozen fixture must still open and validate with this brain.
 
 This is what "a project keeps working with the brain" means in practice.
 """
@@ -33,17 +33,13 @@ class FixtureTests(unittest.TestCase):
         (dst / ".git").mkdir()  # fixtures are stored without git data
         return dst
 
-    def test_every_managed_fixture_validates_and_migrates_twice(self):
+    def test_every_managed_fixture_validates(self):
         managed = sorted(p for p in FIX.iterdir() if (p / ".brain" / "project.json").is_file())
         self.assertTrue(managed, "at least one managed fixture must exist")
         for src in managed:
             p = self.place(src.name)
             self.assertEqual(contract.validate(p, ROOT), [], src.name)
-            for _ in range(2):
-                code, msgs = contract.migrate(p)
-                self.assertEqual(code, 0, (src.name, msgs))
             self.assertEqual(c.load_manifest(p)["contract"], c.CONTRACT_VERSION)
-            self.assertEqual(contract.validate(p, ROOT), [], src.name)
             shutil.rmtree(p)
 
     def test_v1_fixture_resumes_where_it_stopped(self):

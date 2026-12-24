@@ -43,7 +43,7 @@ class Roles(unittest.TestCase):
                 "mechanical": ("claude-sonnet-5-6", "medium"), "researcher": ("claude-opus-5-6", "medium"),
                 "writer": ("claude-opus-5-6", "medium"), "reviewer": ("claude-opus-5-6", "high"), "eye": ("claude-opus-5-6", "medium"), "guest": ("claude-opus-5-6", "medium"),
                 "maker": ("claude-opus-5-6", "medium"), "reader": ("claude-opus-5-6", "medium"),
-                "redteam": ("claude-opus-5-6", "xhigh"), "scout": ("claude-haiku-5-5", "low")}
+                "redteam": ("claude-opus-5-6", "xhigh")}
         self.assertEqual({r: tuple(c.role(r).values()) for r in MODELS["roles"]}, want)
         for mid in MODELS["default"].values():
             self.assertIn(mid, MODELS["models"])
@@ -64,7 +64,7 @@ class Roles(unittest.TestCase):
                 for m in ("haiku", "sonnet", "opus", "fable") for e in ("low", "medium", "high") for i in range(12)]
         order = mlearn.EFFORT_ORDER
         rng = random.Random(1)
-        for state in (mlearn.empty_state(), mlearn.fold(mlearn.empty_state(), rows, cfg)):
+        for state in ({}, mlearn.fold({}, rows, cfg)):
             for role, r in cfg["models"]["roles"].items():
                 got = [mlearn.suggest_arm(state, cfg, "software.feature", "software", role, risk, 1, True, rng)
                        for risk in ("trivial", "standard", "high") for _ in range(40)]

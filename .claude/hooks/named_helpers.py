@@ -24,7 +24,7 @@ from pathlib import Path
 EVERYTHING = {"", "general-purpose", "claude", "workflow-subagent"}  # these carry the whole toolbox
 WHY = ("Such a helper carries every tool of this chat, about 60,000 tokens paid again at each step, and thinks as hard as this chat does: "
        "on the same reading job four of them cost $7.58 and ten minutes, four `reader`s $1.30 and 1.3 minutes, with the same finds.")
-FOR = {"reader": "reads much at once, other chats' records too", "scout": "finds where something stands", "reviewer": "checks finished work", "researcher": "the web",
+FOR = {"reader": "reads much at once, other chats' records too, and says where something stands", "reviewer": "checks finished work", "researcher": "the web",
        "eye": "looks at finished pictures", "guest": "uses an app", "builder": "one change with its check", "writer": "long prose", "maker": "makes what he will look at"}
 
 

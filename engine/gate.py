@@ -657,13 +657,6 @@ NO_GATE = ("no command gate is defined and no project check is recorded, so noth
            "record one with `brain check smoke -- <command>`")
 
 
-def green_at_head(project: Path) -> tuple[bool, list[str]]:
-    """True when every command gate is green on exactly the committed code."""
-    green, open_ = proof(project)
-    why = [w for _, w in open_] if green or open_ else [NO_GATE]
-    return (not why), why
-
-
 # ---------------------------------------------------------------- is it live?
 def check_live(url: str, expect: str = "", wait_seconds: int = 120, every: float = 20.0) -> tuple[bool, str]:
     """Bounded check that the live address answers and, when ``expect`` is

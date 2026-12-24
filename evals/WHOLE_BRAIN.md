@@ -38,7 +38,7 @@ Other conditions that matter, all handled by the runner:
 
 ## The tasks
 
-Eight project-sized tasks in `tasks/` with `split: "heldout-whole"` (left out of `brain ablate`'s default set):
+Eight project-sized tasks in `tasks/` with `split: "heldout-whole"`:
 
 | Task | Family | What it tests |
 |---|---|---|

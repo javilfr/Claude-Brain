@@ -20,11 +20,12 @@ The engine is the set of scripts behind `bin/brain`. **Each module says at its t
 | Where the work is, and bringing it back | `branches` (what a branch holds, compared by content), `orient` (the continue block, `check`), `detect` (`boot`), `state` (`save`, `checkpoint`, `resume`, `status`, `handover`) |
 | His words | `said` (from the transcript into `.brain/REQUESTS.md`), `req` (the ledger of requirements), `rules` (standing rules) |
 | Other chats | `chats` (brief, open, follow, answer, merge, account for) |
-| Proof and release | `gate` (`run`, `gate`, `release`), `timebox` (time limits for everything except release gates) |
+| Proof and release | `gate` (`run`, `gate`, `release`), `timebox` (time limits for everything except release gates; no command of its own) |
 | Learning | `lessons` (in the project), `learn` (in the brain), `land` (onto the brain's `main`), `ledger` (use and cost, `close`), `items`, `recall` |
-| The project's files | `contract` (`init`, `adopt`, `validate`, `migrate`, bringing the brain's texts in a project up to date) |
+| The project's files | `contract` (`init`, `adopt`, `validate`, bringing the brain's texts in a project up to date) |
 | The brain's own health | `doctor`, `lint`, `budget`, `guard`, `hooks`, `hookstate` |
-| Add-ons no chat loads by itself | `hr`, `route`, `mlearn`, `outcomes`, `schedule`, `repomap`, `radar`, `evals`, `jobs`, `jobfeeds`, `mddocx`, `cache` |
+| Used by other modules, no command of their own | `route` (the size of a request), `mlearn` (the statistics of what was learned) |
+| Add-ons no chat loads by itself | `hr`, `outcomes`, `schedule`, `radar`, `evals`, `jobs`, `jobfeeds`, `mddocx` |
 
 ## Who may write what in the brain
 

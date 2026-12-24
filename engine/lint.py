@@ -23,8 +23,6 @@ FENCE = re.compile(r"```.*?\n(.*?)```", re.S)
 CALL = re.compile(r"(?:^|[\s;&|(])(?:BRAIN|bin/brain|brain)\s+([a-z][a-z-]*)((?:\s+[^\s`]+)*)")
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s#]+)(?:#[^)]*)?\)")
 SENTENCE = re.compile(r"(?<=[.!?])\s+")
-# Marks of a user-role turn the owner did not type (helper reports, notices).
-NOT_OWNER = ("[SYSTEM NOTIFICATION", "Another Claude session sent a message", "Stop hook feedback", "[Subagent hand-back]", "<task-notification>")
 # Words that follow "brain" in prose, not commands.
 PROSE_WORDS = {"is", "and", "or", "the", "repository", "repo", "itself", "works", "holds", "needs", "does", "has", "never", "learns",
                "attached", "not", "to", "in", "side", "only", "can", "will", "contract", "reads", "installs", "command", "commands"}
@@ -255,47 +253,6 @@ def transcript_report(main: Path | None, subs: list[Path]) -> list[str]:
     return lines
 
 
-def skill_audit(main: Path | None, root: Path | None = None) -> list[str]:
-    """Which skills fired, and which trigger phrases in the owner's messages
-    were followed by no skill. A skill that never fires is dead weight in the
-    listing; a missed trigger means its description needs work."""
-    root = Path(root or c.BRAIN_ROOT)
-    if main is None:
-        return ["no session transcript found on this machine"]
-    from .budget import frontmatter
-    triggers: dict[str, list[str]] = {}
-    for f in sorted((root / ".claude" / "skills").glob("*/SKILL.md")):
-        desc = frontmatter(c.read_text(f)).get("description", "")
-        triggers[f.parent.name] = [t.lower().rstrip("…. ") for t in re.findall(r"[\"“]([^\"”]{3,40})[\"”]", desc)]
-    fired = {k: 0 for k in triggers}
-    missed: dict[str, int] = {}
-    pending: list[str] = []
-    for row in c.iter_jsonl_stream(main):
-        msg = row.get("message") or {}
-        content = msg.get("content")
-        if row.get("type") == "user":
-            text = content if isinstance(content, str) else " ".join(str(b.get("text", "")) for b in content or [] if isinstance(b, dict) and b.get("type") == "text")
-            if text.strip() and not text.lstrip().startswith("<") and not row.get("isMeta") and not any(m in text for m in NOT_OWNER):
-                for name in pending:
-                    missed[name] = missed.get(name, 0) + 1
-                low = text.lower()
-                pending = [name for name, ts in triggers.items()
-                           if any(t and re.search(r"(?<![a-záéíóúñ])" + re.escape(t) + r"(?![a-záéíóúñ])", low) for t in ts)]
-        elif row.get("type") == "assistant":
-            for b in content or []:
-                if isinstance(b, dict) and b.get("type") == "tool_use" and b.get("name") == "Skill":
-                    name = str((b.get("input") or {}).get("skill", "")).split(":")[-1]
-                    if name in fired:
-                        fired[name] += 1
-                    pending = [p for p in pending if p != name]
-    lines = ["skills fired this session: " + (", ".join(f"{k}×{v}" for k, v in fired.items() if v) or "none")]
-    for name, n in sorted(missed.items()):
-        lines.append(f"trigger phrase for {name} appeared {n} time(s) with no skill call after it")
-    never = [k for k, v in fired.items() if not v]
-    lines.append(f"not used this session: {', '.join(never) if never else 'none'} (judge over several sessions, not one)")
-    return lines[:14]
-
-
 # ---------------------------------------------------------------- cli
 def cmd_lint(args) -> int:
     if args.transcript:
@@ -314,16 +271,7 @@ def cmd_lint(args) -> int:
     return 1 if errs else 0
 
 
-def cmd_skill_audit(args) -> int:
-    main, _ = c.transcript_paths()
-    for l in skill_audit(main):
-        print(l)
-    return 0
-
-
 def register(sub) -> None:
     p = sub.add_parser("lint", help="check instruction files against the real commands, budgets and rules")
     p.add_argument("--transcript", action="store_true", help="report behaviour rules measured on this session's transcript")
     p.set_defaults(func=cmd_lint)
-    p = sub.add_parser("skill-audit", help="which skills fired this session and which triggers were missed")
-    p.set_defaults(func=cmd_skill_audit)

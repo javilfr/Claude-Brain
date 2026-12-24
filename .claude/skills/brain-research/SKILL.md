@@ -16,7 +16,7 @@ The outcome is an answer the owner can act on, with a source for every factual c
 
 ## 1. Check what is already known
 
-`BRAIN recall "<question>" --family <family>` searches memory; it returns at most three items and may return none. Search the project's `research/` folder too. If the answer is there and still current, use it and cite it.
+Look first in the project's own memos, wherever they lie (`git ls-files -co --exclude-standard | grep -i research`), then in the brain: `BRAIN recall "<question>" --family <family>` returns three items at most, often none that fits. If the answer is there and still current, use it and cite it.
 
 ## 2. Scope the question
 
@@ -28,7 +28,7 @@ Split a broad question into independent ones. A question that needs many pages g
 
 ## 4. Synthesise
 
-Write `research/<topic>.md`: the answer in the first five lines with a confidence level, the supporting findings with sources, contrary evidence, unknowns, and what was searched. Then try to prove your answer wrong for five minutes: search for the strongest case against it, and say what you found. Check the memo against `method/dod/research-memo.md`.
+Write `research/<topic>.md`: the answer in the first five lines with a confidence level, the supporting findings with sources, contrary evidence, unknowns, and what was searched. He reads it on the phone: where it compares things, a small table with what decides comes first, about three columns, and the full one further down. Then try to prove your answer wrong for five minutes: search for the strongest case against it, and say what you found. Check the memo against `method/dod/research-memo.md`.
 
 ## 5. Keep it
 
@@ -36,4 +36,4 @@ A fact that other projects will need goes to the learning inbox with its source:
 
 ## Tell the owner
 
-The answer and the two or three reasons, in plain words, then the memo path.
+The answer and the two or three reasons, in plain words. Push the memo and add one line with a link that opens it on his phone (its page on GitHub), never a bare path. Without a project send him the file (`SendUserFile`).

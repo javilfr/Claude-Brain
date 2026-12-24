@@ -20,7 +20,7 @@ from pathlib import Path
 from unittest import mock
 
 from engine import common as c
-from engine import detect, hooks, hookstate, ledger, state
+from engine import detect, hooks, hookstate, ledger, said, state
 
 ROOT = Path(__file__).resolve().parents[1]
 ENV = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
@@ -271,7 +271,7 @@ class BootFallbacks(Base):
         self.assertNotIn("Build report F1-F11", text)  # Claude's summary is only the fallback
         self.assertTrue(any(l.startswith("his messages saved: ") for l in lines), lines)
         state.save_request(self.brain, "Continue.", "s2", push=False)
-        self.assertIn("Build the full report", state.last_request(proj))  # "Continue." does not hide it
+        self.assertIn("Build the full report", said.recent(proj, 1)[0])  # "Continue." does not hide it
 
     def test_a_chat_cut_before_boot_is_recovered_from_its_transcript(self):
         proj, _ = self.project(self.holder, managed=True, old=True)
@@ -284,7 +284,7 @@ class BootFallbacks(Base):
         detect.boot_fallbacks(None, self.brain, "second")
         text = (proj / ".brain" / "REQUESTS.md").read_text()
         self.assertLess(text.index("Build the sales report with F1 to F11"), text.index("Continue."))
-        self.assertIn("Build the sales report", state.last_request(proj))
+        self.assertIn("Build the sales report", said.recent(proj, 1)[0])
 
     def test_boot_says_hooks_on_and_leaves_the_request_to_the_hook(self):
         proj, _ = self.project(self.holder, managed=True, old=True)

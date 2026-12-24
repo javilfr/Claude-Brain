@@ -17,9 +17,10 @@ A line of your own about how things should look goes in only after a blind readi
 
 ## Close (every session that changed files)
 
-`BRAIN close --push --outcome ok|partial|failed --class <task class>`. It says where the records are: on main, or what is still missing. There is nothing to commit, merge or ask him for.
+`BRAIN close --push`. It says where the records are: on main, or what is still missing. There is nothing to commit, merge or ask him for.
 
-## Fold it in (weekly, or when he asks what was learned)
+## He asks what was learned
 
-`BRAIN learn consolidate`, from any chat: it takes what other branches still hold, checks it and lands it on main. Then `BRAIN learn digest --weeks <n>`; tell him each change in one plain sentence.
-A radar line (`BRAIN radar`) is a lead: open its official page first, then `BRAIN learn note --trust external --source <url> --text "<the fact>" --class <task class>`.
+The lessons are sorted once a week by themselves, at a `BRAIN close --push`. When he asks, or when that line says the sorting was left or did not work: `BRAIN learn consolidate`, from any chat. It takes what other branches still hold, checks it and lands it on main.
+
+Then read what is new, the latest at the end: `git fetch -q origin main && git show origin/main:learning/CHANGELOG.md | tail -60`, and his own rules with `BRAIN rule list`. Tell him in at most five plain sentences what chats now do differently.

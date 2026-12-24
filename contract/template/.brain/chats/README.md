@@ -5,7 +5,7 @@ You are one of several chats on this project, each in its own container. The **m
 
 ## Read, in this order
 
-Each file by itself: several in one command come out cut off, and are read twice.
+Open files with Read, not with a command: what a command prints beyond 30,000 characters comes out cut off, and is read twice.
 
 1. Your brief, all of it. What stands under "Decided" is not reopened: build it as decided. If you see something better once it exists, build that beside it and show both.
 2. The files it names, then the code you will change and its tests.
@@ -17,13 +17,13 @@ Only the `paths` on top of your brief, and `.brain/chats/<you>*`. Something you 
 
 ## How to work
 
-- Commit and push to your own branch after every finished piece. Your container can disappear at any moment.
-- **Never wait.** A question goes into your report with the answer you would give, and you go on with that answer. After each push look for a reply at the end of your brief: `git fetch -q origin <main> && git show FETCH_HEAD:.brain/chats/<you>.md | tail -40`, where `<main>` is the `main:` line on top of it.
+- Commit and push to your own branch after every finished piece, and at least every half hour what stands, unfinished too. Your container can disappear at any moment.
+- **Never wait.** A question goes into your report with the answer you would give, and you go on with that answer. After each push look for a reply in your brief: `git fetch -q origin <main> && git show FETCH_HEAD:.brain/chats/<you>.md | sed -n '/^## Answer/,$p'`, where `<main>` is the `main:` line on top of it. It prints nothing while there is none.
 - Nothing that works may get lost. Change the wording or selector of a test when the design changes it; never drop, skip or loosen a check.
 - Invent nothing about him or his things. What nobody knows is left out; where the page needs it, an example with the word "Example" on it, never about people, health, money or feelings. He wants nothing that reads as unfinished: no "yet", "unknown" or "0 photos", no empty part, no form he will not fill in. Only what he fills in himself may stand empty.
-- Long runs go in the background with a time limit; `tail` long output; no `sleep` loops. The machine has four cores: three browsers at once, not more, or every picture waits.
-- **You build it yourself, and the drawing comes first.** Detail, creativity and how well both are carried out decide: no picture is left out, made smaller or made simpler to save money or minutes. What is saved is what nobody sees. An agent of your own starts by reading everything once more: in one night the chats that worked with many of them cost five to ten times as much as those that worked alone. So the strangers and the last hour that `.brain/look/README.md` asks for, and no other helper; only what is large, dull and independent (forty records to look up) goes to agents, one first, then at most four, and to more only while ultracode is switched on. Each has a kind, also in a workflow (`agentType`): `reader`, `eye`, `guest`, `builder`; one without carries all your tools, thinks as hard as you, and costs six times as much for the same finds. One message does all that needs no answer in between: write, build, photograph, and the look at the sheet. Nothing is read or looked at twice that has not changed.
-- After a compaction read your brief and your report, nothing else, and `git log --oneline -5`.
+- Long runs go in the background: go on with your part or end your turn, their end wakes you. No `sleep` loops; `tail` long output. The machine has four cores: three browsers at once, not more, or every picture waits.
+- **You build it yourself, and the drawing comes first.** Detail, creativity and how well both are carried out decide: no picture is left out, made smaller or made simpler to save money or minutes. An agent of your own starts by reading everything once more: in one night the chats that worked with many of them cost five to ten times as much as those that worked alone. So the strangers and the last hour that `.brain/look/README.md` asks for, the one look at your diff under "Finished", and no other helper; only what is large, dull and independent (forty records to look up) goes to agents, one first, then at most four, and to more only while ultracode is switched on. Each has a kind, also in a workflow (`agentType`): `reader`, `eye`, `guest`, `builder`; one without carries all your tools, thinks as hard as you, and costs six times as much for the same finds. One message does all that needs no answer in between: write, build, photograph, and the look at the sheet. Nothing is read or looked at twice that has not changed.
+- After a compaction read `.brain/chats/README.md`, your brief and your report again, `.brain/look/README.md` too while anything is still to be drawn, and `git log --oneline -5`. Beyond that only what the next edit needs.
 
 ## What he types to you
 
@@ -31,7 +31,7 @@ He may write in your chat at any time. That comes first: answer in one or two se
 
 If only the main chat may do it (merge, release, another chat's folder): push what you have, write his order as the first line under "For the main chat", set `state: question` (`done` if your part is finished) and push. That wakes the main chat while it waits for you. Tell him in one sentence that it goes there, and that he can type the same words in the main chat if nothing happens; do not do it yourself.
 
-He tells you to stop: push what you have, set `state: blocked` with his words as the reason, and stop.
+He tells you to stop: push what you have, set `state: blocked` with his words as the reason, write under "Left" the exact next step and whether what stands may be merged, and stop.
 
 ## What would stop you
 
@@ -41,7 +41,7 @@ Push only to your own branch: never to `main`, never forced, no pull request. No
 
 Anything he will look at is made as `.brain/look/README.md` says: read it before the first line of CSS or the first drawing. Conditions that stand in your brief were drawn for your part, so that no two parts look alike.
 
-`node .brain/look/proof.js <page or folder> --wide --out .brain/chats/<you> --webp` photographs every screenful at phone width and on a computer, light and dark, and lists the faults a machine can prove. Use it instead of a camera of your own; you need not read its source, this is all of it:
+`node .brain/look/proof.js <page or folder> --wide --out .brain/chats/<you> --webp` photographs every screenful at phone width and on a computer, light and dark, and lists the faults a machine can prove. Use it instead of a camera of your own. Between two repairs `node .brain/look/see.js <folder> <views.json> [name …]` photographs only the views you name, all at once (its head says how). The source of `proof.js` you need not read, this is all of it:
 
 - without `--wide` the phone alone; `--size 402x874` another phone; `--alone` this page without the three behind it; `--ref <picture>` sets the real thing beside it.
 - `--at 2026-10-17T19:40 --zone America/New_York`: the hour the page believes it is.
@@ -54,7 +54,7 @@ It judges nothing: look as step 7 of "One screen" there says, at the sheet and a
 
 ## Your report: `.brain/chats/<you>.report.md`
 
-There is none before you write it. Push it with your first piece and keep it true. As short as it can be, at most 40 lines:
+There is none before you write it. Push it with your first piece and keep it true. As short as it can be, at most 40 lines. When what stands is better than what is online and your check passes on it, begin the sentence under `state:` with "Ready for main at <commit>" and go on: the main chat can take it before you are done.
 
     state: working            (or: question, blocked, done)
     One sentence: what stands now.
@@ -70,7 +70,7 @@ There is none before you write it. Push it with your first piece and keep it tru
 ## Finished
 
 1. Merge the main chat's branch into yours and run the `check` on top of your brief on the result.
-2. Read your whole diff once as a hostile reviewer. For work of many files let one fresh agent look, told only the goal and the files, and deal with what it finds; a smaller part needs none.
+2. Read your whole diff once as a hostile reviewer. For work of many files let one fresh `reader` look, told only the goal and the files, and deal with what it finds; a smaller part needs none.
 3. Write `state: done` only when the check passed on what you push. Push, and see that the branch on the server is your commit.
 4. Last message, for him, at most eight plain lines: what it is now, what he can do that he could not, what you chose (a word of his changes it), what only he can do. No question: yours stand in the report, for the main chat. Then stop.
 <!-- brain:end -->

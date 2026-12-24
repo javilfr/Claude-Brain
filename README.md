@@ -16,17 +16,17 @@ If you are the owner, read **[OWNER_GUIDE.md](OWNER_GUIDE.md)**. Why things are 
 | He says how he wants things from now on | `rule` |
 | Work is finished | `release`, `status`, `ledger`, `close`, `handover` |
 | What was learned | `learn` |
-| Setting a project up | `init`, `adopt`, `validate`, `migrate`, `detect`, `hooks` |
+| Setting a project up | `init`, `adopt`, `validate`, `hooks` |
 | The brain itself is changed or checked | `doctor`, `lint`, `guard` |
 
-Everything else is an add-on that runs only when he asks or a skill calls it: `hr` (helper templates and wages), `ml` and `route` (model suggestions), `plan` (parallel schedules), `radar` (news from official sources), `map`, `timebox`, `budget`, `ablate`, `eval`, `jobs`, `items` (the form of what the memory holds), `skill-audit` (which skills a chat used). They left the normal path because trials did not support them (D-18).
+Everything else is an add-on that runs only when he asks or a skill calls it: `hr` (helper templates and wages), `plan` (parallel schedules), `radar` (news from official sources), `budget` (the size of the texts every chat loads), `eval` (trials of the brain), `jobs` (job search), `items` (the form of what the memory holds). They left the normal path because trials did not support them (D-18).
 
 ## Layout
 
 | Path | What it holds |
 |---|---|
 | `CLAUDE.md`, `.claude/rules/owner.md` | The text every chat loads, and his standing rules (written by `brain rule`) |
-| `.claude/skills/`, `.claude/agents/` | How each kind of work is done; seven helpers with a set model and effort |
+| `.claude/skills/`, `.claude/agents/` | How each kind of work is done; nine helpers with a set model and effort |
 | `.claude/hooks/` | Saving his messages and unfinished work. In a chat with two repositories they start with the `brain-project` or `brain-create` skill ([docs/TWO_REPOS.md](docs/TWO_REPOS.md)) |
 | `contract/template/` | What a project gets: the block in its `CLAUDE.md`, the brief every auxiliary chat reads, the merge rules, a small hook |
 | `bin/brain`, `engine/` | The commands (Python standard library only) |

@@ -17,5 +17,3 @@ How to work:
 - Record what you searched and could not reach. Copy numbers exactly; if you compute one, say how.
 
 What to return: write the full memo to the file path given in the brief (or `research/<topic>.md` in the project if none is given), ending with the line `END OF MEMO` so the lead can tell it was not cut off. Return to the lead, in under about 2,000 tokens: the answer, the three to five findings that support it with their sources, the open questions, and the memo's path.
-
-The one thing that matters most: no claim without a source, and no estimate dressed as a fact. Others will rely on it without re-checking.

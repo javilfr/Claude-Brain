@@ -50,7 +50,7 @@ class Audit:
 
     def brain_cmd(self, step, args, expect_code=0, check=None, project=True):
         cmd = [sys.executable, str(self.brain / "bin" / "brain")] + args
-        if project and "--project" not in args and args[0] not in ("detect", "doctor", "lint", "items", "budget"):
+        if project and "--project" not in args and args[0] not in ("doctor", "lint", "items", "budget"):
             pass
         code, out, secs = sh(cmd, self.proj, self.env)
         ok = (code == expect_code) if expect_code is not None else True
@@ -68,7 +68,6 @@ class Audit:
     def run(self):
         P = ["--project", str(self.proj)]
         b = self.brain_cmd
-        b("detect", ["detect"])
         b("init a new project", ["init", str(self.proj), "--family", "software", "--title", "Audit app", "--release", "main-on-green", "--force"],
           check=lambda o: (self.proj / ".brain" / "project.json").is_file())
         b("validate", ["validate"] + P)

@@ -7,7 +7,6 @@ import argparse
 import io
 import json
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -23,6 +22,13 @@ from engine import budget, common as c, contract, detect, gate, items, req, stat
 
 def sh(cwd, *args):
     return subprocess.run(args, cwd=str(cwd), capture_output=True, text=True)
+
+
+def green_at_head(project: Path) -> tuple[bool, list[str]]:
+    """Whether every command gate is proved on exactly the committed code, and what is missing."""
+    green, open_ = gate.proof(project)
+    why = [w for _, w in open_] if green or open_ else [gate.NO_GATE]
+    return not why, why
 
 
 def git_repo(path: Path) -> Path:
@@ -130,18 +136,6 @@ class ContractTests(Base):
         self.assertEqual(needs.count("Slim the old handbook"), 1)
         self.assertIn("rule text", (p / "CLAUDE.md").read_text())  # nothing moved or deleted
 
-    def test_migration_keeps_a_backup_of_the_manifest(self):
-        p = self.project()
-        m = c.load_manifest(p)
-        m["contract"] = 0
-        c.write_json(p / ".brain" / "project.json", m)
-        before = (p / ".brain" / "project.json").read_text()
-        mig = self.ws / "migs2"
-        mig.mkdir()
-        (mig / "0_to_1.py").write_text("def migrate(project):\n    return []\n")
-        contract.migrate(p, migrations_dir=mig)
-        self.assertEqual((p / ".brain" / "log" / "backup" / "project.v0.json").read_text(), before)
-
     def test_survey_writes_nothing(self):
         p = git_repo(self.ws / "legacy2")
         (p / "notes.md").write_text("x")
@@ -156,32 +150,8 @@ class ContractTests(Base):
         snapshot = (p / ".brain" / "project.json").read_bytes()
         errs = contract.validate(p)
         self.assertTrue(errs and errs[0].startswith("stale brain"))
-        code, msgs = contract.migrate(p)
-        self.assertEqual(code, 3)
         self.assertEqual((p / ".brain" / "project.json").read_bytes(), snapshot)
         self.assertEqual(detect.detect(self.brain)["mode"], "stale-brain")
-
-    def test_migration_chain_runs_once_and_keeps_unknown_keys(self):
-        p = self.project()
-        m = c.load_manifest(p)
-        m["contract"] = 0
-        m["custom_key"] = {"kept": True}
-        c.write_json(p / ".brain" / "project.json", m)
-        mig = self.ws / "migs"
-        mig.mkdir()
-        (mig / "0_to_1.py").write_text(
-            "from pathlib import Path\n"
-            "def migrate(project):\n"
-            "    f = Path(project) / '.brain' / 'marker.txt'\n"
-            "    if f.exists():\n        return []\n"
-            "    f.write_text('migrated')\n    return ['added marker.txt']\n")
-        self.assertEqual(detect.detect(self.brain)["mode"], "migrate")
-        code, msgs = contract.migrate(p, migrations_dir=mig)
-        self.assertEqual(code, 0, msgs)
-        self.assertEqual(c.load_manifest(p)["contract"], 1)
-        self.assertEqual(c.load_manifest(p)["custom_key"], {"kept": True})
-        code2, msgs2 = contract.migrate(p, migrations_dir=mig)
-        self.assertEqual((code2, msgs2), (0, ["already on contract v1"]))
 
     def test_schema_rejects_bad_values_and_allows_unknown_keys(self):
         p = self.project()
@@ -601,22 +571,22 @@ class GateTests(Base):
         self.setup_remote(p)
         self.set_gate(p, "test -f ok.txt")
         commit_all(p)
-        self.assertEqual(gate.green_at_head(p)[0], False)  # never ran
+        self.assertEqual(green_at_head(p)[0], False)  # never ran
         worst, _ = gate.run_gates(p)
         self.assertNotEqual(worst, 0)
-        self.assertFalse(gate.green_at_head(p)[0])  # red
+        self.assertFalse(green_at_head(p)[0])  # red
         (p / "ok.txt").write_text("1")
         commit_all(p)
         worst, _ = gate.run_gates(p)
         self.assertEqual(worst, 0)
-        self.assertTrue(gate.green_at_head(p)[0])
+        self.assertTrue(green_at_head(p)[0])
         # Committing only bookkeeping (the gate log) keeps the gate green…
         commit_all(p, "log")
-        self.assertTrue(gate.green_at_head(p)[0])
+        self.assertTrue(green_at_head(p)[0])
         # …but changing the work makes it stale.
         (p / "feature.txt").write_text("new work")
         commit_all(p, "work")
-        ok, why = gate.green_at_head(p)
+        ok, why = green_at_head(p)
         self.assertFalse(ok)
         self.assertIn("work has changed", " ".join(why))
 
@@ -627,7 +597,7 @@ class GateTests(Base):
         remote = self.setup_remote(p)
         self.set_gate(p, "")
         commit_all(p)
-        ok, why = gate.green_at_head(p)
+        ok, why = green_at_head(p)
         self.assertFalse(ok)
         self.assertIn("brain check smoke", why[0])
         from engine import orient
@@ -694,7 +664,7 @@ class GateTests(Base):
         rec = c.read_jsonl(gate.gates_path(p))[-1]
         self.assertEqual((rec["exit"], rec["env_only"]), (1, True))
         self.assertEqual(rec["env_failures"][0]["reason"], "host refused by the proxy")
-        ok, why = gate.green_at_head(p)
+        ok, why = green_at_head(p)
         self.assertFalse(ok)
         self.assertIn("declared environment failures", why[0])
         from engine import ledger
@@ -742,10 +712,10 @@ class GateTests(Base):
         self.set_gate(p, "true")
         commit_all(p)
         gate.run_gates(p)
-        self.assertTrue(gate.green_at_head(p)[0])
+        self.assertTrue(green_at_head(p)[0])
         self.set_gate(p, "true # weakened")
         commit_all(p, "edit the gate")
-        self.assertFalse(gate.green_at_head(p)[0])
+        self.assertFalse(green_at_head(p)[0])
         self.assertFalse(state.is_bookkeeping(".brain/ext/tools/check.py"))
 
     def test_run_output_is_capped_and_keeps_quoting(self):
@@ -825,7 +795,7 @@ class GateTests(Base):
     def test_no_command_gate_means_not_green(self):
         p = self.project()
         commit_all(p)
-        ok, why = gate.green_at_head(p)
+        ok, why = green_at_head(p)
         self.assertFalse(ok)
         self.assertIn("nothing proves", " ".join(why))
 

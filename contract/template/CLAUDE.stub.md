@@ -11,7 +11,7 @@ After a compaction read your brief or `.brain/STATE.md` and `git log --oneline -
 
 What his long projects taught. Where the brain's `CLAUDE.md` or `.brain/chats/README.md` says it otherwise, that one wins:
 
-1. Start true: `git fetch`, see which branch was worked on last, then read its `.brain/STATE.md`: an old checkout is not the present.
+1. Start true: `git fetch`, then read your brief or, without one, the newest branch's `.brain/STATE.md`: an old checkout is not the present.
 2. What is not pushed does not exist. Commit and push after every finished piece.
 3. One chat owns named folders. Stage your own files by name, never `git add -A` in a shared folder.
 4. Before starting an item look whether another chat has built it: `git log --all --oneline -20 -- <folder>`.

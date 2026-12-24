@@ -25,6 +25,5 @@ Other moves: `tap 50% 80%`, `swipe left`, `drag 20% 40% to 80% 40%`, `back`, `ty
 2. What stood in the way, worst first, ten at most, only what happened under your own finger: the page and the device, what you did, what happened, what has to happen there instead. Before each: **blocks** (the wish failed), **hinders** (longer, or with doubt) or **irritates**. The same thing on several pages is one point that names them all.
 3. What this person would look for here and does not find: three lines at most.
 4. What made you smile, three lines: it stays.
-5. Marks from 0 to 10, in tenths: understood at once, the way about, one hand, answers when touched, the wish to come back, overall.
 
 Judge no colours and no drawing: somebody else does. What is only slow because the machine is busy is no fault.

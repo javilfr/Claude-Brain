@@ -2,10 +2,10 @@
 
 The research memo's statistics were written by hand and never executed, so
 every function is checked numerically here: the sign test against direct
-binomial sums and its critical values, the Beta posteriors against numerical
+binomial sums and its critical values, the Beta posterior against numerical
 integration, the SPRT's error rates by seeded simulation. The rest covers the
 decision rule (I-16 included), graders, audit, pairing, pre-registration
-refusals, ablation and defect scoring. Everything runs in temporary folders."""
+refusals and defect scoring. Everything runs in temporary folders."""
 import argparse
 import contextlib
 import io
@@ -47,7 +47,7 @@ def binom_tail(m, b):
 
 
 def beta_pdf(x, a, b):
-    return math.exp((a - 1) * math.log(x) + (b - 1) * math.log(1 - x) - E._log_beta(a, b))
+    return math.exp((a - 1) * math.log(x) + (b - 1) * math.log(1 - x) - (math.lgamma(a) + math.lgamma(b) - math.lgamma(a + b)))
 
 
 def beta_cdf_int(x, a, b):
@@ -104,24 +104,6 @@ class SignTest(unittest.TestCase):
 class BetaPosteriors(unittest.TestCase):
     CASES = [(0, 0, 0, 0), (3, 10, 7, 10), (7, 10, 3, 10), (1, 4, 6, 9), (10, 10, 9, 10), (0, 5, 5, 5)]
 
-    def test_unpaired_matches_numerical_integration(self):
-        for pa, na, pb, nb in self.CASES:
-            aa, ba, ab, bb = 1 + pa, 1 + na - pa, 1 + pb, 1 + nb - pb
-            num = simpson(lambda x: beta_pdf(x, ab, bb) * beta_cdf_int(x, aa, ba), 1e-12, 1 - 1e-12)
-            self.assertAlmostEqual(E.beta_binomial_prob_b_better(pa, na, pb, nb), num, places=6)
-
-    def test_unpaired_symmetry_and_seeded_sampling(self):
-        rng = random.Random(7)
-        for pa, na, pb, nb in self.CASES:
-            p = E.beta_binomial_prob_b_better(pa, na, pb, nb)
-            self.assertAlmostEqual(p + E.beta_binomial_prob_b_better(pb, nb, pa, na), 1.0, places=9)
-            draws = 40000
-            hits = sum(rng.betavariate(1 + pb, 1 + nb - pb) > rng.betavariate(1 + pa, 1 + na - pa) for _ in range(draws))
-            self.assertLess(abs(hits / draws - p), 0.01)
-        self.assertAlmostEqual(E.beta_binomial_prob_b_better(0, 0, 0, 0), 0.5)
-        with self.assertRaises(E.EvalError):
-            E.beta_binomial_prob_b_better(5, 4, 0, 1)
-
     def test_paired_share_matches_integration_and_memo_example(self):
         self.assertAlmostEqual(E.prob_win_share_above_half(9, 1), 1 - 12 / 2048, places=12)
         for w, l in ((0, 0), (9, 1), (1, 4), (3, 3), (7, 1)):
@@ -166,23 +148,6 @@ class Sprt(unittest.TestCase):
         # SPRT rarely finishes inside a 10-task budget (the memo implies it saves runs).
         self.assertGreater(n0, 10)
         self.assertGreater(n1, 15)
-
-
-class Bootstrap(unittest.TestCase):
-    def test_deterministic_and_close_to_normal_theory(self):
-        rng = random.Random(3)
-        vals = [rng.gauss(10, 2) for _ in range(400)]
-        lo, hi = E.bootstrap_ci(vals, seed=5)
-        self.assertEqual((lo, hi), E.bootstrap_ci(vals, seed=5))
-        mean = sum(vals) / len(vals)
-        self.assertLess(lo, mean)
-        self.assertGreater(hi, mean)
-        sd = (sum((v - mean) ** 2 for v in vals) / (len(vals) - 1)) ** 0.5
-        theory = 2 * 1.96 * sd / len(vals) ** 0.5
-        self.assertLess(abs((hi - lo) - theory) / theory, 0.15)
-        self.assertEqual(E.bootstrap_ci([4, 4, 4], seed=1), (4.0, 4.0))
-        with self.assertRaises(E.EvalError):
-            E.bootstrap_ci([], seed=1)
 
 
 class Verdict(unittest.TestCase):
@@ -491,43 +456,6 @@ class Prereg(unittest.TestCase):
         self.assertEqual(code, 1)
         with self.assertRaises(E.EvalError):
             E.validate_prereg(prereg(metric="pass", direction="down"))
-
-
-class Ablate(unittest.TestCase):
-    def setUp(self):
-        self.root = Path(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, self.root)
-        shutil.copytree(BRAIN / "evals" / "tasks", self.root / "evals" / "tasks")
-        c.write_text(self.root / "CLAUDE.md", "# Brain\n\nRule one.\n\nRule two.\n")
-        c.write_jsonl(self.root / "memory" / "items.jsonl", [{"id": "rule-a", "text": "Do the thing."}])
-        c.write_jsonl(self.root / "playbooks" / "data.jsonl", [{"id": "data-b", "text": "Check totals."}])
-        os.environ["BRAIN_NOW"] = NOW
-        self.addCleanup(os.environ.pop, "BRAIN_NOW", None)
-
-    def snapshot(self):
-        return {p.relative_to(self.root).as_posix(): c.sha256_file(p) for p in self.root.rglob("*") if p.is_file()}
-
-    def test_writes_prereg_and_changes_nothing_else(self):
-        for target, name in (("rule-a", "ablate-rule-a"), ("CLAUDE.md:3", "ablate-claude-md-l3"),
-                             ("data-b", "ablate-data-b"), ("CLAUDE.md", "ablate-claude-md")):
-            before = self.snapshot()
-            code, out = cli(["ablate", target], self.root)
-            self.assertEqual(code, 0, out)
-            self.assertLessEqual(len(out), 15)
-            after = self.snapshot()
-            new = set(after) - set(before)
-            self.assertEqual(new, {f"evals/prereg/{name}.json"})
-            self.assertEqual({k: after[k] for k in before}, before)
-            pre = E.load_prereg(self.root / "evals" / "prereg" / f"{name}.json")
-            self.assertEqual((pre["metric"], pre["direction"], len(pre["tasks"])), ("tokens", "down", 12))
-            self.assertTrue(any(line.startswith("arm B") for line in out))
-
-    def test_task_subset_and_bad_targets(self):
-        code, out = cli(["ablate", "rule-a", "--tasks", "route-question,route-project"], self.root)
-        self.assertIn("tasks (2)", out[3])
-        for bad in ("no-such-rule", "CLAUDE.md:2", "CLAUDE.md:99", "../outside.md"):
-            code, out = cli(["ablate", bad], self.root)
-            self.assertEqual((code, len(out)), (1, 1), bad)
 
 
 class Defects(unittest.TestCase):

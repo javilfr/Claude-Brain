@@ -193,14 +193,14 @@ def calibrated_state(ratio=2.0, n=10):
              "family": "software", "model": "opus", "effort": "medium", "has_check": True, "passed": True,
              "tokens": int(1000 * ratio), "est_tokens": 1000, "minutes": 10 * ratio, "est_minutes": 10}
             for i in range(n)]
-    return mlearn.fold(mlearn.empty_state(), rows, mlearn.config())
+    return mlearn.fold({}, rows, mlearn.config())
 
 
 def run_cli(argv, state=None):
     parser = __import__("argparse").ArgumentParser()
     s.register(parser.add_subparsers())
     buf = io.StringIO()
-    with redirect_stdout(buf), mock.patch.object(mlearn, "load", return_value=state or mlearn.empty_state()):
+    with redirect_stdout(buf), mock.patch.object(mlearn, "load", return_value=state or mlearn.load("nowhere")):
         args = parser.parse_args(argv)
         code = args.func(args)
     return code, buf.getvalue().strip().splitlines()

@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 // What the real things look like: photographs of each on numbered sheets, one row for each thing, from one call.
 //
-//   node photos.js "Tower of Hercules" "Parker 51 = https://a.page/parker-51 https://another.page" [--each 4] [--out folder]
+//   node photos.js "Tower of Hercules" "Parker 51 = https://a.page/parker-51 https://another.page" "kingfisher = Alcedo atthis" [--each 4, at most 24] [--museum] [--out folder]
 //   node photos.js --take "3 7 12=evening" --out <the same folder> --to <folder in the project> [--wide 2400]
 //
 // A name alone is looked up in Wikipedia, then in Wikimedia Commons (which answers slowly: the tool waits as long as it is asked to, 60 seconds at most).
 // After " = " stand pages or pictures that a web search found: a maker, a museum, a dealer. Their largest pictures are taken.
+// What lives or grows comes from iNaturalist, best by its Latin name after " = "; a bare name it knows gets half of its row from there.
+// --museum looks each name up in two museums that give everything away (CC0): cups, clocks, tools, clothes on a plain ground, good to cut out,
+// and paintings that show how a master did a cloud, water or a hand. Up to 5 pictures of a thing stand large, more of them smaller in several lines.
 // For looking first: shape, parts, proportions, materials, what tells one from another.
 // --take brings the numbers in the largest size their source has, at most --wide pixels wide; credits.json says for each who made it and under which licence.
 // What only its owner sees may hold any picture; what others can open only one that is free, with its author named beside it.
@@ -26,17 +29,28 @@ const curl = (url, seconds = 15) =>
       ok({ code: Number(code), after: Number(after) || 5, at, body: out.subarray(0, cut) });
     });
   });
+const HOUSES = [[/wiki(pedia|media)\.org$/, 'Commons'], [/inaturalist/, 'iNaturalist'], [/clevelandart\.org$/, 'the Cleveland Museum of Art'], [/artic\.edu$/, 'the Art Institute of Chicago']];
+const house = (url) => { const at = new URL(url).hostname; return (HOUSES.find(([h]) => h.test(at)) || [0, at])[1]; };
 // One request after the other to the same house, and a pause of the length it asks for.
-let turn = Promise.resolve();
+const turns = {}, shut = {}, refused = new Set(), gave = new Set(); // shut: when a house that asked for a longer pause than there is time opens again
 const patient = (url, seconds) => {
-  turn = turn.then(async () => {
+  const h = house(url);
+  turns[h] = (turns[h] || Promise.resolve()).then(async () => {
     for (;;) {
+      if (shut[h] > until) return { code: 429 };
       const r = await curl(url, seconds);
-      if (r.code !== 429 || Date.now() + r.after * 1000 > until) return r;
+      if (kind(r)) gave.add(h);
+      if (r.code !== 429) return r;
+      if (Date.now() + r.after * 1000 > until) { shut[h] = Date.now() + r.after * 1000; refused.add(h); return r; }
       await wait(r.after * 1000 + 300);
     }
   });
-  return turn;
+  return turns[h];
+};
+const answer = async (url) => { // what an open catalogue says, or nothing
+  const r = await patient(url);
+  if (r.code !== 200) refused.add(house(url));
+  try { return JSON.parse(r.body); } catch { return null; }
 };
 const kind = (r) => {
   const b = r.body;
@@ -67,20 +81,51 @@ const original = (url) => {
   try { return name && { file: `File:${decodeURIComponent(name).replace(/_/g, ' ')}`, wiki: `${wiki}.${wiki === 'commons' ? 'wikimedia' : 'wikipedia'}.org` }; } catch { return null; }
 };
 async function commons(name, many) {
-  const r = await patient(`https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrnamespace=6&gsrlimit=${many + 3}&gsrsearch=${encodeURIComponent(`${name} filetype:bitmap`)}&prop=imageinfo&iiprop=url|size&iiurlwidth=500`);
-  let pages = [];
-  try { pages = JSON.parse(r.body).query.pages.sort((a, b) => a.index - b.index); } catch { return []; }
-  const got = [];
+  const r = await answer(`https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrnamespace=6&gsrlimit=${many + 3}&gsrsearch=${encodeURIComponent(`${name} filetype:bitmap`)}&prop=imageinfo&iiprop=url|size&iiurlwidth=500`);
+  const pages = (r?.query?.pages || []).sort((a, b) => a.index - b.index), got = [];
   for (const p of pages.filter((x) => x.imageinfo?.[0]?.width > 500)) {
-    if (got.length >= many || Date.now() > until) break;
+    if (got.length >= many) break;
+    if (Date.now() > until) { refused.add('Commons'); break; }
     const data = picture(await patient(p.imageinfo[0].thumburl));
     if (data) got.push({ data, url: p.imageinfo[0].url, page: p.imageinfo[0].descriptionurl, file: p.title, wiki: 'commons.wikimedia.org' });
   }
   return got;
 }
+// Pictures of an open catalogue: a small one for the sheet, the large one for the take, author and licence at once.
+const open = async (rows, many) => {
+  const got = (await Promise.all(rows.slice(0, many).map(async ({ small, ...p }) => ({ data: picture(await patient(small)), ...p })))).filter((x) => x.data), rest = rows.slice(many);
+  return got.length < many && rest.length ? [...got, ...await open(rest, many - got.length)] : got;
+};
+const FREE = { cc0: ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'], 'cc-by': ['CC BY', 'https://creativecommons.org/licenses/by/4.0/'] };
+async function living(name, latin, many, after = 0) {
+  const same = (x) => String(x || '').toLowerCase() === name.toLowerCase(), api = 'https://api.inaturalist.org/v1';
+  const taxa = (await answer(`${api}/taxa?q=${encodeURIComponent(name)}&per_page=30`))?.results || [];
+  const kin = taxa.find((t) => same(t.name) || (!latin && ['species', 'subspecies', 'variety', 'hybrid', 'genus'].includes(t.rank) && (same(t.matched_term) || same(t.preferred_common_name))));
+  if (!kin) return [];
+  const seen = (await answer(`${api}/observations?taxon_id=${kin.id}&photo_license=cc0,cc-by&quality_grade=research&order_by=votes&per_page=${after + many + 2}`))?.results || [];
+  return open(seen.slice(after).flatMap((o) => {
+    const p = o.photos?.find((x) => FREE[x.license_code]), as = (v) => p.url.replace(/\/square\./, `/${v}.`);
+    if (!p) return [];
+    const by = (p.attribution?.match(/^\(c\)\s*(.+?), (?:some|no) rights reserved/i) || [])[1] || o.user?.name || o.user?.login || 'not named';
+    return [{ small: as('medium'), url: as('original'), more: [as('large')], page: o.uri, title: o.taxon?.name || kin.name, by, licence: FREE[p.license_code][0], link: FREE[p.license_code][1] }];
+  }), many);
+}
+async function museums(name, many) {
+  const q = encodeURIComponent(name), [licence, link] = FREE.cc0, credit = (title, date, by) => ({ title: [plain(title), plain(date)].filter(Boolean).join(', '), by: plain(by) || 'not named', licence, link });
+  const [cleveland, chicago] = await Promise.all([
+    answer(`https://openaccess-api.clevelandart.org/api/artworks/?q=${q}&cc0=1&has_image=1&limit=${many * 2 + 4}`),
+    answer(`https://api.artic.edu/api/v1/artworks/search?q=${q}&query[term][is_public_domain]=true&fields=id,title,image_id,artist_display,date_display&limit=${many * 2 + 4}`)]);
+  const a = (cleveland?.data || []).filter((o) => o.images?.web?.url).map((o) => ({ small: o.images.web.url, url: (o.images.print || o.images.web).url, more: [o.images.web.url], page: o.url, ...credit(o.title, o.creation_date, (o.creators || []).map((c) => c.description).join('; ')) }));
+  // It answers with anything when it has nothing (a score under 10), and hands out 843, 1686 and 3000 wide, no width between.
+  const at = (o, w) => `https://www.artic.edu/iiif/2/${o.image_id}/full/${w},/0/default.jpg`;
+  const b = (chicago?.data || []).filter((o) => o.image_id && !(o._score < 10)).map((o) => ({ small: at(o, 843), url: at(o, 3000), more: [at(o, 1686), at(o, 843)], page: `https://www.artic.edu/artworks/${o.id}`, ...credit(o.title, o.date_display, o.artist_display) }));
+  const words = slug(name).split('-').map((w) => w.replace(/s$/, '')), hits = (p) => words.filter((w) => `-${slug(p.title)}`.includes(`-${w}`)).length; // what is called so stands before what only mentions it
+  return open(Array.from({ length: Math.max(a.length, b.length) }, (_, i) => [a[i], b[i]]).flat().filter(Boolean).sort((x, y) => hits(y) - hits(x)), many);
+}
 async function site(url, many) {
   const r = await curl(url), one = picture(r), page = r.at || url;
   if (one) return [{ data: one, url, page: url, ...original(url) }];
+  if (r.code === 429) refused.add(house(url));
   if (r.code !== 200 || !r.body) return [];
   const html = r.body.toString('utf8').slice(0, 3e6), found = [];
   const more = {}; // address: the other sizes the page offers of the same picture, the largest first
@@ -97,7 +142,7 @@ async function site(url, many) {
     add(own[0]?.[2] || '', all);
   }
   const slow = /wiki(pedia|media)\.org$/.test(new URL(url).hostname); // its picture house hands out one at a time
-  const got = await Promise.all(found.slice(0, slow ? many + 2 : many * 3).map(async (u) => ({ data: picture(await (slow ? patient(u) : curl(u, 12))), url: u, page, ...(more[u].length && { more: more[u] }), ...original(u) })));
+  const got = await Promise.all(found.slice(0, slow ? many + 2 : Math.min(many * 3, Math.max(24, many + 6))).map(async (u) => ({ data: picture(await (slow ? patient(u) : curl(u, 12))), url: u, page, ...(more[u].length && { more: more[u] }), ...original(u) })));
   return got.filter((x) => x.data);
 }
 
@@ -138,6 +183,13 @@ async function take(wanted, out, to, wide) {
         if (k) got = { url: i.url, body: r.body, k, px: size(r.body, k) };
         if (k || code === 429) break;
       }
+    } else if (p.licence) {
+      until = Date.now() + 60000;
+      for (const url of [p.url, ...(p.more || [])]) {
+        const r = await patient(url, 60), k = kind(r); code = r.code;
+        if (k) got = { url, body: r.body, k, px: size(r.body, k) };
+        if (k || code === 429) break;
+      }
     } else {
       const all = await Promise.all([p.url, ...(p.more || [])].map(async (url) => { const r = await curl(url, 60), k = kind(r); code ||= r.code; return k && { url, body: r.body, k, px: size(r.body, k) }; }));
       const shape = (g) => g.px[0] / g.px[1], like = all.filter((g) => g && (!all[0] || Math.abs(shape(g) / shape(all[0]) - 1) < 0.04)); // of other proportions: cut differently, or another picture
@@ -158,10 +210,10 @@ async function take(wanted, out, to, wide) {
     for (let c = 2; names.has(name) || (fs.existsSync(path.join(to, name)) && said[name]?.picture !== got.url); c += 1) name = `${stem}-${c}.${end}`; // only the same picture is written over
     names.add(name); fs.writeFileSync(path.join(to, name), got.body);
     const m = (k) => plain(i.extmetadata?.[k]?.value), closed = i && (m('NonFree') || !m('LicenseShortName'));
-    said[name] = i ? { thing: p.thing, title: m('ObjectName') || i.title.replace(/^File:|\.\w+$/g, ''), by: m('Artist') || 'not named', licence: m('LicenseShortName') || 'not named', link: m('LicenseUrl'), page: i.descriptionurl, picture: got.url, ...(closed && { rights: 'not free: only for what stays private' }) } : { thing: p.thing, page: p.page, picture: got.url, rights: 'rights not known: only for what stays private' };
+    said[name] = i ? { thing: p.thing, title: m('ObjectName') || i.title.replace(/^File:|\.\w+$/g, ''), by: m('Artist') || 'not named', licence: m('LicenseShortName') || 'not named', link: m('LicenseUrl'), page: i.descriptionurl, picture: got.url, ...(closed && { rights: 'not free: only for what stays private' }) } : p.licence ? { thing: p.thing, title: p.title, by: p.by, licence: p.licence, link: p.link, page: p.page, picture: got.url } : { thing: p.thing, page: p.page, picture: got.url, rights: 'rights not known: only for what stays private' };
     for (const n of Object.keys(said)) if (!fs.existsSync(path.join(to, n))) delete said[n];
     fs.writeFileSync(credits, `${JSON.stringify(said, null, 1)}\n`); // after each: a take that is cut off leaves no picture without its author
-    console.log(`${name}  ${got.px.join('x')}  ${[i && `${said[name].by === 'not named' ? 'author not named' : said[name].by}, ${said[name].licence === 'not named' ? 'licence not named' : said[name].licence}`, said[name].rights].filter(Boolean).join(', ')}${note}`);
+    console.log(`${name}  ${got.px.join('x')}  ${[said[name].by && `${said[name].by === 'not named' ? 'author not named' : said[name].by}, ${said[name].licence === 'not named' ? 'licence not named' : said[name].licence}`, said[name].rights].filter(Boolean).join(', ')}${note}`);
   }
   await browser?.close();
   return null;
@@ -170,15 +222,25 @@ async function take(wanted, out, to, wide) {
 (async () => {
   const a = process.argv.slice(2), val = (k, d) => (a.includes(k) ? a[a.indexOf(k) + 1] : d), out = path.resolve(val('--out', path.join(os.tmpdir(), 'photos')));
   if (val('--take')) { await take(val('--take'), out, path.resolve(val('--to', out)), Math.round(Number(val('--wide'))) || 2400); return; }
-  const things = a.filter((x, i) => !x.startsWith('--') && !(a[i - 1] || '').startsWith('--')).map((x) => { const [name, rest = ''] = x.split(/\s=\s?/); return { name: name.trim(), urls: rest.split(/\s+/).filter((u) => /^https?:/.test(u)) }; });
-  if (!things.length) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 11).map((l) => l.slice(3)).join('\n')); process.exit(2); }
-  const each = Number(val('--each', 4));
+  const things = a.filter((x, i) => !x.startsWith('--') && !(a[i - 1] || '').startsWith('--')).map((x) => { const [name, rest = ''] = x.split(/\s=\s?/); const words = rest.split(/\s+/).filter(Boolean), urls = words.filter((u) => /^https?:/.test(u)), latin = words.filter((u) => !urls.includes(u)).join(' '); return { name: name.trim(), urls, latin: /^\p{Lu}[\p{Ll}-]+( [\p{Ll}-]+){1,2}$/u.test(latin) && latin }; });
+  if (!things.length) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 14).map((l) => l.slice(3)).join('\n')); process.exit(2); }
+  const each = Math.min(24, Math.max(1, Math.round(Number(val('--each', 4))) || 4)), museum = a.includes('--museum'), half = Math.ceil(each / 2);
+  const calm = (p) => p.catch(() => []);
+  const usual = async (name) => {
+    const got = await calm(site(`https://en.wikipedia.org/w/index.php?go=Go&search=${encodeURIComponent(name)}`, each));
+    return got.length && (each <= 5 || got.length >= each) ? got : [...got, ...await calm(commons(name, each - got.length))];
+  };
+  const mixed = (lists) => Array.from({ length: Math.max(0, ...lists.map((l) => l.length)) }, (_, i) => lists.map((l) => l[i])).flat().filter(Boolean);
+  const bare = async (name) => { // half of the row from iNaturalist if it knows the name, more if the rest does not fill it
+    const [alive, other] = await Promise.all([calm(living(name, false, half)), usual(name)]), room = each - alive.length - other.length;
+    return mixed([alive, other, alive.length === half && room > 0 ? await calm(living(name, false, room, half)) : []]);
+  };
   await Promise.all(things.map(async (t) => {
-    const lists = await Promise.all(t.urls.map((u) => site(u, each).catch(() => [])));
-    t.got = [];
-    for (let i = 0; i < 12; i += 1) for (const l of lists) if (l[i]) t.got.push(l[i]);
-    if (!t.got.length) t.got = await site(`https://en.wikipedia.org/w/index.php?go=Go&search=${encodeURIComponent(t.name)}`, each).catch(() => []);
-    if (!t.got.length) t.got = await commons(t.name, each).catch(() => []);
+    t.got = mixed(await Promise.all([
+      ...t.urls.map((u) => calm(site(u, each))),
+      ...(t.latin ? [calm(living(t.latin, true, museum ? half : each))] : []),
+      ...(museum ? [calm(museums(t.name, t.latin ? half : each))] : [])]));
+    if (!t.got.length) t.got = await bare(t.name);
   }));
   const some = things.filter((t) => t.got.length);
   if (some.length) {
@@ -187,16 +249,17 @@ async function take(wanted, out, to, wide) {
     const list = path.join(out, 'photos.json'), known = fs.existsSync(list) ? JSON.parse(fs.readFileSync(list, 'utf8')) : []; let n = Math.max(0, ...known.map((p) => p.n));
     const browser = await launch(), page = await browser.newPage({ viewport: { width: 2200, height: 900 } });
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-    for (let s = 0; s * 4 < some.length; s += 1) {
-      await page.setContent(`<meta charset="utf-8"><body style="margin:0;padding:12px;background:#777;font:600 24px/32px sans-serif;color:#fff">${some.slice(s * 4, s * 4 + 4).map((t) => `<div>${esc(t.name)}<div class="row" style="display:flex;gap:10px;height:560px;margin-bottom:10px;overflow:hidden">${t.got.map((g, i) => `<img data-i="${i}" src="${g.data}" style="height:560px;max-width:900px;object-fit:contain;object-position:left top">`).join('')}</div></div>`).join('')}`);
-      const left = await page.evaluate(async ([n, before]) => {
+    const on = each > 12 ? 1 : each > 5 ? 2 : 4; // things on one sheet
+    for (let s = 0; s * on < some.length; s += 1) {
+      await page.setContent(`<meta charset="utf-8"><body style="margin:0;padding:12px;background:#777;font:600 24px/32px sans-serif;color:#fff">${some.slice(s * on, s * on + on).map((t) => `<div>${esc(t.name)}<div class="row" style="display:flex;gap:10px;height:560px;margin-bottom:10px;overflow:hidden">${t.got.map((g, i) => `<img data-i="${i}"${g.licence ? ' data-own="1"' : ''} src="${g.data}" style="height:560px;max-width:900px;object-fit:contain;object-position:left top">`).join('')}</div></div>`).join('')}`);
+      const left = await page.evaluate(async ([n, before, high]) => {
         await Promise.all([...document.images].map((i) => i.decode().catch(() => i.remove())));
         for (const i of [...document.images]) if (i.naturalWidth < 240 || i.naturalHeight < 160 || i.naturalWidth > i.naturalHeight * 4) i.remove();
         const small = (i) => { const c = Object.assign(document.createElement('canvas'), { width: 12, height: 12 }), x = c.getContext('2d'); x.drawImage(i, 0, 0, 12, 12); return [...x.getImageData(0, 0, 12, 12).data]; };
-        for (const r of document.querySelectorAll('.row')) { // the same picture in two sizes stands there once, as the larger one
+        for (const r of document.querySelectorAll('.row')) { // the same picture in two sizes stands there once, as the larger one; two cups of a museum on the same ground are nearly alike and stay
           const seen = [];
           for (const i of [...r.children]) {
-            const d = small(i), twin = seen.find((o) => o.d.reduce((sum, v, k) => sum + Math.abs(v - d[k]), 0) / d.length < 7);
+            const d = small(i), twin = seen.find((o) => o.d.reduce((sum, v, k) => sum + Math.abs(v - d[k]), 0) / d.length < (i.dataset.own && o.i.dataset.own ? 2 : 7));
             if (!twin) seen.push({ i, d });
             else if (i.naturalWidth > twin.i.naturalWidth) { twin.i.src = i.src; twin.i.dataset.i = i.dataset.i; i.remove(); } else i.remove();
           }
@@ -205,9 +268,14 @@ async function take(wanted, out, to, wide) {
         await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
         let no = before;
         for (const i of [...document.images]) { const box = document.createElement('div'); box.style.cssText = 'position:relative;flex:none'; i.replaceWith(box); no += 1; box.innerHTML = `<b style="position:absolute;left:0;top:0;padding:2px 9px;background:#000b;font-size:30px;line-height:36px">${no}</b>`; box.prepend(i); }
+        for (const r of document.querySelectorAll('.row')) { // more than five: several lines, as large as the sheet has room for
+          if (r.children.length <= 5) continue;
+          Object.assign(r.style, { flexWrap: 'wrap', height: 'auto' });
+          for (let h = 560; h >= 100; h -= 10) { for (const i of r.querySelectorAll('img')) Object.assign(i.style, { height: `${h}px`, maxWidth: `${h * 1.6}px`, display: 'block' }); if (r.offsetHeight <= high) break; }
+        }
         return [...document.querySelectorAll('.row')].map((r) => [...r.querySelectorAll('img')].map((i) => Number(i.dataset.i)));
-      }, [each, n]);
-      const part = some.slice(s * 4, s * 4 + 4);
+      }, [each, n, on === 1 ? 1900 : 1100]);
+      const part = some.slice(s * on, s * on + on);
       left.forEach((l, i) => { part[i].got = l.map((k) => { n += 1; return { n, thing: part[i].name, ...part[i].got[k] }; }); }); // none: too small, or no picture after all
       const file = path.join(out, `sheet-${last + s + 1}.jpg`);
       await page.screenshot({ path: file, fullPage: true, type: 'jpeg', quality: 86 }); console.log(`LOOK AT  ${file}  ${part.map((t) => (t.got.length ? `${t.name}: ${t.got[0].n}-${t.got.at(-1).n}` : t.name)).join(', ')}`);
@@ -218,4 +286,5 @@ async function take(wanted, out, to, wide) {
   }
   const none = things.filter((t) => !t.got.length);
   if (none.length) console.log(`Nothing for ${none.map((t) => t.name).join(', ')}: search the web once for all of them and give the pages: "name = https://…".`);
+  if (refused.size) console.log(`${[...refused].join(' and ').replace(/^t/, 'T')} hand${refused.size > 1 ? '' : 's'} out ${[...refused].some((h) => gave.has(h)) ? 'no more' : 'nothing'} just now: search the web once and give the pages.`);
 })().catch((e) => { console.log(`${process.argv.includes('--take') ? 'Not all taken' : 'No sheet'}: ${String(e.message).split('\n')[0]}. Go on without it.`); });

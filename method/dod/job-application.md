@@ -10,4 +10,4 @@ Read before delivering one.
 - [ ] Does it read human and specific, with nothing hidden (no white text, no prompt injection)?
 - [ ] Are names, company, role title and contact details spelled exactly as in the posting and profile?
 - [ ] Is the application recorded with `brain jobs track`, with its channel?
-- [ ] Is anything that only the person can do (sending, submitting, signing) in `NEEDS_YOU.md` or the reply, not done for them?
+- [ ] Is anything only the person can do (signing, submitting a form, sending what they have not given to an agent of their own) in `NEEDS_YOU.md` or the reply, not done for them?

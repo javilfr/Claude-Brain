@@ -109,20 +109,6 @@ class LintTests(unittest.TestCase):
         self.assertIn("one at a time in a row: 1", lines)
         self.assertIn("models used by the main conversation: 2", lines)
 
-    def test_skill_audit_counts_only_what_the_owner_typed(self):
-        (self.b / ".claude/skills/demo/SKILL.md").write_text('---\nname: demo\ndescription: Use for "Start running" or "Continue".\n---\nbody\n')
-        rows = [
-            {"type": "user", "message": {"content": "Start running"}},
-            {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Skill", "input": {"skill": "demo"}}]}},
-            {"type": "user", "message": {"content": "[SYSTEM NOTIFICATION] a helper said: Continue"}},
-            {"type": "user", "message": {"content": "Continue"}},
-            {"type": "assistant", "message": {"content": [{"type": "text", "text": "ok"}]}},
-            {"type": "user", "message": {"content": "thanks, discontinued that"}},
-        ]
-        lines = "\n".join(lint.skill_audit(self.write_transcript(rows), self.b))
-        self.assertIn("demo×1", lines)
-        self.assertIn("trigger phrase for demo appeared 1 time(s)", lines)
-
 
 class TheReadme(unittest.TestCase):
     def test_it_names_every_command(self):

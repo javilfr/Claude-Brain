@@ -34,7 +34,7 @@ class Scripts(unittest.TestCase):
             "agent('say agentType', {label:'x'})": (1, 1),
             "const o={agentType:'reader'}; agent('x',o); agent('y',{...o,label:'k'})": (2, 0),
             "const o={label:'reader'}; agent('x',o)": (1, 1),
-            "agent('x',{agentType:'scout'}); agent('y',{label:'k'})": (2, 1),
+            "agent('x',{agentType:'builder'}); agent('y',{label:'k'})": (2, 1),
             "// agent('x')\n/* agent('y') */ agent('z',{agentType:'eye'})": (1, 0),
             "const a=s.replace(/[\"'(]/g,''); agent(a,{agentType:'eye'})": (1, 0),
             "const a=b/2; const c='x'; agent(c,{label:`${a/2}`})": (1, 1),
@@ -107,7 +107,7 @@ class Hook(unittest.TestCase):
         self.assertEqual(code, 2)
         for a in ("builder (", "eye (", "guest (", "reader ("):
             self.assertIn(a, said)
-        for a in ("scout (", "maker", "researcher ("):
+        for a in ("reviewer (", "maker", "researcher ("):
             self.assertNotIn(a, said)
         self.assertIn("you make it yourself", said)
 

@@ -1,5 +1,5 @@
 """Pins for the start-of-session orientation: which lines `boot` prints, in
-what mode, and the exit codes of `detect` and `boot`."""
+what mode, and the exit code of `boot`."""
 import argparse
 import datetime as dt
 import io
@@ -149,10 +149,10 @@ class BootPins(Base):
             chat = Path(t) / "chat.jsonl"
             chat.write_text(json.dumps({"type": "user", "timestamp": "2026-12-22T18:00:00.000Z",
                                         "message": {"role": "user", "content": "First tell me where we are, then go on."}}) + "\n"
-                            + json.dumps({"type": "assistant", "message": {"id": "m", "role": "assistant", "content": [{"type": "tool_use", "id": "t1", "name": "Bash", "input": {"command": "python3 /b/bin/brain route 'make the lighthouse red'"}}]}}) + "\n", encoding="utf-8")
+                            + json.dumps({"type": "assistant", "message": {"id": "m", "role": "assistant", "content": [{"type": "tool_use", "id": "t1", "name": "Bash", "input": {"command": "python3 /b/bin/brain recall 'make the lighthouse red'"}}]}}) + "\n", encoding="utf-8")
             env = {**{k: v for k, v in os.environ.items() if k not in ("BRAIN_HANDS_OFF", "CLAUDE_CODE_SESSION_ID")}, "BRAIN_SESSION_ID": "asked",
                    "BRAIN_TRANSCRIPT": str(chat), "BRAIN_HOOK_STATE": t, "BRAIN_NOW": "2026-12-22T18:05:00Z"}
-            call = lambda **more: subprocess.run([sys.executable, str(c.BRAIN_ROOT / "bin" / "brain"), "route", "make the lighthouse red"],
+            call = lambda **more: subprocess.run([sys.executable, str(c.BRAIN_ROOT / "bin" / "brain"), "recall", "make the lighthouse red", "--project", "none"],
                                                  capture_output=True, text=True, env={**env, **more}, timeout=60)
             one, two = call(), call(BRAIN_HANDS_OFF="1")
             self.assertEqual((one.returncode, one.stdout), (two.returncode, two.stdout))
@@ -325,15 +325,8 @@ class BrainWorkPins(Base):
 
 
 class CommandPins(Base):
-    def test_detect_and_boot_exit_zero_and_print(self):
+    def test_boot_exits_zero_and_prints(self):
         p = self.project("cmd")
-        code, out = run(detect.cmd_detect, name=None, project=str(p), json=False)
-        self.assertEqual(code, 0)
-        self.assertEqual(out.splitlines()[0], "mode: work · project: cmd")
-        self.assertEqual(out.splitlines()[1], "  cmd: managed")
-        code, out = run(detect.cmd_detect, name=None, project=str(p), json=True)
-        self.assertEqual(code, 0)
-        self.assertEqual(json.loads(out)["mode"], "work")
         code, out = run(detect.cmd_boot, request=None, name=None, project=str(p))
         self.assertEqual(code, 0)
         self.assertIn("mode: work", out.splitlines()[0])

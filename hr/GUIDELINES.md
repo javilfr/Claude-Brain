@@ -20,7 +20,7 @@ Plus three to five `method` lines: concrete, checkable practices, each with its 
 | `id` | kebab-case, unique | 30 characters |
 | `name` | plain function name | 6 words |
 | `group` | one of the ten rack groups | |
-| `base_agent` | which of the six runtime agents carries it (sets tools and default model) | |
+| `base_agent` | which of the five runtime agents carries it (sets tools and default model) | |
 | `role` | optional: take another role's model tier. Read-only work that needs commands uses `base_agent: reviewer` (it has no Edit tool) with `role: researcher`, so it runs on the cheaper tier | |
 | `families` | software, data, knowledge, language, operations | at least one |
 | `when` | the situation that calls for it, with the words a task description would use | 35 words |

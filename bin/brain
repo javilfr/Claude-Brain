@@ -52,7 +52,7 @@ def main(argv=None) -> int:
         except Exception:
             pass  # the command that needs it says so
     wanted = (argv if argv is not None else sys.argv[1:])[:1]
-    if broken and wanted and any(b.split(" ")[0] in wanted[0] or wanted[0] in ("plan", "close", "learn", "map") for b in broken) and wanted[0] not in sub.choices:
+    if broken and wanted and any(b.split(" ")[0] in wanted[0] or wanted[0] in ("plan", "close", "learn") for b in broken) and wanted[0] not in sub.choices:
         print(f"the '{wanted[0]}' command is unavailable: " + "; ".join(broken))
         return 1
     args = parser.parse_args(argv)
