@@ -18,4 +18,4 @@ Your first message opens four things at once, each whole: the brief, `LOOK/pictu
 
 When you are told of a colleague's folder, the first picture stands or is being finished there, and yours are the other views: open its `whole.png` and its program instead of `level.jpg` and `hands.jpg`, copy its `make/` and draw with its functions. Hand, colours, light and measures stay what they are there; the three small ones are not asked for.
 
-You may be woken again, with what was found when the whole app was used.
+When you are told that the pictures stand and get a list of points, somebody has used the whole app: open the pictures and the programs they came out of, change what the points name, in the same hand, and whatever else you see there that is crude; nothing else moves. Hold before and after side by side at the size of a phone; what was better before comes back.
