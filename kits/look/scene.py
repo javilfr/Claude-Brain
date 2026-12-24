@@ -22,8 +22,38 @@ import numpy as np
 from PIL import Image
 
 WIDE = {'phone': 390, 'desk': 1440}
+AIR = 12  # points between the edge of a window and a thing that has to be seen whole
 CELL = 6  # points: how finely a finger's place on a piece is known
 SMALL = 7000  # bytes: a smaller piece travels with the others in one file, a number, a ring, a stone in flight
+
+
+def near_the_cut(view, words, form):
+    """What a low window would cut by a hair: large things and words that begin just above "keep", or end just at its foot. Whatever reaches further out was meant to be cut."""
+    a, b = view['keep']
+    for name, it in view['pieces'].items():
+        x, y, w, h = it['states'][it['first'] or next(iter(it['states']))][0]['at']
+        if it['first'] is not None and w * h > 6000:
+            yield name, y, y + h
+    for name, w in words.items():
+        at = w.get(form) or w.get(form.split('-')[0]) if isinstance(w, dict) else None
+        if at:
+            yield f'the words "{name}"', at[1], at[1] + 1.25 * (at[3] if len(at) > 3 else w.get('size', 17))
+
+
+def cut(view, words, form):
+    a, b = view['keep']
+    return [n for n, y, z in near_the_cut(view, words, form) if a - 40 < y < a + AIR / 2 < z or y < b - AIR / 2 < z <= b + AIR]
+
+
+def whole_things(view, words, form):
+    (a, b), names = view['keep'], cut(view, words, form)
+    for n, y, z in near_the_cut(view, words, form):
+        if n in names:
+            if a - 40 < y < view['keep'][0] + AIR / 2:
+                a = min(a, max(0, round(y - AIR, 1)))
+            if view['keep'][1] - AIR / 2 < z <= view['keep'][1] + AIR:
+                b = max(b, min(view['size'][1], round(z + AIR, 1)))
+    return a, b
 
 
 def save(im, path, q):
@@ -130,7 +160,10 @@ def main():
             else:
                 trouble.append(f'{form}: ground and whole picture have two sizes')
             joined.convert('RGB').resize((im.width // 2, im.height // 2), Image.LANCZOS).save(os.path.join(src, f'joined-{form}.jpg'), quality=88)
-        a_, b_ = view['keep']
+        a_, b_ = whole_things(view, words, form)
+        if [a_, b_] != view['keep']:
+            trouble.append(f'{form}: "keep" would have cut {" and ".join(cut(view, words, form))}: it goes from {a_} to {b_} now')
+            view['keep'] = [a_, b_]
         if form.startswith('phone') and (b_ - a_) > 700:
             trouble.append(f'{form}: {round(b_ - a_)} points may not be cut; a phone in Safari shows about 700 at once: say in "keep" what truly has to be seen')
     for day, form in (('phone', 'phone-night'), ('desk', 'desk-night')):  # without pieces of its own the night borrows those of the day

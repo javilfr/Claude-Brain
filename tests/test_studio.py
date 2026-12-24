@@ -374,6 +374,19 @@ s.words('line', 'Flick it low.'); s.tap('ball', () => { log.push('ball'); s.set(
             for kind in (".avif", ".webp"):
                 self.assertTrue((self.at / f"app/img/lake/{form}{kind}").stat().st_size, form)
 
+    def test_a_title_whose_head_would_be_cut_by_a_low_window_is_kept_whole_and_what_was_meant_to_be_cut_is_not(self):
+        spec = importlib.util.spec_from_file_location("scene_tool", LOOK / "scene.py")
+        tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tool)
+        thing = lambda x, y, w, h, first="rest": {"first": first, "states": {"rest": [{"at": [x, y, w, h]}]}}
+        porto = {"size": [390, 844], "keep": [50, 745], "pieces": {"name": thing(183, 44, 190, 74), "table": thing(133, 670, 257, 143), "gull": thing(327, 41, 32, 7), "splash": thing(0, 45, 200, 90, None)}}
+        self.assertEqual(tool.cut(porto, {}, "phone"), ["name"], "a gull may be cut, a title not; what is not there yet does not count")
+        self.assertEqual(tool.whole_things(porto, {}, "phone"), (32, 745), "the table reaches far below: whoever drew it wanted it cut")
+        self.assertEqual(tool.whole_things({**porto, "keep": [30, 745]}, {}, "phone"), (30, 745), "nothing to do, yet it was changed")
+        self.assertEqual(tool.whole_things({**porto, "keep": [28, 806]}, {}, "phone"), (28, 825), "the table's legs end a hair below the cut")
+        line = {"line": {"phone": [84, 45, 290, 19], "size": 19}}
+        self.assertEqual(tool.whole_things({**porto, "pieces": {}}, line, "phone-night"), (33, 745), "words that change are cut as easily as drawn ones")
+
     def test_on_a_phone_and_a_computer_every_piece_lies_where_it_was_drawn_and_answers_a_finger_beside_it(self):
         r = node("-e", """const { launch, serve } = require(process.argv[1]); (async () => {
   const s = await serve(process.argv[2]); const base = typeof s === 'string' ? s : s.url || `http://127.0.0.1:${s.port || s.address().port}`;
