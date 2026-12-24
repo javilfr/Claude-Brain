@@ -8,7 +8,8 @@ reads  phone.png  desk.png               the whole picture as it stands before a
        pieces/phone/<name>.<state>.png    a picture of the full size, clear but for this one piece with its shadow; `<name>.<state>.2.png`, `.3.png`:
                                           more prints of the same, shown in turn, for what stirs. desk/ the same way
        -night after phone or desk         the same by night: phone-night.png, ground/phone-night.png, pieces/phone-night/
-       pieces/pieces.json                 {"keep": {"phone": [60, 750]},                  what may not be cut, from .. to, in points from the top
+       pieces/pieces.json                 {"keep": {"phone": [60, 750]},                  what may not be cut, from .. to, in points from the top; a picture
+                                                                                          longer than any screen needs none: one scrolls to its foot
                                            "stone-1": {"says": "the green stone, flat and light", "over": 3, "first": "lying"},
                                            "splash": {"says": "a splash", "over": 4, "first": null},       null: not there until the app shows it
                                            "words": {"line": {"phone": [24, 118, 342], "desk": [90, 210, 420], "font": "Alegreya Sans", "weight": 600,
@@ -161,6 +162,9 @@ def main():
                 trouble.append(f'{form}: ground and whole picture have two sizes')
             joined.convert('RGB').resize((im.width // 2, im.height // 2), Image.LANCZOS).save(os.path.join(src, f'joined-{form}.jpg'), quality=88)
         a_, b_ = whole_things(view, words, form)
+        if view['size'][1] > view['size'][0] * (.8 if form.startswith('desk') else 2.4):  # a page: scene.js cuts nothing of it
+            view['keep'] = [0, view['size'][1]]
+            continue
         if [a_, b_] != view['keep']:
             trouble.append(f'{form}: "keep" would have cut {" and ".join(cut(view, words, form))}: it goes from {a_} to {b_} now')
             view['keep'] = [a_, b_]
