@@ -580,14 +580,44 @@ class Sheet:
             s._put({s.ink(colour, lit): m}, m, x0, y0)
         return W
 
+    def _figure(s, p, r, col, flesh, lit, cuts):
+        """One part with its relief: the inks from deepest shade to light, between them cuts that go round the form; hair is cut along its strands."""
+        o = np.asarray(p['outline'], F); size = float(np.sqrt(max(1, cv2.contourArea(o)))); n = p['name']; m, x0, y0 = s._shape(o); h, w = m.shape
+        X, Y = np.meshgrid((np.arange(w) + x0 + .5) / s.px, (np.arange(h) + y0 + .5) / s.px); T, C, way = r.at(p['outline'], X, Y, p['colour'])
+        base = s.ink(col, lit); d1 = s.darker(col, 1, lit); d2 = s.darker(col, 2, lit); up = s.lighter(base, lit); hair = n in ('hair', 'beard')
+        ramp = [d1, base] if flesh else [d2, d1, base]; ramp = [a for i, a in enumerate(ramp) if a not in ramp[i + 1:]]
+        T = cv2.GaussianBlur(T, (0, 0), max(.5, .3 * s.px)); a = np.radians(way + (0 if hair else 90)); v = (np.cos(a).astype(F), np.sin(a).astype(F))
+        lev = np.interp(T, [-1, -.78, -.46, -.12] if flesh else [-1, -.62, -.30, .05], [-.1, .45, .75, 1.3]) if len(ramp) == 2 else np.interp(T, [-1, -.80, -.62, -.38, -.14, .05], [-.1, .4, .9, 1.35, 1.8, 2.4]) if len(ramp) == 3 else np.zeros((h, w))
+        if up != base and not flesh: ramp = ramp + [up]; lev = lev + np.interp(T, [.42, .66, .95], [0, .45, 1.1]) * (lev >= len(ramp) - 2)
+        gap = min(s.gap * .55, max(1.5, size * .07)); length = max(5, size * .22); put = lambda e, R_, l: s._put(s._lay(e, x0, y0, R_, l.astype(F), v, gap, length, cuts if size > 14 else .02, .8 * s.px ** 2), e, x0, y0)
+        if len(ramp) > 1: put(m, ramp, lev)
+        else: s._put({base: m}, m, x0, y0)
+        far = np.zeros((1, 1), bool) if r.plain or flesh else np.abs(C - rgb(p['colour'])).sum(2) > .36      # a second colour: stripes, stars, a turned-up hem
+        if far.any() and not flesh:
+            c2 = s.ink(np.median(C[far & (m > .5)], 0) if (far & (m > .5)).any() else col, lit); e = np.minimum(m, cv2.GaussianBlur(far.astype(F), (0, 0), .5))
+            if c2 != base: d = s.darker(c2, 1, lit); l2 = np.interp(T, [-1, -.5, -.2], [-.1, .4, 1.2]); (put(e, [d, c2], l2) if d != c2 else s._put({c2: e}, e, x0, y0))
+        mark = s.darker(col, 1 if flesh else 2, lit)
+        for l, t, wd, c in r.seams(p['outline']):
+            k = mark if t < 0 else up
+            if k != base: s.line(l, max(.5, min(1.4, wd * 1.1)), k, smooth=len(l) < 12, lit=lit)
+        for x, y, d, c in r.dots(p['outline']): s.area([(x + max(.8, d) * math.cos(z), y + max(.8, d) * math.sin(z)) for z in np.linspace(0, 6.28, 13)[:-1]], c, lit=lit)
+
     def person(s, parts, rim=.5, lit=False, cuts=.5):
         """Parts from people.py, back to front."""
         if rim:
             for p in parts:
                 m, x0, y0 = s._shape(p['outline']); s._rim(m, x0, y0, rim)
+        for p in parts:                         # the dark place under what touches the ground
+            r = p.get('relief'); t = r.touch(p['outline']) if r is not None and r.fits(p['outline']) else None
+            if t is not None:
+                s.shadow(t, 0, 0)
         skin = {'face', 'hand', 'neck', 'ear', 'head', 'leg', 'arm'}; tone = next((p['colour'] for p in parts if p['name'] == 'face'), None)
         for p in parts:
             if p['name'] == 'cheek' and tone is not None:
+                continue
+            r = p.get('relief')
+            if r is not None and r.fits(p['outline']) and p['name'] not in ('eye', 'brow'):
+                s._figure(p, r, tone if tone is not None and p['name'] in skin else p['colour'], p['name'] in skin, lit, cuts)
                 continue
             o = np.asarray(p['outline'], F); size = float(np.sqrt(max(1, cv2.contourArea(o))))
             col = tone if tone is not None and p['name'] in skin else p['colour']; base = s.ink(col, lit); dark = s.darker(col, 1, lit)

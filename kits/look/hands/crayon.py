@@ -37,7 +37,7 @@ LAND
   ground(shape, colour)   stones(shape, size, dens, keep)   stone(kind, x, y, rx, ry, turn, seed, angular) Sheet.ROCKS
 WATER  mirror(y, y1) turns over what stands above y   shallows(draw, y0, edge) clear water over draw's ground, edge a number or f(x)   water(shape, colour, wind)   rings(x, y, r)   reflect(draw, x, y, w, h, foot)
 BUILT  lit: share of windows with light at night, 0..1.   house(x, y, w, floors, lit)   front(quad, floors, cols, colour, kind, shutters, door, shade, lit)   wall(shape, kind, colour, size, joint) plaster brick slabs tiles planks cobbles   window(x, y, w, h, shutters, balcony, lit)
-PEOPLE  person(figure(...)) from people.py; 100 to 330 points high
+PEOPLE  person(figure(...)) from people.py; 100 to 330 points high; what they throw: shadow(people.shadow(parts), 2, .6, toward=(0, 0)) before them
 
 MEASURES  Outline .5 to 1 point, a drawn line 1 to 3, title 58 and more, small line 14 and more. Three tones to a thing. 390 x 844 at px=2: 9 to 17 s; px=1: 3 to 7 s for the masses. First run some seconds more. Needs a C compiler.
 
@@ -214,6 +214,22 @@ def tone(c, k):
     y = np.clip(q[..., 2] / .11, 0, 1)                             # yellow in the shade goes to orange, not to green
     q[..., 1] -= (k < 0) * .045 * k * y * (q[..., 1] > -.05)
     q[..., 2] += .012 * k if k > 0 else .035 * k * (1 - y)
+    return from_lab(q)
+
+
+FLESH = {'face', 'hand', 'neck', 'ear', 'arm', 'finger', 'thumb', 'leg'}
+TREADS = ([-1, -.90, -.82, -.66, -.60, -.44, -.38, -.20, -.13, .12, .19, .40, .48, .72, .80, 1], [-1, -1, -.80, -.76, -.56, -.52, -.34, -.27, 0, .05, .26, .30, .52, .56, .82, .86])   # light on a body -> flat steps
+
+
+def tones(c, k):
+    """tone() for a whole picture c with a k for every place"""
+    q, k = to_lab(np.asarray(c, np.float32)).copy(), np.asarray(k, np.float32)
+    up, dn = np.maximum(k, 0), np.minimum(k, 0)
+    q[..., 0] = q[..., 0] + (1 - q[..., 0]) * .62 * up + q[..., 0] * .52 * dn
+    q[..., 1:] *= (1 - .45 * up + .15 * dn)[..., None]
+    y = np.clip(q[..., 2] / .11, 0, 1)
+    q[..., 1] -= .045 * dn * y * (q[..., 1] > -.05)
+    q[..., 2] += .012 * up + .035 * dn * (1 - y)
     return from_lab(q)
 
 
@@ -1556,13 +1572,55 @@ class Sheet:
             for sd in (-1, 1):
                 s.line([[x + sd * w * .36, y + 2.4], [x + sd * w * .62, y + 5.6], [x + sd * w * .95, y + 10]], .35, '#f4f4e8', .2, 1.3)
 
+    def _figure(s, p, o, m, rough, edge):
+        """one part with its relief: the light in seven tones with a drawn border, the grain along the thread, the outline only where it is dark"""
+        r, n, (x0, y0, a) = p['relief'], p.get('name', ''), m
+        h, w = a.shape
+        X, Y = np.meshgrid((np.arange(w) + x0 + .5) / s.px, (np.arange(h) + y0 + .5) / s.px)
+        T, c, way = r.at(p['outline'], X, Y, p['colour'])
+        g = s.grain(m, way, .7, 5, None) * (.05 if n in FLESH else .11)
+        size = float(np.linalg.norm(np.ptp(o, 0)))
+        k = np.interp(T + g * min(1, size / 30), *TREADS)
+        s.area(o, tones(c, k), along=way, mark=.6 if n == 'hair' else .7, length=9 if n == 'hair' else 6, rough=rough * (.55 if n in FLESH else 1.25))
+        q = min(1.0, .25 + size / 90)
+        if edge and size > 6:
+            e = spaced(np.concatenate([o, o[:1]]), 2.)
+            i = lambda z, v: z[np.clip((v[:, 1] * s.px - y0).astype(int), 0, h - 1), np.clip((v[:, 0] * s.px - x0).astype(int), 0, w - 1)]
+            d = np.gradient(e, axis=0)
+            d = np.stack([-d[:, 1], d[:, 0]], 1) / np.maximum(1e-4, np.linalg.norm(d, axis=1))[:, None] * 1.6
+            d *= 1 if np.sum(e[:-1, 0] * e[1:, 1] - e[1:, 0] * e[:-1, 1]) > 0 else -1
+            t = i(T, e + d)
+            L = []
+            for j in range(0, len(e) - 1, 4):                       # lost on the side of the light, firm in the shade
+                v = float(t[j:j + 5].mean())
+                if v < .06:
+                    wd = edge * q * (.45 + .75 * min(1, -v + .1))
+                    L.append((e[j:j + 5], wd, tone(p['colour'], -.92 if v < -.3 else -.7), wd * .8, wd))
+            s.strokes(L, over=True)
+        L = []
+        for l, t, wd, col in r.seams(p['outline']):
+            wd = max(.3, wd)
+            L.append((l, wd * .8, tone(p['colour'] if col is None else col, t), wd * .5, wd))
+        s.strokes(L)
+        for x, y, z, col in r.dots(p['outline']):
+            s.area(oval(x, y, max(.6, z)), col, rough=0)
+
     def person(s, parts, rough=.12, edge=.55):
         """the parts of people.py, from back to front: each in its colour, its shade as a second tone, its lines with the point"""
+        for p in parts:                                             # the dark place under what touches the ground
+            t = p['relief'].touch(p['outline']) if p.get('relief') is not None and p['relief'].fits(p['outline']) else None
+            if t is not None:
+                s.shadow(t, 2.2, .62, toward=(0, 0))
         for p in parts:
             o, c = _f(p['outline']), p['colour']
             m = s.mask(o)
             if m is None:
                 continue
+            if p.get('relief') is not None:
+                if p['relief'].fits(p['outline']):
+                    s._figure(p, o, m, rough, edge)
+                if p['relief'].fits(p['outline']) or p['relief'].skip:
+                    continue
             al = 80 if p.get('along') is None else p['along']
             skin = any(k in p.get('name', '') for k in ('face', 'hand', 'skin', 'neck', 'ear', 'head'))
             s.area(o, c, along=al, mark=.7, length=8, rough=rough * (.6 if skin else 1))

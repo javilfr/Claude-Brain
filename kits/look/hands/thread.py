@@ -490,10 +490,30 @@ class Sheet:
                 s.flush(); m = np.clip(m * (1.15 if small else 1.5), 0, 1)[..., None]; s.img[b0:b1, a0:a1] = was * (1 - m) + s.img[b0:b1, a0:a1] * m
         return left, y - size * .75, right - left, bot - y + size
     # ----- people, and what moves by itself
+    def _figure(s, p, r, w):
+        """one part with its relief: silk in shaded threads, every stitch the colour of its place, along cloth and hair"""
+        o = np.asarray(p['outline'], np.float32); n = str(p.get('name', '')); A = Shape(o); flesh = n in ('face', 'hand', 'neck', 'ear', 'leg', 'arm', 'finger', 'thumb'); hair = n in ('hair', 'beard'); big = min(A.w, A.h); O = p['outline']; base = p['colour']
+        def tone(x, y):
+            x, y = np.broadcast_arrays(np.asarray(x, np.float32), np.asarray(y, np.float32)); T, c, _ = r.at(O, x.ravel(), y.ravel(), base); T = np.interp(T, [-1, -.86, -.80, -.62, -.56, -.36, -.30, -.10, .10, .30, .36, .60, .66, 1], [-1, -1, -.76, -.72, -.50, -.46, -.22, 0, 0, .24, .30, .52, .62, .95])[:, None].astype(np.float32); d = c * np.float32([.46, .40, .44]) + np.float32([.10, .03, .03]) * c if flesh else c * np.float32([.26, .28, .36]) + np.float32([.012, .014, .035])
+            return np.where(T < 0, c * (1 + T) - d * T, c + (np.float32([1, .965, .87]) - c) * T * (.50 if flesh else .62)).reshape(x.shape + (3,))
+        way = lambda x, y: r.at(O, *np.broadcast_arrays(np.asarray(x, np.float32), np.asarray(y, np.float32)))[2]
+        if big < 1.2 * w: s.area(A, tone, w=.4 * w, length=big, flat=1, under=.9)
+        elif flesh: s.area(A, tone, way, w=.42 * w + .08, length=3.8 * w, cover=3., pad=.35 * w, flat=1., vary=.006, under=.98, shadow=.10, sheen=.14, wild=.03)
+        else: s.area(A, tone, way, w=(.46 if hair else .60) * w, length=w * (8 if hair else 4.6), cover=2.4, pad=.6 * w, vary=.03 if hair else .02, under=.96, wild=.03, shadow=.22, sheen=.42 if hair or n == 'shoe' else .24)
+        for l, t, wd, col in r.seams(O): c = rgb(base if col is None else col); s.line(l, float(np.clip(wd * .9, .34 * w, .75 * w)), c * (1 + t * .75) if t < 0 else mix(c, '#fff4dc', t), shadow=.08, sheen=.15, alpha=.9)
+        D = r.dots(O)
+        if D: s.knots([d[0] for d in D], [d[1] for d in D], np.maximum(.5, [d[2] * .8 for d in D]), np.array([d[3] for d in D], np.float32))
+
     def person(s, parts, w=None):
         """a figure from people.py, sewn part by part from back to front"""
         hgt = np.ptp(np.vstack([np.asarray(p['outline']) for p in parts])[:, 1]); w = w or float(np.clip(hgt / 230, .5, 1.05)); SKIN = ('face', 'hand', 'neck', 'ear', 'leg', 'foot', 'arm', 'cheek')
+        for p in parts:                                      # the dark place under what touches the ground
+            r = p.get('relief'); t = r.touch(p['outline']) if r is not None and r.fits(p['outline']) else None
+            if t is not None: s.shadow(t, 0, 1.6, .5)
         for p in parts:
+            r = p.get('relief')
+            if r is not None and r.skip: continue
+            if r is not None and p.get('name') not in ('eye', 'brow') and r.fits(p['outline']): s._figure(p, r, w); continue
             o = np.asarray(p['outline'], np.float32); n = str(p.get('name', '')); c = rgb(p['colour']); A = Shape(o); skin = n in SKIN; mid = p.get('middle'); al = p.get('along') or 0.; big = min(A.w, A.h)
             if n == 'eye': s.knots([o[:, 0].mean()], [o[:, 1].mean()], max(.45, np.ptp(o[:, 1]) * .42), c, shadow=0, sheen=.1); continue
             if n in ('brow', 'mouth') or big < 1.2 * w: q = o[[o[:, 0].argmin(), o[:, 0].argmax()]] if A.w > A.h else o[[o[:, 1].argmin(), o[:, 1].argmax()]]; m = o.mean(0) * 2 - q.mean(0); s.many(q[:1, 0], q[:1, 1], [m[0]], [m[1]], q[1:, 0], q[1:, 1], float(np.clip(big * .4, .4, .8 * w)), c, shadow=0, sheen=.1); continue

@@ -174,6 +174,10 @@ def _many(C, A, H, G, M, V, th, X, Y, hw, L, cols, seeds, bend, wj, dry, streak,
 
 
 # ------------------------------------------------------------------ colour and form
+FLESH = {'face', 'hand', 'neck', 'ear', 'arm', 'finger', 'thumb', 'leg'}
+TREAD = [-.88, -.64, -.42, -.18, .16, .42, .74]; LEVEL = np.array([-1.1, -.80, -.56, -.30, 0, .24, .52, .85], np.float32)      # the light on a body in eight mixtures
+
+
 def tone(c, k):
     """The same colour in the light (k > 0, warmer) or in the shade (k < 0, cooler and fuller): what a painter mixes, not grey. k about -1..1"""
     q = to_lab(rgb(c)); k = np.asarray(k, F); q = np.array(np.broadcast_to(q, np.broadcast_shapes(q.shape[:-1], k.shape) + (3,)))
@@ -468,12 +472,28 @@ class Sheet:
             s.T[y0:y0 + m.shape[0], x0:x0 + m.shape[1]] *= 1 - .8 * m; bx = [min(bx[0], X), min(bx[1], Y - size), max(bx[2], X + tw), max(bx[3], Y + size * .25)]
         return bx[0], bx[1], bx[2] - bx[0], bx[3] - bx[1]
 
+    def _figure(s, p, r, m, x0, y0, lit):
+        """One part with its relief: a coat in seven mixed tones, then strokes round the form that keep to their tone, hair along its strands."""
+        n = p.get('name', ''); flesh = n in FLESH; hair = n in ('hair', 'beard'); h, w = m.shape; k = s.px; X, Y = np.meshgrid((np.arange(w) + x0 + .5) / k - s.E, (np.arange(h) + y0 + .5) / k - s.E); T, C, way = r.at(p['outline'], X, Y, p['colour'])
+        th = 2 * cv2.distanceTransform((np.pad(m, 1) > .5).astype(np.uint8), cv2.DIST_L2, 3).max() / k; T = cv2.GaussianBlur(T, (0, 0), max(.5, min(.6, th * .02) * k)) + .03 * noise(h, w, max(2., 3 * k), int(s.rng.integers(1 << 20)))
+        V = np.digitize(T, TREAD).astype(F); K = LEVEL[V.astype(int)] * (.8 if flesh else 1.); q = tone(C, K); a = np.radians(way) + (0 if hair or flesh or n in ('hat', 'beanie') else math.pi / 2)
+        S_ = (slice(y0, y0 + h), slice(x0, x0 + w)); z = s.col(q.reshape(-1, 3), lit, X.ravel(), Y.ravel()).reshape(h, w, 3) if s.night and s.lamps and not lit else s.col(q, lit); o = s.A[S_]; u = o + m - o * m; s.C[S_] += (z - s.C[S_]) * (m / np.maximum(u, 1e-4))[..., None]; s.A[S_] = u
+        pick = lambda xi, yi: q[yi, xi]; sz = float(np.clip(th * (.16 if flesh else .13), .75, 4.2)); kw = dict(V=V, lit=lit, hue=.003 if flesh else .008)
+        if th > 2: s._paint(m, x0, y0, pick, a.astype(F), sz if not hair else min(sz, 1.3), 4 if not hair else 8, .30, dry=.3, jit=.012 if flesh else .03, bend=.08, **kw)
+        for l, t, wd, col in r.seams(p['outline']): c = p['colour'] if col is None else col; s.line(l, max(.42, wd * .8), tone(c, t * (1.15 if t < 0 else .9)), end=max(.3, wd * .5), mid=max(.45, wd), dry=.12, lit=lit, smooth=len(l) < 12)
+        for x, y, d, col in r.dots(p['outline']): s.area(oval(x, y, max(.7, d), max(.7, d)), col, under=True, edge=0, gaps=.02, lit=lit)
+
     def person(s, parts, lit=False):
-        """A figure from people.py: flat cloth in one or two tones, a warm edge on the side of the light, few folds."""
+        """A figure from people.py: cloth and hair in seven tones, painted round the form; small ones flat, with a warm edge on the side of the light."""
         if not parts: return s
         a = np.concatenate([np.asarray(p['outline'], F) for p in parts]); big = float(np.ptp(a[:, 1]))
+        for p in parts:                                # the dark place under what touches the ground
+            r = p.get('relief'); t = r.touch(p['outline']) if r is not None and r.fits(p['outline']) else None
+            if t is not None: s.shadow(t, 0, 0, op=.55)
         for p in parts:
-            o = np.asarray(p['outline'], F); c = rgb(p['colour']); m, x0, y0 = s._shape(o)
+            o = np.asarray(p['outline'], F); c = rgb(p['colour']); m, x0, y0 = s._shape(o); r = p.get('relief')
+            if r is not None and r.skip: continue
+            if r is not None and r.fits(p['outline']) and (m > .5).sum() > 12: s._figure(p, r, m, x0, y0, lit); continue
             if (m > .5).sum() < 2: s.area(o, c, edge=0, lit=lit); continue
             th = 2 * cv2.distanceTransform((np.pad(m, 1) > .5).astype(np.uint8), cv2.DIST_L2, 3).max() / s.px; skin = p.get('name', '') in ('face', 'hand', 'head', 'neck', 'ear', 'foot', 'arm', 'leg', 'skin', 'eye', 'mouth', 'nose', 'brow'); al = p.get('along'); al = al if al is not None else math.degrees(_axis(m))
             sz = float(np.clip(th * (.42 if not skin else .34), .7, 9)); e = 0. if th < 5 else .12

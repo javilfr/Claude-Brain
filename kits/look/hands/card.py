@@ -463,9 +463,37 @@ class Sheet:
                 s._lay(m, b0, a0, rgb(colour), up, drape=True, lit=lit)
         return W
 
+    def _figure(s, p, r, up, lit):
+        """One part with its relief: its sheet, and on it thin ones cut to the light and the shade, each with its own small edge."""
+        o = np.asarray(p['outline'], F); m, x0, y0 = s._mask([o]); n = p.get('name', '')
+        if m is None: return
+        h, w = m.shape; k = s.px; X, Y = np.meshgrid((np.arange(w) + x0 + .5) / k, (np.arange(h) + y0 + .5) / k); T, C, _ = r.at(p['outline'], X, Y, p['colour'], way=False); flesh = n in ('face', 'hand', 'neck', 'ear', 'arm', 'finger', 'thumb', 'leg'); size = float(np.sqrt(max(1, cv2.contourArea(o))))
+        s._lay(m, x0, y0, C, up, lit=lit); T = cv2.GaussianBlur(T, (0, 0), max(.5, min(.5, size * .02) * k))
+        for at, v in ((-.22, -.17), (-.48, -.34), (-.80, -.52), (.26, .17), (.56, .40)) if size > 11 else ((-.46, -.32), (.42, .28)):
+            q = np.clip((T - at) * (1 if v > 0 else -1) * 9 * min(1.5, k) + .5, 0, 1) * m; big = (q > .5).astype(np.uint8); c, l, st, _ = cv2.connectedComponentsWithStats(big, connectivity=4)
+            ok = st[:, 4] > max(2., 1.1 * k * k); ok[0] = False
+            if not ok.any(): continue
+            keep = ok[l]; q = q * cv2.dilate(keep.astype(np.uint8), np.ones((3, 3), np.uint8))
+            if flesh: v *= .72
+            a, b, wd, ht = (int(i) for i in (st[1:, 0].min(), st[1:, 1].min(), (st[1:, 0] + st[1:, 2]).max(), (st[1:, 1] + st[1:, 3]).max())); a, b = max(0, a - 2), max(0, b - 2); cut = (slice(b, ht + 2), slice(a, wd + 2)); z = C[cut]; z = z * (1 + v * F([1.28, 1.34, 1.16])) if v < 0 else z + (F([1, .97, .90]) - z) * v; s._lay(q[cut], x0 + a, y0 + b, z, .16 if size < 40 else .26, drape=True, lit=lit)
+        for l, t, wd, col in r.seams(p['outline']): c = rgb(p['colour'] if col is None else col); s.line(l, max(.36, wd * .6), lighter(c, t * .7), end=max(.3, wd * .4), up=0, lit=lit)
+        for x, y, d, col in r.dots(p['outline']): s.area(oval(x, y, max(.8, d), max(.8, d)), col, up=.4, drape=True, lit=lit)
+
     def person(s, parts, up=.9, lit=False):
-        """A figure from people.py: each part a sheet, its shade a thin one on it, folds and fingers as fine creases."""
+        """A figure from people.py: each part a sheet, light and shade in thin ones on it, seams and fingers as fine creases."""
+        H = float(np.ptp(np.concatenate([np.asarray(q['outline'], F) for q in parts])[:, 1])) if parts else 0
+        for p in parts:                             # the dark place under what touches the ground
+            r = p.get('relief'); t = r.touch(p['outline']) if r is not None and r.fits(p['outline']) else None
+            if t is not None:
+                m, x0, y0 = s._mask([np.asarray(t, F)])
+                if m is not None:
+                    g = int(3.6 * s.px); u, v = min(g, x0), min(g, y0); m = cv2.copyMakeBorder(m, v, min(g, s.H_ - y0 - m.shape[0]), u, min(g, s.W_ - x0 - m.shape[1]), cv2.BORDER_CONSTANT); x0, y0 = x0 - u, y0 - v
+                    q = (slice(y0, y0 + m.shape[0]), slice(x0, x0 + m.shape[1])); s.C[q] *= 1 - cv2.GaussianBlur(m, (0, 0), 1.2 * s.px)[..., None] * F([.50, .46, .38])
         for i, p in enumerate(parts):
+            r = p.get('relief')
+            if r is not None and (r.skip or r.fits(p['outline'])):
+                if not r.skip: s._figure(p, r, up, lit)
+                continue
             o = np.asarray(p['outline'], F); c = rgb(p['colour'])
             s.area(o, c, up=up, lit=lit)
             if p.get('shade') is not None and len(p['shade']) > 2:
@@ -474,7 +502,6 @@ class Sheet:
                     i0, j0, i1, j1 = max(x0, a), max(y0, b), min(x0 + m.shape[1], a + n.shape[1]), min(y0 + m.shape[0], b + n.shape[0])
                     if i1 > i0 and j1 > j0:
                         s._lay(m[j0 - y0:j1 - y0, i0 - x0:i1 - x0] * n[j0 - b:j1 - b, i0 - a:i1 - a], i0, j0, lighter(c, -.20), .25, drape=True, lit=lit)
-            H = float(np.ptp(np.concatenate([np.asarray(q['outline'], F) for q in parts])[:, 1])) if i == 0 else H
             for l in p.get('lines') or []:
                 if len(l) > 1:
                     s.line(l, max(.45, H * .0035), lighter(c, -.42 if to_lab(c)[0] > .35 else .25), end=.3, up=0)
