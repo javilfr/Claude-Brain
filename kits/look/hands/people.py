@@ -23,6 +23,8 @@ A NEW POSE IN TEN MINUTES  Look at three photographs of the act. Units: a grown 
 WHAT MAKES A FIGURE STIFF  Hips at one height with both knees locked or both bent: put the weight on one leg, that knee nearly straight, the other ankle a little away. A straight back: three different angles in spine. Hip not over the feet: whoever bends forward pushes the hip back. A hand that floats: its wrist belongs 45 units before the thing it holds. Hanging arms bent like handles: keep the wrist 235 or more from the shoulder. A head that looks nowhere: nod it.
 """
 import math, os, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import need
 import numpy as np, cv2
 
 # ------------------------------------------------------------------ small geometry

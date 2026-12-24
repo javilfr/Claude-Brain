@@ -53,6 +53,7 @@ LOOKS WRONG, AND WHY
 """
 import os, sys, math, time, ctypes, hashlib, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import need
 import numpy as np, cv2
 from world import rgb, mix, lighter, curve, ribbon, spaced, noise, even, panorama, sun, font, cutout, outline, inside, to_lab, from_lab, CACHE
 cv2.setNumThreads(1)

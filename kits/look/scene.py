@@ -104,7 +104,7 @@ def main():
             it['states'].setdefault(state, []).append({'file': file, 'at': [round(box[0] / k, 2), round(box[1] / k, 2), round(c.width / k, 2), round(c.height / k, 2)], 'mask': mask(al, k)})
             jobs.append((file, c, 62, (form, name)))
             if n == 1:
-                order.setdefault(name, []).append((state, q))
+                order.setdefault(name, []).append((state, c, box[:2]))
             seen.add(name)
         for name, it in view['pieces'].items():
             if it['first'] is not None and it['first'] not in it['states']:
@@ -112,9 +112,9 @@ def main():
             if not it['says']:
                 trouble.append(f'{form}: {name} has no "says" in pieces.json: what is it for somebody who cannot see it?')
         for name in sorted(order, key=lambda n: view['pieces'][n]['over']):
-            for state, q in order[name]:
+            for state, c, at in order[name]:
                 if state == view['pieces'][name]['first']:
-                    joined.alpha_composite(q)
+                    joined.alpha_composite(c, at)
         if base == ground and os.path.exists(whole):
             w = np.asarray(Image.open(whole).convert('RGB'), np.float32)
             if w.shape == a.shape:

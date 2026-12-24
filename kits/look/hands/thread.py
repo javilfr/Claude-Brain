@@ -60,8 +60,9 @@ Night as a dimmed day: give it a light. One lamp, one window, one moon are enoug
 """
 import ctypes, hashlib, math, os, platform, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
-import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import need
+import numpy as np, cv2
 from world import rgb, mix, curve, panorama, sun, font, cutout, outline, CACHE
 cv2.setNumThreads(1)
 PI = math.pi

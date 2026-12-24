@@ -55,18 +55,14 @@ WHAT LOOKS WRONG AND WHY
 
 Test: python3 lino.py <folder> [px] writes a sheet of everything by day and by night."""
 import os, sys, time, math
-import numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import need
+import numpy as np, cv2
 CACHE = os.path.join(os.path.expanduser('~'), '.cache', 'look')
 os.makedirs(CACHE, exist_ok=True)
 os.environ.setdefault('NUMBA_CACHE_DIR', os.path.join(CACHE, 'numba'))
-sys.path.insert(0, HERE)
-try:
-    from numba import njit
-except ImportError:
-    import subprocess
-    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'numba'], check=True)
-    from numba import njit
+from numba import njit
 from PIL import Image, ImageDraw, ImageFont
 import world
 from world import rgb, curve, ribbon, noise, to_lab, from_lab

@@ -54,16 +54,13 @@ Many alike in a row: change kinds, h and seed.
 A map shows (c) OpenStreetMap in small letters: its licence asks for it. Where the map lacks houses, choose another town.
 """
 import os, sys, time, math, json, gzip, struct, subprocess
-from importlib.util import find_spec
-_gone = [q for m, q in dict(numpy='numpy', cv2='opencv-python-headless', scipy='scipy', PIL='pillow', numba='numba').items() if not find_spec(m)]
-if _gone:
-    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', *_gone], check=True)
-import numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import need
+import numpy as np, cv2
 CACHE = os.path.join(os.path.expanduser('~'), '.cache', 'look')
 os.makedirs(CACHE, exist_ok=True)
 os.environ.setdefault('NUMBA_CACHE_DIR', os.path.join(CACHE, 'numba'))
-sys.path.insert(0, HERE)
 from numba import njit
 from PIL import Image, ImageDraw, ImageFont
 import world

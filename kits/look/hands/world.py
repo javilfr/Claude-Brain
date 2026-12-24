@@ -25,12 +25,17 @@ PLACES    p = panorama(lat, lon, az0, az1, eye=2, step=.1, near=150, far=60000)
 FONTS     font('Josefin Sans', 600, italic=False) -> path of the .ttf from Google Fonts, fetched once
 CUT-OUTS  cutout(path, size=None) -> array (h, w, 4), colour and clearness 0..1, trimmed to the thing; size = longest side in pixels
           outline(mask, smooth=2, least=.002) -> [points, ...] the outlines of a mask, the largest first, crumbs left out
+LOOKING   look(out, picture, (x, y), (x, y, photo), ...)   one small sheet instead of five large pictures: the whole at a phone's size, beside it
+             up to six places at more than double size, each with its photograph, if one is given. The same from a shell:
+             python3 LOOK/hands/world.py look try.png 200,300 90,600,ref/goose.jpg --out look.jpg      several pictures: each whole, side by side
 PIECES    lay(path, piece, x, y, w, h, px)       what any hand's piece() gives, its upper left corner at x, y of a clear picture of w x h points: as scene.py wants it
 
 Everything fetched lies in ~/.cache/look. Heights: Terrain Tiles on AWS (Mapzen, SRTM, EU-DEM and others; name them in credits.json)."""
-import os, re, math, time, hashlib, urllib.request, urllib.parse, urllib.error
+import os, re, sys, math, time, hashlib, urllib.request, urllib.parse, urllib.error
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import need
 import numpy as np, cv2
 cv2.setNumThreads(1)
 CACHE = os.path.join(os.path.expanduser('~'), '.cache', 'look')
@@ -396,7 +401,45 @@ def lay(path, piece, x, y, w, h, px):
     im.save(path, compress_level=1)
 
 
-if __name__ == '__main__':                         # a quick look at everything
+def look(out, *what, span=150, side=400):
+    """pictures (paths) and places (x, y[, photo]) in points of the last picture named before them"""
+    from PIL import Image
+    fit = lambda im, w, h: im.resize((max(1, round(im.width * min(w / im.width, h / im.height))), max(1, round(im.height * min(w / im.width, h / im.height)))), Image.LANCZOS)
+    whole, spots, k, im = [], [], 1, None
+    for q in what:
+        if isinstance(q, (str, os.PathLike)):
+            im = Image.open(q).convert('RGB')
+            wide = im.width > im.height
+            k = im.width / (1440 if wide else 390)
+            whole.append(fit(im, 760 if wide else 390, 844))
+            continue
+        x, y = (min(max(float(v), span / 2), m / k - span / 2) for v, m in zip(q, im.size))
+        box = [round(v * k) for v in (x - span / 2, y - span / 2, x + span / 2, y + span / 2)]
+        spots.append(im.crop(box).resize((side, side), Image.LANCZOS))
+        if len(q) > 2:
+            spots.append(fit(Image.open(q[2]).convert('RGB'), side, side))
+    cols = min(3, math.ceil(len(spots) / 2))
+    w = sum(i.width + 10 for i in whole) + cols * (side + 10)
+    h = max([i.height for i in whole] + [math.ceil(len(spots) / max(1, cols)) * (side + 10)])
+    s = Image.new('RGB', (w, h), (128, 128, 128))
+    x = 0
+    for i in whole:
+        s.paste(i, (x, 0))
+        x += i.width + 10
+    for n, i in enumerate(spots):                  # a place and its photograph stand beside each other
+        s.paste(i, (x + n % cols * (side + 10), n // cols * (side + 10)))
+    s.save(out, quality=88)
+    return out
+
+
+if __name__ == '__main__' and sys.argv[1:2] == ['look']:
+    arg, out = sys.argv[2:], 'look.jpg'
+    if '--out' in arg:
+        out = arg[arg.index('--out') + 1]
+        del arg[arg.index('--out'):arg.index('--out') + 2]
+    spot = lambda a: re.fullmatch(r'([\d.]+),([\d.]+)(?:,(.+))?', a)
+    print(look(out, *[(float(m[1]), float(m[2]), *([m[3]] if m[3] else [])) if (m := spot(a)) else a for a in arg]))
+elif __name__ == '__main__':                       # a quick look at everything
     t = time.time()
     p = panorama(46.4215, 9.7455, 184, 230)
     print('Lake Sils', p.dist.shape, 'ground', p.ground, 'ridges', len(p.ridges()), 'layers', [round(d) for _, d in p.layers(5)], round(time.time() - t, 1), 's')

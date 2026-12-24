@@ -66,13 +66,9 @@ CACHE = os.path.join(os.path.expanduser('~'), '.cache', 'look')
 os.makedirs(CACHE, exist_ok=True)
 os.environ.setdefault('NUMBA_CACHE_DIR', os.path.join(CACHE, 'numba'))
 sys.path.insert(0, HERE)
+import need
 import numpy as np, cv2
-try:
-    from numba import njit
-except ImportError:
-    import subprocess
-    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'numba'], check=True)
-    from numba import njit
+from numba import njit
 from PIL import Image, ImageDraw, ImageFont
 from world import rgb, curve, noise, to_lab, from_lab, cutout, font, panorama, sun
 from world import mix as blend

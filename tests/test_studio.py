@@ -131,6 +131,47 @@ print(a.shape[2], round(float(a[2, 2, 3]), 2), round(float(a[45, 45, 3]), 2), ro
                 self.assertLess(float(got[3]), .01, f"{name}: the same seed, another piece")
                 self.assertGreater(float(got[4]), .01, f"{name}: another seed, the same piece")
 
+    def test_one_sheet_shows_the_whole_and_the_places_beside_their_photographs(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = python("""im = Image.new('RGB', (1170, 2532), '#f0f0f0'); k = ImageDraw.Draw(im)
+k.rectangle((540, 840, 660, 960), fill='#d02020'); im.save('try.png'); Image.new('RGB', (300, 200), '#2030d0').save('ph.png'); Image.new('RGB', (2880, 1800), '#20a040').save('desk.png')""", d)
+            self.assertEqual(r.returncode, 0, r.stderr[-600:])
+            tool = [sys.executable, str(LOOK / "hands" / "world.py"), "look"]
+            for words in (["try.png", "200,300", "90,600,ph.png", "--out", "one.png"], ["try.png", "desk.png", "--out", "two.png"], ["try.png", "0,0", "390,844", "--out", "rim.png"]):
+                r = subprocess.run([*tool, *words], cwd=d, capture_output=True, text=True, timeout=120)
+                self.assertEqual(r.returncode, 0, r.stderr[-600:])
+            r = python("""one, two, rim = (np.asarray(Image.open(n).convert('RGB')).astype(int) for n in ('one.png', 'two.png', 'rim.png'))
+red = lambda a: ((a[..., 0] > 180) & (a[..., 1] < 80)).sum(); blue = lambda a: ((a[..., 2] > 180) & (a[..., 0] < 80)).sum(); green = lambda a: ((a[..., 1] > 130) & (a[..., 0] < 80)).sum()
+print(one.shape[0], one.shape[1], red(one[:, :390]), red(one[:, 400:]), blue(one[:, 400:]), blue(one[:, :390]), two.shape[1], green(two), rim.shape[1])""", d)
+            self.assertEqual(r.returncode, 0, r.stderr[-600:])
+            h, w, small, large, photo, none, both, desk, rim = map(int, r.stdout.split())
+        self.assertLess(h * w, 1300 * 900, "the sheet is to be cheaper than the picture")
+        self.assertGreater(large, small * 5, "the place is shown larger than in the whole")
+        self.assertGreater(photo, 50000)
+        self.assertEqual(none, 0)
+        self.assertGreater(both, 390 + 700)
+        self.assertGreater(desk, 200000)
+        self.assertGreater(rim, 390, "a place at the rim is moved inside")
+
+    def test_what_a_fresh_machine_lacks_is_fetched_once_by_whoever_draws_first(self):
+        for f in [*(LOOK / "hands").glob("*.py"), LOOK / "map.py"]:
+            lines = f.read_text(encoding="utf-8").splitlines()
+            late = [n for n, x in enumerate(lines) if re.match(r"\s*(import|from) .*\b(cv2|scipy|numba)\b", x)]
+            if late and f.name != "need.py":
+                self.assertIn("import need", lines, f.name)
+                self.assertLess(lines.index("import need"), min(late), f.name)
+        with tempfile.TemporaryDirectory() as d:
+            r = python("""import subprocess, need
+asked = []
+subprocess.run = lambda words, check: asked.append(words[5:])
+need.need(numpy='numpy', json='never'); need.need(numpy='numpy', no_such_module_here='the-package', nor_this_one='another')
+print(json.dumps(asked) if (json := __import__('json')) else '')""", d)
+            self.assertEqual(r.returncode, 0, r.stderr[-600:])
+            asked = json.loads(r.stdout)
+        self.assertEqual(len(asked), 1, asked)
+        self.assertEqual(asked[0][-2:], ["the-package", "another"])
+        self.assertNotIn("numpy", asked[0])
+
     def test_everybody_who_can_be_drawn_has_a_head_hands_and_feet_on_the_ground(self):
         with tempfile.TemporaryDirectory() as d:
             r = python("""import json, people
