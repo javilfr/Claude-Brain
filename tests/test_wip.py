@@ -264,7 +264,11 @@ class SaveRequestByScript(unittest.TestCase):
         os.environ.update(ENV)
 
     def tearDown(self):
-        self._tmp.cleanup()
+        for _ in range(100):  # the push runs on its own and may still be writing into the folder
+            try:
+                return self._tmp.cleanup()
+            except OSError:
+                time.sleep(0.05)
 
     def repo(self, name, managed=False, old_commit=False, remote=False):
         p = self.base / name

@@ -289,6 +289,22 @@ class Look(unittest.TestCase):
         self.assertIn("nothing new", node(LOOK / "meter.js", self.dir).stdout)
         self.assertEqual(node(LOOK / "meter.js", repo / "nowhere").returncode, 2)
 
+    def test_the_looks_at_all_views_are_counted_until_the_next_commit(self):
+        repo = self.dir / "looked"
+        repo.mkdir()
+        git = lambda *a: subprocess.run(["git", "-C", str(repo), "-c", "user.name=T", "-c", "user.email=t@example.invalid", *a], check=True, capture_output=True)
+        git("init", "-q")
+        (repo / "index.html").write_text(page("<h1>Six</h1>"))
+        views = json.dumps({n: {"size": "300x300"} for n in "abcdef"})
+        look = lambda *names: node(LOOK / "see.js", repo, views, *names, "--out", self.dir / "looks").stdout
+        self.assertIn("Looks at all views: 1 of 6, two before the first stranger and two after each", look())
+        self.assertIn("Looks at all views: 1 of 6", look("a", "b"), "two of six are no look at all of them")
+        self.assertIn("Looks at all views: 2 of 6", look())
+        self.assertIn("Looks at all views: 2 of 6", node(LOOK / "meter.js", repo).stdout)
+        git("add", "."), git("commit", "-q", "-m", "x")
+        (repo / "more.js").write_text("x" * 60)
+        self.assertNotIn("Looks", node(LOOK / "meter.js", repo).stdout, "what is committed is done with")
+
     def test_an_app_built_for_a_sub_folder_is_shown_and_a_missing_file_still_named(self):
         app = self.dir / "built"
         (app / "assets").mkdir(parents=True)
@@ -995,6 +1011,7 @@ class Measure(unittest.TestCase):
 class Skill(unittest.TestCase):
     def setUp(self):
         self.text = (LOOK.parents[1] / ".claude/skills/brain-create/SKILL.md").read_text(encoding="utf-8")
+        self.page = (LOOK / "README.md").read_text(encoding="utf-8")
 
     def test_the_skill_is_short(self):
         # The only text a visual build reads, in place of brain-project. 1,500 bytes more since the plates came to it, 1,500 more since each device and use gets a composition of its own (his word, 22 December),
@@ -1008,10 +1025,18 @@ class Skill(unittest.TestCase):
         # 200 more for what his own word is worth against a stranger's mark: strangers would have thrown away the two openings he loves.
         # 6,000 more since one maker does the whole of it for about what the work costs without the brain (his word, 23 December): what it may cost, what the main chat does, the sheet of
         # views, two strangers, pictures that are the drawing. One agent reads it once, for four cents; a build it saves from one wrong turn costs a dollar less.
-        self.assertLessEqual(len(body.encode()), 24300)
+        # Two pages since 24 December: the main chat, which only calls the maker, carried the maker's page through all its rounds. Together no longer than the one page was, but for its head.
+        self.assertLessEqual(len(body.encode()), 2800)
+        self.assertLessEqual(len(self.page.encode()), 22200)
+
+    def test_each_page_says_only_what_its_reader_does(self):
+        self.assertIn("LOOK/README.md", self.text)
+        self.assertNotIn("SKILL.md", self.page)
+        for only_main in ("BRAIN release", "BRAIN close", "BRAIN init", "SendMessage"):
+            self.assertEqual((only_main in self.text, only_main in self.page), (True, False), only_main)
 
     def test_the_skill_points_to_tools_that_exist(self):
-        named = set(re.findall(r"\bLOOK/([\w./-]*\w)", self.text))
+        named = set(re.findall(r"\bLOOK/([\w./-]*\w)", self.text + self.page))
         self.assertLessEqual({"proof.js", "choose.js", "lot.js", "plates.js"}, named)
         handed = {rel.removeprefix(".brain/look/") for rel in contract.LOOK_TOOLS}  # what a chat without the brain finds in its project
         self.assertEqual([n for n in sorted(named) if not (LOOK / n).is_file() and n not in handed], [])

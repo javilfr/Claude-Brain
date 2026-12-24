@@ -234,8 +234,8 @@ async function shoot(page, file) {
   }
 }
 
-// One picture held against the page it shows: photographed again without its words, and both compared.
-async function gauge(page, bench, photo, ask, last, phone) {
+// One picture held against the page it shows: photographed again at once, without its words; then both are compared.
+async function bared(page, photo, ask, last, phone) {
   const shown = fs.readFileSync(photo).toString('base64');
   const scan = await ask(([l, p]) => window.__proof.scan(l, p), [last, phone]);
   let bare = null;
@@ -250,8 +250,9 @@ async function gauge(page, bench, photo, ask, last, phone) {
       await ask(() => window.__proof.showText());
     }
   }
-  return { scan, bare, shown, seen: await bench.evaluate(measure, { shown, bare, boxes: scan.boxes, k: scan.k }) };
+  return { scan, bare, shown };
 }
+const weighed = (bench, { scan, bare, shown }) => bench.evaluate(measure, { shown, bare, boxes: scan.boxes, k: scan.k });
 
 // Runs in the browser: the same picture as WebP, as fine as 400 kB allow.
 async function pack(png) {
@@ -465,8 +466,7 @@ async function spots({ list, photos, w, h, bar, most, alone }) {
 // The largest rectangle of a computer's screen in which nothing is drawn, in hundredths of its width and height. Of 25 such screens judged
 // blind, six had one of 13% or more, and readers called just these empty or half empty; for the others they did not agree.
 async function bareOf(png) {
-  const i = new Image();
-  i.src = `data:image/png;base64,${png}`;
+  const i = (window.held || {})[png] || Object.assign(new Image(), { src: `data:image/png;base64,${png}` });
   await i.decode();
   const [w, h, side] = [1440, 900, 12];
   const c = Object.assign(document.createElement('canvas'), { width: w, height: h });
@@ -503,8 +503,7 @@ async function bareOf(png) {
 // How much of a phone's screen is drawn once its words are away, in squares of 12 points. "Screen after screen of text" was what readers named
 // most often behind a good opening: such screens had 0 to 9% left, those nobody called so 15 to 50%.
 async function drawnOn(png) {
-  const i = new Image();
-  i.src = `data:image/png;base64,${png}`;
+  const i = (window.held || {})[png] || Object.assign(new Image(), { src: `data:image/png;base64,${png}` });
   await i.decode();
   const [w, side] = [195, 6];
   const h = Math.round((i.naturalHeight * w) / i.naturalWidth);
@@ -654,7 +653,26 @@ function sayWordy(wordy) {
 }
 
 // For a script that plays the app by itself: the same measures for each picture it takes. One list for all of them, told at the end.
-const mine = { bench: null, faults: new Map(), crossed: new Map(), near: new Map(), places: [], soft: new Map(), bare: [], wordy: [], moving: [], dir: '', n: 0 };
+const mine = { faults: new Map(), crossed: new Map(), near: new Map(), places: [], soft: new Map(), bare: [], wordy: [], moving: [], dir: '', n: 0 };
+// Runs in the browser: pictures the next questions are about, under a name.
+async function hold(pictures) {
+  window.held = {};
+  for (const [name, png] of Object.entries(pictures)) if (png) await (window.held[name] = Object.assign(new Image(), { src: `data:image/png;base64,${png}` })).decode();
+}
+// Pictures are weighed on empty pages, up to three at the same time: on a single one, ten views taken at once stood in a queue.
+const benches = [0, 1, 2].map(() => ({ page: null, waits: 0, end: Promise.resolve() }));
+function weigh(browser, work) {
+  const b = benches.reduce((a, x) => (x.waits < a.waits ? x : a));
+  b.waits += 1;
+  const turn = b.end.then(async () => {
+    if (!b.page || b.page.isClosed()) b.page = await browser.newPage();
+    return work(b.page);
+  });
+  b.end = turn.catch(() => {}).then(() => {
+    b.waits -= 1;
+  });
+  return turn;
+}
 async function shot(page, to, options = {}) {
   fs.mkdirSync(path.dirname(path.resolve(to)), { recursive: true });
   if (!/\.png$/i.test(to)) {
@@ -665,7 +683,6 @@ async function shot(page, to, options = {}) {
   await shoot(page, to);
   if (options.clip || options.fullPage) await page.screenshot({ ...options, path: to });
   try {
-    if (!mine.bench || mine.bench.isClosed()) mine.bench = await (page.context().browser() || page.context()).newPage();
     const { width } = page.viewportSize() || { width: 390 };
     const phone = width < 700;
     const base = path.basename(to);
@@ -673,32 +690,36 @@ async function shot(page, to, options = {}) {
     const whole = options.clip || options.fullPage ? path.join(path.dirname(to), `.${base}`) : to;
     if (whole !== to) await shoot(page, whole);
     try {
-      const { scan, seen, shown, bare } = await gauge(page, mine.bench, whole, ask, false, phone);
+      const got = await bared(page, whole, ask, false, phone);
+      const { scan, shown, bare } = got;
       mine.n += 1;
       mine.dir = path.dirname(to);
-      const z = (await mine.bench.evaluate(async (b) => ((b = Object.assign(new Image(), { src: `data:image/png;base64,${b}` })), await b.decode(), b.naturalWidth), shown)) / scan.k;
-      if (bare && (await mine.bench.evaluate(stirred, { shown, bare, boxes: scan.boxes, k: scan.k }))) {
-        // More than the words went away: a shadow of theirs, or a stone in flight, and then the two pictures show two moments. A third one, with its words, tells.
-        const again = path.join(path.dirname(to), `.${base.replace(/\.png$/, '')}-again.png`);
-        await shoot(page, again);
-        const now = fs.readFileSync(again).toString('base64');
-        fs.rmSync(again, { force: true });
-        if ((await mine.bench.evaluate(stirred, { shown, bare: now, boxes: [], k: scan.k })) > 0.0003) {
-          mine.moving.push(base);
-          seen.crossed = seen.near = seen.low = [];
+      const z = Buffer.from(shown.slice(0, 32), 'base64').readUInt32BE(16) / scan.k; // how wide the picture is stands in its head
+      const { seen, empty, drawn } = await weigh(page.context().browser() || page.context(), async (bench) => {
+        await bench.evaluate(hold, { shown, bare }); // handed over once: they weigh megabytes
+        const held = { ...got, shown: 'shown', bare: bare && 'bare' };
+        const seen = await weighed(bench, held);
+        if (bare && (await bench.evaluate(stirred, { ...held, boxes: scan.boxes, k: scan.k }))) {
+          // More than the words went away: a shadow of theirs, or a stone in flight, and then the two pictures show two moments. A third one, with its words, tells.
+          const again = path.join(path.dirname(to), `.${base.replace(/\.png$/, '')}-again.png`);
+          await shoot(page, again);
+          const now = fs.readFileSync(again).toString('base64');
+          fs.rmSync(again, { force: true });
+          if ((await bench.evaluate(stirred, { shown: 'shown', bare: now, boxes: [], k: scan.k })) > 0.0003) {
+            mine.moving.push(base);
+            seen.crossed = seen.near = seen.low = [];
+          }
         }
-      }
+        return { seen, empty: !phone && whole === to && (await bench.evaluate(bareOf, 'shown')), drawn: phone && whole === to && (await bench.evaluate(drawnOn, held.bare || 'shown')) };
+      });
       for (const f of [...scan.faults, ...seen.low]) if (!mine.faults.has(`${f.kind}|${f.who || ''}|${f.what}`)) mine.faults.set(`${f.kind}|${f.who || ''}|${f.what}`, { ...f, where: `${base} at ${Math.round(f.x * z)}, ${Math.round(f.y * z)}` });
       if (whole === to) meets(mine, scan, seen, to, base);
       for (const s of await ask((n) => window.__proof.soft(n), phone ? 3 : 2)) {
         const key = `${phone ? 'phone' : 'wide'}|${s.flat ? 'flat' : s.bent ? 'bent' : 'few'}|${s.name}`;
         if (!mine.soft.has(key) || mine.soft.get(key).k > s.k) mine.soft.set(key, { ...s, where: base });
       }
-      if (!phone && whole === to) {
-        const b = await mine.bench.evaluate(bareOf, shown);
-        if (b && b.share >= 0.13) mine.bare.push([base, b]);
-      }
-      if (phone && whole === to) mine.wordy.push([base, await mine.bench.evaluate(drawnOn, bare || shown)]);
+      if (empty && empty.share >= 0.13) mine.bare.push([base, empty]);
+      if (drawn !== false) mine.wordy.push([base, drawn]);
     } finally {
       if (whole !== to) fs.rmSync(whole, { force: true });
     }
@@ -709,10 +730,11 @@ async function shot(page, to, options = {}) {
 }
 async function told() {
   const { faults, crossed, near, places, soft, bare, wordy, moving, dir, n } = mine;
-  if (mine.bench && !mine.bench.isClosed()) {
+  const open = benches.map((b) => b.page).filter((p) => p && !p.isClosed());
+  if (open.length) {
     const sheet = path.join(dir, 'words.png');
-    if (await enlarged(mine.bench, places, sheet)) console.log(`LOOK AT  ${sheet}  ${wordsSay(places)}`);
-    await mine.bench.close().catch(() => {});
+    if (await enlarged(open[0], places, sheet)) console.log(`LOOK AT  ${sheet}  ${wordsSay(places)}`);
+    for (const p of open) await p.close().catch(() => {});
   }
   softOf(soft, faults);
   console.log(faults.size ? `${faults.size} fault${faults.size > 1 ? 's' : ''} a machine can prove in ${n} picture${n > 1 ? 's' : ''}:` : `No fault a machine can prove in ${n} picture${n === 1 ? '' : 's'}.`);
@@ -722,7 +744,7 @@ async function told() {
   if (plain.length) console.log(`Only words: ${plain.join(', ')}: without them under ${100 * WORDY}% of the screen is drawn. Readers name this first: what stands there only as words becomes a drawing made from its facts, or falls away.`);
   metWords(crossed, near).forEach((x) => console.log(`Note: ${x}.`));
   if (moving.length) console.log(`Note: these moved while they were taken, so their words were not measured: ${moving.join(', ')}.`);
-  Object.assign(mine, { bench: null, faults: new Map(), crossed: new Map(), near: new Map(), places: [], soft: new Map(), bare: [], wordy: [], moving: [], n: 0 });
+  Object.assign(mine, { faults: new Map(), crossed: new Map(), near: new Map(), places: [], soft: new Map(), bare: [], wordy: [], moving: [], n: 0 });
   return faults.size;
 }
 
@@ -730,7 +752,7 @@ async function told() {
 async function stirred({ shown, bare, boxes, k }) {
   const [a, b] = await Promise.all(
     [shown, bare].map(async (png) => {
-      const i = Object.assign(new Image(), { src: `data:image/png;base64,${png}` });
+      const i = (window.held || {})[png] || Object.assign(new Image(), { src: `data:image/png;base64,${png}` });
       await i.decode();
       const w = 390;
       const c = Object.assign(document.createElement('canvas'), { width: w, height: Math.round((i.naturalHeight * w) / i.naturalWidth) });
@@ -740,12 +762,18 @@ async function stirred({ shown, bare, boxes, k }) {
     }),
   );
   const z = a.width / k;
-  const words = boxes.flatMap((t) => [t.b, ...t.lines].map((l) => [l.l * z - 4, l.r * z + 4, l.t * z - 4, l.b * z + 4]));
+  const words = new Uint8Array(a.width * a.height);
+  for (const l of boxes.flatMap((t) => [t.b, ...t.lines]))
+    for (let y = Math.max(0, Math.ceil(l.t * z - 4)); y <= Math.min(a.height - 1, l.b * z + 4); y += 1) {
+      const from = Math.max(0, Math.ceil(l.l * z - 4));
+      const to = Math.min(a.width - 1, Math.floor(l.r * z + 4));
+      if (to >= from) words.fill(1, y * a.width + from, y * a.width + to + 1);
+    }
   let n = 0;
   let of = 0;
   for (let y = 0; y < a.height; y += 2)
     for (let x = 0; x < a.width; x += 2) {
-      if (words.some((q) => x >= q[0] && x <= q[1] && y >= q[2] && y <= q[3])) continue;
+      if (words[y * a.width + x]) continue;
       const i = (y * a.width + x) * 4;
       of += 1;
       n += Math.abs(a.data[i] - b.data[i]) + Math.abs(a.data[i + 1] - b.data[i + 1]) + Math.abs(a.data[i + 2] - b.data[i + 2]) > 36;
@@ -822,7 +850,7 @@ async function desk(browser, { width, height, phone, dark, at, zone, url, heard 
       const now = Date.now();
       art = art || drawn;
       if (!drawn || onWay.size) still = now;
-      if (drawn && !onWay.size && now - still > (alive ? 700 : 3000)) {
+      if (drawn && !onWay.size && now - still > (alive ? 300 : 3000)) {
         alive = true;
         break;
       }
@@ -1053,7 +1081,9 @@ async function main() {
         if (theme === 'light')
           for (const { key, b, part } of await ask(() => window.__proof.small()))
             if (!tiny.has(key) || tiny.get(key).part < part - 0.01) tiny.set(key, { b, part, k: vw, photo });
-        const { scan, seen, shown, bare } = await gauge(page, bench, photo, ask, last, phone);
+        const got = await bared(page, photo, ask, last, phone);
+        const { scan, shown, bare } = got;
+        const seen = await weighed(bench, got);
         const z = (vw * (phone ? 2 : 1)) / scan.k;
         const base = path.basename(photo).replace(/png$/, o.webp ? 'webp' : 'png');
         const whole = await ask(() => window.__proof.page()); // again in each state: an open form may be what is too wide
@@ -1338,11 +1368,6 @@ async function main() {
     if (server) server.close();
   }
 }
-
-// Before many pictures are taken at the same time: the page that weighs them, opened once.
-shot.ready = async (browser) => {
-  if (!mine.bench || mine.bench.isClosed()) mine.bench = await browser.newPage();
-};
 
 module.exports = { launch, serve, base, aside, shot, told, desk, act, ready, contact, moment };
 if (require.main === module)

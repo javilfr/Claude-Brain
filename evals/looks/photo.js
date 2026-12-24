@@ -21,7 +21,7 @@ function clock({ off, stoppable }) {
     window.requestAnimationFrame = (f) => frame(() => f(at()));
     now = () => start + at();
   }
-  window.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(now()); } static now() { return now(); } };
+  window.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(Math.floor(now())); } static now() { return Math.floor(now()); } };  // whole milliseconds, as a real clock gives them
 }
 
 async function photograph(root, out, X) {
