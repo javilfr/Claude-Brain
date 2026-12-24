@@ -1049,10 +1049,10 @@ function inPage() {
   };
 
   // Behind its clock an iPhone paints a strip of its own: in the ground of a bar that is fixed along the top edge, else in the page's, body over html over
-  // white. No photograph shows it, and of ten finished apps four began under a stripe of another colour. null: the page is not at its top, or a fixed
-  // picture lies there and the phone takes the colour from it.
+  // white. No photograph shows it, and of ten finished apps four began under a stripe of another colour. null: the page is not at its top, a dialog
+  // darkens it for a moment, or a fixed picture lies there and the phone takes the colour from it.
   P.strip = () => {
-    if (scrollY > 1) return null;
+    if (scrollY > 1 || document.querySelector(':modal')) return null;
     const over = (a, b) => b.map((v, i) => a[i] * a[3] + v * (1 - a[3]));
     for (const u of document.elementsFromPoint(innerWidth / 2, 2))
       for (let a = u; a && a !== document.body; a = a.parentElement)

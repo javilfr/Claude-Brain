@@ -1,13 +1,13 @@
 # The blind exam on looks
 
-Does the brain make apps that look better than the same assistant without it? Eleven short requests, written the way the owner writes, are each built by two or three makers. Every app is photographed in the same way. Fresh readers, three as a rule, see the pictures under letters and give marks. Nobody tells them who built what.
+Does the brain make apps that look better than the same assistant without it? Thirteen short requests, eleven for apps and two for small things, written the way the owner writes, are each built by two or three makers. Every app is photographed in the same way. Fresh readers, three as a rule, see the pictures under letters and give marks. Nobody tells them who built what.
 
 ## When
 
 - **A new model**: the same requests with the brain and without it, on that model (`--model`).
 - **A changed line about looks**, in `kits/look/README.md` or `kits/look/hour.md`: the brain with the line against the brain without it. The line goes in only when a blind reading says it is better. A build gets only what is committed: commit the line on a branch of its own first, then the makers are `with@HEAD,without@HEAD~1`.
 
-Two to five requests are enough for one question. All eleven are for a new model.
+Two to five requests are enough for one question. All of them are for a new model.
 
 ## What it costs
 

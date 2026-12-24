@@ -150,6 +150,18 @@
    "request": "New project: a kitchen tool for when my hands are full of flour. I put in what the recipe says, cups, spoons, ounces, grams, ml or °F, and for how many people it is, and it tells me grams, ml or °C for the people I actually have. A cup of flour isn't a cup of sugar or butter. It has to be fast and I read it from a meter away.",
    "true": "made for a kitchen and floury hands, readable from a meter away",
    "photo": {}
+  },
+  "words": {
+   "request": "Make me a small word game in Spanish like Wordle for my phone, the words are in data/palabras.txt. One word a day, and when I'm done I want to play more.",
+   "true": "a word game for one thumb: is it plain at once which letters are right, which stand elsewhere and which are not in the word; does the end of a game say what comes next; is the Spanish right (ñ, accents)",
+   "sheets": {"1": "how it opens", "2": "in the middle of a game, and at its end", "5": "a computer"},
+   "photo": {}
+  },
+  "steak": {
+   "request": "Make me a small timer for steaks. I say how thick it is and how I like it, and it tells me when to turn it and when it comes off. The phone lies next to the grill and my hands are greasy.",
+   "true": "is a steak recognizable, are the five degrees and the times right for the thickness; is what to do now read from a meter away, with greasy hands",
+   "sheets": {"1": "how it opens", "2": "chosen, running, the moment to turn it", "5": "a computer"},
+   "photo": {}
   }
  }
 }

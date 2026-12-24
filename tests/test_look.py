@@ -484,7 +484,7 @@ class Look(unittest.TestCase):
         for name, ground, named in (("a run", "linear-gradient(#eda488, #f3bd9f 34%, #f9dcc0 calc(100% - 158px), #e2ab99)", "from #eda488 to #f9dcc0"),
                                     ("without places", "linear-gradient(180deg, #f6cf74, #fbe6bd)", "from #f6cf74 to #fbe6bd")):
             with self.subTest(name):
-                said = self.proof("ground", page(f"<main>{words}</main>", tree % ground))[0].stdout
+                said = self.proof("ground", page(f"<main>{words}</main>", tree % ground + f"body{{background:{named.split()[1]}}}"))[0].stdout
                 self.assertIn(f"Note: the ground runs {named} (main): strangers take that for a backdrop", said)
                 self.assertIn("No fault a machine can prove", said, "the eye decides")
         for name, html in (("sky and sea that meet at an edge", page(f"<main>{words}</main>", tree % "linear-gradient(#c6e0ea 36.5%, #5fa0bf 36.5%)")),
