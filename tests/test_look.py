@@ -1161,7 +1161,7 @@ class Skill(unittest.TestCase):
                      "What the world has measured is fetched", '"two of the same side by side"', '"before and after a repair"'):
             self.assertIn(what, page)
         for what in ("**Three small ones first,**", "the better idea that answers it", "then the largest surface", "Nothing is drawn out of your head", "**One hand makes all of it, letters too.**", "**Look as a stranger", "is composed anew", "between 50 and 690",
-                     "No call lasts longer than four minutes", "`make/all.sh`"):
+                     "No call lasts longer than two minutes", "`make/all.sh`"):
             self.assertIn(what, picture)
 
     def test_only_the_chat_itself_starts_helpers(self):
