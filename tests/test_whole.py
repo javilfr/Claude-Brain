@@ -156,7 +156,7 @@ class Command(Base):
     def test_clean_env_keeps_auth_and_proxy_only(self):
         env = W.clean_env({"PATH": "/bin", "HOME": "/h", "HTTPS_PROXY": "p", "ANTHROPIC_BASE_URL": "u",
                            "CLAUDECODE": "1", "CLAUDE_CODE_SESSION_ID": "s", "SECRET_THING": "x"})
-        self.assertEqual(sorted(env), ["ANTHROPIC_BASE_URL", "BRAIN_NO_CAPTURE", "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH",
+        self.assertEqual(sorted(env), ["ANTHROPIC_BASE_URL", "BRAIN_NO_CAPTURE", "CLAUDE_AUTO_BACKGROUND_TASKS", "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH",
                                        "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS", "HOME", "HTTPS_PROXY", "PATH"])
 
     def test_clean_env_keeps_the_browser_setup(self):

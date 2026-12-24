@@ -353,6 +353,7 @@ def clean_env(environ: dict | None = None) -> dict:
     env["BRAIN_NO_CAPTURE"] = "1"  # the Stop hook must not log harness calls as working sessions
     env["CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS"] = "0"  # `claude -p` ends helpers in the background ten minutes after the reply that started them; a real chat waits
     env["CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH"] = "1"  # as in every cloud chat: a helper has no helpers of its own (without this the trials got strangers his chats never had)
+    env["CLAUDE_AUTO_BACKGROUND_TASKS"] = "true"  # there too: a command that passes its time goes on in the background and is not killed
     return env
 
 

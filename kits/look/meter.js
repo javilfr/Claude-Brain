@@ -81,7 +81,10 @@ function said(f, most) {
   fs.readSync(fd, b, 0, n, size - n);
   fs.closeSync(fd);
   const all = [];
+  all.back = new Map(); // when each call was answered; the answers hold pictures, so they are not read as a whole
   for (const line of b.toString('utf8').split('\n')) {
+    const at = line.includes('"tool_result"') && (line.match(/"timestamp":\s*"([^"]+)"/) || [])[1];
+    if (at) for (const [, id] of line.matchAll(/"tool_use_id":\s*"([^"]+)"/g)) all.back.set(id, Date.parse(at));
     if (!line.includes('"assistant"')) continue;
     try {
       const x = JSON.parse(line);
@@ -112,10 +115,20 @@ function spent(folder) {
     const long = (u.cache_creation && u.cache_creation.ephemeral_1h_input_tokens) || 0;
     usd += ((u.input_tokens || 0) * fresh + (u.output_tokens || 0) * out + (u.cache_read_input_tokens || 0) * again + ((u.cache_creation_input_tokens || 0) - long) * five + long * hour) / 1e6;
   }
+  const held = new Map(); // seconds for which each round waited for its commands; those of the newest one still run
+  const newest = work[work.length - 1].message.id;
+  for (const x of work) {
+    for (const b of parts(x)) {
+      const end = b.type === 'tool_use' && b.name === 'Bash' && (its.all.back.get(b.id) || (x.message.id === newest && Date.now()));
+      if (end) held.set(x.message.id, Math.max(held.get(x.message.id) || 0, (end - Date.parse(x.timestamp)) / 1000));
+    }
+  }
   return {
     helper: its.helper,
     usd,
     minutes: (Date.now() - Date.parse(work[0].timestamp)) / 60000,
+    waited: [...held.values()].filter((t) => t > 20).reduce((a, t) => a + t, 0) / 60,
+    now: held.get(newest) || 0,
     rounds: rounds.size,
     written: work.flatMap(calls).reduce((a, c) => a + c.length, 0),
     strangers: work.some((x) => parts(x).some((b) => (b.type === 'text' && /^STRANGER /m.test(b.text || '')) || (b.type === 'tool_use' && b.input && b.input.subagent_type === 'eye'))),
@@ -125,14 +138,15 @@ function spent(folder) {
 function cost(folder) {
   const s = spent(folder);
   if (!s) return '';
-  const now = `So far: $${s.usd.toFixed(2)}, ${Math.round(s.minutes)} minutes, ${s.rounds} rounds, ${Math.round(s.written / 1000)} thousand characters written`;
+  const waited = s.waited >= 1 ? ` (${Math.round(s.waited)} of them waiting for calls)` : '';
+  const now = `So far: $${s.usd.toFixed(2)}, ${Math.round(s.minutes)} minutes${waited}, ${s.rounds} rounds, ${Math.round(s.written / 1000)} thousand characters written`;
   // A chat that has its whole project in its head and works on many things is not told to stop.
   if (!s.helper) return `${now}. A small thing made in the chat itself may cost $${SMALL.usd.toFixed(2)} and ${SMALL.minutes} minutes`;
   const over = (share) => s.usd > share * MAY.usd || s.minutes > share * MAY.minutes;
-  let next = '';
-  if (over(1)) next = '\nThat is over. What is broken gets repaired, nothing else, and then it ends';
-  else if (s.strangers && over(0.8)) next = '\nThis round is the last';
-  else if (!s.strangers && over(0.6)) next = '\nThe first version has had its share: once nothing in it is broken it goes to the strangers as it stands';
+  let next = s.now > 90 ? `\nThis call held you up for ${Math.round(s.now)} seconds: what takes that long runs in the background while you write the next piece` : '';
+  if (over(1)) next += '\nThat is over. What is broken gets repaired, nothing else, and then it ends';
+  else if (s.strangers && over(0.8)) next += '\nThis round is the last';
+  else if (!s.strangers && over(0.6)) next += '\nThe first version has had its share: once nothing in it is broken it goes to the strangers as it stands';
   return `${now}. All of it may cost $${MAY.usd} and ${MAY.minutes} minutes, a guide or a collection with a drawing for each of many places a third more${next}`;
 }
 
