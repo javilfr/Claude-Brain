@@ -7,6 +7,12 @@
 //   node town.js "44.1349,9.6829" img '{"wide":620,"look":120,"at":"2027-04-17T17:30","zone":2,"walls":["#e2a05c","#d9786a"],"roofs":["#b9694c"]}'
 //
 // writes town.png and town.json; town-night.png with "night": true and town-dusk.png with "dusk": true, in the same frame. The json may also be a file.
+//
+// The angle is found in one call and the pictures are drawn in one more, both in the background while you write the rest: a picture in full takes
+// about half a minute, and so do all of them together. What the map server has given is kept, and only what is missing is asked for.
+//   try           [{"look":20},{"look":70,"tilt":28,"wide":900}, ...]   up to twelve angles, small and by day, numbered on one sheet, try.png
+//   views         {"opening":{},"desk":{"size":[2880,1800]},"sunday":{"point":[41.1455,-8.6070],"look":170}}   each drawn in full in a folder of its own;
+//                 what stands beside "try" or "views" holds for all of them, "point" is another place than the one of the call
 //   wide 700      metres across the picture where the point lies, 300 to 12000. From about 3000 it draws land: hills, woods, coast, villages as roofs
 //   look 0        the direction one looks in, degrees from north      tilt 38   how steeply one looks down, 20 to 65
 //   size [1170,1900]   free 0.25  part of the height left above for words      centre [0.5,0.62]  where the point stands in the picture
@@ -29,6 +35,7 @@
 //   places        [{"name":"The harbour","at":[44.1351,9.6815]}]   town.json has the point and a place for each sign; signH, signFont in pixels
 //   way           [[lat,lon], ...]    a walk, drawn on the street, hidden behind what stands before it (wayColour)
 //   marks         a file of buildings drawn by hand; see below         map   a file instead of the services: {"elements":[...],"heights":12}
+//   quick true    the map out of finished tiles, in seconds, without single trees, walls and shapes of roofs (what "try" does)
 //   keep          the folder where map and heights are kept, ~/.cache/town: what was asked once is never asked again
 //
 // The map's own tags come first, then what you give, then what is usual among the neighbours. town.json says under "guessed" what nobody knew.
@@ -71,7 +78,7 @@ const TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium';
 const CREDIT = 'Map data: OpenStreetMap contributors. Heights: Terrain Tiles (Mapzen, AWS Open Data).';
 const credit = (o) => (o.tiles || o.far ? CREDIT.replace('contributors.', 'contributors, tiles by OpenFreeMap and OpenMapTiles.') : CREDIT);
 const HANDS = ['ink', 'print', 'paper', 'engraved'];
-const KNOWN = { wide: 700, look: 0, tilt: 38, size: [1170, 1900], free: 0.25, centre: [0.5, 0.62], at: '', zone: null, night: false, dusk: false, hand: 'ink', walls: null, roofs: null, roof: '', storey: 0, ground: '', water: '', green: '', sky: '', trees: 1, boats: 0, places: [], signH: 0, signFont: 0, way: null, wayColour: '', marks: '', map: '', keep: '', inks: null, paper: '', pitch: 0, metal: false, chimneys: null, treeKind: '', treeSize: 1, terraces: 0, fill: false, front: '', shutters: null, plots: 0, people: 1, cars: 0, stalls: 0, stallKind: '', cloths: null, avenues: 0, mirror: null, clouds: 0, rock: '', sand: '' };
+const KNOWN = { wide: 700, look: 0, tilt: 38, size: [1170, 1900], free: 0.25, centre: [0.5, 0.62], at: '', zone: null, night: false, dusk: false, hand: 'ink', walls: null, roofs: null, roof: '', storey: 0, ground: '', water: '', green: '', sky: '', trees: 1, boats: 0, places: [], signH: 0, signFont: 0, way: null, wayColour: '', marks: '', map: '', keep: '', inks: null, paper: '', pitch: 0, metal: false, chimneys: null, treeKind: '', treeSize: 1, terraces: 0, fill: false, front: '', shutters: null, plots: 0, people: 1, cars: 0, stalls: 0, stallKind: '', cloths: null, avenues: 0, mirror: null, clouds: 0, rock: '', sand: '', quick: false }, ALSO = ['try', 'views'];
 const KINDS = ['round', 'cherry', 'needle', 'palm', 'oak', 'olive', 'pine', 'cypress', 'birch', 'willow', 'mixed'], FRONTS = ['plain', 'shutter', 'lattice', 'sash', 'balcony', 'few', 'iron'];
 const say = (t) => { throw Object.assign(new Error(t), { plain: true }); };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -79,14 +86,13 @@ const hash = (t) => { let h = 5381; for (const c of t) h = ((h * 33) ^ c.charCod
 const wait = (s) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, s * 1000);
 const list = (a, n = 6) => a.slice(0, n).join(', ') + (a.length > n ? ` and ${a.length - n} more` : '');
 
+const wishes = (json) => { if (!json) return {}; if (typeof json === 'object') return json; try { return JSON.parse(fs.existsSync(json) ? fs.readFileSync(json, 'utf8') : json); } catch (e) { return say(`The json cannot be read: ${e.message}`); } };
 function options(argv) {
   const [where, out, json] = argv;
   const p = String(where || '').split(',').map(Number);
   if (p.length !== 2 || p.some((v) => !Number.isFinite(v)) || Math.abs(p[0]) > 80 || Math.abs(p[1]) > 180) say('The place is missing: give "<lat>,<lon>", for instance "44.1349,9.6829".');
   if (!out) say('The folder for the pictures is missing: node town.js "<lat>,<lon>" <out folder> [json]');
-  let g = {};
-  if (json) { try { g = JSON.parse(fs.existsSync(json) ? fs.readFileSync(json, 'utf8') : json); } catch (e) { say(`The json cannot be read: ${e.message}`); } }
-  for (const k of Object.keys(g)) if (!(k in KNOWN)) say(`Unknown wish "${k}": there are ${Object.keys(KNOWN).join(', ')}.`);
+  const g = wishes(json); for (const k of Object.keys(g)) if (!(k in KNOWN)) say(`Unknown wish "${k}": there are ${[...Object.keys(KNOWN), ...ALSO].join(', ')}.`);
   const o = { ...KNOWN, ...g, lat: p[0], lon: p[1], out };
   const num = (k, a, b) => { if (!(typeof o[k] === 'number' && o[k] >= a && o[k] <= b)) say(`"${k}" has to be a number from ${a} to ${b}.`); };
   num('wide', 300, 12000); num('tilt', 20, 65); num('free', 0, 0.6); num('look', -360, 360); num('trees', 0, 4); num('boats', 0, 60); num('storey', 0, 40); num('pitch', 0, 3); num('treeSize', 0.3, 4); num('terraces', 0, 1); num('plots', 0, 40); num('people', 0, 4); num('cars', 0, 3); num('stalls', 0, 300); num('avenues', 0, 1); num('clouds', 0, 2); if (o.mirror != null) num('mirror', 0, 1);
@@ -103,6 +109,7 @@ function options(argv) {
   if (!Array.isArray(o.places) || o.places.some((q) => !q || !q.name || !Array.isArray(q.at) || q.at.length !== 2)) say('"places" has to be a list of {"name": "...", "at": [lat, lon]}.');
   if (o.way && !(Array.isArray(o.way) && o.way.length > 1 && o.way.every((q) => Array.isArray(q) && q.length === 2))) say('"way" has to be a list of at least two points [lat, lon].');
   o.keep = o.keep || path.join(os.homedir(), '.cache', 'town');
+  const R = Math.PI / 180; o.mx = 111412.84 * Math.cos(o.lat * R) - 93.5 * Math.cos(3 * o.lat * R); o.my = 111132.92 - 559.82 * Math.cos(2 * o.lat * R); o.back = (x, y) => [o.lat + y / o.my, o.lon + x / o.mx];
   return o;
 }
 
@@ -113,31 +120,56 @@ function colour(c) { const t = String(c || '').trim().toLowerCase().replace(/[ _
 function curl(args, to) {
   try { return execFileSync('curl', ['-s', '-m', '100', '-A', 'town-drawing-tool', '-w', '%{http_code}', '-o', to, ...args], { stdio: ['ignore', 'pipe', 'ignore'] }).toString(); } catch (e) { if (e.code === 'ENOENT') say('curl is not installed, and it is what fetches the map.'); return '000'; }
 }
-function overpass(o, what, box, query) {
-  const dir = path.join(o.keep, 'map'); fs.mkdirSync(dir, { recursive: true });
+// Which of the servers answer now, the quickest first: a small question to all at once. A server that is overloaded would keep a drawing waiting for minutes
+let awake = null; const NONE = 'TOWN_NO_SERVER';
+function servers(o) {
+  if (awake) return awake; if (process.env[NONE]) return (awake = []); const got = []; let t = '';
+  try { t = execFileSync('curl', ['-Z', '-s', '-m', '9', '-A', 'town-drawing-tool', '-w', '%{http_code} %{time_total} %{url_effective}\n', '--data-urlencode', `data=[out:json][timeout:8][bbox:${[o.lat, o.lon, o.lat + 0.0004, o.lon + 0.0004].map((v) => v.toFixed(4)).join(',')}];way[building];out ids;`, ...HOSTS.flatMap((h) => ['-o', os.devNull, h])], { stdio: ['ignore', 'pipe', 'ignore'] }).toString(); } catch (e) { if (e.code === 'ENOENT') say('curl is not installed, and it is what fetches the map.'); t = String(e.stdout || ''); }
+  for (const l of t.split('\n')) { const [code, sec, url] = l.split(' '); if (code === '200' && HOSTS.includes(url)) got.push([+sec, url]); } return (awake = got.sort((a, b) => a[0] - b[0]).map((q) => q[1]));
+}
+// What no kept map covers of a box, as a few oblong pieces; boxes are [south, west, north, east]
+function gaps(box, have) {
+  const cut = (i) => [...new Set([box[i], box[i + 2], ...have.flatMap((b) => [b[i], b[i + 2]]).filter((q) => q > box[i] && q < box[i + 2])])].sort((p, q) => p - q), Y = cut(0), X = cut(1), out = [];
+  for (let j = 0; j + 1 < Y.length; j += 1) for (let i = 0; i + 1 < X.length; i += 1) {
+    const y = (Y[j] + Y[j + 1]) / 2, x = (X[i] + X[i + 1]) / 2; if (have.some((b) => b[0] <= y && b[2] >= y && b[1] <= x && b[3] >= x)) continue;
+    const l = out[out.length - 1]; if (l && l[0] === Y[j] && l[3] === X[i]) l[3] = X[i + 1]; else out.push([Y[j], X[i], Y[j + 1], X[i + 1]]);
+  }
+  for (let i = 0; i < out.length; i += 1) for (let j = i + 1; j < out.length; j += 1) if (out[i][1] === out[j][1] && out[i][3] === out[j][3] && out[i][2] === out[j][0]) { out[i][2] = out[j][2]; out.splice(j, 1); j = i; }
+  return out;
+}
+const sizeOf = (all) => all.reduce((s, b) => s + (b[2] - b[0]) * (b[3] - b[1]), 0);
+// a map as it is kept: without the numbers of its points and the blanks, half as long and read in half the time
+const keepMap = (to, els) => { const t = half(to); fs.writeFileSync(t, JSON.stringify({ elements: els.map(({ nodes, bounds, ...e }) => (bounds && !e.geometry && !e.members ? { ...e, bounds } : e)) })); fs.renameSync(t, to); };
+function overpass(o, what, box, query, ready) { // ready: only see to it that one kept file has it all, for those who read it afterwards
+  const dir = path.join(o.keep, 'map'), at = (b) => path.join(dir, `${what}_${b.join('_')}.json`), read = (f) => JSON.parse(fs.readFileSync(f, 'utf8')).elements, have = []; fs.mkdirSync(dir, { recursive: true });
   for (const f of fs.readdirSync(dir)) {
-    const m = f.match(/^([a-z]+)_(-?[\d.]+)_(-?[\d.]+)_(-?[\d.]+)_(-?[\d.]+)\.json$/);
-    if (m && m[1] === what && +m[2] <= box[0] && +m[3] <= box[1] && +m[4] >= box[2] && +m[5] >= box[3]) return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).elements;
+    const m = f.match(/^([a-z]+)_(-?[\d.]+)_(-?[\d.]+)_(-?[\d.]+)_(-?[\d.]+)\.json$/); if (!m || m[1] !== what) continue; const b = m.slice(2).map(Number);
+    if (b[0] <= box[0] && b[1] <= box[1] && b[2] >= box[2] && b[3] >= box[3]) return ready ? null : read(path.join(dir, f)); if (b[0] < box[2] && b[2] > box[0] && b[1] < box[3] && b[3] > box[1]) have.push(b);
   }
-  const to = path.join(dir, `${what}_${box.join('_')}.json`), part = `${to}.part`;
-  for (const h of HOSTS) {
-    const code = curl(['--data-urlencode', `data=[out:json][timeout:90][maxsize:500000000][bbox:${box.join(',')}];${query}`, h], part);
-    let e = null; try { const j = JSON.parse(fs.readFileSync(part, 'utf8')); if (!/error/i.test(j.remark || '')) e = j.elements; } catch { /* a page of words instead of a map */ }
-    if (code === '200' && e) { fs.renameSync(part, to); return e; }
+  if (o.quick) return ready ? null : tiled(o, what, box);
+  // several kept maps may cover it together, as few as do it; strips that are missing are asked for alone
+  const use = []; let open = [box]; while (open.length) { const best = have.filter((b) => !use.includes(b)).map((b) => [sizeOf(open) - sizeOf(gaps(box, [...use, b])), b]).sort((p, q) => q[0] - p[0])[0]; if (!best || best[0] < 1e-9) break; use.push(best[1]); open = gaps(box, use); }
+  const strips = use.length && open.length < 5 && sizeOf(open) < sizeOf([box]) * 0.6, seen = new Set(), els = [], add = (more) => { for (const e of more) { const k = `${e.type}${e.id}`; if (!seen.has(k)) { seen.add(k); els.push(e); } } };
+  const part = half(at(box)); for (const q of strips || !open.length ? open.map((b) => b.map((v) => +v.toFixed(4))) : [box]) {
+    let got = null; for (const h of servers(o)) {
+      const code = curl(['--connect-timeout', '12', '--data-urlencode', `data=[out:json][timeout:90][maxsize:500000000][bbox:${q.join(',')}];${query}`, h], part);
+      try { const j = JSON.parse(fs.readFileSync(part, 'utf8')); if (code === '200' && !/error/i.test(j.remark || '')) got = j.elements; } catch { /* a page of words instead of a map */ }
+      if (got) break;
+    }
+    fs.rmSync(part, { force: true }); if (!got) return ready ? null : tiled(o, what, box); keepMap(at(q), got); if (!strips && open.length) return got; add(got);
   }
-  fs.rmSync(part, { force: true });
-  return tiled(o, what, box);
+  for (const b of use) add(read(at(b))); if (ready) keepMap(at(box), els); return els;
 }
 // a finished tile, of whatever day it was kept: what was drawn once is drawn again from the same map
-const shelf = new Map();
+const shelf = new Map(), half = (f) => `${f}.${process.pid}.part`; // two calls at the same time do not write into the same half file
 function here(o, q) { const dir = path.join(o.keep, 'tiles'), k = q.join('-'); if (!shelf.has(dir)) { const m = new Map(); shelf.set(dir, m); if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).sort()) { const g = f.match(/-(\d+-\d+-\d+)\.pbf$/); if (g && !m.has(g[1])) m.set(g[1], path.join(dir, f)); } } return shelf.get(dir).get(k); }
 function fetched(o, all) { // asks for those that are not kept yet, all in one call; how many came
   const want = all.filter((q) => !here(o, q)); if (!want.length) return 0; const dir = path.join(o.keep, 'tiles'), about = path.join(dir, 'about.json'), none = () => say('No map server answered, and no tiles came. Try again in a few minutes; what has already come is kept.'); fs.mkdirSync(dir, { recursive: true });
-  if (!fs.existsSync(about) || Date.now() - fs.statSync(about).mtimeMs > 6048e5) { if (curl([FINISHED], `${about}.part`) === '200') fs.renameSync(`${about}.part`, about); }
+  if (!fs.existsSync(about) || Date.now() - fs.statSync(about).mtimeMs > 6048e5) { if (curl([FINISHED], half(about)) === '200') fs.renameSync(half(about), about); }
   let url = ''; try { url = JSON.parse(fs.readFileSync(about, 'utf8')).tiles[0]; } catch { none(); } const day = (url.match(/planet\/([^/]+)\//) || ['', 'map'])[1], at = (q) => path.join(dir, `${day}-${q.join('-')}.pbf`);
-  const ask = ['-Z', '--parallel-max', '8', '-f', '-s', '-m', '100', '-A', 'town-drawing-tool']; for (const q of want) ask.push('-o', `${at(q)}.part`, ['{z}', '{x}', '{y}'].reduce((s, k, i) => s.replace(k, q[i]), url));
+  const ask = ['-Z', '--parallel-max', '8', '-f', '-s', '-m', '100', '-A', 'town-drawing-tool']; for (const q of want) ask.push('-o', half(at(q)), ['{z}', '{x}', '{y}'].reduce((s, k, i) => s.replace(k, q[i]), url));
   try { execFileSync('curl', ask, { stdio: 'ignore' }); } catch { /* what came is looked at below */ }
-  let came = 0; for (const q of want) if (fs.existsSync(`${at(q)}.part`)) { fs.renameSync(`${at(q)}.part`, at(q)); shelf.get(dir).set(q.join('-'), at(q)); came += 1; } if (!came) none(); return came;
+  let came = 0; for (const q of want) if (fs.existsSync(half(at(q)))) { fs.renameSync(half(at(q)), at(q)); shelf.get(dir).set(q.join('-'), at(q)); came += 1; } if (!came) none(); return came;
 }
 // no map server answered: the finished tiles, all that are missing in one call. Which ones a wide view needs shows only while it is read
 function tiled(o, what, box) {
@@ -177,11 +209,19 @@ function tile(o, z, x, y) {
   const n = 2 ** z; if (y < 0 || y >= n) return null; x = ((x % n) + n) % n;
   const k = `${z}-${x}-${y}`; if (kept.has(k)) return kept.get(k);
   const dir = path.join(o.keep, 'heights'), to = path.join(dir, `${k}.png`); fs.mkdirSync(dir, { recursive: true });
-  for (let i = 0; !fs.existsSync(to) && i < 3; i += 1) { if (i) wait(3 * i); if (curl([`${TILES}/${z}/${x}/${y}.png`], `${to}.part`) === '200') fs.renameSync(`${to}.part`, to); }
+  for (let i = 0; !fs.existsSync(to) && i < 3; i += 1) { if (i) wait(3 * i); if (curl([`${TILES}/${z}/${x}/${y}.png`], half(to)) === '200') fs.renameSync(half(to), to); }
   if (!fs.existsSync(to)) say('The heights did not come (Terrain Tiles). Try again; what has already come is kept.');
   const t = png(fs.readFileSync(to)); kept.set(k, t); return t;
 }
 // heights on a grid of `step` metres around the point; smoothed where it is flat, since the tiles still have roofs and trees in them
+const fine = (o, box, step) => { const res = 156543 * Math.cos(o.lat * Math.PI / 180); return clamp(Math.min(Math.round(Math.log2(res / step) + 0.4), Math.floor(Math.log2(res * 256 * 6 / Math.max(box[2] - box[0], box[3] - box[1])))), 4, 15); };
+// the pieces of the height map a grid will ask for, those that are not kept fetched all at once
+function heights(o, all) {
+  const dir = path.join(o.keep, 'heights'), ask = ['-Z', '--parallel-max', '8', '-f', '-s', '-m', '60', '-A', 'town-drawing-tool'], want = new Map(); fs.mkdirSync(dir, { recursive: true });
+  for (const [box, step] of all) { const z = fine(o, box, step), n = 2 ** z, at = (x, y) => { const [la, lo] = o.back(x, y); return [((lo + 180) / 360) * n - 0.004, ((1 - Math.asinh(Math.tan(la * Math.PI / 180)) / Math.PI) / 2) * n - 0.004]; }, a = at(box[0], box[3]), b = at(box[2] + step, box[1]); for (let x = Math.floor(a[0]); x <= Math.floor(b[0] + 0.008); x += 1) for (let y = Math.max(0, Math.floor(a[1])); y <= Math.min(n - 1, Math.floor(b[1] + 0.008)); y += 1) { const k = `${z}-${((x % n) + n) % n}-${y}`, to = path.join(dir, `${k}.png`); if (!fs.existsSync(to)) want.set(k, to); } }
+  if (!want.size || want.size > 200) return; for (const [k, to] of want) ask.push('-o', half(to), `${TILES}/${k.replace(/-/g, '/')}.png`); try { execFileSync('curl', ask, { stdio: 'ignore' }); } catch { /* what is missing is asked for once more, one by one */ }
+  for (const to of want.values()) if (fs.existsSync(half(to))) fs.renameSync(half(to), to);
+}
 function grid(o, box, step, given) {
   const [x0, y0, x1, y1] = box, nx = Math.ceil((x1 - x0) / step) + 1, ny = Math.ceil((y1 - y0) / step) + 1, h = new Float32Array(nx * ny);
   if (given != null) {
@@ -193,7 +233,7 @@ function grid(o, box, step, given) {
     }
     return { x0, y0, s: step, nx, ny, h };
   }
-  const res = 156543 * Math.cos(o.lat * Math.PI / 180), z = clamp(Math.min(Math.round(Math.log2(res / step) + 0.4), Math.floor(Math.log2(res * 256 * 6 / Math.max(x1 - x0, y1 - y0)))), 4, 15), n = 2 ** z;
+  const z = fine(o, box, step), n = 2 ** z;
   const px = (a, b) => { const t = tile(o, z, Math.floor(a / 256), Math.floor(b / 256)); if (!t) return 0; const i = ((b % 256 | 0) * 256 + (((a % 256) + 256) % 256 | 0)) * t.n; return t.d[i] * 256 + t.d[i + 1] + t.d[i + 2] / 256 - 32768; };
   for (let j = 0; j < ny; j += 1) for (let i = 0; i < nx; i += 1) {
     const [la, lo] = o.back(x0 + i * step, y0 + j * step), a = ((lo + 180) / 360) * n * 256 - 0.5, b = ((1 - Math.asinh(Math.tan(la * Math.PI / 180)) / Math.PI) / 2) * n * 256 - 0.5, I = Math.floor(a), J = Math.floor(b), f = a - I, g = b - J;
@@ -510,21 +550,27 @@ function worth(S, v, high) { // the three to five that everybody knows are among
   return [...all.values()].sort((a, b) => b.score - a.score).slice(0, 24).map(({ score, ...e }) => e);
 }
 
-async function town(argv) {
-  const o = options(argv), t0 = Date.now(), R = Math.PI / 180, guessed = [];
-  o.mx = 111412.84 * Math.cos(o.lat * R) - 93.5 * Math.cos(3 * o.lat * R); o.my = 111132.92 - 559.82 * Math.cos(2 * o.lat * R); o.back = (x, y) => [o.lat + y / o.my, o.lon + x / o.mx];
-  if (o.zone == null) { o.zone = Math.round(o.lon / 15); guessed.push(`the time zone, ${o.zone} hours from UTC by its longitude`); }
-  if (!o.at) { o.at = '2027-05-10T16:30'; guessed.push('the hour, half past four on a day in May'); }
-  const given = o.map ? JSON.parse(fs.readFileSync(o.map, 'utf8')) : null; if (given && !Array.isArray(given.elements)) say('The map file has no "elements": it has to be an answer of Overpass with "out geom".');
-  // a first look at how far one sees, then map and heights with a margin around it, then the horizon low enough for the hills
-  let v = camera(o, o.free + 0.02), see = T.lens(v); const land = o.wide > 3000, S0 = [[0, v.H * 1.12], [v.W, v.H * 1.12]].map(([x, y]) => see.back(x, y)), far = see.far * 0.92, k = see.at(far).m;
+// A first look at how far one sees, then the boxes for map and heights with a margin around it
+function extent(o) {
+  const v = camera(o, o.free + 0.02), see = T.lens(v), land = o.wide > 3000, S0 = [[0, v.H * 1.12], [v.W, v.H * 1.12]].map(([x, y]) => see.back(x, y)), far = see.far * 0.92, k = see.at(far).m;
   for (const x of [-60, v.W + 60]) { const r = (x - v.x) / v.s / k; S0.push([r * see.R[0] + far * see.D[0], r * see.R[1] + far * see.D[1]]); }
   const pad = o.wide * 0.06 + 40, box = [Math.min(...S0.map((p) => p[0])) - pad, Math.min(...S0.map((p) => p[1])) - pad, Math.max(...S0.map((p) => p[0])) + pad, Math.max(...S0.map((p) => p[1])) + pad];
   const step = Math.max(4, Math.round(Math.max(box[2] - box[0], box[3] - box[1]) / 520)), reach = Math.min(60000, see.depth(0.07) * 1.3), out = [-reach, -reach, reach, reach];
   const round = land ? 100 : 500, B = [...[0, 1].map((i) => Math.floor(o.back(box[0], box[1])[i] * round) / round), ...[0, 1].map((i) => Math.ceil(o.back(box[2], box[3])[i] * round) / round)];
-  const els = given ? given.elements : overpass(o, land ? 'land' : 'town', B, land ? LAND : DETAIL), C = Math.min(reach, 30000), CB = [...o.back(-C, -C).map((q) => Math.floor(q * 20) / 20), ...o.back(C, C).map((q) => Math.ceil(q * 20) / 20)];
-  o.sea = C * 0.98; const coast = given ? els.filter((e) => e.tags && e.tags.natural === 'coastline') : overpass(o, 'coast', CB, 'way[natural=coastline];out geom qt;');
-  const h = given ? given.heights || 0 : null, G = grid(o, box, step, h), F = grid(o, out, Math.max(step * 2, Math.round(reach / 170)), h), E = grid(o, [-95000, -95000, 95000, 95000], 1100, h); F.up = E;
+  const C = Math.min(reach, 30000), CB = [...o.back(-C, -C).map((q) => Math.floor(q * 20) / 20), ...o.back(C, C).map((q) => Math.ceil(q * 20) / 20)], step2 = Math.max(step * 2, Math.round(reach / 170));
+  return { v, see, land, box, step, reach, out, B, C, CB, step2, high: [[box, step], [out, step2], [FAR, 1100]] };
+}
+const FAR = [-95000, -95000, 95000, 95000], COAST = 'way[natural=coastline];out geom qt;';
+
+async function town(argv) {
+  const o = options(argv), t0 = Date.now(), guessed = [];
+  if (o.zone == null) { o.zone = Math.round(o.lon / 15); guessed.push(`the time zone, ${o.zone} hours from UTC by its longitude`); }
+  if (!o.at) { o.at = '2027-05-10T16:30'; guessed.push('the hour, half past four on a day in May'); }
+  const given = o.map ? JSON.parse(fs.readFileSync(o.map, 'utf8')) : null; if (given && !Array.isArray(given.elements)) say('The map file has no "elements": it has to be an answer of Overpass with "out geom".');
+  const { land, box, step, reach, out, B, C, CB, step2, high: pieces } = extent(o); let v, see; if (!given) heights(o, pieces);
+  const els = given ? given.elements : overpass(o, land ? 'land' : 'town', B, land ? LAND : DETAIL);
+  o.sea = C * 0.98; const coast = given ? els.filter((e) => e.tags && e.tags.natural === 'coastline') : overpass(o, 'coast', CB, COAST);
+  const h = given ? given.heights || 0 : null, G = grid(o, box, step, h), F = grid(o, out, step2, h), E = grid(o, FAR, 1100, h); F.up = E;
   const off = given ? 0 : drift(o, coast, G, E); if (off) for (const Q of [G, F]) for (let i = 0; i < Q.h.length; i += 1) Q.h[i] = Math.max(0.5, Q.h[i] - off);
   const high0 = (x, y) => T.ground(G, F, x, y); o.z0 = Math.round(high0(0, 0));
   const top = (w) => { const q = T.lens(w); let y = 1e9; for (let i = 0; i <= 60; i += 1) for (let d = 0; d < q.depth(0.06); d += Math.max(step * 2, d * 0.03)) { const m = q.at(d).m; if (m < 0.42) break; const r = ((i / 60) * w.W - w.x) / w.s / m; y = Math.min(y, q.p(r * q.R[0] + d * q.D[0], r * q.R[1] + d * q.D[1], high0(r * q.R[0] + d * q.D[0], r * q.R[1] + d * q.D[1]))[1]); } return y; };
@@ -566,18 +612,17 @@ const pack = (G) => ({ ...G, h: Array.from(G.h, (x) => Math.round(x * 10) / 10) 
 
 async function draw(o, data, looks) {
   const { launch } = require('./proof.js'); fs.mkdirSync(o.out, { recursive: true });
-  const b = await launch(), done = [];
-  try {
-    const page = await b.newPage(); page.on('console', (m) => { if (process.env.TOWN_TIMES) console.error(m.text()); }); let bad = null; page.on('pageerror', (e) => { bad = e; });
+  const b = await launch(), text = JSON.stringify(data);
+  // each hour in a page of its own, all at the same time: day and night take no longer than the day
+  const one = async ([name, alt, az, when]) => {
+    const page = await (await b.newContext()).newPage(); page.on('console', (m) => { if (process.env.TOWN_TIMES) console.error(name, m.text()); }); let bad = null; page.on('pageerror', (e) => { bad = e; });
     await page.goto('about:blank'); await page.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'town-hand.js'), 'utf8') }); await page.addScriptTag({ content: `(${more})(window.TOWN)` });
     await page.evaluate(() => { window.MARKS = []; }); if (o.marks) { await page.addScriptTag({ content: fs.readFileSync(o.marks, 'utf8') }); if (bad) say(`The file of marks does not run: ${bad.message}`); }
-    await page.evaluate((t) => { window.DATA = JSON.parse(t); }, JSON.stringify(data));
-    for (const [name, alt, az, when] of looks) {
-      const { url, horizon, boats } = await page.evaluate(([a, z, w]) => TOWN.draw(window.DATA, { alt: a, az: z, when: w }, window.MARKS), [alt, az, when]);
-      fs.writeFileSync(path.join(o.out, `${name}.png`), Buffer.from(url.split(',')[1], 'base64')); done.push({ file: `${name}.png`, horizon, boats });
-    }
-  } finally { await b.close(); }
-  return done;
+    await page.evaluate((t) => { window.DATA = JSON.parse(t); }, text);
+    const { url, horizon, boats } = await page.evaluate(([a, z, w]) => TOWN.draw(window.DATA, { alt: a, az: z, when: w }, window.MARKS), [alt, az, when]);
+    fs.writeFileSync(path.join(o.out, `${name}.png`), Buffer.from(url.split(',')[1], 'base64')); return { file: `${name}.png`, horizon, boats };
+  };
+  try { return await Promise.all(looks.map(one)); } finally { await b.close(); }
 }
 
 // ---- a second part of the drawing half: the sky, the trails, the shore, the boats and what lies beyond the town. It is sent into the page
@@ -631,7 +676,7 @@ function more(T) {
         this.fog = min(0.8, this.mist(d) * (pr ? 1 : 0.95)); const m = see.at(d).m, k = s * m; if (i < 0) { const z = this.zAt(a, b), p = this.p(a, b, z); if (this.hid(a, b, z + 2, d)) continue; const R = (2.1 + q0 * 2) * k * (o.treeSize || 1); if (R < 0.45) continue; const w = max(0.8, R), h = max(0.8, R * 1.1), kind = [].concat(o.treeKind || 'round')[0]; c.beginPath(); if (kind === 'needle') { c.moveTo(p[0] - w * 0.6, p[1]); c.lineTo(p[0], p[1] - h * 2.6); c.lineTo(p[0] + w * 0.6, p[1]); } else c.ellipse(p[0], p[1] - h * 0.8, w, h * 0.8, 0, 0, 7); if (eng) { c.fillStyle = css(L.low); c.fill(); c.strokeStyle = this.col(L.dark); c.lineWidth = this.lw0 * 0.34; c.stroke(); continue; } const g = pr ? L.dark : hand === 'paper' ? mul(L.wood, [0.72, 0.76, 0.74]) : mul(mul(L.green, [0.7, 0.8, 0.68]), dim); c.fillStyle = this.col(g); c.fill(); continue; }
         const x = B[i], y = B[i + 1], q = dice(round(x), round(y), 64), q2 = dice(round(x), round(y), 65), z = this.zAt(x, y), h = B[i + 5] * (pr || eng ? 1 : 1.05), g = 1.06, l = B[i + 2] * g, w = B[i + 3] * g, ca = cos(B[i + 4]), sa = sin(B[i + 4]); if (l * k < 0.55 || this.hid(x, y, z + h, d)) continue; const p0 = this.p(x, y, z); if (p0[0] < -30 || p0[0] > this.W + 30) continue;
         const C = [[-l, -w], [l, -w], [l, w], [-l, w]].map(([e, f]) => [x + e * ca - f * sa, y + e * sa + f * ca]), lo = C.map((p) => this.p(...p, z)), hi = C.map((p) => this.p(...p, z + h)), wall = mul(pick(walls, q), dim), roof = mul(pick(roofs, q2), dim), flat = o.roof === 'flat' || l * w > 380;
-        for (let e = 0; e < 4; e += 1) { const f = (e + 1) % 4; if (lo[f][0] <= lo[e][0]) continue; const nx = (C[f][1] - C[e][1]), ny = -(C[f][0] - C[e][0]), on = nx * L.sv[0] + ny * L.sv[1] > 0; this.poly([lo[e], lo[f], hi[f], hi[e]], eng ? (on ? css(L.low) : this.col(L.dark, 0.35)) : pr ? this.col(on ? L.low : L.dark) : this.col(mul(wall, on ? [1, 1, 1] : [0.76, 0.76, 0.82])), eng ? this.col(L.dark) : null, this.lw0 * 0.3); if (L.lit && q < 0.5 && k > 0.2) { c.fillStyle = css([255, 206, 122], 0.55 * (1 - this.fog * 0.6)); c.fillRect((lo[e][0] + lo[f][0]) / 2, (lo[e][1] + hi[e][1]) / 2, max(0.8, k * 1.2), max(0.7, k)); } }
+        for (let e = 0; e < 4; e += 1) { const f = (e + 1) % 4; if (lo[f][0] <= lo[e][0]) continue; const nx = (C[f][1] - C[e][1]), ny = -(C[f][0] - C[e][0]), on = nx * L.sv[0] + ny * L.sv[1] > 0; this.poly([lo[e], lo[f], hi[f], hi[e]], eng ? (on ? css(L.low) : this.col(L.dark, 0.35)) : pr ? this.col(on ? L.low : L.dark) : this.col(mul(wall, on ? [1, 1, 1] : [0.76, 0.76, 0.82])), eng ? this.col(L.dark) : null, this.lw0 * 0.3); if (L.lit && q < 0.5 && k > 0.2) { c.fillStyle = css([255, 206, 122], 0.85 * (1 - this.fog * 0.5)); c.fillRect((lo[e][0] + lo[f][0]) / 2, (lo[e][1] + hi[e][1]) / 2, max(1, k * 1.2), max(0.9, k)); } }
         const col = eng ? css(L.low) : pr ? this.col(flat ? L.blush : this.cold(roof) ? L.mid : L.warm) : this.col(hand === 'paper' && !o.roofs ? mul(L.sheet, [0.97, 0.94, 0.92]) : roof); if (flat || w * k < 1) { this.poly(hi, col, eng ? this.col(L.dark) : null, this.lw0 * 0.3); continue; } const u = w * 0.55, r0 = this.p(x - l * ca, y - l * sa, z + h + u), r1 = this.p(x + l * ca, y + l * sa, z + h + u), shade = eng ? this.col(L.dark, 0.3) : pr ? this.col(L.dark) : this.col(mul(roof, [0.8, 0.79, 0.85])), n1 = sa * L.sv[0] - ca * L.sv[1] > 0; for (const [a1, b1, lit] of this.D[0] * -sa + this.D[1] * ca > 0 ? [[2, 3, !n1], [0, 1, n1]] : [[0, 1, n1], [2, 3, !n1]]) { const [e0, e1] = a1 ? [r1, r0] : [r0, r1]; this.poly([hi[a1], hi[b1], e1, e0], lit ? col : shade, eng ? this.col(L.dark) : null, this.lw0 * 0.3); }
       } this.fog = 0;
     },
@@ -685,5 +730,28 @@ function more(T) {
   });
 }
 
-module.exports = { point: T.point, sea, join, sun, png };
-if (require.main === module) town(process.argv.slice(2)).catch((e) => { console.error(e.plain ? e.message : e.stack); process.exit(e.plain ? 2 : 1); });
+// Several pictures of one call. The map and the heights that all of them need are fetched once, then each is drawn by a process of its own
+async function many([where, out, json]) {
+  const { try: tries, views, ...all } = wishes(json), t0 = Date.now(), name = (n) => /^[a-z0-9][a-z0-9_-]{0,40}$/i.test(n) || say(`"${n}" cannot be the name of a folder: letters, digits and - only.`); if (tries && views) say('"try" finds the angle, "views" draws in full: give one of them.');
+  if (tries && !(Array.isArray(tries) && tries.length && tries.length < 13)) say('"try" is a list of one to twelve sets of wishes, like [{"look":20},{"look":70,"tilt":28}].'); if (views && (typeof views !== 'object' || Array.isArray(views) || !Object.keys(views).length)) say('"views" is a set of named wishes, like {"opening":{},"desk":{"size":[2880,1800]}}.');
+  const to = tries ? fs.mkdtempSync(path.join(os.tmpdir(), 'town-try-')) : out, list = (tries ? tries.map((w, i) => [String(i + 1), w]) : Object.entries(views)).map(([n, w]) => {
+    name(n); const { point, ...own } = w || {}, g = { ...all, ...own }; if (tries) { const [W, H] = g.size || KNOWN.size, k = Math.min(1, 1000 / Math.max(W, H)); Object.assign(g, { size: [Math.max(200, Math.round(W * k)), Math.max(200, Math.round(H * k))], night: false, dusk: false, signH: 0, signFont: 0, quick: true }); }
+    if (point && !(Array.isArray(point) && point.length === 2)) say('"point" has to be [lat, lon].'); const at = point ? point.join(',') : where; return { n, at, g, w: w || {}, o: options([at, path.join(to, n), g]) };
+  });
+  // what they need is fetched before they start: nearly the same box twice is asked for once, and of the next only what is missing
+  const join = (a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])], sets = []; for (const e of list) { if (e.o.map) continue; const x = extent(e.o); heights(e.o, x.high); const s = sets.find((q) => q.land === x.land && q.o.keep === e.o.keep && sizeOf([join(q.B, x.B)]) < Math.max(sizeOf([q.B]), sizeOf([x.B])) * 1.2); if (s) { s.B = join(s.B, x.B); s.CB = join(s.CB, x.CB); } else sets.push({ o: e.o, land: x.land, B: x.B, CB: x.CB }); }
+  if (!tries) for (const s of sets.sort((p, q) => sizeOf([q.B]) - sizeOf([p.B]))) { overpass(s.o, s.land ? 'land' : 'town', s.B, s.land ? LAND : DETAIL, true); overpass(s.o, 'coast', s.CB, COAST, true); } const map = Math.round((Date.now() - t0) / 1000);
+  let i = 0, bad = 0; const told = []; await Promise.all(Array.from({ length: Math.min(list.length, Math.max(1, Math.min(tries ? 4 : 3, os.cpus().length - (tries ? 0 : 1)))) }, async () => {
+    while (i < list.length) { const e = list[i++]; await new Promise((ok) => { let text = ''; const c = require('child_process').spawn(process.execPath, [__filename, e.at, path.join(to, e.n), JSON.stringify(e.g)], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, ...(awake && !awake.length ? { [NONE]: '1' } : {}) } }); for (const s of [c.stdout, c.stderr]) s.on('data', (d) => { text += d; }); c.on('close', (code) => { if (code) bad += 1; e.bad = code; told.push([e, text.trim()]); ok(); }); }); }
+  }));
+  told.sort((a, b) => list.indexOf(a[0]) - list.indexOf(b[0])); for (const [e, text] of told) if (!tries || e.bad) console.log(`${tries ? 'Try' : 'View'} ${e.n}${e.bad ? ' was not drawn' : ''}: ${text}\n`);
+  if (tries) { const good = list.filter((e) => !e.bad); if (good.length) await sheet(good.map((e) => ({ n: e.n, w: Object.entries(e.w).map(([k, v]) => `${k} ${JSON.stringify(v).replace(/"/g, '')}`).join('  ') || 'as given', file: path.join(to, e.n, 'town.png') })), out); fs.rmSync(to, { recursive: true, force: true }); if (good.length) console.log(`${path.join(out, 'try.png')}\n${good.length} angles on one sheet. Look at it, choose one, then draw it in full.`); }
+  console.log(`Map and heights ${map} s, all together ${Math.round((Date.now() - t0) / 1000)} s.`); if (bad) process.exit(1);
+}
+async function sheet(all, out) {
+  const { launch } = require('./proof.js'); fs.mkdirSync(out, { recursive: true }); const size = (f) => { const b = fs.readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)]; }, [w, h] = size(all[0].file), n = Math.min(all.length, w > h ? 2 : all.length > 8 ? 6 : 4), b = await launch();
+  try { const p = await b.newPage({ viewport: { width: n * (w + 12) + 12, height: 400 } }); await p.setContent(`<style>body{margin:12px;background:#fff;display:grid;grid-template-columns:repeat(${n},${w}px);gap:12px;font:600 19px/1.25 sans-serif;color:#111}img{display:block;width:100%}p{margin:0 0 6px;min-height:48px}b{font-size:30px;margin-right:8px}</style>${all.map((e) => `<div><p><b>${e.n}</b>${e.w.replace(/[<&]/g, '')}</p><img src="data:image/png;base64,${fs.readFileSync(e.file).toString('base64')}"></div>`).join('')}`, { waitUntil: 'load' }); await p.screenshot({ path: path.join(out, 'try.png'), fullPage: true }); } finally { await b.close(); }
+}
+
+module.exports = { point: T.point, sea, join, sun, png, gaps };
+if (require.main === module) (async (a) => { const g = wishes(a[2]); return g && (g.try || g.views) ? many(a) : town(a); })(process.argv.slice(2)).catch((e) => { console.error(e.plain ? e.message : e.stack); process.exit(e.plain ? 2 : 1); });

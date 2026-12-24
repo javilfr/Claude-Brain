@@ -103,7 +103,8 @@ class Town(unittest.TestCase):
             json.dump(town(), f)
         cls.places = [{"name": n, "at": [at(x, y)["lat"], at(x, y)["lon"]]} for n, x, y in
                       [("The room", 4, 60), ("Breakfast", 14, 62), ("Harbour", 20, -60), ("Church", -133, 37), ("Bakery", 24, 70), ("Far away", 5000, 0)]]
-        cls.first = cls.draw("a", night=True, places=cls.places, way=[[at(-100, 0)["lat"], at(-100, 0)["lon"]], [at(60, 0)["lat"], at(60, 0)["lon"]]])
+        cls.way = [[at(-100, 0)["lat"], at(-100, 0)["lon"]], [at(60, 0)["lat"], at(60, 0)["lon"]]]
+        cls.first = cls.draw("a", night=True, places=cls.places, way=cls.way)
         if cls.first.returncode and "Playwright" in cls.first.stderr:
             raise unittest.SkipTest(cls.first.stderr)
         with open(os.path.join(cls.dir, "a", "town.json")) as f:
@@ -236,10 +237,38 @@ class Town(unittest.TestCase):
             for b in boats[i + 1:]:
                 self.assertGreater(gap(a, b), 1, (a, b))
 
+    def test_angles_are_tried_small_and_on_one_sheet(self):
+        run = self.draw("t", size=[780, 1200], night=True, **{"try": [{"look": 0}, {"look": 90, "tilt": 30}, {"look": 180}]})
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(os.listdir(os.path.join(self.dir, "t")), ["try.png"], "one sheet to look at, nothing else")
+        w, h, _, _ = picture(os.path.join(self.dir, "t", "try.png"))
+        self.assertEqual(w, 12 + 3 * (650 + 12), "the longer side of each is a thousand pixels")
+        self.assertGreater(h, 1000)
+        self.assertFalse(os.path.exists(os.path.join(self.dir, "keep")))
+
+    def test_several_views_in_one_call_are_the_pictures_one_gets_alone(self):
+        run = self.draw("v", views={"opening": {"night": True, "places": self.places, "way": self.way}, "desk": {"size": [600, 390], "look": 90}})
+        self.assertEqual(run.returncode, 0, run.stderr)
+        for name in ("town.png", "town-night.png"):
+            self.assertEqual(self.file("v", "opening", name), self.file("a", name), name)
+        self.assertEqual(picture(os.path.join(self.dir, "v", "desk", "town.png"))[:2], (600, 390))
+        self.assertFalse(os.path.exists(os.path.join(self.dir, "v", "desk", "town-night.png")))
+
+    def test_only_what_no_kept_map_covers_is_asked_for(self):
+        code = "const {gaps}=require(process.argv[1]);console.log(JSON.stringify(JSON.parse(process.argv[2]).map(([b,h])=>gaps(b,h))))"
+        box = [0, 0, 10, 10]
+        ask = [[box, []], [box, [box]], [box, [[0, 0, 9, 10]]], [box, [[-1, -1, 5, 11], [5, -1, 11, 4]]], [box, [[0, 0, 6, 10], [5, 0, 10, 10]]], [box, [[1, 1, 9, 9]]]]
+        run = subprocess.run(["node", "-e", code, TOOL, json.dumps(ask)], capture_output=True, text=True, timeout=30)
+        got = json.loads(run.stdout)
+        self.assertEqual(got[:5], [[box], [], [[9, 0, 10, 10]], [[5, 4, 10, 10]], []])
+        self.assertAlmostEqual(sum((b[2] - b[0]) * (b[3] - b[1]) for b in got[5]), 100 - 64)
+
     def test_a_wrong_call_ends_with_two_and_a_sentence(self):
         here, out = f"{LAT},{LON}", os.path.join(self.dir, "wrong")
         for args, word in [((), "place"), ((here,), "folder"), ((here, out, "{"), "json"), ((here, out, '{"hand":"oil"}'), "hand"), ((here, out, '{"wide":20}'), "wide"),
-                           ((here, out, '{"colour":1}'), "Unknown"), ((here, out, '{"walls":["mud?"]}'), "walls"), ((here, out, '{"map":"/nowhere.json"}'), "map")]:
+                           ((here, out, '{"colour":1}'), "Unknown"), ((here, out, '{"walls":["mud?"]}'), "walls"), ((here, out, '{"map":"/nowhere.json"}'), "map"),
+                           ((here, out, '{"try":[]}'), "try"), ((here, out, '{"views":{"../up":{}}}'), "folder"), ((here, out, '{"try":[{}],"views":{"a":{}}}'), "one of them"),
+                           ((here, out, '{"views":{"a":{"wide":20}}}'), "wide")]:
             run = self.call(*args)
             self.assertEqual(run.returncode, 2, args)
             self.assertIn(word, run.stderr)
