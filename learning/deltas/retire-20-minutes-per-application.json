@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-24T21:29:03Z",
+  "id": "retire-20-minutes-per-application",
+  "ops": [
+    {
+      "id": "lsn-limit-tailoring-each-application-about-2-421b1c",
+      "op": "SET_STATUS",
+      "status": "retired"
+    }
+  ]
+}
