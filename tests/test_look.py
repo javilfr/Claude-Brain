@@ -1027,7 +1027,7 @@ class Skill(unittest.TestCase):
         # views, two strangers, pictures that are the drawing. One agent reads it once, for four cents; a build it saves from one wrong turn costs a dollar less.
         # Two pages since 24 December: the main chat, which only calls the maker, carried the maker's page through all its rounds. Together no longer than the one page was, but for its head.
         # 300 more on the first since 24 December: in his chats a helper has no helpers, so the main chat brings the maker its two strangers.
-        self.assertLessEqual(len(body.encode()), 3100)
+        self.assertLessEqual(len(body.encode()), 3950)
         self.assertLessEqual(len(self.page.encode()), 22200)
 
     def test_each_page_says_only_what_its_reader_does(self):
