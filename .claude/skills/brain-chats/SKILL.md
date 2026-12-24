@@ -65,3 +65,5 @@ You are the main chat. The others have only the project's repository: its `CLAUD
 ## End
 
 `BRAIN chats audit` fails while any branch holds work nobody has explained. Merge it, or `BRAIN chats close <branch> --why "…"`. A project is not finished while it fails. Before you open new chats, deal only with the lines that say `no brief`; chats that are still working never hold up new ones.
+
+A part that is in `main` with nothing open on its list is done: `BRAIN chats close <name>`. When he wants the chats ended, `archive_session` for each of them (its record stays readable), and the last message says that this one chat is left. In a real archive he had to ask for it after ten of them had finished.

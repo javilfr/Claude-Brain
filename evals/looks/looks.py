@@ -5,8 +5,11 @@
         a maker without @ref works without the brain; without --go it only says what it would start and what that costs
   photo <run> [task or build,…] [--with '<json>'] [--anyway]
   photo <run> <task> <name>=<folder of an app> …   an app that is there already, built elsewhere
+  pairs <run> <task>:<name>=<picture or folder> … [--each 6]
+        openings side by side for readers who only choose; prints the call for the Workflow tool
+  chosen <run> <output of the Workflow tool>   who was taken how often, and why
   letters <run> <task> [<name>=<folder> …]     without folders: every build of this run
-  read <run> [task,…]                          prints the call for the Workflow tool
+  read <run> [task,…]                          prints the call for the readers who give marks
   marks <run> [-f] | marks --all               -f: what each reader found wrong
   keep <run>                                   adds the result to marks.jsonl
 
@@ -14,6 +17,7 @@ README.md says when and how. It works in LOOKS_WORK (/root/brain-trials/looks); 
 import argparse
 import datetime as dt
 import json
+import math
 import os
 import random
 import re
@@ -38,13 +42,14 @@ KEPT, BOX = HERE / "marks.jsonl", HERE / "box.sh"
 ASKED = json.loads((HERE / "requests.json").read_text(encoding="utf-8"))
 TASKS = ASKED["tasks"]
 MODEL, EFFORT = "claude-opus-5-6", "high"
-TURNS, USD, MINUTES = 260, 22.0, 115  # no build may pass these; one that does is cut
+TURNS, USD, MINUTES = 400, 45.0, 200  # no build may pass these; one that does is cut
 READER_USD = 0.4  # one reader of one request, in the exams of December 2026
 # For two, three or four builds side by side: the letters of the builds and the order they are looked at, a line for each reader.
 # Every build stands equally often under each letter and is equally often the first, and the first has not always the same letter.
 READERS = {2: [("AB", (0, 1)), ("BA", (0, 1)), ("AB", (1, 0)), ("BA", (1, 0))],
            3: [("ABC", (0, 1, 2)), ("BCA", (1, 2, 0)), ("CAB", (2, 0, 1))],
            4: [("ABCD", (0, 1, 2, 3)), ("CDAB", (1, 0, 3, 2)), ("DCBA", (2, 3, 0, 1)), ("BADC", (3, 2, 1, 0))]}
+CHOICES = ["whole", "detail", "creativity", "execution"]
 MARKS = ["overall", "looks_generated", "detail", "calm", "true_to_the_thing", "own_character", "made_for_each_device"]
 SHEETS = {1: ["phone-1", "phone-2", "phone-3", "phone-4"], 2: ["more-1", "more-2", "more-3", "more-4", "then-1", "then-2"],
           3: ["page1-1", "page1-2", "page1-3", "page2-1", "page2-2"], 4: ["dark-1", "dark-2"], 5: ["desk-1", "desk-2"]}
@@ -158,6 +163,15 @@ def hidden() -> str:
     return ":".join(sorted(all_, key=len))
 
 
+def keep_studio(made: Path, into: Path) -> None:
+    """What the illustrators made, finished pictures, notes and programs, for a look at it afterwards: the rest of the build's /tmp is thrown away."""
+    for f in made.rglob("*"):
+        rel = f.relative_to(made)
+        if f.suffix in (".png", ".jpg", ".md", ".py", ".json") and f.is_file() and f.stat().st_size < 30e6 and not {"node_modules", "ref", "pieces"} & set(rel.parts):
+            (into / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, into / rel)
+
+
 def build_one(run: str, task: str, m: dict, n: int, model: str, effort: str) -> dict:
     name = f"{task}-{m['maker']}-{n}"
     root, days = folder_of(run) / "builds" / name, days_moved(task)
@@ -177,7 +191,7 @@ def build_one(run: str, task: str, m: dict, n: int, model: str, effort: str) -> 
     env = {**W.clean_env(), "HOME": str(root / "home"), "TMPDIR": str(root / "tmp"), "CLAUDE_CODE_TMPDIR": str(root / "tmp"), "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD": "1",
            "GH_TOKEN": "none", "GH_HOST": "github.invalid"}
     env.pop("CLAUDE_CONFIG_DIR", None)
-    more = ("WebFetch", "WebSearch", "SendMessage")  # the last one wakes the maker when its stranger has looked
+    more = ("WebFetch", "WebSearch", "SendMessage")  # the last one wakes the illustrator whose picture was chosen
     closed = [x for x in F.CLOSED.split(",") if x not in more] + ["Bash(gh *)", "Bash(vercel *)"]
     cwd = user if m["sha"] else user / task
     argv = ["claude", "-p", TASKS[task]["request"] + ASKED["ending"], "--output-format", "stream-json", "--verbose", "--model", model, "--effort", effort, "--max-turns", str(TURNS),
@@ -199,6 +213,7 @@ def build_one(run: str, task: str, m: dict, n: int, model: str, effort: str) -> 
         others = [b for b in git(app, "for-each-ref", "--sort=-committerdate", "--format=%(refname:short)", "refs/remotes/origin").split() if b not in ("origin", "origin/HEAD", "origin/main")]
         if others:
             git(app, "checkout", "-q", others[0])
+    keep_studio(root / "tmproot", root / "studio")
     for d in ("home", "user", "tmp", "tmproot", f"{W.BRAIN_DIR}.git"):
         shutil.rmtree(root / d, ignore_errors=True)
     row = {"build": name, "task": task, "maker": m["maker"], "trial": n, "sha": m["sha"], "brain": m["brain"], "model": model, "effort": effort, "minutes": round(minutes, 1),
@@ -291,6 +306,164 @@ def cmd_photo(a) -> int:
     return 1 if bad else 0
 
 
+# ---------------------------------------------------------------- two at a time
+def openings(run: str, words: list[str]) -> dict[str, Path]:
+    """{"<task>:<name>": picture} in the order given; a folder means the first screen in it."""
+    out = {}
+    for w in words:
+        m = re.fullmatch(r"([^:=]+):([a-z][a-z0-9-]*)=(.+)", w)
+        if not m:
+            raise SystemExit(f"<task>:<name>=<picture or folder>, the name in small letters, not {w!r}")
+        task, name, where = tasks_in(m[1])[0], m[2], Path(m[3]).expanduser()
+        if f"{task}:{name}" in out:
+            raise SystemExit(f"{task}:{name} stands there twice; each picture of a request needs a name of its own")
+        d = where if where.exists() else folder_of(run) / "pictures" / m[3]
+        f = next((x for x in ([d / "phone-1.png", d / "phone.png"] if d.is_dir() else [d]) if x.is_file()), None)
+        if not f:
+            raise SystemExit(f"{task}:{name}: no picture at {where}" + (" (phone-1.png or phone.png)" if d.is_dir() else ""))
+        out[f"{task}:{name}"] = f.resolve()
+    if len(out) < 2:
+        raise SystemExit("two pictures at least: there is nothing to choose from")
+    return out
+
+
+def meetings(names: list[str], each: int, rnd: random.Random) -> list[tuple[str, str]]:
+    """Every picture is met `each` times (one of them once more where that cannot come out even), nobody meets the same one again before he has met all."""
+    if len(names) == 2:
+        return [(names[i % 2], names[1 - i % 2]) for i in range(each)]
+    best, least, often = None, math.ceil(len(names) * each / 2), math.ceil(each / (len(names) - 1))
+    for _ in range(400):
+        met, pairs, mine = dict.fromkeys(names, 0), [], {}
+        while min(met.values()) < each:
+            a = min(names, key=lambda n: (met[n], rnd.random()))
+            b = min((n for n in names if n != a), key=lambda n: (mine.get(frozenset((a, n)), 0), met[n], rnd.random()))
+            mine[frozenset((a, b))] = mine.get(frozenset((a, b)), 0) + 1
+            met[a], met[b] = met[a] + 1, met[b] + 1
+            pairs.append((a, b))
+        cost = (max(met.values()), len(pairs), max(mine.values()))
+        if best is None or cost < best[0]:
+            best = cost, pairs
+        if len(pairs) == least and max(mine.values()) <= often:
+            break
+    return [(a, b) if rnd.random() < 0.5 else (b, a) for a, b in best[1]]
+
+
+def side_by_side(a: Path, b: Path, out: Path, high: int = 1500) -> None:
+    Image = pillow()
+    x, y = (i.resize((round(i.width * high / i.height), high), Image.LANCZOS) for i in (Image.open(f).convert("RGB") for f in (a, b)))
+    page = Image.new("RGB", (x.width + y.width + 60, high + 40), (22, 24, 28))
+    page.paste(x, (20, 20))
+    page.paste(y, (x.width + 40, 20))
+    page.save(out, quality=92)
+
+
+def pair_keys(run: str) -> dict:
+    """Away from the sheets, as the other keys: {"pairs-1": {"names": [...], "sheets": {"000.jpg": {"A": "<task>:<name>", "B": …}}}}"""
+    f = WORK / "keys/pairs" / f"{run}.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+
+
+def cmd_pairs(a) -> int:
+    folder_of(a.run)
+    if a.each < 1:
+        raise SystemExit("--each: how often every picture is met, once at least")
+    src, every = openings(a.run, a.pictures), pair_keys(a.run)
+    asked = {n: n.split(":")[0] for n in src}
+    name, two = f"pairs-{len(every) + 1}", len(src) == 2 and len(set(asked.values())) == 1
+    folder, sheets, jobs = WORK / "readers" / a.run / name, {}, []
+    folder.mkdir(parents=True, exist_ok=True)
+    for i, (x, y) in enumerate(meetings(list(src), a.each, random.Random(a.run + name))):
+        f = f"{i:03d}.jpg"
+        side_by_side(src[x], src[y], folder / f)
+        sheets[f] = {"A": x, "B": y}
+        jobs.append([f, asked[x], asked[y]])
+    keys = WORK / "keys/pairs" / f"{a.run}.json"
+    keys.parent.mkdir(parents=True, exist_ok=True)
+    keys.write_text(json.dumps({**every, name: {"names": list(src), "sheets": sheets}}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps({"scriptPath": str(HERE / "choose.js"), "args": {"folder": str(folder), "two": two, "asked": {t: TASKS[t]["request"] for t in dict.fromkeys(asked.values())}, "jobs": jobs}}, ensure_ascii=False))
+    print(f"\nGive exactly this to the Workflow tool: {len(jobs)} readers, about 16,000 tokens each. Then: python3 {HERE / 'looks.py'} chosen {a.run} <the file with its output>", file=sys.stderr)
+    return 0
+
+
+def strengths(names: list[str], games: list[tuple[str, str, float]]) -> dict[str, float]:
+    """Bradley and Terry: how strong each must be for these choices (1 the first, 0 the second, 0.5 equal); held a little towards 0, so that one who always wins stays finite."""
+    s, most = dict.fromkeys(names, 0.0), max([sum(n in g[:2] for g in games) for n in names], default=1)
+    for _ in range(4000):
+        d = {n: -0.12 * s[n] for n in names}
+        for a, b, won in games:
+            p = 1 / (1 + math.exp(s[b] - s[a]))
+            d[a], d[b] = d[a] + won - p, d[b] - won + p
+        s = {n: s[n] + min(0.08, 1 / max(most, 1)) * d[n] for n in names}
+    mean = st.mean(s.values())
+    return {n: v - mean for n, v in s.items()}
+
+
+def verdict(won: int, lost: int, readers: int) -> str:
+    """For the first against the second: five or six of six decide, and never fewer than five."""
+    enough = lambda n: n >= 5 and 6 * n >= 5 * readers  # noqa: E731
+    return "better" if enough(won) else "worse" if enough(lost) else "open"
+
+
+def answers_in(path: str) -> list[dict]:
+    try:
+        got = json.loads(Path(path).expanduser().read_text(encoding="utf-8"))
+        got = got.get("result") if isinstance(got, dict) else got
+        return [{"file": x["file"], "whole": x["r"].get("whole") or x["r"]["wants"], **{c: x["r"][c] for c in (*CHOICES[1:], "why")}} for x in got]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        raise SystemExit(f"{path} does not hold the choices of choose.js ({type(e).__name__}: {e})") from None
+
+
+def cmd_chosen(a) -> int:
+    folder_of(a.run)
+    every, got = pair_keys(a.run), answers_in(a.output)
+    sets = {x["file"].split("/")[0] for x in got}
+    if len(sets) != 1 or not sets <= set(every) or any(x["file"].split("/")[-1] not in every[next(iter(sets))]["sheets"] for x in got):
+        raise SystemExit(f"{a.output} is not the answer to one call of: looks.py pairs {a.run} …")
+    met_set = sets.pop()
+    key = every[met_set]
+    names, tasks = key["names"], list(dict.fromkeys(n.split(":")[0] for n in key["names"]))
+    for x in got:
+        x["key"] = key["sheets"][x["file"].split("/")[-1]]
+        x["taken"] = {c: x["key"].get(x[c]["which"]) for c in CHOICES}  # None: equal
+    short = lambda n, t: n.split(":")[1] if n.split(":")[0] == t else n.replace(":", " ")  # noqa: E731
+    of = {n: [x for x in got if n in x["key"].values()] for n in names}
+    wide = max(len(n) for n in names) + 2
+    for t in tasks:
+        mine = [n for n in names if n.split(":")[0] == t]
+        print(f"{t:{wide}}" + "".join(f"{c:12}" for c in CHOICES))
+        for n in mine:
+            cells = [f"{sum(x['taken'][c] == n for x in of[n])} of {len(of[n])}" for c in CHOICES]
+            print(f"{short(n, t):{wide}}" + "".join(f"{c:12}" for c in cells))
+        for x in got:
+            if set(x["key"].values()) & set(mine):  # the readers speak of A and B
+                first, second = [f"{short(x['key'][k], t)} ({k})" for k in ("BA" if x["whole"]["which"] == "B" else "AB")]
+                how = f"{first} over {second}, {('a little', 'a little', 'clearly', 'much')[x['whole']['by']]}" if x["taken"]["whole"] else f"{first} and {second} equal"
+                print(f"  {how}: {' '.join(x['why'].split())}")
+        print()
+    if len(names) > 2:
+        s = strengths(names, [(x["key"]["A"], x["key"]["B"], {"A": 1.0, "B": 0.0}.get(x["whole"]["which"], 0.5)) for x in got])
+        print("strength, best first")
+        for n in sorted(names, key=lambda n: -s[n]):
+            print(f"{s[n]:+.2f}  {n.replace(':', ' ')}")
+        print()
+    rows = []
+    for a_, b_ in sorted({tuple(sorted(x["key"].values(), key=names.index)) for x in got}, key=lambda p: [names.index(n) for n in p]):
+        met = [x for x in got if set(x["key"].values()) == {a_, b_}]
+        rows.append({"exam": a.run, "date": dt.date.today().isoformat(), "first": a_, "second": b_, "readers": len(met), **{c: [sum(x["taken"][c] == n for x in met) for n in (a_, b_)] for c in CHOICES}, "why": [x["why"] for x in met]})
+    kept = folder_of(a.run) / "chosen" / f"{met_set}.json"
+    kept.parent.mkdir(parents=True, exist_ok=True)
+    kept.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    if len(key["sheets"]) > len({x["file"] for x in got}):
+        print(f"{len(key['sheets']) - len({x['file'] for x in got})} of {len(key['sheets'])} readers are missing")
+    if len(tasks) == 1:
+        a_, b_ = names[:2]
+        met = [x["taken"]["whole"] for x in got if set(x["key"].values()) == {a_, b_}]
+        won, lost = met.count(a_), met.count(b_)
+        print(f"{tasks[0]}: {short(a_, tasks[0])} against {short(b_, tasks[0])}: {verdict(won, lost, len(met))} (taken {won} times, the other {lost}, by {len(met)} readers"
+              + ("; for a verdict let these two meet alone, with six readers)" if len(met) < 5 else ")"))
+    return 0
+
+
 # ---------------------------------------------------------------- letters
 def named_folders(words: list[str]) -> dict[str, str]:
     for w in words:
@@ -320,11 +493,16 @@ def readings(run: str) -> list[tuple[Path, dict]]:
     return out
 
 
-def sheet(folder: Path, shots: list[str], out: Path, high: int = 844) -> bool:
+def pillow():
     try:
         from PIL import Image
     except ImportError:
         raise SystemExit("Pillow puts the pictures side by side and is not here: pip install pillow") from None
+    return Image
+
+
+def sheet(folder: Path, shots: list[str], out: Path, high: int = 844) -> bool:
+    Image = pillow()
     ims = [Image.open(folder / f"{s}.png").convert("RGB") for s in shots if (folder / f"{s}.png").is_file()]
     if not ims:
         return False
@@ -486,6 +664,13 @@ def cmd_keep(a) -> int:
     for r in new:
         add_row(KEPT, r)
     print(f"{len(new)} rows added to {KEPT}" + (f", {len(rows) - len(new)} were there already" if len(new) < len(rows) else ""))
+    into, pair = KEPT.with_name("choices.jsonl"), lambda r: (r["exam"], r["set"], r["first"], r["second"])  # noqa: E731
+    had = {pair(r) for r in rows_in(into)}
+    met = [{**r, "set": f.stem} for f in sorted((folder_of(a.run) / "chosen").glob("*.json")) for r in json.loads(f.read_text(encoding="utf-8"))]
+    for r in [r for r in met if pair(r) not in had]:
+        add_row(into, r)
+    if met:
+        print(f"{sum(pair(r) not in had for r in met)} choices added to {into}")
     return 0
 
 
@@ -507,6 +692,13 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("apps", nargs="*")
     f.add_argument("--with", dest="more")
     f.add_argument("--anyway", action="store_true")
+    c = sub.add_parser("pairs")
+    c.add_argument("run")
+    c.add_argument("pictures", nargs="+")
+    c.add_argument("--each", type=int, default=6)
+    c = sub.add_parser("chosen")
+    c.add_argument("run")
+    c.add_argument("output")
     n = sub.add_parser("letters")
     n.add_argument("run")
     n.add_argument("task")
@@ -522,7 +714,7 @@ def main(argv: list[str] | None = None) -> int:
     k.add_argument("run")
     a = p.parse_args(argv)
     try:
-        return {"build": cmd_build, "photo": cmd_photo, "letters": cmd_letters, "read": cmd_read, "marks": cmd_marks, "keep": cmd_keep}[a.cmd](a)
+        return {"build": cmd_build, "photo": cmd_photo, "pairs": cmd_pairs, "chosen": cmd_chosen, "letters": cmd_letters, "read": cmd_read, "marks": cmd_marks, "keep": cmd_keep}[a.cmd](a)
     except W.WholeError as e:
         raise SystemExit(str(e)) from None
 

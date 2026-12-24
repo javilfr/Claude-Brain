@@ -1,11 +1,11 @@
 # The blind exam on looks
 
-Does the brain make apps that look better than the same assistant without it? Thirteen short requests, eleven for apps and two for small things, written the way the owner writes, are each built by two or three makers. Every app is photographed in the same way. Fresh readers, three as a rule, see the pictures under letters and give marks. Nobody tells them who built what.
+Does the brain make apps that look better than the same assistant without it? Thirteen short requests, eleven for apps and two for small things, written the way the owner writes, are each built by two or three makers. Every app is photographed in the same way. Fresh readers see two openings side by side and only choose; others see all pictures under letters and give marks. Nobody tells them who built what.
 
 ## When
 
 - **A new model**: the same requests with the brain and without it, on that model (`--model`).
-- **A changed line about looks**, in the skill `brain-create` or in `kits/look/hour.md`: the brain with the line against the brain without it. The line goes in only when a blind reading says it is better. A build gets only what is committed: commit the line on a branch of its own first, then the makers are `with@HEAD,without@HEAD~1`.
+- **A changed line about looks**, in the skill `brain-create` or in `kits/look/hour.md`: the brain with the line against the brain without it. The line goes in only when no single app is "worse". A build gets only what is committed: commit the line on a branch of its own first, then the makers are `with@HEAD,without@HEAD~1`.
 
 Two to five requests are enough for one question. All of them are for a new model.
 
@@ -24,7 +24,7 @@ From `marks.jsonl`, December 2026, one app each, at list price:
 | a small thing with the brain, made in the chat itself (3, since 0.13.12) | $1.58 to $1.66 | 7 to 8 |
 | the same three without the brain | $0.93 to $1.36 | 6 to 8 |
 
-Since 24 December a build runs under the limits of a real cloud chat: its helpers cannot start helpers. The five apps of 0.13.9 did not: their maker called the two strangers itself (docs/DECISIONS.md, D-95). Builds that were stopped and continued have no price in the rows. A reader costs about $0.40 for each request; all of them together take a few minutes. Taking the pictures takes one or two minutes for each app.
+Since 24 December a build runs under the limits of a real cloud chat: its helpers cannot start helpers. The way with three `illustrator`s, `eye`, `guest` and `builder` has no price here yet; no build may pass $45 or 200 minutes. A reader who gives marks costs about $0.40 for each request, one who chooses reads about 16,000 tokens; all of them together take a few minutes. Taking the pictures takes one or two minutes for each app.
 
 ## The steps
 
@@ -33,21 +33,23 @@ Run them from the brain's folder. `L` stands for `python3 evals/looks/looks.py`,
 1. `L build model-6 newest@HEAD,before@<commit>,alone porto,stones` says what it would start and what that costs. A maker with `@` gets the brain of that commit; one without works alone. The same call with `--go` starts it, three at once. Run it in the background. Money is spent here: a large exam waits for his yes.
 2. `L photo model-6`, when all builds are done. It names what it did not find. An app that is there already, from an older exam or anywhere else: `L photo model-6 porto old=<folder of the app>`; its pictures are then called `porto-old-app`.
 3. **Look at the pictures yourself.** The tool can miss a view that is there; "no other view found" is right only for an app that has none. For the stone game look whether the throw is a good one; if not: `L photo model-6 stones-newest-1 --with '{"throw": {"ways": [{"from": [195, 715], "to": [205, 560], "ms": 64}]}}'`: from where to where the thumb moves, in how many milliseconds. Last of all, photograph a missed view by hand and save it under the missing name (`more-1.png`): `L photo` for that build empties its folder first.
-4. `L letters model-6 porto`, once for each request, for all its builds of this run. Others by name, two to four of them: `L letters model-6 porto new=porto-newest-1 old=porto-old-app`, or a whole path. Three builds get three readers, two or four builds get four: only so each build is equally often under each letter and equally often the first.
-5. `L read model-6` prints a script and its arguments. Give both to the Workflow tool as they are. Save what it returns as the file that the command names. The same call once more is a second reading of the same pictures: its readers are added.
-6. `L marks model-6`, with `-f` for what the readers found wrong. `L marks --all` shows every exam so far.
-7. `L keep model-6` adds the result to `marks.jsonl`. Commit that file. `brain: null` there means built without the brain, `unknown` an app that this run did not build.
+4. **First they choose.** `L pairs model-6 porto:newest=porto-newest-1 porto:before=porto-before-1`, once for each request, prints a script and its arguments: six readers for these two. A picture is a build of this run, a folder or a file. Give both to the Workflow tool as they are. More than two pictures, also of several requests: each is met six times (`--each`), and their strength comes out.
+5. `L chosen model-6 <the file with its output>`: who was taken how often and why, and for the first name against the second "worse", "better" or "open".
+6. The marks come second. `L letters model-6 porto`, once for each request, for all its builds of this run. Others by name, two to four of them: `L letters model-6 porto new=porto-newest-1 old=porto-old-app`, or a whole path. Three builds get three readers, two or four builds get four: only so each build is equally often under each letter and equally often the first.
+7. `L read model-6` prints the call for them. Save what it returns as the file that the command names. The same call once more is a second reading of the same pictures: its readers are added.
+8. `L marks model-6`, with `-f` for what the readers found wrong. `L marks --all` shows every exam so far.
+9. `L keep model-6` adds the marks to `marks.jsonl` and the choices to `choices.jsonl`. Commit both. `brain: null` there means built without the brain, `unknown` an app that this run did not build.
 
-Everything else lies in `/root/brain-trials/looks` (another place: `LOOKS_WORK=<folder>`). It is gone when the machine is gone, so keep the marks the same day. A build that was cut has `"cut": true` in `builds.jsonl`; take its line out and start step 1 again, or read it as it is.
+Everything else lies in `/root/brain-trials/looks` (another place: `LOOKS_WORK=<folder>`). It is gone when the machine is gone, so keep the marks the same day. What the illustrators made is in `<build>/studio`. A build that was cut has `"cut": true` in `builds.jsonl`; take its line out and start step 1 again, or read it as it is.
 
 ## How to read the result
 
+- **The choice counts before the marks**, because marks hid what the owner saw at first sight: a mean of 7.9 against 8.1, and he called two of five apps much worse. Both of them, two pictures at a time, readers who only choose took as he did, six times out of six.
+- **A change goes in only when no single request is "worse"**: no average over apps, and none over makers. Five or six readers of six decide; anything less is open.
 - `overall` answers "would he say: yes, this?". In `looks_generated` a low mark is the good one.
-- **Marks compare only within one reading.** Often the same pictures get nearly the same again: one bird app 8.6, 8.2 and 8.3. But a mark also depends on what stands beside it. Another bird app got 8.4 as the best of three and 7.3 beside a better one; the same lighthouses fell from 8.2 to 7.0. So never set a mark of today against one of last month: photograph both and read them together.
-- One build is one build. The same maker can do better or worse next time. A difference under 0.5, within one reading, is no difference. If much depends on it, use `--trials 2` or more requests.
-- **Keep the lost readings too.** In the first exam the new brain's birds came last at first (7.3 against 8.4 for the brain before). The brain was changed, the birds were built again, and got 8.6. Both are in `marks.jsonl`, the first as `first-exam-first-try`. A request that was repaired like this is no longer a blind one.
-- **No average over apps, and none over makers.** A cheaper way had 7.9 against 8.1 on average and went out; one app had fallen from 8.8 to 8.0, another from 7.8 to 6.1, and the owner called both much worse at first sight. A change goes in when no single app is worse, opening beside opening at the size of a phone.
-- The order of the readers says more than the second digit. All agree: believe it. One or two against the others: open.
+- **Marks compare only within one reading.** A mark depends on what stands beside it: one bird app got 8.4 as the best of three and 7.3 beside a better one. So never set a mark of today against one of last month: photograph both and read them together.
+- One build is one build. The same maker can do better or worse next time. A difference of marks under 0.5 is no difference. If much depends on it, use `--trials 2` or more requests.
+- **Keep the lost readings too.** In the first exam the new brain's birds came last (7.3 against 8.4); built again with a changed brain they got 8.6. Both are in `marks.jsonl`. A request that was repaired like this is no longer a blind one.
 - The readers are fresh chats in the place of people. His own eye decides. What he says about a real app counts more than any mark here.
 
 ## Traps that were found

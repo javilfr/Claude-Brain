@@ -10,9 +10,10 @@ reads  phone.png  desk.png               the whole picture as it stands before a
        -night after phone or desk         the same by night: phone-night.png, ground/phone-night.png, pieces/phone-night/
        pieces/pieces.json                 {"keep": {"phone": [60, 750]},                  what may not be cut, from .. to, in points from the top
                                            "stone-1": {"says": "the green stone, flat and light", "over": 3, "first": "lying"},
+                                           "splash": {"says": "a splash", "over": 4, "first": null},       null: not there until the app shows it
                                            "words": {"line": {"phone": [24, 118, 342], "desk": [90, 210, 420], "font": "Alegreya Sans", "weight": 600,
                                                               "size": 19, "colour": "#17324a", "night": "#e9e2cf", "align": "left"}}}
-writes scene.json and every picture as .avif and .webp. Sizes are points: the phone's picture is 390 wide at three pixels each, the desk's 1440 at two.
+writes scene.json, every picture as .avif and .webp, and the small ones of each form together in <form>.json. Sizes are points: the phone's picture is 390 wide at three pixels each, the desk's 1440 at two.
 It says how large each file is, where a piece does not lie in the joined screen as it lies in the whole picture, and what a thumb cannot hit.
 """
 import argparse, base64, io, json, os, re, sys
@@ -22,9 +23,10 @@ from PIL import Image
 
 WIDE = {'phone': 390, 'desk': 1440}
 CELL = 6  # points: how finely a finger's place on a piece is known
+SMALL = 7000  # bytes: a smaller piece travels with the others in one file, a number, a ring, a stone in flight
 
 
-def save(im, path, q, small):
+def save(im, path, q):
     im.save(path + '.avif', quality=q, speed=6)
     im.save(path + '.webp', quality=q + 20, method=5)
     return os.path.getsize(path + '.avif')
@@ -105,7 +107,7 @@ def main():
                 order.setdefault(name, []).append((state, q))
             seen.add(name)
         for name, it in view['pieces'].items():
-            if it['first'] not in it['states']:
+            if it['first'] is not None and it['first'] not in it['states']:
                 it['first'] = 'rest' if 'rest' in it['states'] else next(iter(it['states']))
             if not it['says']:
                 trouble.append(f'{form}: {name} has no "says" in pieces.json: what is it for somebody who cannot see it?')
@@ -147,7 +149,20 @@ def main():
     if len(out) == 1:
         sys.exit(f'no phone.png in {src}')
     with ThreadPoolExecutor(3) as ex:
-        sizes = list(ex.map(lambda j: (j[0], save(j[1], os.path.join(to, j[0]), j[2], j[3])), jobs))
+        sizes = list(ex.map(lambda j: (j[0], save(j[1], os.path.join(to, j[0]), j[2])), jobs))
+    for form in [f for f in out if f != 'words']:
+        pack = {}
+        for file, *_ in jobs:
+            p = os.path.join(to, file)
+            if re.match(form + r'-(?!night)', file) and os.path.getsize(p + '.webp') < SMALL:
+                with open(p + '.webp', 'rb') as one:
+                    pack[file] = 'data:image/webp;base64,' + base64.b64encode(one.read()).decode()
+                os.remove(p + '.webp'), os.remove(p + '.avif')
+        if pack:
+            json.dump(pack, open(os.path.join(to, form + '.json'), 'w'), separators=(',', ':'))
+            for v in [v for f, v in out.items() if f != 'words']:
+                if any(s['file'] in pack for p in v['pieces'].values() for t in p['states'].values() for s in t):
+                    v.setdefault('small', []).append(form)
     json.dump(out, open(os.path.join(to, 'scene.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     for form in [f for f in out if f != 'words']:
         mine = [s for f, s in sizes if f == form or re.match(form + r'-(?!night)', f)]

@@ -25,6 +25,7 @@ PLACES    p = panorama(lat, lon, az0, az1, eye=2, step=.1, near=150, far=60000)
 FONTS     font('Josefin Sans', 600, italic=False) -> path of the .ttf from Google Fonts, fetched once
 CUT-OUTS  cutout(path, size=None) -> array (h, w, 4), colour and clearness 0..1, trimmed to the thing; size = longest side in pixels
           outline(mask, smooth=2, least=.002) -> [points, ...] the outlines of a mask, the largest first, crumbs left out
+PIECES    lay(path, piece, x, y, w, h, px)       what any hand's piece() gives, its upper left corner at x, y of a clear picture of w x h points: as scene.py wants it
 
 Everything fetched lies in ~/.cache/look. Heights: Terrain Tiles on AWS (Mapzen, SRTM, EU-DEM and others; name them in credits.json)."""
 import os, re, math, time, hashlib, urllib.request, urllib.parse, urllib.error
@@ -383,6 +384,16 @@ def outline(mask, smooth=2, least=.002):
     cs, _ = cv2.findContours((big > .5).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     cs = sorted((c[:, 0].astype(np.float32) for c in cs if cv2.contourArea(c) > least * big.size), key=lambda c: -cv2.contourArea(c))
     return [cv2.approxPolyDP(c[:, None], .5 if n > 1 else .4, True)[:, 0] / n - 6 + (.5 / n) for c in cs]
+
+
+def lay(path, piece, x, y, w, h, px):
+    from PIL import Image
+    a = np.asarray(piece)
+    a = a if a.dtype == np.uint8 else (np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)
+    im = Image.new('RGBA', (round(w * px), round(h * px)), 0)
+    im.paste(Image.fromarray(a), (round(x * px), round(y * px)))
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    im.save(path, compress_level=1)
 
 
 if __name__ == '__main__':                         # a quick look at everything

@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from collections import Counter
 from importlib.util import find_spec
 from pathlib import Path
 from unittest import mock
@@ -126,6 +127,121 @@ class Letters(Work):
             self.assertIn(why, str(e.exception))
 
 
+class Pairs(Work):
+    def test_everybody_is_met_as_often_as_asked_and_by_different_ones(self):
+        for many, each in ((3, 6), (4, 3), (5, 6), (12, 6), (24, 6), (5, 3)):
+            names = [f"n{i}" for i in range(many)]
+            plan = L.meetings(names, each, L.random.Random("t"))
+            met = sorted(sum(n in p for p in plan) for n in names)
+            self.assertEqual(met, [each] * (many - 1) + [each + many * each % 2], (many, each))
+            again = Counter(frozenset(p) for p in plan)
+            self.assertTrue(all(len(p) == 2 for p in again))
+            self.assertLessEqual(max(again.values()), -(-each // (many - 1)) + (many * each % 2), (many, each))
+        left = sum(a < b for a, b in L.meetings([f"n{i:02d}" for i in range(24)], 20, L.random.Random("t")))
+        self.assertTrue(80 < left < 160, "the sides are drawn by lot")
+        self.assertEqual(L.meetings(["new", "old"], 6, L.random.Random("t")), [("new", "old"), ("old", "new")] * 3)
+
+    def pictures(self, *names):
+        from PIL import Image
+        for i, name in enumerate(names):
+            d = L.WORK / "t/pictures" / name
+            d.mkdir(parents=True)
+            Image.new("RGB", (39, 84), (200 * (i == 0), 200 * (i == 1), 200 * (i == 2))).save(d / ("phone.png" if i == 1 else "phone-1.png"))
+
+    @unittest.skipUnless(find_spec("PIL"), "Pillow is not here: the sheets are not tested")
+    def test_the_sheets_the_key_and_the_call_belong_together_and_the_key_lies_elsewhere(self):
+        from PIL import Image
+        self.pictures("stones-new-1", "stones-old-1", "cards-new-1")
+        words = ["stones:new=stones-new-1", f"stones:old={L.WORK / 't/pictures/stones-old-1'}", f"cards:new={L.WORK / 't/pictures/cards-new-1/phone-1.png'}"]
+        for n, (args, readers) in enumerate(((words[:2], 6), (words, 9), ([*words, "--each", "2"], 3)), 1):
+            call = json.loads(said(L.main, ["pairs", "t", *args]))["args"]
+            folder, key = Path(call["folder"]), L.pair_keys("t")[f"pairs-{n}"]
+            self.assertEqual((len(call["jobs"]), call["two"], sorted(f.name for f in folder.iterdir())), (readers, n == 1, sorted(key["sheets"])))
+            for f, a, b in call["jobs"]:
+                self.assertEqual([a, b], [key["sheets"][f][x].split(":")[0] for x in "AB"])
+                page = Image.open(folder / f)
+                self.assertEqual(page.size, (2 * round(39 * 1500 / 84) + 60, 1540))
+                for x, at in (("A", 100), ("B", page.width - 100)):
+                    colour = page.getpixel((at, 700))
+                    self.assertEqual(colour.index(max(colour)), ["stones:new", "stones:old", "cards:new"].index(key["sheets"][f][x]))
+            self.assertIsNone(re.search(r"stones[-:]new|stones[-:]old|cards[-:]new", json.dumps(call)))
+        keys = L.WORK / "keys/pairs/t.json"
+        self.assertTrue(keys.is_file())
+        self.assertEqual([f for f in (L.WORK / "readers").rglob("*") if f.is_file() and f.suffix != ".jpg"], [])
+
+    @unittest.skipUnless(find_spec("PIL") and shutil.which("node"), "no Pillow or no node here: choose.js is not tested")
+    def test_a_reader_gets_one_sheet_and_the_requests_and_his_choice_comes_back(self):
+        self.pictures("stones-new-1", "stones-old-1", "cards-new-1")
+        words = ["stones:new=stones-new-1", "stones:old=stones-old-1", "cards:new=cards-new-1"]
+        stubs = STUBS.replace("Object.keys(o.schema.properties.builds.items.properties)", "o.schema.required,kind:o.agentType").replace("{builds:[],ranking:[],why:''}", " Object.fromEntries(o.schema.required.map((k)=>[k,o.schema.properties[k].type==='string'?'so':{which:'A',by:2}]))")
+        for args, last in ((words[:2], "wants"), (words, "whole")):
+            call = json.loads(said(L.main, ["pairs", "t", *args]))
+            p = node("-e", stubs, call["scriptPath"], json.dumps(call["args"]))
+            self.assertEqual(p.returncode, 0, p.stderr)
+            got = json.loads(p.stdout)
+            for s, (f, a, b) in zip(got["seen"], call["args"]["jobs"], strict=True):
+                self.assertIn(f"{call['args']['folder']}/{f}", s["p"])
+                self.assertEqual(("Two people each" in s["p"], s["kind"], last in s["keys"]), (a != b, "reader", True))
+                for t in (a, b):
+                    self.assertIn(L.TASKS[t]["request"], s["p"])
+                self.assertNotIn("undefined", s["p"])
+            (self.dir / "out.json").write_text(json.dumps({"result": got["out"]}))
+            text = said(L.main, ["chosen", "t", str(self.dir / "out.json")])
+            self.assertRegex(text, r"new +3 of 6 +3 of 6" if last == "wants" else "strength, best first")
+
+    def chosen(self, whole, names=("stones:new", "stones:old")):
+        """Readers who take new, old or, for None, neither; new stands on the left every other time."""
+        sheets, out = {}, []
+        for i, who in enumerate(whole):
+            key = dict(zip("AB", names[::-1] if i % 2 else names))
+            sheets[f"{i:03d}.jpg"] = key
+            choice = {"which": next((k for k, v in key.items() if v == who), "equal"), "by": 2 if who else 0}
+            out.append({"file": f"pairs-1/{i:03d}.jpg", "r": {**{c: choice for c in ("first_glance", "detail", "creativity", "execution", "wants")}, "why": f"because {i}"}})
+        (L.WORK / "keys/pairs").mkdir(parents=True, exist_ok=True)
+        (L.WORK / "keys/pairs/t.json").write_text(json.dumps({"pairs-1": {"names": names, "sheets": sheets}}))
+        (self.dir / "out.json").write_text(json.dumps({"result": out}))
+        return said(L.main, ["chosen", "t", str(self.dir / "out.json")])
+
+    def test_the_letters_are_resolved_and_the_verdict_has_three_cases(self):
+        new, old = "stones:new", "stones:old"
+        for whole, last in (([new] * 5 + [old], "better (taken 5 times, the other 1, by 6 readers)"), ([old] * 6, "worse (taken 0 times, the other 6, by 6 readers)"), ([new] * 4 + [old] * 2, "open"), ([new] * 4 + [None] * 2, "open"), ([new] * 4, "open")):
+            text = self.chosen(whole)
+            self.assertIn(f"stones: new against old: {last}", text.splitlines()[-1])
+            self.assertRegex(text, rf"new +{whole.count(new)} of {len(whole)} ")
+        text = self.chosen([new, new, old, None])
+        for line in ("new (A) over old (B), clearly: because 0", "new (B) over old (A), clearly: because 1", "old (B) over new (A), clearly: because 2", "old (A) and new (B) equal: because 3"):
+            self.assertIn(line, text)
+
+    def test_the_choices_are_kept_once_also_without_any_marks(self):
+        self.chosen(["stones:new"] * 5 + [None])
+        self.assertIn("1 choices added", said(L.main, ["keep", "t"]))
+        self.assertIn("0 choices added", said(L.main, ["keep", "t"]))
+        row, = L.rows_in(L.KEPT.with_name("choices.jsonl"))
+        self.assertEqual((row["first"], row["second"], row["readers"], row["whole"], row["detail"], len(row["why"])), ("stones:new", "stones:old", 6, [5, 0], [5, 0], 6))
+
+    def test_the_strength_puts_a_picture_that_always_wins_first(self):
+        s = L.strengths(["a", "b", "c", "d"], [("a", "c", 0.0), ("c", "b", 1.0), ("d", "c", 0.0), ("a", "b", 1.0), ("b", "d", 0.5), ("a", "d", 1.0)])
+        self.assertEqual(sorted(s, key=lambda n: -s[n])[:2], ["c", "a"])
+        self.assertAlmostEqual(sum(s.values()), 0)
+        self.assertLess(max(abs(v) for v in L.strengths(["a", "b"], [("a", "b", 1.0)] * 60).values()), 9, "many meetings do not make it run away")
+
+    def test_a_wrong_word_is_said_in_a_sentence(self):
+        (self.dir / "p.png").write_bytes(b"")
+        (self.dir / "read.json").write_text('{"result": [{"t": "stones"}]}')
+        pic = self.dir / "p.png"
+        for args, why in ((["pairs", "t", f"whales:a={pic}", f"stones:b={pic}"], "no request called 'whales'"), (["pairs", "t", f"stones={pic}"], "<task>:<name>=<picture or folder>"), (["pairs", "t", "stones:a=nope", f"stones:b={pic}"], "stones:a: no picture at nope"),
+                          (["pairs", "t", f"stones:a={self.dir}", f"stones:b={pic}"], "phone-1.png or phone.png"), (["pairs", "t", f"stones:a={pic}", f"stones:a={pic}"], "stands there twice"), (["pairs", "t", f"stones:a={pic}"], "two pictures at least"),
+                          (["chosen", "t", "nope.json"], "does not hold the choices"), (["chosen", "t", str(self.dir / "read.json")], "does not hold the choices")):
+            with self.assertRaises(SystemExit) as e:
+                said(L.main, args)
+            self.assertIn(why, str(e.exception))
+        self.chosen(["stones:new"])
+        (L.WORK / "keys/pairs/t.json").write_text("{}")
+        with self.assertRaises(SystemExit) as e:
+            said(L.main, ["chosen", "t", str(self.dir / "out.json")])
+        self.assertIn("not the answer to one call", str(e.exception))
+
+
 class Marks(Work):
     def reading(self):
         """Two makers, three readers: new gets 8, 9, 8.5, old 6, 6, 9; the letters change from reader to reader."""
@@ -210,7 +326,9 @@ class Build(Work):
     def test_a_build_gets_the_request_and_nothing_of_the_exam_and_leaves_one_row(self):
         chat = self.dir / "box.sh"  # in the place of the box and of the paid chat
         chat.write_text("""#!/bin/bash
-root=$1; cd "$2"; shift 3; printf '%s\\n' "$@" > "$root/argv.txt"; ls -a > "$root/saw.txt"
+root=$1; cd "$2"; shift 3
+for f in a/phone.png a/make/lake.py a/credits.json a/ref/photo.jpg a/pieces/phone/x.png a/node_modules/x.json a/big.zip; do mkdir -p "$root/tmproot/$(dirname $f)"; echo x > "$root/tmproot/$f"; done
+truncate -s 31M "$root/tmproot/a/desk.png"; printf '%s\\n' "$@" > "$root/argv.txt"; ls -a > "$root/saw.txt"
 echo '<h1>Loose Nut</h1>' > index.html; git add -A; git commit -q -m app; git push -q origin HEAD
 echo '{"type":"result","subtype":"success","total_cost_usd":1.5,"num_turns":3}'
 """)
@@ -222,7 +340,8 @@ echo '{"type":"result","subtype":"success","total_cost_usd":1.5,"num_turns":3}'
         self.assertTrue((root / "main/index.html").is_file())
         self.assertIn(L.TASKS["shop"]["request"] + L.ASKED["ending"], (root / "argv.txt").read_text())
         self.assertEqual(set((root / "saw.txt").read_text().split()), {".", "..", ".git", "README.md", "data"})
-        self.assertEqual(sorted(d.name for d in root.iterdir() if d.is_dir()), ["main", "origin.git"])
+        self.assertEqual(sorted(d.name for d in root.iterdir() if d.is_dir()), ["main", "origin.git", "studio"])
+        self.assertEqual(sorted(str(f.relative_to(root / "studio")) for f in (root / "studio").rglob("*") if f.is_file()), ["a/credits.json", "a/make/lake.py", "a/phone.png"])
         self.assertEqual(L.rows_in(L.WORK / "t/builds.jsonl"), [row])
 
     @unittest.skipIf(subprocess.run("unshare -m true", shell=True, capture_output=True).returncode, "no root or no unshare here: the box is not tested")

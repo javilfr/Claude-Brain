@@ -112,6 +112,10 @@ def one(seed):
     s = hand.Sheet(120, 120, px=1, seed=seed, **({'inks': hand.LAKE} if sys.argv[1] == 'lino' else {}))
     p = np.asarray(s.piece(egg, 90, 90)); return p.astype(float) / (255 if p.dtype == np.uint8 else 1)
 a, b, c = one(3), one(3), one(4)
+s = hand.Sheet(120, 120, px=1, seed=3, **({'inks': hand.LAKE} if sys.argv[1] == 'lino' else {}))
+lay('out/phone/egg.rest.png', s.piece(egg, 90, 90), 100, 200, 390, 844, 1)
+q = Image.open('out/phone/egg.rest.png'); box = q.getchannel('A').point(lambda v: 255 if v > 150 else 0).getbbox()
+assert (q.size, q.mode) == ((390, 844), 'RGBA') and abs(box[0] - 115) < 6 and abs(box[1] - 223) < 6 and box[2] < 186 and box[3] < 276, (q.size, box)
 print(a.shape[2], round(float(a[2, 2, 3]), 2), round(float(a[45, 45, 3]), 2), round(float(np.abs(a - b).max()), 3), round(float(np.abs(a - c).max()), 3))"""
 
         def piece(name):
@@ -239,8 +243,9 @@ for form, (w, h) in {'phone': (390, 844), 'desk': (1440, 900), 'phone-night': (3
         x, y = here; ball = lambda up: sheet(w, h, ((x - 40, y - 40 - up, x + 40, y + 40 - up), (160, 60, 40, 255)))
         ball(0).save(f'art/pieces/{form}/ball.lying.png'); ball(60).save(f'art/pieces/{form}/ball.flying.png')
         leaf = sheet(w, h, ((x + 10, y - 10, x + 50, y + 20), (70, 120, 50, 255))); leaf.save(f'art/pieces/{form}/leaf.rest.png')
+        sheet(w, h, ((x - 60, y - 160, x + 60, y - 120), (250, 250, 250, 255))).save(f'art/pieces/{form}/splash.up.png')
         whole = ground.convert('RGBA'); whole.alpha_composite(ball(0)); whole.alpha_composite(leaf); whole.convert('RGB').save(f'art/{form}.png')
-json.dump({'keep': {'phone': [60, 780]}, 'ball': {'says': 'the red ball', 'over': 2, 'first': 'lying'}, 'leaf': {'says': 'a leaf', 'over': 3}, 'fish': {'says': 'a fish'},
+json.dump({'keep': {'phone': [60, 780]}, 'ball': {'says': 'the red ball', 'over': 2, 'first': 'lying'}, 'leaf': {'says': 'a leaf', 'over': 3}, 'splash': {'says': 'a splash', 'over': 4, 'first': None}, 'fish': {'says': 'a fish'},
            'words': {'line': {'phone': [30, 100, 300], 'desk': [80, 120, 500], 'size': 18, 'colour': '#102030', 'night': '#f0e8d0'}}}, open('art/pieces/pieces.json', 'w'))""", cls.at)
         assert r.returncode == 0, r.stderr
         cls.made = subprocess.run([sys.executable, str(LOOK / "scene.py"), "art", "--to", "app/img/lake"], cwd=cls.at, capture_output=True, text=True, timeout=120)
@@ -260,13 +265,17 @@ s.words('line', 'Flick it low.'); s.tap('ball', () => { log.push('ball'); s.set(
         said = self.made.stdout
         self.assertIn("phone: 390 x 844 points", said)
         self.assertIn("fish stands in pieces.json, but there is no picture of it", said)
-        self.assertIn("phone-night: ball, leaf as by day", said)
+        self.assertIn("phone-night: ball, leaf, splash as by day", said)
         self.assertNotIn("joined again it is not the whole picture", said)
         note = json.loads((self.at / "app/img/lake/scene.json").read_text(encoding="utf-8"))
         ball = note["phone"]["pieces"]["ball"]
         self.assertEqual((sorted(ball["states"]), ball["first"], ball["says"]), (["flying", "lying"], "lying", "the red ball"))
+        self.assertIsNone(note["phone"]["pieces"]["splash"]["first"], "what is not there at first was put into the first picture")
         x, y, w, h = ball["states"]["lying"][0]["at"]
         self.assertTrue(abs(x - 60) < 4 and abs(y - 660) < 4 and abs(w - 81) < 6 and abs(h - 81) < 6, ball["states"]["lying"][0]["at"])
+        self.assertEqual((note["phone"]["small"], note["phone-night"]["small"], note["desk"]["small"]), (["phone"], ["phone"], ["desk"]))
+        self.assertEqual(sorted(json.loads((self.at / "app/img/lake/phone.json").read_text(encoding="utf-8"))), ["phone-ball.flying", "phone-ball.lying", "phone-leaf.rest", "phone-splash.up"])
+        self.assertFalse(list((self.at / "app/img/lake").glob("*ball*")), "a small piece lies there twice")
         for form in ("phone", "desk", "phone-night"):
             for kind in (".avif", ".webp"):
                 self.assertTrue((self.at / f"app/img/lake/{form}{kind}").stat().st_size, form)
@@ -286,12 +295,28 @@ s.words('line', 'Flick it low.'); s.tap('ball', () => { log.push('ball'); s.set(
     await p.mouse.click(x - r - 14, y - 250); await p.waitForTimeout(60); o.far = await p.evaluate(() => log.length);
     await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); await p.waitForTimeout(60); o.key = await p.evaluate(() => [log.length, s.state('ball')]);
     o.moved = await p.evaluate(() => { s.place('ball', 200, 500, { size: .5 }); return [s.hit(200, 500), s.hit(200, 560), s.middle('ball').map(Math.round)]; });
+    o.copies = await p.evaluate(async () => { const c = s.copy('leaf', 'rest', 200, 300, { size: [.5, .25], clear: .5 }), d = s.copy('ball', 'flying', 60, 60); const box = (e) => e.getBoundingClientRect();
+      const all = () => [...document.querySelectorAll('.piece[aria-hidden]:not([data-name])')], [a] = all(), r = box(a), [x, y] = s.on(200, 300), two = all().length;
+      const lies = Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y) < 2, flat = +(r.height / r.width).toFixed(2); c.set(null, { x: 220 }); const far = Math.round((box(a).left - r.left) / s.k); d.gone(); c.gone(); return [two, lies, flat, far, all().length, s.hit(60, 60)]; });
+    o.later = await p.evaluate(() => { const q = document.querySelector('[data-name=splash]'), was = q.hidden; s.set('splash', 'up'); const now = q.hidden; s.set('splash', null); return [was, now, q.hidden]; });
     o.gone = await p.evaluate(() => { s.set('ball', null); return s.hit(200, 500) || ''; }); o.bad = bad; await c.close();
+  }
+  for (const [name, w, h] of [['tablet', 834, 1112], ['lying', 844, 390], ['small', 375, 553]]) { // what has to be seen is seen at once, and no edge is bare
+    const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true }), p = await c.newPage(); await p.goto(base + '/index.html'); await p.waitForSelector('body[data-ready]'); await p.waitForTimeout(150);
+    const o = all[name] = await p.evaluate(() => { const r = document.querySelector('[data-name=ball]').getBoundingClientRect(), q = document.querySelector('.words').getBoundingClientRect(), i = [...document.querySelectorAll('.wing>img')].map((x) => x.getBoundingClientRect()); return { view: s.view, ball: [r.top, r.bottom], words: q.top, high: document.documentElement.scrollHeight, wings: i.map((x) => [Math.round(x.left), Math.round(x.right)]).sort((x, y) => x[0] - y[0]) }; });
+    const im = await p.screenshot({ type: 'png' }); o.edge = await p.evaluate(async (d) => { const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode(); const q = document.createElement('canvas'); q.width = i.width; q.height = i.height; const g = q.getContext('2d'); g.drawImage(i, 0, 0); return [2, i.width - 3].map((x) => [...g.getImageData(x, 30, 1, 1).data].slice(0, 3)); }, im.toString('base64')); await c.close();
   }
   await b.close(); console.log(JSON.stringify(all)); process.exit(0);
 })().catch((e) => { console.error(e); process.exit(1); });""", LOOK / "proof.js", self.at / "app")
         self.assertEqual(r.returncode, 0, r.stderr[-900:])
         all_ = json.loads(r.stdout.splitlines()[-1])
+        for name, w, h in (("tablet", 834, 1112), ("lying", 844, 390), ("small", 375, 553)):
+            o = all_.pop(name)
+            self.assertTrue(o["words"] >= 0 and o["ball"][1] <= h, f"{name}: what has to be seen is not seen at once: {o}")
+            self.assertLessEqual(o["high"], h + 1, f"{name}: one has to scroll")
+            self.assertTrue(len(o["wings"]) == 2 and o["wings"][0][0] <= 0 and o["wings"][1][1] >= w, f"{name}: the world ends before the window does: {o['wings']}")
+            for colour in o["edge"]:
+                self.assertTrue(all(abs(x - y) < 12 for x, y in zip(colour, (90, 150, 170))), f"{name}: a bare edge, {colour}")
         for name, o in all_.items():
             self.assertEqual(o["bad"], [], name)
             self.assertEqual((o["words"], o["buttons"], o["state"]), ("Flick it low.", ["the red ball"], "lying"), name)
@@ -302,6 +327,9 @@ s.words('line', 'Flick it low.'); s.tap('ball', () => { log.push('ball'); s.set(
             self.assertEqual(o["key"], [2, "lying"], f"{name}: the keyboard does not reach it")
             self.assertEqual(o["moved"], ["ball", "", [200, 500]] if o["moved"][1] == "" else ["ball", None, [200, 500]], name)
             self.assertEqual(o["gone"], "", name)
+            self.assertEqual(o["later"], [True, False, True], f"{name}: a piece that comes later stood there from the beginning")
+            self.assertEqual(o["copies"][:2] + o["copies"][3:], [2, True, 20, 0, ""], f"{name}: more of the same piece")
+            self.assertAlmostEqual(o["copies"][2], .38, delta=.05)
         self.assertEqual([all_[n]["view"] for n in ("phone", "safari", "desk", "night")], ["phone", "phone", "desk", "phone-night"])
         self.assertLess(abs(all_["phone"]["window"][0] - 100) + abs(all_["phone"]["window"][1] - 700), 4)
         self.assertLess(all_["safari"]["window"][1], 690 - 20, "what must be seen lies behind the bar of the phone")

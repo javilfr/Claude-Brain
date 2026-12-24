@@ -9,19 +9,24 @@
 //   s.set('stone-1', 'lifted');                 another state, a cut, as in a film made by hand; null: gone.   s.state('stone-1') -> 'lifted'
 //   s.place('stone-1', 200, 540, { turn: 20, size: .6, over: 9 });   its middle lies there now, in points of the picture; s.place('stone-1') puts it back
 //   s.middle('stone-1') -> [x, y]    s.at(event) -> [x, y] in points of the picture    s.on(x, y) -> [x, y] in the window    s.hit(x, y) -> the name of what lies there
-//   s.add(element, x, y)                        something of your own in the world, its middle there: rings on the water, a number that has just been thrown
+//   const r = s.copy('ring', '1', 230, 410, { size: .6, turn: 0, over: 4, clear: 1 });   one more of the same piece, as many as one likes: rings on the water,
+//        a flock, a hand of cards. size may be [across, up]. r.set('2', { x: 232, clear: .5 }) another state or place; r.gone() takes it away
+//   s.add(element, x, y)                        something of your own in the world, its middle there: a number that has just been thrown
 //   s.stir()                                    what can be tapped moves once, one after the other: how a drawn screen says that it can be touched
 //   s.view                                      'phone', 'desk', 'phone-night' or 'desk-night'; s.el has the event 'view' after it has changed
 //   await travel(s, t, x, y)                    from scene s into scene t, through the point x, y of s; travel(t, s, x, y, true) the way back, x, y of s again
 //
-// A window lower than the picture cuts its upper and lower edge, never what stands in "keep"; if that does not fit either, one scrolls.
+// A window lower than the picture cuts its upper and lower edge, never what stands in "keep". Where that would not fit (a tablet upright, a phone on its side),
+// the picture gets smaller and the world goes on at both sides, mirrored; only beyond a quarter of its width one scrolls.
+// Added to the home screen the picture begins below the clock, and the strip there has the colour of its upper edge: no `black-translucent` in the page's head.
 // The place of a piece is known to six points, so a finger beside a small thing still finds it (22 points), and one on a gap finds what lies behind.
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const dark = matchMedia('(prefers-color-scheme: dark)');
 const CSS = `
 .scene{position:relative;overflow:hidden;min-height:100vh;min-height:100lvh;isolation:isolate;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .scene .world{position:absolute;left:0;top:0;background-size:100% 100%}
-.scene .world img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.scene .world>picture>img,.scene .piece img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.scene .world>.wing>img{scale:-1 1}
 .scene .piece{position:absolute;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;pointer-events:none;transform-origin:50% 50%}
 .scene .piece>span{position:absolute;inset:0;display:block;transition:translate .12s,scale .12s}
 .scene .piece[data-near]>span{translate:0 -2px}
@@ -42,10 +47,10 @@ const heights = () => { // what a phone shows with its bars, and without them
   const [a, b] = [...probe.children].map((i) => i.offsetHeight);
   return [a || innerHeight, b || innerHeight];
 };
-const picture = (url, file) => {
+const picture = (url, file, small = {}) => {
   const p = document.createElement('picture'), s = document.createElement('source'), i = new Image();
-  s.type = 'image/avif'; s.srcset = new URL(file + '.avif', url); p.append(s, i);
-  i.alt = ''; i.decoding = 'async'; i.draggable = false; i.src = new URL(file + '.webp', url);
+  if (!small[file]) { s.type = 'image/avif'; s.srcset = new URL(file + '.avif', url); p.append(s); }
+  p.append(i); i.alt = ''; i.decoding = small[file] ? 'sync' : 'async'; i.draggable = false; i.src = small[file] || new URL(file + '.webp', url);
   return p;
 };
 const bit = ([w, rows], x, y) => { // is there something of the thing in this cell
@@ -58,7 +63,8 @@ export async function scene(el, folder, { night = () => dark.matches, hold = fal
   if (!document.getElementById('scene-css')) document.head.append(Object.assign(document.createElement('style'), { id: 'scene-css', textContent: CSS }));
   const url = new URL(String(folder).replace(/\/?$/, '/'), document.baseURI);
   const data = await (await fetch(new URL('scene.json', url))).json();
-  const now = {}, taps = {}, texts = {}, added = new Set();
+  const now = {}, taps = {}, texts = {}, added = new Set(), copies = new Set();
+  const small = {}, warm = new Set(); // the small pieces, which come together in one file; and all the others, fetched before anybody needs them
   let view = '', v, world, k = 1, left = 0, top = 0, parts = {}, near = '', held = '', clock = 0;
   el.classList.add('scene');
   if (hold) el.style.touchAction = 'none';
@@ -68,25 +74,25 @@ export async function scene(el, folder, { night = () => dark.matches, hold = fal
     return night() && data[f + '-night'] ? f + '-night' : f;
   };
   const shape = (name) => v.pieces[name] && now[name] && v.pieces[name].states[now[name].state];
-  const paint = (name) => { // the piece as it is now
-    const p = parts[name], n = now[name], s = shape(name);
-    if (!p) return;
+  const put = (p, s, n, over) => {
     p.hidden = !s;
     if (!s) return;
     const [x, y, w, h] = s[0].at, [W, H] = v.size;
-    Object.assign(p.style, { left: (x / W) * 100 + '%', top: (y / H) * 100 + '%', width: (w / W) * 100 + '%', height: (h / H) * 100 + '%', zIndex: n.over ?? v.pieces[name].over });
+    Object.assign(p.style, { left: (x / W) * 100 + '%', top: (y / H) * 100 + '%', width: (w / W) * 100 + '%', height: (h / H) * 100 + '%', zIndex: n.over ?? over, opacity: n.clear ?? 1 });
     p.style.transform = n.at ? `translate(${(n.at[0] - x - w / 2) * k}px,${(n.at[1] - y - h / 2) * k}px) rotate(${n.turn || 0}deg) scale(${n.size ?? 1})` : '';
     const box = p.firstChild;
     if (box.dataset.state !== n.state) {
       box.dataset.state = n.state;
       box.replaceChildren(...s.map((one, i) => {
-        const q = picture(url, one.file); q.hidden = i > 0;
+        const q = picture(url, one.file, small); q.hidden = i > 0;
         const [a, b, c, d] = one.at; // prints differ by a hair in size: each stands where it was drawn
         q.lastChild.style.cssText = `inset:auto;left:${((a - x) / w) * 100}%;top:${((b - y) / h) * 100}%;width:${(c / w) * 100}%;height:${(d / h) * 100}%`;
         return q;
       }));
     }
   };
+  const paint = (name) => { if (parts[name]) put(parts[name], shape(name), now[name], v.pieces[name].over); }; // the piece as it is now
+  const again_ = (c) => put(c.e, v.pieces[c.name]?.states[c.state], c, v.pieces[c.name]?.over);
   const write = (name) => {
     const w = data.words && data.words[name], t = texts[name], place = w && (w[view] || w[view.split('-')[0]]);
     world.querySelector(`.words[data-name="${name}"]`)?.remove();
@@ -100,15 +106,19 @@ export async function scene(el, folder, { night = () => dark.matches, hold = fal
   const fit = () => {
     const [W, H] = v.size, [a, b] = v.keep, [small, large] = heights(), wide = el.clientWidth;
     k = Math.max(wide / W, large / H);
+    if ((b - a) * k > small) k = Math.max(small / (b - a), large / H, wide / (W * 1.5));
     const cut = Math.max(0, H * k - large);
     const share = (cut * a) / Math.max(1, a + H - b);
     top = Math.max(0, Math.min(cut, a * k, Math.max(share, b * k - small))); // what has to be seen stands between the bars
     const more = Math.max(0, b * k - top - Math.max(small, large - 90));
     left = (wide - W * k) / 2;
+    const wings = world.querySelectorAll(':scope>.wing');
+    if (left < 1) wings.forEach((w) => w.remove());
+    else if (!wings.length) for (const side of [-1, 1]) { const w = picture(url, v.file); w.className = 'wing'; w.lastChild.style.left = `calc(${side * 100}% - ${side}px)`; world.prepend(w); }
     el.style.height = Math.min(H * k - top, large + more) + 'px';
     Object.assign(world.style, { width: W * k + 'px', height: H * k + 'px', left: left + 'px', top: -top + 'px' });
     world.style.setProperty('--k', k);
-    Object.keys(v.pieces).forEach(paint); Object.keys(texts).forEach(write);
+    Object.keys(v.pieces).forEach(paint); copies.forEach(again_); Object.keys(texts).forEach(write);
     added.forEach((one) => { one.e.style.left = one.x * k + 'px'; one.e.style.top = one.y * k + 'px'; });
   };
   const build = async () => {
@@ -116,7 +126,9 @@ export async function scene(el, folder, { night = () => dark.matches, hold = fal
     view = which(); v = data[view];
     const old = world, w = document.createElement('div');
     w.className = 'world'; w.style.backgroundImage = `url(${v.tiny})`;
-    const g = picture(url, v.file); w.append(g); parts = {};
+    const g = picture(url, v.file), mine = view; w.append(g); parts = {};
+    await Promise.all((v.small || []).filter((f) => !small[' ' + f]).map(async (f) => { try { Object.assign(small, await (await fetch(new URL(f + '.json', url))).json(), { [' ' + f]: 1 }); } catch { /* without a net they are fetched the next time */ } }));
+    if (mine !== view) return;
     for (const [name, p] of Object.entries(v.pieces)) {
       if (!now[name] || (now[name].state && !p.states[now[name].state])) now[name] = { state: p.first };
       if (before.split('-')[0] !== view.split('-')[0]) now[name].at = null;
@@ -125,12 +137,15 @@ export async function scene(el, folder, { night = () => dark.matches, hold = fal
       if (taps[name]) { b.type = 'button'; b.setAttribute('aria-label', p.says || name); } else b.setAttribute('aria-hidden', 'true');
       parts[name] = b; w.append(b);
     }
+    if (before && before.split('-')[0] !== view.split('-')[0]) copies.clear(); // points of the phone mean nothing on the computer
+    copies.forEach((c) => { delete c.e.firstChild.dataset.state; w.append(c.e); });
     world = w; el.append(w); fit();
     added.forEach((one) => w.append(one.e));
     if (!old) { document.documentElement.style.backgroundColor = v.top; } // the strip behind the phone's clock
     await g.lastChild.decode().catch(() => {});
     old?.remove();
     document.documentElement.style.backgroundColor = v.top;
+    for (const p of Object.values(v.pieces)) for (const one of Object.values(p.states).flat()) if (!small[one.file] && !warm.has(one.file)) { warm.add(one.file); const q = picture(url, one.file); warm.add(q); q.lastChild.decode().catch(() => {}); } // a state that is shown for the first time must not blink
     if (before) el.dispatchEvent(new CustomEvent('view', { detail: view }));
   };
 
@@ -191,6 +206,16 @@ export async function scene(el, folder, { night = () => dark.matches, hold = fal
       old.replaceWith(b); parts[name] = b; paint(name);
     },
     words: (name, t) => { texts[name] = t; write(name); },
+    copy: (name, state, x, y, how = {}) => {
+      const e = document.createElement('div'), c = { ...how, name, state, at: [x, y], e };
+      e.className = 'piece'; e.setAttribute('aria-hidden', 'true'); e.append(document.createElement('span'));
+      const show = () => { if (Array.isArray(c.size)) c.size = c.size.join(); again_(c); };
+      if (known(name)) { copies.add(c); world.append(e); show(); }
+      return {
+        set: (st, { x: a, y: b, ...more } = {}) => { if (!copies.has(c)) return; Object.assign(c, st && { state: st }, more); c.at = [a ?? c.at[0], b ?? c.at[1]]; show(); },
+        gone: () => { copies.delete(c); e.remove(); },
+      };
+    },
     add: (e, x, y) => {
       const one = { e, x, y }; added.add(one); e.classList.add('added'); e.style.left = x * k + 'px'; e.style.top = y * k + 'px'; world.append(e);
       return () => { added.delete(one); e.remove(); };
