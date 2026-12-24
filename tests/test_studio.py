@@ -404,9 +404,9 @@ s.words('line', 'Flick it low.'); s.tap('ball', () => { log.push('ball'); s.set(
     o.moved = await p.evaluate(() => { s.place('ball', 200, 500, { size: .5 }); return [s.hit(200, 500), s.hit(200, 560), s.middle('ball').map(Math.round)]; });
     o.copies = await p.evaluate(async () => { const c = s.copy('leaf', 'rest', 200, 300, { size: [.5, .25], clear: .5 }), d = s.copy('ball', 'flying', 60, 60); const box = (e) => e.getBoundingClientRect();
       const all = () => [...document.querySelectorAll('.piece[aria-hidden]:not([data-name])')], [a] = all(), r = box(a), [x, y] = s.on(200, 300), two = all().length;
-      const lies = Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y) < 2, flat = +(r.height / r.width).toFixed(2); c.set(null, { x: 220 }); const far = Math.round((box(a).left - r.left) / s.k); d.gone(); c.gone(); return [two, lies, flat, far, all().length, s.hit(60, 60)]; });
+      const lies = Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y) < 2, flat = +(r.height / r.width).toFixed(2); c.set(null, { x: 220 }); const far = Math.round((box(a).left - r.left) * 20 / (s.on(220, 300)[0] - x)); d.gone(); c.gone(); return [two, lies, flat, far, all().length, s.hit(60, 60)]; });
     o.later = await p.evaluate(() => { const q = document.querySelector('[data-name=splash]'), was = q.hidden; s.set('splash', 'up'); const now = q.hidden; s.set('splash', null); return [was, now, q.hidden]; });
-    o.gone = await p.evaluate(() => { s.set('ball', null); return s.hit(200, 500) || ''; }); o.bad = bad; await c.close();
+    o.gone = await p.evaluate(() => { s.set('ball', null); return s.hit(200, 500) || ''; }); o.world = await p.evaluate(() => { const r = document.querySelector('.world').getBoundingClientRect(); return [r.left, r.right, document.querySelectorAll('.wing').length]; }); o.bad = bad; await c.close();
   }
   for (const [name, w, h] of [['tablet', 834, 1112], ['lying', 844, 390], ['small', 375, 553]]) { // what has to be seen is seen at once, and no edge is bare
     const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true }), p = await c.newPage(); await p.goto(base + '/index.html'); await p.waitForSelector('body[data-ready]'); await p.waitForTimeout(150);
@@ -440,6 +440,8 @@ s.words('line', 'Flick it low.'); s.tap('ball', () => { log.push('ball'); s.set(
         self.assertEqual([all_[n]["view"] for n in ("phone", "safari", "desk", "night")], ["phone", "phone", "desk", "phone-night"])
         self.assertLess(abs(all_["phone"]["window"][0] - 100) + abs(all_["phone"]["window"][1] - 700), 4)
         self.assertLess(all_["safari"]["window"][1], 690 - 20, "what must be seen lies behind the bar of the phone")
+        left, right, wings = all_["safari"]["world"]
+        self.assertTrue(abs(left) < 1 and abs(right - 393) < 1 and wings == 0, f"a window a hair too low shows a mirrored strip at its edge: {all_['safari']['world']}")
         self.assertEqual((all_["phone"]["sky"], all_["night"]["sky"]), ("rgb(90, 150, 170)", "rgb(20, 30, 60)"))
         self.assertNotEqual(all_["phone"]["colour"], all_["night"]["colour"])
 

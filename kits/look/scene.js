@@ -16,15 +16,16 @@
 //   s.view                                      'phone', 'desk', 'phone-night' or 'desk-night'; s.el has the event 'view' after it has changed
 //   await travel(s, t, x, y)                    from scene s into scene t, through the point x, y of s; travel(t, s, x, y, true) the way back, x, y of s again
 //
-// A window lower than the picture cuts its upper and lower edge, never what stands in "keep". Where that would not fit (a tablet upright, a phone on its side),
-// the picture gets smaller and the world goes on at both sides, mirrored; only beyond a quarter of its width one scrolls.
+// A window lower than the picture cuts its upper and lower edge, never what stands in "keep". Where that would not fit the picture gets smaller: by a hair
+// (a phone with all its bars), and it is drawn out sideways again, which nobody sees; by more (a tablet upright, a phone on its side), and the world goes on
+// at both sides, mirrored; only beyond a quarter of its width one scrolls.
 // Added to the home screen the picture begins below the clock, and the strip there has the colour of its upper edge: no `black-translucent` in the page's head.
 // The place of a piece is known to six points, so a finger beside a small thing still finds it (22 points), and one on a gap finds what lies behind.
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const dark = matchMedia('(prefers-color-scheme: dark)');
 const CSS = `
 .scene{position:relative;overflow:hidden;min-height:100vh;min-height:100lvh;isolation:isolate;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-.scene .world{position:absolute;left:0;top:0;background-size:100% 100%}
+.scene .world{position:absolute;left:0;top:0;background-size:100% 100%;transform-origin:50% 0}
 .scene .world>picture>img,.scene .piece img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .scene .world>.wing>img{scale:-1 1}
 .scene .piece{position:absolute;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;pointer-events:none;transform-origin:50% 50%}
@@ -65,7 +66,7 @@ export async function scene(el, folder, { night = () => dark.matches, hold = fal
   const data = await (await fetch(new URL('scene.json', url))).json();
   const now = {}, taps = {}, texts = {}, added = new Set(), copies = new Set();
   const small = {}, warm = new Set(); // the small pieces, which come together in one file; and all the others, fetched before anybody needs them
-  let view = '', v, world, k = 1, left = 0, top = 0, parts = {}, near = '', held = '', clock = 0;
+  let view = '', v, world, k = 1, flat = 1, left = 0, top = 0, parts = {}, near = '', held = '', clock = 0;
   el.classList.add('scene');
   if (hold) el.style.touchAction = 'none';
 
@@ -112,11 +113,12 @@ export async function scene(el, folder, { night = () => dark.matches, hold = fal
     top = Math.max(0, Math.min(cut, a * k, Math.max(share, b * k - small))); // what has to be seen stands between the bars
     const more = Math.max(0, b * k - top - Math.max(small, large - 90));
     left = (wide - W * k) / 2;
+    flat = left > 0 && left < W * k * .04 ? wide / (W * k) : 1; // a strip of a few points, mirrored, shows as a seam in every line that runs out of the picture
     const wings = world.querySelectorAll(':scope>.wing');
-    if (left < 1) wings.forEach((w) => w.remove());
+    if (left < 1 || flat > 1) wings.forEach((w) => w.remove());
     else if (!wings.length) for (const side of [-1, 1]) { const w = picture(url, v.file); w.className = 'wing'; w.lastChild.style.left = `calc(${side * 100}% - ${side}px)`; world.prepend(w); }
     el.style.height = Math.min(H * k - top, large + more) + 'px';
-    Object.assign(world.style, { width: W * k + 'px', height: H * k + 'px', left: left + 'px', top: -top + 'px' });
+    Object.assign(world.style, { width: W * k + 'px', height: H * k + 'px', left: left + 'px', top: -top + 'px', transform: flat > 1 ? `scaleX(${flat})` : '' });
     world.style.setProperty('--k', k);
     Object.keys(v.pieces).forEach(paint); copies.forEach(again_); Object.keys(texts).forEach(write);
     added.forEach((one) => { one.e.style.left = one.x * k + 'px'; one.e.style.top = one.y * k + 'px'; });
@@ -149,7 +151,7 @@ export async function scene(el, folder, { night = () => dark.matches, hold = fal
     if (before) el.dispatchEvent(new CustomEvent('view', { detail: view }));
   };
 
-  const at = (e) => { const r = world.getBoundingClientRect(); return [(e.clientX - r.left) / k, (e.clientY - r.top) / k]; };
+  const at = (e) => { const r = world.getBoundingClientRect(); return [(e.clientX - r.left) / (k * flat), (e.clientY - r.top) / k]; };
   const hit = (x, y, all = false) => { // what lies there; the topmost, or the nearest within 22 points
     let best = '', far = 22.5, high = -1;
     for (const name of Object.keys(v.pieces)) {
@@ -192,7 +194,7 @@ export async function scene(el, folder, { night = () => dark.matches, hold = fal
   const s = {
     el, at, get view() { return view; }, get k() { return k; },
     hit: (x, y) => hit(x, y, true),
-    on: (x, y) => { const r = world.getBoundingClientRect(); return [r.left + x * k, r.top + y * k]; },
+    on: (x, y) => { const r = world.getBoundingClientRect(); return [r.left + x * k * flat, r.top + y * k]; },
     middle: (name) => { if (!known(name)) return [0, 0]; const n = now[name], [x, y, w, h] = (shape(name) || Object.values(v.pieces[name].states)[0])[0].at; return n.at || [x + w / 2, y + h / 2]; },
     state: (name) => now[name] && now[name].state,
     set: (name, state) => { if (state && !v.pieces[name]?.states[state]) return console.warn(`scene: ${name} has no state ${state}`); (now[name] ||= {}).state = state; paint(name); },
