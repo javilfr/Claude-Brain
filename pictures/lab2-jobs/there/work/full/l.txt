@@ -1,0 +1,4 @@
+00 https://upload.wikimedia.org/wikipedia/commons/2/28/Barnacle_geese_%28Branta_leucopsis%29_in_flight_Marken.jpg
+04 https://upload.wikimedia.org/wikipedia/commons/5/51/Branta_leucopsis_Hetlinger_Schanze_01.jpg
+05 https://upload.wikimedia.org/wikipedia/commons/4/42/Branta_leucopsis_Hetlinger_Schanze_04.jpg
+06 https://upload.wikimedia.org/wikipedia/commons/0/0c/Branta_leucopsis_Hetlinger_Schanze_05.jpg

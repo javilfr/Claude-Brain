@@ -1,0 +1,533 @@
+{
+ "name": "judge-first-screens",
+ "what": "Blind reading of first screens of the same request: three readers per subject, each in another order and with another eye",
+ "when_utc": "2026-12-22T23:36",
+ "helpers": 12,
+ "minutes": 1.3,
+ "tokens": 1086026,
+ "pictures_from": "WORK/first/blind",
+ "result": [
+  {
+   "s": "lights",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 7.5,
+      "idea": 7.5,
+      "true_to_the_thing": 8,
+      "detail": 8,
+      "calm": 7.5,
+      "overall": 8,
+      "what_gives_it_away": "The ground lets it down: brick-like cells on the rocks, smooth blobs on the yellow cliff, a noodle-like stair, and evenly scattered grass ticks and fir trees. The line on the towers is far more careful than the line on the land.",
+      "best_part": "The towers are built as architecture. Hercules has real ashlar and a projecting ramp, Kõpu has clean buttress planes, the windows have frames and sills, the Lindau clock has hands, and only the chosen lamp is lit.",
+      "worst_part": "The bottom fifth is empty soil strata, and the yellow plug with its ribbon stair looks like a cartoon. The wave at La Jument is a lump of foam. Nothing explains that 104 m is the height of the lamp above the sea."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 5,
+      "idea": 7,
+      "true_to_the_thing": 6,
+      "detail": 6.5,
+      "calm": 4,
+      "overall": 5,
+      "what_gives_it_away": "Mechanical hatching fills every surface. The sky lines are cut away in blocks around the text, the forest is a repeated squiggle, labels sit in erased halos, and Kõpu's windows and shutters are scattered at random.",
+      "best_part": "It aims for one engraved language across the whole sheet, and Cape Hatteras still reads powerfully in it.",
+      "worst_part": "The noise. The green hillside and the sky vibrate, Kõpu turns into zebra stripes, La Jument goes muddy brown instead of grey granite, and the Hatteras plinth floats on a hatched slab. The note also breaks badly at '242 / steps'."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 7,
+      "idea": 7.5,
+      "true_to_the_thing": 7.5,
+      "detail": 7.5,
+      "calm": 7,
+      "overall": 7.5,
+      "what_gives_it_away": "Hatching at one even pitch stands in for stone on Hercules and Kõpu. The stripe edges on Hatteras are saw-toothed, the clouds are stock shapes, and the clock has no hands.",
+      "best_part": "It ends in a real sea, with Lindau in its own walled basin marked Lake Constance. That is a witty and correct answer to a lake light standing among sea lights. The number is explained and tied to its lamp by a line.",
+      "worst_part": "La Jument is brownish with a barrel-like base and no violence in the sea around it. The small 'lamp above the sea' text is jammed against the big numeral and the m."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 6,
+      "idea": 7,
+      "true_to_the_thing": 7,
+      "detail": 7.5,
+      "calm": 5.5,
+      "overall": 6.5,
+      "what_gives_it_away": "Random dashes are sprinkled over the white walls like dirt. Clip-art yellow rays sit around the lamps, the water splashes are spiky, and several kinds of texture are mixed without one hand behind them.",
+      "best_part": "The masonry of Hercules and La Jument is properly grey or golden and coursed, with a ramp that has thickness.",
+      "worst_part": "The ray bursts light Kõpu, Punta Penna and Peggys Cove while the featured Tower of Hercules stays dark, so the eye goes to the wrong place. The pebbled yellow plug and the soil layers are dead weight."
+     },
+     {
+      "letter": "E",
+      "made_by_people": 6,
+      "idea": 6,
+      "true_to_the_thing": 6.5,
+      "detail": 6.5,
+      "calm": 8.5,
+      "overall": 7,
+      "what_gives_it_away": "The dusk-blue gradient with a grain and scratch overlay, glowing lamps and cream humanist type is the familiar atmospheric illustration look. The tiny windows are identical dark rectangles, and the lower half is a standard detail panel.",
+      "best_part": "It is composed and useful at once. The lights stand west to east at true height, La Jument is honestly marked 'not yet' with the little boat beside it, and the flash rhythm is drawn as a time strip.",
+      "worst_part": "The towers are small and simplified. Kõpu is a plain white wedge without its deep buttresses, the ramp on Hercules is only a faint scratch, and the hills are improbable green fangs. Nearly half the screen is text on dark blue."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "E",
+     "D",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     [
+      "E"
+     ]
+    ],
+    "why": "A and C make the towers themselves the screen: large, structurally convincing and individually recognisable, with one huge number that gives the sheet its order. Their line serves form and material, where B and D spread texture as noise and D lights the wrong lamps."
+   }
+  },
+  {
+   "s": "lights",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 7.5,
+      "idea": 7.5,
+      "true_to_the_thing": 8,
+      "detail": 8.5,
+      "calm": 7,
+      "overall": 8,
+      "what_gives_it_away": "The sand mound under Punta Penna is a smooth blob with a ladder-like path stuck on it. The wave is a cartoon lump, and the ground strata at the bottom are filler.",
+      "best_part": "The towers are really built: glazing bars, dormers on the Hatteras spiral, quoined brick base, block-by-block ramp on Hercules, a working clock at Lindau, and La Jument taking a sea. Only the chosen lamp is lit.",
+      "worst_part": "The bottom fifth is empty soil and rock."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 5,
+      "idea": 7,
+      "true_to_the_thing": 6.5,
+      "detail": 7,
+      "calm": 3.5,
+      "overall": 5,
+      "what_gives_it_away": "Uniform computed hatching over everything. The labels sit in blurry cleared patches, the forest is a repeated squiggle, and the spiral edges are jagged.",
+      "best_part": "The engraving ambition, and Hatteras with its quoined base and the hatched foundation that sits on the sand.",
+      "worst_part": "The hatching buries the towers. Kõpu's buttresses turn into zebra stripes with windows scattered at random, La Jument goes muddy brown, and the grey-green slab at the bottom reads as nothing. The text breaks badly at '242 / steps'."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 6.5,
+      "idea": 7.5,
+      "true_to_the_thing": 7,
+      "detail": 7.5,
+      "calm": 6.5,
+      "overall": 6.8,
+      "what_gives_it_away": "The brick and hatch lines are evenly random. The sky is dashes and copied clouds, the spiral on Hatteras has saw-tooth edges, and the hill has clip-art tree clumps.",
+      "best_part": "Lindau stands in its own walled basin marked Lake Constance, a witty and honest answer to a lake light among sea lights. The number is explained as 'lamp above the sea', and the flashes are given in plain words.",
+      "worst_part": "La Jument is tan instead of grey granite and stands in a calm sea. Kõpu's windows are regularised into neat red pairs, and Hercules is a flat brown block with thin stripes for the ramp."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 6.3,
+      "idea": 7,
+      "true_to_the_thing": 7.3,
+      "detail": 8,
+      "calm": 5,
+      "overall": 6.4,
+      "what_gives_it_away": "Random black flecks on the white walls look like noise. The yellow starburst rays are stickers, and the splashes at La Jument are spiky shards.",
+      "best_part": "The masonry on the Tower of Hercules, with its projecting ramp and dark side, and La Jument in proper grey granite blocks.",
+      "worst_part": "The lit lamps are on Kõpu, Punta Penna and Peggys Cove while the selected Hercules stays dark, so the light says the wrong thing. The texture is busy everywhere, and the soil at the bottom is dead space."
+     },
+     {
+      "letter": "E",
+      "made_by_people": 6.8,
+      "idea": 7.5,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 8.5,
+      "overall": 7.6,
+      "what_gives_it_away": "The grainy dusk gradient with diagonal scratch texture is a familiar stock-illustration look. The tiny identical square windows and the hills pulled up like cones also give it away.",
+      "best_part": "It is a real app screen: west to east on one height scale, La Jument honestly marked 'not yet', the visitor's own note, and the flash rhythm drawn as a timed bar. Lamps glowing at dusk are the right light for the subject.",
+      "worst_part": "The towers are small and simplified: Hercules' ramp is faint scratches, Hatteras' base is plain red panels, and Punta Penna's house is a blank box. Lindau stands in the open sea, and Hercules sits on an absurd green spike."
+     }
+    ],
+    "ranking": [
+     "A",
+     "E",
+     "C",
+     "D",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     [
+      "E"
+     ]
+    ],
+    "why": "A draws the towers as buildings, with parts, stone and glazing one can check, and keeps the surroundings quiet, so each is known at once and still rewards a closer look. C, D and B share A's composition but cover it with mechanical hatching, flecks or rays that add noise instead of knowledge, though C's Lake Constance basin is a fine thought."
+   }
+  },
+  {
+   "s": "lights",
+   "k": 2,
+   "r": {
+    "screens": [
+     {
+      "letter": "C",
+      "made_by_people": 8,
+      "idea": 8,
+      "true_to_the_thing": 7.5,
+      "detail": 8.5,
+      "calm": 7,
+      "overall": 8.2,
+      "what_gives_it_away": "Hatching runs in even horizontal strokes over every wall and leaves saw-toothed edges on the Hatteras spiral. The hills behind are filled with repeated clumps of trees.",
+      "best_part": "All seven towers are large and stand on one shore at their true lamp heights. The ground joins up: sea below, rock and sand with a surf line, and Lindau in its own walled basin marked Lake Constance. The flash is written in plain words.",
+      "worst_part": "La Jument is brown where the real one is grey granite, and its base is a smooth drum. The windows are blank black holes."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 6.5,
+      "idea": 7.5,
+      "true_to_the_thing": 7.5,
+      "detail": 7.5,
+      "calm": 5.5,
+      "overall": 6.6,
+      "what_gives_it_away": "Yellow and red starburst rays are stuck around three lamps like clip art. The stone joints on the shaded side of Hercules break into random dashes, and Kõpu is covered in scattered ticks.",
+      "best_part": "The stone reads as stone: grey granite blocks on La Jument, coursed blocks and a solid ramp on the Tower of Hercules, brick and quoins at Hatteras.",
+      "worst_part": "The ray bursts call from three places at once. The bottom is a cut through brown earth instead of the sea, with a strange yellow stump under Punta Penna."
+     },
+     {
+      "letter": "E",
+      "made_by_people": 6,
+      "idea": 6,
+      "true_to_the_thing": 6.5,
+      "detail": 6.5,
+      "calm": 8,
+      "overall": 6.9,
+      "what_gives_it_away": "The dark teal dusk gradient with grain, glow and a text panel below is the atmosphere a machine reaches for first. One diagonal scratch texture lies over everything like a filter.",
+      "best_part": "It is calm and understood at once. It runs west to east on a height scale, says honestly which one was only seen from the boat, gives his note on the chosen tower, and shows its flash as a rhythm on a time bar.",
+      "worst_part": "The towers are small and plain up close, with identical black dots for windows. Hatteras has a flat red base, Kõpu is a smooth cone with its buttresses hardly readable, and La Jument lacks its brick window surrounds. Hercules stands on an impossible green spike."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 6,
+      "idea": 7.5,
+      "true_to_the_thing": 6.5,
+      "detail": 7.5,
+      "calm": 3.5,
+      "overall": 5.4,
+      "what_gives_it_away": "Mechanical line fill sits on every surface at the same density: sky, forest, cliffs and walls. Pale cut-out patches behind the labels show where the pattern was switched off.",
+      "best_part": "It comes closest to a real engraving, with strong light and shadow on Hercules and Punta Penna.",
+      "worst_part": "It is restless and heavy. The forest is a scribbled pattern, La Jument is a dark brown mass, and Kõpu's buttresses turn into black stripes with windows scattered at random. The grey block at the bottom could be water or rock, and Hatteras floats on a hatched slab."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 7.8,
+      "idea": 7.8,
+      "true_to_the_thing": 8.3,
+      "detail": 8.2,
+      "calm": 7.5,
+      "overall": 7.9,
+      "what_gives_it_away": "The ground is much weaker than the towers: smooth vector blobs for sand and rock, sprinkled speckles, and a cartoon wave. Clean, even outlines give it a stock-illustration touch.",
+      "best_part": "The towers are the truest of all. They have real window panes and sills, grey granite with brick surrounds on La Jument, proper stone courses and ramp on Hercules, hoods over the Hatteras windows, clock hands at Lindau, and only the chosen lamp lit.",
+      "worst_part": "The yellow mound under Punta Penna looks like a tree stump, with a stair that ends in nothing. The bottom fifth is empty brown earth where one expects the sea, and the wave is squeezed into a corner."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "E",
+     "D",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "C",
+      "D",
+      "B",
+      "A"
+     ],
+     [
+      "E"
+     ]
+    ],
+    "why": "C and A show every tower large, recognisable without its label and rich up close, while white sky and quiet hills keep the whole readable; C wins narrowly because its shore, sea and lake basin join into one believable place, and A has the truer towers on weaker ground. D and B share the same strong idea but spoil the calm, D with starburst rays and noisy stone, B with line pattern over everything. E is calm, honest and the most useful as an app, but its towers are small and plain and its dark glowing mood is the one others would also have made."
+   }
+  },
+  {
+   "s": "plants",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 5.5,
+      "idea": 7.5,
+      "true_to_the_thing": 6,
+      "detail": 7,
+      "calm": 5.5,
+      "overall": 6,
+      "what_gives_it_away": "Even vector outlines, mirror-symmetrical aspidistra, the same root tuft copied into most pots, brackets placed wherever they fit",
+      "best_part": "Each plant stands on the day it next needs water, cut open to show soil, roots and pot",
+      "worst_part": "The scale brackets clutter the page and collide with drops and dates. The orchid flowers are pale dashed blobs that dissolve into the yellow, and anonymous drops do not say which plant"
+     },
+     {
+      "letter": "B",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 7.5,
+      "detail": 8,
+      "calm": 7.5,
+      "overall": 7.5,
+      "what_gives_it_away": "Flat, uniform outline and fill on every plant, flytrap traps drawn as identical round discs, a plain flat yellow ground",
+      "best_part": "Different roots and pots for each plant, a thick old jade trunk, a browned aspidistra tip, and small coloured plant marks over the drops that make the calendar readable",
+      "worst_part": "Traps are round coins rather than two hinged lobes. The tiny icon-and-drop pairs are fiddly, and nothing casts light or shadow, so it stays a chart"
+     },
+     {
+      "letter": "C",
+      "made_by_people": 3.5,
+      "idea": 4.5,
+      "true_to_the_thing": 5,
+      "detail": 3.5,
+      "calm": 6,
+      "overall": 4,
+      "what_gives_it_away": "A soft, low-resolution 3D render under a dark gradient with a standard title, text and button block",
+      "best_part": "The plants share one real space with evening light and shadows on the wall, and the line about the stick in a sock is charming",
+      "worst_part": "Blurred everywhere, so nothing more comes on looking closer. Jade reads as piled rosettes, orchid petals are square and its roots hang like straps, monstera leaves look like combs, olive and monstera are cropped, and nothing marks the olive as the selected plant"
+     },
+     {
+      "letter": "D",
+      "made_by_people": 7.5,
+      "idea": 8,
+      "true_to_the_thing": 8,
+      "detail": 8.5,
+      "calm": 8,
+      "overall": 8,
+      "what_gives_it_away": "Cast shadows are one offset copy of the silhouette, the shelf strips are plain boxes with a drop shadow, and outlines are still very even",
+      "best_part": "Leaves turn, overlap and show their edges on the pilea, rubber plant and olive. The low sun throws each plant's shadow on the wall, and the day marks are little drawings that vary",
+      "worst_part": "The flytrap has shrunk and leaves a hole in the first row. Without a drop or a word, the little pictures under the days do not say they mean watering"
+     },
+     {
+      "letter": "E",
+      "made_by_people": 6,
+      "idea": 7.5,
+      "true_to_the_thing": 7,
+      "detail": 7.5,
+      "calm": 6.5,
+      "overall": 6.5,
+      "what_gives_it_away": "Pasted translucent window parallelograms of different shapes that fall on nothing, glossy gradient leaves, generic blue glyphs",
+      "best_part": "The only flytrap among the drawn ones with truly hinged two-lobed traps. The headline says plainly what to do today",
+      "worst_part": "The window light looks like leftover placeholders. The blue glyphs are hard to tell apart, 'needs water' hangs on one day only, and the jade foliage turns into bubbly clover"
+     }
+    ],
+    "ranking": [
+     "D",
+     "B",
+     "E",
+     "A",
+     "C"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "B",
+      "D",
+      "E"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "why": "D and B draw each plant as an individual, with its own roots, pot, trunk and damaged leaf, and their small coloured plant marks make the calendar readable without explanation. A and E share the same strong idea but clutter it with brackets, anonymous drops, blue glyphs or false window patches, and repeat the same root tuft. C has real atmosphere, but it is blurred, botanically loose and sits on the standard photo-with-button layout."
+   }
+  },
+  {
+   "s": "plants",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "E",
+      "made_by_people": 5.5,
+      "idea": 7.5,
+      "true_to_the_thing": 6.5,
+      "detail": 7,
+      "calm": 6.5,
+      "overall": 6.5,
+      "what_gives_it_away": "Pasted-on translucent window panes that light nothing, the same generated root tuft in most pots, glossy vector highlights, and trunks that end in a flat cut on top of the roots.",
+      "best_part": "The olive with silvery leaf undersides and a pruned stub, and the fleshy jade leaves. Each plant stands on the day it next needs water, and each day shows which plants.",
+      "worst_part": "The flytrap has sparse, stubby teeth and split-bean lobes. The aspidistra's folded leaf is a broken grey-green shard, the window patches are clip art, and the single-colour blue glyphs are hard to decode, so one needs the label 'needs water'."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 7.5,
+      "idea": 8,
+      "true_to_the_thing": 8,
+      "detail": 8.5,
+      "calm": 7.5,
+      "overall": 8,
+      "what_gives_it_away": "Even vector outlines and a flat offset shadow under everything. The shelf strips are plain bars with a drop shadow, and the yellow gradient is a little generic.",
+      "best_part": "The cast shadows of the real leaf shapes put the plants in afternoon light. The small coloured trap, leaf and flower under each day are cut from the plants themselves, and the pots differ, with circling roots, crocks and a rhizome.",
+      "worst_part": "The flytrap stands small beside an empty stretch of shelf. Plants on one shelf are not to a common scale (11 cm looks nearly as tall as 27 cm), and the jade leaves are a bit thin and pointed for a succulent."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 3.5,
+      "idea": 4,
+      "true_to_the_thing": 5,
+      "detail": 4,
+      "calm": 6,
+      "overall": 4,
+      "what_gives_it_away": "A soft, low-resolution 3D render with a dark gradient and a stock caption plus button below. The leaves are repeated plastic meshes.",
+      "best_part": "Real evening light and shadows on a red stepped stand, with all the plants together as in a room. The line about the olive, 'a stick in a sock', is charming.",
+      "worst_part": "Everything is blurred and gloomy. The monstera leaves look like comb-cut palm or fern fronds, the jade is a heap of echeveria rosettes, and the orchid has square petals with roots like white straps. The olive is cropped and half hidden although it is the selected plant, and nothing marks it or names the others."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 8,
+      "detail": 7.5,
+      "calm": 7.5,
+      "overall": 7.5,
+      "what_gives_it_away": "Flat even background, uniform outlines, jagged polygon variegation on the rubber plant, and tiny icons that are simpler than the drawings above them.",
+      "best_part": "A cutaway of every pot that knows its plant: black flytrap roots and white bulb in a water tray, pilea pup on a runner, rootbound aspidistra over crocks, orchid in bark. The flytrap is large and very well drawn.",
+      "worst_part": "No light or air, so it reads as a textbook plate more than something alive. The icon-plus-drop pairs are small and fussy, and the middle and lower rows leave dead yellow areas."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 5.5,
+      "idea": 7.5,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 5,
+      "overall": 6,
+      "what_gives_it_away": "Measuring brackets beside every plant, near-mirrored symmetry in the aspidistra and pilea, trunks assembled from visible segments, and identical root tufts.",
+      "best_part": "The flytrap with full lashes and trigger hairs, the richly perforated monstera, and the plants standing on their own watering day.",
+      "worst_part": "The rulers clutter the screen and run into the row above. The orchid flowers are pale with dashed outlines and look unfinished, the jade trunk is a stiff peg with a broken joint, and the anonymous drops do not say which plant, so a legend is needed."
+     }
+    ],
+    "ranking": [
+     "D",
+     "B",
+     "E",
+     "A",
+     "C"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "B",
+      "D",
+      "E"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "why": "D and B draw each plant and its pot as an individual (swollen jade trunk in a bowl, pilea in a rounded pot, circling roots, full flytrap lashes), while A and E reuse one pot profile and root tuft and have visibly broken parts. Both say at a glance which plant drinks on which day with small pictures in the plant's own colours, where A needs a legend, E a label, and C names only one plant. D goes ahead of B because its leaf-shaped shadows and shelves add light and life without costing calm, whereas C's real light is lost in blur, cropping and wrong leaves."
+   }
+  },
+  {
+   "s": "plants",
+   "k": 2,
+   "r": {
+    "screens": [
+     {
+      "letter": "C",
+      "made_by_people": 4,
+      "idea": 5,
+      "true_to_the_thing": 5,
+      "detail": 3,
+      "calm": 7,
+      "overall": 4.5,
+      "what_gives_it_away": "A soft, low-resolution 3D render with stock-model plants, and a standard caption and button laid over the bottom.",
+      "best_part": "All eight stand together in one real space with evening light and cast shadows. It has mood and depth, and the text 'a stick in a sock' is personal.",
+      "worst_part": "The whole picture is blurred, so looking closer gives less. The jade leaves are rosettes like an echeveria, the orchid petals are square and its roots hang stiffly over the pot like straps. The olive and monstera are cut off, nothing shows which plant is the olive, and 'No watering noted yet' reads as empty."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 7.5,
+      "idea": 7.5,
+      "true_to_the_thing": 8,
+      "detail": 8.5,
+      "calm": 7,
+      "overall": 7.5,
+      "what_gives_it_away": "The clean vector outline and the even yellow gradient. The label bars float on the wall like interface boxes, and the plants are not in scale although centimetres are printed.",
+      "best_part": "Each plant throws its own shadow on the wall, so they stand in warm light. The olive's twisted bark and silver leaves, the thick old jade trunk and the cut-open pots with different roots reward a close look. The small coloured leaf, trap and flower under each day say who drinks without a legend.",
+      "worst_part": "Three rows of dates and small pictures are a lot to read, and the sense of the calendar is not clear at once. The 11 cm flytrap is still nearly as large as the 140 cm olive."
+     },
+     {
+      "letter": "E",
+      "made_by_people": 5.5,
+      "idea": 7,
+      "true_to_the_thing": 6.5,
+      "detail": 7.5,
+      "calm": 6,
+      "overall": 6,
+      "what_gives_it_away": "Pale window shapes pasted on the wall that light nothing, glossy highlights on every leaf, and generic blue pictograms.",
+      "best_part": "The headline says at once what to do today. The monstera is full and lush, and the olive crown is fine and airy.",
+      "worst_part": "The window patches float as a layer on top and the plants ignore them. The blue symbols are cryptic (the flytrap looks like hands, the pilea a ball). The pilea leaves look like balloons, the jade like shiny plastic, and the flytrap has coarse, uneven teeth."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 6.5,
+      "idea": 7.5,
+      "true_to_the_thing": 7.5,
+      "detail": 7.5,
+      "calm": 7.5,
+      "overall": 6.8,
+      "what_gives_it_away": "Flat, even vector drawing on one flat yellow with no light, so it reads as a textbook chart.",
+      "best_part": "The most orderly of the drawn ones: every plant stands on the day it needs water. The jade has a believable old trunk, the flytrap has fine teeth and black roots, and the small coloured symbols with a drop are clear.",
+      "worst_part": "No light or shadow, so it is still and not alive. The olive trunk is a smooth grey tube, the small symbols are tiny, and the giant flytrap beside a small olive is odd."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 5.5,
+      "idea": 6.5,
+      "true_to_the_thing": 6,
+      "detail": 7,
+      "calm": 5,
+      "overall": 5.3,
+      "what_gives_it_away": "Measuring brackets beside every plant and a legend explaining the drops. It looks like a technical diagram generated from the data.",
+      "best_part": "The aspidistra is full and well striped, the monstera has real holes and splits, and the cut-open pots show the roots.",
+      "worst_part": "The rulers clutter every row and call louder than the plants, and each uses a different scale. The orchid flowers are pale dashed ghosts that look unfinished, the jade trunk is stuck together from pieces, and the drops do not say which plant to water."
+     }
+    ],
+    "ranking": [
+     "D",
+     "B",
+     "E",
+     "A",
+     "C"
+    ],
+    "same_idea": [
+     [
+      "D",
+      "B",
+      "E",
+      "A"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "why": "D and B draw each plant with its own true trunk, leaf, pot and roots, and show in small coloured pictures who drinks on which day, with nothing laid on top. D goes further because its shadows and bark put the plants in real light, so it feels alive where B stays a flat chart. The others each have a spoiler that jumps out: E's pasted window patches and blue symbols, A's rulers and ghost orchid, C's blur and wrong jade and orchid."
+   }
+  }
+ ]
+}

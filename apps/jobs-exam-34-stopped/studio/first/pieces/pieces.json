@@ -1,0 +1,268 @@
+{
+ "keep": {
+  "phone": [
+   32,
+   732
+  ],
+  "desk": [
+   50,
+   836
+  ]
+ },
+ "words": {
+  "line": {
+   "font": "Josefin Sans",
+   "weight": 700,
+   "size": 18,
+   "lead": 1.09,
+   "colour": "#33203f",
+   "night": "#ffeecb",
+   "align": "center",
+   "phone": [
+    16.0,
+    102.7,
+    358,
+    18
+   ],
+   "desk": [
+    67.6,
+    173.8,
+    624.0,
+    23.4
+   ]
+  },
+  "first-town": {
+   "font": "Josefin Sans",
+   "weight": 700,
+   "size": 44,
+   "lead": 1.09,
+   "colour": "#33203f",
+   "night": "#33203f",
+   "align": "center",
+   "phone": [
+    114.0,
+    417.0,
+    204,
+    44
+   ],
+   "desk": [
+    455.0,
+    425.1,
+    265.2,
+    57.2
+   ]
+  },
+  "first-town-long": {
+   "font": "Josefin Sans",
+   "weight": 700,
+   "size": 35,
+   "lead": 1.09,
+   "colour": "#33203f",
+   "night": "#33203f",
+   "align": "center",
+   "phone": [
+    108.0,
+    422.2,
+    216,
+    35
+   ],
+   "desk": [
+    447.2,
+    431.8,
+    280.8,
+    45.5
+   ]
+  },
+  "first-day": {
+   "font": "Josefin Sans",
+   "weight": 700,
+   "size": 22,
+   "lead": 1.09,
+   "colour": "#33203f",
+   "night": "#33203f",
+   "align": "center",
+   "phone": [
+    121.0,
+    459.5,
+    190,
+    22
+   ],
+   "desk": [
+    464.1,
+    480.4,
+    247.0,
+    28.6
+   ]
+  },
+  "second-town": {
+   "font": "Josefin Sans",
+   "weight": 700,
+   "size": 17.5,
+   "lead": 1.09,
+   "colour": "#33203f",
+   "night": "#ffeecb",
+   "align": "center",
+   "phone": [
+    15.0,
+    241.1,
+    110,
+    17.5
+   ],
+   "desk": [
+    776.1,
+    206.8,
+    143.0,
+    22.75
+   ]
+  },
+  "second-day": {
+   "font": "Josefin Sans",
+   "weight": 700,
+   "size": 16,
+   "lead": 1.09,
+   "colour": "#33203f",
+   "night": "#ffeecb",
+   "align": "center",
+   "phone": [
+    18.0,
+    260.3,
+    104,
+    16
+   ],
+   "desk": [
+    780.0,
+    231.8,
+    135.2,
+    20.8
+   ]
+  },
+  "third-town": {
+   "font": "Josefin Sans",
+   "weight": 700,
+   "size": 17.5,
+   "lead": 1.09,
+   "colour": "#33203f",
+   "night": "#ffeecb",
+   "align": "center",
+   "phone": [
+    265.0,
+    209.1,
+    110,
+    17.5
+   ],
+   "desk": [
+    991.9,
+    188.6,
+    143.0,
+    22.75
+   ]
+  },
+  "third-day": {
+   "font": "Josefin Sans",
+   "weight": 700,
+   "size": 16,
+   "lead": 1.09,
+   "colour": "#33203f",
+   "night": "#ffeecb",
+   "align": "center",
+   "phone": [
+    268.0,
+    228.3,
+    104,
+    16
+   ],
+   "desk": [
+    995.8,
+    213.6,
+    135.2,
+    20.8
+   ]
+  },
+  "task": {
+   "font": "Josefin Sans",
+   "weight": 600,
+   "size": 16.5,
+   "lead": 1.09,
+   "colour": "#33203f",
+   "night": "#33203f",
+   "align": "left",
+   "phone": [
+    283,
+    610.9,
+    99,
+    16.5
+   ],
+   "desk": [
+    884.0,
+    445.7,
+    128.7,
+    21.45
+   ]
+  }
+ },
+ "name": {
+  "says": "Nora's search, drawn into the sand",
+  "over": 1,
+  "first": "there"
+ },
+ "third": {
+  "says": "the third thing for today, a tree raked into the sand",
+  "over": 2,
+  "first": "there"
+ },
+ "second": {
+  "says": "the second thing for today, a tree raked into the sand",
+  "over": 3,
+  "first": "there"
+ },
+ "first": {
+  "says": "the first thing for today, a tree raked into the sand, the tide already at its rim",
+  "over": 4,
+  "first": "there"
+ },
+ "water": {
+  "says": "a sprig of sea lavender: it is by the water",
+  "over": 5,
+  "first": null
+ },
+ "home": {
+  "says": "her cup: days at home",
+  "over": 6,
+  "first": "yes"
+ },
+ "money": {
+  "says": "a folding rule: the pay is long enough",
+  "over": 7,
+  "first": "yes"
+ },
+ "ticket": {
+  "says": "a rail ticket: there is a train",
+  "over": 8,
+  "first": "yes"
+ },
+ "all": {
+  "says": "a planting plan unrolled on the sand: the way to all 34",
+  "over": 9,
+  "first": "there"
+ },
+ "sheet": {
+  "says": "her clipboard with what is to be done next",
+  "over": 10,
+  "first": "form"
+ },
+ "birds": {
+  "says": "three sanderlings running before the foam",
+  "over": 11,
+  "first": "there"
+ },
+ "nora": {
+  "says": "Nora kneels on the sand and sets a young birch",
+  "over": 12,
+  "first": "there"
+ },
+ "gull": {
+  "says": "a black-headed gull over the water",
+  "over": 13,
+  "first": "flying"
+ }
+}

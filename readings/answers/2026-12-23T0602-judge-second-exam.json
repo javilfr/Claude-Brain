@@ -1,0 +1,271 @@
+{
+ "name": "judge-second-exam",
+ "what": "Blind reading of five kinds of work the brain was never tuned on, each built three times; every reader has letters and an order of their own",
+ "when_utc": "2026-12-23T06:02",
+ "helpers": 3,
+ "minutes": 0.8,
+ "tokens": 290595,
+ "pictures_from": null,
+ "result": [
+  {
+   "t": "stones",
+   "reader": 1,
+   "r": {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 3,
+      "detail": 8.5,
+      "calm": 8,
+      "true_to_the_thing": 7.5,
+      "own_character": 8.5,
+      "made_for_each_device": 6,
+      "overall": 8,
+      "faults": [
+       "Pictures 1 and 5: the water is stacked flat blue bands with hard dark edges; it reads as cut paper or hills more than as a wet surface",
+       "Picture 3, first and second moment: the near splash is a stiff crown with two tall square-footed spikes, like a glass bowl, too big for a stone that skims",
+       "Picture 3, third and fourth moment: the flag and its wooden float stand right on top of the buoy, so the two objects tangle and the landing place is hard to read",
+       "Picture 5 (computer): the same scene widened; the three stones and all the action sit small in the middle, the right half of the water is empty, and nothing is made for a pointer or for longer play",
+       "Picture 5: two of the three stones on offer are nearly the same orange striped stone",
+       "Picture 5: the big reed clump on the left covers the trees and crowds the buoy",
+       "Picture 1: the reflection of the boathouse is a faint dotted V beside the grebe's beak and looks like a stray mark",
+       "Pictures 1 and 4: the plain dark green strip at the bottom is a flat empty band holding only 'Sound off'",
+       "Picture 3, best throws: the rings and stones of the throws are very small on the phone, and the upper half of the lake is empty with only two throws"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A drawn autumn lake with a boathouse, a grebe, reeds and stones to choose from, where the best throws are kept as ring trails on a map of the same lake; the most complete and most loved of the three, although the water is stylised."
+     },
+     {
+      "label": "B",
+      "looks_generated": 4,
+      "detail": 6,
+      "calm": 9,
+      "true_to_the_thing": 7.5,
+      "own_character": 5.5,
+      "made_for_each_device": 4.5,
+      "overall": 6,
+      "faults": [
+       "Pictures 1 and 5: the clouds are flat white blobs with hard edges and holes, like spilled paint, against a softly shaded sky",
+       "Picture 3: during the throw the lower two thirds are almost plain teal; no boat, bird, reed or landmark gives distance or life",
+       "Picture 3: the splashes are a small cluster of white specks, weak beside the well-made rings",
+       "Picture 3: only a bare number is shown, with no word for skips or metres, and in none of the five views does a result or a best throw appear",
+       "Pictures 1 and 3: no way to the best throws is visible anywhere, although keeping them was asked for",
+       "Picture 5 (computer): the phone scene made wider, with the instruction still saying 'thumb' and small in the corner; the red stone looks like a piece of wood",
+       "Picture 5: the green hills are smooth, hazy and plain, like a stock 3D terrain",
+       "Picture 4 (night): no moon and no light on the shore; the scene is simply darkened and the stone looks dull"
+      ],
+      "reads_unfinished": [
+       "A bare '7', '8', '17', '18' with no unit or closing word",
+       "No best throws view to be seen"
+      ],
+      "one_line": "A very calm mountain lake with a beautiful bed of coloured pebbles under clear water and believable rings, but beyond the shore it is empty and anonymous, and the kept throws are nowhere to be seen."
+     },
+     {
+      "label": "C",
+      "looks_generated": 3,
+      "detail": 8,
+      "calm": 7.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 7,
+      "made_for_each_device": 5.5,
+      "overall": 7,
+      "faults": [
+       "Picture 3, last view: the best throws page is a pale empty sheet with two lines of text and a boxed button; it has nothing of the lake and looks like another, unfinished app",
+       "Picture 3: the flying stone is a tiny dark speck, and rings and drops are faint and small, so the moment of the skip has little force on a phone",
+       "Picture 3: the lower third fades into near black behind the number, a heavy empty area",
+       "Picture 1: the white guide dot floats over the water above the stone without an explanation and looks like a stray mark",
+       "Picture 1: the stone hangs upright and large over the water with a hard black underside and no hand or shadow, so it looks pasted on",
+       "Picture 5 (computer): the moon is cut by the top edge and the peaks are cut off as well",
+       "Picture 5: the scene is very dark, with boat, birds and raft hard to make out, and the instruction still speaks of the thumb",
+       "Picture 4 (night): heron, grebe and the shore stones almost disappear in the dark"
+      ],
+      "reads_unfinished": [
+       "'Every throw that skips is written down here, the best twelve stay.' above an otherwise blank page"
+      ],
+      "one_line": "The most real lake, with alpine peaks mirrored in the water, a village that lights up at night and a moon path, let down by a small, faint throw and a blank best throws page."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "B"
+    ],
+    "why": "A is the only one finished from the first look to the kept throws: stones to choose, a flight with landmarks and clear rings, and a best throws map that belongs to the same drawn lake. C has the truest and most beautiful water and night, close behind A as a picture, but its throw is small and its best throws page is blank and unrelated. B is calm with a lovely pebble bed, but the rest is empty and generic, and it shows neither a proper result nor the best throws he asked for."
+   }
+  },
+  {
+   "t": "stones",
+   "reader": 2,
+   "r": {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 3.5,
+      "detail": 6.5,
+      "calm": 9,
+      "true_to_the_thing": 7.5,
+      "own_character": 6,
+      "made_for_each_device": 4.5,
+      "overall": 6.3,
+      "faults": [
+       "Pictures 1 and 5: the low clouds are flat white cut-out blobs with holes, much cruder than the mountains and the lake bed beneath them",
+       "Picture 3: once the stone is thrown the lower two thirds of the screen is plain teal water, with no life, boat or landmark to judge distance by",
+       "Picture 3: only a bare number stands in the corner (18), with no word, distance or result; the best throws he asked to keep are not visible in any picture and no control leads to them",
+       "Picture 3: the stone and its splash are tiny far out, so the splash reads as a few white pixels; the crossing rings at 18 merge into a chain of S-curves",
+       "Picture 5: the red stone looks like polished wood and floats over the pebbles with no clear shadow",
+       "Picture 5: the computer shows the phone scene widened, with the hint still saying 'thumb' to somebody with a pointer",
+       "Picture 4: the lake at night is evenly dim, with no moon or light to look at"
+      ],
+      "reads_unfinished": [
+       "the bare '18' with nothing said about the throw",
+       "no best throws and no way to them to be seen",
+       "'before your thumb slows down' on the computer"
+      ],
+      "one_line": "A beautiful, very calm glacial lake with a superb pebble bed and believable rings, but the flight leaves an empty teal screen and the best throws are nowhere to be seen."
+     },
+     {
+      "label": "A",
+      "looks_generated": 3,
+      "detail": 8,
+      "calm": 7.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 7,
+      "made_for_each_device": 5.5,
+      "overall": 7,
+      "faults": [
+       "Picture 3, last screen: the best throws page is a blank pale sheet with one sentence and a boxed button, in a style that has nothing to do with the lake",
+       "Picture 3: the lower third of the flight screen fades into near-black emptiness under the number",
+       "Picture 3: the stone in flight is a tiny dark speck and the splash a few dots, hard to follow on a phone",
+       "Picture 1: the stone hangs in front of the water with a hard black underside, like a pasted 3D ball, thick rather than a flat skipping stone",
+       "Pictures 1 and 4: the white dot and curved line of the gesture hint look like an interface overlay on the painting; in picture 1 the dot alone is unexplained",
+       "Picture 5: the moon and the peaks are cut off by the top edge",
+       "Picture 5: shown in the dark although it should be day; very murky, the lower third nearly black, small text in the corners",
+       "Picture 5: 'Curl your thumb' is said to somebody with a pointer"
+      ],
+      "reads_unfinished": [
+       "'Every throw that skips is written down here, the best twelve stay.' above an empty page",
+       "'Curl your thumb as you go' on the computer"
+      ],
+      "one_line": "The most lifelike lake, with a real alpine shore, boat, heron and lovely moonlight, let down by a blank best throws page and a flight that is hard to see."
+     },
+     {
+      "label": "B",
+      "looks_generated": 3,
+      "detail": 9,
+      "calm": 7.5,
+      "true_to_the_thing": 7.5,
+      "own_character": 8.5,
+      "made_for_each_device": 6.5,
+      "overall": 8.2,
+      "faults": [
+       "Picture 3: the splashes are stiff glass-like crowns with two tall spikes, and the rings are hard white outlines rather than moving water",
+       "Picture 3, third screen: the yellow flag and its float land on top of the red buoy and cover each other",
+       "Picture 3, last screen: the upper half of the best throws map is wide empty blue, and the ring trails are small and pushed together",
+       "Picture 1: the water is stacked flat bands with dark edges, the familiar cut-paper vector look, and the hills are plain",
+       "Picture 5: the bottom green strip is empty except for 'Sound off', and the reeds are repeated clumps",
+       "Picture 5: two of the three stones are almost the same striped orange one",
+       "Picture 5: the hill and shore are much the phone scene widened, with the stones small in the middle",
+       "The chunky toy-like lettering is louder than the quiet scene"
+      ],
+      "reads_unfinished": [
+       "the wide empty water above the two throws on the best throws map"
+      ],
+      "one_line": "A warm autumn lake with a boathouse, a grebe and stones to choose from, where the landmarks measure the throw and the best throws live on a map of the same lake: complete and made with love."
+     }
+    ],
+    "ranking": [
+     "B",
+     "A",
+     "C"
+    ],
+    "why": "B is the only one that is whole: three different stones to pick, a flight you can follow past buoy, boat and raft, a clear result, and best throws drawn as ring trails on a map of the same lake, though its water and splashes are stylised rather than lifelike. A has the most real lake and the best night, but its best throws page is blank and its stone is a speck over a darkening screen. C is the calmest and has the finest pebble bed and convincing rings, yet after the throw it is empty water with a bare number, and nothing shows that throws are kept."
+   }
+  },
+  {
+   "t": "stones",
+   "reader": 3,
+   "r": {
+    "builds": [
+     {
+      "label": "B",
+      "looks_generated": 4,
+      "detail": 7.5,
+      "calm": 7,
+      "true_to_the_thing": 7.5,
+      "own_character": 6,
+      "made_for_each_device": 5,
+      "overall": 6.4,
+      "faults": [
+       "stones-B-3, last panel: the best throws page is a pale, empty sheet with a heading, two lines and a boxed button; it has no lake, stone or drawing and looks like a different, plainer app",
+       "stones-B-3, flight panels: the stone is a tiny dark sliver and the splash a few white specks, so the skip itself is hard to see on a phone",
+       "stones-B-3: the lower third of the flight view fades into near-black by day, which is an artificial gradient rather than water",
+       "stones-B-1: the held stone hangs over the water like a large boulder with a hard black underside; no hand or shadow explains it, and its scale fights the boat",
+       "stones-B-1 and B-4: the plain white dot and white arc that teach the gesture look like a debug overlay on a painted scene",
+       "stones-B-5: the moon is cut in half by the top edge and the peaks are cropped off on the computer",
+       "stones-B-5: the computer picture is the phone scene widened, still says 'Curl your thumb', and is very dark over large areas (it was meant to show day but shows night)",
+       "stones-B-1: the mountain reflection breaks at a hard horizontal line below the boat, where the green water suddenly becomes grey-blue"
+      ],
+      "reads_unfinished": [
+       "\"Every throw that skips is written down here, the best twelve stay.\" above an entirely empty page",
+       "\"Curl your thumb as you go to give it spin.\" on a computer with a pointer"
+      ],
+      "one_line": "A rich alpine lake with village, boat, grebe and heron and a lovely moonlit night, let down by a barely visible skip and a bare, empty best-throws page."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 8.5,
+      "calm": 7.5,
+      "true_to_the_thing": 7.5,
+      "own_character": 8.5,
+      "made_for_each_device": 6,
+      "overall": 8,
+      "faults": [
+       "stones-C-1 and C-5: the water is flat blue bands with dark wavy edges, closer to layered paper than to a real lake surface",
+       "stones-C-3, panels 1 and 2: the splash is a stiff crown with two tall spikes, the same shape repeated at each skip, and very large for a small stone",
+       "stones-C-3, panel 3: the yellow flag and its float land directly on top of the red buoy, so the two objects merge into one confusing thing",
+       "stones-C-3, panel 4: the finished rings are thick white hoops that pass behind the reeds and look heavy next to the fine drawing around them",
+       "stones-C-3, last panel: the two best throws occupy a small corner of the map; the upper half is plain blue and the place names are small",
+       "stones-C-5: the computer version is the same scene widened, with repeated reed clumps and two almost identical orange striped stones side by side; the stones stay small and the wide view gains little of its own",
+       "stones-C-5: the bottom green strip is an empty flat band holding only 'Sound off'",
+       "stones-C-4: at night the greys of beach and water come close together and the scene loses depth, though everything stays readable"
+      ],
+      "reads_unfinished": [],
+      "one_line": "An autumn boathouse lake drawn like a good picture book, where you choose a stone from the beach, see every skip clearly and find your best throws laid out on a map of the same lake."
+     },
+     {
+      "label": "A",
+      "looks_generated": 3,
+      "detail": 6.5,
+      "calm": 9,
+      "true_to_the_thing": 8.5,
+      "own_character": 6.5,
+      "made_for_each_device": 5,
+      "overall": 6.8,
+      "faults": [
+       "stones-A-3, last two panels: neither a finished result nor the best throws can be seen; the stone is still flying and only a bare number stands there, so the thing he asked to keep is not visible anywhere",
+       "stones-A-1 and A-5: no visible way to the best throws or the sound from the opening screen",
+       "stones-A-3: during the flight the view is mostly empty teal water and sky with a plain row of trees, much poorer than the opening",
+       "stones-A-3: the stone and splash are only a few pixels wide on the phone",
+       "stones-A-1 and A-5: the clouds are flat white blobs with cut-out holes, cruder than the water and pebbles beneath them",
+       "stones-A-5: the brown stone looks like a piece of wood with grain and a clipped, angular outline",
+       "stones-A-5: the computer is the phone view widened, still speaks of 'your thumb', and offers nothing for a pointer or a longer sitting",
+       "stones-A-4: the night is even and dim, with no moon or lit point to look at"
+      ],
+      "reads_unfinished": [
+       "\"7\", \"8\", \"17\", \"18\" standing alone without a word or a distance",
+       "\"Let go before your thumb slows down.\" on a computer"
+      ],
+      "one_line": "The truest water of the three, with coloured pebbles under clear shallows and beautiful crossing rings, but a sparse game around it and no best throws to be seen."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C is the only one that feels complete and made with love: every part is drawn, the stones are chosen from the beach, each skip is clear, and the best throws live on a map of the same lake. A has the most believable water, pebbles and rings and the greatest calm, but its flight view is sparse and the best throws are never seen. B is close behind A, with a richer landscape and the finest night, but its tiny skip, blackened lower third and empty pale best-throws page break the spell; none of the three gives the computer a real design of its own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,515 @@
+{
+ "name": "which-of-two",
+ "what": "Fresh readers choose between two openings side by side, as he does on his phone",
+ "when_utc": "2026-12-24T20:31",
+ "helpers": 18,
+ "minutes": 0.3,
+ "tokens": 281112,
+ "pictures_from": null,
+ "result": [
+  {
+   "file": "stones-000.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The left one looks like a printed picture somebody drew dot by dot, with a real mountain lake, a person about to throw and stones I want to pick up, while the right one is nice but looks more like smooth stock clip art.",
+    "worst_of_the_loser": "The big middle of the lake is a nearly flat blue area with a few hard wavy lines, and with the plain sky, the smooth grey hills and the empty dark green strip at the bottom it feels flat and vector-made; the chunky cartoon lettering adds to that.",
+    "best_of_the_winner": "The whole scene shares one hand-stippled grain: snowy mountains and golden larches mirrored in the still water with the white house, shallow water clearing over the pebbles, and three veined and speckled stones lying on a beach full of small coloured pebbles, under rough hand-cut lettering."
+   }
+  },
+  {
+   "file": "stones-001.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like a page from a beautiful printed picture book, with a real mountain lake, somebody about to throw and stones I want to pick up, while A is nice but looks like smooth computer clip art.",
+    "worst_of_the_loser": "The big middle of the lake is flat blue with a few hard wavy layer edges, and the plain dark green strip at the bottom with 'Sound off' looks empty; the chunky cartoon lettering and smooth grey hills add to the stock-picture look.",
+    "best_of_the_winner": "The grainy, hand-printed drawing carried through everything: the snowy mountain and white house mirrored in the still water, the clear shallows running onto a beach of coloured pebbles, and three big stones with believable veins and speckles."
+   }
+  },
+  {
+   "file": "stones-002.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A looks like a printed picture somebody drew dot by dot, with a real mountain lake, a girl throwing and stones I want to pick up, while B is nice but looks like smooth clip art with a lot of plain blue in the middle.",
+    "worst_of_the_loser": "The big, flat blue middle of the lake with a few hard wavy bands, under an empty plain sky and above a flat dark green strip; together with the chunky cartoon lettering it looks like stock vector art.",
+    "best_of_the_winner": "The grainy, hand-printed drawing carried through everything: the snowy mountain, golden larches and white house mirrored in the lake, the clear shallows over pebbles, and the three veined and speckled stones on the beach."
+   }
+  },
+  {
+   "file": "stones-003.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like a page from a hand-drawn picture book, with a real mountain lake, its reflection and somebody about to throw, while A is nice and full of things but looks more like smooth computer clip art.",
+    "worst_of_the_loser": "The big middle of the lake is flat blue with a few hard wavy lines like stacked paper, and with the plain dark green strip at the bottom, the empty pale sky and the chunky cartoon lettering it looks generic and vector-made.",
+    "best_of_the_winner": "The dotted, printed-by-hand texture that holds everything together: the snowy mountain, golden larches and white house mirrored in the still water, clear shallows running onto a beach of coloured pebbles, and three veined and speckled stones that look like real ones."
+   }
+  },
+  {
+   "file": "stones-004.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The left one looks like a real printed picture somebody drew by hand, with the mountains mirrored in the lake and someone about to throw, while the right one is nice but looks like smooth computer clip art with a big empty blue middle.",
+    "worst_of_the_loser": "The large, flat blue water in the middle with a few hard wavy lines across it, together with the plain sky, smooth grey hills and the empty dark green strip at the bottom; the chunky cartoon lettering adds to the stock-picture look.",
+    "best_of_the_winner": "The dotted, hand-printed grain over the whole scene, with the snowy mountain, golden larches and white house truly mirrored in the lake, running into clear shallows and a beach of many different pebbles with three veined and speckled stones to choose from."
+   }
+  },
+  {
+   "file": "stones-005.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like a printed picture from a lovely old children's book, with a real mountain lake, a girl just throwing and stones I want to pick up, while A is nice and has a lot in it but looks like clean computer clip art with a big flat blue middle.",
+    "worst_of_the_loser": "The large, almost empty blue water in the middle with a few hard wavy lines, together with the flat dark green strip at the bottom and the chunky cartoon lettering, looks like stock vector art; the smooth, plain hills and sky add to it.",
+    "best_of_the_winner": "The grainy, hand-printed dot texture that holds everything together: the snowy larch mountain and white house mirrored in the still lake, and the three big veined and speckled stones lying on a beach of many different coloured pebbles."
+   }
+  },
+  {
+   "file": "stones-006.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The left one looks like a page from a beautiful printed picture book, with an autumn lake, a house, a duck and somebody about to throw, while the right one is pleasant but looks more like ordinary clip art put together.",
+    "worst_of_the_loser": "The round bright-green tree sits in front of the firs like a pasted clip-art piece in another style than the hatched mountain, and the lower beach is mostly flat, empty sand with smooth gradients in the sky and water.",
+    "best_of_the_winner": "One dotted, print-like hand runs through everything: the golden larches and snowy mountain mirrored in the lake with the white house, the pebbles showing through the shallow water, and three big stones with convincing veins and speckles."
+   }
+  },
+  {
+   "file": "stones-007.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like a printed picture from a lovely old children's book, with the girl throwing, the duck and the house mirrored in the lake, while A looks more like stock cartoon drawings put together.",
+    "worst_of_the_loser": "The round, bright green cartoon tree with blotchy leaf clumps stands in front of repeated, near-identical firs and does not match the finely hatched mountain; with the smooth gradient sky and the bare flat sand it looks like assembled clip art.",
+    "best_of_the_winner": "The autumn lake in one grainy, stippled print style: golden larches, a band of cloud and the white house all mirrored in the water, with the girl in the red jacket in mid-throw, the merganser, and big veined and speckled stones on a colourful pebble shore."
+   }
+  },
+  {
+   "file": "stones-008.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The left one looks like a printed picture from a lovely old children's book, with someone actually throwing, a duck, a house mirrored in the lake and stones I want to pick up, while the right one looks more like ready-made cartoon clip art.",
+    "worst_of_the_loser": "The round, bright green tree with blotchy light patches stands like a pasted clip-art piece in front of repeated, near-identical firs, and the sand around the five stones is flat and empty; the smooth gradient sky adds to the generated look.",
+    "best_of_the_winner": "One consistent stippled, printed grain holds everything together: the autumn larch slopes, snow peaks and white house reflected in the lake, clear shallows with pebbles showing through, a merganser, the thrower in mid-swing, and three large veined and speckled stones on a richly varied pebble beach."
+   }
+  },
+  {
+   "file": "stones-009.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like a page from a lovingly printed picture book, with the girl throwing, the duck, the house mirrored in the lake and stones I want to pick up, while A looks more like ordinary clip art put together.",
+    "worst_of_the_loser": "The bright green round tree looks like stock clip art in front of copied, identical firs, and it does not match the finely hatched mountain; the flat teal water and the smooth, empty sand around the five stones add to the generated look.",
+    "best_of_the_winner": "One dotted, print-like grain holds the whole autumn lake together: the white house and golden larches mirrored in the water, the girl in mid-throw, the merganser, and the veined green and red stones on a beach full of different coloured pebbles."
+   }
+  },
+  {
+   "file": "stones-010.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The left one looks like a printed picture from a lovely old book, with somebody actually throwing, a duck, a house mirrored in the lake and stones I want to pick up, while the right one looks like ready-made cartoon clip art put together.",
+    "worst_of_the_loser": "The round, bright green tree stands like a clip-art sticker in front of repeated, identical-looking firs, in another drawing style than the finely hatched mountain; the flat teal water and the bare sand around the stones look empty beside it.",
+    "best_of_the_winner": "One dotted, print-like hand runs through everything: the autumn larch slope, snow peaks and white house mirrored in the lake, the clear shallows with pebbles showing through, the merganser, and three big veined and speckled stones on a beach full of coloured pebbles."
+   }
+  },
+  {
+   "file": "stones-011.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like a page from a lovingly printed picture book, with a girl throwing, a duck, a house mirrored in the lake and stones I want to pick up, while A looks like stock cartoon pictures put together.",
+    "worst_of_the_loser": "The bright round cartoon tree stands pasted in front of copied, near-identical firs, in a different style from the hatched mountain, over a flat teal lake and a smooth, rather empty sand area.",
+    "best_of_the_winner": "One dotted, grainy print style holds everything together: the autumn larch slope and white house mirrored in the lake, the girl in mid-throw, the merganser, and the veined green and red stones among many-coloured pebbles."
+   }
+  },
+  {
+   "file": "jobs-012.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "It looks like somebody stitched a whole marsh by hand just for Nora, with her sitting in it drawing, the matches counting the days and the geese for all the jobs, while the other is a handsome, clearer map with a plain list under it.",
+    "worst_of_the_loser": "The lower half of B is a plain list on an empty pale ground, with numbered red balls and thin lines like any app, and the white land above it is bare, with small pins and no names on most of them.",
+    "best_of_the_winner": "The embroidered landscape seen from above: Nora on her blanket with drawing board, braid and coffee, the river winding between the coloured fields that each hold one task, matches for the days left, and a flock of barnacle geese in which every bird is stitched differently."
+   }
+  },
+  {
+   "file": "jobs-013.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like somebody stitched a whole landscape just for Nora, with her sitting in it and a flock of geese for all her jobs, and I keep finding little things; A is clear and handsome and easier to use, but it is a map with pins and a plain list under it.",
+    "worst_of_the_loser": "The lower half of A is a plain pale list with red balls and thin lines, like any ordinary app, and the pins on the white paper map are a familiar idea that says little about Nora or her work.",
+    "best_of_the_winner": "The embroidered marsh seen from above: Nora with her braid, drawing board and mug, a stream winding between coloured fields that are today's tasks, matchsticks counting the days left, and the barnacle geese grazing around 'All 34'. Its weak spots are the day counts sitting tight on the matchsticks, 'Worth it' touching the bank, and a busier whole than A."
+   }
+  },
+  {
+   "file": "jobs-014.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The first one looks as if somebody stitched a whole landscape just for Nora, with her sitting in it drawing and the geese and fields being her jobs, while the second is a handsome, clear map with an ordinary list under it.",
+    "worst_of_the_loser": "The lower part of B is a plain list on an empty pale ground with red balls and thin lines, flat next to the map and like any app; the glossy pins also look like stock map pins.",
+    "best_of_the_winner": "The embroidered marsh seen from above: Nora with her drawing board, coffee cup and long shadow, the creek winding between the coloured fields that each hold one task, matches counting the days left, and the flock of geese, each stitched in its own pose, around \\\"All 34\\\". Its weak spots are the crowded lower half and small day labels that touch the matches and grass."
+   }
+  },
+  {
+   "file": "jobs-015.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks as if somebody stitched a whole landscape by hand just for Nora, with her sitting in it and the jobs as geese and fields, while A is a very clear and handsome map with an ordinary list under it.",
+    "worst_of_the_loser": "The lower 40 percent of A is a plain pale list with red numbers and thin lines that could belong to any app, and the white land above it is bare relief with standard glossy pins.",
+    "best_of_the_winner": "The embroidered marsh seen from above: Nora on her blanket with the plan on her knees, braid, mug and measuring stick beside her, the river winding between the coloured fields that carry today's tasks, and the flock of barnacle geese standing for all 34 jobs. Its weak spots are small: the day counts touch the matchsticks, and 'Worth it' sits tight on the bank edge."
+   }
+  },
+  {
+   "file": "jobs-016.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "The first one looks like somebody really stitched a whole landscape for Nora, with her sitting in it drawing and the jobs as fields and geese, and I keep finding things; the map is clearer and calmer, but its lower half is just a plain list.",
+    "worst_of_the_loser": "The lower half of B is an ordinary list on an empty pale ground with red numbered balls and thin lines, which could belong to any app; the shiny pins also look a bit stock.",
+    "best_of_the_winner": "The embroidered landscape seen from above: Nora on her blanket with drawing board, coffee and long shadow, the river winding between the coloured fields that each hold one task, matches counting the days left, and the flock of geese standing for all 34 jobs."
+   }
+  },
+  {
+   "file": "jobs-017.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like somebody stitched a whole landscape just for Nora, with her sitting in it, a field for each task and a flock of geese for the saved jobs, while A is a handsome, clear map with an ordinary list under it.",
+    "worst_of_the_loser": "The lower half of A is a plain pale list with red numbered balls and thin lines, flat and ordinary next to the map, and the glossy pins look like stock map pins.",
+    "best_of_the_winner": "The embroidered land seen from above: Nora with her braid, drawing board and mug, the river winding between coloured fields that each hold one task, matches counting the days left, and the geese standing around \\\"All 34\\\". Its weak spots are small: the day counts sit tight on the matches, and \\\"Worth it\\\" touches the bank."
+   }
+  }
+ ]
+}

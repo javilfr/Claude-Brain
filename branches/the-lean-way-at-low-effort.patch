@@ -1,0 +1,17 @@
+Trial: the lean way at low effort
+
+
+
+diff --git a/.claude/skills/brain-create/SKILL.md b/.claude/skills/brain-create/SKILL.md
+index 4e2c984..a74984f 100644
+--- a/.claude/skills/brain-create/SKILL.md
++++ b/.claude/skills/brain-create/SKILL.md
+@@ -1,7 +1,7 @@
+ ---
+ name: brain-create
+ description: Anything he will look at or call by name - screens, sites, apps, icons, game art, palettes, names. Load before the first CSS or drawing.
+-effort: medium
++effort: low
+ hooks:
+   UserPromptSubmit:
+     - hooks:

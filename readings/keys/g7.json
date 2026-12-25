@@ -1,0 +1,20 @@
+{
+ "lights": {
+  "A": "f9.whole2.low.after",
+  "B": "f7.whole.medium.before",
+  "C": "f7.whole.medium.after",
+  "D": "f9.whole2.low.before"
+ },
+ "plants": {
+  "A": "f8.whole.low.after",
+  "B": "f8.whole.low.before",
+  "C": "f7.whole.medium.before",
+  "D": "f7.whole.medium.after"
+ },
+ "pens": {
+  "A": "f8.whole.low.after",
+  "B": "f7.whole.medium.after",
+  "C": "f7.whole.medium.before",
+  "D": "f8.whole.low.before"
+ }
+}

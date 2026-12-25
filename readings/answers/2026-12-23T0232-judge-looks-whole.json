@@ -1,0 +1,541 @@
+{
+ "name": "judge-looks-whole",
+ "what": "Blind reading of three apps, each built three times: the look from pictures in two orders, the working from use",
+ "when_utc": "2026-12-23T02:32",
+ "helpers": 6,
+ "minutes": 0.9,
+ "tokens": 657113,
+ "pictures_from": null,
+ "result": {
+  "birds": [
+   {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 2.5,
+      "detail": 8.5,
+      "calm": 6.5,
+      "true_to_the_thing": 7,
+      "own_character": 8.5,
+      "made_for_each_device": 7.5,
+      "overall": 7.2,
+      "faults": [
+       "birds-A-1, right screen: the shoebill is only a head hanging downwards, cut by the right edge, with white scan remains along its crown and neck. It needs the caption to be understood, and its crest almost touches the woodpecker's tail above it.",
+       "birds-A-1 right and birds-A-5 left: the nightjar is chopped into a grid of small squares with its head lost. It reads as a rendering error or a dead leaf, not as a bird that was only heard, and it cannot be known at a glance.",
+       "birds-A-3, puffin page: the old plate is crude. The second leg is only a stub and the visible foot sits apart from the body on a hard-edged patch of sand. The feet are yellow where the real ones are orange, and the bill lacks its red.",
+       "birds-A-3, puffin 'How to know it': the same head is cropped three times in a row with blurred or cut edges (the bill is sliced off in the 'White face' crop), so the detail repeats itself.",
+       "birds-A-3, puffin eels: the numbers 1 to 7 do not sit clearly under one fish each, and the fish look pasted under the bill.",
+       "birds-A-5 left: the woodpecker's branch runs into the shoebill's grass, and a hard pale outline is visible on the shoebill's back. The shoebill is brown and heron-necked compared with the blue-grey bird on the phone.",
+       "birds-A-5 right: the puffin page on the computer is one bird and a few lines in a large empty pink field, with nothing of the page's richer parts in sight.",
+       "birds-A-2: brown land on pink sea is weak in contrast. The owl stands on Denmark and the swift on Greece, away from their dots, and the kingfisher and nightjar dots merge.",
+       "All light pictures: one pink ground for every bird and every page, so the parts do not get a look of their own by colour.",
+       "birds-A-4: in the dark the branches and sand turn into murky blue patches behind the puffin and roller, and the black swift and puffin back lose contrast on the mid blue."
+      ],
+      "reads_unfinished": [
+       "\"so only its head fits.\" (explains a limitation of the layout)",
+       "The nightjar in broken squares looks like a picture that did not finish loading"
+      ],
+      "one_line": "The most inventive one, with true scale, a map and scenes made from his own notes (seven eels, two seconds of crest), but rough cut-outs, a hanging shoebill head and a shattered nightjar spoil it."
+     },
+     {
+      "label": "B",
+      "looks_generated": 2,
+      "detail": 7.5,
+      "calm": 9,
+      "true_to_the_thing": 8.8,
+      "own_character": 7.5,
+      "made_for_each_device": 6,
+      "overall": 7.7,
+      "faults": [
+       "birds-B-5 left: the opening on the computer is the phone list stretched into wide bands. Large flat areas stand empty on both sides of the shoebill and woodpecker, and only two and a half birds are visible.",
+       "birds-B-5 right: the lower left of the puffin page stays empty below the plate.",
+       "birds-B-1 left: the nightjar is so dark on its dark band that it almost disappears. It is a fitting idea, but hard to see outdoors on a phone.",
+       "birds-B-1 left: the shoebill is faded and low in contrast on the green, weaker than every other bird although it opens the app. It is brownish grey rather than blue-grey.",
+       "birds-B-1: the barn owl's tail and rock are cut straight by the lower edge of its band, and the woodpecker's moss ends hard at the edge.",
+       "birds-B-3: the leader lines to the puffin's wing and bill run dark over dark plumage, so their ends are lost.",
+       "birds-B-3: every page has the same three parts in the same order, and the silhouettes in 'Beside the others' are very small on the phone.",
+       "birds-B-4: the phone in the dark is identical to the light one, so the pale peach page glares at night."
+      ],
+      "reads_unfinished": [],
+      "one_line": "The calmest and most coherent, with superb Keulemans plates and quiet field-guide pages, but the computer opening is a stretched phone list and the pages hold less than they could."
+     },
+     {
+      "label": "C",
+      "looks_generated": 1.8,
+      "detail": 9,
+      "calm": 8,
+      "true_to_the_thing": 8.3,
+      "own_character": 8.5,
+      "made_for_each_device": 8.5,
+      "overall": 8.6,
+      "faults": [
+       "birds-C-5 left: the second row is cut by the fold. The swift loses its head, and the kingfisher, puffin, roller and swift show no name until one scrolls.",
+       "birds-C-1 right: the swift dives with wings and tail pointing up, which is an awkward pose. It is less recognizable than the usual sickle shape and duller than the other plates.",
+       "birds-C-1 left: the shoebill's bill is bright yellow, where the real one is dull horn-pink with grey blotches.",
+       "birds-C-1 left: the woodpecker's pink-red runs far up the flank, where a real Great Spotted has a clean red patch only under the tail.",
+       "birds-C-1 and birds-C-3: the hoopoe is mustard yellow rather than pinkish cinnamon.",
+       "birds-C-3, puffin: the mound is cut out with a hard pale edge on the flat ground, and the bill is paler than its label 'Bill this bright' promises.",
+       "birds-C-3, puffin: the wing leader line stops at the edge of the dark back, and the spectrogram is cut hard at the right with the kHz labels lying on it.",
+       "birds-C-3: the smaller silhouettes float in the air beside the shoebill instead of standing on one ground, so the size comparison is a little loose.",
+       "birds-C-4: the phone in the dark is identical to the light one, so the peach page glares at night."
+      ],
+      "reads_unfinished": [],
+      "one_line": "Strong plates on colours chosen for each bird, a mosaic that changes rhythm and fills the computer, and pages with the bird's real voice drawn and playable: rich, calm and clearly made for this."
+     }
+    ],
+    "ranking": [
+     "C",
+     "B",
+     "A"
+    ],
+    "why": "C gives every bird its own colour and presence at a glance, adds the real call as a picture to each page, and is the only one whose opening screen is properly composed for both phone and computer. B is nearly as beautiful and even calmer, with the truest plates, but its computer opening is a stretched phone list and its pages carry less. A has the boldest ideas (true scale, map, the seven eels), close behind B, but the hanging shoebill head, the shattered nightjar, the crude cut-outs and one pink ground everywhere are what his eye would catch first."
+   },
+   {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 8.5,
+      "calm": 7.5,
+      "true_to_the_thing": 7,
+      "own_character": 8,
+      "made_for_each_device": 8,
+      "overall": 8.3,
+      "faults": [
+       "birds-C-1 and C-5, Shoebill: the bill is glowing brass yellow and the body cold blue-white. The real bird is slate grey with a dull, blotched horn-coloured bill, so the colour has been pushed too far.",
+       "birds-C-1 and C-3, Hoopoe: the head and body are mustard yellow, while the real bird is pinkish cinnamon. Contrast and saturation are too hard on the hoopoe, kingfisher and woodpecker, and the edges look sharpened.",
+       "birds-C-1, Great Spotted Woodpecker: the red runs as a pink wash up the whole belly, while the real bird has a clean red vent. The grey background holds ghosts of other birds that read as clutter behind it.",
+       "birds-C-1, Common Swift: a brown bird seen from an odd angle, diving with its head low and small. It is the least recognisable of the nine and lacks the clean sickle shape.",
+       "birds-C-5, opening screen on the computer: the second row is cut by the fold, so kingfisher, puffin, roller and swift show no name and the swift loses its head.",
+       "birds-C-5, Hoopoe and Barn Owl tiles: a lot of bare colour above small birds, next to a very large kingfisher and nightjar.",
+       "birds-C-3, puffin sonogram: the picture ends in a hard edge at the right and its noise runs under the '1.6 kHz' label.",
+       "birds-C-3, 'All nine birds at the same scale': the small birds float in rows beside the shoebill without a ground line, so the comparison is less natural than it could be.",
+       "birds-C-4: the dark phone is identical to the light one, and the puffin page stays a bright peach at night."
+      ],
+      "reads_unfinished": [],
+      "one_line": "A bold wall of colour fields where every bird is known at a glance, with real calls, field marks and sizes on each page; only the over-pushed colours hurt it."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2.5,
+      "detail": 8.5,
+      "calm": 7,
+      "true_to_the_thing": 7.5,
+      "own_character": 9,
+      "made_for_each_device": 7.5,
+      "overall": 7.8,
+      "faults": [
+       "birds-A-1, A-3 and A-5: one flat pink ground carries every screen and every bird, so no bird's page has a colour or mood of its own.",
+       "birds-A-1, European Nightjar: chopped into small squares over a field of dashes. It reads as a broken or half-loaded picture and the bird cannot be recognised.",
+       "birds-A-1, Shoebill on the phone: only a hanging head with the body cut by the screen edge, with white cut-out remains along the neck. It needs the paragraph beside it to be understood.",
+       "birds-A-1: the woodpecker's tail and branch touch the shoebill's crest, the label 'Common Kingfisher' runs into its branch, and labels sit now above, now below, now beside the birds, so the eye has to search.",
+       "birds-A-3 and A-5, Atlantic Puffin: a stiff old plate with a body lying too flat, yellow feet instead of orange, one foot hidden, and a hard vertical edge where the ground meets the water.",
+       "birds-A-3, 'How to know it': the details are blurred crops of the same picture seen just above, with the puffin's head shown four times on one page.",
+       "birds-A-5, puffin page on the computer: more than half the screen is bare pink, with nothing below the bird or the text and no sign that more follows.",
+       "birds-A-5, Shoebill: ragged cut-out edges and stray yellow patches and specks around the landscape.",
+       "birds-A-2, map: the kingfisher and nightjar points lie on top of each other, the words 'Owl', 'Swift' and 'Hoopoe' cross coastlines, and the woodpecker floats in the Atlantic."
+      ],
+      "reads_unfinished": [
+       "The nightjar in squares looks like an image that has not finished loading (birds-A-1, A-5)",
+       "'so only its head fits.' reads as an excuse for the layout (birds-A-1)"
+      ],
+      "one_line": "The most personal idea of the three, with birds at true scale, the seven counted sand eels and the two-second crest, but all on one pink ground with rough cut-outs."
+     },
+     {
+      "label": "B",
+      "looks_generated": 3,
+      "detail": 6.5,
+      "calm": 8.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 6.5,
+      "made_for_each_device": 5,
+      "overall": 6.9,
+      "faults": [
+       "birds-B-5, opening screen on the computer: the phone's bands are stretched wide. Shoebill and woodpecker sit in large empty fields, only two of nine birds are visible, and the right third is bare.",
+       "birds-B-5, puffin page: the area under the bird is empty while the right column runs on.",
+       "birds-B-1, European Nightjar: so dark on dark that the bird almost disappears.",
+       "birds-B-1, Shoebill: sunk into the green at low contrast, with its feet lost in the water. It is weak as the opening picture.",
+       "birds-B-1: the soft blurred ovals around the woodpecker's stump, the puffin's rock and the roller's branch look like a feathered eraser, and the owl's tail and rock are cut by the band edge.",
+       "birds-B-1, Barn Owl: a large bare blue area at the left under two short lines.",
+       "birds-B-3: the puffin and hoopoe pages have the same skeleton and the same thin sections, and the year line for the hoopoe is a full bar that says almost nothing.",
+       "birds-B-3, 'The one before' and 'The one after' are only names in text, with no picture of the bird they lead to.",
+       "birds-B-4: the dark phone is identical to the light one."
+      ],
+      "reads_unfinished": [
+       "The wide empty bands on the computer (birds-B-5)",
+       "'The one before / Lilac-breasted Roller' as bare text at the end of the page (birds-B-3)"
+      ],
+      "one_line": "The calmest one with the most truthful birds, but its pages are thin and the computer is only the phone pulled wide."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C best answers \"know each one at a glance and each gets its own page\": every bird has its own colour field, a real call, field marks and size, and it is the only one whose opening screen fills a computer well. A is close behind and has the most original ideas (true scale, the counted sand eels, the map), but one pink ground for everything, a nightjar that looks broken and rough cut-outs would bother his eye. B has the most accurate and calmest plates, yet it is thinner in detail and nearly empty on the computer."
+   },
+   {
+    "builds": [
+     {
+      "label": "B",
+      "looks_generated": 2,
+      "detail": 7,
+      "calm": 9,
+      "true_to_the_thing": 9,
+      "own_character": 7,
+      "made_for_each_device": 5,
+      "overall": 7.4,
+      "faults": [
+       "birds-B-5 left: the opening screen on the computer is the phone list stretched. Only two birds and the top of a third fit, with large empty flat colour between the name and the bird and to the right of the shoebill, so nothing is known at a glance on a wide screen.",
+       "birds-B-5 right: the lower left half of the puffin page is empty under the plate while the right column runs to the bottom edge.",
+       "birds-B-1 first screen: the nightjar is so dark on near-black that it almost disappears. It is a good idea for a bird only heard, but hard to see.",
+       "birds-B-1 barn owl: the cut-out has a hard, straight-cut right flank, and the perch ends in a dark smudge at the edge of the band.",
+       "birds-B-3: the leader line for 'wings it swims with' is black on the black wing, so its end is lost. The 'striped bill' line crosses the bill's own dark line.",
+       "birds-B-3 hoopoe: the 'black and white bars' line stops at the edge of the back and touches the branch behind it, not the bars.",
+       "birds-B-3 'Beside the others': seven of the silhouettes are tiny next to the shoebill and hard to tell apart. No sound is shown on the two pages pictured.",
+       "birds-B-4: the phone in the dark looks the same as by day, so a bright peach page glares at night."
+      ],
+      "reads_unfinished": [
+       "The opening has no title of its own, only the small line 'Eight birds seen, and one only heard'",
+       "The large blank area under the puffin on the computer page"
+      ],
+      "one_line": "The finest and truest plates, very calm bands that each take the bird's own colour, and the roller's tail crossing into the next band is lovely; the computer is only a stretched phone."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 8.5,
+      "calm": 8,
+      "true_to_the_thing": 7.5,
+      "own_character": 8,
+      "made_for_each_device": 8.5,
+      "overall": 8.2,
+      "faults": [
+       "birds-C-1 and C-5: the shoebill's bill is bright lemon yellow. The real one is dull horn or pinkish-grey with dark blotches.",
+       "birds-C-1 and C-3: the hoopoe's body is mustard yellow. The real bird is pinkish-buff to cinnamon, so it looks over-saturated on the rust ground.",
+       "birds-C-1: the kingfisher is ultramarine with a heavy, red-washed bill and looks bigger than the owl beside it. The great spotted woodpecker has a pink-red wash up the belly, where the real red is confined to under the tail.",
+       "birds-C-1: the swift hangs head down with a dark, soft, low-contrast body, less sharp than the other plates and less readable as a swift in flight.",
+       "birds-C-5 left: the second row is cut by the bottom of the screen, so the swift loses its head and four birds have no visible name until scrolling.",
+       "birds-C-3 puffin: the cut-out has a pale fuzzy halo, the bill is faded although the label says 'Bill this bright only in summer', and the wing line ends short of the wing.",
+       "birds-C-3: the '1.6 kHz' and '0.1 kHz' labels sit on top of the sound picture, and the 0.1 one touches the dark marks.",
+       "birds-C-4: the phone in the dark is identical to the day version."
+      ],
+      "reads_unfinished": [
+       "Faint half-erased pencil bird and scribbles behind the roller (birds-C-1, C-5) could be taken for a leftover"
+      ],
+      "one_line": "A tight wall of coloured fields where every bird is known at once, with real recordings, sound pictures and sizes on its page, and a computer view composed for the wide screen."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2.5,
+      "detail": 8.5,
+      "calm": 6.5,
+      "true_to_the_thing": 6.5,
+      "own_character": 8.5,
+      "made_for_each_device": 7.5,
+      "overall": 7,
+      "faults": [
+       "birds-A-1 second screen and A-5 left: the nightjar is chopped into a grid of small squares, head and shape not recognizable. It reads as a picture that failed to load.",
+       "birds-A-1: names float between birds. 'Great Spotted Woodpecker' sits beside the owl's face, 'Eurasian Hoopoe' beside the roller, and the barn owl is cut by the bottom of the first screen.",
+       "birds-A-1 second screen: the shoebill is only a cropped head hanging downward at the right edge, touching the woodpecker's branch above, and needs a paragraph to explain it.",
+       "birds-A-5 left: the shoebill's landscape runs into the woodpecker's branch and leaves stray specks on the ground. The birds at the left are small and crowded against one giant.",
+       "birds-A-3 and A-5 puffin: the legs look detached from the body, one foot is a stub, the feet are yellow instead of orange, and the white belly has a thin grey cut-out line. The bill lacks its red.",
+       "birds-A-3 'How to know it': the round crops of the same drawing have smudged black edges and cut the bill off, and they repeat the head just shown large above.",
+       "birds-A-2 map: the lines for kingfisher and nightjar meet in one doubled dot, the owl sits over Denmark and the swift over Greece, far from where they were seen, and the woodpecker floats in the Atlantic.",
+       "birds-A-5 right: the puffin page on the computer is one drawing and a few lines in the middle of a large empty pink screen.",
+       "All pages share the same pink ground, so the birds' pages do not have a look of their own.",
+       "birds-A-4: the dark version is a real one, but the mid-blue is strong and the puffin's ground turns into a muddy patch."
+      ],
+      "reads_unfinished": [
+       "The gridded nightjar looks like a half-loaded image",
+       "'The shoebill stands 120 cm tall, so only its head fits.' reads as an excuse",
+       "'Woodpecker at home' placed in the sea without a point on the map"
+      ],
+      "one_line": "The richest ideas, with all birds at one scale, the seven sand eels counted and the two seconds of the crest, but on one pink ground with rough cut-outs and a nightjar that looks broken."
+     }
+    ],
+    "ranking": [
+     "C",
+     "B",
+     "A"
+    ],
+    "why": "C best answers \"know each one at a glance\": every bird has its own coloured field, its page adds the real call and size, and the computer view is truly composed for a wide screen, though some of its birds are coloured too strongly. B has the most beautiful and most accurate birds and is the calmest on the phone, but on the computer it is a stretched list with much empty colour. A has the most personal ideas and comes close behind B, but the broken-looking nightjar, floating names, rough cut-outs and one pink ground for everything would catch his eye first."
+   }
+  ],
+  "pens": [
+   {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 3,
+      "detail": 8.5,
+      "calm": 7.5,
+      "true_to_the_thing": 8,
+      "own_character": 7.5,
+      "made_for_each_device": 7,
+      "overall": 7.7,
+      "faults": [
+       "pens-A-4: the phone in the dark is the same bright page as by day; there is no dark version",
+       "pens-A-1, second and third screen: the list becomes nine near-identical rows, and seven of the nine are a similar nib with a similar squiggle, so the pens are harder to tell apart there than in the tray",
+       "pens-A-1: long names break badly at phone width ('TWSBI Diamond / 580', 'Pelikan Souverän / M800')",
+       "pens-A-1: the filter tabs wrap into an uneven second row with a half-length line under it; the small filling-system icons are cryptic",
+       "pens-A-1 and A-5: the tray carries only years under the pens, no names",
+       "pens-A-5, first page: a wide empty strip of blue to the right of the tray and below it; the tray does not use its half of the computer screen",
+       "pens-A-3: the Pelikan emblem on the enlarged nib is a crude line scribble and the engraving '18C-750' loses its C in the shadow; the white-to-gold border of the two-tone is a soft blur instead of a clean masked edge",
+       "pens-A-2: engraved words on the Pilot and Esterbrook nibs fade in the reflections ('PILOT' reads 'P LOT')",
+       "pens-A-1/A-5: Pilot 823 is a dull brown with an opaque dark tail instead of clear amber; the TWSBI cap takes the grey-blue of the ground, and its facets are a single wavy strip; the Ranga ripple is a regular repeating scallop",
+       "pens-A-2: 'Dry' pens still show a full grey page of writing, which looks like a disabled state"
+      ],
+      "reads_unfinished": [
+       "'Add a pen' with bare 'Maker', 'Model', 'Year' lines at the end of the page",
+       "'Dry' over a whole block of grey, unwritten-looking loops"
+      ],
+      "one_line": "All nine recognizable pens lie in a fitted tray on the first screen, with big nibs, ink samples and labelled filling sections; rich and sober, let down by a repetitive list, no dark version and some wasted width on the computer."
+     },
+     {
+      "label": "B",
+      "looks_generated": 5,
+      "detail": 5.5,
+      "calm": 8,
+      "true_to_the_thing": 6,
+      "own_character": 5,
+      "made_for_each_device": 5,
+      "overall": 5.8,
+      "faults": [
+       "pens-B-4: the phone in the dark is the same bright page as by day",
+       "pens-B-1 and B-2: one flat grey-green ground, the same row repeated nine times; no part has a look of its own",
+       "pens-B-3: the enlarged nib is small and drawn with straight angular edges like a diagram; the Pelikan nib has no emblem or scrollwork, only '18 C 750 PELIKAN'",
+       "pens-B-3 and B-5: the Pelikan clip is a flat pointed blade with a line scratched on it, not the pelican-beak clip; the cap end is rounded where the real one is flatter with a stepped crown",
+       "pens-B-1: the Parker 51 has a grey striped bullet as cap jewel, and its clip melts into the cap",
+       "pens-B-1: the Ranga 3C is a pointed cigar with lengthwise wood grain, not the rippled ebonite; the Onoto carries two loose gold rings and could be any black pen",
+       "pens-B-5: the Waterman and Esterbrook levers are short flat bars; the TWSBI in pens-B-1 has a diamond net laid over the barrel instead of cut facets",
+       "pens-B-3: the writing strip is mostly blank with a single hook of ink while it is being drawn",
+       "pens-B-5: on the computer the list is simply the phone list in two columns, and the pen page is centred with wide unused margins",
+       "pens-B-1 and B-2: the form with large empty boxes takes over the filtered screens (Lever, Eyedropper)"
+      ],
+      "reads_unfinished": [
+       "'Add a pen' followed by empty boxes 'Maker', 'Model', 'Year', and a blank white outline pen",
+       "'Dry' standing alone where the others have an ink stroke",
+       "the nearly blank white strip with one hook of ink on the pen page"
+      ],
+      "one_line": "Clean, legible and orderly, but a standard catalogue list with stock-looking pens and form boxes; better than vibe coded, not much more detailed."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 8.8,
+      "calm": 8,
+      "true_to_the_thing": 8,
+      "own_character": 9.2,
+      "made_for_each_device": 9,
+      "overall": 8.4,
+      "faults": [
+       "pens-C-1: the first phone screen shows neither the app's name nor how many pens there are; only cap tips at the bottom hint at the rest, and the ruled lines stop halfway, leaving a blank middle",
+       "pens-C-1: 'Quink Blue-/Black' breaks at the hyphen beside the cap",
+       "pens-C-3: the highlight on the enlarged Pelikan nib is a hard white bar that runs over gold, steel and ring alike, and wipes out the gold edge; the engraving is broken into noise and '18C-750' is hard to read",
+       "pens-C-3: the highlight on the threads of the section is a jagged zigzag",
+       "pens-C-3: the handwriting starts left of the text margin ('pages.' nearly touches the screen edge)",
+       "pens-C-5: the Pilot 823 shows dark green ink although its ink is the blue Tsuki-yo; the amber is right, the barrel windows look cut out",
+       "pens-C-5: the lettering on the bands is cropped or smeared ('CUSTOM 823', 'SOUVERÄN'); the screw of the TWSBI is split into two offset halves",
+       "pens-C-2 and C-5: the Lamy 2000 is smooth black, its brushed grain is lost; the Ranga reads as camouflage blotches rather than ripple",
+       "pens-C-5: labels 'Diamond 580' and 'The Pen 3050' almost touch",
+       "pens-C-2: the list row of the TWSBI is cut by the bottom bar"
+      ],
+      "reads_unfinished": [
+       "the grey empty silhouette in the row on the computer (pens-C-5) can be read as a missing picture before one sees that the pen lies open at the right"
+      ],
+      "one_line": "Each pen writes its own note in its own ink on ruled paper, stands to scale on the computer and opens up to show how it fills; it has a true dark version and could only be this app."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C has the strongest idea of its own: each pen lies open beside a note in its own ink, stands against a centimetre scale on the computer, and has a cutaway of its filling system and a real dark version, so phone and computer are each composed for themselves. A is close behind and about equal in the truth and detail of the pens, with the better first view of the whole collection, but its list repeats itself, it stays bright in the dark and it leaves width unused on the computer. B is tidy and calm but remains a standard list with form boxes and more generic pens (the picture of the app before was missing, so none was compared with it)."
+   },
+   {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 9,
+      "true_to_the_thing": 8.5,
+      "own_character": 9.5,
+      "made_for_each_device": 9.5,
+      "overall": 9,
+      "faults": [
+       "pens-C-3, first screen, and pens-C-4 right: the handwriting hangs left of the text margin; the 'p' of 'pages' nearly touches the screen edge",
+       "pens-C-1: the handwriting does not sit on the ruled lines consistently; descenders run into the next line ('rested for' over 'The'), so it is slower to read",
+       "pens-C-1 and C-4: the tray pens at the bottom are cut to small stubs, the sixth sits close to 'See all', and three of the nine are not visible",
+       "pens-C-3, first screen: the engraving on the Pelikan nib breaks into jagged outlines when large; the pelican and '18C - 750' are hard to read, and the highlight on the grip threads is a zigzag",
+       "pens-C-3, timeline: the five modern pens crowd together after 2000 and almost touch",
+       "pens-C-5: the labels 'Diamond 580' and 'The Pen 3050' almost run together",
+       "pens-C-5: the selected pen leaves a flat grey ghost that looks slightly like an image that failed to load",
+       "pens-C-5: the TWSBI barrel lacks its diamond facets and the piston spiral is split into two mismatched halves; the lettering on the Pelikan, Pilot and TWSBI cap bands is cut at the edge",
+       "pens-C-5: the Lamy 2000 is a smooth black with little of the brushed Makrolon grain, and the Pilot 823 has a dark opaque cap end against a clear amber tail",
+       "pens-C-2 right: the phone list leaves out nib and ink, so inked and dry pens cannot be told apart there"
+      ],
+      "reads_unfinished": [
+       "the grey empty silhouette in the computer rack (pens-C-5)"
+      ],
+      "one_line": "The pen lies uncapped on writing paper with its own note written in its own ink, then opens into a labelled cutaway; on the computer it becomes a measured rack beside the page: an app that could only be about these pens."
+     },
+     {
+      "label": "A",
+      "looks_generated": 3.5,
+      "detail": 9,
+      "calm": 7.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 7.5,
+      "made_for_each_device": 7,
+      "overall": 7.8,
+      "faults": [
+       "pens-A-5 left: the pen tray stops at about 610 of 770 px, leaving an unexplained empty blue strip to its right and below",
+       "pens-A-5 left: the tray shows only years, so on the computer the pens must be matched to the names in the list",
+       "pens-A-1: the filters wrap into two uneven rows with small invented icons that explain little",
+       "pens-A-1: 'Pelikan Souverän M800' and 'TWSBI Diamond 580' wrap to two lines and make the rows uneven",
+       "pens-A-1: the nib crops end in a hard vertical cut with a visible shadow edge",
+       "pens-A-3: the Pelikan emblem is a crude scribble, and the engraving '18C-750' fades where the reflection crosses it",
+       "pens-A-2 and A-3: the Pilot 823 has near-black opaque ends and grip where the real amber one is translucent brown, and its ink chamber reads as a grey-blue box",
+       "pens-A-2: every pen gets the same set of squiggles, a repeated template; the dry pen shows a full grey writing sample although it has no ink",
+       "pens-A-2 and A-3: stacked blue, white, sage and grey bands feel like separate templates, and the year, nib and ink are repeated in the table",
+       "pens-A-4: the dark phone is identical to the light one; there is no dark version",
+       "pens-A-5 right: the white and green columns run empty below their content while the third runs past the fold"
+      ],
+      "reads_unfinished": [
+       "'Dry' beside a grey ghost scribble",
+       "'Add a pen' with a blank form at the end of the list",
+       "empty blue area right of the tray on the computer"
+      ],
+      "one_line": "A very fine tray of nine recognizable pens and superb large nibs, followed by a more ordinary list, table and coloured bands."
+     },
+     {
+      "label": "B",
+      "looks_generated": 5.5,
+      "detail": 6,
+      "calm": 8.5,
+      "true_to_the_thing": 6,
+      "own_character": 4.5,
+      "made_for_each_device": 4.5,
+      "overall": 5.5,
+      "faults": [
+       "pens-B-1 and B-2: a standard catalogue list, with every pen in the same row, the same size and the same three lines of text",
+       "pens-B-5 left: the computer is the phone list in two columns with wide empty margins; only six pens are visible and nothing uses the width",
+       "pens-B-5 right: large empty area left of the cap, and the same nib is shown twice on one screen",
+       "pens-B-3 and B-5: the Pelikan nib is a straight-sided kite with 'PELIKAN' in plain type and no pelican emblem or scrollwork; the clip is a flat blade with a drawn-on eye, not the slim pelican beak",
+       "pens-B-5: the Pelikan cap is bullet-shaped with the crown too narrow; the real one is nearly straight with a broad gold-edged crown",
+       "pens-B-5 left: the Parker 51 clip and jewel are clumsy, with a striped grey stub at the end of the cap",
+       "pens-B-5 left: the Esterbrook has a single plain ring and blotchy camouflage colour; the Lamy grain is coarse like wood",
+       "pens-B-1: the Ranga 3C is a pointed torpedo with wood-like stripes, doubtful for the model",
+       "pens-B-3: the Pilot 823 is muddy brown with a grey chamber, and its nib is as angular as the Pelikan's",
+       "pens-B-4: the dark phone is identical to the light one; there is no dark version",
+       "pens-B-1 and B-2: the big boxed form follows every short filter result and dominates the screen"
+      ],
+      "reads_unfinished": [
+       "'Dry' as a lone word under three pens",
+       "'Add a pen' with a blank white outline pen and five empty boxes",
+       "the single 'n' stroke in the ink strip, which looks like writing that stopped when caught mid-animation"
+      ],
+      "one_line": "Clean, calm and usable, but a tidy product list with approximate pens and little detail beyond them."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C wins because its whole idea comes from the pens (uncapped, writing their own note in their own ink, opened to show how they fill), it has a real dark version, and phone and computer are composed separately. A matches or beats C in the drawn pens and large nibs, but its list, repeated squiggles, table and coloured bands are more conventional and it ignores the dark; B is calm but a standard catalogue with less faithful pens and a stretched computer page. The 'before' picture did not exist at the given path, so I judged the builds without comparing them to the old look or checking that no function was lost."
+   },
+   {
+    "builds": [
+     {
+      "label": "B",
+      "looks_generated": 4.5,
+      "detail": 5.5,
+      "calm": 8,
+      "true_to_the_thing": 6,
+      "own_character": 4.5,
+      "made_for_each_device": 4.5,
+      "overall": 5.5,
+      "faults": [
+       "pens-B-4: the phone in the dark is the same pale grey-blue screen as by day; nothing adapts",
+       "pens-B-1 and B-2: every pen has the same row (pen, name, year, nib, ink) on one flat ground, so no area has a look of its own; it reads as a tidy template",
+       "pens-B-1/B-5: most pens share nearly the same swollen barrel outline. The Pelikan M800 cap is too rounded at the crown and its clip is a flat arrow, not the pelican beak hanging from the crown; its two rear rings are spread apart and unequal",
+       "pens-B-1/B-5: the Waterman 52 clip and lever are generic; the Lamy 2000 grain is coarse and looks like dark wood, not brushed Makrolon; the Pilot 823 ink reads grey-brown and the barrel is muddy",
+       "pens-B-3: the nibs are straight-sided kites with an angular shoulder, and the Pelikan and Pilot nibs share one outline; the small engraving is crude",
+       "pens-B-3: a large nib repeats what the open pen above already shows, then a plain table; how the pen fills is only one word",
+       "pens-B-5: the computer is the phone list in two columns with wide empty margins; the single-pen page is better, with a large pen, but leaves a hole left of the cap",
+       "pens-B-1/B-2: the empty form fills most of the screen under short filters (Lever, Eyedropper)"
+      ],
+      "reads_unfinished": [
+       "\"Dry\" alone on a line where other pens show an ink",
+       "blank outline pen and four empty boxes under \"Add a pen\" at the end of every list",
+       "pens-B-3: the first moments show a single stray loop of ink in a white band"
+      ],
+      "one_line": "Clean, calm and legible, with decent pens, but a safe list template with one look for everything and no real computer or dark version."
+     },
+     {
+      "label": "C",
+      "looks_generated": 1.5,
+      "detail": 8.5,
+      "calm": 8.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 9.5,
+      "made_for_each_device": 9.5,
+      "overall": 9,
+      "faults": [
+       "pens-C-1/C-5: the handwriting does not sit on the ruled lines; the lines cut through the words",
+       "pens-C-3 (first screen) and C-5 (right): the handwriting starts left of the text margin; \"pages.\" nearly touches the screen edge and, on the computer, \"forty\" almost touches the red margin line",
+       "pens-C-2/C-5: the Lamy 2000 is smooth plain black; the brushed Makrolon grain that makes it a Lamy 2000 is hardly visible",
+       "pens-C-2/C-5: the Pilot 823 ink looks dark green rather than Tsuki-yo blue behind the amber, and the barrel end is much lighter than the cap end",
+       "pens-C-5: the model names under the pens are tiny and \"Diamond 580\" and \"The Pen 3050\" almost run into each other",
+       "pens-C-3: the zigzag reflections on the Pelikan grip threads and the reflected engraving on the nib look like rendering noise up close",
+       "pens-C-3: in the year line the five modern pens are crowded together and overlap at the right",
+       "pens-C-1: only six of nine pens show in the bottom strip and they are cut to stubs; the opening screen does not say the app's name"
+      ],
+      "reads_unfinished": [
+       "pens-C-5: the grey blank shape where the chosen pen was could be taken for a picture that did not load, though it reads as the pen having been taken out"
+      ],
+      "one_line": "Each pen lies uncapped on ruled paper with its own note written in its own ink; the phone, the computer and the dark each have their own composition, and the pens are recognizable at a glance."
+     },
+     {
+      "label": "A",
+      "looks_generated": 3,
+      "detail": 8.5,
+      "calm": 6.5,
+      "true_to_the_thing": 7.5,
+      "own_character": 7.5,
+      "made_for_each_device": 7,
+      "overall": 7.5,
+      "faults": [
+       "pens-A-4: the phone in the dark is the same light screen with a bright white half; nothing adapts",
+       "pens-A-1: the tray shows only years under the pens, no names, and the order 1948, 2006, 2014, 1951 looks random",
+       "pens-A-1/A-5: the filters break into two rows and leave a ragged half-empty second row; their small icons are hard to understand",
+       "pens-A-1: in the list the nib crops end in a hard vertical cut, and \"Pelikan Souverän M800\" and \"TWSBI Diamond 580\" wrap while others do not",
+       "pens-A-3/A-5: the Pelikan emblem on the nib is a scribble that does not read as a pelican, and \"18C-750\" is partly lost in the reflection",
+       "pens-A-1/A-5: the Pilot 823 has almost black opaque ends and a blue-grey barrel, so the amber demonstrator is lost; the TWSBI cap turns blue-grey with the ground and its facets become a wavy zigzag",
+       "pens-A-1: the Ranga 3C pattern is a regular repeated scallop, more like snakeskin than ebonite; the Waterman and Onoto are very similar dark brown sticks",
+       "pens-A-2/A-3: the same page of loops, strokes and zigzag is repeated for every pen; the stacked blue, white, green and grey bands feel like sections of a template",
+       "pens-A-5: on the computer the tray stops short and leaves an empty blue strip at its right and below; the green panel on the single-pen page is half empty"
+      ],
+      "reads_unfinished": [
+       "\"Dry\" with a whole page of pale grey ghost scribbles on the Esterbrook",
+       "a generic black pen above empty lines in \"Add a pen\"",
+       "empty second row of filters after \"Eyedropper\""
+      ],
+      "one_line": "A rich pen tray, large nibs and useful filling diagrams, but busier, built of coloured bands, less exact in the transparent pens and unchanged in the dark."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C is clearly first: the pen beside a note written in its own ink could only be this app, the pens are the most faithful, and phone, computer and dark are each composed for themselves. A is second with as much detail and a fine tray, but its coloured bands, repeated scribbles and muddier demonstrators make it busier and less true; B is calm and tidy but stays one list template with similar barrels, stretched to two columns on the computer. A and B do not change at all in the dark, and the picture of the app before the redesign was missing from the folder, so nothing here is compared with it."
+   }
+  ]
+ }
+}

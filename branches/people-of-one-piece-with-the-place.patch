@@ -1,0 +1,838 @@
+People of one piece with the place: light in seven tones, sewn cloth, strands of hair, and their shadow
+
+figure() gives every part from 90 points a relief: tone, colour and direction
+at any place, with folds, seams and patterns ('striped', 'checked', 'fair isle',
+'quilted', 'cord', 'dotted'). The five hands draw it each in its own way.
+people.shadow() gives the outline of what a figure throws on ground or wall.
+Smaller figures stay as they were.
+
+
+
+diff --git a/kits/look/hands/card.py b/kits/look/hands/card.py
+index 25e269c..4ac4cd2 100644
+--- a/kits/look/hands/card.py
++++ b/kits/look/hands/card.py
+@@ -463,9 +463,37 @@ class Sheet:
+                 s._lay(m, b0, a0, rgb(colour), up, drape=True, lit=lit)
+         return W
+ 
++    def _figure(s, p, r, up, lit):
++        """One part with its relief: its sheet, and on it thin ones cut to the light and the shade, each with its own small edge."""
++        o = np.asarray(p['outline'], F); m, x0, y0 = s._mask([o]); n = p.get('name', '')
++        if m is None: return
++        h, w = m.shape; k = s.px; X, Y = np.meshgrid((np.arange(w) + x0 + .5) / k, (np.arange(h) + y0 + .5) / k); T, C, _ = r.at(p['outline'], X, Y, p['colour'], way=False); flesh = n in ('face', 'hand', 'neck', 'ear', 'arm', 'finger', 'thumb', 'leg'); size = float(np.sqrt(max(1, cv2.contourArea(o))))
++        s._lay(m, x0, y0, C, up, lit=lit); T = cv2.GaussianBlur(T, (0, 0), max(.5, min(.5, size * .02) * k))
++        for at, v in ((-.22, -.17), (-.48, -.34), (-.80, -.52), (.26, .17), (.56, .40)) if size > 11 else ((-.46, -.32), (.42, .28)):
++            q = np.clip((T - at) * (1 if v > 0 else -1) * 9 * min(1.5, k) + .5, 0, 1) * m; big = (q > .5).astype(np.uint8); c, l, st, _ = cv2.connectedComponentsWithStats(big, connectivity=4)
++            ok = st[:, 4] > max(2., 1.1 * k * k); ok[0] = False
++            if not ok.any(): continue
++            keep = ok[l]; q = q * cv2.dilate(keep.astype(np.uint8), np.ones((3, 3), np.uint8))
++            if flesh: v *= .72
++            a, b, wd, ht = (int(i) for i in (st[1:, 0].min(), st[1:, 1].min(), (st[1:, 0] + st[1:, 2]).max(), (st[1:, 1] + st[1:, 3]).max())); a, b = max(0, a - 2), max(0, b - 2); cut = (slice(b, ht + 2), slice(a, wd + 2)); z = C[cut]; z = z * (1 + v * F([1.28, 1.34, 1.16])) if v < 0 else z + (F([1, .97, .90]) - z) * v; s._lay(q[cut], x0 + a, y0 + b, z, .16 if size < 40 else .26, drape=True, lit=lit)
++        for l, t, wd, col in r.seams(p['outline']): c = rgb(p['colour'] if col is None else col); s.line(l, max(.36, wd * .6), lighter(c, t * .7), end=max(.3, wd * .4), up=0, lit=lit)
++        for x, y, d, col in r.dots(p['outline']): s.area(oval(x, y, max(.8, d), max(.8, d)), col, up=.4, drape=True, lit=lit)
++
+     def person(s, parts, up=.9, lit=False):
+-        """A figure from people.py: each part a sheet, its shade a thin one on it, folds and fingers as fine creases."""
++        """A figure from people.py: each part a sheet, light and shade in thin ones on it, seams and fingers as fine creases."""
++        H = float(np.ptp(np.concatenate([np.asarray(q['outline'], F) for q in parts])[:, 1])) if parts else 0
++        for p in parts:                             # the dark place under what touches the ground
++            r = p.get('relief'); t = r.touch(p['outline']) if r is not None and r.fits(p['outline']) else None
++            if t is not None:
++                m, x0, y0 = s._mask([np.asarray(t, F)])
++                if m is not None:
++                    g = int(3.6 * s.px); u, v = min(g, x0), min(g, y0); m = cv2.copyMakeBorder(m, v, min(g, s.H_ - y0 - m.shape[0]), u, min(g, s.W_ - x0 - m.shape[1]), cv2.BORDER_CONSTANT); x0, y0 = x0 - u, y0 - v
++                    q = (slice(y0, y0 + m.shape[0]), slice(x0, x0 + m.shape[1])); s.C[q] *= 1 - cv2.GaussianBlur(m, (0, 0), 1.2 * s.px)[..., None] * F([.50, .46, .38])
+         for i, p in enumerate(parts):
++            r = p.get('relief')
++            if r is not None and (r.skip or r.fits(p['outline'])):
++                if not r.skip: s._figure(p, r, up, lit)
++                continue
+             o = np.asarray(p['outline'], F); c = rgb(p['colour'])
+             s.area(o, c, up=up, lit=lit)
+             if p.get('shade') is not None and len(p['shade']) > 2:
+@@ -474,7 +502,6 @@ class Sheet:
+                     i0, j0, i1, j1 = max(x0, a), max(y0, b), min(x0 + m.shape[1], a + n.shape[1]), min(y0 + m.shape[0], b + n.shape[0])
+                     if i1 > i0 and j1 > j0:
+                         s._lay(m[j0 - y0:j1 - y0, i0 - x0:i1 - x0] * n[j0 - b:j1 - b, i0 - a:i1 - a], i0, j0, lighter(c, -.20), .25, drape=True, lit=lit)
+-            H = float(np.ptp(np.concatenate([np.asarray(q['outline'], F) for q in parts])[:, 1])) if i == 0 else H
+             for l in p.get('lines') or []:
+                 if len(l) > 1:
+                     s.line(l, max(.45, H * .0035), lighter(c, -.42 if to_lab(c)[0] > .35 else .25), end=.3, up=0)
+diff --git a/kits/look/hands/crayon.py b/kits/look/hands/crayon.py
+index 11d00ce..c5e93be 100644
+--- a/kits/look/hands/crayon.py
++++ b/kits/look/hands/crayon.py
+@@ -37,7 +37,7 @@ LAND
+   ground(shape, colour)   stones(shape, size, dens, keep)   stone(kind, x, y, rx, ry, turn, seed, angular) Sheet.ROCKS
+ WATER  mirror(y, y1) turns over what stands above y   shallows(draw, y0, edge) clear water over draw's ground, edge a number or f(x)   water(shape, colour, wind)   rings(x, y, r)   reflect(draw, x, y, w, h, foot)
+ BUILT  lit: share of windows with light at night, 0..1.   house(x, y, w, floors, lit)   front(quad, floors, cols, colour, kind, shutters, door, shade, lit)   wall(shape, kind, colour, size, joint) plaster brick slabs tiles planks cobbles   window(x, y, w, h, shutters, balcony, lit)
+-PEOPLE  person(figure(...)) from people.py; 100 to 330 points high
++PEOPLE  person(figure(...)) from people.py; 100 to 330 points high; what they throw: shadow(people.shadow(parts), 2, .6, toward=(0, 0)) before them
+ 
+ MEASURES  Outline .5 to 1 point, a drawn line 1 to 3, title 58 and more, small line 14 and more. Three tones to a thing. 390 x 844 at px=2: 9 to 17 s; px=1: 3 to 7 s for the masses. First run some seconds more. Needs a C compiler.
+ 
+@@ -217,6 +217,22 @@ def tone(c, k):
+     return from_lab(q)
+ 
+ 
++FLESH = {'face', 'hand', 'neck', 'ear', 'arm', 'finger', 'thumb', 'leg'}
++TREADS = ([-1, -.90, -.82, -.66, -.60, -.44, -.38, -.20, -.13, .12, .19, .40, .48, .72, .80, 1], [-1, -1, -.80, -.76, -.56, -.52, -.34, -.27, 0, .05, .26, .30, .52, .56, .82, .86])   # light on a body -> flat steps
++
++
++def tones(c, k):
++    """tone() for a whole picture c with a k for every place"""
++    q, k = to_lab(np.asarray(c, np.float32)).copy(), np.asarray(k, np.float32)
++    up, dn = np.maximum(k, 0), np.minimum(k, 0)
++    q[..., 0] = q[..., 0] + (1 - q[..., 0]) * .62 * up + q[..., 0] * .52 * dn
++    q[..., 1:] *= (1 - .45 * up + .15 * dn)[..., None]
++    y = np.clip(q[..., 2] / .11, 0, 1)
++    q[..., 1] -= .045 * dn * y * (q[..., 1] > -.05)
++    q[..., 2] += .012 * up + .035 * dn * (1 - y)
++    return from_lab(q)
++
++
+ class Sheet:
+     def __init__(s, w, h, px=3, seed=1, night=False, inks=None, paper=PAPER, light=(-1, -1)):
+         s.t0 = time.time()
+@@ -1556,13 +1572,55 @@ class Sheet:
+             for sd in (-1, 1):
+                 s.line([[x + sd * w * .36, y + 2.4], [x + sd * w * .62, y + 5.6], [x + sd * w * .95, y + 10]], .35, '#f4f4e8', .2, 1.3)
+ 
++    def _figure(s, p, o, m, rough, edge):
++        """one part with its relief: the light in seven tones with a drawn border, the grain along the thread, the outline only where it is dark"""
++        r, n, (x0, y0, a) = p['relief'], p.get('name', ''), m
++        h, w = a.shape
++        X, Y = np.meshgrid((np.arange(w) + x0 + .5) / s.px, (np.arange(h) + y0 + .5) / s.px)
++        T, c, way = r.at(p['outline'], X, Y, p['colour'])
++        g = s.grain(m, way, .7, 5, None) * (.05 if n in FLESH else .11)
++        size = float(np.linalg.norm(np.ptp(o, 0)))
++        k = np.interp(T + g * min(1, size / 30), *TREADS)
++        s.area(o, tones(c, k), along=way, mark=.6 if n == 'hair' else .7, length=9 if n == 'hair' else 6, rough=rough * (.55 if n in FLESH else 1.25))
++        q = min(1.0, .25 + size / 90)
++        if edge and size > 6:
++            e = spaced(np.concatenate([o, o[:1]]), 2.)
++            i = lambda z, v: z[np.clip((v[:, 1] * s.px - y0).astype(int), 0, h - 1), np.clip((v[:, 0] * s.px - x0).astype(int), 0, w - 1)]
++            d = np.gradient(e, axis=0)
++            d = np.stack([-d[:, 1], d[:, 0]], 1) / np.maximum(1e-4, np.linalg.norm(d, axis=1))[:, None] * 1.6
++            d *= 1 if np.sum(e[:-1, 0] * e[1:, 1] - e[1:, 0] * e[:-1, 1]) > 0 else -1
++            t = i(T, e + d)
++            L = []
++            for j in range(0, len(e) - 1, 4):                       # lost on the side of the light, firm in the shade
++                v = float(t[j:j + 5].mean())
++                if v < .06:
++                    wd = edge * q * (.45 + .75 * min(1, -v + .1))
++                    L.append((e[j:j + 5], wd, tone(p['colour'], -.92 if v < -.3 else -.7), wd * .8, wd))
++            s.strokes(L, over=True)
++        L = []
++        for l, t, wd, col in r.seams(p['outline']):
++            wd = max(.3, wd)
++            L.append((l, wd * .8, tone(p['colour'] if col is None else col, t), wd * .5, wd))
++        s.strokes(L)
++        for x, y, z, col in r.dots(p['outline']):
++            s.area(oval(x, y, max(.6, z)), col, rough=0)
++
+     def person(s, parts, rough=.12, edge=.55):
+         """the parts of people.py, from back to front: each in its colour, its shade as a second tone, its lines with the point"""
++        for p in parts:                                             # the dark place under what touches the ground
++            t = p['relief'].touch(p['outline']) if p.get('relief') is not None and p['relief'].fits(p['outline']) else None
++            if t is not None:
++                s.shadow(t, 2.2, .62, toward=(0, 0))
+         for p in parts:
+             o, c = _f(p['outline']), p['colour']
+             m = s.mask(o)
+             if m is None:
+                 continue
++            if p.get('relief') is not None:
++                if p['relief'].fits(p['outline']):
++                    s._figure(p, o, m, rough, edge)
++                if p['relief'].fits(p['outline']) or p['relief'].skip:
++                    continue
+             al = 80 if p.get('along') is None else p['along']
+             skin = any(k in p.get('name', '') for k in ('face', 'hand', 'skin', 'neck', 'ear', 'head'))
+             s.area(o, c, along=al, mark=.7, length=8, rough=rough * (.6 if skin else 1))
+diff --git a/kits/look/hands/lino.py b/kits/look/hands/lino.py
+index 9c3692c..a9b186b 100644
+--- a/kits/look/hands/lino.py
++++ b/kits/look/hands/lino.py
+@@ -580,15 +580,45 @@ class Sheet:
+             s._put({s.ink(colour, lit): m}, m, x0, y0)
+         return W
+ 
++    def _figure(s, p, r, col, flesh, lit, cuts):
++        """One part with its relief: the inks from deepest shade to light, between them cuts that go round the form; hair is cut along its strands."""
++        o = np.asarray(p['outline'], F); size = float(np.sqrt(max(1, cv2.contourArea(o)))); n = p['name']; m, x0, y0 = s._shape(o); h, w = m.shape
++        X, Y = np.meshgrid((np.arange(w) + x0 + .5) / s.px, (np.arange(h) + y0 + .5) / s.px); T, C, way = r.at(p['outline'], X, Y, p['colour'])
++        base = s.ink(col, lit); d1 = s.darker(col, 1, lit); d2 = s.darker(col, 2, lit); up = s.lighter(base, lit); hair = n in ('hair', 'beard')
++        ramp = [d1, base] if flesh else [d2, d1, base]; ramp = [a for i, a in enumerate(ramp) if a not in ramp[i + 1:]]
++        T = cv2.GaussianBlur(T, (0, 0), max(.5, .3 * s.px)); a = np.radians(way + (0 if hair else 90)); v = (np.cos(a).astype(F), np.sin(a).astype(F))
++        lev = np.interp(T, [-1, -.78, -.46, -.12] if flesh else [-1, -.62, -.30, .05], [-.1, .45, .75, 1.3]) if len(ramp) == 2 else np.interp(T, [-1, -.80, -.62, -.38, -.14, .05], [-.1, .4, .9, 1.35, 1.8, 2.4]) if len(ramp) == 3 else np.zeros((h, w))
++        if up != base and not flesh: ramp = ramp + [up]; lev = lev + np.interp(T, [.42, .66, .95], [0, .45, 1.1]) * (lev >= len(ramp) - 2)
++        gap = min(s.gap * .55, max(1.5, size * .07)); length = max(5, size * .22); put = lambda e, R_, l: s._put(s._lay(e, x0, y0, R_, l.astype(F), v, gap, length, cuts if size > 14 else .02, .8 * s.px ** 2), e, x0, y0)
++        if len(ramp) > 1: put(m, ramp, lev)
++        else: s._put({base: m}, m, x0, y0)
++        far = np.zeros((1, 1), bool) if r.plain or flesh else np.abs(C - rgb(p['colour'])).sum(2) > .36      # a second colour: stripes, stars, a turned-up hem
++        if far.any() and not flesh:
++            c2 = s.ink(np.median(C[far & (m > .5)], 0) if (far & (m > .5)).any() else col, lit); e = np.minimum(m, cv2.GaussianBlur(far.astype(F), (0, 0), .5))
++            if c2 != base: d = s.darker(c2, 1, lit); l2 = np.interp(T, [-1, -.5, -.2], [-.1, .4, 1.2]); (put(e, [d, c2], l2) if d != c2 else s._put({c2: e}, e, x0, y0))
++        mark = s.darker(col, 1 if flesh else 2, lit)
++        for l, t, wd, c in r.seams(p['outline']):
++            k = mark if t < 0 else up
++            if k != base: s.line(l, max(.5, min(1.4, wd * 1.1)), k, smooth=len(l) < 12, lit=lit)
++        for x, y, d, c in r.dots(p['outline']): s.area([(x + max(.8, d) * math.cos(z), y + max(.8, d) * math.sin(z)) for z in np.linspace(0, 6.28, 13)[:-1]], c, lit=lit)
++
+     def person(s, parts, rim=.5, lit=False, cuts=.5):
+         """Parts from people.py, back to front."""
+         if rim:
+             for p in parts:
+                 m, x0, y0 = s._shape(p['outline']); s._rim(m, x0, y0, rim)
++        for p in parts:                         # the dark place under what touches the ground
++            r = p.get('relief'); t = r.touch(p['outline']) if r is not None and r.fits(p['outline']) else None
++            if t is not None:
++                s.shadow(t, 0, 0)
+         skin = {'face', 'hand', 'neck', 'ear', 'head', 'leg', 'arm'}; tone = next((p['colour'] for p in parts if p['name'] == 'face'), None)
+         for p in parts:
+             if p['name'] == 'cheek' and tone is not None:
+                 continue
++            r = p.get('relief')
++            if r is not None and r.fits(p['outline']) and p['name'] not in ('eye', 'brow'):
++                s._figure(p, r, tone if tone is not None and p['name'] in skin else p['colour'], p['name'] in skin, lit, cuts)
++                continue
+             o = np.asarray(p['outline'], F); size = float(np.sqrt(max(1, cv2.contourArea(o))))
+             col = tone if tone is not None and p['name'] in skin else p['colour']; base = s.ink(col, lit); dark = s.darker(col, 1, lit)
+             m, x0, y0 = s._shape(o)
+diff --git a/kits/look/hands/paint.py b/kits/look/hands/paint.py
+index 46e4a96..e878eef 100644
+--- a/kits/look/hands/paint.py
++++ b/kits/look/hands/paint.py
+@@ -174,6 +174,10 @@ def _many(C, A, H, G, M, V, th, X, Y, hw, L, cols, seeds, bend, wj, dry, streak,
+ 
+ 
+ # ------------------------------------------------------------------ colour and form
++FLESH = {'face', 'hand', 'neck', 'ear', 'arm', 'finger', 'thumb', 'leg'}
++TREAD = [-.88, -.64, -.42, -.18, .16, .42, .74]; LEVEL = np.array([-1.1, -.80, -.56, -.30, 0, .24, .52, .85], np.float32)      # the light on a body in eight mixtures
++
++
+ def tone(c, k):
+     """The same colour in the light (k > 0, warmer) or in the shade (k < 0, cooler and fuller): what a painter mixes, not grey. k about -1..1"""
+     q = to_lab(rgb(c)); k = np.asarray(k, F); q = np.array(np.broadcast_to(q, np.broadcast_shapes(q.shape[:-1], k.shape) + (3,)))
+@@ -468,12 +472,28 @@ class Sheet:
+             s.T[y0:y0 + m.shape[0], x0:x0 + m.shape[1]] *= 1 - .8 * m; bx = [min(bx[0], X), min(bx[1], Y - size), max(bx[2], X + tw), max(bx[3], Y + size * .25)]
+         return bx[0], bx[1], bx[2] - bx[0], bx[3] - bx[1]
+ 
++    def _figure(s, p, r, m, x0, y0, lit):
++        """One part with its relief: a coat in seven mixed tones, then strokes round the form that keep to their tone, hair along its strands."""
++        n = p.get('name', ''); flesh = n in FLESH; hair = n in ('hair', 'beard'); h, w = m.shape; k = s.px; X, Y = np.meshgrid((np.arange(w) + x0 + .5) / k - s.E, (np.arange(h) + y0 + .5) / k - s.E); T, C, way = r.at(p['outline'], X, Y, p['colour'])
++        th = 2 * cv2.distanceTransform((np.pad(m, 1) > .5).astype(np.uint8), cv2.DIST_L2, 3).max() / k; T = cv2.GaussianBlur(T, (0, 0), max(.5, min(.6, th * .02) * k)) + .03 * noise(h, w, max(2., 3 * k), int(s.rng.integers(1 << 20)))
++        V = np.digitize(T, TREAD).astype(F); K = LEVEL[V.astype(int)] * (.8 if flesh else 1.); q = tone(C, K); a = np.radians(way) + (0 if hair or flesh or n in ('hat', 'beanie') else math.pi / 2)
++        S_ = (slice(y0, y0 + h), slice(x0, x0 + w)); z = s.col(q.reshape(-1, 3), lit, X.ravel(), Y.ravel()).reshape(h, w, 3) if s.night and s.lamps and not lit else s.col(q, lit); o = s.A[S_]; u = o + m - o * m; s.C[S_] += (z - s.C[S_]) * (m / np.maximum(u, 1e-4))[..., None]; s.A[S_] = u
++        pick = lambda xi, yi: q[yi, xi]; sz = float(np.clip(th * (.16 if flesh else .13), .75, 4.2)); kw = dict(V=V, lit=lit, hue=.003 if flesh else .008)
++        if th > 2: s._paint(m, x0, y0, pick, a.astype(F), sz if not hair else min(sz, 1.3), 4 if not hair else 8, .30, dry=.3, jit=.012 if flesh else .03, bend=.08, **kw)
++        for l, t, wd, col in r.seams(p['outline']): c = p['colour'] if col is None else col; s.line(l, max(.42, wd * .8), tone(c, t * (1.15 if t < 0 else .9)), end=max(.3, wd * .5), mid=max(.45, wd), dry=.12, lit=lit, smooth=len(l) < 12)
++        for x, y, d, col in r.dots(p['outline']): s.area(oval(x, y, max(.7, d), max(.7, d)), col, under=True, edge=0, gaps=.02, lit=lit)
++
+     def person(s, parts, lit=False):
+-        """A figure from people.py: flat cloth in one or two tones, a warm edge on the side of the light, few folds."""
++        """A figure from people.py: cloth and hair in seven tones, painted round the form; small ones flat, with a warm edge on the side of the light."""
+         if not parts: return s
+         a = np.concatenate([np.asarray(p['outline'], F) for p in parts]); big = float(np.ptp(a[:, 1]))
++        for p in parts:                                # the dark place under what touches the ground
++            r = p.get('relief'); t = r.touch(p['outline']) if r is not None and r.fits(p['outline']) else None
++            if t is not None: s.shadow(t, 0, 0, op=.55)
+         for p in parts:
+-            o = np.asarray(p['outline'], F); c = rgb(p['colour']); m, x0, y0 = s._shape(o)
++            o = np.asarray(p['outline'], F); c = rgb(p['colour']); m, x0, y0 = s._shape(o); r = p.get('relief')
++            if r is not None and r.skip: continue
++            if r is not None and r.fits(p['outline']) and (m > .5).sum() > 12: s._figure(p, r, m, x0, y0, lit); continue
+             if (m > .5).sum() < 2: s.area(o, c, edge=0, lit=lit); continue
+             th = 2 * cv2.distanceTransform((np.pad(m, 1) > .5).astype(np.uint8), cv2.DIST_L2, 3).max() / s.px; skin = p.get('name', '') in ('face', 'hand', 'head', 'neck', 'ear', 'foot', 'arm', 'leg', 'skin', 'eye', 'mouth', 'nose', 'brow'); al = p.get('along'); al = al if al is not None else math.degrees(_axis(m))
+             sz = float(np.clip(th * (.42 if not skin else .34), .7, 9)); e = 0. if th < 5 else .12
+diff --git a/kits/look/hands/people.py b/kits/look/hands/people.py
+index a456a50..2537430 100644
+--- a/kits/look/hands/people.py
++++ b/kits/look/hands/people.py
+@@ -9,14 +9,18 @@ x, y: the ground under the hips, y down. h: how high the person would stand upri
+ 
+ POSES  stand, walk (bag in hand), walk_away, throw (skimming a stone), thrown (the moment after), reach (shelf), water (can), kneel (something small in the hand), sit_table (cup), sit_wall (phone), lean_table (papers), photograph, cycle, cook, carry (box), stroll, lead (hand held out to a child), rail, sit_look (on a step, from behind), hand_up (a child's).
+ HAND  hand('phone', x, y, h, clothes={'jumper': '#4f7a74'}) or 'card', 'stone', 'cup': a hand holding it towards the viewer; x, y: the middle of the cut sleeve, y at or under the picture's edge; h: from there to the top of the phone.
+-HOW LARGE  Looked at up to 430 points of height (330 in thread), the hand up to 800. Larger people are drawn after a photograph: here faces and folds grow empty.
++HOW LARGE  Looked at up to 430 points of height (330 in thread), the hand up to 800. Larger people are drawn after a photograph: here faces grow empty.
+ TWO  arm_in_arm, by_the_hand. a and b take what figure() takes; b may have size (a child of six is .64 of h).
+ things=False leaves cup, table, bicycle and so on away. Their parts carry thing=True.
+ 
++LIGHT  From 90 points of height every part has its light in seven tones from `light`, its folds, seams, buttons, strands; nothing to ask for. light=(-1, -.2) low from the side: half the figure lies in shade. Smaller ones stay flat and calm.
++PATTERNS  clothes={'jumper': ('#c9572f', 'fair isle')} or 'striped', 'checked', 'dotted', 'cord', 'quilted', 'plain'; a third entry is the second colour. A jacket is quilted unless 'plain'; a beanie with a pattern has a bobble.
++SHADOW  o = shadow(parts, light=(-1, -.5), length=1.2) over the ground from the feet, or shadow(parts, wall=30) upright on a wall 30 points behind: an outline, drawn before the person. crayon: s.shadow(o, 2, .6, toward=(0, 0)); thread: s.shadow(o, 0, 1.5); lino: s.shadow(o, 0, 0, ink); paint: s.area(o, darker ground, along=0, size=3, gaps=.02); card: s.area(o, darker ground, up=0). The dark place under a foot that touches comes with the person.
++
+ CLOTHES  a dict, piece -> colour, no new pose needed. Above: coat, jacket, cardigan, jumper, waistcoat, shirt, blouse, tshirt, dress (the outermost is drawn, a second one shows at the collar). Below: trousers, jeans, leggings, shorts, skirt; tights. Feet: boots, shoes, trainers. With them: apron, scarf, hat, cap, beanie, glasses, beard (colour or True), bag, rucksack. sleeves='short', 'long' or None; length= how far a coat or skirt reaches down the leg (0 to 1; the knee is .5); tucked=True. Things take colours too: cup, can, box, book, frame, phone, card, stone.
+ hair: short, crop, bob, long, bun, ponytail, braid, curly, bald; hair_colour, skin. age: under 13 a child with a larger head, from 68 bent and grey. build: 'man', 'woman', 'slim', 'broad', 'heavy' or ('woman', 8) with 8 units more. nod: head lower, in degrees. light: where the light comes from. reach={'near': (x, y)}: another place for a wrist, in units; four numbers: wrist and elbow.
+ 
+-A PART  name, outline, colour (0..1), along (degrees), shade (outline or None), lines; besides middle (the middle line of a limb or body), limb, thing, far. Under 60 points of height draw outline and colour, leave out lines and most shade; eyes stay.
++A PART  name, outline, colour (0..1), along (degrees), shade (outline or None), lines; besides middle (the middle line of a limb or body), limb, thing, far, and from 90 points relief: relief.at(outline, x, y) gives tone (-1..1), colour and direction at any place, seams() and dots() what is drawn on top; who draws parts without it uses shade and lines. Under 60 points of height draw outline and colour, leave out lines and most shade; eyes stay.
+ 
+ A NEW POSE IN TEN MINUTES  Look at three photographs of the act. Units: a grown person is 750 high, a head 100, ground at 0, y upwards. Write one pose(...) line: turn (60 three quarters, 90 side, 135 three quarters from behind, 180 behind); hip; spine (loins, ribs, shoulders in degrees, forward positive); neck and nod; for each arm A(x, y of the wrist, elbow side, hand, turn of the hand, thumb, how much of its length one sees) or j=(x, y) for the elbow itself; for each leg G(x, y of the ankle, foot, knee side). Elbow and knee find their own place. Ankle on the ground is 35. Hands: relaxed, grip, hold, pinch, flat, point. Arms are 245 long, legs 354.
+ 
+@@ -33,6 +37,12 @@ def _c(c):
+     if isinstance(c, str):
+         c = c.lstrip('#'); return tuple(int(c[i:i+2], 16) / 255 for i in (0, 2, 4))
+     return tuple(float(v) for v in c)
++def _worn(clothes):
++    """('#c9572f', 'striped', '#fff') -> the colours by themselves and the patterns asked for"""
++    cl, pat = dict(clothes or {}), {}
++    for k, v in cl.items():
++        if isinstance(v, (tuple, list)) and len(v) > 1 and isinstance(v[1], str): cl[k] = v[0]; pat[k] = (v[1], _c(v[2]) if len(v) > 2 else None)
++    return cl, pat
+ def _dim(c, k): return tuple(max(0., min(1., v * k)) for v in _c(c))
+ def _mix(a, b, t): return tuple(p * (1 - t) + q * t for p, q in zip(_c(a), _c(b)))
+ def _dir(deg): a = math.radians(deg); return np.array([math.sin(a), math.cos(a)])      # 0 = up, 90 = forward
+@@ -44,11 +54,11 @@ def curve(p, n=24):
+     p = np.asarray(p, float)
+     if len(p) < 3: return np.array([p[0] + (p[-1] - p[0]) * t for t in np.linspace(0, 1, 6)])
+     P = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]]); k = max(2, n // (len(p) - 1)); t = np.linspace(0, 1, k + 1)[:-1, None]
+-    return np.vstack([_spline(*P[i-1:i+3], t) for i in range(1, len(P) - 2)] + [p[-1:]])
++    return np.vstack([_spline(P[:-3, None], P[1:-2, None], P[2:-1, None], P[3:, None], t[None]).reshape(-1, 2), p[-1:]])
+ def closed(p, k=6):
+     """Smooth closed outline through points."""
+     p = np.asarray(p, float); n = len(p); t = np.linspace(0, 1, k + 1)[:-1, None]
+-    return np.vstack([_spline(p[i-1], p[i], p[(i+1) % n], p[(i+2) % n], t) for i in range(n)])
++    i = np.arange(n); return _spline(p[i-1, None], p[i, None], p[(i+1) % n, None], p[(i+2) % n, None], t[None]).reshape(-1, 2)
+ def _mask(polys, pad=30):
+     A = np.vstack(polys); o = np.floor(A.min(0) - pad); s = ((A.max(0) + pad - o) * R).astype(int) + 1
+     m = np.zeros((s[1], s[0]), np.uint8)
+@@ -121,7 +131,7 @@ def _limb(a, j, b, table, ease, to=1., hem=None):
+     if g > .3 and to > .6 and ease > 2.5:                    # creases run out of the inner bend
+         inn = A if turn > 0 else B; i = int(np.argmin(abs(s - .5))); c = inn[i]
+         for z, ln in ((i - 3, .33), (i + 2, .22))[:1 + (g > .75)]: L.append(curve([c * .9 + q[i] * .1, c * .45 + q[z] * .55, q[z] + (q[z] - inn[z]) * ln], 8))
+-    return dict(pcs=pcs, mid=q, s=s, A=A, B=B, lines=L)
++    return dict(pcs=pcs, mid=q, s=s, A=A, B=B, lines=L, shoulder=(f[0], k[0]))
+ 
+ # ------------------------------------------------------------------ hands: wrist at 0,0, fingers to the right, thumb up
+ HANDS = {
+@@ -219,16 +229,19 @@ pose('rail', turn=140, hip=(-22, 378), spine=(10, 18, 18), neck=8, nod=0, near=A
+ pose('hand_up', turn=104, hip=(0, 380), spine=(2, 2, 0), neck=6, nod=-8, near=A(-20, 700, -1, 'grip'), far=A(60, 380), nleg=G(-70, 58, -30), fleg=G(70, 38, 12))
+ 
+ # ------------------------------------------------------------------ the figure
+-def _shade(o, L, d):
++def _shade(o, L, d, quick=False):
+     """The side away from the light: the outline less itself moved towards the light."""
+     m, z = _mask([o]); v = np.asarray(L, float); v = v / (np.hypot(*v) + 1e-9) * d * R
+     s = cv2.subtract(m, cv2.warpAffine(m, np.float32([[1, 0, v[0]], [0, 1, v[1]]]), m.shape[::-1]))
+-    r = max(3, int(d * .42 * R)) | 1; return _outline(cv2.morphologyEx(s, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r))), z, 2.2, 60)
++    r = max(3, int(d * .42 * R)) | 1
++    if r < 11 or not quick: s = cv2.morphologyEx(s, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r)))
++    else: g = r // 5; e = (r // g) | 1; s = cv2.resize(cv2.morphologyEx(cv2.resize(s, None, fx=1 / g, fy=1 / g, interpolation=cv2.INTER_AREA), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (e, e))), s.shape[::-1], interpolation=cv2.INTER_LINEAR); s = (s > 127).astype(np.uint8) * 255      # the same, quicker
++    return _outline(s, z, 2.2, 60)
+ 
+ def figure(pose='stand', x=0, y=0, h=200, flip=False, clothes=None, hair='short', skin=SKIN, age=35, build='man', light=(-1, -1), hair_colour=None, things=True, nod=0, reach=None):
+     """The parts of one person, back to front. See the manual above."""
+     if pose == 'hand_hold': return hand(next((t for t in ('phone', 'card', 'stone', 'cup') if t in (clothes or {})), 'phone'), x, y, h, flip, clothes, skin, light)
+-    Q = P[pose]; cl = dict(clothes or {}); Q = dict(Q, near=Q['free']) if 'free' in Q and 'rucksack' not in cl else Q; T = []; turn = Q['turn']; v = 'q' if turn < 78 else 'side' if turn < 106 else 'qb' if turn < 155 else 'back'
++    Q = P[pose]; cl, pat = _worn(clothes); cl.update({'bobble': pat['beanie'][1] or cl['beanie']} if 'beanie' in pat and pat['beanie'][0] != 'plain' else {}); Q = dict(Q, near=Q['free']) if 'free' in Q and 'rucksack' not in cl else Q; T = []; turn = Q['turn']; v = 'q' if turn < 78 else 'side' if turn < 106 else 'qb' if turn < 155 else 'back'
+     si, co = math.sin(math.radians(turn)), math.cos(math.radians(turn)); Li = (-light[0] if flip else light[0], -light[1])
+     old = age >= 68; child = age < 13; behind = turn > 118
+     if hair_colour is None: hair_colour = '#cfcac2' if old else HAIRC
+@@ -255,9 +268,9 @@ def figure(pose='stand', x=0, y=0, h=200, flip=False, clothes=None, hair='short'
+     def body(y0, y1, e): z = np.linspace(y0, y1, 16); return np.vstack([[side(q, 1, e) for q in z], [side(q, -1, e) for q in z[::-1]]])
+     sw, hw = (50, 34) if child else (52, 40) if woman else (60, 38); u = _dir(tilt(604) + 90)
+     Sn = at(604) - u * (co * sw + 3 * si) + np.array(Q.get('rise', (0, 0))); Sf = at(604) + u * (co * sw + 2 * si); Hn = H + (-co * hw - 6 * si, 0); Hf = H + (co * hw - 4 * si, 0)
+-    def put(name, o, colour, along=0., mid=None, lines=(), soft=2.5, far=False, raw=False, limb=None, thing=False):
++    def put(name, o, colour, along=0., mid=None, lines=(), soft=2.5, far=False, raw=False, limb=None, thing=False, kind=None):
+         o = np.asarray(o, float) if raw else join(o if isinstance(o, list) else [o], soft)
+-        if o is not None: T.append(dict(name=name, outline=o, colour=_dim(colour, .84 if far else 1), along=along, lines=[np.asarray(l, float) for l in lines], mid=mid, far=far, limb=limb, thing=thing))
++        if o is not None: T.append(dict(name=name, outline=o, colour=_dim(colour, .84 if far else 1), along=along, lines=[np.asarray(l, float) for l in lines], mid=mid, far=far, limb=limb, thing=thing, kind=kind))
+     deg = lambda d: math.degrees(math.atan2(d[1], d[0]))
+     prop = _Things(put, cl, Q.get('thing') if things else None, H)
+ 
+@@ -270,7 +283,7 @@ def figure(pose='stand', x=0, y=0, h=200, flip=False, clothes=None, hair='short'
+         if sleeve:
+             a = _limb(S, E, W, bare, ease * (1.05 if sleeve == 'long' else 1.5), .985 if sleeve == 'long' else .34); L = a['lines']; m = a['mid']
+             if sleeve == 'long': L = L + [np.array([a['A'][-2], m[-2] + (m[-2] - m[-3]) * .15, a['B'][-2]])]
+-            put('sleeve', a['pcs'], tc, deg(W - S), m, L, far=far, limb=which)
++            put('sleeve', a['pcs'] + ([_oval(*(S + (W - S) * .012), *[min(a['shoulder']) * .84] * 2)] if h >= SMALL else []), tc, deg(W - S), m, L, far=far, limb=which)
+         return dict(hand=lambda: put('hand', closed(pl(K['o']), 4), sk, ha, None, [curve(pl(l), 6) for l in K['l']], raw=True, far=far, limb=which),
+                     thumb=lambda: put('hand', closed(pl(K['t']), 4), _dim(sk, 1.04), ha, raw=True, far=far, limb=which), at=pl(K['at']), ha=ha, wrist=W)
+ 
+@@ -326,6 +339,7 @@ def figure(pose='stand', x=0, y=0, h=200, flip=False, clothes=None, hair='short'
+     if 'apron' in cl and not behind: _apron(put, cl, side, at, lf, ln_, ease, si)
+     if 'rucksack' in cl: _rucksack(put, cl, at, side, tilt, co, si, ease, True)
+     if 'bag' in cl: _shoulderbag(put, cl, at, side, Sf, ease)
++    meta = dict(view=v, over=over, low=low, shoe=shoe, hair=hair, pat=pat, stoop=sp[2] - sp[0], behind=behind, turn=turn, old=old, body=lambda yy, s: side(yy, s, ease), hs=hs, near=Sn, bare=h < SMALL)
+     def head():
+         if 'scarf' in cl and behind: _scarf(put, cl, N0, hd, nw, behind)
+         off = np.array([0 if v == 'back' else -6, 24.]); pl = lambda pp: _rot((np.asarray(pp, float) - off) * hs, -nd, HP)
+@@ -334,11 +348,11 @@ def figure(pose='stand', x=0, y=0, h=200, flip=False, clothes=None, hair='short'
+         if child and v == 'side': fo[:, 0] = np.where((fo[:, 1] < 50) & (fo[:, 0] > 30), 30 + (fo[:, 0] - 30) * .72, fo[:, 0])
+         def lay(over_):
+             for n, o, l, z in hp:
+-                if z == over_: put('hair', closed(fall(o), 4), hc, 60 if n == 'hair' and v != 'back' else 90, None, [curve(fall(i), 8) for i in l], soft=1.4)
++                if z == over_: put('hair', closed(fall(o), 4), hc, 60 if n == 'hair' and v != 'back' else 90, fall((o[:len(o) // 2] + o[:len(o) // 2 - 1:-1]) / 2) if n == 'tail' else None, [curve(fall(i), 8) for i in l], soft=1.4, kind=n)
+         def ears():
+             for ex, ey, s in F['ear']: put('ear', closed(pl([(ex + s * a_, ey + b_) for a_, b_ in ((6,-9),(1,-12),(-5,-4),(-8,6),(-5,13),(2,14),(7,8),(6,0))]), 4), _dim(sk, .95), 90, None, [curve(pl([(ex + s * 4, ey + 9), (ex - s * 3, ey + 8), (ex - s, ey - 3)]), 5)], raw=True)
+-        lay(0); put('face', closed(pl(fo), 5), sk, 90 - nd, None, [curve(pl(l), 6) for l in F['line'] + ([F['old']] if old and 'old' in F else [])], soft=1.)
+-        for e in F['eye']: put('eye', pl(_oval(*e)), '#2a1d1a', raw=True)
++        meta['head'] = (pl, fall); lay(0); put('face', closed(pl(fo), 5), sk, 90 - nd, None, [curve(pl(l), 6) for l in F['line'] + ([F['old']] if old and 'old' in F else [])], soft=1.)
++        for i, e in enumerate(F['eye']): put('eye', pl(_oval(*e)) if h < SMALL else closed(pl(LID[v][i]), 3), '#2a1d1a', raw=True)
+         for br in F['brow']: put('brow', band(curve(pl(br), 8), np.linspace(2.2, 1.2, 9)), _dim(hc, .8), raw=True)
+         if 'cheek' in F: put('cheek', pl(_oval(*F['cheek'], 8, 6)), _mix(sk, '#d8604a', .22), raw=True)
+         if 'beard' in cl and v != 'back':
+@@ -353,23 +367,24 @@ def figure(pose='stand', x=0, y=0, h=200, flip=False, clothes=None, hair='short'
+     if Q.get('arms') == 'under': keep = T[ib:]; del T[ib:]; near(); T += keep; head()
+     elif behind or hair in ('long', 'braid') and pose != 'photograph': near(); head()
+     else: head(); near()
+-    return _screen(T, x, y, h, flip, Li)
++    return _screen(T, x, y, h, flip, Li, meta=meta)
+ 
+-def _screen(T, x, y, h, flip, Li, deep=.62):
++def _screen(T, x, y, h, flip, Li, deep=.62, meta=None):
+     k = h / 750.; f = lambda p: None if p is None else np.stack([x + np.asarray(p)[:, 0] * k * (-1 if flip else 1), y - np.asarray(p)[:, 1] * k], 1); out = []
+     for t in T:
+         s = None
+         if t['name'] not in ('eye', 'brow', 'cheek', 'sole', 'line', 'water', 'spoke', 'nail', 'screen', 'drink', 'card'):
+             m, _ = _mask([t['outline']], 4); d = cv2.distanceTransform(m, cv2.DIST_L2, 3).max() / R
+-            if d > 4: s = _shade(t['outline'], (Li[0], 0) if deep < .5 and t['name'] == 'sleeve' else Li, max(2.6, d * (.36 if t['name'] == 'face' else deep)))
++            if d > 4: s = _shade(t['outline'], (Li[0], 0) if deep < .5 and t['name'] == 'sleeve' else Li, max(2.6, d * (.36 if t['name'] == 'face' else deep)), h >= SMALL)
+         al = t['along'] if flip else -t['along']
+         out.append(dict(name=t['name'], outline=f(t['outline']), colour=t['colour'], along=(al + 90) % 180 - 90, shade=f(s), lines=[f(l) for l in t['lines']], middle=f(t['mid']), limb=t['limb'], thing=t['thing'], far=t['far']))
++    if h >= SMALL or meta and meta['pat'] and h >= 60: _model(T, out, f, k, flip, (-Li[0] if flip else Li[0], -Li[1]), meta or dict(over='jumper', pat={}, view=None))
+     return out
+ 
+ def hand(thing='phone', x=0, y=0, h=300, flip=False, clothes=None, skin=SKIN, light=(-1, -1)):
+     """A hand that holds a phone, card, stone or cup towards us, the arm coming in from below; x, y: the middle of the cut sleeve, h: from there to the top of the phone. thing=None: the empty hand, closed round nothing."""
+-    cl = dict(clothes or {}); T = []; sk = _c(skin); tc = _c(next((cl[k] for k in TOPS if k in cl), '#8fa3ad')); Li = (-light[0] if flip else light[0], -light[1]); c0 = np.array([0., 420.])
+-    def put(name, o, c, al=90, li=(), th=False, mid=None): T.append(dict(name=name, outline=np.asarray(o, float), colour=_c(c), along=al, lines=[np.asarray(l, float) for l in li], mid=mid, far=False, limb=None, thing=th))
++    cl, pat = _worn(clothes); T = []; sk = _c(skin); tc = _c(next((cl[k] for k in TOPS if k in cl), '#8fa3ad')); Li = (-light[0] if flip else light[0], -light[1]); c0 = np.array([0., 420.])
++    def put(name, o, c, al=90, li=(), th=False, mid=None): T.append(dict(name=name, outline=np.asarray(o, float), colour=_c(c), along=al, lines=[np.asarray(l, float) for l in li], mid=mid, far=False, limb=None, thing=th, kind=None))
+     tilt = lambda p, a=9: _rot(np.asarray(p, float) - c0, a, c0); rr = lambda cx, cy, w, hh, q: np.vstack([(cx + sx * (w - q), cy + sy * (hh - q)) + q * np.stack([np.cos(t), np.sin(t)], 1) for sx, sy, a in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)) for t in [np.radians(np.linspace(a, a + 90, 7))]])
+     fy = dict(card=(486, 432, 380, 332)).get(thing, (508, 452, 396, 344)); ex = {'cup': (104, 98, 92, 84), 'stone': (104, 112, 104, 78)}.get(thing, (104, 104, 104, 100))
+     for n in (3, 2, 1, 0):
+@@ -391,7 +406,7 @@ def hand(thing='phone', x=0, y=0, h=300, flip=False, clothes=None, skin=SKIN, li
+     else:
+         th = [(-69,212),(-92,258),(-119,304),(-133,352),(-129,398),(-112,440),(-90,476),(-62,512),(-34,534),(-8,532),(2,512),(-8,486),(-32,456),(-50,424),(-58,392),(-52,350),(-46,296),(-60,238)]
+         put('thumb', closed(th, 4), _dim(sk, 1.05), 58, [curve([(-96,456),(-80,446),(-68,430)], 6), curve([(-90,462),(-76,453),(-62,440)], 6)]); put('nail', closed([(-46,500),(-38,518),(-20,526),(-8,520),(-8,508),(-22,494),(-36,488)], 4), _mix(_dim(sk, 1.12), '#f3d9cf', .45), 50)
+-    return _screen(T, x, y, h, flip, Li, .42)
++    return _screen(T, x, y, h, flip, Li, .42, dict(over=next((k for k in TOPS if k in cl), 'jumper'), pat=pat, view=None, large=True))
+ 
+ def people(scene='arm_in_arm', x=0, y=0, h=200, flip=False, a=None, b=None, light=(-1, -1)):
+     """Two people who touch, feet of the first at x, y. a and b: what figure() takes (clothes, hair, age ...). scenes: arm_in_arm, by_the_hand."""
+@@ -407,6 +422,359 @@ def people(scene='arm_in_arm', x=0, y=0, h=200, flip=False, a=None, b=None, ligh
+     m = lambda p: None if p is None else np.stack([x + p[:, 0] * (-1 if flip else 1), y + p[:, 1]], 1)
+     return [dict(t, outline=m(t['outline']), shade=m(t['shade']), lines=[m(l) for l in t['lines']], middle=m(t['middle']), along=-t['along'] if flip else t['along']) for t in o]
+ 
++# ------------------------------------------------------------------ light, cloth and hair: every part gets a relief
++SMALL = 90                                                   # figures below this many points stay flat and calm
++LID = {'side': [[(23.5,54),(28,57.6),(33.6,56.6),(35.6,53.4),(33.8,50.4),(31,50.2),(29.6,53),(29.3,55.4),(26,55)]],
++ 'q': [[(-3.5,53.5),(1,57.2),(7,57.2),(11,53),(7.4,55),(7.2,51.5),(5,49.6),(2.6,51),(2,54.6)], [(20.5,53.5),(23.5,57),(28,56.8),(30.6,53),(27.8,54.6),(27.6,51.4),(25.8,49.8),(23.8,51.2),(23.4,54.6)]]}
++class Relief:
++    """What the light does on one part, and what its cloth is made of. at(outline, x, y) -> tone (-1 the deepest dark, -.7 core of the shade, 0 its own colour, .4 lit, 1 the edge that catches the light), own colour (n, 3), direction of thread or hair in degrees. seams(outline): (line, tone, width, colour or None) and dots(outline): (x, y, r, colour). It follows the outline of its part wherever that is moved, turned or scaled."""
++    skip = False; touch_ = None; plain = True
++    def __init__(s, o, x0, y0, q, tone, colour, base, flow, seams=(), dots=(), lost=None): s.o, s.x, s.y, s.q, s.T, s.C, s.base, s.F, s.seams_, s.dots_, s.lost = o, x0, y0, q, tone, colour, np.array(base, float), flow, list(seams), list(dots), lost
++    def _way(s, o):
++        o = np.asarray(o, float)
++        if o.shape != s.o.shape: return None
++        if np.abs(o - s.o).max() < 1e-3: return np.eye(2), np.zeros(2)
++        A = np.linalg.lstsq(np.c_[s.o, np.ones(len(o))], o, rcond=None)[0]; return A[:2].T, A[2]                                 # new = A old + b
++    def fits(s, o): return not s.skip and s._way(o) is not None
++    def at(s, o, x, y, colour=None, way=True):
++        A, b = s._way(o); plain = s.plain; x, y = np.asarray(x, np.float32), np.asarray(y, np.float32); I = np.linalg.inv(A); u, v = x - b[0], y - b[1]
++        px = ((I[0, 0] * u + I[0, 1] * v - s.x) * s.q - .5).astype(np.float32); py = ((I[1, 0] * u + I[1, 1] * v - s.y) * s.q - .5).astype(np.float32); sh = px.shape
++        if px.ndim == 1: px, py = px[None], py[None]
++        def get(a, how=cv2.INTER_LINEAR):
++            if px.shape[1] < 32000: return cv2.remap(a, px, py, how, borderMode=cv2.BORDER_REPLICATE)
++            return np.concatenate([cv2.remap(a, px[:, i:i + 30000], py[:, i:i + 30000], how, borderMode=cv2.BORDER_REPLICATE) for i in range(0, px.shape[1], 30000)], 1)
++        c = np.broadcast_to(np.float32(s.base if colour is None else colour), px.shape + (3,)) if plain else get(s.C)
++        if not plain and colour is not None and np.abs(np.asarray(colour) - s.base).max() > .004: c = np.clip(c * ((np.asarray(colour) + .02) / (s.base + .02)).astype(np.float32), 0, 1)
++        if not way: return get(s.T).reshape(sh), c.reshape(sh + (3,)), None
++        a = get(s.F, cv2.INTER_NEAREST); d = A @ np.stack([np.cos(a), np.sin(a)]).reshape(2, -1)
++        return get(s.T).reshape(sh), c.reshape(sh + (3,)), np.degrees(np.arctan2(d[1], d[0])).reshape(sh).astype(np.float32)
++    def seams(s, o): A, b = s._way(o); k = math.sqrt(abs(np.linalg.det(A))); return [(np.asarray(l) @ A.T + b, t, w * k, c) for l, t, w, c in s.seams_]
++    def dots(s, o): A, b = s._way(o); k = math.sqrt(abs(np.linalg.det(A))); return [(*(A @ [x, y] + b), r * k, c) for x, y, r, c in s.dots_]
++    def touch(s, o): A, b = s._way(o); return None if s.touch_ is None else s.touch_ @ A.T + b
++
++def _haze(h, w, g, r):
++    """Quiet noise, about -1..1, as coarse as g pixels (one number, or down and across)."""
++    a, b = (g, g) if np.isscalar(g) else g; n = r.normal(0, .55, (int(h / a) + 3, int(w / b) + 3)).astype(np.float32); return cv2.resize(n, (int(n.shape[1] * b), int(n.shape[0] * a)), interpolation=cv2.INTER_CUBIC)[:h, :w]
++def _edge01(x, a, b): return np.clip((x - a) / (b - a), 0, 1)
++class _Frame:
++    """The cloth's own coordinates on a limb or a body: u across, -1..1 (+1 the front of a body, the back of a limb), v along its middle line, 0..1."""
++    def __init__(s, shape, m, x0, y0, q, mid, flip):
++        h, w = shape; g = max(1., max(h, w) / 64); H, W = int(math.ceil(h / g)), int(math.ceil(w / g)); X, Y = (np.arange(W) + .5) * g / q + x0, (np.arange(H) + .5) * g / q + y0; X, Y = np.meshgrid(X, Y)
++        M = np.asarray(mid, float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(M, axis=0).T))]; s.L = L = d[-1]; n = 22; t = np.linspace(0, L, n); M = np.stack([np.interp(t, d, M[:, i]) for i in (0, 1)], 1)
++        a, b = M[0] - M[2], M[-1] - M[-3]; a, b = a / np.hypot(*a), b / np.hypot(*b); M = np.vstack([M[0] + a * L * 1.6, M, M[-1] + b * L * .8]); V = np.r_[-1.6, np.linspace(0, 1, n), 1.8]
++        A, B = M[:-1], M[1:]; D = B - A; l = (D ** 2).sum(1); px, py = X[..., None] - A[:, 0], Y[..., None] - A[:, 1]; t = np.clip((px * D[:, 0] + py * D[:, 1]) / l, 0, 1); dx, dy = px - t * D[:, 0], py - t * D[:, 1]; e = dx * dx + dy * dy; i = e.argmin(2)[..., None]
++        pick = lambda z: np.take_along_axis(z, i, 2)[..., 0]; i0 = i[..., 0]; k = -1 if flip else 1; T = np.gradient(M, axis=0); T /= np.hypot(*T.T)[:, None]
++        t = pick(t); tx, ty = (T[i0, j] * (1 - t) + T[i0 + 1, j] * t for j in (0, 1)); ax, ay = -ty * k, tx * k; dist = (X - A[i0, 0] - t * D[i0, 0]) * ax + (Y - A[i0, 1] - t * D[i0, 1]) * ay; dist = np.where(np.abs(dist) > 1e-6, np.sign(dist), 1) * np.sqrt(pick(e)); v = V[i0] * (1 - t) + V[i0 + 1] * t
++        on = cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA) > .4; s.b = np.linspace(-1.6, 1.8, 69); j = np.clip(((v + 1.6) / 3.4 * 68).round().astype(int), 0, 68); hi, lo = np.full(69, np.nan), np.full(69, np.nan)
++        for z in np.unique(j[on]): c = dist[on & (j == z)]; hi[z], lo[z] = max(c.max(), .5), max(-c.min(), .5)
++        ok = ~np.isnan(hi); s.v0, s.v1 = (s.b[ok][0], s.b[ok][-1]) if ok.any() else (0, 1); f = lambda a: np.convolve(np.pad(np.interp(s.b, s.b[ok], a[ok]) if ok.any() else np.ones(69), 2, mode='edge'), [.1, .2, .4, .2, .1], 'valid'); s.hi, s.lo = f(hi), f(lo)
++        u = np.where(dist > 0, dist / np.interp(v, s.b, s.hi), dist / np.interp(v, s.b, s.lo)); up = lambda a: cv2.resize(cv2.GaussianBlur(a.astype(np.float32), (0, 0), .8), (int(round(W * g)), int(round(H * g))), interpolation=cv2.INTER_LINEAR)[:h, :w]
++        fit = lambda a: a if a.shape == (h, w) else cv2.copyMakeBorder(a, 0, h - a.shape[0], 0, w - a.shape[1], cv2.BORDER_REPLICATE); s.u, s.v, s.ax, s.ay = (fit(up(z)) for z in (np.clip(u, -1.2, 1.2), v, ax, ay)); s.M, s.V, s.T, s.k = M, V, T, k
++        s.W = float(np.interp(.5, s.b, (s.hi + s.lo) / 2)); s.c = np.arcsin(np.clip(s.u, -.98, .98)) * s.W                       # c: how far round, in points of cloth
++    def pt(s, u, v):
++        u, v = np.broadcast_arrays(np.asarray(u, float), np.asarray(v, float)); p = np.stack([np.interp(v, s.V, s.M[:, i]) for i in (0, 1)], -1); t = np.stack([np.interp(v, s.V, s.T[:, i]) for i in (0, 1)], -1); t /= np.hypot(t[..., 0], t[..., 1])[..., None]
++        r = np.where(u > 0, u * np.interp(v, s.b, s.hi), u * np.interp(v, s.b, s.lo)); return p + np.stack([-t[..., 1], t[..., 0]], -1) * (s.k * r)[..., None]
++    def bend(s):
++        """How far the limb is bent at its joint, 0..1, and on which side the inner bend lies."""
++        a, b = s.M[9] - s.M[4], s.M[-3] - s.M[14]; z = (a[0] * b[1] - a[1] * b[0]) / (np.hypot(*a) * np.hypot(*b) + 1e-9); f = (a @ b) / (np.hypot(*a) * np.hypot(*b) + 1e-9); return math.atan2(abs(z), f) / math.pi * 1.6, np.sign(z) * s.k
++
++def _ridge(H, x0, y0, q, p, w, d, side=1., ends=(.25, 1.)):
++    """A fold: a crest along p, w points wide, d high, with the hollow beside it; it starts strong and runs out."""
++    p = curve(p, 9) if len(p) < 7 else np.asarray(p, float); a = (p - [x0, y0]) * q; g = w * q * 3; i0, j0 = np.maximum(0, np.floor(a.min(0) - g)).astype(int); i1, j1 = np.minimum(H.shape[::-1], np.ceil(a.max(0) + g).astype(int) + 1)
++    if i1 <= i0 or j1 <= j0: return
++    gr = max(1, int(w * q / 2.4)); W, H_ = -(-(i1 - i0) // gr), -(-(j1 - j0) // gr); X, Y = np.meshgrid(i0 + (np.arange(W) + .5) * gr, j0 + (np.arange(H_) + .5) * gr); A, D = a[:-1], np.diff(a, axis=0); l = (D ** 2).sum(1) + 1e-9; px, py = X[..., None] - A[:, 0], Y[..., None] - A[:, 1]; t = np.clip((px * D[:, 0] + py * D[:, 1]) / l, 0, 1); e = (px - t * D[:, 0]) ** 2 + (py - t * D[:, 1]) ** 2; i = e.argmin(2)
++    pick = lambda z: np.take_along_axis(z, i[..., None], 2)[..., 0]; t = pick(t); z = (i + t) / len(l); r = np.sqrt(pick(e)); cr = D[i, 0] * pick(py) - D[i, 1] * pick(px); n = np.where(cr * side > 0, r, -r) / (w * q); wide = .55 + .75 * z; n = n / wide
++    f = np.sin(np.pi * np.clip(.5 * np.minimum(z / ends[0], 1), 0, 1)) * np.cos(np.pi / 2 * np.clip((z - .3) / (ends[1] - .3 + 1e-6), 0, 1)) ** .8; z = (d * q * f * (np.exp(-n * n) - .48 * np.exp(-((n - 1.45) / .8) ** 2))).astype(np.float32); H[j0:j1, i0:i1] += z if gr == 1 else cv2.resize(z, (W * gr, H_ * gr), interpolation=cv2.INTER_LINEAR)[:j1 - j0, :i1 - i0]
++
++def _pillow(m, R):
++    """A swollen thing: the slope of a cushion whose edge is R pixels round."""
++    d = cv2.distanceTransform((np.pad(m, 1) > .5).astype(np.uint8), cv2.DIST_L2, 5)[1:-1, 1:-1]; R = max(1.5, min(R, float(d.max()))); z = np.sqrt(np.clip(1 - (1 - np.minimum(d / R, 1)) ** 2, 0, 1)) * R; z = cv2.GaussianBlur(z, (0, 0), max(.7, R * .22)); gy, gx = np.gradient(z); return -gx, -gy, np.ones_like(z) * .8
++BUST = {'jacket', 'coat', 'cardigan', 'jumper', 'waistcoat', 'shirt', 'blouse', 'tshirt', 'dress'}
++FLESH = {'face', 'hand', 'neck', 'ear', 'arm', 'finger', 'thumb', 'nail', 'leg'}
++def _light(L):
++    d = np.hypot(*L) + 1e-9; x, y = L[0] / d, L[1] / d; v = np.array([x, y, .34 + .42 * abs(y)]); return v / np.hypot(np.hypot(*v[:2]), v[2])
++
++def _model(T, out, f, k, flip, L, meta):
++    """Light, folds, seams and patterns for all parts of a figure. k: points to a unit; f: units -> points."""
++    q = min(2., 1.5 / k); LL = _light(L); lx, ly = L[0] / np.hypot(*L), L[1] / np.hypot(*L); rng = np.random.default_rng(7); fine = _edge01(k * 750, 90, 200)
++    A = np.vstack([t['outline'] for t in out]); X0, Y0 = np.floor(A.min(0) - 4); W0, H0 = (np.ceil((A.max(0) + 4 - (X0, Y0)) * q)).astype(int); U = np.zeros((H0, W0), np.uint8); shift = 9 * k * q
++    for i in range(len(out) - 1, -1, -1):
++        t, p = T[i], out[i]; n = p['name']; o = np.asarray(p['outline'], float); a = np.floor((o.min(0) - (X0, Y0)) * q).astype(int) - 2; b = np.ceil((o.max(0) - (X0, Y0)) * q).astype(int) + 3; a = np.maximum(a, 0); b = np.minimum(b, (W0, H0)); w, h = b - a
++        m8 = np.zeros((h, w), np.uint8); cv2.fillPoly(m8, [np.round(((o - (X0, Y0)) * q - a - .5) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4); m = m8.astype(np.float32) / 255; x0, y0 = X0 + a[0] / q, Y0 + a[1] / q; own = np.array(p['colour'], np.float32); cut = (slice(a[1], b[1]), slice(a[0], b[0]))
++        flat = Relief(o.copy(), x0, y0, q, np.zeros((h, w), np.float32), np.broadcast_to(own, (h, w, 3)).copy(), p['colour'], np.full((h, w), math.radians(p['along']), np.float32), [(l, -.7, .5, None) for l in p['lines']])
++        p['relief'] = flat
++        if n in ('eye', 'brow', 'line', 'water', 'spoke', 'screen', 'nail'): continue
++        if n == 'cheek': flat.skip = True; continue
++        S = _Skin(flat, m, x0, y0, q, k, flip, t, p, meta, rng, fine, f, LL)
++        bx, by, bz = S.build()
++        gy, gx = np.gradient(S.H); nx, ny = bx - gx, by - gy; r = np.sqrt(nx * nx + ny * ny + bz * bz) + 1e-6; nx, ny, nz = nx / r, ny / r, bz / r; lam = nx * LL[0] + ny * LL[1] + nz * LL[2]
++        flesh = n in FLESH; tone = np.interp(lam, [-.9, -.45, -.12, .06, .30, .58, .84, 1.], [-.46, -.66, -.80, -.56, -.16, .10, .42, .66]).astype(np.float32)
++        tone += (lam < .1) * .20 * np.clip(ny * .8 - nx * lx * .5, 0, 1)                                                          # the ground throws light back into the shade
++        # ---- what lies before it, and what that throws
++        u = U[cut].astype(np.float32) / 255
++        if u.any():
++            g = max(.8, 3.2 * k * q); M = np.float32([[1, 0, -lx * shift], [0, 1, max(.25, -ly) * shift]]); c = cv2.GaussianBlur(cv2.warpAffine(u, M, (w, h)), (0, 0), g); d = cv2.GaussianBlur(u, (0, 0), g * 1.5); ao = np.clip(np.maximum(c * .95, d * 1.05), 0, 1) * (.62 if flesh or n == 'hair' else .80)
++            tone = tone * (1 - ao) - 1.0 * ao
++        if n == 'hand':                                      # the cuff over the wrist
++            for z in out[max(0, i - 3):i]:
++                if z['name'] == 'sleeve' and z['limb'] == p['limb']:
++                    c = np.zeros((h, w), np.uint8); cv2.fillPoly(c, [np.round(((z['outline'] - (X0, Y0)) * q - a - .5) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4); tone -= .55 * cv2.GaussianBlur(c.astype(np.float32) / 255, (0, 0), max(.8, 4 * k * q))
++        if p['far']: tone = tone * .8 - .14
++        # ---- the edge that catches the light, lost here and there
++        e = max(1., min(1.1, 5 * k) * q); sh = cv2.warpAffine(m, np.float32([[1, 0, -lx * e], [0, 1, -ly * e]]), (w, h)); rim = np.clip(m - sh, 0, 1) * _edge01(lam, .25, .7) * (1 - u) * (1 if n != 'sleeve' or S.F is None else _edge01(S.F.v, .02, .16)); rim *= np.clip(.75 + .6 * _haze(h, w, 26 * k * q + 2, rng), 0, 1); tone = np.maximum(tone, rim * (.62 if flesh else .95) - (1 - rim) * 1.2)
++        tone = np.clip(tone + S.D, -1, 1 if n not in ('hair', 'beard') else .46)
++        if flesh: tone = np.where(tone < 0, tone * .72, tone * .8)
++        flat.T = tone.astype(np.float32); flat.C = np.clip(S.C, 0, 1).astype(np.float32); flat.plain = not S.dyed
++        if n in ('sole', 'shoe') and p['outline'][:, 1].max() > f(np.array([[0, 12.]]))[0, 1]:
++            y = o[:, 1].max(); c = o[o[:, 1] > y - 9 * k]; x1, x2 = c[:, 0].min(), c[:, 0].max(); r = max((x2 - x1) / 2, 8 * k); flat.touch_ = _oval((x1 + x2) / 2 - lx * 5 * k, y - 1 * k, r * 1.12 + 3 * k, 6.5 * k, 17) if n == 'sole' else None
++        elif n == 'trousers' and p['outline'][:, 1].max() > f(np.array([[0, 45.]]))[0, 1] and S.F is not None:
++            y = o[:, 1].max(); c = o[o[:, 1] > y - 14 * k]; flat.touch_ = _oval(c[:, 0].mean(), y, np.ptp(c[:, 0]) / 2 + 4 * k, 7 * k, 17) if y > f(np.array([[0, 20.]]))[0, 1] else None
++        s = m8 if n != 'sleeve' or S.F is None else (m8 * (.08 + .92 * _edge01(S.F.v, .10, .36))).astype(np.uint8)
++        U[cut] = np.maximum(U[cut], s)
++
++class _Skin:
++    """One part on its way to its relief: H height of folds in pixels, D what is darker or lighter for other reasons, C its colours, seams and dots."""
++    def __init__(s, rel, m, x0, y0, q, k, flip, t, p, meta, rng, fine, f, LL): s.rel, s.m, s.x0, s.y0, s.q, s.k, s.flip, s.t, s.p, s.meta, s.r, s.fine, s.f, s.LL = rel, m, x0, y0, q, k, flip, t, p, meta, rng, fine, f, LL; s.H = np.zeros_like(m); s.D = np.zeros_like(m); s.C = rel.C; s.F = None; s.dyed = False; s.own = np.array(p['colour'], np.float32)
++    def frame(s, mid): s.F = _Frame(s.m.shape, s.m, s.x0, s.y0, s.q, mid, s.flip); return s.F
++    def fold(s, uv, w, d, side=1., ends=(.25, 1.)):
++        """A fold from places on the cloth; w, d in units."""
++        uv = np.asarray(uv, float); big = max(1., 1.25 / (w * s.k)) ; _ridge(s.H, s.x0, s.y0, s.q, s.F.pt(uv[:, 0], uv[:, 1]), w * s.k * big, d * s.k * min(big, 1.3), side * (-1 if s.flip else 1), ends)
++    def seam(s, uv, tone=-.6, w=1.6, colour=None, raw=False):
++        p = np.asarray(uv, float)
++        if raw: p = np.vstack([a + (b - a) * np.linspace(0, 1, 5)[:, None] for a, b in zip(p[:-1], p[1:])])
++        p = s.F.pt(np.clip(p[:, 0], -.93, .93), p[:, 1]); s.rel.seams_.append((curve(p, 14) if 2 < len(p) < 9 and not raw else p, tone, max(.32, w * s.k), None if colour is None else np.array(_c(colour))))
++    def dot(s, u, v, r, colour): x, y = s.F.pt(u, v); s.rel.dots_.append((float(x), float(y), max(.4, r * s.k), np.array(_c(colour))))
++    def tint(s, a, colour): s.dyed = True; a = np.asarray(a, np.float32)[..., None]; s.C = s.C * (1 - a) + np.array(_c(colour), np.float32) * a
++    def per(s, units, least=2.1): return max(units * s.k, least)                                                                   # a repeat never finer than the hand can draw
++    def build(s):
++        n = s.p['name']; F = None; mt = s.meta; s.rel.seams_ = []; pat = mt['pat']; mid = s.p['middle']
++        if n in ('sleeve', 'trousers', 'shorts', 'arm', 'leg') and mid is not None: F = s.frame(mid)
++        elif n in BUST: F = s.frame(mid if mid is not None and len(mid) > 2 else s._axis())
++        elif n in ('skirt', 'apron', 'scarf', 'neck'): F = s.frame(s._axis())
++        elif n == 'hair' and s.t['kind'] == 'tail': F = s.frame(mid)
++        if F is None: return s._solid(n)
++        trunk = n in BUST or n in ('skirt', 'apron'); u = F.u; su = np.sign(u) * np.abs(u) ** (1.25 if trunk else 1.05) * .97; su = np.clip(su, -.985, .985); z = np.sqrt(1 - su * su); s.flow = np.arctan2(-F.ax, F.ay)
++        s.rel.F = s.flow.astype(np.float32); tx, ty = F.ay, -F.ax; al = 0
++        if F.M[0][1] < F.M[-1][1]: tx, ty = -tx, -ty
++        if ty.mean() > 0: tx, ty = -tx, -ty                                                                                       # towards the top
++        if n in BUST: al = np.interp(F.v, [-.6, 0, .45, .8, 1.05, 1.2], [.04, -.12, .0, .16, .42, .7])
++        elif n == 'sleeve': al = np.interp(F.v, [-.05, .12, .3, .55, 1], [.5, .18, 0, -.05, -.1])
++        getattr(s, '_' + {'arm': 'bare', 'leg': 'bare', 'neck': 'bare', 'shorts': 'legs', 'trousers': 'legs', 'sleeve': 'sleeve', 'skirt': 'skirt', 'apron': 'apron', 'scarf': 'scarf', 'hair': 'tail'}.get(n, 'bust'))(F)
++        g = {'sleeve': mt['over'], 'trousers': mt.get('low'), 'shorts': mt.get('low')}.get(n, n)
++        if g in pat: s._pattern(F, *pat[g])
++        return su * F.ax + al * tx, su * F.ay + al * ty, z
++    def _axis(s):
++        a = math.radians(s.p['along']); o = np.asarray(s.p['outline']); c = o.mean(0); d = np.array([math.cos(a), math.sin(a)]); z = (o - c) @ d
++        if d[1] > 0: d, z = -d, -z
++        return np.array([c + d * v for v in np.linspace(z.min(), z.max(), 6)])
++    def _bare(s, F): s.D += .0
++    # ---- sleeves
++    def _sleeve(s, F):
++        k, q, mt = s.k, s.q, s.meta; g = mt['over']; quilt = s._quilted(g); knit = g in ('jumper', 'cardigan'); b, inn = F.bend(); d = (.55 if quilt else 1.) * (1.15 if g == 'coat' else 1.); r = s.r; j = .5; w = 9 if s.fine > .6 else 12
++        if b > .16:
++            a = d * (3.2 + 5.5 * min(1, b)); s.fold([(inn * .98, j), (inn * .3, j - .055), (-inn * .45, j - .15)], w, a, inn); s.fold([(inn * .98, j + .03), (inn * .2, j + .075), (-inn * .5, j + .16)], w, a * .95, -inn)
++            s.fold([(inn * .95, j - .06), (inn * .45, j - .17), (inn * .0, j - .27)], w, a * .7, inn); s.D -= .30 * np.exp(-(((F.v - j) / .07) ** 2 + ((F.u - inn * 1.0) / .5) ** 2)) * min(1, b * 1.6)
++            if s.fine > .5: s.fold([(-inn * .85, j - .02), (-inn * .5, j + .06), (-inn * .1, j + .2)], w * .8, a * .4, -inn)
++        else:
++            for z, e in ((.30, 1), (.50, -1), (.68, 1)): s.fold([(-e * .85, z), (0, z + .07), (e * .7, z + .19 + r.uniform(-.02, .03))], w * 1.1, d * 3.4, e)
++        s.fold([(inn * .7, .10), (inn * .25, .20), (-inn * .1, .34)], w * 1.2, d * 3.4, inn); s.fold([(-inn * .2, .04), (-inn * .45, .16), (-inn * .5, .30)], w * 1.3, d * 2.4, -inn)
++        if not mt.get('large'): s.fold([(.9, .86), (.1, .885), (-.7, .85)], w * .8, d * 3.6, 1); s.fold([(-.9, .80), (-.1, .825), (.6, .78)], w * .8, d * 2.6, 1)
++        cuff = F.v1 - 26 * k / F.L
++        if knit: s._ribs(F, F.v > cuff); s._stitches(F)
++        elif quilt: s._quilt(F, cuff); s._band(F, cuff)
++        elif g != 'tshirt' and F.v1 > .8: s._band(F, F.v1 - (30 if g == 'coat' else 20) * k / F.L); 
++        if g in ('shirt', 'blouse', 'coat') and F.v1 > .8 and s.fine > .5: s.dot(-inn * .3 or .3, F.v1 - 13 * k / F.L, 2.6, _dim(s.own, .5))
++        if not quilt and not mt.get('large'): s.seam([(-.6, .015), (0, -.01), (.6, .03)][::1], -.35, 1.3)
++    # ---- the body
++    def _bust(s, F):
++        k, q, mt = s.k, s.q, s.meta; g = s.p['name']; quilt = s._quilted(g); knit = g in ('jumper', 'cardigan'); d = (.5 if quilt else 1.); beh = mt.get('behind'); st = mt.get('stoop', 0); w = 11 if s.fine > .6 else 14; r = s.r; hem = F.v0 + .02
++        lo = 1 if mt.get('turn', 90) < 160 else 0
++        # pulled from the armpit to the waist
++        s.fold([(-.28, .74), (.08, .52), (.62, .26)], w, d * 5.2, 1); s.fold([(-.36, .64), (-.02, .38), (.40, .08)], w * 1.1, d * 5.4, 1); s.fold([(-.55, .60), (-.42, .34), (-.05, .06)], w, d * 4.4, -1)
++        if s.fine > .4: s.fold([(.70, .84), (.45, .66), (.42, .46)], w * .9, d * 3.4, -1)
++        if st > 6:                                           # whoever bends has the cloth pushed together before the belly
++            for z, e in ((.36, 1.), (.20, .95), (.05, .7)): s.fold([(1., z), (.5, z - .03), (-.05, z + .04)], w * .85, d * min(6, 2.4 + st * .14) * e, 1)
++        else: s.fold([(.95, .24), (.3, .17), (-.4, .22)], w, d * 3.6, 1)
++        if g in ('coat', 'dress') or hem < -.35:             # the skirts of a coat fall in long folds
++            for a, b, e in ((-.62, -.72, 1), (-.12, -.05, -1), (.38, .55, 1)): s.fold([(a * .8, .10), (a, hem * .4), (b, hem - .1)], w * 1.5, d * 5.6, e, (.35, 2.4))
++        elif not knit: s.fold([(-.8, hem + .10), (-.1, hem + .13), (.6, hem + .08)], w, d * 3.4, 1)
++        if knit:
++            cuff = hem + 24 * k / F.L; s.fold([(-.9, cuff + .02), (0, cuff + .035), (.9, cuff + .02)], w * 1.2, d * 5, -1, (.1, 3)); s._ribs(F, F.v < cuff); s._stitches(F)
++        elif quilt: s._quilt(F, None); s._band(F, hem + 12 * k / F.L, True)
++        else: s._band(F, hem + 7 * k / F.L, True, .5)
++        dark = _dim(s.own, .42); front = [(.06 + .0 * z, z) for z in (0, 1)]
++        side = math.sin(math.radians(mt.get('turn', 90))); fu = .10 + .62 * side                                                  # where the front edge runs
++        if beh:
++            if g == 'coat': s.seam([(-.02, .94), (.03, .5), (.0, 0), (-.02, max(hem, -.5))], -.55, 1.7); s._tab(F, .16, -.42, .46)
++            elif g in ('jacket', 'shirt', 'blouse') and not quilt: s.seam([(-.8, .82), (0, .78), (.8, .82)], -.45, 1.5)
++        elif g in ('coat', 'jacket', 'cardigan', 'shirt', 'blouse', 'waistcoat'):
++            top = .98; low = max(hem, -.9); line = [(fu, top), (fu + .04, .6), (fu, .2), (fu - .02, low)]; s.seam(line, -.7, 2.0)
++            if g == 'jacket': s.seam([(u + .035, v) for u, v in line], .45, 1.2)
++            else:
++                for z in np.arange(.80, max(low + .08, -.35), -(.24 if g == 'coat' else .17)): s.dot(fu - .09, z, 3.6 if g == 'coat' else 2.4, '#e9e2d2' if g in ('shirt', 'blouse') else dark)
++                if g in ('shirt', 'blouse', 'cardigan'): s.seam([(u - .17, v) for u, v in line], -.35, 1.3)
++            if g == 'coat': s.seam([(fu - .02, .62), (fu - .34, .84), (fu - .22, .90), (fu - .30, .99)], -.62, 2.0); s.seam([(fu + .03, .62), (min(.97, fu + .24), .86)], -.5, 1.6)
++        if g in ('jacket', 'coat', 'cardigan') and side > .45: a = -.05 if not beh else .45; s.seam([(a, .10), (a + .11, -.01), (a + .22, -.12)] if g != 'coat' else [(a - .12, .02), (a + .28, .0), (a + .28, -.05), (a - .12, -.03), (a - .12, .02)], -.62, 1.6, raw=True)
++        if g in ('shirt', 'blouse') and not beh: s.seam([(fu - .5, .66), (fu - .24, .66), (fu - .24, .5), (fu - .37, .47), (fu - .5, .5), (fu - .5, .66)], -.4, 1.2, raw=True)
++        if g in ('tshirt', 'dress') : pass
++    def _skirt(s, F):
++        lo, hi = F.v0, F.v1; w = 13
++        for u0, u1, e in ((-.6, -.75, 1), (-.25, -.28, -1), (.12, .22, 1), (.5, .68, -1)): s.fold([(u0 * .7, hi - .12), (u0, (lo + hi) / 2), (u1, lo - .05)], w, 6, e, (.4, 2.6))
++        s._band(F, lo + 9 * s.k / F.L, True, .5)
++    def _apron(s, F):
++        lo, hi = F.v0, F.v1
++        for u0, u1, e in ((-.5, -.6, 1), (.05, .1, -1), (.5, .62, 1)): s.fold([(u0 * .5, .52), (u0, .3), (u1, lo - .05)], 12, 4.5, e, (.35, 2.4))
++        s.seam([(-.45, .42), (.35, .42)], -.6, 1.8); s.seam([(-.45, .42), (-.45, .27), (-.05, .245), (.35, .27), (.35, .42)], -.45, 1.4); s.seam([(-.05, .42), (-.05, .245)], -.3, 1.2); s.seam([(-.9, lo + .03), (0, lo + .02), (.9, lo + .03)], -.3, 1.2)
++    def _scarf(s, F):
++        n = 4
++        for u0 in (-.5, 0, .5): s.fold([(u0, F.v0), (u0 * .8, .5), (u0, F.v1)], 6, 4, 1, (.1, 3))
++        s._ribs(F, F.v > -9, .5)
++    # ---- legs
++    def _legs(s, F):
++        k, mt = s.k, s.meta; g = mt.get('low'); b, inn = F.bend(); inn = inn if b > .08 else 1; w = 10 if s.fine > .6 else 13; j = .51; d = 1.2 if g == 'trousers' else 1.; lng = F.v1 > .7
++        s.fold([(.55, .06), (.05, .13), (-.62, .20)], w, d * 4, 1); s.fold([(.75, .13), (.3, .20), (-.3, .32)], w, d * 3.4, 1)
++        if b > .16: a = d * (3 + 6 * min(1, b)); s.fold([(inn, j), (inn * .3, j - .05), (-inn * .5, j - .10)], w, a, inn); s.fold([(inn, j + .02), (inn * .25, j + .07), (-inn * .45, j + .13)], w, a, -inn); s.fold([(inn * .97, j - .06), (inn * .5, j - .15), (inn * .1, j - .25)], w, a * .65, inn); s.D -= .32 * np.exp(-(((F.v - j) / .06) ** 2 + ((F.u - inn) / .5) ** 2)) * min(1, b * 1.6)
++        elif lng: s.fold([(.95, .50), (.35, .485), (-.35, .51)], w, d * 4.2, 1); s.fold([(.95, .57), (.4, .575), (-.2, .56)], w, d * 3.6, -1)
++        if lng:
++            s.fold([(-.2, .58), (.05, .70), (.45, .84)], w * 1.2, d * 3.6, 1)
++            s.fold([(.95, .845), (.2, .87), (-.6, .85)], w * .85, d * 4.6, 1); s.fold([(-.95, .885), (-.2, .915), (.6, .895)], w * .85, d * 5, 1); s.fold([(.9, .925), (.3, .945), (-.3, .935)], w * .7, d * 3.4, 1)
++        if g == 'jeans':
++            pale = np.exp(-(((F.v - .49) / .10) ** 2 + ((F.u + .42) / .42) ** 2)) * .34 + np.exp(-(((F.v - .24) / .14) ** 2 + ((F.u + .3) / .4) ** 2)) * .22; s.tint(np.clip(pale * (1 + .5 * _haze(*s.m.shape, 7 * k * s.q + 1.5, s.r)), 0, .6), _mix(s.own, '#e6ecf0', .55))
++            s.seam([(.16, .04), (.12, .3), (.12, .7), (.12, F.v1)], -.5, 1.5); 
++            if s.fine > .3: s.seam([(.20, .05), (.17, .3), (.17, .7), (.17, F.v1 - .06)], 0, .9, _mix(s.own, '#c08a4a', .6))
++            if lng: t = F.v1 - 24 * k / F.L; a = _edge01(F.v, t - .006, t + .006); s.tint(a * .62, _mix(s.own, '#dfe6ea', .55)); s.seam([(-1, t), (0, t + .012), (1, t)], -.75, 1.8); s.seam([(-.95, F.v1 - .012), (0, F.v1), (.95, F.v1 - .012)], .2, 1., '#c08a4a')
++            if not s.p['far']: s.seam([(.30, .02), (.78, .03), (.76, .16), (.52, .185), (.30, .155), (.30, .02)], -.45, 1.3)
++        elif g == 'trousers' and lng: s.seam([(-.42, .10), (-.40, .4), (-.36, .7), (-.34, F.v1)], .15, 1.2); s.seam([(.22, .03), (.2, .5), (.2, .95)], -.34, 1.3); s._band(F, F.v1 - 10 * k / F.L, False, .5)
++        else: s._band(F, F.v1 - 9 * k / F.L, False, .5)
++    # ---- how cloth is made
++    def _quilted(s, g): w = s.meta['pat'].get(g); return g == 'jacket' if w is None else w[0] == 'quilted'
++    def _quilt(s, F, stop):
++        p = s.per(33, 5.); v = (F.v - F.v0) * F.L / p + .12 * _haze(*s.m.shape, 30 * s.k * s.q + 2, s.r); x = v - np.floor(v); on = 1. if stop is None else (F.v < stop); y = np.abs(2 * x - 1); s.H += p * s.q * .30 * np.sqrt(np.clip(1 - y ** 2.6, 0, 1)) * on; near = np.exp(-(((1 - y) / .20) ** 2)); s.D -= .42 * near * on
++        s.H += near * on * .5 * s.q * p * .16 * _haze(s.m.shape[0], s.m.shape[1], max(1.6, 5 * s.k * s.q), s.r); s.D += .16 * np.exp(-((x - .66) / .16) ** 2) * on
++    def _band(s, F, at, below=False, k=1.):
++        a = np.array([-1, -.5, 0, .5, 1.]); s.seam(np.stack([a, np.full(5, at) + (-.008 if below else .008) * (1 - a * a)], 1), -.62 * (.5 + .5 * k), 1.6)
++    def _ribs(s, F, on, k=1.): p = s.per(7.5); x = np.cos(F.c / p * 2 * np.pi) * on; s.D += .24 * x * k; s.H += .16 * p * s.q * x * k
++    def _stitches(s, F):
++        p = s.per(10.5, 2.3); x = F.c / p; y = np.abs((x % 1) - .5); z = np.cos(((F.v * F.L) / p * 1.15 + y * 1.1) * 2 * np.pi); s.D += (.10 + .05 * s.fine) * z + .10 * (np.cos(x * 2 * np.pi) < -.75) * -1
++    def _tab(s, F, v, a, b): h = 13 * s.k / F.L; s.seam([(a, v), (b, v), (b, v - h), (a, v - h), (a, v)], -.6, 1.5, raw=True); s.dot(a + .08, v - h / 2, 3.2, _dim(s.own, .42)); s.dot(b - .08, v - h / 2, 3.2, _dim(s.own, .42))
++    def _pattern(s, F, what, second=None):
++        """Stripes, checks, dots, cord and fair isle, in the coordinates of the cloth, so that they go round and break at the folds."""
++        dark = sum(s.own) < 1.2; c2 = np.array(second if second is not None else _mix(s.own, '#f4ead6', .8) if dark or what in ('fair isle', 'striped') else _dim(s.own, .5), float) * (.84 if s.p['far'] else 1); g = cv2.GaussianBlur(s.H, (0, 0), 1.) / s.q; v = F.v * F.L + g * 1.5; c = F.c + g * 1.2; soft = 1.1 / s.q
++        band = lambda x, p, a: np.clip((a * p / 2 - np.abs((x / p) % 1 - .5) * p) / soft + .5, 0, 1)
++        if what == 'striped': s.tint(band(v, s.per(30, 4.4), .42), c2)
++        elif what == 'checked':
++            p = s.per(40, 6.); a, b = band(v, p, .38), band(c, p, .38); s.tint(.52 * a, c2); s.tint(.52 * b, c2); s.tint(.8 * band(v + p * .5, p, .07), _mix(c2, '#f0d9a0', .6)); s.tint(.8 * band(c + p * .5, p, .07), _mix(c2, '#f0d9a0', .6))
++        elif what == 'dotted': p = s.per(26, 4.6); y = v / p; x = c / p + .5 * (np.floor(y) % 2); s.tint(np.clip((.23 * p - np.hypot(x % 1 - .5, y % 1 - .5) * p) / soft + .5, 0, 1), c2)
++        elif what == 'cord': p = s.per(8.5); x = np.cos(c / p * 2 * np.pi); s.H += .2 * p * s.q * x; s.D += .17 * x
++        elif what == 'fair isle':
++            p = s.per(7., 2.); y = np.floor((v - F.v0 * F.L) / p).astype(int); x = np.floor(c / p).astype(int); top = (F.v1 - F.v0) * F.L / p; bands = [np.array([list(r) for r in b]) == 'x' for b in (['x...x...', '.x.x.x.x', '..x...x.', '.x.x.x.x', 'x...x...'], ['...x...x', '..xxx...', '.xx.xx..', '..xxx...', '...x...x'], ['xx..xx..', '..xx..xx'])]
++            yoke = s.p['name'] in BUST; a = np.zeros(s.m.shape, bool); line = np.zeros(s.m.shape, bool); start = int(top * (.52 if yoke else .08)); stop = int(top * (.97 if yoke else .36)); y0 = start; i = 0
++            while y0 < stop: b = bands[i % 3]; z = (y >= y0) & (y < y0 + len(b)); a |= z & b[np.clip(y - y0, 0, len(b) - 1), x % 8]; line |= y == y0 + len(b) + 1; y0 += len(b) + 3; i += 1
++            s.tint(cv2.GaussianBlur(a.astype(np.float32), (0, 0), .6), c2); s.tint(line * .85, _dim(s.own, .5) if not dark else _mix(s.own, '#c9572f', .6))
++    # ---- hair, faces, shoes, hats
++    def _solid(s, n):
++        k, q, mt = s.k, s.q, s.meta; pl = mt.get('head'); d = cv2.distanceTransform((np.pad(s.m, 1) > .5).astype(np.uint8), cv2.DIST_L2, 3).max(); s.rel.seams_ = [(l, -.6, max(.32, 1.8 * k), None) for l in s.p['lines']]
++        if n == 'hair': return s._hair(mt, pl)
++        if n == 'face' and pl: return s._face(mt, pl[0])
++        if n == 'beard': s._strands([((x, y), (x + s.r.normal(0, 3) * k, y + 14 * k)) for x, y in zip(s.r.uniform(s.p['outline'][:, 0].min(), s.p['outline'][:, 0].max(), 90), s.r.uniform(s.p['outline'][:, 1].min() - 8 * k, s.p['outline'][:, 1].max(), 90))])
++        if n in ('hand', 'finger', 'thumb'): warm = _mix(s.own, '#d8604a', .16); s.tint(np.full(s.m.shape, .3), warm)
++        if n == 'ear': s.tint(np.full(s.m.shape, .5), _mix(s.own, '#d8604a', .30)); s.D -= .2
++        o = s.p['outline']; al = s.p['along']
++        if n in ('beanie', 'hat', 'cap'):
++            F = s.frame(s._up(mt, pl)) if pl else None; s.F = None
++            if F is not None:
++                band = np.ptp(o[:, 1]) < np.ptp(o[:, 0]) * .5
++                if s.t['kind'] == 'bobble': s._strands([(c_ := o.mean(0), c_ + 9 * k * np.array([math.cos(a), math.sin(a)])) for a in s.r.uniform(0, 6.28, 40)], (-.3, .3)); s.rel.seams_ = []; return _pillow(s.m, d)
++                if n == 'beanie':
++                    s._ribs(F, True, 1.25 if band else .8); s.rel.seams_ = [] if not band else [(o[len(o) // 2:len(o) // 2 + 1].repeat(2, 0), -.3, .3, None)][:0]
++                    if not band and 'beanie' in mt['pat']: s._pattern(F, *mt['pat']['beanie'])
++                elif n == 'hat' and not band and 'hat' in mt['pat']: s._pattern(F, *mt['pat']['hat'])
++                elif n == 'hat': p = s.per(6, 1.8); s.D += .13 * np.cos(F.v * F.L / p * 2 * np.pi)
++                s.rel.F = (np.arctan2(F.ay, F.ax) if n == 'hat' else np.arctan2(-F.ax, F.ay)).astype(np.float32)
++                su = np.clip(F.u, -1, 1) * .93; v = _edge01(F.v, .3, 1.05) * .85; up = F.T[8]; up = up if up[1] < 0 else -up; return su * F.ax + v * up[0], su * F.ay + v * up[1], np.sqrt(np.clip(1.02 - su * su, .05, 1))
++        if n == 'shoe':
++            c = o.mean(0); s.tint(.35 * _edge01((np.mgrid[0:s.m.shape[0], 0:s.m.shape[1]][0] / q + s.y0 - c[1]) / (np.ptp(o[:, 1]) / 2), .1, 1), _dim(s.own, .6))
++        if n == 'rucksack': s.H += 0; s._straps(o)
++        if n in ('table', 'shelf', 'chair', 'wall', 'step', 'stove', 'hob', 'book', 'phone', 'card', 'paper', 'railing', 'frame', 'bar', 'spoon'):
++            if s.p['shade'] is not None: c = np.zeros(s.m.shape, np.uint8); cv2.fillPoly(c, [np.round(((s.p['shade'] - (s.x0, s.y0)) * q - .5) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4); s.D -= c * (.55 / 255)
++            gx, gy, gz = _pillow(s.m, 2.2 * q); return gx * .5, gy * .5, gz * 1.4
++        return _pillow(s.m, d * (.95 if n not in ('hand', 'finger', 'thumb') else .75))
++    def _straps(s, o): lo, hi = o.min(0), o.max(0); c = (lo + hi) / 2; r = (hi - lo) / 2; s.D += .0
++    def _up(s, mt, pl): return s.f(np.array([pl[0](np.array([(-6., y)]))[0] for y in np.linspace(58, 122, 6)]))
++    def _strands(s, L, tones=(-.40, -.18, .18, .32), wide=1.):
++        """Hair: many strands, each in one of a few tones; they also say which way the hand goes."""
++        h, w = s.m.shape; up, dn = np.zeros((h, w), np.uint8), np.zeros((h, w), np.uint8); g = 3; cs = [np.zeros((h // g + 2, w // g + 2), np.float32) for _ in range(2)]; th = max(1, int(round(wide * 2.6 * s.k * s.q)))
++        for l in L:
++            p = (np.asarray(l, float) - (s.x0, s.y0)) * s.q; t = tones[int(s.r.integers(len(tones)))]; z = [np.round(p * 16).astype(np.int32)]; cv2.polylines(up if t > 0 else dn, z, False, int(abs(t) * 255), max(1, th - int(s.r.integers(0, 2))), cv2.LINE_AA, 4); d = np.gradient(p, axis=0); a = 2 * np.arctan2(d[:, 1], d[:, 0]); e = np.round(p / g).astype(np.int32)
++            for i in range(0, len(p) - 1, 4):
++                u, v = e[i].tolist(), e[min(i + 4, len(p) - 1)].tolist()
++                for c, z in zip(cs, (math.cos(a[i]), math.sin(a[i]))): cv2.line(c, u, v, z, max(2, int(6 * s.k * s.q / g)))
++        c, d = (cv2.resize(cv2.GaussianBlur(z, (0, 0), 1.6), (z.shape[1] * g, z.shape[0] * g), interpolation=cv2.INTER_LINEAR)[:h, :w] for z in cs); a = .5 * np.arctan2(d, c); s.rel.F = np.where(np.hypot(c, d) > .05, a, s.rel.F).astype(np.float32); s.str = (up.astype(np.float32) - dn) / 255; s.D += s.str * (.6 + .4 * s.fine); return s.str
++    def _hair(s, mt, pl):
++        k, q, r = s.k, s.q, s.r; kind, hair, v = s.t['kind'], mt['hair'], mt['view']; s.rel.seams_ = []; o = np.asarray(s.p['outline']); map_ = lambda pp: s.f(pl[1](np.asarray(pp, float))); n = int(np.clip(100 * k * 2.6, 46, 150))
++        if kind == 'bun':
++            c = o.mean(0); R = np.ptp(o, 0).mean() / 2; a = r.uniform(0, 6.28, 46); s._strands([[c + R * f * (1 - .25 * t) * np.array([math.cos(b + t * 1.9), math.sin(b + t * 1.9)]) for t in np.linspace(0, 1, 7)] for b, f in zip(a, r.uniform(.25, 1., 46))]); gx, gy, gz = _pillow(s.m, 99 * q); return gx, gy, gz
++        whorl = {'side': (-14, 100), 'q': (-2, 102), 'qb': (-8, 94), 'back': (5, 86)}[v]; P = o; i = np.linspace(0, len(P), n, endpoint=False); C = np.vstack([P, P[:1]]); d = np.r_[0, np.cumsum(np.hypot(*np.diff(C, axis=0).T))]; e = np.linspace(0, d[-1], n, endpoint=False); E = np.stack([np.interp(e, d, C[:, j]) for j in (0, 1)], 1); cen = map_([(-4, 60)])[0]; L = []
++        if hair in ('braid', 'ponytail', 'bun'):
++            root = np.array({'bun': {'side': (-40, 80), 'q': (-32, 94), 'qb': (-32, 80), 'back': (0, 84)}, 'ponytail': {'side': (-42, 72), 'q': (-40, 66), 'qb': (-28, 70), 'back': (0, 68)}, 'braid': {'side': (-34, 34), 'q': (-32, 32), 'qb': (-20, 26), 'back': (0, 24)}}[hair][v], float); root = map_([root])[0]
++            for a in E:
++                for f in (0, r.uniform(.15, .6)): S = a + (root - a) * f; M = (S + root) / 2; out_ = (M - cen); L.append(curve([S, M + out_ * .28 * (1 - f), root + r.normal(0, 1.6, 2) * k], 10))
++            if v in ('back', 'qb') and hair == 'braid': pa = map_([(6, 106), (2, 84), (-6, 62)] if v == 'qb' else [(1, 107), (3, 84), (1, 62)]); s.rel.seams_.append((curve(pa, 10), -.55, max(.35, 2 * k), None))
++        else:
++            w0 = map_([whorl])[0]; top = [map_([z])[0] for z in ({'side': [(20, 104), (-14, 102)], 'q': [(12, 104), (-4, 100)], 'qb': [(8, 105), (-8, 92)], 'back': [(4, 106), (4, 82)]}[v])]; lng = hair in ('bob', 'long')
++            for a in E:
++                for f in (0, r.uniform(.2, .7)):
++                    S = top[0] + (top[1] - top[0]) * r.random() if lng else w0 + r.normal(0, 3, 2) * k; B = a + (S - a) * f * .0; M = S * .5 + a * .5; out_ = M - cen; Z = S + (a - S) * (1 - f * .6)
++                    if lng and a[1] > cen[1]: Z = np.array([a[0] + (cen[0] - a[0]) * r.uniform(0, .95), a[1]]); M = np.array([S[0] * .25 + Z[0] * .75, cen[1] - 26 * k]) + (Z[0] - cen[0]) * np.array([.25, 0]); L.append(curve([S, M, (M + Z) / 2 + (r.normal(0, 1.5) * k, 0), Z], 13))
++                    else: L.append(curve([S, M + out_ * .32, Z], 10))
++            if hair != 'curly' and hair != 'bald': s.rel.seams_.append((curve(np.array(top) if lng else np.array([w0, (w0 + top[0]) / 2 + (0, 2 * k), top[0]]), 8), -.5, max(.35, 2 * k), None))
++        if hair == 'curly': L = [[c + 7 * k * np.array([math.cos(t), math.sin(t)]) * (1 + .1 * j) for t in np.linspace(b, b + 4.2, 8)] for j in range(2) for c, b in zip(np.stack([r.uniform(o[:, 0].min(), o[:, 0].max(), n), r.uniform(o[:, 1].min(), o[:, 1].max(), n)], 1), r.uniform(0, 6.28, n))]
++        st = s._strands(L); h, w = s.m.shape; Y, X = np.mgrid[0:h, 0:w]; R = 50 * k * mt['hs']; nx, ny = (X / q + s.x0 - cen[0]) / R / 1.02, (Y / q + s.y0 - cen[1]) / R / 1.08; r2 = np.clip(nx * nx + ny * ny, 0, 1); f = 1 / np.sqrt(np.maximum(1, nx * nx + ny * ny)); nx, ny = nx * f * .95, ny * f * .95; nz = np.sqrt(np.clip(1 - .9 * r2, .06, 1))
++        lam = nx * s.LL[0] + ny * s.LL[1] + nz * s.LL[2]; g = np.exp(-((lam - .80 - .05 * _haze(h, w, 9 * k * q + 1, r)) / .085) ** 2); g = g * np.clip(.40 + st * 1.2, 0, .8); s.D += g * .62; s.tint(g * .45, _mix(s.own, '#d8843c', .5))                # the light on hair: a band, broken by the strands
++        return nx, ny, nz
++    def _tail(s, F):
++        k, q = s.k, s.q; braid = s.meta['hair'] == 'braid'; s.rel.seams_ = []; L = []
++        if braid:
++            N = max(3, int(round((F.v1 - F.v0) * F.L / (17 * k)))); x = (F.v - F.v0) / (F.v1 - F.v0) * N; a = x + np.abs(F.u) * .75; left = F.u < .12 * np.sin(x * np.pi); y = np.where(left, a, a + .5); y -= np.floor(y); s.H += 5.5 * k * q * np.sqrt(np.clip(1 - np.abs(2 * y - 1) ** 2.2, 0, 1)); s.D -= .55 * np.exp(-((1 - np.abs(2 * y - 1)) / .22) ** 2)
++            for i in range(N * 2 + 1):
++                for e in (-1, 1):
++                    for z in (0, .3, .6): c = F.v0 + (F.v1 - F.v0) * ((i * .5 if e < 0 else i * .5 + .25) + z) / N / 1.; L.append(F.pt(np.array([e * .95, e * .5, 0]), np.array([c, c + .35 / N * 1., c + .8 / N])))
++        else:
++            for u0 in np.linspace(-.95, .95, 22): L.append(F.pt(np.array([u0 * .8, u0, u0 * .9, u0 * .4]) + s.r.normal(0, .06, 4), np.linspace(F.v0, F.v1, 4)))
++        st = s._strands([curve(l, 9) for l in L], wide=.8); lam = np.clip(F.u, -1, 1) * (F.ax * s.LL[0] + F.ay * s.LL[1]) + np.sqrt(np.clip(1 - F.u ** 2, 0, 1)) * s.LL[2]; s.D += .3 * _edge01(lam, .8, .97) * (1 + st)
++    def _face(s, mt, pl):
++        k, v = s.k, mt['view']; q = s.q; h, w = s.m.shape; map_ = lambda pp: s.f(pl(np.asarray(pp, float))); big = 100 * k > 15
++        def spot(pp, blur): m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.round(((map_(pp) - (s.x0, s.y0)) * q - .5) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4); return cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), max(.5, blur * k * q))
++        red = _mix(s.own, '#cf4a3a', .42); dark, light, warm = [], [], []
++        if v == 'side':
++            dark = [(.34, [(20, 57), (34, 60), (35, 53), (24, 50)], 2.6), (.40, [(36, 35), (44, 36), (39, 32), (34, 32)], 1.6), (.26, [(32, 22), (38, 22), (37, 18), (31, 18)], 1.8), (.38, [(-10, 26), (8, 8), (26, 1), (30, -4), (0, -4), (-20, 20)], 4.5), (.22, [(4, 36), (20, 24), (14, 14), (-2, 24)], 5)]
++            light = [(.26, [(22, 88), (34, 80), (37, 66), (26, 68)], 4), (.34, [(36, 54), (45, 41), (41, 40), (33, 52)], 1.8), (.26, [(16, 46), (28, 44), (24, 36), (12, 38)], 3.6), (.22, [(30, 14), (37, 13), (34, 5), (27, 6)], 2.4)]
++            warm = [(.55, _oval(18, 37, 12, 8), 6), (.42, _oval(43, 40, 5, 4), 2.5), (.95, [(33, 29.5), (40.5, 29.5), (41, 26.6), (39.6, 22.6), (33, 24.4)], .9)]
++        elif v == 'q':
++            dark = [(.36, [(-5, 60), (12, 60), (12, 50), (-4, 50)], 2.6), (.34, [(20, 60), (32, 60), (31, 51), (20, 51)], 2.2), (.36, [(14, 37), (26, 38), (22, 32), (14, 32)], 1.6), (.26, [(6, 16), (20, 16), (18, 13), (8, 13)], 1.8), (.4, [(-34, 34), (-14, 10), (6, 0), (6, -6), (-20, -4), (-40, 24)], 5), (.2, [(-24, 40), (-8, 26), (-12, 16), (-26, 26)], 5)]
++            light = [(.24, [(-6, 86), (24, 86), (30, 68), (0, 68)], 5), (.36, [(15, 58), (20, 58), (25, 40), (20, 38)], 1.6), (.24, [(-14, 46), (2, 44), (-2, 36), (-14, 38)], 3.4)]
++            warm = [(.5, _oval(-9, 35, 10, 8), 6), (.38, _oval(29, 36, 5, 7), 3), (.42, _oval(23, 38, 5, 5), 2.5), (.95, [(4, 21.5), (13, 24.4), (21.6, 22), (14, 16)], .9)]
++        elif v == 'qb': dark = [(.35, [(-30, 34), (8, 12), (24, 14), (20, 6), (-20, 10)], 5), (.2, [(16, 44), (28, 34), (24, 22), (14, 26)], 4)]; light = [(.3, [(24, 60), (34, 60), (33, 46), (25, 46)], 2.6)]; warm = [(.6, _oval(25, 40, 7, 9), 4)]
++        z = 1. if big else .55
++        for a, pp, b in dark: s.D -= a * z * spot(pp, b)
++        for a, pp, b in light: s.D += a * z * spot(pp, b)
++        for a, pp, b in warm: s.tint(np.clip(a * z * spot(pp, b), 0, 1), red)
++        c = map_([(-4, 50)])[0]; R = 50 * k * mt['hs']; Y, X = np.mgrid[0:h, 0:w]; nx, ny = np.clip((X / q + s.x0 - c[0]) / R, -.92, .92), np.clip((Y / q + s.y0 - c[1]) / R / 1.15, -.8, .92); r2 = nx * nx + ny * ny; f = np.minimum(1, .96 / np.sqrt(r2 + 1e-6)); nx, ny = nx * f, ny * f
++        s.rel.seams_ = [(l, -.62, max(.3, 1.5 * k), None) for l in (s.p['lines'] if 100 * k > 17 else s.p['lines'][1:2])]
++        return nx, ny, np.sqrt(np.clip(1 - nx * nx - ny * ny, .07, 1)) * 1.1
++
++def shadow(parts, foot=None, light=(-1, -.5), length=1.2, wall=None):
++    """The outline of the shadow a figure throws: over flat ground from its feet, foreshortened, away from the light; or, with wall, upright on a wall that many points behind it. foot: the height of the ground, y; length: how long it is, in heights of the figure."""
++    O = [np.asarray(p['outline'], float) for p in parts if p['name'] not in ('eye', 'brow', 'cheek', 'water', 'line')]; feet = [o[:, 1].max() for p, o in zip(parts, [np.asarray(p['outline'], float) for p in parts]) if p['name'] in ('shoe', 'sole')]; foot = float(foot if foot is not None else max(feet or [o[:, 1].max() for o in O])); H = max(1., foot - min(o[:, 1].min() for o in O)); d = np.hypot(*light) + 1e-9; dx, dy = -light[0] / d, -light[1] / d; g = max(.15, 300 / (H * max(1, length)) / 1.0); g = min(4., 420 / (H * max(1., length)))
++    def lie(o):
++        o = np.vstack([curve(np.array([a, b]), 3)[:-1] if np.hypot(*(b - a)) > H / 20 else [a] for a, b in zip(o, np.roll(o, -1, 0))]); z = np.maximum(0, foot - o[:, 1])
++        if wall is None: return np.stack([o[:, 0] + dx * z * length, foot + np.sign(dy or 1) * (.10 + .32 * abs(dy)) * z * length], 1)
++        low = max(1., wall / max(.2, length)); t = np.minimum(z / low, 1); return np.stack([o[:, 0] + dx * wall * t, foot - .3 * wall * t - np.maximum(0, z - low)], 1)
++    P_ = [lie(o) for o in O]; a = np.vstack(P_); o0 = a.min(0) - 6; s = ((a.max(0) + 6 - o0) * g).astype(int) + 1; m = np.zeros((s[1], s[0]), np.uint8)
++    for p in P_: cv2.fillPoly(m, [np.round((p - o0) * g * 16).astype(np.int32)], 255, cv2.LINE_8, 4)
++    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)); c = max(cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)[:, 0].astype(float); k = min(9, len(c) // 8 * 2 + 1); w = np.vstack([c[-k:], c, c[:k]]); c = np.stack([np.convolve(w[:, i], np.ones(k) / k, 'same') for i in (0, 1)], 1)[k:-k]
++    return cv2.approxPolyDP(((c + .5) / g + o0).astype(np.float32).reshape(-1, 1, 2), .18, True)[:, 0].astype(float)
++
+ # ------------------------------------------------------------------ what is worn over the clothes
+ def _rucksack(put, cl, at, side, tilt, co, si, ease, front):
+     c = cl['rucksack']; f = lambda y, t: side(y, 1, ease) * t + side(y, -1, ease) * (1 - t)
+@@ -439,7 +807,9 @@ def _headwear(put, cl, pl, v):
+         put('cap', closed(pl([(-49,68),(-48,90),(-32,108),(-4,114),(22,108),(36,94),(38,76),(20,74),(-10,72),(-36,62)]), 4), c, 0, None, [curve(pl([(-4,113),(-12,92),(-12,74)]), 6)], soft=1.4)
+         if pk: put('cap', closed(pl(pk), 4), _dim(c, .82), soft=1.)
+     if 'beanie' in cl:
+-        c = cl['beanie']; put('beanie', closed(pl([(-49,62),(-50,88),(-36,110),(-6,120),(22,114),(38,96),(40,76),(0,70)]), 4), c, 90, None, [curve(pl([(-22,114),(-28,92),(-26,78)]), 6), curve(pl([(6,118),(10,98),(10,82)]), 6)], soft=1.6)
++        c = cl['beanie']
++        if 'bobble' in cl: x = -4 if v != 'back' else 0; put('beanie', closed(pl(_oval(x, 128, 13, 12) + np.array([(1.5, -1.)] * 6 + [(-1.5, 1.)] * 6)[np.arange(12) % 2 * 6]), 3), cl['bobble'], 90, soft=1., kind='bobble')
++        put('beanie', closed(pl([(-49,62),(-50,88),(-36,110),(-6,120),(22,114),(38,96),(40,76),(0,70)]), 4), c, 90, None, [curve(pl([(-22,114),(-28,92),(-26,78)]), 6), curve(pl([(6,118),(10,98),(10,82)]), 6)], soft=1.6)
+         put('beanie', closed(pl([(-51,58),(-52,74),(-20,82),(14,84),(40,86),(42,72),(12,67),(-20,64)]), 4), _dim(c, .86), 90, soft=1.4)
+ 
+ # ------------------------------------------------------------------ the things of the poses
+@@ -506,6 +876,15 @@ def preview(parts, img, scale=1., line=.5):
+     """Flat colours, shade and lines on an RGB picture (0..255)."""
+     f = lambda p: np.round(np.asarray(p) * scale * 16).astype(np.int32)
+     for t in parts:
++        r = t.get('relief')
++        if r is not None and r.fits(t['outline']):
++            o = t['outline'] * scale; x0, y0 = np.maximum(0, np.floor(o.min(0)).astype(int) - 1); x1, y1 = np.minimum(img.shape[1::-1], np.ceil(o.max(0)).astype(int) + 2)
++            if x1 <= x0 or y1 <= y0: continue
++            m = np.zeros((y1 - y0, x1 - x0), np.uint8); cv2.fillPoly(m, [f(t['outline']) - [x0 * 16, y0 * 16]], 255, cv2.LINE_AA, 4); X, Y = np.meshgrid((np.arange(x0, x1) + .5) / scale, (np.arange(y0, y1) + .5) / scale); T, c, _ = r.at(t['outline'], X, Y, t['colour']); T = T[..., None]; c = np.where(T > 0, c + (np.float32([1, .97, .88]) - c) * T * .62, c * (1 + T * np.float32([.72, .70, .55]))); m = m[..., None] / 255.; img[y0:y1, x0:x1] = img[y0:y1, x0:x1] * (1 - m) + c * 255 * m
++            b = np.array(t['colour'])
++            for l, k, w, c in r.seams(t['outline']): c = b if c is None else c; c = c * (1 + k * .8) if k < 0 else c + (1 - c) * k; cv2.polylines(img, [f(l)], False, (c * 255).tolist(), max(1, int(round(w * scale))), cv2.LINE_AA, 4)
++            for x, y, q, c in r.dots(t['outline']): cv2.circle(img, (int(x * scale * 16), int(y * scale * 16)), int(q * scale * 16), (c * 255).tolist(), -1, cv2.LINE_AA, 4)
++            continue
+         c = np.array(t['colour']) * 255; cv2.fillPoly(img, [f(t['outline'])], c.tolist(), cv2.LINE_AA, 4)
+         if t['shade'] is not None: cv2.fillPoly(img, [f(t['shade'])], (c * np.array([.78, .78, .84])).tolist(), cv2.LINE_AA, 4)
+         for l in t['lines']: cv2.polylines(img, [f(l)], False, (c * .55).tolist(), max(1, int(round(line * scale))), cv2.LINE_AA, 4)
+diff --git a/kits/look/hands/thread.py b/kits/look/hands/thread.py
+index 004608e..218d8df 100644
+--- a/kits/look/hands/thread.py
++++ b/kits/look/hands/thread.py
+@@ -490,10 +490,30 @@ class Sheet:
+                 s.flush(); m = np.clip(m * (1.15 if small else 1.5), 0, 1)[..., None]; s.img[b0:b1, a0:a1] = was * (1 - m) + s.img[b0:b1, a0:a1] * m
+         return left, y - size * .75, right - left, bot - y + size
+     # ----- people, and what moves by itself
++    def _figure(s, p, r, w):
++        """one part with its relief: silk in shaded threads, every stitch the colour of its place, along cloth and hair"""
++        o = np.asarray(p['outline'], np.float32); n = str(p.get('name', '')); A = Shape(o); flesh = n in ('face', 'hand', 'neck', 'ear', 'leg', 'arm', 'finger', 'thumb'); hair = n in ('hair', 'beard'); big = min(A.w, A.h); O = p['outline']; base = p['colour']
++        def tone(x, y):
++            x, y = np.broadcast_arrays(np.asarray(x, np.float32), np.asarray(y, np.float32)); T, c, _ = r.at(O, x.ravel(), y.ravel(), base); T = np.interp(T, [-1, -.86, -.80, -.62, -.56, -.36, -.30, -.10, .10, .30, .36, .60, .66, 1], [-1, -1, -.76, -.72, -.50, -.46, -.22, 0, 0, .24, .30, .52, .62, .95])[:, None].astype(np.float32); d = c * np.float32([.46, .40, .44]) + np.float32([.10, .03, .03]) * c if flesh else c * np.float32([.26, .28, .36]) + np.float32([.012, .014, .035])
++            return np.where(T < 0, c * (1 + T) - d * T, c + (np.float32([1, .965, .87]) - c) * T * (.50 if flesh else .62)).reshape(x.shape + (3,))
++        way = lambda x, y: r.at(O, *np.broadcast_arrays(np.asarray(x, np.float32), np.asarray(y, np.float32)))[2]
++        if big < 1.2 * w: s.area(A, tone, w=.4 * w, length=big, flat=1, under=.9)
++        elif flesh: s.area(A, tone, way, w=.42 * w + .08, length=3.8 * w, cover=3., pad=.35 * w, flat=1., vary=.006, under=.98, shadow=.10, sheen=.14, wild=.03)
++        else: s.area(A, tone, way, w=(.46 if hair else .60) * w, length=w * (8 if hair else 4.6), cover=2.4, pad=.6 * w, vary=.03 if hair else .02, under=.96, wild=.03, shadow=.22, sheen=.42 if hair or n == 'shoe' else .24)
++        for l, t, wd, col in r.seams(O): c = rgb(base if col is None else col); s.line(l, float(np.clip(wd * .9, .34 * w, .75 * w)), c * (1 + t * .75) if t < 0 else mix(c, '#fff4dc', t), shadow=.08, sheen=.15, alpha=.9)
++        D = r.dots(O)
++        if D: s.knots([d[0] for d in D], [d[1] for d in D], np.maximum(.5, [d[2] * .8 for d in D]), np.array([d[3] for d in D], np.float32))
++
+     def person(s, parts, w=None):
+         """a figure from people.py, sewn part by part from back to front"""
+         hgt = np.ptp(np.vstack([np.asarray(p['outline']) for p in parts])[:, 1]); w = w or float(np.clip(hgt / 230, .5, 1.05)); SKIN = ('face', 'hand', 'neck', 'ear', 'leg', 'foot', 'arm', 'cheek')
++        for p in parts:                                      # the dark place under what touches the ground
++            r = p.get('relief'); t = r.touch(p['outline']) if r is not None and r.fits(p['outline']) else None
++            if t is not None: s.shadow(t, 0, 1.6, .5)
+         for p in parts:
++            r = p.get('relief')
++            if r is not None and r.skip: continue
++            if r is not None and p.get('name') not in ('eye', 'brow') and r.fits(p['outline']): s._figure(p, r, w); continue
+             o = np.asarray(p['outline'], np.float32); n = str(p.get('name', '')); c = rgb(p['colour']); A = Shape(o); skin = n in SKIN; mid = p.get('middle'); al = p.get('along') or 0.; big = min(A.w, A.h)
+             if n == 'eye': s.knots([o[:, 0].mean()], [o[:, 1].mean()], max(.45, np.ptp(o[:, 1]) * .42), c, shadow=0, sheen=.1); continue
+             if n in ('brow', 'mouth') or big < 1.2 * w: q = o[[o[:, 0].argmin(), o[:, 0].argmax()]] if A.w > A.h else o[[o[:, 1].argmin(), o[:, 1].argmax()]]; m = o.mean(0) * 2 - q.mean(0); s.many(q[:1, 0], q[:1, 1], [m[0]], [m[1]], q[1:, 0], q[1:, 1], float(np.clip(big * .4, .4, .8 * w)), c, shadow=0, sheen=.1); continue

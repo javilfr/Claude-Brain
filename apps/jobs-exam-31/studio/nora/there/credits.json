@@ -1,0 +1,32 @@
+{
+ "Ribe from Slotsbanken (model for every house, the cathedral and the shore; redrawn, not used as a picture)": {
+  "title": "RibeVue.jpg",
+  "by": "Hjart",
+  "licence": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:RibeVue.jpg"
+ },
+ "make/cut/gooseswim.png (barnacle geese on the water, redrawn from the cut-out)": {
+  "thing": "Barnacle goose",
+  "title": "Branta leucopsis",
+  "by": "Bill Keim",
+  "licence": "CC BY",
+  "link": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://www.inaturalist.org/observations/36646428",
+  "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/57955870/original.jpg"
+ },
+ "make/cut/curlew2.png (curlew, redrawn from the cut-out)": {
+  "thing": "Eurasian curlew",
+  "title": "Numenius arquata",
+  "by": "Thomas Ebner",
+  "licence": "CC BY",
+  "link": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://www.inaturalist.org/observations/42069589",
+  "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/66772724/original.jpeg"
+ },
+ "fonts": {
+  "title": "Almendra, Alegreya Sans",
+  "licence": "SIL Open Font License 1.1",
+  "page": "https://fonts.google.com"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "pens": {
+  "A": "after",
+  "B": "today",
+  "C": "before"
+ },
+ "lights": {
+  "A": "today",
+  "B": "after",
+  "C": "before"
+ },
+ "kitchen": {
+  "A": "after",
+  "B": "before",
+  "C": "today"
+ }
+}

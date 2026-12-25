@@ -1,0 +1,100 @@
+{
+ "margna": {
+  "title": "Piz de la Margna",
+  "page": "https://www.flickr.com/photos/31176607@N05/24262436716",
+  "author": "Michael Kuhn",
+  "licence": "CC BY 2.0",
+  "used": true
+ },
+ "group2": {
+  "title": "Skimming Stones",
+  "page": "https://www.flickr.com/photos/95172615@N00/4425102",
+  "author": "Andy Wright",
+  "licence": "CC BY 2.0",
+  "used": true
+ },
+ "gooshen": {
+  "title": "Mergus merganser",
+  "page": "https://www.inaturalist.org/observations/148352329",
+  "author": "(c) Peter Abrahamsen, some rights reserved (CC BY)",
+  "licence": "cc-by",
+  "used": true
+ },
+ "larchA": {
+  "title": "Larix decidua",
+  "page": "https://www.inaturalist.org/observations/35532973",
+  "author": "(c) Karsten Rohweder, some rights reserved (CC BY)",
+  "licence": "cc-by",
+  "used": true
+ },
+ "hut": {
+  "title": "Ammersee",
+  "page": "https://www.flickr.com/photos/110925305@N06/51403988466",
+  "author": "XoMEoX",
+  "licence": "CC BY 2.0",
+  "used": true
+ },
+ "mixed": {
+  "title": "Pebbles",
+  "page": "https://www.flickr.com/photos/11278707@N06/5929036464",
+  "author": "Jeff Achen",
+  "licence": "CC BY 2.0",
+  "used": true
+ },
+ "spruceA": {
+  "title": "Picea abies",
+  "page": "https://www.inaturalist.org/observations/93827629",
+  "author": "(c) Igor Balashov, some rights reserved (CC BY)",
+  "licence": "cc-by",
+  "used": true
+ },
+ "arveA": {
+  "title": "Pinus flexilis",
+  "page": "https://www.inaturalist.org/observations/249247049",
+  "author": "(c) TM, some rights reserved (CC BY)",
+  "licence": "cc-by",
+  "used": true
+ },
+ "birch": {
+  "title": "Yellow",
+  "page": "https://www.flickr.com/photos/36514345@N00/5075432642",
+  "author": "Lauri Rantala",
+  "licence": "CC BY 2.0",
+  "used": true
+ },
+ "cloudA": {
+  "title": "Cumulus Clouds",
+  "page": "https://www.flickr.com/photos/68089229@N06/8059686519",
+  "author": "oatsy40",
+  "licence": "CC BY 2.0",
+  "used": true
+ },
+ "larchD": {
+  "title": "Larches in autumn",
+  "page": "https://www.flickr.com/photos/40948266@N04/23342083471",
+  "author": "Björn S...",
+  "licence": "CC BY-SA 2.0",
+  "used": true
+ },
+ "larchE": {
+  "title": "Larches in autumn",
+  "page": "https://www.flickr.com/photos/40948266@N04/22713962494",
+  "author": "Björn S...",
+  "licence": "CC BY-SA 2.0",
+  "used": true
+ },
+ "twig": {
+  "title": "in metamorphosis",
+  "page": "https://www.flickr.com/photos/94212497@N00/44412854684",
+  "author": "Rosmarie Voegtli",
+  "licence": "CC BY 2.0",
+  "used": true
+ },
+ "margna2": {
+  "title": "File:Am_Silsersee_wv.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Am_Silsersee_wv.jpg",
+  "author": "WillYs Fotowerkstatt",
+  "licence": "CC BY-SA 3.0",
+  "used": true
+ }
+}

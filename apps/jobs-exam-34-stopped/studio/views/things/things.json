@@ -1,0 +1,74 @@
+{
+ "paper": {
+  "wide": 370,
+  "top": 120,
+  "mid": 240,
+  "foot": 80,
+  "sheet_from": 9,
+  "sheet_to": 363,
+  "words_from": 33,
+  "words_to": 339,
+  "first_line": 58,
+  "how": "top once, mid repeated, foot once; the stone lies at x 331..361, y 10..39 of the top"
+ },
+ "pay": {
+  "size": [
+   330,
+   64
+  ],
+  "x40000": 15,
+  "x100000": 315,
+  "points_per_10000": 50,
+  "middle_y": 30
+ },
+ "reach": {
+  "size": [
+   100,
+   64
+  ],
+  "caps": 12,
+  "repeat": [
+   16,
+   80
+  ],
+  "middle_y": 30,
+  "how": "border-image: keep 12 points at each end, repeat the 80 between them (its twist repeats every 8). Lay the middles of the two knots, 6 points from each end, on from and to."
+ },
+ "now": {
+  "size": [
+   24,
+   64
+  ],
+  "tip": [
+   12,
+   48
+  ],
+  "how": "x of the tip on 52000: 15+300*(52000-40000)/60000 = 75; the pencil lies across the rule"
+ },
+ "days": {
+  "size": [
+   56,
+   56
+  ],
+  "names": [
+   "desk-day",
+   "home-day",
+   "site-day"
+  ]
+ },
+ "wishes": {
+  "size": [
+   64,
+   64
+  ],
+  "water": "sea lavender",
+  "home": "her flask",
+  "money": "folding rule",
+  "train": "ticket",
+  "states": [
+   "yes",
+   "part",
+   "no"
+  ]
+ }
+}

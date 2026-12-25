@@ -1,0 +1,52 @@
+{
+ "cards-000.jpg": {
+  "app": "cards",
+  "A": "WORK/lab4/ex32-cards-whole.png",
+  "B": "ex8-cards-newest"
+ },
+ "cards-001.jpg": {
+  "app": "cards",
+  "A": "ex8-cards-newest",
+  "B": "WORK/lab4/ex32-cards-whole.png"
+ },
+ "cards-002.jpg": {
+  "app": "cards",
+  "A": "WORK/lab4/ex32-cards-whole.png",
+  "B": "ex8-cards-newest"
+ },
+ "cards-003.jpg": {
+  "app": "cards",
+  "A": "ex8-cards-newest",
+  "B": "WORK/lab4/ex32-cards-whole.png"
+ },
+ "cards-004.jpg": {
+  "app": "cards",
+  "A": "WORK/lab4/ex32-cards-whole.png",
+  "B": "ex8-cards-newest"
+ },
+ "cards-005.jpg": {
+  "app": "cards",
+  "A": "WORK/lab4/ex32-cards-whole.png",
+  "B": "WORK/lab2/cards/hand/phone.png"
+ },
+ "cards-006.jpg": {
+  "app": "cards",
+  "A": "WORK/lab2/cards/hand/phone.png",
+  "B": "WORK/lab4/ex32-cards-whole.png"
+ },
+ "cards-007.jpg": {
+  "app": "cards",
+  "A": "WORK/lab4/ex32-cards-whole.png",
+  "B": "WORK/lab2/cards/hand/phone.png"
+ },
+ "cards-008.jpg": {
+  "app": "cards",
+  "A": "WORK/lab2/cards/hand/phone.png",
+  "B": "WORK/lab4/ex32-cards-whole.png"
+ },
+ "cards-009.jpg": {
+  "app": "cards",
+  "A": "WORK/lab4/ex32-cards-whole.png",
+  "B": "WORK/lab2/cards/hand/phone.png"
+ }
+}

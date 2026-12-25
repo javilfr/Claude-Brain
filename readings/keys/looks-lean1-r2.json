@@ -1,0 +1,24 @@
+{
+ "jobs": {
+  "B": "lean",
+  "C": "low",
+  "D": "newest",
+  "A": "without"
+ },
+ "stones": {
+  "B": "lean",
+  "C": "low",
+  "D": "newest",
+  "A": "without"
+ },
+ "photos": {
+  "B": "lean",
+  "C": "newest",
+  "A": "without"
+ },
+ "birds": {
+  "B": "lean",
+  "C": "newest",
+  "A": "without"
+ }
+}

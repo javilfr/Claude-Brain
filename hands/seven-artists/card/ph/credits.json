@@ -1,0 +1,50 @@
+{
+ "pilea.jpg": {
+  "thing": "Pilea peperomioides",
+  "title": "(MHNT) Pilea peperomioides Foliage",
+  "by": "Didier Descouens",
+  "licence": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:(MHNT)_Pilea_peperomioides_Foliage.jpg",
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/f/f6/%28MHNT%29_Pilea_peperomioides_Foliage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+ },
+ "pileapot.jpg": {
+  "thing": "Pilea peperomioides",
+  "title": "Pilea peperomioides Chinese money plant",
+  "by": "Husky",
+  "licence": "CC0",
+  "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Pilea_peperomioides_Chinese_money_plant.jpg",
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Pilea_peperomioides_Chinese_money_plant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+ },
+ "scissors.jpg": {
+  "thing": "scissors from a sewing box, 1967.157.j",
+  "by": "The Cleveland Museum of Art",
+  "licence": "CC0",
+  "page": "https://www.clevelandart.org/art/1967.157.j"
+ },
+ "glasses.jpg": {
+  "thing": "spectacles, 1940.246",
+  "by": "The Cleveland Museum of Art",
+  "licence": "CC0",
+  "page": "https://www.clevelandart.org/art/1940.246"
+ },
+ "puffin.jpg": {
+  "thing": "Fratercula arctica",
+  "by": "Diego González Dopico",
+  "licence": "CC BY 4.0",
+  "page": "https://www.inaturalist.org/observations/277865524"
+ },
+ "map": {
+  "thing": "Whitby: streets, houses, water",
+  "by": "OpenStreetMap contributors, tiles by OpenFreeMap / OpenMapTiles",
+  "licence": "ODbL",
+  "page": "https://openfreemap.org"
+ },
+ "heights": {
+  "thing": "mountains and cliffs",
+  "by": "Terrain Tiles on AWS (Mapzen; SRTM, EU-DEM and others)",
+  "licence": "open",
+  "page": "https://registry.opendata.aws/terrain-tiles/"
+ }
+}

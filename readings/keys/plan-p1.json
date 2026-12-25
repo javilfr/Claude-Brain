@@ -1,0 +1,20 @@
+{
+ "spanish": {
+  "A": "plain",
+  "B": "against",
+  "C": "outside",
+  "D": "both"
+ },
+ "harbour": {
+  "A": "plain",
+  "B": "against",
+  "C": "outside",
+  "D": "both"
+ },
+ "money": {
+  "A": "outside",
+  "B": "against",
+  "C": "plain",
+  "D": "both"
+ }
+}

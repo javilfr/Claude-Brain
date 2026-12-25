@@ -1,0 +1,660 @@
+{
+ "birds-final/phone-1.png": {
+  "quiet": 0.558,
+  "biggest": 0.504,
+  "fine": 0.362,
+  "mean": 6.58,
+  "tones": 129
+ },
+ "birds-final2/phone-1.png": {
+  "quiet": 0.48,
+  "biggest": 0.388,
+  "fine": 0.349,
+  "mean": 4.47,
+  "tones": 130
+ },
+ "birds-today/phone-1.png": {
+  "quiet": 0.405,
+  "biggest": 0.11,
+  "fine": 0.426,
+  "mean": 6.59,
+  "tones": 117
+ },
+ "birds-without/phone-1.png": {
+  "quiet": 0.509,
+  "biggest": 0.265,
+  "fine": 0.36,
+  "mean": 4.88,
+  "tones": 94
+ },
+ "ex10-birds-newest/phone-1.png": {
+  "quiet": 0.0,
+  "biggest": 0.0,
+  "fine": 0.565,
+  "mean": 8.24,
+  "tones": 242
+ },
+ "ex12-birds-newest/phone-1.png": {
+  "quiet": 0.363,
+  "biggest": 0.112,
+  "fine": 0.498,
+  "mean": 7.88,
+  "tones": 168
+ },
+ "ex13-cards-lean/phone-1.png": {
+  "quiet": 0.086,
+  "biggest": 0.03,
+  "fine": 0.376,
+  "mean": 7.23,
+  "tones": 154
+ },
+ "ex13-jobs-lean/phone-1.png": {
+  "quiet": 0.547,
+  "biggest": 0.263,
+  "fine": 0.385,
+  "mean": 7.34,
+  "tones": 95
+ },
+ "ex13-jobs-leanlow/phone-1.png": {
+  "quiet": 0.373,
+  "biggest": 0.108,
+  "fine": 0.449,
+  "mean": 7.68,
+  "tones": 111
+ },
+ "ex13-photos-lean/phone-1.png": {
+  "quiet": 0.611,
+  "biggest": 0.359,
+  "fine": 0.228,
+  "mean": 3.74,
+  "tones": 107
+ },
+ "ex13-stones-lean/phone-1.png": {
+  "quiet": 0.491,
+  "biggest": 0.177,
+  "fine": 0.255,
+  "mean": 3.15,
+  "tones": 117
+ },
+ "ex13-stones-leanlow/phone-1.png": {
+  "quiet": 0.211,
+  "biggest": 0.195,
+  "fine": 0.544,
+  "mean": 5.61,
+  "tones": 239
+ },
+ "ex14-cards-maker/phone-1.png": {
+  "quiet": 0.112,
+  "biggest": 0.037,
+  "fine": 0.421,
+  "mean": 7.52,
+  "tones": 123
+ },
+ "ex14-jobs-maker/phone-1.png": {
+  "quiet": 0.57,
+  "biggest": 0.239,
+  "fine": 0.338,
+  "mean": 7.19,
+  "tones": 66
+ },
+ "ex14-photos-maker/phone-1.png": {
+  "quiet": 0.26,
+  "biggest": 0.14,
+  "fine": 0.4,
+  "mean": 8.42,
+  "tones": 185
+ },
+ "ex14-stones-maker/phone-1.png": {
+  "quiet": 0.232,
+  "biggest": 0.212,
+  "fine": 0.537,
+  "mean": 6.61,
+  "tones": 183
+ },
+ "ex15-photos-maker/phone-1.png": {
+  "quiet": 0.027,
+  "biggest": 0.017,
+  "fine": 0.185,
+  "mean": 3.48,
+  "tones": 76
+ },
+ "ex16-jobs-maker/phone-1.png": {
+  "quiet": 0.52,
+  "biggest": 0.204,
+  "fine": 0.389,
+  "mean": 7.42,
+  "tones": 81
+ },
+ "ex16a-cards-maker/phone-1.png": {
+  "quiet": 0.085,
+  "biggest": 0.023,
+  "fine": 0.53,
+  "mean": 7.66,
+  "tones": 213
+ },
+ "ex16a-jobs-maker/phone-1.png": {
+  "quiet": 0.56,
+  "biggest": 0.238,
+  "fine": 0.366,
+  "mean": 6.87,
+  "tones": 70
+ },
+ "ex16b-jobs-maker/phone-1.png": {
+  "quiet": 0.536,
+  "biggest": 0.217,
+  "fine": 0.389,
+  "mean": 7.4,
+  "tones": 73
+ },
+ "ex17-cards-maker/phone-1.png": {
+  "quiet": 0.084,
+  "biggest": 0.027,
+  "fine": 0.533,
+  "mean": 11.29,
+  "tones": 130
+ },
+ "ex17-jobs-maker/phone-1.png": {
+  "quiet": 0.372,
+  "biggest": 0.19,
+  "fine": 0.481,
+  "mean": 7.82,
+  "tones": 115
+ },
+ "ex17a-cards-maker/phone-1.png": {
+  "quiet": 0.095,
+  "biggest": 0.041,
+  "fine": 0.51,
+  "mean": 10.33,
+  "tones": 139
+ },
+ "ex17a-jobs-maker/phone-1.png": {
+  "quiet": 0.325,
+  "biggest": 0.138,
+  "fine": 0.567,
+  "mean": 9.14,
+  "tones": 134
+ },
+ "ex17b-cards-maker/phone-1.png": {
+  "quiet": 0.086,
+  "biggest": 0.033,
+  "fine": 0.528,
+  "mean": 10.76,
+  "tones": 138
+ },
+ "ex17b-jobs-maker/phone-1.png": {
+  "quiet": 0.381,
+  "biggest": 0.19,
+  "fine": 0.515,
+  "mean": 8.08,
+  "tones": 130
+ },
+ "ex18-photos-maker/phone-1.png": {
+  "quiet": 0.039,
+  "biggest": 0.039,
+  "fine": 0.202,
+  "mean": 3.91,
+  "tones": 85
+ },
+ "ex18a-photos-maker/phone-1.png": {
+  "quiet": 0.039,
+  "biggest": 0.039,
+  "fine": 0.179,
+  "mean": 3.63,
+  "tones": 75
+ },
+ "ex18av-photos-maker/phone-1.png": {
+  "quiet": 0.039,
+  "biggest": 0.039,
+  "fine": 0.179,
+  "mean": 3.63,
+  "tones": 75
+ },
+ "ex18v-photos-maker/phone-1.png": {
+  "quiet": 0.039,
+  "biggest": 0.039,
+  "fine": 0.202,
+  "mean": 3.91,
+  "tones": 85
+ },
+ "ex19-stones-maker/phone-1.png": {
+  "quiet": 0.0,
+  "biggest": 0.0,
+  "fine": 0.805,
+  "mean": 10.24,
+  "tones": 301
+ },
+ "ex21-cards-maker/phone-1.png": {
+  "quiet": 0.046,
+  "biggest": 0.029,
+  "fine": 0.508,
+  "mean": 11.26,
+  "tones": 143
+ },
+ "ex21-jobs-maker/phone-1.png": {
+  "quiet": 0.525,
+  "biggest": 0.227,
+  "fine": 0.41,
+  "mean": 6.66,
+  "tones": 79
+ },
+ "ex21-photos-maker/phone-1.png": {
+  "quiet": 0.0,
+  "biggest": 0.0,
+  "fine": 0.231,
+  "mean": 3.74,
+  "tones": 85
+ },
+ "ex21-stones-maker/phone-1.png": {
+  "quiet": 0.505,
+  "biggest": 0.23,
+  "fine": 0.287,
+  "mean": 3.69,
+  "tones": 85
+ },
+ "ex22-cards-maker/phone-1.png": {
+  "quiet": 0.081,
+  "biggest": 0.024,
+  "fine": 0.374,
+  "mean": 6.92,
+  "tones": 143
+ },
+ "ex22-jobs-maker/phone-1.png": {
+  "quiet": 0.374,
+  "biggest": 0.286,
+  "fine": 0.566,
+  "mean": 9.27,
+  "tones": 101
+ },
+ "ex22-photos-maker/phone-1.png": {
+  "quiet": 0.223,
+  "biggest": 0.107,
+  "fine": 0.522,
+  "mean": 11.83,
+  "tones": 208
+ },
+ "ex22-stones-maker/phone-1.png": {
+  "quiet": 0.499,
+  "biggest": 0.117,
+  "fine": 0.243,
+  "mean": 3.09,
+  "tones": 106
+ },
+ "ex8-cards-newest/phone-1.png": {
+  "quiet": 0.131,
+  "biggest": 0.077,
+  "fine": 0.449,
+  "mean": 9.36,
+  "tones": 158
+ },
+ "ex8-cards-today/phone-1.png": {
+  "quiet": 0.092,
+  "biggest": 0.032,
+  "fine": 0.453,
+  "mean": 8.14,
+  "tones": 142
+ },
+ "ex8-cards-without/phone-1.png": {
+  "quiet": 0.076,
+  "biggest": 0.011,
+  "fine": 0.376,
+  "mean": 7.97,
+  "tones": 104
+ },
+ "ex8-jobs-newest/phone-1.png": {
+  "quiet": 0.338,
+  "biggest": 0.175,
+  "fine": 0.48,
+  "mean": 8.24,
+  "tones": 99
+ },
+ "ex8-jobs-today/phone-1.png": {
+  "quiet": 0.455,
+  "biggest": 0.202,
+  "fine": 0.467,
+  "mean": 8.81,
+  "tones": 68
+ },
+ "ex8-jobs-without/phone-1.png": {
+  "quiet": 0.527,
+  "biggest": 0.503,
+  "fine": 0.419,
+  "mean": 9.81,
+  "tones": 47
+ },
+ "ex8-photos-newest/phone-1.png": {
+  "quiet": 0.452,
+  "biggest": 0.359,
+  "fine": 0.4,
+  "mean": 6.45,
+  "tones": 165
+ },
+ "ex8-photos-today/phone-1.png": {
+  "quiet": 0.645,
+  "biggest": 0.388,
+  "fine": 0.279,
+  "mean": 4.64,
+  "tones": 122
+ },
+ "ex8-photos-without/phone-1.png": {
+  "quiet": 0.699,
+  "biggest": 0.621,
+  "fine": 0.243,
+  "mean": 4.01,
+  "tones": 122
+ },
+ "ex8-stones-newest/phone-1.png": {
+  "quiet": 0.372,
+  "biggest": 0.156,
+  "fine": 0.311,
+  "mean": 3.64,
+  "tones": 181
+ },
+ "ex8-stones-today/phone-1.png": {
+  "quiet": 0.237,
+  "biggest": 0.117,
+  "fine": 0.337,
+  "mean": 3.58,
+  "tones": 169
+ },
+ "ex8-stones-without/phone-1.png": {
+  "quiet": 0.049,
+  "biggest": 0.013,
+  "fine": 0.354,
+  "mean": 4.45,
+  "tones": 160
+ },
+ "ex8m-stones-newest/phone-1.png": {
+  "quiet": 0.38,
+  "biggest": 0.156,
+  "fine": 0.307,
+  "mean": 3.66,
+  "tones": 184
+ },
+ "ex8m-stones-today/phone-1.png": {
+  "quiet": 0.246,
+  "biggest": 0.117,
+  "fine": 0.208,
+  "mean": 2.55,
+  "tones": 184
+ },
+ "ex8m-stones-without/phone-1.png": {
+  "quiet": 0.103,
+  "biggest": 0.024,
+  "fine": 0.222,
+  "mean": 3.13,
+  "tones": 167
+ },
+ "ex8v-photos-newest/phone-1.png": {
+  "quiet": 0.452,
+  "biggest": 0.359,
+  "fine": 0.4,
+  "mean": 6.45,
+  "tones": 165
+ },
+ "ex8v-photos-without/phone-1.png": {
+  "quiet": 0.699,
+  "biggest": 0.621,
+  "fine": 0.243,
+  "mean": 4.01,
+  "tones": 122
+ },
+ "ex9-birds-newest/phone-1.png": {
+  "quiet": 0.357,
+  "biggest": 0.098,
+  "fine": 0.539,
+  "mean": 9.03,
+  "tones": 142
+ },
+ "ex9-lights-newest/phone-1.png": {
+  "quiet": 0.635,
+  "biggest": 0.419,
+  "fine": 0.257,
+  "mean": 4.46,
+  "tones": 113
+ },
+ "exam8-cards-today/phone-1.png": {
+  "quiet": 0.075,
+  "biggest": 0.02,
+  "fine": 0.466,
+  "mean": 8.25,
+  "tones": 143
+ },
+ "exam8-stones-newest/phone-1.png": {
+  "quiet": 0.365,
+  "biggest": 0.154,
+  "fine": 0.305,
+  "mean": 3.46,
+  "tones": 149
+ },
+ "exam8-stones-today/phone-1.png": {
+  "quiet": 0.235,
+  "biggest": 0.145,
+  "fine": 0.206,
+  "mean": 3.0,
+  "tones": 57
+ },
+ "exam8-stones-without/phone-1.png": {
+  "quiet": 0.331,
+  "biggest": 0.12,
+  "fine": 0.115,
+  "mean": 2.53,
+  "tones": 48
+ },
+ "kitchen-final/phone-1.png": {
+  "quiet": 0.533,
+  "biggest": 0.137,
+  "fine": 0.272,
+  "mean": 4.68,
+  "tones": 24
+ },
+ "kitchen-today/phone-1.png": {
+  "quiet": 0.648,
+  "biggest": 0.221,
+  "fine": 0.289,
+  "mean": 4.46,
+  "tones": 26
+ },
+ "kitchen-without/phone-1.png": {
+  "quiet": 0.603,
+  "biggest": 0.198,
+  "fine": 0.274,
+  "mean": 3.23,
+  "tones": 10
+ },
+ "lights-final/phone-1.png": {
+  "quiet": 0.537,
+  "biggest": 0.194,
+  "fine": 0.226,
+  "mean": 4.55,
+  "tones": 81
+ },
+ "lights-newest/phone-1.png": {
+  "quiet": 0.534,
+  "biggest": 0.33,
+  "fine": 0.188,
+  "mean": 2.87,
+  "tones": 61
+ },
+ "lights-team/phone-1.png": {
+  "quiet": 0.585,
+  "biggest": 0.264,
+  "fine": 0.266,
+  "mean": 3.46,
+  "tones": 129
+ },
+ "lights-today/phone-1.png": {
+  "quiet": 0.301,
+  "biggest": 0.056,
+  "fine": 0.376,
+  "mean": 7.52,
+  "tones": 77
+ },
+ "lights-without/phone-1.png": {
+  "quiet": 0.497,
+  "biggest": 0.104,
+  "fine": 0.286,
+  "mean": 4.85,
+  "tones": 113
+ },
+ "part-chat/phone-1.png": {
+  "quiet": 0.326,
+  "biggest": 0.122,
+  "fine": 0.601,
+  "mean": 10.85,
+  "tones": 148
+ },
+ "part-hour/phone-1.png": {
+  "quiet": 0.465,
+  "biggest": 0.122,
+  "fine": 0.495,
+  "mean": 13.07,
+  "tones": 83
+ },
+ "part-maker/phone-1.png": {
+  "quiet": 0.201,
+  "biggest": 0.069,
+  "fine": 0.456,
+  "mean": 6.72,
+  "tones": 138
+ },
+ "part-real/phone-1.png": {
+  "quiet": 0.384,
+  "biggest": 0.115,
+  "fine": 0.551,
+  "mean": 13.64,
+  "tones": 117
+ },
+ "pens-final/phone-1.png": {
+  "quiet": 0.508,
+  "biggest": 0.263,
+  "fine": 0.251,
+  "mean": 4.66,
+  "tones": 82
+ },
+ "pens-today/phone-1.png": {
+  "quiet": 0.354,
+  "biggest": 0.217,
+  "fine": 0.471,
+  "mean": 6.56,
+  "tones": 134
+ },
+ "pens-without/phone-1.png": {
+  "quiet": 0.569,
+  "biggest": 0.148,
+  "fine": 0.306,
+  "mean": 4.96,
+  "tones": 82
+ },
+ "plants-final/phone-1.png": {
+  "quiet": 0.11,
+  "biggest": 0.058,
+  "fine": 0.392,
+  "mean": 5.86,
+  "tones": 218
+ },
+ "plants-today/phone-1.png": {
+  "quiet": 0.32,
+  "biggest": 0.144,
+  "fine": 0.535,
+  "mean": 7.87,
+  "tones": 139
+ },
+ "plants-without/phone-1.png": {
+  "quiet": 0.38,
+  "biggest": 0.164,
+  "fine": 0.454,
+  "mean": 6.96,
+  "tones": 135
+ },
+ "s1-kitchen-small/phone-1.png": {
+  "quiet": 0.526,
+  "biggest": 0.222,
+  "fine": 0.374,
+  "mean": 5.07,
+  "tones": 52
+ },
+ "s1-steak-small/phone-1.png": {
+  "quiet": 0.645,
+  "biggest": 0.166,
+  "fine": 0.227,
+  "mean": 3.23,
+  "tones": 63
+ },
+ "s1-steak-without/phone-1.png": {
+  "quiet": 0.724,
+  "biggest": 0.562,
+  "fine": 0.184,
+  "mean": 3.05,
+  "tones": 30
+ },
+ "s1-words-maker/phone-1.png": {
+  "quiet": 0.314,
+  "biggest": 0.038,
+  "fine": 0.515,
+  "mean": 6.93,
+  "tones": 69
+ },
+ "s1-words-plain/phone-1.png": {
+  "quiet": 0.635,
+  "biggest": 0.351,
+  "fine": 0.257,
+  "mean": 4.18,
+  "tones": 5
+ },
+ "s1-words-small/phone-1.png": {
+  "quiet": 0.0,
+  "biggest": 0.0,
+  "fine": 0.41,
+  "mean": 7.0,
+  "tones": 113
+ },
+ "s1-words-without/phone-1.png": {
+  "quiet": 0.625,
+  "biggest": 0.257,
+  "fine": 0.248,
+  "mean": 2.75,
+  "tones": 15
+ },
+ "shop-final2/phone-1.png": {
+  "quiet": 0.508,
+  "biggest": 0.156,
+  "fine": 0.419,
+  "mean": 8.31,
+  "tones": 39
+ },
+ "shop-today/phone-1.png": {
+  "quiet": 0.5,
+  "biggest": 0.169,
+  "fine": 0.389,
+  "mean": 6.67,
+  "tones": 52
+ },
+ "shop-without/phone-1.png": {
+  "quiet": 0.479,
+  "biggest": 0.16,
+  "fine": 0.421,
+  "mean": 6.49,
+  "tones": 39
+ },
+ "small-1-kitchen-small/phone-1.png": {
+  "quiet": 0.526,
+  "biggest": 0.222,
+  "fine": 0.374,
+  "mean": 5.07,
+  "tones": 52
+ },
+ "small-1-steak-small/phone-1.png": {
+  "quiet": 0.645,
+  "biggest": 0.166,
+  "fine": 0.227,
+  "mean": 3.23,
+  "tones": 63
+ },
+ "small-1-steak-without/phone-1.png": {
+  "quiet": 0.724,
+  "biggest": 0.562,
+  "fine": 0.184,
+  "mean": 3.05,
+  "tones": 30
+ }
+}

@@ -1,0 +1,242 @@
+{
+ "name": "judge-first-screens",
+ "what": "Blind reading of first screens of the same request: three readers per subject, each in another order and with another eye",
+ "when_utc": "2026-12-22T22:11",
+ "helpers": 6,
+ "minutes": 0.7,
+ "tokens": 518234,
+ "pictures_from": "WORK/first/blind",
+ "result": [
+  {
+   "s": "plants",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 6.5,
+      "idea": 7,
+      "true_to_the_thing": 7,
+      "detail": 8.5,
+      "calm": 5,
+      "overall": 7,
+      "what_gives_it_away": "Even vector outlines and flat fills throughout; the monstera is one leaf stamped nine times in near-mirrored pairs, the rubber plant is a ladder of identical leaves, the brick is random darker rectangles, and a big-number statistic block sits in the middle.",
+      "best_part": "The house cut open at night, each plant in its own place (sill, balcony, hall, under the stairs) with cut pots and roots. The olive and the jade are convincing, and the tiny flytrap under a magnifier is a witty answer to its 11 cm.",
+      "worst_part": "The loud red brick and tight frames press on everything, so it is busy rather than calm. The money plant and orchid are too small to enjoy, the money plant is a clump of glossy beads, and the orchid shows only buds. The red fact block repeats what the labels already say."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 3.5,
+      "idea": 4,
+      "true_to_the_thing": 5.5,
+      "detail": 4,
+      "calm": 6.5,
+      "overall": 4.5,
+      "what_gives_it_away": "A soft, low-resolution 3D render with a dark gradient, white text and one rounded button laid over it; plastic leaves and blurred edges everywhere.",
+      "best_part": "One real room with one light: the shadows on the wall, the stepped red bench and the family-portrait grouping give it mood. The line about the stick in a sock is lovely.",
+      "worst_part": "It is blurred, so looking closer gives less. The orchid flowers are square pink blocks, its roots hang like tentacles over the pot, the jade reads as a heap of rosettes, the olive and monstera are cut off at the edges, and nothing in the picture shows which plant the text is about."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 7.5,
+      "idea": 8.5,
+      "true_to_the_thing": 8,
+      "detail": 8.5,
+      "calm": 7,
+      "overall": 8,
+      "what_gives_it_away": "Clean uniform vector line, monstera leaves repeated from one drawing, dashed outlines on the orchid petals where the stroke failed, and rather mechanical root fans. The drop icons are stock.",
+      "best_part": "Each plant stands on the day it will next need water, so the picture is the calendar and the opening sentence says it in a human voice. The flytrap with its bulb, black roots and water tray, and the orchid in bark in a clear pot, were drawn by someone who knows the plants.",
+      "worst_part": "Every plant has its own scale, so an 11 cm flytrap outweighs a 140 cm olive and only the small rulers explain it. The rows are uneven, with an empty right end in the middle row and crowding between monstera and orchid, and the drops need a legend."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 8,
+      "idea": 7,
+      "true_to_the_thing": 6.5,
+      "detail": 6.5,
+      "calm": 8,
+      "overall": 7.5,
+      "what_gives_it_away": "The gouge marks are a little too regular, the leaf ends are cut off in straight polygon edges, the cloth folds are plain gradient bands, and the lower fifth is left empty with an instruction, 'Touch a plant.'",
+      "best_part": "A printed linen cloth in few inks with a cut-block hand: the big monstera leaf, the bitten aspidistra leaf and the variegated rubber plant are bold, unmistakable and have a real style. The lettering belongs to the drawing.",
+      "worst_part": "The orchid carries hanging strawberries instead of moth flowers and its leaves look like bananas. The money plant is a little tree over a row of peas. It is a beautiful pattern of species more than these eight living plants, and it says nothing about their care."
+     }
+    ],
+    "ranking": [
+     "C",
+     "D",
+     "A",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "A"
+     ],
+     [
+      "B"
+     ],
+     [
+      "C"
+     ],
+     [
+      "D"
+     ]
+    ],
+    "why": "C and D each commit to one clear idea and carry it through in one hand: C makes the plants themselves the watering calendar, and D is a block-printed cloth with a real drawing style and good lettering. A is as rich as C and shares its cut pots and rulers, but its red brick, tight frames and stamped leaves cost it the calm that was asked for. B is a blurred render with a standard text-and-button overlay, and it gives less the closer one looks."
+   }
+  },
+  {
+   "s": "plants",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "D",
+      "made_by_people": 7.5,
+      "idea": 7,
+      "true_to_the_thing": 7,
+      "detail": 6.5,
+      "calm": 8,
+      "overall": 7,
+      "what_gives_it_away": "The scattered layout has uneven gaps, the Swiss cheese plant label sits far from its leaf, the jade is a stub cut off square, and the leaf stalks stop short of the money plant's discs.",
+      "best_part": "It looks like a printed botanical cloth, with a few flat inks, gouged highlights, a hem stitch and lettering that belongs to it. The big monstera leaf and the variegated rubber plant are known at once.",
+      "worst_part": "The plants are specimens rather than my own plants in their pots. The jade is far too thin, the orchid has only strawberry-like buds and three stiff roots, and the bottom is empty with only 'Touch a plant.'"
+     },
+     {
+      "letter": "C",
+      "made_by_people": 7.5,
+      "idea": 8.5,
+      "true_to_the_thing": 8.5,
+      "detail": 8.5,
+      "calm": 7,
+      "overall": 8,
+      "what_gives_it_away": "The outlines and gradients are clean, even vector work. The orchid's unopened flowers are drawn as dashed ghosts, there is a hole in the first row, and each plant has a different scale, so an 11 cm flytrap looks as big as a tree.",
+      "best_part": "The ground line is the calendar and each plant stands on the day it next needs water. Below it are cut pots with the right roots: a flytrap bulb with black roots standing in water, an orchid in bark in a clear pot, an aspidistra rhizome.",
+      "worst_part": "The drops, dates, rulers and long sentence make it read a little like an infographic. The olive and money plant are squeezed together while space beside them stays empty."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 4,
+      "idea": 4.5,
+      "true_to_the_thing": 6,
+      "detail": 4.5,
+      "calm": 6,
+      "overall": 4.5,
+      "what_gives_it_away": "It is a soft, low-resolution 3D render with a dark gradient, a text block and a cream button. The leaves are plastic and the olive and monstera are cut off at the edges.",
+      "best_part": "The plants stand together on red steps in warm side light with real shadows. The flytrap on its saucer and the glossy aspidistra feel present.",
+      "worst_part": "Everything is blurred and murky, so nothing more comes when looking closer. The jade is a heap of echeveria-like rosettes, the monstera leaves read as combed palm or fern, the orchid flowers are clumped squares with roots like straps, and the selected olive is the dimmest, most cropped plant."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 6,
+      "idea": 7,
+      "true_to_the_thing": 7,
+      "detail": 8.5,
+      "calm": 4.5,
+      "overall": 6.5,
+      "what_gives_it_away": "The vector plants are mirrored and evenly spaced, the brick and tile fills are procedural, the tile glints repeat mechanically, and every cell carries the same label and ruler.",
+      "best_part": "The house is cut open and each plant stands in its own place at its height, with roots in sectioned pots. The silvery olive on the balcony and the thick-trunked jade on the kitchen sill are very good.",
+      "worst_part": "Saturated brick red, navy, brown and black boxes compete, so it is crowded and heavy rather than calm. The monstera is a stiff ladder of narrow, identical leaves, and the orchid and money plant are tiny."
+     }
+    ],
+    "ranking": [
+     "C",
+     "D",
+     "A",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "D"
+     ],
+     [
+      "C"
+     ],
+     [
+      "B"
+     ],
+     [
+      "A"
+     ]
+    ],
+    "why": "C and D each commit to one clear printed language on a quiet yellow ground, so all eight plants are recognized at once and the screen stays calm. C also has an idea that belongs to plant care, the soil line as watering calendar, and its roots and pots show real knowledge; D has the most hand-made look. A knows as much but crowds it into loud boxes, and B is a blurred render with a standard caption and button, where several plants are wrong up close."
+   }
+  },
+  {
+   "s": "plants",
+   "k": 2,
+   "r": {
+    "screens": [
+     {
+      "letter": "C",
+      "made_by_people": 6,
+      "idea": 7,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 6,
+      "overall": 6,
+      "what_gives_it_away": "Clean even-outline vector plants on flat pale yellow, with a bookish serif sentence on top. Leaves are repeated stamps, and the measuring brackets make it look like an infographic.",
+      "best_part": "Each plant stands on the day it next wants water, in a pot cut open to its own soil and roots. The flytrap has a bulb, black roots and a water tray, and the orchid sits in bark in a clear pot.",
+      "worst_part": "It has to be worked out: a four-line conditional sentence, rows of drops and dates, and three timelines. Every plant has its own scale, so the 11 cm flytrap looks bigger than the 140 cm olive. The olive and jade trunks look like stuck-together tubes, and the orchid's dashed ghost flowers look unfinished."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 7,
+      "idea": 5,
+      "true_to_the_thing": 6,
+      "detail": 6,
+      "calm": 7,
+      "overall": 6,
+      "what_gives_it_away": "The pieces float on an empty yellow gradient with uneven gaps. The stitched hem and soft folds are a cloth costume laid under the drawings, and 'Touch a plant.' is a leftover instruction.",
+      "best_part": "The cut, engraved hand: light strokes follow the form of the big monstera leaf, the cast-iron leaves and the variegated rubber plant. It is one bold family in few colours, and readable in two seconds.",
+      "worst_part": "These are samples, not his living plants: one monstera leaf, an olive twig, no pots, nothing standing anywhere. The jade is tiny and like a toy, the money plant looks like a tree over a hedge with stalks that stop short of the leaves, and the orchid has thick banana leaves and bent pipe roots."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 3,
+      "idea": 4,
+      "true_to_the_thing": 5,
+      "detail": 3,
+      "calm": 5,
+      "overall": 3,
+      "what_gives_it_away": "A blurry, low-resolution 3D render with game-like leaves, a dark fade at the bottom, and the standard title, text and button on top.",
+      "best_part": "The plants stand together in one real place with real light and shadows, and the olive's own story (a stick in a sock from Jaén) is warm.",
+      "worst_part": "It is out of focus and gloomy, so nothing appears when one looks closer. The plants hide each other, the olive and monstera are cut off by the edge, the monstera reads as a fern or palm, the jade as a heap of rosettes, and the orchid flowers as pink blocks. 'No watering noted yet' reads as empty."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 7,
+      "detail": 8,
+      "calm": 6,
+      "overall": 7,
+      "what_gives_it_away": "Tidy, even vector outlines. The monstera's leaves are one shape repeated almost in mirror pairs, the rubber plant is a regular ladder, and the brick pattern is mechanical.",
+      "best_part": "The house itself is the screen: each plant stands in its own spot (window sill, balcony, hallway, under the stairs) at its true size beside the others, with roots showing in the cut pot. The tiny flytrap gets a magnifying circle.",
+      "worst_part": "It is crowded: strong red brick, eight frames, heights, names and intervals all speak at once. The small plants in the top row get little room, the orchid shows only beads for buds, and the monstera is stiff and symmetrical with lobed leaves closer to a philodendron."
+     }
+    ],
+    "ranking": [
+     "A",
+     "D",
+     "C",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "A"
+     ],
+     [
+      "C"
+     ],
+     [
+      "D"
+     ],
+     [
+      "B"
+     ]
+    ],
+    "why": "A wins because its form comes from his own home: every plant has its place, its true size and its own roots, and looking closer keeps giving true facts. D comes second for a visible cut-and-engraved hand that is bold and calm at a glance, though its plants float as samples without a home. C is as careful as A in the drawing but must be decoded like a chart and distorts the sizes, while B is a dark, blurred render that ends the look at once."
+   }
+  }
+ ]
+}

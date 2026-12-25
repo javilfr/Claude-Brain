@@ -1,0 +1,15 @@
+{
+ "name": "start-price-of-a-reader",
+ "what": "The same small question asked by a default helper and by two named ones, to compare what a start costs",
+ "when_utc": "2026-12-24T02:22",
+ "helpers": 4,
+ "minutes": 0.2,
+ "tokens": 147583,
+ "pictures_from": null,
+ "result": [
+  "WORK/wt-studio/kits/look/see.js:22 (definition, value 8)\nWORK/wt-studio/kits/look/see.js:112 (use)",
+  "WORK/wt-studio/kits/look/see.js:22 (defines, AT_ONCE = 8)\nWORK/wt-studio/kits/look/see.js:112 (uses)",
+  "WORK/wt-studio/kits/look/see.js:22 — defines `const AT_ONCE = 8;` (with a trailing comment explaining the concurrency cap)\nWORK/wt-studio/kits/look/see.js:112 — uses AT_ONCE in `Math.min(AT_ONCE, left.length)` to cap concurrent `Promise.all` workers\nCoverage: Grep for `AT_ONCE` (case-sensitive, all file types) across the whole kits/look/ folder; only see.js matched.",
+  "WORK/wt-studio/kits/look/see.js:22 (defines: const AT_ONCE = 8)\nWORK/wt-studio/kits/look/see.js:112 (uses: Math.min(AT_ONCE, left.length))"
+ ]
+}

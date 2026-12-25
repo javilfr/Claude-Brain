@@ -1,0 +1,505 @@
+{
+ "name": "judge-looks",
+ "what": "Blind reading of three apps, each built three times: the look from pictures in two orders, the working from use",
+ "when_utc": "2026-12-22T22:47",
+ "helpers": 6,
+ "minutes": 1.0,
+ "tokens": 563369,
+ "pictures_from": null,
+ "result": {
+  "pens": [
+   {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 4,
+      "detail": 6,
+      "calm": 9,
+      "true_to_the_thing": 7,
+      "own_character": 5,
+      "overall": 6.5,
+      "faults": [
+       "A-1 and A-3: every row is the same template (pen, bold name, grey line, ink squiggle) on one flat grey-blue ground, so no area has a look of its own; it reads as a tidy product list",
+       "A-1: Ranga 3C is drawn as a sharply pointed cigar at both ends with stripes along the barrel; the real one is a blunter ebonite pen, and this looks more like a leaf than a pen",
+       "A-1: Pilot Custom 823 ink chamber is dull grey-black with a piston rod drawn as a thin line; its ink is Tsuki-yo blue but no blue shows, and the cap is milky brown instead of clear amber",
+       "A-2: nibs are angular, straight-sided kites with a hard corner at the shoulder; the big Pelikan nib is a simplified diamond with two small curls and no Pelikan crest",
+       "A-2: the Pelikan clip is a plain spear with a small scratch on it, not the recognizable pelican beak",
+       "A-1: Waterman 52 lever is a short plain bar without the round end, and the clip is generic",
+       "A-2: the writing band is mostly empty at the first moment, one small loop beside the nib, and the stroke does not come from the nib's tip",
+       "A-2: below the specifications the page stops with bare ground; nothing explains the filling system or adds depth",
+       "A-3: the phone in the dark is identical to the light one, so there is no dark version",
+       "A-1: names at the end of the list and the add form are large empty boxes, the plainest part of the app"
+      ],
+      "reads_unfinished": [
+       "\"Dry\" alone on a line with no mark beside it",
+       "\"Add a pen\" with a blank white outline of a pen and four empty boxes"
+      ],
+      "one_line": "Clean, calm and accurate at a glance, but a uniform list with too little depth to answer \"much more detailed in every aspect\"."
+     },
+     {
+      "label": "B",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 8,
+      "true_to_the_thing": 8.5,
+      "own_character": 8.5,
+      "overall": 8.5,
+      "faults": [
+       "B-1 and B-3: Pelikan M800, Parker 51, Lamy 2000, Custom 823 and TWSBI are recognizable at once, but the pens in the tray carry only years, no names, so you must match them to the list by year",
+       "B-1: the nine pens fill the width almost edge to edge; the outer trays nearly touch the screen edge",
+       "B-2: nib lettering is broken by the dark reflection: the I of PILOT and the C of 18C-750 nearly vanish; on the TWSBI cap band the W is lost under a highlight in B-3",
+       "B-2: nibs have a waist and then run almost parallel into the section, a slightly hourglass outline; the bird in the Pelikan crest is a crude scribble when large",
+       "B-1: nib pictures in the list are cut with a hard vertical edge on white, which looks chopped rather than laid down",
+       "B-1: Pelikan Souverän M800 and TWSBI Diamond 580 break onto two lines, so row heights are uneven",
+       "B-1: the filling-system icons are abstract boxes that do not explain themselves, and the filter row ends in a half-width line",
+       "B-1: every ink sample is the same scribble in another colour",
+       "B-3: Custom 823 ink reads greyish navy behind brown, slightly muddy",
+       "B-3: the phone in the dark is identical to the light one, so there is no dark version",
+       "B-3: on the computer there is unused blue ground to the right of and below the tray"
+      ],
+      "reads_unfinished": [
+       "\"Dry\" beside a pale grey scribble",
+       "\"Add a pen\" form with empty lines at the end of the collection"
+      ],
+      "one_line": "The whole collection lies in a pen tray on the first screen with convincing materials, and each page goes deeper into nib, ink, length and filling system without crowding."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 8.5,
+      "calm": 6.5,
+      "true_to_the_thing": 7.5,
+      "own_character": 9.5,
+      "overall": 8,
+      "faults": [
+       "C-1 and C-3: the Pelikan M800 nib is two-tone the wrong way round, gold centre with a silver rim; the real one has a gold rim and a silver centre",
+       "C-1: the giant \"1.35 ml\" is the loudest thing on the first screen although it is a minor fact about one pen, while the app's name is tiny",
+       "C-1: on the phone all three pens of the first row are cut off by the screen, so no whole pen is visible on opening",
+       "C-1: ink lines, scribbles, dimension lines, grid and names compete in the same strip above the pens; the Pelikan's ink line runs down through the text zone right beside its name",
+       "C-1 and C-3: the Lamy's ink line stops short under the hatching and the Waterman and Onoto lines hang loose, which looks like a drawing error",
+       "C-1: the coil over the Parker 51 runs almost to the left edge of the screen and the 137 mm line sits against it",
+       "C-1: Ranga 3C is flat olive with sparse scratches and square ends, more like painted wood than rippled ebonite",
+       "C-1: Esterbrook J lever and Waterman lever are plain slots; the Pilot clip ball and Pelikan clip are good but have a drawn, vector finish",
+       "C-2: the Custom 823 cap shows a horizontal liquid-like edge, as if the cap were half full of ink",
+       "C-2: the vacuum symbol is the same small generic drawing on every page and the right column has large bare areas of grid",
+       "C-2: the enlarged Pilot nib has invented vine scrolls and flat screen-type lettering",
+       "C-3: in the dark the black Pelikan, Lamy and their caps sink into the dark grey ground"
+      ],
+      "reads_unfinished": [
+       "\"dry\" with colourless scratches and loose ends above the three uninked pens",
+       "\"Add a pen\" alone at the bottom of the page"
+      ],
+      "one_line": "The boldest idea: pens drawn to one scale on graph paper, each writing its own ink, with a real dark version, but busier and with a wrong Pelikan nib."
+     }
+    ],
+    "ranking": [
+     "B",
+     "C",
+     "A"
+    ],
+    "why": "B best meets the request: all nine pens are whole and recognizable on the first screen, with the most convincing materials, and the detail deepens page by page while staying calm. C is close behind and has the strongest character and the only real dark version, but its first screen is busier, cuts the pens off, leads with an odd \\\"1.35 ml\\\" and reverses the Pelikan's two-tone nib. A is accurate and quiet but is one repeated row on one flat ground, so it feels like a neat catalogue list rather than a much more detailed redesign."
+   },
+   {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 1.5,
+      "detail": 9,
+      "calm": 7,
+      "true_to_the_thing": 8.5,
+      "own_character": 9.5,
+      "overall": 8.4,
+      "faults": [
+       "pens-C-1, first screen: the biggest thing is '1.35 ml', a fact about one pen. It is striking, but as an opening headline it needs a moment to understand, and the app name 'Nibs' is tiny.",
+       "pens-C-1, first screen: all three pens are cut by the bottom of the phone. No pen is seen whole without scrolling, and the collection is never seen together on the phone.",
+       "pens-C-1, left edge: the Parker's coil of ink and its 137 mm measure sit almost against the screen edge, outside the text margin. The third column is equally tight on the right.",
+       "pens-C-1 and C-3: the ink line does not reach the drawn mark on the Lamy, Waterman and Onoto, while it does on the others, so it looks like a small slip.",
+       "pens-C-1: grid paper, measure lines, ink marks, labels and caps all compete in narrow columns. It is the busiest of the three, though still ordered.",
+       "pens-C-1: the vertical ink line runs right beside the Pelikan name and forces it into four short lines.",
+       "Truth: the Ranga's green ebonite is flat with sparse flecks instead of a real ripple. The Waterman's lever is a plain slot without its round end, and the Pelikan's nib is simplified with little engraving in the overview. The Parker 51, Lamy 2000 with its two small ears, Custom 823, TWSBI with its spring and red cap emblem, and Esterbrook J are immediately recognizable.",
+       "pens-C-2, single pen: the right half is loosely filled below the ink. The pen is longer than the screen, so it is never seen whole."
+      ],
+      "reads_unfinished": [
+       "'dry' under three pens with faint colourless scratches: reads as intended, only slightly empty",
+       "'Add a pen' as a lone link at the foot"
+      ],
+      "one_line": "A measured drawing sheet where every pen lies open and writes its own mark in its own ink; bold, specific, and the only one that truly changes in the dark."
+     },
+     {
+      "label": "B",
+      "looks_generated": 2.5,
+      "detail": 8.5,
+      "calm": 8.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 8,
+      "overall": 8.1,
+      "faults": [
+       "pens-B-3, phone in the dark: nothing changes. It is the same pale blue and white screen.",
+       "pens-B-3, computer: the tray leaves a wide empty blue strip on its right and a blank band beneath, so the left half looks unfilled.",
+       "pens-B-2: the large nibs are too bulbous with a pinched waist, almost fish-shaped. The real Pelikan and Pilot nibs have straighter shoulders, and the Pelikan emblem is a rough scribble.",
+       "pens-B-1, list: the nib pictures end in a hard vertical cut on the right, with their shadow cut off too.",
+       "pens-B-1, list: the same looping scribble is repeated on all nine rows with only the colour changed, so the list becomes uniform.",
+       "pens-B-1, tray: only years stand under the pens, not names, and they are not in order of year.",
+       "pens-B-1: 'Pelikan Souverän M800' and 'TWSBI Diamond 580' break onto two lines, so rows have uneven heights. The filter row breaks into two lines with a loose end.",
+       "pens-B-3: the lettering on the TWSBI band is washed out in the middle by the highlight, and the tiny imprints are unreadable.",
+       "Truth: the Esterbrook J has a ball-ended lever and very small black ends, where the real one has a plain lever and larger black ends. The Parker's gold cap looks like wood grain rather than fine engraved lines. The Lamy, Pelikan, 823, Waterman with its round-ended lever, TWSBI and rippled Ranga are very convincing."
+      ],
+      "reads_unfinished": [
+       "'Dry' with a grey scribble on three rows",
+       "the 'Add a pen' form with empty lines 'Maker', 'Model', 'Year' always open at the foot"
+      ],
+      "one_line": "All nine pens lie whole in a tray at first sight, then nibs, ink samples and a labelled filling drawing; the calmest rich version, with a more ordinary list below."
+     },
+     {
+      "label": "A",
+      "looks_generated": 4.5,
+      "detail": 6,
+      "calm": 8.5,
+      "true_to_the_thing": 6.5,
+      "own_character": 5,
+      "overall": 6,
+      "faults": [
+       "pens-A-3, phone in the dark: nothing changes. It is the same pale grey-green screen.",
+       "pens-A-1: every pen gets the same row with the same three lines on the same flat ground. It is a well-made shop list, and no part has a look of its own.",
+       "pens-A-2: the pen page is mostly a plain table, with the lower part blank and little to discover beyond one nib and a short squiggle.",
+       "pens-A-2: the ink mark is only a couple of loops at the far left with a gap before the nib. It looks stopped halfway in the captured moment.",
+       "Truth: the Ranga is a pointed zeppelin with stripes like wood or grass. The Pilot 823 is milky caramel with grey ink instead of clear amber with blue. The Pelikan has a single broad cap band and a generic pointed clip instead of the pelican beak. The Lamy bulges too much at the middle, and the Esterbrook has one band and blotchy camouflage. The Parker and TWSBI are good.",
+       "pens-A-1: pens are small on the phone, so their engraving and lettering cannot be read, and caps step out abruptly over barrels.",
+       "pens-A-1: the 'Add a pen' form is a stack of standard rounded boxes and a full-width button that could belong to any app."
+      ],
+      "reads_unfinished": [
+       "the blank white outline pen above 'Add a pen'",
+       "four empty boxes 'Maker', 'Model', 'Year', 'Nib'",
+       "'Dry' alone where the others have an ink mark"
+      ],
+      "one_line": "Clean, quiet and easy to read with decent pens, but it stays a tidy catalogue list and falls short of 'much more detailed in every aspect'."
+     }
+    ],
+    "ranking": [
+     "C",
+     "B",
+     "A"
+    ],
+    "why": "C and B are close: C wins narrowly because every pen lies open, writes a different mark in its own ink and is measured on the same sheet, so it could only be this app, and it is the only one that works in the dark. B is calmer and shows all nine convincing pens whole at first sight, with the richest single pages, but its list repeats one scribble, its big nibs are misshapen and the computer view leaves empty blue. A is clean but plain: identical rows, a table, a standard form and several pens (Ranga, Pilot, Pelikan) that are only roughly the real model."
+   }
+  ],
+  "lights": [
+   {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 8.5,
+      "true_to_the_thing": 9,
+      "own_character": 9,
+      "overall": 8.7,
+      "faults": [
+       "lights-A-1, opening screen: only the lantern of each light is shown, so towers known by their body (Kõpu's buttresses, Punta Penna's height) are less recognizable until you scroll or open them",
+       "lights-A-1, opening screen: names switch between bold and regular weight (Tower of Hercules bold, La Jument regular) and nothing visible explains it; it looks like an inconsistency",
+       "lights-A-1 and A-3, 'All at one scale': the hills under Tower of Hercules and Kõpu are steep, artificial cones; the text admits the ground is narrowed, but Hercules looks as if it stands on a termite mound",
+       "lights-A-1, scale drawing on the phone: La Jument and its height label are cut at the right edge; it scrolls sideways without a clear sign of it",
+       "lights-A-1, map: labels are crowded around Europe, the leader line for Punta Penna runs across the Mediterranean and the one for Kõpu across Scandinavia",
+       "lights-A-3, phone in the dark: towers go muddy and dim, Cape Hatteras and Punta Penna nearly sink into the background; only Peggys Cove visibly shines at that moment",
+       "lights-A-3, computer: seven lights split into rows of four and three with different widths, slightly uneven but filled",
+       "lights-A-2, single pages: large plain white gaps between the sections under the drawing; clouds are the same stock shape on several lights"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A pilot book drawn for exactly these seven lights: engraved lanterns, true flash rhythms, true heights, and each tower correct down to the turret beside Hercules' lantern."
+     },
+     {
+      "label": "B",
+      "looks_generated": 3.5,
+      "detail": 7.5,
+      "calm": 6.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 9,
+      "overall": 7.6,
+      "faults": [
+       "lights-B-1, opening screen: the title 'Lights' is tiny, tilted and squeezed onto the stair stringer, touching the arch of Peggys Cove; easy to miss",
+       "lights-B-1: saturated yellow wall, green stairs and orange band are loud and compete with the small pictures; the same stair band repeats unchanged on every floor",
+       "lights-B-1: every light sits in the same arched frame with the same cream plate and drop shadow, close to a set of identical cards",
+       "lights-B-1, bottom: the coat and hat beside La Jument fill an empty wall; the coat is crude, with a closed tapering hem, and reads as decoration",
+       "lights-B-1, bottom: La Jument has its caption on the floor slab instead of a plate and shows a note instead of a date, unlike all the others",
+       "lights-B-2: the text part is plain paragraphs on a heavy flat brown ground, much poorer than the drawing above it",
+       "lights-B-2, Cape Hatteras: dark title on mid-blue has weak contrast, and the human figure is so small that it reads as a speck",
+       "lights-B-2, end of the Peggys Cove page: oval windows of other lights cut the towers and change the shape language",
+       "lights-B-3, computer: only three lights fit on the first screen, with wide empty blue at both sides",
+       "Peggys Cove has three windows stacked on the visible face and a large side hut, simplified against the real tower"
+      ],
+      "reads_unfinished": [],
+      "one_line": "The inside of a lighthouse as the app: a memorable idea with well-observed paper-cut towers, but loud, repetitive on the wall and plain once you read a page."
+     },
+     {
+      "label": "C",
+      "looks_generated": 5,
+      "detail": 7,
+      "calm": 8.5,
+      "true_to_the_thing": 6.5,
+      "own_character": 7,
+      "overall": 7,
+      "faults": [
+       "lights-C-3 and C-1: Lindau is wrong; it has a big tiled pyramid roof with a dormer and no lantern room, closer to the town's old Mangturm than to the harbour lighthouse with its small glazed lantern",
+       "lights-C-1 and C-3: Tower of Hercules lacks the small turret beside the lantern, and its diagonal bands are far too steep and thick, like a wrapped ribbon",
+       "lights-C-1: Kõpu's separate great buttresses are merged into one smooth white cone, so the thing that makes it Kõpu is mostly lost",
+       "lights-C-2: La Jument is too squat and wide, with an over-tall red section under the lantern",
+       "lights-C-1, opening screen on the phone: only three of seven lights are visible, the fourth is cut through its name ('Ca / Ha / Mar')",
+       "lights-C-1 and C-3: large empty sky above La Jument, Lindau and Peggys Cove; Peggys Cove is tiny and its features cannot be read",
+       "lights-C-1: gradient skies, soft glows and lens-flare streaks give the look of stock flat travel-poster illustration",
+       "lights-C-1: Kõpu's forest is stacked in flat horizontal bands with hard edges, like repeated tiles",
+       "lights-C-3, phone in the dark: identical to the light version, the page stays bright white",
+       "lights-C-3, computer: heading and lower text start at a different left edge from the full-width panorama",
+       "lights-C-1: 'One minute of every light' is a plain list of similar bars with no picture of the light it belongs to"
+      ],
+      "reads_unfinished": [
+       "Lindau's minute is an entirely black bar labelled 'on request' with no explanation, which can read as missing data"
+      ],
+      "one_line": "The most atmospheric and calm panorama at one true scale, but the towers are generalized, Lindau is wrong, and the glowing gradients look like stock illustration."
+     }
+    ],
+    "ranking": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "A is the truest and richest: each lantern and tower is drawn from the real building, and the flash strips, scale drawing and chart all come from the subject while the page stays quiet. B has the boldest idea and good, recognizable towers, but its loud wall, repeated arch-and-plate frames and plain brown text pages hold it back. C is beautiful and calm at first sight and close to B, but it gets Lindau wrong, simplifies Hercules and Kõpu, cuts off the phone's first screen, stays white in the dark and leans on gradients and glow."
+   },
+   {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 5,
+      "detail": 7,
+      "calm": 8,
+      "true_to_the_thing": 5.5,
+      "own_character": 7,
+      "overall": 6.5,
+      "faults": [
+       "C-1, C-3: smooth gradient skies, glowing lamps with lens flares and streaky clouds give it the look of stock flat vector scenery, close to what he rejects",
+       "C-1 left: only three of seven lights fit on the phone; Cape Hatteras is cut to a sliver with its name chopped ('Ca / Ha / Mar'), and Lindau, Peggys Cove and Punta Penna are not in view",
+       "C-3 left: the phone in the dark still shows a white page, with no night version, in an app about lights",
+       "C-2 right, La Jument: a tall red drum with a window sits under the lantern, where the real tower has a grey stone top and only the lantern is red; the stepped base with a railing also differs from the real single plinth, and a see-through wave shape lies over the base",
+       "C-3 right, Lindau: the big tiled pyramid roof with a dormer and no glass lantern looks like the old Mangturm in the same harbour, not the lighthouse he visited",
+       "C-1 and C-3, Tower of Hercules: the small pointed turret beside the lantern is missing, and the diagonal band is drawn as thick ropes",
+       "C-1 and C-3, Kõpu: the massive buttresses are reduced to a plain white skirt with a thin grey wedge on the right, so its most recognizable feature is weak",
+       "C-3 right: Peggys Cove is tiny under a large empty grey sky, and Lindau has much the same emptiness; correct in scale but bare",
+       "C-1, Kõpu: the lower forest is flat stacked blue strips with hard edges and the path ends in a point among the trees",
+       "C-1 right: the 'One minute' list repeats seven near-identical bars, dry next to the pictures"
+      ],
+      "reads_unfinished": [
+       "the empty black bar for Lindau beside 'on request', with no explanation in view",
+       "'Ca / Ha / Mar' cut off at the right edge of the opening screen"
+      ],
+      "one_line": "A handsome, calm panorama at one true scale, but with a stock-illustration finish, several towers wrong in their key features and no night version."
+     },
+     {
+      "label": "B",
+      "looks_generated": 2.5,
+      "detail": 8.5,
+      "calm": 7,
+      "true_to_the_thing": 8,
+      "own_character": 9.5,
+      "overall": 8.3,
+      "faults": [
+       "B-1 left: the title 'Lights' is small, tilted on the stair and almost touches the arch of Peggys Cove, so it is easy to miss",
+       "B-1: the strong yellow wall, green stairs, arches and shadows are all saturated; it is the least quiet of the three while scrolling",
+       "B-2 middle: below the picture the page becomes one flat brown block of text with a single bar, much plainer than the opening screen",
+       "B-2 left, Peggys Cove: the little red-roofed shed at the left is not on the real tower, and the granite is too brown; the real rock is pale grey",
+       "B-1, Punta Penna: the tower is short and thick for its building; the real one is a far taller, slimmer shaft",
+       "B-1, Tower of Hercules: the stone is too orange",
+       "B-1 middle and right: the coat is a clumsy shape with stub sleeves, and it leaves the space beside La Jument rather bare",
+       "B-1 right: La Jument's name sits on the floor below, not on a plaque like the other six",
+       "B-2 right: the scale figure at Cape Hatteras is so small that it reads as a speck",
+       "B-2 right: dark title text on mid-blue sky has only moderate contrast in the small lines"
+      ],
+      "reads_unfinished": [],
+      "one_line": "The app is itself a lighthouse: you go down the stairs past windows, each holding a whole, recognizable tower, and at night the lamp and windows light up."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2.5,
+      "detail": 9,
+      "calm": 8.5,
+      "true_to_the_thing": 9,
+      "own_character": 8,
+      "overall": 8.2,
+      "faults": [
+       "A-1 left: the opening screen is seven equal rows showing only the tops, so the full tower is not seen until later; Lindau, Kõpu and Punta Penna are hard to recognize from the lantern alone",
+       "A-1 left and A-1 right: some names are bold and others regular with no explanation, which looks like an inconsistency",
+       "A-1 left: the codes 'Fl(4) W 20s' and 'F R' are unexplained on the opening screen and mean nothing to someone who does not read charts",
+       "A-3 left: in the dark the lanterns and towers are only dimmed, most lamps are off, and Hatteras and Punta Penna sink into the background; night should be its best moment",
+       "A-1 middle and A-3 right: the hills under Hercules and Kõpu are steep cones like haystacks, unlike the real low headland and ridge",
+       "A-1 middle: the scale drawing is cut at the right edge on the phone, with La Jument's height label chopped",
+       "A-1 left: nearly the same cloud repeats at the right edge of most rows",
+       "A-1 right: the visits section is a plain text list with no picture",
+       "A-3 right: Punta Penna's tower and Peggys Cove are pale and thin against the pale ground"
+      ],
+      "reads_unfinished": [
+       "'on request' beside an empty strip for Lindau, although the note further down explains it",
+       "'Hold the lamps still', an odd control wording that reads like a leftover setting"
+      ],
+      "one_line": "Engraved like a pilot book, with the most accurate towers, real chart detail and a different fact drawn for each light, but it opens as a list of tops."
+     }
+    ],
+    "ranking": [
+     "B",
+     "A",
+     "C"
+    ],
+    "why": "B and A are nearly as good as each other: B wins narrowly because its opening is one idea that could only be this app, with every tower whole and recognizable and a real night version, while A has the truest drawings, the richest single pages and more calm but opens as a list of lantern tops and goes dull in the dark. C is calm and its one-scale panorama is beautiful on a computer, but the gradients and glows look like stock illustration, La Jument, Lindau and Kõpu are wrong in the features that identify them, and the phone shows only three lights and ignores the dark. If he values exactness over atmosphere, A would come first."
+   }
+  ],
+  "kitchen": [
+   {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 3,
+      "detail": 6,
+      "calm": 9,
+      "true_to_the_thing": 8,
+      "own_character": 7,
+      "overall": 7,
+      "faults": [
+       "Phone opening screen (A-1): the straw ends of the wheat almost touch the top of the big 1; the drawing is squeezed onto the number.",
+       "A-1 and A-3: nothing on screen shows how to choose sugar or butter; the only hint is 'Next ingredient', and 'Flour' does not look tappable.",
+       "A-1: 'for 4 people' and 'from 1 cup for 4' say almost the same thing twice.",
+       "Phone in the dark (A-3): the large answer panel stays nearly white over a dark keypad, so it glares and looks half converted.",
+       "Computer (A-3): large blank areas above and below the number; the wheat stays small in the corner and the keypad is only stretched.",
+       "A-1: the stitched sack edge at the very top is so thin and cropped that it hardly reads as a flour sack.",
+       "All pictures: the lower half is a plain keypad table with little detail."
+      ],
+      "reads_unfinished": [],
+      "one_line": "A calm flour-sack label with the largest, most readable number and a fine wheat drawing, but the other ingredients are hidden and the dark version is only half done."
+     },
+     {
+      "label": "B",
+      "looks_generated": 6,
+      "detail": 2,
+      "calm": 7,
+      "true_to_the_thing": 6,
+      "own_character": 3,
+      "overall": 4,
+      "faults": [
+       "B-1: the whole screen is identical rounded white tiles on flat yellow, a generic calculator with no kitchen in it.",
+       "B-1: the ingredient is a small outlined 'flour' key hidden among the units, with the smallest key text although it is the most important choice.",
+       "B-1: 'recipe for' and 'cook for' are tiny and squeezed between the plus and minus keys; unreadable from a meter.",
+       "B-1: there is no backspace, only 'clear'.",
+       "Phone in the dark (B-3): unchanged, full bright yellow in a dark kitchen.",
+       "Computer (B-3): a narrow phone column in the middle of a huge empty yellow field.",
+       "Computer (B-3): the 120 g is centred while '1 cup flour' is flush left, so the heading and the number do not line up."
+      ],
+      "reads_unfinished": [
+       "the empty yellow left and right of the column on the computer",
+       "the small outlined 'flour' key, which looks like a placeholder"
+      ],
+      "one_line": "Bold and legible from afar, but a bare yellow calculator of rounded tiles with no kitchen, no dark version and an empty computer screen."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 7,
+      "true_to_the_thing": 9,
+      "own_character": 9,
+      "overall": 8.5,
+      "faults": [
+       "C-1: '1 cup = 120 g' and '1 cup is 120 g' say the same thing twice on the opening screen.",
+       "C-1: the number is somewhat smaller than the free space allows, with unused room to its right.",
+       "C-1: the flour in the cup looks a little like speckled stone or dough, and the cup is more a shallow pan than a measuring cup.",
+       "Computer (C-3): the ingredient wall is many saturated colours side by side and is loud beside the calm answer.",
+       "Computer (C-3): 'Maple syrup' and 'Baking soda' run almost to the edge of their tiles, and '1 cup = 120 g' sits tight against the keypad.",
+       "Computer (C-3): a large blank gap between the cup drawing and the number.",
+       "Computer (C-3): the texture strips under the names are thin; the yogurt strip shows a cut-off, unclear mark."
+      ],
+      "reads_unfinished": [],
+      "one_line": "A measuring cup filled with the real ingredient, package colours for each of the 30 foods and a proper dark version: it could only be this app."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C is the only one that shows his point that a cup of flour is not a cup of sugar: a levelled cup with the food in it, each ingredient with its own colour and texture, a visible 'Change' and a complete dark version, at the price of a repeated line and a loud ingredient wall on the computer. A is calmer and has the bigger number and a beautiful wheat label, but it hides how to change ingredient, has less to look at and stays glaring white in the dark. B is readable but is the generic grid of rounded tiles he rejects, with no kitchen detail, no dark version and an empty computer screen."
+   },
+   {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 8,
+      "calm": 7,
+      "true_to_the_thing": 9,
+      "own_character": 9,
+      "overall": 8,
+      "faults": [
+       "kitchen-C-1, top: the same fact is said twice, '1 cup = 120 g' beside the measuring cup and '1 cup is 120 g' right below it; before anything is changed it reads as a repeat.",
+       "kitchen-C-1 and C-3, measuring cup: the handle is a hairline running off the screen edge and the small ring at the left rim is unexplained, so the cup reads more like a tub or a diagram than a real measuring cup.",
+       "kitchen-C-1 and C-3, flour in the cup: the lumps and dark specks look closer to foam or terrazzo than to soft flour.",
+       "kitchen-C-3, ingredient wall on the computer: 'Maple syrup' and 'Baking soda' almost touch the right edge of their tiles.",
+       "kitchen-C-3, ingredient wall: 27 saturated colours at once are loud beside the quiet answer panel, and the ingredient strips are so thin that yogurt, milk, cornstarch and baking powder show almost nothing.",
+       "kitchen-C-3, computer: a large blank gap between the measuring cup and '1 cup is'.",
+       "kitchen-C-1, phone: the richest part, the ingredient wall, is hidden behind a small 'Change' button in the far top corner, awkward for floury hands.",
+       "kitchen-C-1: 'Recipe for' and 'You cook for' are small for reading from a meter away."
+      ],
+      "reads_unfinished": [],
+      "one_line": "Pantry-package colours, a slab-serif number and a cup filled with the actual ingredient make it unmistakably a kitchen tool, with real richness in the ingredient wall."
+     },
+     {
+      "label": "B",
+      "looks_generated": 7,
+      "detail": 2,
+      "calm": 7,
+      "true_to_the_thing": 5,
+      "own_character": 3,
+      "overall": 3,
+      "faults": [
+       "kitchen-B-1, whole screen: rows of identical rounded white tiles on flat yellow, a stock calculator; apart from the word 'flour' nothing shows a kitchen or an ingredient.",
+       "kitchen-B-1, unit rows: the ingredient button 'flour' is the smallest word on the keys and sits among the units like one more unit, although the ingredient is the heart of the request.",
+       "kitchen-B-1: 'recipe for' and 'cook for' are tiny and squeezed between the plus and minus keys, unreadable from a meter away.",
+       "kitchen-B-3, computer: only a stretched phone column in the middle, with a huge empty yellow field on both sides.",
+       "kitchen-B-3, computer: '120 g' is indented and no longer lines up with '1 cup flour' or the keys below.",
+       "kitchen-B-3, phone in the dark: exactly the same full bright yellow as by day, no dark version.",
+       "kitchen-B-1: no backspace, only 'clear', so one wrong tap means starting over."
+      ],
+      "reads_unfinished": [
+       "the empty yellow left and right of the column on the computer",
+       "'flour' as a lone small outlined button with no sign that it opens other ingredients"
+      ],
+      "one_line": "Very legible and fast, but it is a generic yellow calculator with rounded tiles, no detail, and an empty computer screen."
+     },
+     {
+      "label": "A",
+      "looks_generated": 3,
+      "detail": 6,
+      "calm": 9,
+      "true_to_the_thing": 8,
+      "own_character": 7,
+      "overall": 7,
+      "faults": [
+       "kitchen-A-1, top left: the wheat stalks end just above the '1' of 120, so the drawing is squeezed against the number.",
+       "kitchen-A-1: 'for 4 people' at the top and 'from 1 cup for 4' under the line repeat each other, and the second is clumsy wording.",
+       "kitchen-A-1 and A-3, wheat: the stalks below the band are two bare straight sticks and the ears are stiff, more clip-art emblem than the finely drawn heads above suggest.",
+       "kitchen-A-1: nothing shows that the ingredient can be changed; only 'Next ingredient' in the bottom corner hints at it.",
+       "kitchen-A-1, top edge: the sack stitching is so thin and close to the edge that it reads as a stray dashed border.",
+       "kitchen-A-3, phone in the dark: the upper half stays bright pale grey while only the keys turn navy, so it still glares and looks half converted.",
+       "kitchen-A-3, computer: large blank areas above and below the number, and the seven unit keys stay small in a wide panel.",
+       "kitchen-A-1: 'Recipe for' and 'We are' are small and pale for a meter away."
+      ],
+      "reads_unfinished": [
+       "the dark version, where only the lower half is dark"
+      ],
+      "one_line": "A calm flour-sack label with the biggest, clearest number and proper stacked fractions, but one emblem carries nearly all the detail."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C is the only one that shows that a cup of flour is not a cup of sugar: a cup filled with the ingredient, its weight and how to fill it, and a wall of ingredients each with its own colour and texture, plus a real dark version and a full computer layout. A is close behind, calmer and with the largest number to read from a meter away, but its detail stops at one wheat emblem and its dark screen is only half dark. B is legible but is a generic rounded-tile calculator with nothing of the kitchen in it and an empty computer screen."
+   }
+  ]
+ }
+}

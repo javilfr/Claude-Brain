@@ -1,0 +1,290 @@
+[
+ {
+  "t": "birds",
+  "reader": 1,
+  "r": {
+   "builds": [
+    {
+     "label": "A",
+     "looks_generated": 4.5,
+     "detail": 8.5,
+     "calm": 5.5,
+     "true_to_the_thing": 7.5,
+     "own_character": 8.5,
+     "made_for_each_device": 8,
+     "overall": 6.8,
+     "faults": [
+      "A-1 right half, lower part: the pond, bank and dark wood are pasted together with visible seams; the water ends in a hard vertical edge with a drop shadow, and the hoopoe stands on a smeared flat green patch",
+      "A-1 bottom: the thrift clumps are the same cut-out repeated, with flat cut bases floating on the grass",
+      "A-1 and A-5: the birds come from different sources and light; the smooth shoebill and roller look airbrushed or 3D against the old oil landscape, so it reads as a photo collage",
+      "A-1 opening: 'Great Spotted Woodpecker', 'Pear tree, 2023' and 'Barn Owl' are set over busy bark and foliage; the first letters cross the light edge of the trunk and are hard to read",
+      "A-1: 'Common Kingfisher, River Itchen' is dark text on mid-blue water, low contrast",
+      "A-1: the puffin's face is yellowish and its bill dull, half hidden by fish, unlike the vivid puffin on its own page; the hoopoe's crest is a pale fan without clear black tips",
+      "A-1 and A-5: the woodpecker hangs beside the trunk with a drop shadow rather than gripping it",
+      "A-5 computer: nine identical brass plates with tiny text and small silhouettes are fake-material decoration; the names are far from the birds, and the 'Mabamba Swamp, 2024' text runs almost to the plate's edge",
+      "A-5 computer: the kingfisher, puffin, hoopoe and nightjar are small and sink into a dark picture",
+      "A-3: the strong yellow-orange ground is nearly the same on both pages, so the pages differ little; 'The light that day' is a plain gradient chart",
+      "A-4: the opening picture does not change in the dark; the puffin's background becomes a murky purple patch"
+     ],
+     "reads_unfinished": [
+      "The rough joins between bank, water and wood at the bottom of the phone picture look like an unfinished montage"
+     ],
+     "one_line": "A bold framed painting with true relative sizes and lovely single pages, but the joins and mixed light give the collage away and the small birds and words sink into the dark."
+    },
+    {
+     "label": "B",
+     "looks_generated": 3,
+     "detail": 7.5,
+     "calm": 8,
+     "true_to_the_thing": 7.8,
+     "own_character": 7,
+     "made_for_each_device": 6.5,
+     "overall": 7.5,
+     "faults": [
+      "B-1 and B-5: the shoebill's bill is bright golden yellow, while the real one is dull horn, pinkish-grey with dark blotches; it looks like another bird",
+      "B-1 and B-3: the hoopoe is mustard yellow rather than pinkish-orange",
+      "B-1 and B-5: the kingfisher has an over-large crested head and a heavy reddish bill; it is recognizable but exaggerated",
+      "B-1: the swift is shown diving with a deep fork and brown-grey body, awkward and less clear than its sickle shape",
+      "B-5 computer: the lower row is cut off by the screen; the kingfisher, puffin, roller and swift show no names, and the swift's head is cut",
+      "B-5 computer: the phone's tiles are rearranged in a wide grid, with a large empty green band at the top right and empty space above the hoopoe and owl",
+      "B-1: a grid of coloured blocks is a familiar format; the kingfisher tile is far larger than the shoebill, so size misleads at a glance",
+      "B-3: the size comparison is the same block on every page; the silhouettes are faint and unnamed",
+      "B-3 puffin: the pale outline of the cut-out is visible round the bird and the rock",
+      "B-4: the dark mode is the same as the light one, a glaring peach page at night"
+     ],
+     "reads_unfinished": [
+      "'Play' stands as a bare underlined word beside the sound picture",
+      "The lower row on the computer has no names in the first view"
+     ],
+     "one_line": "Confident, clean colour fields with fine old plates and real recordings, every bird known in a second, but it remains a tile grid and the computer is the phone rearranged."
+    },
+    {
+     "label": "C",
+     "looks_generated": 3,
+     "detail": 8.8,
+     "calm": 8,
+     "true_to_the_thing": 8.3,
+     "own_character": 8.8,
+     "made_for_each_device": 8.8,
+     "overall": 8.2,
+     "faults": [
+      "C-1 and C-5: the bark is a repeated cracked-cell pattern with soft green blotches; it looks computed next to the engraved birds",
+      "C-1 second screen and C-5: the hoopoe clings to the trunk like a woodpecker with its bill pointing up, an unusual pose, while the woodpecker perches across a branch",
+      "C-1: where branches meet the trunk they fade out in a blur instead of growing from it",
+      "C-1 third screen: the earth bank with hanging roots is a flat brown block with a straight edge, the weakest part of the scroll",
+      "C-1: the phone needs about four screens, so only two birds are visible on opening",
+      "C-5 computer: 'Itchen, England' sits on the water's horizon line, and 'All nine at one scale' runs over the edge of the bank and is easy to miss",
+      "C-5: the shoebill touches the right edge of the screen",
+      "C-5: similar sizes on the tree mislead (puffin and swift nearly as large as the shoebill), corrected only in the separate scale view",
+      "C-3 puffin: the burrow drawing is flat and simple beside the engraved bird; the map has a name but no mark at the place",
+      "C-3 hoopoe: the folded crest looks like a stiff pasted wedge and the bust is cut off straight at the bottom; there is a large gap under 'As large as life'",
+      "C-5 puffin page: the ground is cream-peach and the old plate's pencilled '1/2' was left in; the right side is rather bare",
+      "C-4: the lower half of the tree is almost lost in the dark, though the birds stay clear"
+     ],
+     "reads_unfinished": [
+      "'Touch the bird.' as an instruction in the text",
+      "The '1/2' scribble under the puffin on the computer"
+     ],
+     "one_line": "One tree carries all nine birds, large, bright and named beside each one, composed separately for the phone's scroll and the wide screen, with pages drawn from the owner's own notes."
+    }
+   ],
+   "ranking": [
+    "C",
+    "B",
+    "A"
+   ],
+   "why": "C has an idea that belongs only to this list: every bird is large, true and named where it sits, phone and computer each get their own composition, and the pages grow from the owner's notes (seven sand eels, two seconds of crest), though the bark looks computed. B is the cleanest and quickest to read and follows closely, but it is a grid of coloured tiles, some birds have wrong colours, and the computer cuts off its lower row. A is the most ambitious and its single pages are beautiful, but the opening picture shows its seams, mixed light and hard-to-read words, which this person would notice first."
+  }
+ },
+ {
+  "t": "birds",
+  "reader": 2,
+  "r": {
+   "builds": [
+    {
+     "label": "C",
+     "looks_generated": 2.5,
+     "detail": 7.5,
+     "calm": 8.5,
+     "true_to_the_thing": 7,
+     "own_character": 7,
+     "made_for_each_device": 6,
+     "overall": 7.5,
+     "faults": [
+      "C-1 and C-5, Shoebill: the bill is bright lemon-gold and the contrast is harsh; the real bill is dull horn, pinkish-grey with dark blotches",
+      "C-1 and C-3, Hoopoe: strong mustard yellow, where the real bird is pinkish-cinnamon",
+      "C-1 and C-5, Lilac-breasted Roller: the back is too rust-red and the lilac breast is reduced to a strip; it is still recognizable",
+      "C-1 and C-5, Kingfisher: the reddish bill is oversized and the colours are oversaturated",
+      "C-5, opening on the computer: the second row is cut by the screen edge, so the puffin, roller, kingfisher and swift have no name in the first view and the swift loses its head",
+      "C-5, opening: the Hoopoe and Barn Owl tiles have a large empty area above the birds, and the green header strip is empty to the right",
+      "C-5: the computer opening is the phone's tile grid re-flowed rather than a composition of its own",
+      "C-4: the dark version is identical to the light one, so the full peach page glares at night",
+      "C-1: the nightjar on the phone is small and faint against the navy, though that suits a bird that was only heard",
+      "C-3: the hoopoe spectrogram has hard scan edges at left and right, and the puffin one breaks into blocks around the kHz labels",
+      "C-1: plates of different hands and contrast (hard shoebill and woodpecker, soft puffin and swift) sit next to each other"
+     ],
+     "reads_unfinished": [],
+     "one_line": "A bold, very legible wall of colour with one plate per bird and excellent pages with real sound and size; calm and quick to read, but still a tile grid, with some wrong colours and no night version."
+    },
+    {
+     "label": "A",
+     "looks_generated": 2.5,
+     "detail": 8.5,
+     "calm": 8,
+     "true_to_the_thing": 8,
+     "own_character": 9,
+     "made_for_each_device": 8.5,
+     "overall": 8.3,
+     "faults": [
+      "A-1 and A-5: the bark is a mechanical cracked-cell pattern with flat blotches, and looks computed beside the finely engraved birds",
+      "A-1, third screen: the cut bank with roots hanging in brown earth beside the puffin is hard to read, and its straight left edge looks pasted",
+      "A-1: branch ends fade or stop visibly on top of the trunk instead of growing from it",
+      "A-1 and A-5: the hoopoe clings to the trunk like a woodpecker with its bill pointing up, a pose from the old plate that is unusual for a ground feeder",
+      "A-1, first and second screens: the roller's tail streamers run on beside the woodpecker's name as two loose grey lines",
+      "A-5: the kingfisher's bill touches the dark trunk and partly disappears in it",
+      "A-5: the link 'All nine at one scale' lies over the rock and water edge at the bottom left and is easy to miss",
+      "A-5: the birds in the tree are not to scale with each other (puffin and owl nearly as large as the shoebill's body); the separate scale view answers this",
+      "A-5, puffin page: wide empty peach areas above the bird and beside the text",
+      "A-3: the burrow section and the map are flat and schematic beside the engraved plates, and the Látrabjarg label floats in the sea without a point",
+      "A-4: in the dark the swift's body and wings sink into the deep blue sky"
+     ],
+     "reads_unfinished": [],
+     "one_line": "One tree that holds all nine birds, with his own pear tree in it, descending from sky to water on the phone and spread wide on the computer; clearly made for this list, with only the computed bark giving it away."
+    },
+    {
+     "label": "B",
+     "looks_generated": 4.5,
+     "detail": 9,
+     "calm": 5.5,
+     "true_to_the_thing": 7.5,
+     "own_character": 8,
+     "made_for_each_device": 8,
+     "overall": 6.7,
+     "faults": [
+      "B-1, second screen: the water meets the bank along a hard, scissor-cut edge with a shadow, so the picture reads as a pasted collage",
+      "B-1: the hoopoe stands on a pale smeared green patch that belongs to another picture",
+      "B-1: the puffin's grass mound and the pink flower clumps are visibly stamped on with cut lower edges",
+      "B-1: names lie directly over bark, leaves and grass ('Great Spotted Woodpecker', 'Pear tree, 2023', 'Barn Owl', 'Eurasian Hoopoe', 'European Nightjar') and need shadows to be read",
+      "B-1: 'Common Kingfisher, River Itchen, 2021' is dark grey on grey-blue water, with low contrast",
+      "B-1: 'Lucca, 2017' almost touches the roller's bill, and the woodpecker's name starts right at its back",
+      "B-1 and B-5: the shoebill is a smooth, uniformly blue-grey body that looks computer-rendered beside the oil painting",
+      "B-1 and B-5, puffin in the scene: brownish, with a small dull bill and a whisker-like bundle of fish, far less recognizable than on its own page",
+      "B-5: the wooden frame and nine identical brass plates with tiny text are imitation material and feel dated",
+      "B-5: the names are far from the birds, so he has to match small silhouettes to know which is which",
+      "B-5: small birds (kingfisher, woodpecker, nightjar) are tiny and the nightjar and woodpecker sink into the dark wood",
+      "B-3: both bird pages shown use almost the same yellow ground, so they have less of a look of their own",
+      "B-3, 'The light that day': a rainbow-like gradient panel looks like a stock chart beside the plates",
+      "B-4: the opening does not change in the dark",
+      "B-5, puffin page: the enlarged background wash has rough, torn, pixelated edges"
+     ],
+     "reads_unfinished": [],
+     "one_line": "A lavish painted diorama at true scale with the most inventive bird pages (seven eels in the bill, the crest in two seconds), but on the phone the seams of the collage show and the names fight the picture."
+    }
+   ],
+   "ranking": [
+    "A",
+    "C",
+    "B"
+   ],
+   "why": "A is the only one whose opening is a single idea that belongs to this list (the pear tree, swift at the top, shoebill in the water), with convincing birds, clear names and a separate composition for phone and computer, although its bark looks computed. C is the calmest and quickest to read and has superb pages, but it remains a grid of tiles, simply re-flowed and cut off on the computer, with a yellow-billed shoebill and a mustard hoopoe. B has the richest scene and perhaps the best page ideas, but the visible cut-out edges, text over foliage and imitation brass and wood are what a good eye rejects first; A and C are close, B is a clear step behind on the phone."
+  }
+ },
+ {
+  "t": "birds",
+  "reader": 3,
+  "r": {
+   "builds": [
+    {
+     "label": "B",
+     "looks_generated": 2.5,
+     "detail": 8.5,
+     "calm": 8,
+     "true_to_the_thing": 8.5,
+     "own_character": 9,
+     "made_for_each_device": 8.5,
+     "overall": 8.5,
+     "faults": [
+      "B-1, 4th screen: the shoebill's back and tail run hard against the right edge of the phone",
+      "B-1, 4th screen: lily pads float in the middle of the papyrus heads at the left, and the papyrus stands in front of flat water with no horizon, so the depth does not make sense",
+      "B-1, 3rd screen: the soil under the tree is a straight-sided block with roots hanging in it; the grass is a flat strip cut across the trunk",
+      "B-1 and B-5: the bark is a crackle pattern, visibly drawn by a program beside the engraved birds, with soft green smudges for moss",
+      "B-1, B-5: the kingfisher has a dirty grey remnant under the bill (fish or cut-out leftover) and its bill is hard to read; on the computer it also lies over the trunk",
+      "B-1, B-5: the hoopoe is tipped back against the trunk with its bill pointing at the sky, clinging like a woodpecker, while the woodpecker sits across a branch like a songbird",
+      "B-5: 'All nine at one scale' at the bottom left runs over the edge of the stones and water and is easy to miss",
+      "B-3: the burrow section is flat vector drawing (plain grey block, flat brown) beside fine engraved plates; the map of Látrabjarg is sparse and has no point marking the place",
+      "B-3, last screen: the folded-crest hoopoe head is cut off with a straight line at the bottom",
+      "B-5, puffin page: '1/2' and a signature from the old plate are left in the picture; the first screen of the computer page is mostly one plate and a narrow column",
+      "B-3: the puffin page ground is close to the peach-cream he dislikes"
+     ],
+     "reads_unfinished": [
+      "the straight cut under the hoopoe's neck in 'Two seconds'",
+      "'1/2' left under the puffin plate",
+      "large empty gap under 'As large as life' before the head appears"
+     ],
+     "one_line": "One tree that runs from sky to swamp, with every bird large, correct and in its own place; the phone climbs down it and the computer sees it whole."
+    },
+    {
+     "label": "C",
+     "looks_generated": 4.5,
+     "detail": 8.5,
+     "calm": 5,
+     "true_to_the_thing": 7,
+     "own_character": 7.5,
+     "made_for_each_device": 7.5,
+     "overall": 6,
+     "faults": [
+      "C-1: labels lie directly on busy painting; 'Pear tree, 2023' starts on the bright edge of the trunk, 'Barn Owl' crosses from grass to trunk, and 'Common Kingfisher, 16 cm' is dark on mid-blue water and hard to read",
+      "C-1, 2nd screen: the bank is a pasted piece with a hard, shadowed edge against the water, like a torn cut-out; the hoopoe stands on a blurred green smear",
+      "C-1 and C-5: pasted-together feel, with different light, sharpness and grain for each bird; the shoebill is a flat, smooth blue-grey, like a 3D render, against an oil painting",
+      "C-5: the birch trunk ends abruptly at the top in dark foliage, and there is a blurred patch in the meadow in the middle",
+      "C-5: the true scale leaves the kingfisher, swift, woodpecker and hoopoe tiny on a wide screen, so not each one is known at a glance; the nightjar is lost in the dark wood",
+      "C-5: wooden frame and nine identical brass plates with screws and tiny silhouettes, small text, imitation material; the first plate is set differently from the others",
+      "C-1: the puffin's eels read as whiskers, its bill is small and dull and its face yellowish; the owl's hole looks stuck onto the trunk",
+      "C-4: the opening screen does not change at all in the dark",
+      "C-3: puffin and hoopoe pages have the same yellow ground, so they lack a look of their own; the eels hang from the bill like a skirt",
+      "C-3: the light chart is a plain gradient box with a curve"
+     ],
+     "reads_unfinished": [
+      "the hard cut edge of the bank against the water",
+      "the blurred patch in the meadow and under the hoopoe",
+      "the opening is the same in the dark"
+     ],
+     "one_line": "An ambitious old-master painting with very good single pages, but the opening is a dark, crowded collage whose seams and labels disturb the look."
+    },
+    {
+     "label": "A",
+     "looks_generated": 3.5,
+     "detail": 7.5,
+     "calm": 8,
+     "true_to_the_thing": 7,
+     "own_character": 7,
+     "made_for_each_device": 6,
+     "overall": 7.3,
+     "faults": [
+      "A-1, A-5: the shoebill's bill is bright lemon yellow; the real one is dull horn, pinkish-grey with dark blotches",
+      "A-1, A-3: the hoopoe is mustard yellow with a yellow crest instead of pinkish-orange",
+      "A-1, A-5: the roller has a rusty red back and dark red face, and its lilac breast is streaked; it looks closer to a purple or Indian roller than to the lilac-breasted one",
+      "A-1, A-5: the puffin's bill is pale and washed out, though the page says 'Bill this bright only in summer'",
+      "A-5: the computer is the phone's tile grid put side by side; the lower row is cut by the screen edge, with the swift's head and all names of that row below it",
+      "A-5: large empty areas of plain colour above the hoopoe and the owl, and an empty green band beside the title",
+      "A-1: the swift hangs head down in an odd pose, dull and blurred compared with the sharp plates around it",
+      "A-1: the birds are at unrelated sizes, with the kingfisher larger than the shoebill",
+      "A-3: the puffin's cut-out edge has a pale halo; the size silhouettes take a whole screen and repeat on every page",
+      "A-4: the dark mode changes nothing; the peach page stays fully bright at night"
+     ],
+     "reads_unfinished": [
+      "the empty upper halves of the hoopoe and owl fields on the computer",
+      "no change in the dark"
+     ],
+     "one_line": "Clear, strong colour fields with old plates, real sound pictures and very readable names; calm and quick, but still a tile grid, and several birds have the wrong colours."
+    }
+   ],
+   "ranking": [
+    "B",
+    "A",
+    "C"
+   ],
+   "why": "B is the only one with an idea that belongs to these nine birds alone: one tree from sky to swamp, with large, correctly coloured birds, readable names and a separate composition for phone and computer. A is the quickest to read and has the lovely sound pictures, but it is a tile grid that is merely spread out on the computer, with a lemon-billed shoebill and a mustard hoopoe. C has rich single pages, yet its opening is a murky collage with visible seams, tiny birds and labels lost on the painting, so it falls just behind A."
+  }
+ }
+]

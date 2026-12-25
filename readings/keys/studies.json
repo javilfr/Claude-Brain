@@ -1,0 +1,122 @@
+{
+ "jobs-m-0.jpg": [
+  2,
+  1,
+  0
+ ],
+ "jobs-m-1.jpg": [
+  1,
+  2,
+  0
+ ],
+ "jobs-m-2.jpg": [
+  2,
+  0,
+  1
+ ],
+ "jobs-h-0.jpg": [
+  2,
+  1,
+  0
+ ],
+ "jobs-h-1.jpg": [
+  1,
+  2,
+  0
+ ],
+ "jobs-h-2.jpg": [
+  1,
+  0,
+  2
+ ],
+ "stones-m-0.jpg": [
+  2,
+  1,
+  0
+ ],
+ "stones-m-1.jpg": [
+  0,
+  2,
+  1
+ ],
+ "stones-m-2.jpg": [
+  1,
+  0,
+  2
+ ],
+ "stones-h-0.jpg": [
+  2,
+  1,
+  0
+ ],
+ "stones-h-1.jpg": [
+  0,
+  2,
+  1
+ ],
+ "stones-h-2.jpg": [
+  1,
+  0,
+  2
+ ],
+ "plants-m-0.jpg": [
+  2,
+  1,
+  0
+ ],
+ "plants-m-1.jpg": [
+  0,
+  2,
+  1
+ ],
+ "plants-m-2.jpg": [
+  2,
+  0,
+  1
+ ],
+ "plants-h-0.jpg": [
+  2,
+  1,
+  0
+ ],
+ "plants-h-1.jpg": [
+  1,
+  2,
+  0
+ ],
+ "plants-h-2.jpg": [
+  2,
+  0,
+  1
+ ],
+ "cards-m-0.jpg": [
+  2,
+  1,
+  0
+ ],
+ "cards-m-1.jpg": [
+  0,
+  2,
+  1
+ ],
+ "cards-m-2.jpg": [
+  2,
+  0,
+  1
+ ],
+ "cards-h-0.jpg": [
+  0,
+  1,
+  2
+ ],
+ "cards-h-1.jpg": [
+  0,
+  2,
+  1
+ ],
+ "cards-h-2.jpg": [
+  1,
+  0,
+  2
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "plants-000.jpg": {
+  "app": "plants",
+  "A": "WORK/lab3/plants/m/phone.png",
+  "B": "WORK/lab3/plants/h/phone.png"
+ },
+ "plants-001.jpg": {
+  "app": "plants",
+  "A": "WORK/lab3/plants/h/phone.png",
+  "B": "WORK/lab3/plants/m/phone.png"
+ },
+ "plants-002.jpg": {
+  "app": "plants",
+  "A": "WORK/lab3/plants/m/phone.png",
+  "B": "WORK/lab3/plants/h/phone.png"
+ },
+ "plants-003.jpg": {
+  "app": "plants",
+  "A": "WORK/lab3/plants/h/phone.png",
+  "B": "WORK/lab3/plants/m/phone.png"
+ },
+ "plants-004.jpg": {
+  "app": "plants",
+  "A": "WORK/lab3/plants/m/phone.png",
+  "B": "WORK/lab3/plants/h/phone.png"
+ },
+ "plants-005.jpg": {
+  "app": "plants",
+  "A": "WORK/lab3/plants/m/phone.png",
+  "B": "WORK/lab2/plants/there/phone.png"
+ },
+ "plants-006.jpg": {
+  "app": "plants",
+  "A": "WORK/lab2/plants/there/phone.png",
+  "B": "WORK/lab3/plants/m/phone.png"
+ },
+ "plants-007.jpg": {
+  "app": "plants",
+  "A": "WORK/lab3/plants/m/phone.png",
+  "B": "WORK/lab2/plants/there/phone.png"
+ },
+ "plants-008.jpg": {
+  "app": "plants",
+  "A": "WORK/lab2/plants/there/phone.png",
+  "B": "WORK/lab3/plants/m/phone.png"
+ },
+ "plants-009.jpg": {
+  "app": "plants",
+  "A": "WORK/lab3/plants/m/phone.png",
+  "B": "WORK/lab2/plants/there/phone.png"
+ },
+ "jobs-010.jpg": {
+  "app": "jobs",
+  "A": "WORK/lab3/jobs/m/phone.png",
+  "B": "TRIALS/looks/exam-31-jobs-studio-1-1798133544/tmproot/nora/above/phone.png"
+ },
+ "jobs-011.jpg": {
+  "app": "jobs",
+  "A": "TRIALS/looks/exam-31-jobs-studio-1-1798133544/tmproot/nora/above/phone.png",
+  "B": "WORK/lab3/jobs/m/phone.png"
+ },
+ "jobs-012.jpg": {
+  "app": "jobs",
+  "A": "WORK/lab3/jobs/m/phone.png",
+  "B": "TRIALS/looks/exam-31-jobs-studio-1-1798133544/tmproot/nora/above/phone.png"
+ },
+ "jobs-013.jpg": {
+  "app": "jobs",
+  "A": "TRIALS/looks/exam-31-jobs-studio-1-1798133544/tmproot/nora/above/phone.png",
+  "B": "WORK/lab3/jobs/m/phone.png"
+ },
+ "jobs-014.jpg": {
+  "app": "jobs",
+  "A": "WORK/lab3/jobs/m/phone.png",
+  "B": "TRIALS/looks/exam-31-jobs-studio-1-1798133544/tmproot/nora/above/phone.png"
+ },
+ "jobs-015.jpg": {
+  "app": "jobs",
+  "A": "WORK/lab3/jobs/m/phone.png",
+  "B": "ex8-jobs-newest"
+ },
+ "jobs-016.jpg": {
+  "app": "jobs",
+  "A": "ex8-jobs-newest",
+  "B": "WORK/lab3/jobs/m/phone.png"
+ },
+ "jobs-017.jpg": {
+  "app": "jobs",
+  "A": "WORK/lab3/jobs/m/phone.png",
+  "B": "ex8-jobs-newest"
+ },
+ "jobs-018.jpg": {
+  "app": "jobs",
+  "A": "ex8-jobs-newest",
+  "B": "WORK/lab3/jobs/m/phone.png"
+ },
+ "jobs-019.jpg": {
+  "app": "jobs",
+  "A": "WORK/lab3/jobs/m/phone.png",
+  "B": "ex8-jobs-newest"
+ }
+}

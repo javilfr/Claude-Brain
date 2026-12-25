@@ -1,0 +1,49 @@
+{
+ "about": "How each photograph hangs. horizon: where the sea or skyline lies in the picture, 0 is its top edge, 1 its bottom; null: it has none and hangs free. size: height of the picture as a share of the wall. phone: the same on a phone, 0.44 shows it whole, more is larger than the screen and one looks along it. gap: free wall before it. short: its name on the map. A photograph without an entry gets horizon 0.5, size 0.58. labels: on which side of its mark a name stands on the map. names: one name for marks that stand too close together.",
+ "photos": {
+  "16": {"horizon": 0.505, "size": 0.62, "phone": 0.4, "gap": 0.0, "short": "Saanich Inlet", "alt": "A bleached driftwood log among dark rocks, blue water behind it and a bank of fog on the far shore"},
+  "13": {"horizon": 0.541, "size": 0.62, "gap": 0.05, "short": "China Beach", "alt": "A long beach of grey pebbles with fir trees on the left, turquoise water and pale mountains far off"},
+  "14": {"horizon": 0.347, "size": 0.66, "gap": 0.07, "short": "Botanical Beach", "alt": "Brown rocks running down into a flat pale sea, the horizon empty"},
+  "15": {"horizon": 0.52, "size": 0.5, "gap": 0.05, "short": "Port Renfrew", "alt": "A thin waterfall in a mossy gorge, large flat stones and a creek in front"},
+  "12": {"horizon": 0.191, "size": 0.6, "gap": 0.07, "short": "Chesterman Beach", "alt": "Dark rocks in low sun, behind them wet sand, a tongue of shallow water and two wooded islands"},
+  "11": {"horizon": 0.627, "size": 0.66, "gap": 0.05, "short": "Tofino mudflats", "alt": "A creek winding through green marsh between wooded hills under a pale sky"},
+  "989": {"horizon": 0.861, "size": 0.56, "gap": 0.07, "short": "Clayoquot Sound", "alt": "Fog sliding down over dark firs to the edge of the water, the sky pale lilac"},
+  "19": {"horizon": null, "size": 0.54, "phone": 0.44, "gap": 0.07, "short": "Cathedral Grove", "alt": "Looking straight up a tree trunk covered in golden moss, branches and sky out of focus above"},
+  "485": {"horizon": 0.632, "size": 0.68, "phone": 0.4, "gap": 0.0, "short": "Bat’s Head", "alt": "A chalk cliff half gone in fog above a shingle beach and green water"},
+  "268": {"horizon": 0.292, "size": 0.66, "gap": 0.06, "short": "Sankt Peter-Ording", "alt": "An oversized white wooden beach chair seen from the dunes, facing an empty tidal flat"},
+  "275": {"horizon": 0.561, "size": 0.58, "phone": 0.44, "gap": 0.1, "short": "Sylt", "alt": "A gull with red beak and red legs standing on a white railing in front of a pale blue sea"},
+  "687": {"horizon": 0.8, "size": 0.58, "phone": 0.44, "gap": 0.07, "short": "Cuxhaven", "alt": "A steel coin telescope wet with rain, looking out at a sea lost in white"},
+  "276": {"horizon": 0.3, "size": 0.62, "gap": 0.08, "short": "Girona", "alt": "A wide flight of tiled steps going up between old houses and vanishing in fog, a dark red flag on the right"},
+  "1051": {"horizon": 0.492, "size": 0.6, "phone": 0.4, "gap": 0.0, "short": "Lake Bohinj", "alt": "A weathered wooden beam leading out over a still lake towards mountains with a strip of mist"},
+  "434": {"horizon": 0.522, "size": 0.58, "gap": 0.06, "short": "Jezersko", "alt": "A wooden jetty over a clear green lake, firs on both sides and a mountain at the end"},
+  "558": {"horizon": 0.58, "size": 0.62, "gap": 0.06, "short": "Mala Mojstrovka", "alt": "A snowy valley in blue shade, one mountain face already in the sun"},
+  "814": {"horizon": 0.55, "size": 0.66, "gap": 0.05, "short": "Cadini di Misurina", "alt": "A row of jagged rock towers before sunrise, the sky violet and pink"},
+  "866": {"horizon": 0.79, "size": 0.6, "phone": 0.44, "gap": 0.07, "short": "Matterhorn", "alt": "The Matterhorn behind a dark blue snow slope, pink clouds around the summit"},
+  "980": {"horizon": 0.527, "size": 0.68, "gap": 0.07, "short": "Lac des Vaches", "alt": "A small mountain lake reflecting a glowing evening sky, a man standing on a rock on the left"}
+ },
+ "labels": {
+  "west": {
+   "phone": {"12": "bottom", "14": "left", "13": "left-low", "16": "left", "19": "right"},
+   "desk": {"12": "left", "14": "left", "13": "bottom", "16": "left", "989": "left", "19": "right"}
+  },
+  "winter": {
+   "phone": {"485": "bottom", "268": "left", "276": "left"},
+   "desk": {"485": "bottom", "268": "left", "276": "left"}
+  },
+  "high": {
+   "phone": {"1051": "left-low", "814": "top", "866": "right", "980": "right"},
+   "desk": {"1051": "left-low", "434": "right", "558": "top", "814": "left", "866": "right", "980": "right"}
+  }
+ },
+ "names": {
+  "west": {
+   "phone": {"12": "Tofino", "14": "Port Renfrew"}
+  },
+  "winter": {
+   "phone": {"268": "North Sea"}
+  },
+  "high": {
+   "phone": {"1051": "Julian Alps"}
+  }
+ }
+}

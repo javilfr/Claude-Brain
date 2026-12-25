@@ -1,0 +1,72 @@
+[
+ {
+  "n": 1,
+  "thing": "Leica M3",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Leica_M3_mg_3848.jpg/1280px-Leica_M3_mg_3848.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Leica_M3"
+ },
+ {
+  "n": 2,
+  "thing": "Leica M3",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Leica_M3_mg_3614.jpg/250px-Leica_M3_mg_3614.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Leica_M3",
+  "more": [
+   "https://en.wikipedia.org/wiki/File:Leica_M3_mg_3614.jpg",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Leica_M3_mg_3614.jpg/120px-Leica_M3_mg_3614.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+  ]
+ },
+ {
+  "n": 3,
+  "thing": "Leica M3",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Leica_M3_chrome_Singlestroke_with_Leica-Meter_M_und_Elmar_f%3D5cm_2%2C8_M39.jpg/250px-Leica_M3_chrome_Singlestroke_with_Leica-Meter_M_und_Elmar_f%3D5cm_2%2C8_M39.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Leica_M3",
+  "more": [
+   "https://en.wikipedia.org/wiki/File:Leica_M3_chrome_Singlestroke_with_Leica-Meter_M_und_Elmar_f=5cm_2,8_M39.jpg",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Leica_M3_chrome_Singlestroke_with_Leica-Meter_M_und_Elmar_f%3D5cm_2%2C8_M39.jpg/120px-Leica_M3_chrome_Singlestroke_with_Leica-Meter_M_und_Elmar_f%3D5cm_2%2C8_M39.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+  ]
+ },
+ {
+  "n": 4,
+  "thing": "Rolleiflex",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Rolleiflex_f2-8-F.jpg/1280px-Rolleiflex_f2-8-F.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Rolleiflex"
+ },
+ {
+  "n": 5,
+  "thing": "Rolleiflex",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/AnnemarieSchwarzenbach.jpg/500px-AnnemarieSchwarzenbach.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Rolleiflex",
+  "more": [
+   "https://en.wikipedia.org/wiki/File:AnnemarieSchwarzenbach.jpg",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/AnnemarieSchwarzenbach.jpg/250px-AnnemarieSchwarzenbach.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+  ]
+ },
+ {
+  "n": 6,
+  "thing": "Rolleiflex",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Rollei_SLX_top.jpg/500px-Rollei_SLX_top.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Rolleiflex",
+  "more": [
+   "https://en.wikipedia.org/wiki/File:Rollei_SLX_top.jpg",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Rollei_SLX_top.jpg/250px-Rollei_SLX_top.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+  ]
+ },
+ {
+  "n": 7,
+  "thing": "Nikon F",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Nikonf.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Nikon_F",
+  "file": "File:Nikonf.jpg",
+  "wiki": "commons.wikimedia.org"
+ },
+ {
+  "n": 8,
+  "thing": "Nikon F",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Nikon_F_SLR_camera_with_NIKKOR-S_Auto_1%2C4_f%3D5%2C8cm.JPG/500px-Nikon_F_SLR_camera_with_NIKKOR-S_Auto_1%2C4_f%3D5%2C8cm.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Nikon_F",
+  "more": [
+   "https://en.wikipedia.org/wiki/File:Nikon_F_SLR_camera_with_NIKKOR-S_Auto_1,4_f=5,8cm.JPG",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Nikon_F_SLR_camera_with_NIKKOR-S_Auto_1%2C4_f%3D5%2C8cm.JPG/250px-Nikon_F_SLR_camera_with_NIKKOR-S_Auto_1%2C4_f%3D5%2C8cm.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+  ]
+ }
+]

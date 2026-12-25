@@ -1,0 +1,96 @@
+{
+ "_note": "Everything in the picture is drawn by make/; no photograph is pasted in. These were looked at as models for the shapes.",
+ "sanderling-2.jpg": {
+  "thing": "sanderling",
+  "title": "Calidris alba",
+  "by": "Adam Jackson",
+  "licence": "CC0",
+  "link": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://www.inaturalist.org/observations/193294104",
+  "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/339539369/original.jpg"
+ },
+ "black-headed-gull-7.jpg": {
+  "thing": "black-headed gull",
+  "title": "Chroicocephalus ridibundus",
+  "by": "Christoph Moning",
+  "licence": "CC BY",
+  "link": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://www.inaturalist.org/observations/58483685",
+  "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/93374362/original.jpeg"
+ },
+ "bladder-wrack-10.jpg": {
+  "thing": "bladder wrack",
+  "title": "Fucus vesiculosus",
+  "by": "Stephen James McWilliam",
+  "licence": "CC0",
+  "link": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://www.inaturalist.org/observations/98364384",
+  "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/163748752/original.jpeg"
+ },
+ "razor-shell-13.jpg": {
+  "thing": "razor shell",
+  "page": "https://en.wikipedia.org/wiki/Razor_shell",
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Ensiskils.jpg/1280px-Ensiskils.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+  "rights": "rights not known: only for what stays private"
+ },
+ "folding-ruler-4.png": {
+  "thing": "Folding ruler",
+  "title": "CarpentersRule",
+  "by": "not named",
+  "licence": "Public domain",
+  "link": "",
+  "page": "https://commons.wikimedia.org/wiki/File:CarpentersRule.png",
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/6/6c/CarpentersRule.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+ },
+ "train-ticket-5.jpg": {
+  "thing": "Train ticket",
+  "title": "Waverley Route ticket 1970s",
+  "by": "British Railways",
+  "licence": "Public domain",
+  "link": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Waverley_Route_ticket_1970s.jpg",
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Waverley_Route_ticket_1970s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+ },
+ "mussel-8.jpg": {
+  "thing": "mussel",
+  "title": "Mytilus edulis",
+  "by": "Steven Lamonde",
+  "licence": "CC BY",
+  "link": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://www.inaturalist.org/observations/93876011",
+  "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/155648869/original.jpeg"
+ },
+ "beach-wrack-12.jpg": {
+  "thing": "Beach wrack",
+  "page": "https://en.wikipedia.org/wiki/Beach_wrack",
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Sanderling_%28Calidris_alba%29_%286%29.JPG/500px-Sanderling_%28Calidris_alba%29_%286%29.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+  "rights": "rights not known: only for what stays private"
+ },
+ "sea-lavender-17.jpg": {
+  "thing": "Sea lavender",
+  "title": "Limonium narbonense",
+  "by": "Viktória Pintérné Tóth",
+  "licence": "CC0",
+  "link": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://www.inaturalist.org/observations/95013993",
+  "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/157901925/original.jpg"
+ },
+ "wellington-boot-7 (seen on the sheet n2 only)": {
+  "thing": "wellington boot",
+  "page": "https://en.wikipedia.org/wiki/Wellington_boot",
+  "by": "see page",
+  "licence": "not looked up; not reproduced"
+ },
+ "clipboard-4 (seen on the sheet n3 only)": {
+  "thing": "clipboard",
+  "page": "https://en.wikipedia.org/wiki/Clipboard",
+  "by": "see page",
+  "licence": "not looked up; not reproduced"
+ },
+ "Josefin Sans": {
+  "thing": "typeface",
+  "by": "The Josefin Sans Project Authors",
+  "licence": "SIL Open Font License 1.1",
+  "page": "https://github.com/google/fonts/tree/main/ofl/josefinsans"
+ }
+}

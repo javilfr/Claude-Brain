@@ -1,0 +1,158 @@
+{
+ "in_the_picture": [
+  {
+   "what": "heights of the land (terrain tiles, terrarium, zoom 13)",
+   "source": "https://s3.amazonaws.com/elevation-tiles-prod/",
+   "by": "Mapzen / Tilezen Joerd on AWS Open Data, with EU-DEM, SRTM and others",
+   "licence": "open data, attribution: https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+  },
+  {
+   "what": "lettering, redrawn on the stone from Federo",
+   "source": "https://github.com/google/fonts/tree/main/ofl/federo",
+   "by": "Cyreal",
+   "licence": "SIL Open Font License 1.1"
+  }
+ ],
+ "only_looked_at_no_pixel_used": [
+  {
+   "file": "goos_0.jpg",
+   "what": "Mergus merganser",
+   "by": "(c) Dick Mansfield, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "source": "https://www.inaturalist.org/observations/221175908"
+  },
+  {
+   "file": "goos_1.jpg",
+   "what": "Mergus merganser",
+   "by": "(c) Nigel Voaden, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "source": "https://www.inaturalist.org/observations/5041609"
+  },
+  {
+   "file": "goos_2.jpg",
+   "what": "Mergus merganser",
+   "by": "(c) Jan Ebr &amp; Ivana Ebrová, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "source": "https://www.inaturalist.org/observations/148702807"
+  },
+  {
+   "file": "goos_3.jpg",
+   "what": "Mergus merganser",
+   "by": "(c) Andrew Bazdyrev, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "source": "https://www.inaturalist.org/observations/111125434"
+  },
+  {
+   "file": "goos_4.jpg",
+   "what": "Mergus merganser",
+   "by": "(c) Irina Mitine, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "source": "https://www.inaturalist.org/observations/361043761"
+  },
+  {
+   "file": "goos_5.jpg",
+   "what": "Mergus merganser",
+   "by": "(c) Pam Hardy, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "source": "https://www.inaturalist.org/observations/374206054"
+  },
+  {
+   "file": "larch_0.jpg",
+   "what": "Larix decidua",
+   "by": "(c) Wolfgang Jauch, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "source": "https://www.inaturalist.org/observations/22387309"
+  },
+  {
+   "file": "larch_1.jpg",
+   "what": "Larix decidua",
+   "by": "(c) Bob, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "source": "https://www.inaturalist.org/observations/151109392"
+  },
+  {
+   "file": "larch_2.jpg",
+   "what": "Larix decidua",
+   "by": "no rights reserved",
+   "licence": "cc0",
+   "source": "https://www.inaturalist.org/observations/157279920"
+  },
+  {
+   "file": "larch_3.jpg",
+   "what": "Larix decidua",
+   "by": "(c) Karsten Rohweder, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "source": "https://www.inaturalist.org/observations/35532973"
+  },
+  {
+   "file": "larch_4.jpg",
+   "what": "Larix decidua",
+   "by": "(c) Hazza, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "source": "https://www.inaturalist.org/observations/73600826"
+  },
+  {
+   "file": "larch_5.jpg",
+   "what": "Larix decidua",
+   "by": "no rights reserved",
+   "licence": "cc0",
+   "source": "https://www.inaturalist.org/observations/115321918"
+  },
+  {
+   "file": "larch_6.jpg",
+   "what": "Larix decidua",
+   "by": "(c) zebedeugalinha, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "source": "https://www.inaturalist.org/observations/319353845"
+  },
+  {
+   "file": "larch_7.jpg",
+   "what": "Larix decidua",
+   "by": "(c) Andrea Meucci, some rights reserved (CC BY-SA)",
+   "licence": "cc-by-sa",
+   "source": "https://www.inaturalist.org/observations/220459952"
+  },
+  {
+   "file": "arve_0.jpg",
+   "what": "Pinus cembra",
+   "by": "(c) Siddarth Machado, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "source": "https://www.inaturalist.org/observations/125051171"
+  },
+  {
+   "file": "arve_1.jpg",
+   "what": "Pinus cembra",
+   "by": "(c) Igor Balashov, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "source": "https://www.inaturalist.org/observations/93825298"
+  },
+  {
+   "file": "arve_2.jpg",
+   "what": "Pinus cembra",
+   "by": "(c) harrii, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "source": "https://www.inaturalist.org/observations/307272582"
+  },
+  {
+   "file": "arve_3.jpg",
+   "what": "Pinus cembra",
+   "by": "(c) Brandon Corder, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "source": "https://www.inaturalist.org/observations/303120621"
+  },
+  {
+   "file": "arve_4.jpg",
+   "what": "Pinus cembra",
+   "by": "(c) TM, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "source": "https://www.inaturalist.org/observations/249247049"
+  },
+  {
+   "file": "arve_5.jpg",
+   "what": "Pinus cembra",
+   "by": "(c) Mason Holum, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "source": "https://www.inaturalist.org/observations/229357080"
+  }
+ ]
+}

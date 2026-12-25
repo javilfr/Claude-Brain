@@ -1,0 +1,301 @@
+{
+ "name": "which-of-two",
+ "what": "Fresh readers choose between two versions of one app, a view at a time",
+ "when_utc": "2026-12-24T21:10",
+ "helpers": 10,
+ "minutes": 0.4,
+ "tokens": 228572,
+ "pictures_from": null,
+ "result": [
+  {
+   "file": "jobs-all-000.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The first one is like a hand-stitched picture of a marsh made just for Nora, with her sitting there drawing, geese for the jobs and matches for the days left, and I keep finding things in it, while the second is a handsome, clear map but feels more like a good app.",
+    "worst_of_the_loser": "Behind the map the job page turns plain: five identical office icons in a row, a bare pay bar and a simple flat harbour drawing on a pale empty ground; on the computer the pins and labels crowd into one corner while Britain and empty sea fill the middle.",
+    "best_of_the_winner": "The whole first screen is one embroidered-looking marsh seen from above, with Nora drawing on her blanket, coloured fields as today's tasks, matches counting the days and a flock of geese for the jobs; the job pages open on richly drawn views of Bergen harbour and Hamburg, and at night the moon comes out.",
+    "worst_of_the_winner": "It is busy, and the small writing on the phone sits tight on the texture, with the day counts pressed against the matches and the field edge; what the geese mean and why a job is worth it is not said at once, and the job pages become mostly plain text links under the picture."
+   }
+  },
+  {
+   "file": "jobs-all-001.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like somebody stitched a whole salt marsh just for Nora, with her sitting in it drawing, geese for the jobs and a real town on each job's page, while A is a clear and handsome map but feels cooler and plainer once you go past the first screen.",
+    "worst_of_the_loser": "A's job page behind the map gets thin: five identical grey office icons for the week, a small yellow bar floating with no scale for the pay, and a flat, simple harbour bath drawing on a lot of empty pale ground.",
+    "best_of_the_winner": "The embroidered-looking marsh seen from above, with Nora on her blanket with drawing board and coffee, the creek winding between the three tasks, matching sticks counting the days, and the same place at night under a moon with her lamp lit; the job pages open on dense stitched views of Bergen and Hamburg.",
+    "worst_of_the_winner": "It is busy and less clear than A: on the phone the small labels such as '4 days' and 'Worth it' sit tight against sticks, plants and the bank, 'All 34' and 'Four weeks' are dark words lying on the grass among the geese, and the first screen says little about why a job is worth it."
+   }
+  },
+  {
+   "file": "jobs-all-002.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The first one is a whole little painted marsh with her sitting in it, the jobs as fields and the birds all around, and I keep finding things in it, while the second is a very neat and useful map that feels more like a good app.",
+    "worst_of_the_loser": "The pages behind the map turn plain: flat grey-white ground, a simple flat harbour drawing, five identical office icons and a thin pay bar; on the computer much of the picture is empty white Britain and Norway with nothing of hers on it.",
+    "best_of_the_winner": "The salt marsh seen from above, with the creek winding between coloured fields that are today's tasks, matchsticks counting the days left, Nora drawing at her table with a long shadow, geese for the jobs, and a night version with moon and lamplight.",
+    "worst_of_the_winner": "The busy grass and birds make it less calm, small labels such as the day counts sit tight against the matches on the phone, it says little at first about why a job is worth it, and the job pages become plain text with links under the fine city picture."
+   }
+  },
+  {
+   "file": "jobs-all-003.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B is a whole little marsh made for Nora, with her sitting there drawing, geese for the jobs and a moonlit night, and I keep finding things in it, while A is a beautiful, clearer map but its pages behind look more like a normal app.",
+    "worst_of_the_loser": "The job page below the map goes plain and flat: a simple harbour bath drawing, a thin pay bar and five identical grey office icons on an empty pale ground.",
+    "best_of_the_winner": "The marsh seen from above, with Nora drawing on her blanket, a coloured strip of land for each task with matches counting the days, geese with shadows, and the same place by moonlight; the job pages open on richly drawn views of Bergen and Hamburg from above.",
+    "worst_of_the_winner": "It is busy, and small text sits on textured ground: on the phone the day counts crowd the matches and the strip edges, 'Worth it' touches the bank, and the dark 'All 34' and 'Four weeks' labels are easy to miss among the geese."
+   }
+  },
+  {
+   "file": "jobs-all-004.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The first one is a whole little marsh seen from above, with her sitting in it, geese for the jobs and matches for the days left, so it feels made by hand just for her, while the second is a handsome, very useful map that turns into a more ordinary app further down.",
+    "worst_of_the_loser": "The job page of B falls back to flat, simple graphics: five identical grey office tiles for the week, a small yellow pay bar and a plain harbour cross-section on a lot of empty white; on the computer the large white land masses are mostly empty and the job labels crowd into one corner.",
+    "best_of_the_winner": "The marsh landscape as the day's plan: each task is its own coloured strip of land between the bends of the creek, with matches counting the days left, Nora drawing at her table with a long shadow, barnacle geese grazing on the All 34 field, and a moonlit night version with a warm light beside her.",
+    "worst_of_the_winner": "On the phone the front page is busy, and small text such as the days left sits tight on the matches and textured ground; the job pages below the detailed town picture are mostly plain text and underlined links, and say less at once about why a job is worth it."
+   }
+  },
+  {
+   "file": "stones-all-005.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 3
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 3
+    },
+    "why": "A looks like a page from a beautifully drawn picture book, with a real mountain lake, a person throwing and pebbles I want to pick up, while B looks like a nice but ordinary flat phone game.",
+    "worst_of_the_loser": "Large flat areas: the plain blue water with hard wavy bands, the empty pale sky with simple grey hills and the dark green bar at the bottom look like stock vector art, most of all on the computer, where the reed clumps repeat and the title sits small in a corner.",
+    "best_of_the_winner": "The whole lake scene looks drawn by hand: larch slopes with snow and a band of mist, the white house mirrored in the water, the merganser and the veined stones on a pebble beach; the best throws are shown as rows of rings on the lake seen from above.",
+    "worst_of_the_winner": "The throw itself is quiet: only a thin ring and a small number that is hard to read over the house's reflection, and the grainy texture is busy all over, with the thrower standing a little stiff, like a cut-out."
+   }
+  },
+  {
+   "file": "stones-all-006.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 3
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like a page from a beautiful old picture book that somebody drew by hand, with the mountain mirrored in the lake and real-looking stones, while A is nice and lively but looks like the smooth cut-out graphics I have seen in many apps.",
+    "worst_of_the_loser": "The flat, plain parts: smooth wave-shaped hills, simple white clouds, large empty blue water and a bare dark green strip at the bottom, with a chunky cartoon font; on the computer the same tree shapes repeat along the shore.",
+    "best_of_the_winner": "The whole lake scene in grainy, coloured-pencil-like drawing: snowy mountain with golden larches, the house and forest reflected in the water, clear shallows over pebbles, and three big veined and speckled stones; the best throws are drawn as rows of rings on a lake seen from above.",
+    "worst_of_the_winner": "The throw itself is quiet: only a faint ring and a tiny number that gets lost over the house's reflection, and the thrower looks a bit stiff and smoother than the rest; the rows of rings on the best throws page are pale and look mechanical."
+   }
+  },
+  {
+   "file": "stones-all-007.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 3
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 3
+    },
+    "why": "A looks like a page from a beautiful old picture book, with a real autumn lake, a girl throwing and my best throws drawn as rings on the water, while B is nice but looks like the flat cartoon scenery I have seen in many apps.",
+    "worst_of_the_loser": "Flat, smooth shapes: plain hills, stock-like clouds, a large empty blue band of water and a plain dark green bar at the bottom, with a chunky cartoon typeface; on the computer it looks stretched and thin.",
+    "best_of_the_winner": "The grainy, hand-drawn lake with the mountain, larches and white house mirrored in the water, the veined stones on the pebble shore, and the best throws page seen from above, with each throw as a row of rings.",
+    "worst_of_the_winner": "The skipping itself is quiet: one faint ring and a small number that gets lost over the house's reflection. The thrower is a little stiff, and the grain and many pebbles are somewhat busy, with the night screen looking like a darkened day."
+   }
+  },
+  {
+   "file": "stones-all-008.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 3
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like a page from a hand-drawn picture book, with a real autumn lake, its reflection and stones I want to pick up, while A is nice but looks like the smooth, flat pictures I have seen in many apps.",
+    "worst_of_the_loser": "The flat, smooth vector look: empty pale sky, plain wave-shaped hills and clouds, big blue bands of water and a bare dark green strip at the bottom, with a chunky cartoon typeface; on the computer the same trees and reeds repeat.",
+    "best_of_the_winner": "The whole lake scene drawn in grainy pencil and print texture: snowy larch mountain and white house mirrored in the water, pebbles showing through the shallows, veined stones, and the best throws kept as rings on a lake seen from above.",
+    "worst_of_the_winner": "The throw itself is quiet: small rings and a tiny number that gets lost over the house's reflection, the big title stays in the way during play, and the thrower is a little stiff and smoother than the scene around her."
+   }
+  },
+  {
+   "file": "stones-all-009.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 3
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 3
+    },
+    "why": "A looks like a page from a beautifully drawn picture book of a real mountain lake, and my best throws are kept as rings on the water, while B is nice but looks like the flat cartoon scenery I have seen in many apps.",
+    "worst_of_the_loser": "The flat, smooth shapes: plain wavy hills, stock-looking clouds, a big empty blue band of water and a plain dark green bar at the bottom, with a chunky cartoon typeface, so it looks like generic vector art, most of all on the computer.",
+    "best_of_the_winner": "The whole lake drawn in grainy pencil and print texture, with the larch mountain and white house mirrored in the water and veined stones on the pebble shore, plus the best throws page seen from above, where each throw is a row of rings measured along the shore.",
+    "worst_of_the_winner": "The thrower is a little stiff and pasted on, the duck looks more like a photo than the rest, and the skip count is small and gets lost over the house's reflection; the throw itself shows less splash and excitement than B's."
+   }
+  }
+ ]
+}

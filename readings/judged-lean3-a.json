@@ -1,0 +1,273 @@
+[
+ {
+  "t": "photos",
+  "reader": 1,
+  "r": {
+   "builds": [
+    {
+     "label": "A",
+     "looks_generated": 2,
+     "detail": 9,
+     "calm": 7.5,
+     "true_to_the_thing": 8.5,
+     "own_character": 9,
+     "made_for_each_device": 9,
+     "overall": 8.5,
+     "faults": [
+      "photos-A-1, second screen, and photos-A-5 left: the thread on the map shows breaks that look like small gaps in the drawing until the caption about stitches is read; the labels sit on busy relief and 'Saanich Inlet' and 'Cathedral Grove' cross coastlines, small on the phone",
+      "photos-A-1, second screen: the three leader lines to Clayoquot, Tofino and Chesterman bunch together and run into the date figures",
+      "photos-A-5 left: 'China Beach' and 'Botanical Beach' sit almost on the bottom edge of the screen, and the map is cut there",
+      "photos-A-5 left: the photographs butt against each other with no gap, and the opening is dense; only one tile has a caption",
+      "photos-A-2, first screen: the drawn door and light switch have a slightly artificial bevelled look, and the print hangs small on a large bare wall",
+      "photos-A-3: the full tan ground of 'Low water' is heavy and competes with the sand in the photograph",
+      "photos-A-4: the dark phone looks the same as the light one, bright lilac and tan at night",
+      "photos-A-1, first screen: the opening photograph is cropped to a tall slice on the phone"
+     ],
+     "reads_unfinished": [
+      "hello@ilsebrandt.example",
+      "ilse.brandt.example"
+     ],
+     "one_line": "The red thread that counts the nights, the relief maps and a page colour taken from each photograph make it a journey only this photographer could have made, and the computer is a real contact wall of its own."
+    },
+    {
+     "label": "B",
+     "looks_generated": 3.5,
+     "detail": 8,
+     "calm": 6.5,
+     "true_to_the_thing": 7.5,
+     "own_character": 7,
+     "made_for_each_device": 7,
+     "overall": 6.5,
+     "faults": [
+      "photos-B-2 and photos-B-3: the row of three print sizes starts about 5 px from the screen edge while all text starts at 16 px, so it looks misaligned",
+      "photos-B-2 and photos-B-3: the shaded drawn chair looks like clip art beside flat line maps and photographs; two drawing styles on one page",
+      "photos-B-3, second and third screens: the lens-angle fan with the camera is a technical diagram that takes more room than the photograph and explains what few visitors ask",
+      "photos-B-5 right: the main photograph is smaller than on the opening and is pushed low between two cropped neighbours that stand taller, with a large white hole above it",
+      "photos-B-5: neighbouring photographs are cut hard and touch the main one, so three pictures read as a broken collage",
+      "photos-B-5: the strips of thumbnails at the bottom are tiny (about 35 px wide), and the marker floats far below its picture",
+      "photos-B-1, first screen: the stepped thumbnails look like an alignment mistake because nothing shows that the horizons are being lined up",
+      "photos-B-1, second screen: series pictures are small tiles, four in a row, on a site where the photographs should be large",
+      "photos-B-1, third screen: the map gives only bare numbers for days, two dots at 12 nearly merge"
+     ],
+     "reads_unfinished": [
+      "hello@ilsebrandt.example"
+     ],
+     "one_line": "Full of clever, true information with prices and sizes always at hand and a proper dark version, but the white page, clip-art chair and diagrams feel like an explainer more than her own hand."
+    },
+    {
+     "label": "C",
+     "looks_generated": 3,
+     "detail": 6,
+     "calm": 9,
+     "true_to_the_thing": 8.5,
+     "own_character": 6.5,
+     "made_for_each_device": 6.5,
+     "overall": 7,
+     "faults": [
+      "photos-C-1, screens two to four: the phone feed is the same block again and again, full-width photograph, title, sentence, place, with no change of rhythm",
+      "photos-C-1 second screen and photos-C-2 first screen: large blank bands above and below the small strip",
+      "photos-C-1 and photos-C-3: the thin horizon line behind the thumbnails is so faint, and broken by the gaps, that it can read as a stray rule",
+      "photos-C-1, third and fourth screens: the place line ends with a comma and the date drops to its own line",
+      "photos-C-5 right: the sentence under the photograph is cut by the bottom of the screen, and the sides of the page stay empty",
+      "photos-C-1 first screen: the sky is extended upward with a visible soft blend and darker edges, so half the phone screen is made-up fog and not her photograph",
+      "photos-C-2, second screen: a sliver of a photograph with an empty band above it",
+      "photos-C-4: the dark phone is identical to the light one",
+      "photos-C-1 first screen: no direct way to write to her in the menu, the address comes only far down on a picture's page"
+     ],
+     "reads_unfinished": [
+      "hello@ilsebrandt.example",
+      "ilse.brandt.example"
+     ],
+     "one_line": "Very quiet and beautiful at the opening, with the photographs large and whole on the picture pages, but after that it is close to a good portfolio template and thin in detail."
+    }
+   ],
+   "ranking": [
+    "A",
+    "C",
+    "B"
+   ],
+   "why": "A is clearly first: the thread of nights, the maps, the changing page colours and the wall of photographs on the computer give real detail with a reason, and it could belong to nobody else. C and B are close: C is calmer and lets the photographs stand large, though it is plain and repetitive after a beautiful opening. B knows more and serves a buyer better, but its clip-art chair, lens diagram, misaligned print row and cropped collage on the computer take attention from the photographs."
+  }
+ },
+ {
+  "t": "photos",
+  "reader": 2,
+  "r": {
+   "builds": [
+    {
+     "label": "C",
+     "looks_generated": 3,
+     "detail": 7.5,
+     "calm": 6.5,
+     "true_to_the_thing": 7.5,
+     "own_character": 7,
+     "made_for_each_device": 7.5,
+     "overall": 6.8,
+     "faults": [
+      "photos-C-5, both computer screens: neighbouring photographs butt together at different heights with no gap, and the side ones are cut by the screen edge. On the second screen (Low water) the stepped edges leave big white holes above and below, and it reads as a layout slip before one understands the horizons are aligned.",
+      "photos-C-5, bottom right: the index strip is tiny on a wide screen. Its position bar floats far below the thumbnail it marks, and pale Off season pictures dissolve into the white page.",
+      "photos-C-2 and C-3: the three print sizes start about 5 px from the screen edge while all text starts at 16 px, so the row looks out of line and squeezed.",
+      "photos-C-2 and C-3: the chair is a glossy, clip-art-like drawing on a flat coloured band. It stands under the prints with their captions between, so the wall is not believable as a room.",
+      "photos-C-3, third screen: the lens-angle diagram with camera is large and technical. It takes attention from the photograph and tells a visitor from Instagram little.",
+      "photos-C-1, third screen: the map is a flat outline with bare numbers, so one has to decode them against the dates below. Two dots at 12 overlap.",
+      "photos-C-1, second screen: overview pictures are small, packed edge to edge without titles, so photographs run into each other.",
+      "photos-C-1: the opening is a plain white page with one picture and a caption, correct but close to a standard portfolio."
+     ],
+     "reads_unfinished": [
+      "\"hello@ilsebrandt.example\"",
+      "large white gaps above and below the photographs on the computer (photos-C-5, second screen)"
+     ],
+     "one_line": "Honest, uncropped pictures with prices close at hand and a clever shared horizon, but the staggered strip looks accidental and the chair and lens diagram feel like added explanations."
+    },
+    {
+     "label": "A",
+     "looks_generated": 2.5,
+     "detail": 5.8,
+     "calm": 9.2,
+     "true_to_the_thing": 8.3,
+     "own_character": 6.8,
+     "made_for_each_device": 7.2,
+     "overall": 7.4,
+     "faults": [
+      "photos-A-1 and A-4, phone opening: the sky of the cliff photograph is stretched upward into an artificial pale haze with a faint vignette, so more than half the screen is not her photograph and reads as a gradient.",
+      "photos-A-1, screens 2 to 4: every photograph is the same full-width picture plus the same four lines of text on the same grey, so the long scroll becomes monotonous and no series has a look of its own.",
+      "photos-A-1 to A-3: the thin horizon line through the small pictures is hardly explained and can look like a stray rule behind thumbnails.",
+      "photos-A-2, second screen: a large empty grey area follows the last picture.",
+      "photos-A-5, second screen: her sentence is cut by the bottom of the window, and wide grey margins stand empty beside the photograph.",
+      "photos-A-5: neither computer screen shows series, prices or edition. A gallery must click or scroll for them.",
+      "photos-A-1: place lines end in a dangling comma before the date on the next line.",
+      "photos-A-4: the phone in the dark stays fully light."
+     ],
+     "reads_unfinished": [
+      "\"hello@ilsebrandt.example\"",
+      "\"ilse.brandt.example\"",
+      "empty grey stretch after \"After the storm\" (photos-A-2, second screen)"
+     ],
+     "one_line": "The quietest and most elegant one, with a superb computer opening and large photographs, but it is thin in detail and the same all the way down."
+    },
+    {
+     "label": "B",
+     "looks_generated": 2,
+     "detail": 9.2,
+     "calm": 7.4,
+     "true_to_the_thing": 8.5,
+     "own_character": 9.2,
+     "made_for_each_device": 9,
+     "overall": 8.5,
+     "faults": [
+      "photos-B-1 and B-4, phone opening: the fog photograph is cropped to a tall slice and its sky extended, so her picture is not shown whole there.",
+      "photos-B-1, second screen: map labels are small and lie on the relief with several leader lines running together at Tofino. Dates are hard to read at arm's length.",
+      "photos-B-5, first screen: \"11 Oct China Beach\" lies across the coastline at the very bottom edge, and \"17 Oct Cathedral Grove\" starts on the rough relief.",
+      "photos-B-5, first screen: photographs, map and text fill every centimetre without a gap, the busiest of the three. Only one small picture carries a caption.",
+      "photos-B-3 and B-4: the solid tan ground behind Low water is heavy and dull, and competes with the sand in the photograph.",
+      "photos-B-1: the embossed red thread and knots are a strong device beside quiet photographs. They come close to a craft gimmick, and the breaks in the thread need the explanation given only on the map.",
+      "photos-B-2, first screen: the door and wall are a slightly plastic rendering, with the print small in much bare wall.",
+      "photos-B-5, second screen: price and edition are not visible, only behind \"See it as a print on a wall\".",
+      "photos-B-4: the phone in the dark stays fully light."
+     ],
+     "reads_unfinished": [
+      "\"hello@ilsebrandt.example\"",
+      "\"ilse.brandt.example\""
+     ],
+     "one_line": "Her nine days become a journey told in her own sentences, with a stitched thread, real relief maps and a computer page composed for a wide screen; it could only be hers."
+    }
+   ],
+   "ranking": [
+    "B",
+    "A",
+    "C"
+   ],
+   "why": "B is the only one that is rich wherever one looks and still led by large photographs: the thread counting the nights, the relief maps, the page colour taken from each picture and a separately composed computer screen make it unmistakably hers, at the price of some busyness. A is calmer and its computer opening is the most beautiful single picture, but it repeats one pattern on one grey and gives him too little detail. C is honest and useful with its prices and whole pictures, close behind A, but its stepped strip reads as a mistake and its chair and lens drawings look added rather than made by her."
+  }
+ },
+ {
+  "t": "photos",
+  "reader": 3,
+  "r": {
+   "builds": [
+    {
+     "label": "B",
+     "looks_generated": 2,
+     "detail": 6,
+     "calm": 9.5,
+     "true_to_the_thing": 8.5,
+     "own_character": 7,
+     "made_for_each_device": 7,
+     "overall": 7.8,
+     "faults": [
+      "B-5, second screen: her sentence 'Sat on the rock until the tide told me' is cut by the bottom of the computer screen. The text sits at the far left while the photograph is centred, so the two share no edge, and wide bands on both sides stay empty.",
+      "B-1 and B-4, opening on the phone: the photograph is cropped to its right part and its sky is stretched upwards by a fade into the ground. The upper 40% of the screen is nearly blank fog.",
+      "B-1 to B-3: every page has the same grey-blue ground, the same type and the same spacing. The three series and the single pages have no look of their own.",
+      "B-3 and B-2: large blank gaps between the blocks (above the thumbnail strip, below 'West coast', before 'As a print' and around 'Next').",
+      "B-1 and B-2: the horizon line runs behind small thumbnails at different heights with no explanation. On the phone it can be taken for a stray rule, and on the creek photograph there is no horizon to meet.",
+      "B-3: the print sizes float as thumbnails without a wall or object, so the real size of 90 × 60 cm cannot be felt.",
+      "B-4: the dark phone shows the same light page, with no version for the dark."
+     ],
+     "reads_unfinished": [
+      "'hello@ilsebrandt.example' and 'ilse.brandt.example on Instagram' (example addresses, probably from her data)",
+      "the near-empty upper half of the phone opening"
+     ],
+     "one_line": "The quietest and most believable photographer's site, with a superb foggy cliff opening and her horizon as the one idea, but plain and uniform once you go deeper."
+    },
+    {
+     "label": "C",
+     "looks_generated": 2,
+     "detail": 9,
+     "calm": 7.5,
+     "true_to_the_thing": 8.5,
+     "own_character": 9.3,
+     "made_for_each_device": 9.2,
+     "overall": 8.7,
+     "faults": [
+      "C-1 map on the phone and C-5 map on the computer: small dark labels lie on busy relief and across coastlines ('Clayoquot Sound', 'Chesterman Beach', 'Cathedral Grove', 'Saanich Inlet'). Three knots near Tofino and two near Port Renfrew pile up on each other.",
+      "C-1 and C-5: 'One stitch of the thread is one night.' needs a second reading, because the gaps in the thread are hard to count.",
+      "C-5, first screen: eight photographs, a map and the opening picture touch without any gap. It is dense, and the smaller neighbours compete with the main photograph; only 'Driftwood' has a caption.",
+      "C-5, first screen: the moss photograph and the estuary run to the bottom edge and are cropped by the screen.",
+      "C-3: the tan ground of 'Low water' is heavy beside the photograph and pulls its sand colour down.",
+      "C-3 and C-5: the current picture is marked twice, by a thick red bar and by the red thread right under it.",
+      "C-2, print wall: the door and switch are drawn with smooth computer bevels and look a little artificial beside real photographs. The wall takes half the screen while the print stays small.",
+      "C-2 and C-3, phone strips: neighbouring photographs are cropped at the sides.",
+      "C-4: the dark phone shows the same light page, with no version for the dark."
+     ],
+     "reads_unfinished": [
+      "'hello@ilsebrandt.example' and 'ilse.brandt.example on Instagram' (example addresses, probably from her data)"
+     ],
+     "one_line": "Her nine days are sewn with a red thread through map, dates and photographs, each picture has a ground taken from itself, and the computer gets a real composition of its own."
+    },
+    {
+     "label": "A",
+     "looks_generated": 3.5,
+     "detail": 7.5,
+     "calm": 7,
+     "true_to_the_thing": 7,
+     "own_character": 7,
+     "made_for_each_device": 7.5,
+     "overall": 6.7,
+     "faults": [
+      "A-5, both screens: the neighbouring photographs are cut to tall slices of nearly the same height as the main one. On the second screen they are taller than 'Low water' itself, so the chosen picture is the smallest in height.",
+      "A-5, second screen: aligning by horizon leaves large white holes above the main photograph and below the left one; it looks like a layout slip.",
+      "A-5: the series thumbnails at the bottom are tiny, their steps look accidental, and the black mark floats far below the picture it marks.",
+      "A-2 and A-3: the print row starts 5 px from the left edge while the text starts at 16 px, so it looks misaligned.",
+      "A-2 and A-3: the chair stands far below the prints with text beside it and only a thin strip of floor. It reads as a pasted clip, not a wall with prints over a chair.",
+      "A-3: the lens diagram with the camera and 'The thin rays are my other lenses, each at its widest' is a technical exercise that takes a full phone screen from the photographs.",
+      "A-1: in the series the photographs are small tiles packed edge to edge, two to four in a row, on a phone where they should be large.",
+      "A-1: the map has bare numbers (16, 14, 15, 12) without place names and a large blank white island.",
+      "A-1 and A-3: a plain white page with small black type is closest to a standard portfolio template."
+     ],
+     "reads_unfinished": [
+      "'hello@ilsebrandt.example' (example address, probably from her data)",
+      "the blank white areas around the photographs on the computer",
+      "the map with only numbers and dots"
+     ],
+     "one_line": "Many honest ideas and the only real dark version, but the photographs are small or sliced, and the chair, map and lens diagram feel like separate exhibits on a white page."
+    }
+   ],
+   "ranking": [
+    "C",
+    "B",
+    "A"
+   ],
+   "why": "B comes close and is calmer, with the most beautiful opening, but its pages all look alike and stay sparse, while he asked for full of detail. A has good ideas and a true dark version, but it slices or shrinks the photographs, leaves white holes on the computer, and its chair and lens diagram distract from the pictures."
+  }
+ }
+]

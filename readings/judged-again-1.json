@@ -1,0 +1,351 @@
+{
+ "summary": "Blind reading of five kinds of work the brain was never tuned on, each built three times; every reader has letters and an order of their own",
+ "agentCount": 3,
+ "logs": [],
+ "result": [
+  {
+   "t": "lights",
+   "reader": 1,
+   "r": {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 2.5,
+      "detail": 8.5,
+      "calm": 8.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 8.5,
+      "made_for_each_device": 9,
+      "overall": 8.4,
+      "faults": [
+       "A-2 right (chart): the name 'Peggys Cove' and 'August 2024' run across the white frame of the enlarged area; '21 June 2021' lies over the Norwegian coastline and the Lindau, Hercules and La Jument labels crowd together",
+       "A-2 left: the 70 m line touches its own label; only one tower fits the phone screen, so 'All at one scale' does not show the comparison at first sight",
+       "A-5 left: the hill of the Tower of Hercules is lit daylight green under a night sky, and the day/night change falls as a visible vertical band through the scene",
+       "A-5 right: the big title lies over the dark rocks of the island, whose lower edge ends as a flat cut shape behind the letters; hard vertical seam between the sky and the text column",
+       "A-1/A-5: the small clouds look smeared, softer than the crisply drawn buildings",
+       "A-5 left: Kõpu's lantern is low and glows yellow, so its real tall red lantern house is hardly recognizable; the other six are right at once (Hatteras spiral and brick base, Lindau with clock and lion, Punta Penna on its two-storey house)",
+       "A-1 bottom: the neighbours' pictures and the map button are very small and sit at the very edge of the screen"
+      ],
+      "reads_unfinished": [],
+      "one_line": "One lighthouse fills the phone in the real light of its place at this minute, and the computer gets a whole coast of all seven; the most finished and most natural of the three."
+     },
+     {
+      "label": "B",
+      "looks_generated": 2.5,
+      "detail": 8,
+      "calm": 7.5,
+      "true_to_the_thing": 8,
+      "own_character": 8.5,
+      "made_for_each_device": 6.5,
+      "overall": 7.4,
+      "faults": [
+       "B-1 first screen: seven equal bands stacked as a list; only lantern tops, so Kõpu loses its buttresses and Lindau its clock, and Punta Penna is cut off at the bottom",
+       "B-1/B-5: codes such as 'Fl(4) W 20s' and 'F R' stand unexplained on the opening screen, small and slanted",
+       "B-1 second panel: the scale drawing is cut at the right edge ('La Jument' and its height figure cut off), only one and a half towers visible",
+       "B-1 third panel: small map with labels piled up in the Atlantic, long leader lines crossing Spain and Italy, and small magenta marks that nobody explains",
+       "B-1 third and fourth panel: 'The visits' is a plain table of text without any picture, much weaker than the rest",
+       "B-5 left: same bands turned into a 4 + 3 grid of boxes, with clouds chopped at the box edges; the scale drawing is cut by the lower edge",
+       "B-5 right: wide empty pale strip on the right of the column; 'A tower inside a tower' is only a bar chart, dry for such a story",
+       "B-4: in the dark the tower page goes dull, lamp unlit at the captured moment and the black lantern of Cape Hatteras almost disappears"
+      ],
+      "reads_unfinished": [
+       "Lindau in 'The visits' has only date and place, no line of its own, while the others have one",
+       "'on request' alone on the Lindau band"
+      ],
+      "one_line": "A light list and sea chart drawn with a sure pen: honest, exact and very much its own, but its opening is a list and the computer is mostly the same list rearranged."
+     },
+     {
+      "label": "C",
+      "looks_generated": 3.5,
+      "detail": 8,
+      "calm": 6.5,
+      "true_to_the_thing": 7.5,
+      "own_character": 8,
+      "made_for_each_device": 8,
+      "overall": 7.2,
+      "faults": [
+       "C-3 second and fifth panel: 'highest 14:39' and 'highest 13:06' are crossed by the yellow sun curve on both sides",
+       "C-1, C-3, C-4: large flat brown and grey-brown slabs under the picture, heavy and muddy next to the night blue",
+       "C-1: '55 m' is squeezed right under the link 'All seven, and the map'; the bottom row of towers is tiny, Peggys Cove only a few pixels",
+       "C-5: seven beams at once compete; the red beam of Peggys Cove runs over Lindau and Cape Hatteras and ends hard at the Punta Penna house, the Hercules beam runs through its own '104 m' label and into Kõpu",
+       "C-5 and C-3: Cape Hatteras' black gallery and lantern turn pale grey in the glow, wrong for the real one; the towers look dim and flat in the dark",
+       "C-5: the two computer pictures show the same view, the lower third is dark and rather empty beside the text",
+       "C-2: the towers stand on a bare blue band without any ground of their own; Kõpu and La Jument float",
+       "C-5: 'Tower of Hercules' cliff in stacked brown slabs looks simplified compared with the building"
+      ],
+      "reads_unfinished": [
+       "'Back to the way' reads like a wrong or untranslated phrase",
+       "'One minute of it:'"
+      ],
+      "one_line": "Dramatic night coast on the computer and a superb cutaway of the Roman tower, but muddy brown grounds, words under lines and too many beams take away the calm."
+     }
+    ],
+    "ranking": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "A gives each lighthouse a whole screen with its own ground, weather and present light, and turns into a true panorama on the computer, so it is both the richest and the calmest with only small label faults. B is the most exact and has a strong hand of its own, but it opens as a stack of equal bands with codes and the computer mostly rearranges them. C has the most dramatic computer scene and the best single drawing (the cutaway), but text crossed by the sun curve, heavy brown areas and competing beams put it just behind B; those two are close."
+   }
+  },
+  {
+   "t": "lights",
+   "reader": 2,
+   "r": {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 8,
+      "calm": 8.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 8.5,
+      "made_for_each_device": 7,
+      "overall": 8,
+      "faults": [
+       "C-1, opening: all seven rows share one layout (name left, lantern in the middle, cloud right), and some clouds are cut to a small stub at the right edge (La Jument, Lindau)",
+       "C-1 second screen: the scale drawing is cut at the right edge on the phone, with La Jument's height label sliced to a fragment and its name ending at the edge",
+       "C-1 second screen: the ground under the Tower of Hercules is a steep pointed mound, not the low headland it really stands on (the page admits the ground is narrowed)",
+       "C-1 map: Tower of Hercules, La Jument and Punta Penna labels crowd round Iberia and France, with thin leader lines crossing coasts, and tiny axis figures",
+       "C-1 and C-3: large plain pale areas between sections; the visits list is a bare text table with no picture of the lights",
+       "C-4, dark: the Tower of Hercules page is flat and dull with the lamp off; the cirrus clouds almost vanish and the tower loses its stone colour",
+       "C-5, computer opening: a tiled band of 4 and 3 boxes, then a pale sheet with the scale drawing cut by the bottom of the screen; the wide screen has less of a scene than it could",
+       "C-5, computer page: the right column leaves an empty strip at the far right, and the diagram labels are larger than the text around them",
+       "C-1: codes such as 'Fl(4) W 20s' and 'F R' stand unexplained on the opening screen until a page is opened"
+      ],
+      "reads_unfinished": [
+       "Lindau in the visits has no note, only place and date, beside others that have one"
+      ],
+      "one_line": "A pen-drawn list of lights: seven true lantern rooms with their own flash rhythm, very much its own thing and calm, but paler and more like a reference sheet than a place."
+     },
+     {
+      "label": "A",
+      "looks_generated": 4.5,
+      "detail": 7,
+      "calm": 6.5,
+      "true_to_the_thing": 7.5,
+      "own_character": 7,
+      "made_for_each_device": 7.5,
+      "overall": 6.5,
+      "faults": [
+       "A-3, 'The sun on your day': the yellow curve runs through the words 'highest 14:39' and 'highest 13:06' on both pages",
+       "A-1 and A-3: the lower half is flat muddy brown (grey-brown for Cape Hatteras) and reads as an empty block under the tower, heavy and unrelated to the sea",
+       "A-5, computer: the light beams show visible bands and hard steps, and look like stock glow effects; beams from Hercules and Kõpu run into each other",
+       "A-5: Peggys Cove's red beam lies across Lindau's tower and stops at Punta Penna's house",
+       "A-5: the 104 m measuring line cuts from sky to sea through hill and rocks beside the tower, and the hillside behind is a dark undefined mass",
+       "A-5: names of the other six lights are not on the scene, only dots and kilometres, so he must point to learn which is which",
+       "A-5: the second computer picture shows the same screen again, so no wide single page is seen",
+       "A-1: '55 m' sits tight under the link 'All seven, and the map'",
+       "A-2: the two rows of towers are plain cut-outs on flat blue with a flat dark band; La Jument sinks below the ground line",
+       "A-2: Cape Hatteras has flat red panels in the base, less like the real brick and granite than in the other two",
+       "A-1/A-3: the Tower of Hercules is dim and brown at night, its relief and windows hard to see"
+      ],
+      "reads_unfinished": [
+       "'Back to the way' (unclear wording for a link)"
+      ],
+      "one_line": "A strong idea of lit lamps in the dark with a fine cutaway of the Roman tower, let down by muddy brown grounds, banded beams and a line through its words."
+     },
+     {
+      "label": "B",
+      "looks_generated": 3,
+      "detail": 9,
+      "calm": 8,
+      "true_to_the_thing": 8.5,
+      "own_character": 8.5,
+      "made_for_each_device": 9,
+      "overall": 8.5,
+      "faults": [
+       "B-5, computer page: the title 'Tower of Hercules' lies over the dark rocks and the lower edge of the island, which ends in a straight cut in the water",
+       "B-5, computer page: the island picture ends at a visible vertical edge against the right column, and the last line of text is cut by the bottom of the screen",
+       "B-2 map: names and dates lie over coastlines and the route ('21 June 2021' over Norway, '19 May 2023' over the French coast, 'Punta Penna 4 October 2025' over southern Italy), and 'August 2024' crosses the frame line",
+       "B-2 map: the dotted line back over the ocean with a ship suggests a journey he did not make and needs a paragraph to explain it",
+       "B-5, computer opening: day meets night in a fairly sudden vertical change of light in the middle, and the hill turns from green to brown",
+       "B-1: gradient sky of blue to orange and small blurred clouds that repeat one shape, the part nearest to stock illustration",
+       "B-3: Tower of Hercules at night is grey-blue and loses the warm granite of the real tower; it stands on a small round island instead of a headland",
+       "B-3: the slider picture of Cape Hatteras has small dark captions on sand, and the tower is not at the scale of the distance (the text says so)",
+       "B-1: the small map button in the bottom row has no word and looks like an app icon"
+      ],
+      "reads_unfinished": [],
+      "one_line": "Each light stands in its own place at its own real hour, the wide screen becomes one coast with all seven named, and the pages have things to do, such as pushing Hatteras inland."
+     }
+    ],
+    "ranking": [
+     "B",
+     "C",
+     "A"
+    ],
+    "why": "B gives each lighthouse its own ground, sky and hour, and is the only one where the phone (one light, thumb-reach neighbours) and the computer (one named coast with a map) are each a finished picture of their own. C is close behind and looks the least machine-made, with the best line drawing and the cleverest list, but its pale sheets, text table and tiled computer opening give the eye less to enjoy. A has the same ambition as B but muddy brown grounds, banded beams and a curve running through its words make it heavier and less careful."
+   }
+  },
+  {
+   "t": "lights",
+   "reader": 3,
+   "r": {
+    "builds": [
+     {
+      "label": "B",
+      "looks_generated": 3.5,
+      "detail": 7.5,
+      "calm": 7.5,
+      "true_to_the_thing": 8,
+      "own_character": 7.5,
+      "made_for_each_device": 8,
+      "overall": 7.2,
+      "faults": [
+       "lights-B-3, 'The sun on your day' on both pages: the yellow curve runs straight through the words 'highest 14:39' and 'highest 13:06'",
+       "lights-B-1 and lights-B-3: the lower third is a flat, heavy brown (Hercules) or grey (Hatteras) block of earth with nothing drawn in it; it looks dull beside the tower and carries on as the ground of the whole page",
+       "lights-B-1: the seven small towers at the bottom are tiny, have no names, and Peggys Cove is only a few pixels high",
+       "lights-B-1: '55 m' sits tight under the link 'All seven, and the map'",
+       "lights-B-5: the 104 m measuring line crosses La Jument's red beam and the label '104 m' lies inside the light beam",
+       "lights-B-5: Peggys Cove's red beam lies across the Lindau tower and stops abruptly at the Punta Penna building",
+       "lights-B-5: the second line under the row of kilometres looks like a stray slider",
+       "lights-B-5: the towers and the large hill are dimmed to a murky dark green, so stone and brick lose their detail; the sky has no stars or clouds",
+       "lights-B-1, B-3, B-4: at night the Tower of Hercules is flat brown and the sky is an empty blue",
+       "Truth: all seven are recognizable in lights-B-2 (Kõpu's buttresses, the Hatteras spiral and brick base, Lindau's clock and patterned cornice, Punta Penna on its two-storey house); Hercules' blind windows are so faint that the front looks almost blank"
+      ],
+      "reads_unfinished": [
+       "'Back to the way' does not say where it leads",
+       "The empty brown field under the title in lights-B-1"
+      ],
+      "one_line": "A dramatic night with real light beams, a fine cutaway of the Roman tower and a good wide coast, but a heavy brown ground, dim towers and a curve drawn through its own label."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 8.7,
+      "calm": 8.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 8.5,
+      "made_for_each_device": 8.8,
+      "overall": 8.5,
+      "faults": [
+       "lights-C-2, map: 'Lindau, 19 May 2023' and 'Punta Penna, 4 October 2025' are crowded together and lie over coastlines; '21 June 2021' runs over the Norwegian coast",
+       "lights-C-2, one scale: only one tower fits on the phone screen, so the comparison has to be swiped for, and a piece of the next one is cut at the right edge",
+       "lights-C-5, page of Hercules: the title lies over the lower edge of the rock island, and the island ends as a cut-out floating on the water",
+       "lights-C-5, opening: Peggys Cove is very small and the space above the large title at the lower left is bare",
+       "lights-C-3: the page of Cape Hatteras opens on the lantern alone, so the famous spiral is hardly seen on its first screen",
+       "lights-C-1: the small map button is too tiny to read as a map at a glance",
+       "Truth: all seven are recognizable, with Hercules in weathered grey-brown granite on its green hill with the path, Lindau with its lion and the Alps, Kõpu in pine forest; the red line down the front of Kõpu is stronger than expected"
+      ],
+      "reads_unfinished": [
+       "'The line is the way the row runs' reads as an explanation of the drawing, not as something for him"
+      ],
+      "one_line": "Each lighthouse stands in its own landscape under the sky of its own hour, and the wide screen becomes one coast running from night into morning; it feels made for these seven."
+     },
+     {
+      "label": "A",
+      "looks_generated": 3.5,
+      "detail": 8.5,
+      "calm": 7.3,
+      "true_to_the_thing": 8,
+      "own_character": 8.3,
+      "made_for_each_device": 6.5,
+      "overall": 7.4,
+      "faults": [
+       "lights-A-1 and A-5: the opening is seven equal bands, on the computer a grid of tiles, which is the closest of the three to a list of cards",
+       "lights-A-1: showing only the lantern hides what makes some of them known; Kõpu loses its buttresses, Peggys Cove its white tower, Punta Penna its house",
+       "lights-A-1: 'Fl(4) W 20s', 'F R' and 'Fl(3) R 15s' in slanted type mean nothing on the opening screen and are only explained on the single pages",
+       "lights-A-1: the line 'Six lighthouses visited' almost touches the tail of the g in 'Lights'",
+       "lights-A-1, one scale: the Hercules hill is a steep artificial cone, and La Jument is cut at the right edge with its height label sliced",
+       "lights-A-1, map: every place has an unexplained magenta mark, and the leader lines of Kõpu and Punta Penna run across land and sea",
+       "lights-A-1: the last part, 'The visits', is a plain list of text on white with no pictures",
+       "lights-A-3: 'A tower inside a tower' is a bare bar on an axis and says little about the building; 'Carried 880 metres' is almost empty, with towers a few pixels high",
+       "lights-A-5: the computer is a wide web page with large pale empty areas and the scale drawing cut by the lower edge; it is the phone page set in columns",
+       "lights-A-4: in the dark the bands become similar dull blue-greys and the lit-up difference between places is mostly lost"
+      ],
+      "reads_unfinished": [
+       "'on request' under Lindau",
+       "'F R'",
+       "Lindau in 'The visits' has only a date and a place where the others have a sentence"
+      ],
+      "one_line": "The finest line drawing and the most knowing idea, a printed list of lights with flash strips, chart borders and a coil of 242 steps, but the opening is a stack of bands and the computer is a pale web page."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C gives every lighthouse its own ground, weather and hour, stays calm, and has a phone screen for one thumb and a wide coast for the computer that are each composed for their place. A has the best drawing and the strongest idea of its own, but it opens as a stack of equal bands with codes, hides the towers' shapes and is plain on the computer. B is close behind A, with a better computer screen and a fine cutaway, but its brown ground, dim towers and the curve through its label would bother him at once."
+   }
+  }
+ ],
+ "workflowProgress": [
+  {
+   "type": "workflow_phase",
+   "index": 1,
+   "title": "Look"
+  },
+  {
+   "type": "workflow_agent",
+   "index": 1,
+   "label": "look:lights:r1",
+   "phaseIndex": 1,
+   "phaseTitle": "Look",
+   "agentId": "a48b33e4998e71613",
+   "agentType": "general-purpose",
+   "model": "claude-opus-5-6",
+   "state": "done",
+   "startedAt": 1798008023497,
+   "queuedAt": 1798008023488,
+   "attempt": 1,
+   "lastToolName": "StructuredOutput",
+   "lastToolSummary": "A gives each lighthouse a whole screen with its own ground,…",
+   "promptPreview": "You judge the look of one piece of work that three different designers built from the same request. You are not told who made which; do not guess and do not look for it. Read only the pictures named here.\n\nThe person who asked: he works from his phone, has a very good eye, and what he rejects most is work that looks generated by a machine (identical rounded cards, cream ground, gradients, small sp…",
+   "promptFramed": true,
+   "lastProgressAt": 1798008078100,
+   "tokens": 103355,
+   "toolCalls": 24,
+   "durationMs": 54601,
+   "resultPreview": "{\"builds\":[{\"label\":\"A\",\"looks_generated\":2.5,\"detail\":8.5,\"calm\":8.5,\"true_to_the_thing\":8.5,\"own_character\":8.5,\"made_for_each_device\":9,\"overall\":8.4,\"faults\":[\"A-2 right (chart): the name 'Peggys Cove' and 'August 2024' run across the white frame of the enlarged area; '21 June 2021' lies over the Norwegian coastline and the Lindau, Hercules and La Jument labels crowd together\",\"A-2 left: the 7…"
+  },
+  {
+   "type": "workflow_agent",
+   "index": 2,
+   "label": "look:lights:r2",
+   "phaseIndex": 1,
+   "phaseTitle": "Look",
+   "agentId": "af425bc552f07cc71",
+   "agentType": "general-purpose",
+   "model": "claude-opus-5-6",
+   "state": "done",
+   "startedAt": 1798008023498,
+   "queuedAt": 1798008023489,
+   "attempt": 1,
+   "lastToolName": "StructuredOutput",
+   "lastToolSummary": "B gives each lighthouse its own ground, sky and hour, and i…",
+   "promptPreview": "You judge the look of one piece of work that three different designers built from the same request. You are not told who made which; do not guess and do not look for it. Read only the pictures named here.\n\nThe person who asked: he works from his phone, has a very good eye, and what he rejects most is work that looks generated by a machine (identical rounded cards, cream ground, gradients, small sp…",
+   "promptFramed": true,
+   "lastProgressAt": 1798008079593,
+   "tokens": 109166,
+   "toolCalls": 26,
+   "durationMs": 54805,
+   "resultPreview": "{\"builds\":[{\"label\":\"C\",\"looks_generated\":2.5,\"detail\":8,\"calm\":8.5,\"true_to_the_thing\":8.5,\"own_character\":8.5,\"made_for_each_device\":7,\"overall\":8,\"faults\":[\"C-1, opening: all seven rows share one layout (name left, lantern in the middle, cloud right), and some clouds are cut to a small stub at the right edge (La Jument, Lindau)\",\"C-1 second screen: the scale drawing is cut at the right edge on …"
+  },
+  {
+   "type": "workflow_agent",
+   "index": 3,
+   "label": "look:lights:r3",
+   "phaseIndex": 1,
+   "phaseTitle": "Look",
+   "agentId": "aa233957e5edc83ef",
+   "agentType": "general-purpose",
+   "model": "claude-opus-5-6",
+   "state": "done",
+   "startedAt": 1798008023499,
+   "queuedAt": 1798008023489,
+   "attempt": 1,
+   "lastToolName": "StructuredOutput",
+   "lastToolSummary": "C gives every lighthouse its own ground, weather and hour, …",
+   "promptPreview": "You judge the look of one piece of work that three different designers built from the same request. You are not told who made which; do not guess and do not look for it. Read only the pictures named here.\n\nThe person who asked: he works from his phone, has a very good eye, and what he rejects most is work that looks generated by a machine (identical rounded cards, cream ground, gradients, small sp…",
+   "promptFramed": true,
+   "lastProgressAt": 1798008080658,
+   "tokens": 116084,
+   "toolCalls": 28,
+   "durationMs": 55869,
+   "resultPreview": "{\"builds\":[{\"label\":\"B\",\"looks_generated\":3.5,\"detail\":7.5,\"calm\":7.5,\"true_to_the_thing\":8,\"own_character\":7.5,\"made_for_each_device\":8,\"overall\":7.2,\"faults\":[\"lights-B-3, 'The sun on your day' on both pages: the yellow curve runs straight through the words 'highest 14:39' and 'highest 13:06'\",\"lights-B-1 and lights-B-3: the lower third is a flat, heavy brown (Hercules) or grey (Hatteras) block …"
+  }
+ ],
+ "totalTokens": 328605,
+ "totalToolCalls": 78
+}

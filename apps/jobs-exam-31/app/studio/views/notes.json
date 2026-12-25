@@ -1,0 +1,95 @@
+{
+ "text": {
+  "title on every head and both maps": {
+   "day": {
+    "ink": "#2b2333",
+    "link": "#6b1420"
+   },
+   "night": {
+    "ink": "#fff6df",
+    "link": "#ffcf7a"
+   }
+  },
+  "strips 1-6": {
+   "day": {
+    "ink": "#2b2333",
+    "link": "#6b1420"
+   },
+   "night": {
+    "ink": "#fff6df",
+    "link": "#ffcf7a"
+   }
+  },
+  "weeks tiles (mudflat)": {
+   "day": {
+    "ink": "#fff6df",
+    "link": "#ffcf7a"
+   },
+   "night": {
+    "ink": "#fff6df",
+    "link": "#ffcf7a"
+   }
+  },
+  "map below the mist, on the sea": {
+   "day": {
+    "ink": "#fff6dc"
+   },
+   "night": {
+    "ink": "#fff6dc"
+   }
+  }
+ },
+ "type": "Vollkorn; day links on strips 1 and 4 underlined, not told by colour alone; small words 14.5 points or larger, weight 500 and up",
+ "where words stand (points)": {
+  "map": "x 23, y 24 to 100",
+  "worth head phone": "x 23 to 250, y 30 to 100",
+  "worth head desk": "x 40 to 600, y 24 to 100",
+  "weeks head phone": "x 23 to 250, y 30 to 100",
+  "weeks head desk": "x 40 to 900, y 24 to 90",
+  "strip phone": "x 22 to 285, y 36 to 154 of 190",
+  "strip desk": "x 40 to 900, y 34 to 136 of 170",
+  "weeks tile phone": "x 150 to 372; pegs with their foot at x 136 to 148",
+  "weeks tile desk": "x 580 to 1400; the creek winds between 420 and 580"
+ },
+ "how they fit": {
+  "worth": "creek.png repeats across and down (390 x 240, desk 1440 x 240). The head ends exactly where the tile begins: start the tile with y 0 directly under the head. Strips lie over it, next strip 170 to 180 points further on the phone, 158 to 170 on the desk.",
+  "weeks": "creek tile 480 high repeats downwards, starts with y 0 directly under the head.",
+  "rope and thread": "repeat across, 60 x 12, the same middle line; lay the rope over the thread and the peg over both, its foot at y 32 of 34.",
+  "pegs of the days": "20 x 40 so that the flag has room, the stake always at x 6.4, its foot at y 37.4.",
+  "pins": "map/point.json: at = the town, pin = where the bird sits so that none covers another, thin line between them. Three in Copenhagen, two in Hamburg, two in Bremen have a place each."
+ },
+ "files": "desk: worth/creek-desk, worth/strip-n-desk; night: -night at the end of every name",
+ "alt": {
+  "map/phone": "An embroidered map from the Alps to central Norway: blue sea stitched along its depths, snow on Norway, green lowlands, and a red cord for the railway from Bremen to every town, with rings every 250 kilometres.",
+  "map/desk": "The same embroidered map wider, from the Atlantic west of Ireland to the eastern Baltic, the red railway cord running out from Bremen.",
+  "worth/phone": "Barnacle geese seen from above come in low over a creek that shines gold and rose at sunrise.",
+  "worth/desk": "A long skein of barnacle geese crosses a wide creek at sunrise, seen from above, towards a calm stretch of golden water on the left.",
+  "worth/creek": "Blue creek water with the last glints of sunrise.",
+  "worth/strip-1": "A bank of pale mud edged and overgrown with crimson glasswort.",
+  "worth/strip-2": "A mauve bank of the marsh with the dry brown heads of sea lavender.",
+  "worth/strip-3": "A golden bank where the wind has laid the reeds over.",
+  "worth/strip-4": "A straw-green bank with tufts of cord grass.",
+  "worth/strip-5": "Wet silt between sand and sky colour, with small rills, worm casts and an oystercatcher.",
+  "worth/strip-6": "Salt-meadow grass white with frost.",
+  "weeks/phone": "Low tide from above: a wide pale channel narrows into a creek through dark mud, oystercatchers feed, and a line of boot prints crosses the flat.",
+  "weeks/desk": "A wide tidal flat just after low water, pale sky in the channel, oystercatchers and one line of boot prints.",
+  "weeks/creek": "A narrow tidal creek runs down through dark rippled mud with worm casts and red glasswort on its banks.",
+  "icon": "A barnacle goose flies over blue water, seen from above.",
+  "map/pin-go": "goose in flight: worth writing to",
+  "map/pin-out": "goose with its head up: sent, or in talks",
+  "map/pin-plain": "goose grazing: the others that are open",
+  "map/pin-over": "goose asleep: refused or missed",
+  "map/pin-home": "small house with a lit window: Bremen",
+  "worth/rope": "red cord: the pay, from its lowest to its highest",
+  "worth/thread": "pale thread: the scale from 40,000 to 100,000 euros",
+  "worth/peg": "red-headed peg: the 52,000 she earns now",
+  "worth/house": "house with a lit window: a day at home",
+  "worth/house-dark": "dark house: a day in the office",
+  "worth/wave": "full waves: water is the work",
+  "worth/wave-half": "a wave running out on sand: water is near",
+  "worth/wave-none": "dry sand with grass: no water",
+  "weeks/day-peg": "plain peg: nothing closes",
+  "weeks/day-peg-red": "red peg: something closes",
+  "weeks/day-peg-today": "peg with a yellow flag: today"
+ }
+}

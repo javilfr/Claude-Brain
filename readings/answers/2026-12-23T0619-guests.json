@@ -1,0 +1,268 @@
+{
+ "name": "guests",
+ "what": "People with wishes use finished apps with a real finger; each app by somebody of its own",
+ "when_utc": "2026-12-23T06:19",
+ "helpers": 3,
+ "minutes": 9.9,
+ "tokens": 400995,
+ "pictures_from": null,
+ "result": [
+  {
+   "id": "j1",
+   "r": {
+    "in_the_way": [
+     {
+      "how_bad": "blocks",
+      "where": "Job pages read to the end (Marsk on the computer, Kystnær and Marsk on the phone)",
+      "did": "Read the page to the end to open the original ad and apply",
+      "happened": "There is no link to the ad, no address, no contact and no word that it is missing. The page ends with dates, the next job and 'Back to today'.",
+      "instead": "A clear 'Open the ad' near the top beside the closing date. Where the saved data holds no address, one quiet line saying so, so that she can send it."
+     },
+     {
+      "how_bad": "hinders",
+      "where": "Job page of Kystnær, phone",
+      "did": "Looked for how to join the video talk on 29 December",
+      "happened": "Day, time and 'three people' are there, but neither a link nor names, and nothing says that they are unknown.",
+      "instead": "The joining link and the names beside the time, or 'The link has not come yet, ask for it' among the things to find out."
+     },
+     {
+      "how_bad": "hinders",
+      "where": "Every job page opened from the list, phone and computer",
+      "did": "Went from the list 'Your call' into Grün hoch Drei and tapped 'Back to today'; on the computer the same after going from Marsk to Blau Grün Partner",
+      "happened": "I landed at the very top of the first page, on the phone about six screens above the place I came from. The phone's own Back does return to the place.",
+      "instead": "The link returns to the job in the list it was opened from; the way to the top can be a second link."
+     },
+     {
+      "how_bad": "hinders",
+      "where": "First page, phone, below the calendar",
+      "did": "Looked for the jobs I am waiting for and for the ones worth it",
+      "happened": "The line with 9 worth a letter, 7 your call, 6 waiting comes only after about four swipes on a page of 13 screens, and its entries look like plain text until they have been tapped.",
+      "instead": "This line close under the drawing or always within reach of the thumb, and recognisable as links like the job names are."
+     },
+     {
+      "how_bad": "hinders",
+      "where": "Drawing on the first page, phone, 9 to 12 January",
+      "did": "Tapped two places in the thicket a few millimetres apart",
+      "happened": "Once Fjord & Falk opened and once Hav & Hede, without any name before it; I had to go back to try again.",
+      "instead": "The first touch shows name and closing day of the plant hit, the second opens it; or the crowded days are spread out."
+     },
+     {
+      "how_bad": "irritates",
+      "where": "Drawing on the first page, phone",
+      "did": "Tapped the red pole 'Talk'",
+      "happened": "Nothing, although the plants around it open their jobs and the poles are the most urgent thing in the picture.",
+      "instead": "'Talk' opens Kystnær, 'Sketch' opens Studio Weide."
+     },
+     {
+      "how_bad": "irritates",
+      "where": "Drawing on the first page, computer",
+      "did": "Held the pointer over reed 1 and tree 7",
+      "happened": "No name, no change. I had to look up the number in the list further down or click to find out.",
+      "instead": "Name, town and closing day appear at the plant under the pointer."
+     },
+     {
+      "how_bad": "irritates",
+      "where": "Job page of Marsk, computer",
+      "did": "Pressed the right arrow and Escape to leaf through the jobs, then clicked the word 'Next'",
+      "happened": "Nothing in all three cases; only the company name behind 'Next', at the very bottom, leads on.",
+      "instead": "Arrow keys lead to the previous and next job, Escape back to the list, and the whole line 'Next Blau Grün Partner' can be clicked."
+     },
+     {
+      "how_bad": "irritates",
+      "where": "Job pages: maps and 'You live here', phone and computer",
+      "did": "Looked at how far away the jobs are",
+      "happened": "Everything is measured from Bremen, and Bremen jobs say 'You live here'. I was told that Nora lives in Hamburg; her own note 'Same street as my flat' on a Bremen job speaks for Bremen, so it may be right.",
+      "instead": "Check the home town once against what she saved; if it is Hamburg, distances, 'no move' and the ranking have to change."
+     }
+    ],
+    "missed": [
+     "The original ad and the place to apply, one tap from every job.",
+     "A way to find a job by name, town or country, without reading through all 34.",
+     "The people behind the jobs: whom I spoke to, who Mette is and how I reach her, the link for the video talk."
+    ],
+    "smiled": [
+     "'Three things today, then nothing until Sunday': the morning is settled in one sentence, and Christmas is left in peace.",
+     "The jobs as plants on the day they close, reeds for water: that is my profession, and tapping the tall ones opens them.",
+     "The honest, personal sentences, such as 'The one you would tell your mother about' and 'Start in Danish', together with my own notes in italics."
+    ],
+    "marks": {
+     "understood_at_once": 9,
+     "way_about": 6.8,
+     "one_hand": 7,
+     "answers": 6.2,
+     "come_back": 8.4,
+     "overall": 7.6
+    }
+   }
+  },
+  {
+   "id": "j2",
+   "r": {
+    "in_the_way": [
+     {
+      "how_bad": "blocks",
+      "where": "Job pages Stadt Lübeck and Nordhavn Studio, phone; Stadt Lübeck and Marsk, computer",
+      "did": "Opened today's task to do it: apply to Lübeck, write to Mette. Read the Lübeck page to its end.",
+      "happened": "I met no link to the ad, no address, no contact and nothing to touch that starts the task. The Kystnær page tells me to test the video link, and I saw no such link there either.",
+      "instead": "The task at the top of the job page leads on: the original ad, and the mail address or contact. Where these are not known, one plain line says so."
+     },
+     {
+      "how_bad": "hinders",
+      "where": "First page, 'Two are talking to you', phone and computer",
+      "did": "Looked for my next talk with Kystnær.",
+      "happened": "The entry says only 'closes 30 December'. The talk on 29 December at 10:00 is not named there. Further down, the picture of the deadlines has only a dark dot without a date.",
+      "instead": "For a job that is talking to me, the entry says 'Talk 29 December, 10:00' in place of the closing date, and the next talk is also named near today's three things."
+     },
+     {
+      "how_bad": "hinders",
+      "where": "First page, map, phone",
+      "did": "Touched the pin on the Danish west coast to find the dunes job.",
+      "happened": "Marsk opened instead of Hav & Hede. The two pins almost touch, and only today's three have names on the phone.",
+      "instead": "The first touch on crowded pins shows the names of the jobs there, large enough for a thumb, and the second one opens the job."
+     },
+     {
+      "how_bad": "hinders",
+      "where": "'From your door' on the job pages (Lübeck, Ribe) and the little house on the map, phone and computer",
+      "did": "Read how far each job is from home.",
+      "happened": "It counts from Bremen, and the house stands there. I live in Hamburg. 'The same tram as now' and 'an office in your own street' are also said of jobs in Bremen, so the reasons for the best job would be wrong.",
+      "instead": "Home is the town where I really live, and the distances and reasons follow from it. If my saved notes say Bremen, that is asked once and then put right."
+     },
+     {
+      "how_bad": "hinders",
+      "where": "First page, phone, about twelve screens long",
+      "did": "Scrolled through all the groups to see what else there is.",
+      "happened": "It took about twenty strokes to reach the end, and I met no way to jump to 'How long they stay open', 'Four letters are out' or back to the top.",
+      "instead": "Below today's three things, a short line of the groups with their numbers takes me straight to each one, and there is a way back up."
+     },
+     {
+      "how_bad": "irritates",
+      "where": "First page, pin of Bergen at the top of the map, phone",
+      "did": "Touched the pin with the thumb, a little above its middle.",
+      "happened": "Nothing. A touch slightly lower opened it.",
+      "instead": "Everything within a thumb's width of a pin opens it."
+     },
+     {
+      "how_bad": "irritates",
+      "where": "First page, pay of Nordhavn Studio, phone and computer",
+      "did": "Read the pay of the best paid job.",
+      "happened": "The 'you now' line runs through the first figure of 83,600, so I had to look twice.",
+      "instead": "The number stands clear of the line."
+     },
+     {
+      "how_bad": "irritates",
+      "where": "Bottom and top of the job pages, phone and computer",
+      "did": "Wanted to go back to all jobs after reading, and pressed the right arrow and Escape at the computer.",
+      "happened": "'All jobs' is only at the very top, and at the bottom there are only Before and Next. The keys do nothing.",
+      "instead": "'All jobs' also stands at the bottom, the arrow keys go to the job before and after, and Escape goes back to the list."
+     }
+    ],
+    "missed": [
+     "The original ad of each job, and whom to write to.",
+     "My next talk with day and hour on the first page.",
+     "A list by country or town, to find a job again when I have forgotten its name."
+    ],
+    "smiled": [
+     "The big 3 above the map, and under it the ones I may let go: 'Let them go' is a relief in the morning.",
+     "The honest, warm sentences: 'Yes, forms.', 'the winter up there is dark. Very.', 'The one you would tell your mother about', and my own notes beside them.",
+     "The cut through the ground for every kind of place, with dike, creek and little people, and the land around each town in paper layers: this was made for a landscape architect."
+    ],
+    "marks": {
+     "understood_at_once": 9.2,
+     "way_about": 7.3,
+     "one_hand": 7.2,
+     "answers": 6.8,
+     "come_back": 8.5,
+     "overall": 8
+    }
+   }
+  },
+  {
+   "id": "j3",
+   "r": {
+    "in_the_way": [
+     {
+      "how_bad": "blocks",
+      "where": "Job page of Stadt Lübeck, computer, read to the end; the Marsk page on the phone, also read to the end, is the same",
+      "did": "Followed 'Apply today' and looked for the listing, an address or the papers to send",
+      "happened": "There is no link to the listing, no contact and no word on where to apply. The page ends with the map and the neighbouring jobs",
+      "instead": "Under 'What to do' stands the way to the original listing or the address to apply to, and what to send. If it is not in the saved jobs, the page says so in one line"
+     },
+     {
+      "how_bad": "blocks",
+      "where": "All 34 jobs and the job pages, phone",
+      "did": "Looked for all the towns together, then touched the small map on the Polder Office page",
+      "happened": "There are only single maps, each at the bottom of its page, and the touch does nothing",
+      "instead": "One map with all the towns that are still open, where touching a town opens the job; the small map leads there"
+     },
+     {
+      "how_bad": "hinders",
+      "where": "All 34 jobs and all job maps, phone and computer",
+      "did": "Read Blau Grün Partner and the distances",
+      "happened": "It says 'your own city' and 'you would not even change your tram' about Bremen, and every distance is measured from Bremen, but I live in Hamburg. Studio Weide, which is in Hamburg, gets no such word",
+      "instead": "Home is Hamburg everywhere: distances, map lines, reasons and the order. If the saved file says Bremen, that has to be cleared up with me first, because the ranking may hang on it"
+     },
+     {
+      "how_bad": "hinders",
+      "where": "All 34 jobs, Worth it, phone",
+      "did": "Read the two best, one after the other",
+      "happened": "The list says 'Best first' and puts Blau Grün Partner first, but the text of Marsk in second place says 'Nothing on your list fits better'",
+      "instead": "The order and the sentences agree: either Marsk comes first, or its text says why it is second"
+     },
+     {
+      "how_bad": "hinders",
+      "where": "All 34 jobs, phone",
+      "did": "Looked for a job whose name I had forgotten",
+      "happened": "The list is about twelve screens long and grouped only by verdict. No way in by country, town or word, so I had to guess the group",
+      "instead": "A short way in by place, such as Denmark, Netherlands, Germany, beside the six groups"
+     },
+     {
+      "how_bad": "hinders",
+      "where": "All 34 jobs, plan at the top, phone and computer",
+      "did": "Looked for Kystnær and Studio Weide on the plan 'Which ones are worth it'",
+      "happened": "The two jobs I am furthest with are missing there and stand below without a rank, so I cannot see whether they beat Marsk",
+      "instead": "The two in talks stand on the plan too, marked as in talks, at the height of their fit"
+     },
+     {
+      "how_bad": "irritates",
+      "where": "Today, 'If there is time', then the job page of Terra Nord, computer",
+      "did": "Touched 'Send Terra Nord your question'",
+      "happened": "The top of the job page opens. The question itself is one line further down, 'Can the pay start at 52,000 EUR or more?', with no recipient and not written so that I could send it",
+      "instead": "The touch lands at the question, worded in German, ready to copy"
+     },
+     {
+      "how_bad": "irritates",
+      "where": "Job pages, phone and computer",
+      "did": "Swiped left on Polder Office and pressed the right arrow and Escape on Stadt Lübeck to get to the next job",
+      "happened": "Nothing. The next job is only at the very bottom of the page",
+      "instead": "A swipe and the arrow keys go to the next and the previous job, Escape goes back to the list"
+     },
+     {
+      "how_bad": "irritates",
+      "where": "All 34 jobs, plan, computer",
+      "did": "Held the pointer over Marsk",
+      "happened": "Nothing changes, not even a sign that it can be opened",
+      "instead": "The plant answers and shows pay, place and closing date in one line"
+     }
+    ],
+    "missed": [
+     "The way to the original listing, and what each application needs: portfolio, letter, forms, in which language.",
+     "A line at the top of Today about the talk on Tuesday at 10:00, and on the Kystnær page something to prepare with beyond three questions.",
+     "All the towns on one map, with the journey by train from home instead of kilometres in a straight line."
+    ],
+    "smiled": [
+     "The water on the surveyor's staff that stands at what I earn now: I see at once whether a job is above water.",
+     "The jetty with the days, Christmas marked free, and 'Kante Landskab closes today. Let it go.' It takes something off my shoulders.",
+     "My own notes in my own words on each job, 'Forms, forms, forms', and the office roofs beside the hatched home roofs."
+    ],
+    "marks": {
+     "understood_at_once": 9.1,
+     "way_about": 7.2,
+     "one_hand": 8.2,
+     "answers": 6,
+     "come_back": 8,
+     "overall": 7.5
+    }
+   }
+  }
+ ]
+}

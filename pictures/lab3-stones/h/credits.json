@@ -1,0 +1,10 @@
+{
+ "bird": {"thing": "female common merganser, redrawn by hand after this photograph", "title": "Mergus merganser", "by": "Peter Abrahamsen", "licence": "CC BY 4.0", "link": "https://creativecommons.org/licenses/by/4.0/", "page": "https://www.inaturalist.org/observations/148352329"},
+ "mountains": {"thing": "heights seen from 48.5285 N, 113.9925 W", "title": "Terrain Tiles", "by": "Mapzen; SRTM, USGS and others", "licence": "open, sources to be named", "page": "https://registry.opendata.aws/terrain-tiles/"},
+ "letters": {"title": "Inknut Antiqua (studies: Vollkorn)", "by": "Claus Eggers Soerensen; Friedrich Althausen", "licence": "SIL Open Font License 1.1", "page": "https://fonts.google.com/specimen/Inknut+Antiqua"},
+ "looked at only, nothing of them in the picture": [
+  {"thing": "the view from Apgar", "title": "Lake McDonald winter", "by": "not established", "licence": "not established", "page": "https://en.wikipedia.org/wiki/Lake_McDonald"},
+  {"thing": "manner of the print", "title": "Mount Hodaka (Hodakayama)", "by": "Yoshida Hiroshi", "licence": "see museum", "page": "https://www.artic.edu/collection"},
+  {"thing": "western larch in autumn, black cottonwood", "by": "observers on iNaturalist, not established", "licence": "not established", "page": "https://www.inaturalist.org"}
+ ]
+}

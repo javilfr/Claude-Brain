@@ -1,0 +1,2 @@
+{ "name": "Skipping Stones", "short_name": "Stones", "description": "Skip a stone over the lake with your thumb.", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#2f9f99", "theme_color": "#4f9fcb",
+  "icons": [ { "src": "art/icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "art/icon-512.png", "sizes": "512x512", "type": "image/png" }, { "src": "art/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" } ] }

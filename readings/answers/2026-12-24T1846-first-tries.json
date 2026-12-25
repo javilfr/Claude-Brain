@@ -1,0 +1,539 @@
+{
+ "name": "first-tries",
+ "what": "Fresh readers choose between two first screens: first tries against each other, and an earlier against the finished one",
+ "when_utc": "2026-12-24T18:46",
+ "helpers": 66,
+ "minutes": 0.7,
+ "tokens": 993187,
+ "pictures_from": null,
+ "result": [
+  {
+   "file": "000.jpg",
+   "r": {
+    "which": "A",
+    "by": 1,
+    "why": "A reads as one coherent hand-made print, with matching hand-cut lettering, a true mountain-lake reflection and stones that look like real veined stone, while B's embroidery is calmer and charming but has hairy-looking stones, a flat teal strip at the far shore, pasted-looking parts and a plain typeset subtitle; A's heavy grain makes it somewhat busier, so the lead is small."
+   }
+  },
+  {
+   "file": "001.jpg",
+   "r": {
+    "which": "A",
+    "by": 1,
+    "why": "A reads as one coherent hand-printed poster, with matching lettering, a real alpine place, true reflections and convincing veined stones, while B is calmer and its stitching charming, but its embossed title, plain serif tagline, hard-cut horizon with a flat blue strip by the house and pasted-on figure and rings look more generated; A's heavy grain makes it a little restless, so the lead is small."
+   }
+  },
+  {
+   "file": "002.jpg",
+   "r": {
+    "which": "B",
+    "by": 1,
+    "why": "B's embroidered lake, with stitched stones, reeds, swan and boathouse, looks handmade down to each thread and calmer as a whole, while A is a charming, livelier print poster whose heavy grain and hard speckle make it busier and rougher, though B's thrower is stiffer and its swan oversized."
+   }
+  },
+  {
+   "file": "003.jpg",
+   "r": {
+    "which": "B",
+    "by": 1,
+    "why": "B's stitched lake reads at once as patiently made by hand, with thread-wound stones, embroidered title, reeds and calm open water, while A has the livelier thrower and a lovely print feel but its grain makes the whole noisier and less calm; B's stiff figure and oversized swan keep the lead small."
+   }
+  },
+  {
+   "file": "004.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A reads as one hand-drawn, grainy print with a clear title, true reflections, pebbles seen through the shallows and richly veined stones, while B's branch covers its title, its tagline is an unreadable smear of shadows, the duck collides with the thrower, and the beach is empty, so it looks like a filter gone wrong."
+   }
+  },
+  {
+   "file": "005.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A reads as one coherent hand-made print, rich in true detail (reflections, pebbles under clear water, larch twig, veined stones) with a clear title and calm mood, while B has a title half hidden by leaves, an illegible smeared subtitle, an empty grey beach, an oversized duck colliding with the thrower and a filter-like cut-paper effect that looks generated and broken."
+   }
+  },
+  {
+   "file": "006.jpg",
+   "r": {
+    "which": "B",
+    "by": 1,
+    "why": "B shows the throw truthfully (low crouch, a line of skip rings) in a clear, calm, richly painted scene with a dense pebble shore, while A has lovely print character and fine stones but its heavy grain feels restless and its small, stiff figure on a spit does not really throw; B's ragged right edge and slightly more conventional look keep the lead small."
+   }
+  },
+  {
+   "file": "007.jpg",
+   "r": {
+    "which": "A",
+    "by": 1,
+    "why": "A reads like a real hand-pulled vintage print, with one consistent grain, a larch branch, a full lake reflection and characterful veined stones, while B has the truer throwing pose, visible skips and a calmer surface but looks more like a familiar digital painting, with a hair-over-face oddity and a ragged right edge; A's heavy grain and stiff small figure keep the lead small."
+   }
+  },
+  {
+   "file": "008.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A reads as one calm, hand-drawn stippled illustration with a true reflection, lovingly veined stones, larch branch and matching hand-cut lettering, while B looks like posterized photos pasted together, with blocky cloud edges, a floating figure on an oval shadow, a faceless thrower, muddled trees and a stock serif title."
+   }
+  },
+  {
+   "file": "009.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A reads as one calm, hand-stippled illustration with matching lettering, a true mirror reflection, clear water over pebbles and lovingly veined stones, while B looks like posterized photo cut-outs with a stock serif, a figure floating on an oval shadow, blotchy noisy trees and broken edges."
+   }
+  },
+  {
+   "file": "010.jpg",
+   "r": {
+    "which": "B",
+    "by": 1,
+    "why": "B holds together better as one embroidered picture, with a warm autumn shore, a believable boathouse, rich matching reflections and a crisp stitched title, while A has a livelier thrower and lovely clear shallows but shows a flat unstitched blue strip under the house, a poorly matched reflection and a puckered, darker title."
+   }
+  },
+  {
+   "file": "011.jpg",
+   "r": {
+    "which": "B",
+    "by": 1,
+    "why": "B's glowing autumn shore, detailed boathouse, matching reflection and crisp stitched red title feel richer and more truly handmade, while A has a flat teal strip under the house, blocky reflections and a muddled title stitch, though its throwing girl in the yellow coat is livelier and its water calmer than B's stiff figure and busier lake."
+   }
+  },
+  {
+   "file": "012.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A reads as one calm, lovingly stitched picture with a legible title, rich pebbles, swan and reeds, while B has its title covered by leaves, an unreadable smeared tagline, a duck colliding with the thrower, a bare flat beach and harsh filter-like relief that looks generated and broken."
+   }
+  },
+  {
+   "file": "013.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A reads at once as one calm, lovingly stitched thread picture with a clear title, rich pebbles, swan, reeds and reflections, while B has a smeared, unreadable tagline, a title half hidden by leaves, a duck colliding with the thrower, noisy filter-like mountains and an empty flat beach that look like generated mistakes."
+   }
+  },
+  {
+   "file": "014.jpg",
+   "r": {
+    "which": "A",
+    "by": 1,
+    "why": "A's stitched world (thread sky, embroidered title, sewn stones, swan and reeds) looks more lovingly handmade and calmer as a whole, despite a flat teal strip at the far shore and a stiff figure; B has the truer throwing pose and a lively painted lake, but is louder, more familiar as a style, and shows a ragged right edge and a hard seam in the trees."
+   }
+  },
+  {
+   "file": "015.jpg",
+   "r": {
+    "which": "A",
+    "by": 1,
+    "why": "A's stitched thread world (wound stones, knitted coat, swan, embroidered title) looks more unusual, lovingly handmade and calm, despite the flat teal strip under the house and a stiff thrower; B has the truer throwing pose and lovely brush lettering, but is louder, a more familiar painted look, and shows a ragged right edge and a hard cut in the trees."
+   }
+  },
+  {
+   "file": "016.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A reads as a lovingly hand-embroidered, calm and coherent lake scene with rich detail in the swan, reeds, stones and stitched title, while B looks like photos run through a posterize filter, with noisy harsh patches, cut-out outlines, a figure floating on an oval shadow and a restless middle."
+   }
+  },
+  {
+   "file": "017.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A reads as a lovingly hand-stitched, calm and coherent lake scene with rich detail in the swan, reeds, cottage and thread-wrapped stones, while B looks like posterized photo cut-outs with noisy, harsh patches, a floating figure on an oval shadow and visible blocky edges."
+   }
+  },
+  {
+   "file": "018.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A reads as a lovingly hand-embroidered, calm and coherent lake scene with rich true-to-life detail (stitched pebbles, reflections, reeds, boathouse) and a clear title, while B has its title half hidden by a branch, an illegible smeared tagline, an empty blurry beach, blotchy filter-like mountains and water, and a duck colliding with the thrower's head."
+   }
+  },
+  {
+   "file": "019.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A reads as one lovingly embroidered, calm and true-to-life autumn lake with rich detail down to every pebble and a clear title, while B's title is covered by a branch, its tagline is an illegible smear of shadows, its beach is empty and its mountains and water look like an automatic filter."
+   }
+  },
+  {
+   "file": "020.jpg",
+   "r": {
+    "which": "A",
+    "by": 1,
+    "why": "A's stitched world (thread clouds, autumn trees, boathouse, wound-thread stones) looks more painstakingly handmade, unified and calm, while B's painting is livelier and shows the throw and truer stones but has an awkwardly bent figure, louder blue and a stray ragged right edge; A's stiff small figure and oversized swan keep the lead small."
+   }
+  },
+  {
+   "file": "021.jpg",
+   "r": {
+    "which": "A",
+    "by": 1,
+    "why": "A's stitched lake, with its embroidered title, thread clouds, boathouse, swan and muted autumn light, looks more unusual, more lovingly handmade and calmer as a whole, while B is livelier, shows the throw more clearly and has truer stones, but its thrower is awkwardly bent, its blue is louder and its painted style is more familiar."
+   }
+  },
+  {
+   "file": "022.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A reads as one calm, lovingly embroidered lake scene with stitched title, stones, swan, reeds and boathouse all in the same thread, while B looks like photos run through a posterize filter, with blocky artefacts in the mountain and clouds, a muddled noisy far shore, cut-out outlines and a figure floating on an oval shadow."
+   }
+  },
+  {
+   "file": "023.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A reads at once as a lovingly hand-embroidered lake, with stitched title, boathouse, swan, reeds and thread-wrapped stones, calm and coherent, while B looks like a photo run through a posterize filter, with blocky artefacts around the mountain and clouds, a muddled far shore, a faceless figure floating on an oval shadow and a harsh, restless whole."
+   }
+  },
+  {
+   "file": "024.jpg",
+   "r": {
+    "which": "B",
+    "by": 3,
+    "why": "B reads as one calm, hand-painted lake scene with a legible brushed title, rich pebbles, true reflections and a believable thrower, while A's paper-cut look seems filter-made, with the title half hidden by a branch, an unreadable tagline, an oversized duck behind the figure, hard-cut patches and an empty grey beach."
+   }
+  },
+  {
+   "file": "025.jpg",
+   "r": {
+    "which": "B",
+    "by": 3,
+    "why": "B reads as one coherent hand-painted lake scene with rich pebbles, reflections, a believable crouching thrower and clear lettering, while A's paper-cut look feels like a filter, with an illegible tagline, a title hidden by leaves, an oversized duck colliding with the figure, and an empty grey beach."
+   }
+  },
+  {
+   "file": "026.jpg",
+   "r": {
+    "which": "A",
+    "by": 1,
+    "why": "A reads as a calm, layered cut-paper scene with lovely stones, boathouse and skip rings that feel made by hand, while B looks like noisy posterised photos with a hooded, masked-looking thrower and ragged cut-outs; A's lead is small because its subtitle is illegible, a branch covers the title and the duck collides with the thrower, where B's lettering is clean."
+   }
+  },
+  {
+   "file": "027.jpg",
+   "r": {
+    "which": "A",
+    "by": 1,
+    "why": "A reads as a layered paper-cut scene made by hand, with calm water, a charming boathouse and three lovely distinct stones, while B looks like posterized photos with noisy, blocky patches and a pasted-in figure; A's lead is small because its subtitle is illegible, the branch covers part of the title and the duck collides with the thrower, whereas B's title is clean and readable."
+   }
+  },
+  {
+   "file": "028.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A reads at once as a calm, lovingly hand-painted lake with brushed lettering, a believable thrower, a cottage and distinct, tactile stones, while B looks like a photo put through a posterise filter: noisy, with hard cut-out edges, a figure floating over an oval shadow, a muddled middle ground and a plain typeset title."
+   }
+  },
+  {
+   "file": "029.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A reads as one lovingly hand-painted, calm scene with brushed lettering, a cottage with chimney smoke, reeds and individually painted pebbles, while B looks like a posterized photo collage with noisy, hard-to-read trees and mountain, cut-out edges, a figure floating on an oval shadow and a plain typeset title."
+   }
+  },
+  {
+   "file": "030.jpg",
+   "r": {
+    "which": "B",
+    "by": 2,
+    "why": "B looks hand-stitched and invented for exactly this, with a creek dividing the tasks, posts counting the days, geese standing for the 34 jobs and a figure drawing with a long shadow, while A is calmer and has a lovely town scene but leaves its lower third empty, scatters small labels and lays plain text over noisy grain; B's only cost is being busier."
+   }
+  },
+  {
+   "file": "031.jpg",
+   "r": {
+    "which": "B",
+    "by": 2,
+    "why": "B looks hand-stitched all the way down: the tasks sit on their own fields between the creek's bends, red posts count the days left, and a flock of geese stands for the 34 jobs; A has a lovely, calmer town scene, but its bottom third is empty dark water, its \"All 34\" and \"Worth it\" labels float loosely, and its list is plain text on a grainy ground."
+   }
+  },
+  {
+   "file": "032.jpg",
+   "r": {
+    "which": "B",
+    "by": 2,
+    "why": "B looks hand-stitched down to the last detail and its picture carries the content (tasks sit on fields along one winding creek, red pegs count the days, geese stand for the jobs), while A has a calmer, lovely town scene but grainy text, oddly floating \"All 34\" and \"Worth it\" labels and an empty lower third; B's only cost is being busier."
+   }
+  },
+  {
+   "file": "033.jpg",
+   "r": {
+    "which": "B",
+    "by": 1,
+    "why": "B reads as one calm, hand-made illustrated world, with a real town, a figure marking posts, reeds dividing the tasks and a water gauge, while A's crafted paper landscape is rich and clearer to read but has a cramped edge-to-edge title, a see-through, generated-looking hand and a flat empty maroon block below; B's loosely floating \"All 34\" and \"Worth it\" labels and empty lower water keep the lead small."
+   }
+  },
+  {
+   "file": "034.jpg",
+   "r": {
+    "which": "B",
+    "by": 2,
+    "why": "B is one calm, continuous hand-illustrated scene, with town, posts, reed strips and water gauge carrying the list, while A has a charming flower model but a title crammed to the edges, a generated-looking hand, plain list bands and a dead maroon block below."
+   }
+  },
+  {
+   "file": "035.jpg",
+   "r": {
+    "which": "B",
+    "by": 2,
+    "why": "B is one calm, continuous hand-drawn scene with the town, the figure tying the posts, reed strips and a water gauge carrying the tasks, while A has a lovely model landscape but a headline jammed to both edges, a glossy, partly see-through hand that looks generated, plain list bands and a dead maroon block below; B's loosely floating \"All 34 / Worth it\" labels are only a small flaw."
+   }
+  },
+  {
+   "file": "036.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A is one stitched landscape filled to the last edge, with the river separating the tasks, stakes counting the days and geese standing for the 34 jobs, so it feels handmade for Nora, while B has a lovely hand-and-flowers model but plain, thin task bands, a headline jammed against both edges and an empty maroon bottom quarter that looks unfinished."
+   }
+  },
+  {
+   "file": "037.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A is one continuous stitched marsh landscape whose river divides the tasks, with red pegs counting the days and geese standing for the 34 jobs, so it feels handmade and specific throughout, while B has a lovely hand-and-flowers picture but a headline jammed to the edges, plain beige rows and a large empty maroon block at the bottom that looks unfinished."
+   }
+  },
+  {
+   "file": "038.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A is one continuous hand-stitched landscape where the river divides the tasks, red pegs count the days and the geese stand for the 34 jobs, so it feels rich and made for exactly this, while B has a lovely hand-and-flowers picture but plain list bands, a title jammed edge to edge and a large empty maroon block at the bottom that looks unfinished."
+   }
+  },
+  {
+   "file": "039.jpg",
+   "r": {
+    "which": "equal",
+    "by": 0,
+    "why": "Both show the same scene, lettering, figure, merganser and stones; only the cloud band, the mountain's right slope and the mist on the water shift slightly, which this person would not notice or care about."
+   }
+  },
+  {
+   "file": "040.jpg",
+   "r": {
+    "which": "equal",
+    "by": 0,
+    "why": "The two screens are practically the same picture: only the height of the cloud band across the mountain, the mist streak on the lake and slight tone or grain differ, and none of that would change what this person wants."
+   }
+  },
+  {
+   "file": "041.jpg",
+   "r": {
+    "which": "equal",
+    "by": 0,
+    "why": "Both show the same scene, lettering, figure, duck and stones; the only differences I see are a slight shift in the mist band, the mountain's lower edge and a pale streak on the water, which this person would not notice or care about."
+   }
+  },
+  {
+   "file": "042.jpg",
+   "r": {
+    "which": "B",
+    "by": 2,
+    "why": "Nearly the same embroidered scene, but B's three big stones read as real, distinct stones (banded green, clean white quartz vein, speckled granite) where A's look smeared, and B's swan has a proper reflection, its cloud more volume and its sky a warmer, richer glow."
+   }
+  },
+  {
+   "file": "043.jpg",
+   "r": {
+    "which": "B",
+    "by": 2,
+    "why": "B's three stones look like real, distinct stones (banded green, a clean white quartz vein, speckled granite), its swan has a proper reflection and its cloud and sky are fuller and warmer, while A's stones have smeared markings, its swan barely reflects and its clouds look thin and scribbled."
+   }
+  },
+  {
+   "file": "044.jpg",
+   "r": {
+    "which": "B",
+    "by": 2,
+    "why": "B's three big stones read as real, distinct stones (banded green, a clean white quartz vein, speckled granite) where A's are smeary, and its swan has a proper reflection, its cloud more volume and its sky a warmer, richer glow, so the same scene feels more carefully made and truer to life."
+   }
+  },
+  {
+   "file": "045.jpg",
+   "r": {
+    "which": "equal",
+    "by": 0,
+    "why": "Both are the same richly embroidered lake scene; the only differences I see are a slightly larger tagline in A and slightly warmer, more varied pebbles and a more speckled granite stone in B, too small to change which one they would want."
+   }
+  },
+  {
+   "file": "046.jpg",
+   "r": {
+    "which": "equal",
+    "by": 0,
+    "why": "Both show the same embroidered lake scene with the same composition, title, swan, girl and boathouse; B's slightly more varied pebbles and more granite-like pink stone, and A's slightly larger tagline and fuller reeds, are too small to sway a non-designer."
+   }
+  },
+  {
+   "file": "047.jpg",
+   "r": {
+    "which": "equal",
+    "by": 0,
+    "why": "Both are the same embroidered lake scene with the same composition, and the only differences I see (B's slightly warmer, more varied pebbles and crisper granite stone, A's slightly larger tagline and fuller reeds) are too small for a non-designer to prefer one."
+   }
+  },
+  {
+   "file": "048.jpg",
+   "r": {
+    "which": "B",
+    "by": 2,
+    "why": "B's mountain is calmer and cleaner, its water is livelier and truer with teal ripples and a warm boathouse reflection, its tagline is easier to read, and the boots left on the shore add a loving detail, while A's mountain is noisy, its lake is a murky grey-green and dark gaps show behind its trees."
+   }
+  },
+  {
+   "file": "049.jpg",
+   "r": {
+    "which": "B",
+    "by": 2,
+    "why": "B is calmer and more finished: the mountain has clean, large paper planes instead of A's noisy crumbs, the water is livelier and clearer with a warm boathouse reflection instead of A's muddy grey-olive patch, the tagline reads cleanly where A's has a heavy shadow and a sky edge running through it, and the boots left on the shore add a loving detail, though B's brown reflection is a little heavy."
+   }
+  },
+  {
+   "file": "050.jpg",
+   "r": {
+    "which": "B",
+    "by": 2,
+    "why": "B's mountain is cut in larger, calmer shapes, its water is fresher and more lake-like with a reflection that matches the red-brown boathouse, its tagline is easier to read, and the shoes left on the shore add a loving detail, while A's mountain is choppy and its water a murky grey-olive; B's brown reflection is slightly blotchy."
+   }
+  },
+  {
+   "file": "051.jpg",
+   "r": {
+    "which": "A",
+    "by": 1,
+    "why": "The two are nearly the same picture, but A's pines have real trunks and branches, its chimney smoke curls and its duck has a proper dark back, while B shows odd flat red-brown blocks behind the autumn trees and more stray white scratches on the pebbles, which look like mistakes on a closer look."
+   }
+  },
+  {
+   "file": "052.jpg",
+   "r": {
+    "which": "A",
+    "by": 1,
+    "why": "The two are nearly the same painting, but A's wood shows real pine trunks and open ground and its merganser is more fully drawn, while B has unexplained flat red-brown blocks behind the trees and in their reflection, plus more stray white scratches on the shore and in the shallows that look like mistakes."
+   }
+  },
+  {
+   "file": "053.jpg",
+   "r": {
+    "which": "A",
+    "by": 1,
+    "why": "The two are almost the same painting, but A's pines have real trunks and open gaps, its chimney smoke curls and its duck is more finished, while B shows odd flat red-brown blocks behind the autumn trees, a blockier reflection and more stray white scratches on the shore that look like mistakes."
+   }
+  },
+  {
+   "file": "054.jpg",
+   "r": {
+    "which": "B",
+    "by": 2,
+    "why": "In A a spiky, blurry-edged orange branch lies across the boathouse and muddles the focal point like a cut-out error, while B shows the yellow boathouse and its reflection cleanly, frames the scene with the branch above, and has a clearer duck eye and more natural pebbles, though its dark strokes at the top edge and the floating branch are slightly odd."
+   }
+  },
+  {
+   "file": "055.jpg",
+   "r": {
+    "which": "B",
+    "by": 2,
+    "why": "In B the yellow boathouse and its reflection stand clear, the larch twig frames the sky, and the pebbles and duck's eye look more carefully drawn, while in A a spiky orange branch smears over the hut and the pebbles show a mirrored patch; B's dark strokes along the top edge are only a small oddity."
+   }
+  },
+  {
+   "file": "056.jpg",
+   "r": {
+    "which": "B",
+    "by": 2,
+    "why": "In B the yellow boathouse and its reflection stand clear and readable, the larch branch frames the sky, and the duck has an eye, while in A a spiky, outlined branch smears across the house like a cut-out mistake and the pebbles show mirrored patches; B's dark strokes at the top edge and slightly floating branch are only small flaws."
+   }
+  },
+  {
+   "file": "057.jpg",
+   "r": {
+    "which": "A",
+    "by": 2,
+    "why": "A has the richer, more lovingly finished foreground (steaming mug, pencil, scale ruler, seed heads), Nora actually tying the ribbon, and a water gauge labelled with today and the due days so it makes sense, while B is the same scene but emptier, with an unexplained gauge, a harder-to-read yellow \"Worth it\" and a duller meadow."
+   }
+  },
+  {
+   "file": "058.jpg",
+   "r": {
+    "which": "A",
+    "by": 2,
+    "why": "Same scene, but A is richer and more finished: she is actually tying the ribbon, the gauge names today and the due days, and the steaming mug, pencil, scale ruler and seed heads make the foreground feel lived in, while B has an unlabelled gauge with clipped numbers, a harder-to-read \"Worth it\" across the posts and an emptier, blurrier meadow around the book."
+   }
+  },
+  {
+   "file": "059.jpg",
+   "r": {
+    "which": "A",
+    "by": 2,
+    "why": "Same scene, but A is richer and more finished: steaming mug, pencil and scale ruler beside the sketchbook, a ribbon actually being tied, varied golden grasses, and a tide gauge labelled today/Sun/Mon/Tue that ties to the due dates, while B's gauge is unexplained, its foreground emptier and its grass tufts more repeated, though its yellow \"Worth it\" matches the ribbons nicely."
+   }
+  },
+  {
+   "file": "060.jpg",
+   "r": {
+    "which": "B",
+    "by": 2,
+    "why": "Same scene, but B is cleaner and more finished: the shadow reads as a whole person with a head, the coffee cup, bag and ponds add true detail, and nothing covers the text, whereas in A a goose runs over \"Tuesday\", a dark creek stub cuts into \"Lübeck\", geese overlap clumsily and the shadow is cut off at the water."
+   }
+  },
+  {
+   "file": "061.jpg",
+   "r": {
+    "which": "B",
+    "by": 2,
+    "why": "Same design, but in A a goose wing covers \"Tuesday\", a dark creek stub runs into \"Lübeck\" and the figure's shadow loses its head in the ditch, which look like mistakes, while B keeps all text clear, has a complete readable shadow and adds hand-placed details such as the coffee cup, bag and ponds."
+   }
+  },
+  {
+   "file": "062.jpg",
+   "r": {
+    "which": "B",
+    "by": 2,
+    "why": "Both share the same rich embroidered marsh, but A has visible faults (a bird covers \"Tuesday\", a dark creek stub runs through \"Lübeck\", flying geese overlap, the shadow loses its head in the creek), while B keeps all text clear, spaces the geese cleanly, completes the figure's shadow and adds careful details such as the coffee cup, bag and ponds, so it looks calmer and more deliberately made."
+   }
+  },
+  {
+   "file": "063.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A feels finished and hand-made down to the bottom, with the drawn plan roll, pencil, dried flowers, striped survey poles and a readable \"Worth it\", while B has plants covering \"Worth it\", a sleeve cut off at the right edge, white cut-out glitches at the paper edge and a large empty purple area below."
+   }
+  },
+  {
+   "file": "064.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A is finished to the bottom edge, with a planting plan, pencil, dried stems, striped survey poles and a readable \"Worth it\" label, while B covers that label with plants, shows a cut-off sleeve and a white cutout glitch at the map's edge, and leaves the lower fifth an empty purple field with one pencil."
+   }
+  },
+  {
+   "file": "065.jpg",
+   "r": {
+    "which": "A",
+    "by": 3,
+    "why": "A looks finished and hand-made down to the bottom, with a drawn planting plan under the pencil, dried flowers, striped surveying poles and a readable \"Worth it\", while B has flowers covering \"Worth it\", a sleeve cut off short of the edge, white cut-out glitches at the paper edge and a large empty purple area below."
+   }
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "name": "judge-first-screens",
+ "what": "Blind reading of first screens of the same request: three readers per subject, each in another order and with another eye",
+ "when_utc": "2026-12-22T23:09",
+ "helpers": 8,
+ "minutes": 0.8,
+ "tokens": 683988,
+ "pictures_from": "WORK/first/blind",
+ "result": [
+  {
+   "s": "lights",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 6.5,
+      "idea": 8,
+      "true_to_the_thing": 6.5,
+      "detail": 7.5,
+      "calm": 7,
+      "overall": 7.5,
+      "what_gives_it_away": "Ruled, evenly spaced hatching and random dash speckle; repeated windows and firs; a clock with no hands; spiky clip-art splashes.",
+      "best_part": "Each tower is known at a glance, set on a cut through the land by the height of its light above a 0 m sea line. The white sky lets the towers and the big 104 m breathe, and Hercules has real stone blocks, sills and a ramp band that turns the corner.",
+      "worst_part": "Nothing says that 104 m is the light above the sea and not the tower's height (Hercules is about 55 m tall), so the numbers read as wrong. La Jument, an offshore rock tower, is backed against a grassy cliff. The lower sixth is filler strata and slab rocks, and nothing shows it is an app you can touch."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 5,
+      "idea": 8,
+      "true_to_the_thing": 5.5,
+      "detail": 6.5,
+      "calm": 4.5,
+      "overall": 5.5,
+      "what_gives_it_away": "One line filter is run over sky, forest, stone and water, with pale oval patches punched out behind the labels and a handless clock.",
+      "best_part": "The same strong height-on-terrain composition, with a dense engraved texture and the clearest harbour piles at Lindau.",
+      "worst_part": "Hatching everywhere flattens depth and muddies the towers. Hercules' shaded face becomes a net, the Hercules ramp runs as ruled stripes straight across the corner, La Jument's base is a brown blot, and the grey lined slab under the sand reads as nothing."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 5.5,
+      "idea": 8,
+      "true_to_the_thing": 5.5,
+      "detail": 6,
+      "calm": 5.5,
+      "overall": 6.5,
+      "what_gives_it_away": "A mechanical ruled sky with a cloud-shaped hole cut for the title, ghost firs stamped over the hill, and identical ramp stripes.",
+      "best_part": "Labels and the caption sit more cleanly than in B, the clock has hands, and the pines behind Kõpu have trunks and read as real trees.",
+      "worst_part": "The ruled sky buzzes behind everything. La Jument is a dark, dead block with a token white wave, the Hercules ramp crosses the corner as flat stripes, and the bottom grey 'sea' under the sand makes no sense."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "B",
+      "C"
+     ]
+    ],
+    "why": "All three are one drawing, so finish decides it: A and C keep the towers clearer than B, whose hatching covers everything and needs patches to rescue its labels. A leads C because its plain sky, coursed stonework and lighter grey base at La Jument give both more calm and more to find up close. All three still need to say what the metres measure and to fix the meaningless ground at the bottom."
+   }
+  },
+  {
+   "s": "lights",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "C",
+      "made_by_people": 6,
+      "idea": 8,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 5.5,
+      "overall": 6.5,
+      "what_gives_it_away": "Ruled lines are laid mechanically over the sky, a white blob is cut out behind the title, and seven countries are collaged into one invented landscape.",
+      "best_part": "Lanterns stand at their real heights above the sea, so each tower is told apart at once. Hatteras and Kõpu read well, Lindau's clock has hands, and the pines have trunks.",
+      "worst_part": "The striped sky and the hatched forest fight the towers. Nothing says 104 m is the light's height above sea, not the tower's. La Jument, a rock in open ocean, sits in a pond beside a beach, and Peggys Cove gets clip-art rays."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 5,
+      "idea": 8,
+      "true_to_the_thing": 6.5,
+      "detail": 7,
+      "calm": 4,
+      "overall": 5.5,
+      "what_gives_it_away": "242 / steps.'",
+      "best_part": "The same true-to-height composition, with seven towers each unmistakable by silhouette and paint: Kõpu's buttresses, Hatteras's spiral and Hercules's sloping bands.",
+      "worst_part": "Very busy: a lined sky, a buzzing conifer hill and netted cross-hatch on Hercules's shaded face. Lindau's clock is blank, its posts stand like bars in front of the water, and La Jument is in a pond."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 7.5,
+      "detail": 8,
+      "calm": 7,
+      "overall": 7.5,
+      "what_gives_it_away": "White spike 'splashes' look like stickers, red rays stick out of Peggys Cove only, and the earth-strata strip at the bottom is filler under a collaged landscape.",
+      "best_part": "Coursed granite on Hercules and La Jument, sloping cornices that turn the corner, a clean white sky that lets every lantern and label stand out, and a well-broken note.",
+      "worst_part": "Lindau's clock has no hands, the splashes are cartoonish, La Jument is not out at sea, '104 m' is never explained as height of light, and the title crowds the phone's status bar."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "B",
+      "C"
+     ]
+    ],
+    "why": "All three are the same height-of-light poster, so finish decides it. A and C let the towers and names read, with A clearly ahead thanks to its white sky and real stone courses. B buries the same drawing under ruled lines, cross-hatch, dense forest and patches behind the labels."
+   }
+  },
+  {
+   "s": "plants",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 5.5,
+      "idea": 7.5,
+      "true_to_the_thing": 6,
+      "detail": 7.5,
+      "calm": 6.5,
+      "overall": 6.5,
+      "what_gives_it_away": "Cloned flytrap traps and rubber leaves, one even outline everywhere, dashed edges on the orchid petals, and height rulers added as data decoration to plants drawn at wildly different scales.",
+      "best_part": "Each plant stands cut through, roots and pot visible, over the day it next needs water. All eight are told apart at a glance, and the fibrous roots are the most believable of the set.",
+      "worst_part": "The rulers make noise and contradict themselves (an 11 cm flytrap drawn about as big as a 71 cm aspidistra), and the bare drops under the dates never say which plant they mean. The olive foliage also reads like yew or rosemary."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 6.5,
+      "idea": 7.5,
+      "true_to_the_thing": 6.5,
+      "detail": 8,
+      "calm": 7,
+      "overall": 7,
+      "what_gives_it_away": "Stamped, repeated leaves and traps at a uniform stroke weight, and some roots that are plainly drawn curves: worm squiggles in the aspidistra, a single looped cord in the monstera.",
+      "best_part": "Lived-in observation: a dead trap and brown leaf on the flytrap, a browned aspidistra tip, silvered olive leaves, a proper three-flower orchid, a thick old jade trunk. Tiny plant marks over the drops say who is due each day.",
+      "worst_part": "The roots of the monstera, aspidistra and olive are fake, and the olive trunk ends in a blunt knob. The plant marks in the calendar are too small to read comfortably on a phone."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 5,
+      "idea": 7.5,
+      "true_to_the_thing": 5,
+      "detail": 7,
+      "calm": 6,
+      "overall": 5.5,
+      "what_gives_it_away": "Parts look assembled without anyone checking them: a flytrap bulb made of stacked circles, a snake-wiggle olive trunk, a jade trunk in glued segments and orchid blooms as dashed white blobs.",
+      "best_part": "The same strong layout of plant cross-sections standing on a three-week date line, with a plain sentence at the top that says what happens next.",
+      "worst_part": "The orchid flowers are barely flowers, with no real lip and the stem cutting across them. The stranded note 'One drop, one plant to water' admits the calendar does not explain itself and still does not name the plants."
+     }
+    ],
+    "ranking": [
+     "B",
+     "A",
+     "C"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "B",
+      "C"
+     ]
+    ],
+    "why": "All three are one screen, so craft decides: B drops the rulers, says which plant each drop belongs to, and has the best-observed orchid, olive leaves, jade and signs of wear. A holds second on sound roots and a tidy drawing despite its rulers and anonymous drops. C trails on visible botanical slips (orchid, flytrap bulb, olive trunk) and an explanatory note patched into the corner."
+   }
+  },
+  {
+   "s": "plants",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "C",
+      "made_by_people": 5.5,
+      "idea": 8,
+      "true_to_the_thing": 5.5,
+      "detail": 7,
+      "calm": 7,
+      "overall": 6.2,
+      "what_gives_it_away": "Template-stamped leaves and roots, orchid flowers with broken dashed outlines, and an olive trunk that is a wavy ribbon sitting on the soil.",
+      "best_part": "Each plant stands on the day it next needs water, drawn in a cut-away pot; the flytrap in its water tray is very good.",
+      "worst_part": "The drops never say which plant they mean (Sat 9 shows four). The orchid is washed out, the flytrap's rhizome looks like a clutch of eggs, and the olive leaves read as rosemary or yew."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 6.8,
+      "idea": 8.5,
+      "true_to_the_thing": 7,
+      "detail": 8,
+      "calm": 7.5,
+      "overall": 7.8,
+      "what_gives_it_away": "Roots drawn as loops and squiggles (monstera, aspidistra, rubber plant), rubber leaves all cut from one stamp, and flat even outlines everywhere.",
+      "best_part": "Little plant marks over the drops say who drinks each day; the orchid, silvery olive leaves, fat-trunked jade and browned aspidistra tip are true; the headline breaks by clause.",
+      "worst_part": "The plant marks are tiny and hard to tell apart on a phone (olive, rubber and aspidistra especially). The made-up root shapes look like worms or wire, and the sizes share no common scale."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 6,
+      "idea": 8,
+      "true_to_the_thing": 6.3,
+      "detail": 7.4,
+      "calm": 7.4,
+      "overall": 6.7,
+      "what_gives_it_away": "The same repeated leaf shapes and vector outlines, with stray dashed edges on the orchid petals.",
+      "best_part": "A clean timeline with cut-away pots; the flytrap's waisted traps and the olive's flared base are convincing.",
+      "worst_part": "Unlabelled drops with no key, so the calendar cannot be acted on. Olive foliage looks like rosemary or yew, and the ruler ticks add clutter while each plant has its own scale."
+     }
+    ],
+    "ranking": [
+     "B",
+     "A",
+     "C"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "B",
+      "C"
+     ]
+    ],
+    "why": "All three are one screen, so only the drawing and the reading separate them. B leads clearly because its calendar names who gets watered and its orchid, olive and jade look like the real plants. A edges out C with a coloured orchid lip, a better-rooted olive and flytrap crown, and a headline broken by clause, but both leave the drops anonymous."
+   }
+  }
+ ]
+}

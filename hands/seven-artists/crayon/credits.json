@@ -1,0 +1,37 @@
+[
+ {
+  "what": "Lisbon tram, ref/take/tram.jpg, redrawn; advertisement removed and cut out by me",
+  "by": "Berthold Werner",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lisbon_BW_2018-10-03_13-25-22.jpg",
+  "used": "crayon-1"
+ },
+ {
+  "what": "Omega Speedmaster Professional, ref/omega.jpg, looked at only",
+  "by": "Torsten Bolten",
+  "licence": "public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:OMEGA-Speedmaster-Professional-Front.jpg",
+  "used": "crayon-2"
+ },
+ {
+  "what": "Mergus merganser, ref/goos_2.jpg, cut out, mirrored and redrawn",
+  "by": "Jan Ebr & Ivana Ebrová",
+  "licence": "CC BY",
+  "source": "https://www.inaturalist.org/observations/148702807",
+  "used": "crayon-3"
+ },
+ {
+  "what": "Heights of the Margna and the Jura: Terrain Tiles",
+  "by": "Mapzen, Tilezen and their sources",
+  "licence": "open data, attribution",
+  "source": "https://registry.opendata.aws/terrain-tiles/",
+  "used": "crayon-2, crayon-3"
+ },
+ {
+  "what": "Fonts: Federo, Josefin Sans, Jost, Michroma, Archivo Narrow, Cormorant Garamond (SIL OFL); Yellowtail (Apache 2.0)",
+  "by": "their authors, Google Fonts",
+  "licence": "SIL OFL 1.1 / Apache 2.0",
+  "source": "https://fonts.google.com",
+  "used": "all"
+ }
+]

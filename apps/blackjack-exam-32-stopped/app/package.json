@@ -1,0 +1,1 @@
+{ "name": "third-base", "private": true, "type": "module", "scripts": { "test": "node --test", "odds": "node tools/odds.mjs" } }

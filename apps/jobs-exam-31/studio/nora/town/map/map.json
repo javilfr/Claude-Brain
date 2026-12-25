@@ -1,0 +1,136 @@
+{
+ "hand": "print",
+ "size": [
+  1170,
+  1800
+ ],
+ "region": "Edinburgh 55.95,-3.19; Trondheim 63.43,10.39; Berlin 52.52,13.40; Ghent 51.05,3.72; Leipzig 51.34,12.37",
+ "km": [
+  1419.4,
+  2183.7
+ ],
+ "point": {
+  "lat0": 57.24,
+  "lon0": 5.105,
+  "x0": 566.389,
+  "y0": 904.678,
+  "k": 0.0008242726419873508,
+  "R": 6371008.8
+ },
+ "js": "function point(m,lat,lon){const r=Math.PI/180,a=lat*r,l=(lon-m.lon0)*r,b=m.lat0*r,c=Math.cos(a)*Math.cos(l),k=m.k*m.R*Math.sqrt(2/(1+Math.sin(b)*Math.sin(a)+Math.cos(b)*c));return[m.x0+k*Math.cos(a)*Math.sin(l),m.y0-k*(Math.cos(b)*Math.sin(a)-Math.sin(b)*c)]}",
+ "places": [
+  {
+   "name": "Edinburgh",
+   "lat": 55.95,
+   "lon": -3.19,
+   "x": 141.8,
+   "y": 997.1,
+   "inside": true,
+   "metres": 68,
+   "land": true,
+   "up": 0.0
+  },
+  {
+   "name": "Trondheim",
+   "lat": 63.43,
+   "lon": 10.39,
+   "x": 783.1,
+   "y": 329.1,
+   "inside": true,
+   "metres": 21,
+   "land": true,
+   "up": 0.0
+  },
+  {
+   "name": "Berlin",
+   "lat": 52.52,
+   "lon": 13.4,
+   "x": 1028.2,
+   "y": 1309.4,
+   "inside": true,
+   "metres": 41,
+   "land": true,
+   "up": 0.0
+  },
+  {
+   "name": "Ghent",
+   "lat": 51.05,
+   "lon": 3.72,
+   "x": 486.5,
+   "y": 1470.9,
+   "inside": true,
+   "metres": 9,
+   "land": true,
+   "up": 0.0
+  },
+  {
+   "name": "Leipzig",
+   "lat": 51.34,
+   "lon": 12.37,
+   "x": 982.1,
+   "y": 1423.4,
+   "inside": true,
+   "metres": 115,
+   "land": true,
+   "up": 0.0
+  }
+ ],
+ "inks": [
+  "#f1dfb8",
+  "#1f5d78",
+  "#a8d0c6",
+  "#1c2f3d",
+  "#5d8f6b"
+ ],
+ "light": {
+  "from": 313.8,
+  "shadow": [
+   0.972,
+   0.931
+  ],
+  "soft": 0.23
+ },
+ "free": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 575,
+   "h": 275,
+   "on": "sea",
+   "calm": true,
+   "colour": "#1f5d78",
+   "words": "light"
+  },
+  {
+   "x": 200,
+   "y": 275,
+   "w": 250,
+   "h": 175,
+   "on": "sea",
+   "calm": true,
+   "colour": "#1f5d78",
+   "words": "light"
+  },
+  {
+   "x": 325,
+   "y": 875,
+   "w": 325,
+   "h": 300,
+   "on": "sea",
+   "calm": false,
+   "colour": "#215f79",
+   "words": "light"
+  },
+  {
+   "x": 300,
+   "y": 675,
+   "w": 225,
+   "h": 200,
+   "on": "sea",
+   "calm": false,
+   "colour": "#23607a",
+   "words": "light"
+  }
+ ],
+ "credit": "© OpenStreetMap contributors, OpenMapTiles, OpenFreeMap; heights: Terrain Tiles (Mapzen/AWS: SRTM, GMTED2010, ETOPO1 and others)"
+}

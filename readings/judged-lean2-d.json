@@ -1,0 +1,329 @@
+[
+ {
+  "t": "cards",
+  "reader": 1,
+  "r": {
+   "builds": [
+    {
+     "label": "A",
+     "looks_generated": 3.5,
+     "detail": 7.5,
+     "calm": 7.5,
+     "true_to_the_thing": 7.5,
+     "own_character": 7.5,
+     "made_for_each_device": 7,
+     "overall": 7.3,
+     "faults": [
+      "cards-A-5: large plain green area on the left of the table under the rules sign; the biggest object on the computer is the back of a card that says nothing until he answers",
+      "cards-A-2, first view: lower third is bare cloth and the discard tray is a flat dark red rectangle that does not read as a real tray",
+      "cards-A-3: the answer area is packed tight, chip rows sit directly on the 2-to-A strip with almost no air; 'Double' and 'Hit' chip rows look identical when the values differ by 30 cents, so the picture explains nothing",
+      "cards-A-1: 'Surrender' nearly touches the inner frame of its plaque; 'Blackjack' fills the small rules sign edge to edge",
+      "cards-A-1: thick bevelled plaques and brown leather lean towards an older phone game",
+      "cards-A-3: the 'Insurance pays 2 to 1' line disappears after each answer and the cloth shifts up"
+     ],
+     "reads_unfinished": [
+      "empty discard tray (cards-A-2)",
+      "bare cloth under 'The discard tray fills as you learn'"
+     ],
+     "one_line": "A clear, well-composed table whose shoe with red cut cards shows the mistakes coming back; slightly heavy buttons and a computer view with a big blank card back."
+    },
+    {
+     "label": "B",
+     "looks_generated": 2,
+     "detail": 9,
+     "calm": 7.5,
+     "true_to_the_thing": 8.8,
+     "own_character": 9,
+     "made_for_each_device": 8.3,
+     "overall": 8.6,
+     "faults": [
+      "cards-B-3, second screen: 'Take a card' runs over both sides of its frame",
+      "cards-B-5, left: the card flying from the shoe covers the '2' of 'Blackjack pays 3 to 2' (caught during the deal)",
+      "cards-B-5: the information card on the right is long and text-heavy, with small pictures and grey small print",
+      "cards-B-4: no visible change in the dark, the red stays as bright",
+      "cards-B-3, first screen: the wrong answer is only told by a cream heading, no stronger sign; text and small bars crowd the lower edge",
+      "cards-B-1: 'Surrender' almost fills its box"
+     ],
+     "reads_unfinished": []
+    },
+    {
+     "label": "C",
+     "looks_generated": 5,
+     "detail": 6,
+     "calm": 8,
+     "true_to_the_thing": 7.3,
+     "own_character": 5.5,
+     "made_for_each_device": 3.5,
+     "overall": 5.8,
+     "faults": [
+      "cards-C-5: the computer is the phone layout centred on a wide cloth, both sides empty, nothing for the pointer or the extra minutes",
+      "cards-C-5: the dealer's cards touch the top of 'Blackjack pays 3 to 2'",
+      "cards-C-2: the strategy card opens as a page of empty boxes with a standard settings switch",
+      "cards-C-3: the answer is a cream rounded panel with a round x icon and a green button, an ordinary app dialog laid over the table and covering the rail",
+      "cards-C-1: chip rack and shoe are cut so far at the top that they barely read",
+      "cards-C-4: no visible change in the dark"
+     ],
+     "reads_unfinished": [
+      "'Your card is still blank.'",
+      "'0 of 320'",
+      "blank 'My card' on the table",
+      "grid of empty boxes (cards-C-2)"
+     ],
+     "one_line": "A calm, believable cloth with good cards, but the answers are a stock app panel, the chart is blank and the computer is a stretched phone."
+    },
+    {
+     "label": "D",
+     "looks_generated": 3.5,
+     "detail": 7.8,
+     "calm": 7,
+     "true_to_the_thing": 7.8,
+     "own_character": 7.5,
+     "made_for_each_device": 7,
+     "overall": 7,
+     "faults": [
+      "cards-D-1, D-3, D-4: the dealer's open card is pressed against or cut by the left edge of the phone while the space beside it is free",
+      "cards-D-3: 'Stand' is crossed out but the reason given is about doubling, so the answer does not explain the tap",
+      "cards-D-3, D-2: the flat bright yellow button does not belong to the table and shouts",
+      "cards-D-1: 'Surrender' touches the sides of its box; the 'Dealer must draw' and 'Insurance' lines are very small",
+      "cards-D-5: the strategy card is a strongly skewed white slab with slanted text, hard on the eye and larger than everything else; it hangs over the rail",
+      "cards-D-5: small cards and a mostly empty right half with one small floating note",
+      "cards-D-1: card corner figures are small for a phone; the player's cards touch the insurance line"
+     ],
+     "reads_unfinished": [
+      "'What you miss is laid out here' over empty cloth (cards-D-5)"
+     ],
+     "one_line": "The most three-dimensional table, with a beautiful shoe and chips and answers marked right on the cloth, spoiled by a cut dealer card, a loud yellow button and a skewed white card."
+    }
+   ],
+   "ranking": [
+    "B",
+    "A",
+    "D",
+    "C"
+   ],
+   "why": "B has the richest and most truthful objects (court cards, engraved backs, a rack that doubles as progress, hand signals in the betting boxes) and a computer view with something to study, despite one label running over its frame. A and D are close: A is tidier and explains each answer better, while D has the finer depth but a dealer card at the screen edge, a reason that does not match the tap and an awkward slanted card on the computer. C is calm but falls back on a stock cream panel, an empty chart and a phone layout centred on a wide screen."
+  }
+ },
+ {
+  "t": "cards",
+  "reader": 2,
+  "r": {
+   "builds": [
+    {
+     "label": "C",
+     "looks_generated": 2,
+     "detail": 9,
+     "calm": 7.5,
+     "true_to_the_thing": 8.5,
+     "own_character": 9,
+     "made_for_each_device": 8.5,
+     "overall": 8.3,
+     "faults": [
+      "Picture 3, second hand: 'Take a card' is too wide for its button; the T and the d run over the inner frame line",
+      "Picture 3: 'Surrender' nearly touches its frame lines in the narrow printed box",
+      "Picture 3, fourth hand: the third card almost reaches the right edge of the phone, while the bet circle keeps the left side",
+      "Picture 2: the strategy card is dense and loud in saturated red, blue and yellow; the 'Right once / Twice running / Three times' marks are tiny and hard to understand",
+      "Pictures 1 and 4: on the phone the small card with '79 days left' does not say that it opens the strategy chart",
+      "Picture 5: the dealt cards cover the edge of 'BLACKJACK PAYS 3 TO 2' while they travel, and the resting upcard sits right on top of that line",
+      "Picture 5: the info card on the right is long and text-heavy, with small grey paragraphs at the bottom",
+      "Picture 4: the phone in the dark is the same bright red as by day"
+     ],
+     "reads_unfinished": [],
+     "one_line": "A red table with a real casino's print, engraved court cards and a dealer's rack that itself is the progress record: clearly made for exactly this."
+    },
+    {
+     "label": "D",
+     "looks_generated": 5,
+     "detail": 5,
+     "calm": 8,
+     "true_to_the_thing": 7,
+     "own_character": 4.5,
+     "made_for_each_device": 3,
+     "overall": 5.2,
+     "faults": [
+      "Picture 5: the computer shows the phone's layout in the middle of a wide empty green cloth; left and right thirds hold nothing",
+      "Picture 5: the dealer's cards touch the top of 'Blackjack pays 3 to 2'",
+      "Picture 3: the answer comes in a cream rounded sheet with a round red X and a full-width green button, a standard app panel laid over the table",
+      "Picture 2: 'My card' is a page of blank rounded boxes with a settings switch, on cream",
+      "Picture 1: chip rack and shoe are cut by the top edge, so the shoe reads as a black box with an arch",
+      "Pictures 1 and 3: the thumbnail 'My card' is a blank beige rectangle",
+      "Picture 3: the outline round the marked column is cut on its right side",
+      "Picture 4: the phone in the dark is unchanged"
+     ],
+     "reads_unfinished": [
+      "\"Your card is still blank.\"",
+      "\"0 of 320\"",
+      "the empty grid under \"Hard hands\" and \"Soft hands\"",
+      "the blank thumbnail \"My card\""
+     ],
+     "one_line": "A decent, calm green table, but the answers sit in a stock app sheet, the chart is empty and the computer is the phone on a big cloth."
+    },
+    {
+     "label": "B",
+     "looks_generated": 3.5,
+     "detail": 7,
+     "calm": 7.5,
+     "true_to_the_thing": 7.5,
+     "own_character": 7.5,
+     "made_for_each_device": 6.5,
+     "overall": 6.8,
+     "faults": [
+      "Picture 2, left: the shoe page is empty in its lower third, and the discard tray is a flat dark red rectangle that does not read as a tray",
+      "Picture 5: the left third of the cloth is empty under the rules sign, and a huge card back fills the right side with nothing to read until an answer",
+      "Picture 5: the chip rack is cut at the top and mostly shows empty dark slots",
+      "Picture 3: the leather panel is crowded: heading, text, chip rows, dealer strip and button stand tightly stacked, with the strip touching the 'Stand' row",
+      "Picture 1: 'Surrender' nearly fills its plaque and 'Blackjack' touches the edges of the small rules sign",
+      "Picture 1: the wreath round the bet and the thick bevelled plaques look a little like an old casino game",
+      "Picture 1: the card faces are flat pure white with very small corner figures",
+      "Picture 3: the insurance line vanishes from the cloth after an answer"
+     ],
+     "reads_unfinished": [
+      "the empty red tray beside \"The discard tray fills as you learn\"",
+      "\"Turns over when you have answered.\" on an otherwise blank big card back"
+     ],
+     "one_line": "The missed hand going back into the shoe behind a red card is a lovely true idea and the answer is very clear, but some areas are bare and the buttons are heavy."
+    },
+    {
+     "label": "A",
+     "looks_generated": 3.5,
+     "detail": 7.5,
+     "calm": 7,
+     "true_to_the_thing": 7.5,
+     "own_character": 7,
+     "made_for_each_device": 6.5,
+     "overall": 6.5,
+     "faults": [
+      "Pictures 1, 3 and 4: the dealer's open card touches and is cut by the left edge of the phone, while the space beside the face-down card is empty",
+      "Picture 3: 'Stand' is struck out, but the explanation speaks only of doubling, so the reason does not answer the tap",
+      "Picture 3: all four frames show the same hand and the same answer",
+      "Picture 5: the strategy card on the left is distorted into a slanted slab with skewed sans text and single words alone on a line ('17.', 'split.', 'never.')",
+      "Picture 5: the right side is bare cloth with one small floating paragraph",
+      "Picture 5: the cards and the printed table lines are small for a wide screen; 'Dealer must draw to 16' is hardly readable, also on the phone",
+      "Pictures 1 and 3: 'Surrender' touches the lines of its box",
+      "Pictures 2 and 3: the flat bright yellow button belongs to an app, not to this table, and covers the leather stitching",
+      "Picture 2, left: four identical beige labels, all saying 'a close call', stick out of the shoe"
+     ],
+     "reads_unfinished": [
+      "\"What you miss is laid out here and goes back into the shoe\" beside empty cloth",
+      "\"The strategy card turns over when you have answered\""
+     ],
+     "one_line": "The most lifelike rack, shoe and leather in perspective, spoiled by a dealer card cut at the edge, a warped card on the computer and a reason that does not fit the tap."
+    }
+   ],
+   "ranking": [
+    "C",
+    "B",
+    "A",
+    "D"
+   ],
+   "why": "C wins because every object is a real casino thing that also does a job (the rack counts what he knows, chips show what each choice returns), its cards are the finest, and the computer has a full composition of its own. B and A are nearly as good as each other: B is cleaner and explains the answer best, while A has the more lifelike table but visible slips on its first screen and on the computer. D is calm but falls back on a cream app sheet, an empty chart and a phone layout in the middle of a wide empty cloth."
+  }
+ },
+ {
+  "t": "cards",
+  "reader": 3,
+  "r": {
+   "builds": [
+    {
+     "label": "D",
+     "looks_generated": 2,
+     "detail": 9,
+     "calm": 8,
+     "true_to_the_thing": 9,
+     "own_character": 9,
+     "made_for_each_device": 8.5,
+     "overall": 8.5,
+     "faults": [
+      "cards-D-3, second hand: 'Take a card' is too wide for its button; the T and the d run over the inner frame lines",
+      "cards-D-3, fourth hand: the third card (queen) reaches almost to the right edge of the phone, while the bet circle on the left has space",
+      "cards-D-1: the small strategy card at the upper left is blurred bands of colour, and nothing says that it can be tapped",
+      "cards-D-5: the information card on the computer is long and in small type, with much to read beside the hand; its grey lines and the credit for the court cards are faint",
+      "cards-D-5: a flying card covers the 2 of '3 TO 2' for a moment during the deal",
+      "cards-D-2: the full-strength red, blue and yellow chart is loud next to the calm table, and the 'Right once / Twice running / Three times' marks are tiny"
+     ],
+     "reads_unfinished": [],
+     "one_line": "A red casino table where the dealer's rack is the progress record, with large real cards, hand signals under each choice and a computer view of its own."
+    },
+    {
+     "label": "A",
+     "looks_generated": 4.5,
+     "detail": 6,
+     "calm": 8,
+     "true_to_the_thing": 7.5,
+     "own_character": 5,
+     "made_for_each_device": 3.5,
+     "overall": 5.5,
+     "faults": [
+      "cards-A-5: the computer view is the phone column in the middle of a wide empty cloth; left and right thirds hold nothing",
+      "cards-A-5: the dealer's cards touch the top of 'Blackjack pays 3 to 2'",
+      "cards-A-3: the answer is a cream rounded panel with a round x icon and a full-width green button, an ordinary app sheet laid over the table",
+      "cards-A-2: the strategy card is a page of empty rounded boxes with a settings-style switch, 'Show every play'",
+      "cards-A-1: chip rack and shoe are cut by the top edge, so the shoe reads as a black box with an arch",
+      "cards-A-3: the hole card's plain red lattice and the cramped, stacked player cards are simpler than the rest"
+     ],
+     "reads_unfinished": [
+      "'Your card is still blank.'",
+      "'0 of 320' on a blank 'My card'",
+      "about 180 empty boxes in the chart (cards-A-2)"
+     ],
+     "one_line": "A tidy, believable green table whose answer panel, blank chart and empty computer view fall back to an ordinary app."
+    },
+    {
+     "label": "C",
+     "looks_generated": 3.5,
+     "detail": 8,
+     "calm": 7,
+     "true_to_the_thing": 8,
+     "own_character": 7.5,
+     "made_for_each_device": 7,
+     "overall": 7,
+     "faults": [
+      "cards-C-2, left: the lower third of the shoe page is bare green cloth, and the discard tray is a flat empty dark red box",
+      "cards-C-5: the left of the computer table is empty below the rules sign, and the large card back takes the most space while showing only a pattern",
+      "cards-C-3: the answer area is packed; text, chip bars, dealer strip and button sit tight against each other on the leather",
+      "cards-C-3: the salmon headline on brown leather is weak as a signal for wrong, and '$114.70 avg. per $100' takes a moment to understand",
+      "cards-C-1: the laurel around the chip is crowded by the chip and reads as ornament",
+      "cards-C-4: in the dark the gold and grey words on the cloth become dim",
+      "cards-C-1: 'Surrender' nearly fills its plaque from edge to edge"
+     ],
+     "reads_unfinished": [
+      "the empty discard tray, 'The discard tray fills as you learn'",
+      "'Turns over when you have answered.' on a large blank card back"
+     ],
+     "one_line": "A warm green table with casino plaques as buttons and a clear shoe in which red cards show exactly when a mistake returns."
+    },
+    {
+     "label": "B",
+     "looks_generated": 3.5,
+     "detail": 7.5,
+     "calm": 7,
+     "true_to_the_thing": 8,
+     "own_character": 7,
+     "made_for_each_device": 6.5,
+     "overall": 6.5,
+     "faults": [
+      "cards-B-1, B-3, B-4: the dealer's open card touches or leaves the left edge of the phone while there is free cloth to its right",
+      "cards-B-5: the white rules card is skewed so strongly that its text looks slanted and distorted; it stands up from the table and hangs over the wooden rail",
+      "cards-B-5: the right half of the cloth is nearly empty, with one small slanted note, and the leather takes a large part of the bottom",
+      "cards-B-1 and B-5: 'Dealer must draw to 16 and stand on all 17s' is tiny, and the player's cards touch the insurance line",
+      "cards-B-1 and B-5: 'Surrender' touches the lines of its box",
+      "cards-B-3: the flat yellow 'Play on' button belongs to an app, not to this table",
+      "cards-B-3: the headline has the same yellow as all other words, so right or wrong is not seen at once; all four pictures show the same hand",
+      "cards-B-2: labels stuck on the shoe are identical rows, each repeating 'a close call'"
+     ],
+     "reads_unfinished": [
+      "'What you miss is laid out here and goes back into the shoe' beside empty cloth (cards-B-5)"
+     ],
+     "one_line": "The most solid chips, shoe and rail, seen in depth, but spoilt by a card at the screen edge, a distorted rules card and a yellow app button."
+    }
+   ],
+   "ranking": [
+    "D",
+    "C",
+    "B",
+    "A"
+   ],
+   "why": "D is the only one where the real objects do the teaching: the rack holds the 280 hands, the choices carry the real hand signals, the cards are large and convincing, and the computer has its own full table; its button text over the frame is a small repair. C comes close with its shoe and plaques but is crowded after an answer and has bare areas, and B, only a little behind, has the best depth but visible errors of placement and perspective. A is calm and clean, but its blank chart, ordinary answer panel and phone column on an empty wide table would read to him as unfinished."
+  }
+ }
+]

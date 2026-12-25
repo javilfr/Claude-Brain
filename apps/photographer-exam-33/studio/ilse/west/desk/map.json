@@ -1,0 +1,120 @@
+{
+ "hand": "print",
+ "size": [
+  2400,
+  1640
+ ],
+ "region": "48.28,-126.45 to 49.5,-123.25",
+ "km": [
+  236.8,
+  161.8
+ ],
+ "point": {
+  "lat0": 48.89,
+  "lon0": -124.85,
+  "x0": 1200.0,
+  "y0": 826.179,
+  "k": 0.010135969917460326,
+  "R": 6371008.8
+ },
+ "js": "function point(m,lat,lon){const r=Math.PI/180,a=lat*r,l=(lon-m.lon0)*r,b=m.lat0*r,c=Math.cos(a)*Math.cos(l),k=m.k*m.R*Math.sqrt(2/(1+Math.sin(b)*Math.sin(a)+Math.cos(b)*c));return[m.x0+k*Math.cos(a)*Math.sin(l),m.y0-k*(Math.cos(b)*Math.sin(a)-Math.sin(b)*c)]}",
+ "places": [],
+ "inks": [
+  "#2b665f",
+  "#e4deea",
+  "#12393c",
+  "#12393c",
+  "#5d8f6b"
+ ],
+ "light": {
+  "from": 313.8,
+  "shadow": [
+   0.972,
+   0.931
+  ],
+  "soft": 0.23
+ },
+ "free": [
+  {
+   "x": 0,
+   "y": 952,
+   "w": 850,
+   "h": 680,
+   "on": "sea",
+   "calm": true,
+   "colour": "#e5dfe9",
+   "words": "dark"
+  },
+  {
+   "x": 850,
+   "y": 1173,
+   "w": 357,
+   "h": 459,
+   "on": "sea",
+   "calm": true,
+   "colour": "#e4deea",
+   "words": "dark"
+  },
+  {
+   "x": 0,
+   "y": 697,
+   "w": 476,
+   "h": 255,
+   "on": "sea",
+   "calm": true,
+   "colour": "#e4deea",
+   "words": "dark"
+  },
+  {
+   "x": 0,
+   "y": 476,
+   "w": 204,
+   "h": 221,
+   "on": "sea",
+   "calm": true,
+   "colour": "#e4deea",
+   "words": "dark"
+  },
+  {
+   "x": 2159,
+   "y": 374,
+   "w": 153,
+   "h": 238,
+   "on": "sea",
+   "calm": false,
+   "colour": "#e3deea",
+   "words": "dark"
+  },
+  {
+   "x": 2244,
+   "y": 1445,
+   "w": 153,
+   "h": 187,
+   "on": "sea",
+   "calm": false,
+   "colour": "#e4deea",
+   "words": "dark"
+  },
+  {
+   "x": 476,
+   "y": 850,
+   "w": 272,
+   "h": 102,
+   "on": "sea",
+   "calm": false,
+   "colour": "#e4deea",
+   "words": "dark"
+  },
+  {
+   "x": 1785,
+   "y": 255,
+   "w": 221,
+   "h": 102,
+   "on": "sea",
+   "calm": false,
+   "colour": "#e3dde9",
+   "words": "dark"
+  }
+ ],
+ "credit": "© OpenStreetMap contributors, OpenMapTiles, OpenFreeMap; heights: Terrain Tiles (Mapzen/AWS: SRTM, GMTED2010, ETOPO1 and others)"
+}

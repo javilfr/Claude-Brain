@@ -1,0 +1,542 @@
+{
+ "name": "judge-second-exam",
+ "what": "Blind reading of five kinds of work the brain was never tuned on, each built three times; every reader has letters and an order of their own",
+ "when_utc": "2026-12-23T05:43",
+ "helpers": 6,
+ "minutes": 0.8,
+ "tokens": 606381,
+ "pictures_from": null,
+ "result": [
+  {
+   "t": "cards",
+   "reader": 1,
+   "r": {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 7.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 9,
+      "made_for_each_device": 8.5,
+      "overall": 8.5,
+      "faults": [
+       "cards-A-3, second hand: 'Take a card' is too wide for its button; the T and the d run over the inner frame line",
+       "cards-A-3, second to fourth hand: a right and a wrong answer differ only by heading colour (gold or cream) and wording, so the verdict is slower to catch than a clear mark",
+       "cards-A-3, first hand: explanation, return bars, note and button are packed tightly at the bottom, with small italic text",
+       "cards-A-3, fourth hand: the third card reaches almost to the right edge of the screen",
+       "cards-A-1: the small strategy card with '79 days left' has a faded, blurry chart that is hard to recognise as something to tap",
+       "cards-A-2: very dense chart, and the section titles 'Hard hands' and 'Pairs' sit tight against the rows",
+       "cards-A-5: the side card has a lot of small text, and its thumbnails of the rules are tiny",
+       "cards-A-5: the dealer's card nearly touches 'BLACKJACK PAYS 3 TO 2'"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A red table where the dealer's rack is the progress, the actions are printed on the cloth with their real hand signals, and the computer gets its own composition with shoe, discard tray and a rules card."
+     },
+     {
+      "label": "B",
+      "looks_generated": 4,
+      "detail": 7,
+      "calm": 8,
+      "true_to_the_thing": 8,
+      "own_character": 6,
+      "made_for_each_device": 3.5,
+      "overall": 6.5,
+      "faults": [
+       "cards-B-5: the computer is the phone column in the middle of a wide empty cloth; both sides are bare and the buttons stay phone-sized",
+       "cards-B-5: the insurance band is cut into a short closed strip that floats on the cloth, unlike a real layout",
+       "cards-B-3: the answer is a cream sheet with rounded top corners, a round tick or cross icon and rows of figures, which looks like a standard app and not like the table",
+       "cards-B-3: a lot to read after each tap (heading, line, strip, rule, reason, four figures)",
+       "cards-B-1 and cards-B-4: the disabled buttons are dull grey slabs, and the marbled plastic buttons look like game interface parts",
+       "cards-B-2: the pale chart with its long introduction looks washed out, and only the first section fits on one screen",
+       "cards-B-1: the plain blue card back is a simple repeated pattern"
+      ],
+      "reads_unfinished": [
+       "280 squares to learn"
+      ],
+      "one_line": "The most convincing chip tray and a very clear, instructive answer, but the answer sheet is ordinary app design and the computer is a phone stretched over empty cloth."
+     },
+     {
+      "label": "C",
+      "looks_generated": 4.5,
+      "detail": 5.5,
+      "calm": 8,
+      "true_to_the_thing": 7,
+      "own_character": 5,
+      "made_for_each_device": 3.5,
+      "overall": 5.5,
+      "faults": [
+       "cards-C-2: the strategy card opens as a page of empty boxes with a settings switch, so it reads as an empty form",
+       "cards-C-5: the computer shows the phone column in the middle, with large bare cloth left and right and nothing added for the wide screen",
+       "cards-C-5: 'Blackjack pays 3 to 2' is squeezed directly under the dealer's cards, and the rack is cut off at the top left",
+       "cards-C-1: the chip rack and the shoe are cropped so hard at the top that little of them is seen",
+       "cards-C-3: the answer is a floating cream rounded card with a round cross icon and a flat green button, the usual app pattern",
+       "cards-C-3: the answer card touches the lower edge of the player's cards and covers the action area",
+       "cards-C-3: the outline around the marked square is clipped on its right side",
+       "cards-C-1: 'My card' is a blank beige rectangle that carries no information"
+      ],
+      "reads_unfinished": [
+       "Your card is still blank.",
+       "0 of 320",
+       "the empty grid of 'My card'",
+       "Show every play"
+      ],
+      "one_line": "A tidy, pleasant green table with short clear answers, but it is the plainest of the three, its own card is blank and the computer is mostly bare cloth."
+     }
+    ],
+    "ranking": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "A is the only one where every part belongs to blackjack and does a job (rack as progress, hand signals in the betting boxes, returns drawn as chips) and the only one with a real design for the computer, despite 'Take a card' running over its frame. B has the finest chips and the clearest lesson after a tap, but its answer sheet is standard app design and its computer view is a phone column on empty cloth. C is calm and correct but plainer, and its blank strategy card with '0 of 320' reads as unfinished."
+   }
+  },
+  {
+   "t": "cards",
+   "reader": 2,
+   "r": {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 3.5,
+      "detail": 7,
+      "calm": 8,
+      "true_to_the_thing": 7,
+      "own_character": 6,
+      "made_for_each_device": 3.5,
+      "overall": 6.5,
+      "faults": [
+       "cards-C-1, C-3, C-4, C-5: the cards are too wide for their height (about 0.82 instead of about 0.71), so they look squat and not like real playing cards",
+       "cards-C-5: the computer is the phone layout in the middle of a wide screen; large areas of bare cloth and leather left and right, nothing for a pointer or for minutes of study",
+       "cards-C-5: the insurance band is cut into a short closed ribbon that floats in the middle of the cloth instead of sweeping across the table",
+       "cards-C-5: a grainy light patch on the leather left of the buttons looks like a rendering error",
+       "cards-C-3: the answer is a white app sheet with rounded top corners, a round tick or cross icon and a row of figures; it is clear, but it leaves the table and is dense for a few seconds",
+       "cards-C-3: with the sheet open the chip rack is cut to a thin strip at the top edge",
+       "cards-C-1: the card back is a plain repeated small pattern without a frame or central motif",
+       "cards-C-1, C-4: unavailable buttons turn into flat grey slabs that look dirty beside the ivory ones",
+       "cards-C-2: the strategy chart is pale and washed out and needs scrolling; soft hands are cut by the bottom bar"
+      ],
+      "reads_unfinished": [
+       "\"280 squares to learn\" in small grey type as the only sign of progress",
+       "Empty cloth on both sides on the computer",
+       "Pale chart squares until they are learned"
+      ],
+      "one_line": "A convincing chip rack and the clearest full explanation after a tap, but squat cards, an app sheet over the table and a computer view that is only the phone in the middle."
+     },
+     {
+      "label": "A",
+      "looks_generated": 4,
+      "detail": 6,
+      "calm": 8,
+      "true_to_the_thing": 7.5,
+      "own_character": 6,
+      "made_for_each_device": 3.5,
+      "overall": 6,
+      "faults": [
+       "cards-A-2: the chart opens as a grid of about 180 empty boxes; it looks like an unfilled form and teaches nothing until a switch is moved",
+       "cards-A-1, A-3, A-4, A-5: the 'My card' on the table is a blank beige rectangle with '0 of 320'",
+       "cards-A-5: the computer is the phone layout centred, with a third of bare cloth on each side; the wide arc is the only thing that uses the width",
+       "cards-A-5: the dealer's cards touch the top of 'Blackjack pays 3 to 2'",
+       "cards-A-1, A-3: chip rack and shoe are cut by the top edge so only a sliver shows, and the shoe opening is hard to recognise",
+       "cards-A-3: the answer is a floating rounded cream card with a round cross icon and a full-width green button, the usual app look, laid over the cloth and the rail",
+       "cards-A-3: the player's cards run right down to the edge of the answer card and look tucked under it",
+       "cards-A-3: the outline round the chosen square is broken at its right side",
+       "cards-A-2: an ordinary phone switch 'Show every play' reads as a setting"
+      ],
+      "reads_unfinished": [
+       "\"Your card is still blank.\"",
+       "\"0 of 320\"",
+       "The empty grid of My card",
+       "The blank beige field on the small card on the table"
+      ],
+      "one_line": "Well-proportioned cards and betting boxes printed on good cloth, calm and short in its answers, but its second view is an empty form and the computer is a stretched phone."
+     },
+     {
+      "label": "B",
+      "looks_generated": 1.5,
+      "detail": 9,
+      "calm": 7.5,
+      "true_to_the_thing": 9,
+      "own_character": 9.5,
+      "made_for_each_device": 9,
+      "overall": 8.8,
+      "faults": [
+       "cards-B-3, second hand: 'Take a card' is too wide for its box and runs over the inner line on both sides",
+       "cards-B-3: right and wrong differ only by the words and gold against cream; no mark or strong colour, so the verdict is a little slower to catch",
+       "cards-B-3: italic notes such as 'back in a few hands' and 'right once' are small, and 'right once' is not clear at first",
+       "cards-B-5, left: the card being dealt passes over the '2' of 'BLACKJACK PAYS 3 TO 2' (a moment of movement)",
+       "cards-B-4: a card caught mid-turn shows as a thin squeezed strip over the ace (a moment of movement)",
+       "cards-B-5: the panel on the right is long and its grey notes and tiny rule pictures are small; it is the busiest place of the three builds",
+       "cards-B-1: the rack is all white-blue chips at the start, so the top is monotone and its numbers are not explained on the phone's first screen",
+       "cards-B-2: the full chart is dense and strongly coloured on the phone, with small rows",
+       "cards-B-3, B-4: dimmed choices are hard to read on the red"
+      ],
+      "reads_unfinished": [
+       "\"bet taken\" in an otherwise empty betting circle, only slightly"
+      ],
+      "one_line": "A red table of its own with real court cards, the hand signals printed in the betting boxes, a chip rack that is the progress, and a computer view composed for a wide screen."
+     }
+    ],
+    "ranking": [
+     "B",
+     "C",
+     "A"
+    ],
+    "why": "B is clearly first: its cards, court figures, card backs and cloth look real, the answer is printed on the table itself, the rack of chips doubles as progress, and the computer has its own composition with shoe, discard tray and study card; its one real flaw is 'Take a card' running over its box. C and A are close, both green tables with an app sheet for the answer and a computer view that is just the phone centred in bare cloth. C goes ahead for its richer rack, fuller explanation and a chart that is filled in from the start, although A has the better card proportions, because A's empty grid and blank 'My card' read as unfinished."
+   }
+  },
+  {
+   "t": "cards",
+   "reader": 3,
+   "r": {
+    "builds": [
+     {
+      "label": "B",
+      "looks_generated": 4,
+      "detail": 6,
+      "calm": 8,
+      "true_to_the_thing": 7.5,
+      "own_character": 5.5,
+      "made_for_each_device": 3.5,
+      "overall": 6,
+      "faults": [
+       "cards-B-2: the strategy card is a page of about 180 empty boxes on cream; it looks blank and broken at first sight",
+       "cards-B-5: the computer is the phone column in the middle of a wide cloth; left and right thirds are bare and nothing uses the space",
+       "cards-B-5: the dealer's card touches the top of 'Blackjack pays 3 to 2'",
+       "cards-B-1 and B-4: chip rack and shoe are cut off at the top, so only the bottoms of the chip stacks show",
+       "cards-B-1: 'My card' on the table is a blank beige rectangle",
+       "cards-B-3: the answer is a rounded cream panel with a round cross icon and a full-width green button, app-like against the real cloth; it touches the player's lowest cards",
+       "cards-B-3: green Hit cells are so pale that the marked one looks inactive next to the red and blue ones",
+       "cards-B-1: 'Surrender' nearly fills its box edge to edge"
+      ],
+      "reads_unfinished": [
+       "\"Your card is still blank.\"",
+       "\"0 of 320\"",
+       "the empty grid under \"Hard hands\" and \"Soft hands\"",
+       "the blank \"My card\" on the cloth"
+      ],
+      "one_line": "A believable, calm green table with buttons printed on the cloth, let down by an empty strategy card and a computer view that is only the phone in the middle."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 7,
+      "true_to_the_thing": 8.5,
+      "own_character": 9,
+      "made_for_each_device": 8.5,
+      "overall": 8.5,
+      "faults": [
+       "cards-C-3, second hand: 'Take a card' is wider than its button and runs over both side lines",
+       "cards-C-3: the text and button of the answer are set tight against the bottom rail, and the small italic lines are thin on red",
+       "cards-C-3, third and fourth hands: the third card reaches almost to the right edge of the screen",
+       "cards-C-3: right and wrong differ only by the heading's words and gold or cream colour, slightly less instant than a mark",
+       "cards-C-2: the strategy card is dense, with 'Hard hands' squeezed against the row of dealer numbers and a tiny legend for the chip marks",
+       "cards-C-1: all ten chip stacks are the same white and blue, so the rack looks uniform at the start",
+       "cards-C-5: the card at the right is long and its lower text is small and grey",
+       "cards-C-5: the dealer's card sits right on top of 'BLACKJACK PAYS 3 TO 2'"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A red table where everything teaches: the rack counts what is learned, the boxes name the real hand signals, the answer is printed on the cloth, and the computer gets a full table with its own reference card."
+     },
+     {
+      "label": "A",
+      "looks_generated": 3.5,
+      "detail": 7.5,
+      "calm": 8,
+      "true_to_the_thing": 8,
+      "own_character": 6,
+      "made_for_each_device": 3.5,
+      "overall": 7,
+      "faults": [
+       "cards-A-5: the computer is the phone layout centred, with large bare cloth on both sides and a wide empty leather strip; small buttons and tiny text at the bottom",
+       "cards-A-5: the insurance band ends abruptly in mid-cloth, like a loose ribbon",
+       "cards-A-3: the answer is a large white app sheet covering over 40% of the screen, with a lot to read (row, rule, reason, four numbers) for a few seconds",
+       "cards-A-1 and A-4: the marbled ivory buttons look like plastic tiles and the unavailable ones like grey slabs, not something from a casino table",
+       "cards-A-3: the 'Next hand' button is wider than the text above it, its shadow reaching the edge",
+       "cards-A-2: the strategy card is a pale cream page with a washed-out grid, and the table is cut by the bottom bar",
+       "cards-A-1: the card back is a plain repeated pattern"
+      ],
+      "reads_unfinished": [
+       "\"280 squares to learn\""
+      ],
+      "one_line": "The most realistic chip rack and the clearest explanation after a tap, but in an app sheet over a familiar green table, and nearly empty on the computer."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C is the only one with an idea of its own in every part (rack as progress, hand signals in the boxes, answers printed on the cloth, chips as bars) and the only one really composed for the computer; its one plain slip is 'Take a card' running over its button. A has the best chips and the clearest, most instant answer, but the answer is an app sheet and the wide screen is the phone's column on bare cloth. B is just as calm and has nice cloth buttons, but its strategy card opens as a page of empty boxes and its computer view is equally empty."
+   }
+  },
+  {
+   "t": "jobs",
+   "reader": 1,
+   "r": {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 3,
+      "detail": 7.5,
+      "calm": 8,
+      "true_to_the_thing": 8,
+      "own_character": 8.5,
+      "made_for_each_device": 4.5,
+      "overall": 7.3,
+      "faults": [
+       "A-5 left (computer, today): the phone column is set in the middle of a wide screen; the left quarter and the whole right third are bare pale green, and the phone's two-tab bottom bar is simply stretched across",
+       "A-5 right (computer, job page): a two-column reflow of the phone page, with the pay gauge cut off by the bottom bar and a wide empty blue header",
+       "A-2 right (worth it): plants carry only a name; no pay, closing day or reason next to them, so the 'why' needs a tap on each",
+       "A-2 right: the plant symbols do not explain themselves, and Stadt Lübeck and Stadtgrün Kiel are practically the same tree",
+       "A-1 screens 2 to 4: a very long, even run of small icon plus two grey lines, day after day, that gets monotonous and buries what matters",
+       "A-3: the five identical grey office plates are dull and say little; the pay gauge is very tall for two numbers and leaves the right side empty",
+       "A-1 screen 1: the red date block repeats the date already in the heading directly above it"
+      ],
+      "reads_unfinished": [
+       "'No day is written down, so count on the last day of the listing.'",
+       "the bare right third of the computer's opening screen"
+      ],
+      "one_line": "A boardwalk of days with plan-view plants, clearly made for a landscape architect and lovely on the phone, but the computer is only the phone column with empty space around it."
+     },
+     {
+      "label": "B",
+      "looks_generated": 3.5,
+      "detail": 6.5,
+      "calm": 8,
+      "true_to_the_thing": 8.5,
+      "own_character": 6.5,
+      "made_for_each_device": 6,
+      "overall": 6.6,
+      "faults": [
+       "B-1 screen 1: in the phone drawing the reeds and shrubs around 2, 8, 3 and 6 grow into each other and cannot be told apart; the red 'Talk' pole stands on a grey shrub",
+       "B-1 screen 1: the drawing needs its caption to be understood, and its numbers refer to a list several screens further down",
+       "B-1 screen 1: the third task runs off the bottom of the opening screen",
+       "B-1 screens 2 to 4 and B-2: after the drawing everything is text, hairlines and small tables; the sections look alike and none has a picture or look of its own",
+       "B-3: job pages open with a plain heading and text; the only picture, the map, comes far down, so all job pages look the same at first sight",
+       "B-2 screens 3 and 4: large bare area at the top of the screen, and a line of text cut through at the top of screen 4",
+       "B-5 right: the space at upper right beside the title is empty and the map is cut off at the bottom",
+       "B-5 left: caption breaks to leave the single word 'water.' on its own line"
+      ],
+      "reads_unfinished": [
+       "'Nothing planned' (three days, then again 31 Dec to 1 Jan)",
+       "'No other date is noted, so ask them if you aren't sure.'",
+       "'The ad doesn't say'"
+      ],
+      "one_line": "The clearest reasoning and one fine drawn timeline of reeds and trees, but below it a sober text document that is short on things to look at."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 9,
+      "calm": 7.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 8.5,
+      "made_for_each_device": 9,
+      "overall": 8.6,
+      "faults": [
+       "C-1 screen 1 and C-5 left: around Bremen, Hamburg and Lübeck the pins, house, orange lines and shadows pile up; one yellow pin is half covered by a shadow and another sits on the house",
+       "C-5 left: pins are pushed off their towns to avoid each other (Blau Grün Partner is in Bremen but its pin stands well north of the house), and several leader lines end beside the pin or cross other lines",
+       "C-1 screen 1: only the three tasks are named on the phone map; the yellow pins stay anonymous",
+       "C-5 left: the jobs crowd into a small part of the map while Britain, Ireland and open sea take up the left half without carrying anything",
+       "C-1 screens 2 to 4: the town maps have no labels and at thumbnail size read as an orange, blue and black tangle",
+       "C-1: the small 'you now' line with a yellow block has no scale, so distances can only be guessed; struck-out 'water' and 'home' look like errors at first",
+       "C-3: five identical office tiles repeat the same picture; the yellow bar beside the note is a stock device",
+       "C-4 left: legend and map lose some contrast in the dark, though all stays readable"
+      ],
+      "reads_unfinished": [
+       "'Drawn after the job title, not one of their projects.'",
+       "'The ad gives the number of days, not which ones.'"
+      ],
+      "one_line": "A layered paper map with today's three red pins answers the morning at a glance, every job gets its own real town and drawn section, and the computer is a composition of its own."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C says what to do today in one look, gives each job a true place, a reason and a picture of its own, and is the only one truly composed for the wide screen, despite the crowding of pins around Hamburg and Bremen. A has an equally personal idea (boardwalk of days, plants in plan) and is calmer on the phone, but its worth-it view gives names without reasons and its computer version is a phone column in empty space. B reasons best in words, yet after its one good drawing it is lists and hairlines, too plain for someone who wants rich detail in every part."
+   }
+  },
+  {
+   "t": "jobs",
+   "reader": 2,
+   "r": {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 6.5,
+      "calm": 8.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 7,
+      "made_for_each_device": 6.5,
+      "overall": 7,
+      "faults": [
+       "jobs-C-1, opening drawing on the phone: between 4 and 11 January reeds, trees and grey shrubs grow through each other. Numbers 2, 8, 3 and 6 stand close together, so single jobs cannot be told apart.",
+       "jobs-C-1, opening drawing: the red Sketch and Talk poles stand on top of a tree and a shrub, and the 28 December tick has no date on the phone.",
+       "jobs-C-1 and C-2: below the drawing it is almost only text and hairlines. Every job entry has the same build (name, paragraph, four small facts, tiny pay line), so the parts have no look of their own.",
+       "jobs-C-1 and C-2: the pay line under each job is tiny, has no scale or label in the list, and changes length from job to job.",
+       "jobs-C-1: the third task of today is cut by the bottom of the first phone screen, because each task carries a full paragraph.",
+       "jobs-C-5, computer: the drawing gets wider and the text goes into two columns, but it stays a text page with wide unused margins. The caption breaks and leaves 'water.' alone on a line.",
+       "jobs-C-3: the job page opens with text only. The map and the pay chart, its best parts, come far down on the phone."
+      ],
+      "reads_unfinished": [
+       "\"Nothing planned\" (Thu 24 to Sat 26, and again Thu 31 to Fri 1)",
+       "\"No other date is noted, so ask them if you aren't sure.\""
+      ],
+      "one_line": "A quiet, very well written page with one clever drawing of deadlines as trees and reeds, but under it mostly text and lines."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 7.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 9,
+      "made_for_each_device": 9,
+      "overall": 8.7,
+      "faults": [
+       "jobs-A-1 and A-5, map around Hamburg, Bremen and Lübeck: pins, shadows, orange threads, the house and leader lines pile up. One yellow pin lies in the shadow of red pin 2, and another is half behind the house.",
+       "jobs-A-5, computer map: label lines for Fjord & Falk, Vejle and Stadtgrün Kiel cross the orange threads, and the Alster Plan line runs behind the Stadt Lübeck label, so it is hard to follow which label belongs to which pin.",
+       "jobs-A-1 and A-5: red pin 3 stands clearly north of Copenhagen, and some other pins are pushed off their towns to make room.",
+       "jobs-A-1: the Kystnær entry says 'already in the second round' and 'closes 30 December', but the talk on 29 December at 10:00 is not named in the parts shown.",
+       "jobs-A-1, list: the pay bars have no scale, and the 'you now' mark sits at a different place in different entries.",
+       "jobs-A-1: struck-through and dotted words (water, home) are not explained where they stand.",
+       "jobs-A-1: the small town maps in the list have no names and look alike at thumbnail size.",
+       "jobs-A-3: five identical office tiles say little when every day is in the office."
+      ],
+      "reads_unfinished": [
+       "\"Drawn after the job title, not one of their projects.\"",
+       "\"The ad gives the number of days, not which ones.\""
+      ],
+      "one_line": "A cut-paper relief map of her real search area with today's three tasks pinned on it; it answers the morning at once and has a full composition of its own on the computer."
+     },
+     {
+      "label": "B",
+      "looks_generated": 3,
+      "detail": 8,
+      "calm": 7.5,
+      "true_to_the_thing": 8,
+      "own_character": 8.5,
+      "made_for_each_device": 5,
+      "overall": 7.4,
+      "faults": [
+       "jobs-B-5, computer, today: the phone column stands in the middle with about a third of the screen empty on the right and a quarter empty on the left. Only the water strip uses the width.",
+       "jobs-B-5, computer: the phone's bottom tab bar is stretched across the wide screen.",
+       "jobs-B-1: the plan is a long chain of small rows with much the same build, many of them 'Send … your question' and 'Only if they …', so the good jobs drown among the conditional ones.",
+       "jobs-B-1: many of the plant symbols are similar green rosettes. What a plant means for a job is not explained, so they come close to decoration.",
+       "jobs-B-2, 'Which ones are worth it': the plan shows only plants and names. The reason, the place, the pay and the closing date are missing exactly where she asks why.",
+       "jobs-B-2: the last row of names (Nordhavn Studio, Stadtgrün Kiel) is cut by the tab bar.",
+       "jobs-B-3, pay staff: the large levelling staff takes most of a phone screen to show two numbers and leaves the right half empty.",
+       "jobs-B-3: the five office days are grey boxes that look like placeholder pages, and do not read as an office.",
+       "jobs-B-3: the 'You now 52,000' label runs almost to the edge of the screen, outside the text margin."
+      ],
+      "reads_unfinished": [
+       "\"No day is written down, so count on the last day of the listing.\"",
+       "The five identical grey wireframe boxes under \"Every day in the office\"",
+       "The empty right side of the computer's today page"
+      ],
+      "one_line": "A charming boardwalk calendar with plan-view plants that fits a landscape architect and works well on the phone, but the computer is the phone column on an empty page."
+     }
+    ],
+    "ranking": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "A answers the morning in one look, with three numbered tasks pinned on a richly made map of her real search area, and it is the only one where phone and computer are each a full composition, with job pages whose maps, sections and week drawings have looks of their own. B has nearly as much character on the phone with its boardwalk and plan-view plants, but its computer page is a phone column with empty sides and its 'worth it' view leaves out the why. C is the calmest and has the clearest reasons, close behind B, but below its one fine drawing it is mostly uniform text, less than the detail he asks for."
+   }
+  },
+  {
+   "t": "jobs",
+   "reader": 3,
+   "r": {
+    "builds": [
+     {
+      "label": "B",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 7.5,
+      "true_to_the_thing": 9,
+      "own_character": 9,
+      "made_for_each_device": 9,
+      "overall": 8.7,
+      "faults": [
+       "B-1 screen 1 and B-5 left: the pins around Bremen, Hamburg and Lübeck crowd together. The shadow of red pin 2 falls on a yellow pin and turns it dirty olive, and the house is half covered by a yellow pin.",
+       "B-5 left: orange letter lines run behind or beside the labels Fjord & Falk, Hav & Hede and Marsk. Some thin grey leader lines (Alster Plan, Studio Weide, Nordhavn Studio) are hard to follow on the white relief.",
+       "B-1 screen 1: the leader from Studio Weide crosses the orange lines and nearly disappears on the white land. The blue 'the rest' pins are faint on the blue sea.",
+       "B-1 screens 2 to 4: the town maps have no place names and look alike at small size, so they say less than the large ones.",
+       "B-1: the struck-through 'water' and 'home' and the dotted underline under 'water' (City of Vejle) are not explained where they appear.",
+       "B-1 and B-3: the pay bar floats without a scale or baseline, so only the distance to 'you now' can be read.",
+       "B-3 Fjord & Falk: five identical office tiles in a row say little."
+      ],
+      "reads_unfinished": [
+       "\"Drawn after the job title, not one of their projects.\" (an honest caveat, slightly apologetic)"
+      ],
+      "one_line": "A cut-paper relief map of her real search area with three numbered pins for today: striking, clear in seconds, and composed separately for the phone and the wide screen."
+     },
+     {
+      "label": "C",
+      "looks_generated": 3,
+      "detail": 7.5,
+      "calm": 8,
+      "true_to_the_thing": 8,
+      "own_character": 8.5,
+      "made_for_each_device": 4.5,
+      "overall": 7,
+      "faults": [
+       "C-5 left: the computer shows the phone column in the middle of the screen, with the left quarter and the right third empty and the phone's bottom tab bar stretched across the full width.",
+       "C-5 right: the job page has two columns, but the blue header is mostly empty and the pay staff is cut by the tab bar at the fold.",
+       "C-2 right: the worth-it plan shows only plant symbols and names, so why a job is worth it, its pay and its closing date are all missing there. Polder Office stands alone in a wide empty band.",
+       "C-2 right: the names Nordhavn Studio and Stadtgrün Kiel are cut by the bottom bar, and the name of the plant between them is hidden.",
+       "C-1 screens 2 to 4: the long day list repeats 'Apply to' and 'Send your question' many times, and several small green plants are hard to tell apart.",
+       "C-3: the tall pay staff takes half a phone screen for two numbers and leaves a large empty area to its right.",
+       "C-3: the five grey office plans look like placeholder boxes or wireframes."
+      ],
+      "reads_unfinished": [
+       "\"No day is written down, so count on the last day of the listing.\"",
+       "\"Christmas Eve, free\" / \"Christmas Day, free\" / \"New Year's Day, free\" (almost empty rows)"
+      ],
+      "one_line": "A landscape architect's planting plan with a boardwalk as the calendar: charming and clearly hers on the phone, but on the computer it is the phone column in an empty field."
+     },
+     {
+      "label": "A",
+      "looks_generated": 3.5,
+      "detail": 6,
+      "calm": 8,
+      "true_to_the_thing": 8.5,
+      "own_character": 6,
+      "made_for_each_device": 6.5,
+      "overall": 6.3,
+      "faults": [
+       "A-1 screen 1: in the small drawing the reeds and trees overlap between 8 and 12 January (2, 8, 3, 6), so single jobs can't be picked out there.",
+       "A-1 screen 1: the third task runs below the fold, because the drawing and long paragraphs come first.",
+       "A-1 and A-2: after the drawing everything is text, hairlines and small tables, with no picture on the job rows, so the sections look alike.",
+       "A-2: the pay marks under the figures are tiny, have no scale, and change width from row to row.",
+       "A-2 screens 3 and 4: a blank band at the top, and in screen 4 a line of text is sliced ('ask for. Only the water is missing.').",
+       "A-3: the job pages open with text only, and the two pages look the same apart from the words. The map comes far down.",
+       "A-5: the computer has a sensible two-column layout but stays a plain document with wide margins, and the drawing's caption breaks to leave 'water.' alone on a line."
+      ],
+      "reads_unfinished": [
+       "\"Nothing planned\" (twice in Coming days)",
+       "\"No other date is noted, so ask them if you aren't sure.\"",
+       "\"3 more letters follow, the last on Thursday 7 January.\""
+      ],
+      "one_line": "One clever drawing of reeds and trees on a closing-date line, then a well-written but plain text document with little to look at."
+     }
+    ],
+    "ranking": [
+     "B",
+     "C",
+     "A"
+    ],
+    "why": "B says at once what to do today and where, gives each worthwhile job its reason, pay and real town map, and is the only one where both the phone and the computer are composed as pleasures of their own, despite crowded pins around Hamburg. C has an equally personal idea and a lovely phone screen, but its worth-it view hides the reasons and its computer page is a phone column in empty space. A has the most careful reasoning and a decent wide layout, but below its one drawing it is a text document with too little to look at for this eye; C leads A only narrowly."
+   }
+  }
+ ]
+}

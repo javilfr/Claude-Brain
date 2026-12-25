@@ -1,0 +1,3197 @@
+{
+ "stones-r1": {
+  "order_opening": [
+   "C",
+   "A",
+   "E",
+   "B",
+   "D",
+   "F"
+  ],
+  "order_whole": [
+   "C",
+   "A",
+   "E",
+   "B",
+   "D",
+   "F"
+  ],
+  "order_detail": [
+   "C",
+   "A",
+   "B",
+   "D",
+   "E",
+   "F"
+  ],
+  "order_creativity": [
+   "C",
+   "E",
+   "D",
+   "A",
+   "B",
+   "F"
+  ],
+  "order_execution": [
+   "C",
+   "A",
+   "E",
+   "B",
+   "D",
+   "F"
+  ],
+  "builds": [
+   {
+    "label": "A",
+    "detail": 8.3,
+    "creativity": 7.4,
+    "execution": 8,
+    "overall": 8,
+    "technique": "Coloured ink engraving: dark contour and hatching over flat colour with soft gradients, horizontal ruled lines in sky and water",
+    "details_found": [
+     "Snow faces hatched with fine ink strokes",
+     "Tree line breaks into single dark ticks",
+     "Hatched reflection, broken by horizontal ruled lines",
+     "Mist strip along the far shore",
+     "Pebbles fade and turn blue under water",
+     "Every pebble has bands, veins or cracks",
+     "Wood grain bends around the knots",
+     "Stone also shown on edge, with thickness",
+     "Dipper in the night sky, mirrored below",
+     "Rings cast a dark lower edge"
+    ],
+    "inventions": [
+     "Best throws lie on the lake bed, each where it sank, with its rings leading out to it",
+     "Picking a stone means looking straight down at the wet beach and lifting one out",
+     "The menu is a plank of driftwood at the foot of the picture",
+     "Result lines read like a person talking: 'It wobbled early. A quicker flick at the end gives it more spin.'"
+    ],
+    "weak": [
+     "On the computer two right-hand peaks are nearly blank white beside hatched neighbours",
+     "On the computer a round cloud blob hangs loose beside a peak",
+     "Clouds are soft and airbrushed, not in the ink language of the rest",
+     "During the throw the lower half is empty blue with a few repeated strokes",
+     "'Sound off' sits slightly lower than the other two words on the plank",
+     "Submerged pebbles on the best-throws page become a transparent, evenly scattered pattern"
+    ]
+   },
+   {
+    "label": "B",
+    "detail": 7.8,
+    "creativity": 6.9,
+    "execution": 7.4,
+    "overall": 7.4,
+    "technique": "Layered flat vector shapes like cut paper, with small shadows, light texture and broken-stripe reflections",
+    "details_found": [
+     "Moss patch on the boathouse roof",
+     "Small boat waiting inside the boathouse",
+     "Birch trunks with black bark marks",
+     "Yellow towel on the swimming raft",
+     "Rope wound around the mooring post",
+     "Weed line on the post at water level",
+     "Grebe with crest and ruff, mirrored",
+     "Alder twig with cones on the gravel",
+     "Small cairn on the rock island",
+     "Boathouse window lit at night"
+    ],
+    "inventions": [
+     "Distances are things in the lake: reeds, mooring post, buoy, rowing boat, raft, pine island",
+     "The best-throws page is the same lake from above, with the autumn trees as crowns",
+     "A yellow flag is planted where the stone went down",
+     "The camera follows the stone through the reeds, which blur as they pass"
+    ],
+    "weak": [
+     "Heavy playful headline face is loud against the calm scene",
+     "The dark green strip at the bottom is a blank bar",
+     "Splash crowns are stiff, with two hard spikes, and repeat as one shape",
+     "Smooth grey hills are generic and undrawn next to the trees",
+     "Best-throws marks are tiny, with a large empty lake above them",
+     "On the computer the reeds and trees repeat visibly, and two of the three stones look the same"
+    ]
+   },
+   {
+    "label": "C",
+    "detail": 9.1,
+    "creativity": 8.7,
+    "execution": 8.7,
+    "overall": 8.9,
+    "technique": "Embroidery: the whole scene built from computed thread stitches with light and relief on a woven ground",
+    "details_found": [
+     "Title filled with slanted satin stitch",
+     "Stitch direction follows the mountain faces",
+     "Fir branches stitched outward from the trunk",
+     "Each pebble stitched in its own direction",
+     "Water threads thin out over the pebbles",
+     "Shoreline is one couched white cord",
+     "Loon with chequered back",
+     "Boat planks, thwarts and oars in thread",
+     "Buttons are woven labels with stitched ends",
+     "Lantern lights the log and pebbles at night"
+    ],
+    "inventions": [
+     "The throw sews itself: rings are stitches and the path is a running stitch",
+     "The how-to arrow is a running stitch across the beach",
+     "At night a lantern stands on the log and warms the stones around it",
+     "The stones to throw lie in a row on a driftwood log",
+     "The best throw stays as a seam from the shore out to the stone"
+    ],
+    "weak": [
+     "On best throws the '21' runs into the line 'Tap it to see it up close.'",
+     "The kept stone sits in a dark disc that looks like a leftover",
+     "The '20 m' and '10 m' ticks touch their letters",
+     "Small text is plain type, not thread",
+     "The how-to arrow crosses the stones and log and crowds the beach",
+     "On the computer the example stone lands on top of another stone",
+     "The far water meets the forest in a hard, straight grey band"
+    ]
+   },
+   {
+    "label": "D",
+    "detail": 7.5,
+    "creativity": 7.8,
+    "execution": 6.8,
+    "overall": 7.2,
+    "technique": "Flat vector cross-section with thin outlines, plus fish taken from old engraved plates",
+    "details_found": [
+     "Fish with engraved scales and red fins",
+     "Roots hanging out of the bank",
+     "Bottle buried in the soil",
+     "Open mussel shell in the earth",
+     "Ammonite in the pale stone",
+     "Red bicycle on the lake bed",
+     "Pike lying behind the sunken branch",
+     "Buoys tied to weights on the bottom",
+     "Lantern beside the thrower at night",
+     "Stone spinning on edge with motion lines"
+    ],
+    "inventions": [
+     "The lake is cut open, so the throw passes over a hidden world of pike, bicycle and wreck",
+     "Fish from Marcus Bloch's plates of 1795, credited on the page",
+     "A piece of old brick is among the stones and 'wants speed'",
+     "The record gives speed, turns per second and angle like a field note"
+    ],
+    "weak": [
+     "On the computer the thumb's curve strikes through the instruction text",
+     "The thumb fades out at the base and covers the stones",
+     "Large brown areas are empty, nearly a third of the phone screen",
+     "Engraved fish do not match the flat figure and mountain",
+     "Turning fish collapse to a narrow, odd sliver",
+     "A snow streak lies loose across the peak",
+     "The soil layer has a hard kink under the bank",
+     "On best throws the text is indented without reason and crowds the '8'",
+     "On the computer the lower half is almost bare blue bands"
+    ]
+   },
+   {
+    "label": "E",
+    "detail": 7.3,
+    "creativity": 8,
+    "execution": 7.9,
+    "overall": 7.7,
+    "technique": "Angular flat vector shapes in a limited teal palette, like a mid-century travel poster",
+    "details_found": [
+     "Crayfish in its hole under the rock",
+     "Heron in the reeds, with reflection",
+     "Snail and mussels in the soil layers",
+     "Oars leaning inside the boathouse",
+     "Life rings on the boathouse posts",
+     "Swimmer on top of the diving tower",
+     "Onion-domed church with clock",
+     "Cows beside the chalet",
+     "Sunken rowing boat with upright oar",
+     "Stone's shadow travels over the water"
+    ],
+    "inventions": [
+     "The request's own rule is the headline, split at the waterline: skips above, sinks below",
+     "The stones to choose lie on a tongue of sand under water",
+     "Distance is told by the shore: 'level with the boathouse'",
+     "The far bank becomes a journey: boathouse, diving tower, church, chalet, waterfall"
+    ],
+    "weak": [
+     "Large dark areas at the bottom left hold very little",
+     "Pebbles are repeated faceted blobs, and some float in the dark",
+     "Two headlines and two instructions make the phone opening wordy",
+     "After a throw 'No skip' above and 'too steep and it sinks.' below read as unconnected",
+     "The throw line runs straight through the heron",
+     "At night the yellow trees stay almost at daylight colour and look pasted on",
+     "Middle of a throw is large plain sky and plain teal"
+    ]
+   },
+   {
+    "label": "F",
+    "detail": 5.9,
+    "creativity": 5.6,
+    "execution": 6.3,
+    "overall": 5.9,
+    "technique": "Flat layered paper-cut vector shapes with soft drop shadows",
+    "details_found": [
+     "Angler with rod and float line",
+     "Grebe with a wake behind it",
+     "Fish shadows under the surface",
+     "Rings cut unevenly like paper",
+     "Snow reflections sliced into strips",
+     "Cattails and one bent reed",
+     "Moon rising behind the peak at night",
+     "Lamp on the angler's boat at night",
+     "Boat tied to the jetty from above"
+    ],
+    "inventions": [
+     "The opening shows the world record of 88 skips as rings running to the horizon",
+     "A worn roof tile is one of the stones",
+     "The best throws share one scale, seen from above"
+    ],
+    "weak": [
+     "Mountains, forest and cloud are stock paper-cut shapes with nothing inside them",
+     "The single cloud is a plain blob with a grey patch",
+     "Large flat blue areas, almost empty during the throw",
+     "The thick white arrow looks like an interface icon laid on the picture",
+     "Sand is a bare surface with a few dots",
+     "The opening's '88 skips' reads like the player's own score",
+     "The bush on best throws is a clumsy cut-off lump",
+     "The horizon is a ruled beige line",
+     "Underlined links look like a web page"
+    ]
+   }
+  ],
+  "why_first": "C is first because one idea, a lake sewn in thread, is carried through everything: mountains, pebbles, shoreline, title, buttons, and the throw itself as a running stitch. Zooming in keeps paying off, since every pebble and fir branch has its own stitch direction, and at night a lantern lights the log.",
+  "why_last": "F is last because its paper-cut mountains, blob cloud and flat blue bands are familiar stock shapes that show nothing more when enlarged, and its throw plays out over almost empty blue."
+ },
+ "stones-r3": {
+  "order_opening": [
+   "E",
+   "A",
+   "D",
+   "B",
+   "F",
+   "C"
+  ],
+  "order_whole": [
+   "E",
+   "A",
+   "D",
+   "B",
+   "F",
+   "C"
+  ],
+  "order_detail": [
+   "E",
+   "A",
+   "B",
+   "D",
+   "F",
+   "C"
+  ],
+  "order_creativity": [
+   "E",
+   "D",
+   "A",
+   "F",
+   "B",
+   "C"
+  ],
+  "order_execution": [
+   "A",
+   "E",
+   "B",
+   "D",
+   "F",
+   "C"
+  ],
+  "builds": [
+   {
+    "label": "A",
+    "detail": 8.6,
+    "creativity": 7.7,
+    "execution": 8.6,
+    "overall": 8.4,
+    "technique": "Layered vector illustration in a cut-paper manner: flat shapes with fine inner strokes, soft drop shadows and broken-line reflections",
+    "details_found": [
+     "White boat waiting inside the dark boathouse",
+     "Moss patch on the slate roof",
+     "Grebe with red cheek ruff and crest",
+     "Mooring post with rope and algae waterline",
+     "Yellow towel lying on the swimming raft",
+     "Small cairn and heather on the rock island",
+     "Alder twig with cones on the gravel",
+     "Pebbles seen darkened under the shallow water",
+     "Reed reflections broken into short strokes",
+     "Boathouse window lit at night, moon glitter",
+     "Stones with quartz veins, bands, speckles, rust"
+    ],
+    "inventions": [
+     "The landmarks in the lake are the distance scale: reeds, post, buoy, boat, raft, island",
+     "The best throws are a map from above with the same buoy, raft and autumn trees seen as crowns",
+     "A fishing float with a yellow flag marks where the stone sank",
+     "The camera travels with the stone, reeds blurring past in the foreground",
+     "Crown-shaped splash cut like paper"
+    ],
+    "weak": [
+     "The dark green strip at the bottom is empty and flat",
+     "Hills and sky are plain compared with the shore",
+     "The rounded display type is a little childish and generic",
+     "The float lands on top of the buoy and the two shapes muddle",
+     "The computer view repeats two nearly identical orange stones and spreads the reeds as copies",
+     "Trail marks on the best-throws map are tiny with much empty water above"
+    ]
+   },
+   {
+    "label": "B",
+    "detail": 8,
+    "creativity": 6.9,
+    "execution": 8.1,
+    "overall": 7.7,
+    "technique": "Ink line drawing with hatching and stipple over flat colour and gradients, like a coloured engraving",
+    "details_found": [
+     "Snow ridges hatched with fine ink strokes",
+     "Hundreds of single trees stippled on slopes",
+     "Mist line at the far shore",
+     "Reflection broken by horizontal ruled lines",
+     "Clouds mirrored faintly in the water",
+     "Pebbles with veins, bands and cracks",
+     "Wood grain bending around the knots",
+     "Stone shown on edge with its thickness",
+     "Big Dipper above the peak at night",
+     "Lapping white line around the held stone"
+    ],
+    "inventions": [
+     "The best throws lie on the lake bed where they sank, seen through deepening water",
+     "Picking a stone means looking down into a full bed of pebbles, with each one shown on edge",
+     "Results spoken in whole sentences, with a hint about the wobble",
+     "A plank of driftwood carries the navigation"
+    ],
+    "weak": [
+     "The mid-lake is a smooth digital gradient beside the ink work",
+     "No living thing or human trace on the lake, so little to discover",
+     "The best-throws bed becomes murky, evenly scattered blobs",
+     "Clouds have a stamped scalloped edge and a stray round puff on the computer",
+     "The two right-hand peaks on the computer are plain white cones",
+     "Rings during the throw are thin and mechanical",
+     "The view is the familiar postcard mountain lake"
+    ]
+   },
+   {
+    "label": "C",
+    "detail": 5.9,
+    "creativity": 6,
+    "execution": 6.2,
+    "overall": 6,
+    "technique": "Flat vector paper-cut layers with drop shadows",
+    "details_found": [
+     "Angler in a hat with rod and line",
+     "Grebe with a wake line",
+     "Two fish shadows in deep water",
+     "Cut-paper stripes in the snow reflection",
+     "Lantern on the angler's boat at night",
+     "Moon rising behind the mountain with glitter",
+     "Rope from boat to jetty from above",
+     "Worn roof tile among the stones"
+    ],
+    "inventions": [
+     "The record of 88 skips is drawn as a real trail of rings across the lake",
+     "A worn roof tile as a throwable stone",
+     "The computer view turns the shore to throw sideways",
+     "The grebe and the boat move away during the throw"
+    ],
+    "weak": [
+     "Large empty blue areas with nothing in them",
+     "The single cloud is a stamped blob with an ordinary shadow",
+     "The heavy white arrow lies over the picture like an interface sign",
+     "Mountains are coarse facets, trees one repeated silhouette",
+     "The sand is nearly empty with evenly sprinkled dots",
+     "The overlapping splashes at skip 14 stack into a clumsy pile",
+     "The best-throws page is a bare scale with wavy bands",
+     "Underlined links and body type look like a default web page"
+    ]
+   },
+   {
+    "label": "D",
+    "detail": 7.6,
+    "creativity": 8.3,
+    "execution": 8,
+    "overall": 8,
+    "technique": "Angular flat vector illustration, screen-print poster manner, with dry-brush flecks and a cut through the water",
+    "details_found": [
+     "Crayfish hiding in the hollow under the rock",
+     "Heron with crest standing in the reeds",
+     "Heron reflected upside down in broken shapes",
+     "Shells and snail in the ground layers",
+     "Roots hanging beneath the boulder",
+     "Swimmer on top of the diving tower",
+     "Lifebuoys and oars in the boathouse",
+     "Brown and white cows beside the chalet",
+     "Sunken rowing boat with its oar upright",
+     "Pike and a shoal of striped perch",
+     "Onion-domed church with clock and reflection"
+    ],
+    "inventions": [
+     "The sentence itself is split by the waterline: skips above, sinks below",
+     "The result replaces the upper half of the sentence while the lower half answers why",
+     "The distance is named by what stands on the shore: level with the boathouse",
+     "The player's failed arc stays drawn beside the ideal skipping one",
+     "Spare stones lie on a tongue of sand down the slope"
+    ],
+    "weak": [
+     "The lower left of the phone is a dark area where the layers get murky",
+     "The yellow bushes are crude blobs with a few ticks",
+     "The large rock is rather bare for its size",
+     "Two headlines and two instructions make the opening busy",
+     "The arc cuts across the heron after the throw",
+     "The ring and bubbles where the stone sinks are meagre",
+     "At night the yellow trees stay oddly bright"
+    ]
+   },
+   {
+    "label": "E",
+    "detail": 9,
+    "creativity": 8.7,
+    "execution": 8.4,
+    "overall": 8.8,
+    "technique": "Computed embroidery: every surface laid in thread strokes with direction and relief, on a woven ground",
+    "details_found": [
+     "Mountain faces stitched in changing thread directions",
+     "Title filled with satin stitch and frayed edge",
+     "Sky shows the weave of the cloth",
+     "Loon with checkered back in tiny stitches",
+     "Rowing boat with ribs, thwarts and oars",
+     "Mooring line from boat to red float",
+     "Pebbles each stitched in their own direction",
+     "Lake bed appearing between water threads",
+     "Shoreline laid as one white cord",
+     "Sound label sewn on like a patch",
+     "Lantern warms the driftwood and pebbles at night",
+     "Knots and split end of driftwood"
+    ],
+    "inventions": [
+     "The whole lake is an embroidery, and the throw is sewn into it",
+     "The stone's path is a running stitch and each skip a stitched ring",
+     "The swipe instruction is itself a sewn dashed line",
+     "The lantern appears only at night and lights the beach",
+     "The buttons are woven labels"
+    ],
+    "weak": [
+     "On the best throws the line 'Tap it to see it up close.' collides with the 21",
+     "The 20 m and 10 m labels touch their tick marks",
+     "The forested hill on the right is a uniform texture",
+     "The pebble beach is so dense and even that it competes with the stones on the log",
+     "The dashed arrow crosses the log and stones",
+     "The number signs are plain compared with the rest",
+     "The best-throws water is large and empty around a single line",
+     "The stone in its dark disc on that page looks pasted in"
+    ]
+   },
+   {
+    "label": "F",
+    "detail": 7.4,
+    "creativity": 7.5,
+    "execution": 6.6,
+    "overall": 7.1,
+    "technique": "Flat vector cross-section with outlined stones, mixed with coloured historical fish engravings",
+    "details_found": [
+     "Roots breaking out of the bank",
+     "Open mussel shell buried in the soil",
+     "Bottle lying in the sediment",
+     "Ammonite in the pale stone",
+     "Fish with engraved scales and red fins",
+     "Red bicycle on the lake bed",
+     "Pike lurking behind the bicycle",
+     "Buoys anchored by chains to blocks",
+     "Lantern beside the thrower at night",
+     "Horseshoe and spiral shell under the bed",
+     "Bubbles rising from the sinking stone"
+    ],
+    "inventions": [
+     "The fish come from Marcus Bloch's plates of 1795 and are credited",
+     "Side view above and map below share one scale on the computer",
+     "The page of a kept throw tells speed, turns and angle, with the stone drawn at its tilt",
+     "A drowned bicycle to find on the way out",
+     "A small flag with the count stands where the stone sank"
+    ],
+    "weak": [
+     "The demonstrating thumb is cut off with a fade and covers the stones",
+     "On the computer the arc and thumb run through the instruction text",
+     "The thrower is a stiff figure without a face",
+     "A large plain brown area fills the lower third of the phone",
+     "Engraved fish and flat vector plants do not belong to one hand",
+     "Fish turning become odd narrow slivers",
+     "The record text on the best throws is crammed to the top with '1795.' alone on a line",
+     "The mountain's snow strips lie on it like loose scraps"
+    ]
+   }
+  ],
+  "why_first": "E is first because one unexpected idea, a lake sewn in thread, is carried through everything from the mountains to the skip trail and the buttons, and each closer look shows more: stitch directions, the checkered loon, the lake bed between the water threads. Only its best-throws page slips, where the hint runs into the number.",
+  "why_last": "C is last because it stays at a familiar layered paper-cut look with large empty blues, a stamped cloud, coarse trees and an arrow laid over the picture, so zooming in soon finds nothing more, although its trail of 88 rings is a good thought."
+ },
+ "stones-r2": {
+  "order_opening": [
+   "B",
+   "A",
+   "C",
+   "E",
+   "D",
+   "F"
+  ],
+  "order_whole": [
+   "B",
+   "A",
+   "C",
+   "E",
+   "D",
+   "F"
+  ],
+  "order_detail": [
+   "B",
+   "A",
+   "D",
+   "E",
+   "C",
+   "F"
+  ],
+  "order_creativity": [
+   "B",
+   "C",
+   "D",
+   "A",
+   "E",
+   "F"
+  ],
+  "order_execution": [
+   "B",
+   "E",
+   "A",
+   "C",
+   "D",
+   "F"
+  ],
+  "builds": [
+   {
+    "label": "A",
+    "detail": 8.4,
+    "creativity": 7.3,
+    "execution": 7.9,
+    "overall": 7.9,
+    "technique": "Layered cut-paper vector illustration: flat shapes with soft shadows, serrated leaf edges and broken-strip reflections",
+    "details_found": [
+     "moss patch on the boathouse roof",
+     "small white boat inside the boathouse",
+     "yellow towel on the swimming raft",
+     "rope wound round the mooring post",
+     "green algae line at the post's foot",
+     "stacked cairn and heather on the island",
+     "reeds, buoy and grebe each reflected in strips",
+     "drowned pebbles fading under the water",
+     "alder twig with cones on the shingle",
+     "boathouse window lit at night, moonlight on water"
+    ],
+    "inventions": [
+     "the things in the lake are the distance scale: reeds, post, buoy, boat, raft, island",
+     "best throws as a map from above, with the same objects seen from the top",
+     "a yellow flag planted where the stone went down",
+     "the camera travels past blurred reeds after the stone"
+    ],
+    "weak": [
+     "wide empty dark green band at the bottom holding one word",
+     "splash crowns have two stiff white posts and look like a cut-out crown",
+     "middle water is broad plain blue bands",
+     "hills and clouds are generic beside the finely drawn trees",
+     "on the computer two nearly identical orange stones lie side by side and the reed clumps repeat",
+     "flag, buoy and marker pile up on one another at the landing"
+    ]
+   },
+   {
+    "label": "B",
+    "detail": 9.2,
+    "creativity": 8.8,
+    "execution": 8.7,
+    "overall": 8.9,
+    "technique": "Computed embroidery: the whole picture is laid in thread, with satin stitch, running stitch and visible weave and thread relief",
+    "details_found": [
+     "title filled with slanting satin stitch",
+     "snow stitched along the slope of each peak",
+     "every beach pebble has its own thread direction",
+     "shoreline is a couched white cord",
+     "loon with chequered back in tiny stitches",
+     "boat tied to a red and white float",
+     "mountain reflection in loose horizontal stitches",
+     "wood grain and knots in the driftwood log",
+     "buttons are sewn-on labels with whipped edges",
+     "brass lantern warms the pebbles at night"
+    ],
+    "inventions": [
+     "skips become running stitch: each hop a thread, each touch a stitched ring",
+     "the throwing instruction is itself a stitched arrow",
+     "best throws is a sewn seam running out from the shore, seen from above",
+     "the lantern appears on the log only in the dark"
+    ],
+    "weak": [
+     "on the best throws page the number 21 butts against the line 'Tap it to see it up close.'",
+     "the 10 m and 20 m labels run into their ticks",
+     "the pebble beach is dense and restless behind the button and arrow",
+     "the last skips merge into a cramped ladder",
+     "numbered signs are plainer than the rest",
+     "the soft blurred shadows under the stones do not belong to thread"
+    ]
+   },
+   {
+    "label": "C",
+    "detail": 7.7,
+    "creativity": 8.4,
+    "execution": 7.8,
+    "overall": 7.9,
+    "technique": "Flat angular vector illustration in the manner of a travel poster, cut through the water line",
+    "details_found": [
+     "crayfish in its hole under the rock",
+     "heron among bulrushes, with broken reflection",
+     "mussels and snail shell buried in the bank",
+     "rowing boat and oars inside the boathouse",
+     "life rings on the boathouse posts",
+     "figure standing on the diving tower",
+     "onion-domed church with clock",
+     "brown and white cows beside the chalet",
+     "sunken boat with its oar on the lake bed",
+     "roots growing down beneath the overhanging rock"
+    ],
+    "inventions": [
+     "the asker's own sentence is split by the water: skips above, sinks below",
+     "the ghost of the ideal throw stays beside your own failed line",
+     "distance told by landmark: 'level with the boathouse'",
+     "spare stones lie on a sand ledge under water"
+    ],
+    "weak": [
+     "lower left third is large dark planes with little in them",
+     "autumn trees are blobs with a few ticks",
+     "pebbles are repeated faceted lumps",
+     "the throw line cuts straight through the heron",
+     "the waterfall is stiff white bars",
+     "after a throw the sky stays empty and the headline reads broken: 'No skip' above, 'too steep and it sinks' below"
+    ]
+   },
+   {
+    "label": "D",
+    "detail": 8,
+    "creativity": 8.1,
+    "execution": 6.9,
+    "overall": 7.5,
+    "technique": "Flat vector cross-section with textured shading, outlined stones and old engraved fish plates set in",
+    "details_found": [
+     "fish taken from Bloch's 1795 plates",
+     "message bottle buried in the bank",
+     "ammonite in the pale stone",
+     "tree roots hanging through the cut bank",
+     "red bicycle lying on the lake bed",
+     "pike behind a sunken branch",
+     "horseshoe and shells in the soil",
+     "buoys on slack ropes with anchor blocks",
+     "fish seen head-on as it turns",
+     "lantern beside the thrower at night"
+    ],
+    "inventions": [
+     "the lake cut open like a schoolbook plate, with lost things to find along the throw",
+     "a piece of old brick among the stones, 'it wants speed'",
+     "each throw recorded with speed, turns and angle",
+     "on the computer the side view and the map share one scale"
+    ],
+    "weak": [
+     "on the computer the demonstration line strikes through the instruction text",
+     "the cut-off thumb fades out and covers the stones",
+     "a third of the phone screen is plain brown earth",
+     "the text on the best throws page starts at an odd indent and leaves 1795 alone on a line",
+     "engraved fish, outlined stones and flat trees are three different hands",
+     "the thrower is stiff and faceless",
+     "the lower map on the computer is nearly empty"
+    ]
+   },
+   {
+    "label": "E",
+    "detail": 7.9,
+    "creativity": 6.9,
+    "execution": 8.1,
+    "overall": 7.7,
+    "technique": "Ink line and hatching over colour, like a coloured woodcut or engraving, with gradients in sky and water",
+    "details_found": [
+     "single firs speckled up the slopes",
+     "hatched snow ridges on the peaks",
+     "mountains mirrored in broken horizontal lines",
+     "clouds reflected faintly in the lake",
+     "mist strip along the far shore",
+     "white veins and stripes in the pebbles",
+     "pebbles lose colour as the water deepens",
+     "wood knots and grain in the plank bar",
+     "stone also shown on edge with its thickness",
+     "stars mirrored in the night lake"
+    ],
+    "inventions": [
+     "best stones lie on the lake bed, each where it sank",
+     "choosing a stone by picking it out of the real shingle",
+     "plain sentences instead of scores: 'It wobbled early'",
+     "geology told in one line: the gold is only on the outside"
+    ],
+    "weak": [
+     "the opening is a beautiful but expected mountain lake with no living thing in it",
+     "on the computer the right-hand peaks are blank white and a cloud is a lone ball",
+     "computer text still speaks of the thumb",
+     "underwater pebbles on the phone float like confetti in even spacing",
+     "the best throws page is a dense, even carpet of stones",
+     "mid-throw is mostly plain blue with thin strokes",
+     "the wood bar is a menu strip rather than part of the shore"
+    ]
+   },
+   {
+    "label": "F",
+    "detail": 6.2,
+    "creativity": 6.3,
+    "execution": 6.6,
+    "overall": 6.3,
+    "technique": "Paper-cut vector layers with drop shadows, large flat colour planes",
+    "details_found": [
+     "fisherman with rod and float in his boat",
+     "red hut mirrored in the water",
+     "crested grebe drawing a wake",
+     "fish shadows under the surface",
+     "bent bulrush leaf on the computer",
+     "rowing boat tied to the jetty from above",
+     "Great Bear in the night sky",
+     "lamp on the fishing boat at night",
+     "worn roof tile among the stones"
+    ],
+    "inventions": [
+     "the world record drawn on the water as 88 rings to throw against",
+     "the bay turns on the computer so the throw runs sideways"
+    ],
+    "weak": [
+     "the cloud is a stock shape with a grey smear",
+     "large empty blue planes in the water, most of all on the computer",
+     "mountains are plain facets under thick white caps",
+     "the forest is two flat silhouettes",
+     "the heavy white arrow looks like an interface icon laid on the picture",
+     "stones are glossy and stamped with the same stripes",
+     "bushes on the best throws page are clumsy blobs from another style",
+     "sand is almost bare",
+     "the opening shows someone else's number in the place of your own"
+    ]
+   }
+  ],
+  "why_first": "B is first because one idea, a lake sewn in thread, is carried through everything: the snow, each pebble, the buttons, the arrow and even the skips, which become running stitch, so zooming in always gives more. A follows with the most lovingly furnished shore and landmarks that serve as its scale, but its bands of plain water and empty green are calmer than they are rich. Its remaining faults, such as the crowded number on the best throws page, are small against that.",
+  "why_last": "F is last because closeness brings little: flat facets, a stock cloud, bare sand and wide empty blue, with an arrow that lies on the picture like an icon. The 88 rings of the world record are a good thought, but the drawing around them is the familiar paper-cut landscape that looks most like a machine's."
+ },
+ "jobs-r3": {
+  "order_opening": [
+   "A",
+   "D",
+   "E",
+   "F",
+   "C",
+   "B",
+   "G"
+  ],
+  "order_whole": [
+   "A",
+   "E",
+   "C",
+   "G",
+   "B",
+   "D",
+   "F"
+  ],
+  "order_detail": [
+   "A",
+   "C",
+   "E",
+   "B",
+   "G",
+   "D",
+   "F"
+  ],
+  "order_creativity": [
+   "C",
+   "A",
+   "E",
+   "B",
+   "G",
+   "D",
+   "F"
+  ],
+  "order_execution": [
+   "A",
+   "E",
+   "D",
+   "G",
+   "F",
+   "C",
+   "B"
+  ],
+  "builds": [
+   {
+    "label": "A",
+    "detail": 9,
+    "creativity": 8.8,
+    "execution": 8.5,
+    "overall": 8.8,
+    "technique": "Embroidery built stitch by stitch in vector: satin-stitch petals, twisted-thread stems and chain-stitch roots on flat sky and earth grounds",
+    "details_found": [
+     "Each job grows as its own plant species",
+     "Every petal and leaf laid in separate stitches",
+     "Roots end exactly at the job's name",
+     "Sent letters are plant labels tied to stakes",
+     "Drowned plants stand under water at the left",
+     "Butterfly sits on the jobs already talking",
+     "Worms, pebbles and shells lie between the soil sections",
+     "Coastline sewn in short cream stitches",
+     "Town, beach or forest changes behind each plant",
+     "Root runs down the job page and branches at headings"
+    ],
+    "inventions": [
+     "Bloom, bud or only leaves says worth it, only if, let go",
+     "The days further down are deeper layers of soil",
+     "Sea holly for the coastal job, with a line on where it grows",
+     "One yellow ring and one leaf show the language gap"
+    ],
+    "weak": [
+     "Below the opening the day list is long brown text with hardly any drawing",
+     "On the computer the roots run through several names",
+     "The pixel-stepped cloud looks like another technique",
+     "The Aarhus map is coarse and its flat green is plain beside the plants",
+     "Row of plants is cut at the right edge on the phone"
+    ]
+   },
+   {
+    "label": "B",
+    "detail": 8,
+    "creativity": 8.1,
+    "execution": 6.6,
+    "overall": 7.4,
+    "technique": "Outlined flat vector drawings, small landmark vignettes with fine ink lines on one long map-like meadow",
+    "details_found": [
+     "Thirty or so different places, each drawn anew",
+     "Holsten Gate with white brick bands and hedges",
+     "Evoluon saucer stands for Eindhoven",
+     "Surveyor's tripod and striped poles in Leipzig",
+     "Stork and sheep in the Ribe marsh",
+     "Beach chairs under the Rostock lighthouse",
+     "Tiny people, bicycle and sailing boats throughout",
+     "Windows light up in the dark version",
+     "Pay read off a water gauge"
+    ],
+    "inventions": [
+     "The river of days flows into a sea that takes what closes today",
+     "Water level at present pay, the offer stands above or below it",
+     "Nora in a yellow coat walks stepping stones to the language flag",
+     "Groynes count the days left to a flag"
+    ],
+    "weak": [
+     "The figure covers the words Your Swedish",
+     "Dates and names run over river and drawing edges",
+     "Map names lie on coastlines and dots and are hard to read",
+     "Pay numbers are crossed by the waterline and wave strokes",
+     "Large empty green stretches between the vignettes",
+     "Hairline high-contrast letters are thin at small size",
+     "The bath's water patch is an awkward cut-out shape on the job page"
+    ]
+   },
+   {
+    "label": "C",
+    "detail": 8.6,
+    "creativity": 9,
+    "execution": 7.6,
+    "overall": 8.4,
+    "technique": "Computed embroidery with shaded raised threads: stitched plants, couched coastlines, sewn cloth labels and thread-filled headline letters",
+    "details_found": [
+     "Headline letters are filled with visible thread",
+     "Asters have layered shaded petals and knotted centres",
+     "Red thread bow marks every answered job",
+     "Dates are cloth tags on bundled fence posts",
+     "Red glasswort grows only at the tide line",
+     "Christmas days carry small gold straw stars",
+     "Labels are sewn down at both ends",
+     "Mooring bollard and bulrushes stand beside the plants",
+     "Railway route is a couched red thread",
+     "Hours of daylight compared between both towns"
+    ],
+    "inventions": [
+     "Roots reach groundwater when a requirement is met, one falls short",
+     "Stem height is pay, measured against a red thread at 52,000",
+     "No leaves means no day at home",
+     "The dyke ends the page because nothing closes later",
+     "Gone jobs stay readable under water"
+    ],
+    "weak": [
+     "The same few plants repeat down the meadow and begin to look stamped",
+     "The long meadow is busy, grass tufts and labels compete",
+     "Opening is crowded: list, sea, legend, dead plants and meadow at once",
+     "Dark names on mid-blue water are weak",
+     "Map flowers overlap around Jutland and the Netherlands",
+     "Schoolyard job's flower head is a tangled smear",
+     "Job page's lower half falls back to plain underlined links"
+    ]
+   },
+   {
+    "label": "D",
+    "detail": 7.4,
+    "creativity": 6.9,
+    "execution": 8.2,
+    "overall": 7.4,
+    "technique": "Computed paper relief: real map data cut in stacked layers with cast shadows, glossy pins, plus simple flat paper sections",
+    "details_found": [
+     "Sea depth stepped in several blue paper layers",
+     "Pins lean and throw soft shadows",
+     "Orange threads run from home to sent letters",
+     "Little house marks Bremen",
+     "Every town has its own true relief",
+     "Swimmer floats beside the harbour steps",
+     "Scale bars on map and section",
+     "Missing language steps are dashed outlines"
+    ],
+    "inventions": [
+     "The day's three tasks are numbered pins found again in the list",
+     "Section of the kind of place, honestly labelled as not theirs",
+     "The home day is a yellow tile with a lit house"
+    ],
+    "weak": [
+     "Below the map the page becomes a familiar card list",
+     "Office tiles are five identical icons",
+     "Ticks, grey secondary text and bar notes look like a standard app",
+     "Norway's relief reads as crumpled noise at small size",
+     "Threads and pins pile up around Hamburg",
+     "Pay bar floats without a scale",
+     "Section figures are very small and simple"
+    ]
+   },
+   {
+    "label": "E",
+    "detail": 8.4,
+    "creativity": 8.3,
+    "execution": 8.4,
+    "overall": 8.4,
+    "technique": "Cut-paper site plans from real map data: white buildings with short shadows, green ground, contour lines in the water, slightly crooked knife edges",
+    "details_found": [
+     "Star fort with moat, bridges and barracks",
+     "Water lines follow every quay and pier",
+     "Each building throws a small hard shadow",
+     "Each job has a different true town plan",
+     "Plots meet in slightly crooked cut edges",
+     "Ruler of days with quarter ticks alongside",
+     "White envelopes lie on the sent plots",
+     "Buildings glow amber in the dark version",
+     "Past jobs fade to blue plots"
+    ],
+    "inventions": [
+     "Calendar made of land parcels that end on the closing day",
+     "The parcel is as long as the pay, cut by the 52,000 line",
+     "Week shown as five pieces cut from the same plan",
+     "A tree for each year of work"
+    ],
+    "weak": [
+     "Sections, trees and language steps are plain beside the plans",
+     "The Today heading's y runs into the line below",
+     "Phone plots are small and cropped, so towns look alike",
+     "Names shrink to different sizes to fit their columns",
+     "Overview map is flat green with crowded labels",
+     "A column runs empty near the end of the calendar"
+    ]
+   },
+   {
+    "label": "F",
+    "detail": 7,
+    "creativity": 6.6,
+    "execution": 7.8,
+    "overall": 7.1,
+    "technique": "Outlined flat vector scenes in section, buildings and bare trees above layered soil, with a clean geometric typeface",
+    "details_found": [
+     "Holsten Gate leans with brick strokes and flags",
+     "Bare trees branch down to hair-fine twigs",
+     "Roots, worms and stones below the grass",
+     "Algae collar on the pier posts at waterline",
+     "Nora in the yellow coat appears in every scene",
+     "She carries form, sketch or drawings by task",
+     "Rain garden shown with its gravel layers",
+     "Moon and stars in the dark version"
+    ],
+    "inventions": [
+     "Today's three tasks form one street on the computer",
+     "Surveyor's pole counts the wishes met",
+     "Letters sent run as bars towards today and closing"
+    ],
+    "weak": [
+     "The page below is large brown fields with plain text lists",
+     "Ivy is a stack of smooth green blobs",
+     "Roof grasses are one tuft stamped six times",
+     "Windows repeat identically and stand oversized on the school",
+     "Willow is a scribble of stiff yellow lines",
+     "White bay window sits pasted on the Bremen house",
+     "The style is the familiar flat vector town"
+    ]
+   },
+   {
+    "label": "G",
+    "detail": 7.9,
+    "creativity": 7.8,
+    "execution": 8,
+    "overall": 7.8,
+    "technique": "Fine-line landscape architect's sections and plans, flat colour with thin ink outlines, set in a Didone",
+    "details_found": [
+     "Soil layers with pebbles under every scene",
+     "Children on mound, climbing net and swings",
+     "Red and white staff counts days left",
+     "Plant symbols drawn as in a planting plan",
+     "Water level triangle as on real sections",
+     "Leader lines name lyme grass and Scots pine",
+     "Coast has several fine depth lines",
+     "Weak jobs stand pale in the closing street",
+     "One bicycle parked among the five offices"
+    ],
+    "inventions": [
+     "Worth-it view is a garden plan: water, hedge, house and pay as position",
+     "Tree rings count her years, a red ring what they ask",
+     "Pay is terrain that rises above or drops below today's level",
+     "Letters are stones on their way across to the far bank"
+    ],
+    "weak": [
+     "The opening is quiet and mostly text, the drawing small and pale",
+     "On the phone the second scene is cut to two spires",
+     "Two tall buttons cover much of each job page",
+     "The garden plan needs its explanation before it reads",
+     "Pine crowns are plain ovals with ticks",
+     "A leader for the Scots pine points into empty sky on the phone",
+     "Five identical office blocks"
+    ]
+   }
+  ],
+  "why_first": "A is first because its idea is understood in one glance on the opening screen, a bank of plants in bloom, bud or leaf whose roots reach down to the names, and zooming in keeps giving more: single stitches, plant labels for sent letters, drowned plants, a different species and landscape for each job. The care carries on to the job pages, where the root runs beside the text and branches at the headings, although the long brown day list is thinner.",
+  "why_last": "F is last because, behind a handsome gate and fine bare trees, it is the familiar flat vector town, with stamped roof grass, blob ivy and repeated windows, and below the scenes it falls to plain lists on brown, so closer looking gives less than in any other."
+ },
+ "jobs-r1": {
+  "order_opening": [
+   "A",
+   "D",
+   "F",
+   "C",
+   "E",
+   "B",
+   "G"
+  ],
+  "order_whole": [
+   "A",
+   "C",
+   "B",
+   "F",
+   "D",
+   "E",
+   "G"
+  ],
+  "order_detail": [
+   "A",
+   "C",
+   "F",
+   "B",
+   "D",
+   "E",
+   "G"
+  ],
+  "order_creativity": [
+   "A",
+   "C",
+   "B",
+   "F",
+   "D",
+   "G",
+   "E"
+  ],
+  "order_execution": [
+   "A",
+   "F",
+   "D",
+   "C",
+   "B",
+   "E",
+   "G"
+  ],
+  "builds": [
+   {
+    "label": "A",
+    "detail": 8.9,
+    "creativity": 8.7,
+    "execution": 8.5,
+    "overall": 8.7,
+    "technique": "Drawn embroidery: plants, roots, houses and coast built from single shaded stitches, on flat sky and layered soil",
+    "details_found": [
+     "Nearly every job its own botanical species",
+     "Petals and leaves stitched with veins, changing thread tones",
+     "Clouds built from stepped horizontal stitches",
+     "Closed jobs stand drowned and faded under water",
+     "Roots lead down to each name and date",
+     "Sent jobs carry a stake with white label",
+     "Butterflies sit on the two jobs in talks",
+     "Root runs down the job page, branching at each heading",
+     "Worms, pebbles and shells beside the section headings",
+     "Map coast edged in short pale stitches",
+     "Stitched Copenhagen gables behind the plant, windows lit",
+     "Language scale with a leaf and yellow ring"
+    ],
+    "inventions": [
+     "Bloom, bud or bare leaves says whether a job is worth it",
+     "The bank slopes into water that takes what has closed",
+     "The days ahead are layers of soil to dig through",
+     "The root becomes the spine of each job's page",
+     "The plant fits the place: sea holly on the beach for the coastal job"
+    ],
+    "weak": [
+     "Further down Today is long brown text with no drawing",
+     "On the computer roots run through or touch several names",
+     "Closed plants under water are hard to make out",
+     "The plain yellow button is an ordinary web button",
+     "Large empty sky above the small plant on the Kante page"
+    ]
+   },
+   {
+    "label": "B",
+    "detail": 8,
+    "creativity": 8.3,
+    "execution": 7.7,
+    "overall": 8,
+    "technique": "Fine ink line with flat fills, in the manner of a landscape architect's section and plan",
+    "details_found": [
+     "Soil section with topsoil, sand and pebble layers",
+     "Surveyor's red and white staff counts the days",
+     "Bare trees branch into very fine twigs",
+     "Child climbing the net, figures pointing on the mound",
+     "Small emblem per job along the closing-day street",
+     "Water level triangle in the harbour section",
+     "Leader lines name lyme grass and Scots pine",
+     "Coast map with repeated water lines and fjords",
+     "Tree rings show six years against four asked",
+     "Bicycle in front of the five office blocks"
+    ],
+    "inventions": [
+     "The worth-it page is a garden plan: hedge, water, home and office as zones",
+     "Letters as stepping stones towards the far bank",
+     "Pay as a cut in the terrain above or below today's level",
+     "Years of work as rings of a trunk",
+     "Her own trade's drawing language used for every answer"
+    ],
+    "weak": [
+     "Opening cuts the church to two bare steeples above the bar",
+     "A visible seam in the soil beside the tall brick house on the computer",
+     "Tiny stiff figures repeated in the same poses",
+     "Buildings are plain boxes with even windows",
+     "Large pale empty areas around small charts on job pages",
+     "Scots pine label dot hangs in the air on the phone"
+    ]
+   },
+   {
+    "label": "C",
+    "detail": 8.5,
+    "creativity": 8.6,
+    "execution": 7.8,
+    "overall": 8.3,
+    "technique": "Computed embroidery with raised shaded thread, stitched lettering, a salt marsh seen from above and in section",
+    "details_found": [
+     "Headline letters filled with visible thread",
+     "Aster petals as single raised satin stitches",
+     "Red thread bow on every answered job",
+     "Woven day labels wrapped around a brushwood fence",
+     "Gold straw stars mark the Christmas days",
+     "Red glasswort and sea lavender along the tide line",
+     "Harbour bollard and rope beside Kystnær",
+     "Dashed stitching along the navigation edge",
+     "Railway route laid as red thread",
+     "Sheep on the dyke at the end",
+     "Moon in stitches on the dark page"
+    ],
+    "inventions": [
+     "Height of the plant is pay, measured against a red thread at today's salary",
+     "Roots that reach the water are the requirements she meets; the missing one stays short",
+     "No leaves means no day at home",
+     "The dyke ends the list: nothing closes later",
+     "Daylight in Bremen and in the other town compared as sun arcs"
+    ],
+    "weak": [
+     "Opening is crowded: list, legend, sea, drowned plants and marsh at once",
+     "Dark names on dark blue water are hard to read",
+     "Only a handful of plant forms, repeated down the marsh",
+     "Grass tufts are stamped evenly over the green",
+     "Shoreline breaks off abruptly at the creek mouth",
+     "Lower job page falls back to plain links on green"
+    ]
+   },
+   {
+    "label": "D",
+    "detail": 7.7,
+    "creativity": 7.1,
+    "execution": 8,
+    "overall": 7.6,
+    "technique": "Computed paper relief from real map data, layered with cast shadows, plus simple cut-paper sections",
+    "details_found": [
+     "Sea floor stepped in several blue layers",
+     "Norwegian relief cut as stacked white sheets",
+     "Glass-headed pins with needles and soft shadows",
+     "Orange threads run from the house to sent jobs",
+     "Every town has its own relief map",
+     "Harbour basins and railways visible in Aarhus",
+     "Swimmer beside the wooden steps",
+     "Office tiles, one yellow house for the home day",
+     "Scale bars on maps and sections"
+    ],
+    "inventions": [
+     "The whole search as one pinned paper relief with home in the middle",
+     "Numbered red pins tie the three tasks to their places",
+     "Real city relief as the face of each job"
+    ],
+    "weak": [
+     "Below the map it is an ordinary list of cards",
+     "Yellow pay bars, ticks and week tiles look like a dashboard kit",
+     "The harbour section is flat and coarse next to the relief",
+     "Pins and threads pile up around Hamburg and Bremen",
+     "City maps resemble one another at small size",
+     "Quote with a yellow side bar is a stock web part"
+    ]
+   },
+   {
+    "label": "E",
+    "detail": 7.2,
+    "creativity": 6.7,
+    "execution": 7.3,
+    "overall": 7.1,
+    "technique": "Flat vector shapes with thin outlines, street scenes above a soil section",
+    "details_found": [
+     "Holsten Gate with brick bands and pointed windows",
+     "Nora in a yellow raincoat in every scene",
+     "She holds forms, sketch or portfolio to suit",
+     "Worms, stones and roots under the ground",
+     "Algae line on the wharf piles",
+     "Cellar with crates below the house in her street",
+     "Survey pole coloured by wishes fulfilled",
+     "Suitcase beside the person at the lighthouse",
+     "Stork, geese and tram in the lower strip"
+    ],
+    "inventions": [
+     "Nora walks through every job carrying what that job needs",
+     "The survey pole counts wishes met",
+     "Three tasks form one continuous street on the computer"
+    ],
+    "weak": [
+     "Ivy and shrubs are crude green blobs",
+     "The mountain is a flat shape with a few wavy lines",
+     "Roof plants are one tuft stamped in a row",
+     "Generic wish icons for train, euro and house",
+     "Large bare brown areas around the text",
+     "The familiar flat vector look of stock illustration"
+    ]
+   },
+   {
+    "label": "F",
+    "detail": 8.2,
+    "creativity": 7.7,
+    "execution": 8,
+    "overall": 7.9,
+    "technique": "Real city plans recut as paper or linocut in blue, green and cream, with chiselled lettering",
+    "details_found": [
+     "Copenhagen's star fortress with moat and bridges",
+     "Every job has its own real city plan",
+     "Water lines follow each quay and pier",
+     "Buildings throw small hard shadows",
+     "Plots have slightly crooked hand-cut edges",
+     "Paper envelope lies on the sent plots",
+     "Day ruler with green Sundays beside the plots",
+     "Dark version lights the houses amber",
+     "Five pieces of the city for five office days",
+     "Large T and y cut with angular facets"
+    ],
+    "inventions": [
+     "Plots end on the day the job closes, like beds beside a ruler",
+     "Plot length is pay, cut by a post at today's salary",
+     "The word Today runs into its own sentence",
+     "At night the towns light up"
+    ],
+    "weak": [
+     "Tail of the y collides with the underlined line below",
+     "34 similar blue and green plans become a restless mosaic",
+     "Which ones are worth it is hardly visible on the opening",
+     "Small sections and round trees are bare and generic beside the maps",
+     "The overview map is flat with heavy white labels",
+     "Cropped plans at the top read as unlabelled fragments"
+    ]
+   },
+   {
+    "label": "G",
+    "detail": 7,
+    "creativity": 6.8,
+    "execution": 5.9,
+    "overall": 6.5,
+    "technique": "Outlined flat vector vignettes in slight perspective, on a flat green picture map",
+    "details_found": [
+     "Evoluon, Holsten Gate and Forth Bridge recognisable",
+     "Four seated white men above the dune at Esbjerg",
+     "Stork, sheep and reeds in the marsh",
+     "Surveyor's tripod and poles on the open field",
+     "Tiny figures walk the opera roof in Oslo",
+     "Fountain and swans on the Alster",
+     "Stone wall with a label divides the ranking",
+     "Nora on stepping stones for the language",
+     "Pay read off a water gauge"
+    ],
+    "inventions": [
+     "A landmark drawn for every single job",
+     "The water takes what closes today",
+     "The salary as water level on a gauge"
+    ],
+    "weak": [
+     "Dates run over the river and become hard to read",
+     "Nora's figure covers the words Your Swedish",
+     "Pay figures collide with the waterline and wave marks",
+     "Town names on the map lie across coast and dots",
+     "Large empty green gaps between the vignettes",
+     "Water blobs end in hard cut edges on the job pages",
+     "Thin high-contrast letters break up at small size",
+     "Reeds, boats and trees are reused stamps"
+    ]
+   }
+  ],
+  "why_first": "A is first because almost every job is its own stitched plant whose bloom, root and ground carry the answer, and the drawing gets richer the closer one looks, from the petals to the drowned plants and the worms beside the headings. The opening is calm and understood at once, and the same root and soil lead on into the job pages.",
+  "why_last": "G is last because its many charming landmarks sit like stamps on an empty green, while dates run over the river, a figure covers a label and numbers collide with the waterline, which a sharp eye sees at the first zoom."
+ },
+ "jobs-r2": {
+  "order_opening": [
+   "A",
+   "G",
+   "E",
+   "B",
+   "F",
+   "D",
+   "C"
+  ],
+  "order_whole": [
+   "A",
+   "B",
+   "G",
+   "C",
+   "E",
+   "D",
+   "F"
+  ],
+  "order_detail": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "G",
+   "E",
+   "F"
+  ],
+  "order_creativity": [
+   "B",
+   "A",
+   "C",
+   "D",
+   "F",
+   "G",
+   "E"
+  ],
+  "order_execution": [
+   "A",
+   "G",
+   "C",
+   "E",
+   "B",
+   "F",
+   "D"
+  ],
+  "builds": [
+   {
+    "label": "A",
+    "detail": 9,
+    "creativity": 8.8,
+    "execution": 8.8,
+    "overall": 8.9,
+    "technique": "Real town plans redrawn as cut-paper vector maps with short building shadows, water lines and slightly crooked plot edges; simple flat section drawings on the job pages",
+    "details_found": [
+     "every job has its own town plan",
+     "contour lines echo around every shore",
+     "building blocks cast small hard shadows",
+     "plots end on their closing day's ruler mark",
+     "envelope lies on plots already written to",
+     "Sundays tinted green on the day ruler",
+     "lost jobs lie faded under water",
+     "at night the building blocks glow amber",
+     "letter y of Today reaches into the sentence",
+     "pay plot has a plain unbuilt end",
+     "label cards cut slightly crooked",
+     "a tree for each year of work"
+    ],
+    "inventions": [
+     "The deadline calendar is a strip of land parcels, each as long as the time left",
+     "'Today left to write to Kante Landskab': the headline runs on into the task",
+     "The plot is as long as the pay, and a white pole marks what she earns now",
+     "Dark mode turns the town plans into lit cities at night"
+    ],
+    "weak": [
+     "The overview map is plain flat green beside the rich town plans, and its labels crowd around Denmark",
+     "The small section drawings (trees, stairs, pay box) are much simpler than the maps",
+     "Five cropped map squares for the office week explain little",
+     "Three narrow columns of dense maps are busy on the phone, with some names squeezed smaller to fit",
+     "'Today' sits tight on the line below it"
+    ]
+   },
+   {
+    "label": "B",
+    "detail": 8.7,
+    "creativity": 9,
+    "execution": 8,
+    "overall": 8.5,
+    "technique": "Computed embroidery: stitched plants, grass, coast and lettering with thread shading on flat cloth-like colour",
+    "details_found": [
+     "headline letters are filled with stitches",
+     "red thread bow marks answered jobs",
+     "date tags pinned on brushwood fence posts",
+     "name labels held by two stitches",
+     "a root stops short for missing Swedish",
+     "no leaves means no day at home",
+     "railway route laid as red thread",
+     "daylight hours compared between two towns",
+     "sheep on the dyke at the end",
+     "small stitched town motif beside the plant",
+     "holiday stars on the thread to Monday",
+     "embroidered moon at night"
+    ],
+    "inventions": [
+     "Every job is a salt-marsh plant: bloom, bud or seed says whether it is worth it, height is the pay",
+     "Roots reach the groundwater for each requirement she meets",
+     "The tide has reached today and closed jobs stand under water",
+     "The red thread is at once her present pay, the answered job and the railway home"
+    ],
+    "weak": [
+     "The same few plant types repeat down the long meadow, so the middle of the scroll looks stamped",
+     "Bright lime ground with scattered grass tufts is restless behind unboxed names",
+     "Dark names on mid-blue water are hard to read",
+     "Map labels and flowers pile up around Denmark and the Netherlands",
+     "The empty brown and flat blue bands on job pages are plain beside the stitched parts"
+    ]
+   },
+   {
+    "label": "C",
+    "detail": 8.4,
+    "creativity": 8.2,
+    "execution": 8.3,
+    "overall": 8.2,
+    "technique": "Fine outlined vector drawing in the manner of a landscape architect's section, with flat colour and a Bodoni-like serif",
+    "details_found": [
+     "soil layers with stones under every scene",
+     "surveyor's rod counts the days left",
+     "leader lines name plants and parts",
+     "tree rings for years, red ring asked",
+     "water level triangle on the harbour bath",
+     "height marks used for the pay",
+     "light on in single windows",
+     "person with a drawing at the school door",
+     "stones lie on their days in the river",
+     "each deadline has its own tiny object",
+     "pale objects for jobs to let go",
+     "bicycle leaning at the office"
+    ],
+    "inventions": [
+     "Pay is drawn as a terrain step up or a pit below the red line of today's income",
+     "'Worth it' is a garden plan: hedge, house, water and office as the four wishes",
+     "Sent letters are stepping stones on the way to the far bank",
+     "It points out that her own note does not fit the numbers"
+    ],
+    "weak": [
+     "The opening is mostly text; the drawing below is small and the pale blue is a little cool",
+     "The soil strip visibly breaks where two scenes meet on the computer",
+     "The Scots pine label on the phone points at nothing, its line ends in the sky",
+     "The garden plan leaves large empty stretches and its bead hedge looks stamped",
+     "Heavy red button block sits hard against the fine drawing",
+     "The people are tiny and stiff"
+    ]
+   },
+   {
+    "label": "D",
+    "detail": 8.2,
+    "creativity": 7.9,
+    "execution": 6.9,
+    "overall": 7.5,
+    "technique": "Outlined flat vector vignettes in the style of an illustrated tourist map, with a high-contrast Didone face",
+    "details_found": [
+     "a separate landmark for nearly every job",
+     "Forth bridge, Holstentor and Evoluon recognisable",
+     "stork and sheep in the Ribe marsh",
+     "small people and boats in most scenes",
+     "stream links all places to the sea",
+     "sand near today turns green later",
+     "pay staff stands in water at today's income",
+     "stepping stones for language levels",
+     "figure in yellow coat with red bag",
+     "dry stone wall separates the ranks",
+     "hachure lines per day on the computer"
+    ],
+    "inventions": [
+     "The coast eats the land day by day: 'the water takes what closes today'",
+     "Each firm is remembered by the landmark of its town",
+     "The gauge staff shows pay above or under water"
+    ],
+    "weak": [
+     "'Your Swedish' is covered by the figure standing on it",
+     "Dates run into the river on the phone (24 Thu, 5 Tue, 15 Fri)",
+     "Map names lie on coastlines and lines, Hamburg and Ribe are struck through",
+     "Pay numbers sit across the waterline and strokes",
+     "The harbour bath enlarged on the computer is coarse, with an odd blob of water around it",
+     "Thin hairlines of the typeface break up at small size",
+     "Several vignettes look like stock clip art"
+    ]
+   },
+   {
+    "label": "E",
+    "detail": 7.9,
+    "creativity": 7.5,
+    "execution": 8.2,
+    "overall": 7.9,
+    "technique": "Flat vector illustration with thin outlines, a cut through the ground below, geometric sans serif",
+    "details_found": [
+     "worms and stones in the soil",
+     "roots spread below each tree",
+     "brick bands and lancet windows on the gate",
+     "yellow-coated Nora stands in every scene",
+     "she carries forms, a sketch, a portfolio",
+     "algae on the harbour piles",
+     "cellar with boxes under the house",
+     "drain layers under the rain garden",
+     "red-white rod shows wishes met",
+     "willow branches hang as single strokes",
+     "letters drawn on one shared time line"
+    ],
+    "inventions": [
+     "The day's three tasks are three places standing on one street, and the text is written in their soil",
+     "Nora herself walks through every picture with the right thing in her hand",
+     "The ranging rod is painted only as far as the wishes are met"
+    ],
+    "weak": [
+     "Large areas of plain dark brown with text further down",
+     "Ivy on the brick house is a row of flat blobs",
+     "Roof grasses are one stamp repeated",
+     "Lists below the opening are ordinary text rows",
+     "Windows and small houses are copied without change",
+     "The style is close to familiar flat stock illustration"
+    ]
+   },
+   {
+    "label": "F",
+    "detail": 7.7,
+    "creativity": 7.7,
+    "execution": 7.2,
+    "overall": 7.4,
+    "technique": "Computed embroidery of plants from filled stitches and beads, on flat colour with flat brown earth",
+    "details_found": [
+     "a different wild plant for most jobs",
+     "butterfly sits on jobs already talking",
+     "letter tag on a stake when sent",
+     "roots lead down to each name",
+     "drowned plants for closed jobs",
+     "beaded centre of the sea holly",
+     "stitched rows of town houses",
+     "one root runs down the whole page",
+     "fringe stitches along the map coast",
+     "worm, stones and leaf beside headings",
+     "plant fact at the foot of the page"
+    ],
+    "inventions": [
+     "The deadlines are one flowering bank that sinks into the water at the left",
+     "The root continues as the spine of the job page",
+     "The plant fits the place: sea holly for the coast, reed for wetlands"
+    ],
+    "weak": [
+     "The phone page turns into long brown screens of text with no drawing",
+     "Clouds are stepped and look pixelated against the thread",
+     "The reed on 'Worth it' floats above the grass",
+     "Sea holly is stiff and mirrored, its beads form a hard triangle",
+     "Roots run through names on the computer",
+     "Yellow button and plain outline button are ordinary",
+     "Flat map with bristling coast looks crude"
+    ]
+   },
+   {
+    "label": "G",
+    "detail": 8.1,
+    "creativity": 7.6,
+    "execution": 8.5,
+    "overall": 8.2,
+    "technique": "Computed paper relief: layered map cut-outs with cast shadows, glossy pins and threads, clean sans serif",
+    "details_found": [
+     "sea depths cut in several paper layers",
+     "pins cast long soft shadows",
+     "orange threads run home to sent letters",
+     "small house with red roof at Bremen",
+     "railway lines on every town map",
+     "tidal flats in sand colour at Ribe",
+     "scale bar lying as a paper strip",
+     "the numeral 3 is cut from paper",
+     "home day shown as a lit house",
+     "dashed steps for levels still missing",
+     "land turns warm sand at night"
+    ],
+    "inventions": [
+     "The morning's three tasks are numbered pins on a real relief of her whole search area",
+     "Threads from home show at once where letters are out",
+     "Every job has the true ground of its town in the same paper"
+    ],
+    "weak": [
+     "Below the opening it becomes a normal list of cards with picture, text and bar",
+     "Office week tiles and check marks are standard icons",
+     "Pins crowd and hide each other between Hamburg and Lübeck",
+     "The yellow pay bar floats without an axis",
+     "The section drawings have generic trees and tiny figures",
+     "A pin map is the expected idea for jobs in many towns"
+    ]
+   }
+  ],
+  "why_first": "A is first because its one idea, each job a real piece of town whose edge falls on its closing day, holds from the opening to the job pages and gives more the closer one zooms: shores, roofs, paths, envelopes and Sundays are all cared for. It looks like nothing else here and is set by a sure hand in few colours, and its night version is a second surprise.",
+  "why_last": "F is last because its fine flowering bank fills only the top of the phone page and then gives way to long brown screens of text, while the stepped clouds, floating reed, stiff sea holly and crude map show where the care stopped."
+ },
+ "cards-r1": {
+  "order_opening": [
+   "D",
+   "F",
+   "C",
+   "A",
+   "B",
+   "E"
+  ],
+  "order_whole": [
+   "C",
+   "D",
+   "F",
+   "A",
+   "B",
+   "E"
+  ],
+  "order_detail": [
+   "C",
+   "D",
+   "F",
+   "A",
+   "B",
+   "E"
+  ],
+  "order_creativity": [
+   "C",
+   "A",
+   "F",
+   "D",
+   "E",
+   "B"
+  ],
+  "order_execution": [
+   "D",
+   "C",
+   "F",
+   "A",
+   "B",
+   "E"
+  ],
+  "builds": [
+   {
+    "label": "A",
+    "detail": 7.2,
+    "creativity": 7.5,
+    "execution": 6.8,
+    "overall": 7.1,
+    "technique": "Flat vector drawing seen from straight above, with a computed felt and leather grain, engraved-style court cards and gradient shading on shoe and chips",
+    "details_found": [
+     "Yellow print is worn by the felt",
+     "Uneven card edges in the shoe",
+     "Rivets and roller on the shoe",
+     "Fibres visible in the felt",
+     "King's sword shows under the six",
+     "Thirteen ranks, the breaking ones raised red",
+     "Dashed line marks your 50 stake",
+     "Hand values on small card tiles",
+     "Red cut card appears in the shoe",
+     "Stitched and grained leather rail"
+    ],
+    "inventions": [
+     "The verdict replaces BLACKJACK as lettering printed on the felt",
+     "Red card lies in the bet's place: back in 3 hands",
+     "All thirteen ranks show which cards would break you",
+     "The strategy is a map of areas with the words set large in them",
+     "House rules are shown with real cards and chips"
+    ],
+    "weak": [
+     "Buttons are large empty boxes with small words pushed left",
+     "Empty bracket line under the prompt looks unfinished",
+     "Shoe page is empty in its lower third and on the right",
+     "Bet chips and shoe look flat, with a hard offset shadow",
+     "Chip bars are coarse and look the same for 23.3 and 25",
+     "Card back is a plain lattice without border or centre",
+     "Result screen is dense, with many rows and colour bands"
+    ]
+   },
+   {
+    "label": "B",
+    "detail": 6.4,
+    "creativity": 5.7,
+    "execution": 6,
+    "overall": 6,
+    "technique": "Rendered 3D objects (rack, shoe, chips, leather) with flat type and cards laid over them in slight perspective",
+    "details_found": [
+     "Chips in the rack carry their values",
+     "Rosette medallion on the card back",
+     "Drawn ace of spades with inner lines",
+     "Polished wood strip above the leather",
+     "Small strategy card lying on the rail",
+     "Yellow cut card in the shoe",
+     "Betting box follows the table's perspective"
+    ],
+    "inventions": [
+     "The dealer speaks: You have a soft fourteen, I show a five",
+     "Long shoe seen from above with the next hands coming out as tabs",
+     "The strategy card lies on the table and turns over after the answer"
+    ],
+    "weak": [
+     "Dealer's open card touches or runs off the left screen edge",
+     "Flat yellow app button sits on the leather and cuts the stitching",
+     "Stand is struck out, yet the reason talks about doubling",
+     "Surrender almost touches the lines of its box",
+     "Strategy table is a plain pastel letter grid",
+     "Desktop strategy card is skewed, with slanted, distorted text",
+     "Small layout lettering is thin and hard to read",
+     "Every item in the shoe list says the same: a close call",
+     "Plain sans type mixes badly with the display face"
+    ]
+   },
+   {
+    "label": "C",
+    "detail": 8.5,
+    "creativity": 8.6,
+    "execution": 7.8,
+    "overall": 8.3,
+    "technique": "Finely shaded drawing from above on red cloth, old engraved court cards and ornamental back, computed cloth and leather",
+    "details_found": [
+     "Chip reads TWENTY-FIVE, BY HEART",
+     "Rack columns numbered 2 to ace",
+     "Brass rail in front of the rack",
+     "Hand gestures written under each move",
+     "Tiny strategy card marks the current field",
+     "Laminated edge around the strategy card",
+     "Ornamental blue back with corner rosettes",
+     "Bet taken written in the empty circle",
+     "Bust rates as chip stacks over cards",
+     "House rules as miniature card scenes",
+     "Red cut card inside the shoe",
+     "Card caught mid-turn while dealing"
+    ],
+    "inventions": [
+     "The dealer's rack is the progress: each chip is one hand, and it changes colour when learned",
+     "Every move teaches the gesture used at a real table",
+     "A small strategy card with the days left lies on the cloth",
+     "The bust chart is built of chips standing on the cards themselves",
+     "Move boxes are bent with the curve of the table"
+    ],
+    "weak": [
+     "Take a card runs over the frame of its button",
+     "Chip bars and labels in the answer are very small and crowded",
+     "Ten identical white-blue columns look repetitive at the start",
+     "Strategy grid on the phone is dense and loud with letters",
+     "Desktop info card is long and text-heavy, with tiny pictures",
+     "No shoe on the phone's table"
+    ]
+   },
+   {
+    "label": "D",
+    "detail": 8.2,
+    "creativity": 7.2,
+    "execution": 8.2,
+    "overall": 8,
+    "technique": "Fine drawing from above: scanned-looking 19th-century engraving for ace and courts, shaded chips and metal shoe, woven red cloth",
+    "details_found": [
+     "Engraved Goodall ace of spades with banner",
+     "Laurel wreath printed around the bet",
+     "Single card edges visible in the shoe",
+     "Card back shows through the shoe's cut-out",
+     "Yellow cut cards mark returning hands",
+     "Lost bet stays as a faint ghost chip",
+     "Gold line marks the $100 stake",
+     "Corner marks frame the played field",
+     "Blue hairline inside the answer card",
+     "Card-back ornament frames the desktop strategy card",
+     "Light stitching along the black rail"
+    ],
+    "inventions": [
+     "Missed hands are yellow cards one can count in the shoe",
+     "The answer shows only the one row of the strategy that matters",
+     "The chip tray fills to compare two moves against the stake",
+     "The rules page shows which hands would change under other rules",
+     "The strategy card's back is the deck's own ornament, enlarged"
+    ],
+    "weak": [
+     "Answer slides up as a white sheet and cuts through the printed boxes",
+     "Labels in the row sit off centre and collide with the marker",
+     "Rack on the phone is cropped to a strip and the shoe covers it",
+     "Clubs on the nine nearly touch",
+     "Strategy page is plain, flat blocks with a standard tab bar",
+     "Desktop rail text is tiny and leaves the lower left bare"
+    ]
+   },
+   {
+    "label": "E",
+    "detail": 6.2,
+    "creativity": 6.2,
+    "execution": 5.8,
+    "overall": 6,
+    "technique": "Flat cards on a computed felt and leather, with bevelled, embossed plaques and a transparent shoe drawn from above",
+    "details_found": [
+     "Move buttons shaped as casino plaques",
+     "Coloured edge stripes differ for each move",
+     "Clear plastic shoe with thumb notch",
+     "Red cards appear in the shoe",
+     "Small chart and rules card on the felt",
+     "Double seam in the leather",
+     "Laurel around the bet",
+     "Missing chip drawn as an empty ring"
+    ],
+    "inventions": [
+     "Plaques from the high tables serve as buttons",
+     "The shoe lies across the top, and each miss adds a visible red card",
+     "The discard tray is meant to fill as he learns"
+    ],
+    "weak": [
+     "Bevelled plaques look like stock software buttons with cloudy fill",
+     "The bet chip leans differently from everything around it",
+     "Card back is a faded pink lattice, crude when enlarged on the computer",
+     "Shoe page: an empty red box and a bare lower third",
+     "Pastel letter grid looks like a spreadsheet",
+     "Answer panel is crowded: text, chips, strip and button without air",
+     "Salmon headline on brown leather looks foreign",
+     "Surrender fills its plaque to the edge",
+     "Chart and rules cards float as labelled icons"
+    ]
+   },
+   {
+    "label": "F",
+    "detail": 7.8,
+    "creativity": 7.4,
+    "execution": 7.2,
+    "overall": 7.6,
+    "technique": "A rendered 3D table in true perspective with light and shadow, lettering lying in the cloth, plus rendered hands",
+    "details_found": [
+     "Smoked shoe lid darkens the card below",
+     "Discard holder with a real, uneven pile",
+     "Chip lies slightly off its printed ring",
+     "Dollar chips with dotted inner ring",
+     "Card back faintly mirrored in the holder",
+     "Lettering foreshortened with the table",
+     "Filigree inside the ace of spades",
+     "Metal rack with separate compartments",
+     "Red card lies under the missed hand",
+     "Wrong move struck out in its own frame"
+    ],
+    "inventions": [
+     "A rules page that shows the table gestures with hands",
+     "The missed hand gets a red card pushed under it, and the shoe shows it too",
+     "Strategy as large calm areas with the hand in question above",
+     "One really feels seated at the table, most of all on the computer"
+    ],
+    "weak": [
+     "Hands are smooth mitts, like dolls, with blurred cut-off fingers",
+     "Sleeve and hand of one picture show in the next one",
+     "The stack on the shoe page is a flat striped slab",
+     "Shoe page is a loose heap of parts with tiny empty grids",
+     "Chart starts right at the top edge without a title",
+     "Five plain words as navigation on the leather",
+     "Rail leather on the computer is coarse and scaly",
+     "Desktop help text runs up against the rail"
+    ]
+   }
+  ],
+  "why_first": "C is first because its parts all serve this one purpose: the dealer's rack is the record of what he knows, the chip says BY HEART, and each move names its real gesture. Looking closer keeps bringing more, down to the marked field on the tiny strategy card, the cloth and the miniature rule scenes, and D beats it only in cleanness of drawing.",
+  "why_last": "E is last, narrowly behind B, because its bevelled plaques, faded card back, pastel letter grid and empty discard box look like ready-made parts, and its answer panel is crowded, so closer looking brings less instead of more."
+ },
+ "cards-r3": {
+  "order_opening": [
+   "B",
+   "D",
+   "E",
+   "A",
+   "F",
+   "C"
+  ],
+  "order_whole": [
+   "D",
+   "B",
+   "E",
+   "A",
+   "F",
+   "C"
+  ],
+  "order_detail": [
+   "D",
+   "B",
+   "E",
+   "F",
+   "A",
+   "C"
+  ],
+  "order_creativity": [
+   "D",
+   "E",
+   "B",
+   "F",
+   "A",
+   "C"
+  ],
+  "order_execution": [
+   "B",
+   "D",
+   "A",
+   "E",
+   "F",
+   "C"
+  ],
+  "builds": [
+   {
+    "label": "A",
+    "detail": 7,
+    "creativity": 6.5,
+    "execution": 7.1,
+    "overall": 6.9,
+    "technique": "Computed 3D render of table, chip tray, shoe and rail, with live type and cards set in perspective on the cloth",
+    "details_found": [
+     "Chips in the tray show printed values",
+     "Empty tray channels show the green cloth",
+     "Ace of spades has its own engraved ornament",
+     "Red card back with guilloche medallion",
+     "Yellow cards stand in the shoe after misses",
+     "Small strategy card lies on the leather rail",
+     "Wood lip reflects light above stitched leather",
+     "Action box tapers with the table perspective",
+     "Wrong answer struck through in red pencil"
+    ],
+    "inventions": [
+     "The dealer speaks: 'You have a soft fourteen, I show a five.'",
+     "The shoe page shows coming hands as tabs sticking out of the long card stack",
+     "On the computer the strategy card lies on the cloth and turns over after the answer"
+    ],
+    "weak": [
+     "The dealer's open card touches the left screen edge on the phone",
+     "'Surrender' almost touches both lines of its box",
+     "Flat yellow web buttons sit foreign on the rendered leather",
+     "The answer shown strikes out Stand, but its reason only explains doubling",
+     "Rules card on the computer is heavily skewed plain text on blank white",
+     "Right half of the computer table is empty, with a small lost text",
+     "The chart is an ordinary pastel letter grid",
+     "Rules line on the cloth is very small"
+    ]
+   },
+   {
+    "label": "B",
+    "detail": 8.2,
+    "creativity": 7.5,
+    "execution": 8.4,
+    "overall": 8.1,
+    "technique": "Painted top-down objects with fine cloth grain, engraved historic card art, and screen-printed lettering",
+    "details_found": [
+     "Goodall London ace of spades, finely engraved",
+     "Blue woodcut card back with star roundels",
+     "Shoe window shows the next card's back",
+     "Yellow cut cards mark missed hands in shoe",
+     "Laurel wreath printed around the betting spot",
+     "Lost bet leaves a ghost chip behind",
+     "Slightly uneven screen-print edges on box lines",
+     "Chip tubes with gold line at $100",
+     "Dealer's column circled in the answer strip"
+    ],
+    "inventions": [
+     "The strategy chart is drawn as coloured territories instead of letters",
+     "The back of the strategy card is the card back itself, blown up into a woodcut frame with the rules inside",
+     "The rules page shows the exact hands each rule changes, dealt as real cards"
+    ],
+    "weak": [
+     "Corner brackets in the answer strip run into the words 'Split' and 'Hit'",
+     "The white answer sheet covers the action boxes and cuts the cloth off abruptly",
+     "The grey pane over the shoe makes its card look dull",
+     "The rack is cropped so far that it is only a strip of colour",
+     "A few plain text links stand in for objects on the rail",
+     "The strategy card leaves a loose empty zone under its text"
+    ]
+   },
+   {
+    "label": "C",
+    "detail": 6,
+    "creativity": 5.9,
+    "execution": 5.9,
+    "overall": 5.9,
+    "technique": "Flat shapes with computed bevels, shadows and leather and cloth textures",
+    "details_found": [
+     "Action buttons are casino plaques with edge stripes",
+     "Clear shoe with thumb notch and black roller",
+     "Red cards slide into shoe after misses",
+     "Tiny strategy chart lies beside the dealer",
+     "Black rules placard with pale rim",
+     "Double seam stitched along the leather",
+     "Dealer cards as small headers in chart",
+     "Chips laid sideways as value bars"
+    ],
+    "inventions": [
+     "Buttons as casino plaques on the leather rail, each in its own colour",
+     "The missed hand is named beside the shoe, with 'is back in 3 hands'"
+    ],
+    "weak": [
+     "Plaques are bevelled and puffy and look like old app buttons",
+     "The chip leans oddly, with a dark smeared side, and sits over its wreath",
+     "The shoe page is half empty, with a flat dark red rectangle as discard tray",
+     "Card back is a plain lattice and turns pinkish and coarse when enlarged",
+     "Chart is a generic pastel letter grid",
+     "The opening is scattered: caption, chart, cards, placard and shoe compete",
+     "The shoe lies sideways with glass drawn as a few white lines",
+     "In the dark the gold and white lettering goes muddy"
+    ]
+   },
+   {
+    "label": "D",
+    "detail": 8.8,
+    "creativity": 8.9,
+    "execution": 8.1,
+    "overall": 8.6,
+    "technique": "Painted top-down objects with soft light on cloth and cards, engraved card art, and lettering bent along the table curve",
+    "details_found": [
+     "Rack columns labelled 2 to ace in brass",
+     "Chip text reads 'Twenty-five by heart'",
+     "Hand signal written under every move",
+     "Marker lights the dealer's column in rack",
+     "Mini strategy card marks the current hand",
+     "Empty circle says 'bet taken' after losing",
+     "Bust chances stacked as real chip columns",
+     "Each rule drawn with tiny cards and chips",
+     "Laminated card has a translucent plastic rim",
+     "Cards caught mid-turn while being dealt"
+    ],
+    "inventions": [
+     "The dealer's rack is the progress: each chip is one hand against that card and changes colour as it is learned",
+     "The moves teach the real table gestures: tap the cloth, wave a flat hand, two fingers",
+     "The chip values 1, 5, 25 and 100 become the learning steps",
+     "The strategy card on the table counts the days left"
+    ],
+    "weak": [
+     "'Take a card' runs over both borders of its box",
+     "Corner index and pips crowd each other on low cards such as the 4 of spades",
+     "Small italics and value rows under the answer are tight",
+     "The full chart is a dense letter grid in strong colours",
+     "The back of the card on the computer carries a lot of small text",
+     "On the first day all rack columns look the same blue and white"
+    ]
+   },
+   {
+    "label": "E",
+    "detail": 7.6,
+    "creativity": 7.9,
+    "execution": 7,
+    "overall": 7.5,
+    "technique": "Computed 3D render of table, shoe, discard holder, chips and hands, with live type laid in perspective",
+    "details_found": [
+     "Smoked acrylic lid darkens the card beneath",
+     "Discard holder with faint reflected card back",
+     "Ornamented ace of spades with scrollwork",
+     "Red cut card slides behind the missed hand",
+     "Red band visible in the shoe stack",
+     "Chip lies tilted, slightly off its ring",
+     "Chart as coloured fields with named areas",
+     "Full chip tray with values on computer"
+    ],
+    "inventions": [
+     "'Say it with your hands': a modelled dealer-side view of every hand signal",
+     "The red cut card sits behind your cards the moment you miss",
+     "Tapping a chart field gives the numbers and 'Deal me this'"
+    ],
+    "weak": [
+     "Hands look like smooth plastic, with stub fingers and thumbs",
+     "Hand pictures are cut by blurry edges, and stray pieces of arm and hand from the neighbour show",
+     "The deck on the shoe page is a flat slanted barcode",
+     "Empty progress grids are tiny and faint",
+     "Five plain words as a tab bar on the leather",
+     "The dealer's card sits on top of the lettering 'Blackjack pays 3 to 2'",
+     "Text at lower left on the computer runs onto the leather rail"
+    ]
+   },
+   {
+    "label": "F",
+    "detail": 7.1,
+    "creativity": 6.9,
+    "execution": 6.6,
+    "overall": 6.7,
+    "technique": "Flat vector drawing with cloth fibre texture, hard shadows, and traditional court cards",
+    "details_found": [
+     "Court cards with full traditional colour drawing",
+     "Felt fibres show through the yellow lettering",
+     "Shoe has roller, screws and thumb notch",
+     "Ranks that bust jump up in red",
+     "Red card says 'back in 3 hands'",
+     "Chips lie on rails beside each value",
+     "'93 mm' given for the six decks",
+     "Double shown with a card laid crosswise"
+    ],
+    "inventions": [
+     "The big word on the cloth changes from BLACKJACK to the right move",
+     "Thirteen little ranks show which cards would break the hand",
+     "The chart is set as large slab-letter territories, like a table layout"
+    ],
+    "weak": [
+     "Bet chips are flat icons beside the shaded rack",
+     "Action labels sit left in large empty boxes",
+     "An odd empty bracket line hangs under the prompt",
+     "The answer view is crowded: headline, ribbon, card, text, ranks and four bars",
+     "23.3, 22.9 and 25 all get the same five chips, so the bars say nothing",
+     "The shoe page leaves half the screen empty with a stiff black box",
+     "Cloth grain is coarse and looks like paper",
+     "The rail on the computer is a straight strip, not a table edge"
+    ]
+   }
+  ],
+  "why_first": "D is first because its objects carry the learning itself: the dealer's rack is the progress by dealer card, the chip colours are the learning steps, and each move names its real hand signal. The closer one looks the more comes, down to 'Twenty-five by heart' on the chip and the tiny drawn rules, and all of it stays calm; only 'Take a card' running over its frame is a plain slip.",
+  "why_last": "C is last because its puffy bevelled plaques, leaning chip, plain lattice backs and half-empty shoe page look assembled from effects rather than drawn, and zooming in gives little more."
+ },
+ "cards-r2": {
+  "order_opening": [
+   "A",
+   "D",
+   "C",
+   "E",
+   "F",
+   "B"
+  ],
+  "order_whole": [
+   "C",
+   "A",
+   "D",
+   "E",
+   "B",
+   "F"
+  ],
+  "order_detail": [
+   "C",
+   "A",
+   "D",
+   "E",
+   "B",
+   "F"
+  ],
+  "order_creativity": [
+   "C",
+   "D",
+   "E",
+   "A",
+   "B",
+   "F"
+  ],
+  "order_execution": [
+   "A",
+   "C",
+   "D",
+   "E",
+   "B",
+   "F"
+  ],
+  "builds": [
+   {
+    "label": "A",
+    "detail": 8.3,
+    "creativity": 7.4,
+    "execution": 8.4,
+    "overall": 8.1,
+    "technique": "Top-down drawn table: engraved historical card art as vectors, computed felt grain, shaded chips and shoe, worn screen-printed lettering",
+    "details_found": [
+     "Goodall London ace of spades, fully engraved",
+     "Blue woodcut card back with stars and daggers",
+     "Shoe window cutout shows card back brighter",
+     "Yellow cut card appears in shoe after mistake",
+     "Second cut card added for second mistake",
+     "Printed lettering has worn, broken ink edges",
+     "Laurel wreath printed around the betting spot",
+     "Lost bet leaves faint ghost chip",
+     "Second chip laid beside the bet for split",
+     "Gold line marks 100 on chip bars",
+     "Strategy row circles the dealer's card",
+     "Card edges in shoe irregular, individually drawn"
+    ],
+    "inventions": [
+     "Strategy chart as labelled colour territories instead of letter grid",
+     "Desktop strategy card has its own enlarged woodcut border",
+     "Rules explained by the actual hands they change",
+     "Yellow cut card in the shoe is the spaced repetition"
+    ],
+    "weak": [
+     "Marker frame collides with the word Hit or Split in the row",
+     "White answer sheet covers the table and is plainer than it",
+     "Chip bars in the answer read as a coarse repeated pattern",
+     "Leather rail is almost flat grey, little grain",
+     "Large blank areas on the strategy card below the chart",
+     "Chip rack cropped to a sliver on the phone"
+    ]
+   },
+   {
+    "label": "B",
+    "detail": 6.4,
+    "creativity": 6.2,
+    "execution": 6.3,
+    "overall": 6.3,
+    "technique": "Top-down drawn table with computed felt and leather relief, bevelled plaque buttons, flat vector cards",
+    "details_found": [
+     "Clear acrylic shoe with thumb notch and roller",
+     "Red cut cards stand in shoe per mistake",
+     "Casino plaques with coloured edge stripes as buttons",
+     "Miniature strategy chart lying on the felt",
+     "Black rules placard with 3:2 in gold",
+     "Double stitching along the leather seam",
+     "Missing chip shown as empty ring",
+     "Discard tray that fills as you learn",
+     "Rack on computer has uneven chip columns"
+    ],
+    "inventions": [
+     "Answer buttons as casino plaques, each in its own colour",
+     "Desktop strategy card lies face down until you answer",
+     "Named hand beside the shoe says when it returns"
+    ],
+    "weak": [
+     "Plaques look bevelled and stamped, like older app buttons",
+     "Surrender nearly touches the plaque's inner frame",
+     "Shoe page: empty tray and lower half bare felt",
+     "Pastel chart is an ordinary spreadsheet of letters",
+     "Salmon headline on brown leather is weak in colour",
+     "Chip's side and shadow look smudged black",
+     "Aces and card back plain, no engraved work",
+     "Desktop card back is a coarse, washed-out enlargement"
+    ]
+   },
+   {
+    "label": "C",
+    "detail": 8.7,
+    "creativity": 8.6,
+    "execution": 8.1,
+    "overall": 8.5,
+    "technique": "Top-down drawn table with soft computed light on cards, shaded chips and brass rail, historical vector court cards, screen-printed lettering",
+    "details_found": [
+     "Rack columns numbered 2 to ace",
+     "Each rack chip stands for one hand",
+     "Chip rim reads TWENTY-FIVE BY HEART",
+     "Real hand signals printed under each action",
+     "Days-left card carries a tiny strategy chart",
+     "Tiny chart marks the current hand's box",
+     "Chip slides out of rack for this hand",
+     "Bet circle reads 'bet taken' after losing",
+     "Cards carry a soft light falloff",
+     "Laminated translucent edge around the strategy card",
+     "Bust rates drawn as chip stacks over cards",
+     "Six small pictures explain the house rules",
+     "Court cards credited to Goodall and redrawer"
+    ],
+    "inventions": [
+     "The dealer's chip rack is the progress record, one chip per hand",
+     "Buttons teach the casino gesture along with the play",
+     "Chip values one, five, 25, 100 stand for how well you know it",
+     "Bust chances as green and red stacks standing on their cards"
+    ],
+    "weak": [
+     "'Take a card' runs into its own button frame",
+     "Large index and pips crowd in the dealer card's corner",
+     "Phone chart is a dense, conventional letter grid",
+     "Computer card is packed with small text and tiny pictures",
+     "Rail at the bottom is thin and nearly flat on the phone",
+     "Dark phone view hardly differs from the bright one",
+     "Plain number cards leave large white areas on the opening"
+    ]
+   },
+   {
+    "label": "D",
+    "detail": 7.7,
+    "creativity": 7.7,
+    "execution": 7.4,
+    "overall": 7.6,
+    "technique": "Rendered three-dimensional table, shoe, tray, chips and hands in perspective, with flat type and chart set over it",
+    "details_found": [
+     "Smoked acrylic shoe darkens the card beneath",
+     "Discard tray reflects the card back faintly",
+     "Chip tubes with individually turned edge spots",
+     "Red cut card slipped behind a missed hand",
+     "Red band appears in the shoe's stack",
+     "Ornamented ace of spades with scrollwork",
+     "Table lettering foreshortened with the felt",
+     "Chosen answer struck through in red",
+     "Chart areas merge into labelled shapes",
+     "Close calls offered to be dealt now",
+     "Metal rack front reflects the green felt"
+    ],
+    "inventions": [
+     "Rendered hands show the casino gesture for every move",
+     "Red cut card tucked physically behind the hand you missed",
+     "Real perspective makes the table a place, not a diagram"
+    ],
+    "weak": [
+     "Hands look like plastic mannequins with blurred, cut-off edges",
+     "Gesture pictures fade raggedly into the felt, sleeves float",
+     "Ace shows a faint pasted rectangle around its index",
+     "Shoe page's card stack is a crude slanted barcode",
+     "Tiny empty grids on the shoe page and computer say little",
+     "Text at lower left runs onto the rail on the computer",
+     "Five plain word tabs feel like any app",
+     "Dealer cards strongly squashed, small on the phone"
+    ]
+   },
+   {
+    "label": "E",
+    "detail": 7.2,
+    "creativity": 7.6,
+    "execution": 7,
+    "overall": 7.2,
+    "technique": "Flat-to-shaded vector drawing from above, strong fibrous felt texture, heavy slab lettering printed on cloth, detailed vector court cards",
+    "details_found": [
+     "Felt fibres show through the yellow lettering",
+     "Court cards richly patterned in four colours",
+     "Table lettering changes to the right answer",
+     "Red card says back in 3 hands",
+     "Breaking ranks turn red and shift up",
+     "Dashed line marks your 50 stake",
+     "Wrong move struck through on red felt",
+     "Shoe page counts 312 cards, 93 mm",
+     "Double drawn with third card laid crosswise",
+     "Leather bar with grain and stitching"
+    ],
+    "inventions": [
+     "The word BLACKJACK on the cloth becomes the verdict",
+     "Thirteen ranks split into those that save and those that break you",
+     "Strategy chart set as big poster words in shaped fields"
+    ],
+    "weak": [
+     "Button labels sit left in empty boxes, feel unfinished",
+     "Empty bracket line under the prompt has no evident purpose",
+     "Hit 23.3 and surrender 25 show identical chip rows",
+     "Answer screen crowded: text, ranks, four bars, red card",
+     "Shoe page is one object and half a page of bare felt",
+     "Hard flat offset shadows on chips and shoe",
+     "Computer view leaves wide empty felt, prompt floats at right"
+    ]
+   },
+   {
+    "label": "F",
+    "detail": 6.1,
+    "creativity": 5.9,
+    "execution": 5.6,
+    "overall": 5.8,
+    "technique": "Rendered three-dimensional table, chips and shoe in perspective, with flat interface type and buttons laid over",
+    "details_found": [
+     "Chip denominations readable in the metal tray",
+     "Shoe with red window and card stack",
+     "Leather rail with grain, sheen and stitches",
+     "Polished wood edge catching the light",
+     "Card back with guilloche eye medallion",
+     "Small strategy card lying on the rail",
+     "Money result printed under each choice",
+     "Wrong answer struck through in red",
+     "Upcoming hands as tabs in the shoe"
+    ],
+    "inventions": [
+     "Dealer speaks: 'You have a soft fourteen, I show a five'",
+     "Shoe seen from above with coming hands sticking out as labelled tabs"
+    ],
+    "weak": [
+     "Dealer's open card is cut by the left screen edge",
+     "Stand is struck out but the reason explains doubling",
+     "Flat yellow web button breaks the table",
+     "Surrender touches the frame of its field",
+     "Sans serif text beside the storybook face looks unmatched",
+     "Insurance and dealer lines very small on the cloth",
+     "Computer strategy card is skewed, bare white, text slanted",
+     "Pale letter grid is a plain spreadsheet",
+     "Player's cards touch the printed insurance arc",
+     "Half of the computer table is empty felt"
+    ]
+   }
+  ],
+  "why_first": "C is first because nearly every object on its table carries meaning: the rack holds one chip per hand to learn, the buttons teach the casino gesture, and the chip rim reads 'by heart'. The closer one looks, the more comes, from the marked box in the tiny days-left card to the bust rates as chip stacks, while the table itself stays calm; A is drawn slightly finer but has fewer ideas of its own.",
+  "why_last": "F is last because its good rendered chips and leather are broken by careless setting: a dealer card cut by the screen edge, Surrender jammed against its frame, a flat yellow web button, a skewed bare white card on the computer, and a reason that explains doubling when Stand was struck out."
+ },
+ "photos-r1": {
+  "order_opening": [
+   "D",
+   "F",
+   "A",
+   "B",
+   "E",
+   "G",
+   "C"
+  ],
+  "order_whole": [
+   "D",
+   "A",
+   "F",
+   "B",
+   "E",
+   "C",
+   "G"
+  ],
+  "order_detail": [
+   "D",
+   "A",
+   "F",
+   "E",
+   "B",
+   "C",
+   "G"
+  ],
+  "order_creativity": [
+   "D",
+   "F",
+   "E",
+   "C",
+   "B",
+   "A",
+   "G"
+  ],
+  "order_execution": [
+   "D",
+   "A",
+   "B",
+   "F",
+   "C",
+   "E",
+   "G"
+  ],
+  "builds": [
+   {
+    "label": "A",
+    "detail": 8.1,
+    "creativity": 6.9,
+    "execution": 8.2,
+    "overall": 7.9,
+    "technique": "Full-bleed photographs, one serif, computed shaded-relief maps with drawn coastlines, and a rendered room with chair and window light",
+    "details_found": [
+     "Window light falls across the print wall",
+     "Chair shadow lies inside the light patch",
+     "Chair has wood grain and woven seat",
+     "Prints hang to scale above the chair",
+     "Page colour is taken from each photograph",
+     "Relief shading on Alps, Pyrenees and island ridges",
+     "Sea is tinted by depth near coasts",
+     "Neighbours are named 'Two days earlier', 'One day later'",
+     "Map relief is redrawn for dark mode"
+    ],
+    "inventions": [
+     "The headline sits in the empty sky above the abandoned beach chair, so picture and sentence say the same thing",
+     "The room with afternoon window light makes print sizes believable",
+     "Small pictures step left and right with their sentence beside them"
+    ],
+    "weak": [
+     "The label Bremen stands over the Netherlands, far from its dot, and '6 Feb' sits closer to the Bremen dot than to its own",
+     "The Sankt Peter-Ording map is a coarse angular outline without relief, far below the Vancouver maps",
+     "The 480 euro price nearly touches the chair back",
+     "The 'All at once' page is a plain tight grid without words",
+     "Layout is a familiar photographer's site, with little that is unexpected"
+    ]
+   },
+   {
+    "label": "B",
+    "detail": 7.3,
+    "creativity": 7.1,
+    "execution": 7.7,
+    "overall": 7.4,
+    "technique": "Photographs edge to edge, one light humanist sans, and layered paper-cut height maps with small shadows",
+    "details_found": [
+     "Height maps layered like cut paper",
+     "Each paper layer has edge light and shadow",
+     "Tiny skerries are drawn off the coast",
+     "Page ground takes the colour of each picture",
+     "Miniature strip repeats the real page layout",
+     "Red line shows position in the strip",
+     "Old-style figures in dates and exposures",
+     "Newest picture has its own small thumbnail"
+    ],
+    "inventions": [
+     "The cut-paper maps are a real object of their own and suit the fog-blue pictures",
+     "The miniature of the whole wall at the lower right on the computer works as navigation",
+     "Titles are set into the quiet part of each picture"
+    ],
+    "weak": [
+     "Titles lie on the photographs: 'Where the creek starts' runs across the white waterfall and 'Moss, upwards' over bright leaves",
+     "'Driftwood' is dark on mid blue and hard to read",
+     "The maps carry no place names, so the red dot explains little",
+     "A five-item bar fixed at the bottom of the phone feels like an app and takes height from every picture",
+     "The thumbnail and link in the opening sky disturb the calm",
+     "Strong flat page colours, such as the mauve and mid blue, compete with the photographs"
+    ]
+   },
+   {
+    "label": "C",
+    "detail": 7,
+    "creativity": 7.2,
+    "execution": 7.2,
+    "overall": 7,
+    "technique": "Photographs on white, one humanist sans, shaded map from open data, a flat vector aperture and a line-drawn phone",
+    "details_found": [
+     "All horizons aligned on one hairline",
+     "Thumbnail strip steps along the shared horizon",
+     "Aperture drawn at its real opening size",
+     "Print sizes shown in true proportion",
+     "Tiny phone shown beside the print sizes",
+     "Map names small islands and gives its width",
+     "Coordinates given under the map",
+     "Next two pictures step on their horizon"
+    ],
+    "inventions": [
+     "One horizon line runs through the title and all pictures on the computer",
+     "The aperture blades drawn at real size with 'open 3 mm of 12' tell something only a photographer would tell",
+     "The phone set beside the print sizes makes the case for buying a print"
+    ],
+    "weak": [
+     "The phone opening is a header, three text lines and a stacked feed, so it looks like a template",
+     "Large solid dark buttons look like a shop",
+     "The phone home page is a long list of same-size pictures with only a title",
+     "The same photograph appears four or five times on its own page",
+     "On the computer the hairline cuts close under 'West coast' and looks like an accident at first",
+     "Large empty white areas on the computer photograph page"
+    ]
+   },
+   {
+    "label": "D",
+    "detail": 9,
+    "creativity": 9.1,
+    "execution": 8.7,
+    "overall": 9,
+    "technique": "Photographs, one humanist sans in two weights, computed relief maps, a rendered twisted red thread with knots, and a rendered door and wall",
+    "details_found": [
+     "Thread shows twisted strands and a shadow",
+     "Knots tie at every place photographed",
+     "One stitch stands for one night",
+     "Loose sagging thread joins two same-day pictures",
+     "Thread is broken between nights",
+     "Thread ends in a knot at last picture",
+     "Door has handle, keyhole and light switch",
+     "Wall has a fine plaster texture",
+     "Fine leader lines tie dates to places",
+     "Page ground takes each photograph's own colour"
+    ],
+    "inventions": [
+     "The red thread sews map, days and photographs into one journey, and is counted: a stitch is a night",
+     "The slack thread between two pictures of the same day",
+     "Her own sentence is the headline and the title comes second, so she speaks on every page",
+     "A door with handle and switch gives the print its scale, instead of the usual chair",
+     "On the computer the map is one tile among the pictures"
+    ],
+    "weak": [
+     "Labels on the map such as Tofino mudflats and Cathedral Grove lie over busy relief and are small on the phone",
+     "The leader lines to Clayoquot, Tofino and Chesterman bunch into one tangle",
+     "The door mouldings are a little hard and bevelled beside the photographs",
+     "The tan page of 'Low water' is heavy and does not change in the dark",
+     "The computer opening is dense, with nine tiles meeting without a gap"
+    ]
+   },
+   {
+    "label": "E",
+    "detail": 7.4,
+    "creativity": 7.4,
+    "execution": 6.8,
+    "overall": 7.1,
+    "technique": "Photographs on white, one humanist sans, flat outline maps, a shaded chair drawing and a line diagram of the camera's angle of view",
+    "details_found": [
+     "Lens angle drawn from the camera itself",
+     "Thin rays show her other lenses",
+     "Camera seen from above with dials",
+     "Chair seat is woven in straw strands",
+     "Prints hang with middle at 1.55 m",
+     "Map sea takes the photograph's colour",
+     "Small dots mark her other photographs",
+     "Vancouver days numbered on map and pictures",
+     "Thumbnails step along a common horizon"
+    ],
+    "inventions": [
+     "The cone of view from the camera to the photograph, with her other lenses as thin rays",
+     "Days on the map answered by eight dated pictures below",
+     "Horizons held on one level across neighbouring pictures on the computer"
+    ],
+    "weak": [
+     "White land on flat blue or beige makes the maps look like plain diagram material",
+     "The flat camera icon and the shaded chair come from two different hands",
+     "The smallest print and its price sit almost on the left screen edge, outside the text margin",
+     "'24-70mm' breaks across two lines",
+     "The bright jetty picture with a small header makes an ordinary opening",
+     "The chair stands on a flat coloured strip with no wall, half room and half diagram"
+    ]
+   },
+   {
+    "label": "F",
+    "detail": 7.8,
+    "creativity": 7.8,
+    "execution": 7.5,
+    "overall": 7.7,
+    "technique": "Photographs, one bookish serif, a pen-like hachure map with coast lines, hand-drawn red arrows, and a room with a photographic chair",
+    "details_found": [
+     "Mountains drawn as pen hachure strokes",
+     "Water lines ripple out along the coast",
+     "Map fades out at its edges",
+     "Dotted route joins the days",
+     "Curved lettering follows Vancouver Island",
+     "Red arrows look drawn by hand",
+     "Print edges show white paper rim",
+     "Chair has turned finials and woven seat",
+     "Fine grain lies over the page ground"
+    ],
+    "inventions": [
+     "The hand-inked map looks like something from her own notebook",
+     "Photographs pinned around the map with red lines to their places",
+     "The strip opens the current picture wide between narrow slices of the others"
+    ],
+    "weak": [
+     "The map is crowded: hachures run under dates, '17 Oct' and '15 Oct' collide with coastline",
+     "Red lines cross each other, and the 9 October line crosses the strait and mainland to its place",
+     "The 12 October picture covers the coast and part of the route",
+     "The glossy orange chair looks cut out and pasted on the lilac wall",
+     "The chair stands beside empty wall while the text squeezes in at its left",
+     "The same lilac ground lies under every picture, including the warm ones"
+    ]
+   },
+   {
+    "label": "G",
+    "detail": 6,
+    "creativity": 6.7,
+    "execution": 5.7,
+    "overall": 6,
+    "technique": "Photographs over stretched, blurred enlargements of themselves, one serif, and a flat vector chair",
+    "details_found": [
+     "Background changes colour at the photo's horizon",
+     "Sky above and sand below continue outward",
+     "Thumbnail strip steps along the horizons",
+     "Second crop shows rocks much closer",
+     "Chair height is stated as 88 cm",
+     "Coordinates link to the place",
+     "Lens angle given in degrees"
+    ],
+    "inventions": [
+     "The picture's own sky and ground continue past its frame, split exactly at the horizon",
+     "The close crop halfway down the page invites a second look"
+    ],
+    "weak": [
+     "The backgrounds are smeared enlargements with visible blocks and streaks, worst behind 'Where the creek starts'",
+     "Text on the creek background is grey on mottled grey",
+     "The chair is a flat clip-art shape with an X on the seat, beside real photographs",
+     "Large empty blurred area under the text on every phone photograph page",
+     "The thumbnail strip on the phone is too small to recognise or touch",
+     "The neighbouring picture shows as a thin offset sliver at the edge and looks like a layout error",
+     "There is no map, only bare coordinates"
+    ]
+   }
+  ],
+  "why_first": "D has one idea nobody else had, a red thread in which a stitch is a night, and it carries it from the map through the days to the strip under each photograph. Looking closer keeps paying: the twist of the strands, the knots, the slack thread for two pictures of one day, the keyhole and switch by the print. The opening stays calm and leaves the fog photograph alone with her sentence.",
+  "why_last": "G has a good thought in letting sky and ground run on past the frame, but it is made of smeared, blocky enlargements that look worse the closer one zooms and make the text harder to read. The flat clip-art chair, the sliver of the next picture and the large empty areas look unfinished beside such photographs. The others offer drawn maps and cared-for rooms where G has blur and bare coordinates."
+ },
+ "photos-r3": {
+  "order_opening": [
+   "C",
+   "D",
+   "A",
+   "B",
+   "G",
+   "F",
+   "E"
+  ],
+  "order_whole": [
+   "D",
+   "B",
+   "A",
+   "C",
+   "F",
+   "G",
+   "E"
+  ],
+  "order_detail": [
+   "D",
+   "B",
+   "C",
+   "A",
+   "F",
+   "G",
+   "E"
+  ],
+  "order_creativity": [
+   "D",
+   "C",
+   "F",
+   "G",
+   "A",
+   "B",
+   "E"
+  ],
+  "order_execution": [
+   "A",
+   "B",
+   "D",
+   "C",
+   "F",
+   "E",
+   "G"
+  ],
+  "builds": [
+   {
+    "label": "A",
+    "detail": 7.7,
+    "creativity": 7,
+    "execution": 8.2,
+    "overall": 7.7,
+    "technique": "Full-bleed photographs butted without gaps, humanist sans set into their skies, computed height data drawn as layered cut-paper relief",
+    "details_found": [
+     "Relief steps cast small paper-like shadows",
+     "Tiny skerries drawn off Clayoquot Sound",
+     "Miniature strip repeats the page's exact layout",
+     "Page ground takes each photograph's colour",
+     "Titles sit in the empty sky",
+     "Titles move left or right around the subject",
+     "Old-style figures in dates and exposures",
+     "Map dims for the dark version"
+    ],
+    "inventions": [
+     "Maps as stacked cut paper, a different landscape under each picture",
+     "Strip on the computer is a small model of the whole wall"
+    ],
+    "weak": [
+     "Driftwood title is dark on mid-blue and hard to read",
+     "White titles cross the waterfall and busy leaves",
+     "Map has no place names or scale",
+     "Five-word bar at the bottom feels like an app",
+     "Newest thumbnail floats a little lost in the opening sky"
+    ]
+   },
+   {
+    "label": "B",
+    "detail": 8,
+    "creativity": 6.9,
+    "execution": 8,
+    "overall": 7.8,
+    "technique": "Photographs on tinted grounds, serif type, shaded relief maps with drawn coastlines, a rendered room with chair and window light",
+    "details_found": [
+     "Window light falls across wall and skirting",
+     "Chair throws its shadow into the light",
+     "Wood grain on slats, woven seat",
+     "Prints have pale edges and soft shadows",
+     "Neighbours named two days earlier, one day later",
+     "Red dots dated on the Europe map",
+     "Sizes hung to scale above the chair",
+     "Mountain relief visible in Alps and Pyrenees"
+    ],
+    "inventions": [
+     "Empty white seat as the opening says her sentence without explanation",
+     "Afternoon window light makes the print room feel lived in",
+     "Prints can be hung on the wall by touching a photograph"
+    ],
+    "weak": [
+     "Coast opposite China Beach breaks into stamped little loops",
+     "6 Feb label sits beside the Bremen dot, not its own",
+     "Price of the largest print nearly touches the chair",
+     "Half-width rows with squeezed captions are a familiar pattern",
+     "Contact grid is plain"
+    ]
+   },
+   {
+    "label": "C",
+    "detail": 7.9,
+    "creativity": 7.7,
+    "execution": 7.3,
+    "overall": 7.6,
+    "technique": "Photographs on fog-lilac paper grain, bookish serif, line-engraved map with hachures and water lines, cut-out photographic chair in a room",
+    "details_found": [
+     "Hachure strokes thicken on the steep slopes",
+     "Water lines echo along the coast",
+     "Dotted route joins the days",
+     "Map fades out at its edges",
+     "Hand-drawn looking red arrows",
+     "Current picture widens in the slice strip",
+     "Turned finials and woven seat on chair",
+     "Paper grain continues from the fog"
+    ],
+    "inventions": [
+     "Old engraved map with her photographs pinned to it by red lines",
+     "Whole site takes its paper colour from the fog picture",
+     "Her sentence, not the title, is the headline of each page"
+    ],
+    "weak": [
+     "Map is crowded and red leader lines cross each other",
+     "Date labels collide with coastline and hachures",
+     "Vancouver Island lettering is crossed by the dotted route",
+     "Photo-real chair looks pasted beside the line map",
+     "Same lilac ground under every picture, large empty gaps between series"
+    ]
+   },
+   {
+    "label": "D",
+    "detail": 8.8,
+    "creativity": 8.7,
+    "execution": 7.8,
+    "overall": 8.6,
+    "technique": "Photographs with a drawn, twisted red thread running through page, strip and shaded relief map; softly rendered door and wall",
+    "details_found": [
+     "Thread has visible twist and shadow",
+     "Cross-stitch knots mark each place",
+     "One stitch counted as one night",
+     "Thread gaps match the nights between pictures",
+     "Thread hangs slack between same-day pictures",
+     "Thread ends in a knot at last picture",
+     "Door handle, keyhole and light switch",
+     "Page colour drawn from each photograph"
+    ],
+    "inventions": [
+     "Red thread that counts the nights and ties map, list and strip together",
+     "Print shown beside a door and light switch instead of the usual chair"
+    ],
+    "weak": [
+     "Place names run over rough relief and leader lines touch figures",
+     "Knots pile up at Tofino and Port Renfrew",
+     "Door mouldings look bevelled by a computer",
+     "Tan ground under Low water is heavy",
+     "Two captions stacked under one picture confuse which belongs to which"
+    ]
+   },
+   {
+    "label": "E",
+    "detail": 6,
+    "creativity": 5.7,
+    "execution": 6.9,
+    "overall": 6,
+    "technique": "Photographs on plain white with a light sans, solid dark buttons, tinted relief map, flat aperture drawing",
+    "details_found": [
+     "Aperture blades drawn at true size",
+     "Horizon line runs on from the photograph",
+     "Strip pictures step to share one horizon",
+     "Small phone drawn beside print sizes",
+     "Roads and islands named on the map",
+     "Coordinates and map width given"
+    ],
+    "inventions": [
+     "Lens opening drawn at its real size, with the time it was open",
+     "The phone in the size comparison shows how small the screen is"
+    ],
+    "weak": [
+     "Opening on the phone is a cramped text header over a plain feed",
+     "Wide solid buttons look like a shop template",
+     "Same picture repeated four times down one page",
+     "Phone feed is one identical row after another",
+     "Hairline touches the foot of West coast heading",
+     "Island names float away from their islands"
+    ]
+   },
+   {
+    "label": "F",
+    "detail": 7.2,
+    "creativity": 7.3,
+    "execution": 7,
+    "overall": 7.1,
+    "technique": "Photographs on white, humanist sans, flat outline maps, vector camera with angle-of-view rays, shaded drawn chair",
+    "details_found": [
+     "Rays show her other lenses' angles",
+     "Camera from above with dials drawn",
+     "Sea takes the photograph's own colour",
+     "Numbers on map are October days",
+     "Prints hung with centres at 1.55 m",
+     "Rush seat woven in four triangles",
+     "Strip steps along a shared horizon"
+    ],
+    "inventions": [
+     "Angle of view drawn from the camera out to the edges of the picture",
+     "Gallery on the computer slides neighbours up and down to one horizon",
+     "Mark the ones you like and send me the list"
+    ],
+    "weak": [
+     "Opening on the phone is an ordinary header, picture and caption",
+     "Flat map with empty white land looks unfinished",
+     "Smallest print almost touches the screen edge",
+     "Floor is a flat stripe under a shaded chair",
+     "24-70mm breaks across two lines",
+     "Thick gaps of unused white between parts"
+    ]
+   },
+   {
+    "label": "G",
+    "detail": 6.6,
+    "creativity": 7.2,
+    "execution": 6.2,
+    "overall": 6.6,
+    "technique": "Photographs over grounds stretched and blurred out of the same photograph, serif type, flat vector chair",
+    "details_found": [
+     "Ground splits exactly at the horizon",
+     "Sky above, sand below the picture",
+     "Water ripples continue under Driftwood",
+     "Enlarged crop shows driftwood root closely",
+     "Strip thumbnails follow a shared horizon",
+     "Chair height stated as 88 cm"
+    ],
+    "inventions": [
+     "The picture's horizon runs on across the whole screen, sky above and ground below",
+     "Series headings sit in the sky of their first photograph"
+    ],
+    "weak": [
+     "Stretched ground under the creek is smeared and looks like a fault",
+     "Blocky compression patches show in the sand and sky",
+     "Chair is a flat stock-like drawing with a crossed seat",
+     "Grey headings are weak on pale and green grounds",
+     "Strip on the phone is too tiny to use, black frame clumsy",
+     "Large empty blurred area on every single page"
+    ]
+   }
+  ],
+  "why_first": "D has one idea nobody else had, a red thread whose stitches count the nights, and it runs truthfully through the map, the page and the strip. The closer one looks the more it gives: twist, knots, gaps for nights, slack between two pictures of the same day, down to a door handle and keyhole on the print page. Its map labels are a little crowded, but the whole still feels made by one person for this one photographer.",
+  "why_last": "E opens on the phone with a cramped header over a plain white feed, the arrangement any template would give. Its few good finds, the lens opening at real size and the shared horizon line, are small and sit deep in the page between heavy shop buttons and the same photograph repeated. Next to the others there is little to discover when zooming in, and little that says Ilse Brandt made it herself."
+ },
+ "photos-r2": {
+  "order_opening": [
+   "A",
+   "D",
+   "C",
+   "G",
+   "B",
+   "F",
+   "E"
+  ],
+  "order_whole": [
+   "D",
+   "A",
+   "C",
+   "G",
+   "F",
+   "B",
+   "E"
+  ],
+  "order_detail": [
+   "D",
+   "A",
+   "C",
+   "G",
+   "F",
+   "E",
+   "B"
+  ],
+  "order_creativity": [
+   "D",
+   "A",
+   "B",
+   "F",
+   "C",
+   "G",
+   "E"
+  ],
+  "order_execution": [
+   "A",
+   "D",
+   "C",
+   "G",
+   "F",
+   "E",
+   "B"
+  ],
+  "builds": [
+   {
+    "label": "A",
+    "detail": 8.3,
+    "creativity": 7.9,
+    "execution": 8.2,
+    "overall": 8.2,
+    "technique": "Full-screen photograph that runs into a page of the same fog colour; pen-line map with hachures and water lines; photographic chair in a composed room; one old-style serif with red accents",
+    "details_found": [
+     "Hachured mountains, denser where land rises",
+     "Water lines echo and fade off the coast",
+     "Nine-day route dotted between red points",
+     "Dated thumbnails tied to places by red lines",
+     "Prints have white edge and soft shadow",
+     "Woven seat and turned finials on chair",
+     "Red hand-drawn arrows beside neighbouring titles",
+     "Strip of slices, current photograph opened wider",
+     "Fine paper grain in the lilac ground",
+     "Night version turns page deep navy"
+    ],
+    "inventions": [
+     "The fog of the opening photograph becomes the paper of the whole site",
+     "Her photographs pinned by date onto a map drawn like an old engraving",
+     "Prints hung at true size over a real chair, with the sizes selectable below"
+    ],
+    "weak": [
+     "On the phone map the date captions 15 Oct and 17 Oct run into coast and hachures",
+     "Thumbnails cover coastline and the red lines cross each other and the Port Renfrew label",
+     "Chair is a cut-out with a weak shadow, and its perspective does not sit fully on the floor",
+     "Large empty gaps between series on the phone",
+     "Small locator map has no place name"
+    ]
+   },
+   {
+    "label": "B",
+    "detail": 6.2,
+    "creativity": 7.3,
+    "execution": 5.8,
+    "overall": 6.3,
+    "technique": "Photographs on grounds made from stretched and blurred parts of the same photograph; flat vector chair; serif type",
+    "details_found": [
+     "All horizons aligned across neighbouring photographs",
+     "Background changes from sky to sand at horizon",
+     "Tiny stepped strip of all nineteen photographs",
+     "Enlarged crop shows the rock's texture",
+     "Chair height given as 88 cm",
+     "Lens angle told in plain words",
+     "Previous and next carry small photographs"
+    ],
+    "inventions": [
+     "One horizon running through every photograph and through the page behind it",
+     "Series titles written into the empty sky of the photographs"
+    ],
+    "weak": [
+     "The stretched backgrounds show smears and blocky compression, worst under Where the creek starts",
+     "The chair is flat clip art with a wrong shadow beside real photographs",
+     "Heavy dark button breaks the calm",
+     "Strip on the phone is too small to read or touch",
+     "Large areas of blurred nothing on the single pages",
+     "No dark version shows in the phone-in-the-dark sheet"
+    ]
+   },
+   {
+    "label": "C",
+    "detail": 7.7,
+    "creativity": 6.8,
+    "execution": 7.6,
+    "overall": 7.4,
+    "technique": "Full-screen photograph, shaded relief maps, a rendered room with window light, a quiet serif",
+    "details_found": [
+     "Window light falls across wall and chair",
+     "Chair casts its shadow into the light",
+     "Wood grain and plank joints on floor",
+     "Relief shading on Alps and Pyrenees",
+     "Sea grows darker with depth",
+     "Page tint taken from each photograph",
+     "Neighbours labelled 'Two days earlier', 'One day later'",
+     "Relief map redrawn in night colours"
+    ],
+    "inventions": [
+     "The abandoned beach seat as opening says her sentence at once",
+     "Late window light in the print room gives the wall an hour of day",
+     "Distance in days instead of previous and next"
+    ],
+    "weak": [
+     "China Beach map has a broken chain of small outlined blobs along the southern shore",
+     "The coastline strikes through the word Bremen, and 6 Feb sits by the Bremen dot instead of its own",
+     "Size captions on the prints wall crowd the window light and nearly touch the chair",
+     "The page All at once is a plain grid without words",
+     "Small caption columns beside the half-width photographs are cramped"
+    ]
+   },
+   {
+    "label": "D",
+    "detail": 8.8,
+    "creativity": 8.8,
+    "execution": 8.1,
+    "overall": 8.6,
+    "technique": "Photographs with a drawn red twisted thread and knots, computed relief maps, a modelled door and wall, humanist sans with old-style figures",
+    "details_found": [
+     "Twist of the thread visible when enlarged",
+     "Cross-stitched knot marks every photograph",
+     "Gaps in thread count the nights",
+     "Thread hangs loose between same-day pictures",
+     "Thread ends in a knot after last photograph",
+     "Keyhole, handle and light switch give scale",
+     "Fine plaster texture on the print wall",
+     "Relief shading with pale glow along coasts",
+     "Leader lines tie dates to exact places",
+     "Page colour drawn from each photograph"
+    ],
+    "inventions": [
+     "One stitch of the thread is one night, and the same thread runs through map, page and strip",
+     "A door with a light switch as the measure for a print, instead of a chair",
+     "Her sentence set large, with the title small beneath it",
+     "On the computer the map becomes one tile among the photographs"
+    ],
+    "weak": [
+     "Place names lie directly on busy relief and are small on the phone map",
+     "Knots pile up into a red clump at Tofino and Port Renfrew",
+     "The door mouldings look like computed bevels",
+     "A thick red bar and the thread sit too close together under the strip",
+     "The phone-in-the-dark sheet shows no dark version"
+    ]
+   },
+   {
+    "label": "E",
+    "detail": 6.4,
+    "creativity": 5.3,
+    "execution": 6.6,
+    "overall": 6,
+    "technique": "Photographs stacked on white, light sans type, pale relief map, small line icons",
+    "details_found": [
+     "Aperture blades drawn at their real opening",
+     "Opening given in millimetres, 3 of 12",
+     "Phone drawn to scale beside print sizes",
+     "Stepped strip aligned on one horizon line",
+     "Hairline continues the horizon on the computer",
+     "Map names the small islands",
+     "Print sizes shown in true proportion"
+    ],
+    "inventions": [
+     "The lens opening drawn at its real size",
+     "A phone placed among the prints shows how small the picture is now"
+    ],
+    "weak": [
+     "Opening on the phone is a cramped block of text over a plain list",
+     "Full-width dark buttons look like a shop template",
+     "Long scroll of identical photograph and title rows",
+     "The horizon hairline runs through the foot of the West coast heading",
+     "The same photograph repeats four times on each page",
+     "Map labels sit away from their islands, partly over other land"
+    ]
+   },
+   {
+    "label": "F",
+    "detail": 7,
+    "creativity": 7.1,
+    "execution": 6.7,
+    "overall": 6.9,
+    "technique": "Photographs on white, outline maps in flat tints, vector camera diagram, shaded drawn chair",
+    "details_found": [
+     "Rays show the angle of each lens",
+     "Thin rays stand for her other lenses",
+     "Camera from above with dials and ribs",
+     "Rush seat and turned legs on chair",
+     "Middle of each print at 1.55 m",
+     "Map tint taken from the photograph",
+     "Dates on map match photographs below",
+     "Horizons aligned across the wide row"
+    ],
+    "inventions": [
+     "The photograph standing at the end of its own angle of view",
+     "Days of October as the only numbers on the map",
+     "Visitors mark the ones they like and send her the list"
+    ],
+    "weak": [
+     "Opening on the phone is a common white blog layout with a large gap below the text",
+     "Maps are flat, with thick simplified outlines",
+     "The camera is a stock-like icon",
+     "Prints sit almost at the screen edge, outside the text margin",
+     "The floor is a flat blue or beige strip that stops abruptly",
+     "Lens name breaks as 24- / 70mm across two lines"
+    ]
+   },
+   {
+    "label": "G",
+    "detail": 7.2,
+    "creativity": 6.5,
+    "execution": 7.2,
+    "overall": 7,
+    "technique": "Edge-to-edge photographs with titles set in them, layered cut-paper relief maps, light sans with old-style figures",
+    "details_found": [
+     "Map layers cast shadows like cut paper",
+     "Tiny islets kept along the coast",
+     "Pale glow in the sea around land",
+     "Titles placed in each photograph's quiet area",
+     "Miniature of the whole wall as navigation",
+     "Page colour taken from each photograph",
+     "Newest photograph shown on the opening"
+    ],
+    "inventions": [
+     "Terrain built as stacked paper in the colours of the fog photograph",
+     "The strip on the computer is a small copy of the actual hanging"
+    ],
+    "weak": [
+     "Fixed bar of five words covers the foot of every phone screen and feels like an app",
+     "Titles cross busy parts: the waterfall in Where the creek starts and the leaves in Moss, upwards",
+     "Driftwood is set dark on mid blue and reads weakly",
+     "The Newest thumbnail floats in the fog and disturbs the opening",
+     "Maps carry no names",
+     "Dark teal maps weigh heavily beside the photographs"
+    ]
+   }
+  ],
+  "why_first": "D is first because one idea, a red thread in which each stitch is one night, runs through map, story and photograph strip, and it holds when enlarged, down to the twist and the knots.",
+  "why_last": "E is last because its phone opening and long list are the common white template with heavy shop buttons, and its two good ideas, the real lens opening and the phone to scale, are small and far down. Next to the others it gives the eye little that is made for her alone."
+ }
+}

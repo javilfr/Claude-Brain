@@ -1,0 +1,30 @@
+from cuts import *
+import traceback
+def go(f,*a,**k):
+    try: f(*a,**k)
+    except Exception as e: print('FAIL',a[0],repr(e)[:200])
+go(by_points,'goos','gooshen',(200,300,1260,900),[(560,400),(700,680),(800,600),(520,560),(380,440)],up=1)
+go(by_points,'st_red','mixed',(30,300,200,410),[(115,355),(80,355),(150,350)],up=6)
+go(by_points,'st_slate','mixed',(210,390,290,505),[(248,455),(248,420)],up=8)
+go(by_points,'st_green','mixed',(500,140,625,330),[(555,235),(570,290),(560,200)],up=5)
+go(by_points,'st_granite','granite',(0,0,1024,768),[(500,400),(200,300),(800,400)],up=1)
+go(by_points,'st_quartz','quartz',(560,0,1010,300),[(780,100),(850,180)],up=2)
+go(by_colour,'t_larchE','larchE',(20,20,480,1000),lambda r,g,b,h,s,v:(r-b>28)|(v<.28),close=5,poly=[(340,20),(300,170),(455,420),(430,900),(300,990),(20,1000),(20,700),(180,200)])
+go(by_colour,'t_larchB','larchB',(540,360,1080,1500),lambda r,g,b,h,s,v:(r-b>10),close=5)
+go(by_colour,'t_larchC','larchC',(50,60,590,560),lambda r,g,b,h,s,v:(r-b>40)|(v<.22),close=3,poly=[(50,60),(590,60),(590,540),(420,520),(250,450),(60,390)])
+go(by_colour,'t_larchD','larchD',(130,180,620,790),lambda r,g,b,h,s,v:(r-b>14)|(v<.2),close=5,poly=[(300,180),(420,180),(500,400),(610,520),(560,780),(350,740),(150,620),(130,500)])
+go(by_colour,'t_larchA','larchA',(400,20,1520,1530),lambda r,g,b,h,s,v:((r-b>30)|(v<.25)),close=7,least=2000,poly=[(400,20),(1520,20),(1520,900),(1062,900),(1052,1200),(1050,1330),(1062,1440),(1040,1470),(985,1488),(930,1462),(880,1475),(848,1450),(905,1330),(925,1200),(952,900),(600,760),(400,500)])
+go(by_colour,'t_spruceA','spruceA',(1690,400,2000,752),lambda r,g,b,h,s,v:v<.62,close=3,poly=[(1750,400),(1810,400),(1990,860),(1960,930),(1720,930),(1700,860),(1700,700)])
+go(by_colour,'t_arveC','arveC',(400,130,960,2048),lambda r,g,b,h,s,v:(v<.42)|((g>r)&(g>b)&(v<.6)),close=3,poly=[(600,130),(680,130),(940,700),(960,1300),(800,1400),(700,2048),(560,2048),(560,1400),(420,1300),(400,700)])
+go(by_colour,'t_arveA','arveA',(60,840,480,1190),lambda r,g,b,h,s,v:v<.45,close=3)
+go(by_colour,'t_birch','birch',(0,100,620,1000),lambda r,g,b,h,s,v:((r-b>-5)&(v>.2))|((v<.3)&(r+4>b)),close=3,poly=[(230,100),(600,170),(600,520),(520,650),(400,760),(360,1000),(310,1000),(300,760),(60,600),(10,450),(30,200)])
+go(by_colour,'twig','twig',(0,0,1024,1007),lambda r,g,b,h,s,v:(v>.42)&(r-b>45)&(s>.45),close=3,least=60)
+go(by_colour,'cloudA','cloudA',(0,340,720,560),lambda r,g,b,h,s,v:(b-r<42),close=7,least=3000,poly=[(0,340),(560,350),(668,400),(672,470),(520,520),(240,528),(0,500)])
+go(by_colour,'cloudL','cloudA',(360,120,1024,325),lambda r,g,b,h,s,v:(b-r<42),close=7,least=3000)
+go(by_colour,'margna','margna',(0,0,1024,355),lambda r,g,b,h,s,v:~((b-r>60)&(v>.38)),close=9,least=20000)
+go(by_colour,'ridge','margna2',(880,560,1700,800),lambda r,g,b,h,s,v:~((b-r>70)&(v>.55))&(v<.62),close=9,least=9000)
+import glob
+N=sorted(glob.glob(f'{R}/cut/*.png')); S=Image.new('RGB',(7*330,4*330),(230,120,200))
+for i,n in enumerate(N):
+    im=Image.open(n); im.thumbnail((320,320)); S.paste(im,(i%7*330,i//7*330),im)
+S.save(f'{R}/sheets/_cuts.png')

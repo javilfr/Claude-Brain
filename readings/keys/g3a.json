@@ -1,0 +1,15 @@
+{
+ "lights": {
+  "A": "lot.medium",
+  "B": "plain.medium",
+  "C": "mirror2.medium",
+  "D": "mirror.medium"
+ },
+ "plants": {
+  "A": "mirror.medium",
+  "B": "mirror2.medium",
+  "C": "taken.medium",
+  "D": "plain.medium",
+  "E": "lot5.medium"
+ }
+}

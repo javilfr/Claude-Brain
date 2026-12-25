@@ -1,0 +1,301 @@
+{
+ "name": "which-of-two",
+ "what": "Fresh readers choose between two versions of one app, a view at a time",
+ "when_utc": "2026-12-25T00:10",
+ "helpers": 10,
+ "minutes": 0.4,
+ "tokens": 183064,
+ "pictures_from": null,
+ "result": [
+  {
+   "file": "plants-phone-000.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A feels like a real painting of my own terrace, with all my plants in it and little name tags on the ones that are thirsty, while B is neat and calm but mostly an empty wall with two plants.",
+    "worst_of_the_loser": "Large parts of B are bare: the plain yellow wall and the empty grey doorway, with the monstera cut off at the door; only the aloe of the three thirsty plants is visible, and the clean, smooth drawing looks a little like stock clip art.",
+    "best_of_the_winner": "The whole terrace is painted in visible brush strokes with one evening light: the bougainvillea mass over the wall, the drooping lemon tree with its single lemon and cracked dry soil, blue bottles casting blue light, the sparrow, the secateurs and a person's shadow, with paper tags on exactly the four plants that want water.",
+    "worst_of_the_winner": "It is crowded and loud in colour, so less calm: the middle with lemon tree, aloe, pots and shadows runs together, some tags cover the plants or pots, and a few shapes, such as the tap at the left edge and the lilac shadow patches, are rough and hard to read."
+   }
+  },
+  {
+   "file": "plants-phone-001.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like somebody really painted my terrace, with sun, long shadows, a little bird and name tags on the plants that are thirsty, while A is neat and calm but mostly a bare wall with two plants stuck in front of it.",
+    "worst_of_the_loser": "The large empty yellow wall and flat doorway leave it stiff and rather bare; the finely drawn passion flower looks pasted onto a simpler backdrop, and two of the three plants that need water (bougainvillea and lemon tree) are not in the picture at all.",
+    "best_of_the_winner": "One whole painted terrace in evening light: the mass of pink bougainvillea against the deep blue sky, the drooping lemon tree with its single lemon, long violet shadows on the terracotta tiles, and paper tags naming exactly the four plants that want water.",
+    "worst_of_the_winner": "It is busy and less calm: the lower right is crowded with pots, blue bottles and tags, the blue bottle shadows and the big dark shadow at the lower left are hard to read, and some edges look ragged, like a paint filter."
+   }
+  },
+  {
+   "file": "plants-phone-002.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "It looks like somebody painted my own terrace in evening sun, with every plant on it and little name tags on the thirsty ones, while the other is neat but mostly a bare wall with two plants.",
+    "worst_of_the_loser": "Large empty stretches of flat yellow wall and a blank grey doorway with a monstera cut off in it; only two whole plants are visible, the bougainvillea and lemon tree named in the text are not in view, and the straight-on house front with its stock-like lamp and roof tiles looks stiff and assembled.",
+    "best_of_the_winner": "The whole terrace is one painted scene with visible brush strokes: the mass of pink bougainvillea over the wall, the drooping thirsty lemon tree with a single lemon, blue glass bottles throwing blue light, a sparrow, secateurs, a watering can and a person's shadow on the tiles, with paper tags naming exactly the four that need water.",
+    "worst_of_the_winner": "It is busy and strongly coloured, so less calm: the middle is crowded, tags cover parts of plants and pots, the Swiss cheese plant tag sits on the passion flower, and some shapes such as the tap at the left edge, the blue bottle reflections and the big purple shadows are rough and hard to read."
+   }
+  },
+  {
+   "file": "plants-phone-003.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like somebody really painted my terrace, with the sun, the shadows and little things to find everywhere, and the tags show me right on the plants which ones are thirsty, while A is neat and calm but mostly a bare wall with a few plants in front of it.",
+    "worst_of_the_loser": "The big, nearly empty yellow wall and the blank grey doorway look flat and computer-made, the finely drawn passion flower looks pasted onto them, and two of the three plants that need water (bougainvillea and lemon tree) cannot be seen on the first screen.",
+    "best_of_the_winner": "The whole terrace is one painted scene in strong evening light: the pink bougainvillea over the white wall against the deep blue sky, long purple shadows on the terracotta tiles, blue glass bottles, a sparrow, secateurs, and handwritten-looking plant tags on exactly the four that want water.",
+    "worst_of_the_winner": "It is crowded and loud on the right side: plants, bottles and tags overlap, the Swiss cheese plant tag sits by the passion flower and above its own plant, and some shapes such as the tap at the left edge and the big dark shadow at the bottom are hard to make out, so it is less calm than asked."
+   }
+  },
+  {
+   "file": "plants-phone-004.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The left one feels like a painting of a real terrace in the sun, with something new to find everywhere and little tags on the plants that are thirsty, while the right one is neat and calm but mostly a bare wall with two plants.",
+    "worst_of_the_loser": "The large plain yellow wall and empty grey doorway, with a cut-off monstera; only the aloe and passion flower are fully seen, and the bougainvillea and lemon tree that need water today are not in the picture at all.",
+    "best_of_the_winner": "The whole terrace painted in visible brush strokes: the mass of pink bougainvillea against the deep blue sky, the drooping lemon tree with its one lemon, blue glass bottles with blue light, the sparrow, secateurs and watering can, and paper tags naming exactly the thirsty plants.",
+    "worst_of_the_winner": "It is busy and less calm: the lower half is crowded with hard purple shadows and tilted, rough shapes, the bottle and its blue patch by the aloe are hard to read, and tags cover parts of the plants and pots."
+   }
+  },
+  {
+   "file": "plants-all-005.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "The upper one looks like somebody really painted my terrace, with sun, shadows and a view, and the thirsty plants carry little labels, while the lower one is clear and clever but looks more like neat computer drawings put side by side.",
+    "worst_of_the_loser": "The plants look like clean computer cut-outs with repeated leaves in front of flat walls and an empty blue sky; on the phone the lemon tree screen is more than half plain blue, and the computer page below the picture turns into a plain white calendar table.",
+    "best_of_the_winner": "One whole painted terrace in deep evening light, with visible brush strokes, the bougainvillea over the wall, long shadows on the clay tiles, a drooping thirsty lemon tree with its one lemon, a small bird, and the watering days shown as terracotta tiles.",
+    "worst_of_the_winner": "It is busy: the streaky plaster behind the small text disturbs reading, the plants on the first phone screen are small and crowded, and some things such as the blue shape by the can and the caper bush by the tap are rough and hard to make out."
+   }
+  },
+  {
+   "file": "plants-all-006.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "The second one looks like somebody really painted my terrace in the evening sun, with a bird, the cans and the shadows, while the first is clearer and calmer but looks more like neat computer drawings set in a row.",
+    "worst_of_the_loser": "The plants are stiff, smooth computer drawings lined up against a flat empty sky and plain wall; the lemon tree's leaves are spiky and all alike, and the phone screen with the lemon tree is mostly blank blue.",
+    "best_of_the_winner": "The whole terrace is one painted scene with visible brush strokes, deep shadows on the clay tiles, a glowing bougainvillea, a small bird and watering cans, with name tags on the plants that need water; the calendar made of clay tiles belongs to it.",
+    "worst_of_the_winner": "It is busy: text sits on a blotchy painted wall, 'The terrace' link is nearly lost over the picture, the plants crowd together in one corner, and there is no overview of the coming days for all plants as the other one has."
+   }
+  },
+  {
+   "file": "plants-all-007.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "The painted one grabs me first, but in the other I recognise every one of my plants, see right away who needs water by the blue can beside it, and find lovely little things like the clay pots drying out and the eleven lemons, all of it calm and easy to read.",
+    "worst_of_the_loser": "The text pages lie on a restless, blotchy painted wall that disturbs the reading, and the home scene is crowded: name tags cover plants, the blue bottles and hard purple shadows are confusing, and the caper bush and tap look smeared.",
+    "best_of_the_winner": "The plants are drawn true to their kind on one coherent terrace, with a blue watering can beside each thirsty one, and the plant page tells its own story with pots drying from wet to dry clay, ten grey lemons and one yellow, and the plant's place on the terrace.",
+    "worst_of_the_winner": "The scene is rather frontal and smooth, a bit like cut-out illustrations placed side by side, with a large empty flat blue sky on the phone and a plain calendar area below on the computer."
+   }
+  },
+  {
+   "file": "plants-all-008.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B looks like somebody really painted my terrace, with sun, shadows, a little bird and a thirsty lemon tree, while A is clearer and calmer but looks more like neat computer drawings lined up against a wall.",
+    "worst_of_the_loser": "The smooth, clip-art-like drawing: flat blue sky with a lot of emptiness on the phone, plants lined up in a row, the same blue can repeated, and stiff, spiky lemon leaves that do not look like a lemon tree.",
+    "best_of_the_winner": "The painted terrace in one deep view, with the bougainvillea over the door, long violet shadows on the clay tiles, name tags only on the thirsty plants, and the watering days shown as dark wet tiles.",
+    "worst_of_the_winner": "It is busy: the brush marks behind the text disturb reading, the small 'The terrace' link gets lost over the picture, and the plants crowd together at the right on the computer beside a large empty field."
+   }
+  },
+  {
+   "file": "plants-all-009.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "The painted one grabs me first, but in the other I recognise every plant, see at once who needs water, and find lovely small things like the drying pots and the eleven lemons, and it stays calm.",
+    "worst_of_the_loser": "The brush texture runs behind the small text and makes it restless to read. The wall has ragged holes with sky showing through, and the caper bush and tap are crude blobs at close range.",
+    "best_of_the_winner": "Each plant is drawn true to its kind on one terrace, with a blue can beside each thirsty one. The clay pots drying from dark to light and the row of eleven lemons with one still yellow are made for exactly this list.",
+    "worst_of_the_winner": "The scene is frontal and a little stiff, like clean stock illustration. The second phone screen has a large empty flat blue sky, and the lemon tree's leaves look cut out and repeated."
+   }
+  }
+ ]
+}

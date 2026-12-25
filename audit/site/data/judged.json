@@ -1,0 +1,445 @@
+{
+ "marsk": {
+  "company": "Marsk",
+  "worth": 1,
+  "head": "The one that has everything you asked for",
+  "why": [
+   "Wetlands is the job itself, not a line in the advertisement.",
+   "Two days at home, a town with its own station, and your German is enough where your Danish is not.",
+   "They ask for field work and four years. You have the one, and six of the other."
+  ],
+  "watch": "Ribe is small. Go there once before you say yes, on a grey day.",
+  "step": "Write it while you still have a calm day, and lead with the field work.",
+  "water": "wetlands",
+  "lang": "da",
+  "send": "Kære Marsk\n\nJeg er landskabsarkitekt i Bremen med seks års erfaring, og jeg søger stillingen som landskabsarkitekt med fokus på vådområder i Ribe. Jeg kender både feltarbejde og planteplaner, og vand er det, jeg helst vil arbejde med.\n\nJeg taler dansk på B2-niveau og har tysk som modersmål. Jeg vil gerne komme forbi og se marsken sammen med jer.\n\nVenlig hilsen\nNora"
+ },
+ "blau-gruen-partner": {
+  "company": "Blau Grün Partner",
+  "worth": 2,
+  "head": "Rain gardens, and you keep your tram",
+  "why": [
+   "Planning for rainwater is water work, in the town where you already live.",
+   "Three days at home is the most anybody on the list offers.",
+   "The pay starts 1,000 euros above yours, and nothing has to be moved."
+  ],
+  "watch": "It is the comfortable one. Ask in the first talk how much is design and how much is calculation.",
+  "step": "Write to them, and name the rain gardens in the first line.",
+  "water": "rain gardens",
+  "lang": "de",
+  "send": "Guten Tag,\n\nDen Umgang mit Regenwasser zu planen, bevor es im Kanal verschwindet: Das ist die Arbeit, die ich machen möchte. Ich bin Landschaftsarchitektin mit sechs Jahren Berufserfahrung in Bremen; Pflanzpläne, HOAI und Vectorworks kenne ich gut.\n\nGern zeige ich Ihnen in einem Gespräch, wie ich arbeite.\n\nMit freundlichen Grüßen\nNora"
+ },
+ "city-of-vejle": {
+  "company": "City of Vejle",
+  "worth": 3,
+  "head": "A town that plans for its weather",
+  "why": [
+   "Two days at home, and the Danish they ask for is the Danish you have.",
+   "They want three years. You bring six, so you can ask for more than the lowest pay.",
+   "A public employer with climate work in the title."
+  ],
+  "watch": "The advertisement does not say how much of it is water. Ask that first.",
+  "step": "Write it before the one for Bolig Nord. Of the two it is the better.",
+  "lang": "da",
+  "send": "Kære Vejle Kommune\n\nJeg er landskabsarkitekt i Bremen med seks års erfaring og søger stillingen som landskabsarkitekt med fokus på klima. Jeg vil gerne arbejde med, hvordan en by lever med vand og vejr, og jeg kender både planteplaner og feltarbejde.\n\nJeg taler dansk på B2-niveau.\n\nVenlig hilsen\nNora"
+ },
+ "stadtgruen-kiel": {
+  "company": "Stadtgrün Kiel",
+  "worth": 4,
+  "head": "The quiet good one by the sea",
+  "why": [
+   "Two days at home, and a city that lies on the sea.",
+   "They ask for German and a driving licence. You have both.",
+   "Nothing in the list asks for something you would have to explain."
+  ],
+  "watch": "The pay starts 1,000 euros below yours. Aim for the middle of the range.",
+  "step": "Write it in German, plain and short. It is a city office.",
+  "lang": "de",
+  "send": "Sehr geehrte Damen und Herren,\n\nich bewerbe mich als Landschaftsarchitektin bei Stadtgrün Kiel. Seit sechs Jahren arbeite ich in Bremen in diesem Beruf und kenne Pflanzpläne, HOAI und die Arbeit im Gelände. Einen Führerschein habe ich.\n\nÜber eine Einladung zu einem Gespräch freue ich mich.\n\nMit freundlichen Grüßen\nNora"
+ },
+ "nordhavn-studio": {
+  "company": "Nordhavn Studio",
+  "worth": 5,
+  "head": "The best paid, and you know somebody inside",
+  "why": [
+   "The highest pay of all 34, and English is enough.",
+   "One day at home, which is what you asked for.",
+   "Mette works there. One line from her is worth more than a perfect letter."
+  ],
+  "watch": "They ask for seven years and you have six. Mette can tell you whether they count.",
+  "step": "Ask Mette before you write a word to the studio.",
+  "message": {
+   "to": "Mette",
+   "from": "2026-12-24",
+   "by": "2027-01-02",
+   "line": "ask about the job",
+   "text": "Hi Mette,\n\nNordhavn is looking for a senior landscape architect and I am thinking about it. They ask for seven years, I have six. Do they mean that strictly? And would you want to work there again?\n\nA short call would be lovely, whenever it suits you.\n\nNora"
+  },
+  "later": "Write now, with or without a word from Mette. Six years are enough to try.",
+  "lang": "en",
+  "send": "Dear Nordhavn Studio,\n\nI am a landscape architect in Bremen with six years of practice, and I would like to be your next senior landscape architect. You ask for seven years. I would be glad to show you what is in my six: planting plans, field work, Vectorworks and Rhino.\n\nMay I come and see you?\n\nKind regards,\nNora"
+ },
+ "stadt-luebeck-gruenflaechen": {
+  "company": "Stadt Lübeck, Grünflächen",
+  "worth": 6,
+  "head": "Safe, near, 30 days off",
+  "why": [
+   "Two days at home and pay that starts exactly at yours.",
+   "They ask for German and a driving licence. You have both.",
+   "Your own note says it: a city job, safe, 30 days off."
+  ],
+  "watch": "The forms take longer than the letter. Begin with them.",
+  "step": "Fill in the forms first, the letter is the short part.",
+  "forms": [
+   "Your degree certificate. They ask for a degree.",
+   "Your driving licence. They ask for that too.",
+   "Proof of German C1, if the forms want one. It is your first language.",
+   "Six years in Bremen, with dates, for the part about your work.",
+   "The letter. It is written, you only have to read it once more."
+  ],
+  "lang": "de",
+  "send": "Sehr geehrte Damen und Herren,\n\nhiermit bewerbe ich mich als Landschaftsarchitektin im Bereich Grünflächen. Ich habe sechs Jahre Berufserfahrung in Bremen, plane mit Vectorworks und nach HOAI und kenne die Arbeit im Gelände. Einen Führerschein habe ich.\n\nIch freue mich, wenn Sie mich zu einem Gespräch einladen.\n\nMit freundlichen Grüßen\nNora"
+ },
+ "skov-studio": {
+  "company": "Skov Studio",
+  "worth": 7,
+  "head": "Forests instead of water",
+  "why": [
+   "Two days at home and pay well above yours.",
+   "They ask for less Danish than you speak.",
+   "Three years wanted, six on your side."
+  ],
+  "watch": "It is forest, not coast. Decide whether that is a no before you write.",
+  "step": "Write it if forest can be your second love.",
+  "lang": "da",
+  "send": "Kære Skov Studio\n\nJeg er landskabsarkitekt i Bremen med seks års erfaring, og jeg vil gerne arbejde med skov hos jer i Odense. Planteplaner og feltarbejde kender jeg godt.\n\nJeg taler dansk på B2-niveau.\n\nVenlig hilsen\nNora"
+ },
+ "polder-office": {
+  "company": "Polder Office",
+  "worth": 8,
+  "head": "Water all day, and English will do",
+  "why": [
+   "Water is in the title.",
+   "One day at home, and nobody asks for Dutch.",
+   "Three years wanted, six on your side: that is your reason to ask for the upper half of the pay."
+  ],
+  "watch": "The lowest pay is below what you earn. Do not accept less than 4,334 euros a month.",
+  "step": "Write it in English and leave the pay for the talk.",
+  "water": "water",
+  "lang": "en",
+  "send": "Dear Polder Office,\n\nI am a landscape architect in Bremen with six years of practice, and water is the part of the work I want to do every day. I know planting plans and field work, and I work with Vectorworks and Rhino.\n\nI would be glad to show you some of it.\n\nKind regards,\nNora"
+ },
+ "fjord-falk": {
+  "company": "Fjord & Falk",
+  "worth": 9,
+  "head": "The people behind your harbour bath",
+  "why": [
+   "Coastal parks, from the office that built the harbour bath you keep a photo of.",
+   "Danish, years and Vectorworks: you have all three.",
+   "The pay starts far above yours."
+  ],
+  "watch": "Every day in the office. Ask for one at home in the first talk, not in the letter.",
+  "step": "Begin the letter with the photo of the harbour bath. It is true and nobody else has it.",
+  "water": "coastal parks",
+  "lang": "da",
+  "send": "Kære Fjord & Falk\n\nJeg har et billede af jeres havnebad, som jeg har gemt. Derfor skriver jeg.\n\nJeg er landskabsarkitekt i Bremen med seks års erfaring, tegner i Vectorworks og taler dansk på B2-niveau. Parker ved kysten er det, jeg helst vil lave.\n\nVenlig hilsen\nNora"
+ },
+ "hav-hede": {
+  "company": "Hav & Hede",
+  "worth": 10,
+  "head": "Dunes, and far from everybody",
+  "why": [
+   "Dunes: real coast, and your own exclamation mark.",
+   "German is enough, and the pay starts far above yours.",
+   "Four years wanted, six on your side."
+  ],
+  "watch": "Office every day, and in your own words three hours by train from everybody you know. Say out loud whether you want that in February.",
+  "step": "Sleep on the three hours first, then write.",
+  "water": "dunes",
+  "lang": "de",
+  "send": "Guten Tag,\n\nich bin Landschaftsarchitektin in Bremen, seit sechs Jahren im Beruf, und möchte in den Dünen arbeiten. Pflanzpläne und die Arbeit im Gelände gehören zu dem, was ich kann. Deutsch ist meine Muttersprache, Dänisch spreche ich auf Niveau B2.\n\nGern komme ich nach Esbjerg.\n\nMit freundlichen Grüßen\nNora"
+ },
+ "bolig-nord": {
+  "company": "Bolig Nord",
+  "worth": 11,
+  "head": "Solid, if the coast can wait",
+  "why": [
+   "One day at home and pay well above yours.",
+   "The Danish they ask for is the Danish you have.",
+   "Three years wanted, six on your side."
+  ],
+  "watch": "Housing, no word about water. It is the reasonable one, not the one you dream of.",
+  "step": "Write it only when the one for Vejle has gone out.",
+  "lang": "da",
+  "send": "Kære Bolig Nord\n\nJeg er landskabsarkitekt i Bremen med seks års erfaring og søger stillingen i Aalborg. Jeg kender planteplaner og Vectorworks, og jeg vil gerne arbejde med de steder, folk går forbi hver dag.\n\nJeg taler dansk på B2-niveau.\n\nVenlig hilsen\nNora"
+ },
+ "gruen-hoch-drei": {
+  "company": "Grün hoch Drei",
+  "worth": 12,
+  "head": "In your own street",
+  "why": [
+   "Three days at home, and the other two in the street where you live.",
+   "They ask for three years and good German.",
+   "No move, no train, no new town."
+  ],
+  "watch": "The pay starts 2,000 euros below yours, and there is no water in it. Name your number early.",
+  "step": "A short letter is enough. You could carry it over.",
+  "lang": "de",
+  "send": "Guten Tag,\n\nich wohne in Ihrer Straße und bin Landschaftsarchitektin mit sechs Jahren Berufserfahrung. Pflanzpläne, HOAI und Vectorworks kenne ich gut.\n\nWenn Sie mögen, komme ich auf ein Gespräch vorbei.\n\nMit freundlichen Grüßen\nNora"
+ },
+ "haus-der-gaerten": {
+  "company": "Haus der Gärten",
+  "worth": 20,
+  "head": "The one for your mother",
+  "why": [
+   "You would tell your mother about it, and that counts.",
+   "Six years wanted, six on your side, and pay well above yours.",
+   "Your German is not a question here."
+  ],
+  "watch": "Office every day, no water, and they want historic gardens. If you have none to show, it will be hard.",
+  "step": "Look for one historic garden in your own work. If there is one, write."
+ },
+ "ooststroom": {
+  "company": "Ooststroom",
+  "worth": 21,
+  "head": "Good, if they can wait for your Dutch",
+  "why": [
+   "Two days at home, and the middle of the pay is above yours.",
+   "Five years wanted, six on your side."
+  ],
+  "watch": "They ask for Dutch B1 and you have A2. Green roofs, not water.",
+  "step": "Ask in one line whether Dutch may follow within a year. Nijmegen allows it."
+ },
+ "studio-mol": {
+  "company": "Studio Mol",
+  "worth": 22,
+  "head": "Beautiful work, unsolved rent",
+  "why": [
+   "Beautiful work, you say so yourself, and English is fine.",
+   "One day at home, four years wanted, six on your side."
+  ],
+  "watch": "The pay starts below yours, in a city where you have no idea how to pay the rent.",
+  "step": "Look at three rents first. That takes ten minutes and decides it."
+ },
+ "terra-nord": {
+  "company": "Terra Nord",
+  "worth": 23,
+  "head": "They pay the move",
+  "why": [
+   "One day at home, your language, and they pay the move.",
+   "Two years wanted, so you would be the experienced one."
+  ],
+  "watch": "The pay starts 5,000 euros below yours. Only the top of the range is a step up.",
+  "step": "Write only if you would ask for 54,000 and mean it."
+ },
+ "tidewater-partners": {
+  "company": "Tidewater Partners",
+  "worth": 24,
+  "head": "The right coast, the wrong border",
+  "why": [
+   "Coast, two days at home, and your English is enough."
+  ],
+  "watch": "You would need a visa, they want somebody chartered, and the pay starts below yours.",
+  "step": "Ask whether they pay for the visa. Without a yes, let it go.",
+  "water": "coast"
+ },
+ "municipality-of-ghent": {
+  "company": "Municipality of Ghent",
+  "worth": 30,
+  "head": "The Dutch is out of reach",
+  "why": [
+   "Playgrounds and one day at home would be fine."
+  ],
+  "watch": "They ask for Dutch C1 and you have A2. That is years, not weeks.",
+  "step": "Let it go."
+ },
+ "parkwerk": {
+  "company": "Parkwerk",
+  "worth": 31,
+  "head": "Four days a week on site",
+  "why": [
+   "Good pay, and you liked that once."
+  ],
+  "watch": "You wrote down that you do not want to be on site all week. This is four days of it, and none at home.",
+  "step": "Let it go."
+ },
+ "freie-flaeche": {
+  "company": "Freie Fläche",
+  "worth": 32,
+  "head": "Competitions, so evenings",
+  "why": [
+   "Your language, and only two years wanted."
+  ],
+  "watch": "Competitions are on your list of things you do not want, and even the top of the pay is below yours.",
+  "step": "Let it go."
+ },
+ "groenbedrijf-zuid": {
+  "company": "Groenbedrijf Zuid",
+  "worth": 33,
+  "head": "Too little money, too much Dutch",
+  "why": [
+   "Two days at home."
+  ],
+  "watch": "The pay starts 8,800 euros below yours, and they ask for Dutch B2.",
+  "step": "Let it go without a bad conscience."
+ },
+ "bygd": {
+  "company": "Bygd",
+  "worth": 34,
+  "head": "Dark in winter. Very.",
+  "why": [
+   "One day at home, and villages are a good subject."
+  ],
+  "watch": "They want Norwegian, the pay starts just below yours, and your own note says the rest.",
+  "step": "Let it go."
+ },
+ "tuin-tijd": {
+  "company": "Tuin & Tijd",
+  "worth": 35,
+  "head": "A lovely job for somebody else",
+  "why": [
+   "One of the two on the list that live from old gardens."
+  ],
+  "watch": "Historic gardens, Dutch B2, every day in the office, and the pay starts below yours.",
+  "step": "Let it go."
+ },
+ "kystnaer": {
+  "company": "Kystnær",
+  "worth": 0,
+  "head": "Second talk. They want to see you again",
+  "why": [
+   "Harbours, one day at home, and they take Danish as well as Norwegian.",
+   "Five years wanted, six on your side, and the pay starts above yours."
+  ],
+  "watch": "Bergen is far from Bremen. Have one question about moving ready, so that they see you mean it.",
+  "step": "Prepare three things: one harbour you admire, one drawing to share, one question for each of the three.",
+  "water": "harbours",
+  "talk": {
+   "at": "2026-12-29T10:00",
+   "line": "by video, three people"
+  }
+ },
+ "studio-weide": {
+  "company": "Studio Weide",
+  "worth": 0,
+  "head": "First talk went well. Now the schoolyard",
+  "why": [
+   "The first talk went well, and they are asking for work, not for papers.",
+   "HOAI, five years, German: you have all of it, and the pay starts above yours."
+  ],
+  "watch": "Every day in the office, and Hamburg by train. Ask about one day at home when they make an offer, not before.",
+  "step": "One sheet: where they run, where they sit, where the rain goes. They named no day, so ask for one.",
+  "sketch": {
+   "line": "a sketch of a schoolyard"
+  }
+ },
+ "waterlinie": {
+  "company": "Waterlinie",
+  "worth": 0,
+  "head": "Sent, and read on the third",
+  "why": [
+   "Rivers, and two days at home: the closest to your wishes of those already sent.",
+   "Dutch B1 may follow within a year."
+  ],
+  "watch": "The pay starts below yours. Read is not yet an answer.",
+  "step": "Wait until it has closed, then ask once, kindly.",
+  "sent": "2026-12-01",
+  "fit": 1,
+  "water": "rivers",
+  "lang": "en",
+  "ask": "Dear Waterlinie,\n\nOn 1 December I applied for the position as landscape architect for rivers. I am still very interested. Could you tell me when you expect to decide?\n\nKind regards,\nNora"
+ },
+ "alster-plan": {
+  "company": "Alster Plan",
+  "worth": 0,
+  "head": "Sent. Nothing to do but wait",
+  "why": [
+   "Three days at home, your language, and pay that starts above yours."
+  ],
+  "watch": "No word about water in it.",
+  "step": "Leave it alone until it has closed.",
+  "sent": "2026-12-14",
+  "fit": 2,
+  "lang": "de",
+  "ask": "Guten Tag,\n\nam 14. Dezember habe ich mich bei Ihnen als Landschaftsarchitektin beworben. Die Stelle interessiert mich weiterhin sehr. Können Sie mir sagen, wann Sie entscheiden?\n\nMit freundlichen Grüßen\nNora"
+ },
+ "groenn-by": {
+  "company": "Grønn By",
+  "worth": 0,
+  "head": "Sent. They may stumble over the language",
+  "why": [
+   "Two days at home, and pay that starts above yours."
+  ],
+  "watch": "They ask for Norwegian or Swedish. Your Danish is close, but it is not what they wrote.",
+  "step": "Ask once when it has closed, and offer to speak Danish.",
+  "sent": "2026-12-09",
+  "fit": 3,
+  "lang": "da",
+  "ask": "Kære Grønn By\n\nDen 9. december sendte jeg min ansøgning som landskabsarkitekt. Jeg er stadig meget interesseret. Kan I sige, hvornår I regner med at beslutte jer? Jeg taler gerne dansk med jer.\n\nVenlig hilsen\nNora"
+ },
+ "broen": {
+  "company": "Broen",
+  "worth": 0,
+  "head": "Sent, with the footbridge drawings",
+  "why": [
+   "Bridges and paths, and your drawings fit the subject."
+  ],
+  "watch": "Even the top of the pay is below what you earn now, they want Swedish B1, and every day is in the office.",
+  "step": "Ask once when it has closed. If they say no, it was not the one.",
+  "sent": "2026-12-12",
+  "fit": 4,
+  "lang": "en",
+  "ask": "Dear Broen,\n\nOn 12 December I sent you my application together with drawings of a footbridge. I am still interested. Could you tell me when you expect to decide?\n\nKind regards,\nNora"
+ },
+ "kante-landskab": {
+  "company": "Kante Landskab",
+  "worth": 0,
+  "head": "Closed on 23 December",
+  "why": [
+   "Your note says it pays less than you earn now. It does not: 38,000 kroner a month is about 61,000 euros a year."
+  ],
+  "watch": "It was a junior post for up to two years of experience, so little is lost.",
+  "step": "Look twice at Danish pay: it is given by the month."
+ },
+ "lindholm-ko": {
+  "company": "Lindholm & Ko",
+  "worth": 0,
+  "head": "Forgotten, and not a big loss",
+  "why": [
+   "Two days at home, in a city by the water."
+  ],
+  "watch": "They wanted Swedish B2, and the pay started below yours.",
+  "step": "Nothing to do. From now on the closing dates stand on your first screen."
+ },
+ "atelier-loop": {
+  "company": "Atelier Loop",
+  "worth": 0,
+  "head": "A no, on a Sunday",
+  "why": [
+   "The pay started below yours, and there was no water in it."
+  ],
+  "watch": "A form letter says nothing about you.",
+  "step": "Nothing to do here."
+ },
+ "fold": {
+  "company": "Fold",
+  "worth": 0,
+  "head": "A no, but they kept your portfolio",
+  "why": [
+   "Your work stays in their drawer, not in the bin."
+  ],
+  "watch": "Competitions are on your list of things you do not want.",
+  "step": "Nothing now. If they write, answer the same day."
+ },
+ "rand": {
+  "company": "Rand",
+  "worth": 0,
+  "head": "They stopped the project, not you",
+  "why": [
+   "Two talks: they were interested."
+  ],
+  "watch": "The pay reached 50,400 euros at most, below yours.",
+  "step": "Nothing now. One line in spring, in case the project comes back.",
+  "ended": "the project was stopped"
+ }
+}

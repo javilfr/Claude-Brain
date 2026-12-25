@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skipping Stones</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="Skip a stone over the lake with your thumb.">
+<meta name="theme-color" content="#4f9fcb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Stones">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="art/icon-192.png">
+<link rel="apple-touch-icon" href="art/icon-180.png">
+<link rel="preload" href="fonts/old-standard-tt-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game" aria-label="The lake">
+  <canvas id="lake" aria-hidden="true"></canvas>
+  <div id="count" aria-live="polite"><canvas id="number" aria-hidden="true"></canvas><b id="unit" aria-hidden="true">skips</b><span class="said"></span><p id="under"></p></div>
+  <p id="line"></p>
+  <button id="toBest" hidden>Best throws</button>
+  <button id="sound"></button>
+</main>
+<section id="map" hidden aria-label="Best throws">
+  <div id="sheet"><canvas id="chart" role="img"></canvas></div>
+  <div id="told"><p id="toldBig"></p><p id="toldMore"></p></div>
+  <button id="again">Watch it again</button>
+  <button id="toLake">Back to the lake</button>
+</section>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>

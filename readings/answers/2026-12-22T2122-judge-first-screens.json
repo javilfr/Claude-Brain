@@ -1,0 +1,283 @@
+{
+ "name": "judge-first-screens",
+ "what": "Blind reading of first screens of the same request: three readers per subject, each in another order and with another eye",
+ "when_utc": "2026-12-22T21:22",
+ "helpers": 9,
+ "minutes": 1.3,
+ "tokens": 881012,
+ "pictures_from": "WORK/first/blind",
+ "result": [
+  {
+   "s": "pens",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 7,
+      "idea": 5.5,
+      "true_to_the_thing": 7.5,
+      "detail": 7.5,
+      "calm": 8.5,
+      "overall": 7.5,
+      "what_gives_it_away": "The tray above a specification sheet is the expected answer. All nine pens share the same soft vertical highlight, and the label-over-value grid is a standard app panel.",
+      "best_part": "Nine pens in moulded troughs, split into six inked and three dry. Each is recognisable at once: the 51's arrow clip, the 823's amber body with plunger rod, the 52's wavy chasing, the TWSBI's piston. The large hooded nib below writes in its own ink.",
+      "worst_part": "The pens are squeezed so tightly that they nearly touch, and most look too fat and torpedo-shaped, the Esterbrook and 823 above all. The ink in the 823 and 580 is muddy, the Lamy clip is a flat plate, and the lower half is plain beside the tray."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 6,
+      "idea": 6.5,
+      "true_to_the_thing": 5.5,
+      "detail": 6.5,
+      "calm": 8,
+      "overall": 6.3,
+      "what_gives_it_away": "A flat fashionable pink with a slab serif and drop shadows all round. The nib ornament is a few scattered spiral glyphs, and the blue blot at the tip is a blurred glow rather than ink.",
+      "best_part": "The fan of eight nibs along the bottom edge as the way to the other pens. Each nib has its own form and engraving, including the Waterman's heart hole, the hooded 51 and the Lamy.",
+      "worst_part": "The hero pen is wrong. The M800 cap is a pointed cone with a ribbed brass thimble on top, the clip is a spoon instead of the pelican beak, and the cap is much wider than the body it should fit. The barrel end is a blunt cut-off cone and the pink has nothing to do with the pen."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 7.5,
+      "idea": 8.5,
+      "true_to_the_thing": 7,
+      "detail": 8.5,
+      "calm": 5.5,
+      "overall": 7.6,
+      "what_gives_it_away": "The handwriting is a round-capped vector stroke with dark overlap dots, and the same wavy underline is repeated six times. The chasing on the Waterman and Onoto breaks into rectangular patches of digital noise.",
+      "best_part": "Every inked pen has just written its own model number in its own ink and at its own nib width. The dry three lie on pink blotting paper that carries the mirrored offset of those numbers. The idea comes from pens and from nothing else.",
+      "worst_part": "It is crowded. Names sit tight between one number and the next, so it takes a moment to see what belongs to what, and the lower band is crammed to the edge. The M800's ink window is a painted turquoise ring and its nib colours are reversed, the Lamy clip is a round rod, and the 823 cap is opaque brown."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 5.5,
+      "idea": 4.5,
+      "true_to_the_thing": 8,
+      "detail": 6.5,
+      "calm": 6.5,
+      "overall": 5.8,
+      "what_gives_it_away": "Rendered objects on pure white with a visible grey halo around each, like cut-out catalogue pictures. The ink scribbles are random and run into one another, and a fifth of the screen is blank for no reason.",
+      "best_part": "The pens have the most convincing light and volume of the five: real reflections in the black resin, believable gold, a good Lamy, and an open Esterbrook with its threads and nib.",
+      "worst_part": "There is no composition. The top is empty, the lower pens are ragged and pushed to the right edge, no pen is named, and the scribbles touch and do not line up with their pens. The Parker wears a blue diamond and a zigzag band, the Ranga is a plain round-ended cigar, and the TWSBI's diamonds are a few thin lines over a flat red block."
+     },
+     {
+      "letter": "E",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 6,
+      "detail": 7.5,
+      "calm": 7.5,
+      "overall": 6.9,
+      "what_gives_it_away": "Gold and cream on pure black with a deco face is the stock luxury look. The straight gradient bands and hairline callouts with dots are plain vector work.",
+      "best_part": "The 51 is cut open so that its data has a place to live: the collector fins, the breather tube the note talks about, and the ink level with its 1.6 ml. The row of barrel cross-sections, grouped by material, is a clever index.",
+      "worst_part": "Only one pen can be seen as a pen. The other eight are small coloured buttons nobody would recognise, which misses 'each has to look like the pen it is'. The cap is a fat bullet with a flat pasted arrow and is wider than the body, the blue-black ink is a bright royal blue, and the left side has large dead areas."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "E",
+     "B",
+     "D"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "D"
+     ],
+     [
+      "B"
+     ],
+     [
+      "C"
+     ],
+     [
+      "E"
+     ]
+    ],
+    "why": "C and A show all nine pens at once, each recognisable and named, and both make inked versus dry the order of the screen. C wins through an idea that belongs only to pens, each writing its number in its own ink with the blotter below, while A is the calmer and better-finished object with a more expected idea. E and B put one pen on stage and get its shape partly wrong, and D has the best-lit pens but no composition around them."
+   }
+  },
+  {
+   "s": "pens",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "E",
+      "made_by_people": 7,
+      "idea": 8.5,
+      "true_to_the_thing": 6.5,
+      "detail": 7.5,
+      "calm": 8,
+      "overall": 7,
+      "what_gives_it_away": "Smooth vector gradients on pure black, a dead-straight highlight down the barrel, and thin leader lines with dots like a stock infographic. The large empty black areas at left are left over rather than composed.",
+      "best_part": "The Parker 51 is cut open so that its data sits where it belongs: collector, breather tube, ink level and filler. Below it, the nine pens become cross-sections, each with its own wall material and ink.",
+      "worst_part": "Only one pen is recognisable on opening; the other eight are anonymous discs. The 51's nib under the hood is not shown although the cutaway invites it, the Blue-Black is a bright royal blue, and the cap is a heavy gold bullet with a crude arrow."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 6,
+      "idea": 5.5,
+      "true_to_the_thing": 8,
+      "detail": 7,
+      "calm": 7,
+      "overall": 6.5,
+      "what_gives_it_away": "Rendered objects with grey halos on pure white, like a shop catalogue. The top fifth is empty for no reason, the scribbles run into each other and off their pens, and one paragraph is dropped at the bottom.",
+      "best_part": "The most convincing pens as objects: real light on gold and resin, the 51 with its blue diamond clip, the rippled hard rubber of the Waterman and Onoto, and the Esterbrook open with its nib and lever.",
+      "worst_part": "The layout looks unfinished: a big blank top, no pen named beside it, and dry pens crammed to the right edge. The TWSBI is milky grey with a flat red block inside instead of clear, and the 823 is almost black."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 7.5,
+      "idea": 8.5,
+      "true_to_the_thing": 7,
+      "detail": 8.5,
+      "calm": 5.5,
+      "overall": 7.8,
+      "what_gives_it_away": "The handwriting is one round-capped monoline font with dark blobs at the joins and the same wavy underline six times. The blurred shadows are all identical, and labels are squeezed against the next number.",
+      "best_part": "Each inked pen has just written its own model number in its own ink and line width, and the dry ones lie on pink blotting paper that carries the mirrored ghosts of that writing. A pen person smiles at once.",
+      "worst_part": "It is crowded: the diagonal stack, loose caps and three tight rows at the bottom leave no rest. The M800 cap has a clumsy gold cone and a plain clip without the beak, the ink in the 823 and TWSBI is a flat fill, and the Ranga looks like green marble."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 5.5,
+      "idea": 5.5,
+      "true_to_the_thing": 5,
+      "detail": 6.5,
+      "calm": 8,
+      "overall": 5.8,
+      "what_gives_it_away": "A product hero on a flat salmon ground with a slab serif and soft drop shadows. The ink dot at the nib is a blurred glow, and the nib engraving is a few scattered spirals.",
+      "best_part": "The fan of eight nibs at the bottom as the way to the other pens: the hooded 51, the Lamy's brushed section, the Waterman's heart-shaped breather hole and the Esterbrook 9556 can all be told apart.",
+      "worst_part": "The hero pen is wrong: an M800 cap is nearly cylindrical with a flat crown and a pelican-beak clip, but here it is a tapered torpedo with a ridged brass cone and a spoon clip. The section is too pinched and the barrel tapers too much."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 7,
+      "idea": 5.5,
+      "true_to_the_thing": 7.5,
+      "detail": 8,
+      "calm": 8,
+      "overall": 7.6,
+      "what_gives_it_away": "The expected pen tray above a label-and-value fact sheet, with coloured dots for the inks. The slots are uniform rounded pills with an inner shadow, and the pens fill them edge to edge.",
+      "best_part": "All nine pens at true relative size in a felt tray, each recognisable at once: the 823 with its plunger rod, the TWSBI's piston screw, the chased Waterman and the pearly Esterbrook. The 51 is then shown large, writing in its own ink.",
+      "worst_part": "The lower half is an ordinary data sheet and the idea is the one everybody would have. The enlarged 51 is a smooth, empty shape with less detail than its small version, the Onoto and Pelikan carry doubtful bands, and the TWSBI goes grey against the tray."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "E",
+     "D",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "C",
+      "D"
+     ],
+     [
+      "A"
+     ],
+     [
+      "E"
+     ],
+     [
+      "B"
+     ]
+    ],
+    "why": "C adds an idea only a pen person would have (each pen writes its number, the blotter keeps the ghosts), while A wins on order and calm. E has an equally strong idea but shows only one pen, D has the best-rendered pens in an unfinished layout, and B gets its hero pen wrong."
+   }
+  },
+  {
+   "s": "pens",
+   "k": 2,
+   "r": {
+    "screens": [
+     {
+      "letter": "C",
+      "made_by_people": 7,
+      "idea": 8.5,
+      "true_to_the_thing": 6.5,
+      "detail": 8,
+      "calm": 4.5,
+      "overall": 7,
+      "what_gives_it_away": "Labels and pens are packed by formula: 'Diamine Oxblood' touches the pink sheet, pen names are squeezed between the lower pens, and the wobbly underlines are all alike. The soft shadows are the same everywhere.",
+      "best_part": "Each inked pen has just written its own model number in its own ink and nib width. The dry ones lie on pink blotting paper that carries the mirrored print of that writing. Every element comes from the subject.",
+      "worst_part": "Crowded, above all in the lower third, with a second screen jammed under the first. Faults in the pens: ink stands level inside pens that lie flat, the TWSBI cap is an opaque grey block with a shapeless clip, the engraving on the Waterman and Onoto stops in hard rectangles, and the Pelikan crown and clip are simplified."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 4.5,
+      "idea": 4,
+      "true_to_the_thing": 7.5,
+      "detail": 6.5,
+      "calm": 6,
+      "overall": 5,
+      "what_gives_it_away": "3D renders cut out on plain white with grey halos, a large empty top that looks as if something failed to load, and random scribbles that run into each other.",
+      "best_part": "The most convincing material and light: polished gold trim, glossy black resin, and the Esterbrook opened with its nib, threads and lever. The pens feel solid.",
+      "worst_part": "It looks unfinished: an empty top fifth, no names on the pens, and a scribble strip that overlaps and almost runs off both edges. Faults in the pens: band lettering is garbled, the TWSBI facets are a few stray lines, the Pilot is nearly black instead of amber, the Ranga is a round-ended stick with zebra grain, and the Lamy is blotchy."
+     },
+     {
+      "letter": "E",
+      "made_by_people": 6.5,
+      "idea": 8,
+      "true_to_the_thing": 5.5,
+      "detail": 7,
+      "calm": 7.5,
+      "overall": 6.5,
+      "what_gives_it_away": "Gold on black with thin leader lines and dots is the stock 'luxury technical' look. The metal is a plain vector gradient with a flat, offset clip shadow.",
+      "worst_part": "Only one pen is seen as a pen; the other eight are tiny coloured rings nobody can recognise, which misses 'each pen has to look like the pen it is'. Faults in the pen: the body is a fat torpedo, the arrow clip is a flat cut-out, the cap jewel is a grey half disc, the nib tip is a cone with a white ball, and the Blue-Black ink is bright blue."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 6.5,
+      "idea": 6.5,
+      "true_to_the_thing": 6,
+      "detail": 7.5,
+      "calm": 7.5,
+      "overall": 6.5,
+      "what_gives_it_away": "The flat salmon ground has no cause in the pen, the blurred blue glow at the nib is no ink blot, and the nibs share one template with different lettering.",
+      "best_part": "The row of eight nibs along the bottom as the way to the other pens. Each has its own imprint, breather hole and section, including the hooded Parker and the brushed Lamy.",
+      "worst_part": "The hero is not quite a Pelikan: the crown is a stepped gold cone, the clip lacks the beak and has two odd dots, the cap is a fat bullet out of proportion to the barrel, and the nib scrolls are scattered curls. The pink ground jumps out first."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 7,
+      "idea": 5.5,
+      "true_to_the_thing": 7.5,
+      "detail": 8,
+      "calm": 8,
+      "overall": 7.5,
+      "what_gives_it_away": "A tray above and a label-and-value sheet below is the expected collection layout. The slots are a standard inset shadow on speckled grey, and the ink dots are plain interface dots.",
+      "best_part": "All nine pens stand side by side, instantly told apart and named, at believable relative sizes. Up close there is more: chased wave patterns, levers, clip imprints, the Pilot's rod and the TWSBI's piston.",
+      "worst_part": "The lower half is an ordinary data sheet, and the enlarged Parker is a smooth, plain shape that gains nothing by being large. Faults in the pens: the TWSBI is muddy with a detached-looking piston and a red plug in the cap, ink-like shading sits inside the Pilot's cap, and the Lamy is flat with too wide a clip."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "E",
+     "B",
+     "D"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "D"
+     ],
+     [
+      "C"
+     ],
+     [
+      "E"
+     ],
+     [
+      "B"
+     ]
+    ],
+    "why": "A and C show all nine pens large enough to be recognised as themselves, with names, inks and true small parts that reward a closer look, while E and B show one pen and reduce the rest to rings or nibs. A wins by being calm and whole although its layout is expected; C has the best idea, each pen writing its own number, but is crowded at the bottom. D has the best materials but looks unfinished, with an empty top, no names and scribbles without meaning."
+   }
+  }
+ ]
+}

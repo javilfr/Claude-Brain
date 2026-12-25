@@ -1,0 +1,71 @@
+[
+ {
+  "n": 1,
+  "thing": "Nijmegen Waal",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Nijmegen_-_Waal_-_De_Oversteek_%2826223244138%29.jpg/1280px-Nijmegen_-_Waal_-_De_Oversteek_%2826223244138%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/De_Oversteek"
+ },
+ {
+  "n": 2,
+  "thing": "Aalborg Waterfront",
+  "url": "https://www.cfmoller.com/imgintra/img-88951-w758-h700-tD.jpg",
+  "page": "https://www.cfmoller.com/p/Aalborg-Waterfront-i2005.html"
+ },
+ {
+  "n": 3,
+  "thing": "Aalborg Waterfront",
+  "url": "https://www.cfmoller.com/imgintra/Aalborg-Waterfront-C-F-Moeller--img-96398-w353-h231.jpg",
+  "page": "https://www.cfmoller.com/p/Aalborg-Waterfront-i2005.html",
+  "more": [
+   "https://www.cfmoller.com/imgintra/Aalborg-Waterfront-C-F-Moeller--img-96398-w312-h204.jpg"
+  ]
+ },
+ {
+  "n": 4,
+  "thing": "Holtenau",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Kiel_Holtenau_Leuchtturm_Luftbildaufnahme_Schleuse.jpg/1280px-Kiel_Holtenau_Leuchtturm_Luftbildaufnahme_Schleuse.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Holtenau"
+ },
+ {
+  "n": 5,
+  "thing": "Genneper watermill",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Gennepermolen-1.jpg/1280px-Gennepermolen-1.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Watermill_at_Gennep"
+ },
+ {
+  "n": 6,
+  "thing": "Kootwijkerzand",
+  "url": "https://app.thefeedfactory.nl/api/assets/6659c7236b3f911aa7709f2d/kootwijkerzand-wandelen-veluwe-visit-regio-barneveld_1158846383.jpg?w=800",
+  "page": "https://veluwe.nl/en/location/kootwijkerzand-2/"
+ },
+ {
+  "n": 7,
+  "thing": "Kootwijkerzand",
+  "url": "https://app.thefeedfactory.nl/api/assets/6619231e7507ec441ea80f16/glamping-tent-bij-camping-de-midden-veluwe_981570699.jpeg?w=800",
+  "page": "https://veluwe.nl/en/location/kootwijkerzand-2/"
+ },
+ {
+  "n": 8,
+  "thing": "Kootwijkerzand",
+  "url": "https://veluwe.nl/wp-content/uploads/2025/10/locaties-veluwe.png",
+  "page": "https://veluwe.nl/en/location/kootwijkerzand-2/",
+  "more": [
+   "https://veluwe.nl/wp-content/uploads/2025/10/locaties-veluwe-768x511.png",
+   "https://veluwe.nl/wp-content/uploads/2025/10/locaties-veluwe-512x341.png",
+   "https://veluwe.nl/wp-content/uploads/2025/10/locaties-veluwe-300x200.png",
+   "https://veluwe.nl/wp-content/uploads/2025/10/locaties-veluwe-256x170.png"
+  ]
+ },
+ {
+  "n": 9,
+  "thing": "Amsterdamse Bos",
+  "url": "https://www.amsterdamsebos.nl/sites/default/files/styles/content_uncropped_large/public/pages/522651/jakoba_mulder_en_van_eesteren_30_1.jpg?itok=vxnZu3Pp",
+  "page": "https://www.amsterdamsebos.nl/history-amsterdamse-bos"
+ },
+ {
+  "n": 10,
+  "thing": "Amsterdamse Bos",
+  "url": "https://www.amsterdamsebos.nl/sites/default/files/styles/content_uncropped_large/public/pages/522651/010163002907_1_1.jpg?itok=wWdw0cly",
+  "page": "https://www.amsterdamsebos.nl/history-amsterdamse-bos"
+ }
+]

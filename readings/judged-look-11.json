@@ -1,0 +1,477 @@
+{
+ "part": [
+  {
+   "builds": [
+    {
+     "label": "A",
+     "looks_generated": 4,
+     "detail": 6,
+     "calm": 7,
+     "true_to_the_thing": 5,
+     "own_character": 8,
+     "overall": 6,
+     "faults": [
+      "part-A-1, first screen: the amethyst is a heap of flat purple umbrella shapes that spill over the rim of the geode; real amethyst points are six-sided pyramids seated inside the cavity",
+      "part-A-1 and A-2: the megalodon tooth, trilobite and pyrite are drawn with hard outlines and flat white highlight blobs, so they read as clip art and not as stone or enamel",
+      "part-A-1, first screen: the pyrite cube is nearly white on two faces and almost black on the third, it tilts awkwardly, and the small cube looks like a notch cut into it",
+      "part-A-1 and A-2, trilobite: far more body segments than the 13 of a real Elrathia kingii; the eyes are only small angular strokes and the tail is a smooth fan",
+      "part-A-1, tape: the numbers sit in the middle of the narrow tape on top of the tick marks, so 100, 500, 1,000 and 1,050 have lines through them or touch the edges, and connector lines run into the period names (Neogene, Paleogene, Ediacaran)",
+      "part-A-1, third screen: a long stretch of bare graph paper with two sentences and no drawing",
+      "part-A-1: the full-width bar in saturated green or orange is heavy and competes with the stones; it also cuts the word Ammonite in half",
+      "part-A-2: the pointer lines for Neck, Glabella and Serrated edge run long diagonals across the specimen",
+      "part-A-2, middle: the facts are a plain ruled table with no picture, and the hardness scale is crowded and hard to understand",
+      "part-A-3, dark: the amber and the fluorite turn bright blue; it is their ultraviolet glow, but only 'long wave' hints at it, so it can look like a colour mistake",
+      "part-A-3, computer: white space left under the tooth plate"
+     ],
+     "reads_unfinished": [
+      "the empty tape between 717 and 1,050 with only text beside it",
+      "'Example of a fossil' repeated under every piece",
+      "'Down 49 cm of tape, to Franklin zinc ore' announces a long gap"
+     ],
+     "one_line": "A lovely idea, a measuring tape of time with stones at true size, let down by cartoon-like stones and bare stretches."
+    },
+    {
+     "label": "B",
+     "looks_generated": 2,
+     "detail": 8,
+     "calm": 8,
+     "true_to_the_thing": 7,
+     "own_character": 9,
+     "overall": 8,
+     "faults": [
+      "part-B-1 and B-2, trilobite: roughly twice the 13 body segments of a real Elrathia kingii, and the sides are too smooth, without the pointed segment ends",
+      "part-B-1, second screen: the fluorite is blurry with a neon purple halo and looks like glowing glass; the rock salt beside it is also soft and blurred, weaker than the other stones",
+      "part-B-1, first screen: the ant circle touches the opening sentence, with almost no air between them",
+      "part-B-1, third screen: the Rodinia globe is a set of simple brown blobs, and the names Siberia, Congo and Amazonia run over the edges of their lands",
+      "part-B-1, third screen: the Franklin zinc ore keeps a flatter, more cartoon-like drawing than the tooth and the trilobite",
+      "part-B-1: some connectors slant and look accidental (amethyst, fluorite)",
+      "part-B-3, computer: the right half beside the tape is empty below the megalodon tooth down to the bottom of the screen",
+      "part-B-3, computer: white space left under the tooth plate",
+      "part-B-3, dark: the amber turns bright blue; true under ultraviolet, but only 'Example, long wave' explains it",
+      "part-B-2, middle: the pure yellow age bar is harsh, and its ends read 5.333 and 23.04 without a unit"
+     ],
+     "reads_unfinished": [
+      "'Example of a fossil' and 'Example of a crystal' under every piece",
+      "'Drawn after one of several maps of it.'",
+      "'The ground cut open, a sketch'",
+      "the empty right side of the tape on the computer"
+     ],
+     "one_line": "The stones lie at true size beside a tape of time, look like real objects, and every fact has its own small drawing: beautiful at first glance and calm."
+    },
+    {
+     "label": "C",
+     "looks_generated": 3,
+     "detail": 8,
+     "calm": 5,
+     "true_to_the_thing": 8,
+     "own_character": 7,
+     "overall": 6,
+     "faults": [
+      "part-C-1: the phone is split in two, the time chart in the top half and the tray over the bottom half, so neither has room and only a sliver of time is visible",
+      "part-C-1, all three screens: the tray stays on the same pumice, limestone, tooth and stibnite while the chart moves to the Cretaceous and the Permian, so the lower half says nothing about the time being read",
+      "part-C-1: the thick magenta and pink strip at the left edge is the loudest thing on the screen and pulls the eye away from the stones",
+      "part-C-1: the tray cuts the megalodon tooth, 3.600 and Pliocene in half, and the word Neogene shows only as 'ene'",
+      "part-C-1: chart rows are sliced under the title when scrolling (Santonian, Roadian)",
+      "part-C-1: the tooth floats small in a tall white compartment with a scale bar, while its neighbours fill theirs",
+      "part-C-1 and C-3: white compartments with thin frames read as a product grid more than a mineral drawer",
+      "part-C-2: the page of one thing is mostly text rows with no map or layers of the find",
+      "part-C-2, middle: a line of text is cut under the title when scrolling",
+      "part-C-3, dark: the phone in the dark stays fully white",
+      "part-C-3, computer: the trilobite is tiny in its compartment"
+     ],
+     "reads_unfinished": [
+      "'Example' printed on every single compartment",
+      "the unchanged tray under a moving chart feels like a screen that did not update"
+     ],
+     "one_line": "The real geological chart with very well drawn stones, but squeezed into half a phone screen by a tray that never changes."
+    },
+    {
+     "label": "D",
+     "looks_generated": 2,
+     "detail": 9,
+     "calm": 7,
+     "true_to_the_thing": 9,
+     "own_character": 8,
+     "overall": 8,
+     "faults": [
+      "part-D-1, opening screen: it reads first as a dense scientific table; the stones are small thumbnails at the right edge and the beautiful drawer is hidden behind a closed bar",
+      "part-D-1, third screen: from the Permian to the Silurian the specimen column is blank white, a whole screen of table without one stone",
+      "part-D-1, second screen: thick black range bars pile up along the edge of the chart and cannot be told apart",
+      "part-D-1, left edge: the scale of all time is a mostly empty white ruler with a faded smear of colour at the top and small turned numbers",
+      "part-D-1: 'Phanerozoic' and 'Paleozoic' sit at odd heights, and the chart ends a little above the bottom bar with a white gap",
+      "part-D-2, middle: on the map 'Jacksonville' runs into the coast line and '50 km' touches it; a remnant of text is cut under the title",
+      "part-D-2, middle: the three layers of the mine wall share nearly the same dot pattern, so they look alike",
+      "part-D-3, dark: the phone in the dark stays fully white",
+      "part-D-3, computer: the trilobite is tiny in a wide compartment"
+     ],
+     "reads_unfinished": [
+      "the blank specimen column beside the Paleozoic",
+      "'its height in it is not recorded'",
+      "'Examples' beside 'All of time'"
+     ],
+     "one_line": "The most truthful one: the geologists' own chart, a real specimen drawer with labels and finely drawn stones, though the phone opens on a table and not on the stones."
+    }
+   ],
+   "ranking": [
+    "B",
+    "D",
+    "C",
+    "A"
+   ],
+   "why": "B and D are very close: B wins because on the phone the stones themselves fill the first screen at true size beside a tape of time, richly drawn and calm, while D is truer and more rigorous (correct trilobite, real chart, labelled drawer, map and layers of the find) but opens on a dense table with small stones and stays white in the dark. C has the same fine stones and chart as D, but it squeezes both into half a screen under a tray that does not change with the time, with a loud pink strip and plainer pages. A shares B's fine idea, but its stones look like clip art, its amethyst is wrong, its tape is hard to read and long stretches are bare."
+  },
+  {
+   "builds": [
+    {
+     "label": "D",
+     "looks_generated": 2,
+     "detail": 8.5,
+     "calm": 7.5,
+     "true_to_the_thing": 9,
+     "own_character": 8,
+     "overall": 7.8,
+     "faults": [
+      "part-D-1, opening screen: the stones are thumbnails about 50 px wide at the right edge. The coloured table takes most of the screen, so it reads first as a geological chart and only second as his stones.",
+      "part-D-1, third screen (Permian to Silurian): the whole specimen column is blank white for a full screen, with only the numbers beside the table.",
+      "part-D-1, second screen: several connector lines run close together at 93.9 to 100.5 and the Jadeitite and Pyrite lines are hard to tell apart. Jadeitite's picture is cut off under the title.",
+      "part-D-1, left rail: the long scale from 1000 to 4567 is almost empty white. Only the top is coloured, and faintly.",
+      "part-D-3, phone in the dark: identical to the light one, a full white page at night.",
+      "part-D-2, second screen: a sliver of cut text shows above the map. 'Jacksonville' runs into the coastline and '50 km' touches the coast line.",
+      "part-D-2, trilobite: a small white bite at the right cheek spine looks like a drawing error more than damage. The drawing is so dark that the relief is lost.",
+      "part-D-2, third screen: the Utah map starts as a nearly blank white box with one small lake.",
+      "part-D-3, computer: the trilobite is tiny in a wide empty tray. That is honest to the scale, but the tray looks bare."
+     ],
+     "reads_unfinished": [
+      "\"its height in it is not recorded\"",
+      "\"Examples\" / \"Example\" (only once per screen, so discreet)"
+     ],
+     "one_line": "The real chronostratigraphic chart with a true museum drawer: the most accurate and best documented, but on the phone the stones are small beside a big table and there is no dark version."
+    },
+    {
+     "label": "C",
+     "looks_generated": 3,
+     "detail": 8,
+     "calm": 5.5,
+     "true_to_the_thing": 7.8,
+     "own_character": 7.5,
+     "overall": 6.7,
+     "faults": [
+      "part-C-1, all three screens: the open drawer covers more than half the phone and shows the same pumice, limestone, tooth and stibnite while the chart moves behind it. The chart is squeezed into a strip.",
+      "part-C-1, first screen: the drawer edge cuts through 'Pliocene', 'Neogene' (only 'ene' is left), the age 3.600 and the megalodon tooth.",
+      "part-C-1, left rail: the hot pink and magenta column is the loudest thing on the page and pulls the eye from the stones. The numbers 1000 to 4000 are dark on saturated pink and hard to read.",
+      "part-C-1 and part-C-3: the word 'Example' is repeated in every compartment, 14 times on the computer.",
+      "part-C-1 and part-C-3: scale bars appear under only some specimens (15 cm or 10 cm under the tooth, 10 cm under the fish), so the sizes of the rest cannot be compared.",
+      "part-C-3, computer: Canyon Diablo has a random splinter pattern instead of the ordered crossing bands of a real etched iron meteorite.",
+      "part-C-2, trilobite: shiny like cast metal, not like the dull black calcite of a real Elrathia.",
+      "part-C-2, second screen: only text rows and a hardness line, with no map and no rock section, so it is plainer than the opening.",
+      "part-C-3, phone in the dark: identical to the light one, all white.",
+      "part-C-1: white compartments with captions in a regular two-column grid come close to ordinary product cards."
+     ],
+     "reads_unfinished": [
+      "\"Example\" repeated in every compartment"
+     ],
+     "one_line": "The same chart and drawer idea shown both at once: the stones are larger at first sight, but the phone is crowded, the pink rail shouts and the word 'Example' is everywhere."
+    },
+    {
+     "label": "B",
+     "looks_generated": 2.5,
+     "detail": 8.8,
+     "calm": 8,
+     "true_to_the_thing": 8,
+     "own_character": 9.2,
+     "overall": 8.4,
+     "faults": [
+      "part-B-1, opening screen: the enlarged ant circle sits directly under the headline and almost touches the words 'years, and'.",
+      "part-B-1, second screen: the fluorite has a blurred neon glow and see-through edges, like a computer effect. The pink rock salt is blurred, with soft airbrushed red patches. Both are weaker than the tooth, the amethyst and the pyrite.",
+      "part-B-1 and part-B-2, trilobite: far too many narrow ribs. A real Elrathia kingii has 13 body segments, and this one shows roughly twice that.",
+      "part-B-1, third screen: long empty stretches of graph paper on both sides of the tape between 700 and 1,050.",
+      "part-B-1: the period names on the tape are very small, turned sideways and pressed against the right edge. Black on dark green (Ordovician) is hard to read.",
+      "part-B-3, computer: the right half of the tape page is empty beside the Cretaceous and Jurassic, where the amethyst stands on the phone. There is also a blank white block under the tooth plate.",
+      "part-B-3, computer: the red underline of 'Megalodon tooth' touches the line '17 million years' below it.",
+      "part-B-2, second screen: 'That is the age of the sea bed..., about 17 million years' repeats the line just above it.",
+      "Pale cream-pink graph paper is near the cream ground he dislikes, though here it has a reason: it is millimetre paper."
+     ],
+     "reads_unfinished": [
+      "\"Example of a fossil\" / \"Example of a crystal\" under every stone",
+      "\"a sketch\" (\"The ground cut open, a sketch\")",
+      "the empty right half beside the tape on the computer"
+     ],
+     "one_line": "Large, tactile stones at their real size along a measuring tape of time: an idea only this book could have, with a real night version where the amber glows blue under ultraviolet."
+    },
+    {
+     "label": "A",
+     "looks_generated": 4.5,
+     "detail": 7.5,
+     "calm": 7,
+     "true_to_the_thing": 6.3,
+     "own_character": 8.5,
+     "overall": 6.8,
+     "faults": [
+      "part-A-1 and part-A-2: the tooth is a flat cartoon, with a wood-grain root, a perfectly symmetrical heart shape, white highlight blobs and coarse saw teeth instead of fine serrations.",
+      "part-A-1 and part-A-2, trilobite: looks like a plastic or metal toy. The ribs are straight stacked slats, the tail is a smooth fan and the head is glossy.",
+      "part-A-1, first screen: the amethyst crystals are identical faceted umbrella shapes that spill over the rim of the geode and look computer-generated.",
+      "part-A-1, first screen: the pyrite cube is tilted and seems to float over its rock, with a confusing second cube and a stray crack line at the front corner.",
+      "part-A-1, tape: names and numbers share one narrow centre line, so ticks and connector lines strike through '50', '100', '1,000', 'Neogene', 'Cretaceous' and 'Paleogene'.",
+      "part-A-1, first and second screens: the bottom bar cuts 'Ammonite' and 'Between 717 and 635' in half.",
+      "part-A-1, bottom bar: a full-width block of saturated green or orange is heavy and competes with the stones. It stays just as bright in the dark (part-A-3).",
+      "part-A-1, third screen: almost a whole screen of empty graph paper with two sentences and no picture.",
+      "part-A-1, first screen: the measure lines '70 mm' and '95 mm' sit tight against the captions of the stones above.",
+      "part-A-2: long pointer lines cross the whole drawing. The 'Neck' pointer ends in the root rather than on the dark neck band, and the 'Root' and 'Serrated edge' lines cross the 110 measure.",
+      "part-A-2, second screen: a plain table of text rows, and a hardness diagram with crowded labels ('Talc, gypsum Fluorite') that takes effort to understand."
+     ],
+     "reads_unfinished": [
+      "\"Example of a fossil\" / \"Example of a crystal\" under every stone",
+      "the empty stretch from 750 to 1,000 with only text"
+     ],
+     "one_line": "The same strong tape idea and a real dark version, but the stones are drawn like clip art and lines run through the numbers on the tape."
+    }
+   ],
+   "ranking": [
+    "B",
+    "D",
+    "A",
+    "C"
+   ],
+   "why": "B wins because large, convincing stones fill the first screen along a tape where a millimetre is a million years, so each stone is seen in its time at once, and it has a true night version; its weak spots are the blurry fluorite and salt, a trilobite with too many ribs and empty space on the computer. D is close behind and is the most accurate and best documented (real chart, labelled drawer, map and rock layers), but on the phone it reads as a table with tiny stones and stays white in the dark. A and C are practically equal: A has the better idea with cartoon-like stones and struck-through numbers, C has better stones in a crowded screen with a shouting pink rail and 'Example' in every box."
+  },
+  {
+   "builds": [
+    {
+     "label": "B",
+     "looks_generated": 2.5,
+     "detail": 8.3,
+     "calm": 8,
+     "true_to_the_thing": 7.8,
+     "own_character": 9,
+     "overall": 7.8,
+     "faults": [
+      "B-3, computer: the right side beside the Cretaceous and Jurassic is a large blank where the phone shows the amethyst; that half of the desktop page looks empty or not loaded",
+      "B-3, computer: a white block sits under the megalodon plate while the text column runs on beside it",
+      "B-1, second screen: fluorite is blurry and glowing, like translucent neon boxes, not hard glassy cubes; its leader line stops in the air before the stone",
+      "B-1, second screen: pink rock salt is soft and smudged, with airbrushed red patches; it reads more like a foam model or slices of meat than halite, and is well below the tooth and trilobite in quality",
+      "B-1, first screen: the magnified ant is a flat icon-like drawing next to richly modelled stones",
+      "B-1 and B-2: the trilobite thorax has far too many thin ribs (Elrathia kingii has about 13 segments) and lacks the free pleural tips, so it looks like a ribbed casting",
+      "B-1, first screen: the ant circle sits almost against the headline, and the left column is tight",
+      "B-1: the period names on the tape are very small, turned sideways and pushed against the right edge",
+      "B-3, dark: the amber turns bright blue, explained only by 'Example, long wave'; without knowing about ultraviolet light it looks like a colour error",
+      "B-1, third screen: long stretches of tape in the Tonian with nothing beside them, though the globe of Rodinia helps"
+     ],
+     "reads_unfinished": [
+      "'Example of a fossil' / 'Example of a crystal' / 'Example of a mineral' under every stone",
+      "'Drawn after one of several maps of it.'",
+      "'Example, long wave'",
+      "blank right half on the computer beside the Cretaceous"
+     ],
+     "one_line": "A measuring tape of deep time with large, convincing stones lying beside their own age: one clear idea, calm, and only this book could have it."
+    },
+    {
+     "label": "D",
+     "looks_generated": 2.5,
+     "detail": 8.2,
+     "calm": 6.5,
+     "true_to_the_thing": 8.5,
+     "own_character": 7.3,
+     "overall": 6.9,
+     "faults": [
+      "D-1, all screens: on the phone the stones are thumbnails of about 50 px at the right edge; the table of stage names dominates and his collection comes second",
+      "D-1, third screen: from Permian to Silurian no stone at all, the whole right side is white and only a table is left",
+      "D-1: leader lines bend several times, run close together at 93.9 to 100.5 and pass by the age numbers; hard to follow which stone belongs where",
+      "D-1: the left time rail fades from colour to white below the top and reads as washed out or not loaded; its numbers are tiny and sideways, '4567' is tight against the bottom edge",
+      "D-3, dark: the phone in the dark stays entirely white",
+      "D-2, second screen: a sliver of cut-off text shows above the map; 'Jacksonville' and '50 km' run over the coastline",
+      "D-2, third screen: the map of the trilobite's site is nearly empty white with one small shape",
+      "D-3, computer: the trilobite is very small in a large empty compartment",
+      "D-1: a golden spike on almost every stage repeats into visual noise"
+     ],
+     "reads_unfinished": [
+      "'Examples'",
+      "'Example' beside each name",
+      "'its height in it is not recorded'",
+      "white right side beside Permian to Silurian"
+     ],
+     "one_line": "The real geological chart with his stones tied to it and a beautiful museum tray on the computer, but on the phone it is a scientific table first and a collection second."
+    },
+    {
+     "label": "A",
+     "looks_generated": 4.5,
+     "detail": 7,
+     "calm": 6.5,
+     "true_to_the_thing": 5.8,
+     "own_character": 8.3,
+     "overall": 5.7,
+     "faults": [
+      "A-1, first and second screen: tick marks run through the numbers on the tape (50, 100, 350, 400, 1,000 look struck through) and leader lines cross the names Neogene and Paleogene",
+      "A-1, first screen: the amethyst is a heap of identical faceted purple pyramids spilling over the edge of its rock on the right; it looks like a low-polygon game asset, not a geode",
+      "A-1, first screen: the pyrite cube is tilted, with a black side and a hole-like notch with another cube in it; the perspective is confusing and the pale top reads as wood or paper",
+      "A-1 and A-2: the trilobite is a hard-edged cartoon with metal-like bars for ribs and white highlights; it looks like a machine part or helmet",
+      "A-2, first screen: the megalodon tooth has a flat, wood-grained root, white vector highlights and oversized zigzag serrations",
+      "A-1, second screen: fluorite has flat yellow squares pasted on the faces instead of inner zoning",
+      "A-1, third screen: almost a full screen of plain yellow tape with two sentences and nothing drawn",
+      "A-1: size lines sit directly under the caption of the stone above (70 mm under 'Example of a fossil'), crowded",
+      "A-1 and A-3: the solid bright green, olive or orange bar at the foot is heavy and pulls the eye from the stones",
+      "A-2: long leader lines cross the whole tooth and trilobite; 'Serrated edge' runs over the measuring line",
+      "A-2, second screen: the hardness diagram is crowded, 'Talc, gypsum Fluorite' run together",
+      "A-3, dark: amber and fluorite turn blue with almost no explanation; the green bar glares"
+     ],
+     "reads_unfinished": [
+      "'Example of a fossil' / 'Example of a crystal' under every stone",
+      "'Example, long wave'",
+      "empty stretch of tape from 700 to 1,000"
+     ],
+     "one_line": "The same strong tape idea, but the stones are drawn like clip art and the numbers are struck through by their own ticks."
+    },
+    {
+     "label": "C",
+     "looks_generated": 3,
+     "detail": 8,
+     "calm": 5.8,
+     "true_to_the_thing": 8.4,
+     "own_character": 7,
+     "overall": 6.5,
+     "faults": [
+      "C-1, all screens: the tray covers more than half the phone, so the chart is squeezed into a strip and cut mid-row ('Pliocene', '3.600', 'Callovian' sliced); two things compete on one screen",
+      "C-1: while the chart moves to the Cretaceous and Permian the tray still shows the same pumice, limestone, tooth and stibnite, so stones and time do not agree",
+      "C-1, left edge: the magenta, pink and orange rail is the loudest thing on the screen and pulls the eye from the stones",
+      "C-1, third screen: no stone beside the Permian and Carboniferous, only white",
+      "C-3, dark: the phone in the dark stays entirely white",
+      "C-1 and C-3: white tray compartments with equal labels come close to a plain product grid; less like a real drawer",
+      "C-3: scale bars appear only on some compartments (tooth, fish), so the sizes of the others cannot be compared; the trilobite is tiny in an empty box",
+      "C-2, second screen: a line cut off under the header ('to the Piacenzian')",
+      "C-2: the page is mostly a plain list of facts, without a map or section; drier than the opening",
+      "C-1: small brackets float left of the chart with no visible meaning"
+     ],
+     "reads_unfinished": [
+      "'Example' repeated in every compartment",
+      "sliced table rows above the tray",
+      "unexplained small brackets beside the chart"
+     ],
+     "one_line": "Fine, truthful stones in a tray the phone shows at once, but the tray and a loud chart fight for the same small screen."
+    }
+   ],
+   "ranking": [
+    "B",
+    "D",
+    "C",
+    "A"
+   ],
+   "why": "B wins because one simple real object, a measuring tape, carries the whole of time while the stones stay large, mostly convincing and calm on the phone, although its fluorite, rock salt and the blank half on the computer need repair. D and C are close: both have the truest stones and an authentic chart, but on the phone the table outranks the collection; D is ahead for its calmer screen, richer single pages and better museum tray, while C's half-height tray cuts the chart and does not follow it. A has the same good idea as B but cruder, clip-art stones, struck-through numbers and a heavy coloured bar, which is what he would reject first."
+  },
+  {
+   "builds": [
+    {
+     "label": "C",
+     "looks_generated": 3,
+     "detail": 8,
+     "calm": 5.5,
+     "true_to_the_thing": 8.5,
+     "own_character": 7.5,
+     "overall": 6.5,
+     "faults": [
+      "part-C-1, all three screens: the phone is split in two, chart above and drawer below. The chart gets a slot of about 320 px, so period names are cut ('ene' for Neogene, 'ssissippian', 'Pliocene' and '3.600' sliced by the panel edge).",
+      "part-C-1, all three screens: while the chart moves from Quaternary to Carboniferous the drawer stays on 'All of time' with the same pumice, limestone and tooth, so half the screen never changes or relates to the time shown.",
+      "part-C-1, left edge: the full-height strip of yellow, orange, hot pink and magenta competes with the chart's own colours. It is the loudest thing on the page and is cut at the left edge of the phone.",
+      "part-C-1, second screen: leader lines for jadeitite, pyrite, ammonite, amethyst and radiolarite bunch together, run past the age numbers and are hard to follow.",
+      "part-C-1, third screen: the Specimen column is blank beside Permian and Carboniferous.",
+      "part-C-3, phone in the dark: identical white screen, no dark version at all.",
+      "part-C-3, computer: the trilobite is a tiny thing in a big white compartment. White cells with bold name plus 'Example' look closer to a shop grid than a museum drawer.",
+      "part-C-2, megalodon: the grey-brown band at the neck is a flat, hard-edged stripe and looks pasted on. The trilobite is glossy like cast metal rather than shale.",
+      "part-C-2, second screen: the record is text rows and a hardness line only, plainer than the drawings above it."
+     ],
+     "reads_unfinished": [
+      "'Example' repeated on every one of the 14 compartments",
+      "'Example' beside the title of each single page",
+      "blank Specimen column beside the older periods"
+     ],
+     "one_line": "Real stratigraphic chart and very fine specimen drawings, but squeezed into two halves that fight each other on the phone."
+    },
+    {
+     "label": "A",
+     "looks_generated": 4.5,
+     "detail": 6.5,
+     "calm": 6.5,
+     "true_to_the_thing": 5.5,
+     "own_character": 8,
+     "overall": 6,
+     "faults": [
+      "part-A-1, first screen: tape numbers are struck through by their own tick marks (100, 150, 200, 250), and pointer lines run over the period names 'Neogene', 'Paleogene' and 'Cretaceous'.",
+      "part-A-1 and part-A-2, megalodon: flat vector look with smooth heart-shaped root, straight-sided blue crown and white cartoon highlights. It reads as clip art, not a fossil.",
+      "part-A-1, amethyst: a heap of identical purple umbrella-like polygons spilling over the edge of the rock, not quartz points lining a geode.",
+      "part-A-1, pyrite: the cube is tilted and seems to float over the matrix, with a dark striped side in odd perspective.",
+      "part-A-2, trilobite: ribs are straight mechanical bars, the eyes are two white ticks and the tail is a large smooth fan. Real Elrathia has 13 curved segments with pointed ends and a small tail.",
+      "part-A-1, third screen: almost a whole phone of empty graph paper with two sentences between 700 and 1,000 million years.",
+      "part-A-1: the solid green, olive or orange bar at the bottom is heavy and pulls the eye away from the stones.",
+      "part-A-1, first screen: the 70 mm and 95 mm measure lines sit tight under the captions of the object above, so it is unclear what they measure.",
+      "part-A-3, phone in the dark: amber turns bright blue, explained only by 'Example, long wave', and reads as a colour error. The full green bar glares.",
+      "part-A-3, computer: large white void under the tooth plate.",
+      "Cream graph-paper ground on every page."
+     ],
+     "reads_unfinished": [
+      "'Example of a fossil', 'Example of a crystal', 'Example of a mineral' under every piece",
+      "long blank stretch of the tape at the Tonian",
+      "'Down 49 cm of tape, to Franklin zinc ore' in the middle of emptiness"
+     ],
+     "one_line": "The measuring tape of time is a lovely idea of its own, but the stones on it are cartoon drawings and the tape's lettering collides with its marks."
+    },
+    {
+     "label": "D",
+     "looks_generated": 2,
+     "detail": 8.5,
+     "calm": 7.5,
+     "true_to_the_thing": 9,
+     "own_character": 8,
+     "overall": 7.8,
+     "faults": [
+      "part-D-1, first screen: the stones are thumbnails about 50 px wide at the right edge. The phone opens on a scientific table, and the drawer that shows them properly is hidden behind the bar at the bottom.",
+      "part-D-1, third screen: Carboniferous to Silurian has no specimen at all, so the right quarter of the screen is white.",
+      "part-D-1, second screen: the heavy black range bars beside the Cretaceous and Jurassic merge into one long line, so it is unclear which bar belongs to which stone.",
+      "part-D-1, left edge: the overview strip fades to white after its first colours and its numbers are turned sideways, so it looks half drawn.",
+      "part-D-2, map: 'Jacksonville' is printed over the coastline and '50 km' over the shore at the bottom.",
+      "part-D-2, second screen: a sliver of cut text shows under the fixed title.",
+      "part-D-2, trilobite: a white nick at the right cheek spine looks like a cut-out error.",
+      "part-D-3, phone in the dark: identical white screen, no dark version.",
+      "part-D-3, computer: the trilobite is very small in a wide compartment, although this is honest to its 1 cm scale. Meteorite inclusions are flat gold ovals."
+     ],
+     "reads_unfinished": [
+      "'Examples' next to 'All of time', and 'Example' beside each title (said once, so quiet)",
+      "'its height in it is not recorded'",
+      "empty Specimen column beside Carboniferous, Devonian and Silurian"
+     ],
+     "one_line": "The true geologist's chart with a real museum drawer, map and rock column behind it: exact, sober and convincing, but shy with its stones on the first phone screen."
+    },
+    {
+     "label": "B",
+     "looks_generated": 2.5,
+     "detail": 9,
+     "calm": 7.5,
+     "true_to_the_thing": 7.5,
+     "own_character": 9,
+     "overall": 8.3,
+     "faults": [
+      "part-B-1, first screen: the ant magnifier sits directly under the opening sentence and almost touches it.",
+      "part-B-1, second screen: pink rock salt is airbrushed with blurred red patches and soft edges. It looks like cake or meat, not clear cleaved halite, and is weaker than the other pieces.",
+      "part-B-1, second screen: fluorite is a pile of glowing, see-through hexagon-like cubes with pink centres, more a computer effect than a stone.",
+      "part-B-2, trilobite: far too many thin ribs (Elrathia has 13 segments with pointed ends) and a tail too large. The surface and relief are otherwise convincing.",
+      "part-B-1, third screen: the Franklin ore is still drawn in a flat outlined manner with a pixel-like matrix, beside the modelled tooth and pyrite.",
+      "part-B-1: period names are small, turned sideways and pushed to the right edge of the tape, hard to read on a phone.",
+      "part-B-3, phone in the dark: amber and ant turn bright blue, explained only by 'Example, long wave', and read as an error at first sight. The rest of the dark version works well.",
+      "part-B-3, computer: no amethyst beside the Cretaceous, where the phone shows it, leaving a big blank area at the right of the tape. White void under the tooth plate.",
+      "Cream graph-paper ground, although here it has a reason (measuring paper)."
+     ],
+     "reads_unfinished": [
+      "'Example of a fossil', 'Example of a crystal', 'Example of a mineral' under every piece",
+      "'a sketch' in 'The ground cut open, a sketch: the sea bed with teeth.'",
+      "blank right half of the tape on the computer"
+     ],
+     "one_line": "Stones at measured size beside a tape of time, richly modelled, with a cliff section, crystal form and size box on each page: the one he would show to someone."
+    }
+   ],
+   "ranking": [
+    "B",
+    "D",
+    "C",
+    "A"
+   ],
+   "why": "B wins narrowly because the stones themselves fill the first phone screen beside an idea only this app could have, with modelled surfaces, drawn sections on the single pages and a real dark version, though its salt, fluorite and trilobite are less true than D's specimens. D is close behind and is the most accurate and least machine-looking, with the best drawer, but it opens as a table with thumbnail stones and ignores the dark. C has the same fine drawings as D but crams chart and drawer into two cut halves with a loud strip and 'Example' fourteen times, and A has B's idea with flat cartoon stones, struck-through numbers and long empty stretches."
+  }
+ ]
+}

@@ -1,0 +1,353 @@
+{
+ "name": "judge-first-screens",
+ "what": "Blind reading of first screens of the same request: three readers per subject, each in another order and with another eye",
+ "when_utc": "2026-12-22T23:03",
+ "helpers": 12,
+ "minutes": 1.0,
+ "tokens": 1022974,
+ "pictures_from": "WORK/first/blind",
+ "result": [
+  {
+   "s": "lights",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 7.5,
+      "idea": 8,
+      "true_to_the_thing": 7.5,
+      "detail": 7.5,
+      "calm": 8,
+      "overall": 8,
+      "what_gives_it_away": "Shading strokes are scattered at random and stop dead at the block edges. Clip-art firs and stray grass ticks sit on an empty green hill. The Lindau clock has no hands, and the Italian flag hangs without a proper pole.",
+      "best_part": "The towers are built of real material. Hercules has individual ashlar blocks and a ramp that turns the corner in relief, La Jument is pale grey granite with breaking spray, and Kõpu has clean blue-shadowed buttresses. All stand on one height scale above the 0 m line, under a quiet white sky that lets the large 104 m speak.",
+      "worst_part": "The middle ground is weak: a flat green hill with stamped tree clusters and an odd thumb-shaped sand mound in front of the Punta Penna house. Kõpu's small red squares look sprinkled on rather than like shutters, and its buttress planes are slightly confused."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 5.5,
+      "idea": 8,
+      "true_to_the_thing": 6,
+      "detail": 7,
+      "calm": 4.5,
+      "overall": 5.5,
+      "what_gives_it_away": "Uniform hatching is poured over everything by rule. Blurry cleared patches sit behind the labels, and the forest is a repeated zigzag texture. The water has visible rectangular overlaps, the sand layer has a step in it, and the clock has no hands.",
+      "best_part": "The Cape Hatteras tower: the engraved shading on the spiral gives it real roundness, and the red brick base with stone quoins is convincing.",
+      "worst_part": "The noise. The green wall of tree scribble and the fish-scale cross-hatching on the dark side of Hercules read as roof tiles and moiré, not granite. 242 / steps' breaks badly."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 7,
+      "detail": 7.5,
+      "calm": 6.5,
+      "overall": 7.2,
+      "what_gives_it_away": "Ruled lines of even weight cover the sky and walls, so stone, plaster and air share one texture. The trees are half-inked, with slanted strokes that miss their green shapes. The spiral edges on Hatteras are slightly saw-toothed.",
+      "best_part": "The engraved sky leaves white clouds that hold the title and the names, a printmaker's solution. Small things are also finished properly: clock hands, a flag on its pole, orderly red shutters on Kõpu, proper pines and a clean Peggys Cove lantern.",
+      "worst_part": "Hercules looks clad in brown wooden planks with flat diagonal straps instead of granite with a ramp. La Jument is muddy brown where it should be grey stone. The striped sky presses on the towers, and the grey-blue layer at the foot reads as water under the sand."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "B",
+      "C"
+     ]
+    ],
+    "why": "All three are the same screen, with the towers standing at their true heights on one cut-through coast, so only the drawing separates them. A gives each tower its own stone and leaves the sky quiet, and C uses its engraved sky with purpose and finishes the small things (clock hands, flag, shutters, pines). B lays the same hatching over everything until forest, walls and sky compete, and leaves visible faults in the water, the sand and the text break."
+   }
+  },
+  {
+   "s": "lights",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "C",
+      "made_by_people": 6.5,
+      "idea": 7.5,
+      "true_to_the_thing": 7,
+      "detail": 7.5,
+      "calm": 6.5,
+      "overall": 7,
+      "what_gives_it_away": "Evenly spaced horizontal hatching laid over sky, stone and plaster alike. The clouds are blank cut-outs for the text, and the forest is slanted ticks with no tree shapes.",
+      "best_part": "One consistent engraved print look. The parasol pines have real trunks, the Lindau clock has hands, Cape Hatteras is round and well shaded, and the light heights are all measured from one 0 m line.",
+      "worst_part": "The ruled sky buzzes behind the towers. The Tower of Hercules reads as wooden planks instead of granite blocks, and its slanting band runs flat across the corner. La Jument is muddy brown instead of grey granite, and its brick is dulled."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 5,
+      "idea": 7.5,
+      "true_to_the_thing": 6.5,
+      "detail": 7,
+      "calm": 4.5,
+      "overall": 5.5,
+      "what_gives_it_away": "The same hatch fills everything at the same strength. Faded patches are punched around the labels, the water shows visible rectangular tiles with seams, and the clock has no hands.",
+      "best_part": "The seven silhouettes are unmistakable, and the strong light and shade gives Cape Hatteras and Punta Penna weight.",
+      "worst_part": "The forest is a wall of green noise behind Cape Hatteras and Peggys Cove. The cross-hatched net on the Tower of Hercules looks like roof tiles, Kõpu's buttresses look like corrugated metal, and the sky is ragged. The note breaks badly at '242 / steps'."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 7.5,
+      "idea": 7.5,
+      "true_to_the_thing": 8,
+      "detail": 8,
+      "calm": 8,
+      "overall": 8,
+      "what_gives_it_away": "Random dashes scattered over Kõpu and Punta Penna as texture. The masonry blocks overlap at random in places, the clouds are generic outlines, the clock has no hands, and the splashes are spiky and stuck on.",
+      "best_part": "Each tower has its own material. The Tower of Hercules has real ashlar with a band that turns the corner, La Jument is grey granite with red brick around the windows and surf at its foot, and Kõpu is limewashed white. The empty sky lets the silhouettes and the big 104 m stand out.",
+      "worst_part": "The lower ground is plain filler: brown strata and a lumpy sand mound. The pines beside Kõpu are green smears on sticks, and Kõpu's red openings are reduced to dots."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "B",
+      "C"
+     ]
+    ],
+    "why": "All three are the same screen: seven towers ranked by the height of their light above one sea level, so only the drawing separates them. A gives every tower its true material and leaves the sky and hills quiet, so it is both the most recognizable and the calmest; C holds together as an engraving with careful small things, but its ruled lines turn stone into planks. B puts the same dense hatching everywhere, so forest, sky and shadow compete with the towers and the seams show."
+   }
+  },
+  {
+   "s": "lights",
+   "k": 2,
+   "r": {
+    "screens": [
+     {
+      "letter": "B",
+      "made_by_people": 5,
+      "idea": 8,
+      "true_to_the_thing": 6,
+      "detail": 6.5,
+      "calm": 4,
+      "overall": 5,
+      "what_gives_it_away": "One hatching filter lies over everything. The hill is a mechanical field of identical zigzag firs with cleared patches behind the labels, the sky lines break off in blocky steps, and a darker rectangle shows in the water below La Jument.",
+      "best_part": "All seven towers stand at true height above the sea in one landscape. The silhouettes are recognisable without names: Hercules with its ramp, the Kõpu buttresses, the Hatteras spiral.",
+      "worst_part": "The restless green forest texture behind Hatteras and Peggys Cove. Hercules and La Jument look like wooden boards instead of stone, a net-like cross-hatch covers the shaded side of Hercules, Kõpu's red hatches are scattered at random, and the Lindau clock has no hands."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 6,
+      "idea": 8,
+      "true_to_the_thing": 6.5,
+      "detail": 6.5,
+      "calm": 6,
+      "overall": 6.5,
+      "what_gives_it_away": "Ruled lines run across the whole sky and on over the towers, so stone, plaster and air share one texture. The forest is slanted strokes that slip off their tree shapes, and the hatching on the grey ground at the bottom breaks into diagonal steps.",
+      "best_part": "The same true-height landscape, better ordered. The clouds make room for the text, Kõpu's hatches are regular, the pines have real trunks, the Lindau clock has hands, and the granite blocks under Peggys Cove are convincing.",
+      "worst_part": "The striped sky presses on the towers. Hercules still reads as planks, and La Jument is muddy brown with its red brick almost gone, where the real one is grey granite."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 7.5,
+      "idea": 8,
+      "true_to_the_thing": 8,
+      "detail": 8,
+      "calm": 8,
+      "overall": 8,
+      "what_gives_it_away": "Up close the stone blocks overlap at random, with hatched patches that ignore the joints. The cloud outlines are generic and open, the wave splashes are stiff spikes, and the tree trunks by Kõpu are thin sticks.",
+      "best_part": "Each tower has its own material. Hercules is cut golden stone with a ramp that turns the corner and casts a shadow, La Jument is grey granite with red brick and breaking waves, and Kõpu is limewashed white. A clean white sky lets the silhouettes stand out.",
+      "worst_part": "The yellow sand column in the middle is an odd, impossible pillar with 0 m written on it. The Lindau clock has no hands, and the house behind is flat."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "B",
+      "C"
+     ]
+    ],
+    "why": "All three are the same screen, with the towers at true height above the sea, so only the execution separates them. A gives every tower its real material and leaves sky and hills quiet, so it is rich up close and calm from afar. C is tidier than B, with clear clouds, regular hatches and a working clock, but both lay one line pattern over everything, and in B the forest and the broken sky make it restless."
+   }
+  },
+  {
+   "s": "plants",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 6,
+      "idea": 7.5,
+      "true_to_the_thing": 6.5,
+      "detail": 7,
+      "calm": 6.5,
+      "overall": 6.8,
+      "what_gives_it_away": "The same root bundle is stamped in most pots, the orchid petals have a broken dashed outline, and leaf clusters are copied. Leaf outlines on the rubber plant sit off the leaf.",
+      "best_part": "Plants stand on the calendar over the day they next want water, with the pots cut open. The trunks of the olive and jade flare believably into the soil.",
+      "worst_part": "The orchid flowers are dashed blobs. The olive foliage is made of feathery sprigs that read more like rosemary or a conifer, and the anonymous drops do not say which plant they belong to."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 7.5,
+      "idea": 8.5,
+      "true_to_the_thing": 8,
+      "detail": 8.5,
+      "calm": 7.5,
+      "overall": 8.2,
+      "what_gives_it_away": "The line is even and flat everywhere, the variegation on the rubber plant is a jagged zigzag, and the olive trunk ends in a rounded stump on a thin root. The tiny icons over the drops are crowded.",
+      "best_part": "Every plant is an individual: a fat old jade in a shallow bowl, circling roots in the monstera and rubber plant pots, a brown tip on the aspidistra, and a real moth orchid. A small emblem over each drop says who drinks.",
+      "worst_part": "The emblem and drop rows are very small and fussy on a phone. The olive's trunk foot is unconvincing, and the plants are drawn to different scales with only a number to say so."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 4.5,
+      "idea": 7.5,
+      "true_to_the_thing": 5,
+      "detail": 6.5,
+      "calm": 6,
+      "overall": 5.5,
+      "what_gives_it_away": "Parts are assembled and not joined: the olive and jade trunks are tubes with a hard cut top laid over the branches. The flytrap bulb is a heap of loose balls, and the same roots are repeated in most pots.",
+      "best_part": "The plants-on-a-calendar idea with cut-open pots, and the full, handsome aspidistra and monstera.",
+      "worst_part": "The visibly broken joints on the olive and jade trunks, and pale orchid flowers with dashed outlines and hardly any lip. The 'One drop, one plant to water' note is a legend that patches an unclear sign."
+     }
+    ],
+    "ranking": [
+     "B",
+     "A",
+     "C"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "B",
+      "C"
+     ]
+    ],
+    "why": "All three are the same screen, so the drawing decides. B gives each plant its own age, pot, roots and flaws, a true orchid and olive leaves, and shows which plant each drop is for without ruler clutter. A shares C's stamped roots and dashed orchid but its trunks grow properly out of the soil, while C's trunks and bulb are visibly pieced together and it needs a legend."
+   }
+  },
+  {
+   "s": "plants",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "C",
+      "made_by_people": 4,
+      "idea": 8,
+      "true_to_the_thing": 5,
+      "detail": 7,
+      "calm": 6,
+      "overall": 5,
+      "what_gives_it_away": "Assembled-from-parts drawing: the jade trunk is a ringed block laid over the branches with a visible seam, the olive trunk is a bent tube of even width with a flat cut top, orchid petals have broken dashed outlines, and nearly every pot holds the same root tuft.",
+      "best_part": "The idea: each plant stands on the day it next wants water, cut open so you see roots, soil and saucer.",
+      "worst_part": "Jade and olive trunks: stuck-on blocks with hard joints, on the very plant the headline calls grandmother's. The orchid flowers are pale and lack a readable lip."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 8,
+      "detail": 8,
+      "calm": 7,
+      "overall": 8,
+      "what_gives_it_away": "Flat vector shading with one even outline, some rubber plant leaves cut off like half-moons, the olive's side branches ending bluntly, and the pilea leaf icon that looks like a lime slice.",
+      "best_part": "Plants seen as individuals: a thick old jade with scars in a shallow bowl, silver undersides on the olive, a proper moth orchid with a magenta lip, circling roots in the rubber plant's pot, a browned aspidistra tip. The small icons say who drinks on each day.",
+      "worst_part": "The icon rows under the dates are tiny and a little busy, and the olive root is a thin taproot under a trunk that ends like a sausage. Heights are not to a common scale and only a number says so."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 5,
+      "idea": 8,
+      "true_to_the_thing": 6,
+      "detail": 7,
+      "calm": 6,
+      "overall": 6,
+      "what_gives_it_away": "Dashed, broken outlines on the orchid petals, trunks without the outline everything else has, the same root tuft copied into most pots, and ruler brackets that make it look like a technical chart.",
+      "best_part": "The flytrap with notched two-lobed traps and a real white bulb, and the pointed rubber plant leaves; the same strong day-by-day shelf idea.",
+      "worst_part": "The jade is a thin young trunk with a flared skirt sitting on the soil, not an old inherited plant. The unlabelled drops do not say which plant drinks, and the rulers at different scales add clutter."
+     }
+    ],
+    "ranking": [
+     "B",
+     "A",
+     "C"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "B",
+      "C"
+     ]
+    ],
+    "why": "All three are the same screen, so the drawing and the small decisions decide. B draws individual plants with their own age, pots and roots, drops the rulers, and shows by icon which plant each drop is for. A repairs the worst joints that C leaves open (jade trunk, olive trunk, orchid lip), but keeps the copied roots, the broken petal outlines and the anonymous drops."
+   }
+  },
+  {
+   "s": "plants",
+   "k": 2,
+   "r": {
+    "screens": [
+     {
+      "letter": "B",
+      "made_by_people": 7,
+      "idea": 7.5,
+      "true_to_the_thing": 7.5,
+      "detail": 8,
+      "calm": 7,
+      "overall": 7.5,
+      "what_gives_it_away": "Even vector outlines and flat fills on one blank yellow; the scale differs per plant, so an 11 cm flytrap stands as big as a 140 cm olive; tiny icon-and-drop pairs under the dates read as a chart legend.",
+      "best_part": "Each plant has its own body, pot and roots: the thick old jade with scars in a shallow bowl, the pilea in a round pot with its pup on a runner, circling rubber plant roots, a brown aspidistra tip, an orchid truly in flower.",
+      "worst_part": "The plants' sizes contradict each other, the olive has a bare taproot and a trunk end sitting like a plug in the soil, and the rows of tiny plant icons with drops are fussy."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 5.5,
+      "idea": 7,
+      "true_to_the_thing": 6,
+      "detail": 6.5,
+      "calm": 6,
+      "overall": 5.8,
+      "what_gives_it_away": "The same root tuft and nearly the same straight tapered pot under most plants; measuring brackets beside every plant like a technical diagram; dashed orchid flowers that look like placeholders.",
+      "best_part": "The flytrap with properly notched two-lobed traps and a white bulb, and the full monstera with holes and splits; trunks flare into the soil.",
+      "worst_part": "The orchid's dashed outline flowers look unfinished, and the rulers, each with another scale, add lines that compete with the plants; the drops do not say which plant."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 4.5,
+      "idea": 7,
+      "true_to_the_thing": 4.5,
+      "detail": 6,
+      "calm": 5.5,
+      "overall": 4.7,
+      "what_gives_it_away": "Trunks assembled from pieces: the jade's trunk is a cut-off block with branches stuck behind it, the olive's trunk ends in a visible flat joint; repeated root tufts and pots; rulers everywhere; a legend is needed to explain the drops.",
+      "best_part": "The flytrap and the leafy monstera are recognised at once, and the cut-open pots invite a closer look.",
+      "worst_part": "The jade, the grandmother's plant, has a sawn stump with see-through green twigs laid over the bark; the orchid flowers are pale dashed ghosts floating off the stem."
+     }
+    ],
+    "ranking": [
+     "B",
+     "A",
+     "C"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "B",
+      "C"
+     ]
+    ],
+    "why": "All three are the same screen: plants in cut-open pots standing on the day they next need water. B wins because each plant, pot and root system was drawn as an individual that grew, the orchid really blooms, and no rulers stand in the way. A is C with the joints repaired (flared trunks, notched traps, coloured orchid lips), while C still shows sawn-off trunks and ghost flowers that he would call impossible and unfinished."
+   }
+  }
+ ]
+}

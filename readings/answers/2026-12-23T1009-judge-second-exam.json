@@ -1,0 +1,938 @@
+{
+ "name": "judge-second-exam",
+ "what": "Blind reading of five kinds of work the brain was never tuned on, each built three or four times; every reader has letters and an order of their own",
+ "when_utc": "2026-12-23T10:09",
+ "helpers": 9,
+ "minutes": 1.5,
+ "tokens": 995253,
+ "pictures_from": null,
+ "result": [
+  {
+   "t": "jobs",
+   "reader": 1,
+   "r": {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 7.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 9.5,
+      "made_for_each_device": 8.5,
+      "overall": 8.5,
+      "faults": [
+       "A-5, computer, strip of roots: root lines run into or right against names (Stadt Lübeck, Studio Weide, Groenbedrijf, Freie Fläche, Tuin & Tijd, Atelier Loop); three staggered rows of small names are hard to match to their plant",
+       "A-1, opening on the phone: the strip is cut at the right edge ('Ky / talk'), and only about seven of the 34 jobs show at first",
+       "A-1, further down: many screens of brown bands with text only, no plant beside the job, heavy and monotonous after the rich opening",
+       "A-2, Kante page: large empty sky above a small plant",
+       "A-3, Broen: the small letter tag and red marks behind the stems are hard to read",
+       "A-3 and A-5: small worms and stones beside the headings are decoration without information",
+       "A-5, computer, meadow: neighbouring plants overlap, so single jobs merge in the middle"
+      ],
+      "reads_unfinished": [
+       "\"Nothing to do\" (twice, as a heading)",
+       "\"Search for the ad\" (no direct link to it)"
+      ],
+      "one_line": "A flowering bank where every job is its own plant, ordered by closing day: made for a landscape architect and for nobody else, with the three things for today right under it."
+     },
+     {
+      "label": "B",
+      "looks_generated": 4,
+      "detail": 8.5,
+      "calm": 6.5,
+      "true_to_the_thing": 8,
+      "own_character": 8,
+      "made_for_each_device": 8,
+      "overall": 7.5,
+      "faults": [
+       "B-5, computer, Fjord & Falk: the second line of the quote, 'a photo of.”', lies over the row of house roofs",
+       "B-1, opening on the phone: about twenty small pictures in a tight grid of four columns, names and dates touching the picture below (Skov Studio 9 Jan on the lighthouse, Marsk under the boats' line); today's tasks come only at the bottom",
+       "B-5 and B-1: water lines and piers run through the names City of Vejle and Kystnær; rain drops fall on '15 Jan'",
+       "B-1, third and fourth screen: large empty grey and dark brown areas, uneven distances between the entries under 'Over'",
+       "B-1 and B-5: the willow is a flat cap with detached strips, its trunk does not meet the crown",
+       "The flat vector houses and trees come close to stock illustration",
+       "B-2, map: many dots without a name, one dot half behind the label Blau Grün"
+      ],
+      "reads_unfinished": [
+       "\"Nothing to send.\" (three days in a row)",
+       "\"Look up the advertisement\" (no direct link to it)",
+       "empty ground between 'Parkwerk' and 'Over'"
+      ],
+      "one_line": "A cheerful cut-paper landscape with a recognisable little scene for each job and lovely job pages, but crowded on the phone and close to stock illustration."
+     },
+     {
+      "label": "C",
+      "looks_generated": 3,
+      "detail": 8.5,
+      "calm": 8,
+      "true_to_the_thing": 9,
+      "own_character": 8,
+      "made_for_each_device": 8.5,
+      "overall": 8.2,
+      "faults": [
+       "C-1 and C-5: pins crowd around Bremen, Hamburg and Lübeck; the house covers a pin, one yellow pin is darkened by a shadow, and pin heads sit away from their towns so labels are hard to match",
+       "C-5, computer: orange lines cross Denmark and run behind the labels Fjord & Falk, Vejle and Hav & Hede",
+       "C-5, computer: more than half of the opening map is Britain, Ireland and sea, where she has no job",
+       "C-1, further down: after the map a plain white list with the same block repeated, and town maps that look alike and say little about the job",
+       "C-1: blue pins of 'the rest' have no names on the phone or the computer",
+       "C-3: the yellow bar at the side of the note and the row of five identical office tiles are stock pieces",
+       "C-1: no way to move between parts of a very long page is visible"
+      ],
+      "reads_unfinished": [
+       "\"Drawn after the job title, not one of their projects.\"",
+       "\"the rest\"",
+       "\"The ad gives the number of days, not which ones.\""
+      ],
+      "one_line": "A superb layered-paper map with the three red pins of today: the quickest to understand and grand on a computer, but the list below is plainer and the idea is about places more than about her work."
+     },
+     {
+      "label": "D",
+      "looks_generated": 4,
+      "detail": 5.5,
+      "calm": 8.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 6,
+      "made_for_each_device": 5.5,
+      "overall": 5.8,
+      "faults": [
+       "D-1, opening on the phone: the drawing is small, plants overlap around 9 to 12 January and the numbers 2 8 3 6 are pressed together",
+       "D-1 and D-2: screen after screen of grey text and thin lines with no picture, all sections look the same",
+       "D-5, computer: wide empty margins and an empty upper right, the phone page in two columns",
+       "D-1: the third task of today falls below the first screen",
+       "D-2, fourth screen: a line of text is cut at the top under an empty band",
+       "D-3 and D-5: job pages open with text only, no picture of the job or place until far down",
+       "D-1: the pay marks are tiny and have no explanation where they stand"
+      ],
+      "reads_unfinished": [
+       "\"Nothing planned\" (twice)",
+       "\"No other date is noted, so ask them if you aren’t sure.\"",
+       "\"Closing this week, not on the plan\"",
+       "empty upper right half on the computer"
+      ],
+      "one_line": "Sober, exact and the best in its reasons, with one fine small drawing, but it reads as a well-set document and is far too bare for somebody who wants detail in every part."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "B",
+     "D"
+    ],
+    "why": "A turns her own trade into the page: each job is a different, finely drawn plant whose state says worth it or not and whose place says when it closes, and both the phone and the computer lead straight to today's three things. C is very close behind, clearer at first glance and splendid on a wide screen, but its long list is plainer; B has the most charming job scenes yet crowds the phone and lets a quote run over the roofs. D is the calmest and most exact in words, but it is mostly text and looks bare on the computer."
+   }
+  },
+  {
+   "t": "jobs",
+   "reader": 2,
+   "r": {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 3.5,
+      "detail": 8.5,
+      "calm": 6.5,
+      "true_to_the_thing": 8,
+      "own_character": 8,
+      "made_for_each_device": 8,
+      "overall": 7.4,
+      "faults": [
+       "C-1, first phone screen: twenty small pictures in a rigid four-column grid, almost touching; the three tasks for today sit below them at the bottom, and only the sentence at the top rescues the order",
+       "C-1, first screen: names and dates lie on the edges of the hill layers (Skov Studio 9 Jan, City of Vejle), and the windmill and heron push up against the boat names",
+       "C-1, first screen: Studio Weide's willow runs into the white silo of Nordhavn, so the two places read as one; the tree crown is a pale see-through blob detached from its hanging leaves",
+       "C-5, computer, job page: the second line of the quote, 'a photo of.', runs into the roofs of the skyline",
+       "C-5, computer, opening: the names Kystnær and City of Vejle touch the water strokes under their pictures; rain drops from Blau Grün fall onto the date of Polder Office",
+       "C-1, further down: large empty areas of dark brown and grey-green around 'Over', with uneven gaps between the entries",
+       "C-2, 'Which ones are worth it?': the legend of steps ('two steps, partly water: one') has to be studied before the stairs make sense",
+       "The flat houses, trees and clouds are close to stock vector illustration"
+      ],
+      "reads_unfinished": [
+       "Christmas Eve. Nothing to send.",
+       "A holiday. Nothing to send."
+      ],
+      "one_line": "Every job has its own small place in a paper landscape that runs from the sea to today's beach; charming and rich, but crowded on the phone and a little like stock illustration."
+     },
+     {
+      "label": "D",
+      "looks_generated": 2,
+      "detail": 8.5,
+      "calm": 8.5,
+      "true_to_the_thing": 9,
+      "own_character": 8.5,
+      "made_for_each_device": 8.5,
+      "overall": 8.4,
+      "faults": [
+       "D-5, computer map: pins, leader lines and name labels crowd around Bremen, Hamburg and Lübeck; the labels of Stadt Lübeck, Studio Weide and Alster Plan cross each other's lines, and red pin 1's shadow darkens a yellow pin",
+       "D-1, phone map: a yellow pin overlaps the little house of Bremen, and the grey-blue pins almost disappear on blue water by Malmö",
+       "D-1, list: the town maps in the same peach, white and blue look alike, so the jobs are harder to tell apart at a glance than their work would allow",
+       "D-1, list: the pay bar floats without a scale or axis, and the struck-through words 'water home' need a moment to understand",
+       "D-3, job page: the lower half (What you want, What they ask) is a plain list of ticks on pale grey, much quieter than the top",
+       "D-5, computer, job page: the pay chart is cut at the lower edge of the first screen; the map takes more than half of the width and says little about the job itself"
+      ],
+      "reads_unfinished": [
+       "Drawn after the job title, not one of their projects.",
+       "The ad gives the number of days, not which ones."
+      ],
+      "one_line": "A cut-paper sea chart with three numbered red pins tells in two seconds what to do today and where, and the same craft carries on into real town maps and scaled sections."
+     },
+     {
+      "label": "B",
+      "looks_generated": 2.5,
+      "detail": 8.5,
+      "calm": 6.5,
+      "true_to_the_thing": 8,
+      "own_character": 9,
+      "made_for_each_device": 7.5,
+      "overall": 7.3,
+      "faults": [
+       "B-1, further down: screen after screen of cream and yellow text on brown without one picture; heavy and monotonous after the rich opening",
+       "B-1, first phone screen: the meadow is cut at the right edge ('Ky', 'talk'), and a line of text is sliced by the bottom bar",
+       "B-5, computer, opening: roots run through the names and dates (Stadt Lübeck, Groenbedrijf, Studio Weide, Tuin & Tijd, Atelier Loop), and three staggered rows of small names are tiring to match with their plants",
+       "B-5, computer, opening: the plants stand so close in the middle that single jobs cannot be told apart",
+       "B-1: the code 'In bloom, worth it. In bud, only if. Just leaves, let it go.' must be learned before the picture says anything",
+       "B-2, Kante Landskab: a large empty piece of sky, and the green leaves are lost in front of the houses",
+       "B-3, job page: small worms, stones and leaves beside the headings are decoration without a reason",
+       "B-3, Broen: all four wishes are greyed out, so the row looks switched off"
+      ],
+      "reads_unfinished": [
+       "Nothing to do",
+       "Nothing to do (Sunday 3 January)"
+      ],
+      "one_line": "A stitched meadow in which each job is a real plant with roots down to its closing day: unmistakably hers and beautiful at the top, but it sinks into long brown pages of text."
+     },
+     {
+      "label": "A",
+      "looks_generated": 3.5,
+      "detail": 5.5,
+      "calm": 8,
+      "true_to_the_thing": 8,
+      "own_character": 5.5,
+      "made_for_each_device": 5.5,
+      "overall": 5.4,
+      "faults": [
+       "A-1, first phone screen: the drawing is small, and reeds and trees grow into each other around 8 to 12 January, so numbers 2, 8, 3 and 6 cannot be matched with their plants",
+       "A-1 and A-2: after the drawing only text, hairlines and tables follow for many screens; no job has a face of its own",
+       "A-1, first screen: the third task is cut off at the bottom because the texts of the first two are long",
+       "A-2, fourth screen: a line of text is sliced at the top under an empty band",
+       "A-5, computer: the phone column spread over two columns with broad empty margins and an empty upper right on the job page; nothing there rewards a wide screen",
+       "A-3, job page: the opening has no picture at all, only text on pale grey-green; the map comes very late",
+       "A-1, Studio Weide: the sketch is today's task and appears again on Sunday as 'Finish the schoolyard sketch', which blurs what must be done today",
+       "The pay marks under the figures are too small to read as a comparison"
+      ],
+      "reads_unfinished": [
+       "Nothing planned",
+       "No other date is noted, so ask them if you aren't sure.",
+       "They aren't on the plan until you say so."
+      ],
+      "one_line": "A sober, well-written report with one fine line drawing on top; clear and honest, but plain, and each job page looks like the next."
+     }
+    ],
+    "ranking": [
+     "D",
+     "C",
+     "B",
+     "A"
+    ],
+    "why": "D says at once what to do today and where, with one strong material that stays rich and calm from the phone to the wide screen and into each job page. C and B are nearly as good as each other: C gives every job its own place and carries that through to the end but crowds the phone, while B has the most original idea and then falls into long brown pages of text. A is clear and trustworthy but is mostly text and lines, with too little to look at and a computer version that is only the phone spread out."
+   }
+  },
+  {
+   "t": "jobs",
+   "reader": 3,
+   "r": {
+    "builds": [
+     {
+      "label": "D",
+      "looks_generated": 3,
+      "detail": 9,
+      "calm": 7,
+      "true_to_the_thing": 8.5,
+      "own_character": 9,
+      "made_for_each_device": 8.5,
+      "overall": 8.2,
+      "faults": [
+       "D-1, first panel: the opening is a crowded four-column grid of 20 small pictures. Sails, windmill and heron cross the line of the water, and names sit on the edges of the hill bands ('Bolig Nord', 'City of Vejle').",
+       "D-1, first panel: the three tasks for today sit at the bottom, under all the other jobs. Only the sentence in the header rescues the order.",
+       "D-1, first panel: the willow of Studio Weide is pale green on green, its crown almost disappears and its trunk stands apart from the leaves. It also touches the white silo beside it.",
+       "D-5, right: the second line of the quote 'a photo of.' runs over the roofs of the town.",
+       "D-5, left: 'Kystnær' and 'City of Vejle' are written over the little water lines of their own pictures. The rain of Blau Grün falls onto the '15 Jan' of the Polder Office.",
+       "D-2, map: the label 'Blau Grün' covers part of a yellow dot, the leader of 'Polder Office' starts beside its box, and the dots around Bremen and Hamburg overlap.",
+       "D-1, third and fourth panels: large empty brown and grey areas with uneven gaps between the finished jobs.",
+       "The flat vector pictures come a little close to a stock illustration set."
+      ],
+      "reads_unfinished": [
+       "'Christmas Eve. Nothing to send.' / 'A holiday. Nothing to send.' (three nearly empty days in a row, though true)"
+      ],
+      "one_line": "Every job is a small place of its own (Lübeck's gate, Vejle's wave, the heron in the marsh) in one landscape ordered by closing date, with today standing in front."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2.5,
+      "detail": 8.5,
+      "calm": 8,
+      "true_to_the_thing": 9,
+      "own_character": 8,
+      "made_for_each_device": 8.5,
+      "overall": 8,
+      "faults": [
+       "A-1, first panel: around Bremen and Hamburg the pins, orange threads and house pile up. A yellow pin lies in shadow under a thread and pins cover each other.",
+       "A-5, left: the leader lines of 'Vejle', 'Stadtgrün Kiel' and 'Alster Plan' cross threads and other pins, so it takes effort to see which pin belongs to which name.",
+       "A-1, second to fourth panels: the town maps in salmon, white and green look alike and carry no names. They are hard to tell apart and say little about the job.",
+       "A-1: the struck-through words 'water', 'home' and the dotted underline under 'water' are not explained where they stand.",
+       "A-1, first panel: the pale blue pins of 'the rest' nearly vanish on the white land.",
+       "A-5, left: a third of the wide screen is Scotland, Ireland and open sea, where she has no job.",
+       "A-3: below the map the job page becomes a long plain column of ticks and headings.",
+       "The heavy relief shadow on Norway is restless."
+      ],
+      "reads_unfinished": [
+       "'Drawn after the job title, not one of their projects.'",
+       "'The ad gives the number of days, not which ones.'"
+      ],
+      "one_line": "A paper relief map with three red numbered pins and the same three tasks below: the quickest answer to 'what today', and superb on the computer."
+     },
+     {
+      "label": "C",
+      "looks_generated": 3,
+      "detail": 8.5,
+      "calm": 6.5,
+      "true_to_the_thing": 7.5,
+      "own_character": 9,
+      "made_for_each_device": 7.5,
+      "overall": 7.2,
+      "faults": [
+       "C-1, first panel: the meadow is cut at the right edge ('Ky', 'talk'), so on the phone only a few of the plants are seen.",
+       "C-1, second to fourth panels: screen after screen of text on brown with no picture. It is heavy and monotonous.",
+       "C-5, left: the roots run through or touch many names and dates ('Atelier Loop', 'Groenbedrijf', 'Studio Weide', 'Tuin & Tijd').",
+       "C-5, left: the plants in the middle overlap so much that a flower cannot be matched with its name.",
+       "C-3 and C-5, right: the sea holly has triangular blue heads and star-shaped leaves, more a computed pattern than the real plant.",
+       "C-1 and C-5: the clouds have pixel steps, a different hand from the stitched plants.",
+       "The code of bloom, bud and leaves has to be learnt first, and a flower does not show what the job is.",
+       "C-3: the small worms and stones beside the headings are decoration without a reason."
+      ],
+      "reads_unfinished": [
+       "'Nothing to do' (twice, as a heading)"
+      ],
+      "one_line": "A stitched meadow with a plant for every job, very much hers and lovely on the computer, but the phone sinks into long brown text."
+     },
+     {
+      "label": "B",
+      "looks_generated": 3,
+      "detail": 5.5,
+      "calm": 9,
+      "true_to_the_thing": 8.5,
+      "own_character": 6,
+      "made_for_each_device": 5.5,
+      "overall": 5.8,
+      "faults": [
+       "B-1, first panel: the only drawing is small, and between 8 and 12 January the reeds and trees tangle until numbers 2, 8, 3 and 6 cannot be separated.",
+       "B-1 and B-2: after the drawing everything is grey text, hairlines and small tables. All parts look the same.",
+       "B-3: the job pages have no picture of the place or the work, only lists with dots and, far down, a map.",
+       "B-5: the computer has wide empty margins and the phone's lists in two columns. The upper right of the job page is empty.",
+       "B-1: the pay bars beside each job are so tiny that they can hardly be read.",
+       "B-2, fourth panel: a line of text is cut at the top ('ask for. Only the water is missing.')."
+      ],
+      "reads_unfinished": [
+       "'Nothing planned' (twice)",
+       "'No other date is noted, so ask them if you aren't sure.'",
+       "'They aren't on the plan until you say so.'"
+      ],
+      "one_line": "Very clear, honest and well reasoned, with one fine drawing on top, but too bare for somebody who wants detail in every part."
+     }
+    ],
+    "ranking": [
+     "D",
+     "A",
+     "C",
+     "B"
+    ],
+    "why": "D and A are close: D wins because each of the jobs has a picture true to its place and work, and because phone, night and computer each get a full scene, while A answers 'what today' faster and is calmer, but its town maps look alike and its job pages turn plain. C has as much character as D, but it hides its meadow on the phone and buries the days in long brown text. B is the clearest to read and the calmest, but almost everything under its one small drawing is lists, which he would find empty, above all on the computer."
+   }
+  },
+  {
+   "t": "stones",
+   "reader": 1,
+   "r": {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 2.5,
+      "detail": 9,
+      "calm": 7.5,
+      "true_to_the_thing": 7.5,
+      "own_character": 9,
+      "made_for_each_device": 8,
+      "overall": 8.2,
+      "faults": [
+       "A-5 (computer): the white demonstration arc and the small flying stone run straight through the third line of the instruction, 'gives the stone its spin', like a strike-through; a buried bottle also sits behind 'and flick'",
+       "A-1, A-3 and A-4: the demonstration thumb covers the third and fourth stones of the row, is cut off with a soft fade at the wrist and is as large as the stones",
+       "A-3, best throws: the note about the world record and the fish plates is pushed against the top edge, off to the right, with '1795.' alone on a last line, close above the 8",
+       "A-3, end of the throw: the splash is drawn over the flag's pole, so flag and splash become one muddle",
+       "A-3, flight: the stone and the splashes are small in a tall picture that is mostly plain water and earth; some fish seen from the front read as small dark blobs",
+       "A-5: the 30 buoy is cut by the right edge, and the lower map is large and rather empty before a throw",
+       "A-1: the lower third is a broad flat brown area"
+      ],
+      "reads_unfinished": [
+       "A-5: the wide lower map without any throw on it, only a branch and half a boat"
+      ],
+      "one_line": "A cut through the lake with angler, named stones, old-plate fish, a bicycle and a pike on the bottom: an idea of its own, and the only one whose computer view is a different composition, spoiled by an arc drawn through its instruction."
+     },
+     {
+      "label": "B",
+      "looks_generated": 4,
+      "detail": 7.5,
+      "calm": 7,
+      "true_to_the_thing": 7.5,
+      "own_character": 6.5,
+      "made_for_each_device": 4.5,
+      "overall": 6.8,
+      "faults": [
+       "B-3, second moment: the near splash is a huge flat pane with a jagged notch, cut off by the lower edge; it reads as glass or a broken plate, not water",
+       "B-3, third moment: the splash crowns look like glass bowls with angular corners, and the white stripes on the water have hard ends",
+       "B-3, flight: no count of the skips is visible while the stone flies, and the screen after the throw shows no result either",
+       "B-3, best throws: wooden plank buttons are an old game cliché beside the finer drawing, and the right one covers the foot of the stone",
+       "B-3, best throws: the last rings tangle into a white chain",
+       "B-1 and B-5: the pebbles in pink, mint, yellow and violet are sweet-coloured and evenly scattered, so they read as a generated pattern; the mountains are near-identical cones",
+       "B-5 (computer): the same picture widened, with the text small in the middle and nothing added for a wide screen",
+       "B-1: the instruction lies across the middle of the reflections, its small lines crossed by water streaks"
+      ],
+      "reads_unfinished": [
+       "B-3: the lake after the throw says nothing about the throw just made"
+      ],
+      "one_line": "Clear water over coloured pebbles and a beautiful big stone under the thumb, but glassy splashes, candy colours, plank buttons and a merely widened computer view hold it back."
+     },
+     {
+      "label": "C",
+      "looks_generated": 3,
+      "detail": 8.5,
+      "calm": 8.5,
+      "true_to_the_thing": 8,
+      "own_character": 7.5,
+      "made_for_each_device": 5.5,
+      "overall": 8,
+      "faults": [
+       "C-3, flight: the splash crown has two stiff spikes at its sides and an open front, so it looks like a cut-paper crown",
+       "C-3, end of the throw: the flag with its float stands right on the buoy, and the two red and white things merge",
+       "C-3, best throws: the two throws are very small in the left half of a large plain blue field, and the landmark labels are small",
+       "C-5 (computer): the same scene widened with more reeds and trees; text and stones stay small, the foot is an empty dark green strip, nothing for minutes with a pointer",
+       "C-5: two of the three stones on offer are practically the same orange striped one",
+       "C-1: the dark green strip at the bottom holds only 'Sound off'",
+       "C-1 and C-5: the chunky lettering is a little childish beside the finely drawn shore",
+       "C-4 (night): the green stone nearly disappears into the shore"
+      ],
+      "reads_unfinished": [
+       "C-1 and C-5: the empty green strip with only 'Sound off'"
+      ],
+      "one_line": "A warm northern autumn lake with grebe, boathouse, reeds and buoy that serve as distance marks, the clearest flight and rings of the four and very easy to read; the computer gets only more of the same."
+     },
+     {
+      "label": "D",
+      "looks_generated": 3.5,
+      "detail": 8,
+      "calm": 8.5,
+      "true_to_the_thing": 8,
+      "own_character": 6.5,
+      "made_for_each_device": 5.5,
+      "overall": 7.3,
+      "faults": [
+       "D-3, best throws: one table row on a pale empty page with thin rules and a boxed button; it has nothing of the lake and looks like a web list",
+       "D-3, flight: the stone is a dark speck, the splashes are hardly visible, and the three moments look almost alike, so the skip itself has no joy",
+       "D-3: the rings after the throw become a dark maze of lines at the lower left",
+       "D-1 and D-5: the stone hangs over the water without hand, shore or proper shadow, like a pasted object; its hard black edge does not match the scene",
+       "D-5 (computer): the summits are cut by the upper edge, the instruction still speaks of 'your thumb', and it sits small in the lower left",
+       "D-5: reeds grow out of the swimming raft, and the demonstration line floats unconnected beside the stone",
+       "D-4 (night): very dark, with bank, stone and heron nearly lost",
+       "D-1: the painted, almost photographic mountains and the flat drawn boat and duck are two different manners"
+      ],
+      "reads_unfinished": [
+       "D-3, best throws: '1 throw since Saturday 17 October. Tap one to watch it again.' above two thirds of an empty page"
+      ],
+      "one_line": "The most real water, reflections and mountains, quiet and beautiful to look at, but the skip is tiny, the stone floats like a sticker and the best throws are an almost empty list."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "D",
+     "B"
+    ],
+    "why": "A wins on an idea that could only be this game, detail with a reason at every depth, and a computer view truly composed for a wide screen, though the arc through its instruction must be repaired. C is very close behind and is the calmer, clearer throw with the best rings and landmarks, but its computer view is only the phone widened. D has the most lifelike water but a barely visible skip and an empty, plain best-throws page, while B's glassy splashes, candy pebbles, plank buttons and missing result make it feel the most machine-made."
+   }
+  },
+  {
+   "t": "stones",
+   "reader": 2,
+   "r": {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 3.5,
+      "detail": 7.5,
+      "calm": 7,
+      "true_to_the_thing": 6.5,
+      "own_character": 7,
+      "made_for_each_device": 4.5,
+      "overall": 6.8,
+      "faults": [
+       "Picture 3, second and third frames: the splashes look like glass bowls or bottle caps with a hard outline and two pointed ears; the near one fills the bottom of the screen as a flat shape with a zigzag notch.",
+       "Picture 3, flight frames: the water is a large flat blue field with ruler-straight horizontal streaks. No count or distance is shown during the throw.",
+       "Picture 3, fourth frame: after a throw of 17 skips nothing on the lake says how it went; only a new stone and a plank reading 'Best throws' stand there.",
+       "Picture 3, best throws: the last rings pile up into a tangled chain, and the carved wooden planks are a stock game button that fits nothing else in the scene.",
+       "Picture 5: the computer shows the phone scene widened. The same centred words and the same row of stones, with a large carpet of pebbles and nothing extra for a pointer or a wide screen.",
+       "Pictures 1 and 5: the mountains are near-identical white cones with repeated dash marks, and the pebbles in sweet-shop colours compete with the three stones one can choose."
+      ],
+      "reads_unfinished": [
+       "No result words on the lake after the throw"
+      ],
+      "one_line": "A striking clear-water shore with many-coloured pebbles and a lovely page for a kept throw, but the flight itself is flat and its splashes look like glass bowls."
+     },
+     {
+      "label": "D",
+      "looks_generated": 2.5,
+      "detail": 8.5,
+      "calm": 8,
+      "true_to_the_thing": 7.8,
+      "own_character": 8,
+      "made_for_each_device": 6,
+      "overall": 8.1,
+      "faults": [
+       "Picture 3, third frame: the yellow flag and its float stand directly on top of the red buoy, so the two marks merge into one confused object.",
+       "Picture 3, first and second frames: the splash is a crown with two tall side spikes, repeated in the same shape at each skip.",
+       "Picture 5: the computer keeps the phone's order of things. The stones stay small in the middle, with wide empty water to the right and a plain dark green band along the bottom; nothing uses the extra width for the throws.",
+       "Picture 3, best throws: the upper half is empty blue water and the two throws are drawn small.",
+       "Pictures 1 and 5: the dark green band at the bottom holds only 'Sound off' and looks like a leftover bar.",
+       "Picture 5: two of the three stones to choose from are almost the same orange striped stone."
+      ],
+      "reads_unfinished": [
+       "The bottom green band with only 'Sound off' in it"
+      ],
+      "one_line": "A northern autumn lake where every thing is drawn with care and also measures the throw: reeds, mooring post, buoy, boat, raft, island."
+     },
+     {
+      "label": "B",
+      "looks_generated": 2.5,
+      "detail": 8.5,
+      "calm": 7,
+      "true_to_the_thing": 7.2,
+      "own_character": 9,
+      "made_for_each_device": 8,
+      "overall": 7.9,
+      "faults": [
+       "Picture 5: the white line of the throwing hint runs straight through the words 'stone its spin', and the thumb and small stone touch the end of the sentence.",
+       "Picture 5: the instruction says 'Hold the mouse button' while the drawing shows a thumb; the bottle in the ground lies under the word 'and'.",
+       "Picture 5: the lower third is a view of the water from above that stands almost empty before a throw, and it meets the brown earth at a hard edge.",
+       "Picture 3, flight frames: the stone and its splash happen in a thin strip near the top and are small, while most of the screen is still water and earth.",
+       "Pictures 1 and 3: the thumb of the hint covers the third and fourth stones, and its lower end fades out like a cut-off piece.",
+       "Picture 3, best throws: the text about the world record is squeezed against the top edge, wraps to a lone '1795.' and sits right above the throw's number."
+      ],
+      "reads_unfinished": [
+       "The empty top-down water on the computer before the first throw"
+      ],
+      "one_line": "The lake cut open like a plate in an old nature book, with pike, sunken bicycle and roots; the most original idea and the only real computer design, a little careless where words meet drawings."
+     },
+     {
+      "label": "A",
+      "looks_generated": 3.5,
+      "detail": 7.5,
+      "calm": 8,
+      "true_to_the_thing": 8,
+      "own_character": 6,
+      "made_for_each_device": 5,
+      "overall": 7,
+      "faults": [
+       "Picture 3, best throws: a pale page with one row and two thirds of nothing, a thin-lined list and a boxed button; it has no connection to the lake.",
+       "Picture 3, flight frames: the stone is a dark speck of a few pixels, there is hardly any splash, and the camera has left boat, reeds and birds behind, so the throw has little to look at.",
+       "Pictures 1, 4 and 5: the stone hangs over the water like a pasted cut-out with a hard dark rim, without a hand, a shadow or a place to lie.",
+       "Picture 4: at night the mountains, shore and stone sink into nearly the same dark grey-blue, and the pebbles are lost.",
+       "Picture 5: the mountain tops are cut off by the upper edge, and jagged steps show along the left ridge.",
+       "Picture 5: the computer still says 'Curl your thumb', and the layout is the phone's with the words left in the corners.",
+       "Picture 3, fourth frame: the crossing rings turn into a maze-like pattern that no longer reads as separate rings."
+      ],
+      "reads_unfinished": [
+       "'1 throw since Saturday 17 October. Tap one to watch it again.' above an empty page"
+      ],
+      "one_line": "The most convincing real water and mountains, with true reflections and rings, but the stone is hard to see in flight and the best throws are a bare list."
+     }
+    ],
+    "ranking": [
+     "D",
+     "B",
+     "A",
+     "C"
+    ],
+    "why": "D comes first because it stays calm while every object on the lake is drawn with care and serves as a distance mark, and the throw, the rings and the best throws read at once on a phone. B is very close behind and has the stronger idea and the only true computer design, but its throw happens in a thin strip and a line runs through its words on the computer. A has the truest water but a barely visible stone and an empty list for the best throws, while C has a beautiful shore but glass-bowl splashes, no result after the throw and a computer view that is only the phone made wider; those two are nearly equal."
+   }
+  },
+  {
+   "t": "stones",
+   "reader": 3,
+   "r": {
+    "builds": [
+     {
+      "label": "D",
+      "looks_generated": 3.5,
+      "detail": 7.5,
+      "calm": 7.5,
+      "true_to_the_thing": 6.5,
+      "own_character": 7,
+      "made_for_each_device": 4.5,
+      "overall": 6.9,
+      "faults": [
+       "D-3, second and third moments: the splashes are flat glass plates with angular, broken rims and a hard notch; they read as dishes lying on the water, not as thrown water",
+       "D-3, second moment: the nearest splash fills the bottom of the screen as a huge polygon with a zigzag corner",
+       "D-3, flight and the view after it: no count of skips or distance is shown, so the result of the throw is only found under 'Best throws'",
+       "D-3, best throws: the last rings run into each other as a tangled chain below the stone",
+       "D-5: the computer is the phone picture made wider; more mountain and pebbles, the same centred line, nothing added for a wide screen",
+       "D-5: evenly scattered pebbles in confetti colours become a restless carpet, and the regular wavy shoreline repeats",
+       "D-1: the instruction lies across the middle of the reflection; the three spare stones at the bottom are barely told apart from the beach"
+      ],
+      "reads_unfinished": [
+       "After the throw no result stands there, only 'Best throws'"
+      ],
+      "one_line": "A luminous mountain lake with a lovely pebble shore and a beautiful record page, let down by plate-like splashes, a silent result and a stretched computer version."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2.5,
+      "detail": 8.5,
+      "calm": 8,
+      "true_to_the_thing": 7.8,
+      "own_character": 8,
+      "made_for_each_device": 6,
+      "overall": 8,
+      "faults": [
+       "A-3, third moment: the yellow flag and its float stand right on top of the buoy, two markers muddled into one",
+       "A-3, first and second moments: the splash is a crown with two stiff straight posts at the sides, a little like a cut-out bucket",
+       "A-3, best throws: the upper two thirds of the lake are plain blue with only small landmark names, and the two records are tiny",
+       "A-5: the computer has the same three stones and the same words in a wider scene; the bottom is an empty dark green band with only 'Sound off'",
+       "A-5: the reeds on the left stand in three similar clumps and crowd the buoy and boathouse",
+       "A-5: two of the three stones offered are the same striped orange one",
+       "A-4: the stones and the shore are rather dim at night"
+      ],
+      "reads_unfinished": [
+       "The empty green band at the bottom with only 'Sound off' (A-1, A-5)"
+      ],
+      "one_line": "An autumn lake with boathouse, grebe, buoy and reeds that are also the measure of the throw: warm, detailed, clear for a thumb, and it feels made by somebody."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 8.5,
+      "calm": 7,
+      "true_to_the_thing": 7.2,
+      "own_character": 9,
+      "made_for_each_device": 8,
+      "overall": 7.8,
+      "faults": [
+       "C-5: the white line of the thumb demonstration runs straight through the words 'stone its spin', and the small stone touches the full stop",
+       "C-5: the instruction covers the bottle buried in the ground",
+       "C-5: a thumb is drawn although the words say 'Hold the mouse button'",
+       "C-5: the 30 buoy is cut off at the right edge, and the lower half seen from above is largely empty before a throw",
+       "C-1 and C-3: the drawn thumb covers the pale fossil stone and the green one",
+       "C-3: the stone and its splash are very small in a thin strip, while most of the screen is water and earth below it",
+       "C-3, best throws: the note on the world record is pressed against the top edge, breaks to a lone '1795.' and almost touches the number 8",
+       "C-1: large brown area of earth in the lower half is heavy"
+      ],
+      "reads_unfinished": [
+       "The lower half of the computer view before any throw: only '10', '20' and plain water"
+      ],
+      "one_line": "The lake cut open, with fish, a sunken bicycle and a thrower on the bank: the most original idea and the only one with a real computer design, but the skipping itself is small and words collide."
+     },
+     {
+      "label": "B",
+      "looks_generated": 4,
+      "detail": 7.5,
+      "calm": 8,
+      "true_to_the_thing": 7.5,
+      "own_character": 6,
+      "made_for_each_device": 5,
+      "overall": 6.5,
+      "faults": [
+       "B-3, best throws: a plain pale page with one row and two thirds empty, with no link to the lake it comes from",
+       "B-3, flight: the stone is a dark speck hardly visible against the water and there is almost no splash, so the throw has little to enjoy",
+       "B-3: the words say 'Hardly any spin' after twelve skips and 42 metres, which contradicts the rule of the game",
+       "B-1 and B-5: the stone hangs over the water like a pasted sticker, with no hand, ground or shadow",
+       "B-3: the lower third of the flight view is near-black and empty",
+       "B-5: the peaks are cut off at the top, and the edge of the left ridge shows sawtooth steps",
+       "B-5: the computer says 'Curl your thumb' to somebody with a mouse",
+       "B-5: reeds grow out behind the swimming raft; boat and birds are flat drawings in a rendered scene",
+       "B-4: at night the shore, stone and heron nearly vanish"
+      ],
+      "reads_unfinished": [
+       "'1 throw since Saturday 17 October. Tap one to watch it again.' above an empty page"
+      ],
+      "one_line": "The most lifelike water, rings and reflections, but the stone floats like a sticker, the flight is hard to see and the best throws are an empty list."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "D",
+     "B"
+    ],
+    "why": "A and C are close: A wins because the throw itself is large, readable and lovely on a phone, and the buoy, boat and raft are both the scenery and the measure, while C has the more original idea and by far the better computer version but a tiny flight and words struck through by a line. D has a beautiful shore and record page, but its splashes look like glass plates, it shows no result after the throw, and its computer version is only wider. B has the truest water, yet its floating stone, barely visible flight and bare list of best throws feel least made with love."
+   }
+  },
+  {
+   "t": "photos",
+   "reader": 1,
+   "r": {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 3.5,
+      "detail": 7,
+      "calm": 6,
+      "true_to_the_thing": 6.5,
+      "own_character": 8,
+      "made_for_each_device": 7.5,
+      "overall": 6.3,
+      "faults": [
+       "photos-A-2, second phone (Where the creek starts): the ground under the text is a stretched, blurred piece of the photograph; it reads as a rendering error, grey smears and streaks behind her words",
+       "photos-A-2 and A-3 (Driftwood, Stones and more stones, The estuary): the lower half of the phone is a smeared texture with nothing in it, so half the screen is mush and the photograph has to compete with it",
+       "photos-A-1, first phone: a large empty pink field between her name and the photograph; the picture starts only at 40 percent of the height",
+       "photos-A-5, both computer screens: brown and pink fields from the photograph's own colours tint everything around the pictures and look muddy; blocky compression patches are visible in the sky field",
+       "photos-A-1, first phone: the strip of 19 thumbnails is only about 15 px high, hard to see and hard to hit with a thumb",
+       "photos-A-5, left: captions run directly under the photographs with almost no air, and one word ('there.') is left alone on a line",
+       "photos-A-1 second phone: series titles are set over the sky of the photographs, so words sit on her pictures",
+       "photos-A-3, third phone: the chair is a flat clip-art drawing beside real photographs, and the wall around the small print is mostly empty",
+       "photos-A-4: the dark phone is identical to the light one, a bright pink and tan screen at night",
+       "photos-A-5, right: the column beside the photograph is empty brown below 'See it larger'"
+      ],
+      "reads_unfinished": [
+       "the blurred lower half of each photograph's page on the phone, which looks like a picture still loading",
+       "empty brown column on the computer page of a single photograph"
+      ],
+      "one_line": "The boldest idea, each photograph's horizon and colours running on across the whole screen, but the smeared grounds look like an error and work against her pictures."
+     },
+     {
+      "label": "B",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 8,
+      "true_to_the_thing": 8.8,
+      "own_character": 8.3,
+      "made_for_each_device": 8.7,
+      "overall": 8.4,
+      "faults": [
+       "photos-B-2, all phones, and B-3: the row of three prints starts about 5 px from the left edge while all text starts at 16 px, so the 30 x 20 print and its price look pushed out of the margin",
+       "photos-B-2, first phone: the chair stands far below the prints with the explanation beside it, so the scale is understood only after reading 'Hung as they would be over a chair'",
+       "photos-B-3, second and third phones: prints, chair, map and lens diagram follow each other on every photograph's page, a lot of apparatus for one picture and the same order each time",
+       "photos-B-1, third phone: '14, 15' sits close above 'Pacific Ocean' and two dots at 12 overlap",
+       "photos-B-5, right: neighbouring photographs are cut and stand at very different heights, leaving a white hole above Low water; the main photograph is smaller there than the two cut ones are tall",
+       "photos-B-5: the thumbnail strip on the computer is small and its series names are pale grey",
+       "photos-B-1, second phone: the series mosaics are tight and small, so the pictures there are more index than photograph"
+      ],
+      "reads_unfinished": [],
+      "one_line": "White, quiet and full of real things: her nine days on a true map, prints to scale over a chair, what each lens saw, and a wide wall of photographs on the computer; it feels made by somebody who cares about these pictures."
+     },
+     {
+      "label": "C",
+      "looks_generated": 3,
+      "detail": 6.3,
+      "calm": 9,
+      "true_to_the_thing": 8.3,
+      "own_character": 6.5,
+      "made_for_each_device": 7,
+      "overall": 7.3,
+      "faults": [
+       "photos-C-1 and C-2: below the opening the phone is one long column of photograph, title, sentence, place, repeated the same way; no part has a look of its own",
+       "photos-C-2, first phone, and C-3: large empty grey areas above and below the small strips and round the e-mail address",
+       "photos-C-1, second phone, and C-3: the thin horizon line reads as a stray rule struck behind the thumbnails; its meaning is not clear at that size",
+       "photos-C-3, third and fifth phones: one red title and one red size and price appear without a visible reason",
+       "photos-C-4: no dark version, the phone stays pale grey at night",
+       "photos-C-5, right: her sentence is cut by the bottom of the screen ('Sat on the rock until the tide told me'), and prices are not visible without scrolling",
+       "photos-C-1, first phone: the sky is extended with a soft vignette above the photograph, so the picture is not shown as she framed it",
+       "photos-C-1, second and third phones: place lines end in a hanging comma before the date",
+       "photos-C-2, second phone: a photograph is shown as a thin blue strip under an empty band, probably caught while scrolling"
+      ],
+      "reads_unfinished": [
+       "empty grey bands around the thumbnail strips and at the foot of the page"
+      ],
+      "one_line": "The most beautiful opening, her name in the fog above the cliff on both phone and computer, then a tasteful but uniform column that could belong to many photographers."
+     }
+    ],
+    "ranking": [
+     "B",
+     "C",
+     "A"
+    ],
+    "why": "B is the only one that is rich wherever he looks and still calm: her photographs stay clean on white and large on the computer, and the map of her nine days, the prints to scale and the lens drawing are true to her and work in the dark too. C has the strongest first screen and is the calmest, but after it comes one repeated column with empty grey stretches and little detail. A has the most daring idea, yet the blurred, stretched grounds look broken on several phone pages and pull attention away from the photographs."
+   }
+  },
+  {
+   "t": "photos",
+   "reader": 2,
+   "r": {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 9,
+      "calm": 7.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 8.5,
+      "made_for_each_device": 8.5,
+      "overall": 8,
+      "faults": [
+       "photos-C-2 and C-3, print sizes on the phone: the row starts about 5 px from the screen edge while all other text starts at 16 px, so the smallest print and '30 × 20 cm' look pushed against the edge",
+       "photos-C-3, first and fourth screens: the chair stands far below the prints with a large white gap, so the 'hung over a chair' idea is only understood after scrolling",
+       "photos-C-3, lens drawing: the fan of rays and the camera take more height than the photograph above them and read a little like a manual, on a page where the photograph should count",
+       "photos-C-3, map: the sea takes the photograph's beige, so for a moment sea and land read the wrong way round",
+       "photos-C-5, right: the horizon alignment leaves large uneven white holes above and below 'Low water', and the picture nearly touches the caption area",
+       "photos-C-5, both: the neighbouring pictures are cut by the screen edge, and the series thumbnails at the bottom are very small for a wide screen",
+       "photos-C-1, opening: the band between the caption and 'Higher up' is loose, and the marker line floats away from the thumbnail it marks",
+       "photos-C-1, middle and right: the photographs of the series are small tiles on the phone, large only after a tap"
+      ],
+      "reads_unfinished": [
+       "'hello@ilsebrandt.example' (example address)"
+      ],
+      "one_line": "The richest of the three and still quiet: horizons line up on the computer, a dated map tells the nine days, prints hang to scale over a chair, and every part has a reason."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2,
+      "detail": 6.5,
+      "calm": 9,
+      "true_to_the_thing": 8.5,
+      "own_character": 7.5,
+      "made_for_each_device": 7.5,
+      "overall": 7.7,
+      "faults": [
+       "photos-A-1, first screen: the sky is extended far above the real photograph with a soft fade and a slightly violet edge, so her picture is altered and the upper half is almost empty",
+       "photos-A-1, screens 2 to 4: after the opening it is one photograph and caption after another in the same form, long to scroll and with little of its own in each series",
+       "photos-A-1 and A-2: dates break onto a line of their own after a hanging comma ('Chesterman Beach, Vancouver Island,')",
+       "photos-A-2, second screen: a sliver of the photograph above and a large empty area at the top and bottom",
+       "photos-A-3, second and fifth screens: the thin horizon line runs behind the prints and looks accidental where the picture has no clear horizon (the creek in A-1)",
+       "photos-A-3, fifth screen: one size and price in red with nothing that says why",
+       "photos-A-4: nothing changes in the dark, the pale ground stays bright",
+       "photos-A-5, right: her sentence is cut by the bottom of the screen ('Sat on the rock until the tide told me')",
+       "photos-A-5, left: the opening shows one photograph and no sign of the series or the other pictures"
+      ],
+      "reads_unfinished": [
+       "'hello@ilsebrandt.example' and 'ilse.brandt.example' (example addresses)"
+      ],
+      "one_line": "The most beautiful opening, her name standing in the fog over the cliff, and very calm type; after it, a plain well-made feed with less to discover."
+     },
+     {
+      "label": "B",
+      "looks_generated": 4,
+      "detail": 6.5,
+      "calm": 5.5,
+      "true_to_the_thing": 6.5,
+      "own_character": 7.5,
+      "made_for_each_device": 7,
+      "overall": 5.8,
+      "faults": [
+       "photos-B-2, 'Where the creek starts': the ground is the photograph stretched and smeared into grey-green streaks, looks like a broken image and disturbs the text on it",
+       "photos-B-2 'Driftwood' and B-3 'Stones and more stones': strong turquoise blurred ground competes with the photograph and changes how its colours are seen",
+       "photos-B-2 and B-3: the lower half of each photograph page is empty blurred ground between 'See it larger' and the neighbours",
+       "photos-B-1, first screen, and B-5: visible blocky patches in the beige and pink ground, like a badly compressed picture",
+       "photos-B-1, second screen: titles are written on her photographs, which are cropped to bands; the dark text on the deeper blue sky of 'West coast' is weak",
+       "photos-B-1, first screen: the thumbnail strip is tiny for a thumb, about 19 px each",
+       "photos-B-3, third screen: the chair is flat clip art in a different hand from the photographs, with a full-width dark button below it",
+       "photos-B-5, left: the photographs are smaller than they could be, captions sit tight under them and the third one has none; much brown ground is left",
+       "photos-B-5, right: the right-hand column is a large empty brown area under 'See it larger'",
+       "photos-B-4: nothing changes in the dark"
+      ],
+      "reads_unfinished": [
+       "'hello@ilsebrandt.example' and 'ilse.brandt.example' (example addresses)",
+       "the empty blurred lower half of every photograph page on the phone"
+      ],
+      "one_line": "A brave idea, each page coloured by its own photograph at the horizon, but the smeared grounds look like a fault and compete with the pictures."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C gives the most to look at while staying calm, each part has a form of its own with a reason (dated map, prints to scale, aligned horizons), and the computer view is really made for a wide screen. A is close behind, with the finest opening and the quietest pages, but after it the site is a uniform feed with less detail. B has a real idea, but its stretched, blurred grounds look broken and take attention and colour from her photographs."
+   }
+  },
+  {
+   "t": "photos",
+   "reader": 3,
+   "r": {
+    "builds": [
+     {
+      "label": "B",
+      "looks_generated": 2.5,
+      "detail": 6,
+      "calm": 9.3,
+      "true_to_the_thing": 8.3,
+      "own_character": 7.5,
+      "made_for_each_device": 7.5,
+      "overall": 7.7,
+      "faults": [
+       "photos-B-1, panels 2-4 and photos-B-2, panel 1: place lines end in a hanging comma ('Chesterman Beach, Vancouver Island,') with the date dropped to the next line",
+       "photos-B-1, panels 2-4: every photograph has the same width and the same caption block, so the long scroll is uniform and the series have no look of their own",
+       "photos-B-4: the phone in the dark is the same pale page as by day, so it glares at night",
+       "photos-B-1, panel 1 and photos-B-5, left: the sky of the cliff photograph is faded into the page ground and extended on the phone, with a faint blue-grey vignette at the top edges; it is not quite her uncropped picture",
+       "photos-B-2, panel 2: a tall empty band above a sliver of a photograph",
+       "photos-B-3, panels 2 and 5: large empty stretches between the prints, the address and the strip",
+       "photos-B-5, right: her sentence and the facts fall below the first screen, with prints and prices not visible to a gallery there"
+      ],
+      "reads_unfinished": [
+       "'Chesterman Beach, Vancouver Island,' (line ends on a comma)"
+      ],
+      "one_line": "The most beautiful opening of the three, her fog cliff filling the screen with her own sentence in it, and very quiet afterwards, but plain and repetitive further down and without a dark version."
+     },
+     {
+      "label": "C",
+      "looks_generated": 4,
+      "detail": 6.5,
+      "calm": 5.8,
+      "true_to_the_thing": 6.3,
+      "own_character": 7.5,
+      "made_for_each_device": 6.8,
+      "overall": 5.8,
+      "faults": [
+       "photos-C-2, panels 2-4 and photos-C-3, panels 1 and 4: the lower half of the phone page is a stretched, smeared enlargement of the photograph; it looks like a broken or low-resolution picture and puts strong colour next to hers",
+       "photos-C-2, panel 2: the text sits on a streaky grey-brown smear, unquiet and muddy",
+       "photos-C-2 and photos-C-3: about 250 px of nothing between 'See it larger' and the neighbouring pictures",
+       "photos-C-1, panel 1: the opening photograph stops short of the right edge and a cropped sliver of the next one stands beside it, with a big empty field above; the first look is small and awkward",
+       "photos-C-1, panel 1: the strip of all photographs at the bottom is too small to recognise or tap",
+       "photos-C-1, panel 2: series covers are cropped and carry titles and text over the sky",
+       "photos-C-3, panel 3: the flat cartoon chair with a hard outline looks like clip art beside the photographs",
+       "photos-C-4: no dark version, the brown and pale pink ground stays",
+       "photos-C-5, both: a brown and pink ground with visible blocky compression patches takes over the screen; on the right a large empty brown column under the text",
+       "photos-C-5, left: 'there.' alone on a last line, and the captions sit at different heights with one missing under the third picture"
+      ],
+      "reads_unfinished": [
+       "the empty smeared lower half under 'See it larger'"
+      ],
+      "one_line": "A real idea, grounds taken from each picture and joined at the horizon, but the smeared enlargements and brown fields compete with her photographs and look like an error."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2.3,
+      "detail": 9,
+      "calm": 8,
+      "true_to_the_thing": 8.7,
+      "own_character": 8.5,
+      "made_for_each_device": 8.8,
+      "overall": 8.4,
+      "faults": [
+       "photos-A-2, all panels and photos-A-3, panels 1 and 4: the smallest print and its size stand about 5 px from the screen edge while all other text keeps a 16 px margin",
+       "photos-A-3, panels 2-3: the camera with the fan of rays is technical and unexplained at first sight, and shows the photograph a fifth time on one page",
+       "photos-A-3: chair, map and lens drawing repeat on every photograph page, so the explaining begins to compete with the picture",
+       "photos-A-1, panels 2-3: in the series the photographs are small and packed edge to edge, slightly cropped, those of West coast only a quarter of the screen wide",
+       "photos-A-1, panel 3: two dots overlap at '12' and the numbers are only understood as days after reading the row below",
+       "photos-A-3, panel 3: '24-70mm' breaks over two lines",
+       "photos-A-5, both: the neighbouring photographs are cut hard and stand directly against the main one, and on the right they are taller than the chosen picture and pull the eye from it",
+       "photos-A-5: series names and strip pictures at the bottom are very small for a wide screen"
+      ],
+      "reads_unfinished": [],
+      "one_line": "Photographs first and large on both devices, then real substance for a gallery (prints to scale over a chair, the map of the nine days, series, prices, a true dark version), all in a quiet white page."
+     }
+    ],
+    "ranking": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "A gives him what he asks for most: the photographs large and in their own colours, much true detail (map of the nine days, prints to scale, series and prices), a proper night version and a computer screen composed for looking along a wall. B is close behind and has the finest single opening and the greatest calm, but it repeats one block all the way down, has less to discover and stays bright in the dark. C is clearly last, because the smeared, stretched backgrounds and empty coloured halves look broken and fight with her pictures."
+   }
+  }
+ ]
+}

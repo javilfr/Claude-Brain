@@ -1,0 +1,280 @@
+{
+ "name": "judge-looks-whole",
+ "what": "Blind reading of three apps, each built three times: the look from pictures in two orders, the working from use",
+ "when_utc": "2026-12-23T02:38",
+ "helpers": 3,
+ "minutes": 1.0,
+ "tokens": 326089,
+ "pictures_from": null,
+ "result": {
+  "lights": [
+   {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 2,
+      "detail": 8.5,
+      "calm": 8.5,
+      "true_to_the_thing": 9,
+      "own_character": 9.5,
+      "made_for_each_device": 9,
+      "overall": 8.5,
+      "faults": [
+       "lights-A-3, second and fifth screens, 'The sun on your day': the label 'highest 14:39' / 'highest 13:06' sits on the yellow sun curve, which cuts through its first and last letters",
+       "lights-A-5: the '104 m' label and its tick lie inside the lit beams between Hercules and Kõpu, which weakens the figure",
+       "lights-A-5: Peggys Cove's red beam runs across the face of Lindau and ends hard at the Punta Penna house",
+       "lights-A-5: both computer pictures show the same opening scene; no single-lighthouse page is shown at computer width, so that page could not be judged",
+       "lights-A-1 and A-3: the lower half is a large flat dark brown (grey for Hatteras) with white text, heavy next to the fine drawing; the night light also mutes the stone detail of the tower",
+       "lights-A-1: the small towers at the bottom have no names, and Peggys Cove is only a few pixels high",
+       "lights-A-2: La Jument and Lindau stand slightly lower than their neighbours, over the edge of the blue ground band",
+       "True to the real ones: Hercules has its side turret and stepped top, Kõpu its great buttresses, La Jument its stained plinth and red lantern, Lindau its clock and gallery, Punta Penna its two-storey house. Small doubt: Hercules' lantern is quite green"
+      ],
+      "reads_unfinished": [],
+      "one_line": "One lit lighthouse fills the phone and all seven share one night coast on the computer: the most memorable and the most made for exactly this, with a label crossed by a line and a heavy brown ground."
+     },
+     {
+      "label": "B",
+      "looks_generated": 4.5,
+      "detail": 7,
+      "calm": 8,
+      "true_to_the_thing": 5.5,
+      "own_character": 6.5,
+      "made_for_each_device": 6,
+      "overall": 6,
+      "faults": [
+       "lights-B-1, B-3, B-5: the Tower of Hercules lacks the pointed side turret beside the lantern and has a centred, tiered top; the diagonal bands are too steep and bold",
+       "lights-B-5: Lindau has a pointed patterned tile roof with a small window and no glazed lantern or gallery; that is closer to the old Mangturm in the same harbour than to the real lighthouse",
+       "lights-B-1 and B-5: Kõpu is a smooth white cone with a front door and stairs; the massive separate buttresses that make it recognizable are missing",
+       "lights-B-3, second screen: the hill under the tower is cut off as a square block with vertical sides, like a cropped picture",
+       "lights-B-3, third screen: the sea outside the ring is blank white, the '43°15'' label lies on the coastline, and the chart label is run together as 'Fl(4)20s104m23M'",
+       "lights-B-4: the phone in the dark is the same as by day, with a glaring near-white page",
+       "lights-B-1: the fourth panel is cut at the edge, so only three of the seven towers are seen on opening",
+       "lights-B-5, right: the computer page is the phone page stretched: large empty sky, a flash strip across the full width, and text in one narrow column",
+       "lights-B-1: the soft graded skies, streak clouds and winding paths are the familiar stock flat-poster style",
+       "No picture of its other views was supplied (lights-B-2.jpg does not exist), so those were not judged"
+      ],
+      "reads_unfinished": [
+       "Particulars: 'Colour: No bands' reads like a raw data field",
+       "The blank white sea outside the ring on the range chart"
+      ],
+      "one_line": "A handsome, calm poster strip at one scale, but in a stock illustration style, and three of the seven towers are not really the real ones."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 9.5,
+      "calm": 7.5,
+      "true_to_the_thing": 9,
+      "own_character": 8.5,
+      "made_for_each_device": 8.5,
+      "overall": 8.3,
+      "faults": [
+       "lights-C-1, first screen: seven rows of the same height and layout read as a list; the lanterns are cropped, so the whole tower is not seen on opening",
+       "lights-C-1 and C-5: the codes 'Fl(4) W 20s' and 'F R' in slanted type are not explained on the opening screen, only on each page",
+       "lights-C-1 and C-5: some names are heavy and some light, which looks accidental until the small note at the very bottom explains it",
+       "lights-C-1, second screen: the hill under Hercules is a steep narrow cone, and La Jument's height label is cut at the right edge",
+       "lights-C-5, left: Kõpu's hill is a cone filled with repeated identical pines, the busiest and least natural part",
+       "lights-C-1, third screen: the map names crowd together around Spain, France and Italy",
+       "lights-C-3, first screen: the scratchy white streak clouds look rough beside the precise tower drawing",
+       "lights-C-3, second screen: 'A tower inside a tower' is only a thick bar on a time scale and does not show the tower inside",
+       "lights-C-4: in the dark La Jument, Lindau and Cape Hatteras sink into their grounds, and the lamp on the Hercules page is unlit at the moment shown",
+       "True to the real ones: Hercules' side turret, Kõpu's buttresses and red-edged top, Hatteras' black gallery and brick base, Lindau's arcaded gallery and Peggys Cove's red lantern are all right"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A finely engraved light list with the richest and most exact detail, a true dark version and a real computer layout, though it opens as a list of rows and asks more reading."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "B"
+    ],
+    "why": "A and C are close: both draw the real buildings correctly, and A wins because its single lit tower on the phone and its shared night coast on the computer could only be this app and are calm at first sight, while C has more and finer detail but opens as a list of equal rows with codes. C beats A in the depth of its pages, its dark version and its shown computer page, so somebody who values detail over the first impression could reverse them. B is clearly third: pleasant, but in a stock poster style, with Hercules, Kõpu and Lindau drawn wrongly, no dark version and a stretched computer page."
+   },
+   {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 8,
+      "true_to_the_thing": 9,
+      "own_character": 9,
+      "made_for_each_device": 8,
+      "overall": 8.4,
+      "faults": [
+       "lights-C-1, first screen: the row clouds are chopped by the right edge at nearly the same place in most rows, so they read as a repeated stamp",
+       "lights-C-1, first screen: Punta Penna, the seventh light, is cut at the bottom of the phone",
+       "lights-C-1, second screen: the scale drawing shows only one and a half towers on the phone. La Jument's name and height label are cut at the right edge and nothing says it slides",
+       "lights-C-1, map: the names are crowded around Iberia. The Kõpu leader line crosses all of Scandinavia, and the Punta Penna label lies far away off Africa",
+       "lights-C-3 and C-5: the three scribbled white cloud bundles behind the Tower of Hercules look like scratches and are weaker than the rest of the drawing",
+       "lights-C-1, visits: the lower part of the phone page is a plain text list without any drawing, the least characterful part",
+       "lights-C-5, single page: the right column stops short, leaving an unused strip at the far right",
+       "lights-C-4: with the lamp between flashes, the single page in the dark is rather dull and the tower muddy",
+       "The codes (Fl(4) W 20s, F R) stand unexplained on the opening rows and are only decoded on each light's page"
+      ],
+      "reads_unfinished": [
+       "\"on request\" alone in the Lindau row, with an empty strip under it, until the note below explains it",
+       "Lindau's entry in the visits has no sentence, unlike all the others (it may simply be absent from his list)"
+      ],
+      "one_line": "An engraved list of lights: each lantern is a portrait with its own minute of flashes, then all are shown at true height. It is the most detailed and among the truest, and it stays calm."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2.5,
+      "detail": 8,
+      "calm": 8,
+      "true_to_the_thing": 8.5,
+      "own_character": 9,
+      "made_for_each_device": 9,
+      "overall": 8.1,
+      "faults": [
+       "lights-A-3, 'The sun on your day', both lights: the words 'highest 14:39' and 'highest 13:06' run over the yellow sun curve",
+       "lights-A-1: the '55 m' label sits tight under the link 'All seven, and the map' and almost touches it",
+       "lights-A-3: the lower half of each page is large flat brown or grey-brown ground with white text, heavy and drab beside the drawings",
+       "lights-A-3: the dates disagree on one page: 'Built in 1791', 'a coat of 1788 to 1790' and 'Giannini, 1789'",
+       "lights-A-1 and A-4: at night the stonework is dark and brown, so the detail of the tower is hard to see. The opening shows only one light, the others being tiny thumbnails at the bottom edge",
+       "lights-A-5: the red beam of Peggys Cove runs across Lindau and up to Cape Hatteras, and the beam of Hercules runs through its own '104 m' label",
+       "lights-A-5: both halves show the same opening scene, so the single page on a computer cannot be judged",
+       "lights-A-2: the overview puts the towers on a plain blue ground with no surroundings, much barer than the computer scene, and no map is visible in this screen although the link promises one",
+       "lights-A-2: Lindau is given as 36 m, while the real tower is usually given as about 33 m"
+      ],
+      "reads_unfinished": [
+       "\"Back to the way\" (an unclear name for the way back)",
+       "\"One minute of it:\" (a clipped sentence)"
+      ],
+      "one_line": "One night coast with all seven lamps burning at true height on the computer, and one lit tower at a time on the phone: the strongest single picture, with drabber pages beneath it."
+     },
+     {
+      "label": "B",
+      "looks_generated": 5,
+      "detail": 6.5,
+      "calm": 8,
+      "true_to_the_thing": 5.5,
+      "own_character": 6.5,
+      "made_for_each_device": 6,
+      "overall": 6.2,
+      "faults": [
+       "lights-B-5, Lindau: wrong building at the top. It has a steep tiled pointed roof with a dormer, like the old Mangturm in the same harbour, instead of the lantern room with gallery and small green roof",
+       "lights-B-3, B-4 and B-5, Tower of Hercules: the stone pinnacle beside the lantern is missing, the top is a symmetrical wedding cake, and the ramp bands are far too bold",
+       "lights-B-1 and B-5, Kõpu: drawn as a smooth white cone with a big arched door and wooden stair. The massive separate buttresses and square upper block that make it recognizable are lost",
+       "lights-B-1: the opening strip shows three lights and a sliver of the fourth ('Ca Ha Mar' cut off), so four of the seven are out of sight",
+       "lights-B-1: the scale numbers 100, 50 and 0 m lie on top of the Tower of Hercules picture",
+       "lights-B-3, map: the label 'Fl(4)20s104m23M' is run together and covers the coast, '43°15′' lies over the coastline, and the sea outside the ring is plain white like a missing tile",
+       "lights-B-3: the height drawing repeats the opening picture in small, cut as a hard square block of land",
+       "lights-B-4: identical to the daylight version, with a bright white page in the dark",
+       "lights-B-5, single page: the phone page widened, with a large empty sky, a small tower, and a flash strip with its right half empty",
+       "Gradient dusk skies, streak clouds and winding paths give the look of stock flat travel posters",
+       "lights-B-2 (its other views) was not among the files, so those views are not judged"
+      ],
+      "reads_unfinished": [
+       "\"No bands\" (Colour, in Particulars)",
+       "\"Particulars\" table repeats the raw list as form fields",
+       "White, uncoloured sea outside the ring on the map"
+      ],
+      "one_line": "Pleasant poster strips on one sea level, but in a familiar stock-vector style, and with Lindau, Kõpu and Hercules not drawn as they really are."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C comes first because each light is recognizable at once by its own accurately drawn lantern, and the detail (flash minutes, true heights, the coil of steps, the chart) always means something and stays calm. A is close behind: its night coast on the computer is the most memorable picture of all and its phone screen is the best composed for one hand, but its pages sit on drab brown ground, with words over the sun curve and less to see at a glance. B is clearly last: it looks like stock travel posters, gets Lindau, Kõpu and the top of the Tower of Hercules wrong, and is unchanged in the dark."
+   },
+   {
+    "builds": [
+     {
+      "label": "B",
+      "looks_generated": 5,
+      "detail": 6.5,
+      "calm": 8,
+      "true_to_the_thing": 5.5,
+      "own_character": 6.5,
+      "made_for_each_device": 6,
+      "overall": 6.3,
+      "faults": [
+       "lights-B-1/B-5, Kõpu: drawn as a smooth white cone with a door. The real tower is a square block held by four huge stepped buttresses, so its most recognizable feature is missing",
+       "lights-B-1/B-3, Tower of Hercules: a symmetrical wedding-cake top with a centred lantern. The real one has a pointed stair turret beside an off-centre lantern. The diagonal band is too steep and runs across or behind windows, and its last piece hangs over the plinth at the lower right",
+       "lights-B-5, Lindau: a big tiled pointed roof with no glass lantern, which looks closer to the town's old Mangturm than to the harbour lighthouse with its gallery and small green lantern",
+       "lights-B-5, Punta Penna: the shaft and the house read as a generic column on a box, and the house is too narrow",
+       "lights-B-1, phone opening: only three of seven lights are visible and the fourth is cut to 'Ca / Ha / Mar', so most of the collection is hidden to the side",
+       "lights-B-1, Kõpu: the ground is a stack of flat dark bands with repeated firs, and the winding path is the same trick as at Hercules",
+       "lights-B-3, chart: the label 'Fl(4)20s104m23M' runs together and lies over the coastline, and '43°15′' sits on the coast",
+       "lights-B-3, height drawing: the hill is a square-cut block with vertical sides, like a slice of cake",
+       "lights-B-4: the phone in the dark is the same white page, with no night version in an app about lights",
+       "lights-B-5, single page on the computer: the phone page stretched, with a very wide sky and one tower, and the text in one column below",
+       "Gradient skies with the same streak clouds in every panel give a stock-poster look",
+       "lights-B-2.jpg does not exist, so no other views could be judged"
+      ],
+      "reads_unfinished": [
+       "Lindau's minute strip is an empty dark bar with only 'on request'",
+       "'No bands' as the value for Colour"
+      ],
+      "one_line": "A pretty and calm row of poster panels on one height scale, but the towers are partly generic or wrong and the style is the familiar flat gradient illustration."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 9,
+      "calm": 8,
+      "true_to_the_thing": 8.7,
+      "own_character": 8.5,
+      "made_for_each_device": 8,
+      "overall": 8.3,
+      "faults": [
+       "lights-C-1, opening: seven strips of equal height with name left and lantern right read a little like a list, and the pale blue and grey-green grounds of several are close to each other",
+       "lights-C-1, scale drawing on the phone: only Hercules and part of La Jument fit, and La Jument's name and height label are cut at the right edge",
+       "lights-C-1/C-5, scale drawing: the hills are steep cones, which looks odd although the text explains it",
+       "lights-C-1, map: labels crowd around Spain and Italy, and the long leader line to Punta Penna crosses the Mediterranean",
+       "lights-C-1/C-5: clouds are cut off at the right edge of the strips, sometimes to a small white scrap (Hercules and Cape Hatteras on the computer)",
+       "lights-C-3, Hercules: the scribbled white cirrus strokes are coarser than the fine drawing of the tower",
+       "lights-C-4: the unlit towers in the dark are rather dull, and Punta Penna and Cape Hatteras almost sink into the ground",
+       "lights-C-5, single page: the right column leaves an empty band at the far right",
+       "The light codes in slanted sans type are small and unexplained on the opening screen"
+      ],
+      "reads_unfinished": [
+       "Lindau in 'The visits' has only a date and place, with no sentence, beside the others",
+       "'on request' with an empty strip under Lindau"
+      ],
+      "one_line": "Finely inked lanterns, each unmistakably its own tower, with charts, steps and stories that change from light to light: rich, orderly and true, by day and by night."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2.5,
+      "detail": 8,
+      "calm": 7.8,
+      "true_to_the_thing": 8.8,
+      "own_character": 9,
+      "made_for_each_device": 8.5,
+      "overall": 8.1,
+      "faults": [
+       "lights-A-3, 'The sun on your day': the words 'highest 14:39' and 'highest 13:06' lie across the yellow sun curve on both pages",
+       "lights-A-1/A-3: the lower half of the phone is a heavy flat brown (grey-brown for Hatteras) slab with large bold type, coarser than the drawing above it",
+       "lights-A-1: at night the tower is so dim that the masonry, blind windows and band are hard to see, so much of the detail is lost",
+       "lights-A-1: the seven small towers at the bottom are tiny and have no names, and Peggys Cove is a speck",
+       "lights-A-1: the opening shows one light only, and the collection is behind a small text link",
+       "lights-A-1: the '55 m' label sits tight under the link 'All seven, and the map'",
+       "lights-A-5: the beam of Hercules runs into the beam of Kõpu, and the '104 m' line and label lie in the light",
+       "lights-A-5: Peggys Cove's red beam passes over Lindau and Cape Hatteras and stops hard at the Punta Penna house",
+       "lights-A-5: the second computer picture shows the same scene again, not a page of its own, so that page could not be judged",
+       "lights-A-2: the overview has plain flat ground and sky with little around the towers, and no map is visible in the picture",
+       "lights-A-4: identical to the normal phone picture, because the app follows the hour at the lighthouse and not the phone"
+      ],
+      "reads_unfinished": [
+       "'Back to the way' is an unclear label",
+       "'One minute of it:' ends as a loose half sentence"
+      ],
+      "one_line": "The most memorable idea: the real towers together on one coast at night, each flashing its own rhythm at its own local hour, with an excellent cutaway, held back by heavy brown text slabs and words over a curve."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C and A are close: C wins narrowly because every part he looks at is finely drawn, true to the real tower and still orderly, with all seven recognizable from the first strips and a different story on each page. A has the stronger single image (the night coast on the computer) and equally true towers, but its phone hides detail in the dark above heavy brown slabs and prints words over the sun curve. B is calm and attractive, but Kõpu, Lindau and the top of Hercules are wrong or generic, and its gradient poster style is the closest of the three to the generated look he rejects."
+   }
+  ]
+ }
+}

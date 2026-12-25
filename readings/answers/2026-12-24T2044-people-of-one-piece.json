@@ -1,0 +1,10 @@
+{
+ "name": "people-of-one-piece",
+ "what": "Figures in the five drawing hands get light, cloth, heads and shadows",
+ "when_utc": "2026-12-24T20:44",
+ "helpers": 1,
+ "minutes": 22.6,
+ "tokens": 253664,
+ "pictures_from": null,
+ "result": "Commit 706b203, not pushed. All five points stand in five hands, calls unchanged; under 90 pt unchanged. `python3 -m unittest tests.test_studio`: exit 0, 13 tests OK. Three finished pictures redrew without error; one draws its own figure, so only two show the new people. Night, cut edges and piece() run.\n\nSheets: WORK/lab4/people/{crayon,paint,thread,card,lino}.jpg\n\nTime, 3 figures, px 3, old to new: thread 4.4 to 2.4 s, paint .78 to .74 (1.4x in calmer runs), crayon .67 to 1.26 (1.9x), lino .39 to .87 (2.2x), card .26 to .68 (2.6x). Lino and card miss your limit of twice, by .03 and .05 s a figure.\n\nWeak: small crayon faces stay speckled; fair isle blurs in thread and paint at 170 pt; paint folds on yellow look blotchy; shoulders from behind are puffy; bag, rucksack and boots got light but hardly any new making. The photo search gave few useful pictures.\n\nRESULT: verified"
+}

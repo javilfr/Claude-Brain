@@ -1,0 +1,41 @@
+[
+ {
+  "file": "make/goldeneye.png",
+  "use": "the goldeneye, redrawn after this photograph, cut out by hand",
+  "thing": "Barrow's goldeneye",
+  "title": "Bucephala islandica",
+  "by": "Kevin Krebs",
+  "licence": "CC BY",
+  "link": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://www.inaturalist.org/observations/202906105",
+  "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/358418499/original.jpg"
+ },
+ {
+  "use": "the larches: looked at only",
+  "thing": "western larch",
+  "title": "Larix occidentalis",
+  "by": "Kate Manning",
+  "licence": "CC0",
+  "link": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://www.inaturalist.org/observations/247867956",
+  "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/442781684/original.jpeg"
+ },
+ {
+  "use": "heights of all mountains, drawn from the elevation data",
+  "title": "Terrain Tiles",
+  "by": "Mapzen; SRTM, USGS 3DEP and other sources",
+  "licence": "open data, sources to be named",
+  "page": "https://registry.opendata.aws/terrain-tiles/"
+ },
+ {
+  "use": "looked at only, for the dock and the view: nothing of it is in the picture; licence could not be read (Commons was limiting requests)",
+  "title": "Lake McDonald winter",
+  "page": "https://commons.wikimedia.org/wiki/File:Lake_McDonald_winter.jpg"
+ },
+ {
+  "use": "letters",
+  "title": "Original Surfer; Josefin Sans",
+  "by": "Google Fonts",
+  "page": "https://fonts.google.com"
+ }
+]

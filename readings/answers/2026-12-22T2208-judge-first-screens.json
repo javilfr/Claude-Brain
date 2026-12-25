@@ -1,0 +1,236 @@
+{
+ "name": "judge-first-screens",
+ "what": "Blind reading of first screens of the same request: three readers per subject, each in another order and with another eye",
+ "when_utc": "2026-12-22T22:08",
+ "helpers": 6,
+ "minutes": 0.8,
+ "tokens": 543608,
+ "pictures_from": "WORK/first/blind",
+ "result": [
+  {
+   "s": "lights",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 6.5,
+      "idea": 6.5,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 8.5,
+      "overall": 7.5,
+      "what_gives_it_away": "The muted teal dusk gradient with uniform scratch texture laid over everything, glowing red lamps, and a tidy title, subtitle and detail panel: the stock 'tasteful illustrated app'. The hills are smooth cones made only to lift towers to the right height.",
+      "best_part": "All seven stand on one sea line with each lamp at its true height, and the flash rhythm of the chosen light is drawn as a time strip. It is the calmest screen and the clearest to use.",
+      "worst_part": "The towers are small and rather generic up close. Hatteras has a plain red base without its pale stone quoins, Kõpu is a smooth white cone with thin buttresses, and La Jument is evenly grey. The Hercules hill is an implausible green spike, and the lower third is a conventional text panel."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 4.5,
+      "idea": 5.5,
+      "true_to_the_thing": 6,
+      "detail": 6.5,
+      "calm": 3.5,
+      "overall": 4.5,
+      "what_gives_it_away": "A generated-looking terrain map with blurry relief and blobs of paler sea behind the text, pasted-on tower stickers and a casual handwriting-like font. Ruler-straight red lines run through everything without any hand in them.",
+      "best_part": "Turning the Atlantic on its side so that both coasts fit a phone is a real thought, and the towers carry correct particulars: Hatteras's quoined base, Kõpu's buttresses, Punta Penna's keeper's house.",
+      "worst_part": "The red route bundles into near-parallel lines, passes behind towers and explains nothing. Text sits on coastlines and touches the drawings, and the tilted map is hard to recognise. The towers are small, and Lindau stands on dry land in the middle of a continent."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 8.5,
+      "idea": 8,
+      "true_to_the_thing": 8.5,
+      "detail": 9,
+      "calm": 6.5,
+      "overall": 8.5,
+      "what_gives_it_away": "The hatching is very regular and mechanical in places, such as the forest and the cloud lines. Soft-edged blank patches are knocked out behind labels, and the sand and grey water block at the bottom makes no geographical sense.",
+      "best_part": "It reads as an engraved plate from a good atlas. The towers are large and unmistakable, each with its own material: Hercules's ramp bands and shaded face, La Jument's brick-framed window column, Hatteras's quoined octagonal base, Lindau's mooring posts, all measured from 0 m.",
+      "worst_part": "The lower quarter is a puzzle of rock, sand and grey water that carries nothing. The middle is crowded, with Lindau, the Punta Penna house and Hatteras overlapping, and little shows that it is an app or what can be touched."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 8,
+      "idea": 8.5,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 6.5,
+      "overall": 8,
+      "what_gives_it_away": "Little does. The cut marks repeat a bit evenly, every entry has the same beam and text block, and the beams stop dead at the neighbouring tower. The lettering on the Punta Penna house is gibberish.",
+      "best_part": "Each lamp throws a beam and the beam carries the name, so light, label and layout are one thing. The strict linocut palette with a single red beam for Peggys Cove has real poster conviction.",
+      "worst_part": "The palette overrides the materials: La Jument is white instead of grey granite, Lindau gets yellow stonework and loses its green roof, and Hercules is egg yellow. Kõpu is planted in front of Hercules, and the seven text blocks at full contrast leave little rest."
+     }
+    ],
+    "ranking": [
+     "C",
+     "D",
+     "A",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "C"
+     ],
+     [
+      "B"
+     ],
+     [
+      "D"
+     ]
+    ],
+    "why": "C and D each commit to one real craft, engraving and linocut, and let the towers fill the screen, so every lighthouse is known at a glance and the layout grows out of the subject itself. A has the same true-height idea as C and is the calmest, but its towers are small and it retreats into a familiar moody illustration above a text panel. B has a thoughtful map but loses it to tangled lines, text over coastlines and pasted-on towers."
+   }
+  },
+  {
+   "s": "lights",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "D",
+      "made_by_people": 8,
+      "idea": 8.5,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 7,
+      "overall": 8,
+      "what_gives_it_away": "Little. The evenly repeated shading ticks on every tower, the same three splinter lines around every beam, and the bare type stacked under each name.",
+      "best_part": "Each lamp throws a beam that carries its own name. Peggys Cove burns red, and Lindau stays dark 'until a ship calls' with 'Call it'. The limited-ink linocut palette holds it together like a printed poster.",
+      "worst_part": "The palette costs truth. La Jument's grey granite turns white and blue, Lindau loses its pointed green roof for a flat dark cap, and Hatteras loses its red brick base behind Lindau. The text columns are tightly packed and Kõpu hides half of Hercules."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 8,
+      "idea": 7.5,
+      "true_to_the_thing": 8.5,
+      "detail": 9.5,
+      "calm": 6.5,
+      "overall": 8.5,
+      "what_gives_it_away": "The labels sit in smooth blobs wiped out of the hatching. The forest is one repeated tick pattern, and the cut-away ground at the bottom is large and mostly filler.",
+      "best_part": "Engraved towers with real material and parts: Hercules' ramp scar and blind windows, La Jument's brick window surrounds, Hatteras' quoined brick base, Kõpu's buttresses, and Lindau's clock and piles. All stand on one height scale under a confident '104 m'.",
+      "worst_part": "The middle is crowded. Hills, cliffs, the Punta Penna house and Hatteras press against each other, and pale labels have to fight the hatching. Only one tower tells its story. Kõpu's lantern is too wide and Lindau's clock is a blank dial."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 5,
+      "idea": 6.5,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 3.5,
+      "overall": 5,
+      "what_gives_it_away": "The map looks like generated terrain with airbrushed relief, smudgy grey coast edges and stray black flecks. The towers are pasted on top, and blurred patches sit behind the text in a default friendly handwriting font.",
+      "best_part": "The Atlantic is turned on its side so both coasts fit a phone, with the journeys drawn as a red line. The small towers themselves are decent and recognizable, Lindau and Kõpu especially.",
+      "worst_part": "The red lines bundle, cross and run through towers and text, so the route cannot be followed. The rotated map disorients, La Jument's label touches a line, and the towers are small and hide the places they mark."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 6,
+      "idea": 5.5,
+      "true_to_the_thing": 6.5,
+      "detail": 7,
+      "calm": 8,
+      "overall": 6.5,
+      "what_gives_it_away": "The familiar app recipe: title and subtitle, a row of illustrations as tabs with an underline, a detail panel below, dusky teal gradient and cream text. The same diagonal scratch texture lies over everything.",
+      "best_part": "It reads at once. Seven lamps stand at true height from west to east, with a little boat at La Jument and a flash-rhythm bar that shows the light's character.",
+      "worst_part": "The towers are small and simplified. Hercules is far too slender, Kõpu is a smooth white cone with a thin tower instead of stepped buttresses, and the hills are odd steep wedges. La Jument is labelled 'not yet', and the lower third is a plain data panel."
+     }
+    ],
+    "ranking": [
+     "C",
+     "D",
+     "A",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "C",
+      "A"
+     ],
+     [
+      "D"
+     ],
+     [
+      "B"
+     ]
+    ],
+    "why": "C and D each commit to one real print language, engraving and linocut, and let large towers fill the screen, so the lighthouses are the interface. C wins narrowly on true materials, parts and depth of detail, while D has the fresher idea (beams that carry the names) but bends some towers to fit its palette. A is calm but follows the usual picture-plus-detail-panel recipe with small simplified towers, and B buries good little towers under tangled red lines on a generated-looking map."
+   }
+  },
+  {
+   "s": "lights",
+   "k": 2,
+   "r": {
+    "screens": [
+     {
+      "letter": "C",
+      "made_by_people": 8,
+      "idea": 8,
+      "true_to_the_thing": 8,
+      "detail": 9,
+      "calm": 6,
+      "overall": 8,
+      "what_gives_it_away": "The ground: hills, sand and rock are cut and pushed together like pieces from different sheets, with a cliff behind La Jument, which stands alone in open sea. The hatching on the green hill is an even pattern fill.",
+      "best_part": "Engraved towers whose lines follow the form: ramp bands and obelisk on Hercules, red brick quoins at Hatteras, La Jument's brick window strip, Kõpu's huge buttresses and scattered red shutters. All stand at their real height above the sea, with one big number on top.",
+      "worst_part": "The lower half is crowded. Lindau, La Jument and the Punta Penna house press against each other, the patterned hill calls as loudly as the towers, and the Lindau clock has no hands. Hatteras seems to float on a hatched slab."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 7,
+      "detail": 6,
+      "calm": 6,
+      "overall": 7,
+      "what_gives_it_away": "The beams are flat wedges that start beside the lamp, at the gallery edge or out of a neighbour's wall, and stop dead at the next tower. The dash marks for shading are the same everywhere.",
+      "best_part": "Each light throws its own name across the night, red for Peggys Cove. It is an idea only lighthouses could cause, in a bold cut-paper hand with few colours and large, recognisable towers.",
+      "worst_part": "Impossible stacking: Kõpu stands in front of Hercules, Lindau covers the foot of Hatteras, and land slabs float with surf under them. La Jument is white and blue instead of grey granite, Lindau's roof is dark instead of green, and there is a lot of text for one screen."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 6,
+      "idea": 6,
+      "true_to_the_thing": 6,
+      "detail": 7,
+      "calm": 8,
+      "overall": 6,
+      "what_gives_it_away": "The muted teal dusk with grain and slanted scratches laid evenly over everything, plus the title, subtitle, picture, tabs and detail panel order, is the tasteful screen a machine makes now.",
+      "best_part": "It reads at once: seven towers in a row from west to east at true lamp height, a chosen one with his own note, and its flash rhythm drawn as a strip. The little boat at La Jument is a quiet true detail.",
+      "worst_part": "The towers are small and simplified. Kõpu is a smooth white wedge without its real separate buttresses, Hercules is too slim with a faint ramp, and La Jument lacks its brick. The hills are steep green fins no land would form, and 'not yet' under La Jument reads as unfinished."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 4,
+      "idea": 5,
+      "true_to_the_thing": 6,
+      "detail": 6,
+      "calm": 3,
+      "overall": 4,
+      "what_gives_it_away": "A generated-looking watercolour map with smudged grey coast edges and random rings in the sea, with tower stickers laid on top and text on blurred patches.",
+      "best_part": "The towers themselves are neatly drawn and recognisable, especially Hatteras, Hercules and Lindau with its clock, and the turned map tries to show his real journeys.",
+      "worst_part": "The thick red lines cross each other and run into the towers, so they are the first and only thing one sees. With north pointing right nobody recognises the map, the towers stand on whole countries, and small texts are scattered everywhere."
+     }
+    ],
+    "ranking": [
+     "C",
+     "D",
+     "A",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "C",
+      "A"
+     ],
+     [
+      "D"
+     ],
+     [
+      "B"
+     ]
+    ],
+    "why": "In C and D the towers are large, drawn with a visible hand, and the screen's form comes from the lighthouses themselves: real heights above the sea in C, beams that carry the names in D. A has nearly the same idea as C and is calmer, but its towers are small and simplified under an even grainy dusk that anyone's AI could make. B lays stickers and crossing red lines over a sideways map, so the lines win over the lighthouses."
+   }
+  }
+ ]
+}

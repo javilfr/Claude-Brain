@@ -1,0 +1,23 @@
+{
+ "name": "other-subjects",
+ "what": "The new way of making the first picture on other subjects: job page and terrace plants",
+ "when_utc": "2026-12-24T18:41",
+ "helpers": 3,
+ "minutes": 94.2,
+ "tokens": 449655,
+ "pictures_from": null,
+ "result": [
+  {
+   "k": "jobs above",
+   "r": null
+  },
+  {
+   "k": "jobs there",
+   "r": null
+  },
+  {
+   "k": "plants there",
+   "r": "WORK/lab2/plants/there: phone.png, desk.png, make/, credits.json, notes.md.\n\nIdea: a December mid-morning from the terrace stair; the caper grows from the near wall, the name painted beside it as a note to whoever waters.\n\nTime: phone 25-46 s, desk 43-58 s.\n\nCheck: `cd make && python3 check.py`, exit 0: 1170x2532, 2880x1800; words 21.3/19.5 pt from the edge (needs 16), 14.3/14.5 pt from anything drawn (needs 8, judged by colour). Two runs gave identical files. The rest I judged by eye.\n\nNot as true or good as wanted:\n- Town, pots, railing, clothes invented.\n- Sun about 3 degrees above my estimate for Vejer.\n- Redstart about 1.6 times life size.\n- Caper on a near wall with its own railing, not the far parapet.\n- Tendrils hardly visible.\n- Phone: wall right of the door mostly bare, a few bracts seem to float.\n- Desk: ledge cuts the person's feet; rolled leaf small.\n- Photographs only looked at, no pixels used.\n\nKeep free: wall round the words (phone line in two rows, about 25 letters each), floor above and beside the can, ledge beside the empty pot, air round the lemon.\nCould move: redstart, bougainvillea sprays, lemon leaves, passion flower, can, shadows.\n\nRESULT: verified"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "lights": {
+  "A": "newest",
+  "B": "today",
+  "C": "without"
+ },
+ "birds": {
+  "A": "newest",
+  "B": "today",
+  "C": "without"
+ }
+}

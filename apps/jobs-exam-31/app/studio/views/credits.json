@@ -1,0 +1,60 @@
+[
+ {
+  "what": "heights and depths of the map",
+  "source": "Terrain Tiles on AWS (Mapzen, from SRTM, GMTED, ETOPO1 and others)",
+  "licence": "attribution asked",
+  "page": "https://registry.opendata.aws/terrain-tiles/"
+ },
+ {
+  "what": "coasts, lakes and rivers of the map; must be named in the app: © OpenStreetMap contributors, OpenMapTiles, OpenFreeMap",
+  "source": "OpenFreeMap",
+  "licence": "ODbL",
+  "page": "https://www.openstreetmap.org/copyright"
+ },
+ {
+  "what": "railway lines",
+  "source": "Natural Earth 1:10m railroads",
+  "licence": "public domain",
+  "page": "https://www.naturalearthdata.com/"
+ },
+ {
+  "what": "letters of the kilometres",
+  "source": "Vollkorn by Friedrich Althausen",
+  "licence": "SIL Open Font License"
+ },
+ {
+  "what": "model of the geese seen from the side",
+  "title": "Branta leucopsis",
+  "author": "egorbirder",
+  "licence": "CC BY",
+  "page": "https://www.inaturalist.org/observations/72753021"
+ },
+ {
+  "what": "looked at for reed and sea lavender",
+  "title": "Phragmites australis australis",
+  "author": "Saryu Mae 前 朝琉",
+  "licence": "CC BY",
+  "page": "https://www.inaturalist.org/observations/360498881"
+ },
+ {
+  "what": "looked at for reed and sea lavender",
+  "title": "Limonium vulgare",
+  "author": "fmunoz",
+  "licence": "CC BY",
+  "page": "https://www.inaturalist.org/observations/379014320"
+ },
+ {
+  "what": "looked at for cord grass and red shoots",
+  "title": "Sporobolus anglicus",
+  "author": "Shaheen Page",
+  "licence": "CC0",
+  "page": "https://www.inaturalist.org/observations/242522410"
+ },
+ {
+  "what": "looked at for cord grass and red shoots",
+  "title": "Suaeda maritima",
+  "author": "Chen Jia Hong",
+  "licence": "CC BY",
+  "page": "https://www.inaturalist.org/observations/15845161"
+ }
+]

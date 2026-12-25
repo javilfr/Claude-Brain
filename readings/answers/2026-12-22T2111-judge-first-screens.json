@@ -1,0 +1,284 @@
+{
+ "name": "judge-first-screens",
+ "what": "Blind reading of first screens of the same request: three readers per subject, each in another order and with another eye",
+ "when_utc": "2026-12-22T21:11",
+ "helpers": 6,
+ "minutes": 0.9,
+ "tokens": 582981,
+ "pictures_from": "WORK/first/blind",
+ "result": [
+  {
+   "s": "lights",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 4.5,
+      "idea": 5.5,
+      "true_to_the_thing": 6.5,
+      "detail": 6.5,
+      "calm": 5.5,
+      "overall": 5,
+      "what_gives_it_away": "A bento grid of cards with one title, subtitle and bar template repeated seven times. Clean flat vector towers sit under a uniform blue night overlay, with a headline block parked on top.",
+      "best_part": "Real dusk at each place decides which panel is dark. Peggys Cove on its cracked granite at sunset and Cape Hatteras in daylight are properly observed, and Lindau has its lion and mooring posts.",
+      "worst_part": "Five of the seven towers drown in the same navy, so stone, white plaster and colour are lost just where each should be recognizable. Kõpu gets a wide red hipped roof and a bulky head that look wrong, and the small grey dots in the gutters explain nothing."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 7,
+      "idea": 7,
+      "true_to_the_thing": 7,
+      "detail": 7.5,
+      "calm": 7.5,
+      "overall": 7.5,
+      "what_gives_it_away": "The hatching runs at one even angle over everything like a filter, and the tree stamps on the Kõpu hill repeat. The lower third is a standard detail panel with a timeline bar.",
+      "best_part": "All seven stand in one sea from west to east with each lamp at its true height, in a warm hatched picture-book hand. The little boat sits beside La Jument, marked 'not yet'.",
+      "worst_part": "The hills are odd thumbs and wedges, and Kõpu's forest is a flat patterned slab. Lindau's red battlement and small green cap are off, the Tower of Hercules is too thin with faint bands, and the labels are tight in the middle."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 7.5,
+      "idea": 7.5,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 5,
+      "overall": 6.5,
+      "what_gives_it_away": "The wedge-shaped shading is the same comb on every right edge, breaking into a mechanical checker pattern. The top quarter is a flat empty red field that looks like something failed to load.",
+      "best_part": "The name is cut into the beam of the lit lantern. It is a real poster idea in a disciplined linocut palette, and it belongs only to lighthouses.",
+      "worst_part": "The dead red area on top pushes everything down, and six of the seven towers have no name. The saturated red is loud rather than calm, it swallows the red lanterns, and La Jument turns white instead of grey granite."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 7.5,
+      "detail": 8,
+      "calm": 8,
+      "overall": 8,
+      "what_gives_it_away": "Smooth vector gradients and very even edges, airbrushed cloud streaks with a visible dot pattern, and copied rock clusters. The title and text block follow the usual dark-app layout.",
+      "best_part": "Each light's rhythm is written as its reflection on the water: a solid red column for Peggys Cove, three red flashes for La Jument, nothing for Lindau. It is information and atmosphere at once.",
+      "worst_part": "The hills are moulded green lumps, and Kõpu sits on a sheer cliff it does not have. The Tower of Hercules lacks its side turret, Lindau is stubby and has lost its crown and stepped base, and the middle of the row is crowded."
+     },
+     {
+      "letter": "E",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 6.5,
+      "detail": 7.5,
+      "calm": 4,
+      "overall": 6.3,
+      "what_gives_it_away": "One uniform line weight and ruler-straight hatching, wobbling type set on paths, white halos around letters over the wave lines, and identical dome-shaped boulders.",
+      "best_part": "Cape Hatteras stands huge with its name and story running along the spiral bands, and every place name is set into its own island, quay or wall like an engraved pilot chart.",
+      "worst_part": "There is text in every direction with no resting place. Small sideways captions and wave lines run through the words, so it reads as work, and the other six towers become small and similar while their scale means nothing."
+     }
+    ],
+    "ranking": [
+     "D",
+     "B",
+     "C",
+     "E",
+     "A"
+    ],
+    "same_idea": [
+     [
+      "B",
+      "D"
+     ],
+     [
+      "A"
+     ],
+     [
+      "C"
+     ],
+     [
+      "E"
+     ]
+    ],
+    "why": "D and B put all seven towers in one believable place, at true height, named and in their own colours, so each is recognized at a glance and the whole still reads as one quiet picture. D goes first because the light characters lie on the water as reflections, while B needs a separate bar for that but has the warmer hand. C and E have bolder, more authored ideas but lose calm or usefulness (an empty red field and unnamed towers, text in every direction), and A falls back on a card grid that hides most of its towers in navy."
+   }
+  },
+  {
+   "s": "lights",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "E",
+      "made_by_people": 8,
+      "idea": 9,
+      "true_to_the_thing": 7.5,
+      "detail": 8.5,
+      "calm": 6,
+      "overall": 8.3,
+      "what_gives_it_away": "The sea is one wave stroke repeated evenly everywhere, the hatching is ruler-regular, and white halos cut the lines around the lettering.",
+      "best_part": "Cape Hatteras as the giant of the page, with its name, date and note running up the spiral bands. Light characters are written as on a chart, and La Jument's note rides on the swell.",
+      "worst_part": "Too much small text in too many directions. The Hatteras and Kõpu light characters float so close together that it takes a moment to see which tower they belong to. La Jument is small, its corbelled head is thin, and its stone reads white. Lindau loses its green roof. The towers are not to a common scale."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 5.5,
+      "idea": 6.5,
+      "true_to_the_thing": 5.5,
+      "detail": 7,
+      "calm": 8,
+      "overall": 6.4,
+      "what_gives_it_away": "Smooth vector gradients, blurred banded clouds, scattered identical rock clumps and grass ticks, and the familiar layout of title on top, scene in the middle and detail panel below.",
+      "best_part": "Each light's rhythm falls as reflections on the water below its tower: the steady red column of Peggys Cove, three red flashes for La Jument, four white for Hercules. Tiny keepers in yellow give the scale.",
+      "worst_part": "The towers are simplified until they are wrong. Hercules has a plain stepped top without the sloping tier or the side turret. Lindau has an oversized pointed hat and no crenellated red gallery. La Jument lacks its wide head and stone drum. The hills are cartoon plugs, with a conifer cliff under Kõpu."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 8,
+      "idea": 8,
+      "true_to_the_thing": 8,
+      "detail": 7.5,
+      "calm": 7.5,
+      "overall": 7.7,
+      "what_gives_it_away": "The wedge shading is the same comb of spikes on every right-hand edge, the masonry dashes are random, and the top quarter is plain unused red.",
+      "best_part": "The beam from the Peggys Cove lantern carries its name in huge letters. The cut-paper, linocut towers in few colours are each unmistakable: Lindau's frieze and clock, La Jument's corbelled head and drum, Hercules' turret and spiral.",
+      "worst_part": "The other six towers have no names, and the large empty red field at the top looks unfinished. Kõpu's buttresses are flattened into coloured stripes, its lantern floats a little above the gallery, and Peggys Cove stands as large as the giants."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 6.8,
+      "idea": 6,
+      "true_to_the_thing": 7.8,
+      "detail": 8,
+      "calm": 7.8,
+      "overall": 7.3,
+      "what_gives_it_away": "The same diagonal scratch texture lies over everything. The bottom half is a standard app panel with a tab-like label row and an underline, and the evening-blue gradient mood is familiar.",
+      "best_part": "All seven stand in one line-up from west to east with each lamp at its true height above the sea, so the comparison means something. The towers are careful: Hercules' tapering tier and turret, La Jument's head and drum, Lindau's red gallery. The flash strip explains the rhythm at a glance.",
+      "worst_part": "To make the heights work, Hercules and Kõpu stand on absurd steep green wedges. Hercules is drawn too slim and its spiral is only a faint shadow. The text panel takes a third of the screen, and 'not yet' under La Jument sounds like a to-do list."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 4.8,
+      "idea": 6.3,
+      "true_to_the_thing": 6,
+      "detail": 7,
+      "calm": 5.8,
+      "overall": 5.6,
+      "what_gives_it_away": "A mosaic of bordered cards with a heading and small timeline in every corner. The night is one flat blue tint laid over daytime drawings, with a few random dots for stars.",
+      "best_part": "The time is real: each light is lit or dark by its own local sunset, and Peggys Cove is about to come on in warm dusk over well-drawn granite. The Lindau lion and the harbour piles show knowledge.",
+      "worst_part": "Five of the seven towers sink into murky blue, so material and colour are lost: Hercules is grey, and La Jument and Lindau are dull. The lamps barely glow. Kõpu gets a wide faceted head with a red eave that the real one does not have, and the Hatteras stripes stick out past the edge of the tower."
+     }
+    ],
+    "ranking": [
+     "E",
+     "C",
+     "B",
+     "D",
+     "A"
+    ],
+    "same_idea": [
+     [
+      "B",
+      "D"
+     ],
+     [
+      "E"
+     ],
+     [
+      "C"
+     ],
+     [
+      "A"
+     ]
+    ],
+    "why": "E and C have a point of view taken from the subject itself: words wind up the Hatteras spiral on an engraved chart, and a name is thrown out by the lantern's beam on a linocut poster, so neither could be about anything else. Both hold to one print technique with few colours, which makes every tower readable at once by its silhouette and parts. B, D and A are well-informed but fall back on app habits (a dusk gradient with a detail panel, or a grid of cards), and in D and A the towers themselves are simplified or lost in the dark."
+   }
+  },
+  {
+   "s": "lights",
+   "k": 2,
+   "r": {
+    "screens": [
+     {
+      "letter": "C",
+      "made_by_people": 8,
+      "idea": 8.5,
+      "true_to_the_thing": 7.5,
+      "detail": 7.5,
+      "calm": 7,
+      "overall": 7.8,
+      "what_gives_it_away": "The same wedge hatching with a stepped checker edge runs down the right side of every tower. The top quarter is bare red, as if something failed to load. 'F R, night since 16:39' is an unexplained code.",
+      "best_part": "The Peggys Cove lamp throws a beam and the beam carries its name. With the cut-print towers in red, black, bone and sand, it looks like a poster somebody decided on.",
+      "worst_part": "The large empty red field on top, and only one of the seven towers is named. Kõpu's front buttress reads as two loose stripes, and Peggys Cove stands as large as Hatteras."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 5,
+      "idea": 6,
+      "true_to_the_thing": 5,
+      "detail": 6.5,
+      "calm": 6.5,
+      "overall": 5.5,
+      "what_gives_it_away": "Smooth vector gradients, a blurred striped sky, and identical dark window rectangles on every tower. The hills are pushed up like thumbs, with stones pasted on them.",
+      "best_part": "Each light's rhythm and colour is written as reflections in the water under its tower. The small yellow visitor gives the scale.",
+      "worst_part": "The towers are generic. Lindau has a fat green and yellow cone roof and no red parapet, La Jument has lost its wider head, Hercules is a stepped cake without its pinnacle, and Punta Penna has an invented red roof. The hills are impossible."
+     },
+     {
+      "letter": "E",
+      "made_by_people": 7.5,
+      "idea": 8,
+      "true_to_the_thing": 7,
+      "detail": 8,
+      "calm": 4.5,
+      "overall": 6.8,
+      "what_gives_it_away": "Text is set along every edge and cuts white holes in the water lines. The wavy sea is one repeated filler pattern, and the boulders at Peggys Cove are identical flat-bottomed domes.",
+      "best_part": "Cape Hatteras stands full height with its name and story running inside the spiral bands. The words grow out of the tower itself.",
+      "worst_part": "It is restless: some thirty pieces of text run in every direction, with codes like 'Fl(4) W 20s', and all of them call at once. The small towers get squeezed, and little colour is left."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 7,
+      "idea": 6.5,
+      "true_to_the_thing": 7.5,
+      "detail": 7.5,
+      "calm": 8,
+      "overall": 7.4,
+      "what_gives_it_away": "The familiar moody flat-illustration skyline with a title above and an info panel below. The same diagonal scratch texture lies over everything, and the hills are steep green cones that no coast has.",
+      "best_part": "All seven stand side by side with each lamp at its true height above the sea, and each is recognisable without its label. Lindau has its red parapet and clock, Hercules its pinnacle, La Jument its wider head.",
+      "worst_part": "The hills under Hercules and Kõpu are unnatural lumps, and the towers are packed in front of each other. The lower third is a normal text panel with a timeline bar."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 5.5,
+      "idea": 6.5,
+      "true_to_the_thing": 6.5,
+      "detail": 7,
+      "calm": 5.5,
+      "overall": 5.8,
+      "what_gives_it_away": "A grid of boxes, each with a title, a subtitle and a small bar. One blue night filter lies over five of the towers, and the boulders are repeated gradient domes.",
+      "best_part": "Each tower stands in its own place and its own light of this very minute: Peggys Cove at dusk, Hatteras still in day, the Lindau lion and the harbour posts.",
+      "worst_part": "Five of seven towers drown in murky blue, so stone, colour and detail are lost and the lamps hardly shine. Kõpu wears a wide red hat roof it does not have. It reads as a dashboard of cards."
+     }
+    ],
+    "ranking": [
+     "C",
+     "B",
+     "E",
+     "A",
+     "D"
+    ],
+    "same_idea": [
+     [
+      "B",
+      "D"
+     ],
+     [
+      "C"
+     ],
+     [
+      "E"
+     ],
+     [
+      "A"
+     ]
+    ],
+    "why": "C and B let the towers themselves carry the screen: large, each with its own true parts, one clear family, readable in two seconds. C adds a bold idea that belongs only to lighthouses, the beam that carries the name, and a cut-print hand; B adds true heights and the calmest reading. E has an equally strong idea but shouts with text everywhere, A hides its towers in blue boxes, and D is B's screen with more generic towers and stranger hills."
+   }
+  }
+ ]
+}

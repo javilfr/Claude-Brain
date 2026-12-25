@@ -1,0 +1,71 @@
+{
+ "pictures": {
+  "ribe.jpg": {
+   "thing": "Ribe Cathedral marsh",
+   "page": "https://commons.wikimedia.org/wiki/Category:Ribe",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/RibeVue.jpg/1280px-RibeVue.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "rights": "rights not known: only for what stays private",
+   "use": "looked at only, nothing of it is in the picture"
+  },
+  "lapwing.jpg": {
+   "thing": "northern lapwing",
+   "title": "Vanellus vanellus",
+   "by": "egorbirder",
+   "licence": "CC BY",
+   "link": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/189438474",
+   "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/331854302/original.jpg",
+   "use": "looked at only, nothing of it is in the picture"
+  },
+  "reed.jpg": {
+   "thing": "common reed",
+   "title": "Phragmites australis",
+   "by": "Donald Davesne",
+   "licence": "CC BY",
+   "link": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/195771037",
+   "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/344497141/original.jpg",
+   "use": "looked at only, nothing of it is in the picture"
+  },
+  "heron.jpg": {
+   "thing": "grey heron",
+   "title": "Ardea cinerea jouyi",
+   "by": "Surabhi Srivastava",
+   "licence": "CC BY",
+   "link": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/175683345",
+   "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/305341722/original.jpeg",
+   "use": "redrawn in the wide picture (the heron at the swale)"
+  },
+  "creek.webp": {
+   "thing": "Lahnung",
+   "page": "https://imaggeo.egu.eu/view/17485/",
+   "picture": "https://imaggeo.egu.eu/media/thumbs/previews/2023/05/15/17485/17485.webp.3840x2880_q85.webp",
+   "rights": "rights not known: only for what stays private",
+   "use": "looked at only, nothing of it is in the picture"
+  },
+  "bryggen.jpg": {
+   "thing": "Bryggen",
+   "page": "https://en.wikipedia.org/wiki/Bryggen",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Bryggen%2C_Bergen%2C_Noruega%2C_2019-09-08%2C_DD_115-117_PAN.jpg/1280px-Bryggen%2C_Bergen%2C_Noruega%2C_2019-09-08%2C_DD_115-117_PAN.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+   "rights": "rights not known: only for what stays private",
+   "use": "looked at only, nothing of it is in the picture"
+  },
+  "goose.png": {
+   "thing": "barnacle goose",
+   "title": "Branta leucopsis",
+   "by": "Karen (with occasional help from Mike)",
+   "licence": "CC BY",
+   "link": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/13357794",
+   "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/19580277/original.png",
+   "use": "looked at only, nothing of it is in the picture"
+  }
+ },
+ "looked at only": [
+  "Holsten Gate, Wikimedia Commons (sheet /tmp/nora/photos2, no. 4)"
+ ],
+ "type": {
+  "Overlock": "Dario Manuel Muhafara, SIL Open Font License 1.1"
+ }
+}

@@ -1,0 +1,197 @@
+# The programs
+
+One line each, in the words of the program itself. Paths of the machine they ran on are replaced by names in capitals, so none of them runs as it lies here.
+
+## audit
+
+- `audit2.py`
+- `blindall.py`: blindall.py: every brain build of an app since Tuesday under a letter, three readers with letters of their own;
+- `elo_make.py`: elo_make.py <name> <comparisons per opening>: openings of all builds, also of different apps, two by two beside each other;
+- `elo_sum.py`: elo_sum.py <name> <output file>: Bradley-Terry strength of each opening, for the whole, detail, creativity, execution
+- `flat.py`: flat.py: how much of an opening is worked on.
+- `fn_static.py`: fn_static.py: which functions of the brain's own programs can be reached from a command, a hook or a tool's own start;
+- `harvest.js`
+- `matrix.py`: matrix.py: practices x builds out of the workflow's journal -> matrix.json;
+- `mk_harvest.py`
+- `pair-all2.js`
+- `pair-lab3a.js`
+- `pair-lab3b.js`
+- `pair-part24.js`
+- `pair-photos33.js`
+- `pair-rep.js`
+- `pair-w34.js`
+- `pair-w35.js`
+- `pair-whole1.js`
+- `pair-whole2.js`
+- `pair.py`: pair.py <name> <readers> <app>=<folder below shots2>:<folder below shots2> ...
+- `pair2.py`: pair2.py <name> <readers> <app>:<view>=<pictures a>|<pictures b> ...
+- `pairsum.py`: pairsum.py <name> <workflow output or journal>: who was chosen, letters turned into names.
+- `pieces.py`: pieces.py: the whole brain in single pieces.
+- `pm.py`
+- `quick.sh`: quick.sh <name> <tests...>: some tests of the working copy, away from the net
+- `ranks.py`: ranks.py: the blind readers' orders of all builds, letters turned into names.
+- `record.py`: record.py: one readable text per recorded build: every sentence, call and answer with its minute, helpers' work included (indented), long code cut to its head.
+- `scale-first.js`
+- `scale.py`: scale.py make <name> <comparisons per picture> <app>:<label>=<picture> ...
+- `think.py`: think.py: how much each build thought.
+- `wait_for.sh`: wait_for.sh <seconds at most> <file…>: ends as soon as one of the files is newer than the moment it was started
+- `why.py`
+
+## exams
+
+- `ba.py`: ba.py <task> <before dir> <after dir> <out>: two rows, before over after, all pictures of a build at one height
+- `blank.py`: The largest blank rectangle of each computer picture, beside what blind readers said about emptiness there.
+- `blank2.py`
+- `cache.py`: cache.py <pattern>: per round of the maker, what was read from the cache and what was written to it;
+- `calls.py`: calls.py <build glob> [main|all]: every call of the main chat: read / 5-min write / 1-h write / out, gap, and what came before it
+- `costs.py`: costs.py <glob of chat streams>: where the money of a chat went, per kind of token and per phase
+- `ex13.sh`: ex13.sh <exam> <task> <arm> [flicks json]: photographs a finished build the way the second exam was photographed
+- `ex14.sh`: ex14.sh <exam> <task> <arm> [flicks json]: photographs a finished build the way the second exam was photographed
+- `ex18v.sh`: all four photo sites photographed by the same rule: the single photographs are skipped, so the other views come
+- `eyes.py`: eyes.py <pattern>: what the strangers inside the builds said: marks, and minutes when
+- `final.py`: Pictures of whole apps with photo2.js for a run: final.py <build prefix>=<task>=<name> ...
+- `final_sets.sh`: final_sets.sh <task> ...: photographs the new build of each task and puts it beside the two others under letters
+- `finaltable.py`: The final table over six apps: every reader's marks by maker, with letters resolved.
+- `flat.py`: flat.py <picture> ...: the largest still rectangle of a phone screen (share of the screen without any edge, and without words), to see if a machine can name the empty halves strangers named
+- `flick.js`: flick.js <folder> <out> [json of the flick: {from:[x,y],to:[x,y],ms}]: opens the game on a phone, throws once with a thumb, photographs the flight and what comes after
+- `hookprobe.py`: hookprobe.py <box>: one tiny chat with a helper;
+- `inputs.py`: inputs.py <pattern>: what the maker's context is filled with besides its own writing: per round the added input tokens and what came in
+- `jobs3.sh`
+- `judge.js`: Blind reading of three apps, each built three times: the look from pictures in two orders, the working from use
+- `judge2.js`: Blind reading of three apps, each built three times: the look from pictures in two orders, the working from use
+- `judge5.js`: Blind reading of whole apps, each built three times;
+- `judge6.js`: Blind reading of five kinds of work the brain was never tuned on, each built three times;
+- `judge7.js`: Blind reading of five kinds of work the brain was never tuned on, each built three or four times;
+- `judge8.js`: Blind reading of five kinds of work the brain was never tuned on, each built three or four times;
+- `judge9.js`: Blind reading of three small things, each made two to four times;
+- `kinds.py`: kinds.py <glob>: how much of what was written is the product, how much is tooling (photograph scripts, build scripts, tests, records), by characters, whole build (main chat and helpers)
+- `lists.py`: lists.py <prefix>...: every list a stranger gave in a build, with the minute, and what the maker said right after it.
+- `live.py`: live.py <pattern>: what a running or finished build has cost so far, chat by chat, and where the money went.
+- `longest.py`: longest.py <pattern> <n>: the slowest tool calls of the maker with their whole command (first 700 characters)
+- `mainline.py`: mainline.py <pattern>: the main chat's rounds: seconds it wrote, seconds in tools, what it did
+- `minutes.py`: minutes.py '<pattern>': where the minutes of finished builds went.
+- `missing.py`: missing.py <run> <task> ...: the sheets that do not exist, as judge6/7 want them
+- `mk_small.py`
+- `now.py`: now.py <glob>: where every running build stands: minutes, rounds, pictures opened, helpers, the last thing it did
+- `now2.py`: now2.py <glob> [n]: builds with helpers: calls of the main chat and of each helper (type, minutes, rounds, pictures, last words), from the stream
+- `onlywords.js`: onlywords.js <folder> [tap ...]: walks down the page on a phone, one screen at a time, and says how much of each screen is drawn when its words are taken away
+- `outs.py`: outs.py <glob>: what the main chat wrote, call by call: minutes, kind, characters
+- `peek.js`: peek.js <folder with index.html> <out.jpg>: one quick look: phone opening, two screens down, computer
+- `peek.py`: peek.py <chat stream> <out prefix> [n]: the last n pictures a chat looked at
+- `photo.js`: The same photographs of every build, whatever its design: photo.js <folder of the build> <out folder> <words to open, comma separated>
+- `photo2.js`: The whole app, not only its first screen: photo2.js <folder of the build> <out folder> <task>
+- `photo3.js`: The whole app, not only its first screen: photo3.js <folder of the build> <out folder> <task> [json: {flick:{from,to,ms,curl,hold}, before:[words to tap first]}]
+- `photo4.js`: The whole app, not only its first screen: photo3.js <folder of the build> <out folder> <task> [json: {flick:{from,to,ms,curl,hold}, before:[words to tap first]}]
+- `photo5.js`: The whole app, not only its first screen: photo3.js <folder of the build> <out folder> <task> [json: {flick:{from,to,ms,curl,hold}, before:[words to tap first]}]
+- `photo_h.js`: photo_h.js <main folder> <out> <hash,hash,…>: an app that is pulled sideways: phone-1..3 along the way, page1-1, page1-2, page2-1, page2-2 of two of its pages, dark, computer
+- `photo_kitchen.js`: photo_kitchen.js <main folder> <out>: the kitchen tool as opened, with one answer on it, in the dark, on a computer
+- `photo_pages.js`: photo_pages.js <main folder> <out> <path> <path>: pages of an app that have files of their own -> page1-1, page1-2, page2-1, page2-2
+- `photo_part.js`: photo_part.js <dist folder> <route> <out folder> [selector or text of a thing to open]
+- `photo_rest.js`: photo_rest.js <build> <out>: screens 4 to 6 of a one-page site, under the names of the pages of single things
+- `photo_two.js`: photo_two.js <main folder> <out> <n> <#hash>: one more page of an app -> page<n>-1, page<n>-2
+- `pics.py`: pics.py <pattern>: how many tokens of the maker's context are pictures (28-px squares), and how many of its rounds only look
+- `prepare.py`: Photographs every build of a run the same way and hides its arm behind a letter: prepare.py <run> -> shots/<run>/<task>/<letter>/*.png, code/<run>/<task>/<letter> (a copy of what is in main, without git), keys outside.
+- `readers.py`: readers.py <transcript dir>: found of the planted errors, price and minutes of each kind of helper.
+- `resume13.py`: resume8.py <root name> <task> <arm> [more minutes]: a build that my own time limit cut is taken up where it stood, with the one word he would type: Continue.
+- `resume3.py`: resume3.py <run> <task>[:<message kind>] ...
+- `resume5.py`: resume5.py <root name> <task> <arm> <run>: a build cut by a restart of the machine is taken up where it stood, in the same box, with one sentence.
+- `resume8.py`: resume8.py <root name> <task> <arm> [more minutes]: a build that my own time limit cut is taken up where it stood, with the one word he would type: Continue.
+- `rounds.py`: rounds.py <record.jsonl> [chars]: every round of one chat: minute, words written, of them what one sees (program or text), how long the tool ran, what it did.
+- `row.py`: row.py <out.jpg> <height> <folder below shots2> <name> ...: pictures of one build side by side
+- `row3.py`: row3.py <out.jpg> <height> <folder/picture> ...: pictures below shots3 side by side
+- `run.py`: Looks: three requests as he writes them, built by a main chat with the old or the new brain.
+- `run2.py`: Looks: three requests as he writes them, built by a main chat with the old or the new brain.
+- `run3.py`: Looks: three requests as he writes them, built by a main chat with the old or the new brain.
+- `run4.py`: Looks: three requests as he writes them, built by a main chat with the old or the new brain.
+- `run5.py`: Looks: three requests as he writes them, built by a main chat with the old or the new brain.
+- `savej.py`: savej.py <task output file> <name>: keeps a reading as judged-<name>.json (the list only)
+- `savewf.py`: savewf.py <task output file> <judged-….json>: keeps a workflow's result as the file tally4.py reads.
+- `scripts.py`: scripts.py <pattern>: the picture scripts makers wrote for themselves (whole text)
+- `set2.py`: set2.py <run> <task> <name>=<folder of photo2 pictures below shots2> ...: up to four builds under letters, four sheets each.
+- `set3.py`: set3.py <run> <studio run>: the newest whole apps against the version before (look-1 "new") and Claude Code alone, under new letters
+- `set_any.py`: set_any.py <run> <task> <name>=<folder of photographs> ...: two to four builds of one task under letters, three sheets each.
+- `set_exam.py`: set_exam.py <run> <exam run> <task,...>: photographs of every build of a run with all arms in it, under letters;
+- `set_hour.py`: set_hour.py <run> <hour name> <builds> [tasks]: a whole app after its last hour, the same app before it, and today's version (look-1 "new"), under new letters;
+- `sets3.py`: sets3.py <run> <task> <name>=<folder below shots2> ...: the same builds three times under letters of their own, one set for each reader (run-r1, -r2, -r3), each build once under each letter.
+- `sets4.py`: sets4.py <run> <task> <name>=<folder below shots2> ...: the same builds three times under letters of their own, one set for each reader (run-r1, -r2, -r3), each build once under each letter.
+- `sheet.py`: sheet.py <out.png> <picture>...
+- `sheets.py`: Three sheets per build for the judges: sheets.py <run> -> judge/<run>/<task>-<letter>-{1,2,3}.jpg
+- `slow.py`: slow.py <box prefix> [n]: the steps of the main chat with the longest time to the next one: writing (thinking and typing) and running (the tool)
+- `slowsub.py`: slow.py <box prefix> [n]: the steps of the main chat with the longest time to the next one: writing (thinking and typing) and running (the tool)
+- `snap.py`: snap.py <pattern> <minutes>: keeps the app as it is each time the maker calls a stranger: <build>/state-1 (before the first), state-2 (before the second);
+- `snap2.py`: snap2.py <pattern> <minutes>: keeps the app as it is each time the main chat brings a stranger (relay): <build>/state-1 (before the first), state-2 (before the second)
+- `softdbg.js`: softdbg.js <folder> <need>: every picture the check sees, with its pixels for each point
+- `softrun.sh`: the new check over finished test apps, one after another
+- `split.py`: split.py: every exam build: money by kind (output, reads, writes) and by whom (main chat, helpers);
+- `split_part.py`: split.py: every exam build: money by kind (output, reads, writes) and by whom (main chat, helpers);
+- `steak-now.js`
+- `steak-turn.js`: node steak.js <folder> <out> <small|without>: the same moments of both steak timers, by a clock that is turned forward
+- `steak.js`: node steak.js <folder> <out> <small|without>: the same moments of both steak timers, by a clock that is turned forward
+- `stones3.sh`: the three games, by day and by night, each with a good throw of its own way of throwing;
+- `stones4.sh`: one throw of each game, stopped at the same moments: 0.5, 1.3 and 2.6 seconds after the thumb has let go
+- `story.py`: story.py <build prefix> [n]: what a chat did, one line each: time, tool, the first words;
+- `table10.py`: table10.py <run> <saved result.json> ...: marks per task and arm, for any arms (keys TRIALS/keys/looks-<run>-r<reader>.json)
+- `table8.py`: table8.py [-f]: the second exam: marks of all readers per task and maker, faults of the newest with -f.
+- `table9.py`: table9.py <run> [-f] [-a]: the same for any run (judged-<run>*.json): marks of all readers per task and maker, faults of the newest with -f.
+- `tally3.py`: tally3.py <run> <output>: marks of the whole apps by maker
+- `tally4.py`: tally3.py <run> <output>: marks of the whole apps by maker
+- `time_sew.js`: how long the lake takes until the stones lie there: phone and computer
+- `timeline.py`: timeline.py <pattern>: for each round of the maker (or the main chat, where it builds itself): seconds the model wrote, seconds in tools, characters written, what it was
+- `tokens.py`: tokens.py: which characters the written tokens go into (fit over all builds): words, digits, points between digits, signs, spaces
+- `tryflicks.js`: tryflicks.js <folder> <json list of flicks>: which throw goes how far (scores read from the page's words)
+- `views.js`: views.js <folder> <out> <clock ISO> <time zone> '<[{"as":"page1-1","tap":["Saturday 17","São Bento"],"down":0,"dark":false,"wide":false}]>' : opens each view from the start and photographs it
+- `views5.js`: views5.js <folder> <out> '<json: {name:{go,dark,wide,y,at}}>': photographs named views of a finished app, phone 390x844 at 2, computer 1440x900 at 1
+- `wait16.sh`: wait16.sh <pattern> <minutes>: ends when every build of the pattern has a result, or after so many minutes
+- `waits.py`: waits.py <pattern>: minutes in tools against minutes in which the model writes, for the maker (or the main chat where nobody helps)
+- `weigh.js`: weigh.js <name>=<folder>[#route] ...: how long an opening takes on a phone on the street (10 Mbit/s, 80 ms, a processor half as fast), what it loads, and how it scrolls
+- `wfcost.py`: wfcost.py <transcript dir>: what each helper of a workflow cost: rounds, start, tokens, price at list.
+- `when.py`: when.py <build prefix> ...: a build's time line out of its stream: how long the model wrote and thought, how long tools ran, and the longest single steps.
+- `where.py`: where.py <build folder names…>: money and minutes of a build by who spent them and on what (list price: input 4, output 20, cache read .2, 5-minute write 5, one-hour write 8 $ per million)
+- `wide.py`: wide.py <out.jpg> <folder below shots>...: one row per build: phone 1-4, two pages, dark, computer;
+- `wrote.py`: wrote.py <pattern>: what the maker's written characters went into
+
+## lab5
+
+- `free.py`: free.py [--go]: large pictures in the working folders of my own finished trial builds;
+- `jobs35.py`
+- `mk.py`
+- `replay.py`: replay.py: puts the program of the beach's first whole picture (22:28) together again, call by call, without its many renders
+- `towns12.py`
+
+## sessions
+
+- `ev.py`: Read saved pages of Claude Code session transcripts (list_events results).
+- `said.py`
+- `try_restore.py`
+
+## timing
+
+- `arm_b.py`: exam only: everybody draws at medium effort, and a second stranger looks at the whole
+- `calls.py`: calls.py <record.jsonl> <from> <to> [n chars | save <folder>]: every Bash/Write/Edit call of one helper, in order
+- `early.js`
+- `ends.sh`: ends.sh <run> …: one line for each build that ends, for the building chat and for a disk that runs full
+- `ends2.sh`: ends2.sh <run> …: one line for each continued build that ends (looks/resume-<run>.log), and for a disk that runs full
+- `eye.js`
+- `kinds.py`: kinds.py <folder> …: what kinds of files fill it, in MB, and the largest
+- `kitused.py`: kitused.py '<pattern>': which of the kit's tools each chat ran itself, how often
+- `lead_rounds.py`: lead_rounds.py <pattern>: the lead of a build, round by round: price at one-hour cache prices, tokens, what
+- `leadlog.py`: leadlog.py <chat.stream.jsonl or session .jsonl> [chars]: what the leading chat did, call by call, with the tokens it wrote
+- `leadsize.py`: leadsize.py <chat.stream.jsonl>: what the lead of a build has read and written, by kind, in characters (pictures counted)
+- `light-brief.md`: A sixth hand: the real thing under a lamp
+- `longer.sh`: longer.sh <pid of run5.py> <pid of its box> <seconds after which its time limit is lifted>: holds my own exam program still while its last build ends, then lets it go on
+- `marks24.py`: rows of the reading all24 for evals/looks/marks.jsonl;
+- `mk_early.py`: The outside eye on three small studies, before anything is finished: does it say at once what the eye says on the finished picture?
+- `mk_eye.py`: Two ways of asking the outside eye for one opening: alone, or with the best six beside it.
+- `msgs.py`: msgs.py <chat.stream.jsonl> <from hh:mm:ss> <to> : what the leading chat said to its helpers (Agent, SendMessage), whole, and what they answered
+- `partchat.py`: partchat.py prepare|run <box>: one building chat of a long project (the project alone, as his chats have it), made with the brain at builders/next.
+- `people-brief.md`: People who belong into the picture
+- `people.js`
+- `phases.py`: phases.py '<pattern>': cost of every helper between its hand-backs, with thinking tokens against written ones
+- `room.sh`: room.sh <free MB needed> <command…>: starts the command once that much memory has been free for a minute;
+- `rounds2.py`: rounds2.py <pattern> [nth helper by start]: round by round: minute, price, tokens written, visible characters, new input, what
+- `rounds3.py`: rounds2.py <pattern> [nth helper by start]: round by round: minute, price, tokens written, visible characters, new input, what
+- `timeuse.py`: timeuse.py '<pattern>': for each helper and the lead: minutes thinking/writing, minutes in tools (by kind), rounds, characters written
+- `try_eye.py`
+- `wait32.sh`: one line for every step of the two builds: studies, whole, finished picture, end
+- `watch.sh`: watch.sh <since HH:MM:SS UTC> <run> ...
+- `watchq.sh`: watch.sh <since HH:MM:SS UTC> <run> ...

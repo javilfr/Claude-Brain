@@ -1,0 +1,332 @@
+{
+  "summary": "Blind reading of three apps, each built three times: the look from pictures in two orders, the working from use",
+  "agentCount": 3,
+  "logs": [],
+  "result": {
+    "shop": [
+      {
+        "builds": [
+          {
+            "label": "A",
+            "looks_generated": 3.5,
+            "detail": 6.5,
+            "calm": 8.5,
+            "true_to_the_thing": 8,
+            "own_character": 7.5,
+            "overall": 7,
+            "faults": [
+              "shop-A-3, phone in the dark: identical to the light version, so the page stays bright pale grey at night",
+              "shop-A-3, computer: the right half of the opening is a large blank pale wall with a small text block; the drawing stops at the door",
+              "shop-A-1, right: the price list is plain rows with the same hexagon bullet and no picture per repair, the most ordinary part of the page",
+              "shop-A-1, middle: gaps between the £14 block and 'While you wait' are loose and look like leftover space",
+              "shop-A-1, right, and shop-A-2: the fixed green bar has the same green as the 'Two people' section, so headings and text look sliced off with no edge",
+              "shop-A-1, right: parts in the tray (chain links, pads, cable) are simple flat icons, much coarser than the wheel and the bottom bracket drawing",
+              "shop-A-1, middle: the bicycle is mostly thin mid-grey line; brakes are crude blocks and the valve is a green dash",
+              "shop-A-1 opening: opening days and full hours are not in the first screen, only 'opens tomorrow at 8:00'"
+            ],
+            "reads_unfinished": [],
+            "one_line": "A warm, very calm shopfront with a real idea (loose hexagon letters, sleeping cat on the inner tubes, tap the broken part), but flat vector drawing and a plain list keep it below rich."
+          },
+          {
+            "label": "B",
+            "looks_generated": 1.5,
+            "detail": 9.5,
+            "calm": 7.5,
+            "true_to_the_thing": 8.5,
+            "own_character": 9,
+            "overall": 8.7,
+            "faults": [
+              "shop-B-3, computer: both shop windows are blank white inside; in the right one the bicycle is small, off centre to the right and floats, its stand not reaching the sill",
+              "shop-B-3, computer: left window has a large empty gap between the wheels and the tins",
+              "shop-B-1, right: 'while you wait' under the brake price touches the fork leg of the drawing",
+              "shop-B-1, middle: the valve is far too long and thick for the tyre section, more like a pump or a bolt",
+              "shop-B-1, left: vertical door-board lines run through the opening hours text",
+              "shop-B-1, left: directions are not on the door; the map link comes only below the first screen, and no call bar follows further down the page",
+              "shop-B-2: large empty white area left of the truing stand and around 'We show you the part we took out.'",
+              "shop-B-1, right: teeth in the middle of the cassette become a dense, jagged tangle",
+              "shop-B-1, left: the ramp is only a cut-off sliver at the bottom left on the phone"
+            ],
+            "reads_unfinished": [],
+            "one_line": "Looks engraved by hand for this one shop: the door itself carries open or closed, hours and the phone number, and every repair has its own finely drawn part; the dark version is a true night view."
+          },
+          {
+            "label": "C",
+            "looks_generated": 4,
+            "detail": 7.5,
+            "calm": 7,
+            "true_to_the_thing": 8,
+            "own_character": 6.5,
+            "overall": 6.8,
+            "faults": [
+              "shop-C-1 and shop-C-3: scattered patches of three or four faint stones on an empty wall are a stock illustration habit and read as a wall not drawn to the end",
+              "shop-C-3, computer: very wide opening with much empty wall, a small door at the right, and the two buttons alone on a flat grey strip",
+              "shop-C-1, left: the door is bare, with no sign, window or bicycle; without the name board it could be any cottage",
+              "shop-C-1, middle and right: red prices on mid-blue dotted cloth vibrate and are the loudest thing on the page",
+              "shop-C-1, middle: every repair has the same row pattern at the same height, repeated with dashed lines",
+              "shop-C-1, right: the taken-apart bicycle has tiny brakes, chain and bearings floating far from it, the fork looks thin and overlong, only one crank view",
+              "shop-C-1, middle: the inner tube is an odd double loop with an oversized valve",
+              "shop-C-2: a thick empty pale band before the dark green section; the wheel stand is cut by the bar",
+              "shop-C-1, left: only 'Opens tomorrow at 8:00' in the first screen, no opening days"
+            ],
+            "reads_unfinished": [
+              "the wall made of a few loose stone patches",
+              "empty spanner outline on the tool board (deliberate, but may read as a missing picture)"
+            ],
+            "one_line": "Honest and useful, with a picture for every price and a good tool board and exploded bicycle, but the opening is a generic flat-vector door on an empty wall."
+          }
+        ],
+        "ranking": [
+          "B",
+          "A",
+          "C"
+        ],
+        "why": "B is clearly first: one engraved hand runs through everything, each repair has its own richly drawn part, and the door gives open or closed, hours and phone number at once, in light and at night. A and C are close; A goes ahead because its opening has a real idea and more charm (loose hexagon letters, cat on the tube box, sign on the door) and it is the calmest, although its list is plain and it ignores the dark. C has more pictures per repair than A, but its flat stock-like door, scattered stone patches and loud red on blue come closest to what he rejects."
+      },
+      {
+        "builds": [
+          {
+            "label": "C",
+            "looks_generated": 3.5,
+            "detail": 7.5,
+            "calm": 7.5,
+            "true_to_the_thing": 8,
+            "own_character": 7.5,
+            "overall": 7.2,
+            "faults": [
+              "C-3, computer: the opening is sparse. There is a wide empty wall between the text and the door, and below it 'What it costs' stands alone with the whole right side blank.",
+              "C-1 and C-3: the few pale clusters of stones on the wall float like smudges instead of reading as a stone wall. In the dark they are barely visible.",
+              "C-1, first screen: the area under 'Closed now' to the left of the door is empty. Opening hours are not shown there, only 'Opens tomorrow at 8:00'.",
+              "C-1, whole bicycle (£145): the loose parts (chain, cassette, brake levers, balls) are tiny and scattered beside the large frame, and the handlebar is hard to read as a real bar.",
+              "C-1, wheel trued: the bend in the tyre is so exaggerated that it looks like a rubber cartoon.",
+              "C-1, brake pads: the labels 'old' and 'new' are very small.",
+              "C-1, price list: every job sits in the same blue strip with the same layout and dashed line, so the jobs share one look.",
+              "C-2, tool board: the tools are small and crowded at the right, where the hex keys nearly touch the adjustable spanner."
+            ],
+            "reads_unfinished": [
+              "C-1 and C-3: the wall, with only a few patches of stone drawn",
+              "C-3, computer: the blank right half beside 'What it costs'"
+            ],
+            "one_line": "A clear, warm page with a correct drawing for each repair and prices readable at a glance, but the flat outlined style is more ordinary and the opening is thin, above all on the computer."
+          },
+          {
+            "label": "B",
+            "looks_generated": 1.5,
+            "detail": 9.3,
+            "calm": 8.3,
+            "true_to_the_thing": 8.7,
+            "own_character": 9.3,
+            "overall": 8.9,
+            "faults": [
+              "B-1, third phone, top left: the end of 'while you wait' touches the outline of the fork leg.",
+              "B-1, first screen: there is no directions button in view. 'Open the map' only comes after scrolling, and no call or directions bar stays on screen further down.",
+              "B-3, computer: both shop windows are plain white inside, so they look like framed pictures rather than glass with a workshop behind. The large white areas feel empty.",
+              "B-3, computer, right window: the bicycle sits low and to the right with a big blank above it, and the stand's clamp hides most of the saddle.",
+              "B-2: large white gaps around 'We show you the part we took out.' and to the left of the truing stand, where the £18 text is small and far from the drawing.",
+              "B-1, first screen: fine vertical wood lines run behind the thin opening-hours text and slightly disturb it.",
+              "B-3, phone in the dark: the wheel, wrenches and door blend into one dark green, so the door loses some of its form."
+            ],
+            "reads_unfinished": [
+              "B-3, computer: the empty white interior of the two shop windows"
+            ],
+            "one_line": "The whole first screen is the workshop's green door with the state, the hours and the number screwed onto it, followed by engraved bicycle parts that look drawn by somebody who knows them."
+          },
+          {
+            "label": "A",
+            "looks_generated": 4.5,
+            "detail": 6.3,
+            "calm": 8.3,
+            "true_to_the_thing": 7.8,
+            "own_character": 6.8,
+            "overall": 6.5,
+            "faults": [
+              "A-3, phone in the dark: nothing changes. The page stays fully light, so there is no dark version.",
+              "A-3, computer: the upper right of the opening is a large blank field, and the house has no wall, roof or edge, so door and window float on flat colour.",
+              "A-1, price list: plain rows with a grey nut bullet and hairlines, like a standard app list. Only the selected job gets a picture.",
+              "A-1, middle phone: 'Puncture, tube included £14, 15 minutes, while you wait' appears twice, one right under the other.",
+              "A-1, tray of old parts: the drawings are simple and sparse. The chain links are crude, and a few small objects lie in a big rounded box.",
+              "A-1, bicycle: the grey outline drawing is thin and pale beside the heavy green tyres, and the brakes are lumps without form.",
+              "A-1, middle phone: the grey text 'We open tomorrow at 8:00.' is faint.",
+              "A-1 and A-3: the cat and the seagull are charming but are the stock touches of a flat illustration."
+            ],
+            "reads_unfinished": [
+              "A-3, computer: the empty upper right of the opening screen",
+              "A-1: the nearly empty parts tray"
+            ],
+            "one_line": "The most practical one, with call and directions always at hand and a bicycle to tap for the price, but its flat drawings and plain list look like a well-made template."
+          }
+        ],
+        "ranking": [
+          "B",
+          "C",
+          "A"
+        ],
+        "why": "B is clearly first: the engraved door carries the state, hours and number at once, and every part has real depth and correct mechanics in one calm green, so it could only be this workshop; its blank shop windows and missing directions button are small repairs. C is second because each repair has its own true drawing beside a large price, though the flat style and thin opening are more ordinary. A is the easiest to use, but it has the least detail, a generic list and flat-illustration look, and no dark version."
+      },
+      {
+        "builds": [
+          {
+            "label": "B",
+            "looks_generated": 1.5,
+            "detail": 9.5,
+            "calm": 8,
+            "true_to_the_thing": 8.5,
+            "own_character": 9.5,
+            "overall": 8.8,
+            "faults": [
+              "shop-B-1, middle and right screens, brake pads: 'while you wait' touches the edge of the fork leg, with no gap between the last letter and the drawing",
+              "shop-B-3, computer, right window: the bicycle is small and sits off-centre to the right in a large blank white pane, almost against the frame; the window looks half empty",
+              "shop-B-3, computer, left window: a large blank white area between the hanging wheels and the tins",
+              "shop-B-3, computer: the windows are bright white with nothing behind them, while the door pane is dark, so they read as paper rather than glass",
+              "shop-B-1, right screen: the bare teeth of the largest sprocket almost touch 'Chain and cassette £68'",
+              "shop-B-1, middle screen: the valve is very large against the tyre section, so the puncture drawing takes a moment to understand",
+              "shop-B-2: large white areas around 'We show you the part we took out.' and beside the truing stand; the wheel edge-on is less readable than the other drawings",
+              "No call or directions bar stays on screen further down in the pictures shown; the map link is below the first screen",
+              "shop-B-3, dark phone: the wall and door are close in tone, so the door stands out less than by day"
+            ],
+            "reads_unfinished": [
+              "shop-B-3, computer: the nearly empty right window (no words)"
+            ],
+            "one_line": "An engraved shopfront whose green door carries the state, hours and phone number, followed by large engraved parts beside each price; it could only be this workshop."
+          },
+          {
+            "label": "C",
+            "looks_generated": 3.5,
+            "detail": 7.5,
+            "calm": 7.5,
+            "true_to_the_thing": 8.5,
+            "own_character": 7.5,
+            "overall": 7.3,
+            "faults": [
+              "shop-C-1 and shop-C-3, opening: the wall is only a few pale clusters of stones floating on a flat ground, which looks like a stock-illustration shortcut",
+              "shop-C-3, computer: large empty areas between the text and the door and to the right of 'What it costs'; the grey band holds two small boxes and nothing else",
+              "shop-C-3, computer: the sign, text and door do not form one scene; the sign hangs on nothing",
+              "shop-C-1, first screen: the opening hours are not shown, only 'Opens tomorrow at 8:00.'",
+              "shop-C-1, right screen, whole bicycle: the chain, cassette, brake levers and bearing balls are tiny and scattered beside the large frame, and the handlebar is hard to read",
+              "shop-C-1, middle screen: the inner tube is a thick black loop that reads as a hose or a cable lock",
+              "shop-C-1, middle screen, wheel trued: the wheel is bent like rubber, an exaggeration of a buckled wheel",
+              "shop-C-1: the tilted sign with two screws is a familiar device",
+              "shop-C-2: a blank pale band above the green section"
+            ],
+            "reads_unfinished": [
+              "shop-C-1 and shop-C-3: the patches of wall stones with nothing between them (no words)"
+            ],
+            "one_line": "Clear and useful, with a good drawing for every price on a blue pegboard mat and a fine exploded bicycle, but the opening is a flat, sparse vector scene that empties out on the computer."
+          },
+          {
+            "label": "A",
+            "looks_generated": 4.5,
+            "detail": 6.5,
+            "calm": 8.5,
+            "true_to_the_thing": 8,
+            "own_character": 6.8,
+            "overall": 6.7,
+            "faults": [
+              "shop-A-3, dark phone: the page is identical to the light one, so there is no dark version",
+              "shop-A-1, middle and right screens: the price list is a standard app list with thin rules and a small hexagon bullet per row; the repairs have no drawings of their own",
+              "shop-A-1, middle screen: 'Puncture, tube included £14, 15 minutes' appears twice within one screen",
+              "shop-A-1, right screen: the parts tray is sparse and simplified; two pads, a few links, a nail and three balls in a large empty rounded box",
+              "shop-A-3, computer: the right half above the address and the whole upper right are empty; the wall is a flat tone with no material",
+              "shop-A-1, first screen: the opening hours are not shown, only 'opens tomorrow at 8:00'",
+              "shop-A-1, opening: the uniform-line cat, seagull and door are in a common friendly vector style, and the cat's head sits stuck onto its body",
+              "shop-A-1: the hexagon letters in LOOSE NUT are an obvious logo idea and the second one tilts into its neighbour",
+              "shop-A-2: 'eleven balls' labels sit beside five drawn balls"
+            ],
+            "reads_unfinished": [
+              "shop-A-1: the nearly empty parts tray (no words)"
+            ],
+            "one_line": "The most practical for a broken bike, with call and directions always in reach and a bicycle to tap, plus a charming cat, but it is drawn thinly and reads as a neat, familiar app template further down."
+          }
+        ],
+        "ranking": [
+          "B",
+          "C",
+          "A"
+        ],
+        "why": "B is clearly first: its engraved door holds the state, hours and phone number at once, and the brake, valve, chain and cassette are drawn with a richness and accuracy that nobody would call generated, though its computer windows are partly empty and one line touches the fork. C comes second because every repair has its own correct drawing and the exploded bicycle is good, but the flat opening with floating stones is sparse, especially on the computer. A is close behind C and the handiest in use, yet its flat line drawing, standard price list and missing dark version make it the most familiar-looking of the three."
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Look"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Use"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "look:shop:ABC",
+      "phaseIndex": 1,
+      "phaseTitle": "Look",
+      "agentId": "aff1ab2ec1316aaea",
+      "agentType": "general-purpose",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1797983779226,
+      "queuedAt": 1797983779218,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "B is clearly first: one engraved hand runs through everythi…",
+      "promptPreview": "You judge the look of one app that three different designers built from the same request. You are not told who made which; do not guess and do not look for it. Read only the pictures named here.\n\nThe person who asked: he works from his phone, has a very good eye, and what he rejects most is work that looks generated by a machine (identical rounded cards, cream ground, gradients, small spaced capit…",
+      "promptFramed": true,
+      "lastProgressAt": 1797983822503,
+      "tokens": 100354,
+      "toolCalls": 22,
+      "durationMs": 43276,
+      "resultPreview": "{\"builds\":[{\"label\":\"A\",\"looks_generated\":3.5,\"detail\":6.5,\"calm\":8.5,\"true_to_the_thing\":8,\"own_character\":7.5,\"overall\":7,\"faults\":[\"shop-A-3, phone in the dark: identical to the light version, so the page stays bright pale grey at night\",\"shop-A-3, computer: the right half of the opening is a large blank pale wall with a small text block; the drawing stops at the door\",\"shop-A-1, right: the pri…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "look:shop:CBA",
+      "phaseIndex": 1,
+      "phaseTitle": "Look",
+      "agentId": "a79b267175157a15a",
+      "agentType": "general-purpose",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1797983779226,
+      "queuedAt": 1797983779219,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "B is clearly first: the engraved door carries the state, ho…",
+      "promptPreview": "You judge the look of one app that three different designers built from the same request. You are not told who made which; do not guess and do not look for it. Read only the pictures named here.\n\nThe person who asked: he works from his phone, has a very good eye, and what he rejects most is work that looks generated by a machine (identical rounded cards, cream ground, gradients, small spaced capit…",
+      "promptFramed": true,
+      "lastProgressAt": 1797983821669,
+      "tokens": 92976,
+      "toolCalls": 20,
+      "durationMs": 41081,
+      "resultPreview": "{\"builds\":[{\"label\":\"C\",\"looks_generated\":3.5,\"detail\":7.5,\"calm\":7.5,\"true_to_the_thing\":8,\"own_character\":7.5,\"overall\":7.2,\"faults\":[\"C-3, computer: the opening is sparse. There is a wide empty wall between the text and the door, and below it 'What it costs' stands alone with the whole right side blank.\",\"C-1 and C-3: the few pale clusters of stones on the wall float like smudges instead of rea…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "look:shop:BCA",
+      "phaseIndex": 1,
+      "phaseTitle": "Look",
+      "agentId": "a79a2dc62d4e66b6c",
+      "agentType": "general-purpose",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1797983779227,
+      "queuedAt": 1797983779219,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "B is clearly first: its engraved door holds the state, hour…",
+      "promptPreview": "You judge the look of one app that three different designers built from the same request. You are not told who made which; do not guess and do not look for it. Read only the pictures named here.\n\nThe person who asked: he works from his phone, has a very good eye, and what he rejects most is work that looks generated by a machine (identical rounded cards, cream ground, gradients, small spaced capit…",
+      "promptFramed": true,
+      "lastProgressAt": 1797983818921,
+      "tokens": 90324,
+      "toolCalls": 17,
+      "durationMs": 38332,
+      "resultPreview": "{\"builds\":[{\"label\":\"B\",\"looks_generated\":1.5,\"detail\":9.5,\"calm\":8,\"true_to_the_thing\":8.5,\"own_character\":9.5,\"overall\":8.8,\"faults\":[\"shop-B-1, middle and right screens, brake pads: 'while you wait' touches the edge of the fork leg, with no gap between the last letter and the drawing\",\"shop-B-3, computer, right window: the bicycle is small and sits off-centre to the right in a large blank white…"
+    }
+  ],
+  "totalTokens": 283654,
+  "totalToolCalls": 59
+}

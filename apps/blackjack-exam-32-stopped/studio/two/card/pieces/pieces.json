@@ -1,0 +1,135 @@
+{
+ "keep": {
+  "phone": [
+   60,
+   700
+  ],
+  "desk": [
+   14,
+   826
+  ]
+ },
+ "back": {
+  "says": "a charcoal plaque: Back to the table",
+  "over": 1,
+  "first": "rest"
+ },
+ "here": {
+  "says": "a thin brass frame round the square under the finger",
+  "over": 4,
+  "first": "rest"
+ },
+ "tick": {
+  "says": "a pencil tick: this one sits",
+  "over": 2,
+  "first": null
+ },
+ "ring": {
+  "says": "a ring in red pencil: this one waits to come back",
+  "over": 3,
+  "first": null
+ },
+ "words": {
+  "head": {
+   "phone": [
+    20,
+    633.1,
+    350,
+    19
+   ],
+   "desk": [
+    984,
+    244.2,
+    420,
+    32
+   ],
+   "font": "Besley",
+   "weight": 800,
+   "size": 19,
+   "colour": "#fbf0d6",
+   "align": "left",
+   "lead": 1.28
+  },
+  "text": {
+   "phone": [
+    20,
+    657.1,
+    350,
+    16
+   ],
+   "desk": [
+    984,
+    294.1,
+    410,
+    22
+   ],
+   "font": "Besley",
+   "weight": 500,
+   "size": 16,
+   "colour": "#fbf0d6",
+   "align": "left",
+   "lead": 1.28
+  },
+  "rule": {
+   "phone": [
+    20,
+    721.1,
+    350,
+    15
+   ],
+   "desk": [
+    984,
+    450.1,
+    410,
+    20
+   ],
+   "font": "Besley",
+   "weight": 500,
+   "size": 15,
+   "colour": "#f2bf4a",
+   "align": "left",
+   "lead": 1.28,
+   "style": "italic"
+  },
+  "deal": {
+   "phone": [
+    20,
+    768.1,
+    180,
+    15
+   ],
+   "desk": [
+    984,
+    545.1,
+    300,
+    21
+   ],
+   "font": "Besley",
+   "weight": 700,
+   "size": 15,
+   "colour": "#fbf0d6",
+   "align": "left",
+   "lead": 1.28
+  },
+  "next": {
+   "phone": [
+    174,
+    790.1,
+    200,
+    15
+   ],
+   "desk": [
+    1112,
+    793.1,
+    300,
+    19
+   ],
+   "font": "Besley",
+   "weight": 600,
+   "size": 15,
+   "colour": "#fbf0d6",
+   "align": "right",
+   "lead": 1.28
+  }
+ }
+}

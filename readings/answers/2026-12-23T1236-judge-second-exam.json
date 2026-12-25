@@ -1,0 +1,349 @@
+{
+ "name": "judge-second-exam",
+ "what": "Blind reading of five kinds of work the brain was never tuned on, each built three or four times; every reader has letters and an order of their own",
+ "when_utc": "2026-12-23T12:36",
+ "helpers": 3,
+ "minutes": 0.8,
+ "tokens": 316662,
+ "pictures_from": null,
+ "result": [
+  {
+   "t": "cards",
+   "reader": 1,
+   "r": {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 2.5,
+      "detail": 7,
+      "calm": 7,
+      "true_to_the_thing": 7.5,
+      "own_character": 7,
+      "made_for_each_device": 6,
+      "overall": 6.5,
+      "faults": [
+       "cards-A-1, A-3, A-4, A-5: 'Dealer must stand on all 17s' is printed near-black on red; it is hard to read by day and almost gone in the dark",
+       "cards-A-5: a white rectangle cuts the four corner rosettes and the inner border of the large card back, so the ornament looks broken",
+       "cards-A-3, second screen: the split hand collides with the bet; the chips lie on the 8 of diamonds and cover its corner index and the laurel",
+       "cards-A-3: the answer sheet cuts off the bottom of the player's cards and the second chip",
+       "cards-A-3: the money bars are a flat red and white pattern that hardly reads as chips, with no mark for the original 100",
+       "cards-A-1: the disabled SPLIT is dark on red and looks like a stain",
+       "cards-A-2: 'These tables' is a flat blue page with simplified mini cards that do not match the real cards on the table; the right half stays empty",
+       "cards-A-5: the 10-10 hand touches the top line of the HIT box; the large card on the right holds only a short list of rules that repeats the cloth"
+      ],
+      "reads_unfinished": [
+       "the cut-off rosettes on the computer's strategy card",
+       "'280 spots to know by heart, 79 days to go' appears twice on the same computer screen"
+      ],
+      "one_line": "A convincing red table with a lovely shoe and yellow return cards, let down by an unreadable line on the cloth, chips lying on cards and a visibly cut ornament on the computer."
+     },
+     {
+      "label": "B",
+      "looks_generated": 2,
+      "detail": 8,
+      "calm": 8,
+      "true_to_the_thing": 8.5,
+      "own_character": 7.5,
+      "made_for_each_device": 6.5,
+      "overall": 7.8,
+      "faults": [
+       "cards-B-3: the marker brackets run into the words 'Split' and 'Hit' in the strategy row, so the bracket crosses the letters",
+       "cards-B-3: the top edge of the HIT and STAND boxes sticks out above the answer sheet as a leftover strip",
+       "cards-B-3, second screen: with four cards the hand touches the laurel; the lost bet is only a pale ghost chip",
+       "cards-B-3, first screen: the second chip lies outside the betting circle over the laurel",
+       "cards-B-5: the large card on the right is mostly ornament and a short centred list; the actual chart is hidden behind 'Turn the card over', so a wide screen is underused",
+       "cards-B-5: the shoe covers part of the chip tray",
+       "cards-B-2: the strategy card needs three tabs on the phone, so the whole chart is never seen at once"
+      ],
+      "reads_unfinished": [
+       "'280 spots to know by heart, 79 days to go' appears twice on the same computer screen"
+      ],
+      "one_line": "The cleanest and most believable table: real court cards, an engraved ace, a readable cloth, a shoe with yellow cards for what comes back, and an answer understood at once; the computer gives little more than the phone."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 7.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 9,
+      "made_for_each_device": 8.5,
+      "overall": 8,
+      "faults": [
+       "cards-C-3, second screen: 'Take a card' is too wide for its box and runs over the inner line on both sides",
+       "cards-C-4: nothing changes in the dark; cards and cloth stay as bright as by day",
+       "cards-C-3: the answer text and the small bars are packed tightly under the hand; the verdict is cream or gold only, so wrong is less instantly visible than on a separate sheet",
+       "cards-C-3: the answer does not show the row of the strategy chart it belongs to",
+       "cards-C-1: the small '79 days left' card is a pale blur that does not say it opens the chart",
+       "cards-C-2: the full chart is dense, with small letters in 280 cells",
+       "cards-C-5: the card on the right is full of small text and tiny pictures; the grey lines at the bottom are faint",
+       "cards-C-5, left: a card in flight covers the end of 'BLACKJACK PAYS 3 TO 2' (a moment of the deal)"
+      ],
+      "reads_unfinished": [
+       "'bet taken' in the empty betting circle"
+      ],
+      "one_line": "The one with ideas of its own: the dealer's rack is the progress, the buttons teach the real hand signals, the answer is printed on the cloth, and the computer gets a rich card worth sitting down for."
+     },
+     {
+      "label": "D",
+      "looks_generated": 5,
+      "detail": 5.5,
+      "calm": 7.5,
+      "true_to_the_thing": 6.5,
+      "own_character": 4.5,
+      "made_for_each_device": 3,
+      "overall": 4.8,
+      "faults": [
+       "cards-D-5: the computer is the phone layout in the middle of a wide green field; both sides are empty and there is no chart or explanation",
+       "cards-D-2: 'My card' opens as a page of empty rounded boxes on cream with a phone-style switch, a generic app screen that shows nothing",
+       "cards-D-3: the answer is a cream rounded card with a round red cross icon, pastel letter tiles and a full-width green button, the usual app look",
+       "cards-D-5: the 6 of spades touches the top of 'Blackjack pays 3 to 2'",
+       "cards-D-1, D-3: the corner indexes of the covered cards stick out below the hand as cut fragments",
+       "cards-D-1, D-4: the shoe is a black box with an arch, cut off at the top and hardly recognisable",
+       "cards-D-1: a large empty stretch of cloth between the insurance line and the hand",
+       "cards-D-4: nothing changes in the dark"
+      ],
+      "reads_unfinished": [
+       "'Your card is still blank.'",
+       "'0 of 320'",
+       "the blank beige 'My card' on the table",
+       "the empty grid under 'Hard hands' and 'Soft hands'"
+      ],
+      "one_line": "A tidy green table with good cards, but the answer sheet and blank grid look like a standard app, and the computer is the phone set in an empty field."
+     }
+    ],
+    "ranking": [
+     "C",
+     "B",
+     "A",
+     "D"
+    ],
+    "why": "C and B are close: C wins because the rack as progress, the hand signals on the buttons and the full computer card could belong only to this trainer, while B is the more polished table and gives the clearest answer, but uses the wide screen poorly. A is nearly the same table as B with visible flaws: a dark unreadable line on the cloth, chips on top of cards and a cut ornament. D is calm and correct, but its blank grid, standard answer card and empty computer screen are exactly what he rejects."
+   }
+  },
+  {
+   "t": "cards",
+   "reader": 2,
+   "r": {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 8.5,
+      "calm": 8,
+      "true_to_the_thing": 8.5,
+      "own_character": 8,
+      "made_for_each_device": 7,
+      "overall": 8,
+      "faults": [
+       "cards-C-3, hands 1, 2 and 4: the white corner brackets that mark the dealer's column touch or cut the word beside them ('Split', 'Hit')",
+       "cards-C-3, hand 2: the Queen nearly touches the laurel round the bet; hand 4: the 8 covers the left half of the laurel and the chips sit on the card's edge",
+       "cards-C-3: the answer panel leaves a cut strip of the HIT/STAND frame showing above it",
+       "cards-C-3, hand 1: the split hands shrink to a smaller card size than all other cards on the table",
+       "cards-C-2, These tables: the card examples are cut by the screen edge and the front card hides most of the one behind (only a sliver of the jack or 10 shows)",
+       "cards-C-5: the right side is mostly one very large ornamental card with a short list of rules in the middle; the strategy chart itself is hidden behind 'Turn the card over', and the rack is cut by the shoe",
+       "cards-C-1: shoe and chip rack are cropped hard by the top edge"
+      ],
+      "reads_unfinished": [
+       "'280 to learn' / '280 spots to know by heart' stays the only sign of progress"
+      ],
+      "one_line": "A fine red table with a real shoe, an engraved ace of spades and yellow cut cards that show what comes back; the answer panel is rich and clear, and the computer view is handsome but a little idle."
+     },
+     {
+      "label": "D",
+      "looks_generated": 1.5,
+      "detail": 9,
+      "calm": 8,
+      "true_to_the_thing": 9,
+      "own_character": 9,
+      "made_for_each_device": 8.5,
+      "overall": 8.5,
+      "faults": [
+       "cards-D-3, hand 2: 'Take a card' is wider than its button and runs over the inner frame on both sides",
+       "cards-D-4: in the dark the table is as bright as by day, nothing is dimmed",
+       "cards-D-2: the full chart is very dense on the phone, 280 small letters, and the row headings 'Hard hands' and 'Pairs' sit tight against the grid",
+       "cards-D-3: small italic notes ('right once', 'back in a few hands') are easy to miss, and right and wrong differ only by gold or cream heading",
+       "cards-D-5: the lower texts on the side card are small and grey, and the card carries a lot of text; the rule pictures are tiny",
+       "cards-D-1: the small strategy card at the left is too pale and small to read as more than a pattern"
+      ],
+      "reads_unfinished": [
+       "the empty bet circle with 'bet taken' (explained, not a real gap)"
+      ],
+      "one_line": "The rack of ten chip columns that colours as he learns, the hand signals under each move and the answer printed on the cloth itself make this one a real table built for exactly this purpose, with a computer view worth sitting at."
+     },
+     {
+      "label": "B",
+      "looks_generated": 3,
+      "detail": 7,
+      "calm": 7.5,
+      "true_to_the_thing": 7.5,
+      "own_character": 7,
+      "made_for_each_device": 6.5,
+      "overall": 6.5,
+      "faults": [
+       "cards-B-1, B-3, B-4, B-5: 'Dealer must stand on all 17s' is dark on red and hardly readable, in the dark almost gone; the disabled SPLIT likewise",
+       "cards-B-5: the ornamental border of the big card is cut by a white rectangle, the four round corner ornaments are sliced flat and the inner line is missing",
+       "cards-B-3, hand 2: the chips lie over the edge of the second 8 and hide its index",
+       "cards-B-3: the answer panel cuts off the bottom of the player's cards and the second chip",
+       "cards-B-2, These tables: a flat blue page with simplified small cards that do not look like the cards on the table",
+       "cards-B-3: the chip bars are a flat red and white pattern that hardly reads as chips",
+       "cards-B-5: player's cards touch the HIT frame; the strategy chart is hidden behind 'Turn the card over'"
+      ],
+      "reads_unfinished": [
+       "the sliced ornament on the computer looks like a drawing error"
+      ],
+      "one_line": "The same good table idea with a real shoe and cut cards, but rougher: unreadable dark print on the cloth, a broken ornament on the computer and a flat blue rules page."
+     },
+     {
+      "label": "A",
+      "looks_generated": 5,
+      "detail": 5.5,
+      "calm": 8,
+      "true_to_the_thing": 7,
+      "own_character": 4.5,
+      "made_for_each_device": 3.5,
+      "overall": 5,
+      "faults": [
+       "cards-A-5: the computer is the phone layout in the middle of a wide empty green cloth; both sides hold nothing",
+       "cards-A-2: the strategy card opens as a grid of empty rounded boxes on cream",
+       "cards-A-3: the answer is a standard rounded cream panel with a round red cross icon, pastel letter tiles and a big green button, an app component laid on the table",
+       "cards-A-1 and A-5: the shoe is a black box with a half-moon, not recognisable as a dealing shoe; the rack is cut off",
+       "cards-A-4: no change in the dark",
+       "cards-A-5: 'Blackjack pays 3 to 2' is squeezed against the dealer's cards",
+       "cards-A-1: a large empty stretch of cloth between the insurance line and the player's hand"
+      ],
+      "reads_unfinished": [
+       "'Your card is still blank.'",
+       "'0 of 320'",
+       "the blank 'My card' on the table",
+       "the empty grid behind 'Show every play'"
+      ],
+      "one_line": "Calm and legible with a decent cloth, but it is the expected green table with app panels on it, a blank chart and a computer view that is the phone in an empty field."
+     }
+    ],
+    "ranking": [
+     "D",
+     "C",
+     "B",
+     "A"
+    ],
+    "why": "D wins because everything on the table has a purpose (rack as progress, hand signals, answer on the cloth) and its computer view is a full design of its own; its one plain slip is 'Take a card' running over its button. C is close behind, with the finer shoe, ace and answer panel, but its computer side is one big ornament; B is a rougher version of that idea with unreadable cloth print and a broken border. A looks most like a standard app: blank grid, cream panels and an empty wide screen."
+   }
+  },
+  {
+   "t": "cards",
+   "reader": 3,
+   "r": {
+    "builds": [
+     {
+      "label": "D",
+      "looks_generated": 2,
+      "detail": 8.5,
+      "calm": 7.5,
+      "true_to_the_thing": 9,
+      "own_character": 8.5,
+      "made_for_each_device": 6.5,
+      "overall": 8,
+      "faults": [
+       "cards-D-3, hands 1, 2 and 4: the bracket marking the dealer's card collides with the words 'Split' and 'Hit' in the strategy strip; in hand 2 the white bracket breaks up on the white cell",
+       "cards-D-3, hand 4: the fourth card touches the laurel and the doubled chip sits crookedly over its edge",
+       "cards-D-3: the answer slip covers the action boxes and leaves a sliver of their top edge showing",
+       "cards-D-5: the large strategy card shows only a short list of rules inside a big empty frame; the chart is hidden behind 'Turn the card over', so the wide screen gives little to study",
+       "cards-D-5: chip rack is cut by the shoe, and the table is squeezed to the left with bare cloth beside the player's cards",
+       "cards-D-5, 9 of clubs: the pips run into each other",
+       "cards-D-2, Strategy card: 'to go' wraps alone onto a second line"
+      ],
+      "reads_unfinished": [
+       "'280 to learn' / '280 spots to know by heart' (mild, a starting count)"
+      ],
+      "one_line": "A convincing red table with a real shoe, an engraved ace of spades and a yellow card that marks the missed hand; the answer slip is rich, but the computer mostly shows an ornate, half-empty card."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 8,
+      "true_to_the_thing": 8.5,
+      "own_character": 9,
+      "made_for_each_device": 8.5,
+      "overall": 8.5,
+      "faults": [
+       "cards-A-3, hand 2: 'Take a card' runs over both inner lines of its box",
+       "cards-A-3: right and wrong differ only by gold or cream heading, so the verdict is less immediate than a clear colour change",
+       "cards-A-3, hand 1: four lines of text plus bars are tight under the cards",
+       "cards-A-4: the phone in the dark is as bright as by day",
+       "cards-A-1: the pips of the 4 crowd the large corner index, and the small strategy card is washed out",
+       "cards-A-2: the full chart is dense, with a letter in every one of 280 cells",
+       "cards-A-5: the lower half of the side card has small grey text and tiny rule pictures",
+       "cards-A-5: the dealt card covers the end of 'BLACKJACK PAYS 3 TO 2' (caught in movement)"
+      ],
+      "reads_unfinished": [
+       "'Still to learn' (mild, a chip legend)"
+      ],
+      "one_line": "The dealer's rack is the progress record, the boxes teach the hand signals, the answer is printed on the cloth, and the computer has a card really worth studying."
+     },
+     {
+      "label": "C",
+      "looks_generated": 3,
+      "detail": 7.5,
+      "calm": 7,
+      "true_to_the_thing": 8,
+      "own_character": 7.5,
+      "made_for_each_device": 6,
+      "overall": 6.5,
+      "faults": [
+       "cards-C-1, C-3, C-4, C-5: 'Dealer must stand on all 17s' is dark on red and hard to read, nearly gone in the dark",
+       "cards-C-1 and C-4: the unavailable 'SPLIT' is dark on red and almost invisible",
+       "cards-C-3: the answer panel cuts off the bottom of the player's cards in every hand",
+       "cards-C-3, hand 2: chips lie on top of the split 8 and cover its corner",
+       "cards-C-3: the chip bars are flat, coarse red and white blocks that do not look like chips",
+       "cards-C-2, These tables: flat blue page with simplified mini cards, a different and cheaper world than the table",
+       "cards-C-5: the frame ornament is chopped off by a white rectangle, with cut circles at all four corners",
+       "cards-C-5: the player's cards overlap the HIT box",
+       "cards-C-5: the big card is mostly empty and the chart is hidden behind 'Turn the card over'"
+      ],
+      "reads_unfinished": [
+       "the chopped ornament on the computer's strategy card reads as a drawing error",
+       "'280 spots to know by heart' (mild)"
+      ],
+      "one_line": "The same strong red table idea and a lovely sideways double card, but with unreadable dark lettering, cut cards and a visibly broken ornament on the computer."
+     },
+     {
+      "label": "B",
+      "looks_generated": 5,
+      "detail": 5.5,
+      "calm": 8,
+      "true_to_the_thing": 7,
+      "own_character": 5,
+      "made_for_each_device": 3,
+      "overall": 5,
+      "faults": [
+       "cards-B-5: the computer is the phone layout in the middle of a wide empty green cloth, with nothing on either side",
+       "cards-B-2: 'My card' opens as a grid of blank rounded squares on cream, with a settings-style switch",
+       "cards-B-3: the answer is a generic cream rounded panel with a red cross icon, letter tiles and a full-width green button",
+       "cards-B-1 and B-5: the small 'My card' is a blank beige patch",
+       "cards-B-3 and B-5: corners and numbers of the lower cards stick out under the top card and look untidy",
+       "cards-B-5: 'Blackjack pays 3 to 2' touches the dealer's card",
+       "cards-B-4: no change for the dark",
+       "cards-B-1: shoe and rack are cut to a small strip, the card back is a plain pattern"
+      ],
+      "reads_unfinished": [
+       "'Your card is still blank.'",
+       "'0 of 320'",
+       "'My card' with an empty beige field",
+       "the whole blank grid in cards-B-2"
+      ],
+      "one_line": "A calm, tidy green table whose verdict is quick to read, but with standard app panels, an empty chart and a computer view that is only the phone on a bigger cloth."
+     }
+    ],
+    "ranking": [
+     "A",
+     "D",
+     "C",
+     "B"
+    ],
+    "why": "A wins narrowly because every part of its table does a job (rack as progress, hand signals in the boxes, the answer printed on the cloth) and it is the only one whose computer view is truly composed and full; its one plain error is 'Take a card' running over its box. D is almost as good, with the most real shoe and cards and the richer answer slip, but its computer card is ornate and half empty; C is a rougher relative of it with unreadable dark lettering, cut cards and a chopped ornament. B is calm but closest to a generic app, opens on blank grids and leaves the computer empty."
+   }
+  }
+ ]
+}

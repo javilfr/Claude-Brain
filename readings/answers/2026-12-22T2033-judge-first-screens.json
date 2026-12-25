@@ -1,0 +1,1077 @@
+{
+ "name": "judge-first-screens",
+ "what": "Blind reading of first screens of the same request: three readers per subject, each in another order and with another eye",
+ "when_utc": "2026-12-22T20:33",
+ "helpers": 6,
+ "minutes": 1.2,
+ "tokens": 656602,
+ "pictures_from": "WORK/first/blind",
+ "result": [
+  {
+   "s": "lights",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 6,
+      "idea": 6,
+      "true_to_the_thing": 6,
+      "detail": 8,
+      "calm": 7,
+      "overall": 7,
+      "what_gives_it_away": "Sprayed grain and glow over tidy vector parts, stock-poster dusk sky, the same small window stamped up every tower, and a title, subtitle and info panel stack.",
+      "best_part": "The zigzag path down the Hercules hill to the small boat, with Punta Penna's light line drawn across everything at 84 m.",
+      "worst_part": "The hills are absurd green thumbs. Kõpu is a smooth white pyramid without its real separate buttresses, Lindau is a plain round tower with a fuzzy mosaic hat, and Punta Penna's house hides behind the tower."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 7,
+      "idea": 6,
+      "true_to_the_thing": 8,
+      "detail": 7,
+      "calm": 6,
+      "overall": 7,
+      "what_gives_it_away": "Flat three-tone vector shading as in a stock icon set, and text blocks poured into whatever gaps were left, with a few lines nudged sideways at Kõpu.",
+      "best_part": "A confident children's-atlas poster: one flat blue, a huge Cape Hatteras in the middle, and a brick base, lantern and gallery that are properly built. Lindau is among the most correct here.",
+      "worst_part": "Everything is said at once in one size of type, so nothing leads. The scale is arbitrary, the towers are cropped at the edges, and it reads as a printed page rather than an app."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 7,
+      "idea": 9,
+      "true_to_the_thing": 8,
+      "detail": 8,
+      "calm": 6,
+      "overall": 7,
+      "what_gives_it_away": "The tile grid is close to a dashboard of cards, the night is one blue filter laid over every drawing, and the grey pins between the panes explain nothing.",
+      "best_part": "Each tower stands in its own real hour, and the headline says which lamp comes on next. That is an idea only lighthouses could give, and Lindau has its lion, piles and Alps.",
+      "worst_part": "Most towers are so dim that you lose what makes them recognizable. The lit lamps barely shine, and the Alps look like hanging icicles."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 7,
+      "idea": 6,
+      "true_to_the_thing": 7,
+      "detail": 8,
+      "calm": 7,
+      "overall": 7,
+      "what_gives_it_away": "Diagonal scratch hatching laid mechanically over everything as a filter to look hand-made, plus the standard title, picture and detail panel layout.",
+      "best_part": "The one line-up with a drawn hand: hatching, a muted storm light, and La Jument and Lindau with correct galleries, corbels and crenellated base.",
+      "worst_part": "The Hercules hill is a sliced wedge of cake, Punta Penna's house is a blank white box, and the tower's ramp lines are nearly lost."
+     },
+     {
+      "letter": "E",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 7,
+      "detail": 8,
+      "calm": 8,
+      "overall": 8,
+      "what_gives_it_away": "Smooth airbrushed gradients, pleated plastic-looking hills, rock clusters copied and pasted, and a dot pattern showing in the clouds.",
+      "best_part": "The rhythm of each light is written down the water as reflections. The steady red column under Peggys Cove against the broken white flashes says everything without a chart.",
+      "worst_part": "The hills look like folded cloth. Lindau is a generic round tower, and Punta Penna gets an invented red-tiled roof."
+     },
+     {
+      "letter": "F",
+      "made_by_people": 6,
+      "idea": 6,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 6,
+      "overall": 6,
+      "what_gives_it_away": "Even vector outlines on every edge, scattered dashes for grass, repeated tree shapes, and rocks stacked like tiles up the hill.",
+      "best_part": "A clear engineer's elevation: the height scale works, the lantern rooms and Hatteras base are carefully built, and his own note is set as the largest text.",
+      "worst_part": "It is crowded. Towers stand on top of each other, labels sit in three different places, and the hill rocks and torn-paper cliff are clumsy."
+     },
+     {
+      "letter": "G",
+      "made_by_people": 9,
+      "idea": 9,
+      "true_to_the_thing": 8,
+      "detail": 9,
+      "calm": 6,
+      "overall": 8,
+      "what_gives_it_away": "Little: evenly spaced, computed wave lines, white halos knocked out behind the type, and slightly mechanical parallel hatching.",
+      "best_part": "The words live in the drawing. Cape Hatteras is written up its own spiral, the swell carries the note about the boat, the wind bends its line, and only the red lights and red parts are printed red.",
+      "worst_part": "It is busy. Text runs in many directions, some of it small and sideways, and waves pass behind it, so the eye has to work and the smaller towers lose presence."
+     },
+     {
+      "letter": "H",
+      "made_by_people": 6,
+      "idea": 4,
+      "true_to_the_thing": 8,
+      "detail": 8,
+      "calm": 8,
+      "overall": 7,
+      "what_gives_it_away": "Two shelves of catalogue figures, each on its own floating pad of rock like game pieces, with evenly scattered sea dashes and an info panel below.",
+      "best_part": "The towers are clean and fully recognizable at one scale. There are tiny yellow-coated visitors, a good La Jument, and Punta Penna with its lettering and flag.",
+      "worst_part": "It is the plate everybody would make. The islets float in a wall of sea, the bottom row hangs in nothing, and the Lindau lion looks like a dog."
+     },
+     {
+      "letter": "I",
+      "made_by_people": 4,
+      "idea": 5,
+      "true_to_the_thing": 6,
+      "detail": 5,
+      "calm": 7,
+      "overall": 5,
+      "what_gives_it_away": "Flat pastel infographic: stamped grass ticks in rows, copied see-through fir trees overlapping, the same window repeated, and yellow boxes for flashes.",
+      "best_part": "Pale, readable and orderly, with the height lines passing quietly behind the towers.",
+      "worst_part": "The landscape is wallpaper. The hills are cut-out slabs, Peggys Cove stands on a tooth of rock, and Punta Penna's house is hidden behind the tower."
+     },
+     {
+      "letter": "J",
+      "made_by_people": 7,
+      "idea": 6,
+      "true_to_the_thing": 8,
+      "detail": 8,
+      "calm": 8,
+      "overall": 8,
+      "what_gives_it_away": "Red lens-flare streaks, soft-brush texture over vector shapes, evenly scattered shrubs and stones, and the usual title, scene and panel.",
+      "best_part": "The best painted light of the line-ups: warm sun on one side, real stone in Hercules and Lindau, one believable headland joining the towers, and good serif type.",
+      "worst_part": "The composition is a familiar travel-poster line-up, and the flares and the magenta measuring line feel stuck on top of it."
+     },
+     {
+      "letter": "K",
+      "made_by_people": 6,
+      "idea": 8,
+      "true_to_the_thing": 6,
+      "detail": 7,
+      "calm": 6,
+      "overall": 6,
+      "what_gives_it_away": "Imitated materials: gradient brass, wood, screws and a black plate, as in old skeuomorphic apps, with peg holes on a perfect grid punched through letters and tower.",
+      "best_part": "It is a witty and exact way to show the one that is missing.",
+      "worst_part": "A tool board has little to do with the sea. The dark green and stencil type are heavy, the holes spoil La Jument, and Hercules loses a tier and looks like a flat box."
+     },
+     {
+      "letter": "L",
+      "made_by_people": 4,
+      "idea": 4,
+      "true_to_the_thing": 6,
+      "detail": 7,
+      "calm": 6,
+      "overall": 5,
+      "what_gives_it_away": "Raw 3D renders with grainy shadows and soft melted edges, like game assets on little turf pads, set on a chart background.",
+      "best_part": "Every tower has its own minute of light underneath, so the seven rhythms can be compared at a glance.",
+      "worst_part": "The models look like plastic miniatures with black window holes, Hercules is too squat, the foam looks like broken plaster, and hard black shadows fight the pale chart."
+     }
+    ],
+    "ranking": [
+     "G",
+     "E",
+     "J",
+     "C",
+     "B",
+     "D",
+     "H",
+     "A",
+     "K",
+     "F",
+     "L",
+     "I"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "D",
+      "E",
+      "F",
+      "I",
+      "J"
+     ],
+     [
+      "H",
+      "L"
+     ],
+     [
+      "B"
+     ],
+     [
+      "C"
+     ],
+     [
+      "G"
+     ],
+     [
+      "K"
+     ]
+    ],
+    "why": "In G and E the information is part of the picture: G writes the names and notes along the spiral, swell and wind, and E lets each lamp write its own rhythm on the water. Most of the others draw a competent row or plate of towers and then add a title above and a data panel with a flash bar below, which is the screen everybody arrives at. C has an equally strong idea but hides its towers in the dark, and J is painted as well as E but has no thought of its own."
+   }
+  },
+  {
+   "s": "lights",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "L",
+      "made_by_people": 4,
+      "idea": 5,
+      "true_to_the_thing": 6,
+      "detail": 6,
+      "calm": 7,
+      "overall": 5,
+      "what_gives_it_away": "Small 3D renders like plastic models, each on a cut-out clump of grass or lumpy white foam, with speckled render noise in the shadows (worst on Kõpu).",
+      "best_part": "One scale for all seven, with a minute of each light drawn as a line under its name, so the rhythms can be compared at a glance.",
+      "worst_part": "Toy-model material: the foam looks like plaster and the bases float on the water band. Lindau wears the patterned tile spire of the old Mangturm, not its own green lantern, and Hercules lacks its pinnacle."
+     },
+     {
+      "letter": "K",
+      "made_by_people": 6,
+      "idea": 8,
+      "true_to_the_thing": 5,
+      "detail": 7,
+      "calm": 6,
+      "overall": 6,
+      "what_gives_it_away": "Stock skeuomorphic parts: gradient brass, wood strip, screwed plate and stencil type; the workshop pegboard has little to do with the sea.",
+      "best_part": "La Jument, never set foot on, is only the painted outline on the board with its hook empty: exactly how a missing tool looks.",
+      "worst_part": "That same outline is cream and yellow with peg holes through it, so the grey tower is not recognizable. Lindau has the wrong tiled spire, and the captions hang at uneven heights."
+     },
+     {
+      "letter": "J",
+      "made_by_people": 6,
+      "idea": 5,
+      "true_to_the_thing": 6,
+      "detail": 7,
+      "calm": 6,
+      "overall": 6,
+      "what_gives_it_away": "Airbrushed gradient hill with sprinkled rocks and flowers, lens-flare streaks on the two red lamps, and the usual title, picture, text panel stack.",
+      "best_part": "Warm side light on real-looking masonry; Hatteras and La Jument have weight, and the 84 m line explains Punta Penna's height.",
+      "worst_part": "Hatteras stands in front of the hill and Kõpu balances on a green dome, so the middle is crowded. Kõpu's buttresses look like eroded rock, and Lindau has the Mangturm's tiled spire."
+     },
+     {
+      "letter": "I",
+      "made_by_people": 4,
+      "idea": 5,
+      "true_to_the_thing": 5,
+      "detail": 5,
+      "calm": 7,
+      "overall": 4,
+      "what_gives_it_away": "Flat vector clip-art: repeated grass ticks, copied pale fir trees, evenly stamped identical windows, rocks drawn as simple polygons.",
+      "best_part": "Clear and airy; the tiny people beside each tower give the scale honestly.",
+      "worst_part": "The landscape is unfinished-looking: thumb-shaped boulder under Peggys Cove, blocky sand and stone plinths cut off by a line. Lindau has a striped cone it does not have."
+     },
+     {
+      "letter": "H",
+      "made_by_people": 6,
+      "idea": 5,
+      "true_to_the_thing": 7,
+      "detail": 8,
+      "calm": 7,
+      "overall": 7,
+      "what_gives_it_away": "Every tower sits on its own little game-like island, the same yellow-coated figure is stamped everywhere, and the sea is a repeated dash pattern.",
+      "best_part": "Rich, specific small things: lattice lanterns, the inscription and flag at Punta Penna, the Lindau lion, the boat off La Jument, one keeper-size person at each.",
+      "worst_part": "Kõpu's buttresses are rounded like a bell instead of straight-edged, Lindau has the wrong tiled spire, and the second row floats in front of a wall of water."
+     },
+     {
+      "letter": "G",
+      "made_by_people": 9,
+      "idea": 9,
+      "true_to_the_thing": 7,
+      "detail": 9,
+      "calm": 5,
+      "overall": 8,
+      "what_gives_it_away": "Little: some mechanical hatching and evenly generated wave lines, and white halos where words cross the lines.",
+      "best_part": "Words belong to the things: the Hatteras notes climb in its spiral, La Jument's memory rides the swell, Lindau's name is cut in the harbour wall. Black, white and one red, like a pilot-book engraving.",
+      "worst_part": "Text runs in every direction and over the water lines, so it is busy and takes effort to read. The scale is not shared, with Hatteras far larger than the taller Punta Penna."
+     },
+     {
+      "letter": "F",
+      "made_by_people": 5,
+      "idea": 5,
+      "true_to_the_thing": 6,
+      "detail": 7,
+      "calm": 6,
+      "overall": 6,
+      "what_gives_it_away": "Even vector outlines, ruled-line clouds, one rock shape copied down the hill edge, and foam made of overlapping ovals.",
+      "best_part": "Clean, well-explained towers with visible lenses, ordered west to east; Hercules has its pinnacle.",
+      "worst_part": "Crowded lower half: La Jument, Lindau and Punta Penna's house push into each other. The Hercules rocks look pasted on, and Lindau has the wrong tiled spire."
+     },
+     {
+      "letter": "E",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 7,
+      "detail": 8,
+      "calm": 9,
+      "overall": 8,
+      "what_gives_it_away": "Smooth gradient sky with blurred cloud bars, pleated hills and the same rock cluster repeated on them.",
+      "best_part": "Each light writes its own rhythm on the dark water below it: a steady red path for Peggys Cove, groups of four for Hercules, three red for La Jument, nothing for Lindau.",
+      "worst_part": "Lindau again wears the Mangturm's patterned tile spire, Hercules has no pinnacle, and the water code is not explained, so some will miss it."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 7,
+      "idea": 5,
+      "true_to_the_thing": 8,
+      "detail": 8,
+      "calm": 8,
+      "overall": 7,
+      "what_gives_it_away": "The familiar skyline with a text panel below, and one slanted hatch texture laid over everything alike.",
+      "best_part": "The most correct towers of the skyline group: Hercules with its pinnacle, Lindau with green lantern and red-brown gallery, Kõpu's great plain buttresses with red shutters, all in a coherent pen-and-wash hand.",
+      "worst_part": "The towers are rather small and slim, La Jument lacks its red-painted upper storey, and the hills are steep green wedges."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 7,
+      "idea": 9,
+      "true_to_the_thing": 8,
+      "detail": 8,
+      "calm": 7,
+      "overall": 7,
+      "what_gives_it_away": "A mosaic of tiles with one flat blue night tint laid over most of the pictures, and unexplained grey dots at the joints.",
+      "best_part": "It is alive: each window shows the real hour at that lighthouse, and the headline says Peggys Cove lights up in nine minutes. Each has its own setting: granite, harbour lion and Alps, pines.",
+      "worst_part": "Five of seven towers sink into dark blue, so their colours, the very thing that makes them recognizable, are lost and the lamps barely shine. Kõpu's broad red roof is overdone."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 7,
+      "idea": 6,
+      "true_to_the_thing": 8,
+      "detail": 7,
+      "calm": 5,
+      "overall": 7,
+      "what_gives_it_away": "Flat faceted vector towers on one plain blue, and text blocks fitted into gaps, with two odd indented lines beside Kõpu.",
+      "best_part": "Big confident towers with the right parts, such as Lindau's gallery and battlemented base, Hatteras's quoined brick and Peggys Cove's window hoods, plus every memory readable at once, like a good printed poster.",
+      "worst_part": "Much text on loud blue: more a wall chart than a calm screen. Kõpu is cut off at the edge, and the names Peggys Cove and La Jument almost run together."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 6,
+      "idea": 5,
+      "true_to_the_thing": 6,
+      "detail": 7,
+      "calm": 7,
+      "overall": 6,
+      "what_gives_it_away": "Film grain and streaked sky over everything, the storybook winding path, and the same round-paned lantern on every tower.",
+      "best_part": "A pleasing dusk mood with a warm horizon, small finds such as the lion, pines and boat, and a clear flash line that starts at now.",
+      "worst_part": "The towers share one brick texture and one lantern, so they grow alike. Hercules and Lindau look almost round, Lindau's roof is a leafy cone, and the labels jump between two levels."
+     }
+    ],
+    "ranking": [
+     "G",
+     "E",
+     "C",
+     "D",
+     "B",
+     "H",
+     "K",
+     "A",
+     "J",
+     "F",
+     "L",
+     "I"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "D",
+      "E",
+      "F",
+      "I",
+      "J"
+     ],
+     [
+      "H",
+      "L"
+     ],
+     [
+      "K"
+     ],
+     [
+      "G"
+     ],
+     [
+      "C"
+     ],
+     [
+      "B"
+     ]
+    ],
+    "why": "Most of the others put well-drawn towers in a skyline or a row and explain them in a text panel underneath, which is handsome but the screen many makers arrive at."
+   }
+  },
+  {
+   "s": "lights",
+   "k": 2,
+   "r": {
+    "screens": [
+     {
+      "letter": "G",
+      "made_by_people": 8,
+      "idea": 8.5,
+      "true_to_the_thing": 7.5,
+      "detail": 8,
+      "calm": 5,
+      "overall": 7.5,
+      "what_gives_it_away": "Text turned in every direction; even, ruler-straight hatching and identical wave dashes in the sea; boulders are repeated half-domes",
+      "best_part": "The words live in the thing: Cape Hatteras runs up its own spiral, Lindau stands on its quay wall, the boat rides on the sentence about the swell; only the red parts carry colour",
+      "worst_part": "Restless: some twenty lines of text at many angles, sea lines running behind the letters, little colour, and the towers are not at one scale (Punta Penna, the tallest, looks small)"
+     },
+     {
+      "letter": "H",
+      "made_by_people": 7,
+      "idea": 5.5,
+      "true_to_the_thing": 8.5,
+      "detail": 8,
+      "calm": 8,
+      "overall": 7.5,
+      "what_gives_it_away": "Neat flat vector towers each on its own little slab of island, lined up as a set; familiar teal gradient; the usual detail panel below",
+      "best_part": "The most convincing towers: La Jument with corbels, wet foot and breaking sea, Kõpu with its small red windows and pines, the Lindau lion, a keeper in yellow for scale",
+      "worst_part": "Islands float in rows on a sea seen from above while the towers are seen from the front; the lower row hangs in the water without a horizon"
+     },
+     {
+      "letter": "I",
+      "made_by_people": 4.5,
+      "idea": 5,
+      "true_to_the_thing": 6,
+      "detail": 5,
+      "calm": 6.5,
+      "overall": 4.5,
+      "what_gives_it_away": "Clean infographic vector, flat pastel hills, copied pale fir trees, the same window stamped everywhere",
+      "best_part": "One scale with height above the sea is explained at once and the lamp line at 84 m is clear",
+      "worst_part": "Kõpu stands on a green thumb and Peggys Cove on a finger of stone; pale, plain up close, and the forest reads as a pattern sheet laid behind"
+     },
+     {
+      "letter": "J",
+      "made_by_people": 6.5,
+      "idea": 5.5,
+      "true_to_the_thing": 7.5,
+      "detail": 7.5,
+      "calm": 6.5,
+      "overall": 6.5,
+      "what_gives_it_away": "Red lens-flare streaks on two lamps, soft airbrushed hill, pink dashed measuring line, large serif over a teal panel",
+      "best_part": "Real stone and light on the towers: La Jument's masonry and spray, the lit and shaded faces of Hercules, rounded granite under Peggys Cove",
+      "worst_part": "One smooth green lump of a hill carries everything and Hercules stands on a cliff sliver; the flares look cheap"
+     },
+     {
+      "letter": "K",
+      "made_by_people": 4,
+      "idea": 5,
+      "true_to_the_thing": 5,
+      "detail": 6.5,
+      "calm": 4.5,
+      "overall": 3.5,
+      "what_gives_it_away": "Costume props: pegboard, hooks, stencil letters, wood, brass screws and a name plate, with glossy gradients",
+      "worst_part": "Lighthouses hung like tools in a garage: nothing in the subject causes it, the holes run through the drawing and names, and La Jument loses its grey stone"
+     },
+     {
+      "letter": "L",
+      "made_by_people": 5,
+      "idea": 5,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 6,
+      "overall": 5.5,
+      "what_gives_it_away": "Rendered 3D models with grainy noisy shadows, cut out and set on chart lines like game pieces",
+      "best_part": "Every lamp has its own minute of light under its name, so each is recognisable by rhythm too; solid volume in La Jument and Lindau",
+      "worst_part": "Model-kit look: lumpy ground pieces hover on a flat chart, dirty black speckle in the shadows, Hercules is too squat"
+     },
+     {
+      "letter": "F",
+      "made_by_people": 6.5,
+      "idea": 5.5,
+      "true_to_the_thing": 7.5,
+      "detail": 7.5,
+      "calm": 6,
+      "overall": 6.5,
+      "what_gives_it_away": "Outlined vector with even strokes, cloud made of ruled dashes, stacked copied rocks along the cliff, known panel below",
+      "best_part": "Careful line work: Kõpu's long stair, La Jument's plinth and ladder, the Punta Penna cliff, and his own sentence as the largest words",
+      "worst_part": "Crowded in the middle: La Jument, Lindau and Punta Penna's house overlap, and the green hill with a wall of rocks looks impossible"
+     },
+     {
+      "letter": "E",
+      "made_by_people": 7.5,
+      "idea": 8,
+      "true_to_the_thing": 7.5,
+      "detail": 8,
+      "calm": 7.5,
+      "overall": 8,
+      "what_gives_it_away": "Pillar-like hills with soft vertical folds, clusters of the same rock, halftone banding in the clouds",
+      "best_part": "Each light writes its own rhythm on the water: Peggys Cove a steady red path, La Jument three red flashes, Lindau dark; it is only possible with lighthouses and replaces the chart",
+      "worst_part": "The hills are steep green stumps no coast has, and the towers are rather small for the thing he wants to recognise"
+     },
+     {
+      "letter": "D",
+      "made_by_people": 7,
+      "idea": 5.5,
+      "true_to_the_thing": 6.5,
+      "detail": 7.5,
+      "calm": 7.5,
+      "overall": 7,
+      "what_gives_it_away": "One diagonal scratch texture laid over everything, and the same teal night with panel and flash bar",
+      "best_part": "A hand shows in the hatching and the evening air; one lit window, the lamp glow and the little boat give it quiet life",
+      "worst_part": "Hercules on a sliced wedge of cliff; La Jument's top is grey and Lindau gets a small green cap instead of its tiled spire; Punta Penna's house is a blank box"
+     },
+     {
+      "letter": "C",
+      "made_by_people": 5.5,
+      "idea": 7,
+      "true_to_the_thing": 6,
+      "detail": 6.5,
+      "calm": 4.5,
+      "overall": 5,
+      "what_gives_it_away": "Tile grid of cards with label, time and little line in each; a dark blue filter over the drawings",
+      "best_part": "The real hour at each tower: which lamps burn now and which lights next, with day, dusk and night side by side",
+      "worst_part": "Five of seven towers sink into the same dark blue, so stone and colour are gone; boxes with stray dots at the joints, and Kõpu gets a wide red roof it does not have"
+     },
+     {
+      "letter": "B",
+      "made_by_people": 6.5,
+      "idea": 5.5,
+      "true_to_the_thing": 7.5,
+      "detail": 7,
+      "calm": 4.5,
+      "overall": 5.5,
+      "what_gives_it_away": "Flat vector poster on one loud blue, blocks of facts in the same pattern beside each tower",
+      "best_part": "Hatteras large and proud in the middle with the full lantern, brick base and quoins; every tower is big enough to recognise at once",
+      "worst_part": "A wall of text in every gap; towers without ground float in blue, are cut at the edges and come in mixed scales, so it reads as a children's book page and not an app"
+     },
+     {
+      "letter": "A",
+      "made_by_people": 6,
+      "idea": 5,
+      "true_to_the_thing": 6.5,
+      "detail": 7,
+      "calm": 6.5,
+      "overall": 6,
+      "what_gives_it_away": "Grain and horizontal streak filter over everything, retro travel-poster light, big serif on teal, yellow accent, flash chart",
+      "best_part": "Warm evening light with small finds: the Lindau lion, people at the towers, the boat at the start of the path",
+      "worst_part": "The path is a perfect snake down a green thumb; La Jument's red reaches too far down and Punta Penna's tower stands in front of its house; the filter is laid on top"
+     }
+    ],
+    "ranking": [
+     "E",
+     "G",
+     "H",
+     "D",
+     "J",
+     "F",
+     "A",
+     "B",
+     "L",
+     "C",
+     "I",
+     "K"
+    ],
+    "same_idea": [
+     [
+      "E",
+      "D",
+      "A",
+      "F",
+      "J",
+      "I"
+     ],
+     [
+      "H",
+      "L"
+     ],
+     [
+      "G"
+     ],
+     [
+      "B"
+     ],
+     [
+      "C"
+     ],
+     [
+      "K"
+     ]
+    ],
+    "why": "In E and G the idea comes out of the lighthouses themselves: E lets each lamp write its own rhythm on the water, G puts the words into the spiral, the quay and the swell. The rest are mostly well-drawn towers in a row or on green stumps with a teal fact panel and a flash bar, which several makers reached independently, or a costume laid over them. E stays calmer and richer in real colour, while G shows the most hand but asks too much of the eye at once."
+   }
+  },
+  {
+   "s": "pens",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 7.5,
+      "idea": 9,
+      "true_to_the_thing": 7,
+      "detail": 8.5,
+      "calm": 5.5,
+      "overall": 8,
+      "what_gives_it_away": "Handwritten numerals are one even monoline stroke with the same wavy underline under each; the guilloche on the Waterman and Onoto breaks up into pixel-like dashes; labels are jammed against the blotter edge.",
+      "best_part": "Six uncapped pens have each just written their own model number in their own ink and nib width, and the dry three lie on pink blotting paper that carries the mirrored offset of the writing. The state of the collection is told by the objects.",
+      "worst_part": "Too tight: the numbers, makers and inks stack without air, and the three dry pens are squeezed into the bottom strip. The Pelikan cap finial is a crude gold block, the TWSBI cap is opaque grey, and three pens have loose caps while three wear theirs posted."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 7.5,
+      "idea": 9,
+      "true_to_the_thing": 6.5,
+      "detail": 8,
+      "calm": 8,
+      "overall": 7.5,
+      "what_gives_it_away": "Black ground with gold and cream Art Deco type is the stock luxury look; the pen's highlight is one straight vector gradient band, and the clip shadow is a plain offset pill.",
+      "best_part": "The row of pens seen end-on is a fresh way to choose.",
+      "worst_part": "Only one pen can be recognised; the other eight are small coloured buttons nobody can name, sorted by material. The cap looks bloated beside the barrel, the clip is a flat drawn arrow, and there is a dead area lower left."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 7,
+      "idea": 7,
+      "true_to_the_thing": 6,
+      "detail": 7,
+      "calm": 9,
+      "overall": 7.3,
+      "what_gives_it_away": "The blue glow at the nib is a blurred radial dot, not ink; nib scrolls are scattered curls; the flat pink ground has no material at all.",
+      "best_part": "One pen large on a diagonal, with confident slab type and room to breathe, and the other eight rising from the bottom edge nib first, each with its own nib: the hooded 51, the Lamy, the Waterman heart hole.",
+      "worst_part": "The Pelikan cap is wrong: a torpedo tapering to a ribbed gold cone like another maker's, with a spoon clip and no beak. The eight other pens show only their nibs, so the collection is not seen."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 3,
+      "idea": 4,
+      "true_to_the_thing": 5.5,
+      "detail": 7,
+      "calm": 3,
+      "overall": 3.5,
+      "what_gives_it_away": "Arched bevelled gold letters on repeating wood grain, a brass rail with screws, a white halo round every pen: every effect switched on at once.",
+      "best_part": "The selected Pelikan tied to a card with thread, its cap left standing in the fan.",
+      "worst_part": "The PELIKAN lettering shouts like a saloon sign and has nothing to do with the maker. The fan overlaps so pens hide each other, the Ranga is zebra-striped, and the clip balls look like tennis balls."
+     },
+     {
+      "letter": "E",
+      "made_by_people": 5,
+      "idea": 4.5,
+      "true_to_the_thing": 6.5,
+      "detail": 7,
+      "calm": 7.5,
+      "overall": 6,
+      "what_gives_it_away": "Tray on top, detail sheet below, coloured dashes under labels: a standard template. The recesses are faint outlines that follow the pens like a glow.",
+      "best_part": "The inked and dry groups are clear at a glance, and the large hooded 51 draws a line in its ink on a slant that gives the lower half some life.",
+      "worst_part": "The Ranga looks like camouflage, the TWSBI barrel is a twisted chain of red lozenges, the Pelikan has a plain gold dome for a cap top, and the big 51 is a smooth plastic cone with a stubby metal tip."
+     },
+     {
+      "letter": "F",
+      "made_by_people": 5,
+      "idea": 5,
+      "true_to_the_thing": 6.8,
+      "detail": 7.5,
+      "calm": 6.5,
+      "overall": 6,
+      "what_gives_it_away": "Nine identical rounded columns with thin light borders read as interface cells, not a tray; the white swatch box is a drop-shadow card; even zigzags stand for no ink.",
+      "best_part": "The 51's cap stays in its slot while its body lies large above, with the barrel imprint, and the Waterman and Onoto chasing is convincing.",
+      "worst_part": "The pens fill the lower half wall to wall with no air, the imprints are cut off (TWSBI, the Onoto text), and the Pilot and TWSBI interiors are muddled layers."
+     },
+     {
+      "letter": "G",
+      "made_by_people": 6.5,
+      "idea": 5,
+      "true_to_the_thing": 7.3,
+      "detail": 7.5,
+      "calm": 8.5,
+      "overall": 7,
+      "what_gives_it_away": "The same tray over a detail panel, with three evenly spread captions; the swatches are one brush shape recoloured, and the loop squiggle is the usual one.",
+      "best_part": "Rose felt with real grooves, pens in order of year from 1912 to 2021 with the chosen one raised, and a well-made M800 nib with feed, scrolls and section threads.",
+      "worst_part": "The pens in the tray are slightly dull and flat: the Ranga is wood-like, the Pilot is filled with a hard dark block, and the 580's facets are broken shards. The empty strip at the foot is unused."
+     },
+     {
+      "letter": "H",
+      "made_by_people": 5.5,
+      "idea": 4.5,
+      "true_to_the_thing": 7,
+      "detail": 7.8,
+      "calm": 7,
+      "overall": 6.3,
+      "what_gives_it_away": "Grey label over bold value in a grid, coloured dots under tabs, sage tray over an off-white sheet: the screen every machine arrives at.",
+      "best_part": "Careful pens in the tray: the wavy chasing on the Waterman, the woodgrain ebonite of the Ranga, the 580 with its piston rod.",
+      "worst_part": "The 51's cap runs to a sharp point like a bullet, the Onoto tapers like a cigar with an added third band, and the large 51 below shows little for the space it takes."
+     },
+     {
+      "letter": "I",
+      "made_by_people": 6,
+      "idea": 5,
+      "true_to_the_thing": 7,
+      "detail": 7.5,
+      "calm": 8,
+      "overall": 6.8,
+      "what_gives_it_away": "The ruled two-column specification table and the full and empty drop icons are stock app parts under an otherwise crafted tray.",
+      "best_part": "The deepest and most believable tray, with the Pelikan's cap left in its place while the pen writes below. Readable, orderly, with good shadows.",
+      "worst_part": "The 580 is cloudy grey plastic with jagged teeth instead of facets, the Esterbrook has square ends, the 51's arrow clip dissolves into the cap, and the table is office furniture."
+     },
+     {
+      "letter": "J",
+      "made_by_people": 7.2,
+      "idea": 6,
+      "true_to_the_thing": 8,
+      "detail": 8.5,
+      "calm": 8,
+      "overall": 7.7,
+      "what_gives_it_away": "Six equal blurred blots in a row and the big round airbrushed stain, plus captions in small steps under the pens that look like a script placed them.",
+      "best_part": "The most convincing pens of all: the M800 nib with its gold centre and engraved scrolls, the Waterman's relief chasing, the 580's diamond lattice and piston. The missing Pelikan leaves a pale ghost on the paper with its length.",
+      "worst_part": "Pens are labelled only by year, with one suddenly labelled 141 mm, so none can be named. The hanging row stays close to a catalogue plate and the bottom fifth is empty."
+     }
+    ],
+    "ranking": [
+     "A",
+     "J",
+     "B",
+     "C",
+     "G",
+     "I",
+     "H",
+     "F",
+     "E",
+     "D"
+    ],
+    "same_idea": [
+     [
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J"
+     ],
+     [
+      "A"
+     ],
+     [
+      "B"
+     ],
+     [
+      "C"
+     ],
+     [
+      "D"
+     ]
+    ],
+    "why": "A wins because the pens do the telling: each writes its own name in its own ink and the dry ones rest on the blotter, an idea that could belong only to fountain pens, even though it is crowded. J uses the common row-above-detail plan but draws the pens most truthfully, with a nib and surfaces that reward a close look and no interface furniture around them. The rest either repeat the tray over a specification sheet, show too little of the collection (B, C), or bury the pens in effects (D)."
+   }
+  },
+  {
+   "s": "pens",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 7.5,
+      "idea": 8.5,
+      "true_to_the_thing": 7,
+      "detail": 8.5,
+      "calm": 5.5,
+      "overall": 8,
+      "what_gives_it_away": "The handwritten numbers are one smooth stroke font with uniform blobs; the ghosted show-through on the pink blotter and the hard shadow offsets feel computed; the lower half is packed to the edge.",
+      "best_part": "Each inked pen has just written its own model number in its own ink and nib width, while the dry ones rest on blotting paper with the writing mirrored in it.",
+      "worst_part": "Crowding: labels stick to the next number, the pink strip is jammed at the bottom, and the 3050 and 52 chasing breaks into rough patches. The Parker 51 nib is nearly invisible, and three caps lie loose while others are posted."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 7.5,
+      "idea": 9,
+      "true_to_the_thing": 6.5,
+      "detail": 7.5,
+      "calm": 8,
+      "overall": 7.5,
+      "what_gives_it_away": "Flat vector gradients on pure black, the leader-line infographic look, and a decorative display face; the barrel is a little too fat and simplified.",
+      "worst_part": "The other eight pens are only small coloured rings, so the collection cannot be recognised. The blue is too bright for Blue-Black, and the arrow clip is crude, with a detached shadow."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 7,
+      "idea": 7.5,
+      "true_to_the_thing": 6,
+      "detail": 7,
+      "calm": 8.5,
+      "overall": 7.5,
+      "what_gives_it_away": "Nib scrolls strewn like clip-art spirals, jagged edges on the engraved line, a blurred blue glow instead of a drop of ink, and an empty flat pink ground.",
+      "best_part": "The row of eight different nibs peeping up from the bottom edge: hooded 51, Lamy 2000, heart-hole Waterman.",
+      "worst_part": "The M800 cap is wrong: it tapers to a stepped gold cone like another brand's, with no black crown and no pelican beak on the clip. The scribble floats far from the nib."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 4,
+      "idea": 5.5,
+      "true_to_the_thing": 5.5,
+      "detail": 7,
+      "calm": 3.5,
+      "overall": 4,
+      "what_gives_it_away": "Bevelled gold arched 3D lettering on stock wood grain, white outlines around every pen, a brass rail with screws: skeuomorphic effects piled up without a reason.",
+      "best_part": "The fan of pens has life, and the whole uncapped M800 is tied to a card with thread like a shop sample.",
+      "worst_part": "The shouting PELIKAN sign, which has nothing to do with the brand or the pens. The ebonite is zebra stripes, the chasing coarse zigzags, and the ink dots do not line up with the pens."
+     },
+     {
+      "letter": "E",
+      "made_by_people": 6.5,
+      "idea": 5.5,
+      "true_to_the_thing": 7,
+      "detail": 7.5,
+      "calm": 8,
+      "overall": 7.5,
+      "what_gives_it_away": "The tray above and detail sheet below is the expected split; the label and value pairs are standard, and the squiggle is a generic loop path.",
+      "best_part": "The 51 comes in at a writing angle and has just written its line; the six inked and three dry are parted by a simple gap, set in a quiet bookish serif.",
+      "worst_part": "The Ranga ebonite looks like camouflage worms, the M800 crown is a plain gold dome, and the TWSBI barrel turns into a string of red diamonds."
+     },
+     {
+      "letter": "F",
+      "made_by_people": 6,
+      "idea": 5.5,
+      "true_to_the_thing": 7,
+      "detail": 8,
+      "calm": 6.5,
+      "overall": 7,
+      "what_gives_it_away": "Rounded-rectangle slots like UI tiles, strong uniform gradients, a white card with a drop shadow, cap band lettering cut off mid-word.",
+      "best_part": "The large 51 with its imprint on the barrel, while only its gold cap stays in the tray; the ink swabs and dry pencil zigzags under the pens.",
+      "worst_part": "The lower half is tight and glossy. The slots look like buttons, the TWSBI has odd jagged teeth in the barrel, and the 3050 imprint is broken into unreadable pieces."
+     },
+     {
+      "letter": "G",
+      "made_by_people": 6.5,
+      "idea": 5.5,
+      "true_to_the_thing": 6.5,
+      "detail": 7.5,
+      "calm": 7.5,
+      "overall": 7,
+      "what_gives_it_away": "The same tray and sheet arrangement as others, facts spread in three loose columns, identical brush-swab shapes in different colours.",
+      "best_part": "Pens ordered by year from 1912 to 2021 with swabs above the years, on a dusty rose lining; the M800 lifted a little to show it is chosen.",
+      "worst_part": "The transparent pens fail: the TWSBI ink is a jagged red lump and the 823 a dark block off centre. The M800 nib is almost all grey, and the title sits under the facts instead of leading."
+     },
+     {
+      "letter": "H",
+      "made_by_people": 7,
+      "idea": 5.5,
+      "true_to_the_thing": 8,
+      "detail": 8,
+      "calm": 8,
+      "overall": 8,
+      "what_gives_it_away": "The familiar tray on top and label and value grid below; the generic loop squiggle; a tray lip that cuts off flat above the names.",
+      "best_part": "The best set of pens in the tray: green-striped M800, brushed Makrolon 2000 with its steel clip, wavy hard rubber on the 52, flowing ebonite, all recognisable at once and at their relative lengths.",
+      "worst_part": "The large 51 is plain, with little to discover on a big surface. The TWSBI ink looks milky, and the 3050 has a gold ring too many and patchy chasing."
+     },
+     {
+      "letter": "I",
+      "made_by_people": 6,
+      "idea": 5,
+      "true_to_the_thing": 6.5,
+      "detail": 7,
+      "calm": 8,
+      "overall": 6.5,
+      "what_gives_it_away": "Ruled label and value table and water-drop icons, filled and outlined: the default app pattern under a nice picture.",
+      "best_part": "Clear at first glance: the empty place under the M800 cap and the same pen writing below with a proper two-tone nib.",
+      "worst_part": "The Esterbrook has flat-cut black ends instead of rounded jewels, the TWSBI barrel shows saw teeth, the 823 is opaque red-brown, and the Ranga is a fat cigar with smeared stripes."
+     },
+     {
+      "letter": "J",
+      "made_by_people": 7.5,
+      "idea": 6.5,
+      "true_to_the_thing": 8,
+      "detail": 8.5,
+      "calm": 8,
+      "overall": 8,
+      "what_gives_it_away": "Ink blots are one fuzzy circle recoloured, the paper is a soft noise texture, and the caption line jumping up and down looks accidental.",
+      "best_part": "No tray and no boxes: pens hang from one line so their lengths compare, the M800 leaves its pale print on the paper, and its large nib with the gold tongue and scrolls is the best-drawn nib here.",
+      "worst_part": "Pens are named only by year, and one label suddenly says 141 mm, which puzzles. The bottom stays empty, the TWSBI finial is a big red cap, and the 823 ink is nearly black."
+     }
+    ],
+    "ranking": [
+     "A",
+     "J",
+     "H",
+     "B",
+     "C",
+     "E",
+     "G",
+     "F",
+     "I",
+     "D"
+    ],
+    "same_idea": [
+     [
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J"
+     ],
+     [
+      "A"
+     ],
+     [
+      "B"
+     ],
+     [
+      "C"
+     ],
+     [
+      "D"
+     ]
+    ],
+    "why": "A and J let the pens themselves organise the screen: in A each pen writes its own name in its own ink, and in J the pens hang bare on paper, with the missing one leaving its print and its nib shown large and well drawn. Most of the others put well-made pens into the same tray with a data sheet under it, or, like B and C, have a stronger idea but hide the rest of the collection or get the main pen's cap wrong. The materials (chased rubber, ebonite, striped green, clear barrels) also hold up better in close view in these two than in most."
+   }
+  },
+  {
+   "s": "pens",
+   "k": 2,
+   "r": {
+    "screens": [
+     {
+      "letter": "F",
+      "made_by_people": 6,
+      "idea": 5,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 6.5,
+      "overall": 6,
+      "what_gives_it_away": "Rounded, bevelled, evenly lit slots like interface buttons; the white strip of scribbles and swatches at the foot; a white card with a drop shadow; one tray plus detail panel.",
+      "best_part": "The Parker 51 lying huge across the top with its real imprint, while only its gold cap stays behind in the tray.",
+      "worst_part": "The TWSBI barrel breaks into jagged white spikes, collar lettering is cut off (TWSB), the 823 body turns grey and milky, and nine pens sit packed edge to edge."
+     },
+     {
+      "letter": "G",
+      "made_by_people": 5.5,
+      "idea": 4.5,
+      "true_to_the_thing": 6,
+      "detail": 6,
+      "calm": 7,
+      "overall": 5.5,
+      "what_gives_it_away": "Tray above, detail below; dusty pink fabric texture; the same soft plastic shine on every pen; an elegant serif as default good taste.",
+      "best_part": "The large M800 nib with engraved scrolls writing a Topaz line, and the chosen pen simply pushed up in its groove.",
+      "worst_part": "Pens are dull and small in truth: the TWSBI is a milky tube with grey blocks inside, the 823 has a flat black-green slab, collar letters are mush, the chasing on the black pens is hardly there."
+     },
+     {
+      "letter": "H",
+      "made_by_people": 6,
+      "idea": 5,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 7,
+      "overall": 6,
+      "what_gives_it_away": "Grey-green tray of pill-shaped slots, coloured dots under labels, and a label/value grid as in any settings page.",
+      "best_part": "Six inked and three dry as two groups you grasp at once; good wavy chasing on the Waterman and good marbling on the Ranga and Esterbrook.",
+      "worst_part": "The TWSBI falls apart into floating pieces with a red thimble inside; the Onoto tapers wrongly and gets a third gold ring; the big 51 is a smooth shape with little on it."
+     },
+     {
+      "letter": "I",
+      "made_by_people": 6.5,
+      "idea": 5,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 7.5,
+      "overall": 6.5,
+      "what_gives_it_away": "Ink-drop icons and the ruled two-column data table under the picture; the same tray-and-panel page again.",
+      "best_part": "The M800 has left its slot, only the cap remains, and the pen is writing in its own Topaz below; the slots have believable depth.",
+      "worst_part": "The TWSBI cap is an opaque grey-blue tube with no nib inside and spikes in the barrel; clips are flat cut-outs; the lower half is a plain form."
+     },
+     {
+      "letter": "J",
+      "made_by_people": 6.5,
+      "idea": 5.5,
+      "true_to_the_thing": 7.5,
+      "detail": 7.5,
+      "calm": 7,
+      "overall": 6.5,
+      "what_gives_it_away": "Blotchy pink paper texture and fuzzy round ink blots; the label of the missing pen says 141 mm among years, which looks like a slip; empty lower fifth.",
+      "best_part": "The most convincing row of pens: deep relief on the Waterman and Onoto, real diamond facets and piston in the TWSBI, and a rich, big M800 nib.",
+      "worst_part": "The pink ground makes everything look like cosmetics, the pens hang from the top without resting on anything, and the pale ghost of the M800 looks like a stain."
+     },
+     {
+      "letter": "E",
+      "made_by_people": 6,
+      "idea": 5,
+      "true_to_the_thing": 6.5,
+      "detail": 7,
+      "calm": 7,
+      "overall": 6,
+      "what_gives_it_away": "Green felt tray, coloured dashes under labels, white panel with label/value pairs and an italic note: the tasteful template.",
+      "best_part": "The Parker 51 enters at a slant and really writes a line in Blue-Black; it gives the page life.",
+      "worst_part": "The Ranga looks like camouflage or malachite, not ebonite; the TWSBI ink is a twisted string of diamonds; the M800 crown is gold and the slots are only faint outlines."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 3,
+      "idea": 4,
+      "true_to_the_thing": 5,
+      "detail": 6,
+      "calm": 3,
+      "overall": 3,
+      "what_gives_it_away": "Gold 3D arched lettering, wood grain, brass rail, framed paper card: every craft prop at once, laid on top.",
+      "best_part": "The open M800 tied to its card, shown whole from nib to end.",
+      "worst_part": "The shouting gold PELIKAN sign like a saloon or a slot game; pens overlap in a fan with white cut-out edges and clip balls like marbles, and poker chips lie beneath."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 7,
+      "idea": 7,
+      "true_to_the_thing": 6,
+      "detail": 7,
+      "calm": 8,
+      "overall": 6.5,
+      "what_gives_it_away": "Flat salmon background with a uniform soft shadow, so the pens float like stickers; the loose scribble is not joined to the pen.",
+      "best_part": "The other eight pens peep in from below by their nibs, each one different and recognisable: hooded 51, Lamy, heart hole on the Waterman.",
+      "worst_part": "The M800 cap is wrong: it tapers to a stepped gold cone that Pelikan never made, and it looks bigger than the pen; the other pens lose their bodies, so you do not see the collection."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 7.5,
+      "idea": 8.5,
+      "true_to_the_thing": 6.5,
+      "detail": 7.5,
+      "calm": 7.5,
+      "overall": 7,
+      "what_gives_it_away": "Black background with gold thin lines and callout dots, an Art Deco typeface, and flat vector gradients on the cap.",
+      "best_part": "The 51 cut open: collector fins, breather tube, ink level, and the note about the changed breather tube points at the very tube.",
+      "worst_part": "Only one pen is seen; the other eight are small rings nobody recognises as pens. The outside is drawn flatter than elsewhere and the Blue-Black ink is a bright blue."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 7.5,
+      "idea": 8.5,
+      "true_to_the_thing": 7.5,
+      "detail": 8.5,
+      "calm": 5.5,
+      "overall": 7.5,
+      "what_gives_it_away": "The big headline explains the idea instead of trusting it; lined paper; all nibs share one template and end in white dots.",
+      "best_part": "Every inked pen has just written its own number in its own ink and nib width; uncapped, you see nibs, threads, ink level and facets, and the dry ones rest on blotting paper with the mirrored writing.",
+      "worst_part": "Crowded: labels squeezed between the numbers, the three dry pens jammed at the foot, some caps loose and others posted; the caps of the 823 and TWSBI are opaque instead of clear."
+     }
+    ],
+    "ranking": [
+     "A",
+     "B",
+     "J",
+     "I",
+     "C",
+     "H",
+     "F",
+     "E",
+     "G",
+     "D"
+    ],
+    "same_idea": [
+     [
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "E"
+     ],
+     [
+      "D"
+     ],
+     [
+      "C"
+     ],
+     [
+      "B"
+     ],
+     [
+      "A"
+     ]
+    ],
+    "why": "A and B have an idea that could only come from fountain pens: in A each pen writes its own number in its own ink, in B the pen is opened and his note points at the very part it speaks of. Six of the others are the same pen tray with a detail panel beneath, well drawn but the screen every maker arrives at, and D buries the pens under props. A leads because all nine pens are there and recognisable; it still needs air, and B needs the other eight to look like pens."
+   }
+  }
+ ]
+}

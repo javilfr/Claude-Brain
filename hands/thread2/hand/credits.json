@@ -1,0 +1,23 @@
+{
+ "cat": {
+  "title": "SJ9594 : Cat by the Trans Pennine Trail",
+  "page": "https://www.geograph.org.uk/photo/6438484",
+  "author": "Gerald England",
+  "licence": "CC BY-SA 2.0",
+  "used_in": "thread-2.jpg (cut/cat.png); share-alike"
+ },
+ "sloe": {
+  "title": "Cyanistes caeruleus",
+  "page": "https://www.inaturalist.org/observations/345462090",
+  "author": "(c) William Stephens, some rights reserved (CC BY)",
+  "licence": "cc-by",
+  "used_in": "thread-1.jpg (cut/tit.png)"
+ },
+ "heights": {
+  "title": "Terrain Tiles on AWS",
+  "page": "https://registry.opendata.aws/terrain-tiles/",
+  "author": "Mapzen; SRTM, EU-DEM and others",
+  "licence": "open, name the sources",
+  "used_in": "thread-3.jpg"
+ }
+}

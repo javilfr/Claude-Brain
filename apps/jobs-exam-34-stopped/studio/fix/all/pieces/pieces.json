@@ -1,0 +1,85 @@
+{
+ "keep": {
+  "phone": [
+   50,
+   760
+  ],
+  "desk": [
+   60,
+   820
+  ]
+ },
+ "crown": {
+  "says": "one saved job",
+  "over": 1,
+  "first": null,
+  "centre": {
+   "phone": [
+    195,
+    422
+   ],
+   "desk": [
+    470,
+    450
+   ]
+  },
+  "copies": "spots.json"
+ },
+ "chosen": {
+  "says": "the one that is touched",
+  "over": 2,
+  "first": null,
+  "centre": {
+   "phone": [
+    195,
+    422
+   ],
+   "desk": [
+    470,
+    450
+   ]
+  }
+ },
+ "words": {
+  "title": {
+   "phone": [
+    24,
+    54,
+    342,
+    46
+   ],
+   "desk": [
+    1040,
+    170,
+    350,
+    56
+   ],
+   "font": "Josefin Sans",
+   "weight": 700,
+   "size": 43,
+   "colour": "#3d2350",
+   "night": "#ffe3a8",
+   "align": "center"
+  },
+  "line": {
+   "phone": [
+    24,
+    104,
+    342,
+    22
+   ],
+   "desk": [
+    1040,
+    230,
+    350,
+    24
+   ],
+   "font": "Josefin Sans",
+   "weight": 600,
+   "size": 17,
+   "colour": "#3d2350",
+   "night": "#ffe3a8",
+   "align": "center"
+  }
+ }
+}

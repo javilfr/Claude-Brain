@@ -1,0 +1,97 @@
+{
+ "house": {
+  "title": "NY4624 : Ullswater",
+  "page": "https://www.geograph.org.uk/photo/1822480",
+  "author": "Peter McDermott",
+  "licence": "CC BY-SA 2.0",
+  "used_for": "boathouse, measured and drawn again"
+ },
+ "swan": {
+  "title": "Cygnus olor",
+  "page": "https://www.inaturalist.org/observations/254578182",
+  "author": "no rights reserved",
+  "licence": "cc0",
+  "used_for": "swan, traced"
+ },
+ "girl": {
+  "title": "TQ3180 : Skimming stones on the River Thames",
+  "page": "https://www.geograph.org.uk/photo/3550644",
+  "author": "Patrick Mackie",
+  "licence": "CC BY-SA 2.0",
+  "used_for": "figure, traced, clothes changed"
+ },
+ "fellA": {
+  "title": "NY3816 : Autumn colours, Ullswater",
+  "page": "https://www.geograph.org.uk/photo/1125325",
+  "author": "Chris Tomlinson",
+  "licence": "CC BY-SA 2.0",
+  "used_for": "near fell"
+ },
+ "fellB": {
+  "title": "NY3920 : Ullswater",
+  "page": "https://www.geograph.org.uk/photo/278784",
+  "author": "Douglas Gemmell",
+  "licence": "CC BY-SA 2.0",
+  "used_for": "far fells"
+ },
+ "oak": {
+  "title": "NY4624 : Autumn Oak with Sheep",
+  "page": "https://www.geograph.org.uk/photo/1054291",
+  "author": "David Lally",
+  "licence": "CC BY-SA 2.0",
+  "used_for": "red oak"
+ },
+ "oakB": {
+  "title": "SJ9893 : Lone tree",
+  "page": "https://www.geograph.org.uk/photo/2698263",
+  "author": "Stephen Burton",
+  "licence": "CC BY-SA 2.0",
+  "used_for": "brown oak"
+ },
+ "oakC": {
+  "title": "SO5659 : Autumn oak tree",
+  "page": "https://www.geograph.org.uk/photo/5206327",
+  "author": "Philip Halling",
+  "licence": "CC BY-SA 2.0",
+  "used_for": "yellow oak"
+ },
+ "larch": {
+  "title": "NZ1531 : Reedbed at Low Barns nature reserve",
+  "page": "https://www.geograph.org.uk/photo/2704437",
+  "author": "Trevor Littlewood",
+  "licence": "CC BY-SA 2.0",
+  "used_for": "larch and birch"
+ },
+ "larch18": {
+  "title": "SO8300 : Parkmill Pond, Woodchester Park",
+  "page": "https://www.geograph.org.uk/photo/1038461",
+  "author": "Philip Halling",
+  "licence": "CC BY-SA 2.0",
+  "used_for": "wood behind"
+ },
+ "pineA": {
+  "title": "NH6953 : Scots pine, on Ormond Hill",
+  "page": "https://www.geograph.org.uk/photo/6931997",
+  "author": "Craig Wallace",
+  "licence": "CC BY-SA 2.0",
+  "used_for": "Scots pine"
+ },
+ "pineB": {
+  "title": "NH5841 : Scots Pine",
+  "page": "https://www.geograph.org.uk/photo/4961895",
+  "author": "valenta",
+  "licence": "CC BY-SA 2.0",
+  "used_for": "Scots pine"
+ },
+ "cloudB": {
+  "title": "SX8570 : Mackerel sky over Lemon valley",
+  "page": "https://www.geograph.org.uk/photo/7230742",
+  "author": "Derek Harper",
+  "licence": "CC BY-SA 2.0",
+  "used_for": "clouds"
+ },
+ "fonts": {
+  "Young Serif": "SIL Open Font License 1.1, google/fonts",
+  "Vollkorn": "SIL Open Font License 1.1, google/fonts"
+ }
+}

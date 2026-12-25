@@ -1,0 +1,22 @@
+p='make/paint.py';s=open(p).read()
+s=s.replace("        cool = np.clip((c[:, 2:] - c[:, :1]) * 3, 0, 1) * np.clip((l - .25) * 3, 0, 1)      # paper in the shade: grey violet rather than sky blue","""        al = p.d['D'][m]; hi, lo_ = al.max(-1, keepdims=True), al.min(-1, keepdims=True)
+        bare = np.clip((lo_ / (hi + 1e-4) - .62) * 6, 0, 1) * np.clip((hi - .45) * 5, 0, 1)      # bare paper only, never what is painted on it
+        cool = np.clip((c[:, 2:] - c[:, :1] + .02) * 3, 0, 1) * bare      # in the shade grey violet rather than sky blue""")
+s=s.replace("c = c * (1 - .55 * cool) + (l * np.array([.97, .98, 1.06], np.float32)) * .55 * cool","c = c * (1 - .62 * cool) + (l * np.array([1.0, .985, 1.02], np.float32)) * .62 * cool")
+s=s.replace("np.array([1.12, 1.06, .985], np.float32), 0, 1) ** .84","np.array([1.14, 1.07, .98], np.float32), 0, 1) ** .82")
+s=s.replace("        tune(('sheet',)","        tune(('peg', 'rod', 'gauge'), (1.24, 1.17, 1.06), 1.12, (.03, .03, .03))\n        tune(('nora', 'easel', 'stool'), (1.08, 1.04, 1.0), 1.06, (.03, .03, .05))\n        tune(('sheet',)")
+open(p,'w').write(s)
+p='make/scene_view.py';s=open(p).read()
+s=s.replace("f=690.","f=780.");open(p,'w').write(s)
+p='make/scene.py';s=open(p).read()
+s=s.replace("NEAR = .93","NEAR = 1.08").replace("laptop=((.60, .50), -.20), photo=((.90, .20), -.16)","laptop=((.76, .49), -.24), photo=((.80, .175), -.14)")
+s=s.replace("notes=((.315, .30), -.07)","notes=((.345, .30), -.07)")
+open(p,'w').write(s)
+p='make/pegs.py';s=open(p).read()
+import re
+a=s.index(",\n         'desk': [(690");b=s.index("]}",a)
+s=s[:a]+"}"+s[b+2:]
+s=s.replace("    v0 = FIRST[which]\n","    u_ = VIEW['phone']; v0 = [(hx + (a - u_['hx']) * f / u_['f'], hy + (b - u_['hy']) * f / u_['f']) for a, b in FIRST['phone']]      # the same places in the world\n")
+s=s.replace("'desk': [(200, 520, 470, 700), (0, 60, 300, 700), (520, 560, 480, 700)]}","'desk': [(230, 520, 490, 720), (0, 60, 300, 720), (520, 570, 500, 720), (905, 1110, 560, 720)]}").replace("'desk': 520}","'desk': 505}").replace("hy + 300, 1.5)","hy + 330, 1.5)")
+s=s.replace("done.append((kx, ky, f * 1.05 / kY))","done.append((kx, ky, f * 1.05 / kY))")
+open(p,'w').write(s)

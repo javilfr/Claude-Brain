@@ -1,0 +1,926 @@
+{
+ "000.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-crayon",
+   1,
+   1.56
+  ],
+  "B": [
+   "spike-thread2",
+   1,
+   2.17
+  ]
+ },
+ "001.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-crayon",
+   1,
+   1.56
+  ],
+  "B": [
+   "spike-thread2",
+   1,
+   2.17
+  ]
+ },
+ "002.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-crayon",
+   1,
+   1.56
+  ],
+  "B": [
+   "spike-thread",
+   1,
+   2.08
+  ]
+ },
+ "003.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-crayon",
+   1,
+   1.56
+  ],
+  "B": [
+   "spike-thread",
+   1,
+   2.08
+  ]
+ },
+ "004.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-crayon",
+   1,
+   1.56
+  ],
+  "B": [
+   "spike-card",
+   1,
+   1.67
+  ]
+ },
+ "005.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-crayon",
+   1,
+   1.56
+  ],
+  "B": [
+   "spike-card",
+   1,
+   1.67
+  ]
+ },
+ "006.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-crayon",
+   1,
+   1.56
+  ],
+  "B": [
+   "spike-paint",
+   1,
+   1.79
+  ]
+ },
+ "007.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-crayon",
+   1,
+   1.56
+  ],
+  "B": [
+   "spike-paint",
+   1,
+   1.79
+  ]
+ },
+ "008.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-crayon",
+   1,
+   1.56
+  ],
+  "B": [
+   "spike-print",
+   1,
+   2.0
+  ]
+ },
+ "009.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-crayon",
+   1,
+   1.56
+  ],
+  "B": [
+   "spike-print",
+   1,
+   2.0
+  ]
+ },
+ "010.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-thread2",
+   1,
+   2.17
+  ],
+  "B": [
+   "spike-thread",
+   1,
+   2.08
+  ]
+ },
+ "011.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-thread2",
+   1,
+   2.17
+  ],
+  "B": [
+   "spike-thread",
+   1,
+   2.08
+  ]
+ },
+ "012.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-thread2",
+   1,
+   2.17
+  ],
+  "B": [
+   "spike-card",
+   1,
+   1.67
+  ]
+ },
+ "013.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-thread2",
+   1,
+   2.17
+  ],
+  "B": [
+   "spike-card",
+   1,
+   1.67
+  ]
+ },
+ "014.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-thread2",
+   1,
+   2.17
+  ],
+  "B": [
+   "spike-paint",
+   1,
+   1.79
+  ]
+ },
+ "015.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-thread2",
+   1,
+   2.17
+  ],
+  "B": [
+   "spike-paint",
+   1,
+   1.79
+  ]
+ },
+ "016.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-thread2",
+   1,
+   2.17
+  ],
+  "B": [
+   "spike-print",
+   1,
+   2.0
+  ]
+ },
+ "017.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-thread2",
+   1,
+   2.17
+  ],
+  "B": [
+   "spike-print",
+   1,
+   2.0
+  ]
+ },
+ "018.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-thread",
+   1,
+   2.08
+  ],
+  "B": [
+   "spike-card",
+   1,
+   1.67
+  ]
+ },
+ "019.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-thread",
+   1,
+   2.08
+  ],
+  "B": [
+   "spike-card",
+   1,
+   1.67
+  ]
+ },
+ "020.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-thread",
+   1,
+   2.08
+  ],
+  "B": [
+   "spike-paint",
+   1,
+   1.79
+  ]
+ },
+ "021.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-thread",
+   1,
+   2.08
+  ],
+  "B": [
+   "spike-paint",
+   1,
+   1.79
+  ]
+ },
+ "022.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-thread",
+   1,
+   2.08
+  ],
+  "B": [
+   "spike-print",
+   1,
+   2.0
+  ]
+ },
+ "023.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-thread",
+   1,
+   2.08
+  ],
+  "B": [
+   "spike-print",
+   1,
+   2.0
+  ]
+ },
+ "024.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-card",
+   1,
+   1.67
+  ],
+  "B": [
+   "spike-paint",
+   1,
+   1.79
+  ]
+ },
+ "025.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-card",
+   1,
+   1.67
+  ],
+  "B": [
+   "spike-paint",
+   1,
+   1.79
+  ]
+ },
+ "026.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-card",
+   1,
+   1.67
+  ],
+  "B": [
+   "spike-print",
+   1,
+   2.0
+  ]
+ },
+ "027.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-card",
+   1,
+   1.67
+  ],
+  "B": [
+   "spike-print",
+   1,
+   2.0
+  ]
+ },
+ "028.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-paint",
+   1,
+   1.79
+  ],
+  "B": [
+   "spike-print",
+   1,
+   2.0
+  ]
+ },
+ "029.jpg": {
+  "q": "first",
+  "app": "stones",
+  "A": [
+   "spike-paint",
+   1,
+   1.79
+  ],
+  "B": [
+   "spike-print",
+   1,
+   2.0
+  ]
+ },
+ "030.jpg": {
+  "q": "first",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-there",
+   1,
+   2.06
+  ],
+  "B": [
+   "tmp-nora-above",
+   1,
+   1.7
+  ]
+ },
+ "031.jpg": {
+  "q": "first",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-there",
+   1,
+   2.06
+  ],
+  "B": [
+   "tmp-nora-above",
+   1,
+   1.7
+  ]
+ },
+ "032.jpg": {
+  "q": "first",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-there",
+   1,
+   2.06
+  ],
+  "B": [
+   "tmp-nora-above",
+   1,
+   1.7
+  ]
+ },
+ "033.jpg": {
+  "q": "first",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-hand",
+   1,
+   2.44
+  ],
+  "B": [
+   "tmp-nora-there",
+   1,
+   2.06
+  ]
+ },
+ "034.jpg": {
+  "q": "first",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-hand",
+   1,
+   2.44
+  ],
+  "B": [
+   "tmp-nora-there",
+   1,
+   2.06
+  ]
+ },
+ "035.jpg": {
+  "q": "first",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-hand",
+   1,
+   2.44
+  ],
+  "B": [
+   "tmp-nora-there",
+   1,
+   2.06
+  ]
+ },
+ "036.jpg": {
+  "q": "first",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-above",
+   1,
+   1.7
+  ],
+  "B": [
+   "tmp-nora-hand",
+   1,
+   2.44
+  ]
+ },
+ "037.jpg": {
+  "q": "first",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-above",
+   1,
+   1.7
+  ],
+  "B": [
+   "tmp-nora-hand",
+   1,
+   2.44
+  ]
+ },
+ "038.jpg": {
+  "q": "first",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-above",
+   1,
+   1.7
+  ],
+  "B": [
+   "tmp-nora-hand",
+   1,
+   2.44
+  ]
+ },
+ "039.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-crayon",
+   8,
+   2.78
+  ],
+  "B": [
+   "spike-crayon",
+   7,
+   2.7
+  ]
+ },
+ "040.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-crayon",
+   8,
+   2.78
+  ],
+  "B": [
+   "spike-crayon",
+   7,
+   2.7
+  ]
+ },
+ "041.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-crayon",
+   8,
+   2.78
+  ],
+  "B": [
+   "spike-crayon",
+   7,
+   2.7
+  ]
+ },
+ "042.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-thread2",
+   2,
+   2.58
+  ],
+  "B": [
+   "spike-thread2",
+   4,
+   3.11
+  ]
+ },
+ "043.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-thread2",
+   2,
+   2.58
+  ],
+  "B": [
+   "spike-thread2",
+   4,
+   3.11
+  ]
+ },
+ "044.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-thread2",
+   2,
+   2.58
+  ],
+  "B": [
+   "spike-thread2",
+   4,
+   3.11
+  ]
+ },
+ "045.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-thread",
+   6,
+   3.39
+  ],
+  "B": [
+   "spike-thread",
+   3,
+   2.6
+  ]
+ },
+ "046.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-thread",
+   6,
+   3.39
+  ],
+  "B": [
+   "spike-thread",
+   3,
+   2.6
+  ]
+ },
+ "047.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-thread",
+   6,
+   3.39
+  ],
+  "B": [
+   "spike-thread",
+   3,
+   2.6
+  ]
+ },
+ "048.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-card",
+   4,
+   2.73
+  ],
+  "B": [
+   "spike-card",
+   9,
+   4.36
+  ]
+ },
+ "049.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-card",
+   4,
+   2.73
+  ],
+  "B": [
+   "spike-card",
+   9,
+   4.36
+  ]
+ },
+ "050.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-card",
+   4,
+   2.73
+  ],
+  "B": [
+   "spike-card",
+   9,
+   4.36
+  ]
+ },
+ "051.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-paint",
+   5,
+   3.38
+  ],
+  "B": [
+   "spike-paint",
+   3,
+   2.68
+  ]
+ },
+ "052.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-paint",
+   5,
+   3.38
+  ],
+  "B": [
+   "spike-paint",
+   3,
+   2.68
+  ]
+ },
+ "053.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-paint",
+   5,
+   3.38
+  ],
+  "B": [
+   "spike-paint",
+   3,
+   2.68
+  ]
+ },
+ "054.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-print",
+   5,
+   2.63
+  ],
+  "B": [
+   "spike-print",
+   9,
+   3.59
+  ]
+ },
+ "055.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-print",
+   5,
+   2.63
+  ],
+  "B": [
+   "spike-print",
+   9,
+   3.59
+  ]
+ },
+ "056.jpg": {
+  "q": "money",
+  "app": "stones",
+  "A": [
+   "spike-print",
+   5,
+   2.63
+  ],
+  "B": [
+   "spike-print",
+   9,
+   3.59
+  ]
+ },
+ "057.jpg": {
+  "q": "money",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-there",
+   7,
+   4.08
+  ],
+  "B": [
+   "tmp-nora-there",
+   3,
+   2.91
+  ]
+ },
+ "058.jpg": {
+  "q": "money",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-there",
+   7,
+   4.08
+  ],
+  "B": [
+   "tmp-nora-there",
+   3,
+   2.91
+  ]
+ },
+ "059.jpg": {
+  "q": "money",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-there",
+   7,
+   4.08
+  ],
+  "B": [
+   "tmp-nora-there",
+   3,
+   2.91
+  ]
+ },
+ "060.jpg": {
+  "q": "money",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-above",
+   2,
+   2.12
+  ],
+  "B": [
+   "tmp-nora-above",
+   5,
+   2.81
+  ]
+ },
+ "061.jpg": {
+  "q": "money",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-above",
+   2,
+   2.12
+  ],
+  "B": [
+   "tmp-nora-above",
+   5,
+   2.81
+  ]
+ },
+ "062.jpg": {
+  "q": "money",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-above",
+   2,
+   2.12
+  ],
+  "B": [
+   "tmp-nora-above",
+   5,
+   2.81
+  ]
+ },
+ "063.jpg": {
+  "q": "money",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-hand",
+   8,
+   4.09
+  ],
+  "B": [
+   "tmp-nora-hand",
+   2,
+   2.84
+  ]
+ },
+ "064.jpg": {
+  "q": "money",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-hand",
+   8,
+   4.09
+  ],
+  "B": [
+   "tmp-nora-hand",
+   2,
+   2.84
+  ]
+ },
+ "065.jpg": {
+  "q": "money",
+  "app": "jobs",
+  "A": [
+   "tmp-nora-hand",
+   8,
+   4.09
+  ],
+  "B": [
+   "tmp-nora-hand",
+   2,
+   2.84
+  ]
+ }
+}

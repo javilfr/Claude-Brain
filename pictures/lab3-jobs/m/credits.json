@@ -1,0 +1,52 @@
+{
+ "g-stand.jpg": {
+  "thing": "geese",
+  "title": "Branta leucopsis",
+  "by": "egorbirder",
+  "licence": "CC BY",
+  "link": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://www.inaturalist.org/observations/72753021",
+  "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/118675495/original.jpg",
+  "used": "goose a1, redrawn"
+ },
+ "g-graze.jpg": {
+  "thing": "geese",
+  "title": "Branta leucopsis",
+  "by": "keldert",
+  "licence": "CC BY",
+  "link": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://www.inaturalist.org/observations/91423078",
+  "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/151214604/original.jpeg",
+  "used": "geese b2-b6, redrawn"
+ },
+ "g-sit.jpg": {
+  "thing": "geese",
+  "title": "Branta leucopsis",
+  "by": "Diego González Dopico",
+  "licence": "CC BY",
+  "link": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://www.inaturalist.org/observations/248529219",
+  "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/444087714/original.jpg",
+  "used": "goose c2, redrawn"
+ },
+ "g-sky.jpg": {
+  "thing": "geese",
+  "title": "Branta leucopsis",
+  "by": "Виктор",
+  "licence": "CC BY",
+  "link": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://www.inaturalist.org/observations/34745735",
+  "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/54720179/original.jpg",
+  "used": "flying geese e2-e7, redrawn"
+ },
+ "g-look.jpg": {
+  "thing": "geese",
+  "title": "Branta leucopsis",
+  "by": "keldert",
+  "licence": "CC BY",
+  "link": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://www.inaturalist.org/observations/104640735",
+  "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/175381541/original.jpeg",
+  "used": "goose a2, studies.jpg only, redrawn"
+ }
+}

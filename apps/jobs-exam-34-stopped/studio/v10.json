@@ -1,0 +1,1 @@
+{"m":{"go":"?day=2026-12-25&hour=11#/all","do":[{"wait":800}]},"g":{"go":"?day=2026-12-25&hour=7#/job/ghent","do":[{"wait":500}]},"j":{"go":"?day=2026-12-25&hour=11#/job/marsk","do":[{"wait":500},{"scroll":2150}]},"d":{"go":"?day=2026-12-25&hour=11","wide":true,"do":[{"wait":900}]},"da":{"go":"?day=2026-12-25&hour=11#/all","wide":true,"do":[{"wait":900}]}}

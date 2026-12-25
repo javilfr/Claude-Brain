@@ -1,0 +1,329 @@
+{
+ "name": "judge-looks",
+ "what": "Blind reading of three apps, each built three times: the look from pictures in two orders, the working from use",
+ "when_utc": "2026-12-23T01:05",
+ "helpers": 3,
+ "minutes": 0.9,
+ "tokens": 322060,
+ "pictures_from": null,
+ "result": {
+  "shop": [
+   {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 3,
+      "detail": 7,
+      "calm": 8,
+      "true_to_the_thing": 7.5,
+      "own_character": 7.5,
+      "overall": 6.8,
+      "faults": [
+       "shop-A-2 middle: the three other loan bicycles are faded, see-through copies of the red one stacked behind it; wheels, spokes and frames show through each other, so it reads as a ghosting effect instead of four real bicycles, and the grey ones run to the right edge",
+       "shop-A-2 left: the frame in the repair stand has its rear dropout and fork end floating in front of wheels whose hubs sit lower; it is neither assembled nor clearly taken apart, and looks like a misaligned drawing",
+       "shop-A-1 middle: the truing stand is a single flat post in front of the wheel with one small clamp at the side; a real stand holds the axle on both sides",
+       "shop-A-1 left: the hook holding the bicycle is only a red stub inside the rim and does not read as a hook",
+       "shop-A-3 computer: the text sits alone in the middle of a very large white area, with nothing above or below it; the left two thirds look empty",
+       "shop-A-3 computer: the pointer lines start well away from their words (gap after 'Puncture', 'Wheel trued')",
+       "shop-A-1 right: the worn and new sprockets are single flat rings although the job is called chain and cassette; no chain is shown",
+       "shop-A-2: the cat is a simple cartoon, much plainer than the bicycle at the top",
+       "shop-A-3 dark phone: black tyres and rear gear wheels nearly sink into the dark ground"
+      ],
+      "reads_unfinished": [
+       "the three faded grey bicycles behind the red one (shop-A-2)",
+       "the large blank left side on the computer (shop-A-3)"
+      ],
+      "one_line": "A very good idea at the top, the hanging bicycle as price list, but several drawings below are simplified or wrong and the computer view is empty."
+     },
+     {
+      "label": "B",
+      "looks_generated": 4.5,
+      "detail": 6.5,
+      "calm": 6.5,
+      "true_to_the_thing": 7,
+      "own_character": 6.5,
+      "overall": 6,
+      "faults": [
+       "shop-B-1 left and shop-B-3: the wall is only a few loose clusters of rounded stones floating on a plain ground, some cut by the screen edge; it reads as a stock decoration, not a wall",
+       "shop-B-1 middle and right: the price list is a stack of equal blocks with dashed dividers, big red price, title and picture at the right, on a dotted blue ground; the closest of the four to a template",
+       "shop-B-1 left: the opening screen gives no price and no opening hours beyond 'Opens tomorrow'; the door carries no information and the area left of it is blank",
+       "shop-B-1 middle: 'tube included' nearly touches the drawing of the tube",
+       "shop-B-1 middle: the tube is an odd looped shape with the valve standing inside the loop; hard to read as an inner tube",
+       "shop-B-1 middle: the bent wheel looks like a slanting black tyre, and the bent feelers do not reach a rim",
+       "shop-B-1 right: the loose parts around the bicycle (chain, cassette, brakes, balls) are tiny and scattered at different scales",
+       "shop-B-2 right: the red bicycle's mudguards stand away from the tyres and the front one is broken by the frame; the handlebar grip points up and backwards",
+       "shop-B-2 middle: the block of 2,316 tiny rings reads as a grey texture",
+       "shop-B-2 left: allen keys run into the adjustable spanner on the tool board",
+       "shop-B-3 computer: a small text column at the left, a small door at the right, wide blank wall between, and two buttons in a long empty grey strip"
+      ],
+      "reads_unfinished": [
+       "the scattered patches of wall stones (shop-B-1, shop-B-3)",
+       "the empty grey strip beside the Call and Directions boxes on the computer (shop-B-3)"
+      ],
+      "one_line": "Clear prices and an always present call bar, but the flat drawings, blue dotted list and patchy wall feel the most like a template."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2.2,
+      "detail": 8.5,
+      "calm": 8,
+      "true_to_the_thing": 9,
+      "own_character": 8.5,
+      "overall": 8.2,
+      "faults": [
+       "shop-C-1 left: the three upper labels (Puncture, Wheel trued, Brake pads) are packed tightly right under the rail, while a blank band follows below the bicycle",
+       "shop-C-2 right: the saddle and handlebar of the red bicycle overlap the wheels of the bicycles behind, and those three overlap each other; a tangle at that spot",
+       "shop-C-2 left: the new cassette is a dense mesh of overlapping teeth and hard to read as stacked sprockets; the white marks on the worn sprocket's teeth look like stray crescents",
+       "shop-C-2 left: a small loose block of wood lies at the bottom edge of the bench without a clear reason",
+       "shop-C-2 left: the inner tube is a thick black slab with a double edge, closer to a rubber hose than a tube",
+       "shop-C-1 middle and right: the field of pencil strokes is long and grey on a phone",
+       "shop-C-3 computer: a gap between the phone and address line and the cat's sentence, and the cat's sentence stands above the picture without connection to the text",
+       "shop-C-3 dark phone: black tyres and rear gear wheels nearly sink into the dark ground"
+      ],
+      "reads_unfinished": [],
+      "one_line": "The broken bicycle is the price list on the very first screen, and every section below has its own real workshop scene with correct, worn, believable parts."
+     },
+     {
+      "label": "D",
+      "looks_generated": 1.3,
+      "detail": 9.2,
+      "calm": 8.3,
+      "true_to_the_thing": 8.5,
+      "own_character": 9.2,
+      "overall": 8.6,
+      "faults": [
+       "shop-D-1 right: 'while you wait' under the brake price touches the outline of the fork",
+       "shop-D-1 left: no price and no word about 'no appointment' on the opening screen; somebody with a broken bicycle must scroll for them, although open or closed, hours and phone are there at once",
+       "shop-D-3 computer: both shop windows are bare white inside, the right one holds a small bicycle low in a large blank pane; next to the dense wall they look unfilled",
+       "shop-D-2 left: a large blank area around 'We show you the part we took out.', and the sentence stands without a part shown beside it",
+       "shop-D-2 left: 'Wheel trued £18' is small and far from the stand it belongs to",
+       "shop-D-2 middle: the wheel carries only half its spokes; right for a wheel being built, but nothing says so and some will see an incomplete wheel",
+       "shop-D-1 left: the hanging wheel in the door is slightly wider than the space between the two spanners and almost touches them",
+       "one green ink throughout: the parts differ by drawing, not by colour, so sections look more alike than in C"
+      ],
+      "reads_unfinished": [
+       "the blank white shop windows on the computer (shop-D-3)"
+      ],
+      "one_line": "The shop's own green door carries the sign, hours and phone, and the engraved parts look like an old parts catalogue made for this workshop alone."
+     }
+    ],
+    "ranking": [
+     "D",
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "D wins narrowly: its one-ink engraving, the green door that carries sign, hours and phone, and the correctly drawn cutaway parts look least like a machine's work and most like this one shop, despite blank windows on the computer and one line touching the fork. C is very close and more useful at once, because the hanging bicycle shows every price on the first screen and each section has its own scene; its flat coloured drawing is just less singular. A shares C's idea but has ghosted loan bicycles, a misaligned frame and an empty computer view, and B, though clear, is the most template-like with its stacked blue price blocks and patches of wall."
+   },
+   {
+    "builds": [
+     {
+      "label": "D",
+      "looks_generated": 1.5,
+      "detail": 9,
+      "calm": 8,
+      "true_to_the_thing": 8.5,
+      "own_character": 9.5,
+      "overall": 8.6,
+      "faults": [
+       "shop-D-1, third panel top: 'while you wait' under Brake pads runs right up against the fork blade, with no gap",
+       "shop-D-1, third panel: 'Chain and cassette £68' sits almost on the cassette teeth",
+       "shop-D-1, brake drawing: the pads appear to press on the sides of the tyre, no rim is visible between them",
+       "shop-D-3, computer: both shop windows are white and largely empty inside; the bicycle on the stand is small and sits off-centre to the right",
+       "shop-D-2: large white gaps, for example between 'We show you the part we took out.' and 'Wheel trued', and no removed part is shown beside that sentence",
+       "shop-D-1, opening: no prices or repairs on the first screen, they only start after scrolling",
+       "One green ink throughout, so the sections differ by object more than by look"
+      ],
+      "reads_unfinished": [
+       "shop-D-3, computer: the bare white shop windows",
+       "shop-D-2: the wheel with only part of its spokes could be taken for incomplete, although the loose spokes and nipples below explain it"
+      ],
+      "one_line": "The workshop's own green door, engraved in one ink, carries the sign, hours, status and phone number; it looks like a printed piece made for this shop only."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 9,
+      "calm": 8,
+      "true_to_the_thing": 9.3,
+      "own_character": 8.5,
+      "overall": 8.5,
+      "faults": [
+       "shop-C-2, first panel: the new cassette is a tangle of overlapping outlines, the sprockets do not read as separate layers",
+       "shop-C-2, first panel: the worn sprocket's white hooked outlines make it look like a saw blade",
+       "shop-C-2, third panel: the red bicycle's saddle and bars overlap the wheels of the row behind and the parts tangle",
+       "shop-C-1, first panel: 'Brake pads £32' and its line are tight against the handlebar and brake lever",
+       "shop-C-3, computer: 'Sprocket sleeps in the box for inner tubes.' floats alone between the headline and the cat, with loose space around it",
+       "shop-C-3, dark: tyres, chain and derailleur sink into the dark ground",
+       "shop-C-1, second and third panels: the tally field is long and grey on a phone"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A bicycle hanging from the workshop hook is the price list, so someone with a broken bike finds the part and price at once, and every section below has its own real scene."
+     },
+     {
+      "label": "A",
+      "looks_generated": 3,
+      "detail": 7.8,
+      "calm": 8.2,
+      "true_to_the_thing": 8.8,
+      "own_character": 8,
+      "overall": 7.6,
+      "faults": [
+       "shop-A-3, computer: the whole left half above and below the headline is empty",
+       "shop-A-1 and shop-A-3: the pointer lines start at uneven distances from their labels and sit between name and price, so they look detached",
+       "shop-A-1, first panel: the hook is only a red stub inside the rim and does not visibly hold the wheel",
+       "shop-A-2, second panel: the three other loan bicycles are faded ghosts overlapping each other and read as a blur",
+       "shop-A-2, first panel: both wheels stand behind the frame on the stand at almost fitted position, but the fork and dropouts do not meet the hubs",
+       "shop-A-2, second panel: the cat is a simple cartoon next to the finely drawn bicycles",
+       "shop-A-1, third panel: wood bench is flat tan with a few stray marks"
+      ],
+      "reads_unfinished": [
+       "shop-A-3, computer: empty left half",
+       "shop-A-2: ghosted loan bicycles look like placeholders"
+      ],
+      "one_line": "The same strong idea of a hanging bicycle as price list, with a good door at the end, but plainer drawings, ghosted bicycles and an empty computer screen."
+     },
+     {
+      "label": "B",
+      "looks_generated": 5,
+      "detail": 7,
+      "calm": 6.8,
+      "true_to_the_thing": 7.8,
+      "own_character": 6.5,
+      "overall": 6.2,
+      "faults": [
+       "shop-B-1 and shop-B-3: a few faint clumps of stones float on a blank wall, a stock illustration habit",
+       "shop-B-3, computer: large flat empty areas, small Call and Directions boxes on a plain grey band, door far from the text",
+       "shop-B-1, second panel: the price list repeats the same row (red price, name, time, picture) on dotted blue, close to a card template",
+       "shop-B-1, second panel: the wheel being trued is bent like rubber",
+       "shop-B-1, third panel: chain, cassette, brake levers and balls are tiny and scattered around the exploded bicycle",
+       "shop-B-2, second panel: 2,316 tiny rings read as a grey texture, not as wheels",
+       "shop-B-2, third panel: three grey hanging bicycles are small and nearly identical",
+       "shop-B-1 and shop-B-2: the fixed bottom bar covers content and cuts through 'Same day' and '2,316'",
+       "Opening screen shows the door and status but no repairs or prices"
+      ],
+      "reads_unfinished": [
+       "shop-B-3: scattered stone clumps on an otherwise blank wall",
+       "shop-B-2, first panel: an empty tool outline on the board, which may be meant as a tool in use"
+      ],
+      "one_line": "Clear and practical, with call and directions always at hand, but flat stock-style drawing and repeated rows make it the most ordinary of the four."
+     }
+    ],
+    "ranking": [
+     "D",
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "D and C are nearly level: D wins narrowly because its engraved green door with sign, hours and phone number looks least machine-made and could belong to no other shop, while C is more useful at first glance with its priced hanging bicycle and has more variety between sections. A shares C's idea but is drawn more simply, with ghosted bicycles and a half-empty computer screen. B is practical, but its flat scenery, floating stone clumps and repeated price rows come closest to the generated look he rejects."
+   },
+   {
+    "builds": [
+     {
+      "label": "B",
+      "looks_generated": 4,
+      "detail": 7,
+      "calm": 7,
+      "true_to_the_thing": 7.5,
+      "own_character": 6.5,
+      "overall": 6.5,
+      "faults": [
+       "B-2 right: the red bicycle's mudguards are wrong. The front one shoots forward past the wheel as a loose arc, and both float off the tyres.",
+       "B-2 middle: the block of 2,316 tiny nuts is so small it turns into a grey-green shimmer. It reads as a texture, not as nuts or wheels.",
+       "B-1 left and B-3: scattered faint bubbles of wall stone look like leftover decoration, not a wall. On the computer they float in a large blank wall.",
+       "B-3 computer: the sign, 'Closed now' and the buttons are spread out with big empty areas between them, and the lower half is nearly blank.",
+       "B-1 middle: the price list is the same row repeated on one dotted blue sheet with loud red prices, so it is closer to a template than the other builds.",
+       "B-1 right: in the exploded bicycle the chain is a limp blob, and the cassette, brakes and bearing balls are tiny and scattered without order.",
+       "B-2 middle: the frame on Okke's stand hangs over a large empty stretch of green.",
+       "B-1 and B-2: the heavy dark bar at the bottom cuts through drawings and the number 2,316, though it does keep Call and Directions at hand."
+      ],
+      "reads_unfinished": [
+       "Unfilled stone outlines on the wall (B-1 left, B-3)",
+       "Empty green between the frame and the feet of the stand (B-2 middle)"
+      ],
+      "one_line": "Clear and useful on the street, with call and directions always in reach, but the flat vector style and some wrong or thin drawings keep it ordinary."
+     },
+     {
+      "label": "D",
+      "looks_generated": 1.5,
+      "detail": 9,
+      "calm": 8.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 9.5,
+      "overall": 8.8,
+      "faults": [
+       "D-1 right: 'while you wait' runs right up against the fork leg of the brake drawing; the last letter touches it.",
+       "D-3 computer: the two shop windows are plain white inside. The right one holds a small bicycle placed off centre and low, so it looks half empty beside the rich wall.",
+       "D-1 left: directions are not on the opening screen as a button. The address is in the sign, but 'Open the map' only comes after scrolling.",
+       "D-2: large white gaps, for example around 'We show you the part we took out.', and that sentence has no removed part beside it.",
+       "D-2 middle: the wheel has only half its spokes. It is meant as a wheel being built, but at a glance it can look like a wrong wheel.",
+       "D-1 left: the hours and the 'Opens tomorrow' line are small on the busy door.",
+       "The whole page is one green ink, so the sections differ by drawing and not by colour."
+      ],
+      "reads_unfinished": [
+       "White, nearly bare shop windows on the computer (D-3)",
+       "The half-spoked wheel, until the loose spokes below explain it (D-2 middle)"
+      ],
+      "one_line": "The opening screen is the workshop's own green door with status, hours and phone on it, and engraved parts follow that look drawn by someone who knows bicycles."
+     },
+     {
+      "label": "A",
+      "looks_generated": 3,
+      "detail": 7,
+      "calm": 8,
+      "true_to_the_thing": 7.5,
+      "own_character": 7.5,
+      "overall": 7,
+      "faults": [
+       "A-2 left: on the repair stand the wheels stand behind the frame, with their hubs away from the dropouts and the fork end. It reads as a badly assembled bicycle, not one taken apart.",
+       "A-2 middle: the other three loan bicycles are faded ghost copies of the red one stacked behind it, a tangle of wheels that looks like a rendering effect.",
+       "A-2 middle: the red bicycle is said to have no gears, yet the ghosted gear parts show through its rear wheel.",
+       "A-3 computer: the left half is an empty white field with a small block of text in the middle, and all the drawing sits on the right.",
+       "A-3 computer: the pointer lines start far from their words, so the labels look detached.",
+       "A-1 left: the hook is a grey stub and a red block that do not join, so the bicycle does not really hang.",
+       "A-1 middle: the truing stand is one flat post in front of the wheel, without a second arm.",
+       "A-3 dark: tyres, chain and rear derailleur almost disappear into the dark ground.",
+       "A-1 right: the wood is a flat tan field with a few stray scratches."
+      ],
+      "reads_unfinished": [
+       "Ghosted loan bicycles (A-2 middle)",
+       "Empty left half on the computer (A-3)",
+       "'Tap what's broken.' on the computer, where nobody taps (A-3)"
+      ],
+      "one_line": "The hanging bicycle with prices on its parts is a very good first screen, but the stand, the loan bicycles and the computer page look like an earlier draft."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 8.5,
+      "calm": 8,
+      "true_to_the_thing": 9,
+      "own_character": 8.5,
+      "overall": 8.4,
+      "faults": [
+       "C-2 right: the red bicycle's saddle and handlebar cut into the wheels of the bicycles behind it, making a small tangle.",
+       "C-3 computer: the big cat in the box draws more attention than the repairs, and its caption floats above it far from the main text.",
+       "C-3 dark: tyres, chain and rear derailleur sink into the dark ground.",
+       "C-1 left: the labels beside the hanging bicycle are small and tightly stacked at the top, and 'Brake pads £32' sits almost on the handlebar.",
+       "C-1 left: the name of the workshop is small, and 'Opens today at 8:00' is plain text that is easy to miss.",
+       "C-2 left: a loose block of wood is cut off at the lower edge of the bench without a clear reason.",
+       "C-2 left: the inner tube is a thick, blunt black shape, less convincing than the parts around it.",
+       "C-1 middle: the field of pencil strokes is long and grey on the phone."
+      ],
+      "reads_unfinished": [
+       "The odd wood block at the end of the bench (C-2 left)"
+      ],
+      "one_line": "The most useful for someone with a broken bicycle: tap the part, see the price, then see the worn part next to the new one, all correctly drawn and warm."
+     }
+    ],
+    "ranking": [
+     "D",
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "D wins narrowly: its engraved green door carrying status, hours and phone, and its finely drawn parts, look made by a hand for this one workshop, while C is close behind and more practical, with prices on the bicycle itself and the most accurate workshop scenes. A has the same strong opening idea as C, but its ghosted loan bicycles, wheels that miss the frame and half-empty computer page look like a draft. B is clear and handy but its flat vector style, repeated price rows and wrong mudguards make it the most ordinary."
+   }
+  ]
+ }
+}

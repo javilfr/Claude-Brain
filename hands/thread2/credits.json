@@ -1,0 +1,5 @@
+[
+ {"what": "hills of Ullswater (heights only, no picture)", "source": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/{x}/{y}.png, x 2011-2014, y 1299-1307", "author": "Mapzen / Tilezen Joerd terrain tiles; their page lists the sources behind them", "licence": "see https://github.com/tilezen/joerd/blob/master/docs/attribution.md; attribution asked for", "in the picture": true},
+ {"what": "typeface Brygada 1918 (outlines sewn over)", "source": "make/brygada1918.woff2, copied from the earlier Stones project", "licence": "SIL Open Font License, make/OFL.txt", "in the picture": true},
+ {"what": "reference sheets of embroidery, Ullswater and swans", "source": "ref/a, ref/b, ref/c: photos.json there lists each page", "licence": "looked at only; none is in the picture", "in the picture": false}
+]

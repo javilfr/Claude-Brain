@@ -1,0 +1,64 @@
+{
+ "keep": {
+  "phone": [
+   60,
+   700
+  ],
+  "desk": [
+   14,
+   826
+  ]
+ },
+ "back": {
+  "says": "a charcoal plaque: Back to the table",
+  "over": 1,
+  "first": "rest"
+ },
+ "hand-hit": {
+  "says": "a finger taps the cloth behind the cards",
+  "over": 2,
+  "first": "rest"
+ },
+ "hand-stand": {
+  "says": "a flat hand waves above the cards",
+  "over": 3,
+  "first": "rest"
+ },
+ "hand-double": {
+  "says": "one finger beside the second bet",
+  "over": 4,
+  "first": "rest"
+ },
+ "hand-split": {
+  "says": "two fingers in a V beside the second bet",
+  "over": 5,
+  "first": "rest"
+ },
+ "hand-surrender": {
+  "says": "a finger draws a line across the cloth behind the bet",
+  "over": 6,
+  "first": "rest"
+ },
+ "words": {
+  "prev": {
+   "phone": [
+    20,
+    1351.1,
+    200,
+    15
+   ],
+   "desk": [
+    20,
+    791.1,
+    180,
+    15
+   ],
+   "font": "Besley",
+   "weight": 600,
+   "size": 15,
+   "colour": "#fbf0d6",
+   "align": "left",
+   "lead": 1.28
+  }
+ }
+}

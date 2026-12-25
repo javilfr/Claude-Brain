@@ -1,0 +1,9 @@
+{
+ "lights": {
+  "A": "taken.medium",
+  "B": "plain.medium",
+  "C": "mirror.medium",
+  "D": "team.medium",
+  "E": "lot.medium"
+ }
+}

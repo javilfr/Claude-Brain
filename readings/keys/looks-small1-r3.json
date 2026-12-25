@@ -1,0 +1,17 @@
+{
+ "words": {
+  "C": "small",
+  "D": "without",
+  "A": "maker",
+  "B": "plain"
+ },
+ "kitchen": {
+  "C": "small",
+  "A": "without",
+  "B": "final"
+ },
+ "steak": {
+  "A": "small",
+  "B": "without"
+ }
+}

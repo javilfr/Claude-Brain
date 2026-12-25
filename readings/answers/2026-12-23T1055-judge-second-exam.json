@@ -1,0 +1,262 @@
+{
+ "name": "judge-second-exam",
+ "what": "Blind reading of five kinds of work the brain was never tuned on, each built three or four times; every reader has letters and an order of their own",
+ "when_utc": "2026-12-23T10:55",
+ "helpers": 3,
+ "minutes": 0.8,
+ "tokens": 315721,
+ "pictures_from": null,
+ "result": [
+  {
+   "t": "jobs",
+   "reader": 1,
+   "r": {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 7.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 9.5,
+      "made_for_each_device": 8.5,
+      "overall": 8.7,
+      "faults": [
+       "A-3 first screen and A-4 right: on the phone the 'Scots pine' pointer is a short stub ending in empty sky at the right edge, not on the tree",
+       "A-1 first screen: the Lübeck drawing is cut by the bottom bar, so only two green spires show on opening; the third task is not visible",
+       "A-2 second screen (Worth it): the garden plan has to be decoded (size, height, water, hedge, red line). The pay scale is uneven, the names are small, and no reason stands beside a job",
+       "A-2 fourth screen (Map): labels are crowded around Denmark and the Netherlands; Aarhus, Odense, Ribe and Rostock sit on coastlines and dots and are hard to match",
+       "A-3 last screen: the figure 51,324 is struck through by the red pay line",
+       "A-2 first screen and A-3 fourth screen: text is sliced off just above the two fixed buttons, which with the bar take a good part of the phone",
+       "A-5 left: in the closing-date strip some houses overlap, and dates have uneven spacing"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A landscape architect's own section drawing turned into a job search: every job is a place, and pay, language and years are each drawn in their own way."
+     },
+     {
+      "label": "B",
+      "looks_generated": 3.5,
+      "detail": 8.5,
+      "calm": 7,
+      "true_to_the_thing": 8.7,
+      "own_character": 7.8,
+      "made_for_each_device": 8.5,
+      "overall": 8,
+      "faults": [
+       "B-1 first screen: yellow and blue pins carry no names on the phone, and pins 1 and 2 crowd the house, other pins and letter lines around Hamburg",
+       "B-1 screens 2 to 4: the job maps look much alike (peach, white and blue patches without place names), so they say little about each job and become a repeated picture-plus-text list",
+       "B-1 and B-5: the glossy pins and thick paper shadows are heavy and slightly like a stock 3D effect",
+       "B-5 left: long leader lines cross the orange letter lines over Denmark, and it is hard to tell which pin belongs to which name; half the wide map is Britain and open sea with no job named",
+       "B-3 second and fifth screens: the week is five identical office tiles, and the green tick lists are standard app parts",
+       "B-1 third screen: struck-through 'water' and 'home' and the dotted underline for 'water' are not explained"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A striking cut-paper map that says in one second what the three things today are and where, with clear reasons below, though the job pages fall back on more usual app parts."
+     },
+     {
+      "label": "C",
+      "looks_generated": 4,
+      "detail": 6,
+      "calm": 8.5,
+      "true_to_the_thing": 8.8,
+      "own_character": 6,
+      "made_for_each_device": 5.5,
+      "overall": 6.3,
+      "faults": [
+       "C-1 first screen: reeds and trees overlap into a tangle between 8 and 12 January, and numbers 2, 8, 3 and 6 are pressed together",
+       "C-1 and C-2: after the one small drawing everything is text and hairlines, one long scroll in which all jobs look the same",
+       "C-5 left and right: the computer is the phone page in two columns, with wide unused margins and an empty upper right",
+       "C-2 fourth screen: a line of text is cut through at the top under an empty band",
+       "C-3: the job pages are plain tables with dots; no picture of the work, and only the map and pay chart give them a face",
+       "C-1 fourth screen: the pay bars are tiny and carry no label for the red mark"
+      ],
+      "reads_unfinished": [
+       "Nothing planned",
+       "Thu 31 to Fri 1 Nothing planned"
+      ],
+      "one_line": "The most useful plan in words and a charming reed drawing, but mostly a well-set text document with little to look at."
+     }
+    ],
+    "ranking": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "A could only be this page: a landscape architect's section drawings carry the tasks, the closing dates, the pay and the languages, each with its own look, and both the phone and the wide street on the computer are composed. B is close behind and quicker to grasp in the morning, with better reasons beside each job, but its maps repeat and its job pages use familiar app parts. C is accurate, calm and has the best day plan, yet it is mostly text and hairlines, and its computer version is only a wider phone page."
+   }
+  },
+  {
+   "t": "jobs",
+   "reader": 2,
+   "r": {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 8,
+      "calm": 8,
+      "true_to_the_thing": 8,
+      "own_character": 7.8,
+      "made_for_each_device": 8.2,
+      "overall": 8,
+      "faults": [
+       "jobs-C-5 left and jobs-C-1 first screen: pins and labels crowd around Bremen and Hamburg; the shadow of pin 2 falls on a yellow pin and turns it muddy, and a yellow pin half covers the little house",
+       "jobs-C-5 left: Blau Grün Partner is a Bremen job, but its pin stands up at the coast, away from the house in Bremen; pin 3 for Copenhagen stands north-west of the city",
+       "jobs-C-5 left: letter lines run through or behind the labels Fjord & Falk, Hav & Hede and Marsk, and the thin leader lines are nearly invisible on white land",
+       "jobs-C-1 screens 2 to 4: the town maps look alike (salmon, green, blue veins) and carry no names, so they decorate more than they tell; the list becomes one repeated pattern",
+       "jobs-C-1: the pay bar floats without an axis, only 'you now' and a yellow block",
+       "jobs-C-1: struck-through 'water' and 'home' and the dotted underline under 'water' are not explained where they appear",
+       "jobs-C-1 and C-5: the second talk with Kystnær on 29 December at 10:00 is not visible on any screen shown; it only says 'already in the second round'",
+       "jobs-C-3: the five identical office tiles in 'Your week' look like stock icons"
+      ],
+      "reads_unfinished": [
+       "Pay bars without a scale, 'you now' beside a lone yellow block",
+       "Unnamed town maps in the list"
+      ],
+      "one_line": "A cut-paper sea chart of her real region with three red pins that say in two seconds what to do today; striking and calm, a little repetitive further down."
+     },
+     {
+      "label": "A",
+      "looks_generated": 3.5,
+      "detail": 6,
+      "calm": 8,
+      "true_to_the_thing": 8.7,
+      "own_character": 6,
+      "made_for_each_device": 5.5,
+      "overall": 6.2,
+      "faults": [
+       "jobs-A-1 first screen: the reeds and trees around 8 to 12 January overlap into a tangle, so 2, 8, 3 and 6 cannot be told apart",
+       "jobs-A-1: the drawing is small and thin, and the numbers under it need the ranking far below to be understood",
+       "jobs-A-1 and A-2: after the drawing only text and hairlines follow, screen after screen in one tone; no part has a look of its own",
+       "jobs-A-5 left: the phone column widened into two text columns, with empty margins left and right and an empty top right corner",
+       "jobs-A-5 right: large empty area above 'Pay' and wide unused margins",
+       "jobs-A-2 screens 3 and 4: large blank space at the top, and in the fourth a line of text cut in half",
+       "jobs-A-3: every job page is the same table of dots; only the small map differs, and nothing shows the kind of work"
+      ],
+      "reads_unfinished": [
+       "Nothing planned",
+       "Thu 24 to Sat 26 Nothing planned",
+       "Thu 31 to Fri 1 Nothing planned",
+       "No other date is noted, so ask them if you aren't sure."
+      ],
+      "one_line": "The clearest advice and the best plan for the coming days, with one lovely idea at the top, but beneath it a well-set text document that gives the eye too little."
+     },
+     {
+      "label": "B",
+      "looks_generated": 1.5,
+      "detail": 9.2,
+      "calm": 7.4,
+      "true_to_the_thing": 8.2,
+      "own_character": 9.3,
+      "made_for_each_device": 8.8,
+      "overall": 8.5,
+      "faults": [
+       "jobs-B-3 first screen and B-4 right: the leader of 'Scots pine' ends in the empty sky beside the tree, pointing at nothing",
+       "jobs-B-1 first screen: only one and a half of the three tasks fit; the Lübeck church is cut to two green spires above the bar, and nothing says there are three",
+       "jobs-B-2 and B-3: the two big buttons plus the tab bar take a fifth of the phone and cut lines of text in half above them",
+       "jobs-B-2 second screen: the garden plan has to be decoded (size, height, bank, hedge, red line), the spacing of the pay steps is uneven, and the reasons are not written beside the names",
+       "jobs-B-2 fourth screen: town labels crowd in Denmark and the Netherlands; Aarhus and Odense sit away from their dots, and the two dots at the Øresund have no name in view",
+       "jobs-B-5 left: the bottom strip is tightly packed with 34 small names, and neighbouring drawings run into each other around 28 to 30 December and 9 to 13 January",
+       "jobs-B-3 last screen: '51,324' is crossed by the red line",
+       "The high-contrast Bodoni-like letters get thin in small sizes, mostly in the grey names"
+      ],
+      "reads_unfinished": [
+       "Text sliced in half above the buttons on the job pages"
+      ],
+      "one_line": "A landscape architect's own section drawings turned into her morning: every job has its place, soil, trees and people, and it could belong to nobody else."
+     }
+    ],
+    "ranking": [
+     "B",
+     "C",
+     "A"
+    ],
+    "why": "B draws her jobs in the language of her own profession, with a different scene for each job and pay, language and years each shown in its own way, and its wide computer street is a real composition; the price is a garden plan that needs decoding and a phone opening that does not show all three tasks. C is close behind and quicker to read in the morning, with a splendid paper map, but its town maps and pay bars repeat and a few pins are crowded or misplaced. A gives the best worded advice and plan, yet after one small tangled drawing it is mostly text, and on the computer it is the phone page made wider."
+   }
+  },
+  {
+   "t": "jobs",
+   "reader": 3,
+   "r": {
+    "builds": [
+     {
+      "label": "B",
+      "looks_generated": 3,
+      "detail": 6,
+      "calm": 8.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 6.5,
+      "made_for_each_device": 5.5,
+      "overall": 6.5,
+      "faults": [
+       "Picture 1, opening screen: around 8 to 12 January the reeds, trees and grey shrubs grow into each other, so jobs 2, 8, 3 and 6 cannot be told apart in the drawing",
+       "Picture 1, opening screen: the red Sketch and Talk poles stand on top of a tree and a shrub; the 28 December tick has no date on the phone",
+       "Picture 1 and 2: after the one drawing the phone is a very long column of text and thin rules, and every job entry has the same form",
+       "Picture 5, computer: the same text column widened to two, with broad empty margins left and right; the upper right of the job page is empty and the caption drops one word, 'water.', onto its own line",
+       "Picture 2, third and fourth screens: large blank band at the top and a line of text cut through",
+       "Picture 3: the job page has no picture of the work itself, only lists with dots, a pay chart and a map"
+      ],
+      "reads_unfinished": [
+       "Nothing planned",
+       "No other date is noted, so ask them if you aren't sure"
+      ],
+      "one_line": "The clearest advice and the best plan for the days, with one lovely drawing of reeds and trees, but below that it is a well-set text document with little to look at."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 7.5,
+      "true_to_the_thing": 8,
+      "own_character": 9.5,
+      "made_for_each_device": 8.5,
+      "overall": 8.5,
+      "faults": [
+       "Picture 3 and 4, Fjord & Falk on the phone: the pointer of 'Scots pine' ends in empty sky at the right edge, not on the tree",
+       "Picture 1, opening screen: only the first task and half of the second fit; the third is two screens down, so 'what today' is not seen at once",
+       "Picture 2, 'Which ones are worth it': the garden plan has to be learned first, the pay scale has uneven steps, and it gives names without the reasons",
+       "Picture 2 and 3, job pages on the phone: two large buttons plus the bottom bar take about a sixth of the screen, stay on every job and cut through text and the map",
+       "Picture 2, map: names and dots crowd in Denmark and the Netherlands, and some labels sit on the coast lines",
+       "Picture 3, Broen: '51,324' touches the red pay line",
+       "Picture 5, computer, 'What closes when': the small buildings run into each other around 28 to 31 December, so it is not always clear which belongs to which name"
+      ],
+      "reads_unfinished": [
+       "Drawn from the title, not a project of theirs."
+      ],
+      "one_line": "A landscape architect's own section drawing becomes the whole page: each job its own place, pay as terrain, years as tree rings, language as steps, and on the computer the day is one wide street."
+     },
+     {
+      "label": "A",
+      "looks_generated": 3.5,
+      "detail": 8.5,
+      "calm": 7,
+      "true_to_the_thing": 8.5,
+      "own_character": 7.5,
+      "made_for_each_device": 8,
+      "overall": 7.8,
+      "faults": [
+       "Picture 1 and 5, map: around Bremen and Hamburg the house, pins, orange lines and labels pile up; one yellow pin is darkened by a shadow and another sits on the house",
+       "Picture 5, map: pins are pushed off their towns, Blau Grün Partner in Bremen stands near the coast, and the thin leader lines are hard to follow",
+       "Picture 1, further down: the town maps in peach, green and blue are busy and look alike, and say little about the job itself",
+       "Picture 1: struck-through words 'water home' and a dotted underline are not explained on the screens shown",
+       "Picture 3: the week as five identical tiles with the same office icon, and the yellow bar beside the note, are stock forms",
+       "Picture 1 and 5: glossy balls and drop shadows on everything give it a slightly rendered, plastic feel",
+       "Picture 5, computer: nearly half of the map is Britain, Ireland and open sea where no job is marked, while the jobs are squeezed into a small part"
+      ],
+      "reads_unfinished": [
+       "Drawn after the job title, not one of their projects.",
+       "The ad gives the number of days, not which ones."
+      ],
+      "one_line": "The fastest answer in the morning, three numbered things under a striking cut-paper map, with full-height maps on the computer, but a map of pins could serve many other subjects."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C could only be this page: it speaks in Nora's own trade, every job and every fact has its own drawing, and the computer gets a composition of its own, although its phone opening shows the three tasks less quickly and its garden plan needs learning. A answers 'what today' best in one glance and its cut-paper map is impressive, but the map is crowded where the jobs are and the pins and glossy shadows are more familiar. B gives the clearest reasons and is the calmest, but after one fine drawing it is mostly text and the computer version is little more than the phone in two columns."
+   }
+  }
+ ]
+}

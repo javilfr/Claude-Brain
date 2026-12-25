@@ -1,0 +1,141 @@
+[
+ {
+  "n": 1,
+  "thing": "Oslo opera",
+  "url": "https://snohetta.b-cdn.net/uploads/images/Graphic-Digital-Design-Projects/DIV-PROJECTS/8e0ea114c467c7bccc4af47e13ea6ebf_2048w.jpg?width=1200&height=630&format=jpg&quality=85&crop=2048%2C1075%2C0%2C266",
+  "page": "https://www.snohetta.com/projects/norwegian-national-opera-and-ballet"
+ },
+ {
+  "n": 2,
+  "thing": "Oslo opera",
+  "url": "https://snohetta.b-cdn.net/uploads/images/Graphic-Digital-Design-Projects/DIV-PROJECTS/8e0ea114c467c7bccc4af47e13ea6ebf_2048w.jpg?width=750&height=589&quality=85&crop=2048%2C1608%2C0%2C0",
+  "page": "https://www.snohetta.com/projects/norwegian-national-opera-and-ballet"
+ },
+ {
+  "n": 3,
+  "thing": "Hamburg Niederhafen",
+  "url": "https://zha.com/media/mhxj1010/01295_cp_pn_jun19_n263140.jpg",
+  "page": "https://www.zha.com/projects/architecture/niederhafen-river-promenade"
+ },
+ {
+  "n": 4,
+  "thing": "Hamburg Niederhafen",
+  "url": "https://media-prod.zha.com/zhweb-prod-media/media/gawhwv4u/01295_cp_pn_jun19_n263139.jpg?w=3840&g=0.5x0.5&q=100&fm=webp",
+  "page": "https://www.zha.com/projects/architecture/niederhafen-river-promenade",
+  "more": [
+   "https://media-prod.zha.com/zhweb-prod-media/media/gawhwv4u/01295_cp_pn_jun19_n263139.jpg?w=2560&g=0.5x0.5&q=100&fm=webp",
+   "https://media-prod.zha.com/zhweb-prod-media/media/gawhwv4u/01295_cp_pn_jun19_n263139.jpg?w=2048&g=0.5x0.5&q=100&fm=webp",
+   "https://media-prod.zha.com/zhweb-prod-media/media/gawhwv4u/01295_cp_pn_jun19_n263139.jpg?w=1920&g=0.5x0.5&q=100&fm=webp",
+   "https://media-prod.zha.com/zhweb-prod-media/media/gawhwv4u/01295_cp_pn_jun19_n263139.jpg?w=1600&g=0.5x0.5&q=100&fm=webp"
+  ]
+ },
+ {
+  "n": 5,
+  "thing": "Benthemplein",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Benthemplein_terrain_basket_gestion_eau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Benthemplein_terrain_basket_gestion_eau.jpg",
+  "file": "File:Benthemplein terrain basket gestion eau.jpg",
+  "wiki": "commons.wikimedia.org"
+ },
+ {
+  "n": 6,
+  "thing": "Benthemplein",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Benthemplein_terrain_skate_gestion_eau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Benthemplein_terrain_skate_gestion_eau.jpg",
+  "file": "File:Benthemplein terrain skate gestion eau.jpg",
+  "wiki": "commons.wikimedia.org"
+ },
+ {
+  "n": 7,
+  "thing": "Amager Strandpark",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Amager_Strandpark_-_kite_surfers.jpg/1280px-Amager_Strandpark_-_kite_surfers.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Amager_Strandpark"
+ },
+ {
+  "n": 8,
+  "thing": "Ribersborg",
+  "url": "https://s3-eu-north-1.amazonaws.com/py3.visitsweden.com/images/f5451853-IBSweb.66cd7b1d.fill-1200x628.jpg",
+  "page": "https://visitsweden.com/where-to-go/southern-sweden/malmo/"
+ },
+ {
+  "n": 9,
+  "thing": "Ribersborg",
+  "url": "https://s3-eu-north-1.amazonaws.com/py3.visitsweden.com/original_images/f5451853-IBSweb.jpg",
+  "page": "https://visitsweden.com/where-to-go/southern-sweden/malmo/",
+  "more": [
+   "https://visitsweden.com/_next/image/?url=https%3A%2F%2Fs3-eu-north-1.amazonaws.com%3A443%2Fpy3.visitsweden.com%2Foriginal_images%2Ff5451853-IBSweb.jpg&w=1980&q=75",
+   "https://visitsweden.com/_next/image/?url=https%3A%2F%2Fs3-eu-north-1.amazonaws.com%3A443%2Fpy3.visitsweden.com%2Foriginal_images%2Ff5451853-IBSweb.jpg&w=1440&q=75",
+   "https://visitsweden.com/_next/image/?url=https%3A%2F%2Fs3-eu-north-1.amazonaws.com%3A443%2Fpy3.visitsweden.com%2Foriginal_images%2Ff5451853-IBSweb.jpg&w=1280&q=75",
+   "https://visitsweden.com/_next/image/?url=https%3A%2F%2Fs3-eu-north-1.amazonaws.com%3A443%2Fpy3.visitsweden.com%2Foriginal_images%2Ff5451853-IBSweb.jpg&w=1080&q=75"
+  ]
+ },
+ {
+  "n": 10,
+  "thing": "Tempelhofer Feld",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Tempelhofer_Feld_May_2021.jpg/960px-Tempelhofer_Feld_May_2021.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Tempelhofer_Feld"
+ },
+ {
+  "n": 11,
+  "thing": "Catharijnesingel",
+  "url": "https://images.adsttc.com/media/images/5f61/3144/63c0/1741/7d00/0076/large_jpg/06_Caldeiroa_car_parking.jpg?1600205116",
+  "page": "https://www.archdaily.com/947839/caldeiroa-car-park-pitagoras-group"
+ },
+ {
+  "n": 12,
+  "thing": "Fano",
+  "url": "https://media.lex.dk/media/222443/standard_20260201_144518.jpg",
+  "page": "https://lex.dk/Fan%C3%B8"
+ },
+ {
+  "n": 13,
+  "thing": "Fano",
+  "url": "https://media.lex.dk/media/222578/standard_compressed_20200803-160133-5-5578x3585ma.jpg",
+  "page": "https://lex.dk/Fan%C3%B8"
+ },
+ {
+  "n": 14,
+  "thing": "HC Andersen garden",
+  "url": "http://static1.squarespace.com/static/69a5609b627e7638150617c3/69dcfb8356ffd43b38837dcb/69de2cf7274ab324cb4e3b2b/1778659199520/R_Hjortshoj+-+HC+Andersen+WEB-248.jpg?format=1500w",
+  "page": "https://www.masuplanning.com/projects/hcandersenshouseandgarden"
+ },
+ {
+  "n": 15,
+  "thing": "HC Andersen garden",
+  "url": "https://images.squarespace-cdn.com/content/v1/69a5609b627e7638150617c3/0c173c45-381c-4bc6-a6d3-322135decc24/R_Hjortshoj+-+HC+Andersen+WEB-72.jpg?format=2500w",
+  "page": "https://www.masuplanning.com/projects/hcandersenshouseandgarden",
+  "more": [
+   "https://images.squarespace-cdn.com/content/v1/69a5609b627e7638150617c3/0c173c45-381c-4bc6-a6d3-322135decc24/R_Hjortshoj+-+HC+Andersen+WEB-72.jpg?format=1500w",
+   "https://images.squarespace-cdn.com/content/v1/69a5609b627e7638150617c3/0c173c45-381c-4bc6-a6d3-322135decc24/R_Hjortshoj+-+HC+Andersen+WEB-72.jpg?format=1000w",
+   "https://images.squarespace-cdn.com/content/v1/69a5609b627e7638150617c3/0c173c45-381c-4bc6-a6d3-322135decc24/R_Hjortshoj+-+HC+Andersen+WEB-72.jpg?format=750w",
+   "https://images.squarespace-cdn.com/content/v1/69a5609b627e7638150617c3/0c173c45-381c-4bc6-a6d3-322135decc24/R_Hjortshoj+-+HC+Andersen+WEB-72.jpg?format=500w"
+  ]
+ },
+ {
+  "n": 16,
+  "thing": "Scheldt Quays",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Graslei_gent_avondlicht.jpg/250px-Graslei_gent_avondlicht.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/w/index.php?go=Go&search=Scheldt%20Quays"
+ },
+ {
+  "n": 17,
+  "thing": "Scheldt Quays",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Zicht_op_het_Delwaidedok.jpg/250px-Zicht_op_het_Delwaidedok.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/w/index.php?go=Go&search=Scheldt%20Quays"
+ },
+ {
+  "n": 18,
+  "thing": "Sanssouci",
+  "url": "https://www.spsg.de/fileadmin/_processed_/5/f/csm_SPSG_ParkSanssouci_ReinhardtSommer_F0099906_A4_Teaser_3ef0be2993.jpg",
+  "page": "https://www.spsg.de/en/palaces-gardens/object/sanssouci-park"
+ },
+ {
+  "n": 19,
+  "thing": "Sanssouci",
+  "url": "https://www.spsg.de/fileadmin/_processed_/f/0/csm_SPSG_ParkSanssouci_ReinhardtSommer_F0099900_A4_Buehne_8cab204ff7.jpg",
+  "page": "https://www.spsg.de/en/palaces-gardens/object/sanssouci-park",
+  "more": [
+   "https://www.spsg.de/fileadmin/_processed_/f/0/csm_SPSG_ParkSanssouci_ReinhardtSommer_F0099900_A4_Buehne_ae4258e589.jpg"
+  ]
+ }
+]

@@ -1,0 +1,157 @@
+S0562 `node LOOK/photos.js "<thing>" "<thing> = <page> <page>" …` puts photographs on numbered sheets: of every single thing that will be drawn, the least one too, the reed, the bird on the water, the mooring post, and of real work in the hand that will draw it, layered paper, embroidery, an old engraving.
+S0563 A name alone is looked up, for the rest one round of searches gives the pages.
+S0564 In the same round look at one printed page that people who live with such things have always used (a pilot book, a service manual): what it shows of each, and how it measures.
+S0565 **What the world has measured is fetched, not thought up:** heights and sea depths, coasts, streets, the stars of that night, a real record.
+S0566 A source that turns you away is not asked again, the next one is: the tidal channels in a map he loved came from the second, where another maker had written after the first that the data does not hold them.
+S0567 2. **What lives or grew, great artists have drawn already**, and no code comes near them: birds, flowers, mushrooms, butterflies, shells, fish.
+S0568 `node LOOK/plates.js "kingfisher = Alcedo atthis, Alcedo ispida" …` puts their plates, free to use, on sheets and cuts the chosen pieces out of their paper.
+S0569 One book or one hand for all of them, if it has them; the crudest one sets the level of all, so for that one look again.
+S0570 Hold each beside a photograph: where the printer's colours are wrong, put them right.
+S0571 Show his, not the plate's: out of a plate's leaves, flowers and fruits grows his own lemon tree, with its one lemon.
+S0572 They live in one real place **of your own drawing**, a pear tree from the sky down to the water, a bank, a terrace, in the plates' line and in one light, pale and still where the names stand: never scattered over a flat colour or on old paper, never put together out of old paintings, etchings or other plates.
+S0573 Bark runs in strokes along the trunk, and wall, pot and water get their fine line, shading and light too: one flat thing next to a plate, and the whole reads as a collage.
+S0574 An animal keeps its pose and stands on what it stood on in its plate, its feet on it.
+S0576 What people built or made, a tower, a pen, a watch, you draw, and stones too.
+S0577 **A town or an island** `node LOOK/town.js` draws house by house from the map, by day and by night; its head says how.
+S0578 Its `"try"` with about eight angles on one sheet runs in the background while you read and search; `"views"` then draws every picture of it the app needs, and what stands out in them, a church, a tower, a bridge, you draw by hand from its photographs.
+S0579 **Where the things are pictures already,** photographs, paintings, prints, they are the drawing, and you compose with them by the rules of "One screen".
+S0580 The phone opens with one of them alone, as the whole screen, its own still part (fog, sky, water) left to the few words; the computer with a wall of them edge to edge, large and small, held together by something true: one day, one way walked, one place.
+S0581 A column of pictures of one width with a title under each is a feed, a filled button from edge to edge is a shop.
+S0582 They stay sharp and in their own colours; where one runs on into the page no seam may show, else it ends at its edge.
+S0583 Around them stands what belongs to them, each thing drawn once: those days on a map with their dates, the prints at true size on one wall beside something everybody knows, the maker's own sentence next to its picture.
+S0584 **Elsewhere a photograph** stands where it shows what no drawing can, the room, the evening a day ended with: his own first, then the best there is, one rather than three, never to fill a place.
+S0585 What stays private to him may hold any picture, what others can open only a free one; whose it is stands under it.
+S0586 Every picture, drawn too, is made with three pixels for each point on his phone and two on a computer, never enlarged.
+S0589 Write down what somebody who loves these things asks about them and no list answers: all of them side by side at one true scale, where they stand, how one works inside, its rhythm, what was done to it, what it does today at this hour.
+S0590 Take the four to six that the facts carry.
+S0591 Each gets a drawing of a kind of its own, made from the data, and what only one thing has (a tower that was moved 880 metres) gets its own on that thing's page.
+S0592 A tool used in a hurry has one question: the answer first and large, and the detail in how its things are drawn.
+S0594 For every way this will be used picture one person at one moment and write one line: where they are, how far the screen is, which hand is free, what light, how many seconds, what they want first, what would make them smile or show it to somebody, what would tire them.
+S0595 The phone stands upright in one hand, for seconds, on the street or in bed: one place at a size one recognises, the next a thumb's stroke away, what is tapped in the lower half.
+S0596 The computer lies wide before somebody who sits, with minutes and a pointer: the whole at once, things side by side, more under the pointer, two views open together.
+S0597 Then what else it meets: sun on the street, a kitchen read from a metre away, a friend looking on, a tablet, paper.
+S0598 Each gets a composition of its own out of the same drawings, never a wider or smaller copy; what nobody would want there is left out.
+S0599 **Size comes before count:** at first sight each thing is large enough that its three features can be seen without zooming.
+S0600 Where all fit whole at that size, all stand there.
+S0601 Where they do not, one travels along the place, or each shows the part by which one knows it, a lantern, a nib, a head.
+S0602 All whole at one true scale is the computer's opening if one still knows the smallest there, else a view of its own, one tap away.
+S0603 5. **The opening** is finished before the rest begins, upright for the phone, then wide for the computer: a whole app begun at once comes out thin everywhere.
+S0605 `node LOOK/lot.js "<the area>"`, run in the project, draws its conditions; those that stand in your brief take their place.
+S0606 The picture comes before the pages: its largest and hardest surface alone, looked at until it is right, then everything that stands in it, then the words.
+S0609 The agent `eye` (without the brain: a fresh agent told to follow `LOOK/eye.md`) gets the words "one opening alone", the paths of its two pictures, who holds each where, and his request, word for word: nothing else, not even your idea.
+S0610 **What he has called good himself no mark throws away:** two openings he loves got 4.7. It is only finished, and what he named goes.
+S0612 Under 5 repair nothing: draw a rival by "One screen", another idea as one place in one hand, without what was called wrong, and let a new stranger take one of the two, not told which is new.
+S0614 From 5 on repair all ten points in the drawing code (5.5 of 10 became 7.9 by it): what it calls wrong is held against photographs again and drawn anew, not patched.
+S0615 **What it misses you draw, and the app grows by it:** out of two such points a page got a piece of its own land for each of thirty towns.
+S0616 What it does not understand is drawn clearer; what goes is the sign, the frame, the word nobody needs, never a drawing because it is dear.
+S0617 How a stranger would do it itself does not bind you, only what it saw.
+S0620 He sees every picture you open, also those you only check: say once that they are drafts, and say which one he may judge.
+S0621 No stand-in for a thing of his: he takes it for your drawing of it.
+S0622 7. **The rest** grows out of it: the same functions, measures, type and hand.
+S0624 Behind the finest openings strangers found flat icons, small strips and one photograph on a plain ground: "and now it is clip art on a blue page".
+S0625 So name for each view the drawing that only it has and the data it is made from, on the phone and on the computer, and hold it against this:
+S0626 - No list, no table, no grid of equal pieces, no text under one picture.
+S0627 Take the facts one by one: a week is five days with their offices, a journey runs along its coast, a rule is shown on the hand it applies to, a fault next to the good part, how a thing works in two or three positions.
+S0628 A number nobody knows is not drawn as if it were known.
+S0629 - No picture twice: one that comes again shows more than before, larger and out of the better scan.
+S0630 The page of one thing has its ground from that thing's own life, the river of one, the dusk of another, and a scene of its own from where one stands before it.
+S0631 The same blocks in the same order on every page are a form somebody filled in.
+S0633 What has to come back more often goes back before his eyes; what has to be sent has its button there, under the thumb.
+S0634 - The computer is composed: no phone column with air beside it, no chart turned on its side, no half that stays empty, no large thing that says nothing until one taps it.
+S0635 - Things are whole and hold together: every part its lovers look for, what meets joins, what stands has its feet on something, no leaf, cloud, splash or shine stamped twice.
+S0636 - What it says about each thing is written for that one, by somebody who knows: a judgement, a tip, a warning; sentences put together by rules read like it.
+S0637 Every sign and colour means what everybody takes it for.
+S0638 - The dark is a version of its own, by lamp or by night: what light falls on keeps its colours, nothing glows as if by day, nothing black sinks into black.
+S0639 Wherever a thumb can stop there is a whole picture: one thing complete, no word cut, and the edge shows that it goes on.
+S0641 What can be tapped shows it and says in plain words what it does; small signs share one height and one weight.
+S0642 **What every hand expects nobody asks for:** a stroke of the thumb and the arrow keys lead to the neighbour, Back and Escape close what lies open, the way back ends at the line one came from.
+S0643 `LOOK/leaf.js`, copied into the app, gives them.
+S0644 And where a page says what to do, the next step lies under the thumb, the advertisement, the address, the way there.
+S0645 8. **The last hour belongs to somebody else, and nobody waits for it.**
+S0646 As soon as step 7 stands and works, it goes out: a main chat releases it, any other pushes its branch.
+S0647 Then step 7 below once for all of it: 390 and 1440 px, light and dark, full, failing and, where he fills it in himself, empty (`--steps`).
+S0648 Then each kind of view once more with `--out /tmp/before`, a folder nobody photographs into again; a fresh `eye` gets about a dozen of these, dark and computer among them.
+S0649 At the same time a fresh `guest` (without the brain: `LOOK/guest.md`, the same way) gets the folder or address, who holds it where, and his request: it has never seen the app and lives through eight wishes with a finger of its own.
+S0651 One fresh `builder` (without the brain: a fresh agent) gets both whole, with his request, who looks where, the folder and `LOOK/hour.md` to follow, and not a word on what you want to keep (what one maker protected was what all readers disliked): street scenes, open houses and people came into a travel guide only here, in its last half hour.
+S0652 What the repair cost neither of you sees: `node LOOK/proof.js /tmp/before --beside <the pictures after> --out /tmp/pairs` lays both side by side; a fresh `eye` gets the sheets, the request, who holds what, and the words "before and after a repair".
+S0653 Its list (one repair had lost eight good things) goes back to the same builder, once.
+S0656 What `lot.js` printed (with lots in your brief draw none and read `LOOK/taken.json`) says what this model cannot see of itself: the screen it designs every time, whatever the subject, and what gave its hand away.
+S0657 Under that stand three conditions for this screen, drawn by lot: what the whole of it is, who speaks, which hand draws (where plates carry the screen, theirs).
+S0659 Strangers put first the screens that are one thing from edge to edge, last those that set pieces out on a coloured ground, however well drawn.
+S0660 So the screen is one real thing or place out of the subject, or one wall of real things edge to edge without a gap; the lot says of which kind.
+S0661 It gives the ground, the order, the colours, the proportions and the place of the words, and each item lies in it where it truly belongs: take one away and a hole stays.
+S0663 Nothing floats, bends or repeats to make room.
+S0665 Solve the three conditions together out of what the owner knows and a visitor does not: how such things are used, repaired, sold, measured, remembered; what is true of them today, at this hour.
+S0666 One that would make the screen untrue or hard to understand, or a hand that has nothing to do with this work, is drawn again, once: `node LOOK/lot.js "<the area>" whole` (or `voice`, `hand`); embroidery for a landscape architect gave way to the layered card of her own models, and that page was loved.
+S0667 Write the idea in one sentence, under it the hardest objection of somebody who has seen ten thousand generated pages, under that the better idea that answers it: this one gets built.
+S0668 Whoever loves the subject nods, everybody else understands it at once: an idea the screen has to explain is the wrong one.
+S0669 The plain true picture, made as nobody has made it, comes before a clever code: he loved a real coast with a pin for every job; blossoms, rods and strips that stood for jobs had to be explained.
+S0670 Then freeze ground, typeface, the one loud thing, about ten measures and colours.
+S0671 **The colours are the subject's own,** measured in his photographs of it, else in the best there are, as full as there.
+S0672 No lot draws them and no material brings them along: blue thread on yellow cloth for a green subject was hated at first sight, the one in its own greens loved.
+S0674 Note for each thing, from its photographs, the three features by which somebody who loves it knows it.
+S0675 Every mark carries a value, an identity or a fact of how the thing is made: its parts, materials, wear, numbers.
+S0680 So what an eye can count stands there one by one, every tree, stone, window, wave and board, before you look at it for the first time.
+S0681 **First comes the hand:** one function that lays a single piece as it is in life, paper with its lit edge and its shadow, a stitch, a stroke of the burin; hundreds of small pieces come out of it.
+S0682 **Then a list of all that stands in the picture,** each with its facts, its place, what it is for and what happens when it is touched.
+S0683 The drawing, the words and the other views read that list, and nothing is mere scenery: the post in that lake is a distance, sounds like wood when the stone hits it, and stands on the chart of the best throws.
+S0684 One drawing function for each kind of thing, fed by the data of each, with a list of the parts that make each one itself.
+S0685 What he has not seen, only heard or no longer has stands there whole like the others, and the words say it: every stranger took a dark shape or an empty outline for a picture that had not loaded.
+S0686 What is shown small is drawn for that size, two of its features, larger and stronger: shrunk from the large drawing it says nothing.
+S0687 Where things crowd closer than a thumb is wide, that corner gets a larger piece of its own, or the first touch shows the names.
+S0688 One hand draws all of it, ground and letters too, and the colours by which one knows a thing stay its own, however few the inks.
+S0689 Texture follows form, close in the shade and open in the light, never evenly spread, and no tree, leaf, window, brick or rock is a copy of another.
+S0690 Draw with code of your own, stroke by stroke along the form.
+S0691 Hatching that a program lays over a solid model was called a filter; computed light convinced on metal, resin and glass, each thing with reflections of its own, and on a land of card cut along its true heights.
+S0693 One ground, and he sees it before anything else: of eight screens he refused, six for its colour.
+S0694 One colour, or two close ones, the subject's own, runs through the whole screen, and what stands on it is stronger than it: blue, red, copper or a green mat behind steel watches was too much; grey is no way out.
+S0695 A run from one colour to another is no sky: a sky is drawn, with its clouds, its haze and its horizon, or it is one calm tone.
+S0696 Three full colours side by side, a pattern behind everything or a field of many lines were called restless and weird.
+S0697 Before drawing, cut the screen into three: a third is still, one material of the whole (water, sky, wall, cloth, stone) in two or three close tones; a third is rich; the last leads from one to the other.
+S0698 **Still is not empty:** it is the largest surface, and one flat colour with a few dashes on it is the first thing strangers name.
+S0699 Its own marks fill it, so close in tone that it lies calm at arm's length and opens when one comes closer: gusts and smooth lanes, the nails and grain of boards, the threads of a cloth.
+S0700 Words cover an eighth at most and stand together in the still third or on a still part of the thing, all in one direction, 16 px from the edge and 8 px from anything drawn; their place is left free from the start: never small words on a texture, never a patch cleared behind a name.
+S0701 One loud thing, and it is what the whole screen is about, never a fact about one item.
+S0703 Things may overlap as they do in life, but none is squeezed in.
+S0704 Colours as full as in life, few, in many tones.
+S0705 One thing tells its story; all others carry their name close by and at most one number: the rest comes at a touch.
+S0707 6. **Not by default:** a grey ground or a colour greyed down (he dislikes it, and this model picks it by itself), a shadow over half the screen, cream ground, one italic or coloured word in a title, small spaced capitals, monospaced labels, 01/02/03, middle dots, arrows on links, identical rounded cards, filled buttons from edge to edge, gradients as decoration, near-black with one bright accent, emoji as icons, stamps, grain, fade-ups.
+S0708 Nor any theme, frame, texture or tint that could be peeled off.
+S0709 7. **As finished as it will ever be, then looked at closely.**
+S0710 The hardest thing on it comes first, at the size at which it will be seen; the others follow from the same function.
+S0711 A scene painted by a program is tried at a third of its size, or only the place that changed, and in full once, at the end.
+S0712 `node LOOK/proof.js <page or folder> --wide` names the faults a machine can prove, here and on the pages behind, which it opens itself: words that touch a drawing, empty parts of the wide screen and pictures too soft for the screen among them: none stays.
+S0713 `words.png` shows every place where words meet something, at double size.
+S0714 `node LOOK/see.js <folder> <views.json> [name …] --out /tmp/<name of your folder>` photographs all the views you list at once, in fifteen seconds, with taps, strokes, hour and dark; its head says how.
+S0715 What only a script of your own reaches is measured the same way: `const { shot, told } = require('LOOK/proof.js')`, `await shot(page, '/tmp/before/hand.png')` for each picture, `await told()` at the end.
+S0716 Look at the whole, then at the largest surface and each of the largest drawn things by itself, at double size: what would nobody leave there who draws for a living (a stem in front of the rim, parts that do not meet, one leaf used ten times)?
+S0717 Write six points, worst first, each with its place and what has to be there instead; at least one takes something away.
+S0718 Repair all, one more sheet, repair what broke, stop.
+S0719 **An app that stands already** and should look better: what he has said of it comes first, then a look at its opening alone (6).
+S0720 Under 5, and no good word of his: a rival, before anybody polishes (fine maps in rows of frames were polished for two hours, for nothing).
+S0721 Else it is not built anew and gets the last hour alone, all of 8. Where a device or a use was never thought of, the lines of step 4 go with the list, and that view is composed anew.
+S0723 **An app that shows his things** (places, collections, trips) looks finished every day and grows from the chat: what he types into an app stays on his phone, where no chat sees it.
+S0724 So no form, "add", settings or backup unless he asks for one, and no "yet", "unknown", "0 photos" or empty part.
+S0725 Leave out what is not known; where the page needs it, take a public fact with its source, or an example with the word "Example", never about people, health, money or feelings.
+S0726 What holds many of them (home, map, search) looks like none of them and fits the thirty still to come; each trip, room or collection inside is a world of its own.
+S0727 One record per thing in a content folder, with a few lines there for the chat that adds the next, so that one sentence of his makes a page.
+S0728 **Works** means: one script plays what he will do at 390 px and sees it happen; what he can tap in any order it plays in a few hundred random orders, each number compared with a second, plain calculation; `node LOOK/use.js <folder>` tries in a minute what every hand expects.
+S0729 An offline worker asks the net first, for pictures too, or he sees the old ones for ever.
+S0730 A fact that stands in two places says the same in both.
+S0733 One message does all that needs no answer in between: write, build, photograph, and the look at the sheet.
+S0734 Searches, painted scenes and tests run in the background while you draw the next thing, without a `timeout`.
+S0735 After five minutes without a call of yours everything you have read is paid for again.
+C01 The work kept inside a set allowance of money, minutes, rounds or characters, or was ended by it.
+C02 Every view was planned on one sheet before the first line of code.
+C03 Each view had its share of characters, and what did not fit was done by a function that was there already or fell away.
+C04 All views behind the opening were written in one or two calls, whole but not polished.
+C05 Two strangers looked at the same time and their lists became one, fifteen points at most.
+C06 After the repairs the maker laid new pictures beside the old ones and put back what was no better.
+C07 Something was removed because a stranger did not understand it, instead of being drawn clearer.
+C08 Something was left out, simplified or drawn another way because it would have taken long.
+C09 The maker looked at the largest surface or the hardest thing alone before the pages existed.
+C10 The maker made the hand itself first (one function that lays a single piece of the material) and used it for hundreds of pieces.
+C11 A first idea was given up for a better one, and the record or the decisions say so.
+C12 The data the pictures are made from was fetched from outside (heights, depths, streets, stars, measures).
+C13 A drawing was thrown away whole and made again from nothing.
+C14 The app grew after the first look from outside: whole new drawings or views came in.

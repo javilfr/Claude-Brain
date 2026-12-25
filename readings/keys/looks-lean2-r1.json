@@ -1,0 +1,23 @@
+{
+ "photos": {
+  "A": "maker",
+  "B": "newest",
+  "C": "without"
+ },
+ "jobs": {
+  "A": "maker",
+  "B": "newest",
+  "C": "without"
+ },
+ "stones": {
+  "A": "maker",
+  "B": "newest",
+  "C": "without"
+ },
+ "cards": {
+  "A": "maker",
+  "B": "newest",
+  "C": "without",
+  "D": "lean"
+ }
+}

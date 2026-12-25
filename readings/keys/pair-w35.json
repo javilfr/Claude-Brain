@@ -1,0 +1,27 @@
+{
+ "jobs-phone-000.jpg": {
+  "app": "jobs phone",
+  "A": "WORK/lab4/ex35-whole-1.png",
+  "B": "WORK/lab4/ex35-phone.png"
+ },
+ "jobs-phone-001.jpg": {
+  "app": "jobs phone",
+  "A": "WORK/lab4/ex35-phone.png",
+  "B": "WORK/lab4/ex35-whole-1.png"
+ },
+ "jobs-phone-002.jpg": {
+  "app": "jobs phone",
+  "A": "WORK/lab4/ex35-whole-1.png",
+  "B": "WORK/lab4/ex35-phone.png"
+ },
+ "jobs-phone-003.jpg": {
+  "app": "jobs phone",
+  "A": "WORK/lab4/ex35-phone.png",
+  "B": "WORK/lab4/ex35-whole-1.png"
+ },
+ "jobs-phone-004.jpg": {
+  "app": "jobs phone",
+  "A": "WORK/lab4/ex35-whole-1.png",
+  "B": "WORK/lab4/ex35-phone.png"
+ }
+}

@@ -1,0 +1,426 @@
+{
+  "summary": "Blind reading of three apps, each built three times: the look from pictures in two orders, the working from use",
+  "agentCount": 3,
+  "logs": [],
+  "result": {
+    "pens": [
+      {
+        "builds": [
+          {
+            "label": "A",
+            "looks_generated": 2,
+            "detail": 8.5,
+            "calm": 7.5,
+            "true_to_the_thing": 8,
+            "own_character": 9.5,
+            "overall": 8.5,
+            "faults": [
+              "pens-A-1, opening screen: nine pens packed on the diagonal nearly touch and shade each other. The Waterman and Onoto are two dark sticks that are hard to tell apart at that size.",
+              "pens-A-1, opening screen: names sit in a left column away from their pens. The dry pens (Esterbrook, Waterman, Onoto) have no stroke leading to them, so the eye has to guess which pen is meant.",
+              "pens-A-1, timeline: labels sit very tight on the pens. The g of '2021 Ranga 3C' almost touches the pen below it.",
+              "pens-A-3, computer: the pens form one diagonal band, with a large blank area at lower left and upper right. The filters and search are pushed far into the right corner.",
+              "pens-A-3, dark: a real dark version that works, but the black Waterman, Onoto and Lamy sink into the slate ground.",
+              "Likeness: the Waterman and Onoto chasing is a soft blur instead of engraved lines. The Pilot 823 shows brown with hardly any sign of the blue ink it holds. The Ranga ripple is closer to zebra marbling than to ebonite.",
+              "pens-A-2, Pelikan: the engraving on the nib is upside down in the upright view, and tiny."
+            ],
+            "reads_unfinished": [
+              "'Write in another pen' (an add link closing the page)",
+              "gaps in the stroke column beside 'Esterbrook J', 'Waterman 52' and 'Onoto 3050'"
+            ],
+            "one_line": "The pens lie on paper and write their own ink. The idea belongs only to this app, and the single pages with callouts, ruler and cutaway are the best of the four."
+          },
+          {
+            "label": "B",
+            "looks_generated": 4,
+            "detail": 7.5,
+            "calm": 7,
+            "true_to_the_thing": 7,
+            "own_character": 8,
+            "overall": 7,
+            "faults": [
+              "pens-B-1 and pens-B-3: the plunger rod of the Pilot 823 runs right behind 'Custom 823' and the seal sits behind its last figure.",
+              "pens-B-1: the nibs share almost one outline and the sections one flared shape, so the Esterbrook, Waterman, Onoto, Pilot and Ranga look like one template recoloured.",
+              "pens-B-1: the pens are cut by the left edge and stacked edge to edge, so the opening screen is heavy and shows no caps or clips.",
+              "pens-B-3, dark: not really dark. It is a dull mid grey with black text that looks like a dimmed screen.",
+              "Likeness: the Pilot 823 has a double gold ring at the tail where the real one has a single ring, and its ink is a flat grey block. The TWSBI cap is milky instead of clear. The Ranga is a flat-ended tube with loose brush marks that do not read as ebonite. The Pelikan nib engraving is two circles and a squiggle.",
+              "pens-B-2: the piston diagram is small and crude next to the pens. The facts at the right are unevenly spaced, with Year and From squeezed together and wide holes around them.",
+              "The glossy hard-edged shading looks like stock vector art."
+            ],
+            "reads_unfinished": [
+              "'Add a pen'",
+              "the bare facts column with large gaps in pens-B-2"
+            ],
+            "one_line": "A bold, instantly readable list made of the pens themselves, with a fine line-up by age. The drawing is glossy and templated, and the dark version is just grey."
+          },
+          {
+            "label": "C",
+            "looks_generated": 6,
+            "detail": 5.5,
+            "calm": 8,
+            "true_to_the_thing": 6.5,
+            "own_character": 4,
+            "overall": 5,
+            "faults": [
+              "pens-C-1: a standard shop list, with picture, name, grey line and rule repeated nine times. The pens are small and nothing changes from row to row.",
+              "pens-C-2: the single page is a small pen, a strip and a plain table with empty ground below. It has no filling diagram and no scale.",
+              "pens-C-2: the nib is angular and flat with straight shoulders. The Pelikan engraving is two arcs and a wavy line.",
+              "pens-C-3, dark: no dark version. The phone in the dark shows the same light screen.",
+              "pens-C-3, computer: the same list in two columns, with wide empty margins.",
+              "Likeness: the Pelikan is bulged and tapered with a rounded tail like a cigar pen, where the real M800 is straighter with a flat-ended knob. The rings at its knob are spread too far apart. The Lamy swells too much. The Esterbrook has one wide band where the others show the triple band, and its pattern looks like camouflage. The Ranga is a pointed leaf with wood grain. The Pilot shows grey-brown ink instead of blue.",
+              "pens-C-1: an open form with outlined boxes and a heavy full-width button fills the end of the page."
+            ],
+            "reads_unfinished": [
+              "'Add a pen' with a blank white outline pen",
+              "empty boxes 'Maker', 'Model', 'Year'",
+              "'Dry' standing alone where the others have an ink",
+              "the half-written stroke in the nib strip"
+            ],
+            "one_line": "Clean and calm, but a normal catalogue template with small pens in it. The pens are redrawn while the design is hardly rethought."
+          },
+          {
+            "label": "D",
+            "looks_generated": 3.5,
+            "detail": 9,
+            "calm": 7.5,
+            "true_to_the_thing": 8.5,
+            "own_character": 7,
+            "overall": 8,
+            "faults": [
+              "pens-D-2, Pelikan: the pelican emblem on the big nib is an unreadable scribble, exactly where he will look.",
+              "pens-D-2, both nibs: the dark reflection swallows letters, the C of '18C-750' and the I of 'PILOT'.",
+              "pens-D-1, list: the nib pictures end in a hard vertical cut with the shadow chopped off, so they look like cropped thumbnails.",
+              "pens-D-1: 'TWSBI Diamond 580' and 'Pelikan Souverän M800' break over two lines while the others fit on one, so the rows are uneven.",
+              "pens-D-1: the filters wrap to a second row that stops short, with small generic icons that explain little.",
+              "pens-D-1: every row carries the same looped scribble, only recoloured, and the dry pens have a grey one that looks disabled.",
+              "pens-D-3, dark: no dark version. The phone in the dark shows the same light screen.",
+              "pens-D-3, computer: an empty band to the right of the tray and below it.",
+              "pens-D-1: nine identical pill-shaped slots and flat blue, white, green and grey blocks are the most template-like part.",
+              "Likeness: the Lamy clip is a flat grey strip without the brushed solid steel look. The Ranga pattern is a regular feather comb. The Pilot barrel reads as dark navy more than amber."
+            ],
+            "reads_unfinished": [
+              "'Add a pen' with empty lines 'Maker', 'Model', 'Year'",
+              "'Dry' beside a grey scribble",
+              "'The collection, since 2019' as a stray last line"
+            ],
+            "one_line": "The most convincing pens and the largest nibs, with imprints, chasing and visible filling parts. They sit in a more ordinary tray, list and table layout with no dark version."
+          }
+        ],
+        "ranking": [
+          "A",
+          "D",
+          "B",
+          "C"
+        ],
+        "why": "A wins because its idea could only be this app (each inked pen writes its own line), its single pages are the richest and calmest, and it is the only one with a true dark version; D is close behind and draws the pens slightly more faithfully, but in a more familiar tray-and-list layout. B has a striking opening screen but templated nibs and a grey dark mode, and C is a tidy catalogue with small, less accurate pens. The picture of the app before was missing at the given path, so nothing here is compared with the old look, and whether every old function survived could not be checked."
+      },
+      {
+        "builds": [
+          {
+            "label": "D",
+            "looks_generated": 3,
+            "detail": 9,
+            "calm": 8,
+            "true_to_the_thing": 8,
+            "own_character": 7,
+            "overall": 7.8,
+            "faults": [
+              "pens-D-3, phone in the dark: identical to the light version, with a bright slate and white screen; there is no dark design",
+              "pens-D-2, large nibs: the shoulders swell and then pinch like a vase, softer than real Pelikan and Pilot nibs",
+              "pens-D-2, Pelikan nib: the emblem is a rough scribble rather than a pelican, and '18C-750' is hard to read across the bright-to-dark reflection",
+              "pens-D-1, list: every nib picture is chopped by a hard vertical edge on the right, so the section looks sliced off",
+              "pens-D-1, list: long names break awkwardly ('Pelikan Souverän / M800', 'TWSBI Diamond / 580'), making rows uneven",
+              "pens-D-1, opening tray: only years stand under the pens, with no names, and they are in no order (1948, 2006, 2014, 1951...)",
+              "pens-D-1, list: the same scribble is repeated in every row, grey for dry pens, which becomes a pattern rather than handwriting",
+              "pens-D-3, computer: an empty slate strip to the right of and below the tray, with the list squeezed into a narrow column",
+              "Pilot 823: the ink window is a flat blue-grey block that does not look seen through amber; TWSBI band lettering is broken by the reflection",
+              "pens-D-1 and D-2: flat pastel panels (slate, white, sage, grey) and heavy dark buttons are the most template-like part"
+            ],
+            "reads_unfinished": [
+              "'Add a pen' with empty 'Maker', 'Model', 'Year' fields standing open at the end of the page",
+              "'Dry' beside a greyed-out scribble looks like a placeholder"
+            ],
+            "one_line": "The most convincing pens as objects, laid in a fitted tray and readable at a glance, above a more ordinary list and with no dark version."
+          },
+          {
+            "label": "C",
+            "looks_generated": 5,
+            "detail": 6,
+            "calm": 8,
+            "true_to_the_thing": 6,
+            "own_character": 4,
+            "overall": 5.5,
+            "faults": [
+              "pens-C-1 and C-3, Pelikan M800: rounded cap end, wrong clip with no real beak, and a widely spaced ring pair on a tapering tail; it reads closer to a Montblanc than a Pelikan",
+              "pens-C-2, Pelikan nib: straight-sided and angular with a plain silver centre and two small curls, lacking the real scrollwork and emblem",
+              "pens-C-1, Ranga 3C: pointed at both ends like a cigar, with horizontal streaks like wood grain instead of rippled ebonite",
+              "pens-C-1, Pilot 823: milky tan body with grey ink, not deep transparent amber, and no blue although it holds Tsuki-yo",
+              "pens-C-1, Esterbrook J: blotchy pink camouflage pattern and a single plain band instead of the fine rings",
+              "pens-C-1, Lamy 2000: the clip is short and small, and the pen is a flat grey shape",
+              "pens-C-3, phone in the dark: identical to the light version; there is no dark design",
+              "pens-C-3, computer: wide empty margins and a plain two-column catalogue grid",
+              "pens-C-2: small pens and one plain table on every page; nothing about how it fills, less to look at than the others",
+              "pens-C-1: every pen has the same row, with the same small wave as ink mark, on one grey-green ground throughout"
+            ],
+            "reads_unfinished": [
+              "pens-C-2, the writing sample caught as a two-hump stub: 'm' with an empty white band beside it",
+              "'Add a pen' with an outline-only white pen and four empty boxes",
+              "'Dry' alone on a line where the others have an ink"
+            ],
+            "one_line": "Tidy and easy to use, but it is a shop list with drawn pens on top, and the Pelikan and the Ranga are not the pens they claim to be."
+          },
+          {
+            "label": "B",
+            "looks_generated": 3,
+            "detail": 8,
+            "calm": 6.5,
+            "true_to_the_thing": 7,
+            "own_character": 8.5,
+            "overall": 7.2,
+            "faults": [
+              "pens-B-3, phone in the dark: the ground only turns a muddy mid-grey with black text; it looks dimmed, not designed",
+              "pens-B-1, opening: names printed over the barrels, and on the Pilot 823 'Custom 823' runs across the plunger rod and the piston head",
+              "pens-B-1, opening: nine thick barrels packed edge to edge make a heavy block, with shadows running into the next pen",
+              "pens-B-1 and B-3, nibs: nearly the same angular kite shape for all makers, with a heart hole even on the Pilot, so they differ mainly by the lettering",
+              "pens-B-2, Pelikan nib: two loops and an empty circle in place of the scrollwork and emblem; the gold and silver run as diagonal bands",
+              "pens-B-3, Ranga 3C: flat-cut ends and loose brown stripes that read as camouflage, not rippled ebonite",
+              "pens-B-3, Waterman 52 and Onoto: coarse wavy lines that stop abruptly around the name, leaving a smooth patch",
+              "pens-B-3, TWSBI: cap is almost opaque white rather than clear",
+              "pens-B-2: labels in the right column are unevenly spaced (Year and From tight together, large gaps elsewhere) and not tied to the part they describe",
+              "pens-B-1, opening: no ink names or years on the first list, only a coloured line at the tip"
+            ],
+            "reads_unfinished": [
+              "pens-B-2: 'Fills by' / 'piston' and 'Length' floating in wide empty gaps",
+              "The empty circle on the Pelikan nib where the emblem belongs"
+            ],
+            "one_line": "A bold idea that only a pen app could have, superb on the computer with caps beside bodies, but glossier and heavier than the real pens and muddy in the dark."
+          },
+          {
+            "label": "A",
+            "looks_generated": 1.5,
+            "detail": 9,
+            "calm": 7.5,
+            "true_to_the_thing": 8,
+            "own_character": 9.5,
+            "overall": 8.4,
+            "faults": [
+              "pens-A-1, opening: the nine diagonal pens sit very tight, so the lower ones crowd each other and the two black ones are hard to tell apart",
+              "pens-A-1, opening: labels are far from the capped pens; 'Esterbrook J', 'Waterman 52' and 'Onoto 3050' float with empty space and nothing says they are dry",
+              "pens-A-1, opening: the app name 'Nibs' is tiny and pale, weaker than the large 6",
+              "pens-A-3, phone in the dark: the Waterman, Onoto and Lamy sink into the dark ground and lose their outline",
+              "pens-A-1 and A-3, Waterman 52 and Onoto: the engraved pattern is a blurred wave, softer than real chased hard rubber",
+              "pens-A-2, Pilot 823: the ink is brown-grey with no hint of the blue Tsuki-yo; wide plain cap band",
+              "pens-A-2: maker's lettering on the small nibs is upside down and too small to read, because the pen points down",
+              "pens-A-1, second part: gaps between years are uneven (large after 1951, tight elsewhere) and text sits right on top of the next pen",
+              "pens-A-3, computer: large empty lower left and upper right, with the filters and search pushed into the far corner",
+              "pens-A-1, second and third pictures show nearly the same part of the page"
+            ],
+            "reads_unfinished": [
+              "'Write in another pen' is an unclear name for adding one",
+              "'Esterbrook J', 'Waterman 52', 'Onoto 3050' with a blank where the others have a line of ink"
+            ],
+            "one_line": "The inked pens are caught writing their own line in their own ink while the dry ones stay capped; it looks composed by a person, and it is the only one with a true dark version."
+          }
+        ],
+        "ranking": [
+          "A",
+          "D",
+          "B",
+          "C"
+        ],
+        "why": "A wins because its opening means something (inked pens write, dry pens stay capped), its pen pages are rich yet calm, and it alone is really designed for the dark; D is close behind and has the most lifelike closed pens, but its list, pastel panels and buttons are more ordinary and its dark phone is unchanged. B has a strong idea of its own but is heavier, with near-identical nibs and a muddy dark screen, while C is a clean catalogue whose Pelikan and Ranga are visibly wrong. The picture of the app before the redesign (pens-before.jpg) was missing, so nothing here is compared with it, and whether every old function survived could not be checked."
+      },
+      {
+        "builds": [
+          {
+            "label": "B",
+            "looks_generated": 1.5,
+            "detail": 8.8,
+            "calm": 8.5,
+            "true_to_the_thing": 8.3,
+            "own_character": 9.2,
+            "overall": 8.4,
+            "faults": [
+              "pens-B-3, phone in the dark: the ground only turns a flat muddy grey with black text. It looks like a dimmed light screen, not a dark design.",
+              "pens-B-1, opening list: 'Custom 823' is set over the ink window, and its last digits touch the dark plunger, so it is the least readable name.",
+              "pens-B-1, opening list: the Pelikan nib engraving is reduced to two loose loops and a circle. The real scrollwork and pelican crest are missing, and at this size it looks like a doodle.",
+              "pens-B-1, opening list: Waterman, Onoto, Esterbrook and Ranga share nearly the same flared section and the same nib outline with different stamps.",
+              "pens-B-1 and B-3: the Ranga 3C is a blunt, flat-ended tube with sparse stripes, plainer than real rippled ebonite. The Lamy 2000 ink windows are bright teal dashes, too coloured for the real slits.",
+              "pens-B-2, Pelikan page: the piston diagram is small and simple beside the large pen above it, and its parts are not labelled.",
+              "pens-B-2, single pages: the facts on the right are unevenly spaced (Year and From close together, large gaps elsewhere) and do not line up with the parts they describe.",
+              "pens-B-1, opening list: ink and dry state are told only by the line leaving the nib. No ink name appears until a pen is opened."
+            ],
+            "reads_unfinished": [
+              "'Add a pen' is a lone underlined link at the end of the page with blank space under it"
+            ],
+            "one_line": "Nine large pens lie side by side with their own names on the barrels and their ink running off the edge. It is bold, calm and could only be this app, let down by a grey dark mode."
+          },
+          {
+            "label": "D",
+            "looks_generated": 3,
+            "detail": 8.7,
+            "calm": 7.8,
+            "true_to_the_thing": 8.8,
+            "own_character": 7.3,
+            "overall": 7.7,
+            "faults": [
+              "pens-D-3, phone in the dark: nothing changes. The screen stays pale blue and bright white.",
+              "pens-D-1, list: every pen is cut off with a hard vertical edge after the nib, so the thumbnails look like cropped pictures. Nine rows repeat one template.",
+              "pens-D-1, list: the same scribble is repeated in every row with only colour and weight changed, and dry pens get a grey copy of it.",
+              "pens-D-1, list: 'Pelikan Souverän M800' and 'TWSBI Diamond 580' break onto a second line, which makes the row heights uneven.",
+              "pens-D-1, opening tray: the pens carry only years, in no order (1948, 2006, 2014, 1951, 2019...), so the names have to be found further down.",
+              "pens-D-1, filters: small invented icons in a two-row grid with a broken underline look like a stock interface and are hard to decode.",
+              "pens-D-2, Pelikan page: the bird in the nib medallion is a crude scrawl when seen this large, and '18C-750' sinks into the dark reflection.",
+              "pens-D-3, computer: the tray sits to the left of a large empty blue field, with a wide blank strip to its right and below.",
+              "pens-D-1: the Esterbrook J lever ends in a round ball, which the real lever does not have."
+            ],
+            "reads_unfinished": [
+              "'Dry' beside a greyed-out scribble, three times",
+              "'Add a pen' with blank 'Maker', 'Model' and 'Year' lines permanently open at the end",
+              "'The collection, since 2019' as a leftover footer line"
+            ],
+            "one_line": "The most faithful pens and a superb nib close-up, in a real pen tray. Below that it becomes a conventional list with a form and coloured panels, and the dark is ignored."
+          },
+          {
+            "label": "A",
+            "looks_generated": 1.5,
+            "detail": 8.8,
+            "calm": 7.3,
+            "true_to_the_thing": 8.2,
+            "own_character": 9.2,
+            "overall": 8.2,
+            "faults": [
+              "pens-A-1, opening screen: the diagonal pens are packed tightly and partly tuck under each other, so on a phone the middle of the fan is crowded.",
+              "pens-A-1, opening screen: the names sit in a column on the left, and for the dry pens (Esterbrook J, Waterman 52, Onoto 3050) nothing links the name to its pen.",
+              "pens-A-1, opening screen: the 'Filled by' choices are squeezed into the lower right corner beside the Ranga and look placed where room was left.",
+              "pens-A-1, opening screen: the app name 'Nibs' is a tiny grey word, and the big red '6' takes the title's place without explaining itself at first glance.",
+              "pens-A-1 and A-2: the Pilot Custom 823 barrel looks brown and empty although it holds blue-black ink.",
+              "pens-A-1 and A-2: the Pelikan cap ends in a plain black block. The gold crown ring and finial of a real M800 are missing.",
+              "pens-A-1: the wave pattern on the Onoto and Waterman is so dark that both look like plain black tubes. The Parker 51 has a silver ring under a gold cap.",
+              "pens-A-3, computer: the lower left half of the screen is blank and the text is small for its width."
+            ],
+            "reads_unfinished": [
+              "Blank gaps over 'Esterbrook J', 'Waterman 52' and 'Onoto 3050' where the others have a line of ink"
+            ],
+            "one_line": "Every inked pen writes its own line in its own ink. The single pages are rich, with pointer lines, a ruler and a labelled cutaway, and it is the only one with a true dark version, though the phone opening is a little crowded."
+          },
+          {
+            "label": "C",
+            "looks_generated": 5.5,
+            "detail": 6.3,
+            "calm": 8.2,
+            "true_to_the_thing": 6.3,
+            "own_character": 4.8,
+            "overall": 5.5,
+            "faults": [
+              "pens-C-3, phone in the dark: nothing changes. The same pale grey-blue screen is shown.",
+              "pens-C-1, list: every pen is a small strip over the same block of text and rule, so it reads as a shop catalogue template.",
+              "pens-C-1: all the pens are drawn with nearly the same swollen cigar outline. The Lamy 2000 bulges too much and the Ranga 3C is pointed at both ends like a leaf.",
+              "pens-C-2, Pelikan page: the clip is a plain spear with a stray mark, not the pelican beak. The crown is too thin and rounded, and the tail tapers like a Montblanc.",
+              "pens-C-2, Pelikan page: the nib is angular, with a few bare curves instead of the scrollwork and no crest.",
+              "pens-C-1 and C-3: the Esterbrook has one thick band where the real J has several thin ones, and its pattern looks like camouflage blotches.",
+              "pens-C-1, end of the page: five boxed fields and a full-width dark button are a stock form filling a whole phone screen.",
+              "pens-C-2, single pages: below the nib there is only a plain table and then blank ground. There is no drawing of how the pen fills in the pictures shown."
+            ],
+            "reads_unfinished": [
+              "'Dry' alone on its line, with no mark",
+              "The outline-only white pen above 'Add a pen'",
+              "Empty boxes under 'Maker', 'Model' and 'Year'",
+              "The short blue squiggle that stops after two strokes on the pen page, caught mid-animation"
+            ],
+            "one_line": "Clean and easy to read, but a standard list, table and form with small, similar-shaped pens. It is tidier than vibe coded, not a redesign with character."
+          }
+        ],
+        "ranking": [
+          "B",
+          "A",
+          "D",
+          "C"
+        ],
+        "why": "B and A are nearly as good as each other: B wins on the phone because its pens are huge, named on their own barrels and calm at first glance, while A has the richer single pages and the only real dark version but a crowded opening. D has the most faithful pens of all, yet under its tray it falls back to a repeated list with cropped thumbnails, stock filters and an open form, and C is a tidy template whose pens share one outline and miss the marks of the real models. The 'before' picture was not at the path given, so nothing here is compared with the old look."
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Look"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Use"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "look:pens:ABCD",
+      "phaseIndex": 1,
+      "phaseTitle": "Look",
+      "agentId": "aa0402e5ca004cbc7",
+      "agentType": "general-purpose",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1797987177146,
+      "queuedAt": 1797987177127,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "A wins because its idea could only be this app (each inked …",
+      "promptPreview": "You judge the look of one app that four different designers built from the same request. You are not told who made which; do not guess and do not look for it. Read only the pictures named here.\n\nThe person who asked: he works from his phone, has a very good eye, and what he rejects most is work that looks generated by a machine (identical rounded cards, cream ground, gradients, small spaced capita…",
+      "promptFramed": true,
+      "lastProgressAt": 1797987253354,
+      "tokens": 111472,
+      "toolCalls": 28,
+      "durationMs": 76203,
+      "resultPreview": "{\"builds\":[{\"label\":\"A\",\"looks_generated\":2,\"detail\":8.5,\"calm\":7.5,\"true_to_the_thing\":8,\"own_character\":9.5,\"overall\":8.5,\"faults\":[\"pens-A-1, opening screen: nine pens packed on the diagonal nearly touch and shade each other. The Waterman and Onoto are two dark sticks that are hard to tell apart at that size.\",\"pens-A-1, opening screen: names sit in a left column away from their pens. The dry p…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "look:pens:DCBA",
+      "phaseIndex": 1,
+      "phaseTitle": "Look",
+      "agentId": "a21a66bdd3913b9b9",
+      "agentType": "general-purpose",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1797987177148,
+      "queuedAt": 1797987177127,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "A wins because its opening means something (inked pens writ…",
+      "promptPreview": "You judge the look of one app that four different designers built from the same request. You are not told who made which; do not guess and do not look for it. Read only the pictures named here.\n\nThe person who asked: he works from his phone, has a very good eye, and what he rejects most is work that looks generated by a machine (identical rounded cards, cream ground, gradients, small spaced capita…",
+      "promptFramed": true,
+      "lastProgressAt": 1797987250272,
+      "tokens": 111549,
+      "toolCalls": 28,
+      "durationMs": 70468,
+      "resultPreview": "{\"builds\":[{\"label\":\"D\",\"looks_generated\":3,\"detail\":9,\"calm\":8,\"true_to_the_thing\":8,\"own_character\":7,\"overall\":7.8,\"faults\":[\"pens-D-3, phone in the dark: identical to the light version, with a bright slate and white screen; there is no dark design\",\"pens-D-2, large nibs: the shoulders swell and then pinch like a vase, softer than real Pelikan and Pilot nibs\",\"pens-D-2, Pelikan nib: the emblem …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "look:pens:BDAC",
+      "phaseIndex": 1,
+      "phaseTitle": "Look",
+      "agentId": "a7c255459d168d4ca",
+      "agentType": "general-purpose",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1797987177150,
+      "queuedAt": 1797987177127,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "B and A are nearly as good as each other: B wins on the pho…",
+      "promptPreview": "You judge the look of one app that four different designers built from the same request. You are not told who made which; do not guess and do not look for it. Read only the pictures named here.\n\nThe person who asked: he works from his phone, has a very good eye, and what he rejects most is work that looks generated by a machine (identical rounded cards, cream ground, gradients, small spaced capita…",
+      "promptFramed": true,
+      "lastProgressAt": 1797987242758,
+      "tokens": 101188,
+      "toolCalls": 24,
+      "durationMs": 62953,
+      "resultPreview": "{\"builds\":[{\"label\":\"B\",\"looks_generated\":1.5,\"detail\":8.8,\"calm\":8.5,\"true_to_the_thing\":8.3,\"own_character\":9.2,\"overall\":8.4,\"faults\":[\"pens-B-3, phone in the dark: the ground only turns a flat muddy grey with black text. It looks like a dimmed light screen, not a dark design.\",\"pens-B-1, opening list: 'Custom 823' is set over the ink window, and its last digits touch the dark plunger, so it is…"
+    }
+  ],
+  "totalTokens": 324209,
+  "totalToolCalls": 80
+}

@@ -1,0 +1,205 @@
+{
+ "keep": {
+  "phone": [
+   50,
+   700
+  ],
+  "desk": [
+   56,
+   846
+  ]
+ },
+ "lean": {
+  "phone": [
+   [
+    2.3668714,
+    -0.1267404,
+    195.0
+   ],
+   [
+    0.0,
+    1.9498523,
+    875.3271622
+   ],
+   [
+    0.0,
+    -0.00065,
+    1.0
+   ]
+  ],
+  "desk": [
+   [
+    2.5642092,
+    -0.6884145,
+    720.0
+   ],
+   [
+    0.0,
+    1.9122626,
+    935.6600264
+   ],
+   [
+    0.0,
+    -0.0009561,
+    1.0
+   ]
+  ],
+  "note": "every flat card lies in this one plane"
+ },
+ "hit": {
+  "says": "a green plaque on its printed place: Hit, one more card",
+  "over": 3,
+  "first": "ready"
+ },
+ "stand": {
+  "says": "a red plaque: Stand, no more cards",
+  "over": 3,
+  "first": "ready"
+ },
+ "double": {
+  "says": "a gold plaque: Double the bet for one card",
+  "over": 3,
+  "first": "ready"
+ },
+ "split": {
+  "says": "two printed card places, a blue plaque on them when two cards are alike: Split",
+  "over": 3,
+  "first": "asleep"
+ },
+ "surrender": {
+  "says": "a violet plaque: Surrender, half the bet comes back",
+  "over": 3,
+  "first": "ready"
+ },
+ "bet": {
+  "says": "my bet in its ring",
+  "over": 4,
+  "first": "1"
+ },
+ "stack": {
+  "says": "my run: one chip more for each right answer in a row",
+  "over": 3,
+  "first": "4"
+ },
+ "rack": {
+  "says": "the discard rack, fuller with every hand played",
+  "over": 2,
+  "first": "3"
+ },
+ "cuts": {
+  "says": "the hands that were wrong stand up out of the shoe and wait to be dealt again",
+  "over": 3,
+  "first": "3"
+ },
+ "chart": {
+  "says": "the pocket strategy card: opens the whole chart",
+  "over": 1,
+  "first": "rest"
+ },
+ "words": {
+  "line": {
+   "phone": [
+    20,
+    86,
+    208
+   ],
+   "desk": [
+    56,
+    124,
+    420
+   ],
+   "font": "Besley",
+   "weight": 500,
+   "size": 13.5,
+   "desksize": 20,
+   "colour": "#f6ead0",
+   "align": "left",
+   "most": 34
+  },
+  "say": {
+   "phone": [
+    20,
+    466,
+    350
+   ],
+   "desk": [
+    916,
+    446,
+    420
+   ],
+   "font": "Besley",
+   "weight": 600,
+   "size": 19,
+   "desksize": 28,
+   "colour": "#f6ead0",
+   "align": "center",
+   "deskalign": "left",
+   "reason": {
+    "font": "Besley",
+    "weight": 500,
+    "size": 15,
+    "desksize": 18,
+    "lead": 1.32
+   }
+  },
+  "count": {
+   "phone": [
+    21.3,
+    702.1,
+    112
+   ],
+   "desk": [
+    1020.0,
+    594.0,
+    190
+   ],
+   "font": "Besley",
+   "weight": 700,
+   "style": "italic",
+   "size": 10.2,
+   "desksize": 14.6,
+   "colour": "#a3301f",
+   "align": "left",
+   "turn": [
+    -2,
+    4
+   ]
+  },
+  "owed": {
+   "phone": [
+    246.6,
+    193.7,
+    136
+   ],
+   "desk": [
+    1133.2,
+    287.4,
+    180
+   ],
+   "font": "Besley",
+   "weight": 700,
+   "size": 14.4,
+   "desksize": 19,
+   "colour": "#fbf0d6",
+   "align": "center",
+   "most": 14
+  },
+  "red": {
+   "font": "Besley",
+   "weight": 800,
+   "size": 26,
+   "desksize": 30,
+   "colour": "#fff3da",
+   "reason": {
+    "weight": 500,
+    "size": 17,
+    "desksize": 19,
+    "lead": 1.35
+   },
+   "inset": [
+    22,
+    20
+   ]
+  }
+ }
+}

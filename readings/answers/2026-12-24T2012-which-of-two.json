@@ -1,0 +1,983 @@
+{
+ "name": "which-of-two",
+ "what": "Fresh readers choose between two openings side by side, as he does on his phone",
+ "when_utc": "2026-12-24T20:12",
+ "helpers": 35,
+ "minutes": 0.7,
+ "tokens": 565712,
+ "pictures_from": null,
+ "result": [
+  {
+   "file": "jobs-000.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B feels like one real morning out on the marsh, with Nora sketching among the geese and the day's jobs lying in the water, while A has the cleverer idea with the layers of earth but its lower half is mostly coloured stripes with text on them.",
+    "worst_of_the_loser": "The kneeling figure in A is stiff, with a crudely drawn face and a boot that runs into a goose, and the wide earth bands below are rather flat and heavy; the 25 to 30 gauge does not explain itself.",
+    "best_of_the_winner": "Nora seen from behind in the yellow jacket, drawing the waterways on her board, with the steaming cup, the satchel with paper roll and ruler, and the geese standing close around her; the tasks sit naturally in the channels between the reed banks."
+   }
+  },
+  {
+   "file": "jobs-001.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "It feels like one real, warm morning by the water with Nora sitting there drawing among the geese, and her tasks simply lie in the water, while the other is a clever idea but its lower half is mostly coloured stripes with text on them.",
+    "worst_of_the_loser": "The lower half of B is broad, fairly flat bands of earth that read like coloured list rows, heavy and dark, with a few scattered twigs, shells and a stump; the kneeling figure is stiff and her pose at the edge is hard to understand.",
+    "best_of_the_winner": "Nora in the yellow jacket seen from behind, drawing the water channels on her board, with the steaming cup on the stone, the bag with paper roll and ruler, and the finely feathered barnacle geese standing around her."
+   }
+  },
+  {
+   "file": "jobs-002.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B feels like one calm, lovingly drawn morning with Nora sitting there sketching among the geese, and today's jobs lie in the water as if they belonged there, while A has the cleverer idea with the layers of earth but is darker, heavier and more like stacked stripes.",
+    "worst_of_the_loser": "The lower half of A is mostly broad dark and coloured bands with text on them, which read as stacked list rows, and the kneeling woman is stiff, with a rough face and a stick she hardly seems to hold.",
+    "best_of_the_winner": "Nora seen from behind in the yellow jacket, drawing the water channels on her board, with the geese close by, the satchel with paper roll and ruler, and the steaming mug on the stone."
+   }
+  },
+  {
+   "file": "jobs-003.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A feels like one real, warm morning by the water with Nora drawing among the geese, and there is something lovely to find everywhere, while B is a cleverer idea but its lower half is mostly coloured stripes with text on them.",
+    "worst_of_the_loser": "The lower half is wide, rather flat bands of earth that read like coloured list rows, dark and heavy, with a stump and stones scattered in them; Nora's kneeling pose with the stick is also stiff and she overlaps a goose awkwardly.",
+    "best_of_the_winner": "Nora seen from behind in the yellow jacket, drawing the water channels on her board, with the big finely feathered geese beside her, the steaming cup and the bag with the rolled plan and ruler, while the day's tasks lie on the water between the reed banks."
+   }
+  },
+  {
+   "file": "jobs-004.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "The right one is one whole, bright, calm picture where Nora sits drawing among the geese with her bag and hot tea and the tasks lie in the water, while the left one has a clever cut through the earth but its lower half looks like stacked coloured bars and is heavier.",
+    "worst_of_the_loser": "The lower half of A is wide, mostly plain bands of colour (red, sand, blue, black) that read as stacked list bars, with a stiff kneeling figure whose face is rough and who overlaps a goose awkwardly.",
+    "best_of_the_winner": "Nora in the yellow jacket seen from behind, sketching the water channels on her board beside finely drawn barnacle geese, with the satchel holding a paper roll and ruler and the steaming cup on the stone."
+   }
+  },
+  {
+   "file": "stones-005.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "The left one looks like an old printed picture somebody really made by hand, with the stones laid out on a log beside a thermos, while the right one has lovely trees and pebbles but its man and huge duck look pasted on.",
+    "worst_of_the_loser": "The pieces do not sit together: the duck is as big as the man, he looks like stiff clip art, and the three glossy stones float on a pale, washed-out beach.",
+    "best_of_the_winner": "The three stones resting on the weathered log next to the green thermos, all in the same dotted print grain as the lake, the dock and the tied-up red canoe."
+   }
+  },
+  {
+   "file": "stones-006.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A feels like a real autumn morning at a lake, with golden trees, mist, a little boathouse and clear water I can look down into, while B is lovely and handmade but so speckled all over that it looks grainy and restless when I zoom in.",
+    "worst_of_the_loser": "The same coarse speckle lies over sky, mountains, water and pebbles, so the shore stones turn into rough, noisy lumps, the distance looks washed out, and a hard white line cuts the far shore from the water.",
+    "best_of_the_winner": "The depth of the lake: golden larches and the red boathouse with their broken reflections, mist under the snowy mountains, and coloured pebbles that fade from the dry shore into deep clear water beside the wooden canoe. Its weak spots are the oversized duck and the somewhat stiff, cartoon-like thrower."
+   }
+  },
+  {
+   "file": "stones-007.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "The left one looks like a real printed picture somebody drew dot by dot, with my three stones lying on a log next to a thermos as if I were sitting there, while the right one is pretty and crisp but looks more like computer clip art put together.",
+    "worst_of_the_loser": "In B the parts do not sit in one place together: the duck is nearly as large as the thrower though it swims further out, the figure is stiff with smooth cartoon outlines, and the three big glossy stones seem to hover over the pebbles like buttons.",
+    "best_of_the_winner": "In A the three stones rest on a weathered driftwood log beside a green thermos, all in the same dotted ink grain as the lake, the dock with the tied-up red canoe and the mountains, so the choice of stone belongs to the scene and the whole looks printed by hand."
+   }
+  },
+  {
+   "file": "stones-008.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A is brighter and has more to find at first, but B looks like one picture somebody drew by hand, dot by dot, while in A the boy and the huge duck look stuck on.",
+    "worst_of_the_loser": "The thrower in A is a stiff, smooth cartoon figure with flat jeans, and the duck behind him is nearly as big as he is, so both look pasted onto the finer landscape.",
+    "best_of_the_winner": "In B the three stones lie on a bleached driftwood log beside a green thermos, all in the same dotted ink grain as the lake, the jetty with the tied red canoe and the rough hand-cut title, so it feels like a real place and one hand."
+   }
+  },
+  {
+   "file": "stones-009.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "The left one looks like an old printed picture somebody really made by hand, with my three stones laid out on a log beside a thermos, while the right one is rich and pretty but looks more like smooth computer drawing with pieces placed on top.",
+    "worst_of_the_loser": "In B the parts do not sit together: the duck is as big as the man although it swims further out, the three big glossy stones lie on the beach like buttons, and the pebbles in front turn pale and flat with even outlines.",
+    "best_of_the_winner": "In A one dotted, grainy print texture holds sky, mountains, water and pebbles together, and the three stones rest on a weathered log next to a green thermos, so choosing a stone belongs to the scene; the rough hand-cut title fits it."
+   }
+  },
+  {
+   "file": "cards-010.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "The green table looks like someone really drew it by hand, everything has its place and I can read it calmly, while the red one is loud and crowded and its hands look a bit like plastic.",
+    "worst_of_the_loser": "The discard tray at the left is a confusing box with a flat green patch that runs into the B of 'By the Book', and the glaring red with big, waxy, cropped hands makes the screen heavy and crowded.",
+    "best_of_the_winner": "The grainy, hand-drawn green felt with its worn-in lettering, stitched leather rail, whisky glass, cloth-bound book with ribbon and the friends' sleeves, all calm and clearly laid out around the cards."
+   }
+  },
+  {
+   "file": "cards-011.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "The red one feels like I am really sitting at the table at night, with my own finger about to tap and the hand signs printed on the felt, while the green one is calmer and tidier but looks like a picture in a book with odd little hands lying on it.",
+    "worst_of_the_loser": "The hands in B: the two players' hands are small, limp and stuck on like cut-outs, coming in from the sides at the wrong scale, and the dealer's hands are bony, blotchy and do not join the sleeves properly; the plain white word discs also look generic.",
+    "best_of_the_winner": "The lamp-lit scene seen from your own seat in A: your pointing finger on the stitched leather rail just below five felt-printed fields, each showing the real hand signal or chips for the move, with solid chip stacks and worn book. Its weak spots are the clumsy discard tray at the left, with a green floor and a rough white outline over the dealer's fingers, and the crowded top edge."
+   }
+  },
+  {
+   "file": "cards-012.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B feels like I am really sitting at the table, with lamp light, solid hands and chips and my own finger about to tap, while A is tidier and calmer but looks more like a flat picture with things laid on it.",
+    "worst_of_the_loser": "The hands in A: the dealer's are grey, scratchy and claw-like, and the two players' small hands lie on the table like cut-outs; the plain white HIT/STAND discs also look like ordinary buttons beside the drawn things.",
+    "best_of_the_winner": "The view from my own seat in B: the pointing hand in front, the light falling on the red felt and the chip rack, and the choices printed on the felt as gold fields with the real hand signals. Its weak spots are the crude discard tray that cuts into the 'By the Book' lettering and the crowded, loud red top left."
+   }
+  },
+  {
+   "file": "cards-013.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A feels like I am really sitting at the table in the evening light with my own finger about to tap, while B is tidier and calmer but its little hands and see-through box look stuck on.",
+    "worst_of_the_loser": "The small hands in the yellow and striped sleeves lie on the table like cut-outs, too small and at odds with the dealer's dark, wrinkled hands; the clear discard box is only a rough white outline, and the plain white word discs look empty beside the rest.",
+    "best_of_the_winner": "The warm lamp light and real shadows across the red felt, with the player's own hand pointing at choices printed on the cloth, each with its own little gold hand sign or chips; the full chip stacks and the worn green strategy book add to it."
+   }
+  },
+  {
+   "file": "cards-014.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "The green table looks like one carefully drawn picture where everything has its place and I can read it all, while the red one is louder, darker and crowded at the edges, even if its hand-sign buttons are a lovely idea.",
+    "worst_of_the_loser": "The discard tray at the left is a confusing box with a flat green patch that cuts into the 'B' of 'By the Book' and sits against the rules sign; the bottom is also crammed with a big plasticky hand, a second hand and a cropped glass.",
+    "best_of_the_winner": "The dealer's finely drawn hands with white cuffs over the full chip tray, beside the clear acrylic tray and the red shoe packed with cards, all in one grainy hand-printed style on calm green felt."
+   }
+  },
+  {
+   "file": "jobs-015.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A is calmer and lovely at first sight, but B looks as if somebody really stitched a whole marsh for Nora, with each job on its own field and little pegs counting the days, and I keep finding more in it.",
+    "worst_of_the_loser": "In A, \"Worth it\" is only two words in a puddle with no job and no reason, and only one of the three tasks has a day gauge; the photo-like geese also do not quite match the flatly drawn woman.",
+    "best_of_the_winner": "In B, the stitched marsh seen from above: the river winds between the coloured task fields, red-tipped pegs count 4, 3 and 5 days, and Nora sits with her drawing, mug and measuring stick, all in the same thread."
+   }
+  },
+  {
+   "file": "jobs-016.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "The left one looks like somebody really stitched a whole marsh from above, with each job as its own field and little posts counting the days, and I keep finding new things in it, while the right one is lovely and calmer but more like a nice picture-book page with words on it.",
+    "worst_of_the_loser": "The tasks are just text laid on pale strips of water between near-identical grass banks, only one of them shows its days left (on a gauge), and the geese look like grainy photo cut-outs beside the flat, faceless drawn woman.",
+    "best_of_the_winner": "The stitched marsh seen from above: a river winds around a red, a green and a purple field, one per task, each with a flag and exactly as many red-tipped posts as days left, and Nora sits drawing on the bank with her cup, measuring stick and long shadow."
+   }
+  },
+  {
+   "file": "jobs-017.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "It looks as if somebody really stitched Nora's whole marsh by hand from above, every job has its own field with little posts for the days left, and I keep finding new things in it, while the other is a lovely calm picture but more like an illustration I have seen before.",
+    "worst_of_the_loser": "The geese look like grainy cut-out photos next to a flatly drawn, nearly faceless woman, so they do not seem to come from the same hand; only one job shows its days left, and \"Worth it\" is a bare label on a puddle with no job or reason.",
+    "best_of_the_winner": "The embroidered marsh seen from above: one river winding around a red, a green and a purple field, one per task, each with matching red-tipped posts counting 4, 3 and 5 days, and Nora lying in the grass drawing with her coffee, scale bar and survey frame beside her."
+   }
+  },
+  {
+   "file": "jobs-018.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "B is calmer and lovely right away, but A looks like somebody stitched Nora's whole job search as a marsh seen from above, with a field for each task and little posts counting the days, and I keep finding new things in it.",
+    "worst_of_the_loser": "Only one task gets a day count, on a gauge at the edge that is hard to connect to its task, and \"Worth it\" is just a label on a puddle that names no job and gives no reason; the grainy, photo-like geese also do not quite match the flatly drawn woman.",
+    "best_of_the_winner": "The embroidered marsh from above: a winding creek divides the tasks into coloured fields, each with red-tipped posts that match its number of days (4, 3, 5), and Nora sits drawing at the top with her cup, scale bar and survey frame, while the flock of geese below stands for all 34 jobs."
+   }
+  },
+  {
+   "file": "jobs-019.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "equal",
+     "by": 0
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B looks like somebody stitched a whole marsh from above just for Nora, with each job as its own field and little posts counting the days, while A is a lovely calm picture but more like an illustration I have seen before.",
+    "worst_of_the_loser": "The three tasks are just plain text laid over empty strips of water, only one of them has a days marker, and the almost photographic geese do not quite match the flatly drawn woman.",
+    "best_of_the_winner": "The embroidered land seen from above: the river winding between a red, a green and a purple field, one per task, with 4, 3 and 5 red-tipped posts matching the days left, and Nora drawing with her coffee, measuring rod and plot frame around her."
+   }
+  },
+  {
+   "file": "cards-020.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B feels like really sitting at a rich, painted casino table with a proper dealer in front of me, and even the buttons are little cards showing the hand signs, while A has plain round buttons and odd loose hands lying about.",
+    "worst_of_the_loser": "The five plain white discs with only a word on them look like generic buttons, and near them the pale, stiff hands lie about without doing anything; the top is a flat, dark, empty area, and the glass discard tray is only a rough white outline over the chips.",
+    "best_of_the_winner": "The five action cards with engraved hand signals (tapping finger for hit, flat hand for stand, two fingers for split), together with the dealer's quilted burgundy waistcoat with watch chain behind a full, neat chip tray."
+   }
+  },
+  {
+   "file": "cards-021.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The left one feels like really sitting at a rich, painted casino table with a proper dealer, and the little cards show me the hand sign for every move, while the right one is calmer but plainer and a bit empty.",
+    "worst_of_the_loser": "The dealer is only a flat dark blotchy area behind the headline, and the pale hands lie on the table stiff and cut off, doing nothing, above five plain round buttons that carry only words.",
+    "best_of_the_winner": "The five action cards, each with an engraved drawing of the real table signal or chips (tapping finger, waved hand, two chip stacks, two fingers, drawn line), together with the dealer's quilted burgundy waistcoat with watch chain and the full chip tray."
+   }
+  },
+  {
+   "file": "cards-022.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B feels like sitting at a real, richly painted casino table with a proper dealer in front of me, and even the buttons are little cards showing the hand signs I would really use there.",
+    "worst_of_the_loser": "The top of A is a flat, dark, empty area where the dealer should be, his hands look stiff and claw-like over the chips, and the choices are plain white discs with only a word on them.",
+    "best_of_the_winner": "The five choice cards in B, each with an engraved-style drawing of the real hand signal or chips, together with the dealer's quilted burgundy waistcoat with watch chain and the full chip tray."
+   }
+  },
+  {
+   "file": "cards-023.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A feels like I'm really sitting at a rich, warm casino table with a dealer in front of me, and the buttons are little cards showing the real hand signs, while B is calmer and tidier but its plain round buttons and see-through boxes look simpler.",
+    "worst_of_the_loser": "B's five action buttons are plain white discs with only a word on them, the discard tray and glass are thin white outlines, and the loose hands (one pale and cut off at a striped cuff, one lying on the leather) look pasted on; the dark top is rather empty.",
+    "best_of_the_winner": "A's five action cards with engraved hand signals for hit, stand, split and surrender and chip stacks for double, together with the dealer's quilted burgundy waistcoat with watch chain, the full chip rack and the blue-banded felt lettering."
+   }
+  },
+  {
+   "file": "cards-024.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B feels like sitting at a real, richly painted casino table, with the dealer's waistcoat, the full chip tray and little cards that show the hand sign for each move, while A has a big dark empty top and plain round buttons.",
+    "worst_of_the_loser": "The plain white discs with only a word on them look like generic app buttons, and the dealer is a flat, dark, blotchy area with rough grey-pink hands lying over the chips; the glass discard box is only a loose white outline.",
+    "best_of_the_winner": "The five choice cards with engraved drawings of the real table hand signals (tapping finger for hit, waving hand for stand, two fingers for split), together with the dealer's quilted burgundy waistcoat with watch chain and the neat tray of coloured chips."
+   }
+  },
+  {
+   "file": "cards-025.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A feels like I'm sitting at a real table with a dealer, my drink and the book beside me, all drawn by somebody who cared, while B is clear and its cards look real but it is mostly red cloth with big white cards on it.",
+    "worst_of_the_loser": "The large plain areas: huge, nearly blank white cards (the ace has only a small club in the middle) on a flat red cloth with an empty left side, plus a tiny blurry strategy card with unreadable coloured bars."
+   }
+  },
+  {
+   "file": "cards-026.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "worst_of_the_loser": "The huge, nearly blank white 3 and ace on plain red cloth look empty, the chip rack is the same blue-and-white stack repeated ten times, and the small faded '79 days left' card with its blurry coloured bars is hard to make sense of."
+   }
+  },
+  {
+   "file": "cards-027.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "worst_of_the_loser": "Large empty areas: the oversized 3 and ace are mostly blank white with a tiny club in the middle, the red felt around them is flat, and the small '79 days left' card with its blurry coloured stripes is hard to make sense of."
+   }
+  },
+  {
+   "file": "cards-028.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "worst_of_the_loser": "The small \"79 days left\" card at the top left is a washed-out, blurry patch of pink, yellow and blue bars that cannot be read and looks like a mistake; next to it, the oversized ace and three are mostly blank white on empty red cloth."
+   }
+  },
+  {
+   "file": "cards-029.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "worst_of_the_loser": "Large empty areas of flat red cloth around the bet chip and between the big, mostly white cards; the five moves are just outlined boxes, and the small '79 days left' card with blurry colour bars is hard to make sense of.",
+    "best_of_the_winner": "Its weak spots are that it is a drawing rather than lifelike, it is a little crowded, and the ice cubes look like marshmallows."
+   }
+  },
+  {
+   "file": "stones-030.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like an old printed picture somebody really drew by hand of a real place, with stones I could pick up, while A is pretty and clear but its man and stones look like smooth computer drawings.",
+    "worst_of_the_loser": "The thrower in A is a stiff, smooth cut-out figure with an empty throwing pose and no reflection or real footing at the water's edge, and the three glossy, candy-like stones float on top of the pebbles instead of lying among them.",
+    "best_of_the_winner": "One grainy, hand-printed look holds everything in B together, from the rough lettering to the larch twig with cones, the white house mirrored in the lake, the child with a blowing scarf on the stony spit, and the three veined and speckled stones lying heavily in the sand."
+   }
+  },
+  {
+   "file": "stones-031.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A looks like an old printed picture somebody really drew by hand, with everything belonging together, while B is pretty and colourful but its man and its shiny stones look like computer clip art stuck on top.",
+    "worst_of_the_loser": "The thrower in B is a stiff, smooth cartoon figure with an awkward pose and an empty throwing hand, and the three glossy stones float like buttons over the pebbles; the oversized duck beside him adds to the pasted-together look.",
+    "best_of_the_winner": "One grainy hand-printed texture runs through everything in A, from the rough lettering to the veined and speckled stones with real shadows on the sand, with lovely finds such as the larch branch with cones, the house mirrored in the lake, and the girl with scarf and cairn reflected in the clear shallows."
+   }
+  },
+  {
+   "file": "stones-032.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like an old printed picture somebody really drew by hand, all from one piece and with real stones in front, while A is pretty and colourful but its man and shiny stones look like computer clip art.",
+    "worst_of_the_loser": "The thrower in A: a stiff, smooth cartoon man with flat outlines and an empty hand, pasted onto the pebbles, next to a merganser that is far too big for him; the three glossy candy-like stones float in a neat row like buttons instead of lying on the shore.",
+    "best_of_the_winner": "The same grainy hand-printed texture runs through everything in B, from the lettering to the larch branch with cones, the white house with its reflection and the low cloud band, down to the three heavy, veined and speckled stones that lie in the sand with real shadows."
+   }
+  },
+  {
+   "file": "stones-033.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A looks like an old printed travel poster somebody really drew by hand, with everything belonging together, while B is pretty and clear but its man, duck and three shiny stones look like smooth computer pictures stuck on top.",
+    "worst_of_the_loser": "The thrower in B is a stiff, smooth cartoon figure with an empty hand and no real contact with the shore; he, the oversized duck and the three glossy candy-like stones look pasted onto the scene, and the evenly tiled pastel pebbles look generated.",
+    "best_of_the_winner": "One grainy, hand-printed look holds all of A together, from the rough lettering to the larch branch with cones, the white house mirrored in the lake, the child with a blowing scarf and a stone in hand, and the three heavy, veined and speckled stones casting real shadows on the sand."
+   }
+  },
+  {
+   "file": "stones-034.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B looks like an old printed picture somebody really drew by hand, with a real place, real stones and a child about to throw, while A is pretty and colourful but its man and duck look like smooth computer cartoons stuck on top.",
+    "worst_of_the_loser": "The thrower in A: a stiff, smooth clip-art figure with a blank face and no stone in his hand, sitting on the scene in a different style from the landscape, next to an oversized duck; the three glossy, near-identical oval stones look like polished sweets.",
+    "best_of_the_winner": "The one grainy, hand-printed look that holds everything together in B, from the lettering to the three different veined and speckled stones on the sand, with the larch branch and its cones hanging in, the white house mirrored in the lake and the child on the spit with the stone in hand."
+   }
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "hand": "print",
+ "size": [
+  1170,
+  1290
+ ],
+ "region": "41,-4.5 to 55.6,12",
+ "km": [
+  1497.4,
+  1651.0
+ ],
+ "point": {
+  "lat0": 48.3,
+  "lon0": 3.75,
+  "x0": 585.0,
+  "y0": 656.217,
+  "k": 0.0007813376150610889,
+  "R": 6371008.8
+ },
+ "js": "function point(m,lat,lon){const r=Math.PI/180,a=lat*r,l=(lon-m.lon0)*r,b=m.lat0*r,c=Math.cos(a)*Math.cos(l),k=m.k*m.R*Math.sqrt(2/(1+Math.sin(b)*Math.sin(a)+Math.cos(b)*c));return[m.x0+k*Math.cos(a)*Math.sin(l),m.y0-k*(Math.cos(b)*Math.sin(a)-Math.sin(b)*c)]}",
+ "places": [],
+ "inks": [
+  "#e3cb98",
+  "#fbfdff",
+  "#3f7f9a",
+  "#8a6a34",
+  "#5d8f6b"
+ ],
+ "light": {
+  "from": 313.8,
+  "shadow": [
+   0.972,
+   0.931
+  ],
+  "soft": 0.23
+ },
+ "free": [
+  {
+   "x": 380,
+   "y": 560,
+   "w": 280,
+   "h": 120,
+   "on": "land",
+   "calm": true,
+   "colour": "#e3cb98",
+   "words": "dark"
+  },
+  {
+   "x": 740,
+   "y": 240,
+   "w": 260,
+   "h": 120,
+   "on": "land",
+   "calm": true,
+   "colour": "#e3cb98",
+   "words": "dark"
+  },
+  {
+   "x": 480,
+   "y": 0,
+   "w": 220,
+   "h": 120,
+   "on": "sea",
+   "calm": true,
+   "colour": "#fbfdff",
+   "words": "dark"
+  },
+  {
+   "x": 300,
+   "y": 760,
+   "w": 200,
+   "h": 120,
+   "on": "land",
+   "calm": true,
+   "colour": "#e3cb98",
+   "words": "dark"
+  },
+  {
+   "x": 860,
+   "y": 360,
+   "w": 280,
+   "h": 300,
+   "on": "land",
+   "calm": false,
+   "colour": "#e2ca97",
+   "words": "dark"
+  }
+ ],
+ "credit": "© OpenStreetMap contributors, OpenMapTiles, OpenFreeMap; heights: Terrain Tiles (Mapzen/AWS: SRTM, GMTED2010, ETOPO1 and others)"
+}

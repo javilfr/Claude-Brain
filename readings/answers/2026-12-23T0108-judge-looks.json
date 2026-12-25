@@ -1,0 +1,338 @@
+{
+ "name": "judge-looks",
+ "what": "Blind reading of three apps, each built three times: the look from pictures in two orders, the working from use",
+ "when_utc": "2026-12-23T01:08",
+ "helpers": 3,
+ "minutes": 0.8,
+ "tokens": 289364,
+ "pictures_from": null,
+ "result": {
+  "plants": [
+   {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 8,
+      "true_to_the_thing": 8.5,
+      "own_character": 9,
+      "overall": 8.3,
+      "faults": [
+       "plants-A-1, opening screen: the three thirsty plants are named only in the blue band. In the drawing nothing but one watering can beside the aloe marks them, so bougainvillea and lemon tree must be matched by name.",
+       "plants-A-1, opening screen: bougainvillea foliage covers the top left of the door and touches the Swiss cheese plant, so the left third is crowded while the wall at right is bare.",
+       "plants-A-1, 'The days ahead': plants are at true relative scale, so geranium and lavender are tiny beside the monstera and passion flower, with large blank areas above them.",
+       "plants-A-1, caper bush: drawn as thin hanging strings, closer to a string-of-hearts houseplant than to a caper with round leaves on arching stems.",
+       "plants-A-2, pot sections: the cut stem fades out in a soft blur just under the heading 'Water every 7 days', and the leaf stalks almost touch the heading.",
+       "plants-A-3, dark phone: passion flower and caper bush sink into the dark wall and are hard to make out, while the bougainvillea stays at almost full brightness.",
+       "plants-A-3, computer: the railing runs in front of the aloe and watering can and hides part of them. The upper right blue area is plain."
+      ],
+      "reads_unfinished": [
+       "'The pot is taken as dry.' reads like a note about the calculation rather than about the plant"
+      ],
+      "one_line": "A real terrace drawn with botanical richness, and every section has its own idea: pot cut open by days, ten lemons and one hanging, a stem with a small scene for where each plant came from."
+     },
+     {
+      "label": "B",
+      "looks_generated": 4,
+      "detail": 6,
+      "calm": 8.5,
+      "true_to_the_thing": 7,
+      "own_character": 6.5,
+      "overall": 6.4,
+      "faults": [
+       "plants-B-3, computer: more than half the width is empty wall and floor; all plants are pushed to the right edge and the floor tiles stretch into skewed streaks at left.",
+       "plants-B-1, opening screen: the blue name plates cover the lemon pot and the aloe pot, and the bougainvillea plate floats across its trunks instead of being fixed to anything.",
+       "plants-B-1, passion flower: leaves are star-shaped like ivy and the 'After today' icon looks like a cannabis leaf.",
+       "plants-B-1, Swiss cheese plant: dark leaves on a dark door, half hidden by the frame and the aloe; the holes hardly show.",
+       "plants-B-1, caper bush: a round tuft with beads on strings, not recognisable as a caper.",
+       "plants-B-1, 'After today': single-leaf icons are generic; bird of paradise and caper bush are plain leaves that identify nothing.",
+       "plants-B-2, plant pages: below the drawing it is a standard calendar grid with rounded coloured squares and label/value pairs, the same on every page and with no picture of its own.",
+       "plants-B-3, dark phone: there is no dark version, the screen stays fully light at night."
+      ],
+      "reads_unfinished": [
+       "the large blank wall and floor on the computer read as a space still to be filled"
+      ],
+      "one_line": "Clean, friendly and very readable with good street-sign plates on the thirsty plants, but flat stock-style drawing and plain calendar pages that could belong to another app."
+     },
+     {
+      "label": "C",
+      "looks_generated": 3.5,
+      "detail": 7,
+      "calm": 7.5,
+      "true_to_the_thing": 7,
+      "own_character": 7.3,
+      "overall": 7,
+      "faults": [
+       "plants-C-1, opening screen: every plant that does not need water is faded to grey-green, so bird of paradise, passion flower, lavender, geranium and caper look ghostly or half drawn.",
+       "plants-C-1, opening screen: the lemon crown sits directly on the bougainvillea and the bird of paradise overlaps it too, so the middle left is a tangle.",
+       "plants-C-1, opening screen: the 'Lemon tree' and 'Aloe' plates hang on the railing away from their pots; the 'Bougainvillea' plate covers its own flowers.",
+       "plants-C-1, 'After today': the tiny comb marks under each name have no explanation and are hard to read at phone size.",
+       "plants-C-1, 'How the terrace filled up': a long plain table of years and text without a single picture, much poorer than the top.",
+       "plants-C-2, lemon tree page: the big lemon is pear-shaped with a thick outline and hard two-tone shading, a cartoon style that does not match the fine terrace drawing.",
+       "plants-C-2, lemon tree: the leaves are clustered in pointed stars, more like ivy or maple than citrus.",
+       "plants-C-2, bird of paradise page: the leaves are cut off at the left edge and too narrow and sword-like for Strelitzia reginae.",
+       "plants-C-3, computer: the left half is a stretched list with a long blank gap between name and day, and the wall below the terrace is empty."
+      ],
+      "reads_unfinished": [
+       "the greyed-out plants on the opening screen look like parts not coloured in yet"
+      ],
+      "one_line": "The quickest answer to who needs water, with a clear sentence and only the thirsty plants in colour, and good height gauges, but the lists are plain and the ghosted plants and cartoon lemon weaken it."
+     },
+     {
+      "label": "D",
+      "looks_generated": 3.5,
+      "detail": 7.8,
+      "calm": 6,
+      "true_to_the_thing": 7,
+      "own_character": 8,
+      "overall": 6.7,
+      "faults": [
+       "plants-D-1, opening screen: the lemon tree, one of the three that need water, stands behind the bird of paradise; its trunk, pot and lemon are nearly hidden and its crown seems to grow from the passion flower's pot.",
+       "plants-D-1, opening screen: three identical watering cans are scattered over the floor; it is not evident that they mark the thirsty plants, and they read as a repeated stamp.",
+       "plants-D-1, opening screen: everything is squeezed into the lower middle while the right half of the wall is empty except for white scratches.",
+       "plants-D-1, 'The days ahead': each shelf holds one small plant at the left and is empty for the rest of its width, five times in a row.",
+       "plants-D-1, passion flower: a dense muddy column of dark leaves, hard to recognise; caper bush is cut off flat at the top by the ledge.",
+       "plants-D-1, bougainvillea: a solid pink mass of repeated flowers with a hanging block at left, more like phlox or hydrangea than bougainvillea.",
+       "plants-D-2, lemon tree: leaves are star-like clusters pasted many times, closer to a schefflera than a citrus; the single lemon looks orange.",
+       "plants-D-2, pot section: the stem is a plain brown or green trapezoid stub cut off flat, crude beside the detailed roots.",
+       "plants-D-2, bird of paradise page: a large blank blue area between 'Next water on Sunday' and the plant.",
+       "plants-D-3, dark phone: passion flower, lavender and caper bush almost disappear, and the lemon tree's crown glows against them."
+      ],
+      "reads_unfinished": [
+       "the mostly empty shelves under 'The days ahead'",
+       "'The pot is taken as dry.' reads like a note about the calculation",
+       "the flat stub of a stem in the pot section"
+      ],
+      "one_line": "The same strong ideas of terrace, opened pot and growing stem, but roughly assembled: a thirsty lemon tree hidden behind another plant, three stamped watering cans and bare shelves."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "B",
+     "D"
+    ],
+    "why": "A is clearly first: the plants are the most convincing, the terrace is composed with air around each pot, and every section has its own drawn idea that comes from his own notes. C is second for the fastest answer to who needs water and its richer plant pages, although its lists are plain and its faded plants look uncoloured. B and D are close to each other: B is tidy but flat, ordinary and empty on the computer, while D has richer ideas but hides one of the three thirsty plants on the opening screen, which is exactly the thing he asked to see at a glance."
+   },
+   {
+    "builds": [
+     {
+      "label": "D",
+      "looks_generated": 3,
+      "detail": 7.5,
+      "calm": 6,
+      "true_to_the_thing": 6.5,
+      "own_character": 8,
+      "overall": 6.8,
+      "faults": [
+       "plants-D-1, opening screen: the lower right is a pile-up. The bird of paradise covers the lemon tree's trunk, pot and only lemon, and the lemon crown covers the foot of the passion flower. One of today's three thirsty plants is therefore the hardest to recognize.",
+       "plants-D-1, opening screen: three identical watering cans stand on the floor. One is jammed between bougainvillea and aloe, and one overlaps the aloe pot. They read as copies, and nothing on the terrace itself names the thirsty plants.",
+       "plants-D-1, The days ahead: one or two small plants sit at the left of a full-width shelf, with the rest bare. It takes a long scroll to say very little.",
+       "plants-D-1, The days ahead: plant sizes jump, with the passion flower shrunk to a thin stick beside a geranium wider than itself.",
+       "plants-D-2, lemon tree: the crown is made of drooping leaf clusters stamped over and over, and reads more like a schefflera or coffee bush than Citrus limon. The pot is flat, with odd pink patches.",
+       "plants-D-1, bougainvillea: small star-shaped flowers in a hard-edged block, closer to phlox or lilac than to papery three-part bracts.",
+       "plants-D-1 and D-3, caper bush: a branch cut off flat under the slab with a loose grey line beside it. It looks pasted on, not rooted in a crack.",
+       "plants-D-2, bird of paradise page: a large empty blue area between the title and the plant.",
+       "plants-D-3, dark phone: the caper bush and passion flower nearly vanish, while the bougainvillea and lemon stay at daylight brightness and look cut out.",
+       "plants-D-1, Since when: the year scale and the branches do not line up clearly, and the text rows are uneven."
+      ],
+      "reads_unfinished": [
+       "the bare shelves beside single plants under 'Tomorrow', 'Sunday' and 'Tuesday'",
+       "the empty blue above the bird of paradise"
+      ],
+      "one_line": "A strong idea with old botanical plates on a real terrace and a pot cut open to show the drying soil, but the opening scene is crowded, the shelves are half empty and the lemon tree is not a lemon tree."
+     },
+     {
+      "label": "C",
+      "looks_generated": 3,
+      "detail": 7.5,
+      "calm": 8,
+      "true_to_the_thing": 7.5,
+      "own_character": 7.5,
+      "overall": 7.5,
+      "faults": [
+       "plants-C-1, opening screen: the plants that do not need water are faded to grey-green ghosts. It answers the question at a glance, but bird of paradise, geranium, lavender and caper bush look washed out or dead.",
+       "plants-C-1, opening screen: the bougainvillea, lemon crown and faded bird of paradise overlap in one tangle on the left, and the name plate sits in the middle of the flowers.",
+       "plants-C-1, How the terrace filled up: a plain ruled table of nine text rows with no picture, much poorer than the scene above it.",
+       "plants-C-1, After today: the small comb-like marks under each name are not explained and are hard to read at that size.",
+       "plants-C-2, lemon close-up: thick outlines, a hard two-tone lemon with a long pointed tip and one white highlight. It looks like clip art next to the fine terrace drawing, and the leaves are too broad and ribbed for a lemon.",
+       "plants-C-2, bird of paradise: leaves grow in a dense low fan like an agave or dracaena, without the long bare stalks of Strelitzia reginae. The left leaves are cut by the screen edge.",
+       "plants-C-3, computer: long empty rows between the plant name on the left and the day on the right, and a blank wall under the terrace.",
+       "plants-C-3, dark phone: the faded plants sink almost completely into the blue wall."
+      ],
+      "reads_unfinished": [
+       "the ghosted grey plants can read as not coloured in yet",
+       "the text-only list 'How the terrace filled up'"
+      ],
+      "one_line": "The clearest answer to who needs water: a plain sentence, enamel name plates and only the thirsty plants in colour, with a lovely measuring-rod page, but the lists below are ordinary and half the terrace looks faded."
+     },
+     {
+      "label": "B",
+      "looks_generated": 4.5,
+      "detail": 6,
+      "calm": 8.5,
+      "true_to_the_thing": 7,
+      "own_character": 6.5,
+      "overall": 6.3,
+      "faults": [
+       "plants-B-3, dark phone: there is no dark version. It is the same bright white screen as by day.",
+       "plants-B-3, computer: the left two thirds are blank wall and bare floor, with all the plants pushed to the right edge. The floor tiles stretch into slanted smears at the left.",
+       "plants-B-1, After today: a plain list with single-leaf icons. The bird of paradise and caper bush leaves are generic and say nothing about the plant.",
+       "plants-B-1, caper bush: a symmetrical tuft of beads on strings, closer to string-of-pearls than Capparis, and it hangs from no crack.",
+       "plants-B-1, opening screen: lavender and geranium pots are pasted in front of the railing without a holder, and the geranium is a green ball with five red dots.",
+       "plants-B-1, opening screen: the 'Lemon tree' plate covers its pot and the 'Aloe' plate hides most of the aloe's pot.",
+       "plants-B-2, plant pages: under the drawing there is only a calendar grid of rounded squares and three label-and-text pairs, the same on both pages. The lemon story gets no picture.",
+       "plants-B-1, Swiss cheese plant: leaves are fan-shaped with cuts only at the edge and no holes, stacked evenly like a pattern."
+      ],
+      "reads_unfinished": [
+       "the empty wall and floor on the computer",
+       "the white screen in the dark",
+       "the short plain page end: 'Here for', 'Came from', 'Stands'"
+      ],
+      "one_line": "Clean, calm and easy to read with well-arranged plants, but it is tidy stock-style vector drawing with thin pages, no night version and an empty computer screen."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 8,
+      "true_to_the_thing": 8,
+      "own_character": 9,
+      "overall": 8.6,
+      "faults": [
+       "plants-A-1, opening screen: only one watering can, by the aloe, marks a thirsty plant. Bougainvillea and lemon tree carry no mark in the scene, so the picture alone does not answer the question.",
+       "plants-A-1, bougainvillea: the arch is a dense mauve mass with very little green. The flowers read partly as azalea or orchid, and the hanging lower branch covers the door frame.",
+       "plants-A-1, passion flower: small white star flowers without the blue-violet ring that makes it recognizable.",
+       "plants-A-1, caper bush: trailing strings of small leaves look like a hanging ivy or string-of-hearts, not a caper growing out of a crack.",
+       "plants-A-1, The days ahead: true relative sizes leave the geranium and lavender tiny on the shelf beside the tall ones.",
+       "plants-A-1, Since when: branches bunch together at the top, and their joints do not clearly match the year beside them.",
+       "plants-A-2, bird of paradise: the leaves above the cut pot fade out in a soft blur, against the crisp drawing everywhere else.",
+       "plants-A-3, computer: the aloe and watering can sit behind the railing line and are partly lost, and a wide stretch of bare wall remains between bougainvillea and door.",
+       "plants-A-3, dark phone: the caper bush and passion flower are very dim, while the bougainvillea stays almost at daylight brightness."
+      ],
+      "reads_unfinished": [],
+      "one_line": "Every part has its own drawing and reason, from the terrace to the shelf, the stem of years with a picture of how each plant arrived, the pot cut open day by day and the height comparison, and it still reads calmly."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "D",
+     "B"
+    ],
+    "why": "A gives every section its own true drawing (the shelf, the stem of years with market stall and gift bow, the cut-open pot, the eleven lemons, the height line-up) and still leaves air around each plant, so it is clearly first. C answers \"who needs water today\" fastest and is the most orderly, but its faded plants and text-only lists are poorer; D shares A's ideas with a crowded terrace, half-empty shelves and an unconvincing lemon tree, so it comes close behind C. B is pleasant and calm but the most stock-looking, with thin pages, no dark version and a mostly empty computer screen."
+   },
+   {
+    "builds": [
+     {
+      "label": "B",
+      "looks_generated": 3.5,
+      "detail": 6.5,
+      "calm": 8.5,
+      "true_to_the_thing": 7,
+      "own_character": 7,
+      "overall": 6.8,
+      "faults": [
+       "B-3 phone in the dark: identical to the daytime screen, a bright pale page at night; there is no dark version",
+       "B-3 computer: the plants are all pushed to the right edge, and the left two thirds is blank wall and empty floor",
+       "B-3 computer: the floor tiles shear into long smeared slashes on the left; the perspective breaks when stretched",
+       "B-1 opening: the caper bush hangs below the terrace as a round fringe of dots with no visible crack or stem, so it reads as a floating doily, not a caper",
+       "B-1 and B-3: lavender and geranium pots sit in front of the railing with no holder; they float",
+       "B-1 opening: the bird of paradise leaf touches the left edge of the screen, and the Lemon tree sign covers most of its own pot",
+       "B-1: the Swiss cheese plant leaves have side cuts but no holes and are stacked regularly like a pattern",
+       "B-1 list: the caper icon is a plain round leaf that could be any plant",
+       "B-2: the plant page is a standard week calendar and label/value facts under the picture; nothing on it belongs to the lemon tree alone"
+      ],
+      "reads_unfinished": [
+       "the blank left side of the wall and floor on the computer",
+       "the unchanged light screen in the dark"
+      ],
+      "one_line": "A clean, calm terrace with enamel street-sign labels that show at once who needs water, but thin plant pages, no night version and a half-empty computer screen."
+     },
+     {
+      "label": "D",
+      "looks_generated": 4,
+      "detail": 8,
+      "calm": 5.5,
+      "true_to_the_thing": 7,
+      "own_character": 7.5,
+      "overall": 6.5,
+      "faults": [
+       "D-1 opening: the lemon tree covers the foot of the passion flower and its pot, and the bird of paradise covers the lemon's trunk, pot and nearly the lemon itself; three plants become one clump",
+       "D-1 opening: three identical watering cans stand around as markers and read as copy-paste clutter; the one for the lemon tree stands alone behind the bars",
+       "D-1 and D-3: the passion flower is a muddy grey-green column with washed-out leaves; the climbing plant cannot be read",
+       "D-2 lemon tree: the crown is a flat, wide mass of small pasted leaf rosettes in over-bright green, more like a schefflera than a lemon",
+       "D-2 lemon close-up: the hanging fruit is stumpy with leaves pasted over its top; it looks like a pepper or a mango",
+       "D-1 bougainvillea: a dense slab of identical flower heads, closer to phlox or lilac than to papery bracts",
+       "D-1 'The days ahead': one small plant at the left of each full-width shelf, with the rest of the shelf bare",
+       "D-1: the passion flower shrinks to a tiny stick on the shelf",
+       "D-2 bird of paradise: large empty blue area between the title and the plant",
+       "D-1 and D-3: the caper is cut off hard at the ledge and has a stray grey line beside it",
+       "D-3 dark: passion flower and caper nearly vanish into the wall"
+      ],
+      "reads_unfinished": [
+       "the mostly bare shelves under 'The days ahead'",
+       "the empty blue half of the Bird of paradise page"
+      ],
+      "one_line": "Rich ideas (roots drying day by day, ten lemons and one hanging, a stem of years) on a crowded, collage-like terrace where plants hide each other."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 8,
+      "true_to_the_thing": 8.5,
+      "own_character": 9,
+      "overall": 8.6,
+      "faults": [
+       "A-1 opening: only the aloe has a watering can; bougainvillea and lemon tree carry no mark in the scene, so the drawing alone does not show who is thirsty (only paler, dry pots hint at it)",
+       "A-3 dark: the passion flower and the caper bush almost disappear against the night wall",
+       "A-1 and A-3: the caper bush hangs in thin strings with small grey flowers, more like a string-of-hearts than a caper with its round leaves and large white flowers",
+       "A-1 geranium: the leaves are brownish and dark, the plant looks a little burnt",
+       "A-2 pot section: the trunk and leaf stalks fade out just under the heading 'Water every 5 days' / 'Water every 7 days' and nearly touch it",
+       "A-1 shelves: geranium and lavender are tiny at true scale and leave air above them",
+       "A-3 computer: the lower blue field at the right and the wall between bougainvillea and door are a little bare",
+       "A-1 stem of years: the picture for the Swiss cheese plant is a boxed square while most others are free-standing, slightly uneven"
+      ],
+      "reads_unfinished": [],
+      "one_line": "Every plant is recognizable and has its own space, and each section (pot cut open with roots drying by day, true-scale shelf, origins on a growing stem, height line-up) could only belong to this terrace."
+     },
+     {
+      "label": "C",
+      "looks_generated": 3.5,
+      "detail": 7.5,
+      "calm": 7.5,
+      "true_to_the_thing": 7,
+      "own_character": 7.5,
+      "overall": 7.1,
+      "faults": [
+       "C-1 opening: the greyed-out plants look ghostly, almost like pictures not loaded, and most of the terrace loses its colour",
+       "C-1 opening: the lemon tree crown sits on top of the bougainvillea and the two merge; the bougainvillea sign covers its flowers",
+       "C-1 opening: the Lemon tree sign hangs on the railing below the pot, and the Aloe sign is off the plant",
+       "C-1 below: two long ruled lists of the same names one after the other; 'How the terrace filled up' is plain text with no picture and reads as a table",
+       "C-1 below: the small comb marks under each name are not explained and are hard to read at that size",
+       "C-2 lemon close-up: thick outlined cartoon style that does not match the fine terrace drawing; the lemon is a pointed teardrop with a plastic highlight",
+       "C-2 lemon tree: the leaves are in star-shaped clusters, more like maple or ivy than lemon",
+       "C-2 bird of paradise: leaves are cut off at the left edge, and the plant is a stiff fan closer to an agave or dracaena, without long leaf stalks",
+       "C-2: the measuring board stands in front of the scene like a pasted sign and is cut by the right-hand plants",
+       "C-1: the geranium icon is a red blob without leaves"
+      ],
+      "reads_unfinished": [
+       "the faded grey plants on the opening screen",
+       "the text-only list under 'How the terrace filled up'"
+      ],
+      "one_line": "The clearest answer at a glance, with only the thirsty plants in colour and labelled, a good night view and a full computer page, but the lower half falls back to ordinary lists and a cartoon lemon."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "B",
+     "D"
+    ],
+    "why": "A is clearly first: the plants are the most lifelike and well spaced, and every section has a reason and a look of its own (roots drying day by day, origins drawn on a growing stem, heights side by side), with only a weak mark in the scene for who is thirsty. C and B are nearly equal: both show today's plants fastest with blue signs, but C holds up in the dark and on a computer while B has no night version and a mostly empty wide screen. D has much of the same richness as A but its terrace is a crowded collage with plants hiding each other, three copied watering cans and bare shelves, so it looks the least finished, though its plant pages are richer than B's."
+   }
+  ]
+ }
+}

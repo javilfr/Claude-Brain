@@ -1,0 +1,139 @@
+{
+ "name": "first-word-calibration",
+ "what": "Does the new first word (whole or pieces) agree with what three blind readers later gave each app?",
+ "when_utc": "2026-12-23T07:09",
+ "helpers": 16,
+ "minutes": 0.6,
+ "tokens": 1163264,
+ "pictures_from": null,
+ "result": [
+  {
+   "d": "pens-final",
+   "first_word": "PIECES",
+   "what_it_is": "Well-drawn cut-out pens standing side by side with air between them on a flat blue-white ground, like a catalogue size chart, next to a panel that is only half a sheet of writing paper: its ruled lines stop midway, a typeset caption floats below them, and on the phone a tinted strip of cropped pens is added at the bottom.",
+   "idea": 5.8,
+   "overall": 6.4,
+   "made_by_people": 6.1
+  },
+  {
+   "d": "plants-final",
+   "first_word": "WHOLE",
+   "what_it_is": "One sunlit Mediterranean terrace seen straight on, with house wall, doorway, railing, hills and white wall, where each plant stands, climbs or hangs in its own spot and a blue watering can marks the thirsty ones; the phone shows a cropped stretch of it, and on the computer the place stops halfway down, above an off-white two-week calendar of small cut-out plant parts.",
+   "idea": 7.2,
+   "overall": 7.1,
+   "made_by_people": 6.7
+  },
+  {
+   "d": "kitchen-final",
+   "first_word": "PIECES",
+   "what_it_is": "A blue kitchen scale, cropped so its body carries the big number under an engraved heap of flour, joined to a plain white app keypad and, on the computer, a third column listing small ingredient cut-outs; the scale is one thing, but it stops where the keys begin, so the screen is panels side by side and not one object from edge to edge.",
+   "idea": 6.1,
+   "overall": 6.9,
+   "made_by_people": 6
+  },
+  {
+   "d": "shop-final2",
+   "first_word": "WHOLE",
+   "what_it_is": "The street front of the workshop as one linocut: the painted name board across the top, the green door number 14 with its ramp and lamp, a crate of mackerel from the fish market and (on the computer only) a red road bike, all standing on the same cobbled ground against a white wall that also carries the words.",
+   "idea": 7.6,
+   "overall": 7.4,
+   "made_by_people": 7.1
+  },
+  {
+   "d": "birds-final2",
+   "first_word": "WHOLE",
+   "what_it_is": "One imagined shore under one sky: a single great tree on a mossy bank in still water, with all nine birds perched, clinging, wading or flying around it like an old natural-history plate, and the phone a close view up the same trunk; the engraved birds are still visibly finer than the computer-textured bark, soil and rocks they stand on.",
+   "idea": 6.4,
+   "overall": 6.7,
+   "made_by_people": 5.7
+  },
+  {
+   "d": "ex8-jobs-newest",
+   "first_word": "WHOLE",
+   "what_it_is": "One layered paper-cut relief map of the North Sea and Baltic countries in white and blue, lit from one side, with pins for the saved jobs, orange threads for letters sent running from a small house, and today's three tasks written on the open sea (on the phone, on a plain pale sheet below the map).",
+   "idea": 6.8,
+   "overall": 7,
+   "made_by_people": 6.7
+  },
+  {
+   "d": "ex8-photos-newest",
+   "first_word": "WHOLE",
+   "what_it_is": "One unbroken strip of her photographs, butted edge to edge on plain white and shifted up or down so their horizons and waterlines meet, with the jetty at Plansar in front, her own words beneath and the same strip repeated tiny as the way through; on the phone this shrinks to one full-width photograph above a stepped row of thumbnails and an ordinary scrolling page.",
+   "idea": 5.8,
+   "overall": 7.1,
+   "made_by_people": 6.6
+  },
+  {
+   "d": "ex8m-stones-newest",
+   "first_word": "WHOLE",
+   "what_it_is": "One autumn lake seen from its pebble shore, with grass and three throwing stones at the feet, water with reeds, grebe, buoy and rowing boat in the middle, and a red boathouse, birches and hills on the far bank under a pale sky, all in one layered cut-paper illustration style and one light.",
+   "idea": 5.8,
+   "overall": 6.9,
+   "made_by_people": 6.3
+  },
+  {
+   "d": "ex8-cards-newest",
+   "first_word": "WHOLE",
+   "what_it_is": "A red-felt blackjack table seen from straight above, from the dealer's chip rack at the top to the leather armrest at the bottom, with cards, bet and printed layout lying on it as they would in play, and on the computer a large laminated strategy card laid at the right that comes close to being a text panel.",
+   "made_by_people": 7.1,
+   "idea": 6.8,
+   "overall": 7.4
+  },
+  {
+   "d": "ex9-lights-newest",
+   "first_word": "WHOLE",
+   "what_it_is": "One imagined shoreline under one sky that turns from starry night to morning, with all seven lighthouses standing along the same water on the computer and Punta Penna alone on its headland at dawn on the phone; the joins are weakest around Lindau's knee-high Alps and Punta Penna's sandstone block, which has a hard cut edge and a daylight of its own against the dark pine hill.",
+   "idea": 7.1,
+   "overall": 7,
+   "made_by_people": 6.3
+  },
+  {
+   "d": "pens-without",
+   "first_word": "PIECES",
+   "what_it_is": "A catalogue list on a flat pale grey-blue ground: separately drawn pens, each floating with its own soft shadow between hairlines above a caption, in one column on the phone and the same rows in two columns on the computer.",
+   "idea": 2.6,
+   "overall": 5.6,
+   "made_by_people": 5
+  },
+  {
+   "d": "birds-today",
+   "first_word": "PIECES",
+   "what_it_is": "A mosaic of flat coloured tiles, each holding one cut-out from a different old bird plate with its own scale, light and scrap of faded background, under a green title band.",
+   "idea": 4.6,
+   "overall": 6.1,
+   "made_by_people": 5.8
+  },
+  {
+   "d": "birds-without",
+   "first_word": "PIECES",
+   "what_it_is": "A stack of flat coloured bands (sage, grey, navy), each holding one bird cut out of a different old natural-history plate, with a faded scrap of its own reeds, moss or leaves, beside a name, place and year.",
+   "idea": 3.6,
+   "overall": 4.9,
+   "made_by_people": 4.3
+  },
+  {
+   "d": "ex8-jobs-without",
+   "first_word": "PIECES",
+   "what_it_is": "A pale, flat text page with a date heading, a thin landscape-section chart (trees, reeds and survey poles standing on a timeline of closing dates) laid across it as a strip, and below it plain underlined to-do paragraphs, with a ruled table of coming days beside them on the computer.",
+   "idea": 6.2,
+   "overall": 5.6,
+   "made_by_people": 5.7
+  },
+  {
+   "d": "ex8-jobs-today",
+   "first_word": "PIECES",
+   "what_it_is": "A strip of water with a wavy shoreline used as a header, a plank boardwalk running down as a timeline with a red date tag, and single plan-view plants set like icons beside a text list on an empty pale ground; it borrows from a landscape architect's plan but never becomes one place, and on the computer it is the phone column with bare sides.",
+   "idea": 5.6,
+   "overall": 5.2,
+   "made_by_people": 5
+  },
+  {
+   "d": "plants-today",
+   "first_word": "WHOLE",
+   "what_it_is": "One terrace seen straight on from across the street, with its white wall, tiled floor, railing, door and the house wall below. The plants stand where they live, and those due today are in full colour while the rest are ghosted pale. On the phone it runs edge to edge under a sky that holds the words; on the computer it fills only the right 45 percent, beside a flat panel with a ruled list.",
+   "idea": 7.1,
+   "overall": 7,
+   "made_by_people": 6.8
+  }
+ ]
+}

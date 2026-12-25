@@ -1,0 +1,7 @@
+{"open":{"at":"2026-12-24T07:40","zone":"Europe/Berlin"},
+"worth":{"like":"open","go":"#/worth"},"strips":{"like":"worth","do":[{"scroll":620}]},"over":{"like":"worth","do":[{"scroll":7200}]},
+"map":{"like":"open","go":"#/all"},"mapsign":{"like":"map","do":[{"run":"document.querySelector(\".pin[data-id=marsk]\").click()"}]},"lands":{"like":"map","do":[{"scroll":860}]},
+"weeks":{"like":"open","go":"#/weeks"},"marsk":{"like":"open","go":"#/job/marsk"},"marsk2":{"like":"marsk","do":[{"scroll":760}]},"marsk3":{"like":"marsk","do":[{"scroll":1500}]},
+"bergen":{"like":"open","go":"#/job/kystnaer"},"n-open":{"like":"open","dark":true},"n-worth":{"like":"strips","dark":true},"n-map":{"like":"map","dark":true},"n-weeks":{"like":"weeks","dark":true},"n-job":{"like":"marsk","dark":true},
+"d-open":{"like":"open","wide":true},"d-worth":{"like":"worth","wide":true},"d-strips":{"like":"d-worth","do":[{"scroll":700}]},"d-map":{"like":"map","wide":true},"d-weeks":{"like":"weeks","wide":true},"d-job":{"like":"marsk","wide":true},"dn-open":{"like":"d-open","dark":true},
+"late":{"like":"open","at":"2026-12-29T07:40"},"later":{"like":"open","at":"2027-01-10T07:40"}}

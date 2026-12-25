@@ -1,0 +1,70 @@
+[
+ {
+  "used": "drawn after: the hand with the tweezers in the picture (outline traced, light gathered into eight tones)",
+  "file": "make/hand-model.jpg",
+  "source": "https://www.pexels.com/photo/person-holding-a-tweezer-and-a-cylindrical-object-4354597/",
+  "author": "Maksim Goncharenok",
+  "licence": "Pexels License (free to use and change)"
+ },
+ {
+  "used": "map data: ground plan of Kammerslusen near Ribe",
+  "file": "make/kammerslusen.pkl",
+  "source": "https://www.openstreetmap.org/copyright",
+  "author": "OpenStreetMap contributors; tiles by OpenFreeMap and OpenMapTiles",
+  "licence": "ODbL 1.0; the picture names it at the lower right"
+ },
+ {
+  "used": "type: Vollkorn",
+  "source": "https://fonts.google.com/specimen/Vollkorn",
+  "author": "Friedrich Althausen",
+  "licence": "SIL Open Font License 1.1"
+ },
+ {
+  "used": "only looked at, nothing of it is in the picture: dried yarrow for models",
+  "source": "https://www.modulor.de/en/achillea-yarrow-coloured.html",
+  "author": "Modulor",
+  "licence": "all rights reserved"
+ },
+ {
+  "used": "only looked at, nothing of it is in the picture: card models in lamp light",
+  "source": "https://eric-reinholdt-s3bz.squarespace.com/blog/tag/architecture+models",
+  "author": "30X40 Design Workshop",
+  "licence": "all rights reserved"
+ },
+ {
+  "used": "only looked at for shape, nothing of it is in the picture: Achillea millefolium",
+  "source": "https://www.inaturalist.org/observations/50063769",
+  "author": "Eric Lamb",
+  "licence": "CC BY"
+ },
+ {
+  "used": "only looked at for shape, nothing of it is in the picture: Cladonia rangiferina",
+  "source": "https://www.inaturalist.org/observations/255618289",
+  "author": "Yves Bas",
+  "licence": "CC BY"
+ },
+ {
+  "used": "only looked at for shape, nothing of it is in the picture: Eriophorum angustifolium",
+  "source": "https://www.inaturalist.org/observations/170127662",
+  "author": "Rostyslav Yurechko",
+  "licence": "CC BY"
+ },
+ {
+  "used": "only looked at for shape, nothing of it is in the picture: Limonium vulgare",
+  "source": "https://www.inaturalist.org/observations/382967564",
+  "author": "mattnewnham",
+  "licence": "CC0"
+ },
+ {
+  "used": "only looked at for shape, nothing of it is in the picture: barnacle goose",
+  "source": "https://www.inaturalist.org/observations/271349495",
+  "author": "Adam Sutton",
+  "licence": "CC BY"
+ },
+ {
+  "used": "only looked at for shape, nothing of it is in the picture: Common reed",
+  "source": "https://www.inaturalist.org/observations/207016317",
+  "author": "Stanislav Murashkin",
+  "licence": "CC BY"
+ }
+]

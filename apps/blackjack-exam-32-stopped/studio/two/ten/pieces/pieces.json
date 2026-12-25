@@ -1,0 +1,129 @@
+{
+ "keep": {
+  "phone": [
+   60,
+   700
+  ],
+  "desk": [
+   14,
+   826
+  ]
+ },
+ "back": {
+  "says": "a charcoal plaque: Back to the table",
+  "over": 1,
+  "first": "rest"
+ },
+ "up-2": {
+  "says": "the two of clubs: the dealer breaks 35 times in 100",
+  "over": 2,
+  "first": "rest"
+ },
+ "up-3": {
+  "says": "the three of diamonds: the dealer breaks 37 times in 100",
+  "over": 3,
+  "first": "rest"
+ },
+ "up-4": {
+  "says": "the four of spades: the dealer breaks 40 times in 100",
+  "over": 4,
+  "first": "rest"
+ },
+ "up-5": {
+  "says": "the five of hearts: the dealer breaks 42 times in 100",
+  "over": 5,
+  "first": "rest"
+ },
+ "up-6": {
+  "says": "the six of clubs: the dealer breaks 42 times in 100",
+  "over": 6,
+  "first": "lifted"
+ },
+ "up-7": {
+  "says": "the seven of diamonds: the dealer breaks 26 times in 100",
+  "over": 7,
+  "first": "rest"
+ },
+ "up-8": {
+  "says": "the eight of spades: the dealer breaks 24 times in 100",
+  "over": 8,
+  "first": "rest"
+ },
+ "up-9": {
+  "says": "the nine of hearts: the dealer breaks 23 times in 100",
+  "over": 9,
+  "first": "rest"
+ },
+ "up-10": {
+  "says": "the ten of clubs: the dealer breaks 23 times in 100",
+  "over": 10,
+  "first": "rest"
+ },
+ "up-1": {
+  "says": "the ace of spades: the dealer breaks 17 times in 100",
+  "over": 11,
+  "first": "rest"
+ },
+ "words": {
+  "text": {
+   "phone": [
+    20,
+    692.1,
+    350,
+    16
+   ],
+   "desk": [
+    968,
+    25.1,
+    450,
+    19
+   ],
+   "font": "Besley",
+   "weight": 500,
+   "size": 16,
+   "colour": "#fbf0d6",
+   "align": "left",
+   "lead": 1.28
+  },
+  "prev": {
+   "phone": [
+    20,
+    782.1,
+    170,
+    15
+   ],
+   "desk": [
+    1222,
+    759.1,
+    200,
+    17
+   ],
+   "font": "Besley",
+   "weight": 600,
+   "size": 15,
+   "colour": "#fbf0d6",
+   "align": "left",
+   "lead": 1.28
+  },
+  "next": {
+   "phone": [
+    189,
+    782.1,
+    185,
+    15
+   ],
+   "desk": [
+    1222,
+    789.1,
+    200,
+    17
+   ],
+   "font": "Besley",
+   "weight": 600,
+   "size": 15,
+   "colour": "#fbf0d6",
+   "align": "right",
+   "lead": 1.28
+  }
+ }
+}

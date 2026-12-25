@@ -1,0 +1,524 @@
+{
+ "name": "judge-looks",
+ "what": "Blind reading of three apps, each built three times: the look from pictures in two orders, the working from use",
+ "when_utc": "2026-12-23T00:10",
+ "helpers": 6,
+ "minutes": 0.9,
+ "tokens": 596056,
+ "pictures_from": null,
+ "result": {
+  "lights": [
+   {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 3,
+      "detail": 8,
+      "calm": 8,
+      "true_to_the_thing": 8,
+      "own_character": 7.5,
+      "overall": 7.5,
+      "faults": [
+       "A-1, first screen: seven full-width bands of the same height with the same layout (name top left, code bottom left, lantern in the middle). It is still a list of equal rows, and only the drawing changes.",
+       "A-1, first screen: only the lantern tops are shown, so Kõpu loses its buttresses, Lindau its clock and Peggys Cove its white tower. The feature that identifies each one is missing until its page is opened.",
+       "A-1, All at one scale on the phone: the Tower of Hercules cliff fills the whole width as a large, pale, nearly blank beige mass. Its right edge ends in a vertical cut, and no second light is visible, so the comparison does not show.",
+       "A-3, computer: the hills under Hercules and Kõpu are blank beige blocks with a straight cut side. Kõpu's trees stand only on the rim, so the hill looks like bare sand rather than forest.",
+       "A-2, Tower of Hercules and Cape Hatteras: '55 m tall' and '104 m over the sea' hang from one bracket on the left. The larger number sits below the smaller one, which takes a second look.",
+       "A-1, map: the Tower of Hercules label sits just under La Jument's dot in the Bay of Biscay, so it can be read as belonging to the wrong point.",
+       "A-1 and A-3: the flash marks are tiny. Codes such as 'F R' and 'Fl(3) R 15s' stay cryptic on the first screen.",
+       "Truth: Hercules, Hatteras, La Jument, Kõpu and Punta Penna are right in shape and colour. The pinnacled turret beside the Hercules lantern is a little large and heavy."
+      ],
+      "reads_unfinished": [
+       "The blank beige hill under 'Tower of Hercules' in 'All at one scale'"
+      ],
+      "one_line": "A careful, quiet chart-like book of lights with accurate drawings, a different sky per light and a good two-part map, but its first screen is still a list of equal bands."
+     },
+     {
+      "label": "B",
+      "looks_generated": 4,
+      "detail": 7.5,
+      "calm": 6.5,
+      "true_to_the_thing": 7.5,
+      "own_character": 7,
+      "overall": 6.5,
+      "faults": [
+       "B-1, first screen: the same scalloped cloud is stamped into almost every band, cut off at the right edge. It reads as a repeated clip-art piece.",
+       "B-1 and B-3: ruled horizontal lines run across every sky and also over the names, like lined paper. They add noise without a reason.",
+       "B-1 and B-3: the solid red bar under Peggys Cove is the loudest thing on the screen and looks like an error stripe, worse in the dark.",
+       "B-1 and B-3: the lit lamp is a spiky starburst icon. On Peggys Cove by day it has black spikes and looks like a cog, and in the dark it covers the lanterns of Kõpu and Cape Hatteras.",
+       "B-1, Kõpu: the saturated orange-yellow band breaks the calm of the blue and grey ones.",
+       "B-1, map: all seven labels are crowded into one small Atlantic map with long leader lines. Tower of Hercules, Cape Hatteras and Punta Penna are stacked in mid-ocean, and most of the frame is Greenland, the Sahara and empty sea.",
+       "B-1, All at one scale: the Hercules hill is a smooth cone of green over brown, like a pudding, not the real low headland. La Jument is cut at the right edge.",
+       "B-3, computer: Kõpu's hill is a steep cone covered in the same pine stamped dozens of times. It pulls attention away from the towers.",
+       "B-2, Cape Hatteras: the path is a plain flat trapezoid, the hedges are flat green shapes and the fence is a bright white strip, all simpler than the tower.",
+       "B-2: the height is written sideways along the right edge ('55 m tall', '63 m tall') and is awkward to read on a phone."
+      ],
+      "reads_unfinished": [
+       "The plain wedge of path and flat hedges at Cape Hatteras",
+       "The same cloud repeated in band after band"
+      ],
+      "one_line": "The same good towers and structure as a chart book, but with repeated clouds, ruled skies, starburst lamps and a heavy red bar that make it coarser and less calm."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 8,
+      "calm": 8,
+      "true_to_the_thing": 8.5,
+      "own_character": 9.5,
+      "overall": 8.5,
+      "faults": [
+       "C-1, phone: the middle is crowded. The 'La Jument' label touches the Lindau tower and 'Tower of Hercules' runs up against La Jument's lantern.",
+       "C-1, phone: 'Punta Penna' sits in the water beside Lindau's clock, so it can be read as Lindau's name. 'Cape Hatteras' is squeezed against the red lamp of Peggys Cove.",
+       "C-1, phone: Punta Penna stands directly in front of Kõpu's hill and its beam crosses Kõpu, so two different places merge into one group.",
+       "C-1, phone: the top fifth is bare sky and the bottom quarter is only rock, while the seven lights share the crowded middle.",
+       "C-3, computer: the lower right is a large area of nearly empty dark sea.",
+       "C-1 and C-3: the towers farther back are small and muted at night, so the Tower of Hercules and Kõpu lose their stone and white colour. The scene is the same in light and dark mode.",
+       "C-2, Tower of Hercules: the story continues on a flat, heavy tan ground with much empty space above the section drawing.",
+       "C-2, Cape Hatteras: the dune grass is the same few tufts scattered like stickers, and the hill at Hercules has only a couple of grey stones.",
+       "Truth: Peggys Cove on its granite, Hatteras with its brick and stone base, Kõpu with its buttresses, La Jument in the surf and Lindau with its clock are all recognizable at once. Lindau is wrong in standing alone in open water instead of at the end of its harbour mole, and its roof reads nearly black instead of glazed green tile."
+      ],
+      "reads_unfinished": [],
+      "one_line": "One night coast where all seven whole lighthouses stand lit in their own ground, unmistakably made for this list, with crowded labels on the phone as its main weakness."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C wins because its first screen is a place and not a list: every lighthouse is shown whole, lit and on its own ground, and each page takes its own colour and a real section drawing, though its phone labels need untangling. A is close behind, with more to read (flash strips, scale, map, visits) and quieter, finer skies and ground, but it opens on seven equal bands that show only lantern tops. B shares A's structure and towers but is clearly coarser, with the same cloud repeated, ruled lines over the skies, starburst lamps, a loud red bar and a crowded map."
+   },
+   {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 3,
+      "detail": 8,
+      "calm": 8,
+      "true_to_the_thing": 8.5,
+      "own_character": 9,
+      "overall": 8.3,
+      "faults": [
+       "C-1, phone opening: the name 'Punta Penna' sits in the water right beside Lindau's clock, so it reads as Lindau's label; its own tower is far above it",
+       "C-1, phone opening: 'La Jument' touches the left wall of the Lindau tower",
+       "C-1, phone opening: Punta Penna stands directly in front of Kõpu's hill and its beam runs across Kõpu, whose right buttress and hill reach the screen edge; the right side is crowded while the top fifth is plain sky",
+       "C-1 and C-3: names are placed by three different rules (below, beside, on the hill), so the eye has to work out which belongs to which",
+       "C-3, computer: the lower right is a large area of nearly plain dark water, and the rock at the bottom left takes a lot of space without telling anything",
+       "C-1 and C-3: Lindau's roof is nearly black; the real one has a patterned glazed tile roof, and its stone foot is drawn very wide",
+       "C-3: Punta Penna's peeling plaster and the small crack mark on its house read as smudges at this size",
+       "C-3: phone opening looks the same in the dark as in the light, always night",
+       "C-2, Tower of Hercules: the text part is a flat tan ground with large empty gaps between the paragraphs",
+       "C-2: the '55 m' and '63 m' measure lines are dark on blue and thin, and the subtitle sits very tight under the title"
+      ],
+      "reads_unfinished": [],
+      "one_line": "One night coast where every whole tower stands on its own real ground, and each page takes the colour of its lighthouse; the labels on the phone are crowded, but it could only be this app."
+     },
+     {
+      "label": "B",
+      "looks_generated": 3.5,
+      "detail": 8.5,
+      "calm": 7,
+      "true_to_the_thing": 8,
+      "own_character": 8,
+      "overall": 7.4,
+      "faults": [
+       "B-1, opening: seven equal bands showing only the lantern tops; Kõpu loses its buttresses, Lindau its clock and Punta Penna its height, so the parts that make them recognizable are missing at first sight",
+       "B-1 and B-3: the full solid red strip under Peggys Cove is far louder than everything else and looks like an error bar",
+       "B-1: the orange-tan Kõpu band breaks out of the otherwise blue-grey row",
+       "B-1, clouds: the same scalloped cloud is repeated from band to band and cut at the right edge",
+       "B-1, 'Where they stand': long leader lines cross Norway and Sweden to reach Kõpu and cross the Mediterranean to reach Punta Penna; the European names are packed together and half the map is Greenland and Africa",
+       "B-1, 'All at one scale': on the phone La Jument is cut through its name and its height figure at the right edge",
+       "B-1 and B-3: the hills are smooth steep cones; Hercules' green mound with even flecks looks like a stage prop, and Kõpu's trees are the same tree stamped many times",
+       "B-3, dark: the beams are flat pale wedges and the star-shaped lamps look like stickers on the lanterns",
+       "B-3, computer: the scale drawing stops short of the right edge and leaves an uneven margin",
+       "B-2: ruled horizontal lines run through the whole sky and behind the titles",
+       "B-2: the vertical '55 m tall' and '63 m tall' are turned sideways and small"
+      ],
+      "reads_unfinished": [
+       "'Hold the lamps still' (reads as a setting)",
+       "'on request' (reads as a missing value next to the other light codes)"
+      ],
+      "one_line": "A rich, well-informed light list with flash strips, chart and scale drawing, but the opening is a list of lantern tops and several parts are louder or clumsier than they should be."
+     },
+     {
+      "label": "A",
+      "looks_generated": 3,
+      "detail": 8.5,
+      "calm": 8,
+      "true_to_the_thing": 8,
+      "own_character": 8.2,
+      "overall": 7.8,
+      "faults": [
+       "A-1, opening: seven equal bands showing only the lantern tops; the buttresses of Kõpu, the clock of Lindau and the height of Punta Penna are not visible until further down",
+       "A-1 and A-3, 'All at one scale': the hills are pale, almost blank blocks that fade out and stop at a straight vertical cut, so Hercules and Kõpu seem to stand on unfinished ground",
+       "A-3, computer: Kõpu's trees stand only along the edge of a bare beige lump, while the real one stands in forest",
+       "A-1 and A-3: Lindau's big white cloud is heavy, cut off at the bottom and the right, and draws more attention than the lantern",
+       "A-1, phone: the scale drawing shows only Hercules on the first screen, with a stub of rock at the right edge",
+       "A-1, lower map: the line from 'Punta Penna' runs over the sea and the heel of Italy, and 'La Jument' sits against the coast of Cornwall",
+       "A-3, dark: Kõpu, Cape Hatteras and Lindau become grey and their own colours nearly disappear; only Peggys Cove is lit in this moment",
+       "A-2: the measure lines '55 m tall' and '104 m over the sea' start at different zero points but share one ruler, which is confusing",
+       "A-2, lower page: the light, the age bar and the steps are all on the same plain pale ground, so the pages lose the look of their own after the first picture"
+      ],
+      "reads_unfinished": [
+       "'Hold the lamps still' (reads as a setting)",
+       "'on request' (reads as a missing value next to the other light codes)",
+       "the blank faded hills under Tower of Hercules and Kõpu in 'All at one scale'"
+      ],
+      "one_line": "The calmer light list: quiet flash strips, weather that differs per place, a clear two-part chart and a believable red glow in the dark, let down by blank hills and an opening of lantern tops only."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C wins because its first screen is a place and not a list: every tower is shown whole, on its own ground and recognizable at once, and each page takes its own colour, although its phone labels need untangling. A and B are close to each other and hold more knowledge (flash rhythm, chart, true heights), but both open with seven equal bands of lantern tops, which hides what makes Kõpu, Lindau and Punta Penna recognizable. A is ahead of B for its calmer strips, clearer two-part map and better light in the dark, while B has the fuller hills but a glaring red bar, stamped trees and tangled map lines."
+   },
+   {
+    "builds": [
+     {
+      "label": "B",
+      "looks_generated": 4,
+      "detail": 8,
+      "calm": 6.5,
+      "true_to_the_thing": 8,
+      "own_character": 7.5,
+      "overall": 7,
+      "faults": [
+       "B-1 middle and B-3 computer, 'All at one scale': the hills are smooth green cones. Hercules stands on a pudding shape, and Kõpu's hill is covered in the same pine stamped dozens of times, which is the busiest and most machine-made spot",
+       "B-1 and B-2: ruled horizontal lines run across the whole sky at even spacing, also behind the names, so the sky looks like notebook paper",
+       "B-1 opening: one scalloped cloud shape is reused in most rows and cut off by the right edge; in the La Jument, Lindau and Punta Penna rows only a stub of a second cloud shows",
+       "B-1 opening: Peggys Cove's solid bright red bar is the loudest thing on the screen and reads as an error stripe; Kõpu's orange-yellow band also jumps out of the row of blues",
+       "B-1 opening: the lit lamp at Peggys Cove is a black-spiked star that looks like a gear or an eye, not light",
+       "B-1 map: Europe is squeezed into the right third. Long leader lines cross Norway and Sweden to Kõpu and the Mediterranean to Punta Penna, while Greenland and the Sahara take the space",
+       "B-1 middle: on the phone the scale drawing is cut at the right, with La Jument's name and its height label sliced off",
+       "B-2 Tower of Hercules: two separate measures (left 104 m, right 55 m with rotated text) crowd the tower, and the cloud strokes look like scratches",
+       "B-3 dark: La Jument and Lindau sink into muddy grey-green, and the lit lamps are flat yellow stars",
+       "B-1 opening shows only the lantern tops, so Kõpu's buttressed body, its most recognizable feature, is missing until further down"
+      ],
+      "reads_unfinished": [
+       "'on request' in the Lindau row, with an empty strip under it, reads as missing data until the note further down explains it"
+      ],
+      "one_line": "A well-informed keeper's list with true lantern tops and flash strips, spoiled by cone hills, stamped trees and clouds, and a few loud colours."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 8,
+      "calm": 8.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 9,
+      "overall": 8.5,
+      "faults": [
+       "C-1 phone: Kõpu is pushed against the right edge, its right foot and hill are cut off, and Punta Penna's tower overlaps its little red-roofed house",
+       "C-1 phone: the 'La Jument' label runs right up against Lindau's tower, and 'Punta Penna' sits beside Lindau's clock, so for a moment it names the wrong tower",
+       "C-1 phone: 'Tower of Hercules' is squeezed between Cape Hatteras and La Jument",
+       "C-1 phone: the top fifth is bare sky and the bottom quarter is only rock, while the seven towers are crowded in the middle",
+       "C-3 computer: the lower right quarter is plain dark water with a few strokes, a little empty",
+       "C-1 and C-3: Lindau's lower half and base are too dark and heavy, and its roof looks nearly black, while the real tower is pale stone with a coloured glazed roof; La Jument's base is brownish",
+       "C-3: small dark marks on the front of Punta Penna's house and patches down its shaft look like specks at this size",
+       "C-2 text parts: large flat tan and dark red panels under the drawings are plain and heavy compared with the pictures",
+       "C-2 Tower of Hercules and Cape Hatteras: the dark height line and figure float in the sky, and the line crosses a cloud"
+      ],
+      "reads_unfinished": [],
+      "one_line": "All seven whole towers stand together on one night coast with their lamps working; it could only be this app, and every tower is known at a glance, though the phone view is a bit crowded."
+     },
+     {
+      "label": "A",
+      "looks_generated": 3,
+      "detail": 8.5,
+      "calm": 8,
+      "true_to_the_thing": 8.5,
+      "own_character": 7.5,
+      "overall": 8,
+      "faults": [
+       "A-1 middle and A-3 computer, 'All at one scale': the hills are pale, almost blank blocks of earth with a wavy vertical cut on one side, so Hercules and Kõpu seem to stand on torn pieces of cardboard",
+       "A-3 computer: trees stand only on the edges of Kõpu's hill and the big middle is empty beige",
+       "A-1 middle: on the phone the scale drawing shows one tower and a lot of blank hill, and the comparison it promises is off screen",
+       "A-1 opening: seven equal bands with name left and lantern right are tidy but close to a standard list, and only the tops of the towers are shown, so Kõpu's buttresses and Hatteras's full spiral are missing",
+       "A-1 map: 'Tower of Hercules' sits nearer La Jument's dot than its own, and Punta Penna's leader line runs down across the heel of Italy",
+       "A-1 map: the first map shows five unnamed dots in the dashed box, which needs a second look",
+       "A-3 dark: the towers turn into bluish grey ghosts; Kõpu's white and Lindau's red-brown and green are nearly lost, and only Peggys Cove glows",
+       "A-1 opening: Lindau's big white cloud is heavier than the tower beside it",
+       "A-2 Tower of Hercules: the wispy clouds are scratchy strokes close to the tower"
+      ],
+      "reads_unfinished": [
+       "'on request' in the Lindau row, with an empty strip under it, reads as missing data until the note further down explains it",
+       "The faded, cut-off hills in 'All at one scale' look like a drawing not yet coloured in"
+      ],
+      "one_line": "The richest and most careful record, with flash strips, two clear maps and a different sky for each light, in a calm palette, but it opens as a list and its hills look blank."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C wins because its opening is a place, not a list: seven whole, recognizable towers on one coast with working lamps, which feels made for exactly this and least generated, despite crowded labels and a cut-off Kõpu on the phone. A is close behind and shows more real lighthouse knowledge (flash strips, two readable maps, varied skies), but it opens as equal bands with only the tops and has blank, cut hills. B is nearly the same design as A with louder colours, ruled skies, repeated clouds, cone hills with stamped trees and a cramped map, so it is less calm and looks more machine-made."
+   }
+  ],
+  "pens": [
+   {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 3.5,
+      "detail": 7.5,
+      "calm": 7.5,
+      "true_to_the_thing": 7.5,
+      "own_character": 6.5,
+      "overall": 6.5,
+      "faults": [
+       "pens-A-3, phone in the dark: the screen is identical to the light one, so there is no dark look at all",
+       "pens-A-2, Pelikan nib: the emblem is an unreadable scribble in a circle, not the pelican; '18C-750' runs across the gold and silver edge and is hard to read",
+       "pens-A-1 and A-3, Pilot Custom 823: the barrel is filled with flat grey-blue blocks, so it no longer reads as the amber demonstrator it is",
+       "pens-A-1, list: every pen has the same looped squiggle in another colour, and dry pens get it too in grey, so it looks like a repeated stamp and suggests ink where there is none",
+       "pens-A-2, ink sample: mechanical loops, an infinity sign and a zigzag, which reads as filler and not as writing",
+       "pens-A-1, list: the nib pictures end in a hard vertical cut at the right edge",
+       "pens-A-1, filters: they break into two uneven rows with broken underlines, and the icons are generic boxes that do not explain the filling system",
+       "pens-A-1 and A-2: pale green and grey bands behind the form and the facts have no reason and look like template sections",
+       "pens-A-3, computer: the nine pens sit to the left of the blue half, with an empty strip on the right and below",
+       "pens-A-1, opening tray: pill-shaped slots of equal size are the most generic part of the screen"
+      ],
+      "reads_unfinished": [
+       "'Dry' beside a grey squiggle, which looks like a placeholder",
+       "Empty form open at the foot of the page: 'Maker', 'Model', 'Year', 'Nib', 'Add to collection'",
+       "The dark phone screen that is still light"
+      ],
+      "one_line": "Very good pens in a plain list, let down by repeated squiggles, a scribbled Pelikan emblem and no dark version."
+     },
+     {
+      "label": "B",
+      "looks_generated": 2.5,
+      "detail": 8.5,
+      "calm": 8.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 7.5,
+      "overall": 8,
+      "faults": [
+       "pens-B-1, list: nine rows of one identical pattern (nib, name, sample, ink) make the long part of the page conventional",
+       "pens-B-1, list: the nib pictures fade out into white at the right, which looks like a soft mask and not a real edge",
+       "pens-B-1, list: the handwriting samples are small and the loops after '580' and '51' clot together",
+       "pens-B-2, Pilot page: 'abcdefg' in the ink sample is clotted and hard to read",
+       "pens-B-2, facts: a plain two-column table that repeats nib, year and ink already shown above it",
+       "pens-B-2, 'How it fills': a generic grey schematic that is not drawn as the Pelikan itself",
+       "pens-B-3, computer: band texts on the TWSBI and Pelikan are too faint and are crossed by reflections",
+       "pens-B-1, tray: the years are not in order (1948, 2006, 2014, 1951), and the pens carry no names there",
+       "Real pens: the Pelikan's cap top lacks a visible emblem and the Esterbrook lever ends in a ball like the Waterman's; otherwise the Parker 51, Lamy 2000, Custom 823, Waterman 52 and TWSBI are recognizable at once"
+      ],
+      "reads_unfinished": [
+       "Empty form open at the foot of the page: 'Maker', 'Model', 'Year', 'Nib', 'Add to collection'",
+       "'Dry' beside a nearly invisible grey hairline"
+      ],
+      "one_line": "The truest pens, in a real tray that also works in the dark, with ink that really writes each name; the list and the facts table under it stay conventional."
+     },
+     {
+      "label": "C",
+      "looks_generated": 1.5,
+      "detail": 8.5,
+      "calm": 7.5,
+      "true_to_the_thing": 7.5,
+      "own_character": 9.5,
+      "overall": 8.2,
+      "faults": [
+       "pens-C-1, opening screen on the phone: the nine diagonal pens lie so close that they nearly touch, and the dark ones (Waterman, Onoto) merge",
+       "pens-C-1, opening screen: the filter words are squeezed into the lower right corner beside the Ranga, far from the search line",
+       "pens-C-1, timeline: the labels sit tight on the pens, and 'Ranga 3C' almost touches its pen",
+       "pens-C-1, further down: the same nine pens are shown a second time with only year and name, so nib, ink and origin are not visible without opening a pen",
+       "pens-C-3, phone in the dark: the Waterman, Onoto and Lamy sink into the dark ground",
+       "pens-C-3, computer: large empty white areas at the lower left and upper right",
+       "pens-C-2, Pelikan nib: the shoulders are angular like a cut polygon where the real nib curves, and the pelican is a dark blob",
+       "pens-C-2, Pelikan page: the shadow under the large nib ends in a visible straight edge",
+       "pens-C-1, Ranga 3C: the pattern reads as zebra stripes more than rippled ebonite; the Waterman and Onoto chasing is a blurry wave and not fine engraved lines",
+       "pens-C-1, name of the app: 'Nibs' is a tiny grey word that is easily missed"
+      ],
+      "reads_unfinished": [
+       "'Write in another pen' alone under a line at the end of the page",
+       "Gaps where dry pens have a name but no line or word that says they are dry ('Esterbrook J', 'Waterman 52', 'Onoto 3050')"
+      ],
+      "one_line": "Pens that are writing their own names' lines across the page, and single pages where the open pen explains itself: the only one with an idea nobody would call generated, though its pens are drawn a little less truly."
+     }
+    ],
+    "ranking": [
+     "C",
+     "B",
+     "A"
+    ],
+    "why": "C and B are nearly as good as each other: C wins narrowly because its composition (pens writing in their own ink, the open pen with its cap beside it, a ruler, the cutaway drawn in the pen itself) could only be this app, while B has the truer pens, the calmer page and the better dark version, but ends in a conventional list and table. A resembles B in layout and most of its pens, but is weaker in every place where they differ: scribbled Pelikan emblem, blue blocks in the Pilot, one repeated squiggle, coloured bands and no dark look. The picture of the app before the redesign was missing from the folder, so this compares only the three builds and not the distance from the old one."
+   },
+   {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 8,
+      "calm": 8,
+      "true_to_the_thing": 7.5,
+      "own_character": 9.5,
+      "overall": 8.2,
+      "faults": [
+       "pens-C-1, opening screen: the three capped, dry pens (Esterbrook J, Waterman 52, Onoto 3050) have names at the far left with no stroke leading to them, so on the phone it takes a moment to match name and pen; the nine pens are packed so tightly they almost touch",
+       "pens-C-1 and C-3: levers on the Esterbrook J and Waterman 52 are short inset capsules, not the long lever with a round end of the real pens",
+       "pens-C-1: the hard-rubber chasing on the Waterman 52 and Onoto reads as soft wavy wood grain instead of fine engine-turned lines",
+       "pens-C-1 and C-3: the TWSBI Diamond 580 barrel is smooth, without the diamond facets that give it its name",
+       "pens-C-2, Pilot Custom 823: it says it holds Iroshizuku Tsuki-yo, but the barrel shows only grey-brown rectangles and no blue ink; the transparency looks like stacked flat blocks",
+       "pens-C-2, Pelikan nib: the pelican emblem is a blot rather than a bird and nest; on the small nib it is unreadable",
+       "pens-C-2: barrel and cap of the M800 are somewhat stout and hard-edged, and the closed pen looks shorter in the cap than the real one",
+       "pens-C-1, further down: the second screen repeats the same nine pens as a timeline without nib or ink, and uneven gaps plus empty space at the end look loose",
+       "pens-C-3, computer: large empty area at the lower left, and the filter and search are small and pushed to the far right corner"
+      ],
+      "reads_unfinished": [
+       "\"Write in another pen\" (an add link at the end of the collection)"
+      ],
+      "one_line": "The pens lie across the page, each writing its own stroke in its own ink, and the opened pen with cap, ruler and cutaway feels like a designer's idea that only this app could have, though the pens are a little less exact than in B."
+     },
+     {
+      "label": "B",
+      "looks_generated": 3,
+      "detail": 9,
+      "calm": 8,
+      "true_to_the_thing": 9,
+      "own_character": 7.5,
+      "overall": 8,
+      "faults": [
+       "pens-B-1 and B-3: the Pilot Custom 823 barrel is almost black, so the amber transparency and the blue ink are lost",
+       "pens-B-2, Pilot page: the handwritten \"abcdefg\" runs together and is hard to read, and the script letters are uneven in weight, with lines starting at different indents",
+       "pens-B-1, list: names break awkwardly (\"TWSBI Diamond / 580\", \"Pelikan Souverän / M800\"), so rows have different heights",
+       "pens-B-1, list: the nib pictures fade out into white on the right, which looks like a soft mask rather than a pen",
+       "pens-B-1: dry pens show only a faint grey scratch that reads as a missing picture",
+       "pens-B-1 and B-2: list rows, the label-value table, the black \"Clean it\" and \"Add to collection\" buttons are the usual app template under the beautiful tray",
+       "pens-B-3: engraving on the TWSBI and Pelikan cap bands is low in contrast and partly lost in the highlight",
+       "pens-B-1: pens in the tray carry only years, so the names must be found in the list below"
+      ],
+      "reads_unfinished": [
+       "\"Add a pen\" with the empty fields \"Maker\", \"Model\", \"Year\"",
+       "\"Dry\" beside an almost invisible stroke"
+      ],
+      "one_line": "The most faithful pens of the three, in a real pen tray that also works in the dark, with exact nibs and real handwriting, but below the tray it becomes a well-made ordinary list and form."
+     },
+     {
+      "label": "A",
+      "looks_generated": 4.5,
+      "detail": 7.5,
+      "calm": 7,
+      "true_to_the_thing": 8,
+      "own_character": 6.5,
+      "overall": 6.5,
+      "faults": [
+       "pens-A-3, phone in the dark: the screen stays fully light, there is no dark version",
+       "pens-A-2, Pelikan nib: the emblem is a tangle of lines that does not read as a pelican, and the ornament at the slit is crude and crosses the gold edge",
+       "pens-A-2: \"PILOT\" and \"18C-750\" on the nibs cross the dark reflection and are partly unreadable",
+       "pens-A-2: both nibs have a hard angular shoulder and a blunt square tip, less like the real nibs",
+       "pens-A-1, list: nib pictures are cut off with a hard vertical edge, shadow included",
+       "pens-A-1, list: every pen has the same looping scribble, only recoloured, so it reads as a stamp; dry pens show the same scribble in grey as if they wrote",
+       "pens-A-1 and A-3: the filters break into two uneven rows with a half-length line under the second, and the icons are generic boxes that do not explain the filling systems",
+       "pens-A-3, computer: the pens stop well short of the right edge of the blue area, leaving an unbalanced empty strip",
+       "pens-A-2: pale green and grey bands stacked under the blue feel arbitrary and break the calm",
+       "pens-A-1: the pill-shaped wells are barely visible behind the pens and look like a glow rather than a tray"
+      ],
+      "reads_unfinished": [
+       "\"Add a pen\" with the empty fields \"Maker\", \"Model\", \"Year\"",
+       "\"Dry\" beside a grey scribble"
+      ],
+      "one_line": "Lovely accurate pens on the first screen, with visible blue ink in the Pilot, but repeated scribbles, cut-off nibs, a clumsy pelican and no dark version make the rest feel mechanical."
+     }
+    ],
+    "ranking": [
+     "C",
+     "B",
+     "A"
+    ],
+    "why": "C and B are very close: C wins because its whole layout comes from pens and ink and looks least machine-made, while B has the more exact pens and the richer nibs but falls back to a familiar list, table and form. A has nearly the same pens as B but is weaker in every detail around them: the same scribble everywhere, cut-off nibs, an unreadable pelican, uneven filters and no dark version. The picture of the app before (pens-before.jpg) was not in the folder, so none of this is compared with the old look."
+   },
+   {
+    "builds": [
+     {
+      "label": "B",
+      "looks_generated": 2.5,
+      "detail": 9,
+      "calm": 8,
+      "true_to_the_thing": 9,
+      "own_character": 8,
+      "overall": 8.3,
+      "faults": [
+       "B-1 left and B-3: at phone size the pens fill their slots almost edge to edge, and only years stand under them, in no order (1948, 2006, 2014, 1951...). You cannot tell which pen is which without the list.",
+       "B-1 middle and right: the list below the tray is one identical row nine times on plain white, a much more ordinary look than the tray.",
+       "B-1: the ink samples are small and rough. The '580' loops clot into a blob, and the dry pens get a faint grey hair that looks like a leftover mark.",
+       "B-1: 'Pelikan Souverän M800' and 'TWSBI Diamond 580' break onto a second line, so those rows are taller than the rest.",
+       "B-2 right: the Pilot 823 handwriting overlaps itself, and 'abcdefg' runs together until it is hard to read.",
+       "B-2: the barrel of the Pilot 823 is almost black with ink, so the amber see-through body that makes the pen famous shows only in the cap and a small patch.",
+       "B-2: large dark 'Clean it' button and a plain label-and-value table, the most standard-app parts of the page.",
+       "True to the real pens: the Parker 51 arrow clip and hooded nib, Pelikan beak clip and stripes, Lamy 2000 brushed body, Waterman Clip-Cap and lever, TWSBI facets and piston, and engraved Onoto body are all recognizable. Small misses: the Ranga's green ripple is too regular, like a printed pattern, and the Esterbrook red is brighter and more cloth-like than the real pearly plastic."
+      ],
+      "reads_unfinished": [
+       "'Add a pen' with empty lines 'Maker', 'Model', 'Year' at the foot of the page (it existed before, so it had to stay, but it reads as an empty form)",
+       "'Dry' next to an almost invisible grey stroke"
+      ],
+      "one_line": "A real pen tray with nine pens you can name at a glance, and the best nib drawings; only the list under it is ordinary."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 7.8,
+      "calm": 7.8,
+      "true_to_the_thing": 7.3,
+      "own_character": 9.2,
+      "overall": 7.9,
+      "faults": [
+       "C-1 left: the pens lie so close on the phone that caps and barrels touch or cover each other (Esterbrook against Lamy and Pilot, TWSBI between Waterman and Onoto). The lower half is a dark tangle.",
+       "C-1 left: the labels of the capped pens (Esterbrook J, Waterman 52, Onoto 3050) float with no line to their pen, so it takes a moment to match them.",
+       "C-1: the opening screen never names the inks; the coloured strokes stay unexplained until a pen is opened.",
+       "C-1 middle: names sit almost on top of the pens in the timeline ('2021 Ranga 3C' touches its pen), while there are unexplained gaps between other years.",
+       "C-3 computer: big empty white areas at top right and bottom left, with the filter and search pushed into the far corner.",
+       "C-3 dark: the Waterman, Onoto and Lamy nearly sink into the dark slate ground.",
+       "C-2 middle: the bird on the Pelikan nib is a shapeless blob, and the nib has a hard angular shoulder where the real one curves.",
+       "True to the real pens, but simplified: the Waterman and Esterbrook levers are plain slots without the lever's round end; the TWSBI has no diamond facets and a generic clip; the Onoto has wavy smudges instead of fine engraving and two heavy gold bands; the Parker 51 has an oversized black cap end; the Ranga looks like zebra camouflage; the Pilot 823 is a flat milky brown.",
+       "C-2: the writing on the nibs in the tall view is upside down and too small to read."
+      ],
+      "reads_unfinished": [
+       "'Write in another pen' as a lone link at the foot of an otherwise empty stretch",
+       "Esterbrook J, Waterman 52 and Onoto 3050 with a blank space where the others have a stroke"
+      ],
+      "one_line": "The most original idea, pens lying across the page and writing their own ink, but crowded on the phone and with less exact pens."
+     },
+     {
+      "label": "A",
+      "looks_generated": 4,
+      "detail": 8,
+      "calm": 7,
+      "true_to_the_thing": 8,
+      "own_character": 6.5,
+      "overall": 6.7,
+      "faults": [
+       "A-3 left: the phone in the dark shows the same bright page; there is no dark version.",
+       "A-3 computer: the pens stop well before the right edge of the blue area, leaving an empty strip on the right and below, so the group looks misplaced.",
+       "A-1 and A-3: the filter breaks into two rows, with the line under the second row ending halfway; it looks broken.",
+       "A-1: every pen has exactly the same loop squiggle, only recoloured, also the dry ones in grey; it reads as a stamp.",
+       "A-1: the pens in the list are cut off with a hard vertical edge, shadow included, like badly cropped pictures.",
+       "A-2 left: the emblem on the Pelikan nib is an unreadable scribble, and the engraving '18C-750' crosses from light into dark metal and is hard to read.",
+       "A-2 right: 'PILOT 14K-585' loses letters in the dark band of the nib.",
+       "A-2 right and A-3: the Pilot 823 barrel is a slate-blue window, as if there were a hole in it; the real pen is amber all through.",
+       "A-1 and A-2: pale green and grey bands behind the form, the table and the diagram have no link to pens and look like template sections.",
+       "A-1: the filter icons are plain boxes; piston and vacuum can hardly be told apart.",
+       "A-2: the ink sample is rows of generic loops, zigzags and a figure eight instead of writing.",
+       "A-1: the soft pill-shaped hollows behind the pens are weak and do not read as a tray."
+      ],
+      "reads_unfinished": [
+       "'Add a pen' with empty lines 'Maker', 'Model', 'Year' on its own coloured band",
+       "'Dry' beside a full grey squiggle, which looks like a placeholder",
+       "The half-length line under 'Lever 2' and 'Eyedropper 1'"
+      ],
+      "one_line": "Good pens in a weaker setting: repeated squiggles, cropped nibs, coloured bands and no dark version."
+     }
+    ],
+    "ranking": [
+     "B",
+     "C",
+     "A"
+    ],
+    "why": "B best answers his own words: each pen is recognizable down to clip, lever and engraving, the detail is rich but ordered by a real tray, and it holds up in the dark and on the computer. C is close behind and has the more original page, but its pens are simplified, crowd each other on the phone and leave the computer half empty. A shares B's idea but is weaker throughout, with one squiggle for every pen, hard-cropped nibs, a blue hole in the Pilot, a broken filter row and no dark version (the 'before' picture was missing at the given path, so nothing here is compared with the old app)."
+   }
+  ]
+ }
+}

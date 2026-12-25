@@ -1,0 +1,104 @@
+{
+ "stones-r1": {
+  "A": "mk14",
+  "B": "tue",
+  "C": "mk19",
+  "D": "lean13",
+  "E": "mk21",
+  "F": "mk22"
+ },
+ "stones-r2": {
+  "A": "tue",
+  "B": "mk19",
+  "C": "mk21",
+  "D": "lean13",
+  "E": "mk14",
+  "F": "mk22"
+ },
+ "stones-r3": {
+  "A": "tue",
+  "B": "mk14",
+  "C": "mk22",
+  "D": "mk21",
+  "E": "mk19",
+  "F": "lean13"
+ },
+ "jobs-r1": {
+  "A": "lean13",
+  "B": "mk14",
+  "C": "mk17",
+  "D": "tue",
+  "E": "mk16",
+  "F": "mk22",
+  "G": "mk21"
+ },
+ "jobs-r2": {
+  "A": "mk22",
+  "B": "mk17",
+  "C": "mk14",
+  "D": "mk21",
+  "E": "mk16",
+  "F": "lean13",
+  "G": "tue"
+ },
+ "jobs-r3": {
+  "A": "lean13",
+  "B": "mk21",
+  "C": "mk17",
+  "D": "tue",
+  "E": "mk22",
+  "F": "mk16",
+  "G": "mk14"
+ },
+ "cards-r1": {
+  "A": "mk21",
+  "B": "lean13",
+  "C": "tue",
+  "D": "mk17",
+  "E": "mk14",
+  "F": "mk22"
+ },
+ "cards-r2": {
+  "A": "mk17",
+  "B": "mk14",
+  "C": "tue",
+  "D": "mk22",
+  "E": "mk21",
+  "F": "lean13"
+ },
+ "cards-r3": {
+  "A": "lean13",
+  "B": "mk17",
+  "C": "mk14",
+  "D": "tue",
+  "E": "mk22",
+  "F": "mk21"
+ },
+ "photos-r1": {
+  "A": "mk22",
+  "B": "mk18",
+  "C": "mk14",
+  "D": "mk15",
+  "E": "tue",
+  "F": "mk21",
+  "G": "lean13"
+ },
+ "photos-r2": {
+  "A": "mk21",
+  "B": "lean13",
+  "C": "mk22",
+  "D": "mk15",
+  "E": "mk14",
+  "F": "tue",
+  "G": "mk18"
+ },
+ "photos-r3": {
+  "A": "mk18",
+  "B": "mk22",
+  "C": "mk21",
+  "D": "mk15",
+  "E": "mk14",
+  "F": "tue",
+  "G": "lean13"
+ }
+}

@@ -1,0 +1,332 @@
+{
+ "name": "judge-second-exam",
+ "what": "Blind reading of five kinds of work the brain was never tuned on, each built three or four times; every reader has letters and an order of their own",
+ "when_utc": "2026-12-23T12:12",
+ "helpers": 3,
+ "minutes": 0.9,
+ "tokens": 309542,
+ "pictures_from": null,
+ "result": [
+  {
+   "t": "jobs",
+   "reader": 1,
+   "r": {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 3,
+      "detail": 6.5,
+      "calm": 8,
+      "true_to_the_thing": 7.5,
+      "own_character": 8.5,
+      "made_for_each_device": 7.5,
+      "overall": 6.8,
+      "faults": [
+       "A-5 right and A-2 second screen: the harbour is a flat blue rectangle cut into the brown, the piles stand in solid earth and the boat floats in a box; it looks undrawn",
+       "A-5 and A-2: the Bergen mountain is a bare blue-grey blob without any detail behind finely drawn houses",
+       "A-1 third screen: the word 'today' under the time scale has the tail of its y cut off",
+       "A-1 middle: the birds fly into the tower, and the tower is a plain block",
+       "A-1, A-5: the measuring poles are solid red or half red and half white, so they read as a progress bar and their meaning is not explained",
+       "A-1 and A-5: a wide blank brown area under the text of the day's task, with no link or next action",
+       "A-3 right: the four wishes are only grey lines of text beside a thick white bar; the white part looks stronger than the wish that is met"
+      ],
+      "reads_unfinished": [
+       "the empty brown band under 'so have both scanned before you begin.'",
+       "the flat blue box of water at Bergen and Rostock"
+      ],
+      "one_line": "A strong idea made for a landscape architect, but the ground, the water and the mountain are still flat shapes and the tasks end in empty brown."
+     },
+     {
+      "label": "B",
+      "looks_generated": 2.5,
+      "detail": 7.5,
+      "calm": 8,
+      "true_to_the_thing": 8,
+      "own_character": 8.7,
+      "made_for_each_device": 8,
+      "overall": 7.6,
+      "faults": [
+       "B-5 right and B-2 second screen: the piles of the wharf still stand in dry earth beside a rectangular tank of water",
+       "B-5 and B-2 fourth screen: the stone quay post ends in mid-earth and looks pasted on",
+       "B-1 third screen: the word 'today' under the time scale has the tail of its y cut off",
+       "B-1, B-5: the ground below the scenes is one flat brown, heavy over half the screen",
+       "B-5: the small houses on the Bergen slope float at one size without ground under them",
+       "B-4: the dark version is only a darker sky, with unlit windows in the gate"
+      ],
+      "reads_unfinished": [
+       "the large plain brown ground under the drawings"
+      ],
+      "one_line": "The same section through the land, with a real mountain, readable poles, icons for the wishes and a clear action under each task, but the harbour is still a box and the earth is empty."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 8.8,
+      "calm": 7.8,
+      "true_to_the_thing": 8.4,
+      "own_character": 9.2,
+      "made_for_each_device": 8.3,
+      "overall": 8.4,
+      "faults": [
+       "C-5 and C-1 first screen: the edges of the soil layers run behind the paragraphs, so lines of text cross from brown into blue-black",
+       "C-5 right: pebbles and a worm lie behind the rule and the heading 'Get ready for Bergen'",
+       "C-1 first screen: the blue-black ground water meets the brown tab bar in a hard edge that does not belong together",
+       "C-1 middle: an unused stretch of plain brown under 'Read Marsk twice' and 'Write to Blau Grün'",
+       "C-1: on the phone the reasons for the jobs worth it are not on the opening screen, only today's tasks",
+       "C-5: the small houses on the Bergen slope float at one size without ground under them"
+      ],
+      "reads_unfinished": [],
+      "one_line": "The section drawing is finished down to the roots, worms, stones and wet piles, and Nora holds what each task needs; it could only be a landscape architect's page."
+     },
+     {
+      "label": "D",
+      "looks_generated": 3,
+      "detail": 8.8,
+      "calm": 7,
+      "true_to_the_thing": 9,
+      "own_character": 8.2,
+      "made_for_each_device": 8.5,
+      "overall": 8.1,
+      "faults": [
+       "D-5 left: around Hamburg, Bremen and Lübeck the pins, labels, leader lines, orange lines and house crowd each other, and several thin leader lines are hard to follow",
+       "D-1 first screen and D-5: a yellow pin beside Lübeck is darkened by the shadow of the red pin and looks dirty",
+       "D-5 left: Britain, Ireland and the open sea fill a large part of the wide screen though no job is there",
+       "D-1 second to fourth screens: the small town maps look alike in peach, green and blue and do not say what kind of job it is",
+       "D-1: the pay bar with 'you now' has no scale line, so the yellow block floats",
+       "D-1: 'water home pay' with one word struck through or dotted under is not explained at first sight",
+       "D-3: glossy pins, soft drop shadows and repeated office tiles feel closer to stock graphics than the maps do",
+       "D-3: the long page of ticks under 'What you want' and 'What they ask' is plain list work"
+      ],
+      "reads_unfinished": [
+       "'Drawn after the job title, not one of their projects.'",
+       "'The ad gives the number of days, not which ones.'"
+      ],
+      "one_line": "The clearest answer to the question: three numbered things today, then the ones worth it with reason, pay and closing day on true relief maps, but crowded in the middle and less personal."
+     }
+    ],
+    "ranking": [
+     "C",
+     "D",
+     "B",
+     "A"
+    ],
+    "why": "C is the same landscape section as A and B but the only one drawn to the end, with real water around the piles, layered earth and Nora holding what each task needs, so it feels made for exactly this job search. D is very close, and is better at saying at once what to do and why a job is worth it, but its map is crowded around Hamburg and its glossy pins and similar town maps have less of a character of their own. B is clear and complete but leaves a boxed harbour and flat brown ground, and A shows the same idea with its mountain, water, poles and actions still bare."
+   }
+  },
+  {
+   "t": "jobs",
+   "reader": 2,
+   "r": {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 7.8,
+      "calm": 8.2,
+      "true_to_the_thing": 8.2,
+      "own_character": 8.6,
+      "made_for_each_device": 8.3,
+      "overall": 7.8,
+      "faults": [
+       "C-1, third screen: the label 'today' under the waiting timeline is cut at the bottom, so the y reads as a v",
+       "C-5 and C-2 (Kystnær): the water at Bergen is a square-cornered block and the pointed piles stand in solid earth instead of in the water, which is wrong for a wharf",
+       "C-5: the lower 40 percent of the computer screen is one flat dark brown field; the third column is short and leaves a hole above its link",
+       "C-1, second screen: empty brown band under 'Read Marsk twice' and 'Write to Blau Grün'",
+       "C-1, second screen: the small lying rods in 'Let these go by' are not explained and hard to read at that size",
+       "C-1 and C-4, first phone screen: only the first of the three tasks is explained; the other two are small tabs"
+      ],
+      "reads_unfinished": [
+       "'today' with its last letter cut off",
+       "the flat brown ground under the drawings, with only a few dashes in it"
+      ],
+      "one_line": "A landscape architect's section drawing as a morning page: charming and clear, with a good wish rod and icons, but the earth is flat and the Bergen water is a box."
+     },
+     {
+      "label": "D",
+      "looks_generated": 2.2,
+      "detail": 8.8,
+      "calm": 8,
+      "true_to_the_thing": 8.5,
+      "own_character": 9,
+      "made_for_each_device": 8.5,
+      "overall": 8.4,
+      "faults": [
+       "D-1 and D-5: the earth layers change colour behind the text, and the edge into the blue groundwater runs through the last lines of the paragraph; still readable, slightly restless",
+       "D-5: a stone and worm layer runs right behind the title 'Get ready for Bergen', and a worm sits on the rule above it",
+       "D-1, second screen: empty brown band under 'Read Marsk twice' and 'Write to Blau Grün'",
+       "D-1, second screen: the small lying rods in 'Let these go by' are not explained",
+       "D-1 and D-4, first phone screen: only the first of the three tasks is explained; the other two are small tabs",
+       "D-2 and D-3: job pages have a large area of plain brown below the picture"
+      ],
+      "reads_unfinished": [],
+      "one_line": "The same section drawing carried to the end: soil layers, stones, groundwater, piles standing in real water, and Nora holding the form, the sketch or the tablet for each task; clearly made for this one person."
+     },
+     {
+      "label": "B",
+      "looks_generated": 3,
+      "detail": 6.8,
+      "calm": 8.1,
+      "true_to_the_thing": 7.3,
+      "own_character": 8.1,
+      "made_for_each_device": 7.8,
+      "overall": 6.9,
+      "faults": [
+       "B-1, third screen: the label 'today' under the timeline is cut at the bottom",
+       "B-5 and B-2 (Kystnær): the mountain is one smooth empty blob and the harbour is a flat blue rectangle with a bare black edge at the right; Bergen looks half drawn",
+       "B-5: nothing to press under the three tasks, and a large empty brown field at the bottom",
+       "B-1 and B-4: an empty gap between the task text and the three tabs, where a link or next step is missing",
+       "B-1, second screen: the last goose of the flock touches the top of the cathedral tower, and the cathedral is only a plain block",
+       "B-1 and B-5: the rods are solid red or red with a white end, so they read as plain poles and not as measuring rods",
+       "B-3: the four wishes are plain text beside a red and white bar, and it is not clear which colour means fulfilled"
+      ],
+      "reads_unfinished": [
+       "the empty space under each task on the phone and the computer",
+       "the bare mountain and square water at Bergen",
+       "'today' with its last letter cut off"
+      ],
+      "one_line": "The same good idea in an earlier state: the scene is lovely at Lübeck and thin at Bergen, and the tasks end without anything to do."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2.3,
+      "detail": 8.9,
+      "calm": 7.5,
+      "true_to_the_thing": 8.9,
+      "own_character": 8.5,
+      "made_for_each_device": 8.4,
+      "overall": 8.2,
+      "faults": [
+       "A-1 and A-5: pins, shadows, threads and the house crowd together around Bremen, Hamburg and Lübeck; a yellow pin lies in the shadow of pin 2 and is dulled by it, another sits on the house",
+       "A-5: the thin leader lines from Stadtgrün Kiel, Alster Plan and Studio Weide cross threads and other pins, so it takes effort to see which pin is whose",
+       "A-5: the coast of Ireland and its shelf line run up against and under the task column at the left, and half the wide map (Britain, Iceland, Faroe) holds no job",
+       "A-1, second to fourth screen: the list repeats one pattern (map, name, text, pay bar, three words), and the town maps look alike at small size",
+       "A-1: the struck-out and dotted-underlined words 'water', 'home' are not explained where they stand",
+       "A-3: the five identical office tiles for the week say little",
+       "A-1: the Kystnær entry says 'second round' but not that the talk is on 29 December at 10:00, which the page should put forward"
+      ],
+      "reads_unfinished": [
+       "'Drawn after the job title, not one of their projects.'"
+      ],
+      "one_line": "A cut-paper relief map of the real north with the three tasks pinned on it: all of today at one glance, pay against what she earns now, and the best facts per job, though crowded around Hamburg and more ordinary further down."
+     }
+    ],
+    "ranking": [
+     "D",
+     "A",
+     "C",
+     "B"
+    ],
+    "why": "D and A are nearly as good as each other: D wins by a little because its drawn sections, soil layers and Nora with the right thing in her hand belong only to a landscape architect and stay calm, while A answers faster (three tasks, places, pay and reasons at a glance) but is crowded around Hamburg and becomes a repeating list below. C is the same idea as D with flat earth, boxed-in water and a cut 'today'. B is the thinnest version of it, with a bare Bergen, unclear rods and empty space where the next step should be."
+   }
+  },
+  {
+   "t": "jobs",
+   "reader": 3,
+   "r": {
+    "builds": [
+     {
+      "label": "D",
+      "looks_generated": 2.5,
+      "detail": 7.8,
+      "calm": 8.4,
+      "true_to_the_thing": 8.2,
+      "own_character": 8.7,
+      "made_for_each_device": 8.2,
+      "overall": 7.7,
+      "faults": [
+       "D-1, third screen: the label 'today' under the time scale has the tail of its y cut off, so it reads 'todav'",
+       "D-5 and D-2 (Kystnær): the harbour is a square tank of water beside piles driven into dry earth, so the quay does not stand in the water; it looks like a diagram error",
+       "D-1 and D-5: the ground behind the text is one flat dark brown, heavy and bare next to the rich drawing above",
+       "D-1, second screen: a large empty brown band under 'Read Marsk twice' and 'Write to Blau Grün'",
+       "D-1: on the phone only the first of the three tasks is explained; the other two are small tabs at the bottom",
+       "D-1: the measuring rods beside the jobs carry the four wishes but nothing on the opening screen says so"
+      ],
+      "reads_unfinished": [
+       "'todav' (cut off 'today')",
+       "'Search for the advertisement' instead of a link to the advertisement itself"
+      ],
+      "one_line": "A lovely cut through the land with the right three tasks, let down by a flat brown underground and a harbour that is a square tank."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2,
+      "detail": 8.9,
+      "calm": 8.2,
+      "true_to_the_thing": 8.5,
+      "own_character": 9.1,
+      "made_for_each_device": 8.4,
+      "overall": 8.5,
+      "faults": [
+       "A-1, first screen and A-5: the layers of the ground change colour behind the running text, and one edge runs through the last line of the paragraph; still readable but slightly restless",
+       "A-5: the thin line above 'Get ready for Bergen' crosses pebbles, a worm and the foot of a pile",
+       "A-1, second screen: a large empty brown band under 'Read Marsk twice' and 'Write to Blau Grün'",
+       "A-1: on the phone only the first of the three tasks is explained; the other two are small tabs at the bottom",
+       "A-1: the measuring rods beside the jobs carry the four wishes but nothing on the opening screen says so",
+       "A-2: under Terra Nord and Grün hoch Drei the lower half is still plain dark brown"
+      ],
+      "reads_unfinished": [
+       "'Search for the advertisement' instead of a link to the advertisement itself"
+      ],
+      "one_line": "The same section through the land, finished: water under the quay, stones, layers, a moon at night, and Nora holding the thing each task needs."
+     },
+     {
+      "label": "C",
+      "looks_generated": 3,
+      "detail": 7,
+      "calm": 8.4,
+      "true_to_the_thing": 7.7,
+      "own_character": 8.4,
+      "made_for_each_device": 7.9,
+      "overall": 7,
+      "faults": [
+       "C-1, third screen: the label 'today' has the tail of its y cut off, so it reads 'todav'",
+       "C-5 and C-2 (Kystnær): the mountain is one empty grey-blue shape without trees or houses, and the harbour is a plain blue rectangle cut into the earth",
+       "C-1 and C-4: an empty gap between the paragraph and the three tabs, with no action to tap",
+       "C-5: the lower band under the three tasks is empty brown and gives the pointer nothing to do",
+       "C-1: the rods in plain red and white blocks read like broken bars, and their meaning is not explained",
+       "C-3: the four wishes are plain lines without signs, the thinnest version of that part",
+       "C-1, second screen: the church in the distance is only a grey block"
+      ],
+      "reads_unfinished": [
+       "'todav' (cut off 'today')",
+       "the empty rectangle of water and bare mountain at Bergen",
+       "the empty space under the first task"
+      ],
+      "one_line": "The same good idea at an earlier stage: bare mountain, box of water, and no action under the tasks."
+     },
+     {
+      "label": "B",
+      "looks_generated": 2.8,
+      "detail": 9,
+      "calm": 7.4,
+      "true_to_the_thing": 9,
+      "own_character": 8.4,
+      "made_for_each_device": 8.6,
+      "overall": 8.2,
+      "faults": [
+       "B-5, left: about half of the wide map is Britain, Ireland and open sea, where she has no job, while all the jobs crowd into a small part",
+       "B-5, left: around Hamburg, Lübeck and Bremen pins, name labels, leader lines and orange threads pile up; it is hard to see which pin belongs to 'Alster Plan', 'Stadt Lübeck' and 'Studio Weide'",
+       "B-1, first screen: the pins 1 and 2, the house and three yellow pins touch each other, and an orange thread runs over a yellow pin",
+       "B-1: the relief of Norway is very busy white crumpled texture with nothing in it for her",
+       "B-1, second to fourth screen: the list repeats one pattern (map, name, text, bar, three words) and gets long",
+       "B-1: 'water', 'home', 'pay' struck through or dotted underneath is not explained where it stands",
+       "B-3: the week of five identical office tiles is weak beside the maps"
+      ],
+      "reads_unfinished": [
+       "'Drawn after the job title, not one of their projects.'",
+       "'The ad gives the number of days, not which ones.'"
+      ],
+      "one_line": "A paper relief map of the real places with three numbered things to do, the clearest answer and the richest job pages, but crowded where it matters."
+     }
+    ],
+    "ranking": [
+     "A",
+     "B",
+     "D",
+     "C"
+    ],
+    "why": "A has the strongest character and stays calm: every job is a drawn place of its own, and the ground, water and night are finished where D and C leave flat brown and a square tank of water. B is close behind and answers 'what today, which are worth it and why' faster, with real maps and pay against her own, but its pins and labels crowd around Hamburg and half of the wide map shows places without a job. D is A's idea with less finish, and C is the barest of the three, with an empty mountain, a gap under the task and nothing to tap there."
+   }
+  }
+ ]
+}

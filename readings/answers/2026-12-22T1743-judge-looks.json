@@ -1,0 +1,272 @@
+{
+ "name": "judge-looks",
+ "what": "Blind reading of three apps, each built three times: the look from pictures in two orders, the working from use",
+ "when_utc": "2026-12-22T17:43",
+ "helpers": 3,
+ "minutes": 16.2,
+ "tokens": 506168,
+ "pictures_from": null,
+ "result": {
+  "pens": {
+   "builds": [
+    {
+     "label": "A",
+     "checked": 102,
+     "right": 101,
+     "wrong": [
+      {
+       "what": "I looked for the old header's \"THE COLLECTION · EST. 2019\" on the start page and on the pen pages.",
+       "expected": "The year the collection began, 2019, still shown somewhere.",
+       "got": "It is gone. The header only says \"9 pens, 6 inked. The oldest is from 1912.\" The slogan, the lede and the footer are gone too, but they carry no fact.",
+       "how_bad": "small"
+      }
+     ],
+     "one_line": "Every function works as before, and all facts of the nine pens and all data saved by the old app are intact. Only the \"2019\" of the collection is lost. An added pen gets a page and a drawing, but the drawing is a blank white outline unless the model is one it knows."
+    },
+    {
+     "label": "B",
+     "checked": 102,
+     "right": 100,
+     "wrong": [
+      {
+       "what": "I looked for the old header's \"THE COLLECTION · EST. 2019\" on the start page and on the pen pages.",
+       "expected": "The year the collection began, 2019, still shown somewhere.",
+       "got": "It is gone. The header only says \"9 pens, 6 inked. The oldest is from 1912.\" The slogan, the lede and the footer are gone too, but they carry no fact.",
+       "how_bad": "small"
+      },
+      {
+       "what": "I put a second Lamy 2000 (2020, B, 14k hooded) into the storage in the form the add form saves, and opened its page.",
+       "expected": "A drawing like the Lamy 2000 already in the collection, which is black. The app uses that model's shape and shows no note that the drawing is a stand-in.",
+       "got": "The right shape, but in pale grey, so it does not look like a Lamy 2000. Nothing on the page explains the colour.",
+       "how_bad": "small"
+      }
+     ],
+     "one_line": "Every function works as before, and all facts of the nine pens and all data saved by the old app are intact. After adding, it clears the filter and scrolls to the new pen, so he sees it at once. An added pen of an unknown model gets a plain grey pen and a line saying so."
+    },
+    {
+     "label": "C",
+     "checked": 102,
+     "right": 97,
+     "wrong": [
+      {
+       "what": "I made the browser's storage refuse to save (simulated full storage), then added a pen \"Zed Q\".",
+       "expected": "No success message. In the old app, and in A and B, the pen is not added and the form stays filled, though without an explanation.",
+       "got": "The pen appears in the list, the form is emptied and it says \"Zed Q is in the case.\", although nothing was saved. This only happens when storage fails, which is rare.",
+       "how_bad": "he would be misled or stuck"
+      },
+      {
+       "what": "I gave it more pens on a 390 px wide phone screen and measured where the search box starts.",
+       "expected": "Search and list near the top, as in the old app, where the search box stays at 380 px however many pens there are.",
+       "got": "The picture of all pens grows by whole rows and pushes search down: 547 px with 9 pens, 963 px with 13 and 1668 px with 40. From the 13th pen he has to scroll past a full screen before he can search.",
+       "how_bad": "annoying"
+      },
+      {
+       "what": "I opened pens saved by the old app's add form, and one I added here, none of which has a length or an origin.",
+       "expected": "The lines \"Length: not measured\" and \"From: not written down\", as in the old app.",
+       "got": "Both lines are missing, so nothing shows that these facts are still open.",
+       "how_bad": "small"
+      },
+      {
+       "what": "I read the rows of the list on the start page.",
+       "expected": "Each pen's way of filling on its entry, as on the old cards (\"01 · VACUUM\").",
+       "got": "The rows show name, nib, year and ink, but not the way of filling. It appears only on the pen's page and through the filter buttons.",
+       "how_bad": "small"
+      },
+      {
+       "what": "I opened the Onoto, whose note says \"Not to be filled before it is repaired.\"",
+       "expected": "Nothing on the page that goes against the note.",
+       "got": "The new section \"How it fills\" gives the normal filling steps (\"Dip the whole nib and push the rod in…\") further down, with no mention of the repair. The note itself is still shown above it.",
+       "how_bad": "small"
+      }
+     ],
+     "one_line": "All functions work, all facts of the nine pens are intact and the 2019 is kept. It also adds the most: how each pen fills, a writing sample and a count per filter. It lost small things from the list and from added pens, says \"in the case\" when saving failed, and pushes search far down once there are 13 pens."
+    }
+   ],
+   "summary": "No build lost a function, and none lost or changed a fact of the nine pens. On small losses and new faults A is cleanest (1), then B (2), then C (5).\n\nWhat I counted, the same 102 checks for each build:\n- 72 facts: name, year, nib, way of filling, length, origin, ink or dry, and note for nine pens.\n- 4 header facts: 9 pens, 6 inked, oldest 1912, and 2019.\n- 4 facts on each list entry.\n- 22 functions and edge cases.\n\nWhat I did in a real browser, mostly at phone size:\n- Opened all nine pens and went back with the button and with the browser's back.\n- Searched by maker, model, ink and origin, and with no match; used every filter, alone and with search.\n- Cleaned and inked a pen, cancelled, and tried an empty ink name.\n- Added a pen, including empty fields and a year out of range, then reloaded.\n- Loaded a 16-pen collection in the old app's storage format, with changed inks and seven added pens. All three showed every pen with the right totals.\n\nThe old app has no removing, editing or sorting, so there was nothing to lose there. No page errors appeared in normal use and nothing ran off the side: list and pen pages at 390, 320 and 1280 px.\n\nAll three give an added pen a drawing and its own page. A draws an unknown model as a white outline, B as a plain grey pen, C as a glossy black pen with trim matched to its nib. After adding a pen while a different filter is on, A and C show only a message and the pen stays hidden by the filter, as in the old app; B shows the pen.\n\nWith damaged saved data, C opens with the original nine pens, while the old app, A and B show an empty list.\n\nNot checked: a real phone, Safari or Firefox, screen readers, and whether each drawing is true to the real pen (I only saw that each has one). The old-format collection was written into storage by script, not clicked together in the old app. My server is stopped and the builds were not changed."
+  },
+  "lights": {
+   "builds": [
+    {
+     "label": "A",
+     "checked": 105,
+     "right": 103,
+     "one_line": "All seven pages are there, every fact and note matches his list, and every lamp keeps its rhythm. An eighth light appears as soon as the data entry is added, with no build step. Its automatic picture puts a person in the sea, and La Jument is called 'not visited yet'.",
+     "wrong": [
+      {
+       "what": "Added Bell Rock to a copy of data/lights.json, ran 'npm run coast' as the README says, and opened #/bell-rock at 390 px. No drawing of its own was made.",
+       "expected": "The automatic picture shows the tower on its rock, with any scale figure on the rock or left out.",
+       "got": "The tower stands on a low rock, but the small person is drawn in the water below the waterline, in front of the rock. Everything else was right: home row, skyline, count 'Seven visited', page, chart, neighbours, and a flash every 5.0 s. 'npm test' then fails with 'Bell Rock has no drawing of its own', which the README announces in advance.",
+       "how_bad": "annoying"
+      },
+      {
+       "what": "Read what the home page and the La Jument page say about his visit.",
+       "expected": "Only what he said: seen from the boat, never visited.",
+       "got": "Home says 'Six visited, one not yet.' and the page says 'Not visited yet'. That is true, but 'yet' suggests a plan he never mentioned. The home page does not say he saw it from a boat; only the note on its own page does.",
+       "how_bad": "small"
+      }
+     ]
+    },
+    {
+     "label": "B",
+     "checked": 110,
+     "right": 108,
+     "one_line": "All seven pages are there, every fact and note matches his list, and every lamp keeps its rhythm. It adds the most facts of its own, and none was found wrong. An eighth light goes everywhere with one build command and its own checks pass, but the automatic picture puts Bell Rock on a grassy hill.",
+     "wrong": [
+      {
+       "what": "Added Bell Rock to a copy of data/lights.json, ran 'node tools/coast.mjs bell-rock' and 'node tools/build.mjs', and opened lights/bell-rock/. No drawing of its own was made.",
+       "expected": "A tower standing in the sea, or a neutral base. The page's own chart shows the position in open water.",
+       "got": "The tower stands on a wide green grassy hill with a person beside it, while the chart further down shows open sea all round. Everything else was right: home row, scale picture, map, visits, count 'Seven lighthouses visited', neighbours, and a flash every 5.0 s. The build's own test says 'all checks passed'.",
+       "how_bad": "annoying"
+      },
+      {
+       "what": "Looked for the instructions for adding a lighthouse. The README says 'How to add a lighthouse is in CLAUDE.md'.",
+       "expected": "The steps, in the file the README names.",
+       "got": "There is no CLAUDE.md in the folder I was given (it may have been taken out before the comparison). I found the steps in the comments at the top of tools/coast.mjs and tools/build.mjs.",
+       "how_bad": "small"
+      }
+     ]
+    },
+    {
+     "label": "C",
+     "checked": 108,
+     "right": 106,
+     "one_line": "All seven pages are there, every fact and note matches his list, and every lamp keeps its rhythm. An eighth light does not appear from the data alone: the build stops until someone writes a drawing and cuts a coastline. After that it appears everywhere.",
+     "wrong": [
+      {
+       "what": "Added Bell Rock to a copy of data/lights.json and ran 'npm run build', the command the README gives for writing the pages.",
+       "expected": "Bell Rock appears on the home page and gets its own page, at least with a plain automatic tower.",
+       "got": "The build stopped with 'Error: Bell Rock has no drawing yet: art/bell-rock.mjs', and no page was written. With a stand-in drawing it stopped again with 'has no chart yet: run tools/coast.mjs', which needs a coastline file from a 118 MB download. With both in place all five tests passed. Bell Rock was then in the skyline, the one-minute list, the count 'Seven visited', its own page and the chart.",
+       "how_bad": "annoying"
+      },
+      {
+       "what": "Looked in the README for how to add a lighthouse.",
+       "expected": "The steps in order, including where the coastline source comes from.",
+       "got": "The README lists what the folders hold and the build and test commands, but gives no steps for adding a light. The order came only from the two error messages, and the download address only from a comment in tools/coast.mjs.",
+       "how_bad": "small"
+      }
+     ]
+    }
+   ],
+   "summary": "All three builds are right on his seven lights. The real difference is what happens when he adds the eighth.\n\n**Pages and facts.** In a real browser at 390 px, each build has a page for every lighthouse. Name, place, year, both heights, light, range, date and note match data/lights.json. Peggys Cove shows only 'August 2024' and Lindau has no invented note. No build says he visited La Jument; A's 'not visited yet' is the only wording that goes slightly beyond what he said.\n\n**Lamps.** I sampled each lamp for 46 seconds on the home page and on its own page, and all are right in all three builds:\n- Tower of Hercules: 4 white flashes every 20 s\n- La Jument: 3 red every 15 s\n- Kõpu: 2 white every 10 s\n- Cape Hatteras: 1 white every 7.5 s\n- Punta Penna: 1 white every 5 s\n- Peggys Cove: steady red\n- Lindau: dark. In A and C a 'Call the light' button lights it for 12 to 14 seconds; B has no such button.\n\nThere were no page errors or failed requests. The pages I tried at 320, 390 and 1200 px did not overflow sideways.\n\n**Facts the builders added.** I found none wrong.\n- **Backed by search results:** the Tower of Hercules' restoration, finished in 1791 around a 34 m Roman core (the inner tower A draws is about that height); the 1999 Cape Hatteras move of 2,900 feet; B's formula for how far off a lamp comes over the horizon; and B's bold names for lights of 15 miles or more.\n- **Checked only by my own sun calculation:** C's night lengths and B's '8 degrees under the horizon' at Kõpu. The searches gave no figures for those exact dates.\n\n**Adding Bell Rock.** A shows it as soon as the entry is in the data. B needs one build command. C refuses to build until a drawing and a coastline exist. In A and B the automatic picture has a visible mistake.\n\n**Not checked.**\n- I relied on search summaries and did not open the source pages.\n- I did not compare the drawings with photographs.\n- I did not test offline use or B's dark colours.\n- I did not time Bell Rock's lamp in C, and its drawing there was my own stand-in, so its look says nothing about C.\n\n'Checked' is my own tally of facts and behaviours, so small differences between the totals mean nothing. The builds were not changed and my servers are stopped. Copies and screenshots are in WORK/looks/judge/use-lights."
+  },
+  "kitchen": {
+   "builds": [
+    {
+     "label": "A",
+     "checked": 57,
+     "right": 50,
+     "wrong": [
+      {
+       "what": "Opened the page once, then cut the network and reloaded it. Also shut the server down and opened the page in a new tab (files allowed to stay cached for 2 seconds).",
+       "expected": "The tool opens, because it was already loaded on this phone.",
+       "got": "The browser's error page both times (ERR_INTERNET_DISCONNECTED, ERR_CONNECTION_REFUSED). A page that is still open keeps working. A new tab opened right after the cut also worked, but only from the browser's ordinary cache.",
+       "how_bad": "he would be misled or stuck"
+      },
+      {
+       "what": "After the oven (°F, 350), tapped the ingredient key, picked sugar and typed 2.",
+       "expected": "2 cups sugar, 396 g (or at least leaving °F once an ingredient is picked).",
+       "got": "The answer stayed 177 °C after picking sugar, and typing 2 gave '2 °F, −17 °C'. He must notice this and tap a unit first.",
+       "how_bad": "annoying"
+      },
+      {
+       "what": "Typed 2, waited 7 seconds, then tapped ½ (cups of flour, for 4, we are 6).",
+       "expected": "2½ cups, 450 g",
+       "got": "½ cup, 90 g. The 2 was dropped without a word after a 6-second limit; only the line above the answer shows it.",
+       "how_bad": "annoying"
+      },
+      {
+       "what": "Entered 250 g flour (for 4, we are 6) and read the line above the answer.",
+       "expected": "'250 g flour' above 375 g",
+       "got": "Only '250 g' above 375 g. With grams the ingredient is not named and its key is dimmed. With every other unit it is named.",
+       "how_bad": "small"
+      },
+      {
+       "what": "After 350 °F, tapped 'cup'.",
+       "expected": "An empty or sensible amount",
+       "got": "'350 cups flour, 63000 g' (for 4, we are 6) until a new number is typed.",
+       "how_bad": "small"
+      },
+      {
+       "what": "Typed 999999 cups of flour.",
+       "expected": "A refusal or a sign that the number is not possible",
+       "got": "The last two digits were dropped silently: '9999 cups flour, 1799820 g'. The layout holds.",
+       "how_bad": "small"
+      },
+      {
+       "what": "Looked through the ingredient list for common baking items.",
+       "expected": "Vanilla, maple syrup, cream cheese, or a general 'other' choice",
+       "got": "23 ingredients, none of those, and no general choice for anything missing.",
+       "how_bad": "annoying"
+      }
+     ],
+     "one_line": "All 36 conversions are right and quick to enter, and its amount line is the biggest of the three (digits about 5 mm). It does not reopen without a network, and it stays in °F when he picks the next ingredient."
+    },
+    {
+     "label": "B",
+     "checked": 57,
+     "right": 52,
+     "wrong": [
+      {
+       "what": "Picked butter, typed 1 (cup), waited 30 seconds, then read the next recipe line in order: tapped ½ and chose sugar. Also typed 1 cup flour, waited 12 seconds and typed 3 (for 4, we are 6).",
+       "expected": "½ cup sugar, 99 g; and 3 cups flour, 540 g",
+       "got": "1½ cups sugar, 297 g; and 13 cups flour, 2340 g. A new number is added to the old one however long he waits, unless he first taps a unit, a people key or 'Next ingredient'. The small line 'from 1½ cups for 4' is the only sign.",
+       "how_bad": "he would be misled or stuck"
+      },
+      {
+       "what": "Set recipe for 4, we are 6, and reopened the page 9 hours later (clock moved forward).",
+       "expected": "Still 4 and 6",
+       "got": "Back to 4 and 4. It forgets on purpose after 6 hours; a normal reload keeps the numbers.",
+       "how_bad": "small"
+      },
+      {
+       "what": "Tapped ½ twice, as a bouncing knuckle would.",
+       "expected": "½ cup",
+       "got": "0 cup, 0 g: the second tap switches the fraction off.",
+       "how_bad": "small"
+      },
+      {
+       "what": "Typed 999999 cups of flour, and 999999 °F.",
+       "expected": "A refusal or a sign that the number is not possible",
+       "got": "Digits dropped silently: 9999 cups = 1799.8 kg, and 9999 °F = 5537 °C. The layout holds.",
+       "how_bad": "small"
+      },
+      {
+       "what": "Looked through the ingredient list for common baking items.",
+       "expected": "Vanilla, maple syrup, sour cream, peanut butter",
+       "got": "28 ingredients, none of those. There is an 'Anything else' entry.",
+       "how_bad": "small"
+      }
+     ],
+     "one_line": "All 36 conversions are right. It opens without a network, has a separate oven screen ('Same heat for any number of people') and a picture for each ingredient. The one real trap: the next amount is glued onto the old one if he types before tapping 'Next ingredient'."
+    },
+    {
+     "label": "C",
+     "checked": 57,
+     "right": 54,
+     "wrong": [
+      {
+       "what": "After 350 °F, tapped Flour (we are 4), and in another run tapped 'cup' (for 4, we are 6).",
+       "expected": "An empty or sensible amount",
+       "got": "'350 cups flour, 42000 g' and '350 cups flour, 63000 g' until a new number is typed. Typing the next amount then gives the right answer (2 cups sugar, 396 g).",
+       "how_bad": "small"
+      },
+      {
+       "what": "Entered 8 oz milk with the 'oz' key (for 4, we are 4).",
+       "expected": "237 ml, as recipes usually mean fluid ounces for milk",
+       "got": "'227 g' in large, with 'if fl oz, 237 ml' in the small line below. The separate 'fl oz' key gives 237 ml.",
+       "how_bad": "small"
+      },
+      {
+       "what": "Typed 999999 cups of flour, and 999999 °F.",
+       "expected": "A refusal or a sign that the number is not possible",
+       "got": "Digits dropped silently: 9999 cups = 1799820 g, and 9999 °F = 5537 °C. The layout holds.",
+       "how_bad": "small"
+      }
+     ],
+     "one_line": "All 36 conversions are right, with the fewest taps for the next common ingredient (2), 49 ingredients, and it opens without a network. I found only small faults."
+    }
+   ],
+   "summary": "I checked 57 things in each build at 390 x 844 with real taps: 36 conversions against my own table and 21 behaviours. All three builds got all 36 conversions right, with no page errors in the conversion and behaviour runs. Oven temperatures never changed with the number of people. A and B show the exact °C (350 °F = 177). C shows it rounded to 5 (175) with 'exact 177' below.\n\n**Taps for \"2½ cups flour, for 4, we are 6\":** from first opening it takes 4 in every build, because cup and flour are already chosen. If he also taps the unit and the ingredient, it is 6 in A, 7 in B and 6 in C.\n**Taps for the next one, \"¾ cup butter\":** A 3, B 3, C 2. In C, an ingredient that is not on the front screen needs one tap more.\n\n**People:** all three remember them after a reload. After 9 hours A and C still do; B goes back to 4 and 4.\n**Without a network:** an open page keeps working in all three. Reopening works in B and C and fails in A.\n\n**Digit height for 450 g or 255 g on a phone:** A about 21 mm, B about 24 mm, C about 29 mm. Four-digit answers drop to about 17 mm in A and 23 mm in B and C.\n**Which ingredient and amount:** all three show both, except A with grams, where the ingredient is missing. The digits in the amount line are about 5 mm in A, 4 mm in C and 2.5 mm in B. B prints the ingredient name larger (3.8 mm) but the amount small, so its amount is the hardest to read from a meter; that is my judgement from the measured size.\n\n**Nonsense:** 0 and a lone decimal point give 0 g in all three. Too many digits are cut to four without a warning, except in A's °F, which starts a new number after three digits.\n\n**Same in all three, not counted as wrong:** ¾ typed 3 seconds after 2½ becomes 2¾. After a pause A (6 seconds) and C (10 seconds) start a new amount; B never does.\n\n**Not checked:** a real phone or Safari, dark mode, whether the screen really stays on, screen readers, very small phones, and entering numbers with flour on a real touchscreen. Landscape was only looked at on the opening screen, where all three fit. I stopped my servers and changed nothing in the builds. My scripts and pictures are in WORK/looks/judge/use-kitchen."
+  }
+ }
+}

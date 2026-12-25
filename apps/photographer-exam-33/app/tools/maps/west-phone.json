@@ -1,0 +1,50 @@
+{
+ "hand": "print",
+ "size": [
+  1170,
+  840
+ ],
+ "region": "48.28,-126.45 to 49.5,-123.25",
+ "km": [
+  236.8,
+  170.0
+ ],
+ "point": {
+  "lat0": 48.89,
+  "lon0": -124.85,
+  "x0": 585.0,
+  "y0": 423.012,
+  "k": 0.004941285334761908,
+  "R": 6371008.8
+ },
+ "js": "function point(m,lat,lon){const r=Math.PI/180,a=lat*r,l=(lon-m.lon0)*r,b=m.lat0*r,c=Math.cos(a)*Math.cos(l),k=m.k*m.R*Math.sqrt(2/(1+Math.sin(b)*Math.sin(a)+Math.cos(b)*c));return[m.x0+k*Math.cos(a)*Math.sin(l),m.y0-k*(Math.cos(b)*Math.sin(a)-Math.sin(b)*c)]}",
+ "places": [],
+ "inks": [
+  "#2b665f",
+  "#e4deea",
+  "#12393c",
+  "#12393c",
+  "#5d8f6b"
+ ],
+ "light": {
+  "from": 313.8,
+  "shadow": [
+   0.972,
+   0.931
+  ],
+  "soft": 0.23
+ },
+ "free": [
+  {
+   "x": 0,
+   "y": 525,
+   "w": 350,
+   "h": 300,
+   "on": "sea",
+   "calm": true,
+   "colour": "#e4deea",
+   "words": "dark"
+  }
+ ],
+ "credit": "© OpenStreetMap contributors, OpenMapTiles, OpenFreeMap; heights: Terrain Tiles (Mapzen/AWS: SRTM, GMTED2010, ETOPO1 and others)"
+}

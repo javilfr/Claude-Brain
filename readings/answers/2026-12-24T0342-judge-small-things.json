@@ -1,0 +1,725 @@
+{
+ "name": "judge-small-things",
+ "what": "Blind reading of three small things, each made two to four times; every reader has letters and an order of their own",
+ "when_utc": "2026-12-24T03:42",
+ "helpers": 9,
+ "minutes": 0.8,
+ "tokens": 800262,
+ "pictures_from": null,
+ "result": [
+  {
+   "t": "words",
+   "reader": 1,
+   "r": {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 2,
+      "detail": 8,
+      "calm": 8.5,
+      "true_to_the_thing": 8,
+      "own_character": 9,
+      "made_for_each_device": 6.5,
+      "overall": 8.2,
+      "faults": [
+       "Picture 5 (computer): the right half is mostly bare cloth above and below a small keyboard, and the date floats in the middle of it, so the board carries the whole screen",
+       "Pictures 1 and 2: no key says what yellow octagon, green square and pale blue mean; somebody new has to know Wordle",
+       "Picture 1: enter is only a small thin tick at the lower left, easy to miss, and the keys have no body to aim at",
+       "Picture 2, end: once six rows are used the embroidered village has disappeared completely, so a lost game ends on the plainest screen",
+       "Picture 2: the yellow A key swells beyond the line of its row and touches the left edge of the phone",
+       "Pale cream cloth as ground, close to what he rejects, though here it is really woven cloth"
+      ],
+      "reads_unfinished": [],
+      "one_line": "An embroidered Spanish village at dusk that each guess stitches over: calm, unmistakable, and its end says plainly what comes next."
+     },
+     {
+      "label": "B",
+      "looks_generated": 6.5,
+      "detail": 3,
+      "calm": 8.5,
+      "true_to_the_thing": 9,
+      "own_character": 2.5,
+      "made_for_each_device": 3,
+      "overall": 4.7,
+      "faults": [
+       "Picture 5 (computer): the phone column in the middle with two thirds of the screen empty at the sides",
+       "Picture 1: opens as thirty empty outlined boxes and grey rounded keys, nothing to look at",
+       "Pictures 1 and 2: loose empty bands above the board and between the board and the key",
+       "Picture 2: only the correct tile has a drawn tile pattern; the others are flat, so it looks like one stray idea",
+       "Picture 2, end: a plain centred text and a standard button, no moment"
+      ],
+      "reads_unfinished": [
+       "Picture 1: the empty grid with nothing around it reads as a template"
+      ],
+      "one_line": "A clean, correct and very clear Wordle copy with a good legend and end, but almost no face of its own."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 9.5,
+      "calm": 6.5,
+      "true_to_the_thing": 7,
+      "own_character": 9.5,
+      "made_for_each_device": 9,
+      "overall": 7.9,
+      "faults": [
+       "Pictures 1 and 2: all sixteen possible words stand in view with their drawings, so after FUEGO only HUEVO fits; much of the guessing is given away",
+       "Picture 1: the picture strip is pressed against the very top edge of the phone and its drawings and names are tiny",
+       "Pictures 1 and 2: strip, title, key, patterned border, board and keyboard fill every bit of the phone with no rest",
+       "Picture 2: 'no está' is the strongest dark blue, the same as border and lettering, so wrong letters weigh as much as right ones",
+       "Picture 4 (dark): tiles, border and keys are all close dark blues; used letters on the keyboard hardly separate from the free ones",
+       "The second half of picture 2 shows a refused word, not the end of a game, so what comes next cannot be seen"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A painted tile wall with a drawing for every word and tiles that crack at a wrong word; superb on the computer, crowded on the phone and too generous with the answer."
+     },
+     {
+      "label": "D",
+      "looks_generated": 8,
+      "detail": 1.5,
+      "calm": 7.5,
+      "true_to_the_thing": 6,
+      "own_character": 0.5,
+      "made_for_each_device": 2,
+      "overall": 2.5,
+      "faults": [
+       "Picture 5 (computer): a small phone column in a white screen, empty on every side",
+       "Picture 1: bare outlined boxes, grey rounded keys and one word as title; the original Wordle without anything of its own",
+       "Pictures 1 and 2: big unused gaps above and below the board",
+       "No key for the colours, no date and nothing that says it is today's word",
+       "Picture 2: 'No está en la lista' is small text under the title, far from the row it speaks of",
+       "The end of a game is not shown, so what comes next cannot be seen"
+      ],
+      "reads_unfinished": [
+       "Title 'Palabra' alone reads as a placeholder",
+       "Picture 1: the empty white grid reads as a tutorial exercise"
+      ],
+      "one_line": "The default Wordle clone: it works, and nobody chose anything."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "B",
+     "D"
+    ],
+    "why": "A and C are close and far ahead: both are made things with a world of their own; A wins because the phone, where he plays, is calm and beautiful and its end offers tomorrow's word and another one now, while C is richer and much the better on the computer but crowds the phone and shows every possible answer. B is clear and correct with a good key and ending, yet looks like a template with a blue tile added. D is the bare clone, empty on the computer and without a single choice of its own."
+   }
+  },
+  {
+   "t": "words",
+   "reader": 2,
+   "r": {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 5,
+      "detail": 3,
+      "calm": 8,
+      "true_to_the_thing": 9,
+      "own_character": 3,
+      "made_for_each_device": 3,
+      "overall": 5,
+      "faults": [
+       "Computer (C-5): the phone column is centred on a wide, empty page; about two thirds of the screen is unused and nothing is composed for a pointer or a longer sitting",
+       "Opening (C-1): thirty empty outlined boxes and a default sans-serif, with nothing to enjoy",
+       "End (C-2 right): the blue tiles with four light corner circles look like a pattern from another design beside the flat yellow and grey ones, and the legend shows plain blue without them",
+       "End (C-2 right): loose gap between the board and 'Era «mojar»'",
+       "Dark (C-4): the blue and grey legend squares are dim, and the grey one almost disappears into the ground"
+      ],
+      "reads_unfinished": [
+       "The opening is a bare empty grid that reads as a template"
+      ],
+      "one_line": "A clean, clear and correct Wordle with a legend and a good ending, but almost no character and a stretched phone on the computer."
+     },
+     {
+      "label": "D",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 5,
+      "true_to_the_thing": 6,
+      "own_character": 9,
+      "made_for_each_device": 9,
+      "overall": 7,
+      "faults": [
+       "All pictures: the sixteen possible words stay drawn and named above the board, so after FUEGO the answer can nearly be read off; it becomes picking from a list more than guessing",
+       "Phone (D-1, D-2): pictures, title, legend, patterned border, board and keys fill the screen edge to edge with no rest; the drawings are small and their labels tiny",
+       "D-2: 'No está' is the strong dark blue, the same family as the border, so wrong letters shout as loudly as right ones",
+       "D-2 right: the cracks run through the letters of SALIR and make them hard to read",
+       "Dark (D-4): the used pictures FUEGO and PLAYA and the absent keys sink into the navy",
+       "The pictures show a refused word, not the end of a game, so what comes next cannot be seen"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A painted tile wall with a drawing for every word, broken tiles for a wrong word and a truly composed computer screen, but crowded on the phone and it gives the answers away."
+     },
+     {
+      "label": "B",
+      "looks_generated": 2,
+      "detail": 8,
+      "calm": 9,
+      "true_to_the_thing": 8,
+      "own_character": 9,
+      "made_for_each_device": 7,
+      "overall": 8,
+      "faults": [
+       "No legend anywhere: green square, yellow octagon and pale blue are never explained",
+       "B-1, B-2: the send key is only a small thin tick, as light as a letter and easy to miss for a thumb",
+       "Computer (B-5): the right half is mostly blank above and below the small keyboard, while the board fills the left",
+       "B-1: the header says only 'JUEVES 24'; nothing names the game or says it is the word of the day",
+       "B-1: the stitched cloth is convincing on borders and letters, but the village and olive trees look more painted than embroidered"
+      ],
+      "reads_unfinished": [],
+      "one_line": "An embroidered cloth whose village at sunset is covered row by row as you play; calm, rich, lovely in the dark, and with a clear ending that offers another word."
+     },
+     {
+      "label": "A",
+      "looks_generated": 7,
+      "detail": 1,
+      "calm": 7,
+      "true_to_the_thing": 6,
+      "own_character": 0,
+      "made_for_each_device": 2,
+      "overall": 2,
+      "faults": [
+       "All pictures: a plain copy of the original Wordle with default type and grey keys, nothing of its own",
+       "Computer (A-5): the same small phone column in the middle of a blank white page, with letters small in their boxes",
+       "A-1: large dead bands above and below the board",
+       "A-2 right: 'No está en la lista' is a small line at the very top, far from the row it speaks about",
+       "No legend, no date and no sign that it is the word of the day",
+       "The pictures show a refused word, not the end of a game, so what comes next cannot be seen",
+       "The delete icon is tiny in its wide key"
+      ],
+      "reads_unfinished": [
+       "The title 'Palabra' alone reads like a placeholder",
+       "The opening is an empty white page with empty boxes"
+      ],
+      "one_line": "A working bare skeleton of Wordle that looks like the first step before any design."
+     }
+    ],
+    "ranking": [
+     "B",
+     "D",
+     "C",
+     "A"
+    ],
+    "why": "B has an idea of its own that belongs to the play (the embroidered village disappears as you guess), stays calm and readable by day and in the dark, and ends clearly with «Mañana hay otra» and «Otra palabra». D is close, with even more detail and the best computer screen, but on the phone it is crowded and showing every possible word weakens the guessing. C is clear and correct yet ordinary and empty on the computer, and A is an undesigned copy."
+   }
+  },
+  {
+   "t": "words",
+   "reader": 3,
+   "r": {
+    "builds": [
+     {
+      "label": "D",
+      "looks_generated": 5,
+      "detail": 3,
+      "calm": 8,
+      "true_to_the_thing": 9,
+      "own_character": 3,
+      "made_for_each_device": 3,
+      "overall": 5,
+      "faults": [
+       "Picture 5 (computer): the phone column centred on an empty wide screen, with nothing made for the pointer or the width",
+       "Picture 1: an empty grid with bare bands above and below it, nothing to look at when it opens",
+       "Picture 2, end: the right letters get blue tiles with pale quarter-circle corners, a flourish found nowhere else and missing from the legend swatch",
+       "Picture 2, end: a wide gap between the grid and 'Era «mojar»'",
+       "Pictures 2 and 4: used keys lose their key shape, so the keyboard looks gap-toothed"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A clean, clear and correct Wordle with a legend and a good ending, but almost no character and a computer view that is just the phone centred."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 6,
+      "true_to_the_thing": 7,
+      "own_character": 9,
+      "made_for_each_device": 9,
+      "overall": 7,
+      "faults": [
+       "Pictures 1, 2, 4 and 5: all sixteen accepted words stand drawn and named above the board, so the game becomes picking from a list instead of guessing",
+       "Picture 1: the picture strip on the phone is small and packed against the top edge, and with the patterned border it competes with the board",
+       "Pictures 1 and 2: 'NO ESTÁ' is the strong royal blue also used for the border and lettering, so wrong letters look as important as right ones",
+       "Picture 1: the word 'VERDE' is drawn as a green pepper, which reads as pimiento",
+       "Picture 2, right: the rejected word is shown on cracked tiles, and the cracks run through the letters of SALIR",
+       "Picture 2: no end of a game is shown, so what comes next cannot be seen"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A hand-cut azulejo wall with its own drawings, cracking tiles and a real computer composition, though busy on the phone and it gives the answers away."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 8,
+      "calm": 9,
+      "true_to_the_thing": 8,
+      "own_character": 9,
+      "made_for_each_device": 7,
+      "overall": 8,
+      "faults": [
+       "Picture 5 (computer): the right half is thin, a small date and keyboard floating with large blank areas above and below",
+       "Pictures 1 and 2: no legend and no title saying what the game is; the colours must be known already",
+       "Pictures 1 and 2: the send key is only a small thin tick and the delete key a small arrow, both weak targets for a thumb",
+       "Picture 2, end: the embroidered village is completely gone after six tries, so the lost game ends plainer than it began",
+       "Pictures 2 and 5: grey-blue letters on pale blue are soft, though still readable"
+      ],
+      "reads_unfinished": [],
+      "one_line": "An embroidered village at dusk that each guess covers row by row, with stitched letters, a lovely night version and a clear 'Otra palabra' at the end."
+     },
+     {
+      "label": "B",
+      "looks_generated": 7,
+      "detail": 1,
+      "calm": 7,
+      "true_to_the_thing": 6,
+      "own_character": 1,
+      "made_for_each_device": 2,
+      "overall": 3,
+      "faults": [
+       "Picture 5 (computer): a small phone column in a vast white page",
+       "Pictures 1 to 5: large dead bands above and below the grid",
+       "Picture 1: no date, no legend and no mention of a word a day",
+       "Picture 2, right: 'No está en la lista' is small text far from the row it speaks about",
+       "Picture 2: no end of a game is shown, so what comes next cannot be seen",
+       "Pictures 1 and 2: the delete symbol is tiny in its wide key"
+      ],
+      "reads_unfinished": [
+       "The bare title 'Palabra' over an empty white page reads like a template"
+      ],
+      "one_line": "A bare copy of the original Wordle with nothing of its own, usable but looking like a first draft."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "D",
+     "B"
+    ],
+    "why": "C is the one he would say yes to: an embroidered village that each guess covers gives rich detail that stays calm, it is just as lovely in the dark, and its end names the word and offers another. A is close behind, with even more detail and the best computer view, but on the phone it is crowded and it shows every possible answer above the board. D is clear and correct but generic and merely centred on the computer, and B is a bare Wordle copy that looks like a draft."
+   }
+  },
+  {
+   "t": "kitchen",
+   "reader": 1,
+   "r": {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 3,
+      "detail": 7.5,
+      "calm": 7.5,
+      "true_to_the_thing": 8,
+      "own_character": 8.5,
+      "made_for_each_device": 6,
+      "overall": 7.5,
+      "faults": [
+       "kitchen-A-5 (computer): the left half is mostly blank off-white around the number; the small '1 cup flour' and 'for 4' sit far off in the corners, and the 24 ingredients stay hidden behind 'more' despite the room",
+       "kitchen-A-1: ingredient bowls and unit shapes are small targets for floury fingers, while the digit pad takes the best space",
+       "kitchen-A-1: the unit shapes for oz, lb, g and ml are nearly abstract badges; the ml jug and the fl oz shape are not recognizable",
+       "kitchen-A-2, second screen: flour, powdered sugar, cornstarch, baking powder and baking soda are almost the same white blob; flour looks like a fried egg or cream",
+       "kitchen-A-1: 'more' is drawn as a bowl of cocoa, so it reads as an ingredient",
+       "kitchen-A-4 (dark): the answer panel stays a large light grey field, only slightly dimmed"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A cut-paper kitchen with an enormous number, spoon-shaped units and a panel that turns to butter when you pick butter; warm and handmade, but the computer view leaves half the screen blank."
+     },
+     {
+      "label": "B",
+      "looks_generated": 6.5,
+      "detail": 2.5,
+      "calm": 8,
+      "true_to_the_thing": 6,
+      "own_character": 3,
+      "made_for_each_device": 2,
+      "overall": 4,
+      "faults": [
+       "kitchen-B-5 (computer): the phone column sits in the middle with empty yellow on both sides, about half the screen unused; the number is no bigger than on the phone",
+       "kitchen-B-5: '120 g' is centred while '1 cup flour' is left-aligned, so the two do not line up",
+       "kitchen-B-1: the ingredient, the heart of the request, is one small outlined key 'flour' among the units, with the smallest text of all the keys",
+       "kitchen-B-1 and B-2: every control is the same white rounded rectangle; nothing is drawn, no flour, sugar or butter is shown",
+       "kitchen-B-1: 'recipe for' and 'cook for' are tiny",
+       "kitchen-B-4 (dark): identical to the light one, a full glaring yellow screen at night"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A clear, quick yellow calculator with big keys and a big number, but a plain grid of identical rounded keys that could convert anything and is only a phone column on the computer."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 9,
+      "calm": 7.5,
+      "true_to_the_thing": 9,
+      "own_character": 8.5,
+      "made_for_each_device": 8.5,
+      "overall": 8.5,
+      "faults": [
+       "kitchen-C-1: the keypad half is conventional pale rounded keys, plainer than the scale above it",
+       "kitchen-C-1: the screen is dense; the people steppers and unit keys are fairly small for floury fingers",
+       "kitchen-C-2, first screen: ingredient pictures are tiny and sit lower than their names; the butter sticks look like a ruler, and oats, nuts and parmesan are similar brown heaps",
+       "kitchen-C-2, first screen: 'Powdered sugar 113' nearly touches its number",
+       "kitchen-C-5 (computer): keys are stretched into tall narrow slabs and there is a large empty blue area above the scale",
+       "kitchen-C-1: 'or 1 cup' under '120 g' repeats what was typed when the people are the same",
+       "kitchen-C-2, tbsp and tsp screens: the heap for 7.5 g and 2.5 g is hardly different and the needle sits on 0"
+      ],
+      "reads_unfinished": [],
+      "one_line": "An engraved kitchen scale whose heap and needle follow the answer, with grams per cup for every ingredient and a real three-part layout on the computer."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C shows the real thing, flour heaped on a scale with a needle that moves with the answer, adds hands-free 'Say it' and grams per cup for each ingredient, and is the only one truly composed for the computer. A is close behind, with the most handmade look and a slightly bigger number on the phone, but its computer view is half blank and its unit badges and white blobs are vague. B is readable and fast but is a generic grid of identical rounded keys with nothing drawn, unchanged in the dark and a lone phone column on the computer."
+   }
+  },
+  {
+   "t": "kitchen",
+   "reader": 2,
+   "r": {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 5.5,
+      "detail": 2,
+      "calm": 7.5,
+      "true_to_the_thing": 6.5,
+      "own_character": 3.5,
+      "made_for_each_device": 2,
+      "overall": 4.5,
+      "faults": [
+       "kitchen-C-5: the computer is the phone column widened, with about a third of the screen bare yellow on each side; the ingredient list stays hidden although there is room",
+       "kitchen-C-5: '1 cup flour' is aligned left with the keys while 120 g floats centred, so the two do not line up",
+       "kitchen-C-1: the ingredient, the most important choice, is one small outlined key 'flour' among the units, in the smallest lettering of the row, and gives no sign that it opens a list",
+       "kitchen-C-2: 23 identical white rounded keys with only words, no grams per cup and no picture; sugar and butter are found only by reading",
+       "kitchen-C-4: nothing changes in the dark, a full bright yellow screen",
+       "kitchen-C-1: 'recipe for' and 'cook for' are tiny against everything else and unreadable from a distance",
+       "kitchen-C-1: no lb key and no way to delete one digit, only 'clear'"
+      ],
+      "reads_unfinished": [
+       "the empty yellow sides on the computer",
+       "the ingredient view: plain words in identical white boxes, like a wireframe"
+      ],
+      "one_line": "The number reads superbly from a meter away and it is quick, but it is a bare yellow calculator with nothing of a kitchen in it and no design for the computer."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2.5,
+      "detail": 8.5,
+      "calm": 7.5,
+      "true_to_the_thing": 9,
+      "own_character": 8,
+      "made_for_each_device": 8.5,
+      "overall": 8.3,
+      "faults": [
+       "kitchen-A-1: the lower half is a conventional grid of pale rounded keys, much plainer than the scale above it",
+       "kitchen-A-1: 'or 1 cup' under 120 g only repeats what was typed when the people are the same",
+       "kitchen-A-2, list: small pictures sit lower than their words, and flour, cornstarch, powdered sugar, baking powder and baking soda are nearly the same white heap; oats look like brown sand",
+       "kitchen-A-2, list: 'Powdered sugar 113' almost touches its number; butter's picture touches the left edge and reads as a ruler",
+       "kitchen-A-2, 7.5 g and 2.5 g: the pointer stays at 0 for spoon amounts, and the two heaps are nearly the same size",
+       "kitchen-A-5: a large empty blue area above the scale, and tall narrow keys that look stretched",
+       "kitchen-A-1: choosing an ingredient always needs a second screen on the phone"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A real engraved kitchen scale whose heap grows with the amount, a huge number, fractions that fill like a cup, 'Say it' for floury hands, and a computer screen that puts everything side by side."
+     },
+     {
+      "label": "B",
+      "looks_generated": 2.5,
+      "detail": 8,
+      "calm": 7,
+      "true_to_the_thing": 8.5,
+      "own_character": 8.8,
+      "made_for_each_device": 6.5,
+      "overall": 8,
+      "faults": [
+       "kitchen-B-5: the left half of the computer is a large bare off-white sheet with only the number and a small 'for 4' at the bottom; the right half is the phone's controls enlarged, and the other ingredients stay behind 'more'",
+       "kitchen-B-1: the unit tools are small and their lettering is tight ('tbsp', 'fl oz', 'stick') for floury fingers",
+       "kitchen-B-1: oz, lb, g and ml are near-identical blue discs whose shapes do not say what they are",
+       "kitchen-B-1: 'more' is a bowl of cocoa, so it reads as an ingredient rather than as the door to the list",
+       "kitchen-B-2, list: flour, powdered sugar, cornstarch, baking powder and baking soda look the same; no grams per cup are given",
+       "kitchen-B-1: many small different shapes in five rows make the lower half busier than the top",
+       "kitchen-B-1: no way to delete one digit, only 'C'"
+      ],
+      "reads_unfinished": [
+       "the bare left half on the computer"
+      ],
+      "one_line": "A cut-paper kitchen with dough keys, spoon-shaped units and bowls, where the whole sheet turns to butter when butter is chosen; the warmest on the phone, thinner on the computer."
+     }
+    ],
+    "ranking": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "A and B are close: both read from a meter away and belong to a kitchen, and B has the more personal hand and quicker ingredient choice on the phone. A wins because its scale shows the real thing and responds to the amount, it lists the grams of every ingredient, offers voice for floury hands, and has a computer screen composed for itself. C is fast and very legible but is only identical white keys on yellow, with an empty, widened phone on the computer."
+   }
+  },
+  {
+   "t": "kitchen",
+   "reader": 3,
+   "r": {
+    "builds": [
+     {
+      "label": "B",
+      "looks_generated": 4,
+      "detail": 7.5,
+      "calm": 7.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 7,
+      "made_for_each_device": 7.5,
+      "overall": 7.5,
+      "faults": [
+       "kitchen-B-1, B-2, B-4: the lower 60% of the phone is a standard pad of near-identical pale rounded keys; only the scale and the filling fraction keys have an idea",
+       "kitchen-B-2, first screen: the small ingredient pictures sit lower than their names, against the bottom of each row, so picture and word do not line up",
+       "kitchen-B-2, first screen: oats, nuts and parmesan are nearly the same brown heap, choc chips read as a dark powder, and salt, sugar, baking powder and soda are the same white heap",
+       "kitchen-B-2, first screen: 'Powdered sugar 113' almost touches its number",
+       "kitchen-B-2, tbsp and tsp: the heap for 2.5 g and 7.5 g is almost the same size, and the needle sits on 0, so the dial says nothing for small amounts",
+       "kitchen-B-1: 'or 1 cup' under 120 g repeats the '1 cup' written just below it",
+       "kitchen-B-5: a large flat blue area is empty above the scale, and the keys are stretched into tall narrow slabs",
+       "kitchen-B-1: ingredients are behind a menu, so sugar or butter costs an extra tap with floury hands"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A real kitchen scale with a finely drawn heap of flour and a huge number, plus voice for floury hands and the best computer layout, over an ordinary rounded keypad."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 8,
+      "calm": 7.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 9,
+      "made_for_each_device": 6.5,
+      "overall": 8,
+      "faults": [
+       "kitchen-C-5: the left half is a large off-white field with only the number, '1 cup flour' and 'for 4'; it reads bare for someone sitting at a wide screen",
+       "kitchen-C-5: the right half is the phone's controls enlarged, and the other ingredients stay hidden behind 'more' although there is room for them",
+       "kitchen-C-1: 'more' is shown as a bowl of cocoa, so it looks like an ingredient and not a way to the rest",
+       "kitchen-C-1: the unit shapes for oz, lb, g and ml are abstract and hard to tell apart as objects, and their labels are small",
+       "kitchen-C-1: many small targets are packed under the keypad, with thin minus and plus signs that have no button around them",
+       "kitchen-C-2, second screen: flour, powdered sugar, cornstarch, baking powder and baking soda are nearly the same white bowl",
+       "kitchen-C-1: the 'g' sits close to the right edge and lower than the digits"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A kitchen cut out of paper: spoons, bowls and plates are the buttons, and the answer's sheet turns from torn flour white to butter yellow with the ingredient."
+     },
+     {
+      "label": "A",
+      "looks_generated": 6.5,
+      "detail": 2.5,
+      "calm": 8,
+      "true_to_the_thing": 6.5,
+      "own_character": 3.5,
+      "made_for_each_device": 2,
+      "overall": 4,
+      "faults": [
+       "kitchen-A-5: the phone column is placed in the middle of a wide screen with empty yellow on both sides; nothing is composed for the computer",
+       "kitchen-A-5: the number is out of line with '1 cup flour' and with the keys below it",
+       "kitchen-A-1: every control is the same white rounded rectangle, the look he rejects",
+       "kitchen-A-1: the ingredient, the heart of his request, is a small 'flour' in the last unit cell and looks like another unit",
+       "kitchen-A-2: the ingredient view is 24 identical word tiles with no picture, colour or grams, slow to find by eye with busy hands",
+       "kitchen-A-4: the dark version is the same bright yellow as by day, glaring at night",
+       "kitchen-A-1: 'recipe for' and 'cook for' are tiny beside the rest",
+       "kitchen-A-1: no pounds key"
+      ],
+      "reads_unfinished": [
+       "kitchen-A-5: the empty yellow at both sides reads as a computer view nobody made"
+      ],
+      "one_line": "A bold, very readable yellow calculator with correct numbers, but identical tiles, nothing of a kitchen in it, and no computer or dark design."
+     }
+    ],
+    "ranking": [
+     "C",
+     "B",
+     "A"
+    ],
+    "why": "C is the least machine-looking and could only be this kitchen tool: every control is a cut-paper thing, the common ingredients are one tap away and the answer's sheet changes with the ingredient. B is close behind, with the truer object (a scale with a drawn heap), voice input and clearly the better computer screen, but its keypad is ordinary and its small heaps repeat. A reads perfectly from a meter away but is a grid of identical rounded tiles, with no drawing, no dark version and a phone column left in the middle of the computer."
+   }
+  },
+  {
+   "t": "steak",
+   "reader": 1,
+   "r": {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 2.5,
+      "detail": 6.5,
+      "calm": 8,
+      "true_to_the_thing": 7,
+      "own_character": 8.5,
+      "made_for_each_device": 7,
+      "overall": 7.5,
+      "faults": [
+       "steak-A-2, third panel (the moment to turn): it already reads 'Take it off in 4:10'; no 'Turn it' order is visible in the pictures, so somebody who looks a few seconds late may miss the turn",
+       "steak-A-1, bottom: 'Lay it on,' is the start control but looks like a sentence, not something to press; the trailing comma makes it odder",
+       "steak-A-2, last panel: 'Ready for 11:42' is ambiguous (a clock time or a duration), and there is no word about resting",
+       "steak-A-2 and A-4, running: the marbling is a few repeated twig or bird-like marks on a large flat red, so the running screen is bare and less recognizable as a steak than the opening",
+       "steak-A-5, running: the right third of the computer screen is empty red, and 'Hold here to stop' is small",
+       "steak-A-1, top: '1¼ in' nearly touches both edges of the selected yellow tab",
+       "steak-A-4: the dark picture is the same as the daylight one, a large red surface with no night version of its own",
+       "Only °F is given for the core temperature although the thickness is given in both inches and cm; no grill heat is stated"
+      ],
+      "reads_unfinished": [],
+      "one_line": "The whole screen is the steak: cut-paper layers from rare to well done are the choice itself, with a fat rim as the thickness tabs; warm, bold, clearly its own, but the turn moment and start control are too quiet."
+     },
+     {
+      "label": "B",
+      "looks_generated": 6,
+      "detail": 5,
+      "calm": 7.5,
+      "true_to_the_thing": 7.5,
+      "own_character": 5,
+      "made_for_each_device": 2.5,
+      "overall": 5.5,
+      "faults": [
+       "steak-B-5, open and running: the computer is the phone column centred in a wide empty pale page, with more than half of the screen unused",
+       "steak-B-1: identical rounded pale-blue boxes for minus, plus and the five degrees, and a rounded navy bar; the standard app kit look",
+       "steak-B-1: large empty areas above and below the steak, while the controls are crowded into the lower half",
+       "steak-B-1, degree row: 'Well done' runs almost to both edges of its box, and the labels are small for greasy hands at a grill",
+       "steak-B-1: the measuring bar's foot touches the last orange dot",
+       "The steak is a simple flat slab with scratch-like marbling, and the grill is a row of orange dots; it reads as a stock diagram",
+       "steak-B-2, last panel: 'Take it off 11:11 ago' reads awkwardly as an order",
+       "steak-B-5, running: the computer says 'This phone won't stay awake by itself'"
+      ],
+      "reads_unfinished": [
+       "This phone won't stay awake by itself. If its screen goes off, you won't hear a thing.",
+       "Empty pale sides on the computer, both open and running"
+      ],
+      "one_line": "The clearer tool: huge digits, a full yellow 'Turn it' and a red 'Take it off' with a steak that cooks as it goes; but it wears a generic pale-blue app kit and the computer is only the phone in the middle of nothing."
+     }
+    ],
+    "ranking": [
+     "A",
+     "B"
+    ],
+    "why": "A turns the steak itself into the screen, with hand-cut layers for the degrees and a fat rim for the thickness, and it is recomposed for the computer, so it looks made by a person and could only be this timer. B is better at the grill, with an unmistakable yellow 'Turn it' and red 'Take it off', resting advice and grill heat, but its rounded pale boxes, stock-like slab, empty computer page and the 'you won't hear a thing' warning are what he rejects. The lead is clear on looks and narrower on use, because A's pictures never show a plain order to turn the steak."
+   }
+  },
+  {
+   "t": "steak",
+   "reader": 2,
+   "r": {
+    "builds": [
+     {
+      "label": "B",
+      "looks_generated": 2,
+      "detail": 7,
+      "calm": 8,
+      "true_to_the_thing": 7,
+      "own_character": 9,
+      "made_for_each_device": 8,
+      "overall": 8,
+      "faults": [
+       "steak-B-2, third screen (after the turn): only 'Take it off in 4:10' is shown; no big 'Turn it' command is visible at the moment that matters, and the screen has almost the same red and layout as the one before, so the change is easy to miss from a meter away",
+       "steak-B-2, third screen: 'Hold here to stop' lies over the lowest brown layer of the meat instead of on the free ground, unlike the running screen",
+       "steak-B-1 and B-2: 'Lay it on,' is the start control but looks like a headline; nothing shows it can be tapped",
+       "steak-B-1: '1¼ in' nearly touches both edges of the narrow amber tab",
+       "steak-B-1: the steak is a stack of paper layers in doneness colours; the marbling marks read a little like birds or twigs, and there is no fat edge or grill",
+       "steak-B-2, last screen: 'Ready for 11:42' is ambiguous (a duration or a clock time) and sits in small text; no resting advice",
+       "steak-B-5, running: the right third of the wide screen is plain red with a few marks",
+       "only five fixed thicknesses, and the grill heat the times assume is not stated"
+      ],
+      "reads_unfinished": [
+       "\"Ready for 11:42\""
+      ],
+      "one_line": "A cut-paper steak whose layers are the doneness choices and whose fat rim holds the thicknesses: warm, one of a kind, and recomposed sideways for the computer, though the turning moment is not loud enough."
+     },
+     {
+      "label": "A",
+      "looks_generated": 6,
+      "detail": 4,
+      "calm": 8,
+      "true_to_the_thing": 8,
+      "own_character": 4,
+      "made_for_each_device": 2,
+      "overall": 5,
+      "faults": [
+       "steak-A-5, open and running: the phone column is simply centred on the wide screen, with about two thirds left as empty pale ground",
+       "steak-A-1 and A-2: identical rounded pale-blue cards, plus/minus boxes and a full-width navy button look like a standard app kit",
+       "steak-A-1: large empty areas above and below the steak; the drawing floats without a grill around it",
+       "steak-A-1: the thickness bracket's foot collides with the last orange dot",
+       "steak-A-1: 'Well done' runs almost to both edges of its card",
+       "steak-A-2, running, and A-4: the raw steak is a flat dark maroon shape with the same few scratch lines, closer to a sausage or a sushi piece than to meat; the fire is a row of plain dots",
+       "steak-A-5, running on the computer: the note says 'This phone' on a computer",
+       "steak-A-2: warnings and hints at the bottom are small and thin for a phone lying beside a grill"
+      ],
+      "reads_unfinished": [
+       "\"This phone won't stay awake by itself. If its screen goes off, you won't hear a thing.\"",
+       "the empty sides on the computer"
+      ],
+      "one_line": "The clearer tool: huge digits, yellow for turn, red for off, a steak that grows with the thickness and cooks through, but dressed in stock rounded cards and left as a phone column on the computer."
+     }
+    ],
+    "ranking": [
+     "B",
+     "A"
+    ],
+    "why": "B turns the steak itself into the interface, with doneness as layers of meat and thickness as cuts in the fat rim, so it looks made by a person, and it is laid out anew for the computer. A is the better instrument at the grill, since its full yellow 'Turn it' and red 'Take it off' screens, resting advice and stated grill heat beat B's quiet turning moment. But A's rounded pale cards, empty ground and centred phone column on the wide screen are what he rejects as generated and unfinished, so he would take B."
+   }
+  },
+  {
+   "t": "steak",
+   "reader": 3,
+   "r": {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 2.5,
+      "detail": 7,
+      "calm": 8,
+      "true_to_the_thing": 7,
+      "own_character": 9,
+      "made_for_each_device": 7.5,
+      "overall": 7.8,
+      "faults": [
+       "A-2, third screen (the moment to turn it): no turn command is shown, only 'Take it off in 4:10' on nearly the same red; from a meter away the change from 'Turn it in' is easy to miss",
+       "A-1, bottom: 'Lay it on,' is the start action but looks like a sentence, with nothing that says it can be tapped",
+       "A-2, last screen: 'Ready for 11:42' reads like a clock time, not minutes elapsed; the rest of the cream screen is bare and no resting time is given",
+       "A-2 and A-4, running: the red slab fills the screen with only a few fat flecks, large plain areas; without the layered edge it could be a red card rather than a steak",
+       "A-1: some fat flecks look like birds or twigs more than marbling; '1¼in' nearly touches the right edge of the ochre tab",
+       "A-1: thickness is only five numbers, the steak itself does not show how thick it is",
+       "A-5, computer running: right third is empty red, 'Hold here to stop' is small and off to the bottom",
+       "A-1: grill heat is never stated, so the times have no stated condition"
+      ],
+      "reads_unfinished": [],
+      "one_line": "The whole screen is the cut steak, its doneness layers are the buttons and the fat rim is the thickness scale: one bold idea in cut paper, laid out anew for the computer, but the turn moment is too quiet."
+     },
+     {
+      "label": "B",
+      "looks_generated": 6,
+      "detail": 5,
+      "calm": 7.5,
+      "true_to_the_thing": 8,
+      "own_character": 4.5,
+      "made_for_each_device": 2.5,
+      "overall": 5.5,
+      "faults": [
+       "B-5, computer: the phone column centred in a wide empty pale page, about two thirds of the screen unused, both open and running",
+       "B-1: rows of identical rounded pale-blue cards and a big navy rounded button, the standard app-kit look",
+       "B-1: large empty areas above and below the small steak drawing",
+       "B-1, 'Well done' tile: the words almost touch both edges",
+       "B-1: the thickness bracket touches the last orange dot at the bottom right of the steak",
+       "B-1, B-2: the steak is a simple flat shape with repeated scratch marks for marbling; grill as a row of orange dots, closer to a sushi roll or a sausage than to a steak",
+       "B-2, last screen: 'Take it off 11:11 ago' reads awkwardly",
+       "B-5, running: the note says 'This phone' on a computer",
+       "B-2, B-4: the small lines at the bottom are not readable from a meter away"
+      ],
+      "reads_unfinished": [
+       "This phone won’t stay awake by itself. If its screen goes off, you won’t hear a thing.",
+       "The clock is already running. Tap only if you turned it late."
+      ],
+      "one_line": "The clearer tool, with full-screen yellow 'Turn it' and red 'Take it off' and a steak that thickens and cooks, but dressed in generic rounded pale-blue cards and left as a phone column on the computer."
+     }
+    ],
+    "ranking": [
+     "A",
+     "B"
+    ],
+    "why": "A turns the steak itself into the interface, with its own lettering, colour and material, and recomposes it for the wide screen, so it feels made by a person and could only be this timer. B is better at the grill, with unmistakable yellow and red signals, a steak that shows its thickness, and a stated grill heat, but its rounded pale-blue tiles look generated and its computer version is a phone column in an empty page. A's weak turn signal and unmarked start keep it from a full yes, yet he would still take A for its look."
+   }
+  }
+ ]
+}

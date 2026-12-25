@@ -1,0 +1,571 @@
+{
+ "name": "which-of-two",
+ "what": "Fresh readers choose between two openings side by side, as he does on his phone",
+ "when_utc": "2026-12-24T19:06",
+ "helpers": 20,
+ "minutes": 0.4,
+ "tokens": 311803,
+ "pictures_from": null,
+ "result": [
+  {
+   "file": "plants-000.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "The plants are bigger and clearer, the light and shadows feel like a real sunny terrace, and the big lettering belongs to the picture, while the other has more to look at but feels more crowded on top and emptier below.",
+    "worst_of_the_loser": "The lower third of A is mostly bare, blotchy wall with a small chimney stuck on it, the title is thin, and the terrace floor tips forward so the pots and front railing do not sit quite right in space.",
+    "best_of_the_winner": "In B the person stretches on tiptoe to tie the climber under the bougainvillea, with blue sun shadows on the white wall, a bird on top, and the neighbouring roof and chimney appearing only as a shadow below the title."
+   }
+  },
+  {
+   "file": "plants-001.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "On the left I'm standing right in front of my plants, big and sunny with real shadows and a strong title, while the right one shows more of the village but the sizes look off and the bottom half is mostly bare wall.",
+    "worst_of_the_loser": "The sizes and the space do not hold together: the watering can is huge next to the small person, who seems to hover at the railing, and below the thin title there is a big empty stretch of wall with a scraggly, half-bare caper pushed to the edge.",
+    "best_of_the_winner": "The person on tiptoe tying up the climber under the thick bougainvillea, with the redstart on top, the large, recognisable plants in their pots and the blue shadows on the white wall, down to the roof and chimney shadow above the tiles."
+   }
+  },
+  {
+   "file": "plants-002.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "In A I look down onto a whole real terrace with the village and hills behind it and keep finding little things, while B is cleaner and bolder but more like a flat row of pots against a wall.",
+    "worst_of_the_loser": "B's terrace has almost no depth: the pots stand in a row along the wall behind a plain railing, and the caper hangs from its clump of stone like a cut-out stuck on the wall rather than growing out of it.",
+    "best_of_the_winner": "A's tiled terrace seen from above, with each plant in its own pot, cracked dry soil, the blue watering can in the middle, the bird on the railing, the patterned tile step and the white village climbing the hill behind."
+   }
+  },
+  {
+   "file": "plants-003.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "The plants are big and close, I can tell each one apart, and the sunlight, the shadows and the strong title make it feel like one finished poster, while the other has more to look at but its plants are smaller and its lower part is rather empty.",
+    "worst_of_the_loser": "The lower third of B is mostly bare wall with a thin, half-dead looking caper hanging from a crack and a small chimney; the bougainvillea is one heavy mass, and the person is squeezed in at the right edge, seeming to hover by the railing.",
+    "best_of_the_winner": "In A the bougainvillea forms a roof over the terrace with the redstart on top, the person on tiptoe ties up the climber, and blue sun shadows fall on the white wall; the lush caper growing out of the wall beside the bold title carries the joke."
+   }
+  },
+  {
+   "file": "plants-004.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "The plants are bigger and look more real, the man on tiptoe and the blue shadows feel like real sunshine, and the bold title belongs to the picture, while the other has more to look at but is busier on top and emptier below.",
+    "worst_of_the_loser": "The lower third is a large, blank, slightly stained wall with a thin title, a half-dead looking hanging plant and a small chimney that seems pasted onto the roof; the terrace floor also tilts up oddly behind the wobbly railing.",
+    "best_of_the_winner": "The man stretching on tiptoe to the climber under the thick bougainvillea, with the redstart on top and soft blue shadows on the white wall, echoed below by the shadow of the roof and chimney."
+   }
+  },
+  {
+   "file": "plants-005.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B feels like standing on my own terrace in the evening sun, with the whole white village behind it and little things to find everywhere, while A is charming but flatter and leaves a big bare wall at the bottom.",
+    "worst_of_the_loser": "The lower third of A is mostly empty cream wall with a small chimney and a strip of repeated roof tiles. The terrace above looks tipped up and flat, the pots at the front sit unclearly against the railing, and the person at the edge is small and stiff.",
+    "best_of_the_winner": "The low sun throws bougainvillea and railing shadows across the warm terracotta tiles. With the dense white village climbing to its church, the kneeling gardener at the lemon tree, and the redstart on the railing, it gives real depth and a real place."
+   }
+  },
+  {
+   "file": "plants-006.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "In A I feel the evening sun on my terrace, with real shadows on the tiles and the whole white town behind it, while B is charming and looks hand-dotted but is flatter and leaves a big empty wall at the bottom.",
+    "worst_of_the_loser": "The large bare cream wall under the title, with only a chimney and a small caper, looks empty; the man at the right railing also stands awkwardly, almost floating at the edge of the terrace.",
+    "best_of_the_winner": "The low warm light: long railing and leaf shadows across the terracotta tiles, with the kneeling gardener in his striped shirt at the lemon tree, the redstart on the rail and the dense white town climbing to its church."
+   }
+  },
+  {
+   "file": "plants-007.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B feels like a real terrace in evening sun that I could step onto, with the town climbing the hill and small things to find everywhere, while A is lovely and handmade but flatter, with a big bare wall underneath.",
+    "worst_of_the_loser": "The lower third is mostly empty cream wall with a lone chimney, and the terrace above it is tipped up flat, so the lavender and geranium pots sit unclearly against the front railing and the man at the edge looks stiff and pasted on.",
+    "best_of_the_winner": "The low sun throwing long leaf and railing shadows over the terracotta tiles, with the gardener in striped shirt and straw hat kneeling at the cracked-dry lemon pot, the redstart on the railing and the dense white town rising to the church behind."
+   }
+  },
+  {
+   "file": "plants-008.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A feels like I am standing on my own terrace in the evening sun, with the town going up the hill and somebody caring for the lemon tree, while B is lovely and dotted by hand but flatter, and its lower third is mostly bare wall.",
+    "worst_of_the_loser": "The big, nearly empty cream wall under the title, with only a small chimney and the hanging caper; also the stiff little figure at the railing and the single oversized lemon dangling away from its tree.",
+    "best_of_the_winner": "The low sunlight and long shadows of leaves and railing across the terracotta tiles, together with the white town climbing to the church and the kneeling gardener in striped shirt and straw hat; the redstart, trowel and empty pot in front add things to discover."
+   }
+  },
+  {
+   "file": "plants-009.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B feels like a real terrace in evening sun, with the white town behind it and someone caring for the lemon tree, while A is charming and handmade but flatter, with a big empty wall below.",
+    "worst_of_the_loser": "The lower third of A is mostly bare cream wall with a chimney and a strip of roof tiles that look pasted on; the terrace floor and front railing also do not sit right in perspective, and the person at the right edge is small and stiff.",
+    "best_of_the_winner": "The low warm light and long plant shadows across the terracotta tiles, with the kneeling gardener in striped shirt and straw hat, the redstart on the railing and the dense white hill town with its church behind."
+   }
+  },
+  {
+   "file": "jobs-010.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "It looks like somebody really stitched a whole marsh from above, with each job on its own piece of land between the river bends, and I keep finding little things in it, while the other is calmer and lovely at the top but turns into plain coloured stripes further down.",
+    "worst_of_the_loser": "The lower half of A is mostly wide, nearly empty bands of soil with text on them; \"Worth it\" stands there with nothing under it, \"All 34\" sits lost in the sky, and the kneeling woman's coat and face look a little stiff and cut out.",
+    "best_of_the_winner": "The stitched river winding around the red, green and purple fields, each with its job and small red-tipped pegs counting the days left, with Nora seen from above drawing beside her cup and measuring stick, and a flock of individually stitched geese below."
+   }
+  },
+  {
+   "file": "jobs-011.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A looks as if somebody stitched a whole little marsh by hand, with Nora drawing in it and a stake for each day left, and I keep finding things, while B is calmer and lovely at the top but turns into plain stripes with text further down.",
+    "worst_of_the_loser": "The lower half of B is mostly wide, nearly empty coloured bands with text on them; the kneeling figure is stiff and flat beside the finely drawn geese, 'Worth it' stands there with nothing under it, and no days left are shown.",
+    "best_of_the_winner": "Nora seen from above on her mat, drawing the schoolyard plan with her cup, measuring rod and long shadow beside her, and below her the creek winding around each task's own planted field with red-tipped stakes that count the days left."
+   }
+  },
+  {
+   "file": "jobs-012.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "It looks like somebody really stitched Nora's whole marsh from above, with each job on its own piece of land and little matches counting the days, and I keep finding new things in it, while the other is a lovely, calmer picture that turns into plain stripes further down.",
+    "worst_of_the_loser": "The lower half of A is mostly wide, nearly empty colour bands with text on them, the tree stump and scattered twigs look stuck in, and \"All 34\" is pale and hard to read against the bright sunset.",
+    "best_of_the_winner": "The stitched marsh seen from above: Nora sitting with her drawing board, cup and measuring stick, the creek winding around each job's field with matches for the days left, and the flock of individually stitched geese below."
+   }
+  },
+  {
+   "file": "jobs-013.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "The left one looks as if somebody really stitched a whole marsh by hand, every job is its own little field with the days left standing in it as posts, and I keep finding new things, while the right one is calmer and lovely at the top but gets plain further down.",
+    "worst_of_the_loser": "The lower half of B is mostly wide, flat bands of soil with text on them; 'Worth it' stands alone on a dark layer with no job or reason beside it, 'All 34' floats loose in the sky, and the kneeling woman looks flat and a little stiff, like a cut-out.",
+    "best_of_the_winner": "The stitched marsh seen from above: Nora sits drawing the schoolyard plan with her mug, measuring staff and frame around her, and the creek winds between the coloured fields, each a task with a small flag and exactly as many red-tipped posts as days left, down to the flock of geese, each with its own pose and shadow, at 'All 34'."
+   }
+  },
+  {
+   "file": "jobs-014.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B looks like somebody really stitched the whole marsh by hand, with each job on its own piece of land and little sticks counting the days, while A has a lovely scene on top but turns into plain coloured stripes underneath.",
+    "worst_of_the_loser": "The lower half of A is mostly wide, flat bands of soil with text on them; 'Worth it' stands there as a bare word with no job or reason, and the pale 'All 34' nearly gets lost in the bright sunset sky.",
+    "best_of_the_winner": "The stitched marsh seen from above: the creek winds around each task's own coloured field, with red-tipped sticks counting the days left, Nora drawing with her cup and measuring tools beside her, and a flock of finely feathered geese around 'All 34'."
+   }
+  },
+  {
+   "file": "jobs-015.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "The left one looks like somebody drew a whole picture just for Nora, with the geese, the measuring stick with the days on it and her tasks lying in the layers of earth, while the right one is a lovely clear map but its lower half is an ordinary list.",
+    "worst_of_the_loser": "B: below the map it turns into a plain pale list with red dots and thin lines, and the white land looks a bit like computer-made plastic relief, with pins and lines crowding around the little house.",
+    "best_of_the_winner": "A: the cut through the ground, where each soil layer carries one task, with roots, shells and an old tree stump to discover, next to the water gauge whose numbers are the days and whose red ribbon marks a place on it."
+   }
+  },
+  {
+   "file": "jobs-016.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like somebody painted a picture just for Nora, with the geese, the marsh and the jobs lying in the layers of the ground, while A is a clear and handsome map but more like a good app with pins and a list under it.",
+    "worst_of_the_loser": "The lower part of A is a plain pale list with red shiny number balls and red lines of text, which feels like a standard app, and the glossy pins crowd each other around the little house.",
+    "best_of_the_winner": "The cut through the ground in B: today's three tasks each sit in their own layer of earth under the kneeling woman and the barnacle geese, with roots, shells, an old tree stump and a water gauge with a red ribbon to discover."
+   }
+  },
+  {
+   "file": "jobs-017.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "The left one looks like somebody painted it just for Nora, with the geese, the measuring post and today's jobs lying in the layers of earth, while the right one is a very good and clearer map but feels more like an app.",
+    "worst_of_the_loser": "The lower half of B is a plain list on a pale empty ground with red numbered balls and red lines of text, which could belong to any task app; the glossy pins crowd together around the little house, and the white land is rather cold.",
+    "best_of_the_winner": "The cut through the ground in A: the kneeling woman in the red coat among the barnacle geese, roots, shells and a tree stump below, the water gauge with the red ribbon running down into the water, and each of today's tasks sitting in its own layer of soil, all in one grainy, hand-printed style."
+   }
+  },
+  {
+   "file": "jobs-018.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like somebody painted it by hand just for Nora and her kind of work, with geese, roots and shells to find and the day's tasks lying in the layers of earth, while A is clear and handy but feels more like a very good map app.",
+    "worst_of_the_loser": "The lower half of A is a plain list on an empty pale ground with shiny red number balls, which could belong to any app; on the map the pins, labels and lines crowd around the little house so it is hard to tell which pin belongs to which place.",
+    "best_of_the_winner": "The cut through the ground: Nora kneels with her stick among the barnacle geese at the water's edge, the roots reach down into the soil, and each task sits in its own layer of earth beside a water gauge with a red ribbon tied to it, down to shells, an old tree stump and stones."
+   }
+  },
+  {
+   "file": "jobs-019.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "equal",
+     "by": 0
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A looks like somebody drew a whole picture just for Nora, with the geese, the measuring post and today's jobs lying in the layers of earth, while B is very clear and handsome but feels more like a good map app.",
+    "worst_of_the_loser": "The lower half of B is a plain list on an empty pale grey ground with standard type and thin divider lines, so below the map it looks like any ordinary app; the glossy pins also crowd each other around Hamburg.",
+    "best_of_the_winner": "The cut through the ground in A: each task sits in its own soil layer with roots, shells, stones and an old tree stump, under a kneeling woman in a red coat among barnacle geese, with the water gauge running on below the waterline."
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+"""phone.png: python3 phone.py [px] [out]"""
+import sys, time; import os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from marsh import *
+px = float(sys.argv[1]) if len(sys.argv) > 1 else 3
+out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, '..', 'phone.png')
+s = Dawn(390, 844, px=px, seed=5, inks=INKS_DAWN, light=(-1, -.6))
+TITLE, TEXT, BOLD = ('Almendra', 700), ('Alegreya Sans', 500), ('Alegreya Sans', 700)
+T = time.time()
+def tick(n): print(f'{n} {time.time() - T:.1f}', flush=True)
+sky(s); worked(s, 0, 214, 700, 1, k=.05); worked(s, 214, 336, 900, 2, (8, 40), (.6, 1.7), .13); town(s); tick('town')
+flood(s); worked(s, 420, 700, 900, 3, (8, 50), (.6, 1.8), .06); tick('flood')
+JOBS = ['worth'] * 5 + ['out'] * 5 + ['open'] * 20 + ['refused', 'missed', 'refused', 'refused']
+r = np.random.default_rng(2); rest = JOBS[10:]; r.shuffle(rest); JOBS = JOBS[:10] + rest
+posts = fence_line(34, [(308, 470), (262, 438), (196, 412), (120, 386), (52, 368), (6, 359)])
+NX, NY, NH = 347, 482, 168
+back, front, wl = nora(NX, NY, NH)
+s.reflect(lambda t: [t.person(q) for q in nora(60, 182, NH)[:2]], NX - 60, NY - 182, 120, 200, 182 - NH * .085, .8, tint='#1f4f70')
+s.person(back)
+fence(s, posts, JOBS, bird=gull); tick('fence')
+s.person(front); coat(s, NX, NY, NH); binds(s, (311, 392), (320, 390), (322, 409))
+for x in (NX - 9, NX + 12): wades(s, x, wl, 12)
+tick('nora')
+spit(s, [(400, 519), (352, 521), (306, 528), (236, 533), (150, 533), (84, 537), (62, 541), (96, 543), (170, 541), (240, 545), (300, 543), (344, 549), (400, 552)], 3, 9, 1, [(387, 538, 32, 1), (366, 532, 22, 1), (334, 535, 17, 1), (232, 541, 13, 1), (121, 540, 10, 1)])
+spit(s, [(-10, 603), (44, 604), (110, 609), (176, 608), (238, 613), (292, 616), (306, 617), (262, 618), (196, 616), (140, 620), (76, 618), (30, 624), (-10, 626)], 4, 11, 1, [(7, 621, 25, 1), (30, 617, 16, 1), (128, 620, 14, 1), (214, 617, 12, 1)])
+skein(s, [(222, 236), (240, 229), (259, 224), (277, 218), (296, 222), (314, 227), (331, 233), (349, 238), (366, 246), (206, 243), (383, 252)], 15)
+gauge(s, 355, 655, 17)
+swimmer(s, 342, 722, 80, True, 0, 2)
+swimmer(s, 279, 708, 58, True, .9, 3)
+tick('birds')
+BOOK = [(38, 736), (184, 722), (212, 784), (42, 804)]
+FLAT = [(22, 728), (110, 716), (212, 712), (268, 740), (282, 782), (230, 808), (120, 820), (26, 822)]
+bank(s, [(-5, 699), (50, 698), (110, 702), (180, 706), (232, 722), (276, 748), (330, 772), (395, 782)], keep=[FLAT])
+curlew(s, 206, 706, 50)
+trod(s, FLAT)
+field_book(s, BOOK)
+pencil(s, (120, 790), (176, 762))
+over(s, [(30, 812), (120, 808), (210, 794)], 5, 13, 30)
+cup(s, 243, 768, 27)
+scale_rule(s, (206, 806), (298, 789), 10)
+over(s, [(206, 820), (260, 812), (310, 800)], 6, 12, 14)
+r = np.random.default_rng(6)
+for i, (x, y, h) in enumerate(((386, 850, 116), (372, 856, 112), (356, 852, 88), (380, 858, 84), (340, 860, 72), (324, 862, 58))): reed(s, x, y, h, 60 + i, col='#e2bb74')
+umbel(s, 14, 742, 58, 5); umbel(s, 26, 748, 42, 6)
+tick('bank')
+s.words('Where next,', TITLE, 64, 18, 106, CREAM); s.words('Nora?', TITLE, 64, 18, 165, CREAM)
+s.words('Draw the schoolyard for Hamburg.', TEXT, 22, 20, 201, CREAM)
+for y, a, b in ((493, 'Draw the schoolyard', 'Studio Weide, Hamburg, due Monday'), (567, 'Send the forms', 'Stadt Lübeck, due Sunday'), (650, 'Finish the letter', 'Grün hoch Drei, Bremen, due Tuesday')):
+    s.words(a, BOLD, 23, 20, y, CREAM); s.words(b, TEXT, 15.5, 20, y + 20, '#f3dcb8')
+s.words('All 34', BOLD, 18, 20, 414, CREAM); s.words('Worth it', BOLD, 18, 116, 442, '#ffe08a')
+s.save(out); tick('done')

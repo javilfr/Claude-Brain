@@ -1,0 +1,52 @@
+{
+ "plants-phone-000.jpg": {
+  "app": "plants phone",
+  "A": "TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/open.png",
+  "B": "plants-final/phone-1"
+ },
+ "plants-phone-001.jpg": {
+  "app": "plants phone",
+  "A": "plants-final/phone-1",
+  "B": "TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/open.png"
+ },
+ "plants-phone-002.jpg": {
+  "app": "plants phone",
+  "A": "TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/open.png",
+  "B": "plants-final/phone-1"
+ },
+ "plants-phone-003.jpg": {
+  "app": "plants phone",
+  "A": "plants-final/phone-1",
+  "B": "TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/open.png"
+ },
+ "plants-phone-004.jpg": {
+  "app": "plants phone",
+  "A": "TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/open.png",
+  "B": "plants-final/phone-1"
+ },
+ "plants-all-005.jpg": {
+  "app": "plants all",
+  "A": "TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/open.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/aloe.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/caper.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/aloenight.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/desk.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/lemondesk.png",
+  "B": "plants-final/phone-1,plants-final/page1-1,plants-final/page2-1,plants-final/dark-1,plants-final/desk-1,plants-final/desk-2"
+ },
+ "plants-all-006.jpg": {
+  "app": "plants all",
+  "A": "plants-final/phone-1,plants-final/page1-1,plants-final/page2-1,plants-final/dark-1,plants-final/desk-1,plants-final/desk-2",
+  "B": "TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/open.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/aloe.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/caper.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/aloenight.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/desk.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/lemondesk.png"
+ },
+ "plants-all-007.jpg": {
+  "app": "plants all",
+  "A": "TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/open.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/aloe.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/caper.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/aloenight.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/desk.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/lemondesk.png",
+  "B": "plants-final/phone-1,plants-final/page1-1,plants-final/page2-1,plants-final/dark-1,plants-final/desk-1,plants-final/desk-2"
+ },
+ "plants-all-008.jpg": {
+  "app": "plants all",
+  "A": "plants-final/phone-1,plants-final/page1-1,plants-final/page2-1,plants-final/dark-1,plants-final/desk-1,plants-final/desk-2",
+  "B": "TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/open.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/aloe.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/caper.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/aloenight.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/desk.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/lemondesk.png"
+ },
+ "plants-all-009.jpg": {
+  "app": "plants all",
+  "A": "TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/open.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/aloe.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/caper.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/aloenight.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/desk.png,TRIALS/part/studio-part-1798152347-chat/tmproot/plants/see/lemondesk.png",
+  "B": "plants-final/phone-1,plants-final/page1-1,plants-final/page2-1,plants-final/dark-1,plants-final/desk-1,plants-final/desk-2"
+ }
+}

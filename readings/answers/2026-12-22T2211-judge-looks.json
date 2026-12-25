@@ -1,0 +1,341 @@
+{
+ "name": "judge-looks",
+ "what": "Blind reading of three apps, each built three times: the look from pictures in two orders, the working from use",
+ "when_utc": "2026-12-22T22:11",
+ "helpers": 4,
+ "minutes": 1.1,
+ "tokens": 365874,
+ "pictures_from": null,
+ "result": {
+  "lights": [
+   {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 2,
+      "detail": 7.5,
+      "calm": 8,
+      "true_to_the_thing": 8,
+      "own_character": 9.5,
+      "overall": 8.2,
+      "faults": [
+       "lights-A-1, second and third screens: between two lights the phone shows a long stretch with no lighthouse, only hill or sky, with words cut by the edge ('une 2021', 't the lamp.', 'dau', 'one year and thre'); a stop there reads as half a picture",
+       "lights-A-1, third screen: more than half the screen is flat blue sky with a few strokes, thin next to the drawn towers",
+       "lights-A-2, Kõpu: the flat base of the tower floats above the hill, with a strip of blue sky between wall and grass at the right",
+       "lights-A-2, Kõpu: the height ruler runs through the pine branches at the right edge; on Tower of Hercules it runs over the end of the plinth and wind strokes cross it",
+       "lights-A-2, Tower of Hercules: the 'lamp 104 m' line stops at the stone pinnacle instead of reaching the lantern, so it seems to measure the wrong part",
+       "lights-A-2, Tower of Hercules: the sloping band cuts through the small windows on the shaded side, and the stone is far more orange than the real pale granite",
+       "lights-A-1 and A-3: every place has the same strong blue sky and sea, so only the land and the tower set the places apart",
+       "lights-A-3, computer: La Jument stands straight in a calm sea with hardly a wave at its foot, although the note says two metres of swell",
+       "lights-A-1, opening screen: no title and no sign that the coast goes on sideways except the tiny silhouettes at the bottom, which are hard to hit and carry no names"
+      ],
+      "reads_unfinished": [
+       "the empty sea and sky between lights on the phone (lights-A-1, third screen)"
+      ],
+      "one_line": "One continuous coast cut like a poster print, with bold recognizable towers: clearly drawn by someone for this list, though the phone passes through empty stretches and half words."
+     },
+     {
+      "label": "B",
+      "looks_generated": 3.5,
+      "detail": 9,
+      "calm": 8,
+      "true_to_the_thing": 9,
+      "own_character": 8,
+      "overall": 8,
+      "faults": [
+       "lights-B-1, opening screen: seven bands of the same height and layout, name left, lantern in the middle, cloud right; tidy but close to a list template",
+       "lights-B-1, opening screen: some names are bold and others light (Kõpu against La Jument) with no explanation in view, so it looks like a mistake",
+       "lights-B-1, opening screen: only the tops are shown, so Kõpu loses its buttresses and Lindau its clock, the things people know them by",
+       "lights-B-1, opening screen: the same scalloped cloud is repeated and cut by the right edge in nearly every band",
+       "lights-B-1, scale drawing on the phone: La Jument and its height label are cut at the right edge; the hill under Tower of Hercules is a plain cone-like mound",
+       "lights-B-1, map: the leader lines for Punta Penna and Kõpu cross land and coast, and the small magenta marks beside the dots are not explained",
+       "lights-B-2, Cape Hatteras: below the drawing the page becomes a pale sheet of headings and small diagrams, much quieter than the top",
+       "lights-B-3, dark phone: the towers are dimmed to muddy brown and grey, and Cape Hatteras almost disappears against the dark blue",
+       "lights-B-3, computer: wide pale margins at both sides of the scale drawing, and the lower part of the tiles is a plain grid of boxes"
+      ],
+      "reads_unfinished": [
+       "'Hold the lamps still'",
+       "'F R' and 'on request' standing alone as the only line under a name"
+      ],
+      "one_line": "The most exact and most detailed: real lantern rooms, each with its true flash rhythm, a scale drawing and a sea chart, in a sober and slightly textbook dress."
+     },
+     {
+      "label": "C",
+      "looks_generated": 5.5,
+      "detail": 7,
+      "calm": 8,
+      "true_to_the_thing": 6.5,
+      "own_character": 7,
+      "overall": 6.7,
+      "faults": [
+       "lights-C-1 and C-3: gradient skies, soft halos and lens streaks round every lamp give it the look of stock vector illustration",
+       "lights-C-3, computer: Tower of Hercules lacks the stone pinnacle beside the lantern, so its top becomes a generic stepped tower",
+       "lights-C-1 and C-3: Kõpu reads as a smooth white cone; the separate massive buttresses with deep gaps between them, its real mark, are nearly lost",
+       "lights-C-2, Cape Hatteras: the spiral is wound tighter than the real one and than the note under it, 'one and a half turns'",
+       "lights-C-3, computer: Peggys Cove has a rounded dome and a thin gallery, more a generic small lighthouse than the real octagonal tower with its wide flared top",
+       "lights-C-1 and C-3: under Kõpu the forest is stacked in flat horizontal bands with hard edges and the path ends in a point among the trees; it looks like layers left unfinished",
+       "lights-C-1 and C-3: the path at Tower of Hercules is a wide flat ribbon that runs behind crude brown wedges of rock",
+       "lights-C-1, opening screen: the fourth strip is cut so that only 'Ca / Ha / Mar' shows",
+       "lights-C-3, dark phone: the page stays bright white, nothing changes in the dark",
+       "lights-C-2, La Jument: a wave outline shows through the stone base and the spray is a pile of round dots at one side",
+       "lights-C-1, second screen: the flash list is seven near-identical rows of dark bars, dry and repetitive"
+      ],
+      "reads_unfinished": [
+       "'Ca Ha Mar' at the cut edge of the opening screen",
+       "the flat forest bands under Kõpu"
+      ],
+      "one_line": "A good idea, all lights side by side above one sea, but glowing gradients and softened, partly generic towers make it the most machine-looking of the three."
+     }
+    ],
+    "ranking": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "A and B are close: A wins on character, because its single cut-paper coast looks made by a person for exactly this list and its Tower of Hercules and Kõpu are recognizable at once, while B is richer, more exact and never empty but sits in a more ordinary list and pale document layout. C comes last because its gradients and halos look like stock illustration, Kõpu, Peggys Cove and the top of Tower of Hercules lose what makes them themselves, and it stays white in the dark. If he weighs exact detail above a striking hand, B could stand level with A."
+   },
+   {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 5.5,
+      "detail": 7,
+      "calm": 8.5,
+      "true_to_the_thing": 6,
+      "own_character": 7,
+      "overall": 6.8,
+      "faults": [
+       "C-1 and C-3, Tower of Hercules: wrong crown. The real tower has its lantern off-centre beside a tall slim turret; here it is three neat centred tiers with a centred lamp, a generic stepped tower.",
+       "C-3 computer, Lindau: the lantern is missing. It has a large patterned green tile roof with a dormer, closer to the town's old Mangturm than to the harbour lighthouse with its small green-roofed lantern above a brick cornice. The clock is right.",
+       "C-1 and C-3, Kõpu: drawn as an almost solid white pyramid. The deep gaps between the huge buttresses, which make it recognizable, are nearly lost, and so is the red trim of the top.",
+       "C-1, below Kõpu: the forest is three flat stacked bands with hard horizontal edges, like repeated tiles. The path hangs on the hill like a ribbon and ends in a point.",
+       "C-1, Tower of Hercules hill: large smooth green and brown shapes with little in them, under a finely drawn tower.",
+       "C-1 and C-3: small wave lines run behind and against the names 'Tower of Hercules' and 'Lindau'.",
+       "C-3 dark phone: identical to the light one, with a white page and white header. There is no night version, in an app about lights.",
+       "C-1 opening screen: only three of seven are seen; the fourth is a thin slice with its name cut to 'Ca / Ha'.",
+       "C-1 to C-3: soft gradient skies, glow halos and streak clouds in every panel give the look of stock flat travel illustration.",
+       "C-2, La Jument: the splash is a pale lump of dots pasted in front of the base, with no link to the waves.",
+       "C-3 computer: the tall skies over Lindau and Peggys Cove are bare gradient."
+      ],
+      "reads_unfinished": [
+       "The dark phone screen, which is simply the light one",
+       "The plain dark bar for Lindau beside 'on request', with no explanation in the pictures"
+      ],
+      "one_line": "A lovely idea, all towers side by side at one scale above one sea, in a polished but familiar stock-vector style, with two of the seven towers wrong where it matters."
+     },
+     {
+      "label": "B",
+      "looks_generated": 3,
+      "detail": 9,
+      "calm": 7.3,
+      "true_to_the_thing": 9,
+      "own_character": 8.3,
+      "overall": 8,
+      "faults": [
+       "B-1 opening screen: seven equal bands with the name left, a lantern in the middle and a cloud right. It reads as a list, and only the tops of the towers show, so the whole silhouette comes later.",
+       "B-1 and B-3: the same scalloped cloud is repeated in nearly every band and cut by the right edge, so it looks stamped.",
+       "B-1: some names are bold and some are regular (La Jument, Lindau, Peggys Cove), with no reason given in the pictures. It looks like an inconsistency.",
+       "B-1, 'All at one scale' on the phone: La Jument's height label is cut at the right edge and its name touches the edge. The hill under Tower of Hercules is a large plain lump.",
+       "B-1 map: the long leader line of Punta Penna crosses the sea and Italy, and Tower of Hercules, Cape Hatteras and Punta Penna crowd together in the lower middle.",
+       "B-1 and B-3: the lit lamp is a hard yellow disc with black spokes, more a cog than a light.",
+       "B-3 dark phone: works and is properly dimmed, but the towers go muddy and Cape Hatteras and Punta Penna nearly sink into the background.",
+       "B-3 computer: the bands become boxes in rows of four and three of different widths, less calm than the phone.",
+       "B-2: many measures, ticks and captions; at moments closer to a technical sheet than to a memory of a visit."
+      ],
+      "reads_unfinished": [
+       "'Hold the lamps still' reads like a leftover control",
+       "'on request' with an empty dark strip, although the sentence below explains it"
+      ],
+      "one_line": "The richest and most accurate: every lantern is the real one, and the nautical chart language belongs to the subject, but it opens as a list and is a little technical."
+     },
+     {
+      "label": "A",
+      "looks_generated": 1.8,
+      "detail": 7.8,
+      "calm": 8.7,
+      "true_to_the_thing": 8.5,
+      "own_character": 9.2,
+      "overall": 8.2,
+      "faults": [
+       "A-1, third screen (between Lindau and the next light): almost only empty blue sky and sea, with a cut tower at the edge. Stretches of the coast have nothing to look at.",
+       "A-1, second and third screens: names and notes are cut in half while moving along ('ne 2021', 'dau', 'one year and thre').",
+       "A-1 opening screen: only one lighthouse is seen. The collection is just the tiny silhouettes at the bottom, which carry no names.",
+       "A-1 to A-3: the same strong blue and dark green everywhere by day, so places differ by drawing rather than by an air of their own. La Jument's storm is only some rain lines on a bright blue sky.",
+       "A-3 computer: large areas of plain blue between and below the towers, and the strip of silhouettes is small and lost at the bottom.",
+       "A-1 and A-3, Tower of Hercules: the path passes very close to the last letter of the name.",
+       "A-2, Tower of Hercules: the orange is much stronger than the real pale granite. The off-centre lantern, the turret and the diagonal band are right.",
+       "A-2, Kõpu: the buttresses, red trim and lantern are right, but the right-hand buttress starts with an odd sharp hook where it meets the tower.",
+       "A-3, La Jument: stands straight on the water with no rock and little swell, although the note says two metres of swell."
+      ],
+      "reads_unfinished": [
+       "The nearly empty sea and sky screens between two lights"
+      ],
+      "one_line": "One continuous coast cut like a poster print: it looks made by a person with a hand of their own, and the towers are right, but there is bare blue between them and less to read at first sight."
+     }
+    ],
+    "ranking": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "A and B are very close: A wins on the hand-made poster drawing, the one continuous coast and the calm, which make it look least like machine work, while B has clearly more detail and the most exact towers but opens as a list of equal bands and leans technical. C has a fine first idea in the shared scale, but its gradient-and-glow vector style is the most familiar, Tower of Hercules and Lindau are not the real buildings, and nothing changes in the dark. If he weighs detail and accuracy over character, B goes first."
+   }
+  ],
+  "kitchen": [
+   {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 6.5,
+      "true_to_the_thing": 9,
+      "own_character": 9.5,
+      "overall": 8.3,
+      "faults": [
+       "Picture 1 and 3, unit row: the measuring cup touches the word 'cups' and sits tight against the red selection ring, while the other units have room",
+       "Picture 1 and 3, units: the icon for 'g' is so tiny it reads as a speck, and the brass weights look like little bottles",
+       "Picture 1 and 3, bottom rows: icon sizes and gaps to the words are uneven (oz, g and ml float, cups is cramped)",
+       "Picture 1, top strip: the plate stacks are crude, look like springs or coils, and the number and label are not centred between minus and plus",
+       "Picture 3, computer: the header is stretched, with 4 and 6 far left of centre, the plates detached from the number and a large gap before the plus",
+       "Picture 3, computer: the unit icons stay very small in huge cells",
+       "Picture 1, ingredient jar: sixteen textured names plus keypad plus units on one screen is dense; the names are small from a meter away and some, like 'Powdered sugar' and 'Cornstarch', nearly fill their cell",
+       "Picture 1, keypad: marble veins run behind the digits and compete slightly with the hand-drawn dividers",
+       "Picture 1, answer: 'a cup is 120 g' and 'spooned in, levelled' are thin and small, and flour lumps and cracks run behind them"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A drawn glass jar with every ingredient in its own texture, the answer written huge in the flour itself; unmistakably this app, a little crowded and uneven in the small icons."
+     },
+     {
+      "label": "B",
+      "looks_generated": 4,
+      "detail": 5,
+      "calm": 9,
+      "true_to_the_thing": 7.5,
+      "own_character": 6.5,
+      "overall": 6.8,
+      "faults": [
+       "Picture 1, opening screen: nothing shows how to choose another ingredient; the word 'Flour' has no sign that it can be tapped, though flour versus sugar versus butter is the heart of the request",
+       "Picture 1, answer panel: the wheat stalks end just above the 1, crowding the number, while the area to the right of 'Flour' is empty",
+       "Picture 1, top edge: the stitched sack seam is so thin and cropped that it reads as a stray dashed line rather than a sack",
+       "Picture 1: 'for 4 people' and 'from 1 cup for 4' say almost the same thing twice",
+       "Picture 1, lower half: the keypad is a plain calculator grid with no drawing or kitchen character",
+       "Picture 3, dark: the upper half stays a bright pale panel against the navy keypad, so it looks half converted and glares",
+       "Picture 3, computer: large empty areas above and below the number, and the wheat and title sit small in the corner"
+      ],
+      "reads_unfinished": [
+       "'from 1 cup for 4' reads like a clipped sentence"
+      ],
+      "one_line": "A clean flour-sack label with a superb number and one fine wheat drawing, sitting on top of an ordinary calculator that hides the other ingredients."
+     },
+     {
+      "label": "C",
+      "looks_generated": 7,
+      "detail": 2,
+      "calm": 7.5,
+      "true_to_the_thing": 6,
+      "own_character": 3,
+      "overall": 3.8,
+      "faults": [
+       "Picture 1 and 3: the whole screen is identical rounded white boxes on flat yellow, the look he rejects most",
+       "Picture 1, units: the ingredient choice is a small 'flour' box hidden as the eighth unit key, with the smallest text of the keys; no other ingredient is visible",
+       "Picture 1: no drawing, texture or sign of a kitchen anywhere; it could be any calculator",
+       "Picture 1, people row: 'recipe for' and 'cook for' are tiny and squeezed between the boxes, unreadable from a meter",
+       "Picture 3, dark: no dark version at all, the full bright yellow stays and glares",
+       "Picture 3, computer: a phone column in the middle with more than half of the screen empty yellow",
+       "Picture 3, computer: '1 cup flour' is at the left edge while '120 g' is centred, so they do not line up",
+       "Picture 1: there is only 'clear', no way to take back one digit"
+      ],
+      "reads_unfinished": [
+       "'flour' alone in a small outlined box reads like a placeholder",
+       "The empty yellow on both sides on the computer reads as not made for it"
+      ],
+      "one_line": "A loud, legible yellow calculator with identical rounded keys, nothing of a kitchen in it and nothing made for the dark or the computer."
+     }
+    ],
+    "ranking": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "A wins clearly because the ingredients are the picture: each has its own drawn texture, all are one tap away, and the giant answer sits in the flour, although its small icons are uneven and the screen is dense. B is calmer and better finished in its type, with a fine wheat drawing, but below the label it is a plain calculator and it does not show how to change the ingredient. C can be read from a meter away but is the generic set of rounded boxes he rejects, with no dark version and an empty computer screen."
+   },
+   {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 6,
+      "detail": 2,
+      "calm": 7,
+      "true_to_the_thing": 6,
+      "own_character": 4,
+      "overall": 4,
+      "faults": [
+       "kitchen-C-1, whole lower two thirds: about thirty near-identical white rounded tiles, exactly the repeated rounded cards he rejects",
+       "kitchen-C-1, second unit row, right: the ingredient, the heart of his request, is one small 'flour' key in the smallest key text, sitting among the units; nothing shows that sugar and butter exist",
+       "kitchen-C-1, people row: 'recipe for' and 'cook for' are tiny and squeezed between the plus and minus keys, unreadable from a meter",
+       "kitchen-C-3, phone in the dark: identical to the day version, a full bright yellow screen at night",
+       "kitchen-C-3, computer: a phone column in the middle with large empty yellow areas on both sides; '1 cup flour' is left-aligned while the 120 g is pushed right of it, so the heading and the number do not line up",
+       "No drawing, material or kitchen reference anywhere; it could be any calculator",
+       "Only 'clear', no way to take back one digit"
+      ],
+      "reads_unfinished": [
+       "Computer: empty yellow left and right of the column",
+       "'flour' as a lone outlined key, reads like a placeholder"
+      ],
+      "one_line": "A bold, very legible yellow calculator with a huge number, but bare, made of identical rounded tiles, with nothing of a kitchen in it."
+     },
+     {
+      "label": "B",
+      "looks_generated": 3,
+      "detail": 5,
+      "calm": 9,
+      "true_to_the_thing": 8,
+      "own_character": 7,
+      "overall": 7,
+      "faults": [
+       "kitchen-B-1, top of the label: the wheat stalks end right on top of the '1' of 120, almost touching, so the emblem looks squeezed in",
+       "kitchen-B-1: nothing visible says that Flour can be changed or how; sugar and butter are nowhere on the opening screen",
+       "kitchen-B-1: 'for 4 people' and 'from 1 cup for 4' say almost the same thing twice",
+       "kitchen-B-1, people row: 'Recipe for' and 'We are' are small and grey for a meter away",
+       "kitchen-B-1, keypad: large plain area without any drawing or material, dry next to the label above",
+       "kitchen-B-3, computer: large gaps above and below the 120 g, and the keypad is mostly empty white fields with small digits",
+       "kitchen-B-3, phone in the dark: the label stays bright while the keys go dark; works, but is a hard split"
+      ],
+      "reads_unfinished": [
+       "Computer: big blank area between the 'Flour' heading and the number"
+      ],
+      "one_line": "A stitched flour sack label with a huge navy number and a clean ruled keypad: calm, crafted and quick to read, but sparse below the label and it hides the other ingredients."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2,
+      "detail": 9,
+      "calm": 6,
+      "true_to_the_thing": 9,
+      "own_character": 10,
+      "overall": 8,
+      "faults": [
+       "kitchen-A-1, bottom unit rows: the icons are uneven in size; the g weight is a speck and the 'cups' pan touches the left edge of its red ring and the word 'cups'",
+       "kitchen-A-1, people row: the number sits left with the plates pushed beside it, not centred between minus and plus; the stacks look like loose blue lines more than plates",
+       "kitchen-A-1, fraction keys: fraction and glass are crammed together, the bar of 2/3 and 3/4 touches the glass",
+       "kitchen-A-1, ingredient box: sixteen textured fields plus keypad plus units make the screen busy; the ingredient targets are small for floury fingers",
+       "kitchen-A-1, result: 'a cup is 120 g' and 'spooned in, levelled' are thin, run over the flour lumps and are not readable from a meter",
+       "kitchen-A-3, computer: the plus signs of the people row drift far from their numbers, and the unit icons stay small in large white cells",
+       "kitchen-A-3, phone in the dark: ingredient textures turn muddy, though everything stays readable",
+       "The marble veins behind the keypad cross digits and lines and look slightly like stray strokes"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A hand-drawn glass box of real ingredients where the chosen flour fills the result, with measuring cups and glasses as keys: rich, unmistakably a kitchen, a little crowded."
+     }
+    ],
+    "ranking": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "A is the only one that shows his own point, that flour is not sugar or butter: each ingredient has its own drawn material one tap away, the number is still huge, and it could be no other app, though the lower rows are crowded and some icons are uneven. B is close behind, calmer and better composed with its flour sack label, but it hides the other ingredients and is plain below the label. C is readable but is a bare yellow calculator of identical rounded tiles, ignores the dark and leaves the computer mostly empty."
+   }
+  ]
+ }
+}

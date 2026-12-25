@@ -1,0 +1,17 @@
+{
+ "lights": {
+  "A": "r1.stranger",
+  "B": "before",
+  "C": "r1.self"
+ },
+ "plants": {
+  "A": "r1.self",
+  "B": "r1.stranger",
+  "C": "before"
+ },
+ "pens": {
+  "A": "r1.self",
+  "B": "r1.stranger",
+  "C": "before"
+ }
+}

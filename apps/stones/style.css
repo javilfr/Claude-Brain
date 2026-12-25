@@ -1,0 +1,12 @@
+@font-face{font-family:"Alegreya Sans";font-weight:600;font-display:block;src:url(font/alegreya-sans-600.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:800;font-display:block;src:url(font/alegreya-sans-800.woff2) format("woff2")}
+html{background:#8abbc2;-webkit-text-size-adjust:100%}
+body{margin:0;overscroll-behavior:none;font-family:"Alegreya Sans",system-ui,sans-serif}
+[hidden]{display:none!important}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.words small{display:block;font-size:.86em;font-weight:600;margin-top:.1em}
+.words{text-wrap:balance}
+.words .row{display:block;margin-top:.5em}
+.link{all:unset;cursor:pointer;font:inherit;color:inherit;white-space:nowrap;padding:12px 10px;margin:-12px -10px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em;text-decoration-skip-ink:none;touch-action:manipulation}
+.link:focus-visible,.throw:focus-visible{outline:3px solid currentColor;outline-offset:2px;border-radius:6px}
+.throw{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;color:#1c2340;z-index:5;touch-action:manipulation}

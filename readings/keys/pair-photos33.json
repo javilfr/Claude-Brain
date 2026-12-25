@@ -1,0 +1,52 @@
+{
+ "photos-phone-000.jpg": {
+  "app": "photos phone",
+  "A": "ex33-photos-studio/phone-1",
+  "B": "ex8-photos-newest/phone-1"
+ },
+ "photos-phone-001.jpg": {
+  "app": "photos phone",
+  "A": "ex8-photos-newest/phone-1",
+  "B": "ex33-photos-studio/phone-1"
+ },
+ "photos-phone-002.jpg": {
+  "app": "photos phone",
+  "A": "ex33-photos-studio/phone-1",
+  "B": "ex8-photos-newest/phone-1"
+ },
+ "photos-phone-003.jpg": {
+  "app": "photos phone",
+  "A": "ex8-photos-newest/phone-1",
+  "B": "ex33-photos-studio/phone-1"
+ },
+ "photos-phone-004.jpg": {
+  "app": "photos phone",
+  "A": "ex33-photos-studio/phone-1",
+  "B": "ex8-photos-newest/phone-1"
+ },
+ "photos-all-005.jpg": {
+  "app": "photos all",
+  "A": "ex33-photos-studio/phone-1,ex33-photos-studio/phone-2,ex33-photos-studio/page1-1,ex33-photos-studio/page1-2,ex33-photos-studio/desk-1",
+  "B": "ex8-photos-newest/phone-1,ex8-photos-newest/phone-2,ex8-photos-newest/page1-1,ex8-photos-newest/page1-2,ex8-photos-newest/desk-1"
+ },
+ "photos-all-006.jpg": {
+  "app": "photos all",
+  "A": "ex8-photos-newest/phone-1,ex8-photos-newest/phone-2,ex8-photos-newest/page1-1,ex8-photos-newest/page1-2,ex8-photos-newest/desk-1",
+  "B": "ex33-photos-studio/phone-1,ex33-photos-studio/phone-2,ex33-photos-studio/page1-1,ex33-photos-studio/page1-2,ex33-photos-studio/desk-1"
+ },
+ "photos-all-007.jpg": {
+  "app": "photos all",
+  "A": "ex33-photos-studio/phone-1,ex33-photos-studio/phone-2,ex33-photos-studio/page1-1,ex33-photos-studio/page1-2,ex33-photos-studio/desk-1",
+  "B": "ex8-photos-newest/phone-1,ex8-photos-newest/phone-2,ex8-photos-newest/page1-1,ex8-photos-newest/page1-2,ex8-photos-newest/desk-1"
+ },
+ "photos-all-008.jpg": {
+  "app": "photos all",
+  "A": "ex8-photos-newest/phone-1,ex8-photos-newest/phone-2,ex8-photos-newest/page1-1,ex8-photos-newest/page1-2,ex8-photos-newest/desk-1",
+  "B": "ex33-photos-studio/phone-1,ex33-photos-studio/phone-2,ex33-photos-studio/page1-1,ex33-photos-studio/page1-2,ex33-photos-studio/desk-1"
+ },
+ "photos-all-009.jpg": {
+  "app": "photos all",
+  "A": "ex33-photos-studio/phone-1,ex33-photos-studio/phone-2,ex33-photos-studio/page1-1,ex33-photos-studio/page1-2,ex33-photos-studio/desk-1",
+  "B": "ex8-photos-newest/phone-1,ex8-photos-newest/phone-2,ex8-photos-newest/page1-1,ex8-photos-newest/page1-2,ex8-photos-newest/desk-1"
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "hand": "print",
+ "size": [
+  2700,
+  1640
+ ],
+ "region": "45.0,6.2 to 46.75,15",
+ "km": [
+  691.5,
+  420.0
+ ],
+ "point": {
+  "lat0": 45.875,
+  "lon0": 10.6,
+  "x0": 1350.0,
+  "y0": 838.115,
+  "k": 0.0039045159987147033,
+  "R": 6371008.8
+ },
+ "js": "function point(m,lat,lon){const r=Math.PI/180,a=lat*r,l=(lon-m.lon0)*r,b=m.lat0*r,c=Math.cos(a)*Math.cos(l),k=m.k*m.R*Math.sqrt(2/(1+Math.sin(b)*Math.sin(a)+Math.cos(b)*c));return[m.x0+k*Math.cos(a)*Math.sin(l),m.y0-k*(Math.cos(b)*Math.sin(a)-Math.sin(b)*c)]}",
+ "places": [],
+ "inks": [
+  "#3a5688",
+  "#1f335a",
+  "#f0cfc6",
+  "#14233f",
+  "#5d8f6b"
+ ],
+ "light": {
+  "from": 313.8,
+  "shadow": [
+   0.972,
+   0.931
+  ],
+  "soft": 0.23
+ },
+ "free": [
+  {
+   "x": 1258,
+   "y": 1275,
+   "w": 544,
+   "h": 187,
+   "on": "land",
+   "calm": true,
+   "colour": "#3a5688",
+   "words": "light"
+  },
+  {
+   "x": 2074,
+   "y": 1377,
+   "w": 323,
+   "h": 255,
+   "on": "sea",
+   "calm": true,
+   "colour": "#1f335a",
+   "words": "light"
+  },
+  {
+   "x": 459,
+   "y": 1224,
+   "w": 408,
+   "h": 136,
+   "on": "land",
+   "calm": true,
+   "colour": "#3a5688",
+   "words": "light"
+  },
+  {
+   "x": 1581,
+   "y": 901,
+   "w": 221,
+   "h": 238,
+   "on": "land",
+   "calm": true,
+   "colour": "#3a5688",
+   "words": "light"
+  },
+  {
+   "x": 578,
+   "y": 952,
+   "w": 748,
+   "h": 272,
+   "on": "land",
+   "calm": false,
+   "colour": "#395586",
+   "words": "light"
+  },
+  {
+   "x": 2346,
+   "y": 646,
+   "w": 238,
+   "h": 391,
+   "on": "land",
+   "calm": false,
+   "colour": "#395587",
+   "words": "light"
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "w": 510,
+   "h": 170,
+   "on": "land",
+   "calm": false,
+   "colour": "#3a5687",
+   "words": "light"
+  },
+  {
+   "x": 1445,
+   "y": 1462,
+   "w": 425,
+   "h": 170,
+   "on": "land",
+   "calm": false,
+   "colour": "#3a5687",
+   "words": "light"
+  }
+ ],
+ "credit": "© OpenStreetMap contributors, OpenMapTiles, OpenFreeMap; heights: Terrain Tiles (Mapzen/AWS: SRTM, GMTED2010, ETOPO1 and others)"
+}

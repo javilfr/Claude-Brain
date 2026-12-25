@@ -1,0 +1,269 @@
+{
+ "name": "judge-second-exam",
+ "what": "Blind reading of five kinds of work the brain was never tuned on, each built three or four times; every reader has letters and an order of their own",
+ "when_utc": "2026-12-23T10:50",
+ "helpers": 3,
+ "minutes": 0.7,
+ "tokens": 312627,
+ "pictures_from": null,
+ "result": [
+  {
+   "t": "photos",
+   "reader": 1,
+   "r": {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 3,
+      "detail": 7,
+      "calm": 8,
+      "true_to_the_thing": 8,
+      "own_character": 6.5,
+      "made_for_each_device": 7,
+      "overall": 6.9,
+      "faults": [
+       "A-1: the phone opens as a plain feed of same-width photographs with only a title under each. Her sentences, the best thing she wrote, are missing until a tap.",
+       "A-5 left: the descender-free title 'West coast' sits right on the horizon line and reads as an underline or a word touching a line.",
+       "A-5 left: the computer opening is loosely composed. There are large white areas top right and lower left, the intro is far from the pictures, and the second photograph is cut by the screen edge.",
+       "A-5 left: the thumbnail strip is crammed at the bottom edge close under the caption 'Low water', and its progress mark almost touches the screen edge.",
+       "A-5 right: the right column is mostly empty between 'Signed prints from €90' and 'Next', and there is an unused band under the picture.",
+       "A-2, A-3: the wide dark filled buttons, twice on each photograph page, look like a shop template and are the heaviest thing after the photograph.",
+       "A-3: the same photograph appears four or five times in a row (header, 90, 60, 30, phone). The small phone icon with 'on a phone' is a gimmick beside a print offer.",
+       "A-3: 'The lens was open 3 mm of 12, drawn at its real size' is hard to understand and unlikely to be true on every screen."
+      ],
+      "reads_unfinished": [
+       "hello@ilsebrandt.example",
+       "ilse.brandt.example"
+      ],
+      "one_line": "Clean, honest and usable with a lovely idea in the aligned horizons, but the phone is an ordinary feed and the computer opening is loosely composed."
+     },
+     {
+      "label": "B",
+      "looks_generated": 2.5,
+      "detail": 9,
+      "calm": 7.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 8.5,
+      "made_for_each_device": 8.5,
+      "overall": 7.9,
+      "faults": [
+       "B-2, B-3: the smallest print and its caption start about 5 px from the left edge while all other text starts at 16 px, so the print wall looks pushed out of the margin.",
+       "B-2, B-3: the brown chair is a shaded vector drawing that looks a little like clip art beside real photographs, and it is repeated on every photograph page.",
+       "B-2, B-3: the prints seem to hang small and high with captions between them and the chair, so the 'over a chair' scale only becomes clear from the sentence.",
+       "B-3: the camera with its fan of rays is a technical diagram that few visitors need. The grey rays are explained only in text, and it competes with the photograph.",
+       "B-3: the sea on the map takes the photograph's colour, so the Pacific is beige for 'Low water', which reads oddly as land.",
+       "B-1: on the phone the series are tightly packed small pictures without titles, and several look trimmed to fit the rows.",
+       "B-5: neighbouring photographs are cut by the screen edges. In the right picture the tall neighbours are bigger than the chosen photograph and leave a white hole above it.",
+       "B-5: the thumbnail strips at the bottom right are very small, and their series names are small and grey."
+      ],
+      "reads_unfinished": [
+       "hello@ilsebrandt.example"
+      ],
+      "one_line": "The richest and most thought-through: a wall of photographs on the computer, a dated map of her nine days, prints at true scale, each part with its own look and still quiet."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 6.5,
+      "calm": 9,
+      "true_to_the_thing": 8,
+      "own_character": 8,
+      "made_for_each_device": 7.5,
+      "overall": 7.6,
+      "faults": [
+       "C-1 first screen: the photograph is cropped and its sky is stretched and faded into the page to make room for text, so the opening picture is not her uncropped photograph.",
+       "C-4: nothing changes in the dark. The phone gets the same pale grey page at full brightness.",
+       "C-2 second picture: a tall empty grey area with only a thin strip of the blue mountain photograph showing, as if the picture had not loaded or was cut off.",
+       "C-1, C-2: a comma is left hanging at the end of the line before the date ('Chesterman Beach, Vancouver Island,').",
+       "C-1, C-2, C-3: every part has the same grey ground and the same bold line plus light line, so the areas do not have a look of their own. The long scroll is uniform.",
+       "C-3: the prints are tiny on the phone (the smallest about 48 px wide), with no real sense of size on a wall.",
+       "C-5 right: her sentence and the facts are cut by the bottom of the computer screen, and the sides of the photograph are empty grey.",
+       "C-3: the red of a touched link appears nowhere else and looks accidental."
+      ],
+      "reads_unfinished": [
+       "hello@ilsebrandt.example",
+       "ilse.brandt.example on Instagram"
+      ],
+      "one_line": "The most beautiful first screen, her sentence standing in her own fog, but behind it the site is sparser, uniform and ignores the dark."
+     }
+    ],
+    "ranking": [
+     "B",
+     "C",
+     "A"
+    ],
+    "why": "B gives him what he asks for most: real detail in every part (dated island map, prints over a chair, joined horizons), a different look for each area, and a computer view where the photographs fill the screen, despite a slightly clip-art chair and an unneeded lens diagram. C is close behind and has the strongest and calmest opening of the three, but it alters that photograph, stays pale in the dark and offers little to discover further in. A is tidy and complete with sizes, prices and map, but its phone is a plain feed without her words, its heavy buttons feel like a shop, and its computer opening has loose empty space."
+   }
+  },
+  {
+   "t": "photos",
+   "reader": 2,
+   "r": {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 8.8,
+      "calm": 7.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 8.8,
+      "made_for_each_device": 8.5,
+      "overall": 8.2,
+      "faults": [
+       "C-2/C-3 phone: the row of three print sizes starts about 5 px from the left edge while all text sits at 16 px, so prints and prices look slipped out of the margin",
+       "C-2/C-3: the shaded brown chair is drawn in a different manner from the flat maps and camera drawing, slightly clip-art, and repeats on every picture page",
+       "C-2 prints page: the note 'Hung as they would be over a chair' stands beside the chair with a large empty area above it; the prints hang far from the chair they are measured against",
+       "C-1 phone: series are shown only as small mosaic tiles (four across about 98 px wide), so on the home page only one photograph is large",
+       "C-1 map: two dots at 12 October overlap, and '14, 15' sits close above 'Pacific Ocean'",
+       "C-5 computer: neighbouring photographs are cut by the window edge and the stepped wall leaves a large white hole above 'Low water'; the thumbnails are very small",
+       "C-3: the lens-angle drawing is technical and a little hard to understand for a visitor from Instagram"
+      ],
+      "reads_unfinished": [
+       "hello@ilsebrandt.example"
+      ],
+      "one_line": "The photographs hang on one shared horizon, and each part (map of the nine days, prints over a chair, angle of the lens) has its own true drawing; rich, calm and only hers."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2.5,
+      "detail": 6.3,
+      "calm": 9,
+      "true_to_the_thing": 8,
+      "own_character": 7.5,
+      "made_for_each_device": 7.3,
+      "overall": 7.6,
+      "faults": [
+       "A-4: the phone in the dark stays pale grey, there is no dark version at all",
+       "A-1 phone opening: the cliff photograph is cropped and its fog is stretched upward into the page, so her picture is altered, and the upper third is nearly empty",
+       "A-2 second screen: a picture is caught as a thin blue strip under a large empty grey area",
+       "A-1/A-2: 'Vancouver Island,' ends with a hanging comma before the date on its own line",
+       "A-5 computer, picture page: the sentence 'Sat on the rock until the tide told me' is cut by the fold and sizes and prices are not visible beside the picture",
+       "A-3: below the picture mostly grey lines of text and wide gaps; little to discover besides the horizon strip",
+       "A-2/A-3: the pale blue-grey ground slightly dulls the whites of the photographs"
+      ],
+      "reads_unfinished": [
+       "hello@ilsebrandt.example",
+       "ilse.brandt.example"
+      ],
+      "one_line": "The most beautiful opening, a cliff dissolving into the page, and a fine horizon line through the pictures, but thinner in detail afterwards and with no dark version."
+     },
+     {
+      "label": "B",
+      "looks_generated": 4,
+      "detail": 7,
+      "calm": 7.5,
+      "true_to_the_thing": 8,
+      "own_character": 6,
+      "made_for_each_device": 7,
+      "overall": 6.7,
+      "faults": [
+       "B-5 computer: the horizon line runs directly under and almost touches 'West coast', it reads as an accidental underline",
+       "B-5 computer: large unused white areas at top right and under the second photograph; the second photograph is cut by the window edge; the thumbnail strip is aligned with nothing",
+       "B-2/B-3 phone: heavy full-width dark buttons 'Signed prints from €90' and 'Write to me about this print' look like a shop template and weigh more than the words",
+       "B-3: the same photograph is repeated four times in one page, the 90 × 60 one almost as large as the picture just above it",
+       "B-3: the small drawn phone 'on a phone' beside the prints is a gimmick and hard to understand",
+       "B-1 phone: a plain feed of equal pictures with only a title, her sentences are missing there",
+       "B-1 phone: four lines of text stand before the first photograph"
+      ],
+      "reads_unfinished": [
+       "hello@ilsebrandt.example",
+       "Instagram, ilse.brandt.example"
+      ],
+      "one_line": "Large honest photographs and a lovely relief map, but the phone is an ordinary feed with shop buttons and the computer page is loosely composed."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "B"
+    ],
+    "why": "C gives the most to discover while staying calm: a wall of photographs on one horizon on the computer, the map of the nine days, prints to scale with prices, each part drawn for a reason and holding up in the dark. A is close behind, with the strongest first screen and the greatest calm, but it is thinner after the opening, ignores the dark and alters the cliff photograph. B shows the pictures large and has a good map, yet its heavy buttons, plain feed and line under \"West coast\" bring it nearest to a template."
+   }
+  },
+  {
+   "t": "photos",
+   "reader": 3,
+   "r": {
+    "builds": [
+     {
+      "label": "B",
+      "looks_generated": 2,
+      "detail": 7,
+      "calm": 9.5,
+      "true_to_the_thing": 8.5,
+      "own_character": 8.5,
+      "made_for_each_device": 8,
+      "overall": 8.2,
+      "faults": [
+       "photos-B-4: the phone in the dark is the same light grey page; nothing answers the dark setting",
+       "photos-B-1, first screen: the sky of the cliff photograph is stretched upwards and faded into the page, with faint violet blotches at the edges, so the opening is not her frame as she took it (the uncropped one is on its own page)",
+       "photos-B-1: long stretches of one-picture-one-caption at the same size; the three series look alike in what is shown",
+       "photos-B-1 and B-2: a comma is left hanging at the end of the place line where the date wraps ('Chesterman Beach, Vancouver Island,')",
+       "photos-B-3: beside the 90 cm print, the 30 x 20 print is very small and there is nothing to judge the real size by",
+       "photos-B-5, right: on the computer the sentence under the photograph runs off the first screen, and the print sizes and prices are not visible there"
+      ],
+      "reads_unfinished": [
+       "hello@ilsebrandt.example",
+       "ilse.brandt.example on Instagram"
+      ],
+      "one_line": "Her name standing in the fog above the cliff, and one thin horizon line that every picture hangs on: quiet, poetic, and it feels like hers."
+     },
+     {
+      "label": "C",
+      "looks_generated": 3.5,
+      "detail": 7.5,
+      "calm": 8,
+      "true_to_the_thing": 8,
+      "own_character": 6.5,
+      "made_for_each_device": 7.5,
+      "overall": 7,
+      "faults": [
+       "photos-C-5, left: the horizon line runs directly under the letters of 'West coast' and touches them, so it reads as a misplaced underline",
+       "photos-C-5, left: 'Stones and more stones' is cut by the right edge, with large uneven white areas above and below; the first screen looks unbalanced",
+       "photos-C-5, left: the strip of thumbnails is tiny, close under the caption 'Low water', and its marker line sits on the bottom edge and is wider than one picture",
+       "photos-C-2 and C-3: the full-width dark button 'Signed prints from €90' is the heaviest thing on every page and feels like a shop template",
+       "photos-C-3: the same photograph appears four or five times in a row on one page (header, three sizes, little phone)",
+       "photos-C-3: the little phone drawing 'on a phone' is an icon-like joke that adds nothing for a gallery",
+       "photos-C-1: the opening on the phone is a plain feed with four lines of text squeezed above the first picture; no moment of arrival"
+      ],
+      "reads_unfinished": [
+       "hello@ilsebrandt.example",
+       "Instagram, ilse.brandt.example"
+      ],
+      "one_line": "Clean, large photographs with a lovely relief map and the aperture at real size, but the frame around them is closer to a good template with shop buttons."
+     },
+     {
+      "label": "A",
+      "looks_generated": 2.5,
+      "detail": 9,
+      "calm": 7.5,
+      "true_to_the_thing": 8.3,
+      "own_character": 8.5,
+      "made_for_each_device": 8.5,
+      "overall": 8,
+      "faults": [
+       "photos-A-1, second and third screen: on the phone the series are tight mosaics of small pictures, four in a row, so most of her photographs are first seen very small",
+       "photos-A-2 and A-3: the row of print sizes starts about 5 px from the left edge while all other text starts at 16 px; it looks pushed out of line",
+       "photos-A-2 and A-3: the shaded, rendered chair is in another drawing style than the flat map and the camera diagram, and comes near clip art; it repeats on every page",
+       "photos-A-3: the cone with the camera and 'takes in 54 degrees' is technical and draws attention away from the photograph",
+       "photos-A-3: the sea in beige on the map of 'Low water' reads as land at first sight",
+       "photos-A-5, both: the neighbouring photographs are cut to tall slices, and in 'Low water' they stand taller than the photograph that is meant, which is pushed down with a white hole above it",
+       "photos-A-5: the thumbnail strips and grey series names at the bottom are very small for a wide screen",
+       "photos-A-1, map: two dots near '12' overlap, and the date numbers can be taken for picture numbers"
+      ],
+      "reads_unfinished": [
+       "hello@ilsebrandt.example"
+      ],
+      "one_line": "The richest one: prints hung over a real chair, nine days on a drawn island, a computer view where pictures meet on one horizon; a few drawings compete with the photographs."
+     }
+    ],
+    "ranking": [
+     "B",
+     "A",
+     "C"
+    ],
+    "why": "B and A are nearly equal: B wins narrowly because its opening in the fog and its single horizon line let the photographs carry everything, and it feels most like something she made herself, although it has less detail and ignores the dark. A has the most detail with a reason, each part with a look of its own, and the best wall of pictures on the computer, but its chair, its camera diagram and the small mosaics on the phone take some attention from the photographs. C is clean and shows the pictures large, but its heavy shop buttons, plain feed and unbalanced first computer screen, with a line touching 'West coast', bring it closest to a template."
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "lights": {
+  "A": "newest",
+  "B": "today",
+  "C": "without"
+ },
+ "kitchen": {
+  "A": "newest",
+  "B": "today",
+  "C": "without"
+ }
+}

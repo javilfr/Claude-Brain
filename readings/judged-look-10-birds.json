@@ -1,0 +1,399 @@
+{
+  "summary": "Blind reading of three apps, each built three times: the look from pictures in two orders, the working from use",
+  "agentCount": 3,
+  "logs": [],
+  "result": {
+    "birds": [
+      {
+        "builds": [
+          {
+            "label": "A",
+            "looks_generated": 2,
+            "detail": 8.5,
+            "calm": 8,
+            "true_to_the_thing": 8,
+            "own_character": 9.5,
+            "overall": 8.5,
+            "faults": [
+              "birds-A-1, left trunk: the Great Spotted Woodpecker is tiny, its bill disappears into the bark and its tail nearly touches the Shoebill's; it is the one bird not known at a glance",
+              "birds-A-1, middle: the 'Great Spotted Woodpecker' label sits under the hoopoe's branch, closer to the hoopoe than to the woodpecker, so it can be read as the wrong bird's name",
+              "birds-A-1, right edge: the Shoebill's bill tip almost touches the screen edge; the centre is crowded while the top fifth is empty sky",
+              "birds-A-1, kingfisher: it keeps a cut-off twig from its original plate and perches awkwardly on top of a post",
+              "birds-A-1 and A-3, swift: olive-yellow tint on the lower wing, where the real bird is sooty brown; in the dark a pale cut-out halo shows around it",
+              "birds-A-3, phone in the dark: the nightjar, the swift and the roller's tail streamers sink into the background",
+              "birds-A-3, computer: the 'European Nightjar' label floats far to the left of and above its bird; the 'Where they are now' link runs over the post's reflection",
+              "birds-A-2, puffin with sand eels: the fish hang in a stiff row like a pasted comb, and the enlarged chest fades out in a soft blur",
+              "birds-A-2: the puffin and hoopoe pages both have a similar sandy tan ground, so they differ less from each other than they could",
+              "Scale is not true: the puffin and owl are far too large beside the Shoebill, though the scene still reads naturally"
+            ],
+            "reads_unfinished": [],
+            "one_line": "One painted scene where every bird sits where it would really sit: it could only be this app, with small crowding and label slips on the phone."
+          },
+          {
+            "label": "B",
+            "looks_generated": 2.5,
+            "detail": 8,
+            "calm": 9,
+            "true_to_the_thing": 8,
+            "own_character": 7.5,
+            "overall": 8,
+            "faults": [
+              "birds-B-3, computer: very large empty fields of flat colour between the text and the bird; the Shoebill band is mostly bare green and only two birds fit on the screen",
+              "birds-B-1, Common Swift: the throat is bright white; the real bird has only a small, dull pale throat",
+              "birds-B-1, Atlantic Puffin: the face is quite grey and the bill has rainbow stripes, stronger than the real slate, yellow and orange-red",
+              "birds-B-1, Shoebill: dark and low in contrast, with a narrow drooping bill that undersells the bird's huge shoe-shaped bill",
+              "birds-B-1, European Nightjar: very dim on the navy, hard to make out on a phone outdoors, although it suits a bird only heard",
+              "birds-B-1: some vignettes end in a soft smudge or a straight cut at the band edge (woodpecker's stump, owl's rock)",
+              "birds-B-2, Through the year: for the kingfisher it is one plain bar with a date, so it says little; the month letters are unevenly spaced (M and J close together)",
+              "birds-B-3: the phone in the dark looks the same as by day, with no dark version visible"
+            ],
+            "reads_unfinished": [],
+            "one_line": "Calm full-width bands with fine period plates in their own habitat and very clear names; handsome and quick to read, but a more expected list and bare on a computer."
+          },
+          {
+            "label": "C",
+            "looks_generated": 5,
+            "detail": 7.5,
+            "calm": 5.5,
+            "true_to_the_thing": 5.5,
+            "own_character": 8,
+            "overall": 5.5,
+            "faults": [
+              "birds-C-1, opening screen: birds are turned sideways and most are tiny; the kingfisher, puffin and swift are hard to know at a glance",
+              "birds-C-1 and C-3: every bird is the same stiff spread-wing template with scale-like feathers, which looks drawn by a program",
+              "birds-C-3, Barn Owl: seen from above it has no heart-shaped face, only a white ring and grey blotches; not recognizable without the label",
+              "birds-C-3, Shoebill: the bill from above looks like a wooden boat and the eyes stick out at the sides of the head",
+              "birds-C-3, Atlantic Puffin: the famous bill is reduced to a thin red-orange stub",
+              "birds-C-2, kingfisher head: blue dots and orange strokes look like mosaic and the neck is cut off in a block",
+              "birds-C-2, hoopoe: the crest is folded, though his note is about the raised crest",
+              "birds-C-1, map: labels run over coastlines ('River Itchen', 'Thursley Common', 'Common Swift'), and birds sit far from their places: the kingfisher over Ireland, the nightjar over France, with short stub lines that lead nowhere",
+              "birds-C-1, 'Who is there today': a long paragraph is needed to explain the bars, and most rows are an empty line with two marks",
+              "birds-C-1, opening screen: ruler lines run behind the birds and close to labels, and names are scattered above and below their birds",
+              "birds-C-2, hoopoe page: a large empty gap between the note and the head drawing",
+              "birds-C-3, computer: the Barn Owl and Shoebill wings run close to the edges and the left strip is empty"
+            ],
+            "reads_unfinished": [
+              "\"The great spotted woodpecker is missing here\""
+            ],
+            "one_line": "A clever idea, all wingspans at true scale, but the birds are stiff program-like drawings that lose what makes each one recognizable, and it reads as a chart."
+          },
+          {
+            "label": "D",
+            "looks_generated": 3,
+            "detail": 8.5,
+            "calm": 7,
+            "true_to_the_thing": 7,
+            "own_character": 7.5,
+            "overall": 7.5,
+            "faults": [
+              "birds-D-1, Shoebill: bright lemon-yellow bill; the real one is dull horn, pinkish or straw with grey blotches",
+              "birds-D-1 and D-2, Eurasian Hoopoe: mustard yellow with streaks on the back; the real bird is pinkish-buff with a plain mantle",
+              "birds-D-1, Lilac-breasted Roller: back and wing are strong rust-red with scalloped feathers, where the real bird is tawny brown",
+              "birds-D-1, Great Spotted Woodpecker: the red spreads up the flank to the breast, where the real bird has it only under the tail",
+              "birds-D-1, Common Swift: an awkward dive with splayed wings, hardly the clean sickle shape",
+              "birds-D-3, computer: the swift's head and the lower part of the kingfisher, puffin and roller tiles are cut off at the bottom of the screen",
+              "birds-D-3, computer: empty upper halves in the hoopoe and owl tiles, with the birds small below",
+              "birds-D-1: hard, over-sharpened contrast on the plates, and strong rust, teal, navy and violet tiles side by side make it louder and less calm",
+              "birds-D-1: a grid of colour tiles with the label at the bottom left is a more familiar layout",
+              "birds-D-2, '16 cm, bill to tail': silhouettes float in loose rows without a common ground, so the size comparison is harder to read",
+              "birds-D-3: the phone in the dark looks the same as by day"
+            ],
+            "reads_unfinished": [],
+            "one_line": "Bold, rich plates with faded habitat behind them and a real sound picture; striking and quick to scan, but several colours are wrong and the tile wall is louder."
+          }
+        ],
+        "ranking": [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        "why": "A is the only one that could be nothing but this app: one calm scene with each bird perched, clinging, wading or flying as it really does, true to life and with a real night version, despite a tiny woodpecker and a few loose labels. B is very close behind, the calmest and clearest to read with excellent plates, but it is a more expected list and bare on a computer; D is as rich but louder, with wrong colours on the shoebill, hoopoe and roller. C has the cleverest idea but its stiff template-like birds are hard to know at a glance and look machine-drawn."
+      },
+      {
+        "builds": [
+          {
+            "label": "D",
+            "looks_generated": 2.5,
+            "detail": 8,
+            "calm": 7,
+            "true_to_the_thing": 6.5,
+            "own_character": 7,
+            "overall": 7.5,
+            "faults": [
+              "D-1, first tile: the Shoebill's bill is bright lemon yellow; the real one is dull horn, pinkish-brown with grey blotches. It is the first thing he sees.",
+              "D-1 and D-2: the Hoopoe is yellow-olive on the body; the real one is pinkish cinnamon. On the rust ground the crest also loses contrast.",
+              "D-1: the Great Spotted Woodpecker has a long pink-to-crimson wash along the belly; the real red is a sharp patch under the tail.",
+              "D-1: the contrast and sharpening on the Shoebill, Kingfisher and Woodpecker are pushed hard, so they look harsher than the soft Puffin and Barn Owl beside them.",
+              "D-1: nine saturated flat colour blocks butt against each other (rust beside violet-blue beside green), so the page is louder than calm and close to a tile mosaic.",
+              "D-2, middle: in the size comparison the small silhouettes float in loose rows with no common ground line, so sizes are hard to compare. They are also low contrast on the green.",
+              "D-3, computer: Hoopoe and Barn Owl stand low in tall tiles with a large blank colour field above them.",
+              "D-3, dark: the phone in the dark looks the same as by day, with bright peach, yellow and sage blocks at night."
+            ],
+            "reads_unfinished": [],
+            "one_line": "Bold old plates on a full-bleed colour mosaic, instantly readable and the best filled computer screen, but loud and with wrong colours on the Shoebill and Hoopoe."
+          },
+          {
+            "label": "C",
+            "looks_generated": 4.5,
+            "detail": 7.5,
+            "calm": 5.5,
+            "true_to_the_thing": 5.5,
+            "own_character": 8.5,
+            "overall": 6,
+            "faults": [
+              "C-1, opening: on the phone every bird is turned sideways and most are tiny (Kingfisher, Woodpecker, Swift), so they are not known at a glance without the label.",
+              "C-3, computer: the Barn Owl is a patchwork of grey and ochre squares with a white ring for a head; the heart-shaped face that identifies it is missing.",
+              "C-2: the Kingfisher from above is a stiff symmetrical shape with scale-like dabs, and the head close-up looks like a cut-paper computer drawing rather than a real bird.",
+              "C-3: the Shoebill's bill from above reads as a wooden shield, and its body is covered in identical fish-scale feathers.",
+              "C-1, map: birds and labels sit far from their places: Kingfisher on Ireland, Hoopoe in the Bay of Biscay, Nightjar's 'Thursley Common' across France and the Alps, Barn Owl in the North Sea.",
+              "C-1, map: 'River Itchen', 'Thursley Common' and 'Common Swift' run over coastlines, and the two southern England dots overlap.",
+              "C-1, opening: the Woodpecker nearly touches the Nightjar's wing and labels are squeezed between birds, so it is not always clear which name belongs to which.",
+              "C-1, 'Who is there today': a long paragraph has to explain how the bands and marks work; most rows are only a thin line with two ticks.",
+              "C-2, Hoopoe page: a large blank field between the date line and the head picture.",
+              "C-3, dark: the Swift, Puffin and Shoebill wing tips sink into the brown ground."
+            ],
+            "reads_unfinished": [
+              "'only heard' under a plain outline bird, which looks like a drawing not yet coloured (C-1, C-3)"
+            ],
+            "one_line": "The cleverest idea, all wings to one scale, but the home-made birds are stiff and it reads as an infographic more than as his birds."
+          },
+          {
+            "label": "B",
+            "looks_generated": 2,
+            "detail": 7.5,
+            "calm": 9,
+            "true_to_the_thing": 8,
+            "own_character": 7,
+            "overall": 7.8,
+            "faults": [
+              "B-3, computer: each band is mostly empty; the Shoebill has a huge blank green field between the name and the bird and nothing to its right.",
+              "B-1 and B-3: the Nightjar is so dark on navy that it can hardly be made out.",
+              "B-1: the Shoebill is dark brownish grey with a drooping, rather small bill; the real one is blue-grey with a massive bill, so its main feature is underplayed. It is also flatter and duller than the other plates.",
+              "B-1: the Puffin's bill is rainbow-coloured, brighter than the real slate, yellow and orange-red.",
+              "B-1: the soft faded edges of the plates (Woodpecker's mossy stump, Roller's branch, Shoebill's reeds) read as smudges on the flat colour.",
+              "B-1: 'Lilac-breasted Roller' breaks over three lines after the hyphen.",
+              "B-1: the same band repeats nine times, name on one side and bird on the other, so there is little surprise on the way down.",
+              "B-2, middle: the lower part of the page is plain text with wide gaps, and the year line for a bird present all year is just a bar.",
+              "B-3, dark: the phone in the dark is unchanged from the day."
+            ],
+            "reads_unfinished": [],
+            "one_line": "The calmest and among the truest: fine Keulemans-style plates, clear names, tidy field notes, but a plain list that goes empty on the computer."
+          },
+          {
+            "label": "A",
+            "looks_generated": 2,
+            "detail": 9,
+            "calm": 8,
+            "true_to_the_thing": 8,
+            "own_character": 9.5,
+            "overall": 8.7,
+            "faults": [
+              "A-1: 'Great Spotted Woodpecker' sits directly under the Hoopoe's branch and away from its bird, so the name first seems to belong to the Hoopoe; the 'Eurasian Hoopoe' label is beside it as well.",
+              "A-1: the Woodpecker is tiny and half behind the trunk edge, and the Kingfisher is small too, so they are weak at a glance on the phone.",
+              "A-1 and A-3: the Common Swift is glossy black with yellow-green wing edges; the real one is plain sooty brown.",
+              "A-3, dark: the Swift is black on dark violet with a pale halo around the cut-out; the Hoopoe's bill and the Roller's tail streamers nearly vanish.",
+              "A-2, middle: the seven sand eels look pasted on, hanging in a row below the bill rather than held in it, and the enlarged puffin is soft and fades out abruptly at the bottom.",
+              "A-2: the Hoopoe's legs are so pale they almost disappear, so it seems to hover over the branch.",
+              "A-1: the opening shows only names, no place or year, and the upper fifth of the sky is empty.",
+              "A-1: the menu words lie on the water over ripples and reflections; on the computer 'Where they are now' is crossed by the post's reflection.",
+              "A-1: a pink-to-peach gradient sky, though here it has a reason as dusk over water."
+            ],
+            "reads_unfinished": [],
+            "one_line": "All nine birds live in one drawn scene at their relative sizes, with a huge convincing Shoebill, and each page is built from his own note; it could only be this app."
+          }
+        ],
+        "ranking": [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        "why": "A wins because all nine birds share one detailed, quiet scene with a true-looking Shoebill, and the pages grow out of his own notes (seven sand eels, two seconds of crest), so it feels made for exactly this list despite a few small birds and one misplaced label. B and D are almost as good as each other: B is calmer and truer in colour but plain and empty on the computer, while D is stronger at a glance and fills every screen but is louder and gets the Shoebill's bill and the Hoopoe's body colour wrong. C has an original idea in the shared wingspan scale, but its stiff drawn birds, sideways opening and confusing map make it the least recognizable and the least calm."
+      },
+      {
+        "builds": [
+          {
+            "label": "B",
+            "looks_generated": 2,
+            "detail": 7.5,
+            "calm": 9,
+            "true_to_the_thing": 9,
+            "own_character": 7,
+            "overall": 8,
+            "faults": [
+              "birds-B-3, computer: the bands stretch very wide and leave a large empty field between the words and the bird, most of all in the Shoebill band",
+              "birds-B-1, Nightjar band: the bird is so dark on navy that it is hard to make out at a glance (it suits 'only heard', but it is nearly lost)",
+              "birds-B-1, Lilac-breasted Roller: the tail streamers run over the edge into the Swift band; it looks deliberate, but the soft brown haze behind the bird reads as a leftover of the old paper",
+              "birds-B-1, Common Swift: a faint paler rectangle of the old plate's sky shows around the small distant swifts",
+              "birds-B-1 and birds-B-3, Shoebill: softer and paler than the other plates, and the bill looks narrow and hanging, so the most famous feature is weaker than in life",
+              "birds-B-3, phone in the dark: same as by day, no night version",
+              "birds-B-2, Kingfisher page: below the plate it is plain text with large gaps, and 'Beside the others' has very small silhouettes"
+            ],
+            "reads_unfinished": [],
+            "one_line": "Nine real natural-history plates, each on its own colour, very calm and true; a little plain below the plate and thin on a computer."
+          },
+          {
+            "label": "D",
+            "looks_generated": 2.5,
+            "detail": 8.5,
+            "calm": 7,
+            "true_to_the_thing": 7,
+            "own_character": 7,
+            "overall": 7.5,
+            "faults": [
+              "birds-D-1, Shoebill: the bill is bright lemon yellow; the real one is a dull horn or pinkish brown with dark blotches",
+              "birds-D-1 and birds-D-2, Hoopoe: the body is yellow with dark streaks; the real bird is pinkish buff with a plain breast and mantle",
+              "birds-D-1, Great Spotted Woodpecker: the red washes up into a pink belly and the tail edge is ochre with spots; the real one has a clean whitish belly and a sharply bounded red vent",
+              "birds-D-1, Common Swift: awkward pose with both wings thrown up to one side and the head down, so the sickle outline that identifies it is missing",
+              "birds-D-3, computer: the swift's head and the kingfisher's perch are cut by the first screen's edge, and Hoopoe and Barn Owl sit low under tall empty colour",
+              "birds-D-1, woodpecker tile: ghosted grey birds and branches behind the bird muddle the picture",
+              "birds-D-1: saturated rust, green, violet and peach tiles side by side are louder than 'calm'",
+              "birds-D-3, phone in the dark: same as by day",
+              "birds-D-2, size comparison: dark green silhouettes on green are low in contrast and scattered without a ground line"
+            ],
+            "reads_unfinished": [],
+            "one_line": "The richest and boldest tiles, with real sonograms to play, but the colours shout a little and several birds have the wrong colour."
+          },
+          {
+            "label": "A",
+            "looks_generated": 2,
+            "detail": 9,
+            "calm": 8.5,
+            "true_to_the_thing": 8.5,
+            "own_character": 9.5,
+            "overall": 8.8,
+            "faults": [
+              "birds-A-1, phone: Great Spotted Woodpecker and Common Kingfisher are very small, and the woodpecker is squeezed between the trunk and the shoebill's tail, hard to know at a glance",
+              "birds-A-1, phone: the labels are crowded around the hoopoe and shoebill; 'Great Spotted Woodpecker' sits under the hoopoe's branch and can be read as its name, and 'Shoebill' touches the back of the head",
+              "birds-A-1, phone: the shoebill's bill almost touches the right edge",
+              "birds-A-2, puffin close-up: the seven sand eels are flat drawn shapes with a straight cut top, pasted on a painted head; they hang in front of the bill instead of being held in it",
+              "birds-A-2, puffin close-up: the enlarged plate is soft and fades out at the bottom",
+              "birds-A-3, phone in the dark: the black swift nearly disappears and has a pale cut-out rim; the roller's streamers are lost",
+              "birds-A-3, computer: 'Where they are now' has the kingfisher post's reflection running through it",
+              "birds-A-1: the drawn tree and rock are a little smoother and more digital than the engraved birds",
+              "birds-A-1: the sky is a pink gradient, though here it is a real dusk over water"
+            ],
+            "reads_unfinished": [],
+            "one_line": "All nine birds living in one scene at their relative sizes, day and night, with pages built from his own notes; it could only be this app."
+          },
+          {
+            "label": "C",
+            "looks_generated": 5,
+            "detail": 8,
+            "calm": 5.5,
+            "true_to_the_thing": 5.5,
+            "own_character": 8,
+            "overall": 5.8,
+            "faults": [
+              "birds-C-1, opening: birds seen from above with wings spread are not how he saw them, and on the phone they lie sideways, so most are hard to know at a glance",
+              "birds-C-3, computer, Barn Owl: grey and orange blocks with rows of dots look like pixels, and there is no face, the one thing everybody knows",
+              "birds-C-3, computer, Shoebill: from above the bill reads as a pointed wooden boat and the body as scales",
+              "birds-C-2, Kingfisher portrait: feathers are repeated computer-drawn flecks and the breast ends in a hard cut-off block",
+              "birds-C-2, Hoopoe: the crest is folded away in the main picture although his note is about the raised crest",
+              "birds-C-1, map: bird pictures and names stand far from their places (Nightjar of Thursley Common over France and Germany, Kingfisher over Ireland, Barn Owl in the North Sea)",
+              "birds-C-1, map: names run over coastlines ('River Itchen', 'Monfragüe', 'Common Swift' over Corsica and Sardinia) and two red dots overlap in southern England",
+              "birds-C-1, opening: measuring lines run through the birds, and the woodpecker and nightjar almost touch",
+              "birds-C-1, 'Who is there today': a long paragraph has to explain how to read the bars, and most bars are an empty line with two marks",
+              "birds-C-2, Hoopoe page: a large empty gap between the note and the next picture"
+            ],
+            "reads_unfinished": [
+              "The great spotted woodpecker is missing here"
+            ],
+            "one_line": "A clever idea about wingspans and seasons, but it is an infographic with computer-drawn birds, not the birds he saw."
+          }
+        ],
+        "ranking": [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        "why": "A wins because all nine birds share one believable scene that changes at night and its pages grow out of his own notes, so it is the only one that could be nothing but this app, despite small birds on the phone and pasted-looking eels. B is close behind, the calmest and the truest to the real birds but plainer and empty on a computer, while D is richer yet louder, with a yellow shoebill bill, a yellow hoopoe and an awkward swift. C has the most original data idea, but its birds are visibly computer-drawn, seen from an angle he never saw, and its map and measuring lines are cluttered."
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Look"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Use"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "look:birds:ABCD",
+      "phaseIndex": 1,
+      "phaseTitle": "Look",
+      "agentId": "a3c28417c8a3893d4",
+      "agentType": "general-purpose",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1797987226830,
+      "queuedAt": 1797987226805,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "A is the only one that could be nothing but this app: one c…",
+      "promptPreview": "You judge the look of one app that four different designers built from the same request. You are not told who made which; do not guess and do not look for it. Read only the pictures named here.\n\nThe person who asked: he works from his phone, has a very good eye, and what he rejects most is work that looks generated by a machine (identical rounded cards, cream ground, gradients, small spaced capita…",
+      "promptFramed": true,
+      "lastProgressAt": 1797987283664,
+      "tokens": 100230,
+      "toolCalls": 24,
+      "durationMs": 56827,
+      "resultPreview": "{\"builds\":[{\"label\":\"A\",\"looks_generated\":2,\"detail\":8.5,\"calm\":8,\"true_to_the_thing\":8,\"own_character\":9.5,\"overall\":8.5,\"faults\":[\"birds-A-1, left trunk: the Great Spotted Woodpecker is tiny, its bill disappears into the bark and its tail nearly touches the Shoebill's; it is the one bird not known at a glance\",\"birds-A-1, middle: the 'Great Spotted Woodpecker' label sits under the hoopoe's branc…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "look:birds:DCBA",
+      "phaseIndex": 1,
+      "phaseTitle": "Look",
+      "agentId": "a972d13977677900a",
+      "agentType": "general-purpose",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1797987226835,
+      "queuedAt": 1797987226805,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "A wins because all nine birds share one detailed, quiet sce…",
+      "promptPreview": "You judge the look of one app that four different designers built from the same request. You are not told who made which; do not guess and do not look for it. Read only the pictures named here.\n\nThe person who asked: he works from his phone, has a very good eye, and what he rejects most is work that looks generated by a machine (identical rounded cards, cream ground, gradients, small spaced capita…",
+      "promptFramed": true,
+      "lastProgressAt": 1797987285120,
+      "tokens": 96161,
+      "toolCalls": 18,
+      "durationMs": 58282,
+      "resultPreview": "{\"builds\":[{\"label\":\"D\",\"looks_generated\":2.5,\"detail\":8,\"calm\":7,\"true_to_the_thing\":6.5,\"own_character\":7,\"overall\":7.5,\"faults\":[\"D-1, first tile: the Shoebill's bill is bright lemon yellow; the real one is dull horn, pinkish-brown with grey blotches. It is the first thing he sees.\",\"D-1 and D-2: the Hoopoe is yellow-olive on the body; the real one is pinkish cinnamon. On the rust ground the cr…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "look:birds:BDAC",
+      "phaseIndex": 1,
+      "phaseTitle": "Look",
+      "agentId": "a2c1adad8a344cc85",
+      "agentType": "general-purpose",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1797987226837,
+      "queuedAt": 1797987226806,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "A wins because all nine birds share one believable scene th…",
+      "promptPreview": "You judge the look of one app that four different designers built from the same request. You are not told who made which; do not guess and do not look for it. Read only the pictures named here.\n\nThe person who asked: he works from his phone, has a very good eye, and what he rejects most is work that looks generated by a machine (identical rounded cards, cream ground, gradients, small spaced capita…",
+      "promptFramed": true,
+      "lastProgressAt": 1797987286180,
+      "tokens": 105971,
+      "toolCalls": 26,
+      "durationMs": 59333,
+      "resultPreview": "{\"builds\":[{\"label\":\"B\",\"looks_generated\":2,\"detail\":7.5,\"calm\":9,\"true_to_the_thing\":9,\"own_character\":7,\"overall\":8,\"faults\":[\"birds-B-3, computer: the bands stretch very wide and leave a large empty field between the words and the bird, most of all in the Shoebill band\",\"birds-B-1, Nightjar band: the bird is so dark on navy that it is hard to make out at a glance (it suits 'only heard', but it …"
+    }
+  ],
+  "totalTokens": 302362,
+  "totalToolCalls": 68
+}

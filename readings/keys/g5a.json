@@ -1,0 +1,8 @@
+{
+ "lights": {
+  "A": "plain.medium",
+  "B": "whole.low",
+  "C": "whole.medium",
+  "D": "whole2.low"
+ }
+}

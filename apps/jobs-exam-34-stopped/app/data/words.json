@@ -1,0 +1,699 @@
+{
+ "fjord-falk": {
+  "group": "worth",
+  "water": "yes",
+  "town": "Aarhus",
+  "say": "Yes. The coast is the job, and the pay is far above yours.",
+  "why": "Coastal parks, four years asked and you have six, Danish at exactly your level, Vectorworks. And you have kept a photo of their harbour bath, which is the best reason to write to anybody.",
+  "but": "All five days in the office. Ask in the first talk whether one of them can be at home; asked early it is a question, asked late it is a demand.",
+  "steps": [
+   {
+    "for": "new",
+    "from": "2027-01-05",
+    "by": "2027-01-08",
+    "do": "Write to Aarhus. Begin with the harbour bath.",
+    "how": "Say what you saw in the photo that a plan does not show: an edge, a step, how people get out of the water. Three sentences, then the portfolio.",
+    "line": "Aarhus today. Begin with the harbour bath."
+   }
+  ],
+  "text": {
+   "what": "The first lines of the letter",
+   "lang": "da",
+   "body": "Jeg har et foto af jeres havnebad, som jeg har gemt længe. Jeg er landskabsarkitekt i Bremen med seks års erfaring, og det er den slags kanter mellem by og vand, jeg gerne vil arbejde med."
+  },
+  "written": "new"
+ },
+ "gronn-by": {
+  "group": "",
+  "water": "town",
+  "town": "Oslo",
+  "say": "Sent. Leave it alone until the closing date is over.",
+  "why": "Two days at home, a little more money than now, a city on a fjord. It went out on 9 December, and the ad runs until 4 January, so silence means nothing at all.",
+  "but": "They ask for Norwegian or Swedish. Your Danish is close enough to read everything, but say plainly that you will write in Danish at first.",
+  "steps": [
+   {
+    "for": "applied",
+    "from": "2027-01-06",
+    "by": "2027-01-11",
+    "do": "Ask Oslo, once, how it stands.",
+    "how": "Two lines, friendly, no new attachments. After this one the next word is theirs.",
+    "line": "Ask Oslo how it stands. Two lines."
+   }
+  ],
+  "text": {
+   "what": "The two lines to send",
+   "lang": "en",
+   "body": "I sent you my application on 9 December and am still very interested. I would work with you in Danish at first. Could you tell me roughly when you expect to decide?"
+  },
+  "written": "applied"
+ },
+ "studio-weide": {
+  "group": "",
+  "water": "town",
+  "town": "Hamburg",
+  "say": "You are in. The schoolyard sketch decides it.",
+  "why": "The first talk went well, the pay is above yours from the first euro, and HOAI is asked, which you know. An hour from Bremen by train, so you would not even have to move at once.",
+  "but": "No day at home, and no water in the work. If the sketch pleases them, that is the moment to ask for one day.",
+  "steps": [
+   {
+    "for": "interview",
+    "from": "2026-12-24",
+    "by": "2026-12-28",
+    "do": "Finish the schoolyard sketch.",
+    "how": "One sheet, by hand, 1:200. Three decisions, not ten: where they run, where they sit out of the noise, where the rain goes. Half a day, then stop; they want to see how you think. Your list names no day for it, so take the day the ad closes.",
+    "line": "Hamburg first: the schoolyard sketch."
+   },
+   {
+    "for": "interview",
+    "from": "2026-12-29",
+    "by": "2026-12-31",
+    "free": true,
+    "do": "If the schoolyard is not with them, send it now.",
+    "how": "As it is, with one line. An honest sketch today is better than a perfect one next week.",
+    "line": "Hamburg: is the schoolyard sent?"
+   }
+  ],
+  "text": {
+   "what": "The lines to send with it",
+   "lang": "de",
+   "body": "anbei die Skizze für den Schulhof. Drei Entscheidungen tragen sie: wo gerannt wird, wo man seine Ruhe hat und wohin das Regenwasser geht. Alles Weitere bespreche ich gern mit Ihnen."
+  },
+  "written": "interview"
+ },
+ "polder-office": {
+  "group": "worth",
+  "water": "yes",
+  "town": "Rotterdam",
+  "say": "Yes, if they pay from the middle up.",
+  "why": "Water in the title, a day at home, and English is enough. Three years asked, you have six, and that is your argument for the upper half of the range.",
+  "but": "The lower end is less than you earn now. Name your number before the second talk: anything over 4,335 a month is more than today.",
+  "steps": [
+   {
+    "for": "new",
+    "from": "2027-01-08",
+    "by": "2027-01-12",
+    "do": "Write to Rotterdam, in English.",
+    "how": "Send two plans that have to do with water, not ten that do not. Say that your Dutch is A2.",
+    "line": "Rotterdam today, in English."
+   }
+  ],
+  "text": {
+   "what": "The first lines of the letter",
+   "lang": "en",
+   "body": "I am a landscape architect in Bremen with six years of practice, and water is the part of the work I want more of. Your ad puts it in the title."
+  },
+  "written": "new"
+ },
+ "stadt-luebeck": {
+  "group": "worth",
+  "water": "town",
+  "town": "Lübeck",
+  "say": "Yes. Safe, near, and it closes on Sunday 27th.",
+  "why": "Two days at home, pay that begins exactly where yours is now, 30 days off, German, and a use for the driving licence at last. The day-to-day is parks and trees, not competitions.",
+  "but": "Forms, forms, forms, as you say yourself. And a city pays by a fixed table: ask which step your six years count for.",
+  "steps": [
+   {
+    "for": "new",
+    "from": "2026-12-24",
+    "by": "2026-12-27",
+    "do": "Fill in the forms for Lübeck.",
+    "how": "Lay out the degree, the licence and the proof of your six years first, then do the forms in one go. Send it the evening before: city portals like to be down on the last day.",
+    "line": "Lübeck first. It closes {when}."
+   }
+  ],
+  "text": {
+   "what": "The first lines of the letter",
+   "lang": "de",
+   "body": "seit sechs Jahren arbeite ich als Landschaftsarchitektin in Bremen, mit Pflanzplänen, HOAI und viel Zeit draußen. Ich möchte Grünflächen nicht nur planen, sondern über Jahre begleiten, und das geht nur bei einer Stadt."
+  },
+  "written": "new"
+ },
+ "kante-landskab": {
+  "group": "leave",
+  "water": "town",
+  "town": "Copenhagen",
+  "say": "Closed, and it was a job for a beginner.",
+  "why": "They wanted somebody with no more than two years. You have six.",
+  "but": "Your note says it paid less than you earn now. By the exchange rate in your list it was more, 61,000 to 68,000 euros a year before tax, so do not rule out Danish junior pay by the look of it.",
+  "steps": [],
+  "written": "new"
+ },
+ "nordhavn-studio": {
+  "group": "worth",
+  "water": "town",
+  "town": "Copenhagen",
+  "say": "Yes, but talk to Mette before you write.",
+  "why": "The best pay of all 34, a day at home, English is asked and there is somebody you know inside. A word from Mette is worth more than the seventh year you do not have.",
+  "but": "They ask for seven years and you have six. Do not hide it, put it in one half sentence and go on.",
+  "steps": [
+   {
+    "for": "new",
+    "from": "2026-12-28",
+    "by": "2026-12-30",
+    "do": "Ask Mette about Nordhavn Studio.",
+    "how": "Three things only she can tell you: do they mean the seven years, who reads the letters, and is the day at home real.",
+    "line": "Write to Mette before you write to them.",
+    "free": true
+   },
+   {
+    "for": "new",
+    "from": "2026-12-31",
+    "by": "2027-01-05",
+    "do": "Write to Nordhavn Studio.",
+    "how": "With Mette's answers in hand. If she says yes to it, her name goes into the first line.",
+    "line": "Copenhagen today. What did Mette say?",
+    "text": {
+     "what": "The first lines of the letter",
+     "lang": "en",
+     "body": "I have six years as a landscape architect in Bremen, one short of the seven you ask for. What I bring instead is planting plans, HOAI and field work, and Danish at B2."
+    }
+   }
+  ],
+  "text": {
+   "what": "The message to Mette",
+   "lang": "en",
+   "body": "Hi Mette, there is a senior job open at Nordhavn Studio and I am thinking about it. Three quick questions: do they really mean the seven years, who reads the applications, and does the day at home exist? A call is fine too."
+  },
+  "written": "new"
+ },
+ "broen": {
+  "group": "",
+  "water": "town",
+  "town": "Malmö",
+  "say": "Sent. Lovely work, but it pays less than now.",
+  "why": "Bridges and paths, and your footbridge drawings are exactly what they need to see. They went out on 12 December.",
+  "but": "Even the top of the range is just under what you earn now, there is no day at home, and they ask for Swedish you have only begun. If they call, money is the first question, not the last.",
+  "steps": [
+   {
+    "for": "applied",
+    "from": "2027-01-07",
+    "by": "2027-01-12",
+    "do": "Ask Malmö how it stands.",
+    "how": "Two lines. If there is no answer to this one either, let it go without regret.",
+    "line": "Ask Malmö how it stands. Two lines."
+   }
+  ],
+  "text": {
+   "what": "The two lines to send",
+   "lang": "en",
+   "body": "I applied on 12 December and sent the drawings of a footbridge. Is my application still under review, and is there anything else you would like to see?"
+  },
+  "written": "applied"
+ },
+ "atelier-loop": {
+  "group": "",
+  "water": "no",
+  "town": "Berlin",
+  "say": "Over. A form letter says nothing about you.",
+  "why": "Two days at home, but pay that only reached yours halfway up, and no water in it.",
+  "but": "Nothing to do here.",
+  "steps": [],
+  "written": "rejected"
+ },
+ "ooststroom": {
+  "group": "perhaps",
+  "water": "no",
+  "town": "Utrecht",
+  "say": "Perhaps. The Dutch is the hurdle, not you.",
+  "why": "Project lead, two days at home, five years asked and you have six. Green roofs are rain water held up high, so it is nearer to your subject than it sounds.",
+  "but": "They ask for Dutch B1 and you have A2. That is a winter of evenings, and somebody who leads projects is on the telephone all day.",
+  "steps": [
+   {
+    "for": "new",
+    "from": "2027-01-12",
+    "by": "2027-01-18",
+    "do": "Ask Utrecht whether A2 and a course will do.",
+    "how": "One question by mail before you write a whole letter. A no costs you five minutes.",
+    "line": "Ask Utrecht about the Dutch."
+   }
+  ],
+  "text": {
+   "what": "The question to send",
+   "lang": "en",
+   "body": "I am a landscape architect with six years of experience and would like to apply as project leader for green roofs. My Dutch is A2 and growing. Would you accept that at the start if I reach B1 within the year?"
+  },
+  "written": "new"
+ },
+ "hav-hede": {
+  "group": "perhaps",
+  "water": "yes",
+  "town": "Esbjerg",
+  "say": "Perhaps. Everything is right except the evenings.",
+  "why": "Dunes, a kind of work hardly anybody advertises, for much more than you earn now, and German is enough to apply.",
+  "but": "No day at home, and three hours by train from everybody you know. Ribe is half an hour down the same coast, asks for the same things and gives you two days at home. Write to Ribe first.",
+  "steps": [
+   {
+    "for": "new",
+    "from": "2027-01-08",
+    "by": "2027-01-11",
+    "do": "Decide about Esbjerg.",
+    "how": "Ask one thing of yourself: would you go if Ribe said no? If yes, the letter to Ribe is nearly the letter to Esbjerg.",
+    "line": "Esbjerg: would you go if Ribe said no?"
+   }
+  ],
+  "text": {
+   "what": "The first lines of the letter",
+   "lang": "de",
+   "body": "Dünen werden selten ausgeschrieben, und genau dort möchte ich arbeiten. Ich bin Landschaftsarchitektin in Bremen mit sechs Jahren Erfahrung, gern im Gelände, und spreche Dänisch auf B2."
+  },
+  "written": "new"
+ },
+ "gruen-hoch-drei": {
+  "group": "worth",
+  "water": "town",
+  "town": "Bremen",
+  "say": "Yes. The easiest life of all of them.",
+  "why": "Your own street, three days at home, three years asked and you have twice that. Nothing would have to change except the work.",
+  "but": "No water in the work, and the range begins 2,000 under what you earn now. With six years you belong in its upper half; say 56,000 and do not explain it.",
+  "steps": [
+   {
+    "for": "new",
+    "from": "2026-12-24",
+    "by": "2026-12-29",
+    "do": "Write to Grün hoch Drei.",
+    "how": "Short, and mention the street in the last line, not the first. You could put it through their letterbox yourself.",
+    "line": "Grün hoch Drei, your own street. By {when}."
+   }
+  ],
+  "text": {
+   "what": "The first lines of the letter",
+   "lang": "de",
+   "body": "ich bin Landschaftsarchitektin mit sechs Jahren Erfahrung, zeichne Pflanzpläne und kenne die HOAI. Ich suche ein Büro, in dem ich lange bleiben kann."
+  },
+  "written": "new"
+ },
+ "ghent": {
+  "group": "leave",
+  "water": "no",
+  "town": "Ghent",
+  "say": "Leave it. The Dutch they want takes years.",
+  "why": "Playgrounds for a city, a day at home: a good job for somebody else.",
+  "but": "Dutch C1 in a town hall is not a wish, it is the entry. You have A2. And two thirds of the range lie under or close to what you earn now.",
+  "steps": [],
+  "written": "new"
+ },
+ "parkwerk": {
+  "group": "leave",
+  "water": "no",
+  "town": "Hannover",
+  "say": "Leave it. You wrote it yourself: once.",
+  "why": "Fair pay, and you would be good at it.",
+  "but": "Four days a week on site and none at home. That is what you said you do not want any more.",
+  "steps": [],
+  "written": "new"
+ },
+ "skov-studio": {
+  "group": "worth",
+  "water": "no",
+  "town": "Odense",
+  "say": "Yes. Woods instead of water, all else fits.",
+  "why": "Two days at home, much more money, three years asked, and Danish B1, which you have passed already. Forests are slow work, planting plans for the next eighty years.",
+  "but": "It is not the coast. Send it anyway: it is your best way into Denmark if Ribe and Vejle say no.",
+  "steps": [
+   {
+    "for": "new",
+    "from": "2027-01-04",
+    "by": "2027-01-07",
+    "do": "Write to Odense, in Danish.",
+    "how": "Danish B1 is asked and you have B2: the letter itself is the proof. Let a Dane read it once.",
+    "line": "Odense today, in Danish."
+   }
+  ],
+  "text": {
+   "what": "The first lines of the letter",
+   "lang": "da",
+   "body": "Jeg er landskabsarkitekt i Bremen med seks års erfaring, og jeg tegner planteplaner, som skal holde længere end mig. Derfor skriver jeg til jer om stillingen inden for skov."
+  },
+  "written": "new"
+ },
+ "tidewater": {
+  "group": "leave",
+  "water": "yes",
+  "town": "Edinburgh",
+  "say": "Leave it. Two locked doors, one after the other.",
+  "why": "It is the coast and it has two days at home, so it hurts a little.",
+  "but": "You would need a visa, and they ask for a chartered member, which is a qualification of its own and takes time. Both, for pay that starts under yours.",
+  "steps": [],
+  "written": "new"
+ },
+ "lindholm": {
+  "group": "",
+  "water": "town",
+  "town": "Gothenburg",
+  "say": "Gone, and not a great loss.",
+  "why": "Two days at home, but Swedish B2 was asked and you are at the very start of it, and most of the range paid less than now.",
+  "but": "The page was open in front of you for two weeks and nobody said a word. That is what the first page here is for now.",
+  "steps": [],
+  "written": "missed"
+ },
+ "freie-flaeche": {
+  "group": "leave",
+  "water": "no",
+  "town": "Leipzig",
+  "say": "Leave it. Competitions, evenings, less money.",
+  "why": "Nothing on your list is met but the train.",
+  "but": "The very top of the range is 2,000 less than you have today, and competitions every month are the first thing you said no to.",
+  "steps": [],
+  "written": "new"
+ },
+ "waterlinie": {
+  "group": "",
+  "water": "yes",
+  "town": "Nijmegen",
+  "say": "Sent and read. The best chance among the Dutch.",
+  "why": "Rivers, two days at home, and they give you a year to reach B1 in Dutch. They opened it two days after you sent it.",
+  "but": "The lower end is less than now. Ask for the upper half; reading it at once says they are interested.",
+  "steps": [
+   {
+    "for": "applied",
+    "from": "2027-01-04",
+    "by": "2027-01-06",
+    "do": "Ask Nijmegen how it stands.",
+    "how": "The ad closes on 2 January. Right after it is the best moment: they are making the list that week.",
+    "line": "Ask Nijmegen today how it stands."
+   }
+  ],
+  "text": {
+   "what": "The two lines to send",
+   "lang": "en",
+   "body": "I applied on 1 December for the rivers position and would still very much like to join you. My Dutch is A2 now, and B1 within the year is my plan. Could you tell me when you plan the first talks?"
+  },
+  "written": "applied"
+ },
+ "bolig-nord": {
+  "group": "perhaps",
+  "water": "town",
+  "town": "Aalborg",
+  "say": "Perhaps. Good terms, plain work.",
+  "why": "A day at home, pay far above yours, and Danish B2 is just what you have.",
+  "but": "Green between blocks of flats is honest work, but it is not the water you are looking for. Vejle closes on the same day and is nearer to what you want.",
+  "steps": [
+   {
+    "for": "new",
+    "from": "2027-01-02",
+    "by": "2027-01-04",
+    "do": "Decide about Aalborg.",
+    "how": "If the letter to Vejle is done, this one takes an hour more. If it is not, do Vejle.",
+    "line": "Aalborg, if Vejle is done."
+   }
+  ],
+  "text": {
+   "what": "The first lines of the letter",
+   "lang": "da",
+   "body": "Jeg er landskabsarkitekt i Bremen med seks års erfaring med planteplaner og projektering. Jeg vil gerne tegne de uderum, som folk går igennem hver dag."
+  },
+  "written": "new"
+ },
+ "haus-der-gaerten": {
+  "group": "perhaps",
+  "water": "no",
+  "town": "Potsdam",
+  "say": "Perhaps. One to tell your mother, but all desk.",
+  "why": "Lead the care of historic gardens, for more than you earn now from the first euro. Six years asked, six years you have.",
+  "but": "They want experience with historic gardens, and your list does not show any. No day at home either. Write only if you have one real project to put on the table.",
+  "steps": [
+   {
+    "for": "new",
+    "from": "2027-01-09",
+    "by": "2027-01-13",
+    "do": "Decide about Potsdam.",
+    "how": "Look for one old garden among your plans. If there is one, it is the whole letter. If there is none, let it go.",
+    "line": "Potsdam: is there an old garden in your plans?"
+   }
+  ],
+  "text": {
+   "what": "The first lines of the letter",
+   "lang": "de",
+   "body": "alte Gärten pflegt man für Menschen, die noch nicht geboren sind. Ich bin Landschaftsarchitektin mit sechs Jahren Erfahrung und möchte genau diese Verantwortung übernehmen."
+  },
+  "written": "new"
+ },
+ "fold": {
+  "group": "",
+  "water": "town",
+  "town": "Copenhagen",
+  "say": "Over, and they kept your portfolio.",
+  "why": "That is seldom only politeness: offices keep what they may want again.",
+  "but": "It was competitions all the same, and you said no to those.",
+  "steps": [],
+  "written": "rejected"
+ },
+ "stadtgruen-kiel": {
+  "group": "worth",
+  "water": "town",
+  "town": "Kiel",
+  "say": "Yes. Lübeck once more, with more time.",
+  "why": "A city job on the fjord: two days at home, German, a licence asked, pay from about yours upwards. Whatever you filled in for Lübeck you can use again.",
+  "but": "The ad says nothing about water. Ask whether the shore belongs to the job or only to the view.",
+  "steps": [
+   {
+    "for": "new",
+    "from": "2027-01-06",
+    "by": "2027-01-09",
+    "do": "Send Kiel what you sent Lübeck.",
+    "how": "The same papers, a new first paragraph, and one question about the shore.",
+    "line": "Kiel today, with the papers for Lübeck."
+   }
+  ],
+  "text": {
+   "what": "The first lines of the letter",
+   "lang": "de",
+   "body": "ich bin seit sechs Jahren Landschaftsarchitektin in Bremen und möchte in eine Stadt, die am Wasser liegt und etwas daraus macht. Eine Frage vorab: Gehören die Ufer zu dieser Stelle?"
+  },
+  "written": "new"
+ },
+ "marsk": {
+  "group": "worth",
+  "water": "yes",
+  "town": "Ribe",
+  "say": "Yes, this one above all the others.",
+  "why": "Wetlands, field work, two days at home, much more money, and Danish or German, whichever you like. All four of your wishes, and nothing on it that you said no to.",
+  "but": "Ribe is a small town. Go there for a day before you say yes, in bad weather, by train.",
+  "steps": [
+   {
+    "for": "new",
+    "from": "2027-01-01",
+    "by": "2027-01-03",
+    "do": "Write to Ribe. Take the whole morning.",
+    "how": "Not the letter you send to everybody. Write about one wet place you know well, what grows there and why, and send only plans that belong to it.",
+    "line": "Ribe today. Take the whole morning."
+   }
+  ],
+  "text": {
+   "what": "The first lines of the letter",
+   "lang": "de",
+   "body": "ich bin Landschaftsarchitektin in Bremen, seit sechs Jahren, und am liebsten dort, wo man Gummistiefel braucht. Feuchtgebiete, Arbeit im Gelände und Pflanzpläne sind das, was ich machen will, und Sie suchen genau das."
+  },
+  "written": "new"
+ },
+ "groenbedrijf-zuid": {
+  "group": "leave",
+  "water": "no",
+  "town": "Eindhoven",
+  "say": "Leave it. Dutch B2, and mostly less money.",
+  "why": "Two days at home is the good part.",
+  "but": "They need Dutch B2 and you have A2, and only the last few euros of the range are more than you earn today.",
+  "steps": [],
+  "written": "new"
+ },
+ "alster-plan": {
+  "group": "",
+  "water": "town",
+  "town": "Hamburg",
+  "say": "Sent. A quiet, solid chance.",
+  "why": "Three days at home, pay above yours from the first euro, four years asked. An hour by train for two days a week is no reason to move.",
+  "but": "No water in the ad. If Studio Weide makes an offer first, tell them so: it speeds things up.",
+  "steps": [
+   {
+    "for": "applied",
+    "from": "2027-01-11",
+    "by": "2027-01-14",
+    "do": "Ask Alster Plan how it stands.",
+    "how": "The ad runs until 7 January, so not before. By telephone if you can bear it: it is a German office.",
+    "line": "Call Alster Plan and ask how it stands."
+   }
+  ],
+  "text": {
+   "what": "The two lines to send",
+   "lang": "de",
+   "body": "am 14. Dezember habe ich mich bei Ihnen beworben und bin weiterhin sehr interessiert. Können Sie mir sagen, bis wann Sie ungefähr entscheiden?"
+  },
+  "written": "applied"
+ },
+ "bygd": {
+  "group": "leave",
+  "water": "town",
+  "town": "Trondheim",
+  "say": "Leave it. Dark, far, and in Norwegian.",
+  "why": "Villages are a fine subject, and there is a day at home.",
+  "but": "They ask for Norwegian, the pay is little better than now, in a dearer country, and your own note about the winter has two sentences. Bergen is further along and better.",
+  "steps": [],
+  "written": "new"
+ },
+ "rand": {
+  "group": "",
+  "water": "town",
+  "town": "Antwerp",
+  "say": "Over. They stopped the project, not you.",
+  "why": "Two talks mean you had convinced them.",
+  "but": "It paid less than now all the way up, with no day at home. You lost little.",
+  "steps": [],
+  "written": "rejected"
+ },
+ "blau-gruen": {
+  "group": "worth",
+  "water": "yes",
+  "town": "Bremen",
+  "say": "Yes. All four wishes, and the same tram.",
+  "why": "Rain gardens, three days at home, more money from the first euro, and you can stay where you are. Next to Ribe the best on the list, and by far the simplest.",
+  "but": "It says planner, not landscape architect: ask who draws the planting. That should be you.",
+  "steps": [
+   {
+    "for": "new",
+    "from": "2026-12-29",
+    "by": "2026-12-31",
+    "do": "Write to Blau Grün Partner.",
+    "how": "It closes on 9 January, but go early: a job this good is read by every landscape architect in Bremen.",
+    "line": "Blau Grün today. All four of your wishes."
+   }
+  ],
+  "text": {
+   "what": "The first lines of the letter",
+   "lang": "de",
+   "body": "Regen ist für mich kein Entwässerungsproblem, sondern der Anfang eines Gartens. Ich bin Landschaftsarchitektin in Bremen mit sechs Jahren Erfahrung in Pflanzplänen und möchte genau daran arbeiten."
+  },
+  "written": "new"
+ },
+ "kystnaer": {
+  "group": "",
+  "water": "yes",
+  "town": "Bergen",
+  "say": "The furthest along, and it has all four wishes.",
+  "why": "Harbours, a day at home, more money from the first krone, and Danish is accepted. Three people take the time for you: they are serious.",
+  "but": "Bergen is a long way from Bremen. Ask how long the move may take and how much of it they pay.",
+  "steps": [
+   {
+    "for": "interview",
+    "from": "2026-12-26",
+    "by": "2026-12-28",
+    "do": "Get ready for the talk with Bergen.",
+    "how": "One harbour project you can tell in two minutes. One question for each of the three. Try the camera and the light at ten in the morning, at the table where you will sit.",
+    "line": "Get ready for Bergen. Ten o'clock, Tuesday.",
+    "talk": "2026-12-29"
+   },
+   {
+    "for": "interview",
+    "from": "2026-12-29",
+    "by": "2026-12-29",
+    "at": "10:00",
+    "till": "11",
+    "do": "Talk to Bergen by video at ten.",
+    "how": "Three people. Ten o'clock there is ten o'clock in Bremen. Say the first sentence in Danish, water and the questions within reach.",
+    "line": "At ten: Bergen, three people, by video."
+   },
+   {
+    "for": "interview",
+    "from": "2026-12-29",
+    "after": "11",
+    "by": "2026-12-30",
+    "do": "Thank the three from Bergen.",
+    "how": "Today, not next week: one line of thanks and the one thing you forgot to say.",
+    "line": "Thank the three from Bergen. One line.",
+    "text": {
+     "what": "The lines to send",
+     "lang": "en",
+     "body": "Thank you for the talk on Tuesday, to all three of you. I left with an even clearer picture of the work and would be glad to go on. If anything is still open on your side, please ask."
+    }
+   }
+  ],
+  "text": {
+   "what": "Three questions for the three of them",
+   "lang": "en",
+   "body": "Which harbour would I be working on in the first half year?\nHow do you decide between the engineers' wall and a shore that may flood?\nHow long may the move take, and does the office help with it?",
+   "until": "2026-12-29"
+  },
+  "written": "interview"
+ },
+ "tuin-tijd": {
+  "group": "leave",
+  "water": "no",
+  "town": "Apeldoorn",
+  "say": "Leave it. A historian's job, in Dutch.",
+  "why": "A beautiful subject, for somebody with old gardens in the portfolio.",
+  "but": "Dutch B2, five days in the office, and most of the range is less than you earn now. If old gardens tempt you, Potsdam is the better one.",
+  "steps": [],
+  "written": "new"
+ },
+ "vejle": {
+  "group": "worth",
+  "water": "town",
+  "town": "Vejle",
+  "say": "Yes. A town that has to live with water.",
+  "why": "Two days at home, much more money, Danish B2, which is what you have, three years asked. Climate work in a town at the end of a fjord should mean water, and that is yours.",
+  "but": "The ad does not say what they mean by climate. Ask, and let your letter assume that it is water.",
+  "steps": [
+   {
+    "for": "new",
+    "from": "2026-12-30",
+    "by": "2027-01-04",
+    "do": "Write to Vejle, in Danish.",
+    "how": "Read what the town has published about high water first, and name one place in it.",
+    "line": "Vejle today, in Danish."
+   }
+  ],
+  "text": {
+   "what": "The first lines of the letter",
+   "lang": "da",
+   "body": "Jeg er landskabsarkitekt i Bremen med seks års erfaring. Jeg vil gerne arbejde i en by, hvor vandet kommer fra både fjorden og himlen, og hvor man planlægger med det i stedet for imod det."
+  },
+  "written": "new"
+ },
+ "terra-nord": {
+  "group": "perhaps",
+  "water": "town",
+  "town": "Rostock",
+  "say": "Perhaps, if they go to the top of the range.",
+  "why": "A day at home, near the Baltic, two years asked and you have six, and they pay the move.",
+  "but": "Only the last 2,000 of the range are more than you earn now. Ask for 54,000 at once or do not write.",
+  "steps": [
+   {
+    "for": "new",
+    "from": "2026-12-28",
+    "by": "2026-12-31",
+    "do": "Decide about Rostock.",
+    "how": "One call: is 54,000 possible? A clear no saves you the letter.",
+    "line": "Rostock: one call about the money."
+   }
+  ],
+  "text": {
+   "what": "The question to ask",
+   "lang": "de",
+   "body": "ich bin Landschaftsarchitektin mit sechs Jahren Erfahrung und interessiere mich für die Stelle in Rostock. Bevor ich Ihnen alles schicke: Sind 54.000 Euro im Jahr möglich?"
+  },
+  "written": "new"
+ },
+ "studio-mol": {
+  "group": "perhaps",
+  "water": "town",
+  "town": "Amsterdam",
+  "say": "Perhaps. The work yes, the rent no idea.",
+  "why": "Work that you find beautiful, English is fine, a day at home, four years asked.",
+  "but": "Most of the range is more than you earn now, but the rent may eat it. Find out what two rooms cost there before you fall for it.",
+  "steps": [
+   {
+    "for": "new",
+    "from": "2027-01-13",
+    "by": "2027-01-19",
+    "do": "Decide about Amsterdam.",
+    "how": "Look up rents for one evening. If it works with the middle of their range, 4,700 a month, write.",
+    "line": "Amsterdam: look up the rent first."
+   }
+  ],
+  "text": {
+   "what": "The first lines of the letter",
+   "lang": "en",
+   "body": "Your squares are beautiful work, and that is why I am writing. I am a landscape architect in Bremen with six years of practice, and I would like to draw places like these."
+  },
+  "written": "new"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "birds": {
+  "A": "newest",
+  "B": "without",
+  "C": "today"
+ },
+ "pens": {
+  "A": "today",
+  "B": "without",
+  "C": "newest"
+ },
+ "lights": {
+  "A": "newest",
+  "B": "without",
+  "C": "today"
+ },
+ "kitchen": {
+  "A": "without",
+  "B": "newest",
+  "C": "today"
+ },
+ "plants": {
+  "A": "today",
+  "B": "newest",
+  "C": "without"
+ }
+}

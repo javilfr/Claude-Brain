@@ -1,0 +1,5 @@
+{"open":{"go":"apps/plants/","at":"2026-12-24T09:00","zone":"Europe/Madrid"},
+"night":{"like":"open","dark":true},"desk":{"like":"open","wide":true},"desknight":{"like":"desk","dark":true},
+"none":{"like":"open","at":"2026-12-22T09:00"},"year":{"like":"open","at":"2027-12-24T09:00"},
+"aloe":{"like":"open","go":"apps/plants/#/aloe","full":true},"aloenight":{"like":"aloe","dark":true},"lemondesk":{"like":"desk","go":"apps/plants/#/lemon-tree"},
+"caper":{"like":"open","go":"apps/plants/#/caper-bush","full":true}}

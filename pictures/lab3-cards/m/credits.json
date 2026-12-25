@@ -1,0 +1,87 @@
+{
+ "01-cloth-seat.jpg": {
+  "title": "Blackjack board.JPG",
+  "by": "No machine-readable author provided. Ppntori assumed (based on copyright claims).",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Blackjack_board.JPG",
+  "use": "looked at; nothing of it is in the picture"
+ },
+ "02-table-dealing-shoe.jpg": {
+  "title": "Blurry blackjack table.jpg",
+  "by": "Frerk Meyer",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Blurry_blackjack_table.jpg",
+  "use": "looked at; nothing of it is in the picture"
+ },
+ "05-king-of-diamonds-close.jpg": {
+  "title": "A blackjack hand at the casino.jpg",
+  "by": "Images Money",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_blackjack_hand_at_the_casino.jpg",
+  "use": "looked at; nothing of it is in the picture"
+ },
+ "06-king-of-diamonds.jpg": {
+  "title": "Winning Blackjack hand",
+  "by": "Images Money",
+  "licence": "CC BY 2.0",
+  "page": "https://www.flickr.com/photos/59937401@N07/5857826966/",
+  "use": "looked at; nothing of it is in the picture"
+ },
+ "07-tray-and-discard-holder.jpg": {
+  "title": "blackjack table",
+  "by": "merri",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://www.flickr.com/photos/shockinglytasty/5108466530/",
+  "use": "looked at; nothing of it is in the picture"
+ },
+ "08-whole-table-dealer-side.jpg": {
+  "title": "blackjack dealers",
+  "by": "merri",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://www.flickr.com/photos/shockinglytasty/5108467408/",
+  "use": "looked at; nothing of it is in the picture"
+ },
+ "09-betting-box.jpg": {
+  "title": "Blackjack table",
+  "by": "Best Free Bets",
+  "licence": "CC BY 2.0",
+  "page": "https://www.flickr.com/photos/147415387@N04/46976315825/",
+  "use": "looked at; nothing of it is in the picture"
+ },
+ "10-cloth-lettering-fan.jpg": {
+  "title": "Impressive BlackJack Dealer",
+  "by": "Ben Stanfield",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://www.flickr.com/photos/acaben/150703939/",
+  "use": "looked at; nothing of it is in the picture"
+ },
+ "dealer-hand": {
+  "title": "Hand, fingers - back.jpg",
+  "by": "Genusfotografen (Tomas Gunnarsson) / Wikimedia",
+  "licence": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hand,_fingers_-_back.jpg",
+  "use": "redrawn as the dealer's two hands; the author has to be named, share alike"
+ },
+ "your-hand": {
+  "title": "Right hand back against wall.jpg",
+  "by": "OpalYosutebito",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Right_hand_back_against_wall.jpg",
+  "use": "redrawn as the two players' hands"
+ },
+ "king-of-diamonds": {
+  "title": "KD.svg (10S.svg and 6H.svg looked at)",
+  "by": "Byron Knoll, Vector Playing Cards",
+  "licence": "Public domain / WTFPL",
+  "page": "https://github.com/notpeter/Vector-Playing-Cards",
+  "use": "figure of the king, printed in our inks; index, pips and back are our own"
+ },
+ "typefaces": {
+  "title": "Besley, Sofia Sans Condensed",
+  "by": "from Google Fonts",
+  "licence": "SIL Open Font License 1.1",
+  "page": "https://fonts.google.com",
+  "use": "letters"
+ }
+}

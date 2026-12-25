@@ -1,0 +1,15 @@
+{
+ "name": "other-subjects-cards",
+ "what": "The new way of making the first picture: the card trainer",
+ "when_utc": "2026-12-24T20:10",
+ "helpers": 1,
+ "minutes": 177.2,
+ "tokens": 309323,
+ "pictures_from": null,
+ "result": [
+  {
+   "k": "cards hand",
+   "r": "Folder: WORK/lab2/cards/hand, with `phone.png` (1170×2532), `desk.png` (2880×1800), `make/`, `credits.json`, `notes.md`. Keep `assets/` and `work/`; `make/` needs them. **Idea:** your seat at an evening table under one warm lamp, painted in gouache: the hand is dealt, dealer and friend wait, and the closed book lies beside your cards. **Time:** phone about 9 min (7 light, 2 paint), desk about 15. New sleeves add 2 to 8. **Not as true or good as wanted**\n- Sizes are cheated: dealer's cards 1.36×, hands smaller, table shortened. - The king's figure is a public-domain drawing, recoloured. The hands are posed CC0 models. - Ice too solid; tray chip faces only hinted at; shoe simplified. - On the phone the friend is a hand and a strip of cuff, and the glass is cut by the corner. - Phone cloth beside your cards is too narrow for four split hands. **Keep free:** cloth beside both pairs of cards, and round the bet. **Can move:** both players' hands, book, day block, glass. Split is a duller plaque. **Checked:** sizes, and both pictures by eye. `run.sh` was not run end to end; the rail and carpet code changed after the phone's light was rendered, so a rerun differs slightly there. RESULT: done, not verified"
+  }
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "name": "which-of-two",
+ "what": "Fresh readers choose between two versions of one app, a view at a time",
+ "when_utc": "2026-12-24T21:18",
+ "helpers": 10,
+ "minutes": 0.3,
+ "tokens": 175080,
+ "pictures_from": null,
+ "result": [
+  {
+   "file": "photos-phone-000.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 3
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The left one pulls me straight into her foggy, empty coast and feels like her own book cover, while the right one is a good photo on a plain white page with text and tiny pictures under it.",
+    "worst_of_the_loser": "The row of tiny thumbnails sits at uneven heights with a black bar floating loose below one of them, between big white gaps, so it looks like a mistake and a plain template.",
+    "best_of_the_winner": "One photograph fills the whole phone, with mist over the trees and glittering water, and her name and sentence sit calmly in the empty sky in a dark green taken from the forest.",
+    "worst_of_the_winner": "There is only one picture and very little to discover: no title or place for the photo, no sign that more follow below, and the link at the bottom is worded a bit oddly."
+   }
+  },
+  {
+   "file": "photos-phone-001.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 3
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B is one misty photograph filling the whole phone with her name resting in the sky, so I feel the place at once, while A has more to look at but feels like a plain white page with pictures put on it.",
+    "worst_of_the_loser": "The row of tiny thumbnails sits at uneven heights, stuck together, with a black bar floating below one of them; with the big white gaps around it, it looks like a mistake and leaves the page plain and unfinished.",
+    "best_of_the_winner": "The foggy forest and glittering water fill the whole screen, and her name and sentence sit in the empty pale sky in a dark green taken from the trees, so words and photograph belong together.",
+    "worst_of_the_winner": "More than half the screen is empty pale sky, and only one photograph is shown, with no title or place and no sign that more follow; the only link is the slightly odd 'Prints, and writing to me'."
+   }
+  },
+  {
+   "file": "photos-phone-002.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 3
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The foggy island fills my whole phone and her name sits quietly in the sky as if she had put it there herself, while the other one is nice photos on a plain white page with a row of tiny pictures that looks a bit off.",
+    "worst_of_the_loser": "The strip of tiny thumbnails: they stick together at uneven heights, with a black bar floating loose below one of them, so it looks like a mistake, and the white gaps around it make the page feel like a plain template.",
+    "best_of_the_winner": "One photograph fills the whole screen, with mist drifting through dark teal trees and glitter on the water, and the name and sentence are set in the empty sky in the same dark green as the trees, which fits 'places after everyone has left'.",
+    "worst_of_the_winner": "Only one photograph is shown, with no title or place for it and no sign that more follow below; the upper half is mostly empty sky, and the only link, 'Prints, and writing to me', is worded a little awkwardly."
+   }
+  },
+  {
+   "file": "photos-phone-003.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B is one misty photograph filling the whole phone with her name sitting quietly in the sky, so I feel the place at once, while A has more to look at but reads like an ordinary white page with pictures and text stacked on it.",
+    "worst_of_the_loser": "The row of tiny thumbnails sits at uneven heights with no gaps, with a loose black bar under it and big white spaces around it, so it looks like a mistake and makes the page feel like a template.",
+    "best_of_the_winner": "The foggy forest and glittering water fill the whole screen, and the name and the line about places after everyone has left sit in the empty sky in the same dark green as the trees, so words and photograph belong together.",
+    "worst_of_the_winner": "More than half the screen is plain pale sky, and nothing shows that there are more photographs; the only link is about prints and writing to her."
+   }
+  },
+  {
+   "file": "photos-phone-004.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The first one pulls me straight into the fog and her name sits in the sky as if the picture was taken for it, while the second is a nice photo with text and tiny pictures on a white page.",
+    "worst_of_the_loser": "The row of tiny thumbnails sits at uneven heights, butted together with a loose black bar floating below, so it looks like a mistake; around it are blank white gaps and stacked plain text.",
+    "best_of_the_winner": "One foggy forest shore fills the whole screen, with her name and sentence in the dark green of the trees placed in the empty sky, so photo and words belong together and fit 'after everyone has left'.",
+    "worst_of_the_winner": "More than half the screen is pale empty sky, and only one photograph is shown, with no title, place or hint that more pictures follow; the only link is about prints and writing."
+   }
+  },
+  {
+   "file": "photos-all-005.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The first one pulls me straight into the fog and feels like her own quiet world, with a colour that belongs to the pictures and a map that looks drawn by hand, while the second is a tidy white page with good photos and a few odd drawings.",
+    "worst_of_the_loser": "The lower part of B's photo page: a clip-art-like chair on a thin strip of floor, a flat beige map and a bare fan-shaped diagram that nobody explains, all on plain white and not matching each other.",
+    "best_of_the_winner": "The phone's first screen, where the misty forest fills everything and her name sits quietly in the pale sky, followed by the green map with little trees and water lines along the coast.",
+    "worst_of_the_winner": "Large empty lilac areas, especially above the picture on the West coast phone page and at the left on the computer, and the same beach photo repeated many times for the print sizes."
+   }
+  },
+  {
+   "file": "photos-all-006.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "The misty photo filling the phone, with her name in the sky and the same soft lilac carried through every page, feels like her own calm world, and the green map looks drawn by hand, while the other one is good but looks more like a plain white page with pictures on it.",
+    "worst_of_the_loser": "The plain white ground with small text, tightly packed thumbnail grids and flat, empty outline maps in beige and pale blue; the chair beside the prints looks like a pasted-in clip-art object.",
+    "best_of_the_winner": "The first phone screen: the foggy forest photograph fills it and its lilac sky becomes the colour of the whole site, followed by the richly drawn green map with tiny trees and lines along the coast.",
+    "worst_of_the_winner": "Large empty lilac areas, above all on the West coast phone page and around the name on the computer, and the same beach photo repeated again and again for the print sizes without anything in a room to compare it with."
+   }
+  },
+  {
+   "file": "photos-all-007.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The first one feels like her own world straight away, with the misty forest filling the phone, the soft lilac taken from her sky and the lovely drawn green map, while the other is good photos on a plain white page with a slightly odd chair.",
+    "worst_of_the_loser": "The phone print page: a clip-art-like chair on a strip of floor beside small prints and a lot of empty white, then a bare beige map and a technical fan diagram that nobody understands at once.",
+    "best_of_the_winner": "The phone opening with the foggy forest filling the whole screen and her name in the pale sky, followed by the hand-drawn-looking green map with little trees and contour lines along the coast.",
+    "worst_of_the_winner": "Large empty lilac areas, on the West coast phone page above the picture and around the text on the computer; the same beach picture is also repeated many times for the print sizes, and the lilac tints everything."
+   }
+  },
+  {
+   "file": "photos-all-008.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "The second one has a mood of its own straight away, with the misty photo filling the phone, the soft lilac around the pictures and the beautifully drawn green map, while the first is nice but looks like a plain white page with photos on it.",
+    "worst_of_the_loser": "The plain white pages with small text and thin, empty-looking outline maps; the chair on its strip of floor looks like pasted clip art beside the photographs, and on the computer the neighbouring pictures butt hard against the main one.",
+    "best_of_the_winner": "The full-height foggy forest opening on the phone, whose colours carry on into the lilac page, and the hand-drawn-looking green map with little trees, inlets and lines around the coast.",
+    "worst_of_the_winner": "The lilac is on everything and tints how the photographs are seen; there is a large empty area above the West coast picture on the phone, and the print sizes only repeat the same photo without showing how big it is in a room."
+   }
+  },
+  {
+   "file": "photos-all-009.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The first one pulls me into the fog straight away and its soft colour and beautiful green map feel like her own world, while the second has nice ideas like the chair but looks more like an ordinary white website.",
+    "worst_of_the_loser": "The plain white pages with small text and flat, pale outline maps look like a standard template; the chair and the bare fan-shaped viewing diagram look stuck on and do not belong to the same hand.",
+    "best_of_the_winner": "The phone opens on one full-screen photograph of misty forest over water with her name in the sky, and the deep green map with little trees, inlets and depth lines along the coast looks really drawn.",
+    "worst_of_the_winner": "The lilac background tints everything and leaves large empty areas, on the West coast phone page and on the left of the computer screen; the same beach photograph is also repeated many times for the print sizes, with nothing real to show how big they are."
+   }
+  }
+ ]
+}

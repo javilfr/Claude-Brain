@@ -1,0 +1,210 @@
+{
+ "name": "seven-ways-to-make-a-picture",
+ "what": "The same first screen made by seven methods, to be held against the best that exists",
+ "when_utc": "2026-12-24T19:04",
+ "helpers": 7,
+ "minutes": 163.7,
+ "tokens": 1554483,
+ "pictures_from": null,
+ "result": [
+  {
+   "method": "print",
+   "r": {
+    "phone": "WORK/spike/print/phone.png",
+    "worked": "Both pictures are done: phone.png (1170 x 2532) and WORK/spike/print/desk.png (2880 x 1800, composed anew). They show Lake Sils (Engadin) in October with Piz da la Margna, printed in seven inks on cream paper. It reads as a hand-made colour print, not as a filter over a photograph.\n\n- **One hand:** every thing is a separate free photograph, cut out and turned into nested blocks. All things share seven plates, one gouge and one paper, letters included.\n- **Gouge marks:** noise is brushed along the form (structure tensor), added to the tone and cut at a threshold. That gives tapered marks, dense near the dark.\n- **Reflection:** the same plates are printed upside down, rippled and slit.\n- **Best things:** the goosander, the person throwing in a red sweater, the three throwing stones, the mountain, and the pebbles seen through shallow water.\n- **Side by side with level.jpg:** it has more punch, a recognisable place and more of a maker's hand.\n- **Checked by looking:** I looked at the whole picture and enlarged crops over about eight rounds, and checked the final sizes. Nobody else has judged it.",
+    "failed": "**Weak spots in the picture**\n- The wood at the left and its reflection are still a heavy dark mass. The marks in the slope behind it curl like worms.\n- The jetty and piles are fussy at double size. Some edges close up look like good posterisation, not a knife.\n- On the phone the stone pine is small and half hidden behind the boathouse, so the third evergreen shape is weak.\n- On the desk picture the big larch has a hard lower crown edge and a patch of meadow at its root.\n- The bird's eye had to be put in by hand. The inks were chosen by eye from the photographs, not measured by a program.\n\n**Not from the lake:** only the mountain and the wooded peninsula are from a photograph of Lake Sils. The boathouse, stones, person, bird and single trees come from photographs taken elsewhere.\n\n**Before publishing**\n- Three photographs are CC BY-SA (margna2, larchD, larchE), so the picture must carry that licence or they must be replaced.\n- The person is a stranger from a CC BY photograph and should be replaced.\n\n**Photo sources:** Openverse was rate-limited for the day and the Commons API answered 429. Flickr's and Commons' ordinary search pages worked.",
+    "seconds": 46,
+    "keep": [
+     "WORK/spike/print/make/engine.py:block_cut - photograph plus mask to nested ink blocks; each pixel goes to the kind with the nearest reference colour, each ink prints below a tone, gouge marks between inks",
+     "WORK/spike/print/make/engine.py:gouges - field of tapered strokes along a direction; a threshold over tone plus this field gives the cut marks",
+     "WORK/spike/print/make/engine.py:direction - stroke direction from the smoothed structure tensor, with an optional pull towards a given direction",
+     "WORK/spike/print/make/engine.py:knife - ragged mask to a cut shape: specks dropped by area, outline smoothed, small straight facets, soft edge",
+     "WORK/spike/print/make/engine.py:Press (lay, pull) - one plate per ink; lay cuts a thing in with a rim of bare paper, pull prints light to dark with misregister, uneven edges and grain",
+     "WORK/spike/print/make/scene.py:tone_cut - blocks for skies and water from an invented tone",
+     "WORK/spike/print/make/scene.py:letters - words cut from the plates letter by letter, with facets and a slight tilt",
+     "WORK/spike/print/make/scene.py:ground - lays a top-view photograph of stones down in perspective as beach and lake bottom",
+     "WORK/spike/print/make/cut_hand.py:quilt - small texture photograph to a large one, joined along the dark gaps so no stone is cut and no mirror shows",
+     "WORK/spike/print/make/cut_hand.py:drawn - cut-out from a hand-drawn outline, optionally refined to the picture's own edge",
+     "WORK/spike/print/make/cuts.py:by_points - cut-out from two to five points with SlimSAM",
+     "WORK/spike/print/make/cuts.py:by_colour - cut-out by a colour test, good for trees against the sky",
+     "WORK/spike/print/make/find.py:search - free photographs from Flickr, Commons, iNaturalist or Openverse with author, licence and page (Commons page results come without author and licence, to be looked up)"
+    ],
+    "mark": 8
+   }
+  },
+  {
+   "method": "thread",
+   "r": {
+    "phone": "WORK/spike/thread/phone.png",
+    "worked": "Phone (1170 x 2532) and desk (2880 x 1800, composed anew) are both finished: WORK/spike/thread/desk.png. I ran the final code for both and looked at the results whole and in enlarged parts. The scene is Ullswater with the Duke of Portland's boathouse on an October morning.\n- One material from edge to edge, letters included, so the house, bird, beach and words look like the work of one hand. Threads can be seen at 390 px wide, and every thing is still known at once.\n- Things drawn from outlines measured or traced on photographs came out best: boathouse, swan, girl about to throw. Sewing them as satin shapes with a chosen thread direction is what makes them look made rather than filtered.\n- Direction taken partly from the photograph and partly from how the thing grows: larch slants, birch hangs, water lies flat, bracken runs down the slope.\n- The reflection is the finished far shore, mirrored and sewn again in horizontal stitches. The pebbles in the shallows are sewn first, with single water threads over them.\n- Bare dyed linen gives a calm sky for the words.\n- Notes and sources: WORK/spike/thread/notes.md and credits.json in the same folder.",
+    "failed": "- Tree crowns made from 640 px photographs turn into tufts. The oaks are known by colour more than by habit; the spruce, sewn from knowledge alone, is cleaner.\n- On the desk picture the same few tree photographs serve several trees each, mirrored and scaled, and this can be noticed.\n- The rings on the water are still faint.\n- The girl's face is hidden by her hair; a face at this size was not tried.\n- Pebble edges are toothed, and close up the pebbles are all made in the same way.\n- About forty colours for the whole picture was not kept: each thing has its own box of 10 to 22 thread colours, and pebbles and drawn things use free shades.\n- The cutting tool failed on the white swan and was not good enough for the person, so I traced both by hand.\n- Wikimedia Commons gave almost nothing; Geograph and iNaturalist served instead.\n- Twelve of the thirteen photographs used are CC BY-SA 2.0. Name the authors, and settle what share-alike means before publishing.",
+    "seconds": 20,
+    "keep": [
+     "WORK/spike/thread/make/stitch.py:lay - draws raised threads in order, with shadow, body, twist and a sheen that depends on the angle to one light",
+     "WORK/spike/thread/make/stitch.py:fill - long and short stitch over a mask, with colours and edges from a picture and direction from an angle map",
+     "WORK/spike/thread/make/stitch.py:flow - thread direction from the smoothed structure tensor, blended with a direction you give",
+     "WORK/spike/thread/make/stitch.py:satin - parallel threads from edge to edge of a mask, long runs parted",
+     "WORK/spike/thread/make/stitch.py:split_line - outline or stem in split stitch along points",
+     "WORK/spike/thread/make/stitch.py:knot - French knot",
+     "WORK/spike/thread/make/stitch.py:linen - woven cloth dyed with any colour field",
+     "WORK/spike/thread/make/stitch.py:threads - a box of n thread colours out of a picture; its class Threads picks the nearest thread",
+     "WORK/spike/thread/make/things.py:shape - any outlined area in satin or long and short, colour may be a function of place, optional sewn outline",
+     "WORK/spike/thread/make/things.py:write - a line of letters from any font in satin, with optional outline",
+     "WORK/spike/thread/make/things.py:ground - pebble beach growing towards the viewer, with a tint for what lies under water; uses pebble",
+     "WORK/spike/thread/make/things.py:herostone - large flat stone with upper face, rim and cast shadow, from an outline and a rock pattern function",
+     "WORK/spike/thread/make/things.py:reed - one reed stem with bending blades and plume",
+     "WORK/spike/thread/make/things.py:oakleaf - fallen oak leaf in two satin halves",
+     "WORK/spike/thread/make/things.py:boathouse, swan, girl - drawn from measured outlines; the pattern to follow for other houses, birds and people",
+     "WORK/spike/thread/make/scene.py:fell - hill cut from a photograph along its ridge line, recoloured and sewn (still tied to the globals of scene.py)",
+     "WORK/spike/thread/make/scene.py:spruce - conifer sewn from knowledge, no photograph (still tied to the globals of scene.py)",
+     "WORK/spike/thread/make/scene.py:tree - tree from a photograph, with stitch habit by species (still tied to the globals of scene.py)",
+     "WORK/spike/thread/make/scene.py:section 'the lake gives back what stands above it' - reflection and shallows; inline code, not yet a function",
+     "WORK/spike/thread/make/find2.py - script: numbered sheets of free photographs from Geograph or iNaturalist",
+     "WORK/spike/thread/make/take.py - script: fetches the chosen photographs and writes credits.json"
+    ],
+    "mark": 8.5
+   }
+  },
+  {
+   "method": "card",
+   "r": {
+    "phone": "WORK/spike/card/phone.png",
+    "worked": "Both pictures are done: phone.png (1170 x 2532) and desk.png (2880 x 1800, composed anew), both in WORK/spike/card/. The place is the Pragser Wildsee under the Seekofel, early on a June morning. The phone picture is 5,363 sheets of tinted paper on one height map and one colour map, lit once.\n\n- One hand from edge to edge: letters, mountain, water and stones all pass through the same lamp, so nothing looks pasted in. Shadows are sharp at the contact and softer the further they fall; cut edges are lit and the paper has fibre.\n- The place is right because the outlines come from free photographs: mountain, wooded slope, eight tree photographs, clouds, 207 real pebble outlines. The boathouse, mallard, side-arm thrower and larch twigs are traced from photographs by hand.\n- The water is real cut paper. The unlit picture is turned over, pulled apart by wide low waves, opened by lying slits onto teal paper, reduced to 11 papers and cut again.\n- The shallows are three see-through sheets over the real shingle, so the bottom shows.\n- The three large stones (grey with a calcite vein, banded red, speckled purple) are stacked contour sheets and read at once at phone size.\n- Small things to find: barefoot thrower with his shoes left on the beach, skip rings, the stone in the air, red larch flowers.\n\nCheck: the final code was run at full size twice for the phone and gave the identical picture. After cleaning the folder, both scripts ran again at small size without error.",
+    "failed": "- The rock wall is the weakest part. Splitting the photograph finely by light looked like peeling paint, and adding rock banks made it worse. A coarse knife plus six hand-placed shade polygons made it calm, but it still knows less about rock than a hand-drawn wall would.\n- The thrower has no face and stays a little doll-like. Trees keep some blobby patches close up.\n- The mist sheet shows a blurred copy of what lies behind it when seen close.\n- The boathouse reflection is a rather heavy brown patch.\n- Automatic colour inlay was useless for the duck, so it was traced by hand and that code is gone. Turning the photograph over to widen the desk picture showed at once as a face, so the desk got its own hillside instead. SlimSAM on a point grid had no result after eight minutes on the overloaded machine; watershed on the dark gaps took seconds.\n- Composition is hand-placed coordinates in phone.py and desk.py. No code composes a picture for another subject.\n- Commons answered 429 throughout, so all photographs are from Flickr. Four of those the picture is made from are CC BY-SA (mountain, boathouse, two pines) and so is the one the duck was traced from; the derived picture carries that duty. Sources are in credits.json.",
+    "seconds": 67,
+    "keep": [
+     "make/paper.py:Table (lay, poly) - the picture in the making: height map plus colour map, one call per sheet, any working scale",
+     "make/paper.py:light - photographs the table once: marched shadows that start sharp and soften with distance, weaker shadows for low steps, dark corners, lit cut edges, paper fibre, lamp falloff",
+     "make/paper.py:knife - turns any mask into what a knife can cut: smoothed, crumbs and pinholes dropped, small straight facets",
+     "make/paper.py:tones - splits a photograph's light into n steps, optionally levelled locally",
+     "make/things.py:by_light, put - photograph plus mask to a stack of ever lighter, smaller sheets, and laying it by its foot",
+     "make/things.py:tree, cloud - photographed trees (spruce, larch, pine, birch) and cumulus as paper stacks at any height",
+     "make/shed.py:stones - outlines of single pebbles from a photograph of shingle by watershed, in seconds",
+     "make/scene.py:reflect - water as cut paper: mirrors the unlit picture, breaks it with waves and slits, tints and re-cuts it in n papers",
+     "make/scene.py:pebbles with Ground - lays real pebble outlines in true perspective on a flat shore",
+     "make/scene.py:vellum, haze - see-through sheets for shallow water and mist",
+     "make/scene.py:skipstone - a large stone as a hill of contour sheets with vein, bands or spots",
+     "make/scene.py:streak, slivers, rings - reflections of posts, of small things, and skip rings",
+     "make/scene.py:letters - words cut from a font with facets and a wider backing sheet",
+     "make/scene.py:larch - traced twigs with tufts of cut needles",
+     "make/scene.py:sky, wave - calm layered sky sheets and knife lines",
+     "make/find.py:sheet, take - Flickr search by free licence, numbered contact sheet, download with credits"
+    ],
+    "mark": 7
+   }
+  },
+  {
+   "method": "paint",
+   "r": {
+    "phone": "WORK/spike/paint/phone.png",
+    "worked": "The place is Buttermere with Fleetwith Pike, on an October afternoon.\n\n- **One hand:** a single brush mark makes everything, including sky, fells, leaves, pebbles, face and letters, so the picture holds together from edge to edge. \"Stones\" and the line are written as skeletons with the same flat brush; no font is used.\n- **Not an oil filter:** photographs give only the outline and where the light falls. Light and dark are cut into 5 or 6 flat tones, each with a colour chosen by hand. My first trial, strokes straight over the photograph, did look like a filter.\n- **Water:** each stroke looks up the painted scene above it, a ripple's distance off, so the reflection breaks by itself and always matches what stands above. The bed shows through towards the shore.\n- **Beach:** about 900 pebbles, each with its own outline, shadow, shaded plane and lit plane.\n- **Throwing stones:** Skiddaw slate, Ennerdale granophyre and Borrowdale tuff read as flat, throwable and different rocks.\n- **The woman's pose:** it comes from a photograph of people skimming stones.\n\nThe desk picture is composed anew: WORK/spike/paint/desk.png. Sizes checked: 1170 x 2532 and 2880 x 1800. Notes and credits are in the same folder as notes.md and credits.json.",
+    "failed": "- **The woman** had to be traced by hand, because the photograph is far too small to paint from. Her face and hand are the weakest places up close. A program will not produce such a figure for any subject by itself.\n- **Pines** needed their stems drawn by hand, and leaves are one kind of dab per species.\n- **The house** is painted from knowledge as a Lakeland type, not from a photograph as the method asked. The wood and the lake head are composed, not surveyed.\n- **Small far things:** the flying stone and the farthest rings are thin at phone size.\n- **Pebbles:** a few white veins still look like stray scratches.\n- **Desk picture:** its clouds and trees come from the same photographs, so they are recognisably related to the phone's. Its Pike is blunter than on the phone.\n- **Not checked:** the final pictures were finished from a saved upper half, painted earlier with the same upper-half code. I did not run the final code from start to finish without that file.\n- **Licences:** several photographs are CC BY-SA, so check share-alike before publishing.",
+    "seconds": 60,
+    "keep": [
+     "make/brush.py:lay - one gouache mark along a polyline: bristle streaks, ragged end, pigment edge, dry brush over paper grain, optional frisket",
+     "make/brush.py:region - paints any picture inside a mask with strokes along its form, large to small; strokes stop where the colour changes",
+     "make/brush.py:field - stroke direction from the smoothed structure tensor, with a given angle where the photograph says nothing",
+     "make/brush.py:tubes, mix - palette of 13 tubes mixed as paint, and the nearest mixable colour",
+     "make/brush.py:dabs, poly, round_, finish - many short marks; hand-drawn soft masks; raking light on the paint thickness and paper tooth",
+     "make/letters.py:write, width - words written with the same flat brush from skeleton letters (only the letters used here, plus a few more)",
+     "make/scene.py:planes - turns a photograph's light and dark into a few flat tones with hand-chosen colours; the step that avoids the filter look",
+     "make/scene.py:clouds - cumulus after a photograph, five tones, base lost in the sky",
+     "make/scene.py:water, ripples - still water whose strokes look up the painted scene above, so reflections break by themselves",
+     "make/scene.py:pebble, pebbles - packed beach in perspective, each stone with its own outline and planes, also seen through water",
+     "make/scene.py:stone - large flat stone with lit top, shaded side, shadow, and rock markings from a photograph",
+     "make/scene.py:cut_tree, tree - tree cut from the sky in a photograph and painted dark mass first, then lights by species",
+     "make/life.py:reeds - reed bed with stems, breaking blades, plumes and broken reflections",
+     "make/life.py:rings - flat rings and drops where the stone touched the water",
+     "make/find.py:find - free photographs from the Flickr search page by licence, with contact sheet; its folder path is hard-coded"
+    ],
+    "mark": 8
+   }
+  },
+  {
+   "method": "crayon",
+   "r": {
+    "phone": "WORK/spike/crayon/phone.png (1170 x 2532). The wide version is WORK/spike/crayon/desk.png (2880 x 1800, composed separately). Code is in make/, plus notes.md and credits.json in the same folder; earlier states are in drafts/. Check: `python3 make/scene.py phone` was re-run after the last code edit; it finished and matched the delivered phone.png pixel for pixel (largest difference 0). desk.png was rendered just before a small removal of dead code in land.py and was not re-rendered afterwards. No outside person has judged the pictures; I only looked at them myself.",
+    "worked": "Place: Lej da Segl (Lake Sils) in the Engadin on 14 October at 9:00. Piz da la Margna and its ridges are computed from real terrain heights. The sun is worked out from the date (116 degrees, 13 degrees high), and it decides which slopes are lit. The Maloja snake, a real morning roll of cloud in that valley, creeps out of the pass.\nThe press: everything, letters included, is drawn as pressure on six stones and only turned into grain at the end. That gives one hand from edge to edge, with no flat or plastic areas.\nBest parts: the three throwing stones (serpentine, radiolarite, granite), the gravel and the bottom seen through shallow water, woods drawn tree by tree with gold larch against dark pine, the clouds, the white Engadine house with its reflection, and the near larch branch.\nAll the things the brief asks for are in it, and no photograph is used in the picture. Another season or lake should mostly be a change of numbers and tones, but I did not try one.",
+    "failed": "The girl and the goosander are outlines set by eye and are the least alive things in the picture. The girl is a slightly stiff picture-book figure: Commons and Openverse were throttled, so I found no free photograph of a throw to study.\nThe high rock is soft because the height data is about 30 m; the crags are noise combed down the slope, not real cliffs.\nWhere three or more inks meet in middle tones, as in the golden woods mirrored in the water, the grain turns to confetti at full size; I reduced this but did not remove it.\nGrain is fixed in pixels, so each output size must be printed anew.\nThe letter t in Federo can read as f in the small line. Stone pine and spruce look close at phone size, and the larch twigs hang rather evenly.\nNot true to the place: heights are stretched 1.25 on the phone and 1.08 on the desk; snow line and tree line are my own figures; the shape of the headland, the house, the fence and the gravel bar are invented.",
+    "seconds": 59,
+    "keep": [
+     "press.py:Sheet (lay, line, pull) - draws opaque or over-printed shapes as pressure on six stones; pull() prints them with a separate tooth per stone, register slip and hand tremble",
+     "press.py:tone, noise, tooth, lic, ribbon, curve - ink mixes, smooth noise, stone grain, crayon strokes along a direction field, strokes of varying width, smooth lines through points",
+     "panorama.py:panorama, sun, light - what is seen from a real point (distance, height, slope per pixel), the sun's place from date and hour, light on the slopes",
+     "land.py:range_ - draws a computed panorama as mountains: snow, rock, meadow, woods tree by tree, haze, ridge lines",
+     "land.py:cloud - lit cumulus bank or long roll from a spine of points, in crayon tones",
+     "land.py:mirror - still water that turns over everything above the waterline, broken by small waves",
+     "things.py:rock - one stone of seven kinds (serpentine, radiolarite, granite, gneiss, marble, slate, ochre) with its own outline, veins, shading, contour and shadow; the most reusable of the drawn things",
+     "things.py:larch, arve, spruce, birch - trees built from their way of growing, different with each seed",
+     "things.py:larch_branch - near bough with hanging twigs, needle rosettes and cones",
+     "things.py:house, boat, letters - Engadine house, rowing boat, words from a font with an unsteady brushed edge",
+     "things.py:person, goosander - usable as they are, but the weakest parts; redraw from photographs",
+     "scene.py:sky, shallows, bed - crayon sky, gravel ground, and the lake bottom showing through the water near the shore",
+     "scene.py:cutout, reflect - lifts any drawn thing off the sheet and turns it over in the water at its foot line",
+     "scene.py:headland, spit, snake, mist, rings, pile, fence, needles - smaller scene parts"
+    ],
+    "mark": 8
+   }
+  },
+  {
+   "method": "light",
+   "r": {
+    "phone": "WORK/spike/light/phone.png",
+    "worked": "Both pictures are finished: phone.png at 1170 x 2532 and desk.png at 2880 x 1800 (sizes checked). They show Wast Water in low autumn light, from real height data.\n- One light and one mirror for everything. The boathouse, pine and red jersey come back in the water by true refraction and reflection, and the lake turns from mirror to clear shallows towards the feet.\n- 32,000 pebbles (54,000 on the wide picture) in nine rock colours, each laid into a low place, pale when dry and dark at the water line.\n- \"Stones\" and \"Pick a stone. Flick it low and flat.\" are truly V-cut into a slate slab, so the same sun shades letters and pebbles. The three throwing stones (granite, veined slate, sandstone) lie on it.\n- Cut-out photographs of pine, larch, birch, a red tree, a real Lake District stone boathouse, a goosander and a man in the act of skipping a stone, under a real cloud panorama. The reeds are modelled.\nAlso in WORK/spike/light/: desk.png, notes.md, credits.json, make/.",
+    "failed": "- Time: over 2.5 hours instead of 45 minutes, mostly waiting for shared cores; several renders were killed for lack of memory (3 to 5 GB each).\n- Not to scale: on the phone the fells are 1.32 times too high and seen through a 1.25 times wider lens than the foreground. The wood and boathouse do not stand at that spot, and the sun favours the picture over the almanac.\n- Weak at double size: the grass bank beside the boathouse is plain, the skipper's edge is a little hard, the goosander sits flat on the water, and the flying stone and its rings are hardly noticed.\n- desk.png was rendered at 0.6 size and enlarged; only the slab is at full size. Its repaired point of land sits about one pixel off, not visible to me.\n- The style is close to photography, so some will call it a photograph or computer graphics rather than an illustrator's work.\n- Flickr gives at most 1,024 pixels, so no cut-out can stand much larger than here.\n- Licence: six of the photographs are CC BY-SA. Publishing needs the authors named and the same licence, or those cut-outs replaced.\n- The code was run step by step with changes in between, never once from an empty folder to the end.",
+    "seconds": 800,
+    "keep": [
+     "make/tiles.py:tiles - heights and satellite colours of any place on earth as two matching grids",
+     "make/world.py:pack_pebbles - lays tens of thousands of stones of many sizes, each into the lowest of a few places, keeping a slab free",
+     "make/world.py:carve - height field and paint mask of a riven slab with V-cut lettering, from any font and lines",
+     "make/world.py:polar_terrain - a real landscape as a grid seen from one point, with colours, haze and optional lift",
+     "make/world.py:sky_patch - part of a 16k sky as a dome picture, plus the same sky without its sun as the light",
+     "make/world.py:caustics - tile of the light net under rippled water",
+     "make/scene.py:rock_material - one shader for all stones: grain, veins, bedding, dry and wet, under water",
+     "make/scene.py:water_material - mirror and window by Fresnel's law, with wind and rings",
+     "make/scene.py:scatter - instances of many different meshes, each with its own colour, kind and size",
+     "make/scene.py:card - a cut-out photograph standing in the scene, keeping its own light and seen in the mirror",
+     "make/scene.py:reeds - common reed in autumn with stems, bent leaves and plumes",
+     "make/scene.py:Mat - writes Blender node trees in one line each",
+     "make/key.py:key - a tree against blue, grey or white sky to a clean cut-out with the sky unmixed from its edges",
+     "make/bands.py (whole script) - renders in saved, overlapping bands, goes on after a stop, joins them",
+     "make/finish.py:develop - film-like curve, graduated exposure, halation, corners, grain",
+     "make/find.py:search - free photographs from Flickr with author, licence and a numbered sheet"
+    ],
+    "mark": 8.5
+   }
+  },
+  {
+   "method": "thread2",
+   "r": {
+    "phone": "WORK/spike/thread2/phone.png",
+    "worked": "Ullswater seen from Pooley Bridge on an October afternoon, sewn from about 255,000 stitches, with no photograph in the picture. desk.png is the same world composed anew at 2880 x 1800. Both files have the right size, and a second phone run gave the same file to the byte.\n\nWhat carries it: a small C program lights every stitch as a raised cylinder of silk (gleam by thread direction, shadow on the thread beneath, fibres, twist). That gives real embroidery instead of strokes, and letters and picture are in one hand.\n\nThe crude things readers named in the old picture:\n- The sky is sewn throughout.\n- Clouds turn with their billows.\n- The dark specks where water and sky stitches meet are almost gone, by using flat floss without tapered ends.\n- Letter stitches turn with each stroke, from any font.\n- The wood has oak, birch, larch, spruce and Scots pine.\n- The hills come from real height data, stitched down the line water would run.\n\nNew are a swan with feathers in fishbone stitch, a girl about to throw, a sheepdog, reeds with plumes, pebbles seen through thinly laid water, and three stones of different rock. The old boat was left out, not repaired. The same functions made the desk version by changing only the layout.",
+    "failed": "- Figures are still drawing: the points for girl, dog and swan are set by hand (the swan after a photograph). The girl's hands and boots are simple, and a new figure needs new points and two or three looks.\n- Clouds are only fair: white on a pale sky has little contrast, and noise seeds have to be tried.\n- Where strokes of a letter meet (t, n, e) the stitches collide.\n- The far wood and the steamer are close to noise at phone size.\n- The beach is lively, so no words can stand on it.\n- The reeds are not given back by the water.\n- The boathouse is after the Duke of Portland's, from memory; I found no free photograph in the time.\n- The search for photographs of embroidered landscapes brought little: one crewel piece and one needle-painted bird were useful, none for nihon shishu or goldwork.\n- Not tested: nobody but me has compared it with level.jpg.",
+    "seconds": 66,
+    "keep": [
+     "make/needle.c:lay - lays stitches one over the other, each lit as silk: gleam, shadow, fibres, twist, flat floss, transparency",
+     "make/sew.py:Cloth.fur - long and short stitch filling any shape along any field of directions and colours",
+     "make/sew.py:Cloth.rows - laid work in parallel or gently bent rows, for sky, water and boards",
+     "make/sew.py:Cloth.satin - satin stitch from one edge to another",
+     "make/sew.py:Cloth.stem, split, couch - three stitches that draw a line: rope, fine line, cord tied down",
+     "make/sew.py:Cloth.knots, leaf - French knots; fishbone stitch for leaves and feathers",
+     "make/sew.py:Cloth.word - satin letters from any font, stitches turning with each stroke",
+     "make/sew.py:Cloth.ground, shade - painted ground under a filling; shadow of a raised piece",
+     "make/sew.py:Area - a shape from points or an array, with inside, distance to the rim and direction to the rim",
+     "make/heights.py:view - skyline, distance and slopes of any real place from free height tiles",
+     "make/things.py:fells - hills from those heights, stitched down the fall line in layers of distance",
+     "make/things.py:water - flat stitches that mirror the finished picture above, with own colour and transparency over a bed",
+     "make/things.py:ring, streak - broken rings on water; thin far cloud banks",
+     "make/things.py:cloud - cumulus from heaped billows, stitches turning round each",
+     "make/things.py:oak, birch, conifer, pine, farwood - five kinds of tree (conifer makes spruce and larch) and a crowded distant wood",
+     "make/things.py:boathouse - laid stone, slate roof by courses, arched doors",
+     "make/things.py:swan, person, dog - figures sewn along limb, feather and hair",
+     "make/things.py:reeds - stems, bent leaves and plumes hanging to one side",
+     "make/things.py:pebble, shingle, throwing_stone - satin pebbles, a shore of them, and large stones in planes with bands, veins or crystals",
+     "make/scene.py:mirrored - gives back on the water anything a function draws, as broken flat stitches"
+    ],
+    "mark": 8
+   }
+  }
+ ]
+}

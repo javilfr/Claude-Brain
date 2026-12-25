@@ -1,0 +1,62 @@
+[
+{
+"title": "Microcrocis",
+"page": "https://www.inaturalist.org/observations/327634655",
+"author": "(c) Igor Shelpiakov, some rights reserved (CC BY)",
+"licence": "cc-by",
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/593598771/original.jpg",
+"mid": "https://inaturalist-open-data.s3.amazonaws.com/photos/593598771/medium.jpg",
+"size": [
+500,
+500
+]
+},
+{
+"title": "Closterium moniliferum",
+"page": "https://www.inaturalist.org/observations/325057565",
+"author": "(c) Igor Shelpiakov, some rights reserved (CC BY)",
+"licence": "cc-by",
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/588466775/original.jpg",
+"mid": "https://inaturalist-open-data.s3.amazonaws.com/photos/588466775/medium.jpg",
+"size": [
+500,
+500
+]
+},
+{
+"title": "Dysmorphococcus variabilis",
+"page": "https://www.inaturalist.org/observations/298182626",
+"author": "no rights reserved",
+"licence": "cc0",
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/537070830/original.jpg",
+"mid": "https://inaturalist-open-data.s3.amazonaws.com/photos/537070830/medium.jpg",
+"size": [
+500,
+405
+]
+},
+{
+"title": "Goniomonas truncata",
+"page": "https://www.inaturalist.org/observations/319579014",
+"author": "(c) Igor Shelpiakov, some rights reserved (CC BY)",
+"licence": "cc-by",
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/577701328/original.jpg",
+"mid": "https://inaturalist-open-data.s3.amazonaws.com/photos/577701328/medium.jpg",
+"size": [
+450,
+450
+]
+},
+{
+"title": "Odontochlamys alpestris alpestris",
+"page": "https://www.inaturalist.org/observations/322992612",
+"author": "(c) Igor Shelpiakov, some rights reserved (CC BY)",
+"licence": "cc-by",
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/584388023/original.jpg",
+"mid": "https://inaturalist-open-data.s3.amazonaws.com/photos/584388023/medium.jpg",
+"size": [
+500,
+500
+]
+}
+]

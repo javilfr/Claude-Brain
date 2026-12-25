@@ -1,0 +1,12 @@
+{
+ "lights": {
+  "A": "todayhour",
+  "B": "today",
+  "C": "newest"
+ },
+ "pens": {
+  "A": "today",
+  "B": "todayhour",
+  "C": "newest"
+ }
+}

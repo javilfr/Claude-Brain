@@ -1,0 +1,322 @@
+{
+ "name": "which-study",
+ "what": "Fresh readers choose which of three small first sketches is to be finished",
+ "when_utc": "2026-12-24T18:59",
+ "helpers": 24,
+ "minutes": 0.5,
+ "tokens": 328938,
+ "pictures_from": null,
+ "result": [
+  {
+   "file": "jobs-m-0.jpg",
+   "r": {
+    "order": [
+     "right",
+     "middle",
+     "left"
+    ],
+    "by": 2,
+    "why": "The right one is one whole, calm world in which Nora stands with her measuring pole on the marsh under a big evening sky, and the ground beneath her becomes the layers that carry the day's jobs, so picture and content are the same thing and stay readable, with geese, boat and horizon to discover.",
+    "missing": "It lacks the middle one's bold, surprising view from above with a tiny Nora among endless branching channels, and the left one's hand actually at work on a plan; its lower layers are still plain stacked bands that need roots, finds and traces of each job in them."
+   }
+  },
+  {
+   "file": "jobs-m-1.jpg",
+   "r": {
+    "order": [
+     "right",
+     "left",
+     "middle"
+    ],
+    "by": 2,
+    "why": "The right one is already one whole, calm world: Nora in a helmet at the tide gauge, geese and a wide evening sky above, and the day's tasks lying in the layers of ground beneath her, so picture and list are the same thing and each layer has room for detail; the left is the more surprising view but its tangle of channels fights the words and the calm, and the middle is a sheet of paper with a list on it, which many would make.",
+    "missing": "It lacks the left one's daring view from above, with its branching ways and small finds all over the screen, and the middle one's hand at work on the actual drawing task; its lower layers are still plain stacked bands that could end as an ordinary striped list."
+   }
+  },
+  {
+   "file": "jobs-m-2.jpg",
+   "r": {
+    "order": [
+     "middle",
+     "right",
+     "left"
+    ],
+    "by": 2,
+    "why": "The middle is one whole, calm world in which Nora in her yellow jacket on the bow, the geese, the tide gauge and the evening sky open onto layers of shore that carry today's tasks themselves, so picture and use are one and there is much room for detail, while the right is the more surprising idea (tidal creeks as branching paths) but restless and hard to read, and the left is a familiar sheet of paper held over a backdrop.",
+    "missing": "It lacks the right's bold, unexpected view from above, where the paths themselves ask 'where next' and fill the whole screen, and the left's closeness to her actual work through hand, paper and drawing; its lower half is still plain stacked bands that could end up as an ordinary striped landscape list."
+   }
+  },
+  {
+   "file": "jobs-h-0.jpg",
+   "r": {
+    "order": [
+     "right",
+     "left",
+     "middle"
+    ],
+    "by": 2,
+    "why": "The right one is already one whole world: Nora on her stone, looking out over a salt marsh at dusk where the day's three tasks lie in the bends of the tidal creek and the geese set off as the saved jobs, so it has depth, story, calm places for words and much to discover, while the left is a truer but more familiar list on paper above a desk scene and the middle is a bold aerial view whose scattered birds and lines fight the text and leave no person or focus.",
+    "missing": "It lacks the left one's direct tie to Nora's actual work, the drawn schoolyard plan with its trees and the hand placing a piece, so nothing in the picture yet says what her profession is or what today's task looks like."
+   }
+  },
+  {
+   "file": "jobs-h-1.jpg",
+   "r": {
+    "order": [
+     "right",
+     "left",
+     "middle"
+    ],
+    "by": 2,
+    "why": "The right one is already a whole world with a person in it: Nora rests among the geese while the flock leaves for the horizon, and the day's tasks lie in the bends of the water, so question, list and place are one picture with depth, calm and much to discover; the left has a bold view from above but stays one even field of repeated birds that fights the text, and the middle is a plain list on a sheet with a hand, closest to what others would make.",
+    "missing": "It lacks the direct tie to her actual work that the middle has with its drawn schoolyard plan and trees, and the surprising view from above of the left, so without them it could drift towards a pretty autumn landscape."
+   }
+  },
+  {
+   "file": "jobs-h-2.jpg",
+   "r": {
+    "order": [
+     "middle",
+     "right",
+     "left"
+    ],
+    "by": 2,
+    "why": "The middle is one whole place with Nora in it: the tasks lie in the bends of the tidal creek, the flock crossing towards the far town can carry all 34 jobs, and the resting geese can be the ones worth it, so it is surprising, calm and full of things to discover, while the right is truer to her trade but remains a list on paper, and the left is a bold view from above whose scattered birds fight the words and leave little else to find.",
+    "missing": "It lacks the right one's direct sign of her actual work, the drawn plan with its trees and the hand at the desk, and the left one's daring viewpoint, so the sunset-and-geese scene could slip into a pleasant stock illustration."
+   }
+  },
+  {
+   "file": "stones-m-0.jpg",
+   "r": {
+    "order": [
+     "right",
+     "left",
+     "middle"
+    ],
+    "by": 1,
+    "why": "The right one is already one whole, true place: mountains mirrored in still water, coloured pebbles showing through the clear shallows, a thrower in mid-stride and three stones to choose from, so it tells the game in two seconds and has the most to discover up close, while the left is bolder but has little beyond its one stone, and the middle's view from above loses the sky and distance and reads flat and puzzling.",
+    "missing": "It lacks the left one's surprise, a single huge stone hanging just above its own reflection that nobody else would draw, and beside it the mountain-lake view with a small figure is the more expected picture."
+   }
+  },
+  {
+   "file": "stones-m-1.jpg",
+   "r": {
+    "order": [
+     "left",
+     "right",
+     "middle"
+    ],
+    "by": 1,
+    "why": "Left is already one whole, deep world: mountains, reflection, clear shallows over coloured pebbles, a thrower in motion and three stones to choose from, so it reads as the game in two seconds and rewards a closer look, while right has the fresher view from above but a large flat blue half and a hard-to-read figure, and middle is one striking stone in an otherwise empty postcard.",
+    "missing": "It lacks the surprise of the others: right's bold view from above with the long shadow and the diagonal line of skip rings showing the throw, and middle's daring scale of a single stone just over the water; its side-on figure before mountains is the expected picture."
+   }
+  },
+  {
+   "file": "stones-m-2.jpg",
+   "r": {
+    "order": [
+     "left",
+     "middle",
+     "right"
+    ],
+    "by": 1,
+    "why": "Seen from above, the left one is a single continuous world: pebble shore, clear shallows sinking into deep blue, a thrower with a long shadow and a line of shrinking skip rings that tells the game at once. That is more surprising than the middle's richer but expected postcard lake, and fuller than the right's single large stone over mostly empty water.",
+    "missing": "It lacks the middle's mountains, sky, reflection and instantly readable throwing figure, so it has less sense of place and light, and its upper half could stay a flat blue field."
+   }
+  },
+  {
+   "file": "stones-h-0.jpg",
+   "r": {
+    "order": [
+     "middle",
+     "right",
+     "left"
+    ],
+    "by": 2,
+    "why": "Seen straight from above, the clear water over pebbles, the boat floating on its own shadow and the rings running into the deep make one surprising, calm world with a lot to discover, while the right is rich but close to the familiar mountain-lake-with-cabin poster and the left stays emptier and more generic, with a hand that is hard to get right.",
+    "missing": "It lacks the right one's readable human throw and sense of place (horizon, light, reflection, far shore), so the low, flat flight of the stone is hard to feel from above and the thrower is hardly recognisable as a person."
+   }
+  },
+  {
+   "file": "stones-h-1.jpg",
+   "r": {
+    "order": [
+     "left",
+     "right",
+     "middle"
+    ],
+    "by": 1,
+    "why": "Left becomes one whole, true place: clear shallows over coloured pebbles, a mirrored far shore with hut and larches, a thrower whose skips lead the eye across, and big stones at the thumb; right is the more surprising view but hides the low flat throw and the lake's distance, and middle stays an empty, expected lake with a hand.",
+    "missing": "It lacks the right one's surprise, the unexpected look straight down through clear water with the boat floating over its own shadow, since its mountain, hut and mirror view is closer to what everybody would draw."
+   }
+  },
+  {
+   "file": "stones-h-2.jpg",
+   "r": {
+    "order": [
+     "left",
+     "middle",
+     "right"
+    ],
+    "by": 1,
+    "why": "Looking straight down through clear water, with the pebbles sinking into deep blue and the boat floating above its own shadow, is the surprising yet true view that few would make; it is one calm world with detail everywhere, while the middle is rich but a familiar mountain-lake postcard and the right is a stock hand over empty water.",
+    "missing": "It lacks the middle's sense of place and readable human throw: horizon, light, autumn trees, hut and reflection, and a figure whose low sidearm gesture explains the game at once, where the thrower from above is still hard to read."
+   }
+  },
+  {
+   "file": "plants-m-0.jpg",
+   "r": {
+    "order": [
+     "middle",
+     "right",
+     "left"
+    ],
+    "by": 2,
+    "why": "The middle is the only one that shows the whole terrace as one real place, with nearly every plant in its own spot to find and tap, a person tending the climber, hills behind and a quiet wall below for the title, while the right shows only a few plants around a large bougainvillea and the left is one watered pot that anybody might draw.",
+    "missing": "It does not show at two seconds which plant is thirsty: the aloe is small and nobody is watering it, whereas the left makes the aloe and the pouring water unmistakable and the right has a larger, closer figure with the can."
+   }
+  },
+  {
+   "file": "plants-m-1.jpg",
+   "r": {
+    "order": [
+     "right",
+     "left",
+     "middle"
+    ],
+    "by": 2,
+    "why": "It alone shows the whole terrace as one world, with each plant in its own pot and place, hills behind, someone tending the climber, and the bare caper hanging from the wall below as the title's joke; so it can answer which one is thirsty at a glance and reward a closer look, while the left shows only a few plants in a more expected watering scene and the middle is one big aloe anybody might draw.",
+    "missing": "It lacks an immediate focal point: the thirsty aloe is small and nothing singles it out, where the middle has the huge aloe under pouring water and the left has a large figure with a watering can walking you into the scene."
+   }
+  },
+  {
+   "file": "plants-m-2.jpg",
+   "r": {
+    "order": [
+     "right",
+     "middle",
+     "left"
+    ],
+    "by": 2,
+    "why": "Only the right one shows the whole terrace as one place, with many distinct plants in their own pots, pale or dark soil that can say who is thirsty, hills behind and a person tending the climber, so it answers the request at a glance and rewards a closer look, while the calm wall below holds the title; the middle is a lovely deep scene but shows few plants, and the left is a bold but familiar single-plant close-up.",
+    "missing": "It lacks the immediate act of watering and the large scale of the others: the left's big aloe with water falling on dry soil and the middle's readable figure with the can make the thirsty plant obvious in two seconds, whereas here the aloe is small and far back and the lower third is still rather empty."
+   }
+  },
+  {
+   "file": "plants-h-0.jpg",
+   "r": {
+    "order": [
+     "right",
+     "middle",
+     "left"
+    ],
+    "by": 2,
+    "why": "The right one is already a whole lived-in terrace, with sea, bougainvillea roof, lemon tree, doorway, railing pots and somebody looking out, so every plant can have its true place and be discovered up close while the open cream below keeps it calm; the middle's view from above is surprising but mostly repeating brick with small scattered pots, and the left is a strong poster of one plant with little to discover.",
+    "missing": "It lacks the left's immediate two-second focus on the one thirsty plant at large scale (its aloe is tiny and nothing in the scene marks the four thirsty ones), and the middle's unusual viewpoint with the title living inside the picture instead of on a blank panel below it."
+   }
+  },
+  {
+   "file": "plants-h-1.jpg",
+   "r": {
+    "order": [
+     "right",
+     "middle",
+     "left"
+    ],
+    "by": 2,
+    "why": "The right one is a whole terrace as a lived-in world, with sea, bougainvillea roof, lemon tree, a person looking out and each plant in its own place to discover, while the calm cream wall below holds the title; the middle is a strong but single-plant poster and the left a flat top view of bricks where plants are small and hard to recognise.",
+    "missing": "It lacks the middle's immediate two-second punch: one big thirsty aloe with dry soil and a hand that shows at once which plant needs water, where here the aloe is small and lost among the others."
+   }
+  },
+  {
+   "file": "plants-h-2.jpg",
+   "r": {
+    "order": [
+     "middle",
+     "left",
+     "right"
+    ],
+    "by": 2,
+    "why": "The middle is the only one that is a whole place: sea, bougainvillea roof, lemon tree, dark door, railing, a person peering out and each plant recognisable in its own pot, so it reads in two seconds, rewards a closer look and can show the thirsty ones among the others, with the cream below keeping it calm.",
+    "missing": "It lacks the left one's single bold gesture, the huge thirsty aloe with a hand at its dry pot that says at once which plant needs water; in the middle the plants are small, the thirsty ones do not stand out, and the cream lower half is still rather empty."
+   }
+  },
+  {
+   "file": "cards-m-0.jpg",
+   "r": {
+    "order": [
+     "right",
+     "left",
+     "middle"
+    ],
+    "by": 2,
+    "why": "It puts you in the seat at a real table, with the dealer's hands, chip tray, king and hole card opposite and your sixteen and hand in front, so it reads in two seconds as one whole calm world with natural places for detail, while the left is bold but more a book cover on cloth than a table, and the middle turns the table sideways with small cards and much empty red.",
+    "missing": "It lacks the left's surprise and scale, with its big red book, large cards and hand and unexpected colours, so its green felt seen from the front stays closest to what everybody would make."
+   }
+  },
+  {
+   "file": "cards-m-1.jpg",
+   "r": {
+    "order": [
+     "left",
+     "middle",
+     "right"
+    ],
+    "by": 2,
+    "why": "Left puts you in the player's seat at a real blackjack table, with the dealer's hands, chip tray, shoe, printed arcs, your sixteen and the wooden rail each in its true place, so it is one whole world with room for much detail and still reads in two seconds, while middle is mostly a book on plain cloth and right makes the cards tiny on a table turned sideways.",
+    "missing": "It is the most expected view of blackjack, green felt seen from the seat, and lacks the middle's one bold surprising idea of the book itself with large cards and a large hand, as well as the right's daring overhead shape and rich red."
+   }
+  },
+  {
+   "file": "cards-m-2.jpg",
+   "r": {
+    "order": [
+     "middle",
+     "left",
+     "right"
+    ],
+    "by": 2,
+    "why": "The middle puts you in the seat at a real blackjack table, with the dealer's hands, chip tray, shoe, arcs on the felt, your cards and your own hand in one believable world, so there is much to discover while the hand to be played stays large, central and calm.",
+    "missing": "It lacks a surprising idea of its own: the left has the big red strategy book as a bold, unmistakable object with larger cards, and the right has the unexpected overhead crop of the whole curved table, while the middle's green felt seen from the seat is the view most would expect."
+   }
+  },
+  {
+   "file": "cards-h-0.jpg",
+   "r": {
+    "order": [
+     "left",
+     "middle",
+     "right"
+    ],
+    "by": 2,
+    "why": "The left one is already a whole, true place seen from your own seat: the dealer's hands at the chip tray, the shoe, full lettering arched across the red felt, a neighbour reaching in and your own finger on HIT at the wooden rail, all in one consistent perspective with a calm centre for the cards; the middle has the same world but flatter and more crowded, with hands over the choices, and the right is fresh in its light and pale planks but emptier, with no dealer, tray or shoe.",
+    "missing": "It shows only three choices, with DOUBLE half hidden under a hand, where the others lay out all five including SPLIT and SURRENDER, and its dark red casino is a more expected setting than the right one's daylight and pale boards."
+   }
+  },
+  {
+   "file": "cards-h-1.jpg",
+   "r": {
+    "order": [
+     "left",
+     "right",
+     "middle"
+    ],
+    "by": 2,
+    "why": "Left is the most complete and truest casino table: the dealer's hands frame the chip tray, the card shoe and discard holder sit in perspective, the rules arc across deep red felt, and the player's own finger taps a bet-spot button on the wooden rail, so there is one warm world with depth and much to discover, while right is the same idea flatter and more crowded and middle is airy but empty, with no dealer or tray.",
+    "missing": "It lacks the full set of five moves laid out in one clear row (surrender and split are not shown, and double is covered by a hand), and also the middle's surprising daylight setting and large, instantly readable player cards."
+   }
+  },
+  {
+   "file": "cards-h-2.jpg",
+   "r": {
+    "order": [
+     "middle",
+     "left",
+     "right"
+    ],
+    "by": 2,
+    "why": "The middle is the one coherent place seen from a real seat: dealer's hands at the chip tray, discard holder, shoe, a neighbour reaching in, curved rail and full felt lettering all share one perspective, with much to discover around a calm red field, while the left looks top-down and pasted together and the right leaves large areas empty and barely reads as a casino."
+   }
+  }
+ ]
+}

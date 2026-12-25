@@ -1,0 +1,35 @@
+[
+ {
+  "what": "All twelve court cards and the shapes of the four suits (pieces/cards, phone.png, whole.png)",
+  "source": "https://commons.wikimedia.org/wiki/Category:English_pattern_playing_cards",
+  "files": "English pattern <king|queen|jack> of <spades|hearts|clubs|diamonds>.svg",
+  "author": "Dmitry Fomin",
+  "licence": "CC0 1.0",
+  "changed": "own inks, own frame and index, set to 63.5 x 88.9 mm"
+ },
+ {
+  "what": "Lettering: Besley",
+  "source": "https://fonts.google.com/specimen/Besley",
+  "author": "Owen Earl, indestructible type*",
+  "licence": "SIL Open Font License 1.1"
+ },
+ {
+  "what": "Model only, nothing of it in the picture: Dealer_Shoe.jpg, BlackJackGame.jpg, Blackjack_board.JPG",
+  "source": "https://commons.wikimedia.org/",
+  "licence": "see the file pages"
+ },
+ {
+  "what": "The hands: body, bones and skin (hand.py)",
+  "source": "https://github.com/makehumancommunity/mpfb2 and the MakeHuman system assets",
+  "author": "MakeHuman team",
+  "licence": "CC0 1.0",
+  "changed": "a man's targets, own poses, own light"
+ },
+ {
+  "what": "The fine creases, knuckles and tendons on the back of the hands",
+  "source": "https://commons.wikimedia.org/wiki/File:Hand,_fingers_-_back.jpg",
+  "author": "Genusfotografen (Tomas Gunnarsson), Wikimedia Sverige",
+  "licence": "CC BY-SA 4.0",
+  "changed": "only its fine relief, laid over the drawn hand; name the author and the licence where the picture is public"
+ }
+]

@@ -1,0 +1,52 @@
+{
+ "jobs-all-000.jpg": {
+  "app": "jobs all",
+  "A": "ex31-jobs-studio/phone-1,ex31-jobs-studio/more-1,ex31-jobs-studio/more-3,ex31-jobs-studio/dark-1,ex31-jobs-studio/desk-1",
+  "B": "ex8-jobs-newest/phone-1,ex8-jobs-newest/page1-1,ex8-jobs-newest/page1-2,ex8-jobs-newest/dark-1,ex8-jobs-newest/desk-1"
+ },
+ "jobs-all-001.jpg": {
+  "app": "jobs all",
+  "A": "ex8-jobs-newest/phone-1,ex8-jobs-newest/page1-1,ex8-jobs-newest/page1-2,ex8-jobs-newest/dark-1,ex8-jobs-newest/desk-1",
+  "B": "ex31-jobs-studio/phone-1,ex31-jobs-studio/more-1,ex31-jobs-studio/more-3,ex31-jobs-studio/dark-1,ex31-jobs-studio/desk-1"
+ },
+ "jobs-all-002.jpg": {
+  "app": "jobs all",
+  "A": "ex31-jobs-studio/phone-1,ex31-jobs-studio/more-1,ex31-jobs-studio/more-3,ex31-jobs-studio/dark-1,ex31-jobs-studio/desk-1",
+  "B": "ex8-jobs-newest/phone-1,ex8-jobs-newest/page1-1,ex8-jobs-newest/page1-2,ex8-jobs-newest/dark-1,ex8-jobs-newest/desk-1"
+ },
+ "jobs-all-003.jpg": {
+  "app": "jobs all",
+  "A": "ex8-jobs-newest/phone-1,ex8-jobs-newest/page1-1,ex8-jobs-newest/page1-2,ex8-jobs-newest/dark-1,ex8-jobs-newest/desk-1",
+  "B": "ex31-jobs-studio/phone-1,ex31-jobs-studio/more-1,ex31-jobs-studio/more-3,ex31-jobs-studio/dark-1,ex31-jobs-studio/desk-1"
+ },
+ "jobs-all-004.jpg": {
+  "app": "jobs all",
+  "A": "ex31-jobs-studio/phone-1,ex31-jobs-studio/more-1,ex31-jobs-studio/more-3,ex31-jobs-studio/dark-1,ex31-jobs-studio/desk-1",
+  "B": "ex8-jobs-newest/phone-1,ex8-jobs-newest/page1-1,ex8-jobs-newest/page1-2,ex8-jobs-newest/dark-1,ex8-jobs-newest/desk-1"
+ },
+ "stones-all-005.jpg": {
+  "app": "stones all",
+  "A": "WORK/lab2/stones/shots/phone-0,WORK/lab2/stones/shots/phone-1300,WORK/lab2/stones/shots/phone-best,WORK/lab2/stones/shots/night,WORK/lab2/stones/shots/desk-0",
+  "B": "ex8m-stones-newest/phone-1,ex8m-stones-newest/page1-2,ex8m-stones-newest/page2-1,ex8m-stones-newest/dark-1,ex8m-stones-newest/desk-1"
+ },
+ "stones-all-006.jpg": {
+  "app": "stones all",
+  "A": "ex8m-stones-newest/phone-1,ex8m-stones-newest/page1-2,ex8m-stones-newest/page2-1,ex8m-stones-newest/dark-1,ex8m-stones-newest/desk-1",
+  "B": "WORK/lab2/stones/shots/phone-0,WORK/lab2/stones/shots/phone-1300,WORK/lab2/stones/shots/phone-best,WORK/lab2/stones/shots/night,WORK/lab2/stones/shots/desk-0"
+ },
+ "stones-all-007.jpg": {
+  "app": "stones all",
+  "A": "WORK/lab2/stones/shots/phone-0,WORK/lab2/stones/shots/phone-1300,WORK/lab2/stones/shots/phone-best,WORK/lab2/stones/shots/night,WORK/lab2/stones/shots/desk-0",
+  "B": "ex8m-stones-newest/phone-1,ex8m-stones-newest/page1-2,ex8m-stones-newest/page2-1,ex8m-stones-newest/dark-1,ex8m-stones-newest/desk-1"
+ },
+ "stones-all-008.jpg": {
+  "app": "stones all",
+  "A": "ex8m-stones-newest/phone-1,ex8m-stones-newest/page1-2,ex8m-stones-newest/page2-1,ex8m-stones-newest/dark-1,ex8m-stones-newest/desk-1",
+  "B": "WORK/lab2/stones/shots/phone-0,WORK/lab2/stones/shots/phone-1300,WORK/lab2/stones/shots/phone-best,WORK/lab2/stones/shots/night,WORK/lab2/stones/shots/desk-0"
+ },
+ "stones-all-009.jpg": {
+  "app": "stones all",
+  "A": "WORK/lab2/stones/shots/phone-0,WORK/lab2/stones/shots/phone-1300,WORK/lab2/stones/shots/phone-best,WORK/lab2/stones/shots/night,WORK/lab2/stones/shots/desk-0",
+  "B": "ex8m-stones-newest/phone-1,ex8m-stones-newest/page1-2,ex8m-stones-newest/page2-1,ex8m-stones-newest/dark-1,ex8m-stones-newest/desk-1"
+ }
+}

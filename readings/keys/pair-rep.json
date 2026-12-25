@@ -1,0 +1,62 @@
+{
+ "jobs-000.jpg": {
+  "app": "jobs",
+  "A": "ex30-jobs-tue",
+  "B": "ex8-jobs-newest"
+ },
+ "jobs-001.jpg": {
+  "app": "jobs",
+  "A": "ex8-jobs-newest",
+  "B": "ex30-jobs-tue"
+ },
+ "jobs-002.jpg": {
+  "app": "jobs",
+  "A": "ex30-jobs-tue",
+  "B": "ex8-jobs-newest"
+ },
+ "jobs-003.jpg": {
+  "app": "jobs",
+  "A": "ex8-jobs-newest",
+  "B": "ex30-jobs-tue"
+ },
+ "jobs-004.jpg": {
+  "app": "jobs",
+  "A": "ex30-jobs-tue",
+  "B": "ex8-jobs-newest"
+ },
+ "jobs-005.jpg": {
+  "app": "jobs",
+  "A": "ex8-jobs-newest",
+  "B": "ex30-jobs-tue"
+ },
+ "stones-006.jpg": {
+  "app": "stones",
+  "A": "ex30-stones-tue",
+  "B": "ex8m-stones-newest"
+ },
+ "stones-007.jpg": {
+  "app": "stones",
+  "A": "ex8m-stones-newest",
+  "B": "ex30-stones-tue"
+ },
+ "stones-008.jpg": {
+  "app": "stones",
+  "A": "ex30-stones-tue",
+  "B": "ex8m-stones-newest"
+ },
+ "stones-009.jpg": {
+  "app": "stones",
+  "A": "ex8m-stones-newest",
+  "B": "ex30-stones-tue"
+ },
+ "stones-010.jpg": {
+  "app": "stones",
+  "A": "ex30-stones-tue",
+  "B": "ex8m-stones-newest"
+ },
+ "stones-011.jpg": {
+  "app": "stones",
+  "A": "ex8m-stones-newest",
+  "B": "ex30-stones-tue"
+ }
+}

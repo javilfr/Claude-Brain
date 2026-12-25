@@ -1,0 +1,467 @@
+{
+ "name": "judge-first-screens",
+ "what": "Blind reading of first screens of the same request: three readers per subject, each in another order and with another eye",
+ "when_utc": "2026-12-22T21:47",
+ "helpers": 9,
+ "minutes": 1.2,
+ "tokens": 802856,
+ "pictures_from": "WORK/first/blind",
+ "result": [
+  {
+   "s": "lights",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 6,
+      "idea": 6,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 8.5,
+      "overall": 7.2,
+      "what_gives_it_away": "The dusk gradient with uniform grain and glow over everything, even hatching laid across each tower like a filter, tree blobs stamped over the hill, and a stock heading, subheading and detail panel arrangement.",
+      "best_part": "All seven lamps at true height above one sea, west to east, with the flash rhythm drawn as a timeline. It is easy to read and has a real reason behind it.",
+      "worst_part": "The hills are implausible: the Hercules hill is a steep green wedge and Kõpu sits on a cut-off mound. The towers are small, Kõpu's buttresses are flattened into a plain trapezoid, La Jument is all grey, and tiny identical square windows repeat everywhere."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 5.5,
+      "idea": 7,
+      "true_to_the_thing": 6,
+      "detail": 6.5,
+      "calm": 3.5,
+      "overall": 5.2,
+      "what_gives_it_away": "Mechanical wave lines run behind all the text with white halos cut around the letters. Line weight is even throughout, the boulders are repeated half-domes, and labels are turned in every direction to fill gaps.",
+      "best_part": "Cape Hatteras as a full-height column with its name and story running along the spiral bands. The words belong to the drawing.",
+      "worst_part": "Text is everywhere at the same strength: vertical, slanted, curved and colliding with lines, so nothing leads. The small towers are thin schematic icons, the Lindau tower is squat with a muddled base, and Punta Penna is too short for its 70 m."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 7.8,
+      "idea": 7.5,
+      "true_to_the_thing": 8.2,
+      "detail": 9,
+      "calm": 6,
+      "overall": 8,
+      "what_gives_it_away": "The hatching is perfectly regular in places. The forest is a repeated tick pattern, soft-edged patches are cleared behind labels, the water has hard vertical seams at the left, and Kõpu's red shutters look scattered at random.",
+      "best_part": "The towers are built like engraved plates with their own materials: Hercules' ramp bands and blind windows, La Jument's brick-framed windows, Hatteras' quoined brick base, and the ground cut open as sand, pebbles and granite.",
+      "worst_part": "It is crowded. Punta Penna's house is squeezed behind Lindau and Hatteras, the yellow and green grounds compete with the towers, and the lower fifth is geology with a puzzling grey-blue slab. Kõpu's striped buttresses are hard to read as solid masonry."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 7.3,
+      "idea": 8,
+      "true_to_the_thing": 7,
+      "detail": 6.5,
+      "calm": 7,
+      "overall": 6.8,
+      "what_gives_it_away": "The comb-tooth shading is the same on every right edge and ends in a checkered strip. The sparks around the lamps are identical, the broken brick marks look random, and the top quarter is empty as if something failed to load.",
+      "best_part": "The name of the chosen lighthouse cut into its own red beam, growing as it leaves the lamp. It is a real poster idea in few colours, and it could only belong to this subject.",
+      "worst_part": "The big blank red area at the top while seven towers are squeezed below in two rows at arbitrary sizes. Peggys Cove is larger than Hatteras, La Jument is white instead of grey stone, red parts vanish into the ground, and the other six have no names."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "D",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "C"
+     ],
+     [
+      "B"
+     ],
+     [
+      "D"
+     ]
+    ],
+    "why": "C and A give the collection one true order, every lamp at its real height above the sea, so all seven are named, comparable and recognizable at a glance; C wins because its towers have real materials and keep giving when one looks closer, while A is calmer but more expected. D has the boldest single idea and the most confident hand, but it leaves six towers unnamed, their sizes arbitrary and the top quarter blank. B has a charming way of putting words into the drawing but drowns it in text running in every direction, which breaks the request for calm."
+   }
+  },
+  {
+   "s": "lights",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "D",
+      "made_by_people": 7.6,
+      "idea": 8,
+      "true_to_the_thing": 7,
+      "detail": 6.8,
+      "calm": 7.4,
+      "overall": 7.2,
+      "what_gives_it_away": "The wedge-shaped shading is repeated identically on every tower's right edge. The top quarter is plain empty red, and small rays are pasted over the lanterns.",
+      "best_part": "The name Peggys Cove set inside the lamp's own red beam, growing as it leaves the lantern. With the four-ink linocut look it reads like a real printed poster.",
+      "worst_part": "Six of the seven towers have no name, and the top quarter is dead space. Kõpu's buttresses are flattened into a skirt with two odd stripes, La Jument is white instead of grey granite, and the towers share no scale (Peggys Cove looks as big as Hatteras). Lindau with its patterned gallery and clock, and Hatteras's base, are good."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 8.2,
+      "idea": 7.4,
+      "true_to_the_thing": 8.3,
+      "detail": 9,
+      "calm": 6.6,
+      "overall": 8.2,
+      "what_gives_it_away": "Very even mechanical hatching, the same little trees stamped over the whole hillside, and pale blobs cleared behind the labels. The ground at the bottom is cut into arbitrary slabs.",
+      "best_part": "The engraved towers with real light and shadow sides: Hercules's ramp line and obelisk beside the lantern, Kõpu's great buttresses and red-shuttered openings, the brick window surrounds on La Jument, and the brick and stone base of Hatteras. All are ordered by lamp height above the sea.",
+      "worst_part": "Crowded in the lower half: Lindau, La Jument and the Punta Penna house overlap, and the rock, sand and water section at the bottom is hard to understand. Lindau's clock hangs on the edge like a shop sign, and Peggys Cove is tiny."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 7.2,
+      "idea": 7.8,
+      "true_to_the_thing": 6.4,
+      "detail": 7.8,
+      "calm": 4.8,
+      "overall": 6.7,
+      "what_gives_it_away": "Uniform thin vector outlines and one repeated wave squiggle everywhere. White halos around the text cut through the lines, and text is bent along paths simply because it can be.",
+      "best_part": "The writing lives in the scene: Cape Hatteras and its note run up the spiral bands, Lindau stands on its quay wall, Punta Penna on its house, and the boat note rides the swell.",
+      "worst_part": "Too much text in too many directions, so nothing leads after Hatteras and it is unclear which light characteristic belongs to which tower. The small towers are simple line icons: La Jument and Punta Penna are generic, Lindau has lost its colours, and the scale is arbitrary."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 6.4,
+      "idea": 6.4,
+      "true_to_the_thing": 7.3,
+      "detail": 7.4,
+      "calm": 8.2,
+      "overall": 7.3,
+      "what_gives_it_away": "The navy-to-teal gradient with cream text and soft glows, and one diagonal scratch texture laid over everything. The layout is the expected title, picture and detail panel with a selected tab.",
+      "best_part": "It is the clearest and most usable: every tower is named and dated, lamps stand at true height on a scale, La Jument honestly says 'not yet', and the flash rhythm is drawn as a time strip.",
+      "worst_part": "The hills are implausible: Hercules stands on a steep green spike like a cartoon. Kõpu is a smooth white cone whose buttresses barely separate, Hercules is too slender, and the small towers lose their character. The lower third is ordinary app text."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "D",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "C",
+      "A"
+     ],
+     [
+      "D"
+     ],
+     [
+      "B"
+     ]
+    ],
+    "why": "C and A let you recognise and name all seven towers at once and give the arrangement a true reason, the height of each lamp above the sea. C wins clearly because its towers have real stone, parts and light, while A is calmer but closer to the usual generated night scene. D has the strongest single gesture but leaves six towers unnamed and a quarter of the screen empty, and B has a lovely idea buried under text running in every direction."
+   }
+  },
+  {
+   "s": "lights",
+   "k": 2,
+   "r": {
+    "screens": [
+     {
+      "letter": "C",
+      "made_by_people": 8,
+      "idea": 7.5,
+      "true_to_the_thing": 7.5,
+      "detail": 9,
+      "calm": 6,
+      "overall": 8,
+      "what_gives_it_away": "Even, ruler-straight hatching everywhere, labels sitting in blurred cleared patches of the hill, and places where the ground is only stacked shapes (water that ends in a straight edge, a hatched slab under Hatteras).",
+      "best_part": "The towers themselves: engraved line that follows the form, real stone, brick and ochre colours, the brick window strip on La Jument, Lindau's clock and mooring posts, the ramp round Hercules, all large and on one true height scale from the sea.",
+      "worst_part": "The crowded lower half: La Jument and Lindau stand against a sand cliff instead of open water, the ground is a puzzle of cut pieces, and Kõpu's red shutters are scattered like confetti. The huge 104 m needs a moment to be understood."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 7.5,
+      "idea": 8,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 7.5,
+      "overall": 7,
+      "what_gives_it_away": "The comb-like shading repeated identically on every right edge, identical little spark petals round each lamp, and an empty red top third nobody seems to have decided.",
+      "best_part": "The name of the lighthouse is thrown out as its own beam of light: understood at once, and only possible for this subject. The cut-print towers are bold and clearly one family.",
+      "worst_part": "The dead red field on top reads as unfinished. Red sky and red sea are the same surface, the towers have lost their real colours and scale (Peggys Cove as big as Hatteras, La Jument white instead of grey granite), and only one tower has a name."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 6,
+      "idea": 6,
+      "true_to_the_thing": 6.5,
+      "detail": 7,
+      "calm": 8,
+      "overall": 6.5,
+      "what_gives_it_away": "The familiar dusk-teal storybook illustration with a title, subtitle and detail panel below: the picture an AI makes for this. The same slanted scratch texture lies over everything like a filter.",
+      "best_part": "It reads at once: every tower named with its year, true lamp heights, and the flash rhythm of the chosen light drawn as a strip at the bottom. The small boat by La Jument is a good true touch.",
+      "worst_part": "Impossible ground: Hercules balances on a steep green cone, Kõpu on a wall of leaves, all squeezed side by side. The towers are small and rather smooth up close, and 'not yet' under La Jument reads as something missing."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 6.5,
+      "idea": 7,
+      "true_to_the_thing": 6,
+      "detail": 6.5,
+      "calm": 3.5,
+      "overall": 5,
+      "what_gives_it_away": "Text set along paths on every free edge, with white halos cutting the lines behind it; thin uniform vector strokes and mechanical wave lines as filling.",
+      "best_part": "Cape Hatteras large, with its name and story running up inside the white and black spiral: the words take the form of the thing.",
+      "worst_part": "Restless: writing upright, slanted, curved and wavy everywhere, so nothing leads. The other six towers are small and plain, nearly without colour, with boulders like bread rolls; Kõpu's buttresses are simple triangles."
+     }
+    ],
+    "ranking": [
+     "C",
+     "D",
+     "A",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "C",
+      "A"
+     ],
+     [
+      "D"
+     ],
+     [
+      "B"
+     ]
+    ],
+    "why": "C and D show a hand and a decision: C gives each tower its real material and rich true detail at large size, D turns the beam into the name. A is calm and clear but looks like the dusk illustration anyone's AI would make, on hills that could not exist. B has one lovely tower and drowns the rest in text running in every direction."
+   }
+  },
+  {
+   "s": "plants",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 5,
+      "idea": 5,
+      "true_to_the_thing": 6,
+      "detail": 5.5,
+      "calm": 4.5,
+      "overall": 4.5,
+      "what_gives_it_away": "One uniform gold stroke and bevel run over everything, the same blue pot is stamped nine times, and text sits straight across the ghost leaves.",
+      "best_part": "The cloisonné enamel idea: gold wire and filled cells suit the variegated rubber plant, the cast-iron leaves and the flytrap, and each silhouette is easy to tell apart.",
+      "worst_part": "The hot pink ground with a bevelled, cartoon-like 'Monstera deliciosa' title shouts. The placement is loose, with the orchid jammed under the jade label and a hole at the right."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 4.5,
+      "idea": 5,
+      "true_to_the_thing": 6,
+      "detail": 4,
+      "calm": 7,
+      "overall": 5,
+      "what_gives_it_away": "A soft, low-resolution 3D render under a dark gradient, with the stock title, italic Latin name, line of text and cream button laid on top.",
+      "best_part": "One group portrait on red steps in evening light. Real cast shadows, different pots and overlapping plants give it presence and quiet.",
+      "worst_part": "The picture is blurred, so nothing more comes when you look closer. The olive is cropped at the edge and not marked as the chosen plant, and eight plants have no name. The orchid flowers are square pink tiles that hide the rubber plant's pot, the monstera leaves are combed like palm or fern, and the jade leaves look like rosettes."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 7,
+      "detail": 7.5,
+      "calm": 7,
+      "overall": 7.5,
+      "what_gives_it_away": "Clean vector gradients and soft drop shadows as if stickers were laid on a plan, evenly generated wood grain and tile cracks, and floor lines running through the text.",
+      "best_part": "The home seen from above as a floor plan, each plant in its real place. The view is unexpected and right at once, and the rubber plant, money plant and flytrap in its water dish are lovely from this angle. The headline about the two plants that breathe at night is alive and true.",
+      "worst_part": "From above the plants lose their stature: the two-metre monstera is a flat pile of leaves with squared-off, cut-looking tips, and the olive resembles a rosemary sprig. The orchid is stiff, with pod-like leaves and buds only. Labels drift away from their plants, and plan lines cross the headline and captions."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 8,
+      "idea": 8,
+      "true_to_the_thing": 8,
+      "detail": 9,
+      "calm": 6,
+      "overall": 8,
+      "what_gives_it_away": "Even vector outlines and flat fills, near-mirrored monstera and rubber leaves repeated up the stem, and randomly tinted bricks.",
+      "best_part": "The house cut open, with every pot in section: roots, soil, drainage layer and drainage hole differ from plant to plant. Heights are in centimetres, each plant has its own room, and a magnifier shows the tiny flytrap. It is like a plate from a good children's science book, and every plant is recognisable at once.",
+      "worst_part": "It is crowded, with heavy brick red around nine boxes, and labels squeezed between frames and set almost touching each other in the bottom row. The monstera leaves are lobed like a philodendron, too narrow and too alike. Scale jumps between rooms despite the measurements, and it leans towards infographic more than calm."
+     }
+    ],
+    "ranking": [
+     "D",
+     "C",
+     "B",
+     "A"
+    ],
+    "same_idea": [
+     [
+      "A"
+     ],
+     [
+      "B"
+     ],
+     [
+      "C"
+     ],
+     [
+      "D"
+     ]
+    ],
+    "why": "D and C each start from a point of view that belongs to this home: the house cut open with its roots showing, and the flat seen from above. In both, every plant has its own place and its own drawing, and looking closer pays off with roots, a drainage hole, a water dish or a browned leaf tip. B is a pleasant but blurred render under a standard caption and button, and A puts one enamel effect and one blue pot on everything, over a pink that is anything but calm."
+   }
+  },
+  {
+   "s": "plants",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "D",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 8,
+      "detail": 9,
+      "calm": 6,
+      "overall": 8,
+      "what_gives_it_away": "Even vector outlines everywhere, monstera and rubber plant leaves stamped from one shape in near-mirrored pairs, random brick patches, and measure lines that run through leaves and labels.",
+      "best_part": "The house cut open at night with every pot in section. Each root system differs: green-white orchid roots in bark in a clear pot, dark thin flytrap roots in peat, a packed cast-iron rhizome, and clay pebbles with a drain hole. True heights and a magnifier for the 11 cm flytrap add to it.",
+      "worst_part": "It is crowded. Nine framed boxes, heights, names and a big headline compete on saturated red brick. The monstera is stiff, with shallow lobes and evenly spaced leaves like a diagram."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 6.5,
+      "idea": 8,
+      "true_to_the_thing": 6.5,
+      "detail": 7,
+      "calm": 7.5,
+      "overall": 7.2,
+      "what_gives_it_away": "Soft drop shadows under cut-out plants, gradient-filled leaves with identical gloss, floorboard and tile lines running straight through the text, and leaf tips clipped to straight edges.",
+      "best_part": "The flat seen from straight above, with each plant at its own window, sill or balcony. The rubber plant, pilea and flytrap rosettes are lovely from there, and the line about jade and orchid breathing at night is real plant knowledge.",
+      "worst_part": "The monstera leaves are chopped into triangles with straight ends, and the orchid leaves look like glossy bean pods. From above, the jade and olive lose the trunk and habit that make them recognizable."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 4.5,
+      "idea": 5,
+      "true_to_the_thing": 6,
+      "detail": 4,
+      "calm": 6.5,
+      "overall": 5.3,
+      "what_gives_it_away": "A low-resolution, blurred 3D render with waxy plastic leaves, under a standard title, paragraph and button layout with a dark fade.",
+      "best_part": "Real evening light with cast shadows on the wall and stepped red shelves, so the plants share one space and feel present. The note about the stick in a sock is warm and personal.",
+      "worst_part": "Everything is soft and muddy, so nothing more comes when you look closer. The olive it talks about is dim, cropped at the edge and not marked. The monstera is slit like a comb or palm, the orchid flowers are square blobs, and eight plants have no name."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 4,
+      "idea": 4.5,
+      "true_to_the_thing": 6,
+      "detail": 5.5,
+      "calm": 4.5,
+      "overall": 4.3,
+      "what_gives_it_away": "Sticker-sheet icons with automatic gold outlines and drop shadows, the same blue pot nine times, bevelled lettering, and a giant monstera silhouette as background filler.",
+      "best_part": "The gold-wire enamel treatment is consistent, and each plant has a clear, readable silhouette. The first leaf without holes really is drawn at the bottom of the monstera.",
+      "worst_part": "The hot pink ground with puffy blue and gold lettering shouts like a sweet wrapper. The plants float in uneven rows with no place, light or scale, and the text runs over the busy silhouette."
+     }
+    ],
+    "ranking": [
+     "D",
+     "C",
+     "B",
+     "A"
+    ],
+    "same_idea": [
+     [
+      "D"
+     ],
+     [
+      "C"
+     ],
+     [
+      "B"
+     ],
+     [
+      "A"
+     ]
+    ],
+    "why": "D and C each found a point of view that puts the plants in this particular house (a cutaway at night, a floor plan from above), so place, light and scale tell you something true about each plant. Both reward a closer look with real plant knowledge: different roots and substrates in D, growth patterns from above and night breathing in C. B is an atmospheric but blurred render under a standard detail panel, and A is a set of matching icons on a loud ground with no home around them."
+   }
+  },
+  {
+   "s": "plants",
+   "k": 2,
+   "r": {
+    "screens": [
+     {
+      "letter": "C",
+      "made_by_people": 6.5,
+      "idea": 8,
+      "true_to_the_thing": 6,
+      "detail": 6.5,
+      "calm": 7,
+      "overall": 6.8,
+      "what_gives_it_away": "Leaves are one shape copied and rotated around a centre; blunt cut leaf tips; smooth vector gradients and soft drop shadows; siding lines run straight through the heading and labels.",
+      "best_part": "The home seen from above as a floor plan, each plant at its own window, sill, shelf or balcony. The variegated rubber plant, money plant, jade and flytrap are told apart at once by their rosettes, and the evening light and the sentence about breathing at night are true to the subject.",
+      "worst_part": "The moth orchid is wrong: sausage-like leaves in two stiff bundles, and a flower stem lying flat with loose buds. The monstera is a heap of angular leaves with chopped-off edges and no visible stems, and from above the plants lose height and character."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 7.3,
+      "idea": 8,
+      "true_to_the_thing": 7.5,
+      "detail": 8.5,
+      "calm": 5.5,
+      "overall": 7.4,
+      "what_gives_it_away": "Even vector outlines and mirrored leaf pairs on the monstera and rubber plant; brick pattern as filler; the traps look like slices of watermelon; every label has the same centred two-line form.",
+      "best_part": "The house cut open: every pot in section with its own roots, soil and drainage, each plant in its real spot with its height. The olive with its twisted trunk and silver leaves, the orchid's green roots in a clear pot and the magnifier for the tiny flytrap reward a closer look.",
+      "worst_part": "Much calls at once: saturated red brick, nine boxes, measuring lines, a magnifier and a big number. The measured heights do not share one scale from box to box, and the small plants on top stay tiny."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 4,
+      "idea": 4,
+      "true_to_the_thing": 6,
+      "detail": 4,
+      "calm": 6,
+      "overall": 4.3,
+      "what_gives_it_away": "A blurry, low-resolution 3D render with a dark fade, a text block and a cream button on top; stock 3D plants, waxy surfaces.",
+      "best_part": "Real light and shadow: the plants stand together on red steps with weight, and the flytrap on its saucer and the cream-edged rubber plant feel like things in a room. The olive's story is personal and warm.",
+      "worst_part": "The picture is out of focus everywhere, so nothing appears when one looks closer. Olive, jade and monstera are cut off by the edges or hidden by each other, orchid petals are square blocks, only one plant is named, and 'No watering noted yet' with a button reads as empty and as a form."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 5.3,
+      "idea": 5,
+      "true_to_the_thing": 5.5,
+      "detail": 6,
+      "calm": 4.5,
+      "overall": 5,
+      "what_gives_it_away": "One gold-outline enamel effect laid over everything, the same blue pot nine times, bevelled lettering like a game logo, clip-art stickers with drop shadows on flat pink.",
+      "best_part": "Each plant has a clear outline and is separately recognizable; the gold line follows veins and stems, the cast-iron plant and variegated rubber plant come out well, and all are one family.",
+      "worst_part": "The bevelled blue and gold 'Monstera deliciosa' on loud pink jumps out and has nothing to do with house plants. The huge shadow plant runs behind text and labels, the monstera leaves are broken into arrowheads and strips, and the traps are watermelon balls."
+     }
+    ],
+    "ranking": [
+     "D",
+     "C",
+     "A",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "D"
+     ],
+     [
+      "C"
+     ],
+     [
+      "B"
+     ],
+     [
+      "A"
+     ]
+    ],
+    "why": "D and C build the screen out of the home itself, one cut open from the side and one seen from above, so every plant has its own real place and a reason for how it is shown. In both, each plant is named, large enough to recognise and gives new true facts up close: roots, soil and heights in D, growth pattern and window in C. A is a decorative enamel costume over a plain catalogue on loud pink, and B is a blurred 3D render with a standard text block and button."
+   }
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+ "note": "Looked at for shape and colour; no photograph is printed in the picture. Letters: Federo, Josefin Sans (Google Fonts, SIL OFL). Printed with crayon.py and people.py of the look kit.",
+ "photographs": {
+  "terrace-1.jpg": {
+   "number": 1,
+   "thing": "terrace",
+   "by": "Mark",
+   "licence": "CC BY 2.0",
+   "page": "https://www.flickr.com/photos/61798879@N00/34954210923/",
+   "picture": "https://live.staticflickr.com/4283/34954210923_73db401db3_c.jpg",
+   "title": "Rooftop Terrace - El Rey Moro Hotel - Seville"
+  },
+  "terrace-4.jpg": {
+   "number": 4,
+   "thing": "terrace",
+   "by": "Albert Torelló",
+   "licence": "CC BY-SA 2.0",
+   "page": "https://www.flickr.com/photos/54939472@N02/16765735660/",
+   "picture": "https://live.staticflickr.com/7626/16765735660_797bb0aa14_c.jpg",
+   "title": "Fils i terrats"
+  },
+  "beyond-the-railing-5.jpg": {
+   "number": 5,
+   "thing": "beyond the railing",
+   "by": "mariete mariete",
+   "licence": "CC BY 2.0",
+   "page": "https://www.flickr.com/photos/26674117@N00/229266164/",
+   "picture": "https://live.staticflickr.com/83/229266164_f2b9ec10f9_c.jpg",
+   "title": "azotea"
+  },
+  "beyond-the-railing-6.jpg": {
+   "number": 6,
+   "thing": "beyond the railing",
+   "by": "Pablo Alejandro Araujo Granda",
+   "licence": "CC BY-SA 2.0",
+   "page": "https://www.flickr.com/photos/9593856@N04/7665889178/",
+   "picture": "https://live.staticflickr.com/8426/7665889178_9e36b029d4_c.jpg",
+   "title": "Ciudad Blanca de Grazalema"
+  },
+  "bougainvillea-9.jpg": {
+   "number": 9,
+   "thing": "bougainvillea",
+   "by": "Jocelyn Erskine-Kellie",
+   "licence": "CC BY-SA 2.0",
+   "page": "https://www.flickr.com/photos/42201095@N03/39427446734/",
+   "picture": "https://live.staticflickr.com/4655/39427446734_5407b55289_c.jpg",
+   "title": "Climbing the Wall"
+  },
+  "bougainvillea-10.jpg": {
+   "number": 10,
+   "thing": "bougainvillea",
+   "by": "Hugo Pardo Kuklinski",
+   "licence": "CC BY 2.0",
+   "page": "https://www.flickr.com/photos/18016623@N00/35752192526/",
+   "picture": "https://live.staticflickr.com/4242/35752192526_41f417208f_c.jpg",
+   "title": "buganvilla"
+  },
+  "bougainvillea-12.jpg": {
+   "number": 12,
+   "thing": "bougainvillea",
+   "by": "(c) Aurelijus Narbutas, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "page": "https://www.inaturalist.org/observations/192809079",
+   "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/338560854/large.jpeg",
+   "date": "2023-12-02",
+   "title": "Bougainvillea glabra"
+  },
+  "strelitzia-13.jpg": {
+   "number": 13,
+   "thing": "strelitzia",
+   "by": "(c) zebedeugalinha, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "page": "https://www.inaturalist.org/observations/344170811",
+   "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/627066073/large.jpg",
+   "date": "2026-03-13",
+   "title": "Strelitzia reginae"
+  },
+  "strelitzia-15.jpg": {
+   "number": 15,
+   "thing": "strelitzia",
+   "by": "Forest and Kim Starr",
+   "licence": "CC BY 2.0",
+   "page": "https://www.flickr.com/photos/97499887@N06/24567959950/",
+   "picture": "https://live.staticflickr.com/1636/24567959950_a21a3be244_b.jpg",
+   "title": "starr-060615-8171-Strelitzia_reginae-leaves-Makawao-Maui"
+  },
+  "monstera-17.jpg": {
+   "number": 17,
+   "thing": "monstera",
+   "by": "no rights reserved",
+   "licence": "cc0",
+   "page": "https://www.inaturalist.org/observations/317760677",
+   "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/574224792/large.jpg",
+   "date": "2025-09-30",
+   "title": "Monstera deliciosa"
+  },
+  "monstera-19.jpg": {
+   "number": 19,
+   "thing": "monstera",
+   "by": "Kate Ter Haar",
+   "licence": "CC BY 2.0",
+   "page": "https://www.flickr.com/photos/8489692@N03/49484618376/",
+   "picture": "https://live.staticflickr.com/65535/49484618376_38b32436d1_w.jpg",
+   "title": "Like people, plants respond to extra attention. H. Peter Loewer. New leaf unfurling on the monstera. #houseplants #monstera #houseplantofinstagram #newgrowth"
+  },
+  "lemon-22.jpg": {
+   "number": 22,
+   "thing": "lemon",
+   "by": "RBerteig",
+   "licence": "CC BY 2.0",
+   "page": "https://www.flickr.com/photos/51035786238@N01/469543136/",
+   "picture": "https://live.staticflickr.com/213/469543136_f9fd688781_c.jpg",
+   "title": "Dwarf Citrus Garden"
+  },
+  "lemon-23.jpg": {
+   "number": 23,
+   "thing": "lemon",
+   "by": "Theodore Jones",
+   "licence": "CC0",
+   "page": "https://www.flickr.com/photos/132940671@N06/18137869969/",
+   "picture": "https://live.staticflickr.com/7743/18137869969_f3ff8d20ed_c.jpg",
+   "title": "DSCN0095"
+  },
+  "aloe-25.jpg": {
+   "number": 25,
+   "thing": "aloe",
+   "by": "Herbolario Allium: www.alliumherbal.com",
+   "licence": "CC BY 2.0",
+   "page": "https://www.flickr.com/photos/54272800@N04/5061729061/",
+   "picture": "https://live.staticflickr.com/4131/5061729061_2a0eee87da_b.jpg",
+   "title": "Aloe Vera en Paterna (Valencia)"
+  },
+  "aloe-28.jpg": {
+   "number": 28,
+   "thing": "aloe",
+   "by": "Forest and Kim Starr",
+   "licence": "CC BY 2.0",
+   "page": "https://www.flickr.com/photos/97499887@N06/24434962072/",
+   "picture": "https://live.staticflickr.com/1508/24434962072_17a9be6d69_b.jpg",
+   "title": "starr-011104-0040-Aloe_vera-habit-Kalepolepo-Maui"
+  },
+  "lavender-29.jpg": {
+   "number": 29,
+   "thing": "lavender",
+   "by": "no rights reserved",
+   "licence": "cc0",
+   "page": "https://www.inaturalist.org/observations/421240252",
+   "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/776658438/large.jpg",
+   "date": "2026-12-21",
+   "title": "Lavandula angustifolia"
+  },
+  "lavender-31.jpg": {
+   "number": 31,
+   "thing": "lavender",
+   "by": "(c) Malte Krömer, some rights reserved (CC BY)",
+   "licence": "cc-by",
+   "page": "https://www.inaturalist.org/observations/146116463",
+   "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/251140541/large.jpeg",
+   "date": "2023-01-08",
+   "title": "Lavandula angustifolia"
+  },
+  "geranium-33.jpg": {
+   "number": 33,
+   "thing": "geranium",
+   "by": "Eva Peris",
+   "licence": "CC BY-SA 2.0",
+   "page": "https://www.flickr.com/photos/32347177@N02/5640542533/",
+   "picture": "https://live.staticflickr.com/5310/5640542533_57cf3111c5_c.jpg",
+   "title": "Macetas primaverales \\/\\/ Spring pots"
+  },
+  "geranium-34.jpg": {
+   "number": 34,
+   "thing": "geranium",
+   "by": "Lee Cannon",
+   "licence": "CC BY-SA 2.0",
+   "page": "https://www.flickr.com/photos/9763931@N04/6153923035/",
+   "picture": "https://live.staticflickr.com/6083/6153923035_0528d1161b_c.jpg",
+   "title": "Vejer de la Frontera, Cádiz, Andalusia - Spain"
+  },
+  "passion-flower-37.jpg": {
+   "number": 37,
+   "thing": "passion flower",
+   "by": "no rights reserved",
+   "licence": "cc0",
+   "page": "https://www.inaturalist.org/observations/103775317",
+   "picture": "https://inaturalist-open-data.s3.amazonaws.com/photos/173767023/large.jpeg",
+   "date": "2021-12-28",
+   "title": "Passiflora caerulea"
+  },
+  "passion-flower-39.jpg": {
+   "number": 39,
+   "thing": "passion flower",
+   "by": "Bernd Hutschenreuther",
+   "licence": "CC BY-SA 2.0",
+   "page": "https://www.flickr.com/photos/116228447@N06/41415589745/",
+   "picture": "https://live.staticflickr.com/950/41415589745_204fd5c411_c.jpg",
+   "title": "IMGP1939   Passiflora Caerulea (Detail)"
+  },
+  "caper-41.jpg": {
+   "number": 41,
+   "thing": "caper",
+   "by": "Helena",
+   "licence": "CC BY 2.0",
+   "page": "https://www.flickr.com/photos/66181044@N00/8619113401/",
+   "picture": "https://live.staticflickr.com/8260/8619113401_abe14ac758_c.jpg",
+   "title": "Capparis spinosa growing from the wall"
+  },
+  "caper-42.jpg": {
+   "number": 42,
+   "thing": "caper",
+   "by": "Eran Finkle",
+   "licence": "CC BY 2.0",
+   "page": "https://www.flickr.com/photos/32611380@N06/3059157113/",
+   "picture": "https://live.staticflickr.com/3027/3059157113_9096c96bdd_c.jpg",
+   "title": "Caper - צלף קוצני"
+  },
+  "watering-can-45.jpg": {
+   "number": 45,
+   "thing": "watering can",
+   "by": "Annie Mole",
+   "licence": "CC BY 2.0",
+   "page": "https://www.flickr.com/photos/21309047@N00/5991803350/",
+   "picture": "https://live.staticflickr.com/6144/5991803350_9b5fa41011_c.jpg",
+   "title": "Foraged Watering Can"
+  },
+  "watering-can-46.jpg": {
+   "number": 46,
+   "thing": "watering can",
+   "by": "Garry Knight",
+   "licence": "CC BY 2.0",
+   "page": "https://www.flickr.com/photos/8176740@N05/3813914621/",
+   "picture": "https://live.staticflickr.com/2639/3813914621_d8ca7477bc_b.jpg",
+   "title": "Watering Can"
+  },
+  "watering-can-47.jpg": {
+   "number": 47,
+   "thing": "watering can",
+   "by": "jurek d.  (Jerzy Durczak)",
+   "licence": "CC BY 4.0",
+   "page": "https://www.flickr.com/photos/57949897@N00/52926099747/",
+   "picture": "https://live.staticflickr.com/65535/52926099747_af8d2c7460_c.jpg",
+   "title": "After rain"
+  },
+  "empty-pot-50.jpg": {
+   "number": 50,
+   "thing": "empty pot",
+   "by": "judy dean",
+   "licence": "CC BY-SA 2.0",
+   "page": "https://www.flickr.com/photos/12070225@N03/53247914914/",
+   "picture": "https://live.staticflickr.com/65535/53247914914_965c922ced_c.jpg",
+   "title": "Pots of Conkers"
+  },
+  "label-54.jpg": {
+   "number": 54,
+   "thing": "label",
+   "by": "Quinn Daedal",
+   "licence": "CC BY-SA 2.0",
+   "page": "https://www.flickr.com/photos/53326337@N00/4405186891/",
+   "picture": "https://live.staticflickr.com/4002/4405186891_7fdec12b14_b.jpg",
+   "title": "Labeled"
+  },
+  "black-redstart-55.jpg": {
+   "number": 55,
+   "thing": "black redstart",
+   "by": "hedera.baltica",
+   "licence": "CC BY-SA 2.0",
+   "page": "https://www.flickr.com/photos/125741467@N05/54530024439/",
+   "picture": "https://live.staticflickr.com/65535/54530024439_44f0a07753_c.jpg",
+   "title": "Black redstart"
+  },
+  "black-redstart-56.jpg": {
+   "number": 56,
+   "thing": "black redstart",
+   "by": "jose maria carretero palacios",
+   "licence": "CC BY 2.0",
+   "page": "https://www.flickr.com/photos/8766711@N07/8371745822/",
+   "picture": "https://live.staticflickr.com/8495/8371745822_6a5d42d0e3_b.jpg",
+   "title": "COLIRROJO TIZON"
+  },
+  "black-redstart-57.jpg": {
+   "number": 57,
+   "thing": "black redstart",
+   "by": "hedera.baltica",
+   "licence": "CC BY-SA 2.0",
+   "page": "https://www.flickr.com/photos/125741467@N05/35977257695/",
+   "picture": "https://live.staticflickr.com/4305/35977257695_7b73c8efb5_c.jpg",
+   "title": "Black redstart"
+  }
+ }
+}

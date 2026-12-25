@@ -1,0 +1,177 @@
+{
+ "jobs-000.jpg": {
+  "app": "jobs",
+  "A": "WORK/lab3/jobs/m/phone.png",
+  "B": "WORK/lab3/jobs/h/phone.png"
+ },
+ "jobs-001.jpg": {
+  "app": "jobs",
+  "A": "WORK/lab3/jobs/h/phone.png",
+  "B": "WORK/lab3/jobs/m/phone.png"
+ },
+ "jobs-002.jpg": {
+  "app": "jobs",
+  "A": "WORK/lab3/jobs/m/phone.png",
+  "B": "WORK/lab3/jobs/h/phone.png"
+ },
+ "jobs-003.jpg": {
+  "app": "jobs",
+  "A": "WORK/lab3/jobs/h/phone.png",
+  "B": "WORK/lab3/jobs/m/phone.png"
+ },
+ "jobs-004.jpg": {
+  "app": "jobs",
+  "A": "WORK/lab3/jobs/m/phone.png",
+  "B": "WORK/lab3/jobs/h/phone.png"
+ },
+ "stones-005.jpg": {
+  "app": "stones",
+  "A": "WORK/lab3/stones/m/phone.png",
+  "B": "WORK/lab3/stones/h/phone.png"
+ },
+ "stones-006.jpg": {
+  "app": "stones",
+  "A": "WORK/lab3/stones/h/phone.png",
+  "B": "WORK/lab3/stones/m/phone.png"
+ },
+ "stones-007.jpg": {
+  "app": "stones",
+  "A": "WORK/lab3/stones/m/phone.png",
+  "B": "WORK/lab3/stones/h/phone.png"
+ },
+ "stones-008.jpg": {
+  "app": "stones",
+  "A": "WORK/lab3/stones/h/phone.png",
+  "B": "WORK/lab3/stones/m/phone.png"
+ },
+ "stones-009.jpg": {
+  "app": "stones",
+  "A": "WORK/lab3/stones/m/phone.png",
+  "B": "WORK/lab3/stones/h/phone.png"
+ },
+ "cards-010.jpg": {
+  "app": "cards",
+  "A": "WORK/lab3/cards/m/phone.png",
+  "B": "WORK/lab3/cards/h/phone.png"
+ },
+ "cards-011.jpg": {
+  "app": "cards",
+  "A": "WORK/lab3/cards/h/phone.png",
+  "B": "WORK/lab3/cards/m/phone.png"
+ },
+ "cards-012.jpg": {
+  "app": "cards",
+  "A": "WORK/lab3/cards/m/phone.png",
+  "B": "WORK/lab3/cards/h/phone.png"
+ },
+ "cards-013.jpg": {
+  "app": "cards",
+  "A": "WORK/lab3/cards/h/phone.png",
+  "B": "WORK/lab3/cards/m/phone.png"
+ },
+ "cards-014.jpg": {
+  "app": "cards",
+  "A": "WORK/lab3/cards/m/phone.png",
+  "B": "WORK/lab3/cards/h/phone.png"
+ },
+ "jobs-015.jpg": {
+  "app": "jobs",
+  "A": "WORK/lab3/jobs/h/phone.png",
+  "B": "TRIALS/looks/exam-31-jobs-studio-1-1798133544/studio/nora/above/phone.png"
+ },
+ "jobs-016.jpg": {
+  "app": "jobs",
+  "A": "TRIALS/looks/exam-31-jobs-studio-1-1798133544/studio/nora/above/phone.png",
+  "B": "WORK/lab3/jobs/h/phone.png"
+ },
+ "jobs-017.jpg": {
+  "app": "jobs",
+  "A": "WORK/lab3/jobs/h/phone.png",
+  "B": "TRIALS/looks/exam-31-jobs-studio-1-1798133544/studio/nora/above/phone.png"
+ },
+ "jobs-018.jpg": {
+  "app": "jobs",
+  "A": "TRIALS/looks/exam-31-jobs-studio-1-1798133544/studio/nora/above/phone.png",
+  "B": "WORK/lab3/jobs/h/phone.png"
+ },
+ "jobs-019.jpg": {
+  "app": "jobs",
+  "A": "WORK/lab3/jobs/h/phone.png",
+  "B": "TRIALS/looks/exam-31-jobs-studio-1-1798133544/studio/nora/above/phone.png"
+ },
+ "cards-020.jpg": {
+  "app": "cards",
+  "A": "WORK/lab3/cards/m/phone.png",
+  "B": "WORK/lab2/cards/hand/phone.png"
+ },
+ "cards-021.jpg": {
+  "app": "cards",
+  "A": "WORK/lab2/cards/hand/phone.png",
+  "B": "WORK/lab3/cards/m/phone.png"
+ },
+ "cards-022.jpg": {
+  "app": "cards",
+  "A": "WORK/lab3/cards/m/phone.png",
+  "B": "WORK/lab2/cards/hand/phone.png"
+ },
+ "cards-023.jpg": {
+  "app": "cards",
+  "A": "WORK/lab2/cards/hand/phone.png",
+  "B": "WORK/lab3/cards/m/phone.png"
+ },
+ "cards-024.jpg": {
+  "app": "cards",
+  "A": "WORK/lab3/cards/m/phone.png",
+  "B": "WORK/lab2/cards/hand/phone.png"
+ },
+ "cards-025.jpg": {
+  "app": "cards",
+  "A": "WORK/lab3/cards/m/phone.png",
+  "B": "ex8-cards-newest"
+ },
+ "cards-026.jpg": {
+  "app": "cards",
+  "A": "ex8-cards-newest",
+  "B": "WORK/lab3/cards/m/phone.png"
+ },
+ "cards-027.jpg": {
+  "app": "cards",
+  "A": "WORK/lab3/cards/m/phone.png",
+  "B": "ex8-cards-newest"
+ },
+ "cards-028.jpg": {
+  "app": "cards",
+  "A": "ex8-cards-newest",
+  "B": "WORK/lab3/cards/m/phone.png"
+ },
+ "cards-029.jpg": {
+  "app": "cards",
+  "A": "WORK/lab3/cards/m/phone.png",
+  "B": "ex8-cards-newest"
+ },
+ "stones-030.jpg": {
+  "app": "stones",
+  "A": "WORK/lab3/stones/h/phone.png",
+  "B": "WORK/spike/crayon/phone.png"
+ },
+ "stones-031.jpg": {
+  "app": "stones",
+  "A": "WORK/spike/crayon/phone.png",
+  "B": "WORK/lab3/stones/h/phone.png"
+ },
+ "stones-032.jpg": {
+  "app": "stones",
+  "A": "WORK/lab3/stones/h/phone.png",
+  "B": "WORK/spike/crayon/phone.png"
+ },
+ "stones-033.jpg": {
+  "app": "stones",
+  "A": "WORK/spike/crayon/phone.png",
+  "B": "WORK/lab3/stones/h/phone.png"
+ },
+ "stones-034.jpg": {
+  "app": "stones",
+  "A": "WORK/lab3/stones/h/phone.png",
+  "B": "WORK/spike/crayon/phone.png"
+ }
+}

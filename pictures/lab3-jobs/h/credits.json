@@ -1,0 +1,91 @@
+{
+ "photographs_redrawn_in_the_picture": [
+  {
+   "file": "flight.jpg",
+   "used_for": "flying geese g1 g2 g4 g5 g6",
+   "title": "Barnacle geese (Branta leucopsis) in flight Marken",
+   "by": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "link": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Barnacle_geese_(Branta_leucopsis)_in_flight_Marken.jpg",
+   "changed": "cut out, redrawn in chalk tones",
+   "note": "share-alike"
+  },
+  {
+   "file": "f13.jpg",
+   "used_for": "flying geese h1 h2 h3 h4",
+   "by": "Kaljami",
+   "licence": "CC BY",
+   "link": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/396072891",
+   "changed": "cut out, redrawn in chalk tones"
+  },
+  {
+   "file": "f14.jpg",
+   "used_for": "flying geese b1 b2 b3 b4",
+   "by": "Виктор",
+   "licence": "CC BY",
+   "link": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/34745735",
+   "changed": "cut out, redrawn in chalk tones"
+  },
+  {
+   "file": "goose3.jpg",
+   "used_for": "standing goose s1",
+   "by": "egorbirder",
+   "licence": "CC BY",
+   "link": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/72753021",
+   "changed": "cut out, redrawn in chalk tones"
+  },
+  {
+   "file": "graze.jpg",
+   "used_for": "geese on the ground t1 t2 t3",
+   "by": "keldert",
+   "licence": "CC BY",
+   "link": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/91423078",
+   "changed": "cut out, redrawn in chalk tones"
+  },
+  {
+   "file": "stand19.jpg",
+   "used_for": "standing goose t5",
+   "by": "keldert",
+   "licence": "CC BY",
+   "link": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/104640735",
+   "changed": "cut out, redrawn in chalk tones"
+  },
+  {
+   "file": "curlew.jpg",
+   "used_for": "the curlew k1",
+   "by": "Thomas Ebner",
+   "licence": "CC BY",
+   "link": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/42069589",
+   "changed": "cut out, redrawn in chalk tones"
+  }
+ ],
+ "looked_at_only": [
+  {
+   "what": "Ribe Cathedral, towers and roofs",
+   "page": "https://en.wikipedia.org/wiki/Ribe_Cathedral",
+   "note": "author and licence not found; the towers are drawn by hand, nothing of the photograph is in the picture"
+  },
+  {
+   "what": "salt marsh and creeks",
+   "page": "https://en.wikipedia.org/wiki/Salt_marsh"
+  }
+ ],
+ "map": {
+  "what": "the course of the Ribe River and its old loop on the drawing board; meadows of the second study",
+  "by": "© OpenStreetMap contributors, OpenMapTiles, OpenFreeMap",
+  "licence": "ODbL",
+  "link": "https://www.openstreetmap.org/copyright"
+ },
+ "letters": {
+  "font": "Laila (picture), Federo and Josefin Sans (studies)",
+  "source": "Google Fonts",
+  "licence": "SIL Open Font License"
+ }
+}

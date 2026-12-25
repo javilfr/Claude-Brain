@@ -1,0 +1,12 @@
+{
+ "shop": {
+  "B": "newest",
+  "C": "today",
+  "A": "without"
+ },
+ "birds": {
+  "B": "newest",
+  "C": "today",
+  "A": "without"
+ }
+}

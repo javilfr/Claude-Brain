@@ -1,0 +1,22 @@
+{
+ "cards": {
+  "A": "newest",
+  "B": "today",
+  "C": "without"
+ },
+ "jobs": {
+  "A": "today",
+  "B": "without",
+  "C": "newest"
+ },
+ "stones": {
+  "A": "newest",
+  "B": "today",
+  "C": "without"
+ },
+ "photos": {
+  "A": "newest",
+  "B": "today",
+  "C": "without"
+ }
+}

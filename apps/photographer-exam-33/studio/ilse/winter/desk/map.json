@@ -1,0 +1,120 @@
+{
+ "hand": "print",
+ "size": [
+  1640,
+  1640
+ ],
+ "region": "41,-4.5 to 55.6,12",
+ "km": [
+  1651.0,
+  1651.0
+ ],
+ "point": {
+  "lat0": 48.3,
+  "lon0": 3.75,
+  "x0": 820.0,
+  "y0": 834.26,
+  "k": 0.0009933284408528572,
+  "R": 6371008.8
+ },
+ "js": "function point(m,lat,lon){const r=Math.PI/180,a=lat*r,l=(lon-m.lon0)*r,b=m.lat0*r,c=Math.cos(a)*Math.cos(l),k=m.k*m.R*Math.sqrt(2/(1+Math.sin(b)*Math.sin(a)+Math.cos(b)*c));return[m.x0+k*Math.cos(a)*Math.sin(l),m.y0-k*(Math.cos(b)*Math.sin(a)-Math.sin(b)*c)]}",
+ "places": [],
+ "inks": [
+  "#e3cb98",
+  "#fbfdff",
+  "#3f7f9a",
+  "#8a6a34",
+  "#5d8f6b"
+ ],
+ "light": {
+  "from": 313.8,
+  "shadow": [
+   0.972,
+   0.931
+  ],
+  "soft": 0.23
+ },
+ "free": [
+  {
+   "x": 629,
+   "y": 0,
+   "w": 374,
+   "h": 187,
+   "on": "sea",
+   "calm": true,
+   "colour": "#fbfdff",
+   "words": "dark"
+  },
+  {
+   "x": 0,
+   "y": 969,
+   "w": 272,
+   "h": 255,
+   "on": "sea",
+   "calm": true,
+   "colour": "#fbfdff",
+   "words": "dark"
+  },
+  {
+   "x": 459,
+   "y": 731,
+   "w": 391,
+   "h": 136,
+   "on": "land",
+   "calm": true,
+   "colour": "#e3cb98",
+   "words": "dark"
+  },
+  {
+   "x": 1003,
+   "y": 289,
+   "w": 340,
+   "h": 153,
+   "on": "land",
+   "calm": true,
+   "colour": "#e3cb98",
+   "words": "dark"
+  },
+  {
+   "x": 476,
+   "y": 952,
+   "w": 187,
+   "h": 306,
+   "on": "land",
+   "calm": false,
+   "colour": "#e3cb98",
+   "words": "dark"
+  },
+  {
+   "x": 833,
+   "y": 1462,
+   "w": 323,
+   "h": 170,
+   "on": "sea",
+   "calm": false,
+   "colour": "#fafcfe",
+   "words": "dark"
+  },
+  {
+   "x": 1190,
+   "y": 629,
+   "w": 255,
+   "h": 204,
+   "on": "land",
+   "calm": false,
+   "colour": "#e2ca97",
+   "words": "dark"
+  },
+  {
+   "x": 391,
+   "y": 238,
+   "w": 170,
+   "h": 272,
+   "on": "land",
+   "calm": false,
+   "colour": "#e3cb97",
+   "words": "dark"
+  }
+ ],
+ "credit": "© OpenStreetMap contributors, OpenMapTiles, OpenFreeMap; heights: Terrain Tiles (Mapzen/AWS: SRTM, GMTED2010, ETOPO1 and others)"
+}

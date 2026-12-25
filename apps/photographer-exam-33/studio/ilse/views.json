@@ -1,0 +1,2 @@
+{"01":{"do":[{"scroll":850}]},"02":{"go":"#winter"},"03":{"go":"#out-of-season"},"04":{"go":"#one-euro"},"05":{"go":"#it-shows-itself"},"06":{"go":"#the-steps-at-six"},"07":{"do":[{"scroll":9999}]},"08":{"go":"one-euro.html"},
+"11":{"wide":true},"12":{"wide":true,"go":"#one-euro"},"13":{"wide":true,"go":"#winter"},"14":{"wide":true,"go":"#prints"},"16":{"wide":true,"go":"low-water.html"},"17":{"wide":true,"go":"one-euro.html","do":[{"scroll":850},{"wait":600}]}}

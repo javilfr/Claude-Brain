@@ -1,0 +1,20 @@
+{
+ "shop": {
+  "A": "low",
+  "B": "today",
+  "C": "hour",
+  "D": "newest"
+ },
+ "lights": {
+  "A": "today",
+  "B": "newest",
+  "C": "team",
+  "D": "hour"
+ },
+ "plants": {
+  "A": "hour",
+  "B": "without",
+  "C": "today",
+  "D": "newest"
+ }
+}

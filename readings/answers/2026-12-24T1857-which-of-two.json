@@ -1,0 +1,347 @@
+{
+ "name": "which-of-two",
+ "what": "Fresh readers choose between two openings side by side, as he does on his phone",
+ "when_utc": "2026-12-24T18:57",
+ "helpers": 12,
+ "minutes": 0.3,
+ "tokens": 187225,
+ "pictures_from": null,
+ "result": [
+  {
+   "file": "jobs-000.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like a real map cut from layered paper with pins stuck in it and threads running from her house to the letters she sent, and I see at once the three things to do today, while A is a pretty but busy green map with writing squeezed on top of it.",
+    "worst_of_the_loser": "The lettering collides with the map: 'Wednesday 23' runs into the Norwegian coast, 'Copenhagen', 'Odense', 'Malmö' and 'Amsterdam' are hard to read across land and water, and 'Hannover' and 'Potsdam' run together into one word.",
+    "best_of_the_winner": "The white paper-relief land over stepped blue sea depths, with shadowed glass-headed pins for the jobs, orange threads from the little house to where letters are out, and the same red numbered pins repeated in the clear list below."
+   }
+  },
+  {
+   "file": "jobs-001.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "equal",
+     "by": 0
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The left one looks like a real paper map somebody built with pins and threads from her little house to every job she wrote to, and I see at once what to do today, while the right one is a lovely map but the writing runs into the coast and into other names.",
+    "worst_of_the_loser": "Text collides with the map: the date 'Wednesday 23' runs onto Norway's coast, 'Hannover' and 'Potsdam' run together, and 'Copenhagen', 'Odense', 'Amsterdam' and 'Rotterdam' sit across coastlines and are hard to read; it reads more like an atlas page than her job search.",
+    "best_of_the_winner": "The layered paper-cut relief map with glossy pins and orange threads running from the little house to the places where a letter is out, with the same red numbered pins repeated in the clear list of three things below."
+   }
+  },
+  {
+   "file": "jobs-002.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like a real map cut out of paper with pins stuck in it and threads running from her house to the places she wrote to, and I see at once the three things to do today, while A is a lovely rich map but the writing runs into the coast and the names bump into each other.",
+    "worst_of_the_loser": "The lettering on A's map collides: 'Wednesday 23' runs onto the Norwegian coast, 'Copenhagen', 'Odense', 'Amsterdam' and 'Malmö' lie across coastlines and lines and are hard to read, 'Hannover' and 'Potsdam' run together as one word, and the today list is squeezed into the sea so it reads like a busy atlas page.",
+    "best_of_the_winner": "B's layered paper relief map with shaded pins, the little house and the orange threads for letters already sent; the red numbered pins return in the clear list below, so map and tasks belong together."
+   }
+  },
+  {
+   "file": "jobs-003.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A looks like a real map cut from layers of paper with pins stuck in it and threads going out from her little house, and I see at once the three things to do today, while B is a nice map but the writing runs into the land and into other names.",
+    "worst_of_the_loser": "The lettering on B's map collides: 'Wednesday 23' runs onto the Norwegian coast, 'Hannover' and 'Potsdam' run together as one word, and 'Copenhagen', 'Odense', 'Malmö' and 'Amsterdam' are hard to read across coastlines and lines; the map itself is flat and shows towns more than her jobs.",
+    "best_of_the_winner": "The layered paper relief map with shadows, where glossy yellow, blue and numbered red pins stand for the jobs and orange threads run from the small house to the places where a letter is out, with the same red 1, 2, 3 repeated in the clear list below."
+   }
+  },
+  {
+   "file": "jobs-004.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like a real paper-cut map somebody built and stuck pins and threads into for her search, and I see at once what to do today, while A looks like a busy atlas page with writing laid over it.",
+    "worst_of_the_loser": "Lettering collides with the map and with itself: 'Hannover' runs into 'Potsdam', 'Copenhagen', 'Odense', 'Amsterdam' and 'Malmö' are hard to read across coast and water, and the '23' of the date touches Norway's coast; the strong green and blue make it restless.",
+    "best_of_the_winner": "The layered white paper land over stepped blue sea, with glossy pins casting shadows and orange threads running from the little red-roofed house to the places where a letter is out; the red numbered pins return in the clear list below."
+   }
+  },
+  {
+   "file": "jobs-005.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "equal",
+     "by": 0
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "The left one looks like a real paper relief map somebody built and stuck pins in, with threads from her little house to where her letters went, and I see at once the three things to do today; the right one is a pretty map, but the writing runs into the coast and is hard to read in places.",
+    "worst_of_the_loser": "B: the lettering collides with the map: 'Wednesday 23' runs onto the Norwegian coast, 'Hannover' and 'Potsdam' run together as one word, and Copenhagen, Odense, Malmö and Amsterdam cross coastlines and lines and are hard to read; the jobs themselves hardly show, so it reads like an atlas or rail map.",
+    "best_of_the_winner": "A: the layered paper-cut map with real shadows, glossy yellow, blue and red pins and orange threads running from the small house to the places where a letter is out, with the same red numbered pins repeated in the clear list below."
+   }
+  },
+  {
+   "file": "stones-006.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "The first one looks like somebody really drew it with a pen, with the mountains, the mirrored trees and five lovely different stones, while the second has nice things like the bird and the red hut but looks flatter, with big plain areas.",
+    "worst_of_the_loser": "Large plain areas: smooth flat hills and pale sky, a wide stretch of nearly empty blue water, and a solid dark green band at the bottom holding only \"Sound off\"; the chunky cartoon lettering also feels less calm.",
+    "best_of_the_winner": "The pen-hatched rocky mountain above the forest with its soft reflection in the green lake, and the five inked skipping stones, each with its own bands, speckles, veins and chipped edges."
+   }
+  },
+  {
+   "file": "stones-007.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B looks like somebody drew it with a pen, with the rocky mountains, the trees mirrored in the green water and five different stones I want to pick up, while A has more little things to find but looks flatter and more like cut-out shapes.",
+    "worst_of_the_loser": "The flat parts of A: plain grey-blue hills, a big blue middle of the lake with only a few smooth wave edges, and an empty dark green strip at the bottom, under a chunky, cartoon-like headline.",
+    "best_of_the_winner": "The ink-hatched mountains above the layered firs and their soft reflection in the clear green water, together with five clearly different stones on the sand and a lined, engraved title that matches the drawing."
+   }
+  },
+  {
+   "file": "stones-008.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "The left one looks like somebody drew it with a pen, with the mountain, the trees mirrored in the green water and five stones I want to pick up, while the right one has lovely things in it but looks flatter and more like a children's app.",
+    "worst_of_the_loser": "Large plain areas: the flat pale sky with smooth hills, the wide blue water with only a few wavy edges, and the empty dark green block at the bottom, together with the chunky cartoon lettering.",
+    "best_of_the_winner": "The hand-inked look carried through the whole scene: the hatched rocky mountain, the tree and forest reflected in the clear green water, and five clearly different stones with bands, speckles, veins and chipped edges on the sand."
+   }
+  },
+  {
+   "file": "stones-009.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B looks like somebody drew it with a pen, with the mountains, the clear green water and five different stones I want to pick up, while A has lovely little things on the lake but looks more like flat cut-out shapes with a clumsy cartoon title.",
+    "worst_of_the_loser": "The big flat blue middle of the lake with a few hard wave edges, together with the plain dark green strip at the bottom and the chunky cartoon lettering, looks empty and generic next to the finely drawn far shore.",
+    "best_of_the_winner": "The five skipping stones, each a different kind of rock with its own bands, veins or speckles and inked edges, lying on the sand below the hatched mountains and the forest mirrored in the green water."
+   }
+  },
+  {
+   "file": "stones-010.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "The left one looks like somebody drew it with pen and ink, from the mountain down to each stone, and it feels calm and whole, while the right one has lovelier little things to find but also big flat patches and a cartoonish title.",
+    "worst_of_the_loser": "The flat, empty areas: plain smooth hills and sky, a wide blank stretch of blue water and a solid dark green block at the bottom, together with a chunky, childish title font.",
+    "best_of_the_winner": "The inked, hatched mountain above the firs and their soft reflection in the green water, with five clearly different stones lying on the sand and an engraved-looking title that matches."
+   }
+  },
+  {
+   "file": "stones-011.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B looks like somebody drew it with a pen, with the scratchy mountains, the clear green water and five different flat stones I want to pick up, while A has more little things to find but looks more like flat cut-out shapes with a chunky children's title.",
+    "worst_of_the_loser": "The plain flat areas in A: the empty pale sky with smooth grey hills, the big stretch of nearly bare blue water and the blank dark green strip at the bottom, together with the heavy cartoon lettering; its stones are also thick lumps rather than flat skippers.",
+    "best_of_the_winner": "The ink-hatched mountain above the layered firs and their reflection in the turquoise water, with five clearly different, flat, veined and banded stones laid out on the sand, and the engraved title that matches the drawing."
+   }
+  }
+ ]
+}

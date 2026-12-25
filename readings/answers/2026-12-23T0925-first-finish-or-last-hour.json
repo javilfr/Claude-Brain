@@ -1,0 +1,227 @@
+{
+ "name": "first-finish-or-last-hour",
+ "what": "Blind readers mark four finished apps at two moments of their making, the same views in the same frames, to see what the costly last hour really brought",
+ "when_utc": "2026-12-23T09:25",
+ "helpers": 12,
+ "minutes": 0.4,
+ "tokens": 956282,
+ "pictures_from": null,
+ "result": [
+  {
+   "t": "cards",
+   "r": 1,
+   "x": {
+    "A": {
+     "looks_generated": 3.6,
+     "detail": 7.2,
+     "calm": 6.9,
+     "own_character": 7.2,
+     "overall": 6.7,
+     "worst": "Phone, last view (dealing): the king of hearts is cut off in a hard step, with a piece of another card inside it, so it looks broken. After an answer, the player's cards also slide over the printed 'Insurance pays 2 to 1' and 'Dealer must draw' lines, on phone and computer."
+    },
+    "B": {
+     "looks_generated": 2.7,
+     "detail": 8.2,
+     "calm": 7.4,
+     "own_character": 8.1,
+     "overall": 7.9,
+     "worst": "Phone answer views are crowded at the left: chip, second chip or small card tray, caption and verdict are stacked tightly (the 'right once' caption sits right on 'Right, split.'). The progress dots on the full strategy chart are tiny and press against the letters."
+    },
+    "better": "B",
+    "what_differs": "B keeps the printed table lines clear, deals cards that really turn over, lights the dealer's column in the rack, and shows what happens to the bet and that a missed hand comes back; its shoe, illustrated house rules and insurance picture are also closer to the real thing, while A covers its own lettering, shows a broken card while dealing and explains more in plain text. It matters to him: the base look is the same, but B feels finished and answers his 'comes back more often' visibly, where A has faults his eye would catch at once."
+   }
+  },
+  {
+   "t": "cards",
+   "r": 2,
+   "x": {
+    "A": {
+     "looks_generated": 2.7,
+     "detail": 8,
+     "calm": 7.6,
+     "own_character": 8,
+     "overall": 7.8,
+     "worst": "The full strategy card on the phone is cramped: tiny letters with coloured dots crowded into the cell corners, hard to read at a glance. Next to it, the feedback text and very small chip bars are squeezed into the bottom of the cloth, and in the split view the red chip and its label 'right once' nearly touch the headline."
+    },
+    "B": {
+     "looks_generated": 4.2,
+     "detail": 7,
+     "calm": 6.6,
+     "own_character": 7,
+     "overall": 6,
+     "worst": "Cards look broken or careless on the phone: in the last view the king and the three are cut off with a rectangular hole and a stray piece of card inside. In the wrong-answer and split views the player's cards cover the printed 'Dealer must draw' and 'Insurance pays 2 to 1' lines."
+    },
+    "better": "A",
+    "what_differs": "The table, cards and wording are nearly the same, but A keeps the cards off the printed lines, takes the bet away on a mistake, shows the missed hand going back into the deck, pays a chip when right, lights the dealer's column in the rack, has a clear card shoe and keeps the strategy chart as a real laminated card on the felt, where B turns it into a plain web table with a dark bar. It matters to him: A feels like a real table made for this and shows that mistakes come back, while B's covered print and the cut-off cards in the deal are faults he would spot at once."
+   }
+  },
+  {
+   "t": "cards",
+   "r": 3,
+   "x": {
+    "A": {
+     "looks_generated": 2.6,
+     "detail": 8.3,
+     "calm": 7.4,
+     "own_character": 8.2,
+     "overall": 8,
+     "worst": "Phone strategy card: the whole chart is squeezed onto one screen, so letters and the coloured progress dots are tiny, crowd each other and read as speckle, with red dots nearly lost on red cells. The flat red cloth beside the cards also stays rather bare on the computer."
+    },
+    "B": {
+     "looks_generated": 3.7,
+     "detail": 7.3,
+     "calm": 7,
+     "own_character": 7.2,
+     "overall": 6.5,
+     "worst": "Player cards lie over the printed table text after an answer (phone surrender and split views, computer 'No, hit here'), cutting 'Insurance pays 2 to 1' to fragments. In the last phone view the king and three are visibly chopped off mid-deal, which looks like a bug."
+    },
+    "better": "A",
+    "what_differs": "A keeps the cards clear of the printed cloth and carries the casino idea further: a lost bet is taken, missed hands go into a small tray marked 'back in a few hands', right answers earn a chip, the dealer's column lights up, and the rules, insurance odds and card shoe are drawn, while B uses plain text, a flat dark web-style panel on its chart and has cards covering the lettering or cut off. It matters to him: A feels finished and made for this purpose and shows that mistakes return, although B's chart is larger and easier to read on the phone."
+   }
+  },
+  {
+   "t": "jobs",
+   "r": 1,
+   "x": {
+    "A": {
+     "looks_generated": 3.6,
+     "detail": 6.7,
+     "calm": 7.4,
+     "own_character": 7.6,
+     "overall": 6.9,
+     "worst": "Below the superb map the job list turns into plain text rows with tiny yellow bars and a wide empty middle on the computer; on the job page the week is blank blue squares with an unreadable brown block for home, which reads as unfinished. In the Marsk row the pay figure also collides with the red line."
+    },
+    "B": {
+     "looks_generated": 2.9,
+     "detail": 8.1,
+     "calm": 7.5,
+     "own_character": 8.5,
+     "overall": 7.9,
+     "worst": "On the computer's opening map the job names around Hamburg, Bremen and the Netherlands are tiny and crowded, with dark labels lost over relief and rivers (Stadt Lübeck, Nordhavn Studio, Freie Fläche). In the list the pay scale is also cramped, with 40,000 and 60,000 nearly touching and small bars in much empty space."
+    },
+    "better": "B",
+    "what_differs": "The opening map is nearly the same, though B adds a recognisable house, curved threads and names on the phone map; the real difference is below it, where B gives the jobs shown in the list their own relief map, draws a landscape cross-section of the kind of place on job pages, and fills the week with readable offices and houses with day names, where A has text rows and blank squares. It matters to him: B carries the detail and the landscape-architect character through the whole app, while A feels thin and partly unfinished after the first screen."
+   }
+  },
+  {
+   "t": "jobs",
+   "r": 2,
+   "x": {
+    "A": {
+     "looks_generated": 2.8,
+     "detail": 8.3,
+     "calm": 7.6,
+     "own_character": 8.7,
+     "overall": 8.2,
+     "worst": "Map labels on the computer's first screen: dark names such as Stadt Lübeck, Nordhavn Studio and Groenbedrijf Zuid run over relief, rivers and pins and are hard to read; on the phone Stadt Lübeck is crossed by a river too. Lesser: the pay bars float without an axis on the phone, and the 40,000 and 60,000 scale labels nearly touch on the computer."
+    },
+    "B": {
+     "looks_generated": 3.7,
+     "detail": 7.2,
+     "calm": 7.4,
+     "own_character": 8,
+     "overall": 7.1,
+     "worst": "The week strip on each job page: blank grey-blue squares with no day names and a tiny tilted brown block that does not read as a house, so it looks unfinished. Also the job list is text only, with a wide empty middle on the computer and the 74,000 to 85,200 label running into the red line."
+    },
+    "better": "A",
+    "what_differs": "The opening map is nearly the same, but A gives each job in the list its own relief map, adds a drawn cross-section of the kind of landscape on the job page, and shows a week with named days and recognisable offices and houses, where B has a plain text list, blank squares and an unclear block. It matters to him: A is richer and more made for a landscape architect without losing calm, while B's explained map legend and language staircase are good touches that do not make up for the parts that look empty."
+   }
+  },
+  {
+   "t": "jobs",
+   "r": 3,
+   "x": {
+    "A": {
+     "looks_generated": 3.6,
+     "detail": 6.7,
+     "calm": 7.6,
+     "own_character": 7.8,
+     "overall": 6.9,
+     "worst": "The job list and lower job pages fall back to bare text: on the computer, rows have large empty gaps and the pay bars have no scale. In 'Your week' the office days are blank blue-grey squares and the home days show an unreadable brown block, which looks unfinished."
+    },
+    "B": {
+     "looks_generated": 2.8,
+     "detail": 8.3,
+     "calm": 7.5,
+     "own_character": 8.6,
+     "overall": 8.1,
+     "worst": "Map labels on the opening map are small and collide with pins, rivers and shadows around Hamburg and Lübeck; 'Stadt Lübeck' in dark text is hard to read, worst in the dark version. On the computer the pay scale is also cramped, with '40,000 60,000' nearly touching under 'you now'."
+    },
+    "better": "B",
+    "what_differs": "B gives each job in the list its own relief map, adds a drawn cross-section of the kind of landscape to the job page, labels the pay scale, and turns the blank week squares into clear office and home pictures with day names; its opening map also marks her home and names today's three places on the phone. The opening screen is nearly the same in both, but the list and job pages matter to him because A reads as plain text with empty spots there, while B carries the detail all the way through and stays calm."
+   }
+  },
+  {
+   "t": "photos",
+   "r": 1,
+   "x": {
+    "A": {
+     "looks_generated": 2.9,
+     "detail": 7.9,
+     "calm": 7.9,
+     "own_character": 7.9,
+     "overall": 7.8,
+     "worst": "On the computer print and picture pages, small elements float in a lot of white: tiny captions, the lone chair and the three little prints leave the middle looking sparse. The stepped photo row on 'Low water' also leaves large blank areas above and below the pictures."
+    },
+    "B": {
+     "looks_generated": 4.3,
+     "detail": 6.2,
+     "calm": 7,
+     "own_character": 6.9,
+     "overall": 5.9,
+     "worst": "The large photographs are visibly blurred and pixelated on the opening view ('Out of season', phone and computer) and on 'Shade first, sun later', which is fatal for a photographer. On the phone the thumbnail strip also covers the line 'Signed prints from 90 €' under 'After the storm'."
+    },
+    "better": "A",
+    "what_differs": "Both share the same idea, typeface and stepped row of photographs, but A shows them sharp, opens on a stronger picture, and adds picture series on the phone home page, a dated Vancouver Island map, a realistic chair and a camera drawing with the real view, where B has soft enlargements, text-only series, a flat grey chair and a bare wedge. It matters a lot to him: blurred photographs and an overlapped line of text read as unfinished, while A's extra detail feels made by hand and stays calm."
+   }
+  },
+  {
+   "t": "photos",
+   "r": 2,
+   "x": {
+    "A": {
+     "looks_generated": 4.4,
+     "detail": 5.6,
+     "calm": 7,
+     "own_character": 6.8,
+     "overall": 5,
+     "worst": "The large photographs are visibly soft and pixelated: the white chair in 'Out of season' that opens both phone and computer, and 'Shade first, sun later' full width. On a photographer's site that is fatal. On the phone the thumbnail strip also covers 'Signed prints from 90 €' under 'After the storm', and there is a big empty gap above the first photo."
+    },
+    "B": {
+     "looks_generated": 2.9,
+     "detail": 7.7,
+     "calm": 7.6,
+     "own_character": 7.8,
+     "overall": 7.6,
+     "worst": "On the computer, the staggered start view still leaves large blank white areas around 'Low water', and the thumbnail strip and captions are very small. On the photograph's own page the realistic wooden chair stands alone in a wide empty space and does not quite match the line-drawn map and lens fan."
+    },
+    "better": "B",
+    "what_differs": "B shows the photographs sharp and opens on a strong one, while A opens on a blurred, pixelated chair and has a thumbnail strip covering text on the phone; B also adds a Vancouver Island map with dated pictures, series mosaics, a real-looking chair, labelled countries and a camera in the lens drawing, where A has flat silhouettes and bare lists. The idea, typeface and words are the same, but this matters a lot to him, because the photographs are what counts and B has the detail he asked for without losing calm."
+   }
+  },
+  {
+   "t": "photos",
+   "r": 3,
+   "x": {
+    "A": {
+     "looks_generated": 2.6,
+     "detail": 7.9,
+     "calm": 8,
+     "own_character": 8,
+     "overall": 7.9,
+     "worst": "On the computer, the 'Low water' view leaves large uneven white gaps above and below the stepped photographs, and the filmstrip thumbnails at the bottom right are tiny. On the single-photo page the area around the chair, map and lens drawing is also loose and rather empty."
+    },
+    "B": {
+     "looks_generated": 3.9,
+     "detail": 6.2,
+     "calm": 6.8,
+     "own_character": 7,
+     "overall": 5.7,
+     "worst": "The large photographs are visibly soft and pixelated ('Out of season' on phone and computer, 'Shade first, sun later' on the computer), which is fatal on a photographer's site. On the phone the thumbnails also cover the line 'Signed prints from 90 €' under 'After the storm'."
+    },
+    "better": "A",
+    "what_differs": "Both share the same idea, type and stepped row of photographs, but A shows the photographs sharp and opens with a stronger one, and it adds picture groups and a dated Vancouver Island map on the phone home page, a realistic chair and a camera drawing with the photo in its angle of view, where B has blurry large photos, a text-only list of series, a flat grey chair, a plain fan shape and a text overlap. It matters to him: he would see the blur and the covered line at once, and A has clearly more true detail while staying calm."
+   }
+  }
+ ]
+}

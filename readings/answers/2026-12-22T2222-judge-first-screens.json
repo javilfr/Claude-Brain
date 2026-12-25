@@ -1,0 +1,238 @@
+{
+ "name": "judge-first-screens",
+ "what": "Blind reading of first screens of the same request: three readers per subject, each in another order and with another eye",
+ "when_utc": "2026-12-22T22:22",
+ "helpers": 3,
+ "minutes": 0.7,
+ "tokens": 277693,
+ "pictures_from": "WORK/first/blind",
+ "result": [
+  {
+   "s": "pens",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 8,
+      "idea": 8.5,
+      "true_to_the_thing": 8.5,
+      "detail": 8,
+      "calm": 7,
+      "overall": 8.5,
+      "what_gives_it_away": "The handwriting is a slightly wobbly stroke font with a noisy edge. The two round blots are too perfect, and the highlights are the same hard white streak on every pen.",
+      "best_part": "The pens lie on pink blotting paper with mirrored writing soaked into it. Each name is written in the ink that pen holds, greyed out when dry, so no label is needed. The Pelikan, Pilot 823, Lamy and Waterman are recognisable at once.",
+      "worst_part": "It is tightly packed: names squeeze between barrels and some touch the pen below. The pink is loud and shows through the TWSBI cap, whose inner parts are muddled. The Ranga's ebonite ripple is soft and blurry."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 5,
+      "idea": 6,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 4,
+      "overall": 5.5,
+      "what_gives_it_away": "The wood grain is evenly spaced computed lines that shimmer against the crosshatched shadows. The large sentence is dropped into the middle of the table, and type runs straight over grain and plank joints.",
+      "best_part": "The dry pens lie uncapped with their nibs showing while the inked ones stay closed. Window light falls across the desk, and the nibs, the Parker and the Esterbrook are well observed.",
+      "worst_part": "The striped yellow and brown table fights both the pens and the captions. The oldest pens are drawn so small that their chasing turns to mush, and the TWSBI cap is filled with moiré."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 6.5,
+      "idea": 5.5,
+      "true_to_the_thing": 6.5,
+      "detail": 7.5,
+      "calm": 8.5,
+      "overall": 7,
+      "what_gives_it_away": "The moulded tray above a specification sheet with label and value pairs and coloured dots is the layout everybody arrives at. The pens have the same smooth vector gradient and greyish light throughout.",
+      "best_part": "It is the clearest and most usable of the four: six inked, three dry, one pen opened below. The hooded Parker nib writes a loop in its own ink, and the note about the grandfather's pen is touching.",
+      "worst_part": "Several shapes are off. The Parker 51 cap and barrel are too pointed, the Onoto cap tapers like a cone, the Esterbrook has bullet ends and one plain band, and the Ranga's ends are cut flat. The enlarged Parker is a plain, almost empty shape."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 7.5,
+      "idea": 7.5,
+      "true_to_the_thing": 6.5,
+      "detail": 8,
+      "calm": 6,
+      "overall": 7,
+      "what_gives_it_away": "The engraving lines smear and break the way a filter does, not the way a burin does. The TWSBI facets are thin white vector lines laid on top, and the stippling in the wood is mechanical.",
+      "best_part": "The look is one coherent hand-coloured wood engraving. The pens are let into an oak plank whose growth rings are the years, bark at the top, with each name in the colour of its ink.",
+      "worst_part": "The idea has to be explained in a paragraph in the middle of the screen. The engraving style costs the pens their materials: the TWSBI is opaque pale blue, the Ranga looks like camouflage, and the Waterman clip is a blob. The whole is heavy and brown."
+     }
+    ],
+    "ranking": [
+     "A",
+     "D",
+     "C",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "A"
+     ],
+     [
+      "B"
+     ],
+     [
+      "C"
+     ],
+     [
+      "D"
+     ]
+    ],
+    "why": "A and D each start from something that belongs to pens or to these particular years (blotting paper and ink, growth rings and engraving), and let it set the material, the colour and the lettering together. A does it without a word of explanation and has the truest pens, so it is clearly first; D is as original but needs a paragraph and loses some of the materials. C is calm and useful but is the expected tray with a data sheet and has several wrong silhouettes, and B's good open-and-dry idea drowns in its striped wood."
+   }
+  },
+  {
+   "s": "pens",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 7.5,
+      "detail": 7.5,
+      "calm": 6.5,
+      "overall": 7.5,
+      "what_gives_it_away": "Handwriting is one even-width script font with roughened edges, with no shading or nib character. The same hard white highlight runs down every glossy barrel. The ink spots are perfect circles.",
+      "best_part": "The pens lie on pink blotting paper, each name written in the ink that pen holds (greyed for the dry ones), with mirrored blotted lines from old letters. The pens are the most convincing objects of the four: Makrolon Lamy with its brushed clip, amber 823 with ink inside, striated M800 with beak clip, chased Waterman with riveted clip.",
+      "worst_part": "Names are squeezed between the pens and touch or slip under them (Ranga, TWSBI, Esterbrook J). There are no years, nibs or ink names, and nothing says it is an app. The TWSBI cap is a muddle of pink and white patches with a clip that dissolves, the Ranga ripple is blurry and dull, and the 51's barrel end is too pointed and conical."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 6,
+      "idea": 5.5,
+      "true_to_the_thing": 6.5,
+      "detail": 7.5,
+      "calm": 8.5,
+      "overall": 7,
+      "what_gives_it_away": "Neat vector gradients with the same two soft light stripes on every pen. Pill-shaped slots, a label-over-value grid and coloured dots are the standard product-page kit.",
+      "best_part": "The tray sorts itself into six inked and three dry. Below it the chosen Parker 51 is shown large with its hooded nib drawing a line in its own ink, along with grandfather, breather tube and filling system.",
+      "worst_part": "The materials are flat and greyish, so black resin and burgundy look like matt plastic. Shapes are bent towards one torpedo template: the 51 cap runs to a point like a ballpoint, the Esterbrook J has a tapering clip, a single band and bullet ends, the Onoto cap tapers too much, and the 3C is pinched at both ends. The TWSBI barrel looks milky, with a loose white block in the end."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 6.5,
+      "idea": 7,
+      "true_to_the_thing": 5.5,
+      "detail": 7,
+      "calm": 6,
+      "overall": 6,
+      "what_gives_it_away": "The engraving looks like a filter run over rendered pens: lines smear and break at the edges, and some white vector lines are pasted unengraved over the TWSBI. The wood is a repeated line pattern.",
+      "best_part": "One plank of oak with a ring for each year and every pen let into the year it was made, bark at today's end, all in a coloured wood-engraving manner. Names are printed in the colour of the ink.",
+      "worst_part": "The idea has to be explained in a paragraph dropped into the middle, and without it the rings are only wood grain. The engraving costs the pens their materials: the TWSBI is opaque grey-blue instead of clear, the Lamy looks ribbed instead of brushed, the Ranga is camouflage, the Waterman clip is a melted blob, and pens are cramped against their slots."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 5,
+      "idea": 6,
+      "true_to_the_thing": 6.5,
+      "detail": 6.5,
+      "calm": 4,
+      "overall": 5,
+      "what_gives_it_away": "Computed crosshatch in the shadows that turns into moiré, mechanical wavy lines for wood, and glossy 3D pens that do not belong to the drawn table. Type is laid straight over plank joints and shadow edges.",
+      "best_part": "The three dry pens lie open with cap off and nib showing while the inked ones are capped.",
+      "worst_part": "The loud yellow and brown striped table with window shadows fights the pens and the text. The oldest pens are so small that the chasing on the Onoto and Waterman becomes noise, the TWSBI is filled with the table's stripes and is hard to read, and the pens' edges are jagged."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "D",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "B",
+      "D"
+     ],
+     [
+      "A"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "why": "A and C let the pens be the brightest and clearest thing on a quiet ground, and both tie each pen to its ink without explanation: A by writing its name with it, C by letting the nib draw a line. A has the most believable materials and the most personal idea, while C has the calmest order and the most knowledge about a single pen. D and B both stack pens on busy striped wood with a sentence in the middle, and there the surface, the hatching and the explanation compete with the pens and cost them their true material."
+   }
+  },
+  {
+   "s": "pens",
+   "k": 2,
+   "r": {
+    "screens": [
+     {
+      "letter": "C",
+      "made_by_people": 7,
+      "idea": 6,
+      "true_to_the_thing": 7.5,
+      "detail": 8,
+      "calm": 8.5,
+      "overall": 7.6,
+      "what_gives_it_away": "The tray above a spec sheet with small grey labels and bold values is a familiar app layout. The grey-green felt is a smooth, even digital texture, and the same soft vertical shine runs down every pen.",
+      "best_part": "All nine pens stand side by side and each is known without its label: Parker arrow clip, striped green Pelikan, amber Pilot with its plunger rod, wavy Waterman rubber. Below, the hooded Parker 51 nib writes a loop in its own blue-black ink.",
+      "worst_part": "The pens are a little too fat for their length and slightly matte. The TWSBI is the weakest: its clear body goes grey, its parts float apart and the ink looks like dusty pink plastic. The engraved band lettering is mush up close, and the big Parker is a large smooth shape with little new in it."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 5.5,
+      "idea": 6.5,
+      "true_to_the_thing": 5.5,
+      "detail": 6.5,
+      "calm": 4.5,
+      "overall": 5,
+      "what_gives_it_away": "The engraving lines look like a filter run over ordinary pen pictures: smeared blacks, broken hatching, and ruler-straight white zigzags laid over the TWSBI. The wood is a generated line pattern, and a paragraph has to explain the idea.",
+      "best_part": "Pens lie in the oak at the year they were made, so the gaps between them mean something, and each name takes the colour of its ink.",
+      "worst_part": "Brown lines everywhere compete with the pens, and the top strip of bark looks like a glitch. The TWSBI is pale blue and opaque rather than clear, the Pilot's ink window looks pasted in, the Waterman lever and clip are blobs, and Ranga and Esterbrook have the same random blotches."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 6,
+      "idea": 7,
+      "true_to_the_thing": 6.5,
+      "detail": 6.5,
+      "calm": 5,
+      "overall": 5.8,
+      "what_gives_it_away": "Window light on a wooden desk is a stock mood. The mechanical wood lines and cross-hatched shadows are a pattern laid on top, and they shimmer like a moiré.",
+      "best_part": "The dry pens lie open with their nibs showing and the inked ones are capped, which is true to life and understood once read. The sentence about the grandfather's Parker 51 is warm.",
+      "worst_part": "The striped yellow table is louder than the pens, and names run across board joints and shadow edges. The oldest pens are so small that their chased rubber turns to dark noise. The TWSBI cap is filled with beige table stripes and its barrel shows straight bars, not diamond facets."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 7.5,
+      "idea": 8,
+      "true_to_the_thing": 8.3,
+      "detail": 8.2,
+      "calm": 6.5,
+      "overall": 7.7,
+      "what_gives_it_away": "The handwriting is one script font with roughened edges, repeating the same letter shapes. The two ink blots are too round and neat, and the same hard white highlight runs along every pen.",
+      "best_part": "The pens are large and nearly real: wavy chased rubber browning with age, the riveted Waterman clip, the gold Parker arrow, amber Pilot with ink inside, brushed Lamy. Each name is written on pink blotting paper in the ink that pen holds, with old writing mirrored as a real blotter shows it.",
+      "worst_part": "It is tightly packed, with names squeezed between pens and touching them, and the grey names of the dry pens are weak. The strong pink will jump out first. Nothing tells a newcomer what to do next, or the year and ink of a pen."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "B",
+     "D"
+    ],
+    "same_idea": [
+     [
+      "A"
+     ],
+     [
+      "C"
+     ],
+     [
+      "B",
+      "D"
+     ]
+    ],
+    "why": "In A and C the pens are the loudest thing on a quiet ground, large enough that each is recognised without its name and shows new true parts up close. In B and D a drawn wood pattern covers the whole screen, competes with the pens and spoils the clear and dark ones. A wins narrowly through its bolder idea and more convincing materials, while C is the calmer and more finished app."
+   }
+  }
+ ]
+}

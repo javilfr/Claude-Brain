@@ -1,0 +1,17 @@
+// onlywords.js <folder> [tap ...]: walks down the page on a phone, one screen at a time, and says how much of each screen is drawn when its words are taken away
+const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
+const [root, clock, tz, ...taps] = process.argv.slice(2);
+const T = { html: 'text/html', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', woff2: 'font/woff2', webmanifest: 'application/json' };
+const s = http.createServer((q, r) => { let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f).slice(1)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+const measure = async (b64) => { const i = new Image(); i.src = 'data:image/png;base64,' + b64; await i.decode(); const w = 195, h = 422, side = 6, c = Object.assign(document.createElement('canvas'), { width: w, height: h }), x = c.getContext('2d'); x.drawImage(i, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data; let n = 0, all = 0; for (let ty = 0; ty + side <= h; ty += side) for (let tx = 0; tx + side <= w; tx += side) { let s = 0, q = 0; for (let y = ty; y < ty + side; y++) for (let k = tx; k < tx + side; k++) { const v = .299 * d[4 * (y * w + k)] + .587 * d[4 * (y * w + k) + 1] + .114 * d[4 * (y * w + k) + 2]; s += v; q += v * v; } all++; if (q / side ** 2 - (s / side ** 2) ** 2 >= 4) n++; } return n / all; };
+s.listen(0, async () => { const b = await chromium.launch(), off = new Date(clock) - Date.now(), bench = await b.newPage();
+  for (const way of [[], ...taps.map((t) => t.split('>'))]) {
+    const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, timezoneId: tz }), p = await c.newPage();
+    await p.addInitScript((off) => { const R = Date, N = () => R.now() + off; window.Date = class extends R { constructor(...a) { if (a.length) super(...a); else super(N()); } static now() { return N(); } }; }, off);
+    await p.goto(`http://127.0.0.1:${s.address().port}/`, { waitUntil: 'load' }); await p.waitForTimeout(1200);
+    for (const t of way) { await p.getByText(t, { exact: false }).filter({ visible: true }).first().click({ timeout: 3000, force: true }).catch((e) => console.log(String(e).slice(0, 80))); await p.waitForTimeout(1100); }
+    await p.addStyleTag({ content: '*{color:transparent!important;text-shadow:none!important;-webkit-text-fill-color:transparent!important;text-decoration-color:transparent!important;border-color:transparent!important} svg text{fill:transparent!important;stroke:none!important}' });
+    const H = await p.evaluate(() => document.documentElement.scrollHeight), out = [];
+    for (let y = 0; y < Math.min(H, 844 * 8); y += 844) { await p.evaluate((y) => scrollTo(0, y), y); await p.waitForTimeout(250); out.push(Math.round(100 * await bench.evaluate(measure, (await p.screenshot()).toString('base64')))); }
+    console.log((way.join('>') || 'opening').padEnd(22), 'height', H, '| drawn on each screen, %:', out.join(' ')); await c.close(); }
+  await b.close(); s.close(); });

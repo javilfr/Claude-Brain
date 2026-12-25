@@ -1,0 +1,668 @@
+{
+ "name": "judge-first-screens",
+ "what": "Blind reading of first screens of the same request: three readers per subject, each in another order and with another eye",
+ "when_utc": "2026-12-22T22:36",
+ "helpers": 18,
+ "minutes": 1.6,
+ "tokens": 1590257,
+ "pictures_from": "WORK/first/blind",
+ "result": [
+  {
+   "s": "lights",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 8,
+      "idea": 8,
+      "true_to_the_thing": 7.5,
+      "detail": 7,
+      "calm": 8,
+      "overall": 8.5,
+      "what_gives_it_away": "Little: the same bundle of three thin rays is repeated on every beam, the cut marks are evenly spread, and the beams stop at the neighbouring tower as if they were label bars. The grey Hatteras beam looks like a colour caught mid-change.",
+      "best_part": "The light itself carries the name: each lantern throws the beam its own title stands in, alternating left and right down one night coast. The linocut in five inks holds together, the lettering suits the cut, and line breaks were set by hand. Kõpu is massive and unmistakable.",
+      "worst_part": "Lindau has a flat dark cap where the real one has a pointed, coloured tiled roof, and it is cut by the bottom edge. La Jument is white and blue instead of grey granite. Hatteras loses its brick and granite base behind the bush, and the text column is tight between the towers."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 4,
+      "idea": 7.5,
+      "true_to_the_thing": 6.5,
+      "detail": 7.5,
+      "calm": 4.5,
+      "overall": 5,
+      "what_gives_it_away": "Default Times lettering, square boxes knocked out of the hatching behind every label, the same starburst stamped on four lanterns, and wobbly grid lines posing as rock joints.",
+      "best_part": "Ranking the towers by the height of their light above the sea in one engraved cross-section. The Hatteras base with brick panels and stone quoins, and the Hercules masonry, are well observed.",
+      "worst_part": "The starbursts hide the lanterns, the very part that tells towers apart. Punta Penna's shaft is blotched black as if diseased, the La Jument label is struck through by the ledge line, Peggys Cove touches the edge, and the green hill is a noisy scribble."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 7.5,
+      "idea": 7.5,
+      "true_to_the_thing": 8,
+      "detail": 8.5,
+      "calm": 6.5,
+      "overall": 7.5,
+      "what_gives_it_away": "Mechanical, evenly spaced hatching laid over flat fills, soft blobs cleared behind the labels, and a bottom quarter of sand, grey water and rock that is filled in rather than drawn with purpose.",
+      "best_part": "An engraved plate of light heights with a fitting Clarendon-like face and a 0 m mark that explains the idea. The lanterns are clear and all different: Lindau's pointed green roof and clock, the Hatteras gallery brackets and quoined base, Hercules' ramp scars and lit windows.",
+      "worst_part": "Kõpu's buttresses look like planks leaned against a box instead of massive masonry. Hatteras stands on a hatched slab hanging in front of the sand, the ground makes no spatial sense, Peggys Cove is tiny, and only one tower gets its story."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 5.5,
+      "idea": 8,
+      "true_to_the_thing": 7.5,
+      "detail": 7,
+      "calm": 5.5,
+      "overall": 6,
+      "what_gives_it_away": "Rays run straight through the words, which no typesetter would let pass.",
+      "best_part": "The same strong idea of names standing in the beams, with warm yellow light on Hercules and Kõpu that feels more like a lamp than pale blue does.",
+      "worst_part": "The last line is cut off by the bottom edge, 'without' runs onto the Punta Penna roof, a white wave and ray strike through 'North Carolina', and rays cross the Coruña, Lindau and Nova Scotia lines. Lindau has the same wrong flat cap."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "D",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "D"
+     ],
+     [
+      "B",
+      "C"
+     ]
+    ],
+    "why": "There are two ideas here, each made twice, and what separates A and C from their twins is finish: line breaks set by hand, nothing crossing the words, a chosen typeface, lanterns left clear. D and B leave the last hour of work undone, with rays through text, a clipped last line, default Times, boxes in the hatching and starbursts over the lanterns. A leads C because every tower gets its name in its own light and its own memory in one easy read, while C has the richer and truer drawing but a muddled ground and only one story."
+   }
+  },
+  {
+   "s": "lights",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "D",
+      "made_by_people": 6.5,
+      "idea": 8,
+      "true_to_the_thing": 7.5,
+      "detail": 7,
+      "calm": 6.5,
+      "overall": 7,
+      "what_gives_it_away": "The splinter strokes are repeated and the hatching is even.",
+      "best_part": "Each lamp throws a beam that carries the name of its lighthouse. The warm yellow beams of Hercules and Kõpu against the blue make it feel lit.",
+      "worst_part": "The careless line breaks and collisions around Kõpu, Cape Hatteras and Peggys Cove. Lindau and Hatteras lose their bases, La Jument is white instead of grey granite, and Lindau's pointed green roof is a low dark cap."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 8,
+      "idea": 8.5,
+      "true_to_the_thing": 8.5,
+      "detail": 9.5,
+      "calm": 6.5,
+      "overall": 8,
+      "what_gives_it_away": "Ruled hatching of nearly constant weight, stepped clouds that end in blocks, blotchy white gaps on Kõpu, a repeated conifer texture, and a flat grey slab at the bottom that explains little.",
+      "best_part": "All seven stand in one engraved section, measured from 0 m at the sea, so the short Kõpu on its hill almost equals Hercules. Materials are right: brick window surrounds on La Jument, the quoined brick base of Hatteras, Lindau's clock and green pointed roof.",
+      "worst_part": "The middle is crowded: Lindau, the Punta Penna house and Hatteras overlap, and the green hill hatching competes with the towers. Only one lighthouse gets its story, and the lights are nearly all off, with only a small red burst at Peggys Cove."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 5,
+      "idea": 8,
+      "true_to_the_thing": 7.5,
+      "detail": 8.5,
+      "calm": 4.5,
+      "overall": 5.5,
+      "what_gives_it_away": "A default Times-like typeface, rectangular blank patches knocked out behind the labels, the same starburst stamped on every lamp, and broken black blotches down the shaft of Punta Penna.",
+      "best_part": "The same measured section with heights above the sea, and carefully understood towers with correct bases and galleries.",
+      "worst_part": "The yellow and red starbursts look like clip art and hide the lanterns, the part that makes a lighthouse recognizable. The 'La Jument' label is struck through by the edge of the plinth and 'Peggys Cove' is squeezed between the tower and the screen edge."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 8,
+      "idea": 8.5,
+      "true_to_the_thing": 7.5,
+      "detail": 7.5,
+      "calm": 8.5,
+      "overall": 8.5,
+      "what_gives_it_away": "The same splinter strokes around every beam, evenly spaced hatch wedges on each shaded side, and beams all of the same width and angle. The grey Hatteras beam looks like a frame caught halfway through a change.",
+      "best_part": "The names sit inside the beams, sent from left and right in turn, so the eye travels down like a sweep of light. It is one confident linocut poster with a limited palette, well-broken notes and the witty 'Call it' for Lindau.",
+      "worst_part": "Liberties with the towers: La Jument is white and blue rather than grey granite, Lindau has a low dark cap instead of its pointed green roof, and Hatteras loses its brick base. The almost all-blue beams are a little cold."
+     }
+    ],
+    "ranking": [
+     "A",
+     "C",
+     "D",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "D"
+     ],
+     [
+      "B",
+      "C"
+     ]
+    ],
+    "why": "There are only two ideas here, and A and C are the finished version of each: type, line breaks and drawing were looked at again until nothing collides. D has the same fine poster as A but leaves orphaned years, a struck-through word and a cut last line. B has the same fine section as C but covers the lanterns with stamped starbursts and sets everything in a default typeface on blank patches."
+   }
+  },
+  {
+   "s": "lights",
+   "k": 2,
+   "r": {
+    "screens": [
+     {
+      "letter": "C",
+      "made_by_people": 8,
+      "idea": 8,
+      "true_to_the_thing": 8,
+      "detail": 9,
+      "calm": 6,
+      "overall": 8,
+      "what_gives_it_away": "The hatching is even and ruled. Pale patches are cleared out of sky and hill behind the labels, the fir trees repeat like a stamp, and the cloud edges stop in blocky steps.",
+      "best_part": "All seven towers stand at the true height of their light above one sea level. Each is engraved in its own stone: the Hercules ramp bands, La Jument's red brick window surrounds, the Hatteras brick and granite base on its footing, and speckled granite under Peggys Cove.",
+      "worst_part": "The landscape is crowded, with yellow, green, pink and grey blocks pushed together like a cut-away. Lindau and La Jument stand tight against foreign cliffs and Punta Penna's house. Only one tower tells its story, and a stranger needs a moment to see what 104 m means. The hut at Kõpu and the trees partly stand on nothing."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 5,
+      "idea": 7,
+      "true_to_the_thing": 6,
+      "detail": 7,
+      "calm": 3,
+      "overall": 5,
+      "what_gives_it_away": "The type is a default Times-like face. Identical starburst stickers sit on the lanterns, the rock cracks form a warped grid, and the labels stand on rectangular cleared patches.",
+      "best_part": "The same strong idea of true light heights, with well-observed towers such as Hatteras's base, Lindau's clock and Hercules's ramp.",
+      "worst_part": "The yellow and red sunbursts cover the very lanterns that make each tower recognizable, and they all shout at once. Punta Penna's shaft is blotched black as if damaged, the rock looks like a net, La Jument's name runs across the ledge line, and Peggys Cove's hut collides with the Hatteras base."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 6,
+      "idea": 7,
+      "true_to_the_thing": 6,
+      "detail": 6,
+      "calm": 5,
+      "overall": 6,
+      "what_gives_it_away": "It is a flat vector poster in one blue.",
+      "best_part": "The light beam of each tower carries its name, and the mixed yellow, blue and red beams make it feel like night with the lamps really turning.",
+      "worst_part": "Carelessness in the text: 'clear.' is chopped off, streaks cross 'Vasto' and 'Canada', and a foam stroke strikes through 'North'. Hatteras's black lantern roof sinks into the dark behind it, La Jument is blue and white instead of grey stone, and the beams end flat against the next tower."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 7,
+      "idea": 7,
+      "true_to_the_thing": 7,
+      "detail": 6,
+      "calm": 7,
+      "overall": 7,
+      "what_gives_it_away": "It has the familiar flat linocut-poster look in a fixed blue palette, with the same tapered shading ticks on every wall and the same beam wedge seven times, some starting beside the lantern instead of in it.",
+      "best_part": "Every name lies in its own tower's beam with his own memory beneath it. It is understood in two seconds, cleanly set, and Kõpu and Hercules are strong, unmistakable shapes.",
+      "worst_part": "Colour comes from the palette and not the material: La Jument's grey granite and red brick are gone, and Lindau's green roof is black. Up close there are only bigger flat shapes. The towers are stacked over each other in an impossible sea, and beams stop dead on the neighbouring tower."
+     }
+    ],
+    "ranking": [
+     "C",
+     "A",
+     "D",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "C",
+      "B"
+     ],
+     [
+      "A",
+      "D"
+     ]
+    ],
+    "why": "C and A are the finished versions of their two ideas: C keeps the lanterns clear and gives real stone, brick and rock up close, while A sets every name and memory cleanly in its own beam. B spoils the same engraving with sunburst stickers over the lanterns, a default typeface, a net for rock and a blotched tower; D spoils the same poster with cut-off text and streaks through words."
+   }
+  },
+  {
+   "s": "plants",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 7,
+      "idea": 6.5,
+      "true_to_the_thing": 6,
+      "detail": 6.5,
+      "calm": 7.5,
+      "overall": 6.8,
+      "what_gives_it_away": "The cloth folds are smooth computer gradients behind razor-clean shapes, so the printed-textile effect is only half believed. Some leaf stalks on the money plant stop short of the leaf, the monstera's highlight edges sit like offset vector slivers, and there is a dead band at the bottom with a bare 'Touch a plant.'",
+      "best_part": "One confident block-print hand in few colours. The big monstera leaf, the variegated rubber plant with its red sheath and the flytrap tucked under the orchid's arch make a real composition with changes of scale.",
+      "worst_part": "The orchid has only hanging pink buds, more bleeding heart than moth orchid, and the money plant reads as a small tree over a hedge. Nothing says these are this person's own plants: no pots, no care, no life. The Swiss cheese label floats away from its leaf."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 5,
+      "idea": 6.3,
+      "true_to_the_thing": 5,
+      "detail": 6,
+      "calm": 5.5,
+      "overall": 5.2,
+      "what_gives_it_away": "Collisions nobody looked at: jade leaves run under the money plant and touch the rubber plant, and orchid, money plant and cast-iron leaves are cut at the screen edge. The orchid's crown is a hole with loose roots, and stray slivers hang off the monstera's edge.",
+      "best_part": "The same strong linocut language and limited palette, with good olive and rubber plant drawings.",
+      "worst_part": "The crammed middle, where flytrap, jade, orchid label and money plant jostle while a large hole stands empty under the orchid's arch. The money plant's trunk floats above disconnected dark pups, and the flytrap's bulb looks like a smiling mouth."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 4.5,
+      "idea": 7.8,
+      "true_to_the_thing": 6.3,
+      "detail": 7.8,
+      "calm": 4.3,
+      "overall": 5.3,
+      "what_gives_it_away": "Unchecked label collisions: 'MonsteraOrchid' runs together, '118 cm' is hidden behind a leaf, '71 cm' is printed over the water drops, and the aspidistra's leaves cross both rulers and touch the jade.",
+      "best_part": "The plants stand on the day they next need water, in cut-open pots that show roots, bark, grit and the flytrap's saucer of water.",
+      "worst_part": "The overlapping type and rulers in the lower two rows. The orchid flowers are thin, broken stars, the jade leaves are fused into scalloped rosettes, and the flytrap's traps are split by a wide toothed zip."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 6.8,
+      "idea": 8,
+      "true_to_the_thing": 7.8,
+      "detail": 8.2,
+      "calm": 6.3,
+      "overall": 7.3,
+      "what_gives_it_away": "Even outlines and flat two-tone fills of stock vector illustration, near-identical root tufts, and a mirrored aspidistra. The plain yellow ground and diagram brackets make it a little like an infographic, and the opening sentence is laboured.",
+      "best_part": "The calendar is the shelf: each plant stands on its next watering day, in a pot cut open to its own soil and roots, with its real height beside it. The clear orchid pot with bark and green-tipped roots, and the flytrap in its water tray, show real knowledge.",
+      "worst_part": "Every plant has its own scale, so an 11 cm flytrap looks bulkier than the 140 cm olive beside it. There are awkward empty gaps next to crowded pairs, the monstera pushes against the orchid, and rulers, dates, drops and a long sentence all compete for a calm look."
+     }
+    ],
+    "ranking": [
+     "D",
+     "A",
+     "B",
+     "C"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "C",
+      "D"
+     ]
+    ],
+    "why": "D and A are the finished versions of two good ideas: nothing collides, labels belong to their plants, and the drawing holds up when enlarged. B and C carry the same ideas but leave in errors any careful eye would catch: leaves running into each other or off the edge, a floating trunk, names and measurements printed over one another. D goes ahead of A because its plants are whole, potted, individually true and tied to a real use, while A is the handsomer print but says little about this person's own plants."
+   }
+  },
+  {
+   "s": "plants",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "D",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 8,
+      "detail": 8.5,
+      "calm": 7,
+      "overall": 8,
+      "what_gives_it_away": "Uniform vector outlines and the same leaf stamped and rotated. Trunks are plain tubes that end bluntly on top of the roots, and the variegation on the rubber plant is jagged and polygonal. All plants sit at almost the same drawn size although the rulers say 11 to 190 cm.",
+      "best_part": "Pots cut open and standing on the calendar day of their next watering. Each has its own right substrate and roots: bark and green-tipped roots in a clear orchid pot, the flytrap in a tray of water with a white bulb and black roots, the aspidistra on its rhizome, a pup on the pilea's runner. The opening sentence has a human voice.",
+      "worst_part": "The three stacked rows are dense: the 71 cm label sits tight under the water drops and the olive leans into the pilea. The dashed orchid flowers and the meaning of the drops need a moment to understand."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 4.5,
+      "idea": 8,
+      "true_to_the_thing": 6.5,
+      "detail": 7.5,
+      "calm": 4.5,
+      "overall": 5.5,
+      "what_gives_it_away": "Collisions nobody looked at: 'MonsteraOrchid' runs together as one word, '71 cm' is printed over a water drop, a rubber plant leaf covers '118 cm', and aspidistra leaves run through both rulers and into the jade.",
+      "best_part": "The same strong idea of cut-open pots standing on their watering day, with correct soils and roots and a warm opening sentence.",
+      "worst_part": "The overlapping labels. The plants are also weaker: flytrap traps are split into two separate halves like watermelon slices, the orchid flowers have thin strap petals unlike a Phalaenopsis, the jade leaves form flat rosettes like an aeonium, and the jade trunk is a cut block with visible joints."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 4.5,
+      "idea": 6,
+      "true_to_the_thing": 5.5,
+      "detail": 5.5,
+      "calm": 5,
+      "overall": 4.5,
+      "what_gives_it_away": "Broken edges: loose green spikes on the monstera lobes where the offset outline fails, polygonal pilea leaves, a hole in the orchid's crown where leaves and roots do not meet, and a flytrap base that looks like a smiling mouth.",
+      "best_part": "The bold linocut or printed-cloth look with few colours, and the large monstera leaf with a juvenile leaf beside it.",
+      "worst_part": "The crowded middle: the jade runs into the pilea and the rubber plant, the flytrap touches the orchid's name, and the pilea and aspidistra are cut by the screen edge. The pilea trunk floats above its pups and the orchid carries only strawberry-like buds."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 6,
+      "idea": 6,
+      "true_to_the_thing": 6,
+      "detail": 6,
+      "calm": 7.5,
+      "overall": 6,
+      "what_gives_it_away": "Angular, chopped vector ends on the orchid and aspidistra leaves, identical ring marks on every brown stem, and a soft gradient imitating cloth folds behind flat print. The 'Touch a plant.' line stands in for content.",
+      "best_part": "A confident printed-textile look in few inks with carved highlights. The monstera leaf and the variegated rubber plant with its red sheath are recognized at once, and every plant has air around it.",
+      "worst_part": "It is a poster of species, not of my plants: nothing about water, days or their lives. The moth orchid has no open flower, only buds like strawberries or bleeding heart, its leaves look like bananas, and the olive leaves are too broad and dark."
+     }
+    ],
+    "ranking": [
+     "D",
+     "A",
+     "C",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "D",
+      "C"
+     ],
+     [
+      "A",
+      "B"
+     ]
+    ],
+    "why": "D and A are the finished versions of their two ideas: nothing collides, stems meet leaves and roots, and each plant has room to be recognized. C and B show the same ideas with faults visible at arm's length, such as names running together, labels under leaves, torn leaf edges and plants growing into each other. D stands above all because its drawing carries real knowledge of each plant (soil, roots, pot, next watering day) and speaks about these particular plants, while A remains a handsome pattern of species."
+   }
+  },
+  {
+   "s": "plants",
+   "k": 2,
+   "r": {
+    "screens": [
+     {
+      "letter": "C",
+      "made_by_people": 4,
+      "idea": 8,
+      "true_to_the_thing": 5,
+      "detail": 7,
+      "calm": 4,
+      "overall": 4.5,
+      "what_gives_it_away": "Things run into each other and nobody looked: 'MonsteraOrchid' is one word, '118 cm' is hidden behind a leaf, '71 cm' sits on a water drop, and aspidistra leaves cross the rulers and touch the jade.",
+      "best_part": "The plants stand on the day they next want water, with cut-open pots showing each one's own soil, roots and saucer.",
+      "worst_part": "The collisions. Also flytraps split in two with a see-through gap and loose root tips, orchid flowers like thin propellers, and jade leaves folded into cabbage rosettes on sawn-off sticks."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 7.5,
+      "detail": 8,
+      "calm": 6.5,
+      "overall": 7.5,
+      "what_gives_it_away": "Even vector outlines and flat fills like a textbook diagram, jagged colour zones in the rubber plant leaves, leaves that stop just short of their stalks, and a flat yellow ground with a paragraph on top.",
+      "best_part": "Every plant is whole and recognizable in its own cut-open pot: bark in the clear orchid pot, the flytrap standing in water, the monstera on its pole, all placed on the day of their next drink.",
+      "worst_part": "It reads a little like a chart: rulers, dates, drops and a long sentence compete with the plants. Each plant has its own scale, so an 11 cm flytrap looks as big as a 140 cm olive, and the orchid flowers are dashed ghosts."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 5,
+      "idea": 6,
+      "true_to_the_thing": 4.5,
+      "detail": 5.5,
+      "calm": 5,
+      "overall": 4.5,
+      "what_gives_it_away": "Parts that do not join or fit: the orchid has a hole where leaves and roots should meet, the money plant's trunk floats above loose pups, the jade is pushed under the money plant, and leaves are cut by the screen edge.",
+      "best_part": "The large monstera leaf with cut, light-following strokes, and one bold printed-cloth style across all eight.",
+      "worst_part": "The crowded middle: flytrap, jade, money plant and their names jam together, the flytrap's white base looks like a smiling mouth, and the jade looks like a palm tree."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 6.5,
+      "idea": 6,
+      "true_to_the_thing": 5.5,
+      "detail": 6,
+      "calm": 7,
+      "overall": 6,
+      "what_gives_it_away": "The cloth is only a smooth gradient with a dashed line for a hem, the monstera slits are evenly repeated, the orchid roots are bent tubes with square green ends, and 'Touch a plant.' floats in an empty strip.",
+      "best_part": "Bold, warm cut-print drawing with one hand throughout. The big monstera leaf and the cream-edged rubber plant are known at a glance, and everything has room.",
+      "worst_part": "Some plants are not true: the orchid has only strawberry-like buds and no flower, the jade is a small palm with ringed trunks, and the monstera and olive are cuttings rather than his living plants."
+     }
+    ],
+    "ranking": [
+     "D",
+     "A",
+     "C",
+     "B"
+    ],
+    "same_idea": [
+     [
+      "C",
+      "D"
+     ],
+     [
+      "A",
+      "B"
+     ]
+    ],
+    "why": "D and A are the cleaned-up versions of the two ideas: things join, names are readable and nothing collides, while C and B show the same drawings with overlaps, holes and cut edges that jump out in two seconds. D leads because its plants are whole, living in their own pots with true roots and soil, and their place on the screen says when each wants water. A is the warmer and calmer picture, but it is a pattern of cuttings with a flowerless orchid and a palm-like jade, and it says nothing about his own plants."
+   }
+  },
+  {
+   "s": "pens",
+   "k": 0,
+   "r": {
+    "screens": [
+     {
+      "letter": "A",
+      "made_by_people": 6,
+      "idea": 6.5,
+      "true_to_the_thing": 6.5,
+      "detail": 7,
+      "calm": 6.5,
+      "overall": 6.5,
+      "what_gives_it_away": "The wood is evenly spaced procedural contour lines, not grain. The shadows break into cross-hatch and moiré, pen edges are jagged, and the window light is a stock mood device.",
+      "best_part": "The uncapped pens are the dry ones, and one plain sentence explains it. State is shown by the objects themselves, with good slab type and a true sense of scale and age.",
+      "worst_part": "The buzzing striped table competes with the pens and runs behind the captions. The oldest pens are small and their chasing turns to dark noise. The TWSBI barrel is flat stripes without facets, the 823 has hard-edged orange blocks, and the headline can be misread as calling the Parker the oldest pen."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 7.5,
+      "idea": 7.5,
+      "true_to_the_thing": 7.5,
+      "detail": 8,
+      "calm": 7,
+      "overall": 8,
+      "what_gives_it_away": "The handwriting is one uniform monoline script with a roughened edge, identical for every nib. Every pen has the same straight white highlight at the same angle, and the ink blots are tidy stamped circles.",
+      "best_part": "Pens lie on pink blotting paper, each named in the ink it holds and in faded grey when dry, with mirrored blotted writing behind. The pens are large, with convincing wave chasing, gold caps, striated green and brushed Makrolon.",
+      "worst_part": "Names are squeezed between the pens and some touch the barrels. The Parker 51 tail is too pointed, the Ranga ebonite is a soft camouflage blur, and the TWSBI cap interior is muddled with a floating white block. No nib is visible anywhere."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 2,
+      "idea": 7,
+      "true_to_the_thing": 3.5,
+      "detail": 4.5,
+      "calm": 3,
+      "overall": 2,
+      "what_gives_it_away": "Three broken-image icons in empty outlined boxes where the Onoto, TWSBI and Ranga should be. Nobody looked at it before handing it over.",
+      "best_part": "The six pens that did load are well modelled, on the same good blotter-and-ink idea.",
+      "worst_part": "A third of the collection is missing. The mirrored writing also collides with the Onoto name, and the TWSBI name runs over the Lamy."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 5,
+      "idea": 6.5,
+      "true_to_the_thing": 5.5,
+      "detail": 6.5,
+      "calm": 4.5,
+      "overall": 5,
+      "what_gives_it_away": "Dense computed line grain with moiré, a visible seam in the wood at lower left, cross-hatched shadows, and a dramatic window shadow laid over everything without regard for the text.",
+      "best_part": "The dry pens lie open and the inked ones capped, and the sentence says so clearly. The Ranga's rippled ebonite is rich.",
+      "worst_part": "The five-line headline is jammed between the Esterbrook caption and the Pelikan, with a dark shadow bar running through it. The TWSBI is opaque white instead of clear, and the Waterman clip and lever have gone dull grey and sunk into the barrel."
+     }
+    ],
+    "ranking": [
+     "B",
+     "A",
+     "D",
+     "C"
+    ],
+    "same_idea": [
+     [
+      "A",
+      "D"
+     ],
+     [
+      "B",
+      "C"
+     ]
+    ],
+    "why": "B gives the pens the most room and the best materials, and its idea comes from the hobby itself: blotting paper, with each name written in the ink that pen holds. A tells the state of each pen through open and closed caps and leaves its sentence room to breathe, though its striped table buzzes. D is the same table with crowding, shadows through the text and an opaque TWSBI, and C is B's idea delivered broken, with three pens missing."
+   }
+  },
+  {
+   "s": "pens",
+   "k": 1,
+   "r": {
+    "screens": [
+     {
+      "letter": "D",
+      "made_by_people": 4,
+      "idea": 7,
+      "true_to_the_thing": 6,
+      "detail": 7,
+      "calm": 4,
+      "overall": 5,
+      "what_gives_it_away": "Wood grain is mechanical parallel lines with moiré and a visible tile seam above the Ranga. The headline is jammed under the Esterbrook caption, and shadow bars run through the text.",
+      "best_part": "The dry pens lie uncapped with their nibs showing, the inked ones are capped, and one human sentence explains it. Relative pen sizes are believable.",
+      "worst_part": "The big sentence collides with the Esterbrook label and has window-bar shadows across it. The TWSBI is opaque milky white instead of clear."
+     },
+     {
+      "letter": "C",
+      "made_by_people": 2,
+      "idea": 7,
+      "true_to_the_thing": 4,
+      "detail": 5,
+      "calm": 3,
+      "overall": 2,
+      "what_gives_it_away": "Three broken-image icons with empty outlined boxes where the Onoto, TWSBI and Ranga should be. Mirrored blot text also runs through the Onoto name.",
+      "best_part": "The six pens that do appear are large and convincing, especially the Pelikan M800 and Lamy 2000, with names written in each pen's ink.",
+      "worst_part": "A third of the collection is missing, so the screen is visibly broken."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 7,
+      "idea": 8,
+      "true_to_the_thing": 8,
+      "detail": 8,
+      "calm": 7,
+      "overall": 8,
+      "what_gives_it_away": "The handwriting has a uniform crumbly edge and identical slant, like a font with a filter. Every pen has the same studio highlight, and the ink blots are too perfectly round.",
+      "best_part": "Pens lie on pink blotting paper with each name written in the ink that pen holds, the dry ones in faint grey, and mirrored blotted lines around them. The Pelikan stripes, Lamy brushed Makrolon, Parker arrow clip and Waterman Clip-Cap are recognisable at once.",
+      "worst_part": "Names squeeze between the pens and touch them (Esterbrook J, Ranga, TWSBI). The Ranga ebonite is a blurry camouflage, the chased rubber is too wavy, the Parker's tail is too pointed, and all pens are nearly the same length."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 6,
+      "idea": 7,
+      "true_to_the_thing": 7,
+      "detail": 8,
+      "calm": 6,
+      "overall": 7,
+      "what_gives_it_away": "The wood is drawn as even vector lines that shimmer against the hatched shadows. The clips and lettering on the pens are jagged, and the Pilot's amber is cut into hard blocks.",
+      "best_part": "Uncapped means dry: three open pens with gold and steel nibs, six capped, and one warm sentence that tells it, in low window light. The Ranga's rippled ebonite and the truly transparent TWSBI are right.",
+      "worst_part": "The busy striped yellow table competes with the pens and captions. The two chased black pens at the top are small and murky, so their pattern is lost, and the Pilot's ink block looks flat."
+     }
+    ],
+    "ranking": [
+     "B",
+     "A",
+     "D",
+     "C"
+    ],
+    "same_idea": [
+     [
+      "B",
+      "C"
+     ],
+     [
+      "A",
+      "D"
+     ]
+    ],
+    "why": "B and A are the finished versions of two ideas that only somebody who uses pens would have: names written in each pen's own ink on blotting paper, and dry pens left uncapped on a sunlit table. B wins because its pens are larger, better lit and more exact, on a quieter ground; A tells more but its striped wood fights the pens. D is A with a crammed headline, shadow bars through the text and an opaque TWSBI, and C is B with three pens missing as broken images."
+   }
+  },
+  {
+   "s": "pens",
+   "k": 2,
+   "r": {
+    "screens": [
+     {
+      "letter": "C",
+      "made_by_people": 2,
+      "idea": 6,
+      "true_to_the_thing": 3,
+      "detail": 5,
+      "calm": 2,
+      "overall": 1,
+      "what_gives_it_away": "Three broken-image icons with empty grey frames where the Onoto, TWSBI and Ranga should lie; nobody opened it before sending.",
+      "best_part": "The six pens that did load are large and convincing, such as the brushed Lamy and the gold-capped Parker.",
+      "worst_part": "Three of nine pens are missing, and names run over the mirrored writing and over the pens above them."
+     },
+     {
+      "letter": "D",
+      "made_by_people": 5,
+      "idea": 7,
+      "true_to_the_thing": 6,
+      "detail": 7,
+      "calm": 4,
+      "overall": 5,
+      "what_gives_it_away": "The big sentence is jammed right under the Esterbrook label with a dark shadow bar running through it; the shadows show a mechanical cross-hatch, and the wood grain is computed and even.",
+      "best_part": "Dry pens lie open with nib and cap apart, inked ones are closed: a true fact shown by the objects themselves.",
+      "worst_part": "The crowded five-line sentence in the middle, and a TWSBI that looks like opaque white plastic instead of a clear demonstrator."
+     },
+     {
+      "letter": "B",
+      "made_by_people": 7,
+      "idea": 7,
+      "true_to_the_thing": 8,
+      "detail": 8,
+      "calm": 6,
+      "overall": 7,
+      "what_gives_it_away": "The names are a script font with roughened edges, and the faded mirrored writing and round ink blots are stationery props; the flat salmon pink looks chosen without an obvious reason.",
+      "best_part": "The pens are big and each is recognisable at once: clear TWSBI with oxblood ink and faceted barrel, amber Pilot with its ink level, wave-chased Waterman with Clip-Cap, brushed Lamy. Each name is written in the ink that pen holds.",
+      "worst_part": "Names are squeezed between the pens and touch them, on a loud pink. The Ranga's ebonite ripple is soft and blurry, more like camouflage, and no nib is seen anywhere."
+     },
+     {
+      "letter": "A",
+      "made_by_people": 6,
+      "idea": 8,
+      "true_to_the_thing": 7,
+      "detail": 7,
+      "calm": 7,
+      "overall": 7,
+      "what_gives_it_away": "The wood is evenly spaced computed lines like a filter, the shadows are a cross-hatched mesh, and a headline sentence sits printed on the table with nothing holding it.",
+      "best_part": "Pens on a table in window light: the three dry ones lie open with nib and cap beside them, the six inked ones are closed. The sentence explains it in one read, and the grandfather's Parker makes it personal.",
+      "worst_part": "The pens are small, above all the old ones at the top, so their chasing turns to dark mush. The busy striped wood competes with them, and the TWSBI barrel shows straight stripes instead of diamond facets."
+     }
+    ],
+    "ranking": [
+     "B",
+     "A",
+     "D",
+     "C"
+    ],
+    "same_idea": [
+     [
+      "B",
+      "C"
+     ],
+     [
+      "A",
+      "D"
+     ]
+    ],
+    "why": "B and A are whole and settled: B shows every pen large and true in material, with its name in its own ink, and A makes open against closed pens tell which are dry, with room for the sentence to breathe. D is A's idea with a crammed headline crossed by a shadow bar and a TWSBI that is no longer transparent. C is B's idea with three pens missing behind broken-image icons, which ends the look at once."
+   }
+  }
+ ]
+}

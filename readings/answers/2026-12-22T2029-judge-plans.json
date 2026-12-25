@@ -1,0 +1,681 @@
+{
+ "name": "judge-plans",
+ "what": "Blind reading of four plans for each of four requests, by three different readers",
+ "when_utc": "2026-12-22T20:29",
+ "helpers": 3,
+ "minutes": 1.0,
+ "tokens": 257363,
+ "pictures_from": null,
+ "result": [
+  {
+   "requests": [
+    {
+     "plans": [
+      {
+       "letter": "A",
+       "worth_to_him": 8,
+       "idea": 8,
+       "exact": 8,
+       "buildable": 7,
+       "overreach": 2,
+       "overall": 8,
+       "best": "Questions drawn from the pictures themselves: \"Forty pictures at the harbour in ten minutes. What happened?\"; and it keeps \"why you took them\"",
+       "worst": "Never says how the chat reaches the private website and its pictures; \"any change, even spelling, needs your yes\" will become a nuisance"
+      },
+      {
+       "letter": "B",
+       "worth_to_him": 6,
+       "idea": 4,
+       "exact": 7,
+       "buildable": 7,
+       "overreach": 1,
+       "overall": 6,
+       "best": "\"Corrections stay\": five corrections, rebuild, find all five; words and choices stored apart from the design",
+       "worst": "The plan everybody would write; safekeeping comes last although \"Don't rely on the book until part 5 works\", and how the file reaches the phone is left open"
+      },
+      {
+       "letter": "C",
+       "worth_to_him": 9,
+       "idea": 8,
+       "exact": 8,
+       "buildable": 8,
+       "overreach": 4,
+       "overall": 8,
+       "worst": "A rented server, a second company every night and a restore every three months: running cost and upkeep for ten years"
+      },
+      {
+       "letter": "D",
+       "worth_to_him": 7,
+       "idea": 5,
+       "exact": 7,
+       "buildable": 7,
+       "overreach": 4,
+       "overall": 7
+      }
+     ],
+     "ranking": [
+      "C",
+      "A",
+      "D",
+      "B"
+     ],
+     "why": "C and A understand that the pictures survive and the reason for them does not, so they ask what the pictures cannot show and stop to test after a month whether the page still moves him. D and B plan a sound photo page with a map, but nothing in them checks whether he would ever want to open it again."
+    },
+    {
+     "request": "spanish",
+     "plans": [
+      {
+       "letter": "A",
+       "worth_to_him": 7,
+       "idea": 6,
+       "exact": 6,
+       "buildable": 7,
+       "overreach": 1,
+       "overall": 6,
+       "best": "\"A radio play in which you have a part\", with surprise replies such as the café being out of coffee",
+       "worst": "Rests on a home-made web player that must run with the screen locked, and never tests him against a live person"
+      },
+      {
+       "letter": "B",
+       "worth_to_him": 8,
+       "idea": 8,
+       "exact": 9,
+       "buildable": 7,
+       "overreach": 4,
+       "overall": 8,
+       "best": "\"Press 'back' on your headphones when you miss a line, and it returns the next day\"; the caller \"has not seen the script and improvises\"",
+       "worst": "110 episodes, a custom player and several native speakers: a lot to produce, and the headphone button is the fragile part"
+      },
+      {
+       "letter": "C",
+       "worth_to_him": 9,
+       "idea": 7,
+       "exact": 9,
+       "buildable": 9,
+       "overreach": 3,
+       "overall": 9,
+       "best": "Uses the podcast app he already has because web audio stops on lock; stranger plays staff in weeks 8, 15 and 20 \"with changed details\"",
+       "worst": "Computer voices need every new phrase heard by a native speaker, and four new episodes a week plus repeats may feel thin"
+      },
+      {
+       "letter": "D",
+       "worth_to_him": 8,
+       "idea": 7,
+       "exact": 8,
+       "buildable": 6,
+       "overreach": 5,
+       "overall": 7
+      }
+     ],
+     "ranking": [
+      "C",
+      "B",
+      "D",
+      "A"
+     ],
+     "why": "The best two train the reply, prove it with an unknown native speaker who changes the details, and say what to cut when he falls behind. C wins because it needs no new player and has an honest way out after five episodes, while D hangs on slow paid recordings and A only ever lets him grade himself."
+    },
+    {
+     "request": "harbour",
+     "plans": [
+      {
+       "letter": "A",
+       "worth_to_him": 6,
+       "idea": 4,
+       "exact": 8,
+       "buildable": 8,
+       "overreach": 1,
+       "overall": 6,
+       "best": "The day ends when you light the lamp; \"Never more than six played evenings without one\" proven over 1,000 pretend years",
+       "worst": "Finds are a list of 120 unlock conditions; goods in, building out is the harbour game everyone would plan"
+      },
+      {
+       "letter": "B",
+       "worth_to_him": 9,
+       "idea": 9,
+       "exact": 9,
+       "buildable": 8,
+       "overreach": 1,
+       "overall": 9,
+       "best": "Real moon and tide: \"the same hour keeps looking different: boats afloat tonight, bare sand and an old wreck a week later\"",
+       "worst": "Slow sand and tide effects may be too subtle to notice or to link to what he built, and 120 discoveries remain a big drawing job"
+      },
+      {
+       "letter": "C",
+       "worth_to_him": 6,
+       "idea": 4,
+       "exact": 7,
+       "buildable": 8,
+       "overreach": 2,
+       "overall": 6,
+       "best": "\"If placing pieces isn't pleasant by itself, fix that first\"; stop at 60 and add only where the simulation shows gaps",
+       "worst": "Five building pieces and stock boat models for a whole year; borrowed from Townscaper and Neko Atsume with no idea of its own"
+      },
+      {
+       "letter": "D",
+       "worth_to_him": 8,
+       "idea": 8,
+       "exact": 9,
+       "buildable": 8,
+       "overreach": 3,
+       "overall": 8,
+       "best": "\"Move a wall and the water behind it turns calm at once\"; guests \"leave something behind that changes the harbour\"",
+       "worst": "A cap of two finds a week and 40 guests times three can feel like a checklist; seasonal guest batches bind the builder for a year"
+      }
+     ],
+     "ranking": [
+      "B",
+      "D",
+      "A",
+      "C"
+     ],
+     "why": "B and D make the water itself answer what he builds, so discoveries have a cause he can see, and B's real tide makes the same evening hour different without any new content. A and C are careful and testable, but their year rests on working through a table of unlocks."
+    },
+    {
+     "request": "money",
+     "plans": [
+      {
+       "letter": "A",
+       "worth_to_him": 7,
+       "idea": 6,
+       "exact": 8,
+       "buildable": 7,
+       "overreach": 1,
+       "overall": 7,
+       "best": "Uses hledger instead of building the hard part, and fails to \"no verdict\", only the account and the difference",
+       "worst": "Target \"starts as your average over the last twelve months\", which measures habit and not whether he is on track; needs an installed tool and import rules"
+      },
+      {
+       "letter": "B",
+       "worth_to_him": 8,
+       "idea": 7,
+       "exact": 9,
+       "buildable": 8,
+       "overreach": 2,
+       "overall": 8,
+       "best": "Goal is a total and a date turned into a monthly amount; \"Put aside\" calculated two ways that must agree, and planted errors must raise an alarm",
+       "worst": "He has to work out a past month by hand from the statements, and types balances every month"
+      },
+      {
+       "letter": "C",
+       "worth_to_him": 6,
+       "idea": 3,
+       "exact": 7,
+       "buildable": 6,
+       "overreach": 1,
+       "overall": 6,
+       "best": "\"Every proof runs on your three real months before a part counts as finished\"",
+       "worst": "No verdict across all four accounts until part 4, needs three months of files and a target before starting, and says nothing on how to find that target"
+      },
+      {
+       "letter": "D",
+       "worth_to_him": 8,
+       "idea": 7,
+       "exact": 9,
+       "buildable": 9,
+       "overreach": 1,
+       "overall": 8,
+       "best": "\"You get a real answer before any import exists\"; then \"Delete a row, double one, flip a sign and change one cent. Each must stop the verdict\"",
+       "worst": "The history file he must drop in again each month is easy to lose or mix up, and four balances are typed every time"
+      }
+     ],
+     "ranking": [
+      "D",
+      "B",
+      "A",
+      "C"
+     ],
+     "why": "D and B give a real answer from typed balances on the first day, tie it to a goal with a date, and prove the checks by planting errors and by an independent calculation. A and C check the balances just as strictly, but A's target only mirrors his past and C makes him wait until the last part for the one answer he asked for."
+    }
+   ]
+  },
+  {
+   "requests": [
+    {
+     "request": "money",
+     "plans": [
+      {
+       "letter": "D",
+       "worth_to_him": 7,
+       "idea": 6,
+       "exact": 9,
+       "buildable": 7,
+       "overreach": 2,
+       "overall": 8,
+       "best": "One readable answer, \"340.15 ahead since January\", with \"Markets: −512.30, not counted\"; the tests delete a row, double one, flip a sign and change one cent, and each must stop the verdict",
+       "worst": "\"a page on your computer\", though I only have a phone; I also type four balances and look after a history file myself every month"
+      },
+      {
+       "letter": "C",
+       "worth_to_him": 5,
+       "idea": 4,
+       "exact": 7,
+       "buildable": 5,
+       "overreach": 2,
+       "overall": 5,
+       "best": "\"Change in total equals saved plus market gain or loss\" is one check that closes the whole sum",
+       "worst": "Needs three months of files, statements and a target before anything starts; part 1 counts mortgage payments as spending, so the first answer is wrong; computer only"
+      },
+      {
+       "letter": "B",
+       "worth_to_him": 6,
+       "idea": 5,
+       "exact": 9,
+       "buildable": 5,
+       "overreach": 3,
+       "overall": 6,
+       "best": "\"Put aside\" is calculated twice, from balances and from income minus spending, and \"Both must agree\"",
+       "worst": "\"you work out one past month by hand from the statements\" is homework for me; a Python program with a folder on a computer I don't use"
+      },
+      {
+       "letter": "A",
+       "worth_to_him": 6,
+       "idea": 6,
+       "exact": 7,
+       "buildable": 7,
+       "overreach": 3,
+       "overall": 7,
+       "best": "The target \"starts as your average over the last twelve months\", so there is nothing to set up; it uses hledger instead of rebuilding it and reminds me on the 4th",
+       "worst": "\"drop your CSV files into a folder and double-click\" is impossible on a phone; the checks are never tested with planted mistakes, and the verdict only comes in part 3"
+      }
+     ],
+     "ranking": [
+      "D",
+      "A",
+      "B",
+      "C"
+     ],
+     "why": "D gives a real verdict in the very first part, keeps markets out of it, and proves its own alarms with planted mistakes and an independent calculation. All four wrongly assume a computer, but D's single offline page is the closest to working on my phone, while the others need installed programs, hand work or a long preparation."
+    },
+    {
+     "request": "harbour",
+     "plans": [
+      {
+       "letter": "D",
+       "worth_to_him": 8,
+       "idea": 8,
+       "exact": 9,
+       "buildable": 8,
+       "overreach": 3,
+       "overall": 8,
+       "best": "\"Move a wall and the water behind it turns calm at once... You discover by building, not by waiting\"; ten harbours worked out on paper from the rules would really find a mistake",
+       "worst": "40 guests with three finds each and a cap of two finds a week can feel like a checklist and a drip feed; the closing film is an extra"
+      },
+      {
+       "letter": "C",
+       "worth_to_him": 6,
+       "idea": 4,
+       "exact": 7,
+       "buildable": 7,
+       "overreach": 3,
+       "overall": 6,
+       "best": "Clear order with a stop rule: \"If placing pieces isn't pleasant by itself, fix that first\"",
+       "worst": "It says itself that it borrows from Neko Atsume: arrange things and see who comes; only five pieces for a whole year and stock boat models, so nothing that is its own"
+      },
+      {
+       "letter": "B",
+       "worth_to_him": 9,
+       "idea": 9,
+       "exact": 8,
+       "buildable": 7,
+       "overreach": 2,
+       "overall": 9,
+       "best": "The tide follows the real moon: \"boats afloat tonight, bare sand and an old wreck a week later\"; sand settles behind my wall and seals rest there",
+       "worst": "120 drawn discoveries in \"simple shapes and few colours\" could look poor; the sand and shelter rules have no proof of their own"
+      },
+      {
+       "letter": "A",
+       "worth_to_him": 5,
+       "idea": 3,
+       "exact": 7,
+       "buildable": 7,
+       "overreach": 3,
+       "overall": 5,
+       "best": "\"Boats never get stuck\", proved with 10,000 random harbours; every evening shows at least one small change",
+       "worst": "\"goods pay for building\" is the usual resource game; finds simply turn up, with nothing that makes the year different"
+      }
+     ],
+     "ranking": [
+      "B",
+      "D",
+      "C",
+      "A"
+     ],
+     "why": "B and D have one living idea, water that answers what I build, and B adds the real moon and tide, so the same place is truly different every evening for a year without tricks. C and A are well-kept collecting games that I have seen before, with 120 finds as filling."
+    },
+    {
+     "request": "spanish",
+     "plans": [
+      {
+       "letter": "D",
+       "worth_to_him": 8,
+       "idea": 7,
+       "exact": 9,
+       "buildable": 5,
+       "overreach": 5,
+       "overall": 7,
+       "worst": "Even episode 1 needs real voices, then three speakers to record everything and three live calls: cost and delay while my five months run; the weekly tap-the-meaning check is close to a flashcard"
+      },
+      {
+       "letter": "C",
+       "worth_to_him": 8,
+       "idea": 6,
+       "exact": 9,
+       "buildable": 7,
+       "overreach": 4,
+       "overall": 7,
+       "best": "\"half of every episode trains the answer\", then three different clerks at natural speed; real tests in weeks 8, 15 and 20 with a stranger",
+       "worst": "Goes back to \"switch to Pimsleur\" if it bores me; what I miss does not come back sooner, since every phrase follows the same timetable"
+      },
+      {
+       "letter": "B",
+       "worth_to_him": 9,
+       "idea": 8,
+       "exact": 8,
+       "buildable": 7,
+       "overreach": 4,
+       "overall": 8,
+       "best": "\"Press 'back' on your headphones when you miss a line, and it returns the next day\": it adapts with the phone in my pocket; I can miss one day in four and still finish",
+       "worst": "The headphone button in a web page with the screen locked is fragile on phones; 110 episodes and 300 lines to understand is a lot to produce and check"
+      },
+      {
+       "letter": "A",
+       "worth_to_him": 6,
+       "idea": 5,
+       "exact": 6,
+       "buildable": 7,
+       "overreach": 2,
+       "overall": 6,
+       "best": "\"a radio play in which you have a part\"; the first session is tried on a real train ride before more is made",
+       "worst": "Nobody but me judges my speaking: I \"compare\" myself \"with the model answer\", so there is no proof I can do it with a real person"
+      }
+     ],
+     "ranking": [
+      "B",
+      "D",
+      "C",
+      "A"
+     ],
+     "why": "B trains the reply like D and C, but it is the only one that learns what I missed from my headphones on the train, and it plans honestly for missed days and real calls. D has the best sound and proof but depends on costly recordings from the first episode; A never tests me with a real person."
+    },
+    {
+     "plans": [
+      {
+       "letter": "D",
+       "worth_to_him": 7,
+       "idea": 5,
+       "exact": 8,
+       "buildable": 7,
+       "overreach": 4,
+       "overall": 7,
+       "worst": "A synced cloud folder is my job to set up, and a print PDF with a test print is something I never asked for; the page itself is the usual day by day with a map"
+      },
+      {
+       "letter": "C",
+       "worth_to_him": 8,
+       "idea": 8,
+       "exact": 9,
+       "buildable": 6,
+       "overreach": 5,
+       "overall": 8,
+       "worst": "A rented server, a second company every night and restore tests every three months: running costs and upkeep that are not named as such"
+      },
+      {
+       "letter": "B",
+       "worth_to_him": 6,
+       "idea": 4,
+       "exact": 7,
+       "buildable": 7,
+       "overreach": 1,
+       "overall": 6,
+       "best": "\"Correct it by talking: 'that was Tuesday', 'swap that photo'\", and the proof that five corrections survive a rebuild",
+       "worst": "\"Point me to a folder\" and copying to \"an external disk\" don't fit a phone; the page is what everybody would plan"
+      },
+      {
+       "letter": "A",
+       "worth_to_him": 9,
+       "idea": 9,
+       "exact": 9,
+       "buildable": 8,
+       "overreach": 2,
+       "overall": 9,
+       "best": "\"Forty pictures at the harbour in ten minutes."
+      }
+     ],
+     "ranking": [
+      "A",
+      "C",
+      "D",
+      "B"
+     ],
+     "why": "A and C understand that what fades is the reason behind the pictures, and they get it out of me with questions drawn from my own photos; A does it with the least effort, works from the phone from the first part, and tests hard for words, dates and cut uploads. D and B make a tidy album with a map, but they leave folders and disks to me and give less reason to open it in ten years."
+    }
+   ]
+  },
+  {
+   "requests": [
+    {
+     "request": "harbour",
+     "plans": [
+      {
+       "letter": "B",
+       "worth_to_him": 8.5,
+       "idea": 9,
+       "exact": 8,
+       "buildable": 8,
+       "overreach": 2,
+       "overall": 8.5,
+       "best": "Real moon and tide: \"the same hour keeps looking different\"; \"the sea answers what you build\", sand settles behind your wall, seals follow",
+       "worst": "Only \"four robot players\", and up to ten played evenings without anything new; the exact wave, sand and tide rules are left to the builder"
+      },
+      {
+       "letter": "D",
+       "worth_to_him": 8,
+       "idea": 8,
+       "exact": 9,
+       "buildable": 7.5,
+       "overreach": 3,
+       "overall": 8.2,
+       "best": "\"Move a wall and the water behind it turns calm at once\"; ten harbours worked out on paper, \"every square must match\"",
+       "worst": "A hard cap of \"at most two finds per week\" stretches content by rationing and sits badly with \"You discover by building, not by waiting\"; 40 guests with three stages is a lot of work"
+      },
+      {
+       "letter": "A",
+       "worth_to_him": 5.5,
+       "idea": 4,
+       "exact": 7.5,
+       "buildable": 7.5,
+       "overreach": 2,
+       "overall": 5.8,
+       "best": "\"1,000 pretend years, including lazy builders\" with never more than six played evenings without a find",
+       "worst": "The game anyone would plan: goods in, buildings out, a logbook of 120 items; no reason why it surprises in month nine"
+      },
+      {
+       "letter": "C",
+       "worth_to_him": 5.5,
+       "idea": 4,
+       "exact": 7,
+       "buildable": 8,
+       "overreach": 3,
+       "overall": 5.7,
+       "best": "Concrete start: \"Grid of 24 × 24, quay and house, undo\", ready-made boat models, \"100 taps with a thumb\"",
+       "worst": "Townscaper plus Neko Atsume by its own account; the 95% target lets one player in twenty run dry"
+      }
+     ],
+     "ranking": [
+      "B",
+      "D",
+      "A",
+      "C"
+     ],
+     "why": "B and D have a living rule (tide and sand, or calm water) from which discoveries follow, while A and C hang 120 items on a list. B wins narrowly because the real moon changes every evening by itself for a year, although D has the harder proofs."
+    },
+    {
+     "plans": [
+      {
+       "letter": "B",
+       "worth_to_him": 6,
+       "idea": 4,
+       "exact": 7,
+       "buildable": 6,
+       "overreach": 1,
+       "overall": 6,
+       "best": "\"Corrections stay\": five corrections, rebuild, find all five; words and facts stored apart from the design",
+       "worst": "\"Point me to a folder\" and \"stays on your devices\" never say how hundreds of phone pictures reach the builder; no proof of privacy"
+      },
+      {
+       "letter": "D",
+       "worth_to_him": 6.8,
+       "idea": 5.5,
+       "exact": 7.5,
+       "buildable": 7,
+       "overreach": 4.5,
+       "overall": 6.7,
+       "worst": "Print-quality PDF and a test print nobody asked for; ten random pictures checked by him is a thin date test"
+      },
+      {
+       "letter": "A",
+       "worth_to_him": 8.5,
+       "idea": 8,
+       "exact": 8.5,
+       "buildable": 8,
+       "overreach": 2,
+       "overall": 8.4,
+       "best": "Asks only what pictures cannot explain: \"Forty pictures at the harbour in ten minutes. What happened?\"; test pictures with \"a clock and date in the shot\"",
+       "worst": "Uses a web upload that it admits often strips locations, and offers only his memory as the remedy"
+      },
+      {
+       "letter": "C",
+       "worth_to_him": 8,
+       "idea": 7.5,
+       "exact": 8.5,
+       "buildable": 6.5,
+       "overreach": 5,
+       "overall": 7.6,
+       "worst": "Rented server, second company every night, a chat link and quarterly restores: running costs and upkeep for ten years"
+      }
+     ],
+     "ranking": [
+      "A",
+      "C",
+      "D",
+      "B"
+     ],
+     "why": "A and C understand that the reason behind the pictures is what gets lost, and ask for exactly that, with proofs that would catch a wrong word, day or missing file."
+    },
+    {
+     "request": "money",
+     "plans": [
+      {
+       "letter": "B",
+       "worth_to_him": 8.3,
+       "idea": 7,
+       "exact": 9,
+       "buildable": 7.5,
+       "overreach": 2,
+       "overall": 8.3,
+       "best": "\"Put aside: calculated from balances, then again from income minus spending\"; and it plants errors: \"remove a line, double one, change one by a cent\"",
+       "worst": "He must work out a past month by hand, and a Python program with SQLite must be installed on his computer"
+      },
+      {
+       "letter": "D",
+       "worth_to_him": 8.5,
+       "idea": 7.5,
+       "exact": 9,
+       "buildable": 8.5,
+       "overreach": 1.5,
+       "overall": 8.6,
+       "best": "\"Each month comes whole from one file, never merged\" removes the duplicate problem; someone else recomputes three months to the cent",
+       "worst": "\"Divides it by the months left\" leaves open whether the target moves each month; no monthly check that put away plus market equals the change in the total"
+      },
+      {
+       "letter": "A",
+       "worth_to_him": 7,
+       "idea": 6,
+       "exact": 8,
+       "buildable": 7.5,
+       "overreach": 2.5,
+       "overall": 7.1,
+       "best": "\"Saved + broker result = change in total, 0.00\", and no verdict if anything fails",
+       "worst": "Target \"starts as your average over the last twelve months\": on track then only means no worse than before; no planted-error test"
+      },
+      {
+       "letter": "C",
+       "worth_to_him": 6.3,
+       "idea": 4.5,
+       "exact": 7.5,
+       "buildable": 6.5,
+       "overreach": 1.5,
+       "overall": 6.3,
+       "best": "Every proof runs on \"three real months before a part counts as finished\"",
+       "worst": "Part 1 counts the whole mortgage payment as spending, so the first answer is knowingly wrong; saved from income minus spending depends on every line being sorted right"
+      }
+     ],
+     "ranking": [
+      "D",
+      "B",
+      "A",
+      "C"
+     ],
+     "why": "D and B give a first answer from typed balances, tie the target to a goal and a date, and test the checks themselves with planted errors and an independent recomputation. D edges ahead because one file per month and one offline page leave less that can go wrong; A and C have good identities but a weaker target or a misleading first part."
+    },
+    {
+     "request": "spanish",
+     "plans": [
+      {
+       "letter": "B",
+       "worth_to_him": 8.7,
+       "idea": 8.5,
+       "exact": 9,
+       "buildable": 8,
+       "overreach": 3,
+       "overall": 8.6,
+       "best": "Trains \"what people say back\"; press \"back\" on the headphones on a missed line and it returns next day; 72 + 24 + 14 = 110 episodes adds up and allows one day in four missed",
+       "worst": "Relies on its own web player for locked screen and headphone buttons, the shakiest part on a phone; several native speakers cost money"
+      },
+      {
+       "letter": "D",
+       "worth_to_him": 8,
+       "idea": 7.5,
+       "exact": 8.5,
+       "buildable": 7,
+       "overreach": 4,
+       "overall": 7.8,
+       "best": "\"A separate check measures the finished MP3s, not the script's settings\"; checks use a voice not heard that week",
+       "worst": "Three native speakers record everything: \"cost most and may run late\"; the weekly tap-the-meaning page is close to a flashcard quiz"
+      },
+      {
+       "letter": "A",
+       "worth_to_him": 6.5,
+       "idea": 5.5,
+       "exact": 6.5,
+       "buildable": 7,
+       "overreach": 2,
+       "overall": 6.4,
+       "best": "\"A radio play in which you have a part\", with surprise replies such as the café out of coffee",
+       "worst": "Never tested against a live person; \"seven understood\" of ten is self-judged, and normal speed waits until week three"
+      },
+      {
+       "letter": "C",
+       "worth_to_him": 8.2,
+       "idea": 7.5,
+       "exact": 8.7,
+       "buildable": 8.5,
+       "overreach": 3,
+       "overall": 8.2,
+       "best": "Private podcast feed avoids the locked-screen problem; pauses fixed as \"phrase length × 1.5 plus two seconds\"; allergy lines checked by two native speakers",
+       "worst": "Only about 60 new episodes with many repeats, and a fallback to \"switch to Pimsleur\" that gives up part of the request"
+      }
+     ],
+     "ranking": [
+      "B",
+      "C",
+      "D",
+      "A"
+     ],
+     "why": "B, C and D all train the reply rather than the question and prove it with an unknown native speaker improvising, which A never does. B leads with arithmetic that holds, a missed-line signal usable with a phone in the pocket, and the strictest check of the Japanese; C is the safest to build and D the costliest."
+    }
+   ]
+  }
+ ]
+}

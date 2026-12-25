@@ -1,0 +1,4123 @@
+{
+ "name": "which-was-made-by-hand",
+ "what": "Openings of all recorded builds two by two, also of different apps: a scale that does not depend on marks",
+ "when_utc": "2026-12-24T16:07",
+ "helpers": 189,
+ "minutes": 2.5,
+ "tokens": 2871612,
+ "pictures_from": null,
+ "result": [
+  {
+   "file": "000.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "001.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A has the more inventive idea (the Lübeck gate for the Lübeck job, roots and soil layers carrying the text, surveying poles as markers) but is drawn as flat vector art with a plain text block below, while B carries one coherent, convincingly real table through shoe, discard tray, cards, chip, printed felt and betting-box buttons down to the leather rail, with only small flaws such as the faint patches around the ace's corner indices."
+   }
+  },
+  {
+   "file": "002.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "003.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B builds a true, calm blackjack table with a chip tray, printed felt arcs, a stitched leather rail, tactile plaque buttons and a small strategy card, though the pips crowd the corner indices and the four's lower half is slightly off; A is tasteful, with a fitting typeface and strong photographs, but is a plain white stacked template with little made by hand beyond the pictures."
+   }
+  },
+  {
+   "file": "004.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A is a layered lake world with much to discover (grebe, angler, mirrored peaks and cabin, veined stones, the 88 record rings shrinking into the distance), though its cloud and arrow are plainer; B is a very convincing, cleanly made felt table with chip tray, shoe and printed arcs, but it is more expected, emptier in the middle, and its card indices are a little thin."
+   }
+  },
+  {
+   "file": "005.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "006.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B's layered paper-cut map with pins, shadows, threads from the little house and numbered pins that match the task list is a real idea made for exactly this and full of things to discover, despite some crowding around the house and labels, while A is beautifully calm and well set but is essentially one fine photograph with a headline and little else made by hand."
+   }
+  },
+  {
+   "file": "007.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "A is a beautiful, true photo of the bridge with well-set, personal text, but its layout is the familiar photo-over-text page, while B draws the very task as a schoolyard section with soil layers, climbing net, bare tree and brick school, counts the days left on a red-and-white surveyor's rod and gives Lübeck its green twin spires, so it looks invented by hand for this one person, despite the spires being cut off by the bar and some empty sky."
+   }
+  },
+  {
+   "file": "008.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "009.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B turns the closing dates into an illustrated land running down to the water, with recognisable places (Copenhagen's harbour houses, the Evoluon, the Holstentor, a schoolyard) that reward looking, though its labels touch the river, the thin serif reads less easily and the lower field is empty; A's boardwalk and plan-view trees are calmer, cleaner and more useful in their reasons, but repeat themselves and offer much less to discover."
+   }
+  },
+  {
+   "file": "010.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B's cutaway lake, with its pebbled bank, roots, mussel shells, buried bottle, red-finned fish, autumn shore and five distinct stones, is full of true, hand-made discoveries in one calm picture, despite a slightly awkward thumb over the stones and a plain brown lower area, while A is tasteful, calm and lets the photograph speak but, apart from its uneven thumbnail strip, stays close to a clean template with loose white gaps."
+   }
+  },
+  {
+   "file": "011.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A is one composed, calm lake scene cut open above and below the water, with heron, boat, crayfish, shells and individually drawn stones, and the text and the skipping arc explain the game within the picture; B's cut-paper city maps are a fine, true idea with rich detail, but its middle is plain text on flat blue, the \"y\" of \"Today\" runs into the line below, and the map strip at the bottom is cramped, with one map unlabelled."
+   }
+  },
+  {
+   "file": "012.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "A is beautiful and calm but rests almost entirely on one fog photograph with a familiar full-bleed layout, while B turns the jobs into a drawn riverbank where bloom, bud, roots and water carry real meaning, with distinct hand-made plants repeated in the day's tasks, despite slightly crowded labels, a blocky cloud and a cut-off right edge."
+   }
+  },
+  {
+   "file": "013.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A builds a convincing real table (acrylic shoe with card edges, curved felt print, stitched leather rail, laurel bet spot with chip stack, plaque buttons, chart and rules as cards) that stays calm, while B is tasteful and personal, with its background drawn from the photograph and a tiny filmstrip, but has a large empty upper third with faint blocky smearing and much less to discover."
+   }
+  },
+  {
+   "file": "014.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B gives almost every job its own drawn place (Holstentor for Lübeck, Vejle's wave building, heron in the reeds, lighthouse) in a landscape running from today's beach out to the sea, so there is much to discover and it feels made for her, though it is somewhat crowded and clip-art-like in places; A's planting-section timeline is a clever, calm and finely drawn idea, but its plants overlap and repeat, its numbers are cryptic, and the rest of the screen is plain text."
+   }
+  },
+  {
+   "file": "015.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "016.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A builds a believable table with chip tray, shoe, printed felt, stitched leather rail, a betting layout as buttons and a small strategy card, though the dealer's five touches the left edge and \"Surrender\" is cramped in its field; B is flawless, calm and fitting with its fog photograph and fine sentence, but beyond the photograph it is only a few lines of type, with little to discover."
+   }
+  },
+  {
+   "file": "017.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A carries one embroidered idea through everything (stitched title, thread-built mountains and firs, loon, moored rowing boat, pebbles showing through the shallows, individually veined stones on a driftwood log), though the pebble beach is busy and the dashed arrow crosses it a little roughly, while B is calm and well set with a nice uneven hanging of the photographs and a small thumbnail strip, but leaves large empty areas and little made by hand beyond the photographs themselves."
+   }
+  },
+  {
+   "file": "018.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "B has more to discover in its pebbles, clear shallows, reflections and little hut, but its repeated clouds and mountains look like stock vector art, its foam line is crude and its stone looks like wood, while A is a convincing real table where the chip tray, printed arcs, ornate card back, 'By Heart' chip and hand-signal betting boxes all serve the purpose, despite rather blank cards."
+   }
+  },
+  {
+   "file": "019.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "equal",
+     "by": 0
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "B has more to discover (village, heron, grebe, clinker boat, pebbles under clear water), but its stone looks pasted on and its mountains look computer-rendered, while A holds together as one real table, with an engraved Goodall ace, a loaded shoe, chips, a stitched rail and the choices printed on the felt as betting boxes."
+   }
+  },
+  {
+   "file": "020.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A is calm, true and nearly flawless, but rests on one strong photograph with a plain serif line over it, while B invents an embroidered landscape where each job is a plant in bloom, bud or seed along a dated post, with far more made by hand to discover, despite some crowding, dim labels on the dark water and an abrupt river mouth."
+   }
+  },
+  {
+   "file": "021.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "022.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B turns the saved jobs into a landscape ordered by deadline, each with its own true little place (Lübeck's Holstentor, Vejle's wave building, heron, lighthouse), so there is far more to discover, though it is crowded, a bit clip-art-like and its willow is clumsy; A's boardwalk timeline and plan-view trees are calmer, finer and clearer to read, but it is mostly text with few drawings."
+   }
+  },
+  {
+   "file": "023.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A turns the job search into a layered paper-relief map with pins, letter threads and a small house, all tied crisply to three clear tasks, while B's lake is rich and calm (grebe, heron, rowing boat, village, pebbles under water) but is a more expected scene, with a stone that looks pasted on and slightly computer-rendered mountains."
+   }
+  },
+  {
+   "file": "024.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B carries one embroidered idea through everything (satin-stitched title, thread mountains and firs, loon, moored boat, distance posts, pebbles seen through shallow water, four distinct stones on driftwood, a woven sound label) and stays calm despite a busy pebble shore, while A is tasteful, quiet and right for the photographs, with a nice uneven thumbnail strip, but its own design is plain type on white with loose gaps and little to discover beyond the photos."
+   }
+  },
+  {
+   "file": "025.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A is a convincing, calm table with a real shoe, discard tray, printed felt and buttons drawn as betting boxes, but it is the expected picture, with visible patches behind the ace's corner indices and large plain felt areas; B's cut-paper city plans, carved lettering, water lines and dated ruler strip form one distinctive hand-made world full of true detail, despite a plain text middle and a slightly crowded strip at the bottom."
+   }
+  },
+  {
+   "file": "026.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B's lake, with banded coloured pebbles fading into deep water, a waterline, reflections and snowy peaks, is rich, true and calm all over, despite flat cut-out clouds and a slightly pasted stone; A's planting-section timeline of trees, reeds and survey poles is the cleverer, more personal idea, but it is small, tangled in the middle, and sits above a long stretch of plain text."
+   }
+  },
+  {
+   "file": "027.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B reads as a real table seen from the seat, with an engraved Goodall ace, ornate blue backs, a deep metal shoe, a chip tray and the choices printed on the felt as betting boxes, while A has a nice clay chip, plaques and stitched leather but plainer cards, a flat toy-like shoe, floating mini cards with labels and more empty green, so it feels more like an app."
+   }
+  },
+  {
+   "file": "028.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A is a whole drawn world, with veined and banded pebbles that carry on under clear water, a reflected hut and mountains, and a stone ready to throw, though its clouds and peaks are somewhat stylised and repetitive; B is flawlessly calm, with its headline set well in the photograph's empty sky, but almost all its richness comes from the photograph and little beyond good type was made around it."
+   }
+  },
+  {
+   "file": "029.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "030.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "031.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "032.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A is a full, layered cut-paper lake with true things to discover (grebe, angler, broken reflections, banded pebbles, a shrinking trail of 88 rings) that also explains the throw, while B is calm and tasteful with a nice uneven horizon-aligned strip of photographs and a personal voice, but leaves large empty areas and has little made by hand beyond the photographs themselves."
+   }
+  },
+  {
+   "file": "033.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A turns the deadlines into a hand-drawn landscape running down to the water, with a recognisable, particular scene for each job (Nyhavn, the Evoluon, the Holstentor, a schoolyard), though its lower part is empty and the \"24 Thu\" label touches the river; B's court cards, shoe, chips and felt are very convincing and cleaner in execution, but it is the expected casino table with large, plain outlined buttons."
+   }
+  },
+  {
+   "file": "034.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "A is calm and beautiful, but that comes mostly from one fine fog photograph with plain type and a tiny thumbnail over it, while B carries a stitched landscape all the way through, where each plant's state says whether a job is worth it, with an embroidered title, a thread timeline and a date post, despite some crowding and low-contrast labels in the water."
+   }
+  },
+  {
+   "file": "035.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "036.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "equal",
+     "by": 0
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A draws a recognisable Holstentor with bare pollarded trees, roots, worms, stones and surveying poles that carry the day's tasks, clearly made for this one person, though the lower half is a little crowded and the vector drawing slightly stiff; B is beautifully calm and typographically sure, with a true sentence set into the fog, but beyond the photograph there is little made or to discover."
+   }
+  },
+  {
+   "file": "037.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A is one rich, coherent hand-inked scene, with true reflections, forested snowy peaks and individually drawn wet pebbles under clear water, that feels lovingly made and calm, while B has the cleverer idea (a landscape-section drawing and surveyor's-rod countdowns made for exactly this job search) but is drawn more plainly, with flatter empty areas and the cropped, bare spires below."
+   }
+  },
+  {
+   "file": "038.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A builds a true table with a chip rack that doubles as a scale, curved felt lettering, an engraved card back, a \"by heart\" chip and the real hand signals on the bet boxes, slightly marred by crowded pips and plain card faces, while B is beautifully calm, with the name set into the fog of a strong photograph, but rests mostly on that photo and plain text links with little made around it."
+   }
+  },
+  {
+   "file": "039.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B opens with a rich, true picture of the bridge and the slope, a confident title and a text written for exactly this family, with blue for walking and yellow for being carried, while A is calm and honest with a fitting typeface and personal captions but stays a plain stack of photographs under a slightly crowded header."
+   }
+  },
+  {
+   "file": "040.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B is a complete, believable table with felt, chip tray, shoe, arced print, stitched leather rail and actions printed as betting boxes, all calm and made for its purpose, while A has a lovely idea in the photo's colours bleeding into the page and a tiny filmstrip, but leaves a large empty top with blocky smears, an awkwardly cropped neighbour photo and thumbnails too small to enjoy."
+   }
+  },
+  {
+   "file": "041.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A is a very convincing, cohesive real table (chip tray, felt lettering, stitched leather, tile buttons) but a familiar one with plain cards, while B's cut through shore and lake, with roots, mussel, buried bottle, fish, reflections and five distinct stones, has more to discover and a more personal idea, despite its flat brown lower area and the awkwardly fading thumb over the stones."
+   }
+  },
+  {
+   "file": "042.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "043.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B draws a whole lake world with much to discover (snowy peaks, village, boat, grebe, heron, reflections, pebbles seen through the water), though the stone looks pasted on and the boat a little clip-art, while A is flawlessly calm and lets the photograph dissolve beautifully into the page with a fine line of text, but its richness comes from one photograph and little else is made."
+   }
+  },
+  {
+   "file": "044.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B gives the whole day at a glance and an illustrated land of recognisable places (Nyhavn-like houses, Evoluon, Holstentor, schoolyard) ordered by closing date down to the shore, much more to discover, while A is calmer and cleaner with a fine soil section and measuring-rod countdown but is mostly large text around one scene; B loses some ground through the date label running into the river, crowded captions and an empty green lower part."
+   }
+  },
+  {
+   "file": "045.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A reads at once as a real table, with an engraved Goodall ace, a packed shoe, curved felt lettering, a stitched rail and actions printed as betting boxes, all calm and in one material; B has the more inventive idea, a shore-to-horizon landscape with a small building or scene for each job and more to discover, but its flat vector pictures sit in crowded, evenly spaced rows with tight labels and look closer to stock illustration."
+   }
+  },
+  {
+   "file": "046.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "047.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A turns the day's task into a specific hand-drawn place (the Lübeck gate with bare trees, roots, worms, soil layers and surveyor's poles that carry into the navigation), which feels invented for exactly this person, while B is a very convincing and polished table with real chips, felt and leather, but a more expected idea with slightly plain cards and large empty felt."
+   }
+  },
+  {
+   "file": "048.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A is a lovingly composed lake with a grebe, boathouse, birches, moored boat, reeds with reflections, submerged pebbles and three distinct stones to discover, slightly let down by its flat sky and plain green footer, while B is a convincing, calm and cleanly made felt table with good chips, shoe and printed layout, but more conventional, with plain sans card indices, an empty 'My card' and much bare felt."
+   }
+  },
+  {
+   "file": "049.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A is a fully drawn world with engraved mountains and their reflection, pebbles fading under clear water, a veined stone and a wooden plank as menu, calm and full of things to discover, while B is tasteful and lets the photograph and its colours lead (horizon-aligned strip, tinted ground) but leaves large empty areas and has little made by hand beyond the photos themselves."
+   }
+  },
+  {
+   "file": "050.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B's full court cards, card shoe, chip rack, felt print and stitched leather rail look like a real table, though its outlined buttons are plain, while A's boardwalk timeline and plan-view trees are the more original, personal idea but are drawn more thinly, with repeated grass tufts and much plain text on a flat ground."
+   }
+  },
+  {
+   "file": "051.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B builds a world of its own from cut-paper-like city plans with moats, building shadows, a date ruler and chiselled lettering, tied to concrete tasks and reasons, despite a crowded lower strip and a \"Today\" headline that runs awkwardly tight into its sentence, while A is calm, clean and warmly worded but on this screen is one fine stock-like photo above plain text."
+   }
+  },
+  {
+   "file": "052.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "053.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B's shoe, chip tray, card backs, printed felt and stitched leather rail read as a real table, with the choices printed into the layout, despite a cropped dealer card and a tight \"Surrender\"; A has a lovely shore of pebbles seen through clear water and a tiny reflected cabin, but its clouds and peaks look like repeated vector shapes, the waterline is crude and the big red stone looks more like wood than stone."
+   }
+  },
+  {
+   "file": "054.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A's cutaway of lake and bank holds much to discover (roots, mussel, buried bottle, individual fish, five distinct stones, cabin with reflections) and is a real idea of its own, though the lower brown area is flat and the thumb sits awkwardly over the stones; B is a very convincing, coherent table with shoe, discard tray, printed felt and an ornate ace, and is carried out more evenly, but it is the expected picture with less to find."
+   }
+  },
+  {
+   "file": "055.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A lets one misty photograph fill the phone, with its sky flowing into the page colour and the sentence resting calmly in it, so it feels whole and handmade; B has more to discover (neighbouring photos apparently hung on a shared horizon, a tiny strip of all pictures with a red marker), but its small picture, cut-off edges and large empty grey-green gaps look scattered and unfinished at first sight."
+   }
+  },
+  {
+   "file": "056.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B is a drawn world with much to discover (banded stones, grebe, angler, cabin with its reflection, rings narrowing into the distance) that also explains the throw, slightly marred by a plain cloud and a heavy arrow, while A is calm, well set and true to the photographs but close to a clean template, with loose gaps and little of its own beyond the uneven thumbnail strip."
+   }
+  },
+  {
+   "file": "057.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "058.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A is a convincing, calm and cleanly made table with a chip rack that doubles as the card scale, curved felt print and a fine card back, though its cards are plain and much of the felt is empty; B turns the job search into a stitched landscape where each plant's state says whether a job is worth it, with far more to discover and a clearer hand, despite dim plants in the water, a label running into the shoreline and a slightly busy map."
+   }
+  },
+  {
+   "file": "059.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B turns a job list into a layered paper-relief map with real coastlines, shadowed pins, threads for letters sent and a small house as home, all tied to a clear numbered day list, while A has a lovely, true lake with coloured pebbles under clear water but is let down by blotchy flat clouds, a pasted-looking throwing stone and a plain line of instruction text."
+   }
+  },
+  {
+   "file": "060.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "061.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A is one complete stitched world, with embroidered mountains, pebbles seen through shallow water, a loon, a moored boat, distance posts and four distinct skipping stones, all rich yet calm; B's idea of jobs as plants in bloom, bud or leaf is the more inventive one and its flowers are lovely, but they sit on flat brown and flat sky with a pixelated cloud, crowded labels cut at the edge and a plain list below."
+   }
+  },
+  {
+   "file": "062.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A lets the fog photograph fill the screen, with its lilac tone carried into the bar below, a small newest picture, a quiet caption and navigation at the thumb, so it feels calmer and more hand-composed; B's weathered chair is a striking, richly textured picture that fits the sentence very well, but its harsher contrast and plainer header-and-title layout feel more like a standard template."
+   }
+  },
+  {
+   "file": "063.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B is a coherent cut-paper lake full of true, discoverable things (grebe, angler, mirrored peaks and hut, veined stones, the 88-skip ring trail that teaches the throw), while A is calm and personal with a fine colour-from-the-photo ground and contact strip, but leaves large empty areas, shows blocky smears in the background and has little made by hand beyond the photograph."
+   }
+  },
+  {
+   "file": "064.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A is a calm, flawless full-bleed photograph with one fine sentence, but little on it was made beyond choosing and setting type; B draws each job as its own true place (Lübeck's Holstentor, the Evoluon, Copenhagen's harbour houses, a schoolyard) along a river to the sea that takes what closes today, a far richer and more particular idea, despite small flaws such as the river touching the '24 Thu' label, the harbour water's hard edge and an empty lower field."
+   }
+  },
+  {
+   "file": "065.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A turns the job list into a landscape from beach to sea with its own fitting little drawing for almost every job (Holsten Gate, heron, lighthouse, Vejle's wave building) and today's three tasks largest in front, so it is richly made for exactly this despite some crowded rows, a clumsy willow and repeated boats, while B is beautifully calm and flawlessly set but rests mostly on one strong photograph, a fine sentence and a small thumbnail."
+   }
+  },
+  {
+   "file": "066.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A is a convincing, calm and very cleanly made real table with chip tray, felt print and leather rail, but its idea is the expected one and its cards and felt are fairly plain, while B's embroidered shoreline, where each job is a plant in bloom, bud or seed along a dated post, is far more inventive and full of things to discover, despite faint underwater labels and a slightly busy map."
+   }
+  },
+  {
+   "file": "067.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "068.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "069.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B is a whole drawn world to discover (village with church, moored rowing boat, grebe, heron in the reeds, broken reflections, pebbles seen through clear water), though the stone floats pasted-on with a hard shadow and the boat is flatter than the scenery, while A is flawlessly calm, with type set into the fog of a beautiful photograph, but rests almost wholly on that one picture and a familiar layout."
+   }
+  },
+  {
+   "file": "070.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A is one calm, coherent and true place, with hundreds of individual coloured pebbles fading under clear water, reflections and snowy peaks, weakened only by blobby clouds and a slightly soft stone; B has the more inventive idea, jobs as rooted, finely drawn plants on a bank, but its flat brown lower half, stepped cloud and crowded, cut-off labels carry it less completely."
+   }
+  },
+  {
+   "file": "071.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A turns the open jobs into a finely drawn planting section with trees, reeds, survey poles and a date scale that could only be for Nora, with specific, useful text below, slightly marred by crowded overlaps; B is calm and true with a lovely staggered horizon strip and personal voice, but leans on the photographs and leaves large empty areas with little else made by hand."
+   }
+  },
+  {
+   "file": "072.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "073.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A feels made for exactly this: a chip rack labelled 2 to A, an ornate card back, a \"by heart\" chip, a countdown card, and curved betting fields that name the real hand signals; B is calm and believable with its shoe and felt, but it is emptier, its tray and shoe are cropped awkwardly, and its card back, buttons and rail are plainer."
+   }
+  },
+  {
+   "file": "074.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B builds a true table with a drawn court card, a shoe full of cards, a chip tray, printed felt and stitched leather, only slightly weakened by plain, empty button boxes and an odd bracket line, while A is calm and tasteful with a fitting typeface and strong photographs but is otherwise a plain white template with little made by hand to discover."
+   }
+  },
+  {
+   "file": "075.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B is a complete, hand-drawn-looking place with individually inked pebbles, a shoreline, a wooden rail and mirrored mountains that is rich yet calm, while A's boardwalk timeline and plan-view trees are the more original idea for a landscape job search but its repeated planks and grass tufts and plain text area leave it thinner."
+   }
+  },
+  {
+   "file": "076.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A is a lovingly drawn lake full of true things to discover (grebe, boathouse with its boat, reeds with broken reflections, veined stones, pebbles seen through the shallows), only slightly hurt by a loud cartoon typeface and a flat green footer, while B is beautifully calm, with the photograph's fog running into the page and a fine typeface, but it rests almost wholly on one photograph and a few lines of text."
+   }
+  },
+  {
+   "file": "077.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "078.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "079.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A is a very convincing table with a real Goodall ace, shoe, chip tray and buttons printed on the felt, but B carries one embroidered idea through the whole scene (stitched peaks, firs, loon, moored rowboat, pebbles showing under the water, four distinct stones on driftwood), so it offers more to discover and feels more lovingly handmade, despite a slightly busy pebble shore and a plain dashed hint arrow."
+   }
+  },
+  {
+   "file": "080.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A turns the request itself into one composed, illustrated cross-section of a lake, with heron, boat, crayfish, shells and individually drawn stones to discover and the headline split above and below the water, while B is a very well made and true table with shoe, felt print, chip and stitched leather, but a more expected idea with emptier felt and somewhat heavy buttons."
+   }
+  },
+  {
+   "file": "081.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A has a personal voice, a well-chosen humanist typeface, true captions and an unusual uneven contact strip that marks the current photograph, though its spacing is a little loose; B is handsome, warm and more solidly composed, but its first screen is only a stock-like photo, a title and a paragraph, with little to discover beyond the blue and yellow map idea in the text."
+   }
+  },
+  {
+   "file": "082.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A has the richer, more inventive scene, with veined pebbles running under clear water and a tiny cabin with its reflection, but its scratchy clouds, stock-like vector peaks and hard white shoreline look less finished, while B's shoe, discard tray, cards, chip and printed felt with the actions set into the layout are convincingly real, calm and all of one piece."
+   }
+  },
+  {
+   "file": "083.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A's cutaway lake is one calm, complete scene with much to discover (individual stones, roach, roots, mussel, buried bottle, reflected autumn trees) and the throw is explained by the thumb itself, despite a plain brown lower part; B's cut-paper city maps are distinctive and finely drawn, but its middle is a plain text list on flat blue and the bottom strip is crowded and cropped."
+   }
+  },
+  {
+   "file": "084.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A's flower bank, with bloom for worth and roots for each job, is the more personal idea, but its stepped cloud, jagged plants, crowded cut-off labels and large flat brown area look rougher, while B's layered paper-relief map with real coastlines, shadowed pins, threads from the little house and numbers that match the list is richer, truer and more finished at first glance and up close."
+   }
+  },
+  {
+   "file": "085.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A's stitched landscape, with jobs as plants in bloom, bud or seed along a date post, is the richer and more original idea, but its dim plants on blue, labels touching the waves and scattered tufts look patchy, while B's cutaway lake with heron, boat, crayfish and selectable stones is one calm, confidently composed picture whose split headline explains the game."
+   }
+  },
+  {
+   "file": "086.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A's lake is drawn as one rich, calm picture, with engraved snowy peaks, a true reflection, pebbles fading under clear water and a veined stone ready to throw, while B's Lübeck gate with roots and soil layers carrying the text is the more inventive idea but is drawn flatter and stiffer, with coarse branches and plain, empty lower bands."
+   }
+  },
+  {
+   "file": "087.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A is a coherent cut-paper lake full of true, discoverable things (grebe, angler, striped reflections, veined slate, 88 shrinking rings for the real record), with only the plain cloud and slightly busy shore weaker, while B is beautifully calm and well set around a strong photograph and a fine sentence but offers little made detail beyond type on a full-bleed picture."
+   }
+  },
+  {
+   "file": "088.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "089.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B is a full, calm lake world with a village, rowing boat, grebe, heron in the reeds, true reflections and pebbles seen through clear water, though its stone looks a little pasted on; A's planting-elevation timeline of closing dates is the cleverer, more personal idea, but its trees and reeds tangle in places and the rest of the screen is plain text."
+   }
+  },
+  {
+   "file": "090.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A is a full, convincing table with true court cards, printed felt, edge-spotted chips, a loaded shoe and a stitched leather rail, let down only by plain outlined buttons and an empty bracket line, while B has the more original idea (a schoolyard drawn as a landscape section, with surveyor's-rod countdowns) but is flatter, with large empty areas and a second picture that is only two cropped spires."
+   }
+  },
+  {
+   "file": "091.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "092.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A is a complete, lovingly drawn autumn lake with much to discover (grebe, boathouse, rowing boat, reeds with reflections, pebbles under water, three distinct stones), slightly weakened by a chunky headline and a flat green foot, while B has a convincing real table with shoe, chips, leather rail and actions printed on the felt, but is more expected, has emptier areas, a dealer card touching the left edge and a cramped \"Surrender\"."
+   }
+  },
+  {
+   "file": "093.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B's full chip tray with readable denominations, grained and stitched leather rail, ivory plaque buttons and serif card indices look like a real table and stay calm, while A has the nicer ideas (actions printed on the felt, shoe, rules placard, a personal card to fill) but carries them out more flatly, with cropped chips and shoe, thin sans card indices, a blank-looking \"My card\" and a plain brown strip at the bottom."
+   }
+  },
+  {
+   "file": "094.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A's clear lake over coloured pebbles with mirrored mountains is beautiful and calm, but its cut-out clouds, blurry-textured stone and plain instruction text look less finished, while B turns every part into a true table object (shoe that takes back the misses, chart and rules cards, chip in a laurel, plaque buttons on stitched leather) and carries it through consistently, with only small flaws such as the tight Surrender label."
+   }
+  },
+  {
+   "file": "095.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A's cutaway lake shore holds far more to discover (roots, mussel shells, a buried bottle, spotted fish, reflected autumn trees, five distinct stones) and a more inventive idea, though its cut-off thumb and large plain brown area are weaker; B is a very convincing, tidier table with chip rack, printed felt and hand signals, but its cards are plain and it stays closer to the expected."
+   }
+  },
+  {
+   "file": "096.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "097.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A's weathered chair gives more to discover and fits the sentence very well, but its white page, tighter menu and harsher photo feel more ordinary, while B lets the misty sky become the page itself, with matching lilac, a humanist typeface and a quiet dated caption, so it reads as one calm, handmade whole."
+   }
+  },
+  {
+   "file": "098.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A's cut-paper city maps of the actual job places are the more original idea, but its middle is plain text on flat blue, and the \"y\" of \"Today\" runs into the line below; B carries its table through almost completely, with an engraved Goodall ace, a filled shoe, a chip tray, curved felt lettering used as the buttons and a stitched leather rail, all calm and true to the real thing."
+   }
+  },
+  {
+   "file": "099.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "100.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A builds a whole believable table (shoe, discard tray, ornate ace, chip in its betting circle, curved felt lettering, action fields printed on the cloth, leather rail as navigation) with only small flaws such as faint patches around the ace's indices, while B is a calm, well-set page with a fine photograph and personal text but is otherwise a plain photo-over-text layout with little made for it on this screen."
+   }
+  },
+  {
+   "file": "101.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A carries one embroidered idea through everything, from the stitched title, peaks and firs to the loon, the moored red boat, the distance posts and the pebbles seen through shallow water, though the dashed arrow and busy pebbles disturb it a little; B is a beautiful, calm and well-set page whose fog photograph melts into the ground, but nearly all its richness comes from the one photograph and little else is made by hand."
+   }
+  },
+  {
+   "file": "102.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A lets one fog photograph fill the screen, with her sentence set in its empty sky and the page colours taken from it, so it feels calm, personal and composed, while B offers more to discover (caption, place, date, price, a thumbnail strip by series) but sits on plain white with loose gaps and an unevenly stepped strip, and reads more like a tidy template."
+   }
+  },
+  {
+   "file": "103.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A has far more to discover (over twenty small scenes, layered by date) but reads as a crowded grid of flat stock-like icons, while B's inked, recognisable places (Holstentor, the Evoluon, the Copenhagen harbour) along one river, with three clear tasks and distinctive type, feel hand-made and calm, despite an empty lower part and a date label running into the river."
+   }
+  },
+  {
+   "file": "104.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "105.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B turns the closing dates into a drawn landscape with recognisable places (Copenhagen's harbour houses, the Evoluon, the Holstentor) flowing to the water that takes what closes today, clearly made for exactly this despite an empty lower field and a date touching the river, while A is calm and lets fine photographs speak but is a plain stacked template with little made by hand beyond the typeface and the wording."
+   }
+  },
+  {
+   "file": "106.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "107.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A draws the actual task as a landscape section (schoolyard with soil layers, climbing net, bare winter tree, brick school, someone at the door, then Lübeck's green twin spires, and surveying-pole countdowns), so there is much to discover and it is true to each job; B's plan-view boardwalk with a date marker and planting symbols is a clever, calm and more practical day view, but the planks and grass repeat and the plants say little about the individual jobs."
+   }
+  },
+  {
+   "file": "108.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B's cutaway lake, with pebble bank, roots, mussel shells, buried bottle, finned fish, mirrored autumn shore and five distinct stones, is full of true, invented detail, though the thumb covers a stone and the lower brown is a bit plain; A is beautifully calm and well set, but it is essentially one fine photograph with a sentence and four links, so little on it was made by hand."
+   }
+  },
+  {
+   "file": "109.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B carries one hand-made idea, an embroidered lake, through everything from the stitched title, firs and peaks to the loon, moored boat, distance posts, pebbles under water and four distinct stones, while A has convincing court cards, shoe, chips and felt but falls back on plain outlined button boxes and empty felt in its lower half, with a cropped shoe and a more expected casino look."
+   }
+  },
+  {
+   "file": "110.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B has more true, purpose-made things to discover (a clear shoe that missed hands go back into, a tiny strategy chart card, a laurel betting spot, casino-plaque buttons on stitched leather) and more genuine-looking cards, while A is calmer with lovely felt and a chip tray but has thin sans card indices, cramped pips, a blank \"My card\", flat outlined buttons and an empty blurred rail."
+   }
+  },
+  {
+   "file": "111.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A is a whole drawn place with much to discover (village with church, grebe, heron in the reeds, planked boat, reflections, pebbles seen through clear water) and stays calm, though the stone floats a little pasted-on and the peaks look slightly rendered; B is tasteful and personal, with its uneven hung strip of photographs and tiny contact row, but its detail comes mostly from the photographs and large areas around them stay empty."
+   }
+  },
+  {
+   "file": "112.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "113.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A turns the job list into a layered coastal landscape where each office has its own fitting little drawing (Holsten Gate for Lübeck, wave houses for Vejle, heron for Marsk) and nearness means urgency, though it is crowded with small labels and somewhat stock-like in its flat style, while B is beautifully calm and flawlessly set, with the photo's mist melting into the page, but rests almost wholly on one photograph and a sentence."
+   }
+  },
+  {
+   "file": "114.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B is one composed world from peaks, heron and boat down to crayfish, shells and choosable stones, with the headline split at the waterline into skipping and sinking, while A's idea of jobs as rooted plants in bloom or bud is the more surprising one but its jagged plants, pixel cloud, cut-off labels and large flat brown list area are less finished."
+   }
+  },
+  {
+   "file": "115.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "116.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "117.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A grows its whole page out of the photograph (sky above, sand below, the next picture peeking in, a tiny uneven contact strip, her own dry captions) and feels personally made, though the stretched background shows faint blocky smears and leaves empty areas; B is cleaner and very legible with a splendid photo and a warm, specific text, but its picture-over-title-over-paragraph layout is a familiar template."
+   }
+  },
+  {
+   "file": "118.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A feels like a real table at once, with its filled metal card shoe, engraved Goodall ace of spades, laurel betting spot, lettering printed on the felt and stitched leather rail, while B has the cleverer ideas (numbered chip rack, days-left strategy card, hand signals on the buttons) but leaves more bare felt, a plain ace and a blurry little card."
+   }
+  },
+  {
+   "file": "119.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A's Lübeck gate standing on soil layers that carry the text, with surveying poles as markers, is the more surprising idea, but its lower half is mostly plain text on dark bands and its tree crowns are scratchy, while B fills the whole screen with one coherent layered lake (mirrored mountains and hut, angler, grebe, shrinking ripple rings, individually veined stones) that feels handmade and calm despite a clumsy cloud."
+   }
+  },
+  {
+   "file": "120.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A is a whole drawn world with veined and banded pebbles, stones seen through clear water, a red hut with its reflection and snowy peaks, though its clouds and shoreline look a bit mechanical; B is calmer and cleaner, with type set beautifully into the fog, but nearly all its richness comes from the one photograph, and the small thumbnail and plain text links add little made by hand."
+   }
+  },
+  {
+   "file": "121.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "122.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A is a world made for exactly this person, with cut-paper city plans of real-looking places, a hand-cut \"Today\", a drawn waterline and a day ruler tied to the jobs, despite the crowded descender of the \"y\" and the slightly dense lower strip; B is beautifully calm and lets a strong photograph melt into the page with a fine sentence, but beyond the photograph and good type little is made or left to discover."
+   }
+  },
+  {
+   "file": "123.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B is a hand-drawn, coherent lake full of true things to discover (grebe, boathouse, reeds with reflections, birches, submerged pebbles, three distinct stones), slightly let down by a heavy title font and a flat green strip at the bottom, while A is calm, tasteful and lets the photographs speak but is a plain stacked template with little made by hand beyond type and spacing."
+   }
+  },
+  {
+   "file": "124.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "B's embroidered landscape, where each job is a plant in bloom, bud or seed along a dated post, is the richer and more personal idea, but its first screen is crowded, with dark labels on blue water, a cut-off label and sparse clip-like plants, while A's layered relief map with pins, threads from home and three numbered tasks is true, calm, instantly clear and finished with much more control."
+   }
+  },
+  {
+   "file": "125.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A turns the closing dates into a drawn planting section with trees, reeds and red-and-white survey poles that carry real meaning and suit her field, though the plants tangle around 8, 3 and 6 and plain text follows; B is calmer and cleaner, with the headline set neatly in the sky of a strong photograph, but beyond the photograph little on it was made specially."
+   }
+  },
+  {
+   "file": "126.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A is a convincing, true table with proper court cards, shoe, chips and stitched leather, but it is the expected idea, with plain outlined buttons and some empty felt; B turns the jobs into distinct, finely drawn plants whose bloom, roots and place by the water carry meaning and recur in the task list, which feels more invented and handmade despite a blocky cloud and a plain brown lower half."
+   }
+  },
+  {
+   "file": "127.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "128.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B is a whole, calm place with much to discover (village, moored clinker boat, grebe, heron in the reeds, reflections, pebbles showing through the shallows), though its stone floats somewhat pasted on and the mountains look slightly computer-rendered; A is very cleanly made, with its card shoe, stitched leather and plaque-like buttons, but stays closer to the familiar casino table."
+   }
+  },
+  {
+   "file": "129.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A is a lovingly drawn lake with a grebe, boathouse, birches, reeds with reflections and three individual stones to choose from, full of true things to discover though its heavy title font and flat green foot are weaker, while B is very calm and well set, with the headline resting in the photograph's empty sky, but its richness comes almost wholly from the photograph and little beyond good type was made around it."
+   }
+  },
+  {
+   "file": "130.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A reads as one hand-inked, true and calm lake, with engraved forested peaks, a faithful reflection and a dense bed of individually drawn pebbles fading under clear water, while B has the livelier ideas (88-ring record trail, grebe, angler, red hut, named slate) but its flat paper-cut layers, large empty blue areas, plain cloud, scattered stones and heavy arrow and headline look more generic and less calm."
+   }
+  },
+  {
+   "file": "131.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A's clear water over coloured pebbles and its mirrored mountains are lovely and true, but the clouds are crude blobs, the held stone is soft and pasted-on, and the hint is plain text; B's cut-paper city plans, with star fort, moats, shadowed buildings, matching cut lettering and a day ruler, form one distinctive hand-made world for this job search, despite the \"y\" of \"Today\" touching the line below and a crowded bottom strip."
+   }
+  },
+  {
+   "file": "132.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A's stitched landscape, where every job is a plant in bloom, bud or seed, is the richer and more original idea, but its red clumps, dim underwater plants and crowded labels look uneven, while B's shoe, discard tray, cards, chip and printed felt look convincingly real, calm and all of one piece, with only small flaws such as the faint patch at the ace's corner."
+   }
+  },
+  {
+   "file": "133.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "134.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "135.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A draws each task as its own true scene (schoolyard in section with soil layers, climbing net, brick school and clock, then Lübeck's green twin spires, with ranging rods counting the days), so it feels hand-made for this job search, while B's planting-section timeline of closing dates is a clever and useful idea but small, tangled where the reeds overlap, and followed by a plain column of text."
+   }
+  },
+  {
+   "file": "136.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B carries one embroidered idea through sky, peaks, firs, loon, rowboat, wet and dry pebbles and even the stitched label, so there is much to discover and it feels made by hand, while A is a convincing, calm table with fine chips and felt lettering but plainer cards with off-centre pips, large empty felt and a more expected idea."
+   }
+  },
+  {
+   "file": "137.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B draws a whole place with veined and banded pebbles, stones fading under clear water, broken mountain reflections and a tiny red-roofed cabin feel, all calm and inviting despite a slightly crude shoreline and busy pebbles, while A is tasteful, well set and lets the photograph speak but is mostly a clean white template with loose gaps and little of its own hand beyond the uneven contact strip."
+   }
+  },
+  {
+   "file": "138.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A lets one misty photograph fill the phone, with her sentence resting in its sky and the menu on its water, so it is calm, true and finished at once; B has more to discover (her note, place and date, the tiny filmstrip on an uneven horizon, ground colours that continue the photo), but its smeared, blocky background, the large empty area on top and the hard-cut sliver at the right look less resolved."
+   }
+  },
+  {
+   "file": "139.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A is a convincing, very cleanly made table with felt, chip tray, curved lettering and hand signals, though its layout is the expected one and the cards are rather bare; B turns deadlines into a hand-drawn map running down to the water, with recognisable places (Nyhavn, Evoluon, Holstentor) and small scenes to discover, which feels more invented for its person despite the empty lower meadow and a date label touching the river."
+   }
+  },
+  {
+   "file": "140.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B's layered paper-relief map, with real coastlines, pins, threads from the little house and numbered pins that match the day's tasks, is rich and made for exactly this job search, though its pins and labels crowd a little around the house; A is calm and true to the photographer, with a nice uneven strip of thumbnails, but it leaves large empty areas and shows little beyond one good photograph and plain text."
+   }
+  },
+  {
+   "file": "141.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A's cut through shore and lake, with roots, mussel, buried bottle, fish and five distinct stones, is an authored idea full of things to discover, despite the flat brown area, the thumb covering a stone and stray snow strips; B's felt, chips, shoe, cards and stitched leather are more convincingly rendered and the buttons fit the table layout, but it is the expected blackjack table, with the dealer's card touching the left edge and \"Surrender\" cramped in its box."
+   }
+  },
+  {
+   "file": "142.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "143.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "A is calm and beautifully set, its page colour melting into the fog of the photograph, but beyond that one picture and a line of type there is little made by hand, while B draws a whole lake cut open above and below the water, with heron, boat, crayfish, shells and veined stones to choose from, and splits its sentence at the waterline so the picture explains the game, though it is busier and some rock shapes are a little flat."
+   }
+  },
+  {
+   "file": "144.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B has a real engraved Goodall ace of spades, an ornate blue card back, a shoe packed with visible card edges, a laurel betting spot and curved bet boxes on red felt with stitched leather, so it feels like a real table made by hand, while A is calm and tidy but plainer, with a generic card back, a cropped dark shoe, a blank-looking \"My card\" and emptier felt; B's slightly crowded layout and oversized STAND lettering cost it little."
+   }
+  },
+  {
+   "file": "145.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "146.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A is a calm, coherent and true lake, with coloured pebbles seen through clear water, soft reflections and a tangible stone, marred only by blobby clouds and plain text; B has the richer idea, with each job as its own little landmark ordered by date from shore to sea, but its clip-art-like icons sit in a crowded grid with tight labels, a clumsy willow and overlaps."
+   }
+  },
+  {
+   "file": "147.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "148.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "149.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A turns each job into its own drawn section scene (schoolyard with soil layers, climbing net, clock tower, Lübeck spires, surveyor's-rod day counters), which feels invented by hand for Nora, while B is a very convincing, cleanly carried out felt table with true cards, chips and shoe but a more expected idea, with plain pips and a rather empty middle."
+   }
+  },
+  {
+   "file": "150.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "151.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A is a beautiful, calm full-bleed photograph with its sentence set perfectly in the fog, but little beyond the photo is made; B's drawn planting section, where trees and reeds stand on each job's closing day and grow with her wishes, is an original, true and detailed idea made for exactly this person, despite some crowded overlaps and plain text below."
+   }
+  },
+  {
+   "file": "152.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A carries the printed-felt idea through everything (curved lettered bet boxes as buttons, laurel around the chip, engraved Goodall ace, ornate card back in a metal shoe, curved stitched rail), while B has a fine queen, shoe and leather but falls back to plain left-aligned rectangular app buttons, an empty message tray and a flatter layout."
+   }
+  },
+  {
+   "file": "153.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A is a whole lake scene worked as if embroidered, with stitched peaks and firs, a loon, a moored boat, distance posts, a pebble bed seen through the water and four distinct stones on driftwood, while B is a very true and clean table with a fine shoe, chip and leather rail but stays closer to the familiar casino look, with emptier felt and plainer cards."
+   }
+  },
+  {
+   "file": "154.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B turns the jobs into a drawn landscape running from today's shore out to sea, with a fitting picture for each (Holsten Gate, heron, lighthouse, Vejle's wave building), despite tight rows and a clumsy willow, while A is a beautiful, calm and flawlessly set photograph with a strong sentence but little made beyond the photo and type."
+   }
+  },
+  {
+   "file": "155.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "156.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "A is a beautiful, calm full-bleed photograph with a fitting line and well-set type, but little beyond the photo is made; B turns the job search into an embroidered shoreline where each plant's state shows a job's worth, with stitched title, day thread and sewn labels, full of true detail despite slightly crowded, low-contrast spots in the water band and a label cut by the bottom bar."
+   }
+  },
+  {
+   "file": "157.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A is a convincing, coherent real table (shoe, discard tray, printed felt, ornate ace, buttons as felt markings), with small flaws such as visible patches behind the ace's corner indices and plain lower felt, while B's inked lake with its reflected peaks, individually drawn pebbles running under clear water and driftwood menu feels more hand-made, personal and calm, despite a somewhat oversized, heavy stone and an empty blue middle band."
+   }
+  },
+  {
+   "file": "158.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A turns the job list into a hand-drawn bank of distinct plants with roots, dates and a butterfly that carry real meaning (bloom means worth it, water takes what has closed) and repeats them in the day's tasks, despite slightly crowded labels and a blocky cloud, while B is calm, well set and true to the photographer but is mostly a plain white column whose richness comes from the photographs themselves."
+   }
+  },
+  {
+   "file": "159.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A draws a whole coherent lake world (snowy peaks, village, rowing boat, grebe, heron in the reeds, reflections, pebbles showing through clear shallows) with much to discover, though the stone floats a little pasted-on and the boat is simpler than the rest; B is flawlessly calm, with the headline set in the photograph's own sky, but most of its richness comes from the given photograph and the layout itself is plain."
+   }
+  },
+  {
+   "file": "160.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B builds a convincing real table (chip tray with worn stacks, printed felt arc, stitched leather rail, engraved-looking plaques, a tiny strategy card) that stays calm, with only small flaws such as the off-centre pips on the cards, while A is tasteful and lets the photograph speak but is mostly plain text on white with loose gaps and a slightly awkward uneven thumbnail strip, so it feels thinner and less made by hand."
+   }
+  },
+  {
+   "file": "161.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "162.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A is a richly observed, calm autumn lake (reeds, grebe, clinker boat, boathouse, birches, wet pebbles, three tactile stones) that feels hand-made and true, while B has the cleverer idea with the 88-skip record drawn as rings and a clear throw cue, but its flat saturated blues, plain sand, generic cloud and scattered floating pebbles look thinner and more generated."
+   }
+  },
+  {
+   "file": "163.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B's layered paper-relief map with pins, letter threads from the little house and numbered tasks tied to the list below is made for exactly this job search and rewards close looking, while A is calm and lets the photograph speak with a nice tide-like thumbnail strip, but its large empty area and blocky, smeared stretched background look thin and less finished."
+   }
+  },
+  {
+   "file": "164.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A builds a whole believable table (chip tray, shoe, guilloche card back, arced felt lettering, buttons printed as a betting layout, stitched leather rail with a small strategy card), despite the dealer's five touching the left edge, a cropped tray and a tight \"Surrender\", while B is a beautiful, fitting photo with well-set type and warm, specific text but otherwise a plain picture-over-text page with little made by hand."
+   }
+  },
+  {
+   "file": "165.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A's cut-paper city maps of the job places (star fort, canals, street blocks, gardens) are dense, true and carried through lettering, edges and date ruler as one handmade world, while B's Lübeck gate above soil layers is a charming, clear idea but has stiff vector drawing, tangled twig trees, a large empty sky and a plainer lower half."
+   }
+  },
+  {
+   "file": "166.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A is a whole cut-through lake world with much to discover (roots, mussel shells, a buried bottle, red-finned fish, a reflected cabin, five distinct true stones), held together calmly despite a slightly awkward thumb over the stones and a plain brown lower area, while B's boardwalk timeline and plan-view plants are a fitting, clean and original idea but repeat the same planks and grass tufts and leave most of the screen to plain text."
+   }
+  },
+  {
+   "file": "167.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B lets one foggy photograph fill the whole phone screen, with the sentence sitting calmly in its pale sky and page colour and type drawn from the picture, so it feels immediate and authored, while A has more to discover (staggered row, tiny contact strip with red marker, personal lines) but leaves large empty grey-green gaps and shows its photographs small and cut off."
+   }
+  },
+  {
+   "file": "168.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A is a layered cut-paper lake with much to discover (grebe, angler, mirrored peaks and hut, veined pebbles, 88 shrinking ripple rings that tell the record), slightly weakened by a crude cloud and plain arrow, while B's court cards, shoe, chips, felt and stitched leather are very true and cleaner in finish, but its lower half is plain outlined boxes and the idea is the expected one."
+   }
+  },
+  {
+   "file": "169.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A turns the rule of the game into one split picture above and below the water, with heron, reeds, boat, crayfish, shells and individually veined stones to discover, while B is calm and beautifully set but rests almost wholly on one fine photograph with plain text, a small thumbnail and an ordinary menu; A's slightly crowded, murky lower left keeps the lead in execution small."
+   }
+  },
+  {
+   "file": "170.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "equal",
+     "by": 0
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A turns a job list into a layered paper-relief map with true coastlines, pins, letter threads and a little home, tied by number to today's three tasks, which is richer and more inventive than B's convincing felt table, chip rack and curved bet boxes, where the idea is the expected one, the cloth has emptier stretches and the dealer's 4 looks squat; A's plainer list below the map keeps the lead small."
+   }
+  },
+  {
+   "file": "171.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A builds a convincing, purpose-made table (chip tray, card shoe, printed felt, stitched leather rail, strategy card, choices drawn as betting boxes) with much to discover, despite the dealer's five touching the left edge and a cramped \"Surrender\", while B is flawlessly calm, with the photo's mist dissolving into the page and a fine personal sentence, but rests almost entirely on one photograph and a little type."
+   }
+  },
+  {
+   "file": "172.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A reads as one real table seen from the player's seat, with a lit discard holder and shoe, an ornate ace, a chip in its betting circle and the actions printed on the curved felt, whereas B has lovely clay-plaque buttons, stitched leather and a laurel chip but lies flatter, with pasted-on parts and a loose layout; A's faint patches around the ace's corner indices and its plain tab row keep the lead small."
+   }
+  },
+  {
+   "file": "173.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "174.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "A is a whole, calm place to discover (village with church, grebe, heron in the reeds, rowing boat, reflections, pebbles showing through the clear shallows), though its stone looks pasted on and the boat is flatter than the rest; B is a very coherent, convincing felt table with printed action boxes, chip tray and shoe, but it is more expected, with emptier felt and plain card faces."
+   }
+  },
+  {
+   "file": "175.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "176.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    }
+   }
+  },
+  {
+   "file": "177.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A is a whole drawn place, with coloured pebbles fading under clear water, a waterline, mountain reflections and a banded stone in the hand position, marred only by flat blobby clouds and a plain hint text, while B is a tidy, warm and personal page whose richness comes almost entirely from one fine stock-like photo above a standard title and paragraph."
+   }
+  },
+  {
+   "file": "178.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "179.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    },
+    "why": "B has the bolder idea (a cutaway shore with thrower, fish, buried finds and a fossil stone), but its large flat brown area, cut-off fading thumb and crowded stone row look less finished, while A is a coherent, calm lake full of true, carefully drawn things: grebe, clinker boat, reeds with reflections, boathouse, birches, and pebbles showing through the shallows."
+   }
+  },
+  {
+   "file": "180.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B carries one embroidered world through everything (stitched title, peaks, firs, loon, rowing boat, pebbles seen through shallow water, veined stones on driftwood, a woven sound label) with real depth and calm, while A has a lovely, specific idea of a river of deadlines past true landmarks such as the Holstentor and Evoluon, but its flat vector drawings sit on plain ground with an empty lower part and slightly crowded labels at the river."
+   }
+  },
+  {
+   "file": "181.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B is an embroidered shoreline in which every job is a plant whose state says whether it is worth it, with stitched lettering, a day post and sewn labels, full of true detail though a little busy and with dark labels weak on the blue water, while A is calm, well set and lets a fine photograph speak, with a nice uneven strip of thumbnails, but has large empty areas and little that feels made by hand."
+   }
+  },
+  {
+   "file": "182.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A is a very convincing, calm table with a superb chip tray, stitched leather and true felt lettering, but its cards and felt stay plain and expected; B has a whole hand-drawn world to discover (individually veined pebbles, stones seen through the shallows, mountain reflections, a tiny hut) and feels more lovingly made, despite a crude white waterline, stylised clouds and a main stone that looks a little like wood."
+   }
+  },
+  {
+   "file": "183.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A has the more inventive idea (Lübeck's gate, bare trees with roots, soil layers carrying the text, survey poles), but its drawing stays flat vector with stiff trees and a plain text half, while B's engraved Goodall ace, packed shoe, chips, curved felt lettering used as buttons and stitched rail are convincingly real and hold together as one calm table."
+   }
+  },
+  {
+   "file": "184.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "185.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "B lets the photograph's own pale sky and wet sand run on into the whole page, with the next picture peeking in at its own height and a tiny strip of all the photographs below, so it feels personal, calm and made for these pictures despite the large empty top and faint blocky smears in the background, while A is cleaner, sharper and more informative but closer to a well-set white template."
+   }
+  },
+  {
+   "file": "186.jpg",
+   "r": {
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "whole": {
+     "which": "A",
+     "by": 1
+    }
+   }
+  },
+  {
+   "file": "187.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A is a beautiful, calm first screen, but the photograph carries it, with only well-set type on top, while B draws a whole world for its subject (plank boardwalk as a timeline with a red day marker, shoreline with reeds, a different plan-view plant for each task) and joins it to specific, useful text, though the repeated grass and planks look slightly mechanical."
+   }
+  },
+  {
+   "file": "188.jpg",
+   "r": {
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "whole": {
+     "which": "B",
+     "by": 1
+    },
+    "why": "A's planting-elevation timeline of closing dates is the cleverer, made-for-her idea, but its plants overlap into a tangle and plain text fills the rest, while B carries one hand-inked world from snowy peaks and their reflection to veined pebbles under clear water and a wooden plank menu, rich and calm throughout despite slightly stock mountains and clouds."
+   }
+  }
+ ]
+}

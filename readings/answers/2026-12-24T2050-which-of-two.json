@@ -1,0 +1,414 @@
+{
+ "name": "which-of-two",
+ "what": "Fresh readers choose between two openings side by side, as he does on his phone",
+ "when_utc": "2026-12-24T20:50",
+ "helpers": 15,
+ "minutes": 0.3,
+ "tokens": 234082,
+ "pictures_from": null,
+ "result": [
+  {
+   "file": "cards-000.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A looks like I am really sitting at a casino table in warm light, with the card shoe, the chips, the leather edge and my own little strategy card lying there, while B is clean and easy to read but looks more like a flat card app with a lot of empty red.",
+    "worst_of_the_loser": "The big plain white cards on a wide empty red cloth: the ace has only a small club in the middle, the 3 shows a blank white strip, and the chip rack is the same blue-white column repeated ten times, so it feels flat and thin; the small '79 days left' card is a blur of coloured bars.",
+    "best_of_the_winner": "The real things lying on the table: the clear card shoe with red dividers and its reflections, the Double and Surrender plaques, the worn printed Hit and Stand boxes, the thick clay chips and the paper strategy card tucked behind the stitched leather rail, all in one warm light. Its weak spots are that the top is crowded, the shoe covers part of the '3 to 2' line, and the strategy card text is cut off ('41 of 280 sit')."
+   }
+  },
+  {
+   "file": "cards-001.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "The blue one looks like I am really sitting at a casino table, with a real card shoe, thick chips and a little strategy card lying there, while the red one is neat and easy to read but looks more like a flat app with big white cards.",
+    "worst_of_the_loser": "The two big player cards (3 and ace of clubs) are large, plain white and almost empty, lying on an evenly red, flat cloth. The small '79 days left' card at the top left is a blurry patch of coloured bars that cannot be read, and the chip rack is the same blue and white column repeated ten times.",
+    "best_of_the_winner": "The clear card shoe at the top right, with the blue-backed cards and red dividers inside and the printed cloth reflected in it. With it come the Double and Surrender plaques lying on the felt as real objects, the worn painted HIT and STAND boxes, the leaning 100 chip and the strategy card tucked behind the stitched leather rail. Its weak spots are a slightly crowded top, where the shoe covers part of the lettering, and dimmer, yellowish cards."
+   }
+  },
+  {
+   "file": "cards-002.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A looks like I am really sitting at a casino table in warm light, with the card shoe, the plaques, the chips and the little strategy card all lying there, while B is tidy and easy to read but looks like flat white cards on a red background.",
+    "worst_of_the_loser": "The cards are big, flat and almost blank white: the 3 shows no pips at all beside the ace. They sit on a wide, empty, evenly red cloth, and the small '79 days left' card is only a blur of coloured bars.",
+    "best_of_the_winner": "The objects look real and belong to the game: the clear shoe with red cut cards and the felt lettering reflected in it, Double and Surrender as solid plaques lying in their boxes, worn print on the felt, and a paper strategy card tucked behind the stitched leather rail. Its weak spots are the crowded top right, where the shoe covers part of the 'Blackjack pays 3 to 2' line, and the slightly dim, yellowish cards."
+   }
+  },
+  {
+   "file": "cards-003.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 3
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B looks like I am sitting at a real table with the card shoe, thick chips, plaques and my little strategy card in front of me, while A is tidy and easy to read but more like a flat drawing of a table.",
+    "worst_of_the_loser": "The cards in A are big, flat white areas with small pips (the 3 and the ace are almost empty), the buttons are plain outlined boxes on red, and the small '79 days left' card shows only blurry coloured bars that say nothing.",
+    "best_of_the_winner": "The clear card shoe with the blue-backed cards and red dividers inside, lit like a real object, together with the worn painted HIT and STAND, the thick clay chips leaning on the leather rail and the strategy card that fills up. Slight weak points: it is fuller and darker, and the lettering doubles up under the shoe."
+   }
+  },
+  {
+   "file": "cards-004.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 3
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A feels like I am really sitting at a casino table, with the card shoe, the leather edge, real chips and a little strategy card to discover, while B is tidy and easy to read but looks more like a normal card app with big white cards on red.",
+    "worst_of_the_loser": "The two big, almost blank white cards (the 3 shows only its corner, the ace one small club) on a flat, empty red surface, with the actions as plain printed boxes; the tiny '79 days left' card is a blurry patch of colour stripes.",
+    "best_of_the_winner": "The objects are lit like real things on a real table: the clear dealing shoe with red cards sticking out, the thick clay chips, the Double and Surrender plaques lying on the felt, and the strategy card tucked behind the stitched leather rail; its weak spots are the shoe covering part of 'pays 3 to 2' and a rather crowded, dim top."
+   }
+  },
+  {
+   "file": "cards-005.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "worst_of_the_loser": "The top is crowded and cropped: the big card shoe is cut off at the right edge and sits over the end of the 'Blackjack pays 3 to 2' line with a muddled reflection, while the middle is plain empty blue and Hit and Stand are just flat printed boxes."
+   }
+  },
+  {
+   "file": "cards-006.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "A feels like sitting down at a real table somebody painted just for me, with the dealer, the little book, the day calendar and the hand signs to discover, while B has real-looking cards and chips but is mostly dark blue cloth with labels on it.",
+    "worst_of_the_loser": "The large stretches of plain dark blue felt make it feel empty and gloomy, and the big shoe at the top right is cut off, hard to read as an object and sits over the end of the 'Blackjack pays 3 to 2' line; the strategy card at the bottom is cut off too."
+   }
+  },
+  {
+   "file": "cards-007.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 3
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "B feels like I'm sitting at a real table somebody painted by hand, with the dealer in his waistcoat, my own hands, the little red book and the hand-sign cards, while A has very real cards and chips but is mostly a dark blue cloth with things cut off at the edges.",
+    "worst_of_the_loser": "The top of A is crowded and awkward: the big card shoe is cut off at the edge, sits at an odd angle and covers part of the felt with a muddled reflection over 'Blackjack pays 3 to 2', while the middle is plain empty blue and the buttons are mostly just words in boxes."
+   }
+  },
+  {
+   "file": "cards-008.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 3
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "On A I'm sitting at a real table with a dealer in front of me, and everywhere I look there is something lovingly painted, while B has real-looking cards and chips but is a rather dark, empty blue cloth.",
+    "worst_of_the_loser": "The big card shoe at the top right is cut off, hard to read as an object and pushes against 'Blackjack pays 3 to 2', with a muddled ghost of the lettering in its plastic; around it are wide stretches of plain, dim blue and greyish cards."
+   }
+  },
+  {
+   "file": "cards-009.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "In B I'm really sitting at a table with a dealer in front of me, and everything on it, the little red book, the calendar, the hand-sign cards, looks painted by hand for this, while A has real-looking cards and chips but is darker and emptier.",
+    "worst_of_the_loser": "The large dim stretches of plain blue felt, with the shoe cut off at the edge and covering the end of 'Blackjack pays 3 to 2'; the actions are a mix of shiny plaques and faded printed boxes that don't look like one set."
+   }
+  },
+  {
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "worst_of_the_loser": "The top third is only a long sentence in large type on plain pale blue, and the city below is seen from so far away, with many similar small houses, that it feels a little like a computer-made map with nobody in it.",
+    "best_of_the_winner": "The parents walking on the quay under the big iron bridge with the yellow metro on top, the photographer's own shadow in front, and the days written into the scene on the shop front, the pavement and the water beside the barrel boat; its weak spots are the pale 'Monday 19, gold and port' lettering running into the glasses on the table and the father's stiff arm that seems to merge with the boat's oar."
+   }
+  },
+  {
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "worst_of_the_loser": "The top third of A is only a long paragraph on flat pale blue, and below it the large plain teal river and simple label boxes feel more like a map app than something made for this family.",
+    "best_of_the_winner": "The parents themselves stroll on the quay under the big iron bridge with the yellow metro on it, with the photographer's shadow in front as the third of the three, and the days written into the scene on the shop front and the pavement; its weak spots are 'Monday 19, gold and port', which is hard to read over the water and glasses, and the odd, stubby shadow."
+   }
+  },
+  {
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "best_of_the_winner": "A: the parents strolling on the quay with the third traveller present only as a shadow in the foreground, under the two-deck bridge with the yellow metro and beside the boat loaded with port barrels, with the days set into the scene as a shop sign, on the paving and by the laid table. Its weak spots are the 'Monday 19, gold and port' lettering, which is hard to read over the water and runs into the glasses, and the slightly stiff figures and odd table."
+   }
+  },
+  {
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "B",
+     "by": 1
+    },
+    "worst_of_the_loser": "The top third of A is only a big block of text on flat pale blue, and the city below, with its many similar small houses and plain label boxes, feels a little like a computer-made map with no people in it.",
+    "best_of_the_winner": "The parents themselves walk along the quay in B under the huge blue iron bridge with the yellow metro on it, beside the boat stacked with port barrels, all in a grainy crayon-like hand, with the days written into the scene like the shop sign; its weak spots are the 'Monday 19, gold and port' lettering running into the glasses and the clumsy headless-looking shadow in front."
+   }
+  },
+  {
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 1
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 1
+    },
+    "worst_of_the_loser": "The top third is only a long sentence in large type on flat pale blue, and the city below it, though finely drawn, stays distant: small repeated houses and a big plain area of water, with no people and nothing of the parents in the picture.",
+    "best_of_the_winner": "The parents stroll on the quay under the big iron bridge with the yellow metro, the barrel boat and the laid table, and the third traveller is there as a shadow in the foreground; the days are set into the scene, such as the shop sign with the tram in its window. Its weak spots are the 'Monday 19, gold and port' lettering running into the glasses and bottle on the table, and the father's stiff arm."
+   }
+  }
+ ]
+}

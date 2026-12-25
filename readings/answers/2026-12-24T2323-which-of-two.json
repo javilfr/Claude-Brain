@@ -1,0 +1,156 @@
+{
+ "name": "which-of-two",
+ "what": "Fresh readers choose between two versions of one app, a view at a time",
+ "when_utc": "2026-12-24T23:23",
+ "helpers": 5,
+ "minutes": 0.2,
+ "tokens": 78171,
+ "pictures_from": null,
+ "result": [
+  {
+   "file": "jobs-phone-000.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "In B she is really there, marking her post on the jetty with her letter, laptop, coffee and calendar laid out around her, and I keep finding small things, while A looks more like signs stuck in front of a landscape.",
+    "worst_of_the_loser": "The job signs are big flat boards pasted onto posts, with the huge, mostly empty Lübeck envelope the worst; Nora is small and squeezed to the right edge, holding a ruler against nothing much, and the white shapes between the posts are unreadable blobs.",
+    "best_of_the_winner": "Nora large at the post with lantern, folding rule, keys, leaves and little house hanging on it, and each job as a real object on the planks: the letter with the Holstentor stamp and pen, the laptop for the Bergen call, the rolled schoolyard drawing.",
+    "worst_of_the_winner": "The dark footprints at the bottom right look like smudgy blotches, her back leg seems to hover over the planks, and the things in the middle (Worth it box, laptop, drawing) are crowded together, so it is a little less calm."
+   }
+  },
+  {
+   "file": "jobs-phone-001.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 1
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 1
+    },
+    "execution": {
+     "which": "A",
+     "by": 2
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "In A I am right there on the jetty with her, and everything lying around her is a real thing with a job to do, while in B the signs just stand in the water and she is small and pushed to the side.",
+    "worst_of_the_loser": "The big, plain Lübeck envelope nailed to a post in the water looks pasted on and covers the scene; Nora is small at the edge with her hands not really holding the ruler, 'Four weeks' almost runs off the right side, and the lower part is mostly empty water and planks.",
+    "best_of_the_winner": "Nora kneeling large at the post, marking it with a red pencil beside the yellow ruler, with the lantern, gulls, key, little house and leaves hung on it, and the letter with pen and stamp, laptop, steaming cup and circled calendar laid out on the planks.",
+    "worst_of_the_winner": "The dark brown blotches on the planks at the bottom are hard to read as wet footprints and look like stains, and the lower half is rather crowded, with the laptop pushed up against the Hamburg drawing."
+   }
+  },
+  {
+   "file": "jobs-phone-002.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 2
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "In B I see Nora up close, marking her post, with her letter, laptop, drawing and calendar really lying around her on the jetty, while in A she is small and the jobs are signs stuck on poles in front of a landscape.",
+    "worst_of_the_loser": "The big flat envelope and the other boards are stuck on poles like pasted cards and crowd Nora; the white blobs on the row of posts are hard to make out, and the 'Four weeks' board is a nearly empty blue plate squeezed against the right edge.",
+    "best_of_the_winner": "Nora kneeling large at the post with pencil and measure, the post hung with a lantern, leaves, a little house, a key and a yellow ring, and her things laid out on the worn planks down to the knotted rope and wet footprints.",
+    "worst_of_the_winner": "The lower half is rather full, with Hamburg, the laptop and the 'Worth it' box pushed close together, and the things do not all lie in the same perspective as the planks; her raised back leg looks a bit stiff and the dark footprints read as blotches."
+   }
+  },
+  {
+   "file": "jobs-phone-003.jpg",
+   "r": {
+    "first_glance": {
+     "which": "A",
+     "by": 2
+    },
+    "detail": {
+     "which": "A",
+     "by": 2
+    },
+    "creativity": {
+     "which": "A",
+     "by": 2
+    },
+    "execution": {
+     "which": "A",
+     "by": 1
+    },
+    "wants": {
+     "which": "A",
+     "by": 2
+    },
+    "why": "In A I'm right there on the jetty with her, and all her things are lying about, the letter with the pen, the laptop, the steaming cup, the little charms on the post, so I keep finding something new, while B is mostly signs stuck on poles in the water.",
+    "worst_of_the_loser": "The big, mostly blank Lübeck envelope is stuck on a pole in the water like a road sign; it looks pasted on, and Nora is small and pushed to the right edge, measuring next to nothing.",
+    "best_of_the_winner": "Nora kneels large at the post and marks it with a red pencil, with the lantern, gulls, key, little house and leaves hanging on it, and each job lies on the planks as a real thing: the letter with stamp and pen, the laptop for the call, the rolled-out schoolyard plan.",
+    "worst_of_the_winner": "The lower half is crowded, with the plan, laptop, box, letter and calendar packed close together, and the dark footprints at the bottom look like blotches; the most urgent job, Lübeck, does not say on its letter that it closes on Sunday."
+   }
+  },
+  {
+   "file": "jobs-phone-004.jpg",
+   "r": {
+    "first_glance": {
+     "which": "B",
+     "by": 1
+    },
+    "detail": {
+     "which": "B",
+     "by": 2
+    },
+    "creativity": {
+     "which": "B",
+     "by": 2
+    },
+    "execution": {
+     "which": "B",
+     "by": 2
+    },
+    "wants": {
+     "which": "B",
+     "by": 2
+    },
+    "why": "In B she is really there, marking her post, with her things laid out on the jetty around her, and I keep finding small things, while in A the big signs are just stuck on poles in front of her and she looks small and squeezed in.",
+    "worst_of_the_loser": "The oversized Lübeck envelope and the other boards stand flat on poles in the water like pasted signs, the woman holds a ruler against nothing, the white shapes on the row of posts are unreadable blobs, and the 'Four weeks' board is thin and jammed against the right edge.",
+    "best_of_the_winner": "The large kneeling woman with knitted hat and yellow scarf marking a post hung with a lantern, leaves, a house tag, a key and a brass disc, with letter, laptop, plan, thermos, steaming cup and calendar lying on the planks as her own things.",
+    "worst_of_the_winner": "The lower half is crowded: plan, laptop, box, letter and calendar sit tightly together with the plan and laptop nearly overlapping, the lettering lies flat rather than following the perspective, and the dark footprints at the bottom read as stains."
+   }
+  }
+ ]
+}

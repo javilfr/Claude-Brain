@@ -1,0 +1,4 @@
+LOOK AT  /tmp/nora/ph/a/sheet-1.jpg  Wadden Sea salt marsh: 1-4, Bryggen: 5-6, barnacle goose: 7-9
+Take them: node photos.js --take "<number> <number>=<name>" --out /tmp/nora/ph/a --to <folder in the project>
+Nothing for Ribe Marsh sluice, Aarhus Harbour Bath, Fanø dunes, Bremen tram, rain garden: search the web once for all of them and give the pages: "name = https://…".
+Commons hands out no more just now: search the web once and give the pages.

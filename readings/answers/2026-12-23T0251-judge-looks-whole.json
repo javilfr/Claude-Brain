@@ -1,0 +1,252 @@
+{
+ "name": "judge-looks-whole",
+ "what": "Blind reading of three apps, each built three times: the look from pictures in two orders, the working from use",
+ "when_utc": "2026-12-23T02:51",
+ "helpers": 3,
+ "minutes": 0.7,
+ "tokens": 288949,
+ "pictures_from": null,
+ "result": {
+  "kitchen": [
+   {
+    "builds": [
+     {
+      "label": "A",
+      "looks_generated": 6,
+      "detail": 2,
+      "calm": 8,
+      "true_to_the_thing": 6,
+      "own_character": 4,
+      "made_for_each_device": 2,
+      "overall": 4,
+      "faults": [
+       "kitchen-A-1: almost the whole lower part is identical white rounded tiles; units, digits and steppers all look the same, so nothing has a look of its own",
+       "kitchen-A-1: the ingredient, the most important choice, is a small 'flour' word in an outlined tile at the end of the units row, smaller than its neighbours and easily read as another unit",
+       "kitchen-A-2: the ingredient view is 23 plain word tiles without any picture or colour; two-line names are small and cannot be told apart from a meter",
+       "kitchen-A-1: 'recipe for' and 'cook for' are tiny next to the big number",
+       "kitchen-A-4: the dark phone is identical to the light one, a full glaring yellow screen",
+       "kitchen-A-5: the computer is the phone column widened in the middle, with empty yellow on both sides taking more than half the screen; the ingredient list is still hidden",
+       "kitchen-A-5: '120 g' is centred while '1 cup flour' is flush left, so they do not line up"
+      ],
+      "reads_unfinished": [
+       "the empty yellow left and right on the computer",
+       "the ingredient grid with only words: 'flour', 'sugar', 'butter', 'milk'",
+       "the '1 2 3' tile as the way back"
+      ],
+      "one_line": "Very readable and fast, but it is a yellow calculator of identical rounded tiles, with no kitchen in it and nothing made for the computer."
+     },
+     {
+      "label": "B",
+      "looks_generated": 3,
+      "detail": 8,
+      "calm": 8,
+      "true_to_the_thing": 9,
+      "own_character": 9,
+      "made_for_each_device": 8,
+      "overall": 8,
+      "faults": [
+       "kitchen-B-2, first screen: the ingredient pictures are tiny and sit lower than their names, so the rows look misaligned",
+       "kitchen-B-2, first screen: many pictures are the same white heap (flour, cornstarch, sugar, powdered sugar, salts, baking powder, baking soda) or the same jug, so they do not help tell things apart",
+       "kitchen-B-2, first screen: 'Powdered sugar' almost touches its '113'; the butter picture runs to the left edge and touches its name",
+       "kitchen-B-2, first screen: choc chips are dark on dark blue and hard to see; oats and parmesan are brown heaps that look alike",
+       "kitchen-B-1: the lower half is dense, with pale rounded keys that are the ordinary part of the design",
+       "kitchen-B-1: 'or 1 cup' under the result repeats '1 cup' right below when both groups are 4",
+       "kitchen-B-5: a large empty blue area above the scale, and keys stretched into tall narrow blocks",
+       "kitchen-B-5: the ingredient list is small text for a wide screen"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A real kitchen scale with an engraved heap that grows with the weight, a moving pointer and a huge number; the computer gets its own three-part layout with every ingredient in sight."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2,
+      "detail": 8,
+      "calm": 8,
+      "true_to_the_thing": 8,
+      "own_character": 8,
+      "made_for_each_device": 5,
+      "overall": 8,
+      "faults": [
+       "kitchen-C-1: nothing shows that the flour label is where the ingredient is changed; only 'Next ingredient' in the bottom corner hints at it",
+       "kitchen-C-1: the wheat stalks end almost on top of the '1' of 120, and the space to the right of 'Flour' is left empty",
+       "kitchen-C-1: the keypad is plain, pale and unframed next to the rich label; the seven units are narrow targets for floury fingers",
+       "kitchen-C-1: the stitched bag edge at the top is cut so thin that it hardly reads as a flour bag",
+       "kitchen-C-2, third screen: 28 strong colours at once are loud, there is no title or way back, and the sewn edges between tiles are too thin to read",
+       "kitchen-C-2, third screen: baking powder is a muffin and yeast is a loaf, which show the result and not the ingredient",
+       "kitchen-C-5: the computer is the phone split in two halves; the beautiful ingredient pictures are not shown, large areas are empty, and the 'g' nearly touches the red line",
+       "kitchen-C-4: in the dark the label stays a bright pale block above the dark keypad"
+      ],
+      "reads_unfinished": [
+       "the empty upper right and the wide gaps around the keys on the computer"
+      ],
+      "one_line": "A printed flour bag with the largest number and a splendid wall of ingredient packets, each with its own drawing and colour, but the opening shows little of it and the computer none."
+     }
+    ],
+    "ranking": [
+     "B",
+     "C",
+     "A"
+    ],
+    "why": "B wins narrowly: its opening screen is the real object, a scale whose heap and pointer change with the answer, and its computer view is composed for a wide screen with every ingredient in sight. C is very close and has the best single screen of all, the wall of ingredient packets, as well as the fewest generated-looking parts, but it hides that wall on the opening and leaves the computer half empty. A is clearly last: it reads well from a meter, but it is a calculator of identical rounded tiles with no drawing, no dark version and a computer view that is only the phone in an empty yellow field."
+   },
+   {
+    "builds": [
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 8,
+      "calm": 8,
+      "true_to_the_thing": 8.5,
+      "own_character": 8.5,
+      "made_for_each_device": 5,
+      "overall": 8,
+      "faults": [
+       "kitchen-C-4 (dark phone): the top half stays near-white while only the keypad goes dark; it glares and looks like two themes joined",
+       "kitchen-C-5 (computer): the phone's two halves placed side by side; the ingredient wall is not visible and large areas of the flour panel and keys are blank",
+       "kitchen-C-1: the wheat stalks end almost on top of the giant 1, and are cut off flat; crowded there while the space right of 'Flour' is empty",
+       "kitchen-C-1: 'for 4 people' above and 'from 1 cup for 4' below say nearly the same and can be confused",
+       "kitchen-C-1: the way to change ingredient is 'Next ingredient' in the bottom corner; nothing on the flour panel shows it can be tapped",
+       "kitchen-C-1: the ruled strip and stitched line at the top are cut by the screen edge and only make sense as a sack seam after seeing the ingredient wall",
+       "kitchen-C-2, third screen: some pictures are clip-art like or indirect (baking soda as a fizzy orange drink, baking powder as a muffin, table salt shaker), and 28 strong colours at once is loud"
+      ],
+      "reads_unfinished": [
+       "the keypad half is plain ruled cells with no drawing, much barer than the ingredient wall"
+      ],
+      "one_line": "A flour sack label with an enormous number and a wall of ingredient packets, each with its own colour, seam and drawing; the computer and the dark are the weak parts."
+     },
+     {
+      "label": "A",
+      "looks_generated": 6.5,
+      "detail": 2,
+      "calm": 7,
+      "true_to_the_thing": 5.5,
+      "own_character": 3.5,
+      "made_for_each_device": 1.5,
+      "overall": 3.5,
+      "faults": [
+       "kitchen-A-5 (computer): the phone column stretched a little in the middle of an empty yellow screen, more than half the width unused",
+       "kitchen-A-5: the number is centred while '1 cup flour' sits at the left edge, so they do not line up",
+       "kitchen-A-4 (dark phone): no dark version at all, full bright yellow",
+       "kitchen-A-1 and A-2: everything is the same white rounded box; ingredients are words only, with no picture to find at a glance",
+       "kitchen-A-1: the ingredient button 'flour' is the smallest word among the keys although it is the most important choice",
+       "kitchen-A-1: 'recipe for' and 'cook for' are tiny, unreadable from a meter",
+       "kitchen-A-1: only 'clear', no way to delete one digit"
+      ],
+      "reads_unfinished": [
+       "'1 2 3' as the button back to the numbers",
+       "the ingredient page is a grid of bare words, like a wireframe",
+       "the empty yellow sides on the computer"
+      ],
+      "one_line": "A bold and legible yellow calculator, but a grid of identical rounded boxes with nothing of a kitchen in it."
+     },
+     {
+      "label": "B",
+      "looks_generated": 2.5,
+      "detail": 8.5,
+      "calm": 8,
+      "true_to_the_thing": 9.5,
+      "own_character": 9,
+      "made_for_each_device": 8.5,
+      "overall": 8.7,
+      "faults": [
+       "kitchen-B-1: the keypad is a set of identical pale rounded keys, the most ordinary part of the screen",
+       "kitchen-B-1: many rows of controls, so keys are lower and tighter than they could be for floury fingers",
+       "kitchen-B-2, first screen: the ingredient pictures are very small and sit lower than their names; flour, cornstarch, sugar, powdered sugar, salts, baking powder and soda are nearly the same white heap",
+       "kitchen-B-2, first screen: 'Powdered sugar' almost touches '113', and the last row sits against the bottom edge",
+       "kitchen-B-2, third and fourth screens: the needle stays at 0 for 7.5 g and 2.5 g, so the dial says nothing for small amounts",
+       "kitchen-B-1: 'or 1 cup' repeats the '1 cup' just below when the people are the same",
+       "kitchen-B-5 (computer): a large empty blue area above the scale, and keys stretched into tall narrow slabs; 'Recipe for' is squeezed between its buttons",
+       "kitchen-B-1: the pile is cut hard at its right foot and its shadow side looks peppered rather than floury"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A real kitchen scale whose heap grows with the amount, fraction keys that fill like measuring cups, a voice button for floury hands and a computer view with everything open at once."
+     }
+    ],
+    "ranking": [
+     "B",
+     "C",
+     "A"
+    ],
+    "why": "B wins because the picture does the work: the heap on the scale changes with the amount, the fraction keys fill up, 'Say it' answers the floury hands, and both the dark and the computer are properly composed. C is close behind, with the largest number and the more beautiful, varied ingredient wall, but its computer view is the phone split in two without that wall and its dark view keeps a glaring white half. A is readable from a meter but is a plain grid of identical rounded boxes, with no pictures, no dark version and an empty computer screen."
+   },
+   {
+    "builds": [
+     {
+      "label": "B",
+      "looks_generated": 2.5,
+      "detail": 8,
+      "calm": 8,
+      "true_to_the_thing": 9.5,
+      "own_character": 8.5,
+      "made_for_each_device": 8,
+      "overall": 8.5,
+      "faults": [
+       "kitchen-B-2, ingredient list: the pictures are tiny and sit low, below the line of the name; the white piles (flour, cornstarch, powdered sugar, baking powder, baking soda) are practically the same drawing",
+       "kitchen-B-2, ingredient list: oats, nuts and parmesan are nearly the same brown heap, and choc chips read as dark sand; the butter drawing looks like a ruler and almost touches the left edge",
+       "kitchen-B-2, ingredient list: 'Powdered sugar' nearly touches its number 113",
+       "kitchen-B-1: the keypad is conventional pale-blue rounded keys, 30-odd controls close together below the scale; the fraction keys' fill line runs behind the digits",
+       "kitchen-B-2, 7.5 g and 2.5 g: the needle rests at 0 on the 1000 g dial, so the dial tells nothing for spoons",
+       "kitchen-B-5, computer: keys are stretched into tall narrow slabs, the large blue area above the pan is empty, and the list text is small for reading from a meter away",
+       "kitchen-B-1 and B-5: 'or 1 cup' repeats what was typed when the number of people is equal"
+      ],
+      "reads_unfinished": [],
+      "one_line": "A real kitchen scale with a pile of flour that grows and shrinks, a huge number, a 'Say it' key for floury hands, and a computer view that puts scale, keys and all ingredients side by side."
+     },
+     {
+      "label": "C",
+      "looks_generated": 2.5,
+      "detail": 8,
+      "calm": 8,
+      "true_to_the_thing": 8.5,
+      "own_character": 8.5,
+      "made_for_each_device": 5.5,
+      "overall": 8,
+      "faults": [
+       "kitchen-C-1: nothing on the opening screen shows that the ingredient can be changed; 'Flour' looks like a label, and the only hint is 'Next ingredient' at the bottom",
+       "kitchen-C-5, computer: the phone cut in two halves; the splendid ingredient shelf is not shown although there is room, and the keypad is large white emptiness with small figures",
+       "kitchen-C-5, computer: the 'g' runs almost to the red dividing line, and there are big empty zones above and below the number",
+       "kitchen-C-1: the wheat stalks end just above the '1' and nearly touch it, and the area right of 'Flour' is empty",
+       "kitchen-C-4, dark: the upper half stays a bright pale sheet, so in a dark kitchen it still glares and the two halves look like two apps",
+       "kitchen-C-2, shelf: 28 strong colours at once is loud, some names sit tight to the picture (Powdered sugar, Dry bread crumbs) or to the tile edge (Grated cheese, Baking powder)",
+       "kitchen-C-1: the keypad itself is plain, and the seam at the top is cut to a thin strip that barely reads as a flour bag"
+      ],
+      "reads_unfinished": [
+       "'Anything else' as an ingredient tile"
+      ],
+      "one_line": "The answer printed like a flour bag and a wonderful shelf of 28 packets each with its own drawing and colour, but the shelf is hidden and the computer view leaves it out."
+     },
+     {
+      "label": "A",
+      "looks_generated": 6,
+      "detail": 2.5,
+      "calm": 8,
+      "true_to_the_thing": 5.5,
+      "own_character": 3.5,
+      "made_for_each_device": 1.5,
+      "overall": 3.5,
+      "faults": [
+       "kitchen-A-5, computer: the phone column enlarged in the middle with more than half the screen empty yellow on both sides",
+       "kitchen-A-1 and A-2: identical white rounded boxes everywhere; the ingredients are words only, with no picture, group or difference between flour, honey and cheese",
+       "kitchen-A-1: the ingredient key 'flour' is the smallest text of its row and sits among the units as if it were one of them",
+       "kitchen-A-1: 'recipe for' and 'cook for' are tiny, unreadable from a meter away",
+       "kitchen-A-4, dark: identical to daylight, a full bright yellow screen at night",
+       "kitchen-A-5: the number is not aligned with '1 cup flour' or with the keys below",
+       "kitchen-A-1: only 'clear', no key to delete one digit"
+      ],
+      "reads_unfinished": [
+       "the empty yellow sides on the computer",
+       "'1 2 3' as the key back to the numbers"
+      ],
+      "one_line": "A very legible yellow calculator with big keys, but it has no kitchen in it, no detail, no night view and no computer view."
+     }
+    ],
+    "ranking": [
+     "B",
+     "C",
+     "A"
+    ],
+    "why": "B wins because the opening screen is the thing itself, a scale whose pile of flour changes with the amount, with a number readable from across the kitchen, a voice key for floury hands and a computer view composed for its width. C is close behind and has the richest single view of all, its shelf of ingredient packets, but its opening screen is plainer, hides how to change the ingredient, and its computer view is the phone split in two without that shelf. A is clear and fast but is a generic yellow calculator of identical rounded boxes, unchanged in the dark and lost in empty yellow on a computer."
+   }
+  ]
+ }
+}

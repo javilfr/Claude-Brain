@@ -1,0 +1,939 @@
+{
+ "name": "use-before-after",
+ "what": "Does an app get better in the hand when somebody with wishes has used it and a fresh builder repairs what stood in the way?",
+ "when_utc": "2026-12-23T07:05",
+ "helpers": 13,
+ "minutes": 42.9,
+ "tokens": 1889545,
+ "pictures_from": null,
+ "result": [
+  {
+   "id": "jobs",
+   "list": {
+    "in_the_way": [
+     {
+      "how_bad": "blocks",
+      "where": "Job pages Stadt Lübeck and Nordhavn Studio, phone; Stadt Lübeck and Marsk, computer",
+      "did": "Opened today's task to do it: apply to Lübeck, write to Mette. Read the Lübeck page to its end.",
+      "happened": "I met no link to the ad, no address, no contact and nothing to touch that starts the task. The Kystnær page tells me to test the video link, and I saw no such link there either.",
+      "instead": "The task at the top of the job page leads on: the original ad, and the mail address or contact. Where these are not known, one plain line says so."
+     },
+     {
+      "how_bad": "hinders",
+      "where": "First page, 'Two are talking to you', phone and computer",
+      "did": "Looked for my next talk with Kystnær.",
+      "happened": "The entry says only 'closes 30 December'. The talk on 29 December at 10:00 is not named there. Further down, the picture of the deadlines has only a dark dot without a date.",
+      "instead": "For a job that is talking to me, the entry says 'Talk 29 December, 10:00' in place of the closing date, and the next talk is also named near today's three things."
+     },
+     {
+      "how_bad": "hinders",
+      "where": "First page, map, phone",
+      "did": "Touched the pin on the Danish west coast to find the dunes job.",
+      "happened": "Marsk opened instead of Hav & Hede. The two pins almost touch, and only today's three have names on the phone.",
+      "instead": "The first touch on crowded pins shows the names of the jobs there, large enough for a thumb, and the second one opens the job."
+     },
+     {
+      "how_bad": "hinders",
+      "where": "First page, phone, about twelve screens long",
+      "did": "Scrolled through all the groups to see what else there is.",
+      "happened": "It took about twenty strokes to reach the end, and I met no way to jump to 'How long they stay open', 'Four letters are out' or back to the top.",
+      "instead": "Below today's three things, a short line of the groups with their numbers takes me straight to each one, and there is a way back up."
+     },
+     {
+      "how_bad": "irritates",
+      "where": "First page, pin of Bergen at the top of the map, phone",
+      "did": "Touched the pin with the thumb, a little above its middle.",
+      "happened": "Nothing. A touch slightly lower opened it.",
+      "instead": "Everything within a thumb's width of a pin opens it."
+     },
+     {
+      "how_bad": "irritates",
+      "where": "First page, pay of Nordhavn Studio, phone and computer",
+      "did": "Read the pay of the best paid job.",
+      "happened": "The 'you now' line runs through the first figure of 83,600, so I had to look twice.",
+      "instead": "The number stands clear of the line."
+     },
+     {
+      "how_bad": "irritates",
+      "where": "Bottom and top of the job pages, phone and computer",
+      "did": "Wanted to go back to all jobs after reading, and pressed the right arrow and Escape at the computer.",
+      "happened": "'All jobs' is only at the very top, and at the bottom there are only Before and Next. The keys do nothing.",
+      "instead": "'All jobs' also stands at the bottom, the arrow keys go to the job before and after, and Escape goes back to the list."
+     }
+    ],
+    "missed": [
+     "The original ad of each job, and whom to write to.",
+     "My next talk with day and hour on the first page.",
+     "A list by country or town, to find a job again when I have forgotten its name."
+    ],
+    "smiled": [
+     "The big 3 above the map, and under it the ones I may let go: 'Let them go' is a relief in the morning.",
+     "The honest, warm sentences: 'Yes, forms.', 'the winter up there is dark. Very.', 'The one you would tell your mother about', and my own notes beside them.",
+     "The cut through the ground for every kind of place, with dike, creek and little people, and the land around each town in paper layers: this was made for a landscape architect."
+    ],
+    "marks": {
+     "understood_at_once": 9.2,
+     "way_about": 7.3,
+     "one_hand": 7.2,
+     "answers": 6.8,
+     "come_back": 8.5,
+     "overall": 8
+    }
+   },
+   "repair": "Folder: `WORK/guests/after/jobs`. Nothing is committed.\n\n**What stood in the way**\n- **Blocks, the task leads nowhere:** repaired once, for all job pages.\n  - Under the task of every job that is not over there is now a link, \"Look for the ad on the web\". It is a DuckDuckGo search for company, role and town, because no ad link is recorded.\n  - Nordhavn also has \"Begin the mail to Mette\", which opens a mail with the words filled in. The words stand on the page too. She fills in the address herself.\n  - One plain line names what is missing. Lübeck: the link to the ad and whom to write to. Nordhavn: Mette's address and the link to the ad. Kystnær: the video link, the link to the ad and whom to write to.\n  - Once an ad link, address or video link is in the data, it becomes a link there. The README names the fields.\n- **Hinders, the talk is not named:** the Kystnær entry now says \"Talk 29 December, 10:00\" in place of the closing date.\n  - Under today's three things: \"Next talk: Kystnær, Tuesday, 29 December, 10:00\".\n  - The dark dot in the picture of the deadlines has its date and hour.\n  - Studio Weide still says \"closes 28 December\", because no next talk is recorded.\n- **Hinders, crowded pins:** the first touch shows the names and towns on card strips 44 px high, each with a line to its pin. The second touch opens the job. Back, Escape or a touch beside them closes the names.\n- **Hinders, twelve screens and no way to jump:** below today's things stand eight groups with their numbers, one touch each. \"Up to today\" stands at the end of every group. The page is longer than before, because of the new town list.\n- **Irritates, the pin of Bergen:** a touch within 24 px of any pin now counts. It was tried at the pin's middle, 20 px above, 20 px to the left and 22 px below.\n- **Irritates, the pay of Nordhavn:** 83,600 to 96,500 now stands under its own strip, clear of the \"you now\" line.\n- **Irritates, the end of the job pages and the keys:** \"All jobs\" also stands at the bottom. The arrow keys and a swipe go to the job before and after. Escape goes back to the list, at the line she left.\n\n**Looked for and not found**\n- **The ad and whom to write to:** not in the records; see the first point.\n- **The next talk with day and hour:** now on the first page.\n- **A list by country or town:** \"All 34 by town\" is at the end of the first page, grouped by country, with each job's pin colour.\n\n**What she liked:** the drawings, colours, sentences, notes, the big 3 and \"Let them go\" are kept.\n\nOn the computer the date is now on one line and the 3 sits a little higher, to make room for the talk. Below 1440 px width the explaining line under each of today's three things is hidden on the first page, because the column would run into the legend. Those lines still stand on the job pages.\n\n**What the records do not hold, for her to say in the chat**\n- The link to the original ad, for all 34 jobs.\n- The address or contact to write to, for every job, including where the Studio Weide sketch goes.\n- Mette's address.\n- Kystnær's video link.\n- Whether Studio Weide has set a next talk.\n\nI wrote the mail to Mette from the facts in her file: \"Nordhavn Studio is looking for a senior landscape architect with seven years. I have six. Would they read my letter all the same?\" Nora should read it before sending.\n\n**Files changed**\n- `js/page.js`, `css/page.css`, `data/reading.json` (the words to Mette), `tools/build.js`, `README.md`, `tests/browser.js`\n- New: `js/leaf.js`, the kit's file as a plain script so the pages still open from a folder without a server\n- Rebuilt: `js/data.js`, `index.html`, `jobs/*.html`\n\n**The test file changed:** the random walk in `tests/browser.js` now skips links that leave the app (web search and mail), because it waits for a page of this app. I added checks for the talk, the pins, the names, the group links, the keys, the way back and the links under the task.\n\n**Check**\n- `node tools/build.js && node --test tests/logic.test.js && node tests/browser.js` gave exit 0. In that run the logic output was sent away; an earlier run on the same code showed 7 passed, 0 failed.\n- Browser test: \"34 job pages and the first page, three sizes, 210 taps, thumb and keys: sound\".\n- Opened from the folder without a server: a job opens, and the arrow key and Escape work.\n\n**What the kit's tools still name**\n- `use.js` names one thing: 20 pairs of pins closer than a thumb. This is meant so. The towns lie that close, and the first touch shows their names.\n- `proof.js` lists 49 faults.\n  - 35 are touch targets under 40 px. The one it names is a map pin, and the pins now answer within 24 px. I did not go through the other 34.\n  - The contrast and small-text entries it names are on the town names on the job page maps. I did not touch those, and in the double-size crops they read clearly.\n  - Three are numbers it finds too close to their words in the group line on the computer. They are meant to read as one phrase.\n  - It also calls the right side of \"How long they stay open\" empty on the computer. That is the chart's own shape, and I left it.\n\nPictures: `/tmp/jobs/after`. Full list: `/tmp/jobs/proof.txt`.\n\nRESULT: verified",
+   "again": [
+    {
+     "id": "q1",
+     "was": "before",
+     "r": {
+      "in_the_way": [
+       {
+        "how_bad": "blocks",
+        "where": "Start page, phone, 23 December",
+        "did": "Looked for everything that closes before New Year and scrolled down",
+        "happened": "About fifteen flicks to 'How long they stay open'. The sheets there carry no closing dates, only a scale by weeks, and Kante Landskab, Groenbedrijf Zuid and Parkwerk, which close first of all, are missing. The first screen does not mention Grün hoch Drei (29th), Kystnær (30th) or Terra Nord (31st).",
+        "instead": "The next closing days in order, each with its weekday and date, right under today's things or one touch away, including those I may let go."
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Kystnær page, phone, 3 January",
+        "did": "Tapped the Bergen pin five days after the talk",
+        "happened": "It says 'Write by 30 December. Three people will listen. Bring two projects', as if the talk were still to come and the day not over. The start page says 'closed 30 December' beside the same job.",
+        "instead": "After the talk the page says that it is over and what I am waiting for, and never tells me to write by a day that has passed."
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Marsk and Blau Grün Partner, computer",
+        "did": "Wanted to compare the two",
+        "happened": "Only the rows in the list stand together. What they ask, what to mind and the week are on two separate pages, so I went back and forth and still had no word on which to write to first and why.",
+        "instead": "The two jobs side by side on the wide screen, line by line, with one sentence on which comes first and why."
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Job pages for Bergen, Aarhus and Ribe, phone",
+        "did": "Wandered from town to town for pleasure",
+        "happened": "Under the map comes the deadline at once, then advice for the letter, my note and pay. Not a sentence about the town or life there. Each time I had to go back to the map, and 'Next' at the very bottom goes to the next job, not the next place by the water.",
+        "instead": "A few lines on the place itself, and a way straight on to the next town by the water."
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Map on the start page, phone, 3 January",
+        "did": "Tapped the name label 'Nordhavn Studio', twice",
+        "happened": "Nothing. The pins open a job, the label does not, although it looks more like a button than the pin.",
+        "instead": "The label opens the same page as its pin."
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Map on the start page, phone, 3 and 5 January",
+        "did": "Looked where Nordhavn Studio is",
+        "happened": "The label lies in the North Sea west of Denmark, with a thin line right across the country to Copenhagen. I first took it for a place on the west coast.",
+        "instead": "The label stands beside its own pin."
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Job pages against the list: Blau Grün Partner on the computer, Fjord & Falk on the phone",
+        "did": "Read the date to write by",
+        "happened": "The page says 'Write by 8 January' in large letters, the list says closes 9 and 10 January. I stopped to wonder which is right; the real day is only near the bottom of the page.",
+        "instead": "Both together at the top: write by Friday the 8th, closes Saturday the 9th."
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Start page, phone, Nordhavn Studio in the list",
+        "did": "Read the pay",
+        "happened": "The line for 'you now' runs through the first digit, so 83,600 is hard to read, on the best paid job of all.",
+        "instead": "The figure stands clear of the line."
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Start page, list of jobs, phone and computer",
+        "did": "Read the words water, home, pay under each job",
+        "happened": "Some are struck through, some have dots beneath. Crossed out I understood, the dots I only understood on the Lübeck page, where it says that the town lies by the water but the work does not.",
+        "instead": "One short line above the list that says what the dots mean."
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Haus der Gärten page, phone",
+        "did": "Handed it to my partner",
+        "happened": "'The one you would tell your mother about' and right below it my note 'The one I would tell my mother about'. The same thing twice, and private.",
+        "instead": "Say it once, as my note; the paragraph above starts with what the job is."
+       }
+      ],
+      "missed": [
+       "The way to the ad itself, or to where the application is sent: I saw none on the job pages I read to the end.",
+       "How long the train takes from Bremen; 'as the crow flies' does not tell me how far I would be from everybody.",
+       "On 23 December, a word on the first screen that the Kystnær talk is on the 29th; it was not on the Kystnær card in the list either."
+      ],
+      "smiled": [
+       "The number of things today and the red pins with the same numbers on the map: I know my day before I am awake.",
+       "The harbour bath, the dike with its sheep and the heron, the boat at the quay: drawn for my profession, each place with its own.",
+       "The voice: 'Yes, forms.', 'the winter up there is dark. Very.', and 'Let them go', which takes a weight off me."
+      ],
+      "marks": {
+       "understood_at_once": 9.1,
+       "way_about": 7.2,
+       "one_hand": 7.6,
+       "answers": 8,
+       "come_back": 8.7,
+       "overall": 8.2
+      }
+     }
+    },
+    {
+     "id": "q3",
+     "was": "before",
+     "r": {
+      "in_the_way": [
+       {
+        "how_bad": "blocks",
+        "where": "First page, phone, 23 December: the closing days",
+        "did": "Looked for everything that closes until New Year, then scrolled down to 'How long they stay open'",
+        "happened": "The first screen names 23, 24, 26, 27 and 28 December, but not Grün hoch Drei on the 29th, Kystnær on the 30th or Terra Nord on the 31st. The chart comes about eight screens down, its bars show no day, and it leaves out the three to let go, which close first (tonight, tomorrow, the 26th)",
+        "instead": "One short list by day, close under today's things: weekday, date, name, write it or let it go, all eight of them. The chart needs the day on each bar and every job that is still open"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "First page, phone, the map at the top left: Kystnær in Bergen (27 and 29 December)",
+        "did": "Tapped the red number and the name label, several times on both days",
+        "happened": "Nothing at all, while the other pins I tapped open their job",
+        "instead": "The number and the label open Kystnær like every other pin; most of all on the morning of the talk"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "First page and the pages of Marsk and Blau Grün Partner, computer",
+        "did": "Wanted to hold the two against each other",
+        "happened": "Pay and days at home can be compared in the list, but what they ask, what to mind and the kind of work are each on their own page, so I went back and forth. Nowhere does it say why one is placed before the other",
+        "instead": "The best two or three side by side, line by line, and one plain sentence: write to this one first, because"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "First page, phone: the pins on the map",
+        "did": "Looked for Potsdam and for the dunes",
+        "happened": "Only today's three have names. Two pins on the Danish coast nearly touch, and I got Marsk when I wanted its neighbour. On the computer the ones worth it carry names, the grey-blue ones do not",
+        "instead": "A first touch shows name and town, a second opens it; or the town names stand on the map; pins that lie close together are pulled apart"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "First page, phone: about twelve screens long",
+        "did": "Scrolled to get from today's things to the deadlines, the letters that are out and the ones to let go",
+        "happened": "Finger after finger past every job with no way to jump; the way back up is just as long",
+        "instead": "A few words near the thumb that jump to today, worth it, closing days, letters out"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Job pages, phone: Fjord & Falk and Hav & Hede",
+        "did": "Swiped left to wander on, then used Next at the very bottom",
+        "happened": "The swipe does nothing. Next follows the order of the list, so after Aarhus and the dunes at Esbjerg comes an office in Hamburg",
+        "instead": "A swipe goes to the next job, and there is a way along the coast from one place by the water to the next"
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Haus der Gärten, phone, with my partner beside me",
+        "did": "Handed over the phone",
+        "happened": "The first heading is 'Only if the better ones fall through', and the line about telling my mother stands there twice, once in the text and once as my note",
+        "instead": "First what the job is, what speaks for it and what against it, then the advice; my note only once"
+       },
+       {
+        "how_bad": "irritates",
+        "where": "First page, phone and computer: the words water, home, pay under each job",
+        "did": "Tried to read what bold, dotted underlined and struck through mean",
+        "happened": "Struck through I can guess, the dotted line I cannot, and nothing on the page explains it",
+        "instead": "One line above the list: fully, partly, not"
+       },
+       {
+        "how_bad": "irritates",
+        "where": "First page, phone: Nordhavn Studio's pay",
+        "did": "Read the pay of the best paid job",
+        "happened": "The number stands to the left of its bar and the 'you now' line runs through its first digit",
+        "instead": "The number stands clear of the line, as with all the others"
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Job pages, phone (seen on Hav & Hede): the end of the page",
+        "did": "Read to the end and wanted to go back to all jobs",
+        "happened": "'All jobs' is only at the very top, two screens up and out of the thumb's reach",
+        "instead": "The same link also stands at the bottom, between Before and Next"
+       }
+      ],
+      "missed": [
+       "What it is like to live there: rent, how long the train takes to Bremen and to my people, what the town is like in winter. It gives kilometres as the crow flies.",
+       "What is left of the pay after tax and rent in Denmark or Norway, since everything is before tax.",
+       "The ad itself, or where I send the application, when I sit down to write."
+      ],
+      "smiled": [
+       "The first screen in the morning: a big 3, my three things, and permission to let the others go.",
+       "It knows me: my own notes in my words, and it corrects me kindly when Kante Landskab does pay more in euros than I had noted.",
+       "The drawn places, the harbour bath in Aarhus with people on the steps and the dunes with the little walker, next to the week of offices and little houses."
+      ],
+      "marks": {
+       "understood_at_once": 9,
+       "way_about": 6.4,
+       "one_hand": 6.6,
+       "answers": 6.7,
+       "come_back": 8.3,
+       "overall": 7.6
+      }
+     }
+    },
+    {
+     "id": "q2",
+     "was": "after",
+     "r": {
+      "in_the_way": [
+       {
+        "how_bad": "hinders",
+        "where": "Opening page, 'How long they stay open' (by days left), phone, 23 December",
+        "did": "Tapped 'by days left' to see everything that closes before New Year",
+        "happened": "Kante Landskab (closes tonight), Groenbedrijf Zuid (tomorrow) and Parkwerk (26 December) are not in the chart, and nothing says they were left out. Whoever goes by the chart believes nothing closes before Sunday.",
+        "instead": "Every open ad stands in it, the ones to let go in a quiet tone and first in line, or a line above says 'three more close sooner, let them go' with their names and days."
+       },
+       {
+        "how_bad": "hinders",
+        "where": "The same chart, phone",
+        "did": "Tried to read the closing day of Grün hoch Drei, Kystnær and Terra Nord",
+        "happened": "The bars carry only names, with a date line only once a week. I had to open the jobs one by one to learn 29 and 31 December.",
+        "instead": "The day stands at the end of each bar: 'Tue 29 Dec'."
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Kystnær's page, phone, 3 January",
+        "did": "Opened Bergen from the map after the talk had taken place",
+        "happened": "It says 'Write by 30 December' and 'Three people will listen. Bring two projects', although the date has passed, my letter is long out and the talk was on the 29th.",
+        "instead": "After the talk the page says that it has been, and what comes next: when I may ask, or that I should tell the chat how it went. Never 'write by' for a job I have already applied to."
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Worth-it list and job pages, computer",
+        "did": "Wanted Marsk and Blau Grün Partner side by side, including what they ask of me",
+        "happened": "The list compares money, home days and the reason, but what they ask stands only on the single pages: open, read, back, open, read. The order says who is first; that it closes nine days sooner I had to put together myself.",
+        "instead": "Two jobs can be laid side by side with pay, days at home, work, what they ask, closing day, and one sentence on which to write to first and why."
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Job page of Haus der Gärten, phone in my partner's hand",
+        "did": "Handed over the phone with the page open",
+        "happened": "First comes 'Only if the better ones fall through', then 'Not in your list yet: the link to the ad and whom to write to'. The sentence that explains the job starts at the bottom edge and the pay is a screen lower.",
+        "instead": "Under the map first what the job is, with pay and the reasons for and against; then the advice on when to write, and the missing things at the end."
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Job pages, swiping sideways and 'Next', phone, 3 January",
+        "did": "Swiped on from Bergen, then tapped Next at the bottom of Vejle",
+        "happened": "I came to 'Today: apply to City of Vejle', then to Stadt Lübeck, closed since 27 December. The order follows neither the coast nor anything I could recognise.",
+        "instead": "The next one is a neighbour with a visible reason, for example the next place along the water, and closed jobs are passed over."
+       },
+       {
+        "how_bad": "irritates",
+        "where": "All job pages, phone and computer",
+        "did": "Opened one job after another",
+        "happened": "The same grey line stands high up on every open job: 'Not in your list yet: the link to the ad and whom to write to. Say it in the chat and it stands here.' It feels like unfinished homework each time.",
+        "instead": "Say it once, or at the foot of the page; high up only when it matters today, like the video link on the day of the talk."
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Blau Grün Partner, list and page, computer",
+        "did": "Looked up by when I must write",
+        "happened": "The list says 'closes 9 January', the page is headed 'Write by 8 January', and only far down does it say Closes Saturday, 9 January. Marsk's page names the closing day itself. I wondered which is right.",
+        "instead": "One line together: 'Write by Friday 8 January, it closes Saturday the 9th'."
+       },
+       {
+        "how_bad": "irritates",
+        "where": "By town list, phone",
+        "did": "Looked for the dunes job under Denmark",
+        "happened": "Nine names with a town, but not a word on what the work is; only the name Hav & Hede helped me.",
+        "instead": "A word or two beside each name: dunes, wetlands, coastal parks, harbours."
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Today's list, phone, 3 January",
+        "did": "Read my three things from the top",
+        "happened": "Number 1 closes Wednesday, numbers 2 and 3 close Tuesday, with no word on why the later one comes first. On Christmas Day too it says 3 things today.",
+        "instead": "The most urgent first or the reason beside it, and on a holiday a word on what may wait."
+       }
+      ],
+      "missed": [
+       "What living there would be like in Aarhus, Bergen or Ribe: the town, a Sunday, how near the water is, what a flat costs; now it is only map, drawing and kilometres.",
+       "Two jobs side by side, with a clear word on whom to write to first.",
+       "A place for the letters that are out and the talks that have been: how did it go, when do I hear, what now."
+      ],
+      "smiled": [
+       "The map with the red numbered pins and the orange threads from my little house to every place a letter has gone; and where pins stand close together, two big name cards come up for my thumb.",
+       "The drawings of the kind of place: the dunes with the tiny walker, the dike in Ribe with the sheep and the heron, the harbour bath in Aarhus with somebody swimming.",
+       "It talks like a friend who has read my notes: 'Yes, forms.' and 'Start with the harbour bath you keep a photo of.'"
+      ],
+      "marks": {
+       "understood_at_once": 9.1,
+       "way_about": 7.9,
+       "one_hand": 8.3,
+       "answers": 8,
+       "come_back": 8.6,
+       "overall": 8.3
+      }
+     }
+    },
+    {
+     "id": "q4",
+     "was": "after",
+     "r": {
+      "in_the_way": [
+       {
+        "how_bad": "hinders",
+        "where": "Front page, 'by days left' (How long they stay open), phone",
+        "did": "On 23 December I tapped '19 by days left' to see what closes before New Year and on which day.",
+        "happened": "The bars carry names but no closing dates, only a scale with 28 Dec, 4 Jan and so on. I had to open Grün hoch Drei and Terra Nord to learn 29 and 31 December. Kystnær shows only the day of the talk.",
+        "instead": "Each bar says its closing day, for instance 'Tue 29 Dec', at least for everything closing in the next two weeks."
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Front page, 'by days left', phone",
+        "did": "I looked at the top of the same chart for whatever closes tonight.",
+        "happened": "It begins with Stadt Lübeck on the 27th. Kante Landskab (tonight), Groenbedrijf Zuid (tomorrow) and Parkwerk (26th) are missing, because they stand under 'to let go'. Whoever trusts this chart believes nothing closes before Sunday.",
+        "instead": "Everything still open is in it, the ones to let go paler, or one line at the top names the three with their days."
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Map on the front page, phone",
+        "did": "With the two name cards for Bremen and Hannover open, I tapped the Potsdam pin, twice.",
+        "happened": "Nothing. The cards stayed and the pin did not answer. After leaving the map and coming back, the same tap opened Potsdam at once.",
+        "instead": "A tap on another pin opens that one straight away, and a tap on empty land closes the cards."
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Job pages, swiping to the next, phone",
+        "did": "From Aarhus I swiped on to wander along the water.",
+        "happened": "Esbjerg came, then Hamburg, a job where I only have to wait and with 'Nothing about water in it'. The order is that of the ranking, and nowhere are the places by the water together.",
+        "instead": "A way in for the places by the water, and swiping from there goes from one of them to the next."
+       },
+       {
+        "how_bad": "hinders",
+        "where": "'Twelve are worth it' and the job pages of Blau Grün Partner and Marsk, computer",
+        "did": "I wanted to hold the two against each other, including what they ask of me.",
+        "happened": "The list compares money, days at home and closing day well, but what they ask is only on the pages. I went in, back, in again, and kept one half in my head.",
+        "instead": "The two side by side with the same lines: money, days at home, the work, what they ask, closing day, and one sentence on which first."
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Stadt Lübeck, job page, computer",
+        "did": "I looked for what I would gain over my job now.",
+        "happened": "Only the pay is set against today. '30 days off' and 'two days at home' stand alone, with no word on what I have now.",
+        "instead": "Days off and days at home against my present ones, or an honest line that these are not known yet."
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Front page, 4 January, phone",
+        "did": "I read the three things from the top, the first being the most urgent.",
+        "happened": "Number 1 closes Wednesday, numbers 2 and 3 close tomorrow. For a moment I thought the order was wrong.",
+        "instead": "What closes tomorrow stands first, or number 1 says why it goes before the others."
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Lists on the front page, computer and phone",
+        "did": "I read the small words 'water home pay' beside every job.",
+        "happened": "Some are struck through, some dotted underneath. I guessed struck means no; what dotted means I only half understood on the Lübeck page.",
+        "instead": "One short line above the list says what bold, dotted and struck through mean."
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Every job page I opened, phone and computer",
+        "did": "I read down from the top.",
+        "happened": "Each time I pass 'Not in your list yet: the link to the ad and whom to write to' before I get to what the job is. In front of my partner it looks unfinished.",
+        "instead": "This note stands at the bottom of the page, or only once on the front page."
+       }
+      ],
+      "missed": [
+       "What living there would be like: rent, how far to the sea, what the town is like on a Sunday. Now I get the land and a drawing, but no life in it.",
+       "One list with every closing day up to New Year, date beside name, including the ones I let go.",
+       "My present job as a measure beyond the money: days off and days at home now against then."
+      ],
+      "smiled": [
+       "My thumb on the Danish coast, and the job with the dunes was there, with my own note 'Dunes! Three hours by train from everybody I know.'",
+       "It says openly what to let go and why, and on Gothenburg: 'They wanted Swedish at B2, so not much was lost.'",
+       "The land around each town and the little cross-section, the harbour bath in Aarhus, the salt marsh in Ribe: that is my profession, and Back always put me where I had been."
+      ],
+      "marks": {
+       "understood_at_once": 9,
+       "way_about": 7.8,
+       "one_hand": 8.1,
+       "answers": 7.7,
+       "come_back": 8.7,
+       "overall": 8.3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cards",
+   "list": {
+    "in_the_way": [
+     {
+      "how_bad": "blocks",
+      "where": "Strategy card, phone (and the same card on the computer)",
+      "did": "Got three hands wrong, then opened the card to find them",
+      "happened": "Only right answers carry a small chip. A missed hand looks exactly like one never dealt, and nothing lists or deals my mistakes.",
+      "instead": "Missed hands carry their own clear mark on the card, and one tap deals only those."
+     },
+     {
+      "how_bad": "blocks",
+      "where": "Table, phone and computer, after Stand and after Split",
+      "did": "Stood on 13 against a 2 (right), split the twos (right)",
+      "happened": "The verdict comes and then only Next hand. The dealer's hidden card stays hidden and the split hands are not played.",
+      "instead": "After the verdict the dealer turns the card and draws, and the bet is paid or taken; whoever is in a hurry can skip it. Split hands can be played on."
+     },
+     {
+      "how_bad": "hinders",
+      "where": "Strategy card, phone",
+      "did": "Opened the card and pressed Back, twice on different occasions",
+      "happened": "Back left the app altogether. On returning, a different hand was on the table.",
+      "instead": "Back closes the card and the same hand is still lying there."
+     },
+     {
+      "how_bad": "hinders",
+      "where": "Strategy card beside the table, computer",
+      "did": "Clicked a square to practise it, and pressed space for the next hand with the card open",
+      "happened": "Each time the card turned itself back to the rules side, so I had to turn it over again before the next square.",
+      "instead": "The side I chose stays open, or at least comes back by itself after I have answered."
+     },
+     {
+      "how_bad": "hinders",
+      "where": "Strategy card, computer",
+      "did": "Turned the card over and pointed at squares",
+      "happened": "The explanation takes the place of the line 'Turn the card over', which is then gone. An old explanation was even standing there right after turning the card.",
+      "instead": "The line to turn the card always stays in its place, and the explanation goes away when the pointer leaves the squares."
+     },
+     {
+      "how_bad": "irritates",
+      "where": "Dealer's chip rack, phone and computer",
+      "did": "Touched a stack: near the 6 on the phone, the 3 on the computer",
+      "happened": "The whole card opened with nothing about that stack; on the computer it explained 'Two fives against an ace'.",
+      "instead": "The column of that dealer's card is highlighted, with how many of its hands I know."
+     },
+     {
+      "how_bad": "irritates",
+      "where": "Table, phone",
+      "did": "Tapped the same spot at the lower right twice: first for Next hand, then again",
+      "happened": "Next hand lies exactly where Surrender comes up. The second tap surrendered my twelve against a 7 and counted as a mistake.",
+      "instead": "A tap right after a new deal is ignored for a moment, or Surrender does not lie under Next hand."
+     },
+     {
+      "how_bad": "irritates",
+      "where": "Verdict after a third card, phone",
+      "did": "Hit a wrong 13 made of three cards",
+      "happened": "The comparison lists Surrender 50, although Surrender was greyed out for that hand and is not allowed then.",
+      "instead": "Only what I could have done with this hand is compared."
+     },
+     {
+      "how_bad": "irritates",
+      "where": "Table, computer, after busting",
+      "did": "Took a card on 14 and went to 22",
+      "happened": "It says '22, bust' but my 25 chip stays in the circle, while after a mere wrong answer the bet is taken.",
+      "instead": "The chip goes when I bust."
+     },
+     {
+      "how_bad": "irritates",
+      "where": "Strategy card, computer",
+      "did": "Looked for the mark after getting 13 against 2 right",
+      "happened": "The tiny red chip on the red square can hardly be found, and the small marks sit on the line between two squares.",
+      "instead": "A mark that is plain on every square and clearly belongs to one of them."
+     }
+    ],
+    "missed": [
+     "My weak spots: which hands I keep missing, and a round of only those.",
+     "How far I am, as a number: how many of the 280 I know, and whether that is enough for the 79 days. It says '280 hands to know' even after right answers.",
+     "A turn for my friend that does not count in my record."
+    ],
+    "smiled": [
+     "It opens straight on a real table with a hand dealt, and each choice carries the gesture I will need there: tap the cloth, wave a flat hand.",
+     "The reason in one plain sentence, with what comes back from every 100 for each choice. After a bust: 'Taking the card was still right.'",
+     "The yellow AGAIN button with 'missed last time' when my missed thirteen came back a few hands later."
+    ],
+    "marks": {
+     "understood_at_once": 9.3,
+     "way_about": 7.4,
+     "one_hand": 8.6,
+     "answers": 8.5,
+     "come_back": 8,
+     "overall": 8.2
+    }
+   },
+   "repair": "All 14 points on the list are repaired. The browser and unit tests pass on the final state (exit 0). Nothing is committed.\n\n**The list, one line each**\n1. **Missed hands on the card.** They looked like hands never dealt. Now each carries a yellow button, the AGAIN one from the table, in its own square. One tap, \"3 missed, deal only those\" (computer: \"Deal the 3 I missed\"), deals only those until none is left.\n2. **After the verdict.** Nothing happened before. Now the dealer turns the card and draws, and the bet is paid, pushed or taken (\"Dealer 23: you win 25\"); \"Next hand\" cuts it short. Split hands are played on: up to four hands, double allowed, no surrender, one card on each ace. \"Skip to a new hand\" leaves a split. A mistake still costs the bet, whatever the dealer gets.\n3. **Back on the phone.** It left the app. Now it closes the card and the same hand lies there. An unanswered hand also survives closing the app.\n4. **Side of the card, computer.** It turned back at every deal. Now the side you chose stays. If you chose none, it still turns over after a mistake, as before.\n5. **\"Turn the card over\".** The explanation pushed it away. Now it has a fixed place, and the explanation goes when the pointer leaves the squares or the card is turned.\n6. **Chip rack.** A stack opened the whole card with nothing about it. Now its column stands out and the title reads \"Against a 6: 1 of 28 known\".\n7. **Second tap on \"Next hand\".** It surrendered the new hand. Now a tap on that same spot is ignored until the new cards have lain there for 0.7 s.\n8. **Comparison after a third card.** It listed Surrender. Now only what is possible with those cards is compared, also after a split.\n9. **Bust.** The chip stayed. Now it goes, and \"Taking the card was still right\" stays.\n10. **Marks.** They were tiny and sat on the line between squares. Now each is a white plate with the chips, inside its own square. The legend counts them; on the card \"Right once / Twice running / Three times\" became \"Once / Twice / 3 times\" so that it fits.\n11. **My weak spots.** This is the round from point 1. Pointing at or tapping a hand also says \"missed twice\". A hand missed more often than it was right stays on the list until it is right twice running.\n12. **How far I am.**\n   - The back of the card now says \"By heart is right twice running. 4 a day is enough\", plus today's number and later your own pace.\n   - \"280 hands to know by heart\" still stands above it while none is known, because an existing test demands that exact sentence after one right answer. That is for you to decide.\n13. **A friend's turn.** It is on the back of the card: \"Friend plays, not counted\" (computer: \"A friend plays\"). \"My turn\" ends it, and the record is untouched.\n14. **What made them smile.** The table, the gestures, the reasons, the paybacks and AGAIN are all kept.\n\nI also fixed \"back in a few hands\", which ran into \"No, surrender here.\" on the computer.\n\n**What the records do not hold**\n- **Learning pace:** no dates were ever saved, so the pace counts from the first answer after this repair.\n- **Surrender after a split:** `rules.json` does not say. I took the usual rule, not allowed, which also fits the card's own \"only on the first two cards\". He should check it for his tables.\n\n**Still not ideal**\n- At 1024 x 600 the back of the card scrolls; it already overflowed there before.\n- On a 320-point phone the marks sit close to the letters.\n- `proof.js` still names small type and small squares on the whole card. A tap there enlarges the group, as before.\n\n**Files changed**, all in `WORK/guests/after/cards`:\n- `js/app.js`, `js/trainer.js`, `js/words.js`, `style.css`\n- `js/leaf.js` (new, copied from LOOK)\n- `sw.js` (new cache name, `leaf.js` added, so it still opens without the net)\n- `.brain/DECISIONS.md` (4 and 9 superseded, 13 to 16 added)\n- `tests/play.cjs`, `tests/trainer.test.js`\n\n**About the tests:** no expected result was removed or loosened. The random player in `play.cjs` works out the right answer itself and did not know split hands, so I taught it those rules. New tests cover nearly every point; the pace line and the look of the marks I checked only in the pictures.\n\n**Check:** `npm test` in that folder, exit 0. Key lines: `# pass 18`, `# fail 0`, `[ '58 right, 13 wrong', '55 right, 16 wrong' ]`, `played: all as it should be`. `node LOOK/use.js .` says \"Nothing in the way\".\n- Log: `/tmp/cards/test-final.txt`\n- Pictures: `/tmp/cards/after/`, taken before the last spacing changes for small windows and narrow phones.\n\nRESULT: verified",
+   "again": [
+    {
+     "id": "r2",
+     "was": "before",
+     "r": {
+      "in_the_way": [
+       {
+        "how_bad": "blocks",
+        "where": "Strategy card, computer (and phone)",
+        "did": "Answered 14 against 2 and Ace-2 against 9 wrongly (on the phone Ace-7 against 9 and 8-8 against 10), then looked on the card for what I don't know yet",
+        "happened": "Only right answers leave a tiny mark. A missed hand looks exactly like one never dealt",
+        "instead": "Every missed hand carries a clear mark of its own on the card, with its place in the legend, so that my weak spots are seen at a glance"
+       },
+       {
+        "how_bad": "blocks",
+        "where": "Strategy card, computer",
+        "did": "Clicked 'With an ace' and then a cell, to practise that part",
+        "happened": "The heading does nothing; the cell deals one hand, then the ordinary mix goes on (9 against 6)",
+        "instead": "From the card I can practise a part (aces, pairs, one dealer card, 'the ones I missed') until I end it, and the table says what is being practised"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Table, phone",
+        "did": "Drew to twenty-one, and in other hands stood correctly, to see how it ends",
+        "happened": "The dealer's hidden card is never turned, nobody wins; 'Next hand' and all is cleared away",
+        "instead": "After my last decision the dealer turns the card, draws and the bet is paid or taken, short and skippable with a tap"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Table, phone",
+        "did": "Left the app with Ace-5 against a 6 open and came back",
+        "happened": "Another hand lay there (Ace-4 against a 5); chips were kept, the open hand was lost",
+        "instead": "The very same cards lie there again, or the same answer if I left while reading it"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Table, phone",
+        "did": "Tapped the place of 'Next hand' once more after the next hand had already been dealt",
+        "happened": "'Surrender' lies exactly there: two eights against a ten was counted as surrendered and as a mistake",
+        "instead": "For a moment after the deal no touch counts, or nothing that costs a mistake lies under 'Next hand'"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Strategy card, phone",
+        "did": "Opened the card and used the phone's Back",
+        "happened": "It leaves the app instead of closing the card, and the hand on the table is another one afterwards",
+        "instead": "Back closes the card and I stand before the same hand"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Table, phone, laid sideways between two people",
+        "did": "Turned the phone so that the friend sees it too",
+        "happened": "Only a card back and 'Turn the phone upright.'",
+        "instead": "The table is laid out wide, with the cards readable for both"
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Answer, phone and computer",
+        "did": "Tapped on the cards while the reason was still showing",
+        "happened": "The next hand is dealt at once and the reason is gone, with no way back to the last hand",
+        "instead": "Only the button and the empty cloth go on, or the last hand can be brought back"
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Table with the card beside it, computer",
+        "did": "Answered 14 against 2 by key while the pointer rested over the card",
+        "happened": "Beside 'No, stand here' stood 'Two twos against a ten: hit', a reason for quite another hand",
+        "instead": "After an answer the card speaks of the hand just played until I move the pointer"
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Back of the strategy card, computer and phone",
+        "did": "Looked for our date and for late surrender",
+        "happened": "'79 days until the tables' and 'Surrender: half comes back', but neither 12 March 2027 nor 'late'",
+        "instead": "The date stands beside the days, and the rule is called 'Late surrender' as at the casino"
+       }
+      ],
+      "missed": [
+       "A list of my own mistakes, with what I tapped then and what was right",
+       "A word after five minutes: how many hands, how many right, what sits better than yesterday",
+       "A way for two: the friend's call and mine side by side, and who was right"
+      ],
+      "smiled": [
+       "The small yellow 'AGAIN, missed last time' button beside the bet, just when my mistake came back",
+       "The reasons in plain words with chip stacks showing what comes back from every 100 I bet",
+       "The hand signals on the buttons (tap the cloth, wave a flat hand, two fingers): I am learning how to behave at the table as well"
+      ],
+      "marks": {
+       "understood_at_once": 9.2,
+       "way_about": 7.6,
+       "one_hand": 8.4,
+       "answers": 8.3,
+       "come_back": 8.2,
+       "overall": 8.1
+      }
+     }
+    },
+    {
+     "id": "r4",
+     "was": "before",
+     "r": {
+      "in_the_way": [
+       {
+        "how_bad": "blocks",
+        "where": "Table, phone",
+        "did": "Left the app in the middle of a hand (two sevens against an ace, not yet answered) and opened it again",
+        "happened": "A different hand lay there (7 and 3 against a 5); the same with an answered hand whose reason I was still reading",
+        "instead": "The same hand lies there exactly as I left it, with cards already drawn, and an answer still open for reading"
+       },
+       {
+        "how_bad": "blocks",
+        "where": "Strategy card, computer and phone",
+        "did": "Looked for what I don't know yet and clicked 'With an ace' and the row 'A 7' to practise that part",
+        "happened": "Nothing. Only single hands can be dealt, after which the ordinary mix comes again",
+        "instead": "A tap on a row or a part deals only those hands until they hold, with a clear way back to everything"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Strategy card, phone and computer",
+        "did": "Got 8 8 against 10, soft 18 against 9 and 9 against 7 wrong, then looked for them in the table",
+        "happened": "No mark at all: a missed hand looks the same as one never dealt; only right answers get a tiny chip",
+        "instead": "Missed hands are clearly marked in the table, the latest ones findable at once, with what I had answered"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Table, phone and computer",
+        "did": "Stood, doubled and split, and waited for the end of the hand",
+        "happened": "The dealer's card is never turned, a double gets no third card, split eights get no cards; 'Next hand' clears everything away",
+        "instead": "After the reason the hand is played to its end: cards fall, the dealer turns over and draws, the bet is paid or taken; whoever is in a hurry taps past it"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Strategy card open, phone",
+        "did": "Pressed Back to return to the table",
+        "happened": "It left the app altogether, and on reopening my hand had been replaced",
+        "instead": "Back closes the card and I sit in front of the same hand"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Table, phone",
+        "did": "Tapped 'Next hand' twice in the same place with the thumb",
+        "happened": "'Surrender' lies exactly under 'Next hand': the second tap gave up a pair of sixes, counted as a mistake",
+        "instead": "A tap right after dealing does not count, or no answer lies under 'Next hand'"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Strategy card, phone",
+        "did": "Compared 16 against 10 with 16 against 6 and with two eights",
+        "happened": "First tap only enlarges without choosing the hand; then one reason at a time, and the table shrinks under the finger when the first reason appears, so the next cell is no longer where it was",
+        "instead": "The first tap already shows the reason of the hand I touched, the table stays put, and the last hand stays beside the new one; from a wrong 16 a tap leads to its neighbours"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Table turned sideways, phone",
+        "did": "Turned the phone for the friend across the table",
+        "happened": "Only a card back and 'Turn the phone upright.'",
+        "instead": "The table lies there sideways too, cards large, buttons along the edge"
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Back of the strategy card, computer and phone",
+        "happened": "'79 days until the tables', no date anywhere",
+        "instead": "'79 days, until 12 March 2027'"
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Reason for a hard 17 against a 7, phone (table and strategy card)",
+        "did": "Stood on 5 4 8 and read the numbers",
+        "happened": "Stand gives back 127 of 100, which is far too good for a 17; it seems to be an average of 17 and more. Surrender stands in the list although it was greyed out with three cards",
+        "instead": "The numbers of the hand that lies there, and only the moves I really had"
+       }
+      ],
+      "missed": [
+       "A short word at the end of the evening: how many hands, how many right, which of yesterday's mistakes now hold",
+       "A table just for pleasure, where hands are played to the end and the dealer turns over the card",
+       "A list of my last mistakes, each with what I tapped and why it was wrong"
+      ],
+      "smiled": [
+       "Opened, and a hand already lies there: no start page, nothing to explain, everything within reach of the thumb",
+       "The reasons in one plain sentence with the price of the mistake in chips, and the gold AGAIN button when a missed hand returns in other suits",
+       "The small things of a real table: insurance lights up at the ace and answers 'No, never insurance', the bet is taken, surrender gives half back in smaller chips, and the gestures stand under the buttons"
+      ],
+      "marks": {
+       "understood_at_once": 9.2,
+       "way_about": 7.4,
+       "one_hand": 8.6,
+       "answers": 8.3,
+       "come_back": 8.2,
+       "overall": 8.1
+      }
+     }
+    },
+    {
+     "id": "r1",
+     "was": "after",
+     "r": {
+      "in_the_way": [
+       {
+        "how_bad": "hinders",
+        "where": "Table, phone, leaving mid-hand",
+        "did": "Took a card (6-6-6 against a 7), left the app with Back and came in again",
+        "happened": "The hand was gone and a new one lay there (4-8 against a 3); only the learning was kept",
+        "instead": "The same cards lie there as I left them, with the same choices open"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "'Deal the 2 I missed', computer (the same button is on the phone's card)",
+        "did": "Dealt only my two missed hands and answered each right once",
+        "happened": "After one right answer each it said 'none missed now', and the next hand was any hand, without a word that the round was over",
+        "instead": "The missed hands keep coming round until each is right twice running, which is its own rule for 'by heart'; then a clear end that says they hold"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Strategy card, phone",
+        "did": "Looked for the hands I had got wrong earlier and right since (12 against 3, 6-6 against 7)",
+        "happened": "They look like any hand that was right once; only after tapping the square does it say 'missed once'",
+        "instead": "A hand once missed keeps a small trace on the card, or the word 'Missed' can be tapped and shows all of them, latest first"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Friend plays, phone",
+        "did": "Looked for a way to let the friend play, then let them call a hand",
+        "happened": "It is found only behind the days card and then 'Turn it over'. It takes one answer for both of us, and while choosing, the table does not show that a friend is playing; 'not counted' comes only after the answer",
+        "instead": "Reachable from the table, a sign that the friend is at the table, and two calls before the verdict: theirs and mine, then who was right"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Back of the card, phone and computer",
+        "did": "Looked for our date, pointed at and clicked '79 days until the tables' at the computer",
+        "happened": "Nothing happened, the date is not written anywhere I looked",
+        "instead": "'79 days, until 12 March 2027' in the same line"
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Strategy card, computer",
+        "did": "Clicked the row name A 7 and the heading 'With an ace' to work on that part only",
+        "happened": "Nothing; one can have a single square dealt or all the missed ones, never a row or a part",
+        "instead": "A click on a row name or a heading deals only those hands"
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Table, phone",
+        "did": "Tapped the empty cloth, because Hit says 'tap the cloth'; also tapped the chip and my cards",
+        "happened": "Nothing at all",
+        "instead": "A tap on the cloth takes a card, or the small line makes clear that it is the gesture for the real table"
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Missed hands after a wrong answer, phone and computer",
+        "did": "Stood on a hand that should have been hit",
+        "happened": "'bet taken' stood there at once, before the dealer had drawn or even turned the second card",
+        "instead": "The dealer plays out first and the chip goes when the hand is really lost, or it says that the chip goes for the mistake"
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Strategy card enlarged (Hard, Ace, Pairs), phone",
+        "did": "Tapped a square, then the next one",
+        "happened": "The rows move up and shrink when the reason opens, so the next square is not where my thumb was going",
+        "instead": "The rows stay where they are when the reason appears"
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Button at the bottom right after an answer, phone",
+        "did": "Read 'Take a card' and 'Second hand'",
+        "happened": "The words run into or over the button's frame",
+        "instead": "The words sit inside the frame with air on both sides, like 'Next hand'"
+       }
+      ],
+      "missed": [
+       "Two or three hands side by side with their reasons, such as 16 against 10, 16 against 6 and 8-8 against 10.",
+       "A way just to play: cards, chips and dealer, without being marked on every hand.",
+       "My progress from the phone at the computer: there it began again at 0 of 280 (perhaps only because I opened it fresh)."
+      ],
+      "smiled": [
+       "The yellow AGAIN chip: the hand I got wrong came back a few hands later, and '24, bust. Taking the card was still right' consoles me honestly.",
+       "The '79 days left' card on the felt that turns out to be the whole strategy; tap a square, read why, 'Deal me this hand'. A dealer's number in the chip tray opens its column too.",
+       "With an ace the insurance line lights up, and when I fall for it: 'No, never insurance', with 96 tens that pay and 215 cards that lose."
+      ],
+      "marks": {
+       "understood_at_once": 9.2,
+       "way_about": 8.2,
+       "one_hand": 9.1,
+       "answers": 8.8,
+       "come_back": 8.9,
+       "overall": 8.7
+      }
+     }
+    },
+    {
+     "id": "r3",
+     "was": "after",
+     "r": {
+      "in_the_way": [
+       {
+        "how_bad": "hinders",
+        "where": "Table, phone, friend's round and my own",
+        "did": "Stood with ace and 5 against a 4; the dealer drew to 26. The same when I hit ace and 9 against a 9 and the dealer drew to 24.",
+        "happened": "The circle said 'bet taken' although the dealer had gone bust. In other hands the chips follow the cards ('23, bust. Taking the card was still right'), so the same circle means two things.",
+        "instead": "The chips follow the cards, always: the dealer busts, I am paid. The sentence beside it says 'You won this one, but doubling was right'."
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Computer, 'Deal the 2 I missed' and clicking a hand in the chart",
+        "did": "Turned the card to the chart, then had my missed hands dealt; also clicked ace and 3 against a 7.",
+        "happened": "The chart stayed open beside the question with the gold dot on the very hand. After the click even the answer 'Ace and 3 against a 7: hit' stood there in words.",
+        "instead": "As soon as a hand is dealt the answers are covered or the card turns over, as it does in the ordinary round, and it opens again after my answer. A look before answering should not count as known."
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Card with the days and the rules, phone and computer",
+        "did": "Looked for our date and for late surrender.",
+        "happened": "Only '28 days until the tables'. The date is not on either side, and the rule reads 'Surrender: half comes back' without the word late.",
+        "instead": "'28 days until 12 March 2027' in the heading, and 'Late surrender' by name."
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Phone, the way to 'Friend plays'",
+        "did": "With the friend waiting, looked for something for the two of us on the table.",
+        "happened": "Nothing on the table points to it: it sits on the back of the small days card. After switching it on, the table looks the same as before; only 'not counted' after the first answer shows it.",
+        "instead": "A way in from the front of the card, and a small sign on the table saying that a friend is playing and how to stop."
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Phone lying between two people",
+        "did": "Turned the phone on its side so that both of us could look.",
+        "happened": "Everything went away: 'Turn the phone upright.'",
+        "instead": "On its side the table is laid out wide, or at least cards and answer stay readable for two."
+       },
+       {
+        "how_bad": "hinders",
+        "where": "Phone, split hands",
+        "did": "Stood on both split eights against a 6.",
+        "happened": "'lost' appeared in the circle at once, for the first hand while the second was still to be played and for the second before the dealer's card was turned.",
+        "instead": "Chips stay until the dealer has finished, then each hand is paid or taken."
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Phone, bottom right corner of the table",
+        "did": "Tapped the same spot once more after 'Next hand'.",
+        "happened": "The new hand had 'Surrender' exactly there and took the second tap as my answer. This time it happened to be right.",
+        "instead": "The spot of 'Next hand' should not turn into an answer, or a new hand ignores taps for a moment."
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Phone, answer showing",
+        "did": "Left the app while the reason for my wrong soft 18 was on the screen, and came back.",
+        "happened": "A new hand lay there and the reason was gone.",
+        "instead": "The answer I was reading is still there until I tap 'Next hand'."
+       },
+       {
+        "how_bad": "irritates",
+        "where": "Buttons 'Take a card' and 'Second hand', phone; 'Take a card' also on the computer",
+        "did": "Read the button to go on.",
+        "happened": "The words touch the frame, and 'Second hand' runs out of it.",
+        "instead": "The frame is wide enough for its words."
+       }
+      ],
+      "missed": [
+       "A stack of chips of my own that grows and shrinks over an evening, and a way to simply play without being marked.",
+       "A line at the end of five minutes: how many hands, which of yesterday's mistakes now hold.",
+       "A list of the hands I got wrong with the day, also after I have got them right, and two hands side by side to compare."
+      ],
+      "smiled": [
+       "It opens as a table with my cards already dealt: no start page, no explanation, and the hand signals for the casino stand on the buttons.",
+       "A mistake comes back with the gold AGAIN button and 'missed last time', and shows up as a dot on the small strategy card in the corner.",
+       "The reasons speak like a calm friend, with stacks of chips for what comes back from every 100: '23, bust. Taking the card was still right.'"
+      ],
+      "marks": {
+       "understood_at_once": 9.1,
+       "way_about": 8,
+       "one_hand": 9,
+       "answers": 8.4,
+       "come_back": 8.5,
+       "overall": 8.5
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

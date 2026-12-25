@@ -1,0 +1,51 @@
+{
+ "moka.png": {
+  "thing": "moka pot",
+  "title": "Moka Express Bialetti",
+  "by": "Bialetti Industrie",
+  "licence": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Moka_Express_Bialetti.png",
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Moka_Express_Bialetti.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "used_in": [
+   "breakfast"
+  ]
+ },
+ "croissant.jpg": {
+  "thing": "Croissant",
+  "title": "Croissant-Petr Kratochvil",
+  "by": "Petr Kratochvil",
+  "licence": "CC0",
+  "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Croissant-Petr_Kratochvil.jpg",
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Croissant-Petr_Kratochvil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "used_in": [
+   "breakfast"
+  ]
+ },
+ "pears.jpg": {
+  "thing": "Pear",
+  "title": "Four pears",
+  "by": "Rhododendrites",
+  "licence": "CC BY-SA 4.0",
+  "link": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Four_pears.jpg",
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/9/99/Four_pears.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "used_in": [
+   "breakfast",
+   "market"
+  ]
+ },
+ "artichoke.jpg": {
+  "thing": "Artichoke",
+  "title": "Artichoke ready to cook",
+  "by": "Keagiles",
+  "licence": "CC BY-SA 3.0",
+  "link": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Artichoke_ready_to_cook.jpg",
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Artichoke_ready_to_cook.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "used_in": [
+   "market"
+  ]
+ }
+}

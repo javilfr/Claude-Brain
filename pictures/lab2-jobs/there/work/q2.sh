@@ -1,0 +1,12 @@
+python3 work/cat.py cribe Ribe_Domkirke 16
+python3 work/cat.py cribe2 Ribe 12
+python3 work/cat.py cribeext Exterior_of_Ribe_Domkirke 16
+python3 work/cat.py cbryg Bryggen,_Bergen 16
+python3 work/cat.py cgeese Branta_leucopsis_in_flight 16
+python3 work/cat.py ctrain Alstom_Coradia_LINT_of_Sydtrafik 12
+python3 work/cat.py cpaint People_painting_at_easels 16
+python3 work/cat.py cplein Plein_air_painting 16
+python3 work/cat.py cplein2 Plein_air_painters 16
+python3 work/cat.py cravi Eric_Ravilious 16
+python3 work/cat.py ctram Bombardier_Flexity_Classic_in_Bremen 8
+python3 work/cat.py csky Altocumulus_clouds 12

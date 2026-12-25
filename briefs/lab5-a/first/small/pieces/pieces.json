@@ -1,0 +1,268 @@
+{
+ "keep": {
+  "phone": [
+   39,
+   739
+  ],
+  "desk": [
+   56,
+   838
+  ]
+ },
+ "name": {
+  "says": "Nora's search, written large into the sand",
+  "over": 2,
+  "first": "there"
+ },
+ "first": {
+  "says": "the large tree of today, raked into the sand; the sea is already at it",
+  "over": 1,
+  "first": "there"
+ },
+ "second": {
+  "says": "the second tree of today",
+  "over": 1,
+  "first": "there"
+ },
+ "third": {
+  "says": "the third tree of today",
+  "over": 1,
+  "first": "there"
+ },
+ "water": {
+  "says": "a sprig of sea lavender: water, coast or wetlands",
+  "over": 3,
+  "first": null
+ },
+ "home": {
+  "says": "a front-door key with a small wooden house: a day at home each week",
+  "over": 3,
+  "first": "yes"
+ },
+ "money": {
+  "says": "her folding rule, open at 52: it pays what she needs",
+  "over": 3,
+  "first": "yes"
+ },
+ "ticket": {
+  "says": "a train ticket from Bremen: a city with a train",
+  "over": 3,
+  "first": "yes"
+ },
+ "sheet": {
+  "says": "the clipboard with what to do today, its box still open and ringed in red",
+  "over": 5,
+  "first": "form"
+ },
+ "all": {
+  "says": "her planting plan, half unrolled: the way to all 34",
+  "over": 5,
+  "first": "there"
+ },
+ "nora": {
+  "says": "Nora kneels in the sand and draws with a birch twig",
+  "over": 4,
+  "first": "rest"
+ },
+ "gull": {
+  "says": "a black-headed gull flies over the sand",
+  "over": 7,
+  "first": "fly"
+ },
+ "sanderlings": {
+  "says": "three sanderlings run along the foam",
+  "over": 4,
+  "first": "run"
+ },
+ "words": {
+  "line": {
+   "phone": [
+    16,
+    109,
+    358,
+    18
+   ],
+   "desk": [
+    77,
+    176,
+    620,
+    26
+   ],
+   "font": "Josefin Sans",
+   "weight": 700,
+   "size": 18,
+   "colour": "#33213f",
+   "night": "#ffeecb",
+   "align": "center",
+   "lead": 1.25
+  },
+  "first-town": {
+   "phone": [
+    98,
+    450,
+    220,
+    43
+   ],
+   "desk": [
+    314,
+    498,
+    360,
+    62
+   ],
+   "font": "Josefin Sans",
+   "weight": 700,
+   "size": 43,
+   "colour": "#33213f",
+   "night": "#14133a",
+   "align": "center",
+   "lead": 1.25
+  },
+  "first-town-long": {
+   "phone": [
+    98,
+    456,
+    220,
+    35
+   ],
+   "desk": [
+    324,
+    504,
+    340,
+    52
+   ],
+   "font": "Josefin Sans",
+   "weight": 700,
+   "size": 35,
+   "colour": "#33213f",
+   "night": "#14133a",
+   "align": "center",
+   "lead": 1.25
+  },
+  "first-day": {
+   "phone": [
+    118,
+    499,
+    180,
+    22
+   ],
+   "desk": [
+    364,
+    568,
+    260,
+    30
+   ],
+   "font": "Josefin Sans",
+   "weight": 700,
+   "size": 22,
+   "colour": "#33213f",
+   "night": "#14133a",
+   "align": "center",
+   "lead": 1.25
+  },
+  "second-town": {
+   "phone": [
+    13,
+    198,
+    116,
+    17.5
+   ],
+   "desk": [
+    792,
+    186,
+    184,
+    27
+   ],
+   "font": "Josefin Sans",
+   "weight": 700,
+   "size": 17.5,
+   "colour": "#33213f",
+   "night": "#ffeecb",
+   "align": "center",
+   "lead": 1.25
+  },
+  "second-day": {
+   "phone": [
+    13,
+    221,
+    116,
+    16
+   ],
+   "desk": [
+    792,
+    220,
+    184,
+    22
+   ],
+   "font": "Josefin Sans",
+   "weight": 600,
+   "size": 16,
+   "colour": "#33213f",
+   "night": "#ffeecb",
+   "align": "center",
+   "lead": 1.25
+  },
+  "third-town": {
+   "phone": [
+    260,
+    189,
+    116,
+    17.5
+   ],
+   "desk": [
+    1204,
+    198,
+    184,
+    27
+   ],
+   "font": "Josefin Sans",
+   "weight": 700,
+   "size": 17.5,
+   "colour": "#33213f",
+   "night": "#ffeecb",
+   "align": "center",
+   "lead": 1.25
+  },
+  "third-day": {
+   "phone": [
+    260,
+    212,
+    116,
+    16
+   ],
+   "desk": [
+    1204,
+    232,
+    184,
+    22
+   ],
+   "font": "Josefin Sans",
+   "weight": 600,
+   "size": 16,
+   "colour": "#33213f",
+   "night": "#ffeecb",
+   "align": "center",
+   "lead": 1.25
+  },
+  "task": {
+   "phone": [
+    275,
+    606,
+    104,
+    16
+   ],
+   "desk": [
+    884,
+    600,
+    166,
+    24
+   ],
+   "font": "Josefin Sans",
+   "weight": 700,
+   "size": 16,
+   "colour": "#33213f",
+   "night": "#14133a",
+   "align": "left",
+   "lead": 1.12
+  }
+ }
+}

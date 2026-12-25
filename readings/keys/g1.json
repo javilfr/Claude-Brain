@@ -1,0 +1,28 @@
+{
+ "lights": {
+  "A": "better.medium",
+  "B": "human.medium",
+  "C": "taken.medium",
+  "D": "plain.medium",
+  "E": "team.medium",
+  "F": "contra.medium",
+  "G": "lot.medium",
+  "H": "second.medium",
+  "I": "mini.medium",
+  "J": "ledger.medium",
+  "K": "deal.medium",
+  "L": "hands.medium"
+ },
+ "pens": {
+  "A": "taken.medium",
+  "B": "lot.medium",
+  "C": "human.medium",
+  "D": "deal.medium",
+  "E": "second.medium",
+  "F": "mini.medium",
+  "G": "ledger.medium",
+  "H": "plain.medium",
+  "I": "better.medium",
+  "J": "contra.medium"
+ }
+}
