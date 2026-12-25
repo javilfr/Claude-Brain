@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-25T01:25:47Z",
+  "id": "d-20261225-049f18c6ba",
+  "ops": [
+    {
+      "op": "RULE",
+      "row": {
+        "class": [
+          "standing"
+        ],
+        "created": "2026-12-25",
+        "evidence": [
+          "owner:turn@2026-12-25T01:18:32.669Z#3d8f37a8ffbd"
+        ],
+        "id": "own-chat-never-fills-more-than-40-window-pla-b69e6b",
+        "importance": 3,
+        "quote_sha256": "3d8f37a8ffbd83ded5747ef49da4d579aef85234356669a863008a38d54eefec",
+        "replaces": [],
+        "scope": "global",
+        "status": "active",
+        "text": "A chat never fills more than 40 % of its window. It plans ahead, brings its notes in files up to date and compacts at the best moment between 30 and 40 %, with a short summary, so that it starts again near the bottom.",
+        "trust": "owner-stated",
+        "type": "standing"
+      }
+    }
+  ]
+}

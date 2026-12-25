@@ -461,3 +461,7 @@ One section per applied delta, written by `brain learn apply`.
 ## 2026-12-25 d-20261225-bf0463f4ab
 
 - he said, 2026-12-25: The main chat's context stays under 40% of the model's full window: `/autocompact 400k` compacts at about 350,000 of 1,…
+
+## 2026-12-25 d-20261225-049f18c6ba
+
+- he said, 2026-12-25: A chat never fills more than 40 % of its window. It plans ahead, brings its notes in files up to date and compacts at t…
