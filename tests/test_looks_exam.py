@@ -61,6 +61,11 @@ class Requests(unittest.TestCase):
             self.assertEqual([m for m in re.findall(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", text) if not m.endswith((".example", ".invalid"))], [], f.name)
             self.assertNotIn("scratchpad", text, f.name)
 
+    def test_no_request_holds_a_trip(self):
+        # His rule of 24 December 2026: no trip is ever invented, not in a test either.
+        kept = "".join(f.read_text(encoding="utf-8") for f in [L.HERE / "requests.json", *(L.HERE / "inputs").rglob("*.json")])
+        self.assertNotRegex(kept, r"(?i)\btrips?\b|itinerary|\bviaje")
+
     def test_no_builder_can_read_the_exam(self):
         self.assertLessEqual({"evals/looks", "tests/test_looks_exam.py"}, W.EXCLUDE_FROM_BRAIN)
 
