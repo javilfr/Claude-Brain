@@ -120,7 +120,7 @@ def own_limit(transcript: Path | str) -> Path | None:
     """The settings file of the repository this chat runs in, when it holds a
     percent of its own: that one wins, so nothing written for the user counts."""
     here = Path(transcript).parent.name
-    for folder in [c.BRAIN_ROOT, *(p for p in c.BRAIN_ROOT.parent.iterdir() if p.is_dir())]:
+    for folder in [c.BRAIN_ROOT, *c.sibling_dirs()]:
         if re.sub(r"[^A-Za-z0-9]", "-", str(folder)) == here:
             for name in ("settings.local.json", "settings.json"):
                 env = (c.read_json(folder / ".claude" / name, {}) or {}).get("env")

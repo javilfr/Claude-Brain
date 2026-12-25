@@ -10,7 +10,7 @@ If you are the owner, read **[OWNER_GUIDE.md](OWNER_GUIDE.md)**. Why things are 
 
 | Moment | Commands |
 |---|---|
-| A chat starts or was compacted | `boot`, `resume` |
+| A chat starts, was compacted, or has grown past 30% | `boot`, `resume`, `compact` |
 | While it works | `check`, `checkpoint`, `save`, `branches`, `req`, `run`, `gate`, `lesson`, `lessons`, `recall` |
 | Other chats build parts | `chats` (`new`, `open`, `opened`, `wait`, `answer`, `pictures`, `merge`, `close`, `audit`), `week` (what is left of the week's allowance) |
 | He says how he wants things from now on | `rule` |
