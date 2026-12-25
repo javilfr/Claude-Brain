@@ -74,7 +74,7 @@ class TheLimit(Base):
 
     def test_every_command_sets_it_and_so_does_the_start_of_a_chat(self):
         env = {**os.environ, "BRAIN_SESSION_ID": "limit"}
-        for command, given in (([ROOT / "bin" / "brain", "route", "make the lighthouse red"], ""),
+        for command, given in (([ROOT / "bin" / "brain", "recall", "lighthouse"], ""),
                                ([ROOT / ".claude" / "hooks" / "session_start.py"], json.dumps({"session_id": "limit", "source": "startup", "cwd": str(ROOT)}))):
             r = subprocess.run([sys.executable, *map(str, command)], input=given, capture_output=True, text=True, env=env, timeout=60)
             self.assertEqual((r.returncode, self.env()), (0, HELD), r.stderr)
