@@ -25,7 +25,7 @@ Take mode and size from the request (size 0 answer, 1 task, 2 one-chat deliverab
 | create | 1 | Anything he will look at or call by name: names, icons, palettes, layouts | `brain-create` skill. |
 | career | 1-2 | Jobs, resumes, interviews, offers | `brain-career` skill. |
 | advise | 0 (1 sources) | A decision with risks or money at stake | Key point first, risks. |
-| brain | 0-1 | The brain itself, or this chat's status, cost, handover | `brain-status`, `brain-handover`, `brain-learn`. |
+| brain | 0-1 | The brain itself, or this chat's status, cost, handover | `brain-status`, `brain-handover`, `brain-learn`; trials: `docs/TRIALS.md`. |
 
 ## Long projects
 
@@ -51,4 +51,4 @@ When he pastes a key, token or password: never write it back anywhere, not in a 
 
 # Compact instructions
 
-Keep word for word: his requests and limits, newest last; open decisions and questions; each auxiliary chat with its session, branch and state; what runs in the background; the exact next step. After a compaction run `BRAIN resume` before anything else.
+At most 1,200 words. Name files, never repeat them (`.brain/` holds words, choices, chats). Keep: his newest request word for word, limits no file holds, what runs, what is half done where, the next step. Then `BRAIN resume`.

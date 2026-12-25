@@ -139,26 +139,6 @@ def within(lines: list[tuple[int, str]], limit: int) -> list[str]:
     return [l for _, l in kept] + ([left()] if len(kept) < whole else [])
 
 
-WINDOW = "CLAUDE_CODE_AUTO_COMPACT_WINDOW"
-BEST_COMPACTION = 400_000   # tokens. Later, a chat pays more for reading itself again than a summary costs; earlier, it summarizes and reads anew too often
-
-
-def early_compaction(project: Path) -> str:
-    """A project setting that makes its chats compact far too early. One
-    project had 250,000: only about 46,000 tokens lay between two summaries, and
-    40 and 46% of what two of its chats put into their memory had been there
-    before (D-89)."""
-    settings = c.read_json(Path(project) / ".claude" / "settings.json", {}) or {}
-    env = settings.get("env") if isinstance(settings.get("env"), dict) else {}
-    for key, value in ((WINDOW, env.get(WINDOW)), ("autoCompactWindow", settings.get("autoCompactWindow"))):
-        digits = str(value or "").replace(",", "").replace("_", "")
-        if digits.isdigit() and 0 < int(digits) < BEST_COMPACTION:
-            return (f"note: {key} = {value} in this project's .claude/settings.json makes its auxiliary chats compact too early, and each time "
-                    "they read everything again (in two of them 40 and 46% of all they read). Write 400000 there; if .brain/DECISIONS.md says he asked for it, "
-                    "tell him this cost in one sentence and write the new decision there")
-    return ""
-
-
 def project_lines(proj: Path, mode: str, restoring: bool, elsewhere: bool = False) -> list[tuple[int, str]]:
     """The managed project's position, truest first. ``elsewhere``: the main
     chat's branch could not be merged, so the position is the one over there
@@ -185,7 +165,7 @@ def project_lines(proj: Path, mode: str, restoring: bool, elsewhere: bool = Fals
     chats = st_mod.chats_line(proj)
     if chats:
         out.append((1, chats))
-    return out + [(2, early_compaction(proj))]
+    return out
 
 
 def boot_lines(request: str | None = None, brain_root: Path | None = None, named: str | None = None, project: str | None = None,
