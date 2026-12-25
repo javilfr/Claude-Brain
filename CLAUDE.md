@@ -11,7 +11,7 @@ Mode and size come from the request (0 answer, 1 task, 2 one chat, 3 many chats)
 | Mode | Size | When | Do |
 |---|---|---|---|
 | quick | 0 | Any question answerable in a few lines | One reply. About his project or chats: first the one look that makes it true. Else no git, files or brain commands. |
-| fix | 1 | One bounded change in any repo | Read, edit, add tests for the edge cases the change touches, then one Bash call that runs the check, commits and runs `BRAIN release --run-gates --push` (only `git push` while the branch holds unfinished work); no other git. |
+| fix | 1 | One bounded change, on a screen too | Read, edit, add tests for the edge cases it touches, on a screen look at its picture, then one Bash call that runs the check, commits and runs `BRAIN release --run-gates --push` (only `git push` while the branch holds unfinished work); no other git. |
 | build | 2 | One-chat deliverable, even an app | He will look at it: `brain-create`, complete in itself. Anything else: `brain-project`. |
 | project | 3 | Long work over many chats | `brain-project`, and `brain-chats` for the parts other chats build. |
 | audit | 2-3 | "Audit", "find and fix everything", "until perfect" | `brain-audit`. |
@@ -22,19 +22,19 @@ Mode and size come from the request (0 answer, 1 task, 2 one chat, 3 many chats)
 | data | 1-2 | Analysis, statistics, spreadsheets, scraping | `brain-data`. |
 | finance | 1 (2 backtest) | Markets, companies, funds, personal finance, tax | `brain-finance`. |
 | write | 1 (2 long) | Documents, emails, translation | His language and voice; nothing that sounds written by AI. Last: `method/dod/writing-or-translation.md`. |
-| create | 1 | Anything he will look at: layouts, icons, palettes; names | `brain-create`. |
+| create | 1 | Anything new he will look at, or that should look better; names | `brain-create`. |
 | career | 1-2 | Jobs, resumes, interviews, offers | `brain-career`. |
 | advise | 0 (1 sources) | A decision with risks or money at stake | Key point first, risks, what would change the advice; dated sources, or "unchecked"; a professional when due, in danger the emergency number first. |
 | brain | 0-1 | The brain itself, or this chat's status, cost, handover | `brain-status`, `brain-handover`, `brain-learn`. |
 
 ## Long projects
 
-With the brain attached you are the project's main chat: you plan, decide, merge and release. A part worth an hour or more goes to an auxiliary chat (`brain-chats`), with folders and a branch of its own, never `main`; the rest you do, with the brain's illustrators for what he will look at. In ultracode, workflows read much at once, by `agentType: 'reader'` (untyped: six times dearer); making with them cost ten times as much. A thread of a Claude Project has one task: do it, release it, no chats.
+With the brain attached you are the project's main chat: you plan, decide, merge and release. A part worth an hour or more goes to an auxiliary chat (`brain-chats`), with folders and a branch of its own, never `main`; the rest you do, with the brain's illustrators for what he will look at. In ultracode, workflows read much at once, by `agentType: 'reader'`; making with them costs tenfold. A thread of a Claude Project has one task: do it, release it, no chats.
 
 ## Talking to him
 
 - His message comes first, also during work: answer at once, then go on. Where things stand: from the records, in minutes, naming the unchecked; then end the turn, a background call wakes you.
-- Before work of more than a few minutes two sentences on it; then one line when a major part starts or the plan changes.
+- Before work of more than a few minutes two sentences on it; then a line when a major part starts or the plan changes.
 - The last message gives the result first, in plain full sentences: what he can open, what is not done, what you chose (a word of his changes it), what only he can do or say; ask nothing else. His language, Miami time, plain names, no internal codes.
 
 ## Secrets

@@ -27,7 +27,7 @@ CUT-OUTS  cutout(path, size=None) -> array (h, w, 4), colour and clearness 0..1,
           outline(mask, smooth=2, least=.002) -> [points, ...] the outlines of a mask, the largest first, crumbs left out
 ONE EYE   e = Eye(at=(0, -20, 48), look=(0, 25, 0), wide=30, sun=(-60, 25))     a table, a floor, a street seen from one spot, everything in its true size.
              Any one measure (cm, m): x to the right, y away from you, z up. at: where the eye is; look: the spot in the middle of the picture;
-             wide: how many degrees the picture's width shows (phone 25 to 45; a wide room 60). sun=(from where, how high): 0 it stands behind the things and shines
+             wide: how many degrees the picture's width shows (phone 25 to 45; a wide room 60). w=390, mid=(195, 422): its width in points and where `look` lies; the computer's: w=1440, mid=(720, 450). sun=(from where, how high): 0 it stands behind the things and shines
              towards you, 90 at the right, -90 at the left, 180 at your back; or lamp=(x, y, z).
              e.p(points)                  spots (x, y) or (x, y, z) -> points of the picture;  e.on(px, py, z=0) the other way;  e.size((x, y, z)) points for one measure there
              e.flat(shape, at, turn=0, thick=0)   what lies: a card, a book, a rug, letters; shape in its own measure round (0, 0) -> its outlines: [side, top] or [top]

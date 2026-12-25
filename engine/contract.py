@@ -152,7 +152,7 @@ LOOK_TOOLS = {LOOK_TEXT: LOOK_SKILL, **{f".brain/look/{a}.md": c.BRAIN_ROOT / f"
 # six times the price for the same finds (D-94). They lie where Claude Code looks for a project's own; a file there without the line below is the project's.
 OURS = "# kept up to date by Claude Brain"
 HELPERS = {".brain/hooks/named_helpers.py": c.BRAIN_ROOT / ".claude/hooks/named_helpers.py",
-           **{f".claude/agents/{a}.md": c.BRAIN_ROOT / f".claude/agents/{a}.md" for a in ("builder", "eye", "guest", "illustrator", "reader", "reviewer")}}
+           **{f".claude/agents/{a}.md": c.BRAIN_ROOT / f".claude/agents/{a}.md" for a in ("builder", "eye", "guest", "illustrator", "reader", "researcher", "reviewer")}}
 KIT_FILES = (CHATS_README, MERGE_RULES, CHAT_HOOK, *LOOK_TOOLS, *HELPERS, ".claude/settings.json", *STUB_PLACES)
 
 

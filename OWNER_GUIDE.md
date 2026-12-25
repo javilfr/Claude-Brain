@@ -48,7 +48,7 @@ A town, a village or an island it draws from the map and the heights that are op
 
 Then comes the step that makes the largest difference. As soon as the opening stands, and before anything else is built, somebody who did not make it sees only its picture and your words, and names the ten worst things: that is the last moment at which the idea can still change. What is wrong is drawn anew, what is missing is drawn too. When the whole app works, you can open it. Meanwhile it gets its last hour from others: one looks at all its pages, one who has never seen it uses it with a finger, eight wishes out of your life, a talk on Tuesday, a friend who asks, two minutes on the tram, and a third, who did not build it, repairs what both name. All of it takes half an hour to an hour and a half and costs up to three times what the same assistant takes without the brain. Nothing is left out or drawn simpler to save money.
 
-A small thing, one or two screens with one use, goes the same way without the last hour. "Make it finer" gets it that too.
+A small thing, one or two screens with one use, the chat draws and builds alone, and one stranger looks at it. "Make it finer" gets it the studio.
 
 **"Give it its last hour"** works for anything that stands already. **"Let somebody use Plants"** gives only the wishes and what failed, for about a dollar.
 

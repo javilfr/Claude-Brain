@@ -8,7 +8,7 @@ reads  phone.png  desk.png               the whole picture as it stands before a
        pieces/phone/<name>.<state>.png    a picture of the full size, clear but for this one piece with its shadow; `<name>.<state>.2.png`, `.3.png`:
                                           more prints of the same, shown in turn, for what stirs. desk/ the same way
        -night after phone or desk         the same by night: phone-night.png, ground/phone-night.png, pieces/phone-night/
-       pieces/pieces.json                 {"keep": {"phone": [60, 750]},                  what may not be cut, from .. to, in points from the top; a picture
+       pieces/pieces.json                 {"keep": {"phone": [50, 690]},                  what may not be cut, from .. to, in points from the top; a picture
                                                                                           longer than any screen needs none: one scrolls to its foot
                                            "stone-1": {"says": "the green stone, flat and light", "over": 3, "first": "lying"},
                                            "splash": {"says": "a splash", "over": 4, "first": null},       null: not there until the app shows it
