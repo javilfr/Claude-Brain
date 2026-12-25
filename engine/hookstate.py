@@ -11,7 +11,8 @@ chat, so they can do the hooks' work themselves when they did not:
   same script is registered twice (repository and user settings both load
   in a one-repository chat): the second call finds the stamp and skips;
 - ``ended(session)`` notices that a restart of the chat has ended the hooks
-  in the headers of its skills (docs/TWO_REPOS.md): the next command says so once;
+  in the headers of its skills (docs/TWO_REPOS.md): the next commands say so until
+  one runs again, three times at most;
 - ``relevant(brain, payload)`` keeps user-level hooks, which run in every
   session on the machine, out of sessions that have nothing to do with the
   brain: only folders inside the one that holds the brain checkout count.
@@ -39,7 +40,7 @@ def process() -> str:
     """The Claude Code this command runs under, by number and start: another one after the chat was restarted. "" outside of one."""
     try:
         pid = os.getppid()
-        while pid > 1:
+        while pid > 0:  # in a container it can be the first process itself
             name, _, rest = Path(f"/proc/{pid}/stat").read_text(encoding="utf-8").partition(" (")[2].rpartition(") ")
             fields = rest.split()  # from the third field on: state, parent, …; the start is the 22nd
             if name == "claude":
@@ -51,10 +52,10 @@ def process() -> str:
 
 
 def ended(sid) -> str:
-    """One line, once for each restart: a hook of this chat ran before it, and none can since."""
+    """One line until a hook runs again, three times at most for each restart (a `| head` or `| tail` cuts one off): a hook of this chat ran before it, and none can since."""
     now, f = process(), state_dir() / f"{_safe(sid)}.process"
     try:
-        if not now or not f.is_file() or f.read_text(encoding="utf-8") == now or not once(sid, "restarted", now):
+        if not now or not f.is_file() or f.read_text(encoding="utf-8") == now or not any(once(sid, "restarted", f"{now} {n}") for n in range(3)):
             return ""
     except OSError:
         return ""

@@ -208,6 +208,7 @@ Mostly small tasks with a hidden test, up to 5 December on Sonnet at medium effo
 | 24 Dec | The brain in single pieces: which earn their place? | 6,517 pieces, 78 readers in three rounds | $151 | of the 1,385 that are not about looks 1,016 to keep, 244 to cut, 104 to change, 21 to test | once, never as a routine | D-100, the same branch |
 | 24 Dec | Code work: with or without? | four tasks with hidden tests | three of them 6 to 10 cents and 13 to 15 s more with; a word game $3.52 and 15 min against $0.44 and 1.5 | 27 of 28 requirements both ways, the same one missed | kept; the word game's price led to the short way for small things (D-96) | `evals/runs/price-code-1.jsonl` |
 | 24 Dec | Can a chat stay small by itself? | a limit written into the settings of a running chat | nothing | 268,454 tokens became 95,156 in 38 s; 77,000 of them are the app's own | 160,000 at most, a new start from 120,000 | D-102 |
+| 25 Dec | Does a chat keep to a price it names? | one small app, three requests to the same chat, started again before the second and the third: a steak timer (its own $2), two steaks at once "at most 50 cents", two kinds of fish "at most 50 cents" | billed $1.99, $0.69, $0.54; 9.5, 4.7 and 4.6 min | First: $1.93 counted, heard at 70 and 90%, named at the end. Second: the command refused a sum without a kind, the chat overlooked it and had no limit: 19 cents over. Third, after the repair (a sum alone counts, a refusal leaves the smallest limit standing): it asked for its count itself, made one fish whole and left the other out whole with its price, $0.47 counted when the work ended. The last message comes on top, 6 to 7 cents. The warning after each step ended with the restart, as every hook of a skill does | kept. Not measured: a drawn app with several views under $12; nobody from outside looked at this app | D-103, `limit-1` below |
 
 ### Small measurements that set a limit
 
@@ -267,6 +268,7 @@ One line for each way in each round; the 105 builds one by one, with turns and h
 | exam-32 | studio | ad61a35 | high | porto 39.76/93 |
 | exam-33 | studio | 40b0919 | high | photos 5.29/26 |
 | look-1 | new | cb43491 | - | kitchen 3.96/16, lights 7.87/28, pens 6.23/24 |
+| limit-1 | limit | 9a1219c | high | steak 1.99/10 |
 | look-1 | none | - | - | kitchen 1.06/6, lights 3.23/20, pens 2.24/9 |
 | look-1 | now | 7c8dba8 | - | kitchen 2.02/9, lights 3.77/16, pens 3.41/12 |
 | look-2 | new | f750a9a | - | kitchen 4.56/19 |

@@ -223,21 +223,33 @@ class ForeignSessions(Base):
 
 
 class Restarted(Base):
-    def test_a_restart_that_ended_the_hooks_is_said_once_and_only_where_they_ran(self):
+    def test_a_restart_that_ended_the_hooks_is_said_until_one_runs_again_and_only_where_they_ran(self):
         with mock.patch.object(hookstate, "process", lambda: "10-500"):
             self.assertEqual(hookstate.ended("s1"), "", "no hook ever ran here")
             hookstate.mark_active("s1", "Stop")
             self.assertEqual(hookstate.ended("s1"), "")
         with mock.patch.object(hookstate, "process", lambda: "10-900"):  # the same number, another process
-            self.assertIn("`brain-project`", hookstate.ended("s1"))
-            self.assertEqual(hookstate.ended("s1"), "", "once")
+            for _ in range(3):  # `| head` or `| tail` may cut one off
+                self.assertIn("`brain-project`", hookstate.ended("s1"))
+            self.assertEqual(hookstate.ended("s1"), "", "three times at most")
             self.assertEqual(hookstate.ended("s2"), "")
             hookstate.mark_active("s1", "Stop")  # the skill was used again
+            self.assertEqual(hookstate.ended("s1"), "")
         with mock.patch.object(hookstate, "process", lambda: "77-1"):
             self.assertTrue(hookstate.ended("s1"))
+            hookstate.mark_active("s1", "Stop")
+            self.assertEqual(hookstate.ended("s1"), "", "a hook ran again: said once was enough")
         with mock.patch.object(hookstate, "process", lambda: ""):  # run by hand, or where nobody can tell
             self.assertEqual(hookstate.ended("s1"), "")
         self.assertEqual(hookstate.active("s1"), ["Stop"])
+
+    def test_it_knows_the_chat_it_runs_in_also_where_that_is_the_first_process(self):
+        stat = lambda name, parent, start: f"9 ({name}) S {parent} " + "0 " * 17 + f"{start} 0 0"
+        for first, found in (("claude", "1-4711"), ("tini", "")):
+            table = {"/proc/8/stat": stat("a (b) sh", 1, 5000), "/proc/1/stat": stat(first, 0, 4711)}
+            with mock.patch.object(hookstate.os, "getppid", lambda: 8), \
+                    mock.patch.object(hookstate, "Path", lambda p: mock.Mock(read_text=lambda encoding: table[p])):
+                self.assertEqual(hookstate.process(), found)
 
 
 class BootFallbacks(Base):

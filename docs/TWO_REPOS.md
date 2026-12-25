@@ -12,7 +12,7 @@ The owner's main chats have two repositories attached: this one and the project.
 | Hooks in a skill's own header | run once the skill is used | **run once the skill is used** |
 | Hooks in `~/.claude/settings.json` | run | run |
 
-A skill's hooks: `UserPromptSubmit`, `Stop` and `PreToolUse` run from the moment the skill is used, and still after a compaction; for the calls of helpers they do not run. `SessionStart` and `PreCompact` are accepted there but never run. `/clear`, `/resume` and a container restart remove them until the skill is used again; after a restart the next brain command says so once.
+A skill's hooks: `UserPromptSubmit`, `Stop` and `PreToolUse` run from the moment the skill is used, and still after a compaction; for the calls of helpers they do not run. `SessionStart` and `PreCompact` are accepted there but never run. `/clear`, `/resume` and a container restart remove them until the skill is used again; after a restart the brain's next commands say so until one of them runs again, three times at most (one line can be lost to `| head` or `| tail`).
 
 **A helper has no helpers of its own** in a cloud chat (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1`): the tool is not there, whatever the agent's file says. A finished helper can be woken with `SendMessage`; it still knows everything. Every trial that measures how the brain works sets the same limit.
 
