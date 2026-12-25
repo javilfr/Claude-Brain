@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-25T01:07:36Z",
+  "id": "d-20261225-f94ed5782b",
+  "ops": [
+    {
+      "op": "RULE",
+      "row": {
+        "class": [
+          "standing"
+        ],
+        "created": "2026-12-25",
+        "evidence": [
+          "owner:turn@2026-12-25T01:04:43.491Z#aa323731fe07"
+        ],
+        "id": "own-all-work-saved-github-goes-finished-not-9a3f5e",
+        "importance": 3,
+        "quote_sha256": "aa323731fe07a6bbb084634f9c1dd97c8245077932029a979e0cefd2c4472790",
+        "replaces": [],
+        "scope": "global",
+        "status": "active",
+        "text": "All work is saved on GitHub as it goes, finished or not: what is not released lies on a branch nothing uses, never only in a chat. Every trial goes there in full detail: what was tried, price, minutes, result, why. That record is read before a new trial; what failed is not tried again.",
+        "trust": "owner-stated",
+        "type": "standing"
+      }
+    }
+  ]
+}

@@ -11,8 +11,9 @@
   by itself. The header of a skill cannot do it: Claude Code 2.1.354 registers
   SessionStart and PreCompact from there but never runs them (tried 22 Dec).
 
-It also leaves a per-session marker (``engine.hookstate``) so `brain boot`
-can say whether hooks run in this chat. It never blocks and always exits 0.
+It also sets how large the chat may grow (``engine.size``), and leaves a
+per-session marker (``engine.hookstate``) so `brain boot` can say whether hooks
+run in this chat. It never blocks and always exits 0.
 Registered twice it speaks once; it finds the brain from its own path and does
 nothing in a session outside the folder that holds the brain.
 """
@@ -61,8 +62,9 @@ def main() -> int:
                 pass
         if not hookstate.once(sid, "SessionStart", key):
             return 0
-        from engine import state
+        from engine import size, state
         with contextlib.redirect_stdout(io.StringIO()):
+            size.keep()
             lines = after_compaction(sid) if source == "compact" else state.restore_hints(BRAIN)
         for line in lines:
             print(line)

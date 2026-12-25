@@ -22,6 +22,16 @@ def newest(args) -> list:
         return [f"note: whether the brain has a newer version was not checked ({type(e).__name__})"]
 
 
+def small(command) -> None:
+    """This chat's limit, set again with every command; `compact` lowers it for a moment."""
+    try:
+        if command != "compact":
+            from engine import size
+            size.keep()
+    except Exception:
+        pass
+
+
 def waits(words) -> None:
     """He asked how things stand and was told nothing yet, or a restart has ended the chat's hooks. On the other channel, so that no pipe hides it and no program reads it as a result."""
     if os.environ.get("BRAIN_HANDS_OFF"):  # the brain's own tests: the chat that runs them is not their subject
@@ -78,6 +88,7 @@ def main(argv=None) -> int:
     if argv is None:
         for line in newest(args):
             print(line)
+        small(args.command)
     try:
         code = int(args.func(args) or 0)
     except BrokenPipeError:

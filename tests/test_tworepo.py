@@ -24,7 +24,7 @@ from engine import detect, hooks, hookstate, ledger, said, state
 
 ROOT = Path(__file__).resolve().parents[1]
 ENV = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
-SCRIPTS = ("session_start.py", "save_request.py", "session_end.py", "guard_paths.py")
+SCRIPTS = ("session_start.py", "save_request.py", "session_end.py", "guard_paths.py", "short_summary.py")
 
 
 def sh(cwd, *cmd):
@@ -95,13 +95,13 @@ class Installer(Base):
         f = self.settings({"theme": "dark", "permissions": {"allow": ["Bash(ls)"]},
                            "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "echo mine"}]}]}})
         path, n = hooks.install(ROOT, f)
-        self.assertEqual((path, n), (f, 4))
+        self.assertEqual((path, n), (f, len(SCRIPTS)))
         d = json.loads(f.read_text())
         self.assertEqual(d["theme"], "dark")
         self.assertEqual(d["permissions"], {"allow": ["Bash(ls)"]})
         self.assertEqual(d["hooks"]["Stop"][0]["hooks"][0]["command"], "echo mine")
         cmds = hooks.installed(f)
-        self.assertEqual(len(cmds), 4)
+        self.assertEqual(len(cmds), len(SCRIPTS))
         for script in SCRIPTS:
             self.assertTrue(any(str(ROOT / ".claude" / "hooks" / script) in x for x in cmds), script)
         self.assertEqual(d["hooks"]["PreToolUse"][0]["matcher"], "Edit|Write|MultiEdit")
@@ -116,21 +116,21 @@ class Installer(Base):
         other = self.brain_copy(self.base / "elsewhere")
         hooks.install(other, f)
         cmds = hooks.installed(f)
-        self.assertEqual(len(cmds), 4)
+        self.assertEqual(len(cmds), len(SCRIPTS))
         self.assertTrue(all(str(other.resolve()) in x for x in cmds))
 
     def test_uninstall_removes_only_its_own_entries(self):
         original = {"theme": "dark", "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "echo mine"}]}]}}
         f = self.settings(original)
         hooks.install(ROOT, f)
-        self.assertEqual(hooks.uninstall(f), (f, 4))
+        self.assertEqual(hooks.uninstall(f), (f, len(SCRIPTS)))
         self.assertEqual(json.loads(f.read_text()), original)
         self.assertEqual(hooks.uninstall(f), (f, 0))
 
     def test_missing_file_is_created_and_bad_json_is_left_untouched(self):
         f = self.base / "home" / ".claude" / "settings.json"
         hooks.install(ROOT, f)
-        self.assertEqual(len(hooks.installed(f)), 4)
+        self.assertEqual(len(hooks.installed(f)), len(SCRIPTS))
         hooks.uninstall(f)
         self.assertEqual(json.loads(f.read_text()), {})
         f.write_text("{not json")
@@ -144,10 +144,10 @@ class Installer(Base):
         env = dict(os.environ)
         out = subprocess.run(brain + ["hooks", "install", "--user"], capture_output=True, text=True, env=env)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
-        self.assertIn("installed 4 brain hooks", out.stdout)
-        self.assertEqual(len(hooks.installed(f)), 4)
+        self.assertIn(f"installed {len(SCRIPTS)} brain hooks", out.stdout)
+        self.assertEqual(len(hooks.installed(f)), len(SCRIPTS))
         out = subprocess.run(brain + ["hooks", "uninstall", "--user"], capture_output=True, text=True, env=env)
-        self.assertIn("removed 4", out.stdout)
+        self.assertIn(f"removed {len(SCRIPTS)}", out.stdout)
         out = subprocess.run(brain + ["hooks", "setup-script"], capture_output=True, text=True, env=env)
         self.assertIn('python3 - "$PWD/Claude-Brain"', out.stdout)
         self.assertIn("|| true", out.stdout)
@@ -168,7 +168,7 @@ class Installer(Base):
                 p = subprocess.run(["bash", "-e", "-c", script], cwd=where, capture_output=True, text=True,
                                    env=dict(os.environ, HOME=str(f.parent.parent)))
                 self.assertEqual((p.returncode, p.stderr), (0, ""))
-            self.assertEqual(len(hooks.installed(f)), 4)
+            self.assertEqual(len(hooks.installed(f)), len(SCRIPTS))
         for cmd in hooks.installed(f):
             p = subprocess.run(["bash", "-c", cmd], input="{}", capture_output=True, text=True)
             self.assertEqual((p.returncode, p.stdout, p.stderr), (0, "", ""), "a missing script must not block his message")

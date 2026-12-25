@@ -3,7 +3,7 @@
 A chat with two repositories attached loads neither repository's
 `.claude/settings.json` hooks (docs/TWO_REPOS.md), but it does load the user's
 own `~/.claude/settings.json`. ``brain hooks install --user`` merges this
-brain's four hooks into that file with absolute paths to its hook scripts:
+brain's five hooks into that file with absolute paths to its hook scripts:
 other settings and other hooks are kept, running it twice changes nothing,
 and ``uninstall`` removes only the entries it added (each command ends with
 the tag ``#claude-brain``). ``brain hooks setup-script`` prints the lines for
@@ -22,11 +22,12 @@ from pathlib import Path
 from . import common as c
 
 TAG = "#claude-brain"
-# (event, matcher, script, timeout in seconds): the same four as .claude/settings.json
+# (event, matcher, script, timeout in seconds): the same five as .claude/settings.json
 HOOKS = (
     ("SessionStart", None, "session_start.py", 30),
     ("UserPromptSubmit", None, "save_request.py", 30),
     ("Stop", None, "session_end.py", 60),
+    ("PreCompact", None, "short_summary.py", 60),
     ("PreToolUse", "Edit|Write|MultiEdit", "guard_paths.py", 5),
 )
 
@@ -166,6 +167,7 @@ def install_project(project: Path) -> bool:
     run = project_hook("chat.py")
     hooks.setdefault("UserPromptSubmit", []).append({"hooks": [run]})
     hooks.setdefault("SessionStart", []).append({"matcher": "compact", "hooks": [run]})
+    hooks.setdefault("PreCompact", []).append({"hooks": [run]})
     hooks.setdefault("PreToolUse", []).append({"matcher": "Workflow|Agent|Task", "hooks": [project_hook("named_helpers.py")]})
     if json.dumps(data, sort_keys=True) == before:
         return False
