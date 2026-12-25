@@ -457,3 +457,19 @@ One section per applied delta, written by `brain learn apply`.
 ## 2026-12-25 d-20261225-f94ed5782b
 
 - he said, 2026-12-25: All work is saved on GitHub as it goes, finished or not: what is not released lies on a branch nothing uses, never only…
+
+## 2026-12-25 d-20261225-bf0463f4ab
+
+- he said, 2026-12-25: The main chat's context stays under 40% of the model's full window: `/autocompact 400k` compacts at about 350,000 of 1,…
+
+## 2026-12-25 d-20261225-049f18c6ba
+
+- he said, 2026-12-25: A chat never fills more than 40 % of its window. It plans ahead, brings its notes in files up to date and compacts at t…
+
+## 2026-12-25 d-20261225-5bbcdc2cf2
+
+- he said, 2026-12-25: Polish and improvement need no permission. A major redesign does, and so does taking away, replacing or putting somethi…
+
+## 2026-12-25 d-20261225-c4cdfcb576
+
+- he said, 2026-12-25: A chat never holds more than 160,000 tokens, 40% of the 400,000 its bar shows. The brain sets that itself and nobody ty… (replaces own-main-chat-context-stays-under-40-model-f-54069f, own-chat-never-fills-more-than-40-window-pla-b69e6b)

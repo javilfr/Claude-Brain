@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-25T01:44:20Z",
+  "id": "d-20261225-c4cdfcb576",
+  "ops": [
+    {
+      "op": "RULE",
+      "row": {
+        "class": [
+          "standing"
+        ],
+        "created": "2026-12-25",
+        "evidence": [
+          "owner:turn@2026-12-25T01:17:45.920Z#0d1c72d368dc"
+        ],
+        "id": "own-chat-never-holds-more-than-160-000-token-92eb9d",
+        "importance": 3,
+        "quote_sha256": "0d1c72d368dc404eacd99d63f0fa70aee853baee225bec6ae63de5f45f48ea8d",
+        "replaces": [
+          "own-main-chat-context-stays-under-40-model-f-54069f",
+          "own-chat-never-fills-more-than-40-window-pla-b69e6b"
+        ],
+        "scope": "global",
+        "status": "active",
+        "text": "A chat never holds more than 160,000 tokens, 40% of the 400,000 its bar shows. The brain sets that itself and nobody types anything for it. From 120,000 on the chat finishes its piece, saves it and makes itself small (`BRAIN compact`) before it begins the next, with a summary of at most 1,200 words.",
+        "trust": "owner-stated",
+        "type": "standing"
+      }
+    }
+  ]
+}

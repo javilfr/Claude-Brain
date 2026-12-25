@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-25T01:29:28Z",
+  "id": "d-20261225-5bbcdc2cf2",
+  "ops": [
+    {
+      "op": "RULE",
+      "row": {
+        "class": [
+          "standing"
+        ],
+        "created": "2026-12-25",
+        "evidence": [
+          "owner:turn@2026-12-25T01:28:45.049Z#8b68c900f5d5"
+        ],
+        "id": "own-polish-improvement-need-no-permission-ma-ec3e24",
+        "importance": 3,
+        "quote_sha256": "8b68c900f5d53b7d5921107321f34bf96efa97d95aa1bad78229565fc24dbc6d",
+        "replaces": [],
+        "scope": "global",
+        "status": "active",
+        "text": "Polish and improvement need no permission. A major redesign does, and so does taking away, replacing or putting something new in front of a thing already in use: ask first, saying in two or three sentences what would change and why, and wait for the yes.",
+        "trust": "owner-stated",
+        "type": "standing"
+      }
+    }
+  ]
+}
