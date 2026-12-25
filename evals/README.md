@@ -1,5 +1,7 @@
 # Evaluations
 
+**Before any trial read `docs/TRIALS.md`**: every one there has been, with price, minutes, result and reason. What failed is not tried again; a new one is written there in the commit that brings its result.
+
 How the brain proves a change helped. Spec: `docs/EXECUTION_PLAN.md` 4.4; method: `docs/research/round2/07-evaluation.md`.
 
 Tiers:

@@ -25,7 +25,7 @@ Take mode and size from the request (size 0 answer, 1 task, 2 one-chat deliverab
 | create | 1 | Anything he will look at or call by name: names, icons, palettes, layouts | `brain-create` skill. |
 | career | 1-2 | Jobs, resumes, interviews, offers | `brain-career` skill. |
 | advise | 0 (1 sources) | A decision with risks or money at stake | Key point first, risks. |
-| brain | 0-1 | The brain itself, or this chat's status, cost, handover | `brain-status`, `brain-handover`, `brain-learn`. |
+| brain | 0-1 | The brain itself, or this chat's status, cost, handover | `brain-status`, `brain-handover`, `brain-learn`; trials: `docs/TRIALS.md`. |
 
 ## Long projects
 

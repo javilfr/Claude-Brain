@@ -1,5 +1,7 @@
 # The blind exam on looks
 
+**First read `docs/TRIALS.md`**: 108 apps have been built and read already, $800 of them, listed in `builds.jsonl`. No new app is built for a question that is answered there, and none without the owner's word.
+
 Does the brain make apps that look better than the same assistant without it? Thirteen short requests, eleven for apps and two for small things, written the way the owner writes, are each built by two or three makers. Every app is photographed in the same way. Fresh readers, three as a rule, see the pictures under letters and give marks. Nobody tells them who built what.
 
 ## When
