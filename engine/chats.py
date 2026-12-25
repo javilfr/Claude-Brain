@@ -31,9 +31,9 @@ from . import branches as br
 from . import common as c
 from . import lessons
 from . import said
+from . import size
 from . import week
 from .contract import slug
-from .detect import BEST_COMPACTION, WINDOW, window_note
 
 FOLDER = br.CHATS
 HEADINGS = ("Goal", "Decided", "Done when")   # a brief without these is not decided yet
@@ -397,10 +397,11 @@ def new_chats_settings(project: Path, ultracode: bool) -> list[str]:
       twice for it. Tried on 23 December 2026: the setting switches it on for the
       whole chat; the word in the first message allows workflows for that message
       only.
-    - When it summarizes itself, unless the project says so already. Left alone
-      an Opus 5.6 chat waits until 784,000 tokens: of six chats of a real
-      project two had grown to 690,000, and the six paid 35 to 46% of their
-      price for reading themselves again.
+    - When it summarizes itself (`size.limits`), unless the project already
+      keeps it between 30 and 40% of his bar. Left alone an Opus 5.6 chat waits
+      until 784,000 tokens: of six chats of a real project two had grown to
+      690,000, and the six paid 35 to 46% of their price for reading themselves
+      again.
     - How long its memory is kept warm between two calls: five minutes cost $5
       for a million tokens, an hour $8, and a building chat never waits. In 1,200
       calls of real ones there were three pauses of more than five minutes, and
@@ -414,8 +415,7 @@ def new_chats_settings(project: Path, ultracode: bool) -> list[str]:
     new = {**now, "ultracode": True} if ultracode else dict(now)
     if isinstance(env, dict):
         kept = {k: v for k, v in env.items() if (k, v) != (SHORT_MEMORY, "1")}
-        if env.get(WINDOW, "400000") == "400000" and "autoCompactWindow" not in now:  # until 0.13.13 the brain itself wrote 400000
-            kept[WINDOW] = str(BEST_COMPACTION)
+        kept.update(size.limits(now))
         if SHORT_MEMORY not in kept and new.get("ultracode") is not True:
             kept[SHORT_MEMORY] = "1"
         if kept or "env" in now:
@@ -881,7 +881,7 @@ def cmd_open(args) -> int:
         return 1
     if loose:
         print(f"note: uncommitted here and so not in the new chats: {br._list(loose)}")
-    for l in week.lines(week.read()) + [n for n in [window_note(project)] if n]:
+    for l in week.lines(week.read()):
         print(l)
     print("Call `create_session` once for each of these, with exactly these fields (another model or effort only when he named it: `--model`, `--effort` of `chats new`, or on top of the brief):")
     for x in picked:

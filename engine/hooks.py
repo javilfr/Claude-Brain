@@ -3,7 +3,7 @@
 A chat with two repositories attached loads neither repository's
 `.claude/settings.json` hooks (docs/TWO_REPOS.md), but it does load the user's
 own `~/.claude/settings.json`. ``brain hooks install --user`` merges this
-brain's four hooks into that file with absolute paths to its hook scripts:
+brain's five hooks into that file with absolute paths to its hook scripts:
 other settings and other hooks are kept, running it twice changes nothing,
 and ``uninstall`` removes only the entries it added (each command ends with
 the tag ``#claude-brain``). ``brain hooks setup-script`` prints the lines for

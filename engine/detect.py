@@ -8,7 +8,6 @@ written, his last messages, the other chats.
 """
 from __future__ import annotations
 
-import json
 import os
 import re
 from pathlib import Path
@@ -140,72 +139,6 @@ def within(lines: list[tuple[int, str]], limit: int) -> list[str]:
     return [l for _, l in kept] + ([left()] if len(kept) < whole else [])
 
 
-WINDOW = "CLAUDE_CODE_AUTO_COMPACT_WINDOW"
-MOST = 160_000              # tokens a chat may hold: his word of 24 December, 40% of 400,000
-BEST_COMPACTION = 190_000   # the setting for it. A chat compacts at 92% of (setting - 20,000): at 156,400. With 400,000 it was 349,600
-TOO_SMALL = 150_000         # below, the next summary comes about 40,000 tokens after the last one
-
-
-def window_note(project: Path) -> str:
-    """A project setting that lets its chats grow over his limit, or makes them
-    compact far too often. One project had 250,000 while a summary was as long as
-    a chapter: only about 46,000 tokens lay between two summaries, and 40 and 46%
-    of what two of its chats put into their memory had been there before (D-89).
-    The length of the summary was the cause, not the setting (D-102)."""
-    settings = c.read_json(Path(project) / ".claude" / "settings.json", {}) or {}
-    env = settings.get("env") if isinstance(settings.get("env"), dict) else {}
-    for key, value in ((WINDOW, env.get(WINDOW)), ("autoCompactWindow", settings.get("autoCompactWindow"))):
-        digits = str(value or "").replace(",", "").replace("_", "")
-        if digits.isdigit() and int(digits) and not TOO_SMALL <= int(digits) <= BEST_COMPACTION:
-            what = "compact too early, and each time they read everything again" if int(digits) < TOO_SMALL else f"grow over his limit of {MOST:,} tokens"
-            return (f"note: {key} = {value} in this project's .claude/settings.json makes its auxiliary chats {what}. Write {BEST_COMPACTION} there; "
-                    "if .brain/DECISIONS.md says he asked for it, tell him this in one sentence and write the new decision there")
-    return ""
-
-
-def chat_size(transcript: Path | str | None) -> tuple[int, int]:
-    """(tokens this chat holds now, tokens it held when it last compacted), from
-    the end of its own record; 0 where it cannot be read."""
-    now = before = 0
-    try:
-        with open(transcript, "rb") as f:
-            f.seek(0, 2)
-            f.seek(max(0, f.tell() - 6_000_000))
-            lines = f.read().splitlines()
-    except (OSError, TypeError):
-        return 0, 0
-    for l in reversed(lines):
-        if not now and b'"usage"' in l and b'"assistant"' in l and b'"isSidechain":true' not in l:
-            use = (_json(l).get("message") or {}).get("usage") or {}
-            now = sum(use.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
-        elif b'"compact_boundary"' in l:
-            before = (_json(l).get("compactMetadata") or {}).get("preTokens") or 0
-            break
-    return now, before
-
-
-def _json(line: bytes) -> dict:
-    try:
-        d = json.loads(line)
-    except ValueError:
-        return {}
-    return d if isinstance(d, dict) else {}
-
-
-def size_note(transcript: Path | str | None = None) -> str:
-    """One line for the chat about itself: he has to set the limit once, or the
-    next compaction is near and the work is to be cut so that it falls between
-    two parts. Nothing while there is room."""
-    now, before = chat_size(transcript or c.transcript_paths()[0])
-    if max(now, before) > MOST + 10_000:
-        return (f"size: this chat grew to {max(now, before):,} tokens; he wants at most {MOST:,}. Only he can set it: tell him once to type /autocompact 190k here "
-                "(it then holds for new chats too)")
-    if now > 0.75 * MOST:
-        return (f"size: this chat holds {now:,} of {MOST:,} tokens and compacts by itself before the end. Finish and commit what is open now; "
-                "begin the next large part only after it, or give it to a helper")
-    return ""
-
-
 def project_lines(proj: Path, mode: str, restoring: bool, elsewhere: bool = False) -> list[tuple[int, str]]:
     """The managed project's position, truest first. ``elsewhere``: the main
     chat's branch could not be merged, so the position is the one over there
@@ -232,7 +165,7 @@ def project_lines(proj: Path, mode: str, restoring: bool, elsewhere: bool = Fals
     chats = st_mod.chats_line(proj)
     if chats:
         out.append((1, chats))
-    return out + [(2, window_note(proj))]
+    return out
 
 
 def boot_lines(request: str | None = None, brain_root: Path | None = None, named: str | None = None, project: str | None = None,

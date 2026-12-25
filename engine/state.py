@@ -17,6 +17,7 @@ from pathlib import Path
 from . import branches as br
 from . import common as c
 from . import said
+from . import size
 from .branches import WIP_PREFIX, is_bookkeeping, wip_ref  # noqa: F401  (used by other modules through here)
 
 FIELDS = ("contract", "stage", "tier", "item", "last_done", "next", "blockers", "session", "branch", "position", "updated")
@@ -647,6 +648,8 @@ def cmd_checkpoint(args) -> int:
             print("wip: " + n)
     except Exception as e:  # saving is a fallback; it must not break the checkpoint
         print(f"wip: snapshot failed ({type(e).__name__})")
+    if size.note():
+        print(size.note())
     if refused and refused.startswith("REFUSED"):
         return 1
     return 0
@@ -695,8 +698,8 @@ def cmd_resume(args) -> int:
     if not project:
         return 1
     said.sync(project)
-    from .detect import kit_lines, size_note
-    for l in resume_lines(project) + kit_lines(None, str(project)) + [l for l in [size_note()] if l]:
+    from .detect import kit_lines
+    for l in resume_lines(project) + kit_lines(None, str(project)) + [l for l in [size.note()] if l]:
         print(l)
     print("Before the next edit read again what you were working from: your brief or .brain/PLAN.md, and the decisions it rests on.")
     return 0

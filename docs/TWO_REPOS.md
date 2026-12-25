@@ -31,7 +31,7 @@ A skill's hooks: `UserPromptSubmit`, `Stop` and `PreToolUse` run from the moment
 
 ## Hooks at user level (optional)
 
-`python3 bin/brain hooks setup-script` prints lines for an environment's setup script. They put the brain's four hooks into the user's settings before a chat starts, so that they run from the first message. Nothing above needs them. They are safe in a chat without the brain: each command first looks whether its script exists (without that, Python's "no such file" error would block every message). `brain hooks status` says whether hooks ran in this chat.
+`python3 bin/brain hooks setup-script` prints lines for an environment's setup script. They put the brain's five hooks into the user's settings before a chat starts, so that they run from the first message. Nothing above needs them. They are safe in a chat without the brain: each command first looks whether its script exists (without that, Python's "no such file" error would block every message). `brain hooks status` says whether hooks ran in this chat.
 
 ## What showed it
 

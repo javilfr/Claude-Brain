@@ -51,4 +51,4 @@ When he pastes a key, token or password: never write it back anywhere, not in a 
 
 # Compact instructions
 
-At most 1,200 words: a chat stays under 160,000 tokens and starts small again. Name files, never repeat them (`.brain/` holds his words, choices, chats). Keep: his newest request word for word, limits no file holds, what runs in the background, what is half done and where, the next step. Then `BRAIN resume`.
+At most 1,200 words. Name files, never repeat them (`.brain/` holds words, choices, chats). Keep: his newest request word for word, limits no file holds, what runs, what is half done where, the next step. Then `BRAIN resume`.
