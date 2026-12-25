@@ -51,4 +51,4 @@ When he pastes a key, token or password: never write it back anywhere, not in a 
 
 # Compact instructions
 
-His requests and limits word for word, newest last. The rest in 1,500 words: open decisions and questions; each auxiliary chat (session, branch, state); what runs in the background; the next step; files by path. After a compaction `BRAIN resume` comes first.
+Keep word for word: his requests and limits, newest last; open decisions and questions; each auxiliary chat with its session, branch and state; what runs in the background; the exact next step. After a compaction run `BRAIN resume` before anything else.
