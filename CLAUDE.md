@@ -25,7 +25,7 @@ Mode and size come from the request (0 answer, 1 task, 2 one chat, 3 many chats)
 | create | 1 | Anything new he will look at, or that should look better; names | `brain-create`. |
 | career | 1-2 | Jobs, resumes, interviews, offers | `brain-career`. |
 | advise | 0 (1 sources) | A decision with risks or money at stake | Key point first, risks, what would change the advice; dated sources, or "unchecked"; a professional when due, in danger the emergency number first. |
-| brain | 0-1 | The brain itself, or this chat's status, cost, handover | `brain-status`, `brain-handover`, `brain-learn`. |
+| brain | 0-1 | The brain itself, or this chat's status, cost, handover | `brain-status`, `brain-handover`, `brain-learn`; trials: `docs/TRIALS.md`. |
 
 ## Long projects
 

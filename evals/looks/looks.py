@@ -91,7 +91,7 @@ def tasks_in(text: str | None) -> list[str]:
 # ---------------------------------------------------------------- what a project starts with
 def days_moved(task: str, today: dt.date | None = None) -> int:
     """Some inputs age: jobs have deadlines, plants were watered some days ago. Their dates move with the calendar, by whole weeks
-    (a trip by 52 of them, the day after it), so that a later build meets the same morning."""
+    (an evening out by 52 of them, the day after it), so that a later build meets the same morning."""
     m = TASKS[task].get("moves")
     return max(0, ((today or dt.date.today()) - dt.date.fromisoformat(m["from"])).days // m["every"] * m["every"]) if m else 0
 
@@ -225,10 +225,6 @@ def build_one(run: str, task: str, m: dict, n: int, model: str, effort: str) -> 
 
 def cmd_build(a) -> int:
     makers, tasks = makers_of(a.makers), tasks_in(a.tasks)
-    shut = [t for t in tasks if TASKS[t].get("closed")]
-    if shut and a.tasks:
-        raise SystemExit("not built: " + "; ".join(f"{t}, {TASKS[t]['closed']}" for t in shut))
-    tasks = [t for t in tasks if t not in shut]
     W.full_model(a.model)
     done = {r["build"] for r in rows_in(folder_of(a.run) / "builds.jsonl")}
     plan = [(t, m, n) for n in range(1, a.trials + 1) for t in tasks for m in makers if f"{t}-{m['maker']}-{n}" not in done]

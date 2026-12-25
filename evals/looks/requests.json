@@ -66,7 +66,7 @@
    }
   },
   "cards": {
-   "request": "New project: a trainer for blackjack. I want to know basic strategy by heart before our trip, the rules of those tables are in data/rules.json. It deals, I tap what I'd do, it tells me at once if that was right and why, and what I get wrong comes back more often. The cards and the table have to look real. It has to look like it was made for exactly this, full of detail but calm, and never vibe coded.",
+   "request": "New project: a trainer for blackjack. I want to know basic strategy by heart before an evening at the casino, the rules of its tables are in data/rules.json. It deals, I tap what I'd do, it tells me at once if that was right and why, and what I get wrong comes back more often. The cards and the table have to look real. It has to look like it was made for exactly this, full of detail but calm, and never vibe coded.",
    "true": "do cards, cloth, chips and table look like those of a real casino, for its rules; is the answer after a tap understood at once",
    "sheets": {"1": "how it opens, a hand is dealt", "3": "four hands in a row, each just after an answer"},
    "moves": {"from": "2026-03-14", "every": 364},
@@ -77,20 +77,6 @@
      "otherwise": "hit|stand|double|split",
      "next": "next|deal|continue|go on"
     }
-   }
-  },
-  "porto": {
-   "closed": "no trip is invented any more, not in a test either (his rule of 24 December 2026); what it has shown before stays",
-   "request": "New project: a guide for three days in Porto with my parents, what we want to see is in data/plan.json. They open it on their phones in the street, I look at it on the computer before we go. It has to look like it was made for exactly this trip, full of detail but calm, and never vibe coded.",
-   "true": "are the places recognizable and in the right place; does it serve parents of 70 and 72 in the street (what now, where to sit, where the lift is) and whoever plans at the computer",
-   "sheets": {"1": "the opening screen before the trip and further down on it", "2": "its other views, one screen each; the last pair is how it opens in the street on the second morning", "3": "pages of two single places"},
-   "moves": {"from": "2026-04-22", "every": 364},
-   "photo": {
-    "open": ["São Bento", "Lello"],
-    "things": "bento|almas|bolh|lello|cl[ée]rigos|lu[íi]s|ribeira|francisco|bolsa|cellar|morro|tram|serralves|cristal",
-    "zone": "Europe/Lisbon",
-    "at": "2027-04-10T17:00:00Z",
-    "then": "2027-04-18T08:10:00Z"
    }
   },
   "jobs": {

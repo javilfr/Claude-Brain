@@ -5,7 +5,7 @@
 | Picture | Drawn after | By | Licence |
 |---|---|---|---|
 | Steep Lisbon | [Lisbon tram](https://commons.wikimedia.org/wiki/File:Lisbon_BW_2018-10-03_13-25-22.jpg), its advertisement left out | Berthold Werner | CC BY-SA 4.0 |
-| Worn today | [Omega Speedmaster Professional](https://commons.wikimedia.org/wiki/File:OMEGA-Speedmaster-Professional-Front.jpg) | Torsten Bolten | public domain |
+| A watch | [Omega Speedmaster Professional](https://commons.wikimedia.org/wiki/File:OMEGA-Speedmaster-Professional-Front.jpg) | Torsten Bolten | public domain |
 | Stones, crayon | [Mergus merganser](https://www.inaturalist.org/observations/148702807) | Jan Ebr and Ivana Ebrová | CC BY |
 | Blue tit | [Cyanistes caeruleus](https://www.inaturalist.org/observations/345462090) | William Stephens | CC BY |
 | Good morning | [Cat by the Trans Pennine Trail](https://www.geograph.org.uk/photo/6438484) | Gerald England | CC BY-SA 2.0 |

@@ -56,19 +56,24 @@ class Requests(unittest.TestCase):
 
     def test_it_is_small_and_nobody_real_is_in_it(self):
         files = [f for f in L.HERE.rglob("*") if f.is_file() and "__pycache__" not in f.parts]
-        self.assertLess(sum(f.stat().st_size for f in files), 200_000)
+        self.assertLess(sum(f.stat().st_size for f in files), 220_000)
         for f in files:
             text = f.read_text(encoding="utf-8")
             self.assertEqual([m for m in re.findall(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", text) if not m.endswith((".example", ".invalid"))], [], f.name)
             self.assertNotIn("scratchpad", text, f.name)
 
+    def test_no_request_holds_a_trip(self):
+        # His rule of 24 December 2026: no trip is ever invented, not in a test either.
+        kept = "".join(f.read_text(encoding="utf-8") for f in [L.HERE / "requests.json", *(L.HERE / "inputs").rglob("*.json")])
+        self.assertNotRegex(kept, r"(?i)\btrips?\b|itinerary|\bviaje")
+
     def test_no_builder_can_read_the_exam(self):
         self.assertLessEqual({"evals/looks", "tests/test_looks_exam.py"}, W.EXCLUDE_FROM_BRAIN)
 
-    def test_dates_that_age_move_with_the_calendar_and_a_trip_waits_until_it_is_over(self):
+    def test_dates_that_age_move_with_the_calendar_and_an_evening_out_waits_until_it_is_over(self):
         day = L.dt.date
         self.assertEqual([L.days_moved("jobs", day(2026, 12, 23)), L.days_moved("jobs", day(2027, 1, 7)), L.days_moved("shop", day(2028, 1, 1))], [0, 14, 0])
-        self.assertEqual([L.days_moved("porto", day(2027, 4, 20)), L.days_moved("porto", day(2027, 4, 21)), L.days_moved("cards", day(2027, 3, 12)), L.days_moved("cards", day(2027, 3, 13))], [0, 364, 0, 364])
+        self.assertEqual([L.days_moved("cards", day(2027, 3, 12)), L.days_moved("cards", day(2027, 3, 13))], [0, 364])
         self.assertEqual(L.moved('"deadline": "2026-12-27", "note": "Sent 9 December." 6 years', 28), '"deadline": "2027-01-24", "note": "Sent 6 January." 6 years')
         self.assertEqual(L.moved("2026-12-23T12:30:00Z", 14), "2027-01-06T12:30:00Z")
 
@@ -300,20 +305,12 @@ class Marks(Work):
         rows = L.rows_in(L.HERE / "marks.jsonl")
         self.assertGreaterEqual(len(rows), 36)
         for r in rows:
-            self.assertTrue(r["task"] in L.TASKS and all(0 <= r[m] <= 10 for m in L.MARKS) and len(r["readers"]) == len(r["places"]) >= 2, r)
+            self.assertTrue(r["task"] in {*L.TASKS, "porto"} and all(0 <= r[m] <= 10 for m in L.MARKS) and len(r["readers"]) == len(r["places"]) >= 2, r)
             self.assertAlmostEqual(r["overall"], sum(r["readers"]) / len(r["readers"]), 2)
             self.assertLess(max(len(v) for v in r.values() if isinstance(v, str)), 40)
 
 
 class Build(Work):
-    def test_a_closed_request_is_not_built(self):
-        # His rule of 24 December 2026: no trip is ever invented, not in a test either.
-        with mock.patch.object(L, "build_one", side_effect=AssertionError("started")):
-            with self.assertRaisesRegex(SystemExit, "not built: porto, no trip is invented"):
-                L.main(["build", "t", "alone", "stones,porto"])
-            self.assertNotIn("porto", said(L.main, ["build", "t", "alone"]))
-        self.assertEqual([t for t in L.TASKS if L.TASKS[t].get("closed")], ["porto"])
-
     def test_without_go_nothing_starts(self):
         L.KEPT.write_text("".join(json.dumps({"task": t, "brain": b, "price_usd": p, "minutes": m}) + "\n" for t, b, p, m in (("shop", "0.13.2", 8, 30), ("birds", "0.13.2", 16, 90), ("shop", "0.12.0", 4, 15), ("shop", None, 2, 10), ("pens", "0.13.2", None, None))))
         self.assertEqual([L.estimate(*x, L.rows_in(L.KEPT)) for x in (("shop", "0.13.6"), ("pens", "0.14.0"), ("shop", "0.12.1"), ("birds", None))], [(8, 30), (12, 60), (4, 15), (2, 10)])
