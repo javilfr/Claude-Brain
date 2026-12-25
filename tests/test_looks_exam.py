@@ -64,10 +64,10 @@ class Requests(unittest.TestCase):
     def test_no_builder_can_read_the_exam(self):
         self.assertLessEqual({"evals/looks", "tests/test_looks_exam.py"}, W.EXCLUDE_FROM_BRAIN)
 
-    def test_dates_that_age_move_with_the_calendar_and_a_trip_waits_until_it_is_over(self):
+    def test_dates_that_age_move_with_the_calendar_and_an_evening_out_waits_until_it_is_over(self):
         day = L.dt.date
         self.assertEqual([L.days_moved("jobs", day(2026, 12, 23)), L.days_moved("jobs", day(2027, 1, 7)), L.days_moved("shop", day(2028, 1, 1))], [0, 14, 0])
-        self.assertEqual([L.days_moved("porto", day(2027, 4, 20)), L.days_moved("porto", day(2027, 4, 21)), L.days_moved("cards", day(2027, 3, 12)), L.days_moved("cards", day(2027, 3, 13))], [0, 364, 0, 364])
+        self.assertEqual([L.days_moved("cards", day(2027, 3, 12)), L.days_moved("cards", day(2027, 3, 13))], [0, 364])
         self.assertEqual(L.moved('"deadline": "2026-12-27", "note": "Sent 9 December." 6 years', 28), '"deadline": "2027-01-24", "note": "Sent 6 January." 6 years')
         self.assertEqual(L.moved("2026-12-23T12:30:00Z", 14), "2027-01-06T12:30:00Z")
 
@@ -184,7 +184,7 @@ class Marks(Work):
         rows = L.rows_in(L.HERE / "marks.jsonl")
         self.assertGreaterEqual(len(rows), 36)
         for r in rows:
-            self.assertTrue(r["task"] in L.TASKS and all(0 <= r[m] <= 10 for m in L.MARKS) and len(r["readers"]) == len(r["places"]) >= 2, r)
+            self.assertTrue(r["task"] in {*L.TASKS, "porto"} and all(0 <= r[m] <= 10 for m in L.MARKS) and len(r["readers"]) == len(r["places"]) >= 2, r)
             self.assertAlmostEqual(r["overall"], sum(r["readers"]) / len(r["readers"]), 2)
             self.assertLess(max(len(v) for v in r.values() if isinstance(v, str)), 40)
 

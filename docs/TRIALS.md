@@ -9,7 +9,7 @@ This is the memory of what was tried on the brain: the question, how it was trie
 2. Before one begins, look here for it by its subject. If it is here, the answer is here. It is tried again only when something named in its line has changed (another model, another price, another tool), and the new line says what changed.
 3. Its price limit is named before it starts. Since 24 December 2026: no more test apps, no crowds of readers, nothing above $5 without telling him first.
 4. The line is written in the same commit as the result, also when the trial was stopped or came to nothing: question, set-up, price, minutes, result, verdict, where the evidence lies.
-5. Everything a trial made that is worth keeping goes to GitHub the same hour, on a branch nothing uses if it is not released (`claude/brain-next-unreleased`).
+5. Everything a trial made that is worth keeping goes to GitHub the same hour, on a branch nothing uses if it is not released. A version that waits lies on `claude/brain-next-unreleased`. What the trials made (apps, drawing programs, pictures, the orders given, the tools and the answers of the readers) lies on `claude/brain-lab`; its README says what is where: `git fetch origin claude/brain-lab`, then `git show FETCH_HEAD:README.md`.
 
 **How to read the numbers.** Prices are list prices of Opus 5.6 (a million tokens: $4 in, $20 out, $0.20 read again, $5 or $8 kept for five minutes or an hour). Minutes are on the clock. "8.3" is a mark out of 10 from fresh readers who did not know who had made what. "5:0" is a forced choice: five readers of five took it. D-71 is a row of `docs/DECISIONS.md`. The builds one by one stand in `evals/looks/builds.jsonl`, the marks in `evals/looks/marks.jsonl`.
 
@@ -222,7 +222,7 @@ Mostly small tasks with a hidden test, up to 5 December on Sonnet at medium effo
 
 One line for each way in each round; the 105 builds one by one, with turns and how each ended, are in `evals/looks/builds.jsonl`. "6.47/29" is dollars and minutes; a star: cut off by the clock; a dash: stopped and resumed, so without a price or with only the minutes.
 
-**The apps** are invented requests in the owner's way of writing (`evals/looks/requests.json`): birds, plants, shop, pens, lights (lighthouses), kitchen, cards (a blackjack trainer), jobs (a page of places to work), photos (a photographer's site), stones (a game of skipping stones), porto (a city guide), words, steak.
+**The apps** are invented requests in the owner's way of writing (`evals/looks/requests.json`): birds, plants, shop, pens, lights (lighthouses), kitchen, cards (a blackjack trainer), jobs (a page of places to work), photos (a photographer's site), stones (a game of skipping stones), words, steak. A city guide, porto, was closed on 24 December: it held a made-up trip, and there are none here; its numbers stay.
 
 **The ways**
 - `without`, `none`: the same assistant with no brain. `today`, `now`: the brain as it was released that day. `new`, `newest`: the brain of that hour, its commit beside it.

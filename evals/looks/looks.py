@@ -86,7 +86,7 @@ def tasks_in(text: str | None) -> list[str]:
 # ---------------------------------------------------------------- what a project starts with
 def days_moved(task: str, today: dt.date | None = None) -> int:
     """Some inputs age: jobs have deadlines, plants were watered some days ago. Their dates move with the calendar, by whole weeks
-    (a trip by 52 of them, the day after it), so that a later build meets the same morning."""
+    (an evening out by 52 of them, the day after it), so that a later build meets the same morning."""
     m = TASKS[task].get("moves")
     return max(0, ((today or dt.date.today()) - dt.date.fromisoformat(m["from"])).days // m["every"] * m["every"]) if m else 0
 
