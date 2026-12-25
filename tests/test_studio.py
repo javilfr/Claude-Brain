@@ -445,6 +445,35 @@ s.words('line', 'Flick it low.'); s.tap('ball', () => { log.push('ball'); s.set(
         self.assertEqual((all_["phone"]["sky"], all_["night"]["sky"]), ("rgb(90, 150, 170)", "rgb(20, 30, 60)"))
         self.assertNotEqual(all_["phone"]["colour"], all_["night"]["colour"])
 
+    def test_a_picture_longer_than_a_screen_is_scrolled_to_its_foot_and_nothing_of_it_is_cut(self):
+        r = python("""import json
+os.makedirs('long/pieces/phone'); os.makedirs('long/ground')
+im = Image.new('RGB', (390, 2000), (200, 190, 160)); ImageDraw.Draw(im).rectangle((0, 0, 390, 300), fill=(90, 150, 170)); im.save('long/ground/phone.png')
+ball = Image.new('RGBA', (390, 2000), 0); ImageDraw.Draw(ball).ellipse((150, 1880, 230, 1960), fill=(160, 60, 40, 255)); ball.save('long/pieces/phone/ball.rest.png')
+json.dump({'ball': {'says': 'the red ball'}}, open('long/pieces/pieces.json', 'w'))""", self.at)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        made = subprocess.run([sys.executable, str(LOOK / "scene.py"), "long", "--to", "app/img/long"], cwd=self.at, capture_output=True, text=True, timeout=120)
+        self.assertEqual(made.returncode, 0, made.stderr)
+        self.assertNotIn("may not be cut", made.stdout, "a page needs no word about what may not be cut")
+        (self.at / "app/long.html").write_text((self.at / "app/index.html").read_text(encoding="utf-8").replace("img/lake", "img/long").replace("s.words('line', 'Flick it low.'); ", "").replace("s.state('ball') === 'lying' ? 'flying' : 'lying'", "'rest'"), encoding="utf-8")
+        r = node("-e", """const { launch, serve } = require(process.argv[1]); (async () => {
+  const s = await serve(process.argv[2]); const base = typeof s === 'string' ? s : s.url || `http://127.0.0.1:${s.port || s.address().port}`, b = await launch(), all = [];
+  for (const [w, h] of [[390, 664], [834, 1112], [1440, 900]]) {
+    const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 900, isMobile: w < 900 }), p = await c.newPage(); await p.goto(base + '/long.html'); await p.waitForSelector('body[data-ready]'); await p.waitForTimeout(150);
+    const o = await p.evaluate(() => { const r = document.querySelector('.world').getBoundingClientRect(); return { k: s.k, top: r.top, left: r.left, right: r.right, high: document.documentElement.scrollHeight, wings: document.querySelectorAll('.wing').length }; });
+    await p.evaluate(() => scrollTo(0, 99999)); await p.waitForTimeout(120); const [x, y] = await p.evaluate(() => s.on(...s.middle('ball'))); await p.mouse.click(x, y); await p.waitForTimeout(60);
+    o.seen = y > 0 && y < h; o.tapped = await p.evaluate(() => log.length); all.push(o); await c.close();
+  }
+  await b.close(); console.log(JSON.stringify(all)); process.exit(0);
+})().catch((e) => { console.error(e); process.exit(1); });""", LOOK / "proof.js", self.at / "app")
+        self.assertEqual(r.returncode, 0, r.stderr[-900:])
+        phone, tablet, desk = json.loads(r.stdout.splitlines()[-1])
+        self.assertEqual((round(phone["k"], 2), phone["top"], round(phone["left"]), round(phone["right"]), phone["wings"]), (1, 0, 0, 390, 0))
+        for o, w in ((phone, 390), (tablet, 834), (desk, 1440)):
+            self.assertLess(abs(o["high"] - 2000 * o["k"]), 3, f"{w}: its foot cannot be reached, or something bare follows it")
+            self.assertTrue(o["seen"] and o["tapped"] == 1, f"{w}: the thing at the foot does not answer: {o}")
+        self.assertEqual((tablet["k"], tablet["wings"], desk["k"], desk["wings"]), (1.7, 2, 1.7, 2), "on a wide window a page of the phone does not grow into a wall")
+
     def test_three_pictures_meet_two_at_a_time_without_names_and_the_answers_give_the_order(self):
         for n, c in (("first", (200, 40, 40)), ("second", (40, 200, 40)), ("third", (40, 40, 200))):
             python(f"os.makedirs('r/{n}'); Image.new('RGB', (390, 844), {c}).save('r/{n}/phone.png'); Image.new('RGB', (1440, 900), {c}).save('r/{n}/desk.png')", self.at)

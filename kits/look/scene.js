@@ -19,6 +19,8 @@
 // A window lower than the picture cuts its upper and lower edge, never what stands in "keep". Where that would not fit the picture gets smaller: by a hair
 // (a phone with all its bars), and it is drawn out sideways again, which nobody sees; by more (a tablet upright, a phone on its side), and the world goes on
 // at both sides, mirrored; only beyond a quarter of its width one scrolls.
+// A picture much longer than a screen (on a phone more than 2.4 times as high as it is wide, on a computer more than .8 times) is a page: as wide as the
+// window, nothing of it cut, and one scrolls to its foot.
 // Added to the home screen the picture begins below the clock, and the strip there has the colour of its upper edge: no `black-translucent` in the page's head.
 // The place of a piece is known to six points, so a finger beside a small thing still finds it (22 points), and one on a gap finds what lies behind.
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -106,18 +108,19 @@ export async function scene(el, folder, { night = () => dark.matches, hold = fal
   };
   const fit = () => {
     const [W, H] = v.size, [a, b] = v.keep, [small, large] = heights(), wide = el.clientWidth;
-    k = Math.max(wide / W, large / H);
-    if ((b - a) * k > small) k = Math.max(small / (b - a), large / H, wide / (W * 1.5));
+    const page = H > W * (view.startsWith('desk') ? .8 : 2.4);
+    k = Math.max(page ? Math.min(wide / W, 1.7) : wide / W, large / H);
+    if (!page && (b - a) * k > small) k = Math.max(small / (b - a), large / H, wide / (W * 1.5));
     const cut = Math.max(0, H * k - large);
     const share = (cut * a) / Math.max(1, a + H - b);
-    top = Math.max(0, Math.min(cut, a * k, Math.max(share, b * k - small))); // what has to be seen stands between the bars
+    top = page ? 0 : Math.max(0, Math.min(cut, a * k, Math.max(share, b * k - small))); // what has to be seen stands between the bars
     const more = Math.max(0, b * k - top - Math.max(small, large - 90));
     left = (wide - W * k) / 2;
     flat = left > 0 && left < W * k * .04 ? wide / (W * k) : 1; // a strip of a few points, mirrored, shows as a seam in every line that runs out of the picture
     const wings = world.querySelectorAll(':scope>.wing');
     if (left < 1 || flat > 1) wings.forEach((w) => w.remove());
     else if (!wings.length) for (const side of [-1, 1]) { const w = picture(url, v.file); w.className = 'wing'; w.lastChild.style.left = `calc(${side * 100}% - ${side}px)`; world.prepend(w); }
-    el.style.height = Math.min(H * k - top, large + more) + 'px';
+    el.style.height = (page ? H * k : Math.min(H * k - top, large + more)) + 'px';
     Object.assign(world.style, { width: W * k + 'px', height: H * k + 'px', left: left + 'px', top: -top + 'px', transform: flat > 1 ? `scaleX(${flat})` : '' });
     world.style.setProperty('--k', k);
     Object.keys(v.pieces).forEach(paint); copies.forEach(again_); Object.keys(texts).forEach(write);
