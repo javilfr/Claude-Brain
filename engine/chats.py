@@ -33,7 +33,7 @@ from . import lessons
 from . import said
 from . import week
 from .contract import slug
-from .detect import BEST_COMPACTION, WINDOW, early_compaction
+from .detect import BEST_COMPACTION, WINDOW, window_note
 
 FOLDER = br.CHATS
 HEADINGS = ("Goal", "Decided", "Done when")   # a brief without these is not decided yet
@@ -414,7 +414,7 @@ def new_chats_settings(project: Path, ultracode: bool) -> list[str]:
     new = {**now, "ultracode": True} if ultracode else dict(now)
     if isinstance(env, dict):
         kept = {k: v for k, v in env.items() if (k, v) != (SHORT_MEMORY, "1")}
-        if WINDOW not in env and "autoCompactWindow" not in now:
+        if env.get(WINDOW, "400000") == "400000" and "autoCompactWindow" not in now:  # until 0.13.13 the brain itself wrote 400000
             kept[WINDOW] = str(BEST_COMPACTION)
         if SHORT_MEMORY not in kept and new.get("ultracode") is not True:
             kept[SHORT_MEMORY] = "1"
@@ -881,7 +881,7 @@ def cmd_open(args) -> int:
         return 1
     if loose:
         print(f"note: uncommitted here and so not in the new chats: {br._list(loose)}")
-    for l in week.lines(week.read()) + [n for n in [early_compaction(project)] if n]:
+    for l in week.lines(week.read()) + [n for n in [window_note(project)] if n]:
         print(l)
     print("Call `create_session` once for each of these, with exactly these fields (another model or effort only when he named it: `--model`, `--effort` of `chats new`, or on top of the brief):")
     for x in picked:

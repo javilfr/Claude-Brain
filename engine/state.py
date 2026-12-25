@@ -695,8 +695,8 @@ def cmd_resume(args) -> int:
     if not project:
         return 1
     said.sync(project)
-    from .detect import kit_lines
-    for l in resume_lines(project) + kit_lines(None, str(project)):
+    from .detect import kit_lines, size_note
+    for l in resume_lines(project) + kit_lines(None, str(project)) + [l for l in [size_note()] if l]:
         print(l)
     print("Before the next edit read again what you were working from: your brief or .brain/PLAN.md, and the decisions it rests on.")
     return 0

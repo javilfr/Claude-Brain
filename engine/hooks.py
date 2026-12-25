@@ -22,11 +22,12 @@ from pathlib import Path
 from . import common as c
 
 TAG = "#claude-brain"
-# (event, matcher, script, timeout in seconds): the same four as .claude/settings.json
+# (event, matcher, script, timeout in seconds): the same five as .claude/settings.json
 HOOKS = (
     ("SessionStart", None, "session_start.py", 30),
     ("UserPromptSubmit", None, "save_request.py", 30),
     ("Stop", None, "session_end.py", 60),
+    ("PreCompact", None, "short_summary.py", 60),
     ("PreToolUse", "Edit|Write|MultiEdit", "guard_paths.py", 5),
 )
 
@@ -166,6 +167,7 @@ def install_project(project: Path) -> bool:
     run = project_hook("chat.py")
     hooks.setdefault("UserPromptSubmit", []).append({"hooks": [run]})
     hooks.setdefault("SessionStart", []).append({"matcher": "compact", "hooks": [run]})
+    hooks.setdefault("PreCompact", []).append({"hooks": [run]})
     hooks.setdefault("PreToolUse", []).append({"matcher": "Workflow|Agent|Task", "hooks": [project_hook("named_helpers.py")]})
     if json.dumps(data, sort_keys=True) == before:
         return False

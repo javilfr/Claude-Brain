@@ -51,4 +51,4 @@ When he pastes a key, token or password: never write it back anywhere, not in a 
 
 # Compact instructions
 
-Keep word for word: his requests and limits, newest last; open decisions and questions; each auxiliary chat with its session, branch and state; what runs in the background; the exact next step. After a compaction run `BRAIN resume` before anything else.
+At most 1,200 words: a chat stays under 160,000 tokens and starts small again. Name files, never repeat them (`.brain/` holds his words, choices, chats). Keep: his newest request word for word, limits no file holds, what runs in the background, what is half done and where, the next step. Then `BRAIN resume`.

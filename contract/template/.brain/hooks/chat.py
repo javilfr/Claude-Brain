@@ -6,6 +6,7 @@ Brain; needs nothing but this file).
   passwords, to `.brain/REQUESTS.md`, so the main chat has it after the merge.
   The file is committed and pushed alone where that cannot disturb the chat's
   own work: left uncommitted it would cost the chat a round at the end of its turn.
+- PreCompact: says how short the summary has to be.
 - SessionStart after a compaction: says what to read again.
 
 It never blocks and always exits 0.
@@ -242,6 +243,16 @@ def remind():
           + f" Last commits on {me or 'no branch'}:\n" + (git("log", "--oneline", "-5") or ""))
 
 
+# the same words as in the brain's .claude/hooks/short_summary.py
+SHORT = (
+    "Write at most 1,200 words in all, whatever list of sections is asked for, and leave out a section without news. What "
+    "stands in files is named by its path, not repeated: his words are in .brain/REQUESTS.md, choices in "
+    ".brain/DECISIONS.md, the position in .brain/STATE.md, the parts and their chats in .brain/chats/. Keep: his newest "
+    "request word for word; a limit of his that no file holds; what runs in the background, with its id; what is half done "
+    "and in which files; the exact next step. No code, no list of finished work, no older messages."
+)
+
+
 def main():
     try:
         data = json.loads(sys.stdin.read() or "{}")
@@ -249,6 +260,8 @@ def main():
         if event == "UserPromptSubmit" and not from_a_timer(data):
             pictures = data.get("attachments")
             keep(str(data.get("prompt") or ""), len(pictures) if isinstance(pictures, list) else 0)
+        elif event == "PreCompact":
+            print(SHORT)
         elif event == "SessionStart" and data.get("source") == "compact":
             remind()
     except Exception:

@@ -13,6 +13,11 @@ hooks:
         - type: command
           command: 'for b in "$CLAUDE_PROJECT_DIR" "$CLAUDE_PROJECT_DIR"/*; do [ -f "$b/bin/brain" ] && [ -f "$b/.claude/hooks/session_end.py" ] && exec python3 "$b/.claude/hooks/session_end.py"; done; exit 0'
           timeout: 60
+  PreCompact:
+    - hooks:
+        - type: command
+          command: 'for b in "$CLAUDE_PROJECT_DIR" "$CLAUDE_PROJECT_DIR"/*; do [ -f "$b/bin/brain" ] && [ -f "$b/.claude/hooks/short_summary.py" ] && exec python3 "$b/.claude/hooks/short_summary.py"; done; exit 0'
+          timeout: 60
   PreToolUse:
     - matcher: Workflow|Agent|Task
       hooks:
