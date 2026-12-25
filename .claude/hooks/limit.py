@@ -5,6 +5,7 @@ His word of 25 December 2026: a chat names what its work may cost before it
 starts, and does not pass it. `KINDS` are his numbers.
 
     limit small|photos|part|drawn [dollars] [--name "..."] [--quote "his words"]
+    limit <dollars> [--quote "his words"]    a sum he named himself
     limit more <dollars> --quote "his words"
     limit          what is spent and what is left
     limit done     the piece is finished: its cost, for the last message
@@ -35,18 +36,26 @@ BRAIN = HERE.parents[2] if (HERE.parents[2] / "bin" / "brain").is_file() else No
 ME = "BRAIN limit" if BRAIN else "python3 .brain/hooks/limit.py"
 PRICES = None  # in a project's copy the table of memory/models.json stands here (engine/contract.py, kit_text)
 KINDS = {
-    "small": (2.0, "something small", "One or two screens, made by you alone, have cost $1.58 to $1.66."),
+    "small": (2.0, "something small", "One or two screens, made by you alone, have cost $1.58 to $1.99."),
     "photos": (6.0, "an app with photographs", "The one that was measured cost $5.29: its photographs are the pictures, no illustrator."),
     "part": (7.0, "one part of a project", "The one that was measured cost $6.77."),
     "drawn": (12.0, "a drawn app", "One with a single drawn view cost $9.99; those with several views and two illustrators each about $40. So: the opening by one "
                                    "illustrator, at most two other views, drawn by you out of its program, and the rest named to him with its price."),
 }
+OWN = (2.0, "this work", "")  # a sum without a kind; above the smallest of his numbers it takes his words like any other
 HELPERS = "A helper costs: `eye` $0.12, `guest` $0.32 to $1.33, `reviewer` $1.34, `illustrator` $3.10 to $7.20."
 DRAWER = 3.0  # what an illustrator costs at the least
 
 
 def money(x):
     return f"${x:.2f}".replace(".00", "")
+
+
+FOUR = ", ".join(f"{k} {money(v[0])}" for k, v in KINDS.items())
+
+
+def about(kind):
+    return KINDS.get(kind, OWN)
 
 
 # ---------------------------------------------------------------- what an answer costs: as in engine/ledger.py (a test compares them)
@@ -161,18 +170,18 @@ def new_work(piece, record):
 
 
 def hear(record, helper="", hooked=True):
-    """What the chat, or this helper, has to know now and has not been told yet."""
+    """What the chat, or this helper, has to know now and has not been told yet. `hooked` is when the hook last ran."""
     with alone(record):
         state = load(record)
         piece = running(state)
-        if not piece or (state.get("hooked") and not hooked):
+        if not piece or (not hooked and time.time() - state.get("hooked", 0) < 120):
             return ""
         spent = sum(count(state, record))
         at, told = step(spent, piece["limit"]), piece["told"]
         at = min(at, 100) if helper and at >= 90 else 0 if helper else at
         new = at > told.get(helper, 0)
         if hooked:
-            state["hooked"] = True
+            state["hooked"] = time.time()
             told.update({helper: at} if new else {})
         save(record, state)
     if not new:
@@ -184,7 +193,8 @@ def hear(record, helper="", hooked=True):
 
 
 def pending():
-    """For the brain's other commands, in a chat where the hook has never run. Not noted as told: a helper may have been the one who read it."""
+    """For the brain's other commands, where no hook has run for two minutes: a chat without one, or one that lost it when it was started again.
+    Not noted as told: a helper may have been the one who read it."""
     record = record_of_this_chat()
     return hear(record, hooked=False) if record and (record.with_suffix("") / "limit.json").is_file() else ""
 
@@ -206,7 +216,7 @@ def before_helper(data):
                 return ""
             state["held"] = len(state["pieces"])
             save(record, state)
-            return (f"Not started: this work has no price yet. An illustrator costs $3.10 to $7.20. First `{ME} small|photos|part|drawn` ({', '.join(f'{k} {money(v[0])}' for k, v in KINDS.items())}), "
+            return (f"Not started: this work has no price yet. An illustrator costs $3.10 to $7.20. First `{ME} small|photos|part|drawn` ({FOUR}), "
                     "tell him the sum, then send this again. Sent again as it is, it runs; this is said once.")
         left = piece["limit"] - sum(count(state, record))
         save(record, state)
@@ -271,7 +281,11 @@ def said_by_him(quote, texts):
 
 # ---------------------------------------------------------------- the command
 class No(ValueError):
-    """What cannot be done; the message is the one line the chat reads."""
+    """What cannot be done, in one line the chat reads, and the lines of what stands instead."""
+
+    def __init__(self, line, *instead):
+        super().__init__(line)
+        self.instead = instead
 
 
 NOT_HIS = "these are not words he typed {}. Take a whole message of his, or at least three words of it in a row; without them the number stays"
@@ -286,26 +300,30 @@ def fresh():
 
 
 def note(state, record, kind, sum_, name, quote):
-    """Begin a piece of work, or go on with the last one. True when he has to be told the sum: it is new, or another one."""
-    most, last, messages = KINDS[kind][0], state["pieces"][-1] if state["pieces"] else None, his_messages(record)
+    """Begin a piece of work, or go on with the last one: (he has to be told the sum: it is new, or another one; why it is not the sum that was asked for)."""
+    last, messages = state["pieces"][-1] if state["pieces"] else None, his_messages(record)
     newest = max((when for when, _ in messages), default="")
     texts = lambda after: [t for when, t in messages if when > after] if messages else briefs()
     # An open piece goes on until `done`; one that is closed goes on too, unless he has written since or this is the next part of what he asked for.
     if last and (last["closed"] is None or (last["asked"] == newest and not (kind == "part" and name and name not in [p["name"] for p in state["pieces"]]))):
         last["closed"] = None
+        kind = last["kind"] if kind == "sum" else kind
+        most, usual = about(kind)[0], about(last["kind"])[0]
         want, had = sum_ or (most if kind != last["kind"] else last["limit"]), last["limit"]
-        early = kind != last["kind"] and want <= most and sum(count(state, record)) < had / 4  # the wrong kind, noticed at the start
+        early = kind != last["kind"] and want <= most and had == usual and sum(count(state, record)) < had / 4  # the wrong kind, noticed at the start
         if want > had and not early and not said_by_him(quote, texts(last["noted"])):
             raise No(f"{money(want)} is more than the {money(had)} he was told: " + NOT_HIS.format("since then") + "." + new_work(last, record))
         change(last, want)
         last.update(kind=kind, name=name or last["name"])
-        return want != had
-    if (sum_ or most) > most and not said_by_him(quote, texts(last["asked"] if last else "") or texts("")[-1:]):
-        raise No(f"{money(sum_)} is more than his {money(most)} for {KINDS[kind][1]}: " + NOT_HIS.format("for this"))
+        return want != had, ""
+    most, since, why = about(kind)[0], last["asked"] if last else "", ""
+    since = since if texts(since) else newest[:-1]  # nothing since the last piece: then his newest message (its time, one letter short, is before it)
+    if (sum_ or most) > most and not said_by_him(quote, texts(since)):  # then his number stands, never none, and the right words still count
+        why = f"{money(sum_)} is more than his {money(most)} for {about(kind)[1]}: " + NOT_HIS.format("for this") + (f". Or name what it is: {FOUR}" if kind == "sum" else "")
     state.update(read={}, chat={}, helpers={})
-    state["pieces"].append({"kind": kind, "name": name or "", "limit": sum_ or most, "asked": newest, "since": max(newest, (last or {}).get("ended") or ""),
-                            "noted": now(), "told": {}, "closed": None})
-    return True
+    state["pieces"].append({"kind": kind, "name": name or "", "limit": most if why else sum_ or most, "asked": newest, "since": max(newest, (last or {}).get("ended") or ""),
+                            "noted": since if why else now(), "told": {}, "closed": None})
+    return True, why
 
 
 def briefs():
@@ -315,9 +333,9 @@ def briefs():
 
 
 def change(piece, most):
-    """Another ceiling: what was said about the old one may be said again about this one."""
+    """Another ceiling: what was said about the old one may be said again about this one. His words raise it once."""
     if most != piece["limit"]:
-        piece.update(limit=most, told={})
+        piece.update(limit=most, told={}, noted=now() if most > piece["limit"] else piece["noted"])
 
 
 def record_of_this_chat():
@@ -328,19 +346,19 @@ def record_of_this_chat():
 
 def command(what, sum_=None, name="", quote=""):
     """One call of the command: the lines to print."""
-    record = record_of_this_chat()
+    record, begins = record_of_this_chat(), what in KINDS or what == "sum"
     if record is None:
-        if what in KINDS:
-            return [f"At most {money(sum_ or KINDS[what][0])} for {KINDS[what][1]}. The record of this chat was not found, so nothing counts it: keep to it yourself.", HELPERS]
+        if begins:
+            return [f"At most {money(sum_ or about(what)[0])} for {about(what)[1]}. The record of this chat was not found, so nothing counts it: keep to it yourself.", HELPERS]
         raise No("the record of this chat was not found, so nothing is counted here")
     with alone(record):
         try:
             state = load(record) or fresh()
         except (OSError, ValueError, KeyError, TypeError):
             state = fresh()
-        tell = note(state, record, what, sum_, name, quote) if what in KINDS else False
+        tell, why = note(state, record, what, sum_, name, quote) if begins else (False, "")
         if not state["pieces"]:
-            raise No(f"no limit is noted: `{ME} small|photos|part|drawn` ({', '.join(f'{k} {money(v[0])}' for k, v in KINDS.items())})")
+            raise No(f"no limit is noted: `{ME} small|photos|part|drawn` ({FOUR})")
         piece = state["pieces"][-1]
         if what == "more":
             messages = his_messages(record)
@@ -360,15 +378,18 @@ def command(what, sum_=None, name="", quote=""):
         elif piece["closed"] is None and at > piece["told"].get("", 0):
             piece["told"][""] = at
         save(record, state)
-    called = KINDS[piece["kind"]][1] + (f" ({piece['name']})" if piece["name"] else "")
+    called = about(piece["kind"])[1] + (f" ({piece['name']})" if piece["name"] else "")
     split = f"{money(chat)} in this chat, {money(helpers)} by helpers"
     if piece["closed"] is not None:
         return [f"This cost {money(spent)} of the {money(piece['limit'])} for {called}: {split}. Say the sum in your last message."]
     lines = [f"At most {money(piece['limit'])} for {called}; {money(spent)} are spent ({split}), {money(max(0, piece['limit'] - spent))} left."]
     if tell:
         lines += ["Tell him in your first two sentences: what he gets for it, what it costs at most, and what stays out. A ceiling, no plan: decide now, in whole views, what fits; nothing gets plainer for it.",
-                  KINDS[piece["kind"]][2] + " " + HELPERS]
-    return [x for x in [*lines, words_for(piece, at, spent) if at else "", new_work(piece, record).strip()] if x]
+                  f"{about(piece['kind'])[2]} {HELPERS}".strip()]
+    lines = [x for x in [*lines, words_for(piece, at, spent) if at else "", new_work(piece, record).strip()] if x]
+    if why:
+        raise No(why, *lines)
+    return lines
 
 
 def hook():
@@ -380,27 +401,37 @@ def hook():
             print(json.dumps({"hookSpecificOutput": {"hookEventName": data.get("hook_event_name") or "PostToolUse", "additionalContext": say}}))
 
 
-def number(text):
-    return float(text.strip("$"))
-
-
 def arguments(p):
     p.description = "What this work may cost, before it starts, and what it has cost."
-    p.add_argument("what", nargs="?", choices=[*KINDS, "more", "done"], help="; ".join(f"{k}: {money(v[0])}, {v[1]}" for k, v in KINDS.items()))
-    p.add_argument("dollars", nargs="?", type=number, help="another number: a lower one is free, a higher one takes his words")
+    p.add_argument("words", nargs="*", metavar="small|photos|part|drawn|more|done|dollars",
+                   help="; ".join(f"{k}: {money(v[0])}, {v[1]}" for k, v in KINDS.items()) + "; another number, or one alone: a lower one is free, a higher one takes his words")
     p.add_argument("--name", default="", help="which part, where a project has several")
     p.add_argument("--quote", default="", help="his words, as he typed them")
     return p
 
 
+def read(words):
+    """(what, dollars) in either order; a sum may stand alone, as he says one: "at most 50 cents"."""
+    what = sum_ = None
+    for w in words:
+        if w in (*KINDS, "more", "done"):
+            what = w
+            continue
+        try:
+            sum_ = float(w.strip("$").replace(",", "."))
+        except ValueError:
+            raise No(f"`{w}` is no number of dollars and none of {', '.join(KINDS)}, more, done") from None
+        if not 0 < sum_ < float("inf"):
+            raise No("a limit is a number above 0")
+    return what or ("sum" if sum_ else None), sum_
+
+
 def run(a):
     try:
-        if a.dollars is not None and not a.dollars > 0:
-            raise No("a limit is a number above 0")
-        print("\n".join(command(a.what, a.dollars, a.name, a.quote)))
+        print("\n".join(command(*read(a.words), a.name, a.quote)))
         return 0
     except No as e:
-        print(f"Not changed: {str(e).rstrip('.')}.")
+        print(f"Not changed: {str(e).rstrip('.')}.", *e.instead, sep="\n")
         return 2
 
 

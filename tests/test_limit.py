@@ -141,19 +141,38 @@ class HisWords(Chat):
 
     def test_a_number_above_his_takes_them(self):
         self.he("Make a game about owls. Take $10 for it")
-        self.assertIn("$10 is more than his $2", self.no("small", "10"))
+        refused = self.no("small", "10")
+        self.assertRegex(refused, r"\$10 is more than his \$2 .*\nAt most \$2 for something small; \$0 are spent")  # never without a limit: his own number stands
+        self.assertEqual(L.load(self.record)["pieces"][0]["limit"], 2)
         self.no("small", "10", "--quote", "he agreed to ten dollars")
         self.no("small", "10", "--quote", "$10")  # too little to be told from chance
         self.assertIn("At most $10 for something small", self.yes("small", "10", "--quote", "take $10 for it"))
         self.assertEqual(L.load(self.record)["pieces"][0]["limit"], 10)
+        self.no("small", "20", "--quote", "take $10 for it")  # they raise it once
+
+    def test_a_sum_alone_is_a_limit_too(self):
+        """25 December: he said "at most 50 cents", the chat wrote `limit 0.5`, was refused for the missing kind, overlooked it and worked without a limit."""
+        self.he("Now two of them at once. At most 50 cents for this")
+        p = subprocess.run([sys.executable, str(ROOT / "bin/brain"), "limit", "0.5", "--quote", "At most 50 cents for this"], capture_output=True, text=True, timeout=30)
+        self.assertEqual((p.returncode, p.stdout.splitlines()[0][:49]), (0, "At most $0.50 for this work; $0 are spent ($0 in "), p.stdout + p.stderr)
+        self.spend(0.36)
+        self.assertIn("$0.36 of the $0.50", self.after_a_step())
+        self.assertIn("$2 is more than the $0.50 he was told", self.no("small"))  # nor does a kind undo his sum
+        self.yes("done")
+        self.he("And a page with all their names. Five dollars at most")
+        self.assertRegex(self.no("5"), r"\$5 is more than his \$2 for this work: .* Or name what it is: small \$2, photos \$6, part \$7, drawn \$12\.\nAt most \$2 for this work")
+        self.assertIn("At most $5 for this work", self.yes("--quote", "five dollars at most", "$5"))
+        self.yes("done")
+        self.he("Its colours, please")
+        self.yes("small")
+        self.assertIn("At most $1.50 for something small", self.yes("1,50"))
 
     def test_a_lower_one_is_free(self):
         self.he("Make a timer, at most 50 cents")
         self.assertIn("At most $0.50 for something small", self.yes("small", "0.5"))
-        self.assertIn("a limit is a number above 0", self.no("small", "0"))
-        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()) as e:
-            L.main(["small", "abc"])
-        self.assertIn("invalid number value", e.getvalue())
+        for wrong in ("0", "inf", "nan"):
+            self.assertIn("a limit is a number above 0", self.no("small", wrong))
+        self.assertIn("`steak` is no number of dollars and none of small, photos, part, drawn, more, done", self.no("steak"))
 
     def test_more_takes_words_from_after_the_beginning(self):
         self.he("Take three dollars more")  # an old message, about something else
@@ -167,6 +186,7 @@ class HisWords(Chat):
         self.assertEqual(self.after_a_step(), "")
         self.spend(1.5)
         self.assertIn("$3.60 of the $5", self.after_a_step())  # what was said about the old number is said again about the new one
+        self.no("more", "3", "--quote", "three dollars more into it")
 
     def test_where_nobody_typed_the_brief_speaks(self):
         self.no("part", "9", "--quote", "at most nine dollars")
@@ -237,7 +257,9 @@ class Telling(Chat):
         self.assertIn("$1.90 of the $2", command.pending())  # perhaps a helper read the first one
         self.assertIn("$1.90 of the $2", self.after_a_step())
         self.spend(0.5)
-        self.assertEqual(command.pending(), "")
+        self.assertEqual(command.pending(), "")  # the hook is there and says it by itself
+        with mock.patch.object(L.time, "time", lambda now=L.time.time() + 150: now):  # and here it has not run since the chat was started again
+            self.assertIn("$2.40 are spent", command.pending())
 
     def test_nothing_stands_in_the_way_without_a_limit_or_with_a_broken_note(self):
         self.he("What is a tide?")
@@ -293,6 +315,12 @@ class Pieces(Chat):
             self.spend(4)
             self.yes("done")
         self.assertIn("$4 are spent", self.yes("part", "--name", "calendar"))
+        self.yes("done")
+        self.he("And the shed, at most nine dollars")
+        self.yes("part", "--name", "shed")
+        self.yes("done")
+        self.assertIn("At most $7 for one part of a project (well)", self.no("part", "9", "--name", "well", "--quote", "nine at the most"))
+        self.yes("part", "9", "--name", "well", "--quote", "at most nine dollars")  # the same message, quoted rightly the second time
 
     def test_the_wrong_kind_is_changed_freely_only_at_the_beginning(self):
         self.he("Make a guide to the harbour")
@@ -304,6 +332,10 @@ class Pieces(Chat):
         self.assertIn("$12 is more than the $6 he was told", self.no("drawn"))
         self.he("It should be drawn, all of it")
         self.yes("drawn", "--quote", "it should be drawn")
+        self.yes("done")
+        self.he("Now its table of the tides")
+        self.yes("small", "0.5")
+        self.no("drawn")  # a sum that was chosen is no wrong kind
 
 
 class Helpers(Chat):
