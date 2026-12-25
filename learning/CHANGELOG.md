@@ -453,3 +453,7 @@ One section per applied delta, written by `brain learn apply`.
 ## 2026-12-24 d-20261224-c28196a6ba
 
 - he said, 2026-12-24: In an app that shows trips no trip is ever invented: no sample and no test trip, not in a test, a picture, a document o…
+
+## 2026-12-25 d-20261225-f94ed5782b
+
+- he said, 2026-12-25: All work is saved on GitHub as it goes, finished or not: what is not released lies on a branch nothing uses, never only…
