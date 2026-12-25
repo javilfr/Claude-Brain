@@ -82,10 +82,13 @@ def count(state, record):
     """Read what is new in the records and return what the piece has cost: (this chat, its helpers)."""
     piece, table = state["pieces"][-1], PRICES or json.loads((BRAIN / "memory" / "models.json").read_text(encoding="utf-8"))
     chat, helpers = state["chat"], state["helpers"]
+    begun = datetime.fromisoformat(piece["since"].replace("Z", "+00:00")).timestamp() if piece["since"] else 0
     for path in [record, *sorted((record.with_suffix("") / "subagents").rglob("agent-*.jsonl"))]:
-        mine, at = chat if path == record else helpers, state["read"].get(path.name, 0)
-        size = path.stat().st_size
+        mine, at, file = chat if path == record else helpers, state["read"].get(path.name, 0), path.stat()
+        size = file.st_size
         at = at if at <= size else 0  # written anew
+        if not at and file.st_mtime < begun - 60:  # nobody has written in it since the work began: a long chat has gigabytes of those, minutes to read
+            at = state["read"][path.name] = size
         if size == at:
             continue
         with open(path, "rb") as f:

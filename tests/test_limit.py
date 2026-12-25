@@ -116,6 +116,18 @@ class Counting(Chat):
         self.spend(0.05)
         self.assertIn("$0.50 are spent", self.yes())
 
+    def test_the_old_helpers_of_a_long_chat_are_not_read_for_new_work(self):
+        """Five gigabytes of them took three minutes, and the hook has ten seconds."""
+        old = self.base / "s1" / "subagents" / f"agent-{HELPER}.jsonl"
+        self.spend(5, HELPER)
+        os.utime(old, (0, 0))
+        self.he("Make a timer")
+        with mock.patch.object(L, "open", create=True, wraps=open) as opened:
+            self.assertIn("$0 are spent", self.yes("small"))
+        self.assertNotIn(old, [call.args[0] for call in opened.call_args_list])
+        self.spend(0.2, HELPER)  # one of them is asked again
+        self.assertIn("$0.20 are spent ($0 in this chat, $0.20 by helpers)", self.yes())
+
     def test_a_compaction_changes_nothing(self):
         self.he("Make a timer")
         self.yes("small")
