@@ -13,6 +13,9 @@ kind.
 Exit 2 stops the call and Claude reads the sentence on stderr, writes the
 names in and sends the call again. The same call sent a second time goes
 through: then it is meant. It fails open: with any error the call goes through.
+
+Before that it asks `limit.py`, beside it, about the money: a helper does not
+start when the limit for this work is spent.
 """
 import hashlib
 import json
@@ -127,10 +130,25 @@ def helpers(js: str) -> tuple[int, int]:
     return total, bare
 
 
+def price(data: dict) -> str:
+    """What limit.py, beside this file, says before a helper starts: this work has no price yet, or its money is spent."""
+    try:
+        sys.dont_write_bytecode = True
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import limit
+        return limit.before_helper(data)
+    except Exception:
+        return ""
+
+
 def main() -> int:
     try:
         data = json.loads(sys.stdin.read() or "{}")
         tool, given, sid = data.get("tool_name"), data.get("tool_input") or {}, str(data.get("session_id") or "")
+        no = price(data) if tool in ("Agent", "Task", "Workflow") else ""
+        if no:
+            print(no, file=sys.stderr)
+            return 2
         have = kinds()
         if not have:
             return 0

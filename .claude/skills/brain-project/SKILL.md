@@ -18,6 +18,11 @@ hooks:
         - type: command
           command: 'for b in "$CLAUDE_PROJECT_DIR" "$CLAUDE_PROJECT_DIR"/*; do [ -f "$b/bin/brain" ] && [ -f "$b/.claude/hooks/named_helpers.py" ] && exec python3 "$b/.claude/hooks/named_helpers.py"; done; exit 0'
           timeout: 10
+  PostToolUse:
+    - hooks:
+        - type: command
+          command: 'for b in "$CLAUDE_PROJECT_DIR" "$CLAUDE_PROJECT_DIR"/*; do [ -f "$b/bin/brain" ] && [ -f "$b/.claude/hooks/limit.py" ] && exec python3 "$b/.claude/hooks/limit.py" hook; done; exit 0'
+          timeout: 10
 ---
 
 # Build or continue a project

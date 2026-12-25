@@ -242,7 +242,7 @@ class Opening(Base):
         d = self.child(f)  # everything a chat without the brain needs is in its clone
         for need in (".brain/chats/README.md", ".brain/hooks/chat.py", ".brain/look/README.md", ".brain/look/proof.js", ".brain/look/faults.js", ".brain/look/picture.md", ".brain/look/level.jpg", ".brain/look/hands/world.py",
                      ".brain/look/taken.json", ".brain/look/photos.js", ".brain/look/plates.js", ".brain/look/cut.py", ".brain/look/package.json", ".brain/.gitattributes", ".claude/settings.json", "CLAUDE.md",
-                     ".brain/hooks/named_helpers.py", ".claude/agents/reader.md", ".claude/agents/eye.md", ".claude/agents/guest.md", ".claude/agents/builder.md",
+                     ".brain/hooks/named_helpers.py", ".brain/hooks/limit.py", ".claude/agents/reader.md", ".claude/agents/eye.md", ".claude/agents/guest.md", ".claude/agents/builder.md",
                      ".claude/agents/illustrator.md", ".claude/agents/reviewer.md"):
             self.assertTrue((d / need).is_file(), need)
         self.assertEqual(br.registered(d, "HEAD"), {"claude/garden-menu": "menu"})
@@ -283,7 +283,7 @@ class Opening(Base):
         s = json.loads((self.p / ".claude" / "settings.json").read_text())
         self.assertEqual(s["env"], {"A": "1"})
         self.assertEqual(s["hooks"]["Stop"][0]["hooks"][0]["command"], "mine")
-        self.assertEqual(sorted(s["hooks"]), ["PreCompact", "PreToolUse", "SessionStart", "Stop", "UserPromptSubmit"])
+        self.assertEqual(sorted(s["hooks"]), ["PostToolUse", "PreCompact", "PreToolUse", "SessionStart", "Stop", "UserPromptSubmit"])
         text = (self.p / "CLAUDE.md").read_text()
         self.assertIn("What his long projects taught", text)
         self.assertNotIn(OLD, text)

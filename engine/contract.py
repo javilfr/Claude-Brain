@@ -151,7 +151,9 @@ LOOK_TOOLS = {LOOK_TEXT: LOOK_SKILL, **{f".brain/look/{a}.md": c.BRAIN_ROOT / f"
 # Helpers with a kind of their own, and what sends one without back: it carries every tool of its chat and thinks as hard as that chat,
 # six times the price for the same finds (D-94). They lie where Claude Code looks for a project's own; a file there without the line below is the project's.
 OURS = "# kept up to date by Claude Brain"
-HELPERS = {".brain/hooks/named_helpers.py": c.BRAIN_ROOT / ".claude/hooks/named_helpers.py",
+# What counts the money of a chat, with the price table written into it.
+LIMIT = ".brain/hooks/limit.py"
+HELPERS = {".brain/hooks/named_helpers.py": c.BRAIN_ROOT / ".claude/hooks/named_helpers.py", LIMIT: c.BRAIN_ROOT / ".claude/hooks/limit.py",
            **{f".claude/agents/{a}.md": c.BRAIN_ROOT / f".claude/agents/{a}.md" for a in ("builder", "eye", "guest", "illustrator", "reader", "researcher", "reviewer")}}
 KIT_FILES = (CHATS_README, MERGE_RULES, CHAT_HOOK, *LOOK_TOOLS, *HELPERS, ".claude/settings.json", *STUB_PLACES)
 
@@ -163,13 +165,16 @@ def kit_text(rel: str, source: Path) -> str | bytes:
     if source.suffix == ".jpg":
         return source.read_bytes()
     text = c.read_text(source)
+    if rel == LIMIT:
+        table = c.read_json(c.BRAIN_ROOT / "memory" / "models.json")
+        return text.replace("PRICES = None", "PRICES = " + repr({k: table[k] for k in ("models", "default", "fallback_price")}), 1)
     if rel.startswith(".claude/agents/"):
         return text.replace("---\n", f"---\n{OURS}\n", 1)
     if not (rel == LOOK_TEXT or rel.endswith(("/eye.md", "/guest.md"))):
         return text
     text = re.sub(r"\A---\n.*?\n---\n+", "", text, flags=re.S)
     text = re.sub(r"<!-- main chat -->\n.*?<!-- end -->\n+", "", text, flags=re.S)
-    return text.replace("`LOOK` is `<brain>/kits/look`", "`LOOK` is `.brain/look`")
+    return text.replace("`LOOK` is `<brain>/kits/look`", "`LOOK` is `.brain/look`").replace("`BRAIN limit", f"`python3 {LIMIT}")
 
 
 STOCK = c.BRAIN_ROOT / "contract" / "stock_lines.txt"  # one short hash for every line a managed block ever had
@@ -352,7 +357,7 @@ def refresh_kit(project: Path) -> list[str]:
             (project / rel).unlink()
             changed += [rel] if known else []
     for rel, source in HELPERS.items():
-        if (project / rel).is_file() and (OURS in c.read_text(project / rel) or not rel.startswith(".claude/")):
+        if (project / rel).is_file() and (OURS in c.read_text(project / rel) or not rel.startswith(".claude/")) or (look and rel == LIMIT):  # the skill's text names it
             _update(project / rel, kit_text(rel, source), changed, project)
     if not (project / MERGE_RULES).exists():
         _update(project / MERGE_RULES, c.read_text(TEMPLATE / MERGE_RULES), changed, project)

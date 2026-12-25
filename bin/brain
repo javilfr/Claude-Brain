@@ -33,7 +33,7 @@ def small(command) -> None:
 
 
 def waits(words) -> None:
-    """He asked how things stand and was told nothing yet, or a restart has ended the chat's hooks. On the other channel, so that no pipe hides it and no program reads it as a result."""
+    """He asked how things stand and was told nothing yet, a restart has ended the chat's hooks, or the money for this work runs out. On the other channel, so that no pipe hides it and no program reads it as a result."""
     if os.environ.get("BRAIN_HANDS_OFF"):  # the brain's own tests: the chat that runs them is not their subject
         return
     try:
@@ -41,6 +41,13 @@ def waits(words) -> None:
         for line in (detect.unsaid(words), hookstate.ended(common.session_id())):
             if line:
                 print(line, file=sys.stderr)
+    except Exception:
+        pass
+    try:
+        from engine import limit
+        line = limit.pending()
+        if line:
+            print(line, file=sys.stderr)
     except Exception:
         pass
 

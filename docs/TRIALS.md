@@ -7,7 +7,7 @@ This is the memory of what was tried on the brain: the question, how it was trie
 
 1. A trial is whatever costs money or time to find something out: a test app, a comparison by readers, a new tool, a cheaper way of working, a measurement, an audit.
 2. Before one begins, look here for it by its subject. If it is here, the answer is here. It is tried again only when something named in its line has changed (another model, another price, another tool), and the new line says what changed.
-3. Its price limit is named before it starts. Since 24 December 2026: no more test apps, no crowds of readers, nothing above $5 without telling him first.
+3. Its price limit is named before it starts. Since 24 December 2026: no more test apps, no crowds of readers, nothing above $5 without telling him first. What a chat makes for him has his limits of 25 December: $2, $6, $7, $12 (D-103).
 4. The line is written in the same commit as the result, also when the trial was stopped or came to nothing: question, set-up, price, minutes, result, verdict, where the evidence lies.
 5. Everything a trial made that is worth keeping goes to GitHub the same hour, on a branch nothing uses if it is not released. A version that waits lies on `claude/brain-next-unreleased`. What the trials made (apps, drawing programs, pictures, the orders given, the tools and the answers of the readers) lies on `claude/brain-lab`; its README says what is where: `git fetch origin claude/brain-lab`, then `git show FETCH_HEAD:README.md`.
 
@@ -42,7 +42,7 @@ This is the memory of what was tried on the brain: the question, how it was trie
 - **A helper that waits for its own renders, or for another helper.** Its memory lapses after five minutes and is paid anew: $0.9 to $2.1 each time, up to $13 in one app. Long renders belong to the chat itself.
 - **Helpers that start helpers.** They cannot in a cloud chat; the chat starts them all. (D-95)
 - **An audit of the brain by crowds.** Every sentence, function and test, 6,517 pieces, read in three rounds by 78 helpers for $151: worth it once, for the list of what to keep, cut and change. Never as a routine.
-- **A fixed budget said to a building chat.** With $7 in sight it took the cheap way by itself and its later pages were weak.
+- **A fixed budget said to a building chat.** With $7 in sight it took the cheap way by itself and its later pages were weak. His limits (D-103) are such a budget. So the chat hears of the money only at 70%, 90% and at the end, a helper never hears a sum, and what does not fit stays out whole instead of getting plainer. Whether that is enough for a large app is not measured.
 
 ### Chats and their size
 

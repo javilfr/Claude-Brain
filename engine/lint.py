@@ -112,7 +112,7 @@ def check_commands(root: Path, tree: dict | None = None) -> list[str]:
 # ---------------------------------------------------------------- other checks
 def check_imports(root: Path) -> list[str]:
     """Standard library only: an install at session start is the failure this
-    brain was designed to avoid."""
+    brain was designed to avoid. A hook may also use one that lies beside it."""
     allowed = set(sys.stdlib_module_names) | {"engine"}
     errs = []
     files = sorted((root / "engine").glob("*.py")) + [root / "bin" / "brain"] + sorted((root / ".claude" / "hooks").glob("*.py"))
@@ -129,7 +129,7 @@ def check_imports(root: Path) -> list[str]:
             elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
                 names = [node.module.split(".")[0]]
             for n in names:
-                if n not in allowed:
+                if n not in allowed and not (f.parent.name == "hooks" and (f.parent / f"{n}.py").is_file()):
                     errs.append(f"{f.relative_to(root)}: imports '{n}', which is not in the standard library")
     return sorted(set(errs))
 

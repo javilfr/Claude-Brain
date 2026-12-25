@@ -1150,7 +1150,8 @@ class Skill(unittest.TestCase):
         self.assertEqual({n: limit.findall(t) for n, t in texts.items() if limit.search(t)}, {})
         for n in ("brain-create", "the common brief"):
             self.assertRegex(texts[n], r"[Dd]etail, creativity and how well both are carried out (?:come first|decide)", n)
-        self.assertIn("There is no allowance of money, minutes or length", texts["picture.md"])
+        # Since 25 December his limits stand in the skill (D-103): they decide how many whole views there are, never how finely one is drawn.
+        self.assertIn("Nothing you draw is made smaller or simpler to save money, minutes or length", texts["picture.md"])
         self.assertFalse((LOOK / "meter.js").exists())
         self.assertFalse((LOOK / "README.md").exists(), "a second page beside the skill: the two would drift apart")
 

@@ -147,9 +147,9 @@ def installed(settings: Path | None = None) -> list[str]:
     return out
 
 
-def project_hook(script: str) -> dict:
+def project_hook(script: str, word: str = "") -> dict:
     path = f'"$CLAUDE_PROJECT_DIR"/.brain/hooks/{script}'
-    return {"type": "command", "command": f"test -f {path} || exit 0; python3 {path} {TAG}", "timeout": 10}
+    return {"type": "command", "command": f"test -f {path} || exit 0; python3 {path} {word + ' ' if word else ''}{TAG}", "timeout": 10}
 
 
 def install_project(project: Path) -> bool:
@@ -169,6 +169,7 @@ def install_project(project: Path) -> bool:
     hooks.setdefault("SessionStart", []).append({"matcher": "compact", "hooks": [run]})
     hooks.setdefault("PreCompact", []).append({"hooks": [run]})
     hooks.setdefault("PreToolUse", []).append({"matcher": "Workflow|Agent|Task", "hooks": [project_hook("named_helpers.py")]})
+    hooks.setdefault("PostToolUse", []).append({"hooks": [project_hook("limit.py", "hook")]})
     if json.dumps(data, sort_keys=True) == before:
         return False
     _write(path, data)

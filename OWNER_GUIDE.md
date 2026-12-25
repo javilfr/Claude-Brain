@@ -69,7 +69,9 @@ Never paste one in a chat. When a chat needs a key you get a secure form; for a 
 
 ## What it costs
 
-The dollars in STATUS.md are list prices, not your bill. What you use up is your plan's weekly allowance, shared by all chats. A main chat looks at it before it opens many others and tells you when the week will not carry the plan.
+Before a chat makes something you will look at, it names its price limit in one line: $2 for something small, $6 for an app with photographs, $7 for one part of a project, $12 for a drawn app. The brain counts along, helpers included. What does not fit stays out whole, and the last message names it with its price. "Take $10 for it" changes the limit.
+
+The dollars are list prices, in a chat and in STATUS.md, not your bill. What you use up is your plan's weekly allowance, shared by all chats. A main chat looks at it before it opens many others and tells you when the week will not carry the plan.
 
 ## Job search
 
